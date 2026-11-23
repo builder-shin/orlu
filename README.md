@@ -63,7 +63,8 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
   ```
 
   `DefaultClientLocale`은 새로 만드는 계정에만 적용된다. 이미 있는 계정은 각자 설정에서 바꾼다.
-- 번역이 빠진 문구는 영어로 나온다. upstream을 반영한 뒤에는 각 `ko.json`에 빠진 키가 없는지 확인한다.
+- 번역은 [`docs/korean-translation-guide.md`](docs/korean-translation-guide.md)의 말투(합니다체)와 용어집을 따른다. 빠진 문구는 영어로 나온다.
+- upstream을 반영한 뒤에는 `python3 scripts/check_ko_i18n.py`로 빠진 키, 자리표시자·태그 오류, 피할 표현을 확인하고 기준에 맞게 번역한다.
 - 폰트는 모두 [Pretendard](https://github.com/orioncactus/pretendard) 1.3.9(OFL-1.1)다. 코드 블록 같은 고정폭 글꼴과 아이콘 폰트는 그대로다.
   - 웹: `platform/webapp/channels/src/fonts/PretendardVariable.woff2`. upstream 컴포넌트가 직접 쓰는 `Open Sans`, `Metropolis`도 같은 파일을 가리킨다(`_typography.scss`).
   - 데스크톱: `desktop/src/assets/fonts/PretendardVariable.woff2`.
