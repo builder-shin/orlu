@@ -3,7 +3,7 @@ dist
 build-ios
 *.zip
 server.PID
-mattermost.keystore
+orlu.keystore
 tmp/
 .env
 env.d.ts
@@ -98,8 +98,8 @@ coverage
 .tmp
 
 # E2E testing
-mattermost-license.txt
-*.mattermost-license
+orlu-license.txt
+*.orlu-license
 detox/artifacts
 detox/detox_pixel_*
 detox/e2e/support/fixtures/*.tar.gz

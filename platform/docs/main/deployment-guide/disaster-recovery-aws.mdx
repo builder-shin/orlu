@@ -7,25 +7,25 @@ Before you begin, ensure the following are in place:
 
 - AWS account access with IAM permissions to manage RDS, S3, and OpenSearch resources in both regions
 - A chosen primary and secondary AWS region pair for failover
-- An existing, healthy Mattermost primary deployment
-- DNS control over the domain used to reach Mattermost, so you can redirect traffic during failover
+- An existing, healthy Orlu primary deployment
+- DNS control over the domain used to reach Orlu, so you can redirect traffic during failover
 - Required RDS Aurora PostgreSQL global cluster permissions and a verified, restorable database backup
 - OpenSearch 2.x with fine-grained access control available in both regions
 - Network connectivity between the primary and secondary regions confirmed
 
-Enterprise customers who use Mattermost for mission-critical operations must ensure continuous availability and operational resilience. A robust disaster recovery strategy is essential to mitigate risks associated with data center failures, ensuring that users can access Mattermost seamlessly, even in the event of unexpected outages.
+Enterprise customers who use Orlu for mission-critical operations must ensure continuous availability and operational resilience. A robust disaster recovery strategy is essential to mitigate risks associated with data center failures, ensuring that users can access Orlu seamlessly, even in the event of unexpected outages.
 
-This page details the steps needed to set up Mattermost in an active/passive disaster recovery configuration on AWS, and how to fail over from one data center to another.
+This page details the steps needed to set up Orlu in an active/passive disaster recovery configuration on AWS, and how to fail over from one data center to another.
 
 <Tip>
 
-To learn how to safely upgrade your deployment in Kubernetes for High Availability and Active/Active support, see the [Upgrading Mattermost in Kubernetes and High Availability Environments](/administration-guide/upgrade/upgrade-mattermost-kubernetes-ha) documentation.
+To learn how to safely upgrade your deployment in Kubernetes for High Availability and Active/Active support, see the [Upgrading Orlu in Kubernetes and High Availability Environments](/administration-guide/upgrade/upgrade-orlu-kubernetes-ha) documentation.
 
 </Tip>
 
 ## Set up in one data center
 
-As a first step, set up Mattermost in a single data center. The following diagram illustrates a basic single data center architecture:
+As a first step, set up Orlu in a single data center. The following diagram illustrates a basic single data center architecture:
 
 ![An architecture diagram showing a single proxy that's forwarding traffic to 2 nodes, a database with single writer + n readers, and an S3 bucket and ES/OS using AWS OpenSearch service.](/images/dr1.png)
 
@@ -131,7 +131,7 @@ To recap:
 
 <Warning>
 
-After creating the master user, IP based access to the OS might not work from Mattermost application nodes. You may need to update the `ElasticsearchSettings` section in `config.json` to update the server [username](/administration-guide/configure/environment-configuration-settings#server-username) and [password](/administration-guide/configure/environment-configuration-settings#server-password).
+After creating the master user, IP based access to the OS might not work from Orlu application nodes. You may need to update the `ElasticsearchSettings` section in `config.json` to update the server [username](/administration-guide/configure/environment-configuration-settings#server-username) and [password](/administration-guide/configure/environment-configuration-settings#server-password).
 
 </Warning>
 
@@ -273,7 +273,7 @@ If the job scheduler is left running in the secondary region, it will pick up jo
 
 ## Test the secondary region
 
-With the above steps complete, you have a fully functioning secondary region. You can replicate the same setup of nodes and a proxy server like the primary region. The app nodes in the secondary region won't be able to come up the first time because Mattermost will try to run some DDL statements which are not allowed with write-forwarding. So it will be stuck in a loop trying to connect. Once you fail over the region, it will start working. The primary region will still be readable, and any periodic writes will be forwarded to the secondary (now primary).
+With the above steps complete, you have a fully functioning secondary region. You can replicate the same setup of nodes and a proxy server like the primary region. The app nodes in the secondary region won't be able to come up the first time because Orlu will try to run some DDL statements which are not allowed with write-forwarding. So it will be stuck in a loop trying to connect. Once you fail over the region, it will start working. The primary region will still be readable, and any periodic writes will be forwarded to the secondary (now primary).
 
 <Warning>
 
@@ -352,7 +352,7 @@ Once the failover has happened, and the ES/OS replication direction has been swa
 
 This becomes the final architecture:
 
-![A diagram showing the final architecture with Mattermost set up in 2 data centers.](/images/dr3.png)
+![A diagram showing the final architecture with Orlu set up in 2 data centers.](/images/dr3.png)
 
 You can use DNS to easily switch between PRIMARY to SECONDARY during a failover.
 

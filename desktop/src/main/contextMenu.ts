@@ -1,5 +1,5 @@
 // Copyright (c) 2015-2016 Yuya Ochiai
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {BrowserWindow, WebContents, ContextMenuParams, Event, MenuItemConstructorOptions} from 'electron';
@@ -20,7 +20,7 @@ const defaultMenuOptions = {
         let isInternalSrc;
         try {
             const srcurl = parseURL(p.srcURL);
-            isInternalSrc = srcurl?.protocol === 'mattermost-desktop:';
+            isInternalSrc = srcurl?.protocol === 'orlu-desktop:';
         } catch (err) {
             isInternalSrc = false;
         }

@@ -79,7 +79,7 @@ npm run clean                 # Clean build artifacts
 
 ### Network Layer
 - **NetworkManager** (`app/managers/network_manager.ts`) creates **one Client instance per server**
-- Uses `@mattermost/react-native-network-client`
+- Uses `@orlu/react-native-network-client`
 - **Product-specific API calls** should live in `client/rest.ts` within the product folder using the **ClientMix pattern** (see `app/products/calls/client/rest.ts` or `app/products/agents/client/rest.ts` for examples). Don't call `client.doFetch()` directly from action files.
 
 ### Actions Pattern
@@ -116,7 +116,7 @@ Modular features in `app/products/` with their own database models:
 
 #### Agents Streaming Architecture
 **WebSocket Events:**
-- Agents use `custom_mattermost-ai_postupdate` WebSocket events for streaming (start, message updates, reasoning, tool calls, annotations, end)
+- Agents use `custom_orlu-ai_postupdate` WebSocket events for streaming (start, message updates, reasoning, tool calls, annotations, end)
 - NO specific WebSocket event for tool call status changes after approval/rejection
 - Updates arrive via standard `POST_EDITED` event after backend executes tools
 
@@ -125,11 +125,11 @@ Modular features in `app/products/` with their own database models:
 - Otherwise stale streaming state prevents POST_EDITED updates from displaying
 
 ### Custom Native Modules
-Located at `libraries/@mattermost/`:
-- `@mattermost/rnutils` - Native utilities (orientation, notifications)
-- `@mattermost/rnshare` - Share extension integration
-- `@mattermost/hardware-keyboard` - External keyboard detection
-- `@mattermost/secure-pdf-viewer` - Secure PDF viewing
+Located at `libraries/@orlu/`:
+- `@orlu/rnutils` - Native utilities (orientation, notifications)
+- `@orlu/rnshare` - Share extension integration
+- `@orlu/hardware-keyboard` - External keyboard detection
+- `@orlu/secure-pdf-viewer` - Secure PDF viewing
 
 **Native Bridge patterns** (when modifying native modules):
 - iOS: `RCT_EXPORT_MODULE()`, `RCT_EXPORT_METHOD()` in Objective-C++
@@ -165,7 +165,7 @@ Located at `libraries/@mattermost/`:
 - Add mocks to central `setup.ts` file, not individual test files
 
 ### E2E Status Reporting (TSIO)
-E2E results are uploaded to Test System IO (TSIO) and surfaced as GitHub commit statuses. Each platform job owns its own report group (`total_reports_expected=1`) and commit-status context. Contexts are namespaced `e2e-test/*`, matching the mattermost monorepo:
+E2E results are uploaded to Test System IO (TSIO) and surfaced as GitHub commit statuses. Each platform job owns its own report group (`total_reports_expected=1`) and commit-status context. Contexts are namespaced `e2e-test/*`, matching the orlu monorepo:
 
 | Flow | Context(s) | TSIO group name(s) |
 |------|------------|---------------------|
@@ -394,7 +394,7 @@ Components use hierarchical testIDs: `component.subcomponent.element`
 ## Configuration
 
 - **Patches**: Applied via `patch-package` on postinstall (`patches/` directory)
-- **Self-compiled apps**: Require your own Mattermost Push Notification Service
+- **Self-compiled apps**: Require your own Orlu Push Notification Service
 - **Self-signed certificates**: Not supported
 
 ## Development Notes

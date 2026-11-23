@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {execFileSync} from 'node:child_process';
@@ -8,9 +8,9 @@ import {test} from '@playwright/test';
 import type {Client4} from '@mattermost/client';
 import type {UserProfile} from '@mattermost/types/users';
 
-import {MATTERMOST_DATA_DIR} from '../containers/constants';
+import {ORLU_DATA_DIR} from '../containers/constants';
 import {POSTGRES_IMAGE} from '../containers/default_images';
-import {bootEnvMatches, restartMattermostContainer} from '../containers/stack';
+import {bootEnvMatches, restartOrluContainer} from '../containers/stack';
 
 import {getAdminClient} from './init';
 
@@ -44,7 +44,7 @@ export async function ensureLocalFile(): Promise<void> {
     try {
         const env = {MM_FILESETTINGS_DRIVERNAME: 'local'};
         if (!bootEnvMatches(env)) {
-            await restartMattermostContainer(env);
+            await restartOrluContainer(env);
         }
 
         const {adminClient, adminUser} = await getAdminClient();
@@ -55,11 +55,11 @@ export async function ensureLocalFile(): Promise<void> {
 }
 
 /**
- * Mattermost runs as UID 2000 and creates dated storage dirs mode 0750 (localstore.go). The host
+ * Orlu runs as UID 2000 and creates dated storage dirs mode 0750 (localstore.go). The host
  * runner cannot scandir those on Linux CI. Distroless server images have no chmod, so open the
  * bind mount via a one-shot helper container (postgres is always pulled with the stack).
  */
-function makeMattermostDataHostReadable(): void {
+function makeOrluDataHostReadable(): void {
     execFileSync(
         'docker',
         [
@@ -68,7 +68,7 @@ function makeMattermostDataHostReadable(): void {
             '--user',
             '0',
             '-v',
-            `${MATTERMOST_DATA_DIR}:/data`,
+            `${ORLU_DATA_DIR}:/data`,
             POSTGRES_IMAGE,
             'chmod',
             '-R',
@@ -80,22 +80,22 @@ function makeMattermostDataHostReadable(): void {
 }
 
 /**
- * Lists every file the server wrote to its bind-mounted data directory (see MATTERMOST_DATA_DIR),
+ * Lists every file the server wrote to its bind-mounted data directory (see ORLU_DATA_DIR),
  * confirming the server actually wrote to disk — the same "check the backend itself, not just
  * that the API says so" signal listMinioObjectKeys()/listAzuriteBlobNames() already provide for
  * their own backends.
  */
-export function listMattermostDataFiles(): string[] {
-    if (!fs.existsSync(MATTERMOST_DATA_DIR)) {
+export function listOrluDataFiles(): string[] {
+    if (!fs.existsSync(ORLU_DATA_DIR)) {
         return [];
     }
     try {
-        return fs.readdirSync(MATTERMOST_DATA_DIR, {recursive: true}) as string[];
+        return fs.readdirSync(ORLU_DATA_DIR, {recursive: true}) as string[];
     } catch (error) {
         if ((error as NodeJS.ErrnoException).code !== 'EACCES') {
             throw error;
         }
-        makeMattermostDataHostReadable();
-        return fs.readdirSync(MATTERMOST_DATA_DIR, {recursive: true}) as string[];
+        makeOrluDataHostReadable();
+        return fs.readdirSync(ORLU_DATA_DIR, {recursive: true}) as string[];
     }
 }

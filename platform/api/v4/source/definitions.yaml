@@ -221,7 +221,7 @@ components:
         total_msg_count:
           type: integer
         extra_update_at:
-          description: Deprecated in Mattermost 5.0 release
+          description: Deprecated in Orlu 5.0 release
           type: integer
           format: int64
         creator_id:
@@ -353,7 +353,7 @@ components:
           enum: [link, file, board]
         target_id:
           type: string
-          description: Mattermost 26-character ID of a referenced Mattermost entity when the bookmark includes one.
+          description: Orlu 26-character ID of a referenced Orlu entity when the bookmark includes one.
         original_id:
           description: The ID of the original channel bookmark
           type: string
@@ -3232,7 +3232,7 @@ components:
         min_server_version:
           type: string
           description: |
-            The minimum Mattermost server version required for the plugin.
+            The minimum Orlu server version required for the plugin.
 
             Available as server version 5.6.
         required_add_on:
@@ -3244,7 +3244,7 @@ components:
             Available as server version 12.0.
         backend:
           type: object
-          description: Deprecated in Mattermost 5.2 release.
+          description: Deprecated in Orlu 5.2 release.
           properties:
             executable:
               type: string
@@ -3916,7 +3916,7 @@ components:
       properties:
         has_syncables:
           type: boolean
-        mattermost_group_id:
+        orlu_group_id:
           type: string
         primary_key:
           type: string
@@ -4151,13 +4151,13 @@ components:
           description: Optional override for the action button text (defaults to OK)
           type: string
         description:
-          description: "Notice content. Use {{Mattermost}} instead of plain text to support white-labeling. Text supports Markdown."
+          description: "Notice content. Use {{Orlu}} instead of plain text to support white-labeling. Text supports Markdown."
           type: string
         image:
           description: URL of image to display
           type: string
         title:
-          description: "Notice title. Use {{Mattermost}} instead of plain text to support white-labeling. Text supports Markdown."
+          description: "Notice title. Use {{Orlu}} instead of plain text to support white-labeling. Text supports Markdown."
           type: string
     SharedChannel:
       type: object
@@ -5704,7 +5704,7 @@ components:
         decisions:
           type: object
           description: >
-            Mattermost extension: all evaluated actions with full decision detail
+            Orlu extension: all evaluated actions with full decision detail
             (allowed, evaluated, reason), including denied ones. Always present.
           additionalProperties:
             $ref: "#/components/schemas/RenderPermissionDecision"
@@ -5860,7 +5860,7 @@ components:
           format: int64
           description: The time in milliseconds the scheduled recap was soft-deleted (0 if not deleted)
 externalDocs:
-  description: Find out more about Mattermost
+  description: Find out more about Orlu
   url: 'https://about.mattermost.com'
 security:
   - bearerAuth: []

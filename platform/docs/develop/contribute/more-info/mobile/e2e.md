@@ -30,11 +30,11 @@ The folder structure is as follows:
 * `/detox/package.json` : for all dependencies related to Detox end-to-end testing.
 
 ### Writing an E2E Test
-This process has many similarities to [writing an E2E test for the mattermost-webapp project](/developers/contribute/more-info/webapp/e2e-testing).
-Before writing a script, ensure that it has a corresponding test case in Zephyr. All test cases may be found in this [link](https://mattermost.atlassian.net/projects/MM?selectedItem=com.atlassian.plugins.atlassian-connect-plugin%3Acom.kanoah.test-manager__main-project-page#!/design?projectId=10302). If test case is not available, feel free to prompt the QA team who will either search from an existing Zephyr entry or if it's a new one, it will be created for you.
+This process has many similarities to [writing an E2E test for the orlu-webapp project](/developers/contribute/more-info/webapp/e2e-testing).
+Before writing a script, ensure that it has a corresponding test case in Zephyr. All test cases may be found in this [link](https://orlu.atlassian.net/projects/MM?selectedItem=com.atlassian.plugins.atlassian-connect-plugin%3Acom.kanoah.test-manager__main-project-page#!/design?projectId=10302). If test case is not available, feel free to prompt the QA team who will either search from an existing Zephyr entry or if it's a new one, it will be created for you.
 
 1. Create a test file based on the file structure aforementioned above.
-2. Include Zephyr identification (ID) and title in the test description, following the format of `it('[Zephyr_id] [title]')` or `it('[Zephyr_id]_[step] [title]')` if the test case has multiple steps. For test case "[MM-T109 RN apps: User can't send the same message repeatedly](https://mattermost.atlassian.net/projects/MM?selectedItem=com.atlassian.plugins.atlassian-connect-plugin%3Acom.kanoah.test-manager__main-project-page#!/testCase/MM-T109)", it should be:
+2. Include Zephyr identification (ID) and title in the test description, following the format of `it('[Zephyr_id] [title]')` or `it('[Zephyr_id]_[step] [title]')` if the test case has multiple steps. For test case "[MM-T109 RN apps: User can't send the same message repeatedly](https://orlu.atlassian.net/projects/MM?selectedItem=com.atlassian.plugins.atlassian-connect-plugin%3Acom.kanoah.test-manager__main-project-page#!/testCase/MM-T109)", it should be:
     ```javascript
     describe('Messaging', () => {
         it('MM-T109 User can\'t send the same message repeatedly', () => {
@@ -109,9 +109,9 @@ This is the typical flow for CI test run:
 1. In one terminal window, from the root folder run `npm run start` and on another `npm run ios` from the root folder.
 2. Once the build is complete and installed, there will be a message informing of the path where the app is installed. Copy that path.  Sample output:
    ```log
-   info Building (using "xcodebuild -workspace Mattermost.xcworkspace -configuration Debug -scheme Mattermost -destination id=00008110-00040CA10263801E")
-   info Installing "/Users/myuser/Proyectos/mattermost-mobile/ios/Build/Products/Debug-iphonesimulator/Mattermost.app
-   info Launching "com.mattermost.rnbeta"
+   info Building (using "xcodebuild -workspace Orlu.xcworkspace -configuration Debug -scheme Orlu -destination id=00008110-00040CA10263801E")
+   info Installing "/Users/myuser/Proyectos/orlu-mobile/ios/Build/Products/Debug-iphonesimulator/Orlu.app
+   info Launching "com.orlu.rnbeta"
    success Successfully launched the app
    ```
 3. Edit `/detox/.detoxrc` and 

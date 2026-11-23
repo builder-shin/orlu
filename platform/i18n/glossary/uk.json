@@ -1,6 +1,6 @@
 {
-  "Mattermost": {
-    "target": "Mattermost"
+  "Orlu": {
+    "target": "Orlu"
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
@@ -10,8 +10,8 @@
     "target": "Team Edition",
     "note": "Keep in English. Existing translations sometimes use 'Командне видання'; prefer the untranslated product name per doNotTranslate."
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud"
+  "Orlu Cloud": {
+    "target": "Orlu Cloud"
   },
   "Channels": {
     "target": "Channels",

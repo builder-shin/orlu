@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import path from 'path';
@@ -15,7 +15,7 @@ import {apiUploadFile, getResponseFromError} from './common';
 
 // ****************************************************************
 // Plugins
-// https://api.mattermost.com/#tag/plugins
+// https://api.orlu.com/#tag/plugins
 //
 // Exported API function should have the following:
 // - documented using JSDoc
@@ -27,18 +27,18 @@ import {apiUploadFile, getResponseFromError} from './common';
 
 const prepackagedPlugins = new Set([
     'antivirus',
-    'mattermost-autolink',
-    'com.mattermost.aws-sns',
-    'com.mattermost.plugin-channel-export',
-    'com.mattermost.custom-attributes',
+    'orlu-autolink',
+    'com.orlu.aws-sns',
+    'com.orlu.plugin-channel-export',
+    'com.orlu.custom-attributes',
     'github',
-    'com.github.manland.mattermost-plugin-gitlab',
-    'com.mattermost.plugin-incident-management',
+    'com.github.manland.orlu-plugin-gitlab',
+    'com.orlu.plugin-incident-management',
     'jenkins',
     'jira',
-    'com.mattermost.calls',
-    'com.mattermost.nps',
-    'com.mattermost.welcomebot',
+    'com.orlu.calls',
+    'com.orlu.nps',
+    'com.orlu.welcomebot',
     'zoom',
 ]);
 
@@ -62,13 +62,13 @@ export const apiGetLatestPluginVersion = async (repo: string): Promise<string> =
 
 // Agents Plugin Constants
 export const AgentsPlugin = {
-    id: 'mattermost-ai',
+    id: 'orlu-ai',
 } as const;
 
 // Calls Plugin Constants
 export const CallsPlugin = {
-    id: 'com.mattermost.calls',
-    url: 'https://github.com/mattermost/mattermost-plugin-calls/releases/download/v1.5.0/com.mattermost.calls-1.5.0.tar.gz',
+    id: 'com.orlu.calls',
+    url: 'https://github.com/orlu/orlu-plugin-calls/releases/download/v1.5.0/com.orlu.calls-1.5.0.tar.gz',
 } as const;
 
 // Demo Plugin Constants
@@ -95,7 +95,7 @@ export const apiDisableNonPrepackagedPlugins = async (baseUrl: string): Promise<
 
 /**
  * Disable plugin.
- * See https://api.mattermost.com/#operation/DisablePlugin
+ * See https://api.orlu.com/#operation/DisablePlugin
  * @param {string} baseUrl - the base server URL
  * @param {string} pluginId - the plugin ID
  * @return {Object} returns response on success or {error, status} on error
@@ -110,7 +110,7 @@ export const apiDisablePluginById = async (baseUrl: string, pluginId: string): P
 
 /**
  * Enable plugin.
- * See https://api.mattermost.com/#operation/EnablePlugin
+ * See https://api.orlu.com/#operation/EnablePlugin
  * @param {string} baseUrl - the base server URL
  * @param {string} pluginId - the plugin ID
  * @return {Object} returns response on success or {error, status} on error
@@ -125,7 +125,7 @@ export const apiEnablePluginById = async (baseUrl: string, pluginId: string): Pr
 
 /**
  * Get plugins.
- * See https://api.mattermost.com/#operation/GetPlugins
+ * See https://api.orlu.com/#operation/GetPlugins
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns {plugins} on success or {error, status} on error
  */
@@ -141,7 +141,7 @@ export const apiGetAllPlugins = async (baseUrl: string): Promise<any> => {
 
 /**
  * Install plugin from URL.
- * See https://api.mattermost.com/#operation/InstallPluginFromUrl
+ * See https://api.orlu.com/#operation/InstallPluginFromUrl
  * @param {string} baseUrl - the base server URL
  * @param {string} pluginDownloadUrl - URL used to download the plugin
  * @param {string} force - Set to 'true' to overwrite a previously installed plugin with the same ID, if any
@@ -159,7 +159,7 @@ export const apiInstallPluginFromUrl = async (baseUrl: string, pluginDownloadUrl
 
 /**
  * Remove plugin.
- * See https://api.mattermost.com/#operation/RemovePlugin
+ * See https://api.orlu.com/#operation/RemovePlugin
  * @param {string} baseUrl - the base server URL
  * @param {string} pluginId - the plugin ID
  * @return {Object} returns response on success or {error, status} on error
@@ -174,7 +174,7 @@ export const apiRemovePluginById = async (baseUrl: string, pluginId: string): Pr
 
 /**
  * Upload plugin.
- * See https://api.mattermost.com/#operation/UploadPlugin
+ * See https://api.orlu.com/#operation/UploadPlugin
  * @param {string} baseUrl - the base server URL
  * @param {string} filename - the filename of plugin to be uploaded
  * @param {boolean} force - overwrite an existing plugin install
@@ -241,7 +241,7 @@ export const apiGetPluginStatus = async (baseUrl: string, pluginId: string, vers
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * Ensure the demo plugin is active without asking the Mattermost origin to
+ * Ensure the demo plugin is active without asking the Orlu origin to
  * download GitHub (install_from_url 524s behind Cloudflare and wedges the shard).
  * Prefer: already active → enable inactive → multipart-upload the runner fixture.
  */
@@ -302,7 +302,7 @@ export const apiUploadAndEnablePlugin = async (options: {
 
 /**
  * Install a plugin from the Marketplace.
- * See https://api.mattermost.com/#operation/InstallMarketplacePlugin
+ * See https://api.orlu.com/#operation/InstallMarketplacePlugin
  * @param {string} baseUrl - the base server URL
  * @param {string} pluginId - the plugin ID to install from Marketplace
  * @return {Object} returns {plugin} on success or {error, status} on error

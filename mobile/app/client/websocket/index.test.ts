@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {WebSocketReadyState, getOrCreateWebSocketClient} from '@mattermost/react-native-network-client';
@@ -101,7 +101,7 @@ describe('WebSocketClient', () => {
 
         await secretClient.initialize();
 
-        expect(mockedGetOrCreateWebSocketClient).toHaveBeenLastCalledWith('wss://example.com/api/v4/websocket', {headers: {origin: 'wss://example.com', 'X-Mattermost-Preauth-Secret': 'test-secret'}, timeoutInterval: 30000});
+        expect(mockedGetOrCreateWebSocketClient).toHaveBeenLastCalledWith('wss://example.com/api/v4/websocket', {headers: {origin: 'wss://example.com', 'X-Orlu-Preauth-Secret': 'test-secret'}, timeoutInterval: 30000});
         secretClient.close(true);
     });
 

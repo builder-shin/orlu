@@ -5,9 +5,9 @@ ARG TARGETARCH
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Copying tarball
-WORKDIR /mattermost-push-proxy
-COPY dist/mattermost-push-proxy-linux-${TARGETARCH}.tar.gz /mattermost-push-proxy-linux.tar.gz
-RUN tar -xf /mattermost-push-proxy-linux.tar.gz --strip-components=1  -C /mattermost-push-proxy
+WORKDIR /orlu-push-proxy
+COPY dist/orlu-push-proxy-linux-${TARGETARCH}.tar.gz /orlu-push-proxy-linux.tar.gz
+RUN tar -xf /orlu-push-proxy-linux.tar.gz --strip-components=1  -C /orlu-push-proxy
 
 FROM --platform=${TARGETPLATFORM} ubuntu:noble-20250529
 
@@ -22,16 +22,16 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 # Coyping needed files from previous stage
-COPY --from=builder /mattermost-push-proxy/ /mattermost-push-proxy/
+COPY --from=builder /orlu-push-proxy/ /orlu-push-proxy/
 COPY docker/entrypoint /usr/local/bin/
 
-RUN chown -R nobody:nogroup /mattermost-push-proxy
+RUN chown -R nobody:nogroup /orlu-push-proxy
 
 USER nobody
-WORKDIR /mattermost-push-proxy
-ENV PUSH_PROXY=/mattermost-push-proxy/bin/mattermost-push-proxy
+WORKDIR /orlu-push-proxy
+ENV PUSH_PROXY=/orlu-push-proxy/bin/orlu-push-proxy
 
 EXPOSE 8066
-VOLUME ["/mattermost-push-proxy/config", "/mattermost-push-proxy/certs"]
+VOLUME ["/orlu-push-proxy/config", "/orlu-push-proxy/certs"]
 
 ENTRYPOINT ["/usr/local/bin/entrypoint"]

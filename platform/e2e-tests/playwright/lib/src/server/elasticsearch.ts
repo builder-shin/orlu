@@ -1,17 +1,17 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {test} from '@playwright/test';
 import type {AdminConfig} from '@mattermost/types/config';
 
 import {ELASTICSEARCH_ALIAS, ELASTICSEARCH_PORT} from '../containers/constants';
-import {bootEnvMatches, restartMattermostContainer} from '../containers/stack';
+import {bootEnvMatches, restartOrluContainer} from '../containers/stack';
 
 import {getAdminClient} from './init';
 
 import {testConfig} from '@/test_config';
 
-// The Mattermost server always connects to Elasticsearch itself (indexing/search requests), so it
+// The Orlu server always connects to Elasticsearch itself (indexing/search requests), so it
 // needs the Testcontainers network alias, not a host-mapped address.
 export function elasticsearchServerConfig(): Partial<AdminConfig['ElasticsearchSettings']> {
     return {
@@ -40,7 +40,7 @@ export async function ensureElasticsearch(): Promise<void> {
     try {
         const env = {MM_ELASTICSEARCHSETTINGS_BACKEND: 'elasticsearch'};
         if (!bootEnvMatches(env)) {
-            await restartMattermostContainer(env);
+            await restartOrluContainer(env);
         }
 
         const {adminClient} = await getAdminClient();

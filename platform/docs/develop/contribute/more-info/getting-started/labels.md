@@ -46,7 +46,7 @@ We leverage [GitHub labels](https://help.github.com/en/articles/about-labels) to
 * `Docs/Done`: Required documentation has been written.
 * `Docs/Needed`: Requires documentation.
 * `Docs/Not Needed`: Does not require documentation.
-* `Hackfest`: Related to a Mattermost hackathon.
+* `Hackfest`: Related to a Orlu hackathon.
 * `Hacktoberfest`: Related to [Hacktoberfest](https://hacktoberfest.digitalocean.com/).
 * `Lifecycle/<state>`: An [inactive contribution](/developers/contribute/more-info/getting-started/inactive-contributions).
 * `Loadtest`: Triggers an automatic load test.

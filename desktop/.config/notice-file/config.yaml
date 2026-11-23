@@ -1,11 +1,11 @@
 ---
 
-title: "Mattermost Desktop"
-copyright: "© 2016-2017 Mattermost, Inc.  All Rights Reserved.  See LICENSE.txt for license information."
-description: "This document includes a list of open source components used in Mattermost Desktop, including those that have been modified."
+title: "Orlu Desktop"
+copyright: "© 2016-2017 Orlu, Inc.  All Rights Reserved.  See LICENSE.txt for license information."
+description: "This document includes a list of open source components used in Orlu Desktop, including those that have been modified."
 reviewers: 
-  - mattermost/release-managers
-  - mattermost/team-desktop
+  - orlu/release-managers
+  - orlu/team-desktop
 search:
   - "package.json"
 additionalDependencies:

@@ -1,11 +1,11 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {session} from 'electron';
 
 import MainWindow from 'app/mainWindow/mainWindow';
 import ModalManager from 'app/mainWindow/modals/modalManager';
-import {MattermostServer} from 'common/servers/MattermostServer';
+import {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import {URLValidationStatus} from 'common/utils/constants';
 import PermissionsManager from 'main/security/permissionsManager';
@@ -49,8 +49,8 @@ jest.mock('common/servers/serverManager', () => ({
     on: jest.fn(),
     emit: jest.fn(),
 }));
-jest.mock('common/servers/MattermostServer', () => ({
-    MattermostServer: jest.fn(),
+jest.mock('common/servers/OrluServer', () => ({
+    OrluServer: jest.fn(),
 }));
 jest.mock('main/server/serverInfo', () => ({
     ServerInfo: jest.fn(),
@@ -309,14 +309,14 @@ describe('app/serverViewState', () => {
 
         beforeEach(() => {
             session.fromPartition.mockReturnValue(validationSession);
-            MattermostServer.mockImplementation(({url}) => ({url}));
+            OrluServer.mockImplementation(({url}) => ({url}));
             ServerInfo.mockImplementation(({url}) => ({
                 pingServer: jest.fn().mockImplementation(() => ({
                     status: 'OK',
                 })),
                 fetchConfigData: jest.fn().mockImplementation(() => ({
                     serverVersion: '7.8.0',
-                    siteName: 'Mattermost',
+                    siteName: 'Orlu',
                     siteURL: url,
                 })),
             }));
@@ -360,7 +360,7 @@ describe('app/serverViewState', () => {
             const pingServer = jest.fn();
             const fetchConfigData = jest.fn().mockReturnValue({
                 serverVersion: '7.8.0',
-                siteName: 'Mattermost',
+                siteName: 'Orlu',
                 siteURL: 'https://server.com/',
             });
             ServerInfo.mockImplementation(() => ({pingServer, fetchConfigData}));
@@ -450,7 +450,7 @@ describe('app/serverViewState', () => {
 
                     return {
                         serverVersion: '7.8.0',
-                        siteName: 'Mattermost',
+                        siteName: 'Orlu',
                         siteURL: url,
                     };
                 }),
@@ -473,7 +473,7 @@ describe('app/serverViewState', () => {
 
                     return {
                         serverVersion: '7.8.0',
-                        siteName: 'Mattermost',
+                        siteName: 'Orlu',
                         siteURL: url,
                     };
                 }),
@@ -492,7 +492,7 @@ describe('app/serverViewState', () => {
             }));
 
             const result = await serverViewState.handleServerURLValidation({}, 'https://not-server.com');
-            expect(result.status).toBe(URLValidationStatus.NotMattermost);
+            expect(result.status).toBe(URLValidationStatus.NotOrlu);
             expect(result.validatedURL).toBe('https://not-server.com');
         });
 
@@ -504,7 +504,7 @@ describe('app/serverViewState', () => {
                 fetchConfigData: jest.fn().mockImplementation(() => {
                     return {
                         serverVersion: '7.8.0',
-                        siteName: 'Mattermost',
+                        siteName: 'Orlu',
                         siteURL: 'https://mainserver.com/',
                     };
                 }),
@@ -523,7 +523,7 @@ describe('app/serverViewState', () => {
                 fetchConfigData: jest.fn().mockImplementation(() => {
                     return {
                         serverVersion: '7.8.0',
-                        siteName: 'Mattermost',
+                        siteName: 'Orlu',
                         siteURL: 'not-a-url',
                     };
                 }),
@@ -542,7 +542,7 @@ describe('app/serverViewState', () => {
                 fetchConfigData: jest.fn().mockImplementation(() => {
                     return {
                         serverVersion: '7.8.0',
-                        siteName: 'Mattermost',
+                        siteName: 'Orlu',
                         siteURL: '',
                     };
                 }),
@@ -564,7 +564,7 @@ describe('app/serverViewState', () => {
                     }
                     return {
                         serverVersion: '7.8.0',
-                        siteName: 'Mattermost',
+                        siteName: 'Orlu',
                         siteURL: 'https://mainserver.com/',
                     };
                 }),
@@ -583,7 +583,7 @@ describe('app/serverViewState', () => {
             }));
 
             const result = await serverViewState.handleServerURLValidation({}, 'https://not-server.com/some/deep/path');
-            expect(result.status).toBe(URLValidationStatus.NotMattermost);
+            expect(result.status).toBe(URLValidationStatus.NotOrlu);
             expect(result.validatedURL).toBe('https://not-server.com/some/deep/path');
         });
 
@@ -595,7 +595,7 @@ describe('app/serverViewState', () => {
             }));
 
             const result = await serverViewState.handleServerURLValidation({}, 'not-server.com/some/path');
-            expect(result.status).toBe(URLValidationStatus.NotMattermost);
+            expect(result.status).toBe(URLValidationStatus.NotOrlu);
             expect(result.validatedURL).toBe('https://not-server.com/some/path');
         });
 
@@ -613,7 +613,7 @@ describe('app/serverViewState', () => {
                     }
                     return {
                         serverVersion: '7.8.0',
-                        siteName: 'Mattermost',
+                        siteName: 'Orlu',
                         siteURL: 'https://server.com/',
                     };
                 }),
@@ -633,7 +633,7 @@ describe('app/serverViewState', () => {
                 fetchConfigData: jest.fn().mockImplementation(() => {
                     return {
                         serverVersion: '7.8.0',
-                        siteName: 'Mattermost',
+                        siteName: 'Orlu',
                         siteURL: 'https://mainserver.com',
                     };
                 }),

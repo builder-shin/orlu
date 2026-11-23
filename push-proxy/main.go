@@ -1,4 +1,4 @@
-// Copyright (c) 2015 Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015 Orlu, Inc. All Rights Reserved.
 // See License.txt for license information.
 
 package main
@@ -10,8 +10,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/mattermost/mattermost-push-proxy/internal/version"
-	"github.com/mattermost/mattermost-push-proxy/server"
+	"github.com/orlu/orlu-push-proxy/internal/version"
+	"github.com/orlu/orlu-push-proxy/server"
 )
 
 var (
@@ -20,7 +20,7 @@ var (
 )
 
 func main() {
-	flag.StringVar(&flagConfigFile, "config", "mattermost-push-proxy.json", "")
+	flag.StringVar(&flagConfigFile, "config", "orlu-push-proxy.json", "")
 	flag.BoolVar(&falgVersion, "version", false, "")
 	flag.Parse()
 

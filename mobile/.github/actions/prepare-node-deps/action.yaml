@@ -38,7 +38,7 @@ runs:
     - name: ci/import-compass-icon
       shell: bash
       env:
-        COMPASS_ICONS: "node_modules/@mattermost/compass-icons/font/compass-icons.ttf"
+        COMPASS_ICONS: "node_modules/@orlu/compass-icons/font/compass-icons.ttf"
       run: |
         echo "::group::import-compass-icon"
         cp "$COMPASS_ICONS" "assets/fonts/"

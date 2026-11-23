@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {Platform} from 'react-native';
@@ -37,7 +37,7 @@ jest.mock('react-native-keychain', () => ({
     getAllGenericPasswordServices: jest.fn(),
 }));
 jest.mock('@utils/log');
-jest.mock('@utils/mattermost_managed', () => ({
+jest.mock('@utils/orlu_managed', () => ({
     getIOSAppGroupDetails: jest.fn().mockReturnValue({
         appGroupIdentifier: 'group.com.mattermost.test',
     }),

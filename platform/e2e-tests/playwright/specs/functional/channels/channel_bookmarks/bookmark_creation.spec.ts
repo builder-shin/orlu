@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import path from 'node:path';
@@ -51,7 +51,7 @@ test('MM-T5602 adds a link bookmark to the channel bookmarks bar', {tag: '@chann
 
     // * Verify the bookmark appears in the channel bookmarks bar
     await channelsPage.channelBookmarksBar.toBeVisible();
-    await expect(channelsPage.channelBookmarksBar.getBookmark(/mattermost/i)).toBeVisible();
+    await expect(channelsPage.channelBookmarksBar.getBookmark(/orlu/i)).toBeVisible();
 });
 
 /**
@@ -70,7 +70,7 @@ test('MM-T5603 adds a file bookmark to the channel bookmarks bar', {tag: '@chann
     const fileChooserPromise = page.waitForEvent('filechooser');
     await channelMenu.addBookmarkFile.click();
     const fileChooser = await fileChooserPromise;
-    await fileChooser.setFiles(path.resolve('asset/mattermost-icon_128x128.png'));
+    await fileChooser.setFiles(path.resolve('asset/orlu-icon_128x128.png'));
 
     // # Confirm the file bookmark
     await channelsPage.bookmarkCreateModal.toBeVisible();
@@ -78,5 +78,5 @@ test('MM-T5603 adds a file bookmark to the channel bookmarks bar', {tag: '@chann
 
     // * Verify the file bookmark appears in the channel bookmarks bar
     await channelsPage.channelBookmarksBar.toBeVisible();
-    await expect(channelsPage.channelBookmarksBar.getBookmark(/mattermost-icon/i)).toBeVisible();
+    await expect(channelsPage.channelBookmarksBar.getBookmark(/orlu-icon/i)).toBeVisible();
 });

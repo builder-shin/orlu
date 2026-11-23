@@ -3,7 +3,7 @@
   "version": "6.3.0-2",
   "description": "Shared types for the Desktop App API provided to the Web App",
   "keywords": [
-    "mattermost"
+    "orlu"
   ],
   "homepage": "https://github.com/mattermost/desktop",
   "license": "MIT",

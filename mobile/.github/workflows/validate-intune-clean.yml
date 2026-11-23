@@ -8,9 +8,9 @@ on:
       - 'ios/Podfile.lock'
       - 'package.json'
       - 'package-lock.json'
-      - 'ios/Mattermost/Info.plist'
-      - 'ios/Mattermost/Mattermost.entitlements'
-      - 'ios/Mattermost.xcodeproj/project.pbxproj'
+      - 'ios/Orlu/Info.plist'
+      - 'ios/Orlu/Orlu.entitlements'
+      - 'ios/Orlu.xcodeproj/project.pbxproj'
 
 jobs:
   validate-podfile-lock:
@@ -22,7 +22,7 @@ jobs:
 
       - name: Check Podfile.lock for Intune references
         run: |
-          if grep -q "mattermost-intune\|IntuneMAMSwift" ios/Podfile.lock; then
+          if grep -q "orlu-intune\|IntuneMAMSwift" ios/Podfile.lock; then
             echo ""
             echo "❌ ERROR: Podfile.lock contains Intune dependencies"
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -43,9 +43,9 @@ jobs:
       - name: Check for package.json Intune reference
         run: |
           # Check only dependencies and devDependencies sections (not scripts)
-          if jq -e '.dependencies."@mattermost/intune" // .devDependencies."@mattermost/intune"' package.json > /dev/null 2>&1; then
+          if jq -e '.dependencies."@orlu/intune" // .devDependencies."@orlu/intune"' package.json > /dev/null 2>&1; then
             echo ""
-            echo "❌ ERROR: package.json contains @mattermost/intune dependency"
+            echo "❌ ERROR: package.json contains @orlu/intune dependency"
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
             echo ""
             echo "The Intune library should NOT be in package.json dependencies."
@@ -53,7 +53,7 @@ jobs:
             echo ""
             echo "The 'intune:link' script is OK - only dependencies are checked."
             echo ""
-            echo "Please remove the @mattermost/intune entry from dependencies."
+            echo "Please remove the @orlu/intune entry from dependencies."
             echo ""
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
             echo ""
@@ -63,9 +63,9 @@ jobs:
 
       - name: Check for package-lock.json Intune reference
         run: |
-          if grep -q "@mattermost/intune" package-lock.json 2>/dev/null; then
+          if grep -q "@orlu/intune" package-lock.json 2>/dev/null; then
             echo ""
-            echo "❌ ERROR: package-lock.json contains @mattermost/intune"
+            echo "❌ ERROR: package-lock.json contains @orlu/intune"
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
             echo ""
             echo "The Intune library should NOT be in package-lock.json."
@@ -80,7 +80,7 @@ jobs:
 
       - name: Check Info.plist for Intune configuration
         run: |
-          if grep -q "IntuneMAMSettings\|msauth\.com\.microsoft\.intunemam\|mattermost-intunemam\|mmauthbeta-intunemam\|intunemam-mtd\|msauthv2\|msauthv3" ios/Mattermost/Info.plist; then
+          if grep -q "IntuneMAMSettings\|msauth\.com\.microsoft\.intunemam\|orlu-intunemam\|mmauthbeta-intunemam\|intunemam-mtd\|msauthv2\|msauthv3" ios/Orlu/Info.plist; then
             echo ""
             echo "❌ ERROR: Info.plist contains Intune configuration"
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -90,7 +90,7 @@ jobs:
             echo ""
             echo "Please restore the OSS version:"
             echo ""
-            echo "  git checkout main -- ios/Mattermost/Info.plist"
+            echo "  git checkout main -- ios/Orlu/Info.plist"
             echo ""
             echo "Or run: npm run intune:disable"
             echo ""
@@ -102,9 +102,9 @@ jobs:
 
       - name: Check entitlements for Intune keychain groups
         run: |
-          if grep -q "com\.microsoft\.adalcache\|com\.microsoft\.intune\.mam\|\.intunemam" ios/Mattermost/Mattermost.entitlements 2>/dev/null; then
+          if grep -q "com\.microsoft\.adalcache\|com\.microsoft\.intune\.mam\|\.intunemam" ios/Orlu/Orlu.entitlements 2>/dev/null; then
             echo ""
-            echo "❌ ERROR: Mattermost.entitlements contains Intune keychain groups"
+            echo "❌ ERROR: Orlu.entitlements contains Intune keychain groups"
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
             echo ""
             echo "The entitlements should NOT contain Intune-specific keychain groups."
@@ -112,7 +112,7 @@ jobs:
             echo ""
             echo "Please restore the OSS version:"
             echo ""
-            echo "  git checkout main -- ios/Mattermost/Mattermost.entitlements"
+            echo "  git checkout main -- ios/Orlu/Orlu.entitlements"
             echo ""
             echo "Or run: npm run intune:disable"
             echo ""
@@ -120,11 +120,11 @@ jobs:
             echo ""
             exit 1
           fi
-          echo "✅ Mattermost.entitlements is clean (no Intune keychain groups)"
+          echo "✅ Orlu.entitlements is clean (no Intune keychain groups)"
 
       - name: Check project.pbxproj for Intune frameworks
         run: |
-          if grep -q "MSAL\|IntuneMAM\|IntuneMAMSwift" ios/Mattermost.xcodeproj/project.pbxproj 2>/dev/null; then
+          if grep -q "MSAL\|IntuneMAM\|IntuneMAMSwift" ios/Orlu.xcodeproj/project.pbxproj 2>/dev/null; then
             echo ""
             echo "❌ ERROR: project.pbxproj contains Intune framework references"
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -134,7 +134,7 @@ jobs:
             echo ""
             echo "Please restore the OSS version:"
             echo ""
-            echo "  git checkout main -- ios/Mattermost.xcodeproj/project.pbxproj"
+            echo "  git checkout main -- ios/Orlu.xcodeproj/project.pbxproj"
             echo ""
             echo "Or run: npm run intune:disable"
             echo ""

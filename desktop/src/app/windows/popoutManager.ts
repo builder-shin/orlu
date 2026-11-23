@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {IpcMainEvent, IpcMainInvokeEvent, WebContentsView} from 'electron';
@@ -11,7 +11,7 @@ import CallsWidgetWindow from 'app/callsWidgetWindow';
 import MainWindow from 'app/mainWindow/mainWindow';
 import MenuManager from 'app/menus';
 import {createSetNativeTitleBar} from 'app/popoutMenu';
-import type {MattermostWebContentsView} from 'app/views/MattermostWebContentsView';
+import type {OrluWebContentsView} from 'app/views/OrluWebContentsView';
 import WebContentsManager from 'app/views/webContentsManager';
 import BaseWindow from 'app/windows/baseWindow';
 import {
@@ -45,8 +45,8 @@ import {Logger} from 'common/log';
 import ServerManager from 'common/servers/serverManager';
 import {DEFAULT_RHS_WINDOW_WIDTH, TAB_BAR_HEIGHT} from 'common/utils/constants';
 import {ipcValidate, popoutViewPropsSchema} from 'common/Validator';
-import type {MattermostView} from 'common/views/MattermostView';
-import {ViewType} from 'common/views/MattermostView';
+import type {OrluView} from 'common/views/OrluView';
+import {ViewType} from 'common/views/OrluView';
 import ViewManager from 'common/views/viewManager';
 import performanceMonitor from 'main/performanceMonitor';
 import ThemeManager from 'main/themeManager';
@@ -111,10 +111,10 @@ export class PopoutManager {
         const view = ViewManager.getView(viewId);
         if (view && view.type === ViewType.WINDOW) {
             const window = this.createPopoutWindow(view);
-            const mattermostWebContentsView = WebContentsManager.createView(view, window);
-            this.setupView(viewId, window, mattermostWebContentsView);
+            const orluWebContentsView = WebContentsManager.createView(view, window);
+            this.setupView(viewId, window, orluWebContentsView);
 
-            if (mattermostWebContentsView.needsLoadingScreen()) {
+            if (orluWebContentsView.needsLoadingScreen()) {
                 window.showLoadingScreen();
             }
 
@@ -122,7 +122,7 @@ export class PopoutManager {
         }
     };
 
-    private createPopoutWindow = (view: MattermostView) => {
+    private createPopoutWindow = (view: OrluView) => {
         let options = {} as Electron.BrowserWindowConstructorOptions;
         const mainWindow = MainWindow.get();
         if (mainWindow) {
@@ -156,23 +156,23 @@ export class PopoutManager {
             this.handleViewUpdated(viewId);
             window.browserWindow.show();
         });
-        window.browserWindow.loadURL('mattermost-desktop://renderer/popout.html').catch(
+        window.browserWindow.loadURL('orlu-desktop://renderer/popout.html').catch(
             (reason) => {
                 log.error('failed to load', {reason});
             });
     };
 
-    private setupView = (viewId: string, window: BaseWindow, mattermostWebContentsView: MattermostWebContentsView) => {
-        const webContentsView = mattermostWebContentsView.getWebContentsView();
+    private setupView = (viewId: string, window: BaseWindow, orluWebContentsView: OrluWebContentsView) => {
+        const webContentsView = orluWebContentsView.getWebContentsView();
 
         const loadScreenEnd = () => window.fadeLoadingScreen();
         const loadFailed = this.onPopoutLoadFailed(window, webContentsView);
         const reloadView = () => {
-            window.browserWindow.contentView.addChildView(mattermostWebContentsView.getWebContentsView());
+            window.browserWindow.contentView.addChildView(orluWebContentsView.getWebContentsView());
             window.showLoadingScreen();
         };
         const focus = () => {
-            mattermostWebContentsView.focus();
+            orluWebContentsView.focus();
 
             // TODO: Would be better encapsulated in the MenuManager
             MenuManager.refreshMenu();
@@ -181,10 +181,10 @@ export class PopoutManager {
         const setBounds = this.setBounds(window, webContentsView);
         const close = this.onClosePopout(viewId);
 
-        mattermostWebContentsView.on(LOADSCREEN_END, loadScreenEnd);
-        mattermostWebContentsView.on(LOAD_FAILED, loadFailed);
-        mattermostWebContentsView.on(RELOAD_VIEW, reloadView);
-        mattermostWebContentsView.on(UPDATE_TARGET_URL, updateTargetURL);
+        orluWebContentsView.on(LOADSCREEN_END, loadScreenEnd);
+        orluWebContentsView.on(LOAD_FAILED, loadFailed);
+        orluWebContentsView.on(RELOAD_VIEW, reloadView);
+        orluWebContentsView.on(UPDATE_TARGET_URL, updateTargetURL);
         window.browserWindow.on('focus', focus);
         window.browserWindow.contentView.on('bounds-changed', setBounds);
         window.browserWindow.once('show', setBounds);
@@ -202,10 +202,10 @@ export class PopoutManager {
         }
 
         this.popoutListeners.set(viewId, () => {
-            mattermostWebContentsView.off(LOADSCREEN_END, loadScreenEnd);
-            mattermostWebContentsView.off(LOAD_FAILED, loadFailed);
-            mattermostWebContentsView.off(RELOAD_VIEW, reloadView);
-            mattermostWebContentsView.off(UPDATE_TARGET_URL, updateTargetURL);
+            orluWebContentsView.off(LOADSCREEN_END, loadScreenEnd);
+            orluWebContentsView.off(LOAD_FAILED, loadFailed);
+            orluWebContentsView.off(RELOAD_VIEW, reloadView);
+            orluWebContentsView.off(UPDATE_TARGET_URL, updateTargetURL);
             window.browserWindow.off('focus', focus);
             window.browserWindow.contentView.off('bounds-changed', setBounds);
             window.browserWindow.off('show', setBounds);
@@ -220,7 +220,7 @@ export class PopoutManager {
             }
         });
 
-        window.browserWindow.contentView.addChildView(mattermostWebContentsView.getWebContentsView());
+        window.browserWindow.contentView.addChildView(orluWebContentsView.getWebContentsView());
     };
 
     private onClosePopout = (viewId: string) => {
@@ -296,10 +296,10 @@ export class PopoutManager {
             const view = ViewManager.getView(viewId);
             if (view) {
                 const window = this.createPopoutWindow(view);
-                const mattermostWebContentsView = WebContentsManager.getView(viewId);
-                if (mattermostWebContentsView) {
-                    mattermostWebContentsView.updateParentWindow(window.browserWindow);
-                    this.setupView(viewId, window, mattermostWebContentsView);
+                const orluWebContentsView = WebContentsManager.getView(viewId);
+                if (orluWebContentsView) {
+                    orluWebContentsView.updateParentWindow(window.browserWindow);
+                    this.setupView(viewId, window, orluWebContentsView);
                 }
                 this.startPopoutWindow(viewId, window);
             }

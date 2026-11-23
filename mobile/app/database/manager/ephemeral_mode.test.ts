@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 // Use the real DatabaseManager (not the mock) to test ZPM wiring.
@@ -18,7 +18,7 @@ jest.mock('@queries/app/servers', () => ({
     getServer: jest.fn(),
 }));
 
-jest.mock('@utils/mattermost_managed', () => ({
+jest.mock('@utils/orlu_managed', () => ({
     getIOSAppGroupDetails: jest.fn(() => ({
         appGroupIdentifier: 'group.test',
         appGroupSharedDirectory: '/tmp/test',

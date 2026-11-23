@@ -6,7 +6,7 @@ import TabItem from '@theme/TabItem';
 
 <PlanAvailability slug="all-commercial" />
 
-Moving data from one Mattermost instance into another begins with exporting data to a [JSONL](https://jsonlines.org) file, in the same format used to [bulk import data](/administration-guide/onboard/bulk-loading-data). This is useful if you have created a server for a proof of concept, have created another server for production use, and now want to retain the history from the proof of concept instance.
+Moving data from one Orlu instance into another begins with exporting data to a [JSONL](https://jsonlines.org) file, in the same format used to [bulk import data](/administration-guide/onboard/bulk-loading-data). This is useful if you have created a server for a proof of concept, have created another server for production use, and now want to retain the history from the proof of concept instance.
 
 You can export the following data types:
 
@@ -30,7 +30,7 @@ You can export the following data types:
 
 Configuration for data types such as exporting specific areas of the server, exporting additional types of posts, file attachments, webhooks, and bot messages is not yet supported. Deleted objects are also not yet supported.
 
-For requests to add additional attributes or objects to our exporter, please add a feature request on our [feature idea forum](https://portal.productboard.com/mattermost/33-what-matters-to-you).
+For requests to add additional attributes or objects to our exporter, please add a feature request on our [feature idea forum](https://portal.productboard.com/orlu/33-what-matters-to-you).
 
 </Note>
 
@@ -39,7 +39,7 @@ For requests to add additional attributes or objects to our exporter, please add
 <Tabs>
 <TabItem value="use-mmctl" label="Use mmctl">
 
-1.  Create a full export file including attachments by running the [mmctl export create -- attachments](/administration-guide/manage/mmctl-command-line-tool#mmctl-export-create) command. See the [Mattermost data migration](/administration-guide/manage/cloud-data-export#create-the-export) documentation for details.
+1.  Create a full export file including attachments by running the [mmctl export create -- attachments](/administration-guide/manage/mmctl-command-line-tool#mmctl-export-create) command. See the [Orlu data migration](/administration-guide/manage/cloud-data-export#create-the-export) documentation for details.
 2.  While the job is running, you can check its status by running the [mmctl export job show](/administration-guide/manage/mmctl-command-line-tool#mmctl-export-job-show) command.
 3.  When the export job status is successful:
 
@@ -51,21 +51,21 @@ For requests to add additional attributes or objects to our exporter, please add
 
 <Note>
 
-From Mattermost v6.0, this command has been deprecated in favor of [mmctl export commands](/administration-guide/manage/mmctl-command-line-tool#mmctl-export) as the supported way to export data out of Mattermost.
+From Orlu v6.0, this command has been deprecated in favor of [mmctl export commands](/administration-guide/manage/mmctl-command-line-tool#mmctl-export) as the supported way to export data out of Orlu.
 
 </Note>
 
-The export command runs in the [CLI](/administration-guide/manage/command-line-tools). It has permissions to access all information in the Mattermost database.
+The export command runs in the [CLI](/administration-guide/manage/command-line-tools). It has permissions to access all information in the Orlu database.
 
 To run the export command:
 
-1.  Navigate to the directory where the Mattermost server is installed. On a default install of Mattermost, the directory is `/opt/mattermost`.
+1.  Navigate to the directory where the Orlu server is installed. On a default install of Orlu, the directory is `/opt/orlu`.
 
 2.  Run the following command to extract data from all teams on the server. Note that you can change the file name and specify an absolute or relative path to dictate where the file is exported:
 
-    `sudo -u mattermost bin/mattermost export bulk file.json --all-teams`
+    `sudo -u orlu bin/orlu export bulk file.json --all-teams`
 
-    `sudo -u mattermost bin/mattermost export bulk /home/user/bulk_data.json --all-teams`
+    `sudo -u orlu bin/orlu export bulk /home/user/bulk_data.json --all-teams`
 
 3.  Retrieve your file from the location you specified.
 
@@ -73,7 +73,7 @@ To run the export command:
 </Tabs>
 
 
-All Mattermost bulk export data files will begin with a `Version` object as the first line of the file. This indicates the version of the Mattermost bulk import file format with which the exported data is compatible.
+All Orlu bulk export data files will begin with a `Version` object as the first line of the file. This indicates the version of the Orlu bulk import file format with which the exported data is compatible.
 
 ## Version object
 
@@ -111,7 +111,7 @@ All Mattermost bulk export data files will begin with a `Version` object as the 
   <tr class="row-odd">
     <td valign="middle">generator</td>
     <td valign="middle">string</td>
-    <td>The name of the tool this export was generated with. Well known tools are:<br />        <kbd>"mattermost-server"</kbd> for the Mattermost Server.<br />        <kbd>"mmetl"</kbd> for the Slack export converter "mmetl".</td>
+    <td>The name of the tool this export was generated with. Well known tools are:<br />        <kbd>"orlu-server"</kbd> for the Orlu Server.<br />        <kbd>"mmetl"</kbd> for the Slack export converter "mmetl".</td>
   </tr>
   <tr class="row-odd">
     <td valign="middle">version</td>
@@ -241,7 +241,7 @@ All Mattermost bulk export data files will begin with a `Version` object as the 
   <tr class="row-odd">
     <td valign="middle">auth_data</td>
     <td valign="middle">string</td>
-    <td>The authentication data if <kbd>auth_service</kbd> is used. The value depends on the <kbd>auth_service</kbd> that is specified.<br />      The data comes from the following fields for the respective auth_services:<br />      <kbd>"gitlab"</kbd> - The value of the Id attribute provided in the GitLab auth data.<br />      <kbd>"ldap"</kbd> - The value of the LDAP attribute specified as the "ID Attribute" in the Mattermost LDAP configuration.<br />      <kbd>"saml"</kbd> - The value of the SAML email address attribute.<br />      <kbd>"google"</kbd> - The value of the OAuth Id attribute.<br />      <kbd>"office365"</kbd> - The value of the OAuth Id attribute.</td>
+    <td>The authentication data if <kbd>auth_service</kbd> is used. The value depends on the <kbd>auth_service</kbd> that is specified.<br />      The data comes from the following fields for the respective auth_services:<br />      <kbd>"gitlab"</kbd> - The value of the Id attribute provided in the GitLab auth data.<br />      <kbd>"ldap"</kbd> - The value of the LDAP attribute specified as the "ID Attribute" in the Orlu LDAP configuration.<br />      <kbd>"saml"</kbd> - The value of the SAML email address attribute.<br />      <kbd>"google"</kbd> - The value of the OAuth Id attribute.<br />      <kbd>"office365"</kbd> - The value of the OAuth Id attribute.</td>
   </tr>
   <tr class="row-odd">
     <td valign="middle">nickname</td>
@@ -291,7 +291,7 @@ All Mattermost bulk export data files will begin with a `Version` object as the 
   <tr class="row-odd">
     <td valign="middle">theme</td>
     <td valign="middle">string</td>
-    <td>The user’s theme. Formatted as a Mattermost theme string.</td>
+    <td>The user’s theme. Formatted as a Orlu theme string.</td>
   </tr>
   <tr class="row-odd">
     <td valign="middle">military_time</td>
@@ -413,7 +413,7 @@ This object is a member of the User object.
   <tr class="row-odd">
     <td valign="middle">theme</td>
     <td valign="middle">string</td>
-    <td>The user’s theme for this team. Formatted as a Mattermost theme string.</td>
+    <td>The user’s theme for this team. Formatted as a Orlu theme string.</td>
   </tr>
    <tr class="row-odd">
     <td valign="middle">channels</td>

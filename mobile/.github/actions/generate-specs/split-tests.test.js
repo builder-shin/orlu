@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 const fs = require('fs');
@@ -215,7 +215,7 @@ describe('extractDurations', () => {
 
     it('should key durations by repo-relative spec path', () => {
         const file = writeReport('one.json', {
-            testResults: [{name: '/work/mattermost-mobile/mattermost-mobile/detox/e2e/test/a.e2e.ts', startTime: 0, endTime: 4200}],
+            testResults: [{name: '/work/orlu-mobile/orlu-mobile/detox/e2e/test/a.e2e.ts', startTime: 0, endTime: 4200}],
         });
 
         expect(extractDurations([file])).toEqual({'detox/e2e/test/a.e2e.ts': 4200});

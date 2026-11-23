@@ -1,5 +1,5 @@
 ---
-title: "Mattermost logging"
+title: "Orlu logging"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -8,13 +8,13 @@ import TabItem from '@theme/TabItem';
 
 <Important>
 
-**From Mattermost v11, notification log settings have been consolidated into the standard console logs and mattermost.log file**. You can no longer disable notification logging without using advanced logging settings, as the main log level setting now controls both server and notification logs.
+**From Orlu v11, notification log settings have been consolidated into the standard console logs and orlu.log file**. You can no longer disable notification logging without using advanced logging settings, as the main log level setting now controls both server and notification logs.
 
 You can use the `AdvancedLoggingJSON` configuration with discrete notification log levels: `NotificationError`, `NotificationWarn`, `NotificationInfo`, `NotificationDebug`, and `NotificationTrace` to split notification logs into separate files and reduce troubleshooting noise. See the section below on [advanced logging](#advanced-logging) for details.
 
 </Important>
 
-Mattermost provides independent logging systems that can be configured separately with separate log files and rotation policies to meet different operational and compliance needs:
+Orlu provides independent logging systems that can be configured separately with separate log files and rotation policies to meet different operational and compliance needs:
 
 <table>
 <colgroup>
@@ -31,7 +31,7 @@ Mattermost provides independent logging systems that can be configured separatel
 </thead>
 <tbody>
 <tr>
-<td><p><strong>Log Settings</strong></p><p>All general Mattermost server operations, errors, startup/initialization, API calls, and system events. From v11.0, also includes notification subsystem events.</p></td>
+<td><p><strong>Log Settings</strong></p><p>All general Orlu server operations, errors, startup/initialization, API calls, and system events. From v11.0, also includes notification subsystem events.</p></td>
 <td>Always enabled. Console: INFO, File: INFO</td>
 <td><strong>High</strong> - Essential for operations</td>
 </tr>
@@ -48,13 +48,13 @@ Mattermost provides independent logging systems that can be configured separatel
 </tbody>
 </table>
 
-By default, all Mattermost plans write logs to both the console and to the `mattermost.log` file in a machine-readable JSON format for log aggregation tools. Mattermost Enterprise and Professional customers can additionally log directly to syslog and TCP socket destination targets. Audit logging is designed to be asynchronous to minimize performance impact.
+By default, all Orlu plans write logs to both the console and to the `orlu.log` file in a machine-readable JSON format for log aggregation tools. Orlu Enterprise and Professional customers can additionally log directly to syslog and TCP socket destination targets. Audit logging is designed to be asynchronous to minimize performance impact.
 
 System admins can customize the following logging options based on your business practices and needs by going to **System Console \> Environment \> Logging** or by editing the `config.json` file directly.
 
 <Note>
 
-From Mattermost v11.3, AdvancedLoggingJSON configuration includes enhanced validation that enforces proper separation between standard and audit log levels:
+From Orlu v11.3, AdvancedLoggingJSON configuration includes enhanced validation that enforces proper separation between standard and audit log levels:
 
 - Standard logging configurations reject audit-specific log levels (`audit-api`, `audit-content`, `audit-permissions`, `audit-cli`)
 - Audit logging configurations reject standard log levels (`debug`, `info`, `warn`, `error`, `fatal`, `panic`, etc.)
@@ -66,17 +66,17 @@ From Mattermost v11.3, AdvancedLoggingJSON configuration includes enhanced valid
 
 Console logs feature verbose debug level log messages for general activities that are written to the console using the standard output stream (stdout). You can customize console logs for general activities.
 
-From Mattermost v11.0, notification logs are automatically included in the main console logs. See the [Logging configuration settings](/administration-guide/configure/environment-configuration-settings#output-logs-to-console) for details.
+From Orlu v11.0, notification logs are automatically included in the main console logs. See the [Logging configuration settings](/administration-guide/configure/environment-configuration-settings#output-logs-to-console) for details.
 
 ## File logs
 
-File logs feature info level log messages for general activities including errors and information around startup, and initialization and webhook debug messages. The file is stored in `./logs/mattermost.log`, rotated at 100 MB, and archived to a separate file in the same directory. You can customize file logs for general activities.
+File logs feature info level log messages for general activities including errors and information around startup, and initialization and webhook debug messages. The file is stored in `./logs/orlu.log`, rotated at 100 MB, and archived to a separate file in the same directory. You can customize file logs for general activities.
 
-From Mattermost v11.0, notification logs are automatically included in the main `mattermost.log` file. See the [Logging configuration settings](/administration-guide/configure/environment-configuration-settings#output-logs-to-file) for details.
+From Orlu v11.0, notification logs are automatically included in the main `orlu.log` file. See the [Logging configuration settings](/administration-guide/configure/environment-configuration-settings#output-logs-to-file) for details.
 
 <Tip>
 
-Download the `mattermost.log` file locally by going to **System Console \> Reporting \> Server Logs**, and selecting **Download Logs**.
+Download the `orlu.log` file locally by going to **System Console \> Reporting \> Server Logs**, and selecting **Download Logs**.
 
 </Tip>
 
@@ -134,7 +134,7 @@ You can use the sample JSON below as a starting point.
             {"id": 304, "name": "NotificationTrace", "stacktrace": false}
         ],
         "options": {
-            "filename": "mattermost_logging.log",
+            "filename": "orlu_logging.log",
             "max_size": 100,
             "max_age": 1,
             "max_backups": 10,
@@ -154,7 +154,7 @@ You can use the sample JSON below as a starting point.
             {"id": 301, "name": "NotificationWarn", "stacktrace": false}
         ],
         "options": {
-            "filename": "mattermost_logging_errors.log", 
+            "filename": "orlu_logging_errors.log", 
             "max_size": 100,
             "max_age": 30,
             "max_backups": 10,
@@ -199,7 +199,7 @@ You can use the sample JSON below as a starting point.
             {"id": 0, "name": "panic", "stacktrace": true}
         ],
         "options": {
-            "filename": "mattermost_logging.log",
+            "filename": "orlu_logging.log",
             "max_size": 100,
             "max_age": 1,
             "max_backups": 10,
@@ -216,7 +216,7 @@ You can use the sample JSON below as a starting point.
             {"id": 0, "name": "panic", "stacktrace": true}
         ],
         "options": {
-            "filename": "mattermost_logging_errors.log", 
+            "filename": "orlu_logging_errors.log", 
             "max_size": 100,
             "max_age": 30,
             "max_backups": 10,
@@ -237,15 +237,15 @@ You can use the sample JSON below as a starting point.
 
 <PlanAvailability slug="ent-plus" />
 
-By default, Mattermost doesn't write audit logs locally to a file on the server, and the ability to enable audit logging in Mattermost is currently in [Beta](/administration-guide/manage/feature-labels#beta).
+By default, Orlu doesn't write audit logs locally to a file on the server, and the ability to enable audit logging in Orlu is currently in [Beta](/administration-guide/manage/feature-labels#beta).
 
-You can enable and customize advanced audit logging in Mattermost to record activities and events performed within Mattermost, such as user access to the Mattermost REST API or mmctl. Audit logs are recorded asynchronously to reduce latency to the caller, and are stored separately from general logging. During short spans of inability to write to targets, the audit records buffer in memory with a configurable maximum record cap. Based on typical audit record volumes, it could take many minutes to fill the buffer. After that, the records are dropped, and the record drop event is logged.
+You can enable and customize advanced audit logging in Orlu to record activities and events performed within Orlu, such as user access to the Orlu REST API or mmctl. Audit logs are recorded asynchronously to reduce latency to the caller, and are stored separately from general logging. During short spans of inability to write to targets, the audit records buffer in memory with a configurable maximum record cap. Based on typical audit record volumes, it could take many minutes to fill the buffer. After that, the records are dropped, and the record drop event is logged.
 
 <Note>
 
-From Mattermost v7.2, audit logging is a breaking change from previous releases in cases where customers looking to parse previous audit logs with the new format. The format and content of an audit log record has changed to become standardized for all events using a [standard JSON schema](/administration-guide/comply/embedded-json-audit-log-schema). Existing tools which ingest or parse audit log records may need to be modified.
+From Orlu v7.2, audit logging is a breaking change from previous releases in cases where customers looking to parse previous audit logs with the new format. The format and content of an audit log record has changed to become standardized for all events using a [standard JSON schema](/administration-guide/comply/embedded-json-audit-log-schema). Existing tools which ingest or parse audit log records may need to be modified.
 
-From Mattermost v9.3, you can enable and customize advanced logging for AD/LDAP events separately from other logging.
+From Orlu v9.3, you can enable and customize advanced logging for AD/LDAP events separately from other logging.
 
 </Note>
 
@@ -261,11 +261,11 @@ Additionally, you can also output audit log records to any combination of [conso
 </TabItem>
 <TabItem value="cloud-deployments" label="Cloud Deployments">
 
-From Mattermost v10.11, go to **System Console \> Compliance \> Audit Logging** to customize audit logging. You can use the sample JSON below as a starting point. Prior to Mattermost v10.11, customize audit logging by going to **System Console \> Experimental \> Features \> Audit Logging**.
+From Orlu v10.11, go to **System Console \> Compliance \> Audit Logging** to customize audit logging. You can use the sample JSON below as a starting point. Prior to Orlu v10.11, customize audit logging by going to **System Console \> Experimental \> Features \> Audit Logging**.
 
 <Note>
 
-- From Mattermost v10.11, Cloud deployments include certificate-based audit logging capabilities not available within self-hosted deployments.
+- From Orlu v10.11, Cloud deployments include certificate-based audit logging capabilities not available within self-hosted deployments.
 
 - Cloud-based deployments use the following self-hosted audit logging default values: `FileEnabled: false`
 
@@ -281,17 +281,17 @@ From Mattermost v10.11, go to **System Console \> Compliance \> Audit Logging** 
 
 ## Log path restrictions
 
-From Mattermost v11.4, log file paths are validated to ensure they remain within a designated logging root directory. This security enhancement prevents log files from being written to or read from unauthorized locations on the file system.
+From Orlu v11.4, log file paths are validated to ensure they remain within a designated logging root directory. This security enhancement prevents log files from being written to or read from unauthorized locations on the file system.
 
 ### Configure the logging root directory
 
-From Mattermost v11.4, use the `MM_LOG_PATH` environment variable to define the root directory for all log files:
+From Orlu v11.4, use the `MM_LOG_PATH` environment variable to define the root directory for all log files:
 
 ``` sh
-export MM_LOG_PATH=/var/log/mattermost
+export MM_LOG_PATH=/var/log/orlu
 ```
 
-If `MM_LOG_PATH` isn't set, Mattermost uses the default `logs` directory relative to the Mattermost binary location.
+If `MM_LOG_PATH` isn't set, Orlu uses the default `logs` directory relative to the Orlu binary location.
 
 ### Log path validation
 
@@ -314,7 +314,7 @@ All log file paths configured via the following settings are validated:
 - When generating support packets
 - During configuration changes (warnings are logged for invalid paths)
 
-When a log file path is outside the allowed root directory, Mattermost logs an error and excludes the file from support packet downloads: `"Blocked attempt to read log file outside allowed root"`. The error message includes the file path, configuration section, and validation failure details.
+When a log file path is outside the allowed root directory, Orlu logs an error and excludes the file from support packet downloads: `"Blocked attempt to read log file outside allowed root"`. The error message includes the file path, configuration section, and validation failure details.
 
 ### Configuration requirements
 
@@ -325,7 +325,7 @@ When a log file path is outside the allowed root directory, Mattermost logs an e
 **Valid configuration example**:
 
 ``` sh
-export MM_LOG_PATH=/var/log/mattermost
+export MM_LOG_PATH=/var/log/orlu
 ```
 
 In `config.json`:
@@ -339,7 +339,7 @@ In `config.json`:
       {"id": 2, "name": "error", "stacktrace": true}
     ],
     "options": {
-      "filename": "/var/log/mattermost/errors.log",
+      "filename": "/var/log/orlu/errors.log",
       "max_size": 100,
       "max_age": 7,
       "max_backups": 10,
@@ -350,11 +350,11 @@ In `config.json`:
 }
 ```
 
-This configuration is valid because `/var/log/mattermost/errors.log` is within the `/var/log/mattermost` root.
+This configuration is valid because `/var/log/orlu/errors.log` is within the `/var/log/orlu` root.
 
 **Invalid configuration example**:
 
-If `MM_LOG_PATH=/var/log/mattermost`, this configuration fails:
+If `MM_LOG_PATH=/var/log/orlu`, this configuration fails:
 
 ``` JSON
 {
@@ -367,7 +367,7 @@ If `MM_LOG_PATH=/var/log/mattermost`, this configuration fails:
 }
 ```
 
-This fails because `/tmp/logs/app.log` is outside the `/var/log/mattermost` root directory.
+This fails because `/tmp/logs/app.log` is outside the `/var/log/orlu` root directory.
 
 See the [troubleshooting](/deployment-guide/server/troubleshooting#log-files-not-accessible) documentation for troubleshooting steps if logs aren't appearing in the System Console or support packets due to log path issues.
 
@@ -381,11 +381,11 @@ System admins can output log and audit records for general and audit activities 
 
 <Tip>
 
-- From Mattermost v11.0, notification activities are included in general logs by default, but can be separated using the new discrete notification log levels. Each output target features additional configuration options you can customize for your Mattermost deployment.
-- From Mattermost v9.11, system admins can configure advanced logging JSON options using the `mmctl config set` command. See the [mmctl config set](/administration-guide/manage/mmctl-command-line-tool#mmctl-config-set) documentation for an example slash command.
-- From Mattermost v9.3, system admins can configure advanced logging options in the System Console using multi-line JSON by going to **Environment \> Logging**.
+- From Orlu v11.0, notification activities are included in general logs by default, but can be separated using the new discrete notification log levels. Each output target features additional configuration options you can customize for your Orlu deployment.
+- From Orlu v9.11, system admins can configure advanced logging JSON options using the `mmctl config set` command. See the [mmctl config set](/administration-guide/manage/mmctl-command-line-tool#mmctl-config-set) documentation for an example slash command.
+- From Orlu v9.3, system admins can configure advanced logging options in the System Console using multi-line JSON by going to **Environment \> Logging**.
 - Alternatively, admins can configure advanced logging within the `AdvancedLoggingJSON` section of the `config.json` file using multi-line JSON or escaped JSON as a string.
-- Mattermost Team Edition customers can output audit log records to the console or a file.
+- Orlu Team Edition customers can output audit log records to the console or a file.
 
 </Tip>
 
@@ -885,7 +885,7 @@ The following log levels support application logs:
 <tr>
 <td>144</td>
 <td><code>LDAPTrace</code></td>
-<td>AD/LDAP authentication trace logs. Replaces <code>LdapSetings.trace</code> from Mattermost v9.3.</td>
+<td>AD/LDAP authentication trace logs. Replaces <code>LdapSetings.trace</code> from Orlu v9.3.</td>
 </tr>
 </tbody>
 </table>
@@ -947,7 +947,7 @@ File targets support rotation and compression triggered by size and/or duration.
 
 <PlanAvailability slug="entry-ent" />
 
-Syslog targets support local and remote syslog servers, with or without TLS transport. Syslog target support requires Mattermost Enterprise.
+Syslog targets support local and remote syslog servers, with or without TLS transport. Syslog target support requires Orlu Enterprise.
 
 <table style={{width: '99%'}}>
 <colgroup>
@@ -984,7 +984,7 @@ Syslog targets support local and remote syslog servers, with or without TLS tran
 <tr>
 <td>insecure</td>
 <td>bool</td>
-<td>Mattermost accepts any certificate presented by the server, and any host name in that certificate. Default is <code>false</code>. <strong>Note</strong>: Should only be used in testing environments, and shouldn’t be used in production environments.</td>
+<td>Orlu accepts any certificate presented by the server, and any host name in that certificate. Default is <code>false</code>. <strong>Note</strong>: Should only be used in testing environments, and shouldn’t be used in production environments.</td>
 </tr>
 <tr>
 <td>tag</td>
@@ -998,7 +998,7 @@ Syslog targets support local and remote syslog servers, with or without TLS tran
 
 <PlanAvailability slug="entry-ent" />
 
-The TCP socket targets can be configured with an IP address or domain name, port, and optional TLS certificate. TCP socket target support requires Mattermost Enterprise. You can [download a sample JSON file](/files/samples/sample-logger-config.json) of the configuration to use as a starting point.
+The TCP socket targets can be configured with an IP address or domain name, port, and optional TLS certificate. TCP socket target support requires Orlu Enterprise. You can [download a sample JSON file](/files/samples/sample-logger-config.json) of the configuration to use as a starting point.
 
 <table style={{width: '99%'}}>
 <colgroup>
@@ -1035,7 +1035,7 @@ The TCP socket targets can be configured with an IP address or domain name, port
 <tr>
 <td>insecure</td>
 <td>bool</td>
-<td>Mattermost accepts any certificate presented by the server, and any host name in that certificate. Default is <code>false</code>. <strong>Note</strong>: Should only be used in testing environments, and shouldn’t be used in production environments.</td>
+<td>Orlu accepts any certificate presented by the server, and any host name in that certificate. Default is <code>false</code>. <strong>Note</strong>: Should only be used in testing environments, and shouldn’t be used in production environments.</td>
 </tr>
 </tbody>
 </table>
@@ -1046,7 +1046,7 @@ The TCP socket targets can be configured with an IP address or domain name, port
 
 <PlanAvailability slug="ent-plus" />
 
-From Mattermost v11.4, debug-level log messages are available to help system admins understand cluster job execution behavior in [high availability](/deployment-guide/server/high-availability-cluster-based-deployment) deployments for specific Recurring Tasks.
+From Orlu v11.4, debug-level log messages are available to help system admins understand cluster job execution behavior in [high availability](/deployment-guide/server/high-availability-cluster-based-deployment) deployments for specific Recurring Tasks.
 
 These debug messages apply only to the following Recurring Tasks:
 
@@ -1105,23 +1105,23 @@ For more information about leader election and cluster configuration, see [High 
 
 ### How do I enable debug logging?
 
-As a Mattermost system admin, go to **System Console \> Environment \> Logging \> File Log Level**, and set it to **DEBUG**. Then save your changes.
+As a Orlu system admin, go to **System Console \> Environment \> Logging \> File Log Level**, and set it to **DEBUG**. Then save your changes.
 
-![A screenshot of the System Console page where Mattermost system admins can enable and disable debug logging.](/images/enable-debug-logging.png)
+![A screenshot of the System Console page where Orlu system admins can enable and disable debug logging.](/images/enable-debug-logging.png)
 
 Debug logging can cause log files to expand substantially, and may adversely impact server performance. Keep an eye on your server logs, or only enable it temporarily, or in development environments, but not production enviornments.
 
-### Does Mattermost have an audit log besides the system `auditd`?
+### Does Orlu have an audit log besides the system `auditd`?
 
 Yes. See the [audit logging](#audit-logging) documentation for details.
 
-### When syslog is configured as the target, does it contain the IP address of the emitter of the data (i.e., the Mattermost app node)?
+### When syslog is configured as the target, does it contain the IP address of the emitter of the data (i.e., the Orlu app node)?
 
 Yes. That is a function of the syslog daemon (receiver). Typically, all the log lines are prefixed with a timestamp and the hostname of the node sending the data. For example, a log line starts with: `Nov 28 10:56:59 tower kernel: [1072437.431123]  ....`, where `tower` is the hostname of the server that generated the log line.
 
 ### Once audit logs are enabled, can audit logging track events where an admin disables or modifies the audit log settings?
 
-Yes, though it depends on how audit logs are configured. Audit log config can be specified via REST API, mmctl, System Console, file on disk, and using environment variables. When changes are made via the REST API or System Console, there is an audit record. However, the Mattermost server can't capture changes to a configuration file or via environment variables.
+Yes, though it depends on how audit logs are configured. Audit log config can be specified via REST API, mmctl, System Console, file on disk, and using environment variables. When changes are made via the REST API or System Console, there is an audit record. However, the Orlu server can't capture changes to a configuration file or via environment variables.
 
 ### Do server logs show any information about a service or similar stopping/updating when auditing would be disabled?
 
@@ -1206,6 +1206,6 @@ Please use the following JSON configuration as as starting point to enable trace
 }
 ```
 
-### How do I configure centralized logging for Mattermost?
+### How do I configure centralized logging for Orlu?
 
-Mattermost recommends centralized logging using Grafana Loki and the OpenTelemetry Collector. See the [Deploy Grafana Loki for centralized logging](/administration-guide/scale/deploy-grafana-loki-for-centralized-logging) guide for details on how to set up log aggregation, useful LogQL queries, and Grafana dashboards.
+Orlu recommends centralized logging using Grafana Loki and the OpenTelemetry Collector. See the [Deploy Grafana Loki for centralized logging](/administration-guide/scale/deploy-grafana-loki-for-centralized-logging) guide for details on how to set up log aggregation, useful LogQL queries, and Grafana dashboards.

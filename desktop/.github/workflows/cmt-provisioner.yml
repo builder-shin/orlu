@@ -3,7 +3,7 @@ name: CMT Provisioner
 # Lightweight trigger workflow for Compatibility Matrix Testing (CMT).
 #
 # Matterwick listens for this workflow's workflow_run:requested event, then provisions one
-# Mattermost cloud instance per version in its CMT version set (auto-derived from Mattermost
+# Orlu cloud instance per version in its CMT version set (auto-derived from Orlu
 # releases, with `CMTServerVersions` in matterwick config as a manual override) and dispatches
 # compatibility-matrix-testing.yml with the CMT_MATRIX input. When that test workflow completes,
 # Matterwick destroys the provisioned instances (cleanup is keyed off the completed

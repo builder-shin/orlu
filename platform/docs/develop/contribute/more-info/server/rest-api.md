@@ -3,7 +3,7 @@ title: "REST API"
 sidebar_position: 4
 ---
 
-The REST API is a JSON web service that facilitates communication between Mattermost clients, as well as integrations, and the server. The server is currently on API version 4.
+The REST API is a JSON web service that facilitates communication between Orlu clients, as well as integrations, and the server. The server is currently on API version 4.
 
 ### Reference
 
@@ -23,7 +23,7 @@ To add an endpoint to API version 4, all of the following must be completed:
 - [Legacy Notes](#legacy-notes)
 
 #### Document the endpoint
-At Mattermost, the [OpenAPI specification](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md) is used for API documentation. The API documentation lives in the main Mattermost repository alongside the server: [api](https://github.com/mattermost/mattermost/tree/master/api).
+At Orlu, the [OpenAPI specification](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md) is used for API documentation. The API documentation lives in the main Orlu repository alongside the server: [api](https://github.com/mattermost/mattermost/tree/master/api).
 
 To document an endpoint, follow these steps:
 
@@ -94,8 +94,8 @@ The most important part of this process is to make sure the new endpoint works c
 Returning the correct error code might require investigation in the [app](https://github.com/mattermost/mattermost/tree/master/server/channels/app) or [store](https://github.com/mattermost/mattermost/tree/master/server/channels/store) to find the source of errors. Status codes on errors should be set at the creation of the error. 
 
 #### Submit your pull request (PR)
-Submit your pull request against the [mattermost/mattermost](https://github.com/mattermost/mattermost) repository by [following these instructions](/developers/contribute/more-info/server/developer-workflow).
+Submit your pull request against the [orlu/orlu](https://github.com/mattermost/mattermost) repository by [following these instructions](/developers/contribute/more-info/server/developer-workflow).
 
 ### Legacy Notes
 
-The Mattermost API used to be defined in https://github.com/mattermost/mattermost-api-reference, but the source has since been moved to the [mattermost/mattermost](https://github.com/mattermost/mattermost) to streamline making code and documentation changes at the same time.
+The Orlu API used to be defined in https://github.com/mattermost/mattermost-api-reference, but the source has since been moved to the [orlu/orlu](https://github.com/mattermost/mattermost) to streamline making code and documentation changes at the same time.

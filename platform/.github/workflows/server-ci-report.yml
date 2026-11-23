@@ -136,7 +136,7 @@ jobs:
           include_passed: true
           check_annotations: true
 
-      - name: Report retried tests to Mattermost channel (pull request)
+      - name: Report retried tests to Orlu channel (pull request)
         if: >-
           steps.report.outputs.flaky_summary != '<table><tr><th>Test</th><th>Retries</th></tr></table>'
           && steps.report.outputs.failed == '0'
@@ -154,7 +154,7 @@ jobs:
         run: |
           PR_URL="${SERVER_URL}/${REPO}/pull/${PR_NUMBER}"
 
-          # Convert the HTML <table> flaky summary into a Mattermost markdown table.
+          # Convert the HTML <table> flaky summary into a Orlu markdown table.
           # The summary contains a header row plus, per suite, a section-header row
           # (<td colspan="2"><strong>...</strong></td>) that markdown tables cannot
           # represent. Parse the HTML, keep only rows matching the header's column
@@ -215,7 +215,7 @@ jobs:
           PY
           )
 
-          # Use real newlines; a literal "\n" renders verbatim in Mattermost.
+          # Use real newlines; a literal "\n" renders verbatim in Orlu.
           NL=$'\n'
           TEXT=":warning: **Flaky test(s) detected** in [${REPO}#${PR_NUMBER}](${PR_URL})"
           TEXT="${TEXT}${NL}_Test job:_ [${TEST_NAME}](${WORKFLOW_RUN_HTML_URL})${NL}${NL}${TABLE_MD}"

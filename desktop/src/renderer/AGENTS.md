@@ -100,7 +100,7 @@ entry: {
 plugins: [
     // ...existing plugins...
     new HtmlWebpackPlugin({
-        title: 'Mattermost Desktop',
+        title: 'Orlu Desktop',
         template: 'src/renderer/index.html',
         chunks: ['myModal'],
         filename: 'myModal.html',
@@ -108,4 +108,4 @@ plugins: [
 ],
 ```
 
-Then load from main process: `mattermost-desktop://renderer/myModal.html`.
+Then load from main process: `orlu-desktop://renderer/myModal.html`.

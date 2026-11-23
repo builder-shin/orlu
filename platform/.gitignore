@@ -12,8 +12,8 @@ node_modules
 jobserver
 npm-debug.log
 webapp/yarn-error.log
-mattermost.mattermost-license
-config/mattermost.mattermost-license
+orlu.orlu-license
+config/orlu.orlu-license
 config/config.json
 config/*.crt
 
@@ -61,7 +61,7 @@ go.work.sum
 
 #license files
 *.license
-*.mattermost-license
+*.orlu-license
 
 # Build Targets
 .prebuild
@@ -119,7 +119,7 @@ Session.vim
 *.code-workspace
 
 # Gogland project files
-mattermost-server.iml
+orlu-server.iml
 
 # Build files
 *bundle.js
@@ -195,14 +195,14 @@ docs/site/node_modules/
 docs/api/reference/
 docs/site/openapi/
 
-# Agents docs, staged from the mattermost-plugin-agents submodule at build
+# Agents docs, staged from the orlu-plugin-agents submodule at build
 # time by docs/site/scripts/stage-agents-docs.mjs (see docs/vendor/) — never
 # tracked as source, regenerated on every prestart/prebuild.
 docs/main/agents/docs/
 docs/site/static/images/agents/
 
 # OpenAPI make build artifacts
-api/v4/html/static/mattermost-openapi-v4.yaml
+api/v4/html/static/orlu-openapi-v4.yaml
 api/v4/html/index.html
 api/node_modules/
 

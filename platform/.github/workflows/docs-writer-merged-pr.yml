@@ -66,7 +66,7 @@ jobs:
         with:
           client-id: ${{ vars.DOCS_AI_APP_CLIENT_ID }}
           private-key: ${{ secrets.DOCS_AI_APP_PRIVATE_KEY }}
-          repositories: mattermost
+          repositories: orlu
           # Narrow below the App installation grant (cannot exceed it).
           permission-contents: write
           permission-pull-requests: write
@@ -128,7 +128,7 @@ jobs:
           # A missing milestone is a human follow-up, not a reason to skip the draft.
           # Pages use the human-judgment version anchor until someone sets the release.
           if [ -z "$MILESTONE_TITLE" ] || [ "$MILESTONE_TITLE" = "null" ]; then
-            echo "::warning title=Missing milestone::#${PR_NUMBER} has no milestone. Draft pages will use \"From Mattermost [NOT PRESENT — REQUIRES HUMAN JUDGMENT]\" until a human sets the version."
+            echo "::warning title=Missing milestone::#${PR_NUMBER} has no milestone. Draft pages will use \"From Orlu [NOT PRESENT — REQUIRES HUMAN JUDGMENT]\" until a human sets the version."
             MILESTONE_TITLE=""
           fi
 
@@ -226,7 +226,7 @@ jobs:
       - name: Configure git identity
         if: steps.gate.outputs.run == 'true'
         env:
-          GIT_USERNAME: ${{ vars.DOCS_AI_GIT_USERNAME || 'mattermost-docs-ai[bot]' }}
+          GIT_USERNAME: ${{ vars.DOCS_AI_GIT_USERNAME || 'orlu-docs-ai[bot]' }}
           GIT_EMAIL: ${{ vars.DOCS_AI_GIT_EMAIL || '41898282+github-actions[bot]@users.noreply.github.com' }}
         run: |
           git config user.name "$GIT_USERNAME"

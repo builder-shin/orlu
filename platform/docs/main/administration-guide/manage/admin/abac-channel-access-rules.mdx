@@ -5,7 +5,7 @@ title: "Channel-specific access rules"
 
 Channel and Team Admins can self-manage access controls for their channels directly through the Channel Settings modal, without requiring System Admin intervention. For organization-wide policies created by System Admins, see [System-wide attribute-based access policies](/administration-guide/manage/admin/abac-system-wide-policies). For team-scoped policies that apply rules across multiple channels within a team, see [Team-level channel membership policies](/administration-guide/manage/admin/abac-team-channel-policies).
 
-From Mattermost v11.8, channel access rules can be applied to **both private and public channels**. The two channel types behave differently under ABAC:
+From Orlu v11.8, channel access rules can be applied to **both private and public channels**. The two channel types behave differently under ABAC:
 
 - **Private channels** are hard-gated. Non-matching members are removed during synchronization, and only matching users can be added or invited.
 - **Public channels** are advisory. Non-matching members are *never* removed (anyone can still join a public channel by browsing or via a direct link). With auto-add enabled the policy still pulls matching users in; with auto-add disabled the channel surfaces under **Browse Channels \> Recommended channels** for users whose attributes match.
@@ -82,7 +82,7 @@ If a policy rule references attribute values from a `shared_only` or `source_onl
 
 ### Validation and safety
 
-Before saving changes, Mattermost validates your rules to prevent common issues:
+Before saving changes, Orlu validates your rules to prevent common issues:
 
 - **Required fields**: All attribute selections and values must be completed.
 - **Self-exclusion prevention**: For private channels, you cannot save rules that would remove yourself from the channel. The check is skipped for public channels because they are advisory under ABAC and can't lock anyone out.
@@ -114,19 +114,19 @@ Public channels with membership policies may appear in **Browse Channels** under
 
 ## Channel-level permission policies
 
-From Mattermost v11.8.0, channel admins can define channel-level permission rules for file upload and file download based on user attributes and channel role. Applicable roles include **channel admin**, **channel member**, and **channel guest**. Burn-on-read message creation can also be restricted this way.
+From Orlu v11.8.0, channel admins can define channel-level permission rules for file upload and file download based on user attributes and channel role. Applicable roles include **channel admin**, **channel member**, and **channel guest**. Burn-on-read message creation can also be restricted this way.
 
 For system-wide permission policies that restrict these actions, see [Permission policies](/administration-guide/manage/admin/abac-system-wide-policies#permission-policies).
 
 <Note>
 
-**Channel-level permission policies** require a Mattermost Enterprise Advanced license and are gated by both the `PermissionPolicies` feature flag (`MM_FEATUREFLAGS_PERMISSIONPOLICIES`) and the `ChannelPermissionPolicies` feature flag (`MM_FEATUREFLAGS_CHANNELPERMISSIONPOLICIES`). See the Mattermost developer documentation for details on [enabling feature flags in a self-hosted deployment](https://docs.mattermost.com/developers/contribute/more-info/server/feature-flags/#self-hosted-and-local-development). Mattermost Cloud customers can request this feature flag be enabled by contacting their Mattermost Account Manager or by [creating a support ticket](https://support.mattermost.com/hc/en-us/requests/new?ticket_form_id=11184911962004).
+**Channel-level permission policies** require a Orlu Enterprise Advanced license and are gated by both the `PermissionPolicies` feature flag (`MM_FEATUREFLAGS_PERMISSIONPOLICIES`) and the `ChannelPermissionPolicies` feature flag (`MM_FEATUREFLAGS_CHANNELPERMISSIONPOLICIES`). See the Orlu developer documentation for details on [enabling feature flags in a self-hosted deployment](https://docs.mattermost.com/developers/contribute/more-info/server/feature-flags/#self-hosted-and-local-development). Orlu Cloud customers can request this feature flag be enabled by contacting their Orlu Account Manager or by [creating a support ticket](https://support.mattermost.com/hc/en-us/requests/new?ticket_form_id=11184911962004).
 
 </Note>
 
 After adding or editing a rule in the **Permissions Policy** tab, select **Save** at the bottom of the tab to apply it.
 
-From Mattermost v12, permission rules can also use any [session attributes](/administration-guide/manage/admin/session-attributes) a System Admin has enabled, letting you restrict file actions by device or network rather than by who the user is.
+From Orlu v12, permission rules can also use any [session attributes](/administration-guide/manage/admin/session-attributes) a System Admin has enabled, letting you restrict file actions by device or network rather than by who the user is.
 
 <Warning>
 
@@ -136,21 +136,21 @@ A rule that references a session attribute denies any session that doesn't have 
 
 ## Simulate access
 
-From Mattermost v11.8.0, admins can use **Simulate access** in Channel Settings to preview whether selected users can perform actions such as uploading files or downloading files before saving policy changes.
+From Orlu v11.8.0, admins can use **Simulate access** in Channel Settings to preview whether selected users can perform actions such as uploading files or downloading files before saving policy changes.
 
 - Simulation can evaluate draft rules before they're saved, so you can confirm the intended scope without affecting live channel access.
-- Some denied results may indicate that the decision came from another policy. In that case, Mattermost shows that access was denied by another policy without exposing policy details you aren't authorized to see.
-- From Mattermost v12, a neutral **No recent session** result indicates that the rules reference [session attributes](/administration-guide/manage/admin/session-attributes) and the selected user has no cached session data to evaluate.
+- Some denied results may indicate that the decision came from another policy. In that case, Orlu shows that access was denied by another policy without exposing policy details you aren't authorized to see.
+- From Orlu v12, a neutral **No recent session** result indicates that the rules reference [session attributes](/administration-guide/manage/admin/session-attributes) and the selected user has no cached session data to evaluate.
 
 <Note>
 
-**Simulate access** is gated by the `PermissionPolicies` feature flag (`MM_FEATUREFLAGS_PERMISSIONPOLICIES`) and requires a Mattermost Enterprise Advanced license. See the Mattermost developer documentation for details on [enabling feature flags in a self-hosted deployment](https://docs.mattermost.com/developers/contribute/more-info/server/feature-flags/#self-hosted-and-local-development). Mattermost Cloud customers can request this feature flag be enabled by contacting their Mattermost Account Manager or by [creating a support ticket](https://support.mattermost.com/hc/en-us/requests/new?ticket_form_id=11184911962004).
+**Simulate access** is gated by the `PermissionPolicies` feature flag (`MM_FEATUREFLAGS_PERMISSIONPOLICIES`) and requires a Orlu Enterprise Advanced license. See the Orlu developer documentation for details on [enabling feature flags in a self-hosted deployment](https://docs.mattermost.com/developers/contribute/more-info/server/feature-flags/#self-hosted-and-local-development). Orlu Cloud customers can request this feature flag be enabled by contacting their Orlu Account Manager or by [creating a support ticket](https://support.mattermost.com/hc/en-us/requests/new?ticket_form_id=11184911962004).
 
 </Note>
 
 ## Manage team-scoped membership policies in Team Settings
 
-From Mattermost v11.7, Team Admins can create, edit, and delete channel membership policies directly from Team Settings, scoped to channels within their team. This lets teams self-manage attribute-based membership for their own channels without requiring a System Admin to create or modify a system-wide policy.
+From Orlu v11.7, Team Admins can create, edit, and delete channel membership policies directly from Team Settings, scoped to channels within their team. This lets teams self-manage attribute-based membership for their own channels without requiring a System Admin to create or modify a system-wide policy.
 
 ### Prerequisites
 
@@ -161,7 +161,7 @@ From Mattermost v11.7, Team Admins can create, edit, and delete channel membersh
 ### Team Admin workflow
 
 1.  Open **Team Settings** from the team menu, and go to the **Channel Membership** tab. This tab is only visible to Team Admins with the `manage_team_access_rules` permission when ABAC is enabled system-wide.
-2.  Select **Add Policy** and enter a name for the policy. Parent policy names must be unique; if you enter a name that's already in use, Mattermost displays a user-friendly error and prevents the policy from being saved.
+2.  Select **Add Policy** and enter a name for the policy. Parent policy names must be unique; if you enter a name that's already in use, Orlu displays a user-friendly error and prevents the policy from being saved.
 3.  Define the attribute rules that determine which users can be members of channels assigned to this policy. Rules use the same attribute conditions available for channel-specific access rules.
 4.  Assign the applicable private channels in the team to the policy.
 5.  Select **Save** to create or update the policy. Team-scoped policies can be edited or deleted from the same tab at any time.
@@ -184,7 +184,7 @@ Sync behavior for team-scoped membership policies depends on the type of channel
 
 ### Automatic sync on policy changes
 
-Mattermost automatically runs a sync job whenever a team-scoped membership policy is created, or its rules, assigned channels, or active state change. Team Admins don't need to manually trigger **Sync now** for these updates; the sync runs as part of the change.
+Orlu automatically runs a sync job whenever a team-scoped membership policy is created, or its rules, assigned channels, or active state change. Team Admins don't need to manually trigger **Sync now** for these updates; the sync runs as part of the change.
 
 ## Policy inheritance
 
@@ -259,7 +259,7 @@ When ABAC is enabled for a **public** channel:
 
 <Note>
 
-These behaviors apply across all Mattermost clients, including web, desktop, and mobile, to ensure consistent enforcement.
+These behaviors apply across all Orlu clients, including web, desktop, and mobile, to ensure consistent enforcement.
 
 </Note>
 
@@ -284,13 +284,13 @@ No. Channel rules are always **additive** to system policies. Users must satisfy
 
 #### What happens if I create rules that would exclude myself?
 
-For **private** channels, Mattermost prevents this with self-exclusion validation. If your rules would remove you from the channel, you'll see an error message and cannot save the changes until you adjust the rules or reset them.
+For **private** channels, Orlu prevents this with self-exclusion validation. If your rules would remove you from the channel, you'll see an error message and cannot save the changes until you adjust the rules or reset them.
 
 For **public** channels, the self-exclusion check is skipped — public-channel ABAC is advisory, the policy can't kick anyone out, and you can always re-join a public channel directly. This lets you author a policy intended for a different team (for example, a Sales admin configuring an Engineering recommendation) without being blocked.
 
 #### Can I convert a public channel to private (or vice versa) while a policy is attached?
 
-No. The two modes have different semantics — a public-channel policy is advisory while a private-channel policy is a hard gate that removes non-matching members. A silent conversion would change what the existing policy does to its members, so Mattermost requires you to remove the policy first, convert the channel, and re-attach the policy if you still want it.
+No. The two modes have different semantics — a public-channel policy is advisory while a private-channel policy is a hard gate that removes non-matching members. A silent conversion would change what the existing policy does to its members, so Orlu requires you to remove the policy first, convert the channel, and re-attach the policy if you still want it.
 
 ### Rule configuration
 
@@ -321,11 +321,11 @@ The auto-sync toggle is automatically disabled when:
 
 #### How quickly are membership changes applied?
 
-When you save access rules, membership sync job is created and changes are applied as soon as the job is completed. Additionally, Mattermost runs synchronization jobs on a schedule to handle attribute changes from external systems (LDAP, SAML). The interval is set by `AccessControlSettings.SyncJobIntervalSeconds` and defaults to 3600 seconds (60 minutes). User attributes used for access control evaluation are refreshed on a separate schedule controlled by `AccessControlSettings.AttributeRefreshIntervalSeconds`, which defaults to 30 seconds.
+When you save access rules, membership sync job is created and changes are applied as soon as the job is completed. Additionally, Orlu runs synchronization jobs on a schedule to handle attribute changes from external systems (LDAP, SAML). The interval is set by `AccessControlSettings.SyncJobIntervalSeconds` and defaults to 3600 seconds (60 minutes). User attributes used for access control evaluation are refreshed on a separate schedule controlled by `AccessControlSettings.AttributeRefreshIntervalSeconds`, which defaults to 30 seconds.
 
 #### Will users be notified when they're removed from a channel?
 
-Yes, users receive standard Mattermost notifications when they're removed from channels due to access rule changes, similar to manual removals.
+Yes, users receive standard Orlu notifications when they're removed from channels due to access rule changes, similar to manual removals.
 
 #### Can I see who was added or removed during synchronization?
 
@@ -335,7 +335,7 @@ Yes, the confirmation modal before saving shows exactly which users will be affe
 
 #### Which user attributes can I use in access rules?
 
-You can use any user attributes either synchronized via LDAP/SAML or manually configured by System Admins in **System Console \> System Attributes \> Attribute Management** (**User Attributes** before Mattermost v12.0).
+You can use any user attributes either synchronized via LDAP/SAML or manually configured by System Admins in **System Console \> System Attributes \> Attribute Management** (**User Attributes** before Orlu v12.0).
 
 #### What happens if a user attribute changes?
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import CallsWidgetWindow from 'app/callsWidgetWindow';
@@ -13,7 +13,7 @@ import {BROWSER_HISTORY_PUSH} from 'common/communication';
 import Config from 'common/config';
 import ServerManager from 'common/servers/serverManager';
 import Utils from 'common/utils/util';
-import {ViewType} from 'common/views/MattermostView';
+import {ViewType} from 'common/views/OrluView';
 import ViewManager from 'common/views/viewManager';
 import {handleWelcomeScreenModal} from 'main/app/intercom';
 
@@ -141,12 +141,12 @@ describe('app/navigationManager', () => {
 
         it('should process queued deep link on init', () => {
             const nav = new NavigationManager();
-            nav.openLinkInPrimaryTab('mattermost://server-1.com/deep/link?thing=yes');
+            nav.openLinkInPrimaryTab('orlu://server-1.com/deep/link?thing=yes');
             expect(ServerManager.lookupServerByURL).not.toHaveBeenCalled();
-            expect(nav.queuedDeepLink).toBe('mattermost://server-1.com/deep/link?thing=yes');
+            expect(nav.queuedDeepLink).toBe('orlu://server-1.com/deep/link?thing=yes');
 
             nav.init();
-            expect(ServerManager.lookupServerByURL).toHaveBeenCalledWith(new URL('mattermost://server-1.com/deep/link?thing=yes'), true);
+            expect(ServerManager.lookupServerByURL).toHaveBeenCalledWith(new URL('orlu://server-1.com/deep/link?thing=yes'), true);
         });
 
         it('should load URL into matching view', () => {
@@ -155,7 +155,7 @@ describe('app/navigationManager', () => {
             WebContentsManager.getView.mockReturnValue(baseView);
             baseView.isReady.mockReturnValue(false);
 
-            navigationManager.openLinkInPrimaryTab('mattermost://server-1.com/deep/link?thing=yes');
+            navigationManager.openLinkInPrimaryTab('orlu://server-1.com/deep/link?thing=yes');
 
             expect(baseView.load).toHaveBeenCalledWith('http://server-1.com/deep/link?thing=yes');
         });
@@ -171,7 +171,7 @@ describe('app/navigationManager', () => {
             Utils.isVersionGreaterThanOrEqualTo.mockReturnValue(true);
             baseView.isReady.mockReturnValue(true);
 
-            navigationManager.openLinkInPrimaryTab('mattermost://server-1.com/deep/link?thing=yes');
+            navigationManager.openLinkInPrimaryTab('orlu://server-1.com/deep/link?thing=yes');
 
             expect(baseView.sendToRenderer).toHaveBeenCalledWith(BROWSER_HISTORY_PUSH, '/deep/link?thing=yes');
         });
@@ -181,7 +181,7 @@ describe('app/navigationManager', () => {
             ViewManager.getPrimaryView.mockReturnValue({id: 'view1'});
             WebContentsManager.getView.mockReturnValue(null);
 
-            navigationManager.openLinkInPrimaryTab('mattermost://server-1.com/deep/link?thing=yes');
+            navigationManager.openLinkInPrimaryTab('orlu://server-1.com/deep/link?thing=yes');
 
             expect(baseView.load).not.toHaveBeenCalled();
         });
@@ -190,7 +190,7 @@ describe('app/navigationManager', () => {
             ServerManager.hasServers.mockReturnValue(true);
             ServerManager.lookupServerByURL.mockReturnValue(null);
 
-            navigationManager.openLinkInPrimaryTab('mattermost://server-2.com/deep/link?thing=yes');
+            navigationManager.openLinkInPrimaryTab('orlu://server-2.com/deep/link?thing=yes');
 
             expect(ServerHub.showNewServerModal).toHaveBeenCalledWith('server-2.com/deep/link?thing=yes');
         });
@@ -202,7 +202,7 @@ describe('app/navigationManager', () => {
             ServerManager.lookupServerByURL.mockReturnValue(null);
             Config.enableServerManagement = false;
 
-            navigationManager.openLinkInPrimaryTab('mattermost://server-2.com/deep/link?thing=yes');
+            navigationManager.openLinkInPrimaryTab('orlu://server-2.com/deep/link?thing=yes');
 
             expect(ServerHub.showNewServerModal).not.toHaveBeenCalled();
             expect(MessageModal.showErrorModal).toHaveBeenCalled();
@@ -214,7 +214,7 @@ describe('app/navigationManager', () => {
             ServerManager.hasServers.mockReturnValue(false);
             ServerManager.lookupServerByURL.mockReturnValue(null);
 
-            navigationManager.openLinkInPrimaryTab('mattermost://server-2.com/deep/link?thing=yes');
+            navigationManager.openLinkInPrimaryTab('orlu://server-2.com/deep/link?thing=yes');
 
             expect(ModalManager.removeModal).toHaveBeenCalledWith('welcomeScreen');
             expect(handleWelcomeScreenModal).toHaveBeenCalledWith('server-2.com/deep/link?thing=yes');
@@ -228,7 +228,7 @@ describe('app/navigationManager', () => {
             ServerManager.lookupServerByURL.mockReturnValue(null);
             Config.enableServerManagement = false;
 
-            navigationManager.openLinkInPrimaryTab('mattermost://server-2.com/deep/link?thing=yes');
+            navigationManager.openLinkInPrimaryTab('orlu://server-2.com/deep/link?thing=yes');
 
             expect(ModalManager.removeModal).not.toHaveBeenCalled();
             expect(handleWelcomeScreenModal).not.toHaveBeenCalled();
@@ -281,7 +281,7 @@ describe('app/navigationManager', () => {
             WebContentsManager.getView.mockReturnValue(baseView);
             baseView.isReady.mockReturnValue(false);
 
-            navigationManager.openLinkInNewTab('mattermost://server-1.com/deep/link?thing=yes');
+            navigationManager.openLinkInNewTab('orlu://server-1.com/deep/link?thing=yes');
 
             expect(ViewManager.createView).toHaveBeenCalledWith({id: 'server1', url: new URL('http://server-1.com/')}, ViewType.TAB);
             expect(TabManager.switchToTab).toHaveBeenCalledWith('newView1');
@@ -299,7 +299,7 @@ describe('app/navigationManager', () => {
             Utils.isVersionGreaterThanOrEqualTo.mockReturnValue(true);
             baseView.isReady.mockReturnValue(true);
 
-            navigationManager.openLinkInNewTab('mattermost://server-1.com/deep/link?thing=yes');
+            navigationManager.openLinkInNewTab('orlu://server-1.com/deep/link?thing=yes');
 
             expect(baseView.sendToRenderer).toHaveBeenCalledWith(BROWSER_HISTORY_PUSH, '/deep/link?thing=yes');
         });
@@ -308,7 +308,7 @@ describe('app/navigationManager', () => {
             ServerManager.hasServers.mockReturnValue(true);
             ServerManager.lookupServerByURL.mockReturnValue(null);
 
-            navigationManager.openLinkInNewTab('mattermost://server-2.com/deep/link?thing=yes');
+            navigationManager.openLinkInNewTab('orlu://server-2.com/deep/link?thing=yes');
 
             expect(ServerHub.showNewServerModal).toHaveBeenCalledWith('server-2.com/deep/link?thing=yes');
         });
@@ -318,7 +318,7 @@ describe('app/navigationManager', () => {
             ServerManager.lookupServerByURL.mockReturnValue(null);
             Config.enableServerManagement = false;
 
-            navigationManager.openLinkInNewTab('mattermost://server-2.com/deep/link?thing=yes');
+            navigationManager.openLinkInNewTab('orlu://server-2.com/deep/link?thing=yes');
 
             expect(ServerHub.showNewServerModal).not.toHaveBeenCalled();
             expect(MessageModal.showErrorModal).toHaveBeenCalled();
@@ -330,7 +330,7 @@ describe('app/navigationManager', () => {
             ServerManager.hasServers.mockReturnValue(false);
             ServerManager.lookupServerByURL.mockReturnValue(null);
 
-            navigationManager.openLinkInNewTab('mattermost://server-2.com/deep/link?thing=yes');
+            navigationManager.openLinkInNewTab('orlu://server-2.com/deep/link?thing=yes');
 
             expect(ModalManager.removeModal).toHaveBeenCalledWith('welcomeScreen');
             expect(handleWelcomeScreenModal).toHaveBeenCalledWith('server-2.com/deep/link?thing=yes');
@@ -360,7 +360,7 @@ describe('app/navigationManager', () => {
             ViewManager.createView.mockReturnValue({id: 'newView1'});
             WebContentsManager.getView.mockReturnValue(null);
 
-            navigationManager.openLinkInNewTab('mattermost://server-1.com/deep/link?thing=yes');
+            navigationManager.openLinkInNewTab('orlu://server-1.com/deep/link?thing=yes');
 
             expect(baseView.load).not.toHaveBeenCalled();
         });

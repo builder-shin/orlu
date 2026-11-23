@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 // this enables creating a .venv file in /detox to handle the environment variables
@@ -27,14 +27,14 @@ export const hasThreeDistinctServers = hasSecondServer &&
     siteThreeUrl !== siteOneUrl &&
     siteThreeUrl !== siteTwoUrl;
 export const smtpUrl = process.env.SMTP_URL || 'http://127.0.0.1:9001';
-export const adminEmail = process.env.ADMIN_EMAIL || 'sysadmin@sample.mattermost.com';
+export const adminEmail = process.env.ADMIN_EMAIL || 'sysadmin@sample.orlu.com';
 export const adminUsername = process.env.ADMIN_USERNAME || 'sysadmin';
 export const adminPassword = process.env.ADMIN_PASSWORD || 'Sys@dmin-sample1';
 export const ldapServer = process.env.LDAP_SERVER || '127.0.0.1';
 export const ldapPort = process.env.LDAP_PORT || 389;
 export const webhookBaseUrl = (() => {
     // A soft-failed sidecar writes an empty WEBHOOK_BASE_URL. Do not fall back to localhost —
-    // it looks healthy locally while Mattermost cloud cannot reach the tunnel.
+    // it looks healthy locally while Orlu cloud cannot reach the tunnel.
     if (process.env.WEBHOOK_SIDECAR_READY === 'false') {
         return '';
     }
@@ -53,7 +53,7 @@ const isTrycloudflareWebhook = webhookBaseUrl.includes('trycloudflare.com');
 export const hasWebhookSidecar = Boolean(webhookBaseUrl);
 
 /**
- * Mattermost Cloud can call back into the sidecar; trycloudflare and loopback CI cannot.
+ * Orlu Cloud can call back into the sidecar; trycloudflare and loopback CI cannot.
  */
 export const hasStableWebhookIngress = Boolean(
     webhookBaseUrl &&

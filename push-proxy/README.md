@@ -1,4 +1,4 @@
-# Mattermost Push Proxy ![CircleCI branch](https://img.shields.io/circleci/project/github/mattermost/mattermost-push-proxy/master.svg)
+# Orlu Push Proxy ![CircleCI branch](https://img.shields.io/circleci/project/github/orlu/orlu-push-proxy/master.svg)
 
 See https://developers.mattermost.com/contribute/mobile/push-notifications/service/
 
@@ -15,7 +15,7 @@ No changes to the standard `apple_rn` / `apple_rnbeta` entries are required.
 
 # How to Release
 
-To trigger a release of Mattermost Push-Proxy, follow these steps:
+To trigger a release of Orlu Push-Proxy, follow these steps:
 
 1. **For Patch Release:** Run the following command:
     ```

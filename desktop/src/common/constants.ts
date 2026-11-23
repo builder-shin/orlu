@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {DownloadedItem, DownloadItemTypeEnum} from 'types/downloads';
@@ -19,7 +19,9 @@ export const UPDATE_DOWNLOAD_ITEM: Omit<DownloadedItem, 'filename' | 'state'> = 
 };
 
 export const MAILTO_PREFIX = 'mailto:';
-export const MATTERMOST_PROTOCOL = 'mattermost';
+
+// 웹앱의 '앱에서 열기' 링크와 데스크톱 로그인 복귀가 이 스킴(orlu://)을 쓴다
+export const ORLU_PROTOCOL = 'orlu';
 
 // Regular expressions
 export const REGEX_EMAIL = /[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*/; // based on W3C input type email regex

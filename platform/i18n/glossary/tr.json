@@ -1,6 +1,6 @@
 {
-  "Mattermost": {
-    "target": "Mattermost"
+  "Orlu": {
+    "target": "Orlu"
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
@@ -10,8 +10,8 @@
     "target": "Team Edition",
     "note": "Existing strings use 'Team sürümü' in running text; keep 'Team' in English, never translate it as 'Takım' here."
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud"
+  "Orlu Cloud": {
+    "target": "Orlu Cloud"
   },
   "Channels": {
     "target": "Channels",

@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {type ClientHeaders, getOrCreateWebSocketClient, type WebSocketClientInterface, WebSocketReadyState} from '@mattermost/react-native-network-client';
@@ -149,7 +149,7 @@ export default class WebSocketClient {
 
             // Add shared password header if available, only over TLS
             if (this.preauthSecret && isSecureUrl(this.url)) {
-                headers[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET] = this.preauthSecret;
+                headers[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET] = this.preauthSecret;
                 logDebug('WebSocket: Added shared password header for', this.serverUrl);
             }
 

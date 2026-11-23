@@ -20,7 +20,7 @@ function myValue(state = myValueDefault, action) {
 }
 ```
 
-Most reducers used by Mattermost Redux are simple like the one above in that they only affect a single part of the store. These can be easily composed using Redux's [`combineReducers`](https://redux.js.org/api-reference/combinereducers) function to make a more complex data store.
+Most reducers used by Orlu Redux are simple like the one above in that they only affect a single part of the store. These can be easily composed using Redux's [`combineReducers`](https://redux.js.org/api-reference/combinereducers) function to make a more complex data store.
 
 ```javascript
 function myStringValue(state = '', action) {
@@ -48,7 +48,7 @@ export const combineReducers({
 });
 ```
 
-`combineReducers` can be nested further to make up the complex data store as used by Mattermost Redux.
+`combineReducers` can be nested further to make up the complex data store as used by Orlu Redux.
 
 ## Avoiding mutating the store
 
@@ -104,4 +104,4 @@ function myOtherValue(state = {color: 'red', weather: 'rain'}, action) {
 }
 ```
 
-If you accidentally mutate the state, you'll receive an error when Mattermost Redux is running in development mode.
+If you accidentally mutate the state, you'll receive an error when Orlu Redux is running in development mode.

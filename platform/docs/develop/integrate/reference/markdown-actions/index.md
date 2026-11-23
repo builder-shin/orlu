@@ -6,7 +6,7 @@ sidebar_position: 45
 ---
 
 :::note[Part of the Interactive Messages framework]
-Markdown action buttons are one binding surface in the Interactive Messages framework alongside [Mattermost Blocks](/developers/integrate/reference/mm-blocks). All surfaces share the same `mm_blocks_actions` action registry.
+Markdown action buttons are one binding surface in the Interactive Messages framework alongside [Orlu Blocks](/developers/integrate/reference/mm-blocks). All surfaces share the same `mm_blocks_actions` action registry.
 :::
 
 Use markdown action buttons to add inline, in-text affordances to a post — without using a message attachment. They're useful when:
@@ -15,7 +15,7 @@ Use markdown action buttons to add inline, in-text affordances to a post — wit
 - An integration wants to mix narrative text and action affordances in the same post body.
 - The visual weight of a full message attachment isn't warranted.
 
-For block-style buttons and menus, see [Mattermost Blocks](/developers/integrate/reference/mm-blocks). For legacy attachment actions, see [interactive messages](/developers/integrate/plugins/interactive-messages).
+For block-style buttons and menus, see [Orlu Blocks](/developers/integrate/reference/mm-blocks). For legacy attachment actions, see [interactive messages](/developers/integrate/plugins/interactive-messages).
 
 ## How it works
 
@@ -41,7 +41,7 @@ A markdown action has two parts:
    }
    ```
 
-The client renders the link as a button. Clicking it dispatches a request to the Mattermost server, which forwards the call to the integration's `url` along with merged query parameters and any server-side context.
+The client renders the link as a button. Clicking it dispatches a request to the Orlu server, which forwards the call to the integration's `url` along with merged query parameters and any server-side context.
 
 ## Example post payload
 
@@ -181,7 +181,7 @@ The diagram below describes the lifecycle of a single click on a markdown action
 ```mermaid
 sequenceDiagram
     participant Integration
-    participant Server as Mattermost server
+    participant Server as Orlu server
     participant Client
     Integration->>Server: Create post (mmaction link + mm_blocks_actions)
     Server->>Server: Validate post and store action registry
@@ -195,14 +195,14 @@ sequenceDiagram
 ```
 
 1. **Integration** creates a post with an `mmaction://<id>` link and a matching `mm_blocks_actions[<id>]` entry.
-2. **Mattermost server** validates the post (`mm_blocks_actions` schema and limits) and stores it.
+2. **Orlu server** validates the post (`mm_blocks_actions` schema and limits) and stores it.
 3. **Client** renders the link as a button. Clicking it dispatches `POST /api/v4/posts/{post_id}/actions/{action_id}` with the link's query string in the request body.
-4. **Mattermost server** looks up `mm_blocks_actions[<id>]`, merges the registry's static `query` with the request body's query (request body wins on conflict), merges the result into the action URL's query string, and POSTs the integration endpoint.
+4. **Orlu server** looks up `mm_blocks_actions[<id>]`, merges the registry's static `query` with the request body's query (request body wins on conflict), merges the result into the action URL's query string, and POSTs the integration endpoint.
 5. **Integration** responds with a standard post-action response.
 
 ## Receiving action callbacks
 
-When a user clicks a markdown action button, the Mattermost server sends an HTTP POST request to the `url` configured in the matching `mm_blocks_actions` entry. The request body follows the same `PostActionIntegrationRequest` shape used by [Mattermost Blocks](/developers/integrate/reference/mm-blocks) and legacy [message attachment](/developers/integrate/reference/message-attachments) buttons — the integration responds with the same post-action response format.
+When a user clicks a markdown action button, the Orlu server sends an HTTP POST request to the `url` configured in the matching `mm_blocks_actions` entry. The request body follows the same `PostActionIntegrationRequest` shape used by [Orlu Blocks](/developers/integrate/reference/mm-blocks) and legacy [message attachment](/developers/integrate/reference/message-attachments) buttons — the integration responds with the same post-action response format.
 
 ## Updating and removing actions
 
@@ -243,7 +243,7 @@ Markdown action buttons follow the same security model as message attachment act
 
 ## See also
 
-- [Mattermost Blocks](/developers/integrate/reference/mm-blocks) — block-based buttons, menus, and layout.
+- [Orlu Blocks](/developers/integrate/reference/mm-blocks) — block-based buttons, menus, and layout.
 - [Interactive messages](/developers/integrate/plugins/interactive-messages) — overview and legacy attachment actions.
 - [Message attachments](/developers/integrate/reference/message-attachments) — broader message format reference.
 - [Incoming webhooks](/developers/integrate/webhooks/incoming) — submitting posts via webhooks.

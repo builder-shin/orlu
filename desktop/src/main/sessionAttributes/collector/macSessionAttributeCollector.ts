@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import os from 'os';
@@ -146,7 +146,7 @@ export class MacSessionAttributeCollector extends SessionAttributeCollector {
             if (!this.bindings) {
                 return '';
             }
-            const prefsName = this.createCfString('mattermost-desktop');
+            const prefsName = this.createCfString('orlu-desktop');
             if (prefsName) {
                 release.push(prefsName);
             }
@@ -217,7 +217,7 @@ export class MacSessionAttributeCollector extends SessionAttributeCollector {
             if (!this.bindings) {
                 return '';
             }
-            const storeName = this.createCfString('mattermost-desktop');
+            const storeName = this.createCfString('orlu-desktop');
             if (storeName) {
                 release.push(storeName);
             }

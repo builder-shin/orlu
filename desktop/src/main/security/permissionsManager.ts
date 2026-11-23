@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {
@@ -28,7 +28,7 @@ import Config from 'common/config';
 import {migratePermissions} from 'common/config/migrationPreferences';
 import JsonFileManager from 'common/JsonFileManager';
 import {Logger} from 'common/log';
-import type {MattermostServer} from 'common/servers/MattermostServer';
+import type {OrluServer} from 'common/servers/OrluServer';
 import {isTrustedURL, parseURL} from 'common/utils/url';
 import {t} from 'common/utils/util';
 import ViewManager from 'common/views/viewManager';
@@ -101,11 +101,11 @@ export class PermissionsManager extends JsonFileManager<PermissionsByOrigin> {
         ));
     };
 
-    getForServer = (server: MattermostServer): Permissions | undefined => {
+    getForServer = (server: OrluServer): Permissions | undefined => {
         return this.getValue(server.url.origin);
     };
 
-    setForServer = (server: MattermostServer, permissions: Permissions) => {
+    setForServer = (server: OrluServer, permissions: Permissions) => {
         if (permissions.media?.allowed && (process.platform === 'win32' || process.platform === 'darwin')) {
             this.checkMediaAccess('microphone');
             this.checkMediaAccess('camera');

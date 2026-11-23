@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import os from 'node:os';
@@ -66,7 +66,7 @@ export async function requestTrialLicense() {
             users: 100,
             contact_name: admin.first_name + ' ' + admin.last_name,
             contact_email: admin.email,
-            company_name: 'Mattermost Playwright E2E Tests',
+            company_name: 'Orlu Playwright E2E Tests',
             company_size: '101-250',
             company_country: 'United States',
         });

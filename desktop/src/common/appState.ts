@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {EventEmitter} from 'events';
@@ -12,7 +12,7 @@ import {
     UPDATE_APPSTATE_FOR_SERVER_ID,
 } from 'common/communication';
 import {Logger} from 'common/log';
-import type {MattermostServer} from 'common/servers/MattermostServer';
+import type {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import ViewManager from 'common/views/viewManager';
 
@@ -48,7 +48,7 @@ export class AppState extends EventEmitter {
         }
     };
 
-    private handleServerRemoved = (server: MattermostServer) => {
+    private handleServerRemoved = (server: OrluServer) => {
         this.expired.delete(server.id);
         this.pendingModals.delete(server.id);
         this.mentionsPerServer.delete(server.id);

@@ -6,15 +6,15 @@ import Inc1_sso_saml_faq from './sso-saml-faq.mdx';
 
 <PlanAvailability slug="all-commercial" />
 
-The following process provides steps to configure SAML with Keycloak for Mattermost.
+The following process provides steps to configure SAML with Keycloak for Orlu.
 
 See the [supported SAML encryption methods](/administration-guide/configure/authentication-configuration-settings#supported-saml-encryption-methods) in the authentication configuration settings documentation.
 
-## Set up Keycloak for Mattermost SSO
+## Set up Keycloak for Orlu SSO
 
 <Note>
 
-This was tested with Keycloak v26.4.0. We recommend adding Mattermost as a client to your primary realm.
+This was tested with Keycloak v26.4.0. We recommend adding Orlu as a client to your primary realm.
 
 </Note>
 
@@ -22,11 +22,11 @@ This was tested with Keycloak v26.4.0. We recommend adding Mattermost as a clien
 2.  Select **Clients**, then **Create client**. You'll use this client ID in a later step.
 
 > - **Client type**: `SAML`
-> - **Client ID**: `mattermost`
+> - **Client ID**: `orlu`
 
 3.  Click **Next** and update the following values:
 
-> - **Root URL**: `http://your-mattermost-url.com`
+> - **Root URL**: `http://your-orlu-url.com`
 > - **Home URL**: `/login/sso/saml`
 > - **Valid redirect URIs**: `/login/sso/saml`
 
@@ -37,9 +37,9 @@ This was tested with Keycloak v26.4.0. We recommend adding Mattermost as a clien
 > - **Name ID format**: `email`
 > - **Force Name ID format**: **On**
 >
-> ![In Keycloak, create the Mattermost client, specify the Client ID and Client Protocol, then save your changes.](/images/keycloak_1_client_settings.png)
+> ![In Keycloak, create the Orlu client, specify the Client ID and Client Protocol, then save your changes.](/images/keycloak_1_client_settings.png)
 >
-> ![In Keycloak, create the Mattermost client, specify the Client ID and Client Protocol, then save your changes.](/images/keycloak_1_client_settings_2.png)
+> ![In Keycloak, create the Orlu client, specify the Client ID and Client Protocol, then save your changes.](/images/keycloak_1_client_settings_2.png)
 
 6.  Under the **Signature and Encryption** section, update the following values:
 
@@ -52,7 +52,7 @@ This was tested with Keycloak v26.4.0. We recommend adding Mattermost as a clien
 > - **Key Transport Algorithm**: `RSA_OAEP_MGF1P`
 > - **Digest method for RSA-OAEP**: `SHA1`
 >
-> ![In Keycloak, configure the Signature and Encryption settings for the Mattermost client.](/images/keycloak_1_client_signature_encryption.png)
+> ![In Keycloak, configure the Signature and Encryption settings for the Orlu client.](/images/keycloak_1_client_signature_encryption.png)
 >
 > <div class="note">
 >
@@ -62,7 +62,7 @@ This was tested with Keycloak v26.4.0. We recommend adding Mattermost as a clien
 >
 > </div>
 >
-> Earlier versions of this documentation recommended `RSA_SHA1`. Use `RSA_SHA256` instead. [NIST SP 800-131A](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final) set December 31, 2013 as the deadline after which SHA-1 is disallowed for digital signature generation. Revision 2 of that publication, published in March 2019, allows SHA-1 signature generation only where NIST protocol-specific guidance specifically permits it. A Keycloak server running in FIPS mode returns a `500` error when it tries to sign the assertion with `RSA_SHA1`. Mattermost validates `RSA_SHA256`-signed assertions, and Keycloak derives the signature digest method from the signature algorithm you select here.
+> Earlier versions of this documentation recommended `RSA_SHA1`. Use `RSA_SHA256` instead. [NIST SP 800-131A](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final) set December 31, 2013 as the deadline after which SHA-1 is disallowed for digital signature generation. Revision 2 of that publication, published in March 2019, allows SHA-1 signature generation only where NIST protocol-specific guidance specifically permits it. A Keycloak server running in FIPS mode returns a `500` error when it tries to sign the assertion with `RSA_SHA1`. Orlu validates `RSA_SHA256`-signed assertions, and Keycloak derives the signature digest method from the signature algorithm you select here.
 >
 > </div>
 
@@ -86,7 +86,7 @@ This was tested with Keycloak v26.4.0. We recommend adding Mattermost as a clien
 >
 >   </div>
 >
->   Leave **Client signature required** off, as shown above. Mattermost does sign its authentication requests when you enable **Sign Request** in step 4 of the Mattermost section below, but Keycloak validates those signatures only if you also import the Mattermost service provider certificate as a signing key on this tab. Turning **Client signature required** on without importing that certificate causes Keycloak to reject Mattermost's authentication requests.
+>   Leave **Client signature required** off, as shown above. Orlu does sign its authentication requests when you enable **Sign Request** in step 4 of the Orlu section below, but Keycloak validates those signatures only if you also import the Orlu service provider certificate as a signing key on this tab. Turning **Client signature required** on without importing that certificate causes Keycloak to reject Orlu's authentication requests.
 >
 >   </div>
 >
@@ -104,28 +104,28 @@ This was tested with Keycloak v26.4.0. We recommend adding Mattermost as a clien
 >   keytool -importkeystore -srckeystore keystore.bcfks -srcstoretype BCFKS -providerclass org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider -providerpath /path/to/bc-fips-<version>.jar -destkeystore keystore.p12 -deststoretype PKCS12
 >   ```
 >
->   Point `-providerpath` at your Bouncy Castle FIPS JAR. `keytool` prompts for the source and destination store passwords. The converted `keystore.p12` then works with the extraction commands in step 4 of Configure SAML in Mattermost below.
+>   Point `-providerpath` at your Bouncy Castle FIPS JAR. `keytool` prompts for the source and destination store passwords. The converted `keystore.p12` then works with the extraction commands in step 4 of Configure SAML in Orlu below.
 >
 >   Convert the whole keystore as shown above rather than looking for a way to export the key on its own, because `keytool` has no command that exports a private key by itself.
 >
 >   As an alternative, generating the keypair locally and importing only the certificate into Keycloak avoids the keystore conversion entirely, and works on FIPS and non-FIPS servers alike:
 >
 >   ```console
->   openssl req -x509 -newkey rsa:2048 -nodes -days 1095 -subj "/CN=mattermost" -keyout mattermost.key -out mattermost.crt
+>   openssl req -x509 -newkey rsa:2048 -nodes -days 1095 -subj "/CN=orlu" -keyout orlu.key -out orlu.crt
 >   ```
 >
->   Keep `-nodes`, because Mattermost can't read a passphrase-protected private key. Set `-days` explicitly, because it defaults to 30. Keep `-keyout` and `-out`, because without them the certificate goes to standard output and the private key goes to a configuration-dependent default filename.
+>   Keep `-nodes`, because Orlu can't read a passphrase-protected private key. Set `-days` explicitly, because it defaults to 30. Keep `-keyout` and `-out`, because without them the certificate goes to standard output and the private key goes to a configuration-dependent default filename.
 >
->   Import only `mattermost.crt` into the encryption keys section of this tab, then upload both files in step 4 below and skip the `openssl pkcs12` extraction commands, since you already have the files those commands would have produced.
+>   Import only `orlu.crt` into the encryption keys section of this tab, then upload both files in step 4 below and skip the `openssl pkcs12` extraction commands, since you already have the files those commands would have produced.
 >
 >   </div>
 >
 >   Next, click **Export** and update the following values and download the keystore.p12 file.
 >
 >   - **Archive Format**: `PKCS12`
->   - **Key Alias**: `mattermost`
->   - **Key Password**: `mattermost`
->   - **Store Password**: `mattermost`
+>   - **Key Alias**: `orlu`
+>   - **Key Password**: `orlu`
+>   - **Store Password**: `orlu`
 >
 >   ![In Keycloak, on the Keys tab, generate new keys, export using the values documented, then select Download.](/images/keycloak_2_saml_keys_2.png)
 
@@ -133,7 +133,7 @@ This was tested with Keycloak v26.4.0. We recommend adding Mattermost as a clien
 
     First we add the predefined mappers for email, first name, and last name.
 
-    1.  Select **mattermost-dedicated**
+    1.  Select **orlu-dedicated**
     2.  Click **Add predefined mapper**
     3.  Select the **X500 email**, **X500 givenName**, and **X500 surname** attributes.
     4.  Click **Add**.
@@ -154,7 +154,7 @@ This was tested with Keycloak v26.4.0. We recommend adding Mattermost as a clien
 
 <Note>
 
-If you're planning to sync your SAML users with LDAP within Mattermost, the ID value used here must match with your Mattermost LDAP `ID Attribute`.
+If you're planning to sync your SAML users with LDAP within Orlu, the ID value used here must match with your Orlu LDAP `ID Attribute`.
 
 </Note>
 
@@ -169,58 +169,58 @@ Once done your Mappers should look like this:
 
     ![Within your Realm, select Realm Settings. At the bottom of the General tab, you should see a SAML 2.0 Identify Provider Metadata endpoint. Copy this URL for the next step.](/images/keycloak_5_export_metadata.png)
 
-## Configure SAML in Mattermost
+## Configure SAML in Orlu
 
-1.  In the Mattermost **System Console** go to **Authentication \> SAML**.
+1.  In the Orlu **System Console** go to **Authentication \> SAML**.
 
 2.  Set the **Identity Provider Metadata URL** to the value you copied from the step above and select **Get SAML Metadata from IdP**. The metadata import will populate fields related to your Keycloak configuration.
 
-    If you have any issues with this import, you can check the `mattermost.log` file for more information. [Enable debug logging](/administration-guide/manage/logging#how-do-i-enable-debug-logging) and try again.
+    If you have any issues with this import, you can check the `orlu.log` file for more information. [Enable debug logging](/administration-guide/manage/logging#how-do-i-enable-debug-logging) and try again.
 
-    > ![In Mattermost, configure SAML in the System Console by going to Authentication \> SAML. Set the Identity Provider Metadata URL to the value you copied in the previous step. When you select Get SAML Metadata from IdP, fields related to your Keycloak configuration are populated.](/images/keycloak_6_get_metadata.png)
+    > ![In Orlu, configure SAML in the System Console by going to Authentication \> SAML. Set the Identity Provider Metadata URL to the value you copied in the previous step. When you select Get SAML Metadata from IdP, fields related to your Keycloak configuration are populated.](/images/keycloak_6_get_metadata.png)
 
 <Note>
 
-- If Mattermost does not correctly pull the **Identity Provider Public Certificate** you can manually add it by opening the metadata URL in a browser, copying the certificate value, and use a tool like [OneLogin's X.509 formatter](https://www.samltool.com/format_x509cert.php) that can format the certificate for you. Then save the correctly formatted certificate to a file and upload it to the **Identity Provider Public Certificate** field in the Mattermost System Console.
-- If Mattermost can not pull the metadata and is throwing a connection issue enable debug logging and see if you need to add your Keycloak url to the **Allowed Untrusted Internal Connections** list in the System Console under **Environment \> Developer** and restart the server. See the [Allowed Untrusted Internal Connections](/administration-guide/configure/environment-configuration-settings#allow-untrusted-internal-connections) documentation for details.
+- If Orlu does not correctly pull the **Identity Provider Public Certificate** you can manually add it by opening the metadata URL in a browser, copying the certificate value, and use a tool like [OneLogin's X.509 formatter](https://www.samltool.com/format_x509cert.php) that can format the certificate for you. Then save the correctly formatted certificate to a file and upload it to the **Identity Provider Public Certificate** field in the Orlu System Console.
+- If Orlu can not pull the metadata and is throwing a connection issue enable debug logging and see if you need to add your Keycloak url to the **Allowed Untrusted Internal Connections** list in the System Console under **Environment \> Developer** and restart the server. See the [Allowed Untrusted Internal Connections](/administration-guide/configure/environment-configuration-settings#allow-untrusted-internal-connections) documentation for details.
 
 </Note>
 
 3.  Set the below fields:
 
     - **Verify Signature**: **false**
-    - **Service Provider Login URL**: `http://your-mattermost-url.com/login/sso/saml`
-    - **Service Provider Identifier**: `mattermost`
+    - **Service Provider Login URL**: `http://your-orlu-url.com/login/sso/saml`
+    - **Service Provider Identifier**: `orlu`
 
     The Service Provider Identifier will match the **Client ID** that you configured in the second Keycloak step.
 
-    ![In the System Console, configure SAML as documented, where the Service Provider Identifier matches the Client ID you configured in Keycloak.](/images/keycloak_7_mattermost_config.png)
+    ![In the System Console, configure SAML as documented, where the Service Provider Identifier matches the Client ID you configured in Keycloak.](/images/keycloak_7_orlu_config.png)
 
 4.  Configure the Encryption using the key you downloaded in step 6 of the Keycloak config.
 
     1.  Generate the `.crt` file from the `.p12` file.
 
     ``` console
-    openssl pkcs12 -password pass:mattermost -in keystore.p12 -out mattermost.crt -nodes -legacy
+    openssl pkcs12 -password pass:orlu -in keystore.p12 -out orlu.crt -nodes -legacy
     ```
 
     2.  Generate the `.key` file from the `.p12` file.
 
     ``` console
-    openssl pkcs12 -password pass:mattermost -in keystore.p12 -out mattermost.key -nodes -nocerts -legacy
+    openssl pkcs12 -password pass:orlu -in keystore.p12 -out orlu.key -nodes -nocerts -legacy
     ```
 
-    3.  Upload both of these files within the Mattermost System Console. Make sure to select **Upload**.
+    3.  Upload both of these files within the Orlu System Console. Make sure to select **Upload**.
 
-    > - **Service Provider Private Key**: `mattermost.key`
-    > - **Service Provider Private Certificate**: `mattermost.crt`
+    > - **Service Provider Private Key**: `orlu.key`
+    > - **Service Provider Private Certificate**: `orlu.crt`
     > - **Sign Request**: **true**
     > - **Signature Algorithm**: `RSAwithSHA256`
     > - **Canonicalization Algorithm**: `Exclusive XML Canonicalization 1.0 (omits comments)`
     >
-    > ![In the System Console, upload both the Service Provider Private Key and the Service Provider Private Certificate.](/images/keycloak_8_mattermost_encryption.png)
+    > ![In the System Console, upload both the Service Provider Private Key and the Service Provider Private Certificate.](/images/keycloak_8_orlu_encryption.png)
 
-5.  Set attributes for the SAML Assertions, which will update user information in Mattermost.
+5.  Set attributes for the SAML Assertions, which will update user information in Orlu.
 
     The attributes below are from steps 7 and 8 above. These values must be the **SAML Attribute Name** within Keycloak. See [documentation on SAML configuration settings](/administration-guide/configure/authentication-configuration-settings#saml-20) for more details.
 
@@ -228,31 +228,31 @@ Once done your Mappers should look like this:
     - **Username Attribute**: `username`
     - **Id Attribute**: `id`
 
-    ![Set attributes for the SAML assertions which updates user information in Mattermost.](/images/keycloak_9_mattermost_attributes.png)
+    ![Set attributes for the SAML assertions which updates user information in Orlu.](/images/keycloak_9_orlu_attributes.png)
 
 6.  Select **Save**.
 
-To confirm SAML is working correctly, log out of Mattermost or open Mattermost in a new Incognito Browser Window and select **Sign in with SAML** on the login page and login with an existing Keycloak account.
+To confirm SAML is working correctly, log out of Orlu or open Orlu in a new Incognito Browser Window and select **Sign in with SAML** on the login page and login with an existing Keycloak account.
 
-If you have existing users in Mattermost that are going to be migrated to SAML login, make sure to plan for user migration and update your users accordingly.
+If you have existing users in Orlu that are going to be migrated to SAML login, make sure to plan for user migration and update your users accordingly.
 
-You may also configure SAML for Keycloak by editing `config.json`. Before starting the Mattermost server, edit `config.json` to enable SAML based on [SAML configuration settings](/administration-guide/configure/authentication-configuration-settings#saml-20). You must restart the Mattermost server for the changes to take effect.
+You may also configure SAML for Keycloak by editing `config.json`. Before starting the Orlu server, edit `config.json` to enable SAML based on [SAML configuration settings](/administration-guide/configure/authentication-configuration-settings#saml-20). You must restart the Orlu server for the changes to take effect.
 
 ## Configuing a SAML user as a Guest in Keycloak
 
-1.  In Mattermost, go to **System Console \> Authentication \> SAML**.
+1.  In Orlu, go to **System Console \> Authentication \> SAML**.
 
 2.  Set the **Guest Attribute** to designate which SAML users are guests.
 
-    ![In Mattermost, configure the SAML guest attribute](/images/mm-guset-config.png)
+    ![In Orlu, configure the SAML guest attribute](/images/mm-guset-config.png)
 
 3.  In the Keycloak administration interface, add a user attribute mapper for guests.
 
 > 1.  Select **Clients** from the LHS menu.
-> 2.  Select **mattermost** from the list.
+> 2.  Select **orlu** from the list.
 >
 > > - Select the *Client Scopes* tab
-> > - Select *mattermost dedicated* from the list of scopes
+> > - Select *orlu dedicated* from the list of scopes
 > > - Click the *Add mapper* drop down and select *By configuration*
 > > - Select *User Attribute* on the model that opens
 > > - Add values for *Name*, *User Attribute* and *SAML Attribute Name* as shown

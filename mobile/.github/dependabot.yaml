@@ -5,7 +5,7 @@ updates:
      - "/.github/workflows"
      - "/.github/actions/**/*"
     reviewers:
-      - "mattermost/core-build-engineers"
+      - "orlu/core-build-engineers"
     open-pull-requests-limit: 5
     groups:
       Github Actions updates:

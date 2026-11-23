@@ -53,7 +53,7 @@ We include an `afterPack` script to run functions after the application is built
 
 In order to generate signed builds of the application for Windows and macOS, you'll need a certificate file for each of the operating systems.
 
-These files are under control of Mattermost and aren't generally distributed, but you can obtain your own certificate and sign the app yourself if necessary.
+These files are under control of Orlu and aren't generally distributed, but you can obtain your own certificate and sign the app yourself if necessary.
 
 For macOS, you'll need a valid `Mac Developer` or `Developer ID Application` certificate from the Apple Developer Program.
 

@@ -5,7 +5,7 @@ title: "Chinese, Japanese and Korean search"
 
 <Important>
 
-Starting on Mattermost v11.5, searching for Chinese, Japanese or Korean (CJK) characters can be enabled with the [feature flag](https://docs.mattermost.com/developers/contribute/more-info/server/feature-flags/#changing-feature-flag-values) `MM_FEATUREFLAGS_CJKSEARCH`.
+Starting on Orlu v11.5, searching for Chinese, Japanese or Korean (CJK) characters can be enabled with the [feature flag](https://docs.mattermost.com/developers/contribute/more-info/server/feature-flags/#changing-feature-flag-values) `MM_FEATUREFLAGS_CJKSEARCH`.
 
 The general recommendation of [using either Elasticsearch or Opensearch once the server reaches 2.5 million posts](https://docs.mattermost.com/administration-guide/scale/enterprise-search.html#do-i-need-to-use-elasticsearch-or-aws-opensearch) still applies.
 
@@ -19,7 +19,7 @@ Below is additional information on how to configure the database for different l
 
 ## 中文 / Chinese
 
-尽管在 Mattermost 8.0 更新后，官方推荐为了更好的性能请使用 PostgreSQL 作为后端数据库。
+尽管在 Orlu 8.0 更新后，官方推荐为了更好的性能请使用 PostgreSQL 作为后端数据库。
 
 但就目前而言，使用 MySQL 能够更容易的实现中文语言的全文搜索功能，在妥善配置 ngram 后，根据官方数据库构造重新生成索引即可达成。 具体的操作方式，可参考： [Cannot search CJK contents](https://github.com/mattermost/mattermost/issues/2033#issuecomment-182336690)。
 
@@ -61,7 +61,7 @@ SCWS_HOME=/usr/local/scws make && make install
 
 <Note>
 
-自 Mattermost 6.0 起，官方已不再使用 mattermost/mattermost-prod-db 作为数据库镜像，你可以直接使用安装在服务器上的 PostgreSQL 数据库，或者使用 PostgreSQL 官方的 Docker 镜像。
+自 Orlu 6.0 起，官方已不再使用 orlu/orlu-prod-db 作为数据库镜像，你可以直接使用安装在服务器上的 PostgreSQL 数据库，或者使用 PostgreSQL 官方的 Docker 镜像。
 
 如果使用 Docker 镜像作为数据库，可以预先执行以下命令，安装依赖（请根据实际的 PostgreSQL 版本选择）。
 
@@ -95,13 +95,13 @@ ALTER TEXT SEARCH CONFIGURATION simple_zh_cfg ADD MAPPING FOR n,v,a,i,e,l WITH s
 
 <Note>
 
-配置完成后，需根据 Mattermost 官方仓库中的 SQL 建表语句重新创建索引，方可正式启用中文语言的全文搜索功能。
+配置完成后，需根据 Orlu 官方仓库中的 SQL 建表语句重新创建索引，方可正式启用中文语言的全文搜索功能。
 
 未尽事宜，可以参考以下链接：
 
 - SCWS 官方文档
 - [Zhparser 官方文档](https://github.com/amutu/zhparser/blob/master/README.md)
-- [Mattermost 建表语句](https://github.com/mattermost/mattermost/tree/master/server/channels/db/migrations/postgres)
+- [Orlu 建表语句](https://github.com/mattermost/mattermost/tree/master/server/channels/db/migrations/postgres)
 
 </Note>
 
@@ -111,7 +111,7 @@ ALTER TEXT SEARCH CONFIGURATION simple_zh_cfg ADD MAPPING FOR n,v,a,i,e,l WITH s
 
 ### 検索設定
 
-Mattermost で日本語検索をするためにはデータベースの設定変更が必要です
+Orlu で日本語検索をするためにはデータベースの設定変更が必要です
 
 - [MySQL](/deployment-guide/software-hardware-requirements#database-software)
 - [Postgres](/deployment-guide/software-hardware-requirements#database-software)
@@ -120,7 +120,7 @@ Mattermost で日本語検索をするためにはデータベースの設定変
 
 ### ガイド
 
-Qiita上で Mattermost のインストールおよび構成のガイドを提供しています。詳細については、\`こちら \[https://qiita.com/tags/mattermost\](https://qiita.com/tags/mattermost\)\`\_ をご覧ください。
+Qiita上で Orlu のインストールおよび構成のガイドを提供しています。詳細については、\`こちら \[https://qiita.com/tags/orlu\](https://qiita.com/tags/orlu\)\`\_ をご覧ください。
 
 ## 한국어 / Korean
 

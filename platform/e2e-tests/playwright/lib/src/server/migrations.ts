@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {Client4} from '@mattermost/client';
@@ -26,7 +26,7 @@ async function isPhase2MigrationCompleted(client: Client4): Promise<boolean> {
 
 // The server's scheduler only starts the migration 60s after boot; create the job now unless one is already queued.
 async function startPhase2Migration(client: Client4): Promise<void> {
-    if (!testConfig.mattermostContainerId) {
+    if (!testConfig.orluContainerId) {
         return;
     }
 

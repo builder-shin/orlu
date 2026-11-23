@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {duration, expect, test} from '@mattermost/playwright-lib';
@@ -7,13 +7,13 @@ import {runLdapSyncAndWait} from './ldap_sync_wait';
 
 /**
  * @objective Verify that when EnableSyncWithLdap is on and a synced user is removed from LDAP,
- * running an LDAP sync deactivates their Mattermost account.
+ * running an LDAP sync deactivates their Orlu account.
  *
  * @precondition
  * Keycloak and OpenLDAP running, with matching users in both directories.
  */
 test(
-    'MM-T3665 removing a synced user from LDAP deactivates their Mattermost account on sync',
+    'MM-T3665 removing a synced user from LDAP deactivates their Orlu account on sync',
     {tag: '@saml'},
     async ({pw}) => {
         await pw.ensureLicense();

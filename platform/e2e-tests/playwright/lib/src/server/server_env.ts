@@ -1,10 +1,10 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {test} from '@playwright/test';
 
 import {SUBPATH_DEFAULT} from '../containers/constants';
-import {bootEnvMatches, restartMattermostContainer} from '../containers/stack';
+import {bootEnvMatches, restartOrluContainer} from '../containers/stack';
 
 import {getAdminClient} from './init';
 
@@ -16,7 +16,7 @@ import {disableTlsVerificationForSelfSignedProxy} from '@/util';
  * settings that can't be changed via patchConfig on a running server.
  *
  * Only checks bootEnvOverrides bookkeeping, not the server's actual reported config, so keys
- * always recomputed by structuralEnv() (mattermost_container.ts) win over this regardless — a
+ * always recomputed by structuralEnv() (orlu_container.ts) win over this regardless — a
  * caller touching one of those needs its own post-restart check.
  */
 export async function ensureServerEnv(key: string, value: string): Promise<void> {
@@ -28,7 +28,7 @@ export async function ensureServerEnv(key: string, value: string): Promise<void>
     try {
         const env = {[key]: value};
         if (!bootEnvMatches(env)) {
-            await restartMattermostContainer(env);
+            await restartOrluContainer(env);
         }
     } catch (error) {
         test.skip(true, `Skipping test - server env "${key}" restart failed: ${String(error)}`);
@@ -46,14 +46,14 @@ export async function ensureInternalSiteUrl(): Promise<void> {
         return;
     }
 
-    await restartMattermostContainer({MM_SERVICESETTINGS_SITEURL: testConfig.internalBaseURL});
+    await restartOrluContainer({MM_SERVICESETTINGS_SITEURL: testConfig.internalBaseURL});
 }
 
 /**
  * Restarts the server with ServiceSettings.SiteURL set to the host-reachable baseURL, if it
  * isn't already, and confirms the running server reports that value, skipping the test otherwise.
  *
- * This persists once set: restartMattermostContainer() merges env, so every spec sharing this
+ * This persists once set: restartOrluContainer() merges env, so every spec sharing this
  * reused server afterward also sees the host-facing SiteURL. Only call this when a spec genuinely
  * needs a host-reachable SiteURL. Undo with ensureInternalSiteUrl().
  */
@@ -66,7 +66,7 @@ export async function ensureSiteUrl(): Promise<void> {
     try {
         const env = {MM_SERVICESETTINGS_SITEURL: testConfig.baseURL};
         if (!bootEnvMatches(env)) {
-            await restartMattermostContainer(env);
+            await restartOrluContainer(env);
         }
 
         const {adminClient} = await getAdminClient();

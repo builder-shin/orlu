@@ -1,10 +1,10 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 
-import {restartMattermostContainer} from '../containers/stack';
+import {restartOrluContainer} from '../containers/stack';
 import {logTestcontainers} from '../containers/log';
 
 import {getAdminClient} from './init';
@@ -15,7 +15,7 @@ import {duration} from '@/util';
 const execFileAsync = promisify(execFile);
 
 /**
- * Swaps the running Testcontainers-managed Mattermost server to `image`, keeping the same
+ * Swaps the running Testcontainers-managed Orlu server to `image`, keeping the same
  * network and Postgres database — i.e. an in-place upgrade (or downgrade) test scenario.
  *
  * Unlike ensureFeatureFlag()/ensureMinio()/etc., which skip the test on a failed precondition
@@ -32,20 +32,20 @@ export async function upgradeServerImage(image: string, extraEnv: Record<string,
     logTestcontainers(`upgrade swap: ${fromImage} → ${image}`);
 
     testConfig.serverImage = image;
-    await restartMattermostContainer(extraEnv);
+    await restartOrluContainer(extraEnv);
     await assertRunningContainerImage(image);
     await waitForServerApiReady();
     logTestcontainers(`upgrade swap complete — server ready at ${testConfig.baseURL} (${image}).`);
 }
 
 async function assertRunningContainerImage(expectedImage: string): Promise<void> {
-    if (!testConfig.mattermostContainerId) {
-        throw new Error('Missing Mattermost container id after image swap.');
+    if (!testConfig.orluContainerId) {
+        throw new Error('Missing Orlu container id after image swap.');
     }
 
     const {stdout} = await execFileAsync('docker', [
         'inspect',
-        testConfig.mattermostContainerId,
+        testConfig.orluContainerId,
         '--format',
         '{{.Config.Image}}',
     ]);

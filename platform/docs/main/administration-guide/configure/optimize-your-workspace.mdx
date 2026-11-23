@@ -1,5 +1,5 @@
 ---
-title: "Optimize your Mattermost workspace"
+title: "Optimize your Orlu workspace"
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
@@ -13,9 +13,9 @@ System admins can access their workspace optimization page in the System Console
 
 ## How is the overall score calculated?
 
-The highest score possible is 100. Your score is calculated based on the type of issue reported and the level of potential security risk introduced to your Mattermost deployment if ignored.
+The highest score possible is 100. Your score is calculated based on the type of issue reported and the level of potential security risk introduced to your Orlu deployment if ignored.
 
-Each item on the dashboard is calculated based on its individual impact score. These differ depending on whether they're problems, warnings, or suggestions. For example, if SSL encryption isn't configured in your workspace, Mattermost reports that as a problem, which reduces your score until it's addressed.
+Each item on the dashboard is calculated based on its individual impact score. These differ depending on whether they're problems, warnings, or suggestions. For example, if SSL encryption isn't configured in your workspace, Orlu reports that as a problem, which reduces your score until it's addressed.
 
 Warnings impact your score less than problems, and suggestions have the least impact on your score.
 
@@ -40,9 +40,9 @@ The following optimization areas can alert you to workspace suggestions, warning
 </thead>
 <tbody>
 <tr>
-<td>Mattermost release</td>
-<td>Are you on the latest Mattermost release?</td>
-<td><p>You're notified when updates are available.</p><p>See the <a href={useBaseUrl('/administration-guide/upgrade/upgrading-mattermost-server')}>Upgrade Mattermost</a> product documentation for details on upgrading your workspace.</p></td>
+<td>Orlu release</td>
+<td>Are you on the latest Orlu release?</td>
+<td><p>You're notified when updates are available.</p><p>See the <a href={useBaseUrl('/administration-guide/upgrade/upgrading-orlu-server')}>Upgrade Orlu</a> product documentation for details on upgrading your workspace.</p></td>
 </tr>
 <tr>
 <td>Configuration issues</td>
@@ -55,7 +55,7 @@ The following optimization areas can alert you to workspace suggestions, warning
 </tr>
 <tr>
 <td>Workspace access</td>
-<td>Is the Mattermost workspace accessible to users?</td>
+<td>Is the Orlu workspace accessible to users?</td>
 <td>If your web server settings don't pass a live URL test, your workspace may not be accessible to others. See the <a href={useBaseUrl('/administration-guide/configure/environment-configuration-settings#web-server')}>Web server configuration settings</a> product documentation to learn more.</td>
 </tr>
 <tr>

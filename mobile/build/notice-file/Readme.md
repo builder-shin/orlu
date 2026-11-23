@@ -18,11 +18,11 @@ referenced at `devDependencies` section, pipeline will add those dependency lice
 Sample:
 
 ```
-title: "Mattermost Mobile"
-copyright: "© 2016-present Mattermost, Inc.  All Rights Reserved.  See LICENSE.txt for license information."
-description: "This document includes a list of open source components used in Mattermost Mobile, including those that have been modified."
+title: "Orlu Mobile"
+copyright: "© 2016-present Orlu, Inc.  All Rights Reserved.  See LICENSE.txt for license information."
+description: "This document includes a list of open source components used in Orlu Mobile, including those that have been modified."
 reviewers: 
-  - mattermost/release-managers
+  - orlu/release-managers
   - enahum
 search:
   - "package.json"

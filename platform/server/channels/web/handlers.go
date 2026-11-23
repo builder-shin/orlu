@@ -478,8 +478,9 @@ const (
 
 // GetOriginClient returns the device from which the provided request was issued. The algorithm roughly looks like:
 // - If the URL contains the query mobilev2=true, then it's mobile
-// - If the first field of the user agent starts with either "rnbeta" or "Mattermost", then it's mobile
-// - If the last field of the user agent starts with "Mattermost", then it's desktop
+// - If the first field of the user agent starts with "rnbeta", "Orlu" or "Mattermost", then it's mobile
+// - If the last field of the user agent starts with "Orlu" or "Mattermost", then it's desktop
+// (이름을 바꾸기 전에 설치한 orlu 앱은 Mattermost 이름을 보낸다)
 // - Otherwise, it's web
 func GetOriginClient(r *http.Request) OriginClient {
 	userAgent := r.Header.Get("User-Agent")
@@ -496,12 +497,13 @@ func GetOriginClient(r *http.Request) OriginClient {
 
 	// Is mobile pre v2?
 	clientAgent := fields[0]
-	if strings.HasPrefix(clientAgent, "rnbeta") || strings.HasPrefix(clientAgent, "Mattermost") {
+	if strings.HasPrefix(clientAgent, "rnbeta") || strings.HasPrefix(clientAgent, "Orlu") || strings.HasPrefix(clientAgent, "Mattermost") {
 		return OriginClientMobile
 	}
 
 	// Is desktop?
-	if strings.HasPrefix(fields[len(fields)-1], "Mattermost") {
+	lastField := fields[len(fields)-1]
+	if strings.HasPrefix(lastField, "Orlu") || strings.HasPrefix(lastField, "Mattermost") {
 		return OriginClientDesktop
 	}
 

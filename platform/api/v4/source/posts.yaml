@@ -1076,7 +1076,7 @@
                 $ref: "#/components/schemas/AppError"
         "502":
           description: The upstream integration returned a 5xx (other than 503).
-            Surfaced as Bad Gateway because the failure is upstream of Mattermost.
+            Surfaced as Bad Gateway because the failure is upstream of Orlu.
           content:
             application/json:
               schema:

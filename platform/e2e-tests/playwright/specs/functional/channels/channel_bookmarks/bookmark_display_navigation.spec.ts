@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {expect, test, testConfig} from '@mattermost/playwright-lib';
@@ -12,7 +12,7 @@ test('MM-T5609 displays the bookmarks bar correctly with an announcement banner'
     const {adminClient, team, user, userClient} = await pw.initSetup();
     const channel = await adminClient.createPublicChannel(team.id, `Banner ${pw.random.id()}`);
     await adminClient.addToChannel(user.id, channel.id);
-    await createLinkBookmark(userClient, channel.id, 'Mattermost Community', 'https://community.mattermost.com');
+    await createLinkBookmark(userClient, channel.id, 'Orlu Community', 'https://community.mattermost.com');
     const bannerText = `Announcement ${pw.random.id()}`;
 
     // # Enable an announcement banner above a channel with a bookmark
@@ -29,11 +29,11 @@ test('MM-T5609 displays the bookmarks bar correctly with an announcement banner'
     // * Verify both the announcement and bookmark display correctly
     await expect(page.getByText(bannerText, {exact: true})).toBeVisible();
     await channelsPage.channelBookmarksBar.toBeVisible();
-    await expect(channelsPage.channelBookmarksBar.getBookmark('Mattermost Community')).toBeVisible();
+    await expect(channelsPage.channelBookmarksBar.getBookmark('Orlu Community')).toBeVisible();
 });
 
 /**
- * @objective Verify external bookmarks open in a new tab and internal bookmarks navigate within Mattermost.
+ * @objective Verify external bookmarks open in a new tab and internal bookmarks navigate within Orlu.
  */
 test('MM-T5611 opens external and internal bookmark links', {tag: '@channels'}, async ({pw}) => {
     // # Create external and internal link bookmarks
@@ -61,7 +61,7 @@ test('MM-T5611 opens external and internal bookmark links', {tag: '@channels'}, 
 
     // # Open the internal bookmark
     await channelsPage.channelBookmarksBar.getBookmark('Town Square').click();
-    // * Verify it navigates to Town Square in Mattermost
+    // * Verify it navigates to Town Square in Orlu
     await expect.poll(() => page.url()).toContain(`/${team.name}/channels/town-square`);
 });
 

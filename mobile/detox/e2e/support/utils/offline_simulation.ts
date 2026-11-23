@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {execSync} from 'child_process';
@@ -17,7 +17,7 @@ const ONLINE_VERIFY_TIMEOUT_MS = 30_000;
 const wait = async (ms: number): Promise<void> => {
     await new Promise((resolve) => setTimeout(resolve, ms));
 };
-const PFCTL_ANCHOR = 'com.apple/000.mattermostE2E';
+const PFCTL_ANCHOR = 'com.apple/000.orluE2E';
 
 let pfWasEnabled: boolean | null = null;
 let pfEnabledByUs = false;

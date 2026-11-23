@@ -3,7 +3,7 @@ title: "Enterprise roll-out checklist"
 ---
 <PlanAvailability slug="ent-plus" />
 
-This checklist is intended to serve as a guide to Enterprises who are rolling out Mattermost to thousands of users.
+This checklist is intended to serve as a guide to Enterprises who are rolling out Orlu to thousands of users.
 
 ## Checklist overview
 
@@ -12,10 +12,10 @@ This checklist is intended to serve as a guide to Enterprises who are rolling ou
 - [1. Define the roll out project](#1-define-the-roll-out-project)
 - [2. Validate essential security and compliance requirements](#2-validate-essential-security-and-compliance-requirements)
 - [3. Create development, staging, and production environments](#3-create-development-staging-and-production-environments)
-- [4. Configure and customize your Mattermost site](#4-configure-and-customize-your-mattermost-site)
+- [4. Configure and customize your Orlu site](#4-configure-and-customize-your-orlu-site)
 - [5. Test production performance and redundancy](#5-test-production-performance-and-redundancy)
 
-### Roll out Mattermost
+### Roll out Orlu
 
 - [1. Define your team and channel strategy](#1-define-your-team-and-channel-strategy)
 - [2. Enable key integrations](#2-enable-key-integrations)
@@ -55,7 +55,7 @@ Much of the preparation work is focused on ensuring the environment is deployed 
 
 #### 2. Validate essential security and compliance requirements
 
-- Review Mattermost security features
+- Review Orlu security features
 
 > - Resource: [https://docs.mattermost.com/security-guide/security-guide-index.html](https://docs.mattermost.com/security-guide/security-guide-index.html)
 
@@ -75,7 +75,7 @@ Much of the preparation work is focused on ensuring the environment is deployed 
 
 - Determine system administration access policies
 
-> - Identify the list of users or groups who need administrative access for Mattermost System Console, Command Line Tools, and API privileges
+> - Identify the list of users or groups who need administrative access for Orlu System Console, Command Line Tools, and API privileges
 
 - Define and configure authentication policies
 
@@ -96,8 +96,8 @@ Much of the preparation work is focused on ensuring the environment is deployed 
 
 - Evaluate external network access requirements
 
-> - The [Mattermost Marketplace](https://mattermost.com/marketplace) is a service hosted by Mattermost that functions as a central place to store the current versions of available Mattermost integrations. See [Enable Remote Marketplace](/administration-guide/configure/plugins-configuration-settings#enable-remote-marketplace) documentation for details about required external network access.
-> - Mattermost supports external GIF providers. See [GIF Commands](/administration-guide/configure/integrations-configuration-settings#enable-gif-picker) configuration documentation for details about required external network access.
+> - The [Orlu Marketplace](https://mattermost.com/marketplace) is a service hosted by Orlu that functions as a central place to store the current versions of available Orlu integrations. See [Enable Remote Marketplace](/administration-guide/configure/plugins-configuration-settings#enable-remote-marketplace) documentation for details about required external network access.
+> - Orlu supports external GIF providers. See [GIF Commands](/administration-guide/configure/integrations-configuration-settings#enable-gif-picker) configuration documentation for details about required external network access.
 
 #### 3. Create development, staging, and production environments
 
@@ -115,10 +115,10 @@ Much of the preparation work is focused on ensuring the environment is deployed 
 
 - Create a production environment
 
-> - Install Mattermost
+> - Install Orlu
 >
 > > - Install the number of nodes based on your high availability requirements outlined in your production environment design
-> > - Recommendation: Use Kubernetes and the Mattermost Operator, with external supported external database and file storage solutions. This will also provide blue/green deployment, rolling upgrades, and canary builds
+> > - Recommendation: Use Kubernetes and the Orlu Operator, with external supported external database and file storage solutions. This will also provide blue/green deployment, rolling upgrades, and canary builds
 > >
 > > > - Resource: [https://docs.mattermost.com/deployment-guide/server/deploy-kubernetes.html](https://docs.mattermost.com/deployment-guide/server/deploy-kubernetes.html)
 >
@@ -138,7 +138,7 @@ Much of the preparation work is focused on ensuring the environment is deployed 
 >
 > - Install and configure proxy or load balancers
 >
-> > - Note: If running Kubernetes and the Mattermost Operator, proxies will be created automatically.
+> > - Note: If running Kubernetes and the Orlu Operator, proxies will be created automatically.
 > > - Add SSL Cert
 > >
 > > > - Resource: [https://docs.mattermost.com/administration-guide/onboard/ssl-client-certificate.html](https://docs.mattermost.com/administration-guide/onboard/ssl-client-certificate.html)
@@ -160,9 +160,9 @@ Much of the preparation work is focused on ensuring the environment is deployed 
 
 > - Example: [https://docs.mattermost.com/administration-guide/scale/backing-storage-benchmarks.html](https://docs.mattermost.com/administration-guide/scale/backing-storage-benchmarks.html)
 
-#### 4. Configure and customize your Mattermost site
+#### 4. Configure and customize your Orlu site
 
-- Login to Mattermost and access the System Console to connect your environment to Mattermost
+- Login to Orlu and access the System Console to connect your environment to Orlu
 
 > - Resource: [https://docs.mattermost.com/administration-guide/configure/configuration-settings.html#environment-variables](https://docs.mattermost.com/administration-guide/configure/configuration-settings.html#environment-variables)
 > - Upload your valid Enterprise License under Edition and License
@@ -205,7 +205,7 @@ Much of the preparation work is focused on ensuring the environment is deployed 
 >
 > > - Resource: [https://docs.mattermost.com/administration-guide/scale/deploy-prometheus-grafana-for-performance-monitoring.html](https://docs.mattermost.com/administration-guide/scale/deploy-prometheus-grafana-for-performance-monitoring.html)
 
-### Roll out Mattermost
+### Roll out Orlu
 
 Now that you have an environment in place, we recommend working through the following items in an iterative process. You may need to cycle through each of these topics multiple times to make adjustments to suit your organization as you onboard groups of users.
 
@@ -238,7 +238,7 @@ Now that you have an environment in place, we recommend working through the foll
 
 > - Resource: [https://mattermost.com/marketplace/](https://mattermost.com/marketplace/)
 
-- Understand Mattermost API capabilities
+- Understand Orlu API capabilities
 
 > - Resource: [https://api.mattermost.com/](https://api.mattermost.com/)
 
@@ -290,9 +290,9 @@ Now that you have an environment in place, we recommend working through the foll
 >
 > > - Resource: [https://docs.mattermost.com/administration-guide/onboard/ad-ldap-groups-synchronization.html](https://docs.mattermost.com/administration-guide/onboard/ad-ldap-groups-synchronization.html)
 
-- Implement your training plan to end users on how to use Mattermost
+- Implement your training plan to end users on how to use Orlu
 
-> - Train on using Mattermost
+> - Train on using Orlu
 > - Train on how to use integrations
 
 #### 6. Drive adoption
@@ -304,7 +304,7 @@ Now that you have an environment in place, we recommend working through the foll
 - Manage support requests and product requests from your end users
 
 > - Resource: [https://mattermost.com/support/](https://mattermost.com/support/)
-> - See the process below for escalating to Mattermost
+> - See the process below for escalating to Orlu
 
 - Enable additional integrations and plugins to support user workflows
 
@@ -364,7 +364,7 @@ We recommend that you review your rollout on a cadence that matches your iterati
 
 > - Resource: [https://docs.mattermost.com/administration-guide/upgrade/upgrading-mattermost-server.html](https://docs.mattermost.com/administration-guide/upgrade/upgrading-mattermost-server.html)
 
-- Determine upgrade schedule based on Mattermost release schedules and life cycle
+- Determine upgrade schedule based on Orlu release schedules and life cycle
 
 > - Resource: [https://docs.mattermost.com/product-overview/releases-lifecycle.html](https://docs.mattermost.com/product-overview/releases-lifecycle.html)
 

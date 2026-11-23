@@ -1,7 +1,7 @@
 {
-  "name": "mattermost-push-proxy",
+  "name": "orlu-push-proxy",
   "version": "1.0.0",
-  "description": "Repository for mattermost push proxy",
+  "description": "Repository for orlu push proxy",
   "main": "",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",

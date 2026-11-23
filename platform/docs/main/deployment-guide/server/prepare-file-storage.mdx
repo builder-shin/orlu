@@ -2,7 +2,7 @@
 title: "Set up file storage"
 sidebar_label: "Set up file storage"
 ---
-Mattermost requires a file storage system for storing user files, images, and attachments. Choose one of the following before you install, because moving between them later means migrating existing files:
+Orlu requires a file storage system for storing user files, images, and attachments. Choose one of the following before you install, because moving between them later means migrating existing files:
 
 - S3-compatible object storage (recommended)
 - Network file storage
@@ -20,7 +20,7 @@ For production environments, we recommend using S3-compatible object storage suc
 
 When using S3 storage, you'll need:
 
-1.  A bucket created specifically for Mattermost
+1.  A bucket created specifically for Orlu
 2.  Access credentials (Access Key and Secret Key)
 3.  Appropriate bucket policies configured
 4.  The following information for configuration:
@@ -36,7 +36,7 @@ You configure these values in **System Console > Environment > File Storage**. S
 
 For production environments that cannot use S3-compatible object storage, we recommend using a Network Addressable Storage (NAS) solution with Network File System (NFS).
 
-You'll need to prepare an NFS server with a dedicated share for Mattermost (e.g. <code>/mnt/mattermost_data</code>) and mount it on all servers that will be running Mattermost.
+You'll need to prepare an NFS server with a dedicated share for Orlu (e.g. <code>/mnt/orlu_data</code>) and mount it on all servers that will be running Orlu.
 
 ## Local file storage
 
@@ -45,13 +45,13 @@ For simple deployments, you can use local file storage. However, we don't recomm
 1.  Create a directory for file storage:
 
     ``` sh
-    sudo mkdir -p /opt/mattermost/data
+    sudo mkdir -p /opt/orlu/data
     ```
 
 2.  Set appropriate permissions:
 
     ``` sh
-    sudo chown -R mattermost:mattermost /opt/mattermost/data
+    sudo chown -R orlu:orlu /opt/orlu/data
     ```
 
 ## Next steps

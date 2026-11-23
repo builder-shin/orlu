@@ -1,8 +1,8 @@
 openapi: 3.0.0
 info:
   description: >
-    The Mattermost Web Services API enables Mattermost clients and third-party applications
-    to interact with Mattermost servers.
+    The Orlu Web Services API enables Orlu clients and third-party applications
+    to interact with Orlu servers.
 
 
     [Official JavaScript and Golang drivers](#/#official-drivers)
@@ -12,7 +12,7 @@ info:
     By using this API, you agree to our [terms of service](https://about.mattermost.com/default-terms/).
 
 
-    [Find out more about Mattermost](https://about.mattermost.com/)
+    [Find out more about Orlu](https://about.mattermost.com/)
 
     ## Contents
 
@@ -49,7 +49,7 @@ info:
 
     ## Schema & Conventions
 
-    - All API access is through HTTP(S) requests at `your-mattermost-url/api/v4`.
+    - All API access is through HTTP(S) requests at `your-orlu-url/api/v4`.
 
     - All request and response bodies are `application/json`.
 
@@ -64,13 +64,13 @@ info:
 
     ## Authentication
 
-      There are multiple ways to authenticate against the Mattermost API.
+      There are multiple ways to authenticate against the Orlu API.
 
-      All examples assume there is a Mattermost instance running at http://localhost:8065.
+      All examples assume there is a Orlu instance running at http://localhost:8065.
 
       ### Session Token
 
-      Make an HTTP POST to `your-mattermost-url/api/v4/users/login` with a JSON
+      Make an HTTP POST to `your-orlu-url/api/v4/users/login` with a JSON
       body indicating the user's `login_id`, `password` and optionally the MFA
       `token`. The `login_id` can be an email, username or an AD/LDAP ID
       depending on the system's configuration.
@@ -131,7 +131,7 @@ info:
       ```
 
     ## Rate Limiting
-      Whenever you make an HTTP request to the Mattermost API you might notice
+      Whenever you make an HTTP request to the Orlu API you might notice
       the following headers included in the response:
 
       ```http
@@ -179,14 +179,14 @@ info:
       ```
 
     ## WebSocket
-     In addition to the HTTP RESTful web service, Mattermost also offers a WebSocket event delivery system and some API functionality.
+     In addition to the HTTP RESTful web service, Orlu also offers a WebSocket event delivery system and some API functionality.
 
-     To connect to the WebSocket follow the standard opening handshake as [defined by the RFC specification](https://tools.ietf.org/html/rfc6455#section-1.3) to the `/api/v4/websocket` endpoint of Mattermost.
+     To connect to the WebSocket follow the standard opening handshake as [defined by the RFC specification](https://tools.ietf.org/html/rfc6455#section-1.3) to the `/api/v4/websocket` endpoint of Orlu.
 
 
     ### Authentication
 
-      The Mattermost WebSocket can be authenticated using [the standard API authentication methods](/#/#authentication) (by a cookie or with an explicit Authorization header) or through an authentication challenge. If you're authenticating from a browser and have logged in with the Mattermost API, your authentication cookie should already be set. This is how the Mattermost webapp authenticates with the WebSocket.
+      The Orlu WebSocket can be authenticated using [the standard API authentication methods](/#/#authentication) (by a cookie or with an explicit Authorization header) or through an authentication challenge. If you're authenticating from a browser and have logged in with the Orlu API, your authentication cookie should already be set. This is how the Orlu webapp authenticates with the WebSocket.
 
       To authenticate with an authentication challenge, first connect the WebSocket and then send the following JSON over the connection:
 
@@ -196,7 +196,7 @@ info:
         "seq": 1,
         "action": "authentication_challenge",
         "data": {
-          "token": "mattermosttokengoeshere"
+          "token": "orlutokengoeshere"
         }
       }
       ```
@@ -215,7 +215,7 @@ info:
 
     ### WebSocket Events
 
-      WebSocket events are primarily used to alert the client to changes in Mattermost, such as delivering new posts or alerting the client that another user is typing in a channel.
+      WebSocket events are primarily used to alert the client to changes in Orlu, such as delivering new posts or alerting the client that another user is typing in a channel.
 
       Events on the WebSocket will have the form:
 
@@ -237,7 +237,7 @@ info:
 
       The `event` field indicates the event type, `data` contains any data relevant to the event and `broadcast` contains information about who the event was sent to. For example, the above example has `user_id` set to "ay5sq51sebfh58ktrce5ijtcwy" meaning that only the user with that ID received this event broadcast. The `omit_users` field can contain an array of user IDs that were specifically omitted from receiving the event.
 
-      The list of Mattermost WebSocket events are:
+      The list of Orlu WebSocket events are:
 
       - added_to_team
       - authentication_challenge
@@ -291,7 +291,7 @@ info:
 
     ### WebSocket API
 
-      Mattermost has some basic support for WebSocket APIs. A connected WebSocket can make requests by sending the following over the connection:
+      Orlu has some basic support for WebSocket APIs. A connected WebSocket can make requests by sending the following over the connection:
 
       ```json
       {
@@ -345,16 +345,16 @@ info:
       To see how these actions work, please refer to either the [Golang WebSocket driver](https://github.com/mattermost/mattermost/blob/master/server/public/model/websocket_client.go) or our [JavaScript WebSocket driver](https://github.com/mattermost/mattermost/blob/master/webapp/platform/client/src/websocket.ts).
 
     ## Drivers
-      The easiest way to interact with the Mattermost Web Service API is through
+      The easiest way to interact with the Orlu Web Service API is through
       a language specific driver.
 
       ### Official Drivers
 
-      * Mattermost JavaScript/TypeScript Driver
+      * Orlu JavaScript/TypeScript Driver
         * [NPM](https://www.npmjs.com/package/@mattermost/client)
         * [Source](https://github.com/mattermost/mattermost/tree/master/webapp/platform/client)
 
-      * [Mattermost Golang Driver](https://pkg.go.dev/github.com/mattermost/mattermost/server/public/model#Client4)
+      * [Orlu Golang Driver](https://pkg.go.dev/github.com/orlu/orlu/server/public/model#Client4)
 
       ### Community-built Drivers
 
@@ -362,11 +362,11 @@ info:
 
     ## Support
 
-    Mattermost core committers work with the community to keep the API documentation up-to-date.
+    Orlu core committers work with the community to keep the API documentation up-to-date.
 
     If you have questions on API routes not listed in this reference, you can:
 
-    - [Join the Mattermost community server](https://community.mattermost.com) to ask questions in the Developers channel
+    - [Join the Orlu community server](https://community.mattermost.com) to ask questions in the Developers channel
 
     - Contact us at feedback@mattermost.com
 
@@ -385,7 +385,7 @@ info:
     The source code for this API reference is hosted at https://github.com/mattermost/mattermost/tree/master/api.
 
   version: 4.0.0
-  title: Mattermost API
+  title: Orlu API
 tags:
   - name: users
     description: >
@@ -431,7 +431,7 @@ tags:
       for more information.
   - name: OAuth
     description:
-      Endpoints for configuring and interacting with Mattermost as an OAuth 2.0
+      Endpoints for configuring and interacting with Orlu as an OAuth 2.0
       service provider.
   - name: SAML
     description: Endpoints for configuring and interacting with SAML.
@@ -484,8 +484,8 @@ tags:
   - name: health
     description: Endpoints for getting and muting the findings of the server's built-in health checks.
 servers:
-  - url: "{your-mattermost-url}"
+  - url: "{your-orlu-url}"
     variables:
-      your-mattermost-url:
+      your-orlu-url:
         default: http://localhost:8065
 paths:

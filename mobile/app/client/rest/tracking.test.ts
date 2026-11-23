@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 /* eslint-disable max-lines */
@@ -899,7 +899,7 @@ describe('ClientTracking', () => {
             client.setClientCredentials('bearer-token', 'shared-password');
 
             expect(client.requestHeaders[ClientConstants.HEADER_AUTH]).toBe(`${ClientConstants.HEADER_BEARER} bearer-token`);
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBe('shared-password');
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBe('shared-password');
         });
 
         it('should persist the secret in its own keychain entry, after the token', async () => {
@@ -936,9 +936,9 @@ describe('ClientTracking', () => {
         it('should set the pre-auth header on the live session', async () => {
             await client.setPreauthSecretHeader('shared-password');
 
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBe('shared-password');
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBe('shared-password');
             expect(apiClientMock.addHeaders).toHaveBeenCalledWith({
-                [ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]: 'shared-password',
+                [ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]: 'shared-password',
             });
         });
 
@@ -947,9 +947,9 @@ describe('ClientTracking', () => {
 
             await client.setPreauthSecretHeader('');
 
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBeUndefined();
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBeUndefined();
             expect(apiClientMock.addHeaders).toHaveBeenLastCalledWith({
-                [ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]: '',
+                [ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]: '',
             });
             expect(apiClientMock.invalidate).not.toHaveBeenCalled();
         });
@@ -959,7 +959,7 @@ describe('ClientTracking', () => {
             httpClient.setClientCredentials('bearer-token', 'shared-password');
             await new Promise(process.nextTick);
 
-            expect(httpClient.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBeUndefined();
+            expect(httpClient.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBeUndefined();
             expect(require('@init/credentials').setPreauthSecret).toHaveBeenCalledWith('http://example.com', 'shared-password');
         });
 
@@ -967,9 +967,9 @@ describe('ClientTracking', () => {
             const httpClient = new ClientTracking({...apiClientMock, baseUrl: 'http://example.com'} as unknown as APIClientInterface);
             await httpClient.setPreauthSecretHeader('shared-password');
 
-            expect(httpClient.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBeUndefined();
+            expect(httpClient.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBeUndefined();
             expect(apiClientMock.addHeaders).toHaveBeenLastCalledWith({
-                [ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]: '',
+                [ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]: '',
             });
         });
 
@@ -977,14 +977,14 @@ describe('ClientTracking', () => {
             client.setClientCredentials('', 'shared-password');
 
             expect(client.requestHeaders[ClientConstants.HEADER_AUTH]).toBeUndefined();
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBe('shared-password');
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBe('shared-password');
         });
 
         it('should not persist anything before there is a session token', async () => {
             client.setClientCredentials('', 'shared-password');
             await new Promise(process.nextTick);
 
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBe('shared-password');
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBe('shared-password');
             expect(require('@init/credentials').setServerCredentials).not.toHaveBeenCalled();
             expect(require('@init/credentials').setPreauthSecret).not.toHaveBeenCalled();
         });
@@ -996,7 +996,7 @@ describe('ClientTracking', () => {
             client.setClientCredentials('new-bearer-token', undefined);
 
             expect(client.requestHeaders[ClientConstants.HEADER_AUTH]).toBe(`${ClientConstants.HEADER_BEARER} new-bearer-token`);
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBe('shared-password');
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBe('shared-password');
         });
 
         it('should keep the pre-auth header when passed an empty string', () => {
@@ -1004,13 +1004,13 @@ describe('ClientTracking', () => {
 
             client.setClientCredentials('bearer-token', '');
 
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBe('shared-password');
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBe('shared-password');
         });
 
         it('should not set a pre-auth header when there was never a secret', () => {
             client.setClientCredentials('bearer-token', undefined);
 
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBeUndefined();
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBeUndefined();
         });
 
         it('should always set bearer token correctly', () => {
@@ -1025,17 +1025,17 @@ describe('ClientTracking', () => {
             // Set initial credentials
             client.setClientCredentials('bearer1', 'password1');
             expect(client.requestHeaders[ClientConstants.HEADER_AUTH]).toBe(`${ClientConstants.HEADER_BEARER} bearer1`);
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBe('password1');
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBe('password1');
 
             // Update to new password
             client.setClientCredentials('bearer2', 'password2');
             expect(client.requestHeaders[ClientConstants.HEADER_AUTH]).toBe(`${ClientConstants.HEADER_BEARER} bearer2`);
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBe('password2');
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBe('password2');
 
             // Token-only refresh keeps the last known password
             client.setClientCredentials('bearer3', undefined);
             expect(client.requestHeaders[ClientConstants.HEADER_AUTH]).toBe(`${ClientConstants.HEADER_BEARER} bearer3`);
-            expect(client.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]).toBe('password2');
+            expect(client.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]).toBe('password2');
         });
     });
 

@@ -3,7 +3,7 @@ title: "Personal server setup guide"
 sidebar_position: 1
 ---
 
-This guide will help you configure your developer environment for the Focalboard **Personal Server**. For most features, this is the easiest way to get started working against code that ships across editions. For working with **Mattermost Boards** (Focalboard as a plugin), please refer to the [Mattermost Boards Plugin Guide](/developers/contribute/more-info/focalboard/mattermost-boards-setup-guide).
+This guide will help you configure your developer environment for the Focalboard **Personal Server**. For most features, this is the easiest way to get started working against code that ships across editions. For working with **Orlu Boards** (Focalboard as a plugin), please refer to the [Orlu Boards Plugin Guide](/developers/contribute/more-info/focalboard/orlu-boards-setup-guide).
 
 ## Install prerequisites
 ### All
@@ -27,7 +27,7 @@ This guide will help you configure your developer environment for the Focalboard
 
 ## Fork the project repositories
 
-Fork the [Focalboard GitHub repository](https://github.com/mattermost/focalboard) and [Mattermost GitHub repository](https://github.com/mattermost/mattermost). Clone both repositories locally in sibling directories.
+Fork the [Focalboard GitHub repository](https://github.com/mattermost/focalboard) and [Orlu GitHub repository](https://github.com/mattermost/mattermost). Clone both repositories locally in sibling directories.
 
 ## Build via the terminal
 
@@ -80,7 +80,7 @@ You can build standalone apps that package the server to run locally against [SQ
     * Run `focalboard-app` from the directory you have chosen
 * **Docker**:
     * To run it locally from offical image:
-        * `docker run -it -p 80:8000 mattermost/focalboard`
+        * `docker run -it -p 80:8000 orlu/focalboard`
     * To build it for your current architecture:
         * `docker build -f docker/Dockerfile .`
     * To build it for a custom architecture (experimental):

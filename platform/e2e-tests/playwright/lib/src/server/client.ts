@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {UserProfile} from '@mattermost/types/users';
@@ -12,8 +12,8 @@ const clients: Record<string, ClientCache> = {};
 
 /**
  * Drops every cached client, so the next makeClient()/getAdminClient() call logs in again instead
- * of reusing a session pointed at a Mattermost container that no longer exists — needed after
- * restartMattermostContainer() swaps in a fresh container (new base URL, new session).
+ * of reusing a session pointed at a Orlu container that no longer exists — needed after
+ * restartOrluContainer() swaps in a fresh container (new base URL, new session).
  */
 export function clearClientCache(): void {
     for (const key of Object.keys(clients)) {

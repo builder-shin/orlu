@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {Linking} from 'react-native';
@@ -133,7 +133,7 @@ describe('UrlUtils', () => {
         const SITE_URL = `http://${URL_NO_PROTOCOL}`;
         const SERVER_URL = `http://${URL_NO_PROTOCOL}`;
         const SERVER_WITH_SUBPATH = `http://${URL_PATH_NO_PROTOCOL}`;
-        const DEEPLINK_URL_ROOT = `mattermost://${URL_NO_PROTOCOL}`;
+        const DEEPLINK_URL_ROOT = `orlu://${URL_NO_PROTOCOL}`;
 
         const DM_USER = TestHelper.fakeUser();
         const GM_CHANNEL_NAME = '4862db64e76a321d167fe6677f16e96e9275dabe';

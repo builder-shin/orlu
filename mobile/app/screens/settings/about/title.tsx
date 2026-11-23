@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import React from 'react';
@@ -24,7 +24,7 @@ const getStyleSheet = makeStyleSheetFromTheme((theme) => {
 
 const messages = defineMessages({
     mattermost: {
-        id: 'about.mattermost',
+        id: 'about.orlu',
         defaultMessage: 'orlu',
     },
     teamEditiont0: {

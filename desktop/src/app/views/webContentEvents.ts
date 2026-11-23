@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {
@@ -37,7 +37,7 @@ import allowProtocolDialog from 'main/security/allowProtocolDialog';
 import LocalNetworkAccessManager from 'main/security/localNetworkAccess';
 import {composeUserAgent, openExternalSafely} from 'main/utils';
 
-import {generateHandleConsoleMessage, generateWillFrameNavigate, isCustomProtocol, isMattermostProtocol, showInvalidLinkModal} from './webContentEventsCommon';
+import {generateHandleConsoleMessage, generateWillFrameNavigate, isCustomProtocol, isOrluProtocol, showInvalidLinkModal} from './webContentEventsCommon';
 
 const log = new Logger('WebContentsEventManager');
 
@@ -159,8 +159,8 @@ export class WebContentsEventManager {
                 return PluginsPopUpsManager.handleNewWindow(webContentsId, details);
             }
 
-            // Check for mattermost protocol - handle internally
-            if (isMattermostProtocol(parsedURL)) {
+            // Check for orlu protocol - handle internally
+            if (isOrluProtocol(parsedURL)) {
                 NavigationManager.openLinkInNewTab(parsedURL);
                 return {action: 'deny'};
             }

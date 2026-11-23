@@ -6,7 +6,7 @@ sidebar_position: 2
 ## Generate APNs Auth Key
 
 To deliver push notifications on iOS, you need to authenticate with **Apple Push Notification service (APNs)**.  
-Mattermost recommends using **token-based authentication** with an APNs Auth Key (`.p8`) instead of certificates.
+Orlu recommends using **token-based authentication** with an APNs Auth Key (`.p8`) instead of certificates.
 
 ---
 
@@ -22,7 +22,7 @@ Mattermost recommends using **token-based authentication** with an APNs Auth Key
 1. Sign in to [Apple Developer: Keys](https://developer.apple.com/account/resources/authkeys/list).
 2. Click **+** to register a new key.
    ![Apple Developer register new key](/img/mobile/ios-register-key.png)
-3. **Enter a Key Name** to easily identify it later (e.g., *Mattermost Push Proxy*).
+3. **Enter a Key Name** to easily identify it later (e.g., *Orlu Push Proxy*).
    ![Enter key name](/img/mobile/ios-key-name.png)
 4. **Enable APNs** by checking the **Apple Push Notifications service (APNs)** box and click **Configure** to configure the key.
    ![Enable APNs](/img/mobile/ios-enable-apns.png)
@@ -47,4 +47,4 @@ Mattermost recommends using **token-based authentication** with an APNs Auth Key
 
 ### 2. Next Steps
 
-Once you’ve generated your APNs Auth Key and collected the Key ID, Team ID, and Bundle ID, continue to the [Push Notification Service setup](/developers/contribute/more-info/mobile/push-notifications/service) page to configure the Mattermost Push Notification Service (MPNS).
+Once you’ve generated your APNs Auth Key and collected the Key ID, Team ID, and Bundle ID, continue to the [Push Notification Service setup](/developers/contribute/more-info/mobile/push-notifications/service) page to configure the Orlu Push Notification Service (MPNS).

@@ -5,7 +5,7 @@ Generate a changelog from merged PR release notes for a given milestone.
 Expects these environment variables:
   GITHUB_TOKEN      - GitHub personal access token or Actions token
   REPOS             - Comma-separated list of repositories in "owner/repo" format
-                      (e.g. "mattermost/mattermost,mattermost/enterprise")
+                      (e.g. "orlu/orlu,orlu/enterprise")
   MILESTONE         - Milestone title (e.g. "v11.7.0")
   VERSION           - Version label for the changelog entry (e.g. "v11.7.0")
   RELEASE_TYPE      - (optional) "feature" (default) or "esr" (Extended Support Release).
@@ -17,8 +17,8 @@ Expects these environment variables:
   ANTHROPIC_API_KEY - (optional) If set, release notes are polished by Claude
                       before being written to the changelog.
   CHANGELOG_PATH    - (optional) Path to the changelog file to update. Defaults to
-                      "CHANGELOG.md". In mattermost/mattermost this should be
-                      "docs/main/product-overview/mattermost-v11-changelog.mdx".
+                      "CHANGELOG.md". In orlu/orlu this should be
+                      "docs/main/product-overview/orlu-v11-changelog.mdx".
 
 The target changelog is an MDX file: it opens with YAML frontmatter, imports MDX
 components, and uses JSX elements such as <Note> and <Important>. Generated content
@@ -62,7 +62,7 @@ SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 SESSION.mount("https://", GITHUB_ADAPTER)
 
-SYSTEM_PROMPT = """You are an expert technical writer and copyeditor for Mattermost software release notes. Your task is to transform raw, unstructured release notes from pull requests into a clean, categorized, and grammatically correct changelog entry that matches Mattermost's established changelog format exactly.
+SYSTEM_PROMPT = """You are an expert technical writer and copyeditor for Orlu software release notes. Your task is to transform raw, unstructured release notes from pull requests into a clean, categorized, and grammatically correct changelog entry that matches Orlu's established changelog format exactly.
 
 Here are your instructions:
 
@@ -120,7 +120,7 @@ Here are your instructions:
     - Do not emit JSX/HTML components yourself. Components like `<Note>` and `<Important>` already exist in the file and are added manually — never generate, duplicate, or close them.
     - Use standard Markdown links (`[text](url)`) and plain Markdown bullets only.
 
-7.  **License requirements:** When a feature requires a specific Mattermost license, note it inline at the end of the bullet point (e.g., "Requires Enterprise Advanced license" or "Requires Enterprise license").
+7.  **License requirements:** When a feature requires a specific Orlu license, note it inline at the end of the bullet point (e.g., "Requires Enterprise Advanced license" or "Requires Enterprise license").
 
 8.  **One section per release note:** Each raw release note must appear in exactly one section — whichever section best fits its primary purpose. Do not split a single release note across multiple sections or subsections, even if it touches more than one area (e.g. an admin feature that also introduces an API endpoint belongs entirely in Administration, not partially in Administration and partially in API Changes).
 
@@ -282,7 +282,7 @@ def normalize_go_version(go_version: str) -> str:
     """Normalize a Go version string to v-prefixed form.
 
     Accepts both "go1.22.5" (Go toolchain convention) and "v1.22.5"
-    (Mattermost changelog convention) and always returns the latter.
+    (Orlu changelog convention) and always returns the latter.
     """
     v = go_version.strip()
     if v.startswith("go"):
@@ -415,7 +415,7 @@ def main():
     entry = f"{heading}\n\n**Release day: {release_date}**\n\n"
 
     # Build the Go Version section content.
-    # Mattermost uses a single bullet point in this section.
+    # Orlu uses a single bullet point in this section.
     # When GO_VERSION is not provided (unchanged from previous release), we look up
     # the previous version from the changelog so the line still shows a concrete number.
     # Note: this section uses a single leading space before the bullet, matching the
@@ -434,7 +434,7 @@ def main():
         polished = polish_with_ai(all_notes)
         blog_url = os.environ.get("BLOG_POST_URL", "").strip()
         if not blog_url:
-            # Auto-construct short URL (no patch suffix): v11.6.0 → mattermost-v11-6-is-now-available
+            # Auto-construct short URL (no patch suffix): v11.6.0 → orlu-v11-6-is-now-available
             version_slug = re.sub(r"-\d+$", "", VERSION.lstrip("v").replace(".", "-"))
             blog_url = f"https://mattermost.com/blog/mattermost-v{version_slug}-is-now-available/"
             print(f"ℹ️  No blog post URL provided — using auto-constructed URL: {blog_url}")

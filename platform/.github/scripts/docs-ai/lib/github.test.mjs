@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {addLabel, issueLabels, removeLabel, upsertStickyComment} from './github.mjs';
 
 const MARKER = '<!-- docs-ai-review:v1 -->';
-const REPO = 'mattermost/mattermost';
+const REPO = 'orlu/orlu';
 const PR = '42';
 
 const human = (id) => ({id, body: 'looks good to me', user: {type: 'User', login: 'reviewer'}});

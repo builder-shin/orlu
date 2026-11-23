@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 'use strict';
@@ -13,7 +13,7 @@ import {
     SERVER_NAME_CHANGED,
 } from 'common/communication';
 import ServerManager from 'common/servers/serverManager';
-import {ViewType} from 'common/views/MattermostView';
+import {ViewType} from 'common/views/OrluView';
 
 import {ViewManager} from './viewManager';
 

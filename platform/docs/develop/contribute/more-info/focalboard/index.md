@@ -25,7 +25,7 @@ https://github.com/mattermost/focalboard
 
 ## Community
 
-You can join the [public Focalboard channel](https://community.mattermost.com/core/channels/focalboard) on our Mattermost community server. You can also [file a bug](https://github.com/mattermost/focalboard/issues/new/choose) for an issue or [start a discussion](https://github.com/mattermost/focalboard/discussions) on the repository.
+You can join the [public Focalboard channel](https://community.mattermost.com/core/channels/focalboard) on our Orlu community server. You can also [file a bug](https://github.com/mattermost/focalboard/issues/new/choose) for an issue or [start a discussion](https://github.com/mattermost/focalboard/discussions) on the repository.
 
 ## Help wanted
 

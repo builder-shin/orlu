@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {IpcMainEvent, OnBeforeSendHeadersListenerDetails} from 'electron';
@@ -17,7 +17,7 @@ import {
 import Config from 'common/config';
 import {COOKIE_NAME_AUTH_TOKEN} from 'common/constants';
 import {Logger} from 'common/log';
-import type {MattermostServer} from 'common/servers/MattermostServer';
+import type {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import {parseURL} from 'common/utils/url';
 import {ipcValidate, sessionAttributeFieldSchema} from 'common/Validator';
@@ -185,7 +185,7 @@ export class SessionAttributesManager {
         this.lastSentAt.delete(serverId);
     };
 
-    private handleServerRemoved = (server: MattermostServer) => {
+    private handleServerRemoved = (server: OrluServer) => {
         this.lastSentAt.delete(server.id);
     };
 

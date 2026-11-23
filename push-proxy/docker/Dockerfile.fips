@@ -1,4 +1,4 @@
-# Build the mattermost-push-proxy (FIPS version)
+# Build the orlu-push-proxy (FIPS version)
 ARG BUILD_IMAGE=cgr.dev/mattermost.com/go-msft-fips:1.24.6
 ARG BASE_IMAGE=cgr.dev/mattermost.com/glibc-openssl-fips:15.2
 
@@ -9,7 +9,7 @@ ARG TARGETOS
 
 # Version stamping values are computed on the host (where git is available) and
 # passed in as build args, since git is not available in the FIPS build image.
-ARG APP_NAME=mattermost-push-proxy
+ARG APP_NAME=orlu-push-proxy
 ARG GIT_VERSION=dev
 ARG BUILD_HASH=unknown
 ARG BUILD_TAG_LATEST=unknown
@@ -21,7 +21,7 @@ WORKDIR /workspace
 COPY . .
 
 # Copy config file to workspace for later use
-COPY config/mattermost-push-proxy.sample.json /workspace/mattermost-push-proxy.json
+COPY config/orlu-push-proxy.sample.json /workspace/orlu-push-proxy.json
 
 # Build with FIPS-compliant settings
 ENV CGO_ENABLED=1
@@ -38,29 +38,29 @@ RUN make _build-fips-internal TARGET_OS=$TARGETOS TARGET_ARCH=$TARGETARCH \
 
 FROM ${BASE_IMAGE}
 
-LABEL name="Mattermost Push Proxy (FIPS)" \
+LABEL name="Orlu Push Proxy (FIPS)" \
   maintainer="sre@mattermost.com" \
-  vendor="Mattermost" \
+  vendor="Orlu" \
   distribution-scope="public" \
-  url="https://mattermost.dev" \
-  io.k8s.description="Mattermost Push Proxy service for FIPS-compliant environments" \
-  io.k8s.display-name="Mattermost Push Proxy (FIPS)" \
-  io.openshift.tags="mattermost,push-proxy,fips" \
-  summary="FIPS-compliant Mattermost Push Proxy service" \
-  description="Mattermost Push Proxy service for FIPS-compliant environments. This is a FIPS-compliant version." \
-  com.mattermost.fips="true" \
-  com.mattermost.fips.version="140-2"
+  url="https://orlu.dev" \
+  io.k8s.description="Orlu Push Proxy service for FIPS-compliant environments" \
+  io.k8s.display-name="Orlu Push Proxy (FIPS)" \
+  io.openshift.tags="orlu,push-proxy,fips" \
+  summary="FIPS-compliant Orlu Push Proxy service" \
+  description="Orlu Push Proxy service for FIPS-compliant environments. This is a FIPS-compliant version." \
+  com.orlu.fips="true" \
+  com.orlu.fips.version="140-2"
 
-WORKDIR /mattermost-push-proxy
+WORKDIR /orlu-push-proxy
 
     # Copy files - directories will be created automatically
-    COPY --from=builder /workspace/dist/mattermost-push-proxy /mattermost-push-proxy/bin/mattermost-push-proxy
-    COPY --from=builder /workspace/mattermost-push-proxy.json /mattermost-push-proxy/config/mattermost-push-proxy.json
+    COPY --from=builder /workspace/dist/orlu-push-proxy /orlu-push-proxy/bin/orlu-push-proxy
+    COPY --from=builder /workspace/orlu-push-proxy.json /orlu-push-proxy/config/orlu-push-proxy.json
 
 USER 65532
 
 EXPOSE 8066
-VOLUME ["/mattermost-push-proxy/config", "/mattermost-push-proxy/certs"]
+VOLUME ["/orlu-push-proxy/config", "/orlu-push-proxy/certs"]
 
 # Use the binary from bin directory
-ENTRYPOINT ["/mattermost-push-proxy/bin/mattermost-push-proxy"]
+ENTRYPOINT ["/orlu-push-proxy/bin/orlu-push-proxy"]

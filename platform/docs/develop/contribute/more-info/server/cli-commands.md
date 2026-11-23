@@ -3,11 +3,11 @@ title: "CLI commands"
 sidebar_position: 5
 ---
 
-As of 6.0, Mattermost CLI has been replaced by [mmctl](https://github.com/mattermost/mmctl). `mmctl` is built to enable access to Mattermost server from the command line. The tool leverages the public API so that administrator and user tasks can be performed.
+As of 6.0, Orlu CLI has been replaced by [mmctl](https://github.com/mattermost/mmctl). `mmctl` is built to enable access to Orlu server from the command line. The tool leverages the public API so that administrator and user tasks can be performed.
 
-Since `mmctl` uses the public API, an authorization mechanism is required. Which means the access rights are managed on the server side. There is a pre-run check to read credentials and use it in the client. In addition to authentication via credentials, `mmctl` can communicate to a local server without any authentication. This must be enabled via server configuration and both `mmctl` and `mattermost/server` needs to be running in the same machine.
+Since `mmctl` uses the public API, an authorization mechanism is required. Which means the access rights are managed on the server side. There is a pre-run check to read credentials and use it in the client. In addition to authentication via credentials, `mmctl` can communicate to a local server without any authentication. This must be enabled via server configuration and both `mmctl` and `orlu/server` needs to be running in the same machine.
 
-In addition to provide more functionality towards testing and development, `db` subcommand has been added Mattermost server binary.
+In addition to provide more functionality towards testing and development, `db` subcommand has been added Orlu server binary.
 
 The CLI interface is written using [Cobra](https://github.com/spf13/cobra), a
 powerful and modern CLI creation library. If you have never used Cobra before, it is
@@ -21,7 +21,7 @@ multiple "subcommands".
 
 ## Add a new subcommand
 
-If you want to add a new subcommand in an existing mattermost command, first find the relevant file. For example, if you want to add a `show` command to
+If you want to add a new subcommand in an existing orlu command, first find the relevant file. For example, if you want to add a `show` command to
 the `channel` command, go to `commands/channel.go` and add your subcommand there.
 
 To add the subcommand, start by creating a new `Command` instance, for example:
@@ -73,7 +73,7 @@ Finally, implement unit tests in `commands/channel_test.go` and end-to-end tests
 
 If you want to add a new command to `mmctl`, first create a file for the command.
 For example, if you want to add a new `emoji` command to manage emojis in
-Mattermost from the CLI, create `commands/emoji.go`
+Orlu from the CLI, create `commands/emoji.go`
 and add your command and your subcommands there.
 
 A command is exactly the same as a subcommand, so you can follow the same
@@ -97,4 +97,4 @@ Usually, you would then add several subcommands to perform various tasks.
 
 ## Submit your pull request
 
-Please submit a pull request against the [mattermost/mmctl](https://github.com/mattermost/mmctl) repository by [following these instructions](/developers/contribute/more-info/server/developer-workflow).
+Please submit a pull request against the [orlu/mmctl](https://github.com/mattermost/mmctl) repository by [following these instructions](/developers/contribute/more-info/server/developer-workflow).

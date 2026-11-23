@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {defineConfig, globalIgnores} from 'eslint/config';
@@ -9,7 +9,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import stylistic from "@stylistic/eslint-plugin";
 
 // Load custom rulesets
-import eslintMattermost, {jestConfig} from "./eslint/eslint-mattermost.mjs";
+import eslintOrlu, {jestConfig} from "./eslint/eslint-orlu.mjs";
 import eslintReact from "./eslint/eslint-react.mjs";
 
 export default defineConfig([
@@ -23,7 +23,7 @@ export default defineConfig([
     ".github/",
     "detox/artifacts/",
   ]),
-  eslintMattermost,
+  eslintOrlu,
   jestConfig,
   eslintReact,
   {

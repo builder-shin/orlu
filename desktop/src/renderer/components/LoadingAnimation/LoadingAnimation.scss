@@ -52,17 +52,6 @@
     transform: scale3d(1, 1, 1);
   }
 
-  &__compass-needle-container {
-    transform: scale3d(1, 1, 1);
-  }
-
-  &__compass-needle,
-  &__compass-needle-front-mask,
-  &__compass-needle-behind-mask {
-    transform-origin: 54px 46px;
-    transform: rotate3d(0, 0, 1, 0deg);
-  }
-
   &__compass-base-mask-container {
     transform: rotate3d(0, 0, 1, -86deg);
   }
@@ -108,50 +97,6 @@
         LoadingAnimation__compass-shrink var(--shrink-duration) var(--shrink-delay) var(--ease-in-out-compass-shrink) forwards;
     }
 
-    .LoadingAnimation__compass-needle-container {
-      --shrink-duration: calc(var(--animation-end-duration) * 0.25);
-      --shrink-delay: calc( var(--animation-start-duration) + var(--animation-end-duration) - var(--animation-end-duration) * 0.25 + var(--animation-initial-delay));
-      
-      animation:
-        LoadingAnimation__needle-shrink var(--shrink-duration) var(--shrink-delay) var(--ease-in) forwards;
-    }
-
-    .LoadingAnimation__compass-needle {
-      --spin-left-duration: var(--animation-start-duration);
-      --spin-left-delay: var(--animation-initial-delay);
-      --spin-right-duration: var(--animation-end-duration);
-      --spin-right-delay: calc(var(--animation-start-duration) + var(--animation-initial-delay));
-      --fade-out-duration: calc(var(--animation-end-duration) * 0.25);
-      --fade-out-delay: calc( var(--animation-start-duration) + var(--animation-end-duration) - var(--animation-end-duration) * 0.25 + var(--animation-initial-delay));
-      
-      animation:
-        LoadingAnimation__needle-spin-left var(--spin-left-duration) var(--spin-left-delay) var(--ease-in-out) forwards,
-        LoadingAnimation__needle-spin-right var(--spin-right-duration) var(--spin-right-delay) var(--ease-in) forwards,
-        LoadingAnimation__fade-out var(--fade-out-duration) var(--fade-out-delay) var(--ease-in) forwards;
-    }
-
-    .LoadingAnimation__compass-needle-behind-mask {
-      --spin-left-duration: var(--animation-start-duration);
-      --spin-left-delay: var(--animation-initial-delay);
-      --spin-right-duration: calc(var(--animation-end-duration) * 0.3666);
-      --spin-right-delay: calc(var(--animation-start-duration) + var(--animation-initial-delay));
-      
-      animation:
-        LoadingAnimation__needle-mask-spin-left var(--spin-left-duration) var(--spin-left-delay) var(--ease-in-out) forwards,
-        LoadingAnimation__needle-mask-spin-right var(--spin-right-duration) var(--spin-right-delay) var(--ease-in) forwards;
-    }
-
-    .LoadingAnimation__compass-needle-front-mask {
-      --spin-left-duration: var(--animation-start-duration);
-      --spin-left-delay:  var(--animation-initial-delay);
-      --spin-right-duration: var(--animation-end-duration);
-      --spin-right-delay: calc(var(--animation-start-duration) + var(--animation-initial-delay));
-      
-      animation:
-        LoadingAnimation__needle-spin-left var(--spin-left-duration) var(--spin-left-delay) var(--ease-in-out) forwards,
-        LoadingAnimation__needle-spin-right var(--spin-right-duration) var(--spin-right-delay) var(--ease-in) forwards;
-    }
-
     .LoadingAnimation__compass-base-mask {
       --conceal-duration: var(--animation-end-duration);
       --conceal-delay: calc(var(--animation-start-duration) + var(--animation-initial-delay));
@@ -188,23 +133,6 @@
 
     .LoadingAnimation__compass {
       transform: scale3D(0.4166666667, 0.4166666667, 1);
-    }
-
-    .LoadingAnimation__compass-needle-container {
-      transform: scale3d(0.35, 0.35, 1);
-    }
-
-    .LoadingAnimation__compass-needle {
-      opacity: 0;
-      transform: rotate3d(0, 0, 1, 405deg);
-    }
-
-    .LoadingAnimation__compass-needle-behind-mask {
-      transform: rotate3d(0, 0, 1, 0deg);
-    }
-
-    .LoadingAnimation__compass-needle-front-mask {
-      transform: rotate3d(0, 0, 1, 405deg);
     }
 
     .LoadingAnimation__compass-base-mask {
@@ -259,46 +187,6 @@
   }
   95%, 100% {
     stroke-dashoffset: 0;
-  }
-}
-@keyframes LoadingAnimation__needle-spin-left {
-  0% {
-    transform: rotate3d(0, 0, 1, 0deg);
-  }
-  100% {
-    transform: rotate3d(0, 0, 1, -20deg);
-  }
-}
-@keyframes LoadingAnimation__needle-spin-right {
-  0% {
-    transform: rotate3d(0, 0, 1, -20deg);
-  }
-  100% {
-    transform: rotate3d(0, 0, 1, 405deg);
-  }
-}
-@keyframes LoadingAnimation__needle-mask-spin-left {
-  0% {
-    transform: rotate3d(0, 0, 1, 0deg);
-  }
-  100% {
-    transform: rotate3d(0, 0, 1, -20deg);
-  }
-}
-@keyframes LoadingAnimation__needle-mask-spin-right {
-  0% {
-    transform: rotate3d(0, 0, 1, -20deg);
-  }
-  100% {
-    transform: rotate3d(0, 0, 1, 0deg);
-  }
-}
-@keyframes LoadingAnimation__needle-shrink {
-  0% {
-    transform: scale3d(1, 1, 1);
-  }
-  100% {
-    transform: scale3d(0.35, 0.35, 1);
   }
 }
 @keyframes LoadingAnimation__compass-shrink {

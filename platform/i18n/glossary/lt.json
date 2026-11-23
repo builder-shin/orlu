@@ -1,6 +1,6 @@
 {
-  "Mattermost": {
-    "target": "Mattermost",
+  "Orlu": {
+    "target": "Orlu",
     "note": "Brand name; never translate, transliterate or decline. The existing catalog once renders it as „Svarbiausia“ (literal MT) and once as „Matermost“ — never follow those."
   },
   "Enterprise Edition": {
@@ -11,8 +11,8 @@
     "target": "Team Edition",
     "note": "Keep in English. The existing catalog has „Team laida“ in the About dialog; do not spread that."
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud"
+  "Orlu Cloud": {
+    "target": "Orlu Cloud"
   },
   "Channels": {
     "target": "Channels",

@@ -3,23 +3,23 @@ title: "Communicate scheduled maintenance best practices"
 ---
 <PlanAvailability slug="all-commercial" />
 
-Performing scheduled maintenance on a Mattermost server with 1,000 or more users requires advanced planning and a clear communication strategy to ensure minimal disruption and maximum transparency.
+Performing scheduled maintenance on a Orlu server with 1,000 or more users requires advanced planning and a clear communication strategy to ensure minimal disruption and maximum transparency.
 
-This guide provides best practices for notifying users via email and Mattermost channels, updating the load balancer’s error message, and configuring a dismissable banner to inform users of the upcoming maintenance.
+This guide provides best practices for notifying users via email and Orlu channels, updating the load balancer’s error message, and configuring a dismissable banner to inform users of the upcoming maintenance.
 
 ## Communication strategy
 
 A well-defined communication strategy is essential for informing users before, during, and after maintenance. The key components of this strategy are:
 
-- Define a clear maintenance window in which the self-hosted Mattermost server will be unavailable.
+- Define a clear maintenance window in which the self-hosted Orlu server will be unavailable.
 
-  > - Mattermost Cloud deployments have predefined service windows scheduled from 8:00-10:00 UTC on Saturdays only (when applicable) unless an exception has been made and communicated to impacted customers.
+  > - Orlu Cloud deployments have predefined service windows scheduled from 8:00-10:00 UTC on Saturdays only (when applicable) unless an exception has been made and communicated to impacted customers.
 
 - [Email notifications](#email-templates): Send structured and consistent emails to users at intervals of 7 days, 3 days, and 1 day before the scheduled maintenance window.
 
-- [Channel-based reminders](#channel-reminder-templates): [Send messages](/end-user-guide/collaborate/send-messages) similar to the emails in relevant Mattermost channels at the same intervals as the email notifications.
+- [Channel-based reminders](#channel-reminder-templates): [Send messages](/end-user-guide/collaborate/send-messages) similar to the emails in relevant Orlu channels at the same intervals as the email notifications.
 
-- [Mattermost Banner notification](#banner-notification): Set a [system-wide notification](/administration-guide/manage/system-wide-notifications) to display at the top of the Mattermost instance ahead of the maintenance window and outage.
+- [Orlu Banner notification](#banner-notification): Set a [system-wide notification](/administration-guide/manage/system-wide-notifications) to display at the top of the Orlu instance ahead of the maintenance window and outage.
 
 - [Display a load balancer message](#display-load-balancer-message): Update the load balancer to show a maintenance message during the scheduled maintenance window of downtime.
 
@@ -32,11 +32,11 @@ A well-defined communication strategy is essential for informing users before, d
 **Email subject**: Scheduled Maintenance Notification: \[Date and Time\]
 
 ``` none
-Dear Mattermost Users,
+Dear Orlu Users,
 
-This is a notification that our Mattermost server will undergo scheduled 
+This is a notification that our Orlu server will undergo scheduled 
 maintenance on [Date] from [Start Time] to [End Time] [Time Zone]. 
-During this time, the Mattermost instance will be unavailable.
+During this time, the Orlu instance will be unavailable.
 
 We apologize for any inconvenience this may cause and appreciate your 
 understanding as we work to improve our service.
@@ -56,11 +56,11 @@ Best regards,
 **Email subject**: Reminder: Scheduled Maintenance on \[Date and Time\]
 
 ``` none
-Dear Mattermost Users,
+Dear Orlu Users,
 
-This is a reminder that our Mattermost server will undergo scheduled 
+This is a reminder that our Orlu server will undergo scheduled 
 maintenance on [Date] from [Start Time] to [End Time] [Time Zone]. 
-The Mattermost instance will be unavailable during this period.
+The Orlu instance will be unavailable during this period.
 
 If you have any questions or concerns, please contact our 
 support team at [Support Email].
@@ -77,11 +77,11 @@ Best regards,
 **Email subject**: Final Reminder: Scheduled Maintenance Tomorrow on \[Date and Time\]
 
 ``` none
-Dear Mattermost Users,
+Dear Orlu Users,
 
-This is a final reminder that our Mattermost server will undergo scheduled
+This is a final reminder that our Orlu server will undergo scheduled
 maintenance tomorrow, [Date], from [Start Time] to [End Time] [Time Zone]. 
-The Mattermost instance will be unavailable during this period.
+The Orlu instance will be unavailable during this period.
 
 If you have any questions or concerns, please contact our
 support team at [Support Email].
@@ -98,7 +98,7 @@ Best regards,
 #### 7-Day channel reminder
 
 ``` none
-@all Please be advised that our Mattermost server will 
+@all Please be advised that our Orlu server will 
 undergo scheduled maintenance on [Date],
 from [Start Time] to [End Time] [Time Zone]. 
 The instance will be unavailable during this time. We appreciate your understanding.
@@ -107,7 +107,7 @@ The instance will be unavailable during this time. We appreciate your understand
 #### 3-Day channel reminder
 
 ``` none
-@all This is a reminder that our Mattermost server will 
+@all This is a reminder that our Orlu server will 
 undergo scheduled maintenance on [Date],
 from [Start Time] to [End Time] [Time Zone]. 
 Please plan accordingly.
@@ -116,7 +116,7 @@ Please plan accordingly.
 #### 1-Day channel reminder
 
 ``` none
-@all Final reminder: Our Mattermost server will 
+@all Final reminder: Our Orlu server will 
 undergo scheduled maintenance tomorrow, [Date], 
 from [Start Time] to [End Time] [Time Zone]. 
 Thank you for your cooperation.
@@ -129,7 +129,7 @@ Sample message:
 ``` text
 Heads up! Scheduled maintenance is planned for [Date],
 between [Start Time] and [End Time] [Time Zone]. 
-The Mattermost instance will be unavailable during this time.
+The Orlu instance will be unavailable during this time.
 ```
 
 Users can dismiss the banner until they log in again, or until you update the banner.
@@ -178,7 +178,7 @@ HTML Template
 <body>
     <div class="container">
         <h1>Maintenance in Progress</h1>
-        <p>Our Mattermost server is currently undergoing scheduled maintenance.</p>
+        <p>Our Orlu server is currently undergoing scheduled maintenance.</p>
         <p>Estimated downtime: [Start Time] to [End Time] [Time Zone]</p>
         <p>We apologize for any inconvenience and thank you for your understanding.</p>
         <p>If you have any questions, please contact our support team at <a href="mailto:[Support Email]">[Support Email]</a>.</p>

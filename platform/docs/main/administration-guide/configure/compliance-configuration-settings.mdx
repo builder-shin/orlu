@@ -14,7 +14,7 @@ Review and manage the following compliance configuration options in the System C
 
 <Tip>
 
-System admins managing a self-hosted Mattermost deployment can edit the `config.json` file as described in the following tables. Each configuration value below includes a JSON path to access the value programmatically in the `config.json` file using a JSON-aware tool. For example, the `MessageRetentionHours` value is under `DataRetentionSettings`.
+System admins managing a self-hosted Orlu deployment can edit the `config.json` file as described in the following tables. Each configuration value below includes a JSON path to access the value programmatically in the `config.json` file using a JSON-aware tool. For example, the `MessageRetentionHours` value is under `DataRetentionSettings`.
 
 - If using a tool such as [jq](https://stedolan.github.io/jq/), you'd enter: `cat config/config.json | jq '.DataRetentionSettings.MessageRetentionHours'`
 - When working with the `config.json` file manually, look for an object such as `DataRetentionSettings`, then within that object, find the key `MessageRetentionHours`.
@@ -30,7 +30,7 @@ Changes to properties in this section require a server restart before taking eff
 <Warning>
 
 - Once a message or a file is deleted, the action is irreversible. Please be careful when setting up a custom data retention policy.
-- From Mattermost v9.5, data retention removes Elasticsearch indexes based on the day of the retention cut-off time.
+- From Orlu v9.5, data retention removes Elasticsearch indexes based on the day of the retention cut-off time.
 
 </Warning>
 
@@ -38,9 +38,9 @@ Access the following configuration settings in the System Console by going to **
 
 ### Global retention policy for messages
 
-Set how long Mattermost keeps messages across all teams and channels. This value is not used for any teams and channels that have a custom retention policy applied . Requires the [global retention policy for messages](/administration-guide/configure/compliance-configuration-settings#global-retention-policy-for-messages) configuration setting to be set to `true`.
+Set how long Orlu keeps messages across all teams and channels. This value is not used for any teams and channels that have a custom retention policy applied . Requires the [global retention policy for messages](/administration-guide/configure/compliance-configuration-settings#global-retention-policy-for-messages) configuration setting to be set to `true`.
 
-By default, messages are kept forever. If **Hours**, **Days**, or **Years** is chosen, set how many hours, days, or years messages are kept in Mattermost. Messages older than the duration you set will be deleted nightly. The minimum message retention time is one hour.
+By default, messages are kept forever. If **Hours**, **Days**, or **Years** is chosen, set how many hours, days, or years messages are kept in Orlu. Messages older than the duration you set will be deleted nightly. The minimum message retention time is one hour.
 
 The global retention time for messages can be superseded on a team or channel level by creating custom policies with unique post retention times See the [Custom retention policy](#custom-retention-policy) section below for details.
 
@@ -57,15 +57,15 @@ The global retention time for messages can be superseded on a team or channel le
 
 <Note>
 
-From Mattermost v9.5, `MessageRetentionDays` has been deprecated in favor of `MessageRetentionHours`. See [deprecated configuration settings](/administration-guide/configure/deprecated-configuration-settings) for details.
+From Orlu v9.5, `MessageRetentionDays` has been deprecated in favor of `MessageRetentionHours`. See [deprecated configuration settings](/administration-guide/configure/deprecated-configuration-settings) for details.
 
 </Note>
 
 ### Global retention policy for files
 
-Set how long Mattermost keeps files across all teams and channels. Custom policies on team and channel level don't apply to file attachments. The global retention time for files will be used even if a custom policy for messages is in place. Requires the [global retention policy for files](/administration-guide/configure/compliance-configuration-settings#global-retention-policy-for-files) configuration setting to be set to `true`.
+Set how long Orlu keeps files across all teams and channels. Custom policies on team and channel level don't apply to file attachments. The global retention time for files will be used even if a custom policy for messages is in place. Requires the [global retention policy for files](/administration-guide/configure/compliance-configuration-settings#global-retention-policy-for-files) configuration setting to be set to `true`.
 
-By default, files are kept forever. If **Hours**, **Days**, or **Years** is chosen, set how many hours, days, or years files are kept in Mattermost. Files older than the duration you set will be deleted nightly. The minimum file retention time is one hour.
+By default, files are kept forever. If **Hours**, **Days**, or **Years** is chosen, set how many hours, days, or years files are kept in Orlu. Files older than the duration you set will be deleted nightly. The minimum file retention time is one hour.
 
 <table>
 <colgroup>
@@ -80,13 +80,13 @@ By default, files are kept forever. If **Hours**, **Days**, or **Years** is chos
 
 <Note>
 
-From Mattermost v9.5, `FileRetentionDays` has been deprecated in favor of `FileRetentionHours`. See [deprecated configuration settings](/administration-guide/configure/deprecated-configuration-settings) for details.
+From Orlu v9.5, `FileRetentionDays` has been deprecated in favor of `FileRetentionHours`. See [deprecated configuration settings](/administration-guide/configure/deprecated-configuration-settings) for details.
 
 </Note>
 
 ### Preserve pinned posts
 
-From Mattermost v10.10, controls whether pinned posts are preserved when data retention policies delete messages. When enabled, pinned posts won't be deleted by data retention policies, even if they exceed the configured retention period.
+From Orlu v10.10, controls whether pinned posts are preserved when data retention policies delete messages. When enabled, pinned posts won't be deleted by data retention policies, even if they exceed the configured retention period.
 
 **True**: Pinned posts are preserved and won't be deleted by data retention policies.
 
@@ -114,7 +114,7 @@ From Mattermost v10.10, controls whether pinned posts are preserved when data re
 
 ### Custom retention policy
 
-Set how long Mattermost keeps messages across specific teams and channels by specifying a name for the custom retention policy, setting a duration value in days or years, and specifying the teams and channels that will follow this policy. The attachment retention time cannot be set on custom policy levels and the global retention time for attachments is always applied.
+Set how long Orlu keeps messages across specific teams and channels by specifying a name for the custom retention policy, setting a duration value in days or years, and specifying the teams and channels that will follow this policy. The attachment retention time cannot be set on custom policy levels and the global retention time for attachments is always applied.
 
 ### Data deletion time
 
@@ -173,7 +173,7 @@ Default is 100. Possible values are any non-negative integer (≥ 0).
 
 ### Boards retention days
 
-Set how long Mattermost keeps boards data. When set to a value greater than 0, boards data older than the specified number of days will be deleted during retention job execution only when boards deletion is enabled via `EnableBoardsDeletion`.
+Set how long Orlu keeps boards data. When set to a value greater than 0, boards data older than the specified number of days will be deleted during retention job execution only when boards deletion is enabled via `EnableBoardsDeletion`.
 
 Default is 365 days. Possible values are any non-negative integer (≥ 0).
 
@@ -282,9 +282,9 @@ Access the following configuration settings in the System Console by going to **
 
 ### Enable compliance export
 
-**True**: Mattermost will generate a compliance export file that contains all messages that were posted in the last 24 hours. The export task is scheduled to run once per day. See the [documentation to learn more](/administration-guide/comply/compliance-export).
+**True**: Orlu will generate a compliance export file that contains all messages that were posted in the last 24 hours. The export task is scheduled to run once per day. See the [documentation to learn more](/administration-guide/comply/compliance-export).
 
-**False**: Mattermost doesn't generate a compliance export file.
+**False**: Orlu doesn't generate a compliance export file.
 
 <table style={{width: '89%'}}>
 <colgroup>
@@ -482,13 +482,13 @@ This button initiates a compliance export job immediately. You can monitor the s
 
 ## Compliance monitoring
 
-Settings used to enable and configure Mattermost compliance reports.
+Settings used to enable and configure Orlu compliance reports.
 
 Access the following configuration settings in the System Console by going to **Compliance \> Compliance Monitoring**.
 
 ### Enable compliance reporting
 
-**True**: Compliance reporting is enabled in Mattermost.
+**True**: Compliance reporting is enabled in Orlu.
 
 **False**: Compliance reporting is disabled.
 
@@ -520,7 +520,7 @@ Sets the directory where compliance reports are written.
 
 ### Enable daily report
 
-**True**: Mattermost generates a daily compliance report.
+**True**: Orlu generates a daily compliance report.
 
 **False**: Daily reports are not generated.
 
@@ -564,7 +564,7 @@ This configuration setting can only be modified using the System Console user in
 
 </Note>
 
-**True**: New users must accept the Terms of Service before accessing any Mattermost teams on desktop, web, or mobile. Existing users must accept them after login or a page refresh. To update the Terms of Service link displayed in account creation and login pages, go to **System Console \> Legal and Support \> Terms of Service Link**.
+**True**: New users must accept the Terms of Service before accessing any Orlu teams on desktop, web, or mobile. Existing users must accept them after login or a page refresh. To update the Terms of Service link displayed in account creation and login pages, go to **System Console \> Legal and Support \> Terms of Service Link**.
 
 **False**: During account creation or login, users can review Terms of Service by accessing the link configured via **System Console \> Legal and Support \> Terms of Service link**.
 

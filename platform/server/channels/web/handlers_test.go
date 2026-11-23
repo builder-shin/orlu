@@ -949,6 +949,16 @@ func TestGetOriginClient(t *testing.T) {
 			userAgent:      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.5481.177 Electron/23.1.2 Safari/537.36 Mattermost/5.3.1",
 			expectedClient: OriginClientDesktop,
 		},
+		{
+			name:           "Orlu mobile user agent",
+			userAgent:      "Orlu Mobile/2.46.0+1 (iOS; 18.0; iPhone 15)",
+			expectedClient: OriginClientMobile,
+		},
+		{
+			name:           "Orlu desktop user agent",
+			userAgent:      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Electron/38.0.0 Safari/537.36 Orlu/6.4.0",
+			expectedClient: OriginClientDesktop,
+		},
 	}
 
 	for _, tc := range testCases {

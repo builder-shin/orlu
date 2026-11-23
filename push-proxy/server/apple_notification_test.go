@@ -1,4 +1,4 @@
-// Copyright (c) 2015 Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015 Orlu, Inc. All Rights Reserved.
 // See License.txt for license information.
 
 package server
@@ -38,7 +38,7 @@ func TestSendNotificationTransportRouting(t *testing.T) {
 
 			srv := &AppleNotificationServer{
 				ApplePushSettings: ApplePushSettings{
-					ApplePushTopic: "com.mattermost.rnbeta",
+					ApplePushTopic: "com.orlu.rnbeta",
 				},
 				metrics: m,
 			}
@@ -70,7 +70,7 @@ func TestSendNotificationTransportRouting(t *testing.T) {
 func TestBuildVoIPNotification(t *testing.T) {
 	srv := &AppleNotificationServer{
 		ApplePushSettings: ApplePushSettings{
-			ApplePushTopic: "com.mattermost.rnbeta",
+			ApplePushTopic: "com.orlu.rnbeta",
 		},
 	}
 
@@ -83,7 +83,7 @@ func TestBuildVoIPNotification(t *testing.T) {
 		n := srv.buildVoIPNotification(msg)
 
 		assert.Equal(t, "abcd1234", n.DeviceToken)
-		assert.Equal(t, "com.mattermost.rnbeta.voip", n.Topic, "VoIP pushes must use the .voip subtopic")
+		assert.Equal(t, "com.orlu.rnbeta.voip", n.Topic, "VoIP pushes must use the .voip subtopic")
 		assert.Equal(t, apns.PriorityHigh, n.Priority)
 		assert.Equal(t, apns.PushTypeVOIP, n.PushType)
 	})

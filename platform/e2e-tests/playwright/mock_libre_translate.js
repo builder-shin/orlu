@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 /* eslint-disable no-console */
@@ -12,7 +12,7 @@ if (process.argv[2]) {
     process.title = process.argv[2];
 }
 
-// Each language lists all other languages as targets so the Mattermost autotranslation
+// Each language lists all other languages as targets so the Orlu autotranslation
 // service considers every pair translatable when it queries GET /languages.
 const LANGUAGE_CODES = ['en', 'es', 'fr', 'de'];
 const LANGUAGE_NAMES = {en: 'English', es: 'Spanish', fr: 'French', de: 'German'};

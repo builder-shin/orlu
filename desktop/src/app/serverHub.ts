@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {IpcMainEvent, IpcMainInvokeEvent} from 'electron';
@@ -28,7 +28,7 @@ import {
 } from 'common/communication';
 import {ModalConstants} from 'common/constants';
 import {Logger} from 'common/log';
-import {MattermostServer} from 'common/servers/MattermostServer';
+import {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import {URLValidationStatus} from 'common/utils/constants';
 import {isMagicLinkUrl, isValidURI, isValidURL, parseURL} from 'common/utils/url';
@@ -102,7 +102,7 @@ export class ServerHub {
 
         const modalPromise = ModalManager.addModal<{prefillURL?: string}, Server>(
             ModalConstants.NEW_SERVER_MODAL,
-            'mattermost-desktop://renderer/newServer.html',
+            'orlu-desktop://renderer/newServer.html',
             getLocalPreload('internalAPI.js'),
             {prefillURL},
             mainWindow,
@@ -144,7 +144,7 @@ export class ServerHub {
         ServerManager.updateCurrentServer(id);
         const modalPromise = ModalManager.addPriorityModal<UniqueServerWithPermissions, {server: Server; permissions: Permissions}>(
             `${ModalConstants.EDIT_SERVER_MODAL}-${id}`,
-            'mattermost-desktop://renderer/editServer.html',
+            'orlu-desktop://renderer/editServer.html',
             getLocalPreload('internalAPI.js'),
             {server: server.toUniqueServer(), permissions: PermissionsManager.getForServer(server) ?? {}},
             mainWindow,
@@ -180,7 +180,7 @@ export class ServerHub {
         ServerManager.updateCurrentServer(id);
         const modalPromise = ModalManager.addPriorityModal<null, boolean>(
             `${ModalConstants.REMOVE_SERVER_MODAL}-${id}`,
-            'mattermost-desktop://renderer/removeServer.html',
+            'orlu-desktop://renderer/removeServer.html',
             getLocalPreload('internalAPI.js'),
             null,
             mainWindow,
@@ -378,9 +378,9 @@ export class ServerHub {
                 );
             }
 
-            log.debug('handleServerURLValidation: Remote info is missing, returning NotMattermost');
+            log.debug('handleServerURLValidation: Remote info is missing, returning NotOrlu');
             return {
-                status: URLValidationStatus.NotMattermost,
+                status: URLValidationStatus.NotOrlu,
                 validatedURL: (originalURL ?? parsedURL.toString()).replace(/\/$/, ''),
             };
         }
@@ -457,7 +457,7 @@ export class ServerHub {
      */
 
     private testRemoteServer = async (parsedURL: URL): Promise<ServerTestResult> => {
-        const server = new MattermostServer({name: 'temp', url: parsedURL.toString()}, false, undefined);
+        const server = new OrluServer({name: 'temp', url: parsedURL.toString()}, false, undefined);
         const serverInfo = new ServerInfo(server);
         try {
             // Ping server first for pre-auth - config endpoint might be whitelisted
@@ -496,9 +496,9 @@ export class ServerHub {
             ServerManager.editServer(server.id, server);
         }
         if (permissions) {
-            const mattermostServer = ServerManager.getServer(server.id);
-            if (mattermostServer) {
-                PermissionsManager.setForServer(mattermostServer, permissions);
+            const orluServer = ServerManager.getServer(server.id);
+            if (orluServer) {
+                PermissionsManager.setForServer(orluServer, permissions);
             }
         }
     };
@@ -510,7 +510,7 @@ export class ServerHub {
         ServerManager.removeServer(serverId);
     };
 
-    private handleServerCleanup = (server: MattermostServer) => {
+    private handleServerCleanup = (server: OrluServer) => {
         log.debug('handleServerCleanup', {serverId: server.id});
 
         session.defaultSession.clearData({

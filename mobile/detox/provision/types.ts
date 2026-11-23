@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -43,7 +43,7 @@ export type ProvisionCredentials = {
     password: string;
 };
 
-export type MattermostClient = {
+export type OrluClient = {
     serverUrl: string;
     request: <T = unknown>(method: HttpMethod, path: string, body?: unknown, token?: string) => Promise<ApiResponse<T>>;
 };

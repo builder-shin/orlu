@@ -3,7 +3,7 @@ title: "Workspace organization"
 ---
 <PlanAvailability slug="all-commercial" />
 
-There's no single correct way to organize a Mattermost workspace. The right structure depends on the size of your organization, your security requirements, and how your people work together. This guide offers recommended starting points and the trade-offs behind them.
+There's no single correct way to organize a Orlu workspace. The right structure depends on the size of your organization, your security requirements, and how your people work together. This guide offers recommended starting points and the trade-offs behind them.
 
 Workspace organization comes down to 3 decisions:
 
@@ -15,7 +15,7 @@ These decisions depend on each other. A team structure that matches how people a
 
 ## Choose a team structure
 
-Teams form the top level of organization in Mattermost. They define who collaborates together and what information they can access, which is how you maintain data sovereignty, compliance, and operational clarity across the deployment.
+Teams form the top level of organization in Orlu. They define who collaborates together and what information they can access, which is how you maintain data sovereignty, compliance, and operational clarity across the deployment.
 
 Each team is an independent workspace with its own members, channels, permissions, and integrations. That separation creates clear boundaries between groups that rarely collaborate, or that operate under different levels of data sensitivity or access control. Think of a team as a secure collaboration enclave: a contained environment where people can freely share information relevant to their work.
 
@@ -26,7 +26,7 @@ The most useful question isn't how to organize your teams, it's how many you act
 | **None** | A single team. [Channel types](/end-user-guide/collaborate/channel-types) and [access controls](/administration-guide/manage/admin/user-management) manage access to information within it, so one team doesn't mean everyone sees everything. | `Acme Company` |
 | **Security boundaries** | One team per boundary. Separation covers more than channels: it also limits which people and integrations each group can see, and lets you give each population the permission set your compliance policies require. | `Field Ops`, `R&D`, `Regulatory Compliance` |
 | **Business unit segmentation** | One team per business unit, subsidiary, or region, with an optional organization-wide team for announcements. Gives each unit autonomy and its own compliance posture within one deployment. | `Americas`, `EMEA`, `APAC` |
-| **External access control** | A separate team for external collaboration, isolating partners and contractors from internal systems. Use [connected workspaces](/administration-guide/onboard/connected-workspaces) instead when your partners also run Mattermost. | `Core Platform`, `Integration Partners`, `Customer Deployments` |
+| **External access control** | A separate team for external collaboration, isolating partners and contractors from internal systems. Use [connected workspaces](/administration-guide/onboard/connected-workspaces) instead when your partners also run Orlu. | `Core Platform`, `Integration Partners`, `Customer Deployments` |
 
 <Note>
 
@@ -79,7 +79,7 @@ Pair this pattern with [attribute-based access control](/administration-guide/ma
 
 ### Multiple teams by business unit
 
-Best for large organizations with distinct business units, group companies, or subsidiaries that operate independently but share a single Mattermost server. Each major unit gets its own team. An organization-wide team with announcement channels is optional. Within each team, people organize by project and function using channels and categories. Common examples include a financial services firm with a team per subsidiary, or a conglomerate whose group companies share infrastructure but operate independently.
+Best for large organizations with distinct business units, group companies, or subsidiaries that operate independently but share a single Orlu server. Each major unit gets its own team. An organization-wide team with announcement channels is optional. Within each team, people organize by project and function using channels and categories. Common examples include a financial services firm with a team per subsidiary, or a conglomerate whose group companies share infrastructure but operate independently.
 
 **Use multiple teams by business unit when:**
 
@@ -98,8 +98,8 @@ Best for organizations that regularly collaborate with contractors, partners, cu
 
 Two alternatives avoid standing up a separate team:
 
-- [Guest accounts](/administration-guide/onboard/guest-accounts) restrict an external user to the specific channels and teams they're invited to. They can't browse the channel directory or join channels on their own. Guest accounts fit when your external collaborators don't run Mattermost themselves and the scope of collaboration is limited.
-- [Connected workspaces](/administration-guide/onboard/connected-workspaces) let users on separate Mattermost servers share channels without either organization exposing its internal workspace. This is the preferred model when your partners also run Mattermost, or when your compliance posture requires that external users are never provisioned on your server.
+- [Guest accounts](/administration-guide/onboard/guest-accounts) restrict an external user to the specific channels and teams they're invited to. They can't browse the channel directory or join channels on their own. Guest accounts fit when your external collaborators don't run Orlu themselves and the scope of collaboration is limited.
+- [Connected workspaces](/administration-guide/onboard/connected-workspaces) let users on separate Orlu servers share channels without either organization exposing its internal workspace. This is the preferred model when your partners also run Orlu, or when your compliance posture requires that external users are never provisioned on your server.
 
 ## Establish a channel taxonomy
 
@@ -189,7 +189,7 @@ A common starting structure:
 | Announcements | Read-only channels for organization-wide or team-wide broadcasts | `town-square`, `announcements`, `security-advisories`, `release-notices` |
 | Operations | Ongoing operational work, incidents, and alerts | `ops-general`, `inc-p1-db-outage`, `alert-network` |
 | Projects | Project-specific channels, often temporary | `proj-atlas-frontend`, `proj-pontoon-launch` |
-| Integrations | Bot and automation channels | `jira-notifications`, `ci-alerts`, `pagerduty-feed`, `github-mattermost` |
+| Integrations | Bot and automation channels | `jira-notifications`, `ci-alerts`, `pagerduty-feed`, `github-orlu` |
 | Social | Community, off-topic, and culture channels | `social-off-topic`, `social-palo-alto`, `social-running-club` |
 | Reference | Low-traffic channels kept for reference rather than active work | `ref-docs-feedback`, `ref-archived-atlas` |
 
@@ -237,7 +237,7 @@ Most organizations land on one of these channel-creation models:
 
 Team-admin creation is the most common choice in enterprise deployments, because it keeps naming standards intact without making people wait on system admins. To set it up, turn off **Create Channels** for All Members and leave it on for Team Administrators. See [restrict who can create channels in specific teams](/administration-guide/onboard/advanced-permissions#restrict-who-can-create-channels-in-specific-teams).
 
-Mattermost doesn't ship a channel request workflow. Many organizations handle requests through a form, ticket system, or other intake process people already use, then have an admin create the channel. You can also automate approval with the [plugin framework](https://developers.mattermost.com/integrate/plugins/) and the [channel creation API](https://api.mattermost.com/#tag/channels/operation/CreateChannel), so an approved request produces a correctly named channel without manual admin work.
+Orlu doesn't ship a channel request workflow. Many organizations handle requests through a form, ticket system, or other intake process people already use, then have an admin create the channel. You can also automate approval with the [plugin framework](https://developers.mattermost.com/integrate/plugins/) and the [channel creation API](https://api.mattermost.com/#tag/channels/operation/CreateChannel), so an approved request produces a correctly named channel without manual admin work.
 
 In larger deployments, [attribute-based access control](/administration-guide/manage/admin/attribute-based-access-control) ties team and channel membership to attributes from your identity provider. People are added to the right teams as they join, and lose access when their attributes change. Without it, keeping membership correct across many teams becomes a significant administrative burden.
 

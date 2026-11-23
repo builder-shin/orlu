@@ -3,13 +3,13 @@ title: "Data Spillage Handling"
 ---
 <PlanAvailability slug="entry-adv" />
 
-Data Spillage Handling helps prevent accidental data spillage and helps system administrators respond quickly to potential leaks without disrupting collaboration. Enabling this feature empowers Mattermost users to report messages that may contain sensitive, regulated, or inappropriate information, and enables designated content reviewers to assess and take appropriate action by removing or dismissing quarantined messages.
+Data Spillage Handling helps prevent accidental data spillage and helps system administrators respond quickly to potential leaks without disrupting collaboration. Enabling this feature empowers Orlu users to report messages that may contain sensitive, regulated, or inappropriate information, and enables designated content reviewers to assess and take appropriate action by removing or dismissing quarantined messages.
 
 By making every team member a first line of defense against sensitive-data exposure, Data Spillage Handling strengthens mission-critical, secure deployments and supports compliance with organizational and regulatory data-handling standards.
 
 ## Before you begin
 
-You must be a System Admin in Mattermost. You need to identify who will be content reviewers for quarantined messages, and you need to decide whether quarantined messages should be hidden from users in Mattermost while under review.
+You must be a System Admin in Orlu. You need to identify who will be content reviewers for quarantined messages, and you need to decide whether quarantined messages should be hidden from users in Orlu while under review.
 
 ## Enable
 
@@ -66,7 +66,7 @@ We recommend enabling **Hide message from channel while it is being reviewed** a
 
 When [a user quarantines a message](/end-user-guide/collaborate/flag-messages), the **Data Spillage Bot** sends a direct message to all content reviewers.
 
-Direct messages from the **Data Spillage Bot** is a centralized moderation queue, where reviewers can view, assign, and act on quarantined messages without leaving Mattermost. Reviewers can use it to monitor potential data spills, coordinate response, and maintain an auditable record of review activity.
+Direct messages from the **Data Spillage Bot** is a centralized moderation queue, where reviewers can view, assign, and act on quarantined messages without leaving Orlu. Reviewers can use it to monitor potential data spills, coordinate response, and maintain an auditable record of review activity.
 
 Each quarantined message appears as a card-formatted message that includes:
 
@@ -87,7 +87,7 @@ Reviewers can select **View details** to take action as follows:
 - **Keep message**: Dismiss the quarantine and restore the message if it was hidden. The status of the quarantined message changes to **Retained**.
 - **Add a comment**: Record the reason for the decision when required.
 - **Generate a report**: Download a report of the quarantined message and review activity for record-keeping or incident response. See [Generate a quarantined message report](#generate-a-quarantined-message-report) for details.
-- **Download exposure report**: From Mattermost v11.11, download a report of the users who may have been exposed to the quarantined message while it was visible in its channel. See [Generate a post exposure report](#generate-a-post-exposure-report) for details.
+- **Download exposure report**: From Orlu v11.11, download a report of the users who may have been exposed to the quarantined message while it was visible in its channel. See [Generate a post exposure report](#generate-a-post-exposure-report) for details.
 
 Once an action is taken, the **Status** field updates automatically. The **Data Spillage Bot** sends follow-up notifications to the reporter, author, and other reviewers based on how Data Spillage Handling is configured.
 
@@ -98,10 +98,10 @@ Reviewers can generate a downloadable report that captures the full context of a
 A report can be generated from any of the following entry points:
 
 - **From the quarantined message details**: Select **Download report** from the message details panel. This option is available regardless of the quarantine's status, including **Pending**, **Reviewer Assigned**, **Removed**, or **Retained**.
-- **From the Remove message flow**: When you select **Remove message**, the confirmation dialog includes a **Download quarantined message report** checkbox, selected by default. With the checkbox selected, Mattermost generates and downloads the report before you can permanently remove the message. This safeguard ensures the record is preserved on your device before the message contents are deleted.
-- **From the Keep message flow**: When you select **Keep message**, the confirmation dialog includes the same checkbox. With the checkbox selected, Mattermost generates and downloads the report in the background while the keep action completes.
+- **From the Remove message flow**: When you select **Remove message**, the confirmation dialog includes a **Download quarantined message report** checkbox, selected by default. With the checkbox selected, Orlu generates and downloads the report before you can permanently remove the message. This safeguard ensures the record is preserved on your device before the message contents are deleted.
+- **From the Keep message flow**: When you select **Keep message**, the confirmation dialog includes the same checkbox. With the checkbox selected, Orlu generates and downloads the report in the background while the keep action completes.
 
-If you choose to skip the report download from the **Remove message** or **Keep message** flow, Mattermost asks you to confirm that you're proceeding without a report. The skip decision is recorded in the audit log.
+If you choose to skip the report download from the **Remove message** or **Keep message** flow, Orlu asks you to confirm that you're proceeding without a report. The skip decision is recorded in the audit log.
 
 If report generation fails (for example, due to a network interruption or session timeout), the dialog displays an error and offers a retry option. You can also skip the report and proceed with the action, or cancel and download the report later from the message details.
 
@@ -115,7 +115,7 @@ We recommend generating a report before removing a message. Once a message is re
 
 #### Report contents and format
 
-Each quarantined message report is a ZIP archive containing YAML metadata files, the original file attachments, and, from Mattermost v11.11, a CSV exposure report. YAML is used for the metadata files because it's both human-readable and machine-parseable, which makes the report suitable for manual review and for ingestion by downstream compliance or incident-response tooling. The exposure report is CSV so that reviewers can open it directly in a spreadsheet.
+Each quarantined message report is a ZIP archive containing YAML metadata files, the original file attachments, and, from Orlu v11.11, a CSV exposure report. YAML is used for the metadata files because it's both human-readable and machine-parseable, which makes the report suitable for manual review and for ingestion by downstream compliance or incident-response tooling. The exposure report is CSV so that reviewers can open it directly in a spreadsheet.
 
 <Warning>
 
@@ -142,7 +142,7 @@ The archive has the following structure:
             └── <original attachment files>
 ```
 
-- **report_metadata.yaml**: Identifies the report itself, including the user ID and username of the reviewer who generated the report, the generation timestamp, and the archive format version (used for forward compatibility if the archive format changes in future releases). Archive format version 1.1, introduced in Mattermost v11.11, added `exposure_report.csv` to the archive.
+- **report_metadata.yaml**: Identifies the report itself, including the user ID and username of the reviewer who generated the report, the generation timestamp, and the archive format version (used for forward compatibility if the archive format changes in future releases). Archive format version 1.1, introduced in Orlu v11.11, added `exposure_report.csv` to the archive.
 - **content_review.yaml**: Captures the data spillage event, including the reporter's user ID, username, selected reason, and comment; the report timestamp; whether the message was hidden during review; and, once the quarantine is resolved, the reviewer's user ID, username, comment, and action timestamp. For unresolved quarantines, reviewer fields are omitted.
 - **exposure_report.csv**: Lists the users who may have been exposed to the quarantined message while it was visible in its channel. This is the same report that reviewers can download on its own, in the same format, including its own `Report version` metadata line. The exposure report version is a separate contract from the archive format version: archive format version 1.1 carries exposure report version 1.0. See [Exposure report contents](#exposure-report-contents) for the columns and how to interpret them.
 - **post/post.yaml**: Describes the quarantined message, including the post ID, author ID, author name, author email, message content, channel ID, channel display name, team ID, team display name, creation and update timestamps, pinned status, root ID, post properties, post metadata, reply count (for root posts), and the ordered list of edit history post IDs.
@@ -156,14 +156,14 @@ To avoid duplication, attachment files are deduplicated across the entire archiv
 
 If your deployment restricts who can download file attachments using [channel-level permission policies](/administration-guide/manage/admin/abac-channel-access-rules#channel-level-permission-policies) or [system-wide permission policies](/administration-guide/manage/admin/abac-system-wide-policies#permission-policies), those policies apply to content reviewers generating a report as well. Being a content reviewer doesn't exempt someone from the channel's file download rules.
 
-Before building the archive, Mattermost evaluates the requesting reviewer against the quarantined message's channel for the file download action:
+Before building the archive, Orlu evaluates the requesting reviewer against the quarantined message's channel for the file download action:
 
 - **When the reviewer satisfies the policy**, the report includes attachments as described above.
 - **When the reviewer doesn't satisfy the policy**, the report is still generated and downloaded, but the attachment files are withheld. The `post/attachments/` and `edit_history/<edit_post_id>/attachments/` directories are left out, and the attachment metadata is removed from `post.yaml` in each of those sections, so the archive carries no reference to the withheld files. Every other part of the report - message content, review activity, and report metadata - is unaffected.
 
 Reports aren't blocked when attachments are withheld, so reviewers who can't access the files can still capture the message and its review history for record-keeping.
 
-When attachments are withheld, Mattermost signals it in three places:
+When attachments are withheld, Orlu signals it in three places:
 
 - **`ATTACHMENTS_OMITTED.txt`**: A plain-text file added at the root of the archive, in place of the attachment directories, reading *"The attachments on this message were omitted from this report because you do not comply with the channel's file download policy."* Its presence makes an incomplete report self-describing for anyone who receives the archive later.
 - **A notification to the requesting reviewer**: The **Data Spillage Bot** posts a message in that reviewer's content review thread for the quarantined message, explaining that the report didn't include the file attachments. Only the reviewer who generated the report receives it; the other reviewers see the usual report generation notification.
@@ -171,13 +171,13 @@ When attachments are withheld, Mattermost signals it in three places:
 
 <Note>
 
-Permission policies require a Mattermost Enterprise Advanced license and the `PermissionPolicies` feature flag. Where they aren't in use, reviewers who can generate a report always receive its attachments, and none of the behavior in this section applies.
+Permission policies require a Orlu Enterprise Advanced license and the `PermissionPolicies` feature flag. Where they aren't in use, reviewers who can generate a report always receive its attachments, and none of the behavior in this section applies.
 
 </Note>
 
 ### Generate a post exposure report
 
-From Mattermost v11.11, reviewers can generate a post exposure report: a CSV file listing the users who may have been exposed to a quarantined message while it was visible in its channel. The report helps a reviewer scope the impact of a potential data spill and decide who needs follow-up.
+From Orlu v11.11, reviewers can generate a post exposure report: a CSV file listing the users who may have been exposed to a quarantined message while it was visible in its channel. The report helps a reviewer scope the impact of a potential data spill and decide who needs follow-up.
 
 <Warning>
 
@@ -226,14 +226,14 @@ zd7pfk2vqn6ymxb3wcjs9htgr8,carlos.mendes,carlos.mendes@example.com,No,No,Yes,Yes
 The report includes the following columns:
 
 - **User ID**: The system identifier for the user.
-- **Username**: The user's Mattermost username.
+- **Username**: The user's Orlu username.
 - **Email**: The user's email address.
 - **Guest**: `Yes` if the user is a guest account.
 - **Remote user**: `Yes` if the user belongs to a remote server through a shared channel. Content on a remote server is beyond the reach of hiding or removing the message locally.
 - **Deactivated**: `Yes` if the user's account is deactivated. Deactivating a user doesn't undo their exposure, so deactivated accounts are still reported.
 - **Was channel member**: Always `Yes` in exposure report version 1.0. Every row is a channel member by definition, and the column is reserved for future report versions that may add other exposure paths.
 - **Last viewed channel at (YYYY-MM-DDTHH:MM:SSZ)**: The user's *current* last-viewed timestamp for the channel, not a snapshot taken when the message was quarantined. `Unknown` means no read state exists because the user is no longer a channel member. `N/A` means the user is a member who has never opened the channel.
-- **User last activity time (YYYY-MM-DDTHH:MM:SSZ)**: The user's most recent session activity anywhere in Mattermost, not in this channel. `No sessions found` means no session records exist for the user, which is always the case for deactivated accounts.
+- **User last activity time (YYYY-MM-DDTHH:MM:SSZ)**: The user's most recent session activity anywhere in Orlu, not in this channel. `No sessions found` means no session records exist for the user, which is always the case for deactivated accounts.
 
 To scope who needs follow-up, compare each row's **Last viewed channel at** value against the **Post created at** and **Flagged at** values in the report metadata:
 
@@ -271,7 +271,7 @@ Generating an exposure report queries session activity for each user in the repo
 When a reviewer permanently removes a quarantined message, the message and all associated data are deleted from the database and file system and can't be recovered. The deletion covers:
 
 - **Post record**: The text of the message and any associated post properties. The content is scrubbed before the post is deleted.
-- **File attachments**: The files stored in Mattermost's file storage (local, S3, etc.).
+- **File attachments**: The files stored in Orlu's file storage (local, S3, etc.).
 - **File attachment records**: The file info database rows for the message, including file names, IDs, and links to storage.
 - **Edit history**: Every prior revision of the message, along with file metadata from each revision.
 - **Priority metadata**: Any message priority or importance settings.

@@ -1,25 +1,25 @@
 ---
-title: "Developer setup for Mattermost mobile apps"
-description: "Set up a development environment for the React Native Mattermost mobile apps for iOS and Android."
+title: "Developer setup for Orlu mobile apps"
+description: "Set up a development environment for the React Native Orlu mobile apps for iOS and Android."
 sidebar_label: "Developer setup"
 sidebar_position: 1
 ---
 
 The following instructions apply to the mobile apps for iOS and Android built in React Native.
-Download the iOS version [here](https://apps.apple.com/us/app/mattermost/id1257222717) and the Android version [here](https://play.google.com/store/apps/details?id=com.mattermost.rn).
-Source code can be found at the [GitHub Mattermost Mobile app repository](https://github.com/mattermost/mattermost-mobile).
+Download the iOS version [here](https://apps.apple.com/us/app/orlu/id1257222717) and the Android version [here](https://play.google.com/store/apps/details?id=com.orlu.rn).
+Source code can be found at the [GitHub Orlu Mobile app repository](https://github.com/mattermost/mattermost-mobile).
 
 If you run into any issues getting your environment set up, check the [Troubleshooting](https://docs.mattermost.com/deploy/mobile-troubleshoot.html) section of the product docs for common solutions.
 
 
 <Note title="iOS mobile app">
-A macOS computer is required to build the Mattermost iOS mobile app.
+A macOS computer is required to build the Orlu iOS mobile app.
 </Note>
 
 
 
 <Note title="Android mobile app">
-Version 17 of the Java SE Development Kit (JDK) is required to develop the Mattermost Android mobile app. You can download the latest OpenJDK release of Java from Oracle, for free, under an open source license.
+Version 17 of the Java SE Development Kit (JDK) is required to develop the Orlu Android mobile app. You can download the latest OpenJDK release of Java from Oracle, for free, under an open source license.
 </Note>
 
 
@@ -51,7 +51,7 @@ There are three available options for installing NodeJS on Linux:
 - Download and install the package from the [NodeJS website](https://nodejs.org/en).
 
 <Note>
-The version of NodeJS that your distribution's package manager supports may not be the recommended version to build Mattermost mobile apps.
+The version of NodeJS that your distribution's package manager supports may not be the recommended version to build Orlu mobile apps.
 Please make sure that NodeJS installed by the package manager is at the recommended version.
 </Note>
 </TabItem>
@@ -112,7 +112,7 @@ Install [Xcode](https://apps.apple.com/us/app/xcode/id497799835?ls=1&mt=12) to b
 
 ### Install Ruby
 
-A version of Ruby is automatically installed on macOS, but Mattermost React Native app development requires the Ruby version pinned in the repository's `.ruby-version` file (currently 3.2.11). You can check the current version of Ruby by running the following command.
+A version of Ruby is automatically installed on macOS, but Orlu React Native app development requires the Ruby version pinned in the repository's `.ruby-version` file (currently 3.2.11). You can check the current version of Ruby by running the following command.
 ```sh
 ruby --version
 ```
@@ -251,9 +251,9 @@ In the SDK Manager using Android Studio or the [Android SDK command line tool](h
 
 ## Obtain the source code
 
-In order to develop and build the Mattermost mobile apps, you'll need to get a copy of the source code. Forking the `mattermost-mobile` repository will also make it easy to contribute your work back to the project in the future.
+In order to develop and build the Orlu mobile apps, you'll need to get a copy of the source code. Forking the `orlu-mobile` repository will also make it easy to contribute your work back to the project in the future.
 
-1. Fork the [mattermost-mobile](https://github.com/mattermost/mattermost-mobile) repository on GitHub.
+1. Fork the [orlu-mobile](https://github.com/mattermost/mattermost-mobile) repository on GitHub.
 
 2. Clone your fork locally:
 
@@ -261,7 +261,7 @@ In order to develop and build the Mattermost mobile apps, you'll need to get a c
 
    b. Change to a directory you want to hold your local copy
 
-   c. Run `git clone https://github.com/<username>/mattermost-mobile.git` if you want to use HTTPS, or `git clone git@github.com:<username>/mattermost-mobile.git` if you want to use SSH
+   c. Run `git clone https://github.com/<username>/orlu-mobile.git` if you want to use HTTPS, or `git clone git@github.com:<username>/orlu-mobile.git` if you want to use SSH
 
      
 <Note>
@@ -269,10 +269,10 @@ In order to develop and build the Mattermost mobile apps, you'll need to get a c
 </Note>
 
 
-3. Change the directory to `mattermost-mobile`.
+3. Change the directory to `orlu-mobile`.
 
    ```sh
-   cd mattermost-mobile
+   cd orlu-mobile
    ```
 
 4. Install the project dependencies with `npm install`

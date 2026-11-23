@@ -29,7 +29,7 @@ The `ServerManager` is a singleton class that acts as a single source of truth f
 
 We populate the `ServerManager` with all servers provided by the **configuration** module, marking them as pre-defined when applicable to not allow the user to modify them. Servers are given a unique UUID when the app initialized, and this UUID acts as the global way of identifying the server to the rest of the application.
 
-An external call is responsible for populating information about the specific Mattermost server (eg. server version, plugins installed), but the data is stored within the `ServerManager`.
+An external call is responsible for populating information about the specific Orlu server (eg. server version, plugins installed), but the data is stored within the `ServerManager`.
 
 #### Modification
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {type WebContents, ipcMain, type BrowserWindow, WebContentsView, app} from 'electron';
@@ -36,7 +36,7 @@ export class LoadingScreen {
             }},
         );
         performanceMonitor.registerView(`LoadingScreen-${parent.webContents.id}`, this.view.webContents);
-        this.view.webContents.loadURL('mattermost-desktop://renderer/loadingScreen.html');
+        this.view.webContents.loadURL('orlu-desktop://renderer/loadingScreen.html');
 
         parent.contentView.on('bounds-changed', this.setBounds);
         ipcMain.on(LOADING_SCREEN_ANIMATION_FINISHED, this.handleAnimationFinished);

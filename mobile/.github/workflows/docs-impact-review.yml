@@ -26,7 +26,7 @@ jobs:
       - name: Checkout documentation repo
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          repository: mattermost/docs
+          repository: orlu/docs
           ref: master
           path: docs
           persist-credentials: false
@@ -54,7 +54,7 @@ jobs:
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
             ## Task
-            You are a documentation impact analyst for the Mattermost project. Your job is to determine whether a pull request requires updates to the public documentation hosted at https://docs.mattermost.com (source repo: mattermost/docs).
+            You are a documentation impact analyst for the Orlu project. Your job is to determine whether a pull request requires updates to the public documentation hosted at https://docs.orlu.com (source repo: orlu/docs).
             ## Repository Layout
             The PR code is checked out at the workspace root. The documentation source is checked out at `./docs/source/` (RST files, Sphinx-based).
             <mobile_paths>
@@ -91,18 +91,18 @@ jobs:
             Each code change can impact multiple audiences. Identify all affected personas and prioritize by breadth of impact.
             <personas>
             ### System Administrator
-            Deploys, configures, and manages Mattermost including mobile app distribution and policy enforcement.
+            Deploys, configures, and manages Orlu including mobile app distribution and policy enforcement.
             - **Reads:** `administration-guide/`, `deployment-guide/`, `security-guide/`
             - **Cares about:** mobile app deployment (MDM/EMM), push notification service (HPNS/MPNS) configuration, app config policies, environment variables, mobile security settings, app version requirements
             - **Impact signals:** changes to `app/config/`, `app/constants/` (config-related), `android/` or `ios/` (new native permissions or entitlements), `fastlane/` (release/distribution changes), `app/notifications/` (push notification service behavior)
             ### End User
-            Uses the Mattermost mobile app daily for messaging, collaboration, and workflows.
+            Uses the Orlu mobile app daily for messaging, collaboration, and workflows.
             - **Reads:** `end-user-guide/`, `get-help/`
             - **Cares about:** UI changes, new messaging or channel features, search behavior, notification settings, mobile-specific gestures or interactions, file sharing, calls, threads
             - **Impact signals:** changes to `app/screens/`, `app/components/`, `app/navigation/` (new screens/flows), `app/i18n/en.json` (new user-facing strings), `app/hooks/` or `app/context/` that alter user-visible behavior, `app/notifications/` (new notification types)
             ### Developer / Integrator
             Builds integrations, plugins, and custom tools; may also maintain mobile forks or custom mobile builds.
-            - **Reads:** `integrations-guide/`, API reference (`api.mattermost.com`)
+            - **Reads:** `integrations-guide/`, API reference (`api.orlu.com`)
             - **Cares about:** REST API consumption patterns in the mobile client, WebSocket event handling, deep link schemes, push notification payload format, plugin mobile support
             - **Impact signals:** changes to `app/api/` (new endpoints consumed), `app/actions/` tied to API calls, `types/` (new or changed payload shapes), deep link route changes in `app/navigation/`
             ### Security / Compliance Officer
@@ -126,7 +126,7 @@ jobs:
               - New or changed native platform permission or entitlement (Android/iOS)
               - New or changed mobile security or compliance behavior
               - User-facing behavioral change (any other change that meaningfully alters what the user can do)
-            3. **Apply the materiality test** before marking anything as doc-relevant: ask "Would a Mattermost user or administrator need to read documentation to understand how to use or configure this change?" If the answer is no — because the change is self-evident from the UI, is a cosmetic improvement, or is an internal implementation detail — do not flag it.
+            3. **Apply the materiality test** before marking anything as doc-relevant: ask "Would a Orlu user or administrator need to read documentation to understand how to use or configure this change?" If the answer is no — because the change is self-evident from the UI, is a cosmetic improvement, or is an internal implementation detail — do not flag it.
             4. **Identify affected personas** for each documentation-relevant change using the impact signals defined above.
             5. **Search `./docs/source/`** for existing documentation covering each affected feature/area. Search for related RST files by name patterns and content.
             6. **Evaluate documentation impact** for each change by applying these two criteria:

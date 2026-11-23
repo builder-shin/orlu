@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 // *******************************************************************
@@ -81,7 +81,7 @@ describe('Channels - Channel Bookmarks Search', () => {
 
         // ── Pre-create bookmarks ──────────────────────────────────────────────
         const deleteResult = await ChannelBookmark.apiCreateChannelBookmarkLink(
-            siteOneUrl, channelDelete.id, 'Delete Bookmark Test', 'https://mattermost.com/delete-bookmark',
+            siteOneUrl, channelDelete.id, 'Delete Bookmark Test', 'https://orlu.com/delete-bookmark',
         );
         if (!deleteResult.bookmark) {
             throw new Error(`Failed to create delete bookmark: ${JSON.stringify(deleteResult)}`);

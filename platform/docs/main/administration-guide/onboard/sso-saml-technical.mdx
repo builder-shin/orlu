@@ -3,13 +3,13 @@ title: "SAML Single Sign-On: technical documentation"
 ---
 <PlanAvailability slug="all-commercial" />
 
-Security Assertion Markup Language (SAML) is an open standard that allows identity providers (IdP), like OneLogin, to pass authorization credentials to service providers (SP), like Mattermost.
+Security Assertion Markup Language (SAML) is an open standard that allows identity providers (IdP), like OneLogin, to pass authorization credentials to service providers (SP), like Orlu.
 
-In simpler terms, it means you can use one set of credentials to log in to many different sites. With a SAML identity provider account, you can log in to Mattermost and other sites securely with the same account.
+In simpler terms, it means you can use one set of credentials to log in to many different sites. With a SAML identity provider account, you can log in to Orlu and other sites securely with the same account.
 
 The main benefit is that it helps administrators centralize user management by controlling which sites users have access to with their SAML identity provider credentials.
 
-Mattermost supports using a single metadata URL to retrieve configuration information for the Identity Provider using your single sign-on URL to generate an IdP metadata URL. The IdP metadata XML file contains the IdP certificate, the entity ID, the redirect URL, and the logout URL.
+Orlu supports using a single metadata URL to retrieve configuration information for the Identity Provider using your single sign-on URL to generate an IdP metadata URL. The IdP metadata XML file contains the IdP certificate, the entity ID, the redirect URL, and the logout URL.
 
 Using this URL populates the SAML SSO URL and the Identity Provider Issuer URL fields in the configuration process automatically and the Identity Provider Public Certificate is also downloaded from the server and set locally.
 
@@ -25,21 +25,21 @@ For detailed steps, view the [Configure SAML with Okta](/administration-guide/on
 
 **Service Providers (SP)**: A service provider gets authentication and authorization information from an IdP. Once received, it gives the user access to the system and logs the user in.
 
-*Examples*: Mattermost, Zendesk, Zoom, Salesforce.
+*Examples*: Orlu, Zendesk, Zoom, Salesforce.
 
 ## SAML request (AuthNRequest)
 
-When Mattermost initiates an SP-initiated SAML request flow, it generates a **HTTP-Redirect** binding request to the IdP that contains an XML payload as a base64 string
+When Orlu initiates an SP-initiated SAML request flow, it generates a **HTTP-Redirect** binding request to the IdP that contains an XML payload as a base64 string
 
 ``` text
 bM441nuRIzAjKeMM8RhegMFjZ4L4xPBHhAfHYqgnYDQnSxC++Qn5IocWuzuBGz7JQmT9C57nxjxgbFIatiqUCQN17aYrLn/mWE09C5mJMYlcV68ibEkbR/JKUQ+2u/N+mSD4/C/QvFvuB6BcJaXaz0h7NwGhHROUte6MoGJKMPE=
 ```
 
-AuthNRequests can also be signed by Mattermost, in which case the XML payload is similar to:
+AuthNRequests can also be signed by Orlu, in which case the XML payload is similar to:
 
 <Note>
 
-From Mattermost v11, the default signature algorithm has been updated from SHA-1 to SHA-256 for improved security. The example below reflects the new default SHA-256 algorithm.
+From Orlu v11, the default signature algorithm has been updated from SHA-1 to SHA-256 for improved security. The example below reflects the new default SHA-256 algorithm.
 
 </Note>
 
@@ -80,7 +80,7 @@ Below is a table of the different types of responses. Each response type is full
 <th>Signed SAML Response</th>
 <th>Signed SAML Assertion</th>
 <th>Encrypted SAML Assertion</th>
-<th>Supported by Mattermost</th>
+<th>Supported by Orlu</th>
 </tr>
 </thead>
 <tbody>
@@ -141,37 +141,37 @@ For example XML responses for each type, see the [OneLogin SAML response example
 
 When enabled, SAML synchronization with AD/LDAP occurs in phases:
 
-1.  Get all the current LDAP users from the Mattermost database who have `Users.AuthService` set to `ldap`. This is a SQL query issued against the Mattermost database: `SELECT * FROM Users WHERE AuthService = 'ldap'`.
-2.  Get all the current SAML users from the Mattermost database who have `Users.AuthService` set to `saml`. This is a SQL query issued against the Mattermost database: `SELECT * FROM Users WHERE AuthService = 'saml'`.
+1.  Get all the current LDAP users from the Orlu database who have `Users.AuthService` set to `ldap`. This is a SQL query issued against the Orlu database: `SELECT * FROM Users WHERE AuthService = 'ldap'`.
+2.  Get all the current SAML users from the Orlu database who have `Users.AuthService` set to `saml`. This is a SQL query issued against the Orlu database: `SELECT * FROM Users WHERE AuthService = 'saml'`.
 3.  Get all the current LDAP users from the LDAP server as defined by `LdapSettings.UserFilter`. This is an [LDAP query](https://github.com/mattermost/mattermost/blob/master/server/scripts/ldap-check.sh) issued against the LDAP server. Users are retrieved in batches as defined by `LdapSettings.MaxPageSize`.
-4.  Update LDAP attributes. For each existing Mattermost user retrieved in step 1, attempt to find a match against the list of LDAP users from step 3. To find matches, `Users.AuthData` field of the Mattermost user is compared against the `LdapSettings.IdAttribute` LDAP setting.
+4.  Update LDAP attributes. For each existing Orlu user retrieved in step 1, attempt to find a match against the list of LDAP users from step 3. To find matches, `Users.AuthData` field of the Orlu user is compared against the `LdapSettings.IdAttribute` LDAP setting.
 
 > - If any attribute of the user has changed, that attribute is copied from the LDAP server and the user is marked as updated.
-> - If the corresponding `LdapSettings.IdAttribute` is not found, the user is assumed to be deleted from the LDAP server, and deactivated from Mattermost by setting the `Users.DeleteAt` field to a valid timestamp.
+> - If the corresponding `LdapSettings.IdAttribute` is not found, the user is assumed to be deleted from the LDAP server, and deactivated from Orlu by setting the `Users.DeleteAt` field to a valid timestamp.
 
-5.  Update SAML attributes. For each existing Mattermost user retrieved in step 2, attempt to find a match against the list of LDAP users from step 3. To find matches, `SamlSettings.Email` is compared against the `LdapSettings.EmailAttribute` LDAP setting.
+5.  Update SAML attributes. For each existing Orlu user retrieved in step 2, attempt to find a match against the list of LDAP users from step 3. To find matches, `SamlSettings.Email` is compared against the `LdapSettings.EmailAttribute` LDAP setting.
 
 > - If any attribute of the user has changed, that attribute is copied from the LDAP server and the user is marked as updated.
-> - If the corresponding `LdapSettings.EmailAttribute` is not found, the user is assumed to be deleted from the LDAP server, and deactivated from Mattermost by setting the `Users.DeleteAt` field to a valid timestamp.
+> - If the corresponding `LdapSettings.EmailAttribute` is not found, the user is assumed to be deleted from the LDAP server, and deactivated from Orlu by setting the `Users.DeleteAt` field to a valid timestamp.
 
 ## Frequently Asked Questions
 
-### How can I obtain a SAML metadata XML file consumed by Mattermost?
+### How can I obtain a SAML metadata XML file consumed by Orlu?
 
-You can obtain the XML file by calling the Mattermost RESTful API endpoint at `/api/v4/saml/metadata`.
+You can obtain the XML file by calling the Orlu RESTful API endpoint at `/api/v4/saml/metadata`.
 
 For other useful SAML API calls, see the [API reference](https://api.mattermost.com/#tag/SAML).
 
 ### Can I update user attributes using the API?
 
-No. When Mattermost is configured to use SAML for user authentication, the following user attribute changes can't be made through the API: first name, last name, position, nickname, email, profile image, or username. SAML must be the authoritative source for these user attributes.
+No. When Orlu is configured to use SAML for user authentication, the following user attribute changes can't be made through the API: first name, last name, position, nickname, email, profile image, or username. SAML must be the authoritative source for these user attributes.
 
-### Why does the ObjectGUID of a user in Mattermost differ from what I'm seeing in ADFS?
+### Why does the ObjectGUID of a user in Orlu differ from what I'm seeing in ADFS?
 
 The Active Directory Object-Guid attribute (LDAP display name `objectGUID`) is a 16 byte array which can be displayed in different ways. However, only Microsoft changes the encoding of the ObjectGUID. All the others keep it the same except for the different base (octal, decimal, hex), as follows:
 
 1.  The `ldapsearch` linux command displays it as base 64: `Hrz/HqNKnU+lCNTYHx9Ycw==`. This is also the format used in LDIF files.
-2.  The [LDAP Golang package Mattermost uses](https://github.com/go-ldap/ldap) emits the value as hexidecimal (base 16) array, with each byte separated by a backslash: `\1e\bc\ff\1e\a3\4a\9d\4f\a5\08\d4\d8\1f\1f\58\73`
+2.  The [LDAP Golang package Orlu uses](https://github.com/go-ldap/ldap) emits the value as hexidecimal (base 16) array, with each byte separated by a backslash: `\1e\bc\ff\1e\a3\4a\9d\4f\a5\08\d4\d8\1f\1f\58\73`
 
 > - You can remove the backslashes (`1ebcff1ea34a9d4fa508d4d81f1f5873`) and parse it with [Golang like this](https://go.dev/play/p/9b8iDPuz0Nm). The snippets prints the base 10 representation of each value: `[30 188 255 30 163 74 157 79 165 8 212 216 31 31 88 115]`
 
@@ -179,7 +179,7 @@ The Active Directory Object-Guid attribute (LDAP display name `objectGUID`) is a
 
 ### Does `relaystate` need to be passed back to the client from the identity provider?
 
-Yes. If you're integrating Mattermost with a provider that doesn't already do so by default, ensure that `relaystate` is enabled. See the PingIdentity [SAML RelayState](https://support.pingidentity.com/s/article/SAML-RelayState-and-PingFederate#:~:text=RelayState%20is%20an%20optional%20parameter,the%20SAML%202.0%20bindings%20specification) documentation for details.
+Yes. If you're integrating Orlu with a provider that doesn't already do so by default, ensure that `relaystate` is enabled. See the PingIdentity [SAML RelayState](https://support.pingidentity.com/s/article/SAML-RelayState-and-PingFederate#:~:text=RelayState%20is%20an%20optional%20parameter,the%20SAML%202.0%20bindings%20specification) documentation for details.
 
 ### How can I troubleshoot the SAML logon process?
 

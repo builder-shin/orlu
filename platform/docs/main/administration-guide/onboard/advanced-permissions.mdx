@@ -3,18 +3,18 @@ title: "Advanced permissions"
 ---
 <PlanAvailability slug="all-commercial" />
 
-Mattermost system admins using Mattermost Cloud or Mattermost Server can use Advanced Permissions to customize which users can perform specific actions, such as creating teams, managing channels, and configuring webhooks. The Mattermost permission system is based on a modified RBAC (role-based access control) architecture, using roles to determine which users have the ability to perform various actions.
+Orlu system admins using Orlu Cloud or Orlu Server can use Advanced Permissions to customize which users can perform specific actions, such as creating teams, managing channels, and configuring webhooks. The Orlu permission system is based on a modified RBAC (role-based access control) architecture, using roles to determine which users have the ability to perform various actions.
 
-Two permission schemes are provided in Mattermost:
+Two permission schemes are provided in Orlu:
 
 - **System Scheme**: Applies permissions universally across all teams and channels.
 - **Team Override Schemes**: Allow admins to customize permissions for each team.
 
-This document describes the types of permissions that can be given to users of Mattermost using schemes as well as channel settings and roles. The [permissions backend documentation](/administration-guide/onboard/advanced-permissions-backend-infrastructure) provides additional technical details around permissions.
+This document describes the types of permissions that can be given to users of Orlu using schemes as well as channel settings and roles. The [permissions backend documentation](/administration-guide/onboard/advanced-permissions-backend-infrastructure) provides additional technical details around permissions.
 
 ## Permissions structure
 
-The Mattermost System Console provides a number of elements for Admins to control the permissions in their system.
+The Orlu System Console provides a number of elements for Admins to control the permissions in their system.
 
 ### System scheme
 
@@ -35,7 +35,7 @@ You can access the System Scheme interface by going to **System Console \> User 
 
 <PlanAvailability slug="entry-adv" />
 
-On systems with multiple [Mattermost teams](/end-user-guide/collaborate/organize-using-teams#team-structure), each team may operate and collaborate in a unique way. Team Override Schemes give Admins the flexibility to tailor permissions to the needs of each team.
+On systems with multiple [Orlu teams](/end-user-guide/collaborate/organize-using-teams#team-structure), each team may operate and collaborate in a unique way. Team Override Schemes give Admins the flexibility to tailor permissions to the needs of each team.
 
 When you use this permission scheme:
 
@@ -67,7 +67,7 @@ This section provides some examples of common permissions use cases for team man
 
 #### Ensure users only see each other when in the same team or channel
 
-Example: A classified organization wants to use Mattermost teams for classified projects. In each project, team members can't know about members outside of their project, and [@mentions](/end-user-guide/collaborate/mention-people) can't disclose the names of people outside of a classified project.
+Example: A classified organization wants to use Orlu teams for classified projects. In each project, team members can't know about members outside of their project, and [@mentions](/end-user-guide/collaborate/mention-people) can't disclose the names of people outside of a classified project.
 
 Use the [mmctl permissions remove](/administration-guide/manage/mmctl-command-line-tool#mmctl-permissions-remove) command to revoke the `view_member` permission from the `system_user` role: `mmctl permissions remove system_user view_member`.
 
@@ -179,7 +179,7 @@ Example: As the default for the entire system, only allow users to edit their ow
 
 #### Restrict who can edit post attachments
 
-From Mattermost v11.8, system admins can use the **Edit Attachments** permission to control whether users can add or remove file attachments when editing posts.
+From Orlu v11.8, system admins can use the **Edit Attachments** permission to control whether users can add or remove file attachments when editing posts.
 
 The **Edit Attachments** permission is separate from **Edit Own Posts**. Users with permission to edit a post can still update the post text, but they can't add or remove file attachments unless **Edit Attachments** is also enabled.
 
@@ -198,7 +198,7 @@ If a user sees **Post attachments cannot be edited** when editing a post, they d
 
 ### Integration management
 
-From Mattermost v11.2, the System Console provides enhanced controls for managing integrations (webhooks, slash commands, OAuth apps), including separate permissions for managing your own integrations versus other users' integrations.
+From Orlu v11.2, the System Console provides enhanced controls for managing integrations (webhooks, slash commands, OAuth apps), including separate permissions for managing your own integrations versus other users' integrations.
 
 #### Restrict who can manage webhooks and slash commands
 

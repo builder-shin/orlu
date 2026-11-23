@@ -21,12 +21,12 @@ Compile-time constants: `defaultServers`, `enableServerManagement`, `enableUpdat
 
 | Platform | Path |
 |---|---|
-| Windows | `%userprofile%\AppData\Roaming\Mattermost` |
-| Linux | `~/.local/share/Mattermost` or `~/.config/Mattermost` |
-| macOS (DMG) | `~/Library/Application Support/Mattermost` |
-| macOS (App Store) | `~/Library/Containers/Mattermost.Desktop/Data/Library/Application Support/Mattermost` |
+| Windows | `%userprofile%\AppData\Roaming\Orlu` |
+| Linux | `~/.local/share/Orlu` or `~/.config/Orlu` |
+| macOS (DMG) | `~/Library/Application Support/Orlu` |
+| macOS (App Store) | `~/Library/Containers/Orlu.Desktop/Data/Library/Application Support/Orlu` |
 
-In dev mode, the app name is `Electron`, so the directory is `Electron` instead of `Mattermost`. This does not affect Mac App Store.
+In dev mode, the app name is `Electron`, so the directory is `Electron` instead of `Orlu`. This does not affect Mac App Store.
 
 ## Adding a new config property
 

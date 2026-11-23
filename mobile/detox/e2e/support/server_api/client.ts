@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import http from 'http';
@@ -151,7 +151,7 @@ baseClient.interceptors.response.use(
  * which is why a replay is safe for every method, POST included. The one exception is a
  * single-use body (see isReplayableBody), which the failed attempt may already have consumed.
  *
- * Seen on GitHub macOS runners as `getaddrinfo ENOTFOUND <site>.test.mattermost.cloud`
+ * Seen on GitHub macOS runners as `getaddrinfo ENOTFOUND <site>.test.orlu.cloud`
  * mid-spec, between requests to the same host that succeeded (MM-T4876_2 on PR #10122).
  * Without this the error reaches getResponseFromError as `{status: 0}` and the spec
  * dereferences the missing fixture.
@@ -245,7 +245,7 @@ baseClient.interceptors.response.use(
  * HTML the edge returns *in place of* the API. Two kinds appear against the ephemeral test
  * servers: the cloud cold-start page, and Cloudflare's bot check ("Just a moment…"). Like the
  * DNS block above — and unlike a timeout — both are provably side-effect-free: the request was
- * answered at the edge and never reached Mattermost, so replaying a POST is as safe as a GET.
+ * answered at the edge and never reached Orlu, so replaying a POST is as safe as a GET.
  *
  * Matched on the body, not the status. The cold-start page can arrive with a 2xx while a
  * challenge is usually 403 or 503, so no status set covers both; 403 in particular is not, and

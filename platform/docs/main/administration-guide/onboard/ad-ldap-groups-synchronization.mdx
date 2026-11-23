@@ -10,59 +10,59 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The groups feature is useful for organizations that have many new users to onboard or that onboard users frequently and want to ensure users are added to default teams and channels that are pertinent to them. The group feature currently supports:
 
 - Creating groups by synchronization with your AD/LDAP system groups.
-- Syncing groups to pre-defined roles in Mattermost.
+- Syncing groups to pre-defined roles in Orlu.
 - AD/LDAP nested groups.
 - Using synchronized groups to manage [membership of teams and Private channels](/administration-guide/onboard/ad-ldap-groups-synchronization#synchronize-teams-and-channels).
 
-You can also watch a video overview about adding users to Mattermost with AD/LDAP on [YouTube](https://www.youtube.com/watch?v=zyku2ibsG0M).
+You can also watch a video overview about adding users to Orlu with AD/LDAP on [YouTube](https://www.youtube.com/watch?v=zyku2ibsG0M).
 
 <div style={{position: 'relative', paddingBottom: '50%', height: '0', overflow: 'hidden', maxWidth: '100%', height: 'auto'}}>
-   <iframe src="https://www.youtube.com/embed/zyku2ibsG0M" alt="Video about adding users to Mattermost using AD/LDAP" frameborder="0" allowfullscreen style={{position: 'absolute', top: '0', left: '0', width: '100%', height: '95%'}}></iframe>
+   <iframe src="https://www.youtube.com/embed/zyku2ibsG0M" alt="Video about adding users to Orlu using AD/LDAP" frameborder="0" allowfullscreen style={{position: 'absolute', top: '0', left: '0', width: '100%', height: '95%'}}></iframe>
 </div>
 
 ## Pre-installation notes
 
 If you have enabled synchronization with AD/LDAP, all groups matching the default filter `(|(objectClass=group)(objectClass=groupOfNames)(objectClass=groupOfUniqueNames))` will be available to be linked in the groups list view at **System Console \> User Management \> Groups**.
 
-The group filter is an optional configuration setting available in the **User Filters** section of the AD/LDAP wizard (**System Console \> Authentication \> AD/LDAP**) and allows you to specify the groups that should have access in Mattermost. The **Group** filter is independent of the **User** filter; however, it does leverage the Base DN attribute. You may need to adjust your Base DN to ensure group objects can be searched in your AD/LDAP tree.
+The group filter is an optional configuration setting available in the **User Filters** section of the AD/LDAP wizard (**System Console \> Authentication \> AD/LDAP**) and allows you to specify the groups that should have access in Orlu. The **Group** filter is independent of the **User** filter; however, it does leverage the Base DN attribute. You may need to adjust your Base DN to ensure group objects can be searched in your AD/LDAP tree.
 
-The synchronization of groups happens with the synchronization of users, during which Mattermost queries AD/LDAP for updated account information. Please see the [Active Directory/LDAP Set up documentation](/administration-guide/onboard/ad-ldap). for more information. The group feature has no effect on users' authentication to Mattermost.
+The synchronization of groups happens with the synchronization of users, during which Orlu queries AD/LDAP for updated account information. Please see the [Active Directory/LDAP Set up documentation](/administration-guide/onboard/ad-ldap). for more information. The group feature has no effect on users' authentication to Orlu.
 
 ## Enable AD/LDAP group synchronization
 
 To enable this feature, go to **System Console \> User Management \> Groups**.
 
-## Synchronize AD/LDAP groups to Mattermost
+## Synchronize AD/LDAP groups to Orlu
 
-To synchronize specific AD/LDAP groups to Mattermost, specify the `Group ID Attribute` and the `Group Display Name Attribute` (e.g., "cn" for Common Name) in the **Group Synchronization** section of the AD/LDAP wizard (**System Console \> Authentication \> AD/LDAP**).
+To synchronize specific AD/LDAP groups to Orlu, specify the `Group ID Attribute` and the `Group Display Name Attribute` (e.g., "cn" for Common Name) in the **Group Synchronization** section of the AD/LDAP wizard (**System Console \> Authentication \> AD/LDAP**).
 
 Additionally, you can specify the **Group** filter used to retrieve groups. If the **Group** filter configuration is left blank, then all groups matching the default filter `(|(objectClass=group)(objectClass=groupOfNames)(objectClass=groupOfUniqueNames))` are returned. Attribute values for **Group ID** and **Group Display Name** are case-sensitive.
 
 ![Specify the group filter in the System Console by going to Authentication \> AD/LDAP.](/images/Group_filter.png)
 
-Group synchronization occurs after user synchronization and results for group synchronization are available on the synchonization status table (located at the bottom of the **AD/LDAP** configuration page). After the AD/LDAP groups have been synchronized, go to **System Console \> User Management \> Groups** to link and configure Mattermost groups.
+Group synchronization occurs after user synchronization and results for group synchronization are available on the synchonization status table (located at the bottom of the **AD/LDAP** configuration page). After the AD/LDAP groups have been synchronized, go to **System Console \> User Management \> Groups** to link and configure Orlu groups.
 
 <Note>
 
-The synchronization process doesn't create Mattermost groups. Mattermost groups are created when you “link” the AD/LDAP group as outlined in the next section **Linking AD/LDAP groups to Mattermost groups**. Existing AD/LDAP users are added to the Mattermost groups on the next synchronization and new users are added on their first login.
+The synchronization process doesn't create Orlu groups. Orlu groups are created when you “link” the AD/LDAP group as outlined in the next section **Linking AD/LDAP groups to Orlu groups**. Existing AD/LDAP users are added to the Orlu groups on the next synchronization and new users are added on their first login.
 
 </Note>
 
 On subsequent synchronizations and once groups are linked:
 
-> - Users that have been added to an AD/LDAP group will be added to the linked Mattermost group and to teams and channels configured for that group.
-> - Mattermost groups that are linked to AD/LDAP groups no longer included in your filter are deleted.
-> - Users removed from an AD/LDAP group are removed from the linked Mattermost group, but their channel and team membership is only revoked when the channel or team is synchronized to an AD/LDAP group.
+> - Users that have been added to an AD/LDAP group will be added to the linked Orlu group and to teams and channels configured for that group.
+> - Orlu groups that are linked to AD/LDAP groups no longer included in your filter are deleted.
+> - Users removed from an AD/LDAP group are removed from the linked Orlu group, but their channel and team membership is only revoked when the channel or team is synchronized to an AD/LDAP group.
 
 ![image](/images/Group_Group_Member_Sync.webp)
 
-## Link AD/LDAP groups to Mattermost groups
+## Link AD/LDAP groups to Orlu groups
 
-Groups that have been returned from the default filter or your AD/LDAP group filter will be available in a list view on the Groups page. The link action will create Mattermost groups corresponding to the AD/LDAP group. AD/LDAP groups linked to a Mattermost group will display the **Linked** icon. AD/LDAP groups that have not been linked to a Mattermost group will display the **Not Linked** icon. An AD/LDAP group that is not linked does not create a Mattermost group.
+Groups that have been returned from the default filter or your AD/LDAP group filter will be available in a list view on the Groups page. The link action will create Orlu groups corresponding to the AD/LDAP group. AD/LDAP groups linked to a Orlu group will display the **Linked** icon. AD/LDAP groups that have not been linked to a Orlu group will display the **Not Linked** icon. An AD/LDAP group that is not linked does not create a Orlu group.
 
 ![image](/images/Groups_listing.png)
 
-You can link groups individually by the inline **Linked** button and use the checkbox next to the group name to select multiple groups and choose **Link Selected Groups**. When selecting multiple groups with a mix of **Linked** and **Not Linked** states, the bulk action of the button will be **Link Selected Groups** until all selected are marked **Linked**. Using the bulk action speeds the process of creating Mattermost groups from your AD/LDAP Groups.
+You can link groups individually by the inline **Linked** button and use the checkbox next to the group name to select multiple groups and choose **Link Selected Groups**. When selecting multiple groups with a mix of **Linked** and **Not Linked** states, the bulk action of the button will be **Link Selected Groups** until all selected are marked **Linked**. Using the bulk action speeds the process of creating Orlu groups from your AD/LDAP Groups.
 
 If you see a **Link Failed** message, either select the message, or check the box alongside the group name to expose the inline link message and try again.
 
@@ -70,7 +70,7 @@ If you see a **Link Failed** message, either select the message, or check the bo
 
 ## Configure the linked group
 
-AD/LDAP groups that have been linked to Mattermost groups can be configured to add team and channels. To configure the group, select **Configure \> Group Configuration** and view the group profile which includes the group name. This name is automatically mapped from the AD/LDAP group common name attribute and is read-only.
+AD/LDAP groups that have been linked to Orlu groups can be configured to add team and channels. To configure the group, select **Configure \> Group Configuration** and view the group profile which includes the group name. This name is automatically mapped from the AD/LDAP group common name attribute and is read-only.
 
 ## Add default teams or channels for the group
 
@@ -138,11 +138,11 @@ To remove a team or channel configured for a group, select **Remove** to the rig
 
 ## View users belonging to the group
 
-Users who have logged in and accessed Mattermost will be visible in the members list on the group object. Members are read-only at this time and new members can be added through management in your AD/LDAP system.
+Users who have logged in and accessed Orlu will be visible in the members list on the group object. Members are read-only at this time and new members can be added through management in your AD/LDAP system.
 
 ![image](/images/Group_Members.png)
 
-Users can be removed from the Mattermost group on subsequent synchronizations. However, they won't be removed from teams and channels unless the team or channel is group-synchronized.
+Users can be removed from the Orlu group on subsequent synchronizations. However, they won't be removed from teams and channels unless the team or channel is group-synchronized.
 
 <Note>
 
@@ -152,13 +152,13 @@ When a member removes themselves manually from a channel, that action is tracked
 
 ## Disable and re-activate AD/LDAP users
 
-If a member is removed from an AD/LDAP group, deactivated in AD/LDAP, or filtered from the AD/LDAP user filter, that member loses access to Mattermost.
+If a member is removed from an AD/LDAP group, deactivated in AD/LDAP, or filtered from the AD/LDAP user filter, that member loses access to Orlu.
 
-From Mattermost v7.7, system admins can add members back to all of the member's default teams and channels in the System Console by going to **User Management \> Users**, selecting the user's role, then selecting the **Re-sync user via LDAP groups** option.
+From Orlu v7.7, system admins can add members back to all of the member's default teams and channels in the System Console by going to **User Management \> Users**, selecting the user's role, then selecting the **Re-sync user via LDAP groups** option.
 
 <Tip>
 
-Using the Mattermost API, system admins can manually re-add all group members back into synchronized teams or channels by forcing members in an LDAP group to join the teams and channels synchronized to that group, even if members left on their own, were removed, were filtered out, or were deactivated. See our [Mattermost API documentation](https://api.mattermost.com/#operation/SyncLdap) for details on synchronizing user attribute changes in the configured AD/LDAP server with Mattermost.
+Using the Orlu API, system admins can manually re-add all group members back into synchronized teams or channels by forcing members in an LDAP group to join the teams and channels synchronized to that group, even if members left on their own, were removed, were filtered out, or were deactivated. See our [Orlu API documentation](https://api.mattermost.com/#operation/SyncLdap) for details on synchronizing user attribute changes in the configured AD/LDAP server with Orlu.
 
 </Tip>
 
@@ -168,11 +168,11 @@ Once a group has been configured, the default teams and channels can be changed 
 
 ## Delete groups
 
-Mattermost groups can be deleted by adjusting your AD/LDAP group filter to remove the group or by unlinking the group on the Groups listing page. If you add the group back by re-adjusting the AD/LDAP group filter and link the group again on the group configuration page, the previous team and channel configurations will be available.
+Orlu groups can be deleted by adjusting your AD/LDAP group filter to remove the group or by unlinking the group on the Groups listing page. If you add the group back by re-adjusting the AD/LDAP group filter and link the group again on the group configuration page, the previous team and channel configurations will be available.
 
 ## Use AD/LDAP synchronized groups to manage team or private channel membership
 
-Mattermost groups created with synchronized AD/LDAP groups can be used to manage the membership of private teams and private channels. When a team or private channel is managed by synchronized groups, member users will be added and removed based on their membership to the synchronized AD/LDAP group.
+Orlu groups created with synchronized AD/LDAP groups can be used to manage the membership of private teams and private channels. When a team or private channel is managed by synchronized groups, member users will be added and removed based on their membership to the synchronized AD/LDAP group.
 
 <Note>
 
@@ -264,7 +264,7 @@ Roles are updated on the next scheduled AD/LDAP synchronization.
 
 <Note>
 
-Members who have been synced as part of a group cannot have their role changed via **View Members** in Mattermost.
+Members who have been synced as part of a group cannot have their role changed via **View Members** in Orlu.
 
 </Note>
 
@@ -306,9 +306,9 @@ To remove the management of members by synchronized groups in a channel, disable
 
 ## Frequently asked questions
 
-### Why do my LDAP users and groups exist in Mattermost, but my groups have no members?
+### Why do my LDAP users and groups exist in Orlu, but my groups have no members?
 
-In order for Mattermost to detect group membership correctly, and to automatically add users to the group configured in the System Console, you must use one of the following AD/LDAP attributes to represent group members in Mattermost: `member` or `uniqueMember`. These attributes use a `Distinguished Name` as the value on groups.
+In order for Orlu to detect group membership correctly, and to automatically add users to the group configured in the System Console, you must use one of the following AD/LDAP attributes to represent group members in Orlu: `member` or `uniqueMember`. These attributes use a `Distinguished Name` as the value on groups.
 
 <Note>
 
@@ -318,7 +318,7 @@ LDAP installations that use `memberUid` to indicate group membership are not sup
 
 ### Why can't my existing users see the teams and channels they have been synced to?
 
-Existing Mattermost users that are members of linked Mattermost groups will be added to teams and channels on the next scheduled synchronization job that is run after teams and channels are added to the Mattermost group. You can manually initiate a synchronization from the **Sync History** section of the AD/LDAP wizard (**System Console \> Authentication \> AD/LDAP \> AD/LDAP Synchronize Now**).
+Existing Orlu users that are members of linked Orlu groups will be added to teams and channels on the next scheduled synchronization job that is run after teams and channels are added to the Orlu group. You can manually initiate a synchronization from the **Sync History** section of the AD/LDAP wizard (**System Console \> Authentication \> AD/LDAP \> AD/LDAP Synchronize Now**).
 
 ### How do nested groups work with AD/LDAP Group Sync?
 
@@ -332,9 +332,9 @@ You can do this by setting the team or channel management to synced groups inste
 
 You can use AD/LDAP group sync with SAML by enabling [SAML Synchronization with AD/LDAP](/administration-guide/onboard/sso-saml-okta#configure-saml-synchronization-with-ad-ldap). You do not need to enable sign-in with LDAP for this feature to work.
 
-However, it's critical that the unique Mattermost ID identifier that you have chosen as your attribute in your directory service (AD/LDAP) is the same for both the SAML and AD/LDAP configurations.
+However, it's critical that the unique Orlu ID identifier that you have chosen as your attribute in your directory service (AD/LDAP) is the same for both the SAML and AD/LDAP configurations.
 
-For instance, if `ObjectGUID` has been chosen as the Mattermost ID in your AD/LDAP configuration, then an attribute that has the same value should also be mapped to the ID attribute in your SAML assertion. We also recommend that the ID attribute you select is unique and unchanging (such as a `GUID`).
+For instance, if `ObjectGUID` has been chosen as the Orlu ID in your AD/LDAP configuration, then an attribute that has the same value should also be mapped to the ID attribute in your SAML assertion. We also recommend that the ID attribute you select is unique and unchanging (such as a `GUID`).
 
 ### Why aren’t public channels supported with synchronized groups?
 
@@ -348,9 +348,9 @@ Only users that are members of groups synchronized to team are able to discover 
 
 By default, the implementation of group removals does not differentiate between users who have removed themselves or have been removed by the LDAP synchronization process. Our design optimizes for users who have removed themselves from a team or channel.
 
-From Mattermost v10.9, you can enable [Re-add Removed Members on Sync](/administration-guide/configure/authentication-configuration-settings#re-add-removed-members-on-sync) to have members who were previously removed by LDAP synchronization automatically re-added to group-synchronized teams or channels during a subsequent sync. This setting is disabled by default.
+From Orlu v10.9, you can enable [Re-add Removed Members on Sync](/administration-guide/configure/authentication-configuration-settings#re-add-removed-members-on-sync) to have members who were previously removed by LDAP synchronization automatically re-added to group-synchronized teams or channels during a subsequent sync. This setting is disabled by default.
 
-Additionally, LDAP users who are inaccessible to Mattermost based on filters will be removed from the groups and from group-synced teams and channels. If they were removed from teams and channels then they would not be re-added to those teams and channels upon becoming subsequently reaccessible to Mattermost, unless Re-add Removed Members on Sync is enabled.
+Additionally, LDAP users who are inaccessible to Orlu based on filters will be removed from the groups and from group-synced teams and channels. If they were removed from teams and channels then they would not be re-added to those teams and channels upon becoming subsequently reaccessible to Orlu, unless Re-add Removed Members on Sync is enabled.
 
 ### How can I use LDAP attributes or Groups with OpenID?
 

@@ -3,11 +3,11 @@ title: "Mobile VPN options"
 ---
 <PlanAvailability slug="all-commercial" />
 
-To connect to your private network Mattermost instance, you need to set up a way to connect to your private network Mattermost instance, using an external proxy with encrypted transport through HTTPS and WSS network connections.
+To connect to your private network Orlu instance, you need to set up a way to connect to your private network Orlu instance, using an external proxy with encrypted transport through HTTPS and WSS network connections.
 
-Depending on your security policies, we recommend deploying Mattermost behind a VPN and using a [per-app VPN](#per-app-vpn) with your EMM provider, or a mobile VPN client.
+Depending on your security policies, we recommend deploying Orlu behind a VPN and using a [per-app VPN](#per-app-vpn) with your EMM provider, or a mobile VPN client.
 
-Also consider deploying a mobile VPN client with multi-factor authentication (MFA) to your preferred login method, such as GitLab SSO with MFA, or run Mattermost Enterprise Edition with [multi-factor authentication (MFA)](/administration-guide/onboard/multi-factor-authentication) enabled.
+Also consider deploying a mobile VPN client with multi-factor authentication (MFA) to your preferred login method, such as GitLab SSO with MFA, or run Orlu Enterprise Edition with [multi-factor authentication (MFA)](/administration-guide/onboard/multi-factor-authentication) enabled.
 
 ## Mobile VPN options
 
@@ -30,9 +30,9 @@ We also recommend you review the following [commonly-asked questions](/deploymen
 
 ### Per-app VPN
 
-A common approach is to use a per-app VPN. This provides a connection to the VPN when needed (on-demand). If using a per-app VPN with Mattermost, you can configure the following options:
+A common approach is to use a per-app VPN. This provides a connection to the VPN when needed (on-demand). If using a per-app VPN with Orlu, you can configure the following options:
 
-- **useVPN:** Mattermost waits until the connection to the VPN server is established before making any requests (otherwise they will fail). This is only supported on iOS as Android OS cannot support waiting. It still works but the first connection attempt may fail.
+- **useVPN:** Orlu waits until the connection to the VPN server is established before making any requests (otherwise they will fail). This is only supported on iOS as Android OS cannot support waiting. It still works but the first connection attempt may fail.
 - **timeoutVPN (iOS only):** How long to wait for the connection to the VPN server before trying.
 
 ### Device VPN
@@ -44,6 +44,6 @@ With this option, all internet traffic routes through the VPN specified in the p
 Review the following commonly-asked questions about connecting through a corporate proxy server:
 
 - [How do I receive mobile push notifications if my IT policy requires the use of a corporate proxy server?](/deployment-guide/mobile/mobile-faq#how-do-i-receive-mobile-push-notifications-if-my-it-policy-requires-the-use-of-a-corporate-proxy-server)
-- [Deploy Mattermost with connection restricted post-proxy relay in DMZ or a trusted cloud environment](/deployment-guide/mobile/mobile-faq#deploy-mattermost-with-connection-restricted-post-proxy-relay-in-dmz-or-a-trusted-cloud-environment)
-- [Whitelist Mattermost push notification proxy to bypass your corporate proxy server](/deployment-guide/mobile/mobile-faq#whitelist-mattermost-push-notification-proxy-to-bypass-your-corporate-proxy-server)
-- [Run App Store versions of the Mattermost Mobile apps](/deployment-guide/mobile/mobile-faq#run-app-store-versions-of-the-mattermost-mobile-apps)
+- [Deploy Orlu with connection restricted post-proxy relay in DMZ or a trusted cloud environment](/deployment-guide/mobile/mobile-faq#deploy-orlu-with-connection-restricted-post-proxy-relay-in-dmz-or-a-trusted-cloud-environment)
+- [Whitelist Orlu push notification proxy to bypass your corporate proxy server](/deployment-guide/mobile/mobile-faq#whitelist-orlu-push-notification-proxy-to-bypass-your-corporate-proxy-server)
+- [Run App Store versions of the Orlu Mobile apps](/deployment-guide/mobile/mobile-faq#run-app-store-versions-of-the-orlu-mobile-apps)

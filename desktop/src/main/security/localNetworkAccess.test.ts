@@ -1,9 +1,9 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {WebContents} from 'electron';
 
-import type {MattermostServer} from 'common/servers/MattermostServer';
+import type {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 
 import localNetworkAccessManager, {LocalNetworkAccessManager} from './localNetworkAccess';
@@ -19,7 +19,7 @@ describe('main/security/localNetworkAccess', () => {
     beforeEach(() => {
         emptyLookup.mockClear();
         localNetworkAccessManager.clear();
-        mockServerManager.getAllServers.mockReturnValue([{url: new URL('http://127.0.0.1:8065')} as unknown as MattermostServer]);
+        mockServerManager.getAllServers.mockReturnValue([{url: new URL('http://127.0.0.1:8065')} as unknown as OrluServer]);
     });
 
     describe('LocalNetworkAccessManager', () => {

@@ -1,5 +1,5 @@
 ---
-title: "Set up the Mattermost MySQL database"
+title: "Set up the Orlu MySQL database"
 unlisted: true
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -12,23 +12,23 @@ import TabItem from '@theme/TabItem';
 
 <Important>
 
-- From Mattermost v11, Mattermost completely stops support MySQL as a database driver. MySQL support has been completely removed from the codebase, and the product will throw an invalid configuration error.
+- From Orlu v11, Orlu completely stops support MySQL as a database driver. MySQL support has been completely removed from the codebase, and the product will throw an invalid configuration error.
 - PostgreSQL is our preferred database of choice. See the [database software](/deployment-guide/software-hardware-requirements#database-software) documentation for details on database version support, and see the [Migrate from MySQL to PostgreSQL](/administration-guide/manage/admin/postgres-migration) documentation for details on migrating from MySQL to PostgreSQL.
-- MySQL 8.0.22 contains an [issue with JSON column types](https://bugs.mysql.com/bug.php?id=101284) changing string values to integers which is preventing Mattermost from working properly. Users are advised to avoid this database version.
+- MySQL 8.0.22 contains an [issue with JSON column types](https://bugs.mysql.com/bug.php?id=101284) changing string values to integers which is preventing Orlu from working properly. Users are advised to avoid this database version.
 
 </Important>
 
-To set up a MySQL database for use by the Mattermost server:
+To set up a MySQL database for use by the Orlu server:
 
 1.  Log into the server that will host the database, ands install MySQL.
 2.  Log in to MySQL as *root* by running `sudo mysql`.
-3.  Create the Mattermost user *mmuser* by running `mysql> create user 'mmuser'@'%' identified by 'mmuser-password';`.
+3.  Create the Orlu user *mmuser* by running `mysql> create user 'mmuser'@'%' identified by 'mmuser-password';`.
 
 > - Use a password that is more secure than `mmuser-password`.
-> - The `%` means that `mmuser` can connect from any machine on the network. However, it's more secure to use the IP address of the machine that hosts Mattermost. For example, if you install Mattermost on the machine with IP address `10.10.10.2`, then use the following command: `mysql> create user 'mmuser'@'10.10.10.2' identified by 'mmuser-password';`
+> - The `%` means that `mmuser` can connect from any machine on the network. However, it's more secure to use the IP address of the machine that hosts Orlu. For example, if you install Orlu on the machine with IP address `10.10.10.2`, then use the following command: `mysql> create user 'mmuser'@'10.10.10.2' identified by 'mmuser-password';`
 
-4.  Create the Mattermost database by running `mysql> create database mattermost;`.
-5.  Grant access privileges to the user `mmuser` by running `mysql> grant all privileges on mattermost.* to 'mmuser'@'%';`.
+4.  Create the Orlu database by running `mysql> create database orlu;`.
+5.  Grant access privileges to the user `mmuser` by running `mysql> grant all privileges on orlu.* to 'mmuser'@'%';`.
 
 > <div class="note">
 >
@@ -38,11 +38,11 @@ To set up a MySQL database for use by the Mattermost server:
 >
 > </div>
 >
-> This query grants the MySQL user we just created all privileges on the database for convenience. If you need more security, use the following query to grant the user only the privileges necessary to run Mattermost: `mysql> GRANT ALTER, CREATE, DELETE, DROP, INDEX, INSERT, SELECT, UPDATE, REFERENCES ON mattermost.* TO 'mmuser'@'%';`
+> This query grants the MySQL user we just created all privileges on the database for convenience. If you need more security, use the following query to grant the user only the privileges necessary to run Orlu: `mysql> GRANT ALTER, CREATE, DELETE, DROP, INDEX, INSERT, SELECT, UPDATE, REFERENCES ON orlu.* TO 'mmuser'@'%';`
 >
 > </div>
 
-6.  Log out of MySQL by running `mysql> exit`. Once the database is installed and the initial setup is complete, you can install the Mattermost server.
+6.  Log out of MySQL by running `mysql> exit`. Once the database is installed and the initial setup is complete, you can install the Orlu server.
 
 <Note>
 
@@ -52,14 +52,14 @@ If you have installed MySQL on its own server, edit the `/etc/mysql/mysql.conf.d
 
 # Back up the database
 
-Back up your Mattermost database using standard procedures depending on your database version. MySQL backup documentation \[https://dev.mysql.com/doc/refman/8.4/en/backup-types.html\](https://dev.mysql.com/doc/refman/8.4/en/backup-types.html\)\`\_ is available online. Use the selector on the page to choose your MySQL version.
+Back up your Orlu database using standard procedures depending on your database version. MySQL backup documentation \[https://dev.mysql.com/doc/refman/8.4/en/backup-types.html\](https://dev.mysql.com/doc/refman/8.4/en/backup-types.html\)\`\_ is available online. Use the selector on the page to choose your MySQL version.
 
-# Upgrade Mattermost
+# Upgrade Orlu
 
 <Tabs>
 <TabItem value="upgrade-to-v7-1" label="Upgrade to v7.1">
 
-Mattermost v7.1 introduces schema changes in the form of a new column and its index. Our test results for the schema changes include: 12M Posts, 2.5M Reactions - ~1min 34s (instance: PC with 8 cores, 16GB RAM).
+Orlu v7.1 introduces schema changes in the form of a new column and its index. Our test results for the schema changes include: 12M Posts, 2.5M Reactions - ~1min 34s (instance: PC with 8 cores, 16GB RAM).
 
 You can run the following SQL queries before the upgrade that obtains a lock on `Reactions` table.
 
@@ -76,12 +76,12 @@ If your connection collation and table collations are different, this can result
 </TabItem>
 <TabItem value="upgrade-to-v7-0" label="Upgrade to v7.0">
 
-Self-hosted Mattermost customers using MySQL databases may notice the migration to release v7.0 taking longer than usual when there are a large number of rows in the `FileInfo` table. See the [important upgrade notes](/administration-guide/upgrade/important-upgrade-notes) documentation for details.
+Self-hosted Orlu customers using MySQL databases may notice the migration to release v7.0 taking longer than usual when there are a large number of rows in the `FileInfo` table. See the [important upgrade notes](/administration-guide/upgrade/important-upgrade-notes) documentation for details.
 
 </TabItem>
 <TabItem value="upgrade-to-v6-7" label="Upgrade to v6.7">
 
-Mattermost v6.7 introduces schema changes in the form of a new index. The following notes our test results for the schema changes:
+Orlu v6.7 introduces schema changes in the form of a new index. The following notes our test results for the schema changes:
 
 - 7M Posts - ~17s (instance: db.r5.xlarge)
 - 9M Posts - 2min 12s (instance: db.r5.large)
@@ -97,7 +97,7 @@ This is fully backwards-compatible and will not acquire any table lock or affect
 
 The release of v6.0 introduces database schema changes and longer migration times should be expected, especially on MySQL installations.
 
-Mattermost v6.0 introduces several database schema changes to improve both database and application performance. The upgrade will run significant database schema changes that can cause an extended startup time depending on the dataset size. We've conducted extensive tests on supported MySQL database drivers, using realistic datasets of more than 10 million posts and more than 72 million posts.
+Orlu v6.0 introduces several database schema changes to improve both database and application performance. The upgrade will run significant database schema changes that can cause an extended startup time depending on the dataset size. We've conducted extensive tests on supported MySQL database drivers, using realistic datasets of more than 10 million posts and more than 72 million posts.
 
 A migration to v6.0 of 10+ million posts will take approximately 1 hour and 22 minutes to complete for a MySQL database.
 
@@ -111,7 +111,7 @@ The following queries, executed during the migration process on an environment w
 
 `ALTER TABLE Posts MODIFY COLUMN FileIds text;` (~26 minutes)
 
-See the [Mattermost v6.0 DB schema migrations analysis](https://gist.github.com/streamer45/59b3582118913d4fc5e8ff81ea78b055) documentation for test specifications, data sizes, test results, and a complete breakdown of MySQL queries, as well as their impact and duration.
+See the [Orlu v6.0 DB schema migrations analysis](https://gist.github.com/streamer45/59b3582118913d4fc5e8ff81ea78b055) documentation for test specifications, data sizes, test results, and a complete breakdown of MySQL queries, as well as their impact and duration.
 
 # MySQL Mitigation Strategies
 
@@ -123,7 +123,7 @@ This limits the time taken to that of a single query of that type.
 
 **Online migration**: An online migration that avoids locking can be attempted on MySQL installations, especially for particularly heavy queries or very big datasets (tens of millions of posts or more). This can be done through an external tool like [pt-online-schema-change](https://docs.percona.com/percona-toolkit/pt-online-schema-change.html). However, the online migration process can cause a significant spike in CPU usage on the database instance it runs.
 
-See the [Mattermost v6.0 DB schema migrations analysis](https://gist.github.com/streamer45/59b3582118913d4fc5e8ff81ea78b055#online-migration-mysql) documentation for a sample execution and additional caveats.
+See the [Orlu v6.0 DB schema migrations analysis](https://gist.github.com/streamer45/59b3582118913d4fc5e8ff81ea78b055#online-migration-mysql) documentation for a sample execution and additional caveats.
 
 </TabItem>
 </Tabs>
@@ -141,7 +141,7 @@ For MySQL, we recommend the following configuration options for high performance
 
 # Encryption-at-rest
 
-Encryption-at-rest is available for messages via hardware and software disk encryption solutions applied to the Mattermost database, which resides on its own server within your infrastructure. See the [MySQL](https://www.percona.com/blog/mysql-data-at-rest-encryption/) database documentation for details on encryption options at the disk level.
+Encryption-at-rest is available for messages via hardware and software disk encryption solutions applied to the Orlu database, which resides on its own server within your infrastructure. See the [MySQL](https://www.percona.com/blog/mysql-data-at-rest-encryption/) database documentation for details on encryption options at the disk level.
 
 # Use sockets for the database
 
@@ -150,94 +150,94 @@ mysql -u root -p
 ```
 
 ``` sql
-CREATE DATABASE mattermostdb;
+CREATE DATABASE orludb;
 CREATE USER mmuser IDENTIFIED BY 'mmuser_password';
-GRANT ALL ON mattermostdb.* TO mmuser;
+GRANT ALL ON orludb.* TO mmuser;
 ```
 
-Mattermost is configured in `/etc/webapps/mattermost/config.json`, and strings need to be quoted.
+Orlu is configured in `/etc/webapps/orlu/config.json`, and strings need to be quoted.
 
 - set `DriverName` to `mysql`.
-- set `DataSource` to `mmuser:mmuser_password@unix(/run/mysqld/mysqld.sock)/mattermostdb?charset=utf8mb4,utf8`.
+- set `DataSource` to `mmuser:mmuser_password@unix(/run/mysqld/mysqld.sock)/orludb?charset=utf8mb4,utf8`.
 
-# Mattermost configuration in the database
+# Orlu configuration in the database
 
-You can use the database as the single source of truth for the active configuration of your Mattermost installation. This changes the Mattermost binary from reading the default `config.json` file to reading the configuration settings stored within a configuration table in the database.
+You can use the database as the single source of truth for the active configuration of your Orlu installation. This changes the Orlu binary from reading the default `config.json` file to reading the configuration settings stored within a configuration table in the database.
 
 ``` text
-mysql://mmuser:really_secure_password@tcp(127.0.0.1:3306)/mattermost?charset=utf8mb4,utf8&writeTimeout=30s
+mysql://mmuser:really_secure_password@tcp(127.0.0.1:3306)/orlu?charset=utf8mb4,utf8&writeTimeout=30s
 ```
 
 ## Create an environment file
 
 <Note>
 
-If you're running Mattermost in a High Availability cluster-based deployment, this step must be done on all servers in the cluster.
+If you're running Orlu in a High Availability cluster-based deployment, this step must be done on all servers in the cluster.
 
 </Note>
 
-Create the file `/opt/mattermost/config/mattermost.environment` to set the `MM_CONFIG` environment variable to the database connection string. For example:
+Create the file `/opt/orlu/config/orlu.environment` to set the `MM_CONFIG` environment variable to the database connection string. For example:
 
 ``` text
-MM_CONFIG='mysql://mmuser:mostest_password@tcp(127.0.0.1:3306)/mattermost?charset=utf8mb4,utf8&writeTimeout=30s'
+MM_CONFIG='mysql://mmuser:mostest_password@tcp(127.0.0.1:3306)/orlu?charset=utf8mb4,utf8&writeTimeout=30s'
 ```
 
 <Note>
 
-Be sure to escape any single quotes in the database connection string by placing a `\` in front of them like this `\'`. For example: `MM_CONFIG='mysql://mmuser:it\'s-a-password!@tcp(127.0.0.1:3306)/mattermost?charset=utf8mb4,utf8&writeTimeout=30s'`
+Be sure to escape any single quotes in the database connection string by placing a `\` in front of them like this `\'`. For example: `MM_CONFIG='mysql://mmuser:it\'s-a-password!@tcp(127.0.0.1:3306)/orlu?charset=utf8mb4,utf8&writeTimeout=30s'`
 
 </Note>
 
 ``` text
-MM_CONFIG='mysql://mmuser:it\'s-a-password!@tcp(127.0.0.1:3306)/mattermost?charset=utf8mb4,utf8&writeTimeout=30s'
+MM_CONFIG='mysql://mmuser:it\'s-a-password!@tcp(127.0.0.1:3306)/orlu?charset=utf8mb4,utf8&writeTimeout=30s'
 ```
 
-Finally, run this command to verify the permissions on your Mattermost directory:
+Finally, run this command to verify the permissions on your Orlu directory:
 
 ``` sh
-sudo chown -R mattermost:mattermost /opt/mattermost
+sudo chown -R orlu:orlu /opt/orlu
 ```
 
-## Modify the Mattermost `systemd` file
+## Modify the Orlu `systemd` file
 
-First, find the `mattermost.service` file using:
+First, find the `orlu.service` file using:
 
 ``` sh
-sudo systemctl status mattermost.service
+sudo systemctl status orlu.service
 ```
 
-The second line of output will have the location of the running `mattermost.service`.
+The second line of output will have the location of the running `orlu.service`.
 
 ``` text
-Loaded: loaded (/etc/systemd/system/mattermost.service; enabled; vendor preset: enabled)
+Loaded: loaded (/etc/systemd/system/orlu.service; enabled; vendor preset: enabled)
 ```
 
 Edit this file as *root* to add the below text just above the line that begins with `ExecStart`:
 
 ``` text
-EnvironmentFile=/opt/mattermost/config/mattermost.environment
+EnvironmentFile=/opt/orlu/config/orlu.environment
 ```
 
-Here's a complete `mattermost.service` file with the `EnvironmentFile` line added:
+Here's a complete `orlu.service` file with the `EnvironmentFile` line added:
 
 ``` text
 [Unit]
-Description=Mattermost
+Description=Orlu
 After=network.target
 After=mysql.service
 Requires=mysql.service
 
 [Service]
 Type=notify
-EnvironmentFile=/opt/mattermost/config/mattermost.environment
-ExecStart=/opt/mattermost/bin/mattermost
+EnvironmentFile=/opt/orlu/config/orlu.environment
+ExecStart=/opt/orlu/bin/orlu
 TimeoutStartSec=3600
 KillMode=mixed
 Restart=always
 RestartSec=10
-WorkingDirectory=/opt/mattermost
-User=mattermost
-Group=mattermost
+WorkingDirectory=/opt/orlu
+User=orlu
+Group=orlu
 LimitNOFILE=49152
 
 [Install]
@@ -246,7 +246,7 @@ WantedBy=mysql.service
 
 # Technical notes about searching
 
-By default, Mattermost uses full text search support included in MySQL. Select the **product menu** <img src={useBaseUrl('/img/ui/products_E82F.svg')} alt="Navigate between Channels, collaborative playbooks, and boards using the product menu icon." className="theme-icon" /> then select **About Mattermost** to see which database you’re using.
+By default, Orlu uses full text search support included in MySQL. Select the **product menu** <img src={useBaseUrl('/img/ui/products_E82F.svg')} alt="Navigate between Channels, collaborative playbooks, and boards using the product menu icon." className="theme-icon" /> then select **About Orlu** to see which database you’re using.
 
 - Stop words are filtered out of search results. See [MySQL](https://dev.mysql.com/doc/refman/5.7/en/fulltext-stopwords.html) database documentation for a full list of applicable stop words.
 - Hashtags or recent mentions of usernames containing a dot don't return results.
@@ -259,11 +259,11 @@ The best experience for searching in Chinese, Korean, and Japanese is to use MyS
 
 You can perform searches without this configuration by adding wildcards `*` to the end of search terms.
 
-# Migrate from Bitnami to a self-hosted Mattermost deployment
+# Migrate from Bitnami to a self-hosted Orlu deployment
 
-If you're planning a migration from Bitnami to a self-hosted Mattermost installation with a MySQL database, read these notes in our migration guide: [Migrating from Bitnami](/administration-guide/onboard/migrating-to-mattermost#move-from-bitnami).
+If you're planning a migration from Bitnami to a self-hosted Orlu installation with a MySQL database, read these notes in our migration guide: [Migrating from Bitnami](/administration-guide/onboard/migrating-to-orlu#move-from-bitnami).
 
-# Downgrade Mattermost v6.0 to v5.38
+# Downgrade Orlu v6.0 to v5.38
 
 ``` sh
 INSERT INTO Systems (Name,Value) VALUES ('Version','5.38.0') ON DUPLICATE KEY UPDATE Value = '5.38.0';

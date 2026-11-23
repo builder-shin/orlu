@@ -1,11 +1,11 @@
 {
-  "Mattermost": {
+  "Orlu": {
     "definition": "Brand name of the product and the company; never translate or transliterate.",
     "partOfSpeech": "noun",
     "doNotTranslate": true
   },
   "Enterprise Edition": {
-    "definition": "Name of the commercial, licensed edition of the Mattermost server.",
+    "definition": "Name of the commercial, licensed edition of the Orlu server.",
     "partOfSpeech": "noun",
     "doNotTranslate": true,
     "aliases": [
@@ -13,37 +13,37 @@
     ]
   },
   "Team Edition": {
-    "definition": "Name of the free, open-source edition of the Mattermost server.",
+    "definition": "Name of the free, open-source edition of the Orlu server.",
     "partOfSpeech": "noun",
     "doNotTranslate": true
   },
-  "Mattermost Cloud": {
-    "definition": "Name of the hosted SaaS offering of Mattermost.",
+  "Orlu Cloud": {
+    "definition": "Name of the hosted SaaS offering of Orlu.",
     "partOfSpeech": "noun",
     "doNotTranslate": true
   },
   "Channels": {
-    "definition": "Product name of the Mattermost messaging product; as a product name it stays in English, unlike the common noun 'channel'.",
+    "definition": "Product name of the Orlu messaging product; as a product name it stays in English, unlike the common noun 'channel'.",
     "partOfSpeech": "noun",
     "doNotTranslate": true
   },
   "Playbooks": {
-    "definition": "Product name of the Mattermost workflow product; as a product name it stays in English.",
+    "definition": "Product name of the Orlu workflow product; as a product name it stays in English.",
     "partOfSpeech": "noun",
     "doNotTranslate": true
   },
   "Boards": {
-    "definition": "Product name of the Mattermost project/kanban board product; as a product name it stays in English.",
+    "definition": "Product name of the Orlu project/kanban board product; as a product name it stays in English.",
     "partOfSpeech": "noun",
     "doNotTranslate": true
   },
   "Calls": {
-    "definition": "Product name of the Mattermost voice/video calling feature; as a product name it stays in English.",
+    "definition": "Product name of the Orlu voice/video calling feature; as a product name it stays in English.",
     "partOfSpeech": "noun",
     "doNotTranslate": true
   },
   "Markdown": {
-    "definition": "Name of the text formatting syntax used in Mattermost messages.",
+    "definition": "Name of the text formatting syntax used in Orlu messages.",
     "partOfSpeech": "noun",
     "doNotTranslate": true
   },
@@ -94,7 +94,7 @@
     "doNotTranslate": true
   },
   "Elasticsearch": {
-    "definition": "Third-party search engine that can back Mattermost's search; brand name.",
+    "definition": "Third-party search engine that can back Orlu's search; brand name.",
     "partOfSpeech": "noun",
     "doNotTranslate": true
   },
@@ -117,7 +117,7 @@
     ]
   },
   "System Console": {
-    "definition": "The administrator interface where system admins configure the Mattermost server; translate consistently as a named UI area.",
+    "definition": "The administrator interface where system admins configure the Orlu server; translate consistently as a named UI area.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -133,7 +133,7 @@
     ]
   },
   "channel": {
-    "definition": "A conversation space where messages are exchanged; the basic organizing unit of communication in Mattermost.",
+    "definition": "A conversation space where messages are exchanged; the basic organizing unit of communication in Orlu.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -333,7 +333,7 @@
     ]
   },
   "online": {
-    "definition": "Availability status shown when a user is active in Mattermost.",
+    "definition": "Availability status shown when a user is active in Orlu.",
     "partOfSpeech": "adjective",
     "doNotTranslate": false,
     "aliases": [
@@ -341,7 +341,7 @@
     ]
   },
   "offline": {
-    "definition": "Availability status shown when a user is not connected to Mattermost.",
+    "definition": "Availability status shown when a user is not connected to Orlu.",
     "partOfSpeech": "adjective",
     "doNotTranslate": false,
     "aliases": [
@@ -376,7 +376,7 @@
     ]
   },
   "user": {
-    "definition": "Any account on the Mattermost server, including members, guests, admins, and bots.",
+    "definition": "Any account on the Orlu server, including members, guests, admins, and bots.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -523,7 +523,7 @@
     ]
   },
   "integration": {
-    "definition": "A connection between Mattermost and an external tool, such as webhooks, slash commands, or OAuth apps.",
+    "definition": "A connection between Orlu and an external tool, such as webhooks, slash commands, or OAuth apps.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -550,7 +550,7 @@
     ]
   },
   "incoming webhook": {
-    "definition": "An integration that lets external services post messages into a Mattermost channel.",
+    "definition": "An integration that lets external services post messages into a Orlu channel.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -577,7 +577,7 @@
     ]
   },
   "plugin": {
-    "definition": "An installable extension that adds features to the Mattermost server and apps.",
+    "definition": "An installable extension that adds features to the Orlu server and apps.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -624,7 +624,7 @@
     ]
   },
   "license": {
-    "definition": "The file or key that activates paid Mattermost features on a server.",
+    "definition": "The file or key that activates paid Orlu features on a server.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -649,7 +649,7 @@
     ]
   },
   "workspace": {
-    "definition": "A complete Mattermost instance (server plus its teams and data), especially in Cloud contexts.",
+    "definition": "A complete Orlu instance (server plus its teams and data), especially in Cloud contexts.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -658,7 +658,7 @@
     ]
   },
   "subscription": {
-    "definition": "A recurring paid plan for Mattermost Cloud or licensed features.",
+    "definition": "A recurring paid plan for Orlu Cloud or licensed features.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -738,7 +738,7 @@
     ]
   },
   "shared channel": {
-    "definition": "A channel shared across connected Mattermost workspaces so users on different servers can participate.",
+    "definition": "A channel shared across connected Orlu workspaces so users on different servers can participate.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -765,7 +765,7 @@
     ]
   },
   "system message": {
-    "definition": "An automatic message posted by Mattermost itself, e.g. when someone joins or renames a channel.",
+    "definition": "An automatic message posted by Orlu itself, e.g. when someone joins or renames a channel.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -808,7 +808,7 @@
     ]
   },
   "agent": {
-    "definition": "An AI assistant in Mattermost that users can ask questions or delegate tasks to.",
+    "definition": "An AI assistant in Orlu that users can ask questions or delegate tasks to.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -978,7 +978,7 @@
     ]
   },
   "onboarding": {
-    "definition": "The guided first-run experience that helps new users and admins set up Mattermost.",
+    "definition": "The guided first-run experience that helps new users and admins set up Orlu.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [
@@ -1005,7 +1005,7 @@
     ]
   },
   "server": {
-    "definition": "The Mattermost backend instance that hosts teams, channels, and users.",
+    "definition": "The Orlu backend instance that hosts teams, channels, and users.",
     "partOfSpeech": "noun",
     "doNotTranslate": false,
     "aliases": [

@@ -1,4 +1,4 @@
-module github.com/mattermost/mattermost/api/internal
+module github.com/orlu/orlu/api/internal
 
 go 1.26.10
 

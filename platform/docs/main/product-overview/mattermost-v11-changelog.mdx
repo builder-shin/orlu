@@ -17,7 +17,7 @@ Platform and OS scope reflects reported and tested environments and may not repr
 ## Release v11.11 - [Feature Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-11-feature-release}
 
 - **11.11.1, released 2026-09-24**
-  - Mattermost v11.11.1 contains Medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.11.1 contains Medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Zoom plugin version [v1.13.1](https://github.com/mattermost/mattermost-plugin-zoom/releases/tag/v1.13.1).
   - Pre-packaged Jira plugin version [v4.8.1](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.8.1).
   - Pre-packaged Playbooks plugin version [v2.11.2](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.11.2).
@@ -28,7 +28,7 @@ Platform and OS scope reflects reported and tested environments and may not repr
   - Fixed an issue with output formatting in ``mmctl``.
   - Fixed an issue with bulk import handling for existing accounts.
   - Fixed the cloud preview introduction modal so it is vertically centered instead of sitting at the bottom of the page.
-  - Mattermost v11.11.1 contains no database or functional changes.
+  - Orlu v11.11.1 contains no database or functional changes.
 - **11.11.0, released 2026-09-16**
   - Original 11.11.0 release.
 
@@ -96,7 +96,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-11-is-now-availa
  - Added ``user_access_token_id`` field to server logs and audit log actor records for requests authenticated via Personal Access Token, enabling direct token traceability without manual database lookups.
  - Prevented system-owned bots from being disabled; the system bot now automatically re-enables itself if it was previously disabled.
  - Removed the ``CustomProfileAttributes`` feature flag. Custom profile attributes are now always enabled (Enterprise license still required) and can no longer be toggled via the feature flag.
- - Removed the ``EnableExportDirectDownload`` feature flag. Export direct download (the ``/exportlink`` slash command and the export generate-presigned-url API) is now available in Mattermost Cloud whenever a dedicated export store with presigned-link support is configured, and no longer requires a flag or setting to enable.
+ - Removed the ``EnableExportDirectDownload`` feature flag. Export direct download (the ``/exportlink`` slash command and the export generate-presigned-url API) is now available in Orlu Cloud whenever a dedicated export store with presigned-link support is configured, and no longer requires a flag or setting to enable.
  - Removed the unused ``CloudDedicatedExportUI`` feature flag.
  - The server now logs an error and continues to start when connected to an unsupported Postgres, Elasticsearch, or OpenSearch version, instead of refusing to start.
  - Enhanced team search to only display teams relevant and accessible to the requesting user.
@@ -106,7 +106,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-11-is-now-availa
  - Updated how team admin status is assigned when a user joins a team.
  - Updated account type switch handling.
  - Updated [Slack import](https://docs.mattermost.com/administration-guide/onboard/migrate-from-slack.html) to handle user matching differently depending on the import type.
- - Servers whose license includes the hosted push notification service (HPNS) now automatically switch the Push Notification Server setting from the test endpoint (https://push-test.mattermost.com) to the hosted endpoint (https://global.push.mattermost.com). When the license no longer includes HPNS, any Mattermost-hosted endpoint (global, regional, or legacy) is switched back to the test endpoint. Custom endpoints and environment-variable-managed values are never modified.
+ - Servers whose license includes the hosted push notification service (HPNS) now automatically switch the Push Notification Server setting from the test endpoint (https://push-test.mattermost.com) to the hosted endpoint (https://global.push.mattermost.com). When the license no longer includes HPNS, any Orlu-hosted endpoint (global, regional, or legacy) is switched back to the test endpoint. Custom endpoints and environment-variable-managed values are never modified.
  - OAuth Dynamic Client Registration (DCR) redirect URI validation now accepts custom (non-HTTP) URI schemes such as cursor:// in addition to http:// and https://, for both the DCR Redirect URI Allowlist config setting and redirect URIs supplied at client registration, unblocking desktop OAuth clients.
  - Truncated PDF text extraction to a specific limit.
  - Editing an outgoing OAuth connection now requires re-entering the client secret before validating or saving.
@@ -206,7 +206,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-11-is-now-availa
 ## Release v11.10 - [Feature Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-10-feature-release}
 
 - **11.10.2, released 2026-09-15**
-  - Mattermost v11.10.2 contains Medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.10.2 contains Medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Agents plugin version [v2.5.3](https://github.com/mattermost/mattermost-plugin-agents/releases/tag/v2.5.3).
   - Updated how error details are formatted for session and OAuth authorization flows.
   - Updated AD/LDAP test connection handling to require re-entering the bind password when connection settings change.
@@ -220,9 +220,9 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-11-is-now-availa
   - Removed the unneeded ``POST /api/v4/posts/ids/reactions`` endpoint.
   - Mention keywords are now limited to 500 keys and 50,000 bytes in total. Users or imports that exceed these limits receive a descriptive error.
   - Fixed the cloud preview introduction modal so it is vertically centered instead of sitting at the bottom of the page.
-  - Mattermost v11.10.2 contains no database or functional changes.
+  - Orlu v11.10.2 contains no database or functional changes.
 - **11.10.1, released 2026-08-25**
-  - Mattermost v11.10.1 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.10.1 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Go runtime was updated from 1.26.4 to 1.26.7.
   - Fixed an issue where the **Classification Markings** section in the **System Console** was accessible and configurable under an Enterprise license; it is now correctly gated behind an Enterprise Advanced license and shows an upgrade prompt for lower tiers.
   - Fixed an issue where a single video attachment was hidden from a post when image previews were set to collapsed, leaving no filename, thumbnail, or expand control.
@@ -282,13 +282,13 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-10-is-now-availa
  - Added a WYSIWYG editor option for message composition, allowing users to compose messages with rich-text formatting while preserving full markdown round-trip (in Beta and behind a feature flag).
  - Added a media gallery layout for posts with multiple images or videos, plus inline frame previews for single videos.
  - Added support for a file upload element type in interactive dialogs.
- - Added support for Mattermost Blocks as a new way to create Interactive Messages (including webapp and mobile app).
+ - Added support for Orlu Blocks as a new way to create Interactive Messages (including webapp and mobile app).
  - Plugins and integrations can now open stacked child dialogs from within an interactive dialog using the new ``action_button`` element type.
  - Bot accounts, OAuth apps, incoming webhooks, and plugins can now deliver posts silently — visible in the channel without producing notifications, unread badges, or the "New Messages" separator (including desktop and mobile apps).
  - Bot accounts managed by a plugin now display the managing plugin's ID in the **Bot Accounts** list instead of a generic "Managed by plugin" label.
  - Added inline plugin metadata to the **Plugin Management** page and plugin settings page showing the plugin ID, version, and links to the website and release notes when available.
  - The agent selector now respects the configured default agent and remembers your last-selected agent.
- - Mattermost now proactively warns the owner of a personal access token with a direct message from the system bot as the token approaches expiry (7, 3, and 1 days before), so token-backed integrations no longer break without warning. Added the ``pat_expiry_notify`` job, which runs hourly when ``EnableUserAccessTokens`` is set and can also be triggered on demand by admins via the jobs API.
+ - Orlu now proactively warns the owner of a personal access token with a direct message from the system bot as the token approaches expiry (7, 3, and 1 days before), so token-backed integrations no longer break without warning. Added the ``pat_expiry_notify`` job, which runs hourly when ``EnableUserAccessTokens`` is set and can also be triggered on demand by admins via the jobs API.
  - Token owners are now notified by a direct message from the system bot when one of their personal access tokens is removed after expiring.
  - Added a **Regenerate** option to Personal Access Tokens in **Account Settings > Security** (including webapp).
  - Changed left-hand-side/right-hand-side to only be resizable with the left mouse button.
@@ -335,7 +335,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-10-is-now-availa
  - Removed an unused feature flag ``OnboardingTourTips``.
  - Added an audit trail for property values.
  - Added support for team-scoped plugin products: a product registered via ``registerProduct`` with ``isTeamScoped`` set to true is now mounted under the team route with team context initialized from the URL. Products with global ``baseURLs`` are unaffected (including webapp).
- - Hard-coded a second plugin signing key from Mattermost.
+ - Hard-coded a second plugin signing key from Orlu.
 
 #### mmctl
  - Added the ability to send direct messages with ``mmctl`` using ``mmctl post create @username --message <text>``.
@@ -348,7 +348,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-10-is-now-availa
  - Moved the ``mmctl user deleteall`` command to ``mmctl system nuke users`` to reduce the risk of accidental invocation. The ``mmctl user deleteall`` command has been removed.
 
 ### Bug Fixes
- - Fixed an issue where reactions using emoji names with mixed case (e.g. ``:Mattermost:``) could not be added or removed.
+ - Fixed an issue where reactions using emoji names with mixed case (e.g. ``:Orlu:``) could not be added or removed.
  - Fixed a webapp issue that caused private chat message content to be copied into the Web Notifications API ``tag`` option, where Chromium-based browsers can expose it through notification activation metadata (reported on webapp, Windows, and Chromium browsers).
  - Fixed Markdown list items containing multiple paragraphs appearing as a single paragraph (reported on webapp, Firefox and Mac).
  - Fixed code blocks in Markdown lists not being able to scroll horizontally (reported on webapp, Firefox and Mac).
@@ -415,7 +415,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-10-is-now-availa
 ## Release v11.9 - [Feature Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-9-feature-release}
 
 - **11.9.2, released 2026-09-15**
-  - Mattermost v11.9.2 contains Medium to High severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.9.2 contains Medium to High severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Agents plugin version [v2.4.5](https://github.com/mattermost/mattermost-plugin-agents/releases/tag/v2.4.5).
   - Updated how error details are formatted for session and OAuth authorization flows.
   - Updated AD/LDAP test connection handling to require re-entering the bind password when connection settings change.
@@ -438,25 +438,25 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-10-is-now-availa
   - Fixed an issue where certain role update requests for channel and team members were not fully validated.
   - Enhanced team search to only display teams relevant and accessible to the requesting user.
   - Updated account type switch handling.
-  - Mattermost v11.9.2 contains no database or functional changes.
+  - Orlu v11.9.2 contains no database or functional changes.
 - **11.9.1, released 2026-08-13**
-  - Mattermost v11.9.1 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.9.1 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Boards plugin version [v9.3.1](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.3.1).
   - Pre-packaged Playbooks plugin version [v2.10.1](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.10.1).
   - Pre-packaged Calls plugin version [v1.12.2](https://github.com/mattermost/mattermost-plugin-calls/releases/tag/v1.12.2).
   - Pre-packaged Microsoft Calendar plugin version [v1.6.2](https://github.com/mattermost/mattermost-plugin-mscalendar/releases/tag/v1.6.2).
   - Fixed an issue where the data retention policy teams endpoint returned more team information than intended.
   - Improved the precision of the OAuth Dynamic Client Registration (DCR) redirect URI allowlist by matching patterns per URL component.
-  - Hard-coded a second plugin signing key from Mattermost.
+  - Hard-coded a second plugin signing key from Orlu.
   - Fixed an issue where the **Classification Markings** section in the **System Console** was accessible and configurable under an Enterprise license; it is now correctly gated behind an Enterprise Advanced license and shows an upgrade prompt for lower tiers.
-  - Mattermost v11.9.1 contains no database or functional changes.
+  - Orlu v11.9.1 contains no database or functional changes.
 - **11.9.0, released 2026-07-16**
   - Original 11.9.0 release.
 
 <Attention>
 
 **Breaking Changes**
- - Mattermost v11.9 changes how redirect URI allowlist patterns are matched for OAuth Dynamic Client Registration (DCR). Patterns are now evaluated per URL component (scheme, host, path, and query) rather than as a whole-string glob. See the [Important Upgrade Notes](https://docs.mattermost.com/upgrade/important-upgrade-notes.html) for more details.
+ - Orlu v11.9 changes how redirect URI allowlist patterns are matched for OAuth Dynamic Client Registration (DCR). Patterns are now evaluated per URL component (scheme, host, path, and query) rather than as a whole-string glob. See the [Important Upgrade Notes](https://docs.mattermost.com/upgrade/important-upgrade-notes.html) for more details.
 
 </Attention>
 
@@ -541,7 +541,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-9-is-now-availab
   - Added OAuth2/OpenID Connect provider connectivity status (GitLab, Google, Office365, OpenID) to the support packet diagnostics.
   - Added database diagnostics to the support packet, covering connection pool stats on every supported driver and PostgreSQL aggregate performance indicators (cache hit ratio, deadlocks, temp files, lock wait/idle activity, longest running query, and Posts autovacuum/dead tuples). Per-query timeouts and partial-failure handling keep packet generation resilient when individual pg_stat queries fail.
   - Personal access tokens can now be required to expire within a configured maximum lifetime via the new ``MaximumPersonalAccessTokenLifetimeDays`` System Console setting (non-zero = expiry required and capped to that many days; ``0``, the default, imposes no policy). The policy applies only to newly created tokens; bot tokens are exempt. The ``POST /users/{'{'}id{'}'}/tokens`` endpoint now accepts a client-supplied ``expires_at`` (Unix millis), and ``mmctl user token generate`` gained an ``--expires-in`` flag (e.g. ``--expires-in 90d``) for creating expiring tokens via CLI. Added an ``ExpiresAt`` column to the ``UserAccessTokens`` table and enforced expiry at token validation time. Expired personal access tokens are now rejected with HTTP 401 and reaped hourly by a new background job (``cleanup_expired_access_tokens``); audit events are emitted on rejection (``rejectExpiredUserAccessToken``) and reap (``expireUserAccessToken``). Tokens with ``ExpiresAt = 0`` remain non-expiring, preserving behavior for all pre-existing tokens. Added an expiry chooser to the **Personal Access Token** creation user interface in **Account Settings**, backed by the new ``ServiceSettings.MaximumPersonalAccessTokenLifetimeDays`` admin policy, which is now also configurable in the ``System Console`` under ``Integrations > Integration Management``. The token list (user and admin) shows each token's expiry and status (active / expired / disabled) with a warning when a token is within 7 days of expiry.
-  - Added a pre-migration setup to fix incorrect database migration numbers that prevented upgrading Mattermost from v10.11 to v11.7.
+  - Added a pre-migration setup to fix incorrect database migration numbers that prevented upgrading Orlu from v10.11 to v11.7.
   - Added a new ``FileSettings.ExtractContentTimeout`` setting (default 10 seconds) that limits how long a single uploaded document's content extraction occupies a worker, and moved document content extraction to a dedicated, non-blocking worker pool so it no longer delays file uploads for other users.
   - Stopped logging the email subject in the "sending mail" server log to prevent potential exposure of PII such as sender names from Direct Message and mention notifications.
   - Enabled CJK (Chinese, Japanese, Korean) search by default for PostgreSQL.
@@ -553,12 +553,12 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-9-is-now-availab
   - Removed legacy interactive dialog code path on webapp.
   - Added a channel-guard enforcement for scheduled posts and drafts.
   - Added Phase 2, 3, 4, 5, 8b, 8c, 8d, 8e, 8f, 8h, 12, and 12e of the ``mbe-tech-preview``.
-  - Added a ``mattermost db ping`` [subcommand](https://docs.mattermost.com/deployment-guide/deployment-scenarios/air-gapped-deployment.html) that waits for the database to become reachable, with configurable ``--timeout`` and ``--retry-interval`` flags.
+  - Added a ``orlu db ping`` [subcommand](https://docs.mattermost.com/deployment-guide/deployment-scenarios/air-gapped-deployment.html) that waits for the database to become reachable, with configurable ``--timeout`` and ``--retry-interval`` flags.
   - Added a new "rank" [custom profile attribute](https://docs.mattermost.com/administration-guide/manage/admin/abac-system-wide-policies.html#define-access-control-policies) type whose options carry an explicit ordering. System Admins can create and manage ranked attributes in the **System Console** and assign ranked values to users, enabling attribute-based access control policies that compare clearance- or classification-style attributes with ordinal operators (for example, "is at least Secret") instead of enumerating every qualifying value.
   - Added a new ``ClusterReliableFallbackLength`` [metric](https://docs.mattermost.com/administration-guide/scale/performance-monitoring-metrics.html) with the total length in bytes of the ``SendBestEffort`` calls (UDP) that had to fallback to TCP because of the message length.
   - Made ``SendBestEffort`` cluster messages fall back to using TCP when their length is larger than a UDP datagram.
   - Added a license preview and diff view when uploading a new license in the System Console, allowing administrators to compare the new license's features with the current license before applying.
-  - Added a new ``mattermost_system_server_info`` Prometheus metric that exposes the server version and build hash as labels.
+  - Added a new ``orlu_system_server_info`` Prometheus metric that exposes the server version and build hash as labels.
   - Enabled support for [permission-action rules](https://docs.mattermost.com/administration-guide/manage/admin/attribute-based-access-control.html) (file upload, file download) on channel-scope access control policies, with a new "Simulate access" modal in System Console and Channel Settings that previews per-user, per-action decisions before saving. Requires the Enterprise Advanced license.
 
 #### Performance
@@ -620,7 +620,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-9-is-now-availab
 ## Release v11.8 - [Feature Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-8-feature-release}
 
 - **11.8.5, released 2026-08-13**
-  - Mattermost v11.8.5 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.8.5 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Boards plugin version [v9.2.7](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.2.7).
   - Pre-packaged Playbooks plugin version [v2.9.4](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.9.4).
   - Pre-packaged Calls plugin version [v1.11.6](https://github.com/mattermost/mattermost-plugin-calls/releases/tag/v1.11.6).
@@ -628,31 +628,31 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-9-is-now-availab
   - Fixed an issue where the data retention policy teams endpoint returned more team information than intended.
   - Improved the precision of the OAuth Dynamic Client Registration (DCR) redirect URI allowlist by matching patterns per URL component.
   - Fixed an issue where the **Classification Markings** section in the **System Console** was accessible and configurable under an Enterprise license; it is now correctly gated behind an Enterprise Advanced license and shows an upgrade prompt for lower tiers.
-  - Mattermost v11.8.5 contains no database or functional changes.
+  - Orlu v11.8.5 contains no database or functional changes.
 - **11.8.4, released 2026-07-17**
-  - Mattermost v11.8.4 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.8.4 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Boards plugin version [v9.2.6](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.2.6).
-  - Mattermost v11.8.4 contains no database or functional changes.
+  - Orlu v11.8.4 contains no database or functional changes.
 - **11.8.3, released 2026-07-08**
-  - Mattermost v11.8.3 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.8.3 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Avoided saving stale configurations from the System Console by refreshing a system admin's snapshot of the configuration whenever it changed.
   - Fixed an issue where the **Bot Accounts** page loaded at most 200 bots, hiding newer bots from the list and search on servers with more than 200 bot accounts.
   - Tightened validation when updating channel member roles via the API.
-  - Mattermost v11.8.3 contains no database or functional changes.
+  - Orlu v11.8.3 contains no database or functional changes.
 - **11.8.2, released 2026-06-26**
-  - Mattermost v11.8.2 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.8.2 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Agents plugin version [v2.0.5](https://github.com/mattermost/mattermost-plugin-agents/releases/tag/v2.0.5).
   - Fixed custom emoji upload size and GIF frame limits.
   - User Attributes can now be synced with AD/LDAP or SAML whether they are user-editable or admin-managed. When an attribute is synced, the "Editable by users" toggle is disabled; remove the link to change it again.
   - Modified the ``SendBestEffort`` cluster messages logic to fall back to using TCP when their length is larger than a UDP datagram.
   - Added a new ``ClusterReliableFallbackLength`` metric with the total length in bytes of the ``SendBestEffort`` calls (UDP) that had to fallback to TCP because of the message length.
-  - Mattermost v11.8.2 contains no database or functional changes.
+  - Orlu v11.8.2 contains no database or functional changes.
 - **11.8.1, released 2026-06-17**
-  - Mattermost v11.8.1 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.8.1 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Fixed file moves and copies on S3 file stores failing for files larger than 5GiB (for example, finalizing an mmctl import upload of an import archive over 5GiB), by using a server-side multipart copy.
   - Preserved unknown permissions during migrations on downgrade.
-  - Added a pre-migration setup to fix the incorrect database migration numbers that prevented upgrading Mattermost from v10.11 to v11.7.
-  - Mattermost v11.8.1 contains the following functional changes:
+  - Added a pre-migration setup to fix the incorrect database migration numbers that prevented upgrading Orlu from v10.11 to v11.7.
+  - Orlu v11.8.1 contains the following functional changes:
      - Added a new ``FileSettings.ExtractContentTimeout`` setting (default 10 seconds) that limits how long a single uploaded document's content extraction occupies a worker, and moved document content extraction to a dedicated, non-blocking worker pool so it no longer delays file uploads for other users. Added ``FileSettings.ExtractContentTimeout`` configuration setting.
 - **11.8.0, released 2026-06-16**
   - Original 11.8.0 release.
@@ -713,8 +713,8 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-8-0-is-now-avail
  - Standardized many buttons throughout the app, which may result in minor UX changes.
  - Updated the **Enable Testing Commands** user interface to explicitly warn that ``EnableTesting`` must never be used in production.
  - Changed the mobile view search box to only autofocus when the search button is pressed (reported on mobile browser).
- - Improved the **Default "Report a Problem"** [behavior](https://docs.mattermost.com/administration-guide/configure/site-configuration-settings.html) to open a support ticket via email with metadata for licensed servers, and redirect to the Mattermost forums for free edition in webapp / desktop apps.
- - Added support for system-scoped properties — property fields and values that attach to the Mattermost instance itself.
+ - Improved the **Default "Report a Problem"** [behavior](https://docs.mattermost.com/administration-guide/configure/site-configuration-settings.html) to open a support ticket via email with metadata for licensed servers, and redirect to the Orlu forums for free edition in webapp / desktop apps.
+ - Added support for system-scoped properties — property fields and values that attach to the Orlu instance itself.
  - Added the ability to define a property attribute once and reuse it across different object types (e.g., users, channels).
  - Exposed the [``DefaultCategoryName``](https://docs.mattermost.com/administration-guide/configure/site-configuration-settings.html) to the user interface so admins can add, edit, and remove it easily.
  - Moved interactive dialog date/datetime properties into ``datetime_config``.
@@ -722,7 +722,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-8-0-is-now-avail
  - On new installations using Elasticsearch or OpenSearch, search now includes public channels the user is not a member of by default.
  - Added support for incoming webhooks to define a ``root_id`` to create posts in a thread.
  - Updated membership policy user interface copy in the System Console and public channel settings to clarify qualifying-user requirements and auto-add behavior.
- - Hid redundant "Download Apps" links and onboarding download reminders when Mattermost runs inside the Desktop app.
+ - Hid redundant "Download Apps" links and onboarding download reminders when Orlu runs inside the Desktop app.
 
 #### Plugins/Integrations
  - Added [plugin metrics collection](https://docs.mattermost.com/administration-guide/scale/performance-monitoring-metrics.html), namespacing, and serving on the standard ``/metrics`` endpoint.
@@ -827,7 +827,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-8-0-is-now-avail
 </Attention>
 
 - **11.7.12, released 2026-10-08**
-  - Mattermost v11.7.12 contains Low to Medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.12 contains Low to Medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Playbooks plugin version [v2.9.6](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.9.6).
   - Pre-packaged Jira plugin version [v4.7.3](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.7.3).
   - Pre-packaged GitLab plugin version [v1.12.4](https://github.com/mattermost/mattermost-plugin-gitlab/releases/tag/v1.12.4).
@@ -849,9 +849,9 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-8-0-is-now-avail
   - Fixed an issue where thread popout windows opened empty, showing only the thread header and message box.
   - Fixed an issue where clicking outside an image in a post but within the post area would open the image preview instead of interacting with the post.
   - Updated moment-timezone to 0.6.4 (IANA tzdata 2026d) so that scheduling, reminder and custom time calculations use the 2026 rules for British Columbia, Alberta, the Northwest Territories and Morocco.
-  - Mattermost v11.7.12 contains no database or functional changes.
+  - Orlu v11.7.12 contains no database or functional changes.
 - **11.7.11, released 2026-09-15**
-  - Mattermost v11.7.11 contains Low to High severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.11 contains Low to High severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Agents plugin version [v2.0.9](https://github.com/mattermost/mattermost-plugin-agents/releases/tag/v2.0.9).
   - Pre-packaged Boards plugin version [v9.2.8](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.2.8).
   - Pre-packaged Jira plugin version [v4.7.2](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.7.2).
@@ -870,11 +870,11 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-8-0-is-now-avail
   - Fixed Elasticsearch and OpenSearch startup on AWS managed domains that omit plugin data from the Nodes Info API.
   - Fixed an issue where the Korean ``nori`` analyzer was never applied when the search cluster reported the plugin under a prefixed component name, such as ``opensearch-analysis-nori`` on AWS OpenSearch Service.
   - Improved performance of the bulk-indexing job for Elasticsearch and OpenSearch on very large ``FileInfo`` and ``Channels`` tables.
-  - Mattermost v11.7.11 contains the following database changes:
+  - Orlu v11.7.11 contains the following database changes:
     - Added composite index ``idx_channels_create_at_id`` on ``Channels`` (``CreateAt``, ``Id``) to accelerate cursor-based pagination; no downtime expected, minimal impact on concurrent operations.
     - Added composite index ``idx_fileinfo_create_at_id`` on ``Fileinfo(CreateAt, Id``) using ``CONCURRENTLY`` to improve file query performance with no downtime impact.
 - **11.7.10, released 2026-08-26**
-  - Mattermost v11.7.10 contains low to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.10 contains low to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Go runtime was updated from 1.25.10 to 1.26.7.
   - Pre-packaged Agents plugin version [v2.0.7](https://github.com/mattermost/mattermost-plugin-agents/releases/tag/v2.0.7).
   - Updated `getFile` API validation to check for content reviewer earlier.
@@ -889,16 +889,16 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-8-0-is-now-avail
   - Enhanced team search to only display teams relevant and accessible to the requesting user.
   - Updated account type switch handling.
   - Stopped desktop notification content from being used as the Web Notifications API tag, which could copy message bodies into endpoint telemetry on Chromium-based browsers.
-  - Fixed an issue where reactions using emoji names with mixed case (e.g. `:Mattermost:`) could not be added or removed.
+  - Fixed an issue where reactions using emoji names with mixed case (e.g. `:Orlu:`) could not be added or removed.
   - Fixed most of the layout shift caused by images in posts.
   - The server now logs an error instead of refusing to start when it detects an unsupported PostgreSQL, Elasticsearch, or OpenSearch version.
-  - Mattermost v11.7.10 contains no database or functional changes.
+  - Orlu v11.7.10 contains no database or functional changes.
 - **11.7.9, released 2026-08-13**
-  - Mattermost v11.7.9 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.9 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Fixed a memory leak due to Elasticsearch starting bulk indexers and not stopping them, leading to an Out Of Memory. Added logging to alert System Admins when they are missing the required ``analysis-icu`` Elasticsearch/OS plugin.
-  - Mattermost v11.7.9 contains no database or functional changes.
+  - Orlu v11.7.9 contains no database or functional changes.
 - **11.7.8, released 2026-07-31**
-  - Mattermost v11.7.8 contains low to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.8 contains low to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Boards plugin version [v9.2.7](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.2.7).
   - Pre-packaged Playbooks plugin version [v2.9.4](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.9.4).
   - Pre-packaged Calls plugin version [v1.11.6](https://github.com/mattermost/mattermost-plugin-calls/releases/tag/v1.11.6).
@@ -908,9 +908,9 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-8-0-is-now-avail
   - Fixed an issue with the wrong scroll position in the permalink view of channels with images.
   - Fixed incorrect encoding of image URLs containing query parameters when using an image proxy.
   - Fixed a bot import panic when a user existed without a bot record.
-  - Mattermost v11.7.8 contains no database or functional changes.
+  - Orlu v11.7.8 contains no database or functional changes.
 - **11.7.7, released 2026-07-17**
-  - Mattermost v11.7.7 contains low to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.7 contains low to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Playbooks plugin version [v2.9.2](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.9.2).
   - Pre-packaged Jira plugin version [v4.7.1](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.7.1).
   - Pre-packaged Boards plugin version [v9.2.6](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.2.6).
@@ -919,44 +919,44 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-8-0-is-now-avail
   - Fixed an issue where a file read failure while building a Global Relay compliance export could crash the server.
   - Fixed an issue with plugin configuration loss on High Availability nodes with incomplete plugin sync.
   - Fixed an issue where the **Bot Accounts** page loaded at most 200 bots, hiding newer bots from the list and search on servers with more than 200 bot accounts.
-  - Mattermost v11.7.7 contains no database or functional changes.
+  - Orlu v11.7.7 contains no database or functional changes.
 - **11.7.6, released 2026-06-26**
-  - Mattermost v11.7.6 contains low severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.6 contains low severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged GitLab plugin version [v1.12.3](https://github.com/mattermost/mattermost-plugin-gitlab/releases/tag/v1.12.3).
   - User Attributes can now be synced with AD/LDAP or SAML whether they are user-editable or admin-managed. When an attribute is synced, the "Editable by users" toggle is disabled; remove the link to change it again.
   - Modified the ``SendBestEffort`` cluster messages logic to fall back to using TCP when their length is larger than a UDP datagram.
   - Added a new ``ClusterReliableFallbackLength`` metric with the total length in bytes of the ``SendBestEffort`` calls (UDP) that had to fallback to TCP because of the message length.
-  - Mattermost v11.7.6 contains the following database changes:
+  - Orlu v11.7.6 contains the following database changes:
      - Removed orphaned ``threadmemberships`` rows where the user is no longer a channel member; irreversible data-only migration that may run slowly on large instances.
 - **11.7.5, released 2026-06-18**
-  - Mattermost v11.7.5 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.5 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Fixed custom emoji upload size and GIF frame limits.
-  - Mattermost v11.7.5 contains no database or functional changes.
+  - Orlu v11.7.5 contains no database or functional changes.
 - **11.7.4, released 2026-06-17**
-  - Mattermost v11.7.4 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.4 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Fixed file moves and copies on S3 file stores failing for files larger than 5GiB (for example, finalizing an mmctl import upload of an import archive over 5GiB), by using a server-side multipart copy.
-  - Mattermost v11.7.4 contains the following functional changes:
+  - Orlu v11.7.4 contains the following functional changes:
      - Added a new ``FileSettings.ExtractContentTimeout`` setting (default 10 seconds) that limits how long a single uploaded document's content extraction occupies a worker, and moved document content extraction to a dedicated, non-blocking worker pool so it no longer delays file uploads for other users. Added ``FileSettings.ExtractContentTimeout`` configuration setting.
 - **11.7.3, released 2026-06-12**
-  - Mattermost v11.7.3 contains low to medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.3 contains low to medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Playbooks plugin version [v2.9.1](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.9.1).
   - Pre-packaged Agents plugin version [v2.0.4](https://github.com/mattermost/mattermost-plugin-agents/releases/tag/v2.0.4).
-  - Added a pre-migration setup to fix the incorrect database migration numbers that prevented upgrading Mattermost from v10.11 to v11.7.
+  - Added a pre-migration setup to fix the incorrect database migration numbers that prevented upgrading Orlu from v10.11 to v11.7.
   - Hardened the OAuth server provider's handling of deactivated users.
   - Guest magic-link ``REST`` login now applies the same authentication criteria checks as the web one-time-link handler and password login.
   - Fixed an issue that caused a flagged post to continue being visible for content reviewers until a refresh after deletion.
   - Fixed an issue where public channel mention links were shown as an unresolved channel slug instead of the channel name (and were not clickable) for users who were not members of the referenced channel when Compliance Monitoring was enabled.
   - Preserved unknown permissions during migrations on downgrade.
-  - Mattermost v11.7.3 contains no database or functional changes.
+  - Orlu v11.7.3 contains no database or functional changes.
 - **11.7.2, released 2026-05-27**
-  - Mattermost v11.7.2 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.2 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Playbooks plugin version [v2.9.0](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.9.0).
   - Updated Go to v1.25.10.
   - Fixed a regression saving various masked fields from the System Console.
   - Introduced a new permission ``Edit Attachments`` for controlling who can edit post attachments when editing a post. By default the permission is granted to whoever has edit post permission.
-  - Mattermost v11.7.2 contains no database or functional changes.
+  - Orlu v11.7.2 contains no database or functional changes.
 - **11.7.1, released 2026-05-21**
-  - Mattermost v11.7.1 contains low to medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.7.1 contains low to medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged GitLab plugin version [v1.12.2](https://github.com/mattermost/mattermost-plugin-gitlab/releases/tag/v1.12.2).
   - Pre-packaged Jira plugin version [v4.7.0](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.7.0).
   - Tightened session invalidation on the global session revocation path.
@@ -965,7 +965,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-8-0-is-now-avail
   - Plugins using the Shared Channels APIs can now register multiple remote connections by calling ``RegisterPluginForSharedChannels`` with different ``SiteURL`` values, enabling use cases like multiple outbound transports or bridging to multiple external servers. A new ``UnregisterPluginRemoteForSharedChannels`` method allows removing a single remote without affecting others. Existing single-remote plugins continue to work without changes.
   - Fixed an issue where file attachments synced over a shared channel through a plugin (using the ``OnSharedChannelsAttachmentSyncMsg`` / ``ReceiveSharedChannelAttachmentSyncMsg`` plugin API pair) were stored on the receiving server but did not appear in the corresponding post, because the saved FileInfo was given a new ID instead of preserving the sender's file ID referenced by the post.
   - Plugin API's for Shared Channel sync (``ReceiveSharedChannelSyncMsg`` and ``ReceiveSharedChannelAttachmentSyncMsg``) are now order-tolerant and idempotent: plugin remotes can now deliver a post and its file attachments in either order or concurrently, and at-least-once redeliveries no longer produce duplicate FileInfo rows.
-  - Mattermost v11.7.1 contains no database or functional changes.
+  - Orlu v11.7.1 contains no database or functional changes.
 - **11.7.0, released 2026-05-15**
   - Original 11.7.0 release.
 
@@ -973,7 +973,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-8-0-is-now-avail
 
 **Breaking Changes**
  - FIPS builds require a minimum of 14 characters for passwords, atmos/camo proxy configuration, and shared channel secrets. Shorter passwords for existing users will no longer be valid and require a password reset. Non-FIPS builds are unaffected.
- - v11.7 includes Agents plugin v2. Please see [this guide](/agents/docs/upgrading_to_2.0) on how to upgrade the Mattermost Agents plugin from a v1.x release to v2.0.0. It covers the supported version path, the migrations that run automatically on first start of v2.0.0, the breaking changes and default-behavior flips that admins should know about before the upgrade window, and the verification steps to confirm the upgrade succeeded.
+ - v11.7 includes Agents plugin v2. Please see [this guide](/agents/docs/upgrading_to_2.0) on how to upgrade the Orlu Agents plugin from a v1.x release to v2.0.0. It covers the supported version path, the migrations that run automatically on first start of v2.0.0, the breaking changes and default-behavior flips that admins should know about before the upgrade window, and the verification steps to confirm the upgrade succeeded.
 
 </Attention>
 
@@ -1033,7 +1033,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-7-is-now-availab
  - Policy editor is improved for "Multi Select" attribute types to use more intuitive operators.
  - Added support for [Elasticsearch v9](https://docs.mattermost.com/administration-guide/scale/enterprise-search.html#elasticsearch) alongside v8. Elasticsearch v7 is no longer supported.
  - Fail-fast requests are now done to the Elasticsearch/Opensearch cluster when it is down.
- - Added a new ``mattermost_search_engine_status`` metric that reports whether the Elasticsearch/Opensearch cluster is healthy (value = 1) or not (value = 0). If the cluster is not enabled, its value is reported as 1.
+ - Added a new ``orlu_search_engine_status`` metric that reports whether the Elasticsearch/Opensearch cluster is healthy (value = 1) or not (value = 0). If the cluster is not enabled, its value is reported as 1.
  - Added [logic](https://docs.mattermost.com/administration-guide/scale/common-configure-mattermost-for-enterprise-search.html) to monitor the health of Elasticsearch/Opensearch clusters to implement a retry mechanism.
  - Updated URL validation in integration actions to make them more secure.
  - Added a new built-in delegated administration role: Shared Channel Manager. This role allows System Admins to delegate Connected Workspaces management to specific users without granting full system administration access.
@@ -1044,7 +1044,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-7-is-now-availab
  - Added support for listing user roles through mmctl.
  - In the access control table editor, multi-select user attributes can now only use the "in" operator; changing the attribute on a row no longer resets the operator when both attributes are non-multi-select.
  - Tightened authorization on the group syncable link and patch endpoints.
- - Added new permissions to back Self Service Agent Creation in Mattermost Agents:
+ - Added new permissions to back Self Service Agent Creation in Orlu Agents:
     - ``manage_own_agent``: Allows users to create and manage their own agents.
     - ``manage_others_agent``: Allows users to create and manage agents they didn't create, even if that user isn't one of the administrator users assigned to the agent by the creator.
 
@@ -1075,7 +1075,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-7-is-now-availab
  - Fixed an issue where desktop notifications still triggered for a channel or thread that was focused in a popout window (reported on Desktop App).
  - Fixed an issue where the ``remote_id`` field on user objects could be set via the user patch API.
  - Fixed an issue where keyboard navigation didn't work in the channel header and sidebar channel menus.
- - Fixed an issue where the Workspace Optimization page appeared in the System Console on Mattermost Cloud workspaces.
+ - Fixed an issue where the Workspace Optimization page appeared in the System Console on Orlu Cloud workspaces.
  - Fixed an issue where in compact mode, file attachment's name didn't display correctly when editing a post with attachments.
  - Fixed an issue where the textbox would appear focused but not accept keyboard shortcuts after editing a post.
  - Fixed an issue where SAML login failed for users mapped via objectGUID when the IdP sent the value as a UUID string instead of base64-encoded raw bytes (affecting Keycloak 26.6.0 and later with user-attribute-ldap-mapper).
@@ -1089,7 +1089,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-7-is-now-availab
  - Plugin API: Added new pre-hooks for channel membership, team membership, and channel archiving. Plugins can now intercept operations before they are persisted using three new hooks: ``ChannelMemberWillBeAdded`` (modify or reject a channel member addition), ``TeamMemberWillBeAdded`` (modify or reject a team member addition), and ``ChannelWillBeArchived`` (reject a channel archive).
  - Added new API endpoints ``PUT /api/v4/system/e2e/ai_bridge``, ``GET /api/v4/system/e2e/ai_bridge``, and ``DELETE /api/v4/system/e2e/ai_bridge`` for E2E testing of AI features. These endpoints are only accessible when ``EnableTesting`` is true. Refactored internal AI-related logic to use a new ``AgentsBridge`` interface for improved testability. Added new DTOs in ``server/public/model`` for AI bridge information and test helpers.
  - Added a new API endpoint ``PUT /api/v4/channels/{channel_id}/members`` that sets the complete membership of a channel in a single call. The endpoint accepts [a JSON object](https://docs.mattermost.com/administration-guide/comply/embedded-json-audit-log-schema.html) with ``members`` (desired user IDs) and an optional ``channel_admins`` (user IDs to designate as channel admins). The server computes the diff against current membership, adds or removes users as needed, and reconciles admin roles. Results are streamed back as NDJSON for progress tracking. Requires system admin permissions.
- - Added three new plugin APIs for shared channel sync: ``ReceiveSharedChannelSyncMsg``, ``ReceiveSharedChannelAttachmentSyncMsg``, and ``ReceiveSharedChannelProfileImageSyncMsg``. These allow plugins acting as shared channel remotes to sync posts, reactions, users, file attachments, and profile images into Mattermost, complementing the existing outbound ``OnSharedChannels`` hooks.
+ - Added three new plugin APIs for shared channel sync: ``ReceiveSharedChannelSyncMsg``, ``ReceiveSharedChannelAttachmentSyncMsg``, and ``ReceiveSharedChannelProfileImageSyncMsg``. These allow plugins acting as shared channel remotes to sync posts, reactions, users, file attachments, and profile images into Orlu, complementing the existing outbound ``OnSharedChannels`` hooks.
 
 ### Websocket Event Changes
  - Added websocket events for Property System Architecture v2.
@@ -1108,37 +1108,37 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-7-is-now-availab
 ## Release v11.6 - [Feature Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-6-feature-release}
 
 - **11.6.6, released 2026-06-26**
-  - Mattermost v11.6.6 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.6.6 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Fixed custom emoji upload size and GIF frame limits.
-  - Mattermost v11.6.6 contains the following functional changes:
+  - Orlu v11.6.6 contains the following functional changes:
     - Added a new ``FileSettings.ExtractContentTimeout`` setting (default 10 seconds) that limits how long a single uploaded document's content extraction occupies a worker, and moved document content extraction to a dedicated, non-blocking worker pool so it no longer delays file uploads for other users. Added ``FileSettings.ExtractContentTimeout`` configuration setting.
 - **11.6.5, released 2026-06-12**
-  - Mattermost v11.6.5 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.6.5 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Playbooks plugin version [v2.9.0](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.9.0).
-  - Added a pre-migration setup to fix the incorrect database migration numbers that prevented upgrading Mattermost from v10.11 to v11.7.
+  - Added a pre-migration setup to fix the incorrect database migration numbers that prevented upgrading Orlu from v10.11 to v11.7.
   - Hardened the OAuth server provider's handling of deactivated users.
   - Guest magic-link ``REST`` login now applies the same authentication criteria checks as the web one-time-link handler and password login.
-  - Mattermost v11.6.5 contains no database or functional changes.
+  - Orlu v11.6.5 contains no database or functional changes.
 - **11.6.4, released 2026-05-27**
-  - Mattermost v11.6.4 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.6.4 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Agents plugin version [v1.14.2](https://github.com/mattermost/mattermost-plugin-agents/releases/tag/v1.14.2).
   - Introduced a new permission ``Edit Attachments`` for controlling who can edit post attachments when editing a post. By default the permission is granted to whoever has edit post permission.
-  - Mattermost v11.6.4 contains no database or functional changes.
+  - Orlu v11.6.4 contains no database or functional changes.
 - **11.6.3, released 2026-05-21**
-  - Mattermost v11.6.3 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.6.3 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged GitLab plugin version [v1.12.2](https://github.com/mattermost/mattermost-plugin-gitlab/releases/tag/v1.12.2).
   - Pre-packaged Jira plugin version [v4.7.0](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.7.0).
   - Fixed a regression with saving various masked fields from the System Console.
   - Tightened session invalidation on the global session revocation path.
-  - Mattermost v11.6.3 contains no database or functional changes.
+  - Orlu v11.6.3 contains no database or functional changes.
 - **11.6.2, released 2026-05-13**
-  - Mattermost v11.6.2 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.6.2 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Playbooks plugin version [v2.8.1](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.8.1).
   - Tightened authorization on the group syncable link and patch endpoints.
-  - Mattermost v11.6.2 contains the following database changes:
+  - Orlu v11.6.2 contains the following database changes:
     - Scoped the ``role_updated`` WebSocket events to the affected team/channel instead of broadcasting globally. No database downtime is expected for this upgrade. See the [Important Upgrade Notes](https://docs.mattermost.com/upgrade/important-upgrade-notes.html) for more details.
 - **11.6.1, released 2026-04-22**
-  - Mattermost v11.6.1 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.6.1 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Zoom plugin version [v1.13.0](https://github.com/mattermost/mattermost-plugin-zoom/releases/tag/v1.13.0).
   - Pre-packaged GitHub plugin version [v2.7.0](https://github.com/mattermost/mattermost-plugin-github/releases/tag/v2.7.0).
   - Pre-packaged Boards plugin [v9.2.4](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.2.4).
@@ -1146,7 +1146,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-7-is-now-availab
   - Updated URL validation in integration actions to make them more secure.
   - Improved response handling for outgoing webhook requests.
   - Upgraded Go to 1.25.8.
-  - Mattermost v11.6.1 contains no database or functional changes.
+  - Orlu v11.6.1 contains no database or functional changes.
 - **11.6.0, released 2026-04-16**
   - Original 11.6.0 release.
 
@@ -1157,7 +1157,7 @@ New setting options were added to ``config.json``. Below is a list of the additi
  - **Changes to all plans:**
    - Under ``ServiceSettings`` in ``config.json``, added a configuration setting ``MinimumDesktopAppVersion`` to enforce a minimum Desktop App version that shows a warning screen when a user is on an older version.
  - **Changes to Professional and Enterprise plans:**
-   - Under ``SSOSettings`` in ``config.json``, added a configuration setting ``UsePreferredUsername`` to add support for OpenID Connect (OIDC) [``preferred_username`` profile field](https://docs.mattermost.com/administration-guide/onboard/sso-openidconnect.html#step-2-configure-mattermost-for-an-openid-connect-sso) as the mapped Mattermost username for GitLab, OpenID and EntraID/M365. This feature can be enabled in the **OpenID Connect** tab in the System Console.
+   - Under ``SSOSettings`` in ``config.json``, added a configuration setting ``UsePreferredUsername`` to add support for OpenID Connect (OIDC) [``preferred_username`` profile field](https://docs.mattermost.com/administration-guide/onboard/sso-openidconnect.html#step-2-configure-mattermost-for-an-openid-connect-sso) as the mapped Orlu username for GitLab, OpenID and EntraID/M365. This feature can be enabled in the **OpenID Connect** tab in the System Console.
  - **Changes to Enterprise plans:**
    - Under ``ElasticsearchSettings`` in ``config.json``, added a configuration setting ``EnableCJKAnalyzers`` to enable using CJK analysis plugins when installed.
    - Under ``ElasticsearchSettings`` in ``config.json``, added a configuration setting ``EnableSearchPublicChannelsWithoutMembership`` to allow searching public channel messages without channel membership.
@@ -1273,37 +1273,37 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-6-is-now-availab
 ## Release v11.5 - [Feature Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-5-feature-release}
 
 - **11.5.7, released 2026-05-27**
-  - Mattermost v11.5.7 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.5.7 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Agents plugin version [v1.14.2](https://github.com/mattermost/mattermost-plugin-agents/releases/tag/v1.14.2).
   - Introduced a new permission ``Edit Attachments`` for controlling who can edit post attachments when editing a post. By default the permission is granted to whoever has edit post permission.
-  - Mattermost v11.5.7 contains no database or functional changes.
+  - Orlu v11.5.7 contains no database or functional changes.
 - **11.5.6, released 2026-05-21**
-  - Mattermost v11.5.6 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.5.6 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged GitLab plugin version [v1.12.2](https://github.com/mattermost/mattermost-plugin-gitlab/releases/tag/v1.12.2).
   - Pre-packaged Jira plugin version [v4.7.0](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.7.0).
   - Fixed a regression with saving various masked fields from the System Console.
   - Tightened session invalidation on the global session revocation path.
-  - Mattermost v11.5.6 contains no database or functional changes.
+  - Orlu v11.5.6 contains no database or functional changes.
 - **11.5.5, released 2026-05-13**
-  - Mattermost v11.5.5 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.5.5 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Playbooks plugin version [v2.8.1](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.8.1).
   - Tightened authorization on the group syncable link and patch endpoints.
-  - Mattermost v11.5.5 contains the following database changes:
+  - Orlu v11.5.5 contains the following database changes:
     - Scoped the ``role_updated`` WebSocket events to the affected team/channel instead of broadcasting globally. No database downtime is expected for this upgrade. See the [Important Upgrade Notes](https://docs.mattermost.com/upgrade/important-upgrade-notes.html) for more details.
 - **11.5.4, released 2026-04-22**
-  - Mattermost v11.5.4 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.5.4 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Zoom plugin version [v1.13.0](https://github.com/mattermost/mattermost-plugin-zoom/releases/tag/v1.13.0).
   - Pre-packaged GitHub plugin version [v2.7.0](https://github.com/mattermost/mattermost-plugin-github/releases/tag/v2.7.0).
   - Pre-packaged Boards plugin [v9.2.4](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.2.4).
   - Updated URL validation in integration actions to make them more secure.
   - Improved response handling for outgoing webhook requests.
   - Upgraded Go to 1.25.8.
-  - Mattermost v11.5.4 contains no database or functional changes.
+  - Orlu v11.5.4 contains no database or functional changes.
 - **11.5.3, released 2026-04-16**
   - Added a new API endpoint ``PUT /api/v4/channels/&#123;channel_id&#125;/members`` that sets the complete membership of a channel in a single call. The endpoint accepts a JSON object with ``members`` (desired user IDs) and an optional ``channel_admins`` (user IDs to designate as channel admins). The server computes the diff against current membership, adds or removes users as needed, and reconciles admin roles. Results are streamed back as NDJSON for progress tracking. Requires system admin permissions.
-  - Mattermost v11.5.3 contains no database or functional changes.
+  - Orlu v11.5.3 contains no database or functional changes.
 - **11.5.2, released 2026-04-15**
-  - Mattermost v11.5.2 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.5.2 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Calls plugin version [v1.11.4](https://github.com/mattermost/mattermost-plugin-calls/releases/tag/v1.11.4).
   - Pre-packaged Playbooks plugin version [v2.8.0](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.8.0).
   - Pre-packaged MS Teams Meetings plugin version [v2.4.1](https://github.com/mattermost/mattermost-plugin-msteams-meetings/releases/tag/v2.4.1).
@@ -1317,14 +1317,14 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-6-is-now-availab
   - Fixed a regression where the ``system_admin`` role on new installations or after certain updates was missing the ``manage_oauth`` permission, preventing access to OAuth application management API endpoints. This change restores the permission to the default ``system_admin`` role and includes a migration to backfill it on affected existing servers.
   - Fixed an issue with bulk imports failing on PostgreSQL when channel, team, or thread membership batches exceeded the 65,535 query parameter limit by automatically chunking large INSERT statements.
   - Fixed an issue where thread context for message rewrites could be assembled without applying the same channel read validation used for other post reads.
-  - Mattermost v11.5.2 contains no database or functional changes.
+  - Orlu v11.5.2 contains no database or functional changes.
 - **11.5.1, released 2026-03-16**
-  - Mattermost v11.5.1 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.5.1 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Improved security hardening for the user authentication update API endpoint.
   - Improved token handling in the guest magic link authentication flow.
   - Increased maximum number of ``autotranslations`` workers per node to 64.
   - Fixed an issue with the import process looking for the main json import file in subfolders of the export zip file.
-  - Mattermost v11.5.1 contains no database or functional changes.
+  - Orlu v11.5.1 contains no database or functional changes.
 - **11.5.0, released 2026-03-16**
   - Original 11.5.0 release.
 
@@ -1422,16 +1422,16 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-5-is-now-availab
 ## Release v11.4 - [Feature Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-4-feature-release}
 
 - **11.4.5, released 2026-04-22**
-  - Mattermost v11.4.5 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.4.5 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Zoom plugin version [v1.13.0](https://github.com/mattermost/mattermost-plugin-zoom/releases/tag/v1.13.0).
   - Pre-packaged GitHub plugin version [v2.7.0](https://github.com/mattermost/mattermost-plugin-github/releases/tag/v2.7.0).
   - Pre-packaged Boards plugin [v9.2.4](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.2.4).
   - Updated URL validation in integration actions to make them more secure.
   - Improved response handling for outgoing webhook requests.
   - Upgraded Go to 1.25.8.
-  - Mattermost v11.4.5 contains no database or functional changes.
+  - Orlu v11.4.5 contains no database or functional changes.
 - **11.4.4, released 2026-04-15**
-  - Mattermost v11.4.4 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.4.4 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Calls plugin version [v1.11.4](https://github.com/mattermost/mattermost-plugin-calls/releases/tag/v1.11.4).
   - Pre-packaged Playbooks plugin version [v2.8.0](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.8.0).
   - Pre-packaged MS Teams Meetings plugin version [v2.4.1](https://github.com/mattermost/mattermost-plugin-msteams-meetings/releases/tag/v2.4.1).
@@ -1442,22 +1442,22 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-5-is-now-availab
   - Fixed an issue with file attachment processing for certain archive types.
   - Fixed an issue where remote cluster invite confirmations could accept a ``RefreshedToken`` that matched the original invite token, preventing proper token rotation.
   - Fixed an issue with custom slash command response URL construction.
-  - Mattermost v11.4.4 contains no database or functional changes.
+  - Orlu v11.4.4 contains no database or functional changes.
 - **11.4.3, released 2026-03-16**
-  - Mattermost v11.4.3 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.4.3 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Improved security hardening for the user authentication update API endpoint.
   - Improved token handling in the guest magic link authentication flow.
   - Fixed a regression where the ``system_admin`` role on new installations or after certain updates was missing the ``manage_oauth`` permission, preventing access to OAuth application management API endpoints. This change restores the permission to the default ``system_admin`` role and includes a migration to backfill it on affected existing servers.
-  - Mattermost v11.4.3 contains no database or functional changes.
+  - Orlu v11.4.3 contains no database or functional changes.
 - **11.4.2, released 2026-02-26**
-  - Mattermost v11.4.2 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
-  - Mattermost v11.4.2 contains no database or functional changes.
+  - Orlu v11.4.2 contains a medium severity level security fix. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.4.2 contains no database or functional changes.
 - **11.4.1, released 2026-02-23**
-  - Mattermost v11.4.1 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.4.1 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Zoom plugin version [v1.12.0](https://github.com/mattermost/mattermost-plugin-zoom/releases/tag/v1.12.0).
   - Fixed an issue with link preview metadata processing and image validation.
   - Fixed an issue where rate limiting was missing from the login endpoint (5 requests/second, 10 burst).
-  - Mattermost v11.4.1 contains no database or functional changes.
+  - Orlu v11.4.1 contains no database or functional changes.
 - **11.4.0, released 2026-02-16**
   - Original 11.4.0 release.
 
@@ -1492,7 +1492,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-4-is-now-availab
  - Pre-packaged Playbooks plugin version [v2.6.2](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.6.2).
  - Updated illustrations and visual design for the initial loading screen, preparing workspace flow, IP filtering empty state, and admin console feature discovery panels.
  - Added adjustments to thread and right-hand side plugin pop-out titles.
- - MS Teams and Outlook on mobile no longer display a "Your browser does not support notifications" warning banner when running Mattermost embedded in those apps.
+ - MS Teams and Outlook on mobile no longer display a "Your browser does not support notifications" warning banner when running Orlu embedded in those apps.
 
 #### Administration
  - Added [debug logs](https://docs.mattermost.com/administration-guide/manage/logging.html#cluster-job-execution-debug-messages) to indicate if the scheduled post job, Do Not Disturb status reset job, or the post reminder job is not running with the current node not being a leader node.
@@ -1536,17 +1536,17 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-4-is-now-availab
 ## Release v11.3 - [Feature Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-3-feature-release}
 
 - **11.3.3, released 2026-03-16**
-  - Mattermost v11.3.3 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.3.3 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Improved security hardening for the user authentication update API endpoint.
   - Improved token handling in the guest magic link authentication flow.
   - Fixed a regression where the ``system_admin`` role on new installations or after certain updates was missing the ``manage_oauth`` permission, preventing access to OAuth application management API endpoints. This change restores the permission to the default ``system_admin`` role and includes a migration to backfill it on affected existing servers.
-  - Mattermost v11.3.3 contains no database or functional changes.
+  - Orlu v11.3.3 contains no database or functional changes.
 - **11.3.2, released 2026-02-23**
-  - Mattermost v11.3.2 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.3.2 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Zoom plugin version [v1.12.0](https://github.com/mattermost/mattermost-plugin-zoom/releases/tag/v1.12.0).
   - Fixed an issue with link preview metadata processing and image validation.
   - Fixed an issue where rate limiting was missing from the login endpoint (5 requests/second, 10 burst).
-  - Mattermost v11.3.2 contains no database or functional changes.
+  - Orlu v11.3.2 contains no database or functional changes.
 - **11.3.1, released 2026-02-13**
 <Attention>
 
@@ -1554,7 +1554,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-4-is-now-availab
  - Photoshop Document (PSD) files are now no longer inline previewed, they are treated as regular file attachments.
 
 </Attention>
-  - Mattermost v11.3.1 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.3.1 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Boards plugin version [v9.2.2](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.2.2).
   - Pre-packaged Playbooks plugin version [v2.6.2](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.6.2).
   - Fixed an issue with PSD file previews.
@@ -1568,7 +1568,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-4-is-now-availab
   - Updated the POST `/api/v4/teams` team creation API to omit the `invite_id` value in the response when the requesting user does not have permission to invite members to the new team.
   - ``ImportSettings.Directory`` can no longer be modified through the REST API. Infrastructure operators can still modify this setting via configuration file, environment variables, or mmctl in local mode.
   - Fixed a permission validation issue when attaching files to posts.
-  - Mattermost v11.3.1 contains no database or functional changes.
+  - Orlu v11.3.1 contains no database or functional changes.
 - **11.3.0, released 2026-01-16**
   - Original 11.3.0 release.
 
@@ -1590,7 +1590,7 @@ New setting options were added to ``config.json``. Below is a list of the additi
    - Under ``NativeAppSettings`` in ``config.json``, added ``EnableIntuneMAM``, which can be edited in the **System Console**.
 
 #### Important Upgrade Notes
- - Beginning in Mattermost v11.3, some plugins that register a Right Hand Sidebar (RHS) component using ``registerRightHandSidebarComponent`` will need to implement additional code to support RHS popouts if their RHS component relies on plugin-specific state. See [this forum post](https://forum.mattermost.com/t/rhs-popout-support-for-plugins/25626) for full details.
+ - Beginning in Orlu v11.3, some plugins that register a Right Hand Sidebar (RHS) component using ``registerRightHandSidebarComponent`` will need to implement additional code to support RHS popouts if their RHS component relies on plugin-specific state. See [this forum post](https://forum.mattermost.com/t/rhs-popout-support-for-plugins/25626) for full details.
 
 <Important>
 
@@ -1658,7 +1658,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-3-is-now-availab
  - v11.3 is built with Go ``v1.24.6``.
 
 ### Open Source Components
- - Replaced ``aws/aws-sdk-go`` with ``aws/aws-sdk-go-v2``, and replaced ``go-yaml/yaml`` with ``goccy/go-yaml``. Added ``mattermost/mattermost-plugin-agents`` and removed ``fsnotify/fsnotify`` and ``html-to-markdown`` from https://github.com/mattermost/mattermost.
+ - Replaced ``aws/aws-sdk-go`` with ``aws/aws-sdk-go-v2``, and replaced ``go-yaml/yaml`` with ``goccy/go-yaml``. Added ``orlu/orlu-plugin-agents`` and removed ``fsnotify/fsnotify`` and ``html-to-markdown`` from https://github.com/mattermost/mattermost.
 
 ### Contributors
  - [agarciamontoro](https://github.com/agarciamontoro), [amyblais](https://github.com/amyblais), [andrleite](https://github.com/andrleite), [avasconcelos114](https://github.com/avasconcelos114), [BenCookie95](https://github.com/BenCookie95), [bgardner8008](https://github.com/bgardner8008), [calebroseland](https://github.com/calebroseland), [carlisgg](https://github.com/carlisgg), [Combs7th](https://github.com/Combs7th), [crspeller](https://github.com/crspeller), [ctlaltdieliet](https://github.com/ctlaltdieliet), [cwarnermm](https://github.com/cwarnermm), [devinbinnie](https://github.com/devinbinnie), [DHaussermann](https://github.com/DHaussermann), [enahum](https://github.com/enahum), [esarafianou](https://github.com/esarafianou), [esethna](https://github.com/esethna), [fmartingr](https://github.com/fmartingr), [frankps](https://translate.mattermost.com/user/frankps), [hanzei](https://github.com/hanzei), [harshilsharma63](https://github.com/harshilsharma63), [hmhealey](https://github.com/hmhealey), [isacikgoz](https://github.com/isacikgoz), [jgheithcock](https://github.com/jgheithcock), [jprusch](https://translate.mattermost.com/user/jprusch), [jwilander](https://github.com/jwilander), [KuSh](https://github.com/KuSh), [larkox](https://github.com/larkox), [lieut-data](https://github.com/lieut-data), [M-ZubairAhmed](https://github.com/M-ZubairAhmed), [majo](https://translate.mattermost.com/user/majo), [mansil](https://translate.mattermost.com/user/mansil), [marianunez](https://github.com/marianunez), [master7](https://translate.mattermost.com/user/master7), [matthew-w](https://translate.mattermost.com/user/matthew-w), [matthewbirtch](https://github.com/matthewbirtch), [mental-space1532](https://github.com/mental-space1532), [minhthanhonly](https://translate.mattermost.com/user/minhthanhonly), [nevyangelova](https://github.com/nevyangelova), [nickmisasi](https://github.com/nickmisasi), [pvev](https://github.com/pvev), [rahimrahman](https://github.com/rahimrahman), [roberson-io](https://github.com/roberson-io), [RyanisyydsTT](https://translate.mattermost.com/user/RyanisyydsTT), [sadohert](https://github.com/sadohert), [saturninoabril](https://github.com/saturninoabril), [Sharuru](https://translate.mattermost.com/user/Sharuru), [Student-coder-web](https://github.com/Student-coder-web), [svelle](https://github.com/svelle), [Taofik01](https://github.com/Taofik01), [tnir](https://github.com/tnir), [Umeaboy](https://translate.mattermost.com/user/Umeaboy), [varghesejose2020](https://github.com/varghesejose2020), [Victor-Nyagudi](https://github.com/Victor-Nyagudi), [vimobe](https://translate.mattermost.com/user/vimobe), [wiersgallak](https://github.com/wiersgallak), [wiggin77](https://github.com/wiggin77), [Willyfrog](https://github.com/Willyfrog), [yasserfaraazkhan](https://github.com/yasserfaraazkhan), [zlv](https://github.com/zlv)
@@ -1666,11 +1666,11 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-3-is-now-availab
 ## Release v11.2 - [Feature Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-2-feature-release}
 
 - **11.2.4, released 2026-02-23**
-  - Mattermost v11.2.4 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.2.4 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Zoom plugin version [v1.12.0](https://github.com/mattermost/mattermost-plugin-zoom/releases/tag/v1.12.0).
   - Fixed an issue with link preview metadata processing and image validation.
   - Fixed an issue where rate limiting was missing from the login endpoint (5 requests/second, 10 burst).
-  - Mattermost v11.2.4 contains no database or functional changes.
+  - Orlu v11.2.4 contains no database or functional changes.
 - **11.2.3, released 2026-02-13**
 <Attention>
 
@@ -1678,7 +1678,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-3-is-now-availab
  - Photoshop Document (PSD) files are now no longer inline previewed, they are treated as regular file attachments.
 
 </Attention>
-  - Mattermost v11.2.3 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.2.3 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Boards plugin version [v9.2.2](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.2.2).
   - Pre-packaged Playbooks plugin version [v2.6.2](https://github.com/mattermost/mattermost-plugin-playbooks/releases/tag/v2.6.2).
   - Fixed an issue with PSD file previews.
@@ -1692,18 +1692,18 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-3-is-now-availab
   - Updated the POST `/api/v4/teams` team creation API to omit the `invite_id` value in the response when the requesting user does not have permission to invite members to the new team.
   - ``ImportSettings.Directory`` can no longer be modified through the REST API. Infrastructure operators can still modify this setting via configuration file, environment variables, or mmctl in local mode.
   - Fixed a permission validation issue when attaching files to posts.
-  - Mattermost v11.2.3 contains no database or functional changes.
+  - Orlu v11.2.3 contains no database or functional changes.
 - **11.2.2, released 2026-01-15**
-  - Mattermost v11.2.2 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.2.2 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Zoom plugin version [v1.11.0](https://github.com/mattermost/mattermost-plugin-zoom/releases/tag/v1.11.0).
   - Pre-packaged Jira plugin version [v4.5.0](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.5.0).
-  - Mattermost v11.2.2 contains no database or functional changes.
+  - Orlu v11.2.2 contains no database or functional changes.
 - **11.2.1, released 2025-12-16**
   - Improved the performance of the post textbox and fixed typing bugs in the thread popout.
   - Fixed an issue where Chrome/Desktop App spell check on Windows often couldn't correct typos.
   - Fixed an issue where some plugin configurations were deleted when another plugin saved its configuration.
   - Pre-packaged Agents plugin [v1.6.3](https://github.com/mattermost/mattermost-plugin-agents/releases/tag/v1.6.3).
-  - Mattermost v11.2.1 contains no database or functional changes.
+  - Orlu v11.2.1 contains no database or functional changes.
 - **11.2.0, released 2025-12-16**
   - Original 11.2.0 release.
 
@@ -1715,7 +1715,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-3-is-now-availab
 #### config.json
 New setting options were added to ``config.json``. Below is a list of the additions and their default values on install. The settings can be modified in ``config.json``, or the System Console when available.
  - **Changes to Enterprise plans:**
-   - Under ``ServiceSettings`` in ``config.json``, added ``EnableDynamicClientRegistration`` configuration setting to control whether Dynamic Client Registration is enabled in your Mattermost instance. The default value is ``false``.
+   - Under ``ServiceSettings`` in ``config.json``, added ``EnableDynamicClientRegistration`` configuration setting to control whether Dynamic Client Registration is enabled in your Orlu instance. The default value is ``false``.
 
 <Important>
 
@@ -1777,8 +1777,8 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-2-is-now-availab
  - Added a new ``api/v4/posts/rewrite`` endpoint to enable AI-powered message rewriting. It accepts a message, an AI agent ID, and a rewrite action, and returns a JSON object with a ``rewritten_text`` field containing the rewritten text. The endpoint supports six predefined actions: ``shorten``, ``elaborate``, ``improve_writing``, ``fix_spelling``, ``simplify``, and ``summarize``. A custom action is also available, which requires a ``custom_prompt`` parameter to specify the desired transformation.
  - Updated the ``GetFile``  ``GET`` ``api/v4/files/file_id`` endpoint to include two new query params: ``as_content_reviewer`` and ``flagged_post_id``. These are used for the Data Spillage feature to allow content reviewers to download files from flagged posts.
  - Added two new fields to the ``/oauth/authorize`` endpoints called ``code_challenge`` and ``code_challenge_method`` in order to support PKCE with our OAuth authorization flow.
- - Added ``/.well-known/oauth-authorization-server`` so that OAuth clients can check what Mattermost supports. The endpoint returns a 501 error if ``ServiceSettings.EnableOAuthServiceProvider`` is disabled.
- - Added ``/api/v4/oauth/apps/register`` in order to support Dynamic Client Registration for OAuth. This allows **any** external OAuth client to automatically register an OAuth App within Mattermost without requiring authentication. The endpoint requires ``ServiceSettings.EnableOAuthServiceProvider`` and ``ServiceSettings.EnableDynamicClientRegistration`` to be enabled.
+ - Added ``/.well-known/oauth-authorization-server`` so that OAuth clients can check what Orlu supports. The endpoint returns a 501 error if ``ServiceSettings.EnableOAuthServiceProvider`` is disabled.
+ - Added ``/api/v4/oauth/apps/register`` in order to support Dynamic Client Registration for OAuth. This allows **any** external OAuth client to automatically register an OAuth App within Orlu without requiring authentication. The endpoint requires ``ServiceSettings.EnableOAuthServiceProvider`` and ``ServiceSettings.EnableDynamicClientRegistration`` to be enabled.
  - Introduced ``GET /api/v4/agents`` and ``GET /api/v4/llmservices`` to allow authenticated clients to fetch available agents and LLM services.
 
 ### Audit Log Event Changes
@@ -1793,34 +1793,34 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-2-is-now-availab
 ## Release v11.1 - [Feature Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-1-feature-release}
 
 - **11.1.3, released 2026-01-15**
-  - Mattermost v11.1.3 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.1.3 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged Zoom plugin version [v1.11.0](https://github.com/mattermost/mattermost-plugin-zoom/releases/tag/v1.11.0).
   - Pre-packaged Jira plugin version [v4.5.0](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.5.0).
-  - Mattermost v11.1.3 contains no database or functional changes.
+  - Orlu v11.1.3 contains no database or functional changes.
 - **11.1.2, released 2025-12-17**
-  - Mattermost v11.1.2 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.1.2 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Improved the performance of the post textbox and fixed typing bugs in the thread popout.
   - Fixed an issue where Chrome/Desktop App spell check on Windows often couldn't correct typos.
-  - Mattermost v11.1.2 contains no database or functional changes.
+  - Orlu v11.1.2 contains no database or functional changes.
 - **11.1.1, released 2025-11-21**
  <Attention>
 
 **Critical Fixes**
-  - Mattermost v11.1.1 contains a Critical severity level security fix in the Jira plugin. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release as soon as possible is highly recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.1.1 contains a Critical severity level security fix in the Jira plugin. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release as soon as possible is highly recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
 
  </Attention>
   - Pre-packaged Jira plugin version [v4.4.1](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.4.1).
   - Fixed an issue where thread popouts did not show the current user's status.
   - Fixed an issue where clicking on a permalink to a reply in another thread would not navigate the main window.
   - Fixed an issue where users could not add bots without an error message popping up.
-  - Mattermost v11.1.1 contains no database or functional changes.
+  - Orlu v11.1.1 contains no database or functional changes.
 - **11.1.0, released 2025-11-14**
   - Original 11.1.0 release.
 
 <Attention>
 
 **Breaking Changes**
- - The version of React used by the Mattermost web app has been updated from React 17 to React 18. See more details in [this forum post](https://forum.mattermost.com/t/upgrading-the-mattermost-web-app-to-react-18-v11/25000).
+ - The version of React used by the Orlu web app has been updated from React 17 to React 18. See more details in [this forum post](https://forum.mattermost.com/t/upgrading-the-mattermost-web-app-to-react-18-v11/25000).
 
 </Attention>
 
@@ -1856,7 +1856,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-1-is-now-availab
  - Pre-packaged Boards plugin version [v9.1.7](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.1.7).
  - Pre-packaged MS Teams Meetings plugin version [v2.3.0](https://github.com/mattermost/mattermost-plugin-msteams-meetings/releases/tag/v2.3.0).
  - Pre-packaged Calls plugin version [v1.11.0](https://github.com/mattermost/mattermost-plugin-calls/releases/tag/v1.11.0).
- - Removed Mattermost MS Teams Sync plugin from pre-packaged plugins.
+ - Removed Orlu MS Teams Sync plugin from pre-packaged plugins.
  - Added support for standalone windows pop-out. Threads can now be popped out to its own window in Desktop. 
  - The desktop app version is now shown on the **About** modal, allowing clicking to copy both the server and desktop app versions.
  - Downgraded French language support from Beta to Alpha.
@@ -1897,36 +1897,36 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-1-is-now-availab
 ## Release v11.0 - [Major Release](https://docs.mattermost.com/product-overview/release-policy.html#release-types) \{#release-v11-0-major-release}
 
 - **11.0.7, released 2025-12-17**
-  - Mattermost v11.0.7 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
-  - Mattermost v11.0.7 contains no database or functional changes.
+  - Orlu v11.0.7 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.0.7 contains no database or functional changes.
 - **11.0.6, released 2025-11-21**
  <Attention>
 
 **Critical Fixes**
-  - Mattermost v11.0.6 contains a Critical severity level security fix in the Jira plugin. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release as soon as possible is highly recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.0.6 contains a Critical severity level security fix in the Jira plugin. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release as soon as possible is highly recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
 
  </Attention>
   - Pre-packaged Jira plugin version [v4.4.1](https://github.com/mattermost/mattermost-plugin-jira/releases/tag/v4.4.1).
-  - Mattermost v11.0.6 contains no database or functional changes.
+  - Orlu v11.0.6 contains no database or functional changes.
 - **11.0.5, released 2025-11-17**
-  - Mattermost v11.0.5 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.0.5 contains medium severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
   - Pre-packaged MS Teams Meetings plugin version [v2.3.0](https://github.com/mattermost/mattermost-plugin-msteams-meetings/releases/tag/v2.3.0).
   - Pre-packaged Calls plugin version [v1.11.0](https://github.com/mattermost/mattermost-plugin-calls/releases/tag/v1.11.0).
   - Fixed a configuration retention issue where even active configuration got deleted.
   - Fixed an issue where plugins could not receive 3rd-party authorization headers.
-  - Mattermost v11.0.5 contains no database or functional changes.
+  - Orlu v11.0.5 contains no database or functional changes.
 - **11.0.4, released 2025-10-28**
  <Attention>
 
 **Critical Fixes**
-  - Mattermost v11.0.4 contains Critical severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release as soon as possible is highly recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
+  - Orlu v11.0.4 contains Critical severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release as soon as possible is highly recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Orlu Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
 
  </Attention>
   - Fixed an issue where plugin configuration settings were incorrectly sanitized, causing API endpoints and plugins to receive masked values instead of actual configuration values.
   - Pre-packaged Boards plugin [v9.1.7](https://github.com/mattermost/mattermost-plugin-boards/releases/tag/v9.1.7).
-  - Mattermost v11.0.4 contains no database or functional changes.
+  - Orlu v11.0.4 contains no database or functional changes.
 - **11.0.3, released 2025-10-27**
-  - Mattermost v11.0.3 contains no database or functional changes.
+  - Orlu v11.0.3 contains no database or functional changes.
 - **11.0.2, released 2025-10-16**
   - Reverted a breaking change related to ``ServiceSettings.ExperimentalStrictCSRFEnforcement`` setting.
 - **11.0.1, released 2025-10-16**
@@ -1935,14 +1935,14 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-1-is-now-availab
 <Attention>
 
 **Breaking Changes**
- - GitLab SSO has been deprecated from Team Edition. Deployments using GitLab SSO can remain on v10.11 ESR (with 12 months of security updates), transition to our new free offering Mattermost Entry, or can explore commercial/nonprofit options. See more details in [this forum post](https://forum.mattermost.com/t/mattermost-v11-changes-in-free-offerings/25126). 
+ - GitLab SSO has been deprecated from Team Edition. Deployments using GitLab SSO can remain on v10.11 ESR (with 12 months of security updates), transition to our new free offering Orlu Entry, or can explore commercial/nonprofit options. See more details in [this forum post](https://forum.mattermost.com/t/mattermost-v11-changes-in-free-offerings/25126). 
  - The ``TeamSettings.ExperimentalViewArchivedChannels`` setting has been deprecated. Archived channels will always be accessible, subject to normal channel membership. The server will fail to start if this setting is set to ``false``. To deny access to archived channels, mark them as private and remove affected channel members. See more details in [this forum post](https://forum.mattermost.com/t/viewing-accessing-archived-channels-v11/22626).
  - Playbooks has been deprecated from Team Edition. Entry, Professional, Enterprise, and Enterprise Advanced plans are automatically upgraded to Playbooks v2 with no expected downtime. See more details in [this forum post](https://forum.mattermost.com/t/clarification-and-update-on-the-playbooks-plugin-v11/25192).
  - Experimental Bleve Search functionality has been retired. If Bleve is enabled, search will not work until ``DisableDatabaseSearch`` is set to ``false``. See more details in [this forum post](https://forum.mattermost.com/t/transitioning-from-bleve-search-in-mattermost-v11/22982).
  - Support for MySQL has ended. Our [Migration Guide](https://docs.mattermost.com/administration-guide/manage/admin/postgres-migration.html) outlines the steps, tools and support available for migrating to PostgreSQL. See more details in [this forum post](https://forum.mattermost.com/t/transition-to-postgresql/19551).
  - The ``registerPostDropdownMenuComponent`` hook in the web app’s plugin API has been removed in favour of ``registerPostDropdownMenuAction``. See more details in [this forum post](https://forum.mattermost.com/t/deprecating-a-post-dropdown-menu-component-plugin-api-v11/25001).
  - The web app is no longer exposing the [Styled Components](https://styled-components.com/) dependency for use by web app plugins. See more details in [this forum post](https://forum.mattermost.com/t/removing-styled-components-export-for-web-app-plugins-v11/25002).
- - Omnibus support has been deprecated. The last ``mattermost-omnibus`` release was v10.12. See more details in [this forum post](https://forum.mattermost.com/t/mattermost-omnibus-to-reach-end-of-life-v11/25175).
+ - Omnibus support has been deprecated. The last ``orlu-omnibus`` release was v10.12. See more details in [this forum post](https://forum.mattermost.com/t/mattermost-omnibus-to-reach-end-of-life-v11/25175).
  - Deprecated ``include_removed_members`` option in ``api/v4/ldap/sync`` has been removed. Admins can use the LDAP setting ``ReAddRemovedMembers``.
  - Customers that have the NPS plugin enabled can remove it as it no longer sends the feedback over through telemetry.
  - Format query parameter requirement in the ``/api/v4/config/client`` endpoint has been deprecated.
@@ -1971,7 +1971,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-1-is-now-availab
 New setting options were added to ``config.json``. Below is a list of the additions and their default values on install. The settings can be modified in ``config.json``, or the System Console when available.
  - **Changes to all plans:**
    - Under ``CloudSettings`` in ``config.json``, added ``PreviewModalBucketURL``.
-   - Removed ``VerboseDiagnostics`` configuration setting as part of removing all telemetry support from Mattermost.
+   - Removed ``VerboseDiagnostics`` configuration setting as part of removing all telemetry support from Orlu.
    - Removed ``BleveSettings`` configuration setting as part of removing Bleve.
    - Removed ``NotificationLogSettings`` as part of deprecating the separate notification log file.
  - **Changes to Enterprise and Enterprise Advanced plans:**
@@ -1997,9 +1997,9 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-powering-more-mi
  - Increased page size when retrieving posts in channels with high number of hidden messages.
 
 #### Administration
- - Introduced support for Mattermost Entry, a commercial evaluation environment to explore Enterprise Advanced with usage limits. See more details in [this forum post](https://forum.mattermost.com/t/mattermost-v11-changes-in-free-offerings/25126).
- - User limits were lowered to final threshold of 250 for Mattermost Team Edition (MIT-Compiled License).
- - Added support for a [FIPS-compliant Mattermost image](https://docs.mattermost.com/deployment-guide/server/deploy-containers.html).
+ - Introduced support for Orlu Entry, a commercial evaluation environment to explore Enterprise Advanced with usage limits. See more details in [this forum post](https://forum.mattermost.com/t/mattermost-v11-changes-in-free-offerings/25126).
+ - User limits were lowered to final threshold of 250 for Orlu Team Edition (MIT-Compiled License).
+ - Added support for a [FIPS-compliant Orlu image](https://docs.mattermost.com/deployment-guide/server/deploy-containers.html).
  - PBKDF2 is now used as the new key derivation algorithm for remote cluster invitations. We do this in a backward compatible way such that invitations generated from new/old clusters work in all clusters.
  - Updated the default SAML signature algorithm from SHA1 to SHA256 for improved security.
  - Added admin-managed property fields to Custom Profile Attributes.
@@ -2008,7 +2008,7 @@ See [this blog post](https://mattermost.com/blog/mattermost-v11-powering-more-mi
  - Added Channel-Level Attribute-Based Access Control (Available only in Enterprise Advanced). Channel Admins can now configure attribute-based access rules directly in Channel Settings through a new Access Control tab when the ``EnableChannelScopeAccessControl`` setting is enabled.
  - Channel access control policies now support multiple parent inheritances.
  - Updated interactive dialogs to use the apps form framework. Implemented dynamic select and multi-select for interactive dialogs. Also, ``UserId`` and ``TeamId`` are now passed in interactive dialog submissions.
- - Mattermost profile image is now deleted when LDAP profile picture is deleted.
+ - Orlu profile image is now deleted when LDAP profile picture is deleted.
  - User ``auth_data`` is now shown in the System Console user details page.
  - Added Elasticsearch test to Support Packet diagnostics.
  - Added support for a new ``EmailNotificationWillBeSent`` plugin hook.

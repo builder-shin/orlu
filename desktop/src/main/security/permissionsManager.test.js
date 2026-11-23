@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import fs from 'fs';
@@ -24,7 +24,7 @@ jest.mock('fs', () => ({
 
 jest.mock('electron', () => ({
     app: {
-        name: 'Mattermost',
+        name: 'Orlu',
     },
     ipcMain: {
         on: jest.fn(),
@@ -328,7 +328,7 @@ describe('main/PermissionsManager', () => {
                 'main.permissionsManager.checkPermission.dialog.message.media',
                 '{appName} ({url}) is requesting the "{permission}" permission.',
                 {
-                    appName: 'Mattermost',
+                    appName: 'Orlu',
                     url: 'http://anyurl.com (via http://meet.anyurl.com)',
                     permission: 'media',
                     externalURL: undefined,

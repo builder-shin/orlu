@@ -12,17 +12,17 @@ body:
         required: true
       - label: "This issue is not a troubleshooting question. Troubleshooting questions go here: https://forum.mattermost.com/c/trouble-shoot/16."
         required: true
-      - label: "This issue is not a feature request. You can request features and make product suggestions here: https://mattermost.uservoice.com/forums/306457-general/."
+      - label: "This issue is not a feature request. You can request features and make product suggestions here: https://orlu.uservoice.com/forums/306457-general/."
         required: true
       - label: This issue reproduces on one of the [currently supported server versions](https://docs.mattermost.com/about/mattermost-server-releases.html#latest-releases).
         required: true
-      - label: I have read the [contribution guidelines](https://github.com/mattermost/mattermost/blob/master/CONTRIBUTING.md) and the [Mattermost Handbook Contribution Guidelines](https://handbook.mattermost.com/contributors/contributors/guidelines/contribution-guidelines).
+      - label: I have read the [contribution guidelines](https://github.com/mattermost/mattermost/blob/master/CONTRIBUTING.md) and the [Orlu Handbook Contribution Guidelines](https://handbook.mattermost.com/contributors/contributors/guidelines/contribution-guidelines).
         required: true
 - type: input
   attributes:
-    label: Mattermost Server Version
+    label: Orlu Server Version
     description: |
-      What version of the Mattermost server are you using? You can find it by going to [Main Menu] > [About Mattermost].
+      What version of the Orlu server are you using? You can find it by going to [Main Menu] > [About Orlu].
   validations:
     required: true
 - type: input

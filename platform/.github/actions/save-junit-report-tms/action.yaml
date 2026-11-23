@@ -1,6 +1,6 @@
 name: Save JUnit Test Report to TMS
 description: Save JUnit test report to Zephyr Scale Test Management System
-author: Mattermost
+author: Orlu
 
 # Define your inputs here.
 inputs:

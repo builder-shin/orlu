@@ -1,14 +1,14 @@
 ---
-title: "Deploy the Mattermost server"
+title: "Deploy the Orlu server"
 ---
-All three deployment methods below install the same Mattermost Server. They differ in how you provision and operate the host, whether high availability is available, and which Mattermost plan you need. Choose one, then follow its install path.
+All three deployment methods below install the same Orlu Server. They differ in how you provision and operate the host, whether high availability is available, and which Orlu plan you need. Choose one, then follow its install path.
 
 Before you get here, work through [Plan](/deployment-guide/server/server-deployment-planning) to size the deployment, and [Prepare](/deployment-guide/server/preparations) to stand up the database, file storage, reverse proxy, and TLS.
 
 <CardGrid columns={3} cards={[
   {
     title: 'Kubernetes',
-    description: 'Deploy with the Mattermost Operator. Recommended for production: high availability, rolling upgrades, and infrastructure as code.',
+    description: 'Deploy with the Orlu Operator. Recommended for production: high availability, rolling upgrades, and infrastructure as code.',
     to: '/deployment-guide/server/deploy-kubernetes',
   },
   {
@@ -18,7 +18,7 @@ Before you get here, work through [Plan](/deployment-guide/server/server-deploym
   },
   {
     title: 'Containers',
-    description: 'Run Mattermost with Docker Compose. For evaluation, testing, and development only. Not supported for production.',
+    description: 'Run Orlu with Docker Compose. For evaluation, testing, and development only. Not supported for production.',
     to: '/deployment-guide/server/deploy-containers',
   },
 ]} />
@@ -29,7 +29,7 @@ Before you get here, work through [Plan](/deployment-guide/server/server-deploym
 
 <PlanAvailability slug="entry-ent" />
 
-Deploying with the [Mattermost Kubernetes Operator](/deployment-guide/server/deploy-kubernetes) is our recommended approach for production, because it offers:
+Deploying with the [Orlu Kubernetes Operator](/deployment-guide/server/deploy-kubernetes) is our recommended approach for production, because it offers:
 
 - High availability and horizontal scaling across multiple app nodes
 - Automated updates and rollbacks
@@ -37,7 +37,7 @@ Deploying with the [Mattermost Kubernetes Operator](/deployment-guide/server/dep
 - Built-in monitoring and logging
 - Integration with existing DevOps workflows
 
-The Operator works on any conformant cluster. Mattermost publishes a dedicated guide for [Oracle Kubernetes Engine (OKE)](/deployment-guide/server/kubernetes/deploy-k8s-oke); guidance for Azure Kubernetes Service has been withdrawn, so deploy on AKS with the Operator as you would on any other cluster.
+The Operator works on any conformant cluster. Orlu publishes a dedicated guide for [Oracle Kubernetes Engine (OKE)](/deployment-guide/server/kubernetes/deploy-k8s-oke); guidance for Azure Kubernetes Service has been withdrawn, so deploy on AKS with the Operator as you would on any other cluster.
 
 ### Linux
 
@@ -53,7 +53,7 @@ Install methods: [Ubuntu/Debian](/deployment-guide/server/linux/deploy-ubuntu), 
 
 ### Containers
 
-[Docker Compose deployments](/deployment-guide/server/deploy-containers) get a Mattermost instance running quickly without provisioning the infrastructure yourself. Use this path for exploring functionality, testing, and development.
+[Docker Compose deployments](/deployment-guide/server/deploy-containers) get a Orlu instance running quickly without provisioning the infrastructure yourself. Use this path for exploring functionality, testing, and development.
 
 <Warning>
 
@@ -65,7 +65,7 @@ A FIPS-compliant, STIG-hardened variant of every container image is published fo
 
 ## Don't want to deploy it yourself?
 
-Third-party and community-maintained solutions can deploy and upgrade Mattermost for you. See [Deployment Solution Programs](/get-help/deployment-solution-programs) for the recognition tiers and what each commits to.
+Third-party and community-maintained solutions can deploy and upgrade Orlu for you. See [Deployment Solution Programs](/get-help/deployment-solution-programs) for the recognition tiers and what each commits to.
 
 ## What's next
 

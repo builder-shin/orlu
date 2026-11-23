@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 'use strict';
 
@@ -38,7 +38,7 @@ export default function createTrayMenu() {
 
                 ModalManager.addModal(
                     ModalConstants.SETTINGS_MODAL,
-                    'mattermost-desktop://renderer/settings.html',
+                    'orlu-desktop://renderer/settings.html',
                     getLocalPreload('internalAPI.js'),
                     null,
                     mainWindow,

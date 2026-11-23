@@ -1,9 +1,9 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {Session} from 'electron';
 
-import type {MattermostServer} from 'common/servers/MattermostServer';
+import type {OrluServer} from 'common/servers/OrluServer';
 import {parseURL} from 'common/utils/url';
 
 import type {ClientConfig, RemoteInfo} from 'types/server';
@@ -12,10 +12,10 @@ import type {SAField} from 'types/sessionAttributes';
 import {getServerAPI} from './serverAPI';
 
 export class ServerInfo {
-    private server: MattermostServer;
+    private server: OrluServer;
     private remoteInfo: RemoteInfo;
 
-    constructor(server: MattermostServer) {
+    constructor(server: OrluServer) {
         this.server = server;
         this.remoteInfo = {};
     }

@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {Directory, File} from 'expo-file-system';
@@ -80,7 +80,7 @@ jest.mock('react-native-permissions', () => ({
     PERMISSIONS: {ANDROID: {WRITE_EXTERNAL_STORAGE: 'WRITE_EXTERNAL_STORAGE'}},
 }));
 jest.mock('@utils/log', () => ({logError: jest.fn()}));
-jest.mock('@utils/mattermost_managed', () => ({
+jest.mock('@utils/orlu_managed', () => ({
     getIOSAppGroupDetails: () => ({appGroupSharedDirectory: 'appGroupSharedDirectory'}),
     deleteEntitiesFile: jest.fn(),
 }));

@@ -3,10 +3,10 @@ title: "End-to-End (E2E) tests"
 sidebar_position: 6
 ---
 
-End-to-end tests for the Mattermost web app in general use [Cypress](https://www.cypress.io/) and [Playwright](https://playwright.dev/). If you're not familiar with Cypress, check out the Cypress [Developer Guide](https://docs.cypress.io/guides/overview/why-cypress.html#In-a-nutshell) and [API Reference](https://docs.cypress.io/api/api/table-of-contents.html). Feel free to also join us on the Mattermost Community server if you'd like to ask questions and collaborate with us!
+End-to-end tests for the Orlu web app in general use [Cypress](https://www.cypress.io/) and [Playwright](https://playwright.dev/). If you're not familiar with Cypress, check out the Cypress [Developer Guide](https://docs.cypress.io/guides/overview/why-cypress.html#In-a-nutshell) and [API Reference](https://docs.cypress.io/api/api/table-of-contents.html). Feel free to also join us on the Orlu Community server if you'd like to ask questions and collaborate with us!
 
 <Note title="NOTE">
-Playwright is a new framework getting added to the Mattermost web app for test automation (and is currently being used for visual tests). Documentation about Playwright in the web app is in development, so all other content about E2E testing will be related to Cypress.
+Playwright is a new framework getting added to the Orlu web app for test automation (and is currently being used for visual tests). Documentation about Playwright in the web app is in development, so all other content about E2E testing will be related to Cypress.
 
 If you're looking for information related to E2E tests and Redux, please check out [Redux Unit and E2E Testing](/developers/contribute/more-info/webapp/redux/testing).
 </Note>
@@ -71,7 +71,7 @@ Test metadata is used to identify each `spec` file before it is forwarded for a 
 A `spec` file can have zero or more metadata values separated by spaces (for example, `// Stage: @prod @smoke`). A more full example of what metadata would look like at the start of a `spec` file (for example, `attachment_does_not_collapse_spec.ts`) would be:
 
 ```
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 // ***************************************************************
@@ -132,7 +132,7 @@ The `before()` hook is also a good place to add checks if a test requires a cert
 Putting what you've gone through so far all together, you should have code that looks similar to this template:
 
 ```javascript
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 // **********************************************************************
@@ -218,7 +218,7 @@ Now, inside the body of the `it` block , we will write in code the "Steps" part 
 ### Running E2E Tests
 #### On your local development machine / Gitpod
 
-1. If the server is not running, launch it by running `make run` in the `server` directory. Then, confirm that the Mattermost instance has started successfully. You can also run `make test-data` in the `server` directory to preload your server instance with initial seed data (you may need to restart the server again).
+1. If the server is not running, launch it by running `make run` in the `server` directory. Then, confirm that the Orlu instance has started successfully. You can also run `make test-data` in the `server` directory to preload your server instance with initial seed data (you may need to restart the server again).
     - Each test case should handle the required system or user settings, but if you encounter an unexpected error while testing, you may want to reset the configuration of the server to the default by going to the `server` directory and running `make config-reset`.
 2. Change the directory to `e2e-tests/cypress`, and install dependencies by running `npm i`.
 3. You can then run tests in a variety of different ways by using the following commands in the `e2e-tests/cypress` directory:
@@ -230,7 +230,7 @@ Now, inside the body of the `it` block , we will write in code the "Steps" part 
 
 #### In a Continuous Integration (CI) pipeline
 
-All tests are run by Mattermost in a CI pipeline, and they are grouped according to test stability.
+All tests are run by Orlu in a CI pipeline, and they are grouped according to test stability.
 
 1. __Daily production tests against development branch (master)__: Initiated on the master branch by using the command `node run_tests.js --stage='@prod'`. These production tests are selected and also labeled with `@prod` in the test metadata. See <a target="_blank" href="https://community.mattermost.com/core/pl/g6wx1d84ibdf7r5frjap4rb55a">link</a> for an example test run posted in our community channel.
 2. __Daily production tests against release branch__: Same as above except the test is initiated against the release branch. See <a target="_blank" href="https://community.mattermost.com/core/pl/8r4f17fkutbxxcwumk5mzwpp5c">link</a> for an example test run.
@@ -247,7 +247,7 @@ Environment variables are [defined in cypress.config.ts](https://github.com/matt
 | CYPRESS\_adminUsername    | Admin's username for the test server.<br/><br/>*Default*: `sysadmin` when server is seeded by `make test-data`.                                                                                                                     |
 | CYPRESS\_adminPassword    | Admin's password for the test server.<br/><br/>*Default*: `Sys@dmin-sample1` when server is seeded by `make test-data`.                                                                                                             |
 | CYPRESS\_dbClient         | The database of the test server. It should match the server config `SqlSettings.DriverName`.<br/><br/>*Default*: `postgres` <br/>*Valid values*: `postgres` or `mysql`                                                                 |
-| CYPRESS\_dbConnection     | The database connection string of the test server. It should match the server config `SqlSettings.DataSource`.<br/><br/> *Default*: `"postgres://mmuser:mostest_password@localhost/mattermost_test?sslmode=disable\u0026connect_timeout=10"` |
+| CYPRESS\_dbConnection     | The database connection string of the test server. It should match the server config `SqlSettings.DataSource`.<br/><br/> *Default*: `"postgres://mmuser:mostest_password@localhost/orlu_test?sslmode=disable\u0026connect_timeout=10"` |
 | CYPRESS\_enableVisualTest | Use for visual regression testing.<br/><br/>*Default*: `false`<br/>*Valid values*: `true` or `false`                                                                                                                                   |
 | CYPRESS\_ldapServer       | Host of the Lightweight Directory Access Protocol (LDAP) server.<br/><br/>*Default*: `localhost`                                                                                                                                                                                |
 | CYPRESS\_ldapPort         | Port of the LDAP server.<br/><br/>*Default*: `389`                                                                                                                                                                                      |

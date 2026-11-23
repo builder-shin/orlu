@@ -127,7 +127,7 @@ public class Network: NSObject {
                 }
             }
             if let preauthSecret = credentials.preauthSecret {
-                request.addValue(preauthSecret, forHTTPHeaderField: GekidouConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET)
+                request.addValue(preauthSecret, forHTTPHeaderField: GekidouConstants.HEADER_X_ORLU_PREAUTH_SECRET)
             }
         }
         

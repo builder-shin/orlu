@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {isAndroid, safeEnableSynchronization, timeouts, wait, waitForElementToExist, waitForElementToNotExist, withSynchronizationDisabled} from '@support/utils';
@@ -106,7 +106,7 @@ class ChannelBookmarkScreen {
         ).trim();
     };
 
-    waitForAutofilledTitle = async (expectedPrefix = 'Mattermost', timeout = timeouts.ONE_MIN): Promise<string> => {
+    waitForAutofilledTitle = async (expectedPrefix = 'Orlu', timeout = timeouts.ONE_MIN): Promise<string> => {
         const deadline = Date.now() + timeout;
         let lastTitle = '';
         /* eslint-disable no-await-in-loop */

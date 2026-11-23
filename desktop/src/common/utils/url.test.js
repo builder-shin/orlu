@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 'use strict';
 
@@ -101,15 +101,15 @@ describe('common/utils/url', () => {
             expect(isValidURL(testURL)).toBe(true);
         });
         it('should be true for a valid, internal domain', () => {
-            const testURL = 'https://mattermost.company-internal';
+            const testURL = 'https://orlu.company-internal';
             expect(isValidURL(testURL)).toBe(true);
         });
         it('should be true for a second, valid internal domain', () => {
-            const testURL = 'https://serverXY/mattermost';
+            const testURL = 'https://serverXY/orlu';
             expect(isValidURL(testURL)).toBe(true);
         });
         it('should be true for a valid, non-https internal domain', () => {
-            const testURL = 'http://mattermost.local';
+            const testURL = 'http://orlu.local';
             expect(isValidURL(testURL)).toBe(true);
         });
         it('should be true for a valid, non-https, ip address with port number', () => {
@@ -119,11 +119,11 @@ describe('common/utils/url', () => {
     });
     describe('isValidURI', () => {
         it('should be true for a deeplink url', () => {
-            const testURL = 'mattermost://community-release.mattermost.com/core/channels/developers';
+            const testURL = 'orlu://community-release.orlu.com/core/channels/developers';
             expect(isValidURI(testURL)).toBe(true);
         });
         it('should be false for a malicious url', () => {
-            const testURL = String.raw`mattermost:///" --data-dir "\\deans-mbp\mattermost`;
+            const testURL = String.raw`orlu:///" --data-dir "\\deans-mbp\orlu`;
             expect(isValidURI(testURL)).toBe(false);
         });
     });
@@ -173,7 +173,7 @@ describe('common/utils/url', () => {
 
         it('same host, different URL scheme, with ignore scheme', () => {
             const url1 = new URL('http://server-1.com');
-            const url2 = new URL('mattermost://server-1.com');
+            const url2 = new URL('orlu://server-1.com');
             expect(isInternalURL(url1, url2, true)).toBe(true);
         });
 
@@ -223,7 +223,7 @@ describe('common/utils/url', () => {
 
         it('same host, different URL scheme', () => {
             const url1 = new URL('http://server-1.com');
-            const url2 = new URL('mattermost://server-1.com');
+            const url2 = new URL('orlu://server-1.com');
             expect(isTrustedURL(url1, url2)).toBe(false);
         });
 

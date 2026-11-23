@@ -1,5 +1,5 @@
 // Copyright (c) 2015-2016 Yuya Ochiai
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {BuildConfig} from 'types/config';
@@ -43,7 +43,7 @@ const buildConfig: BuildConfig = {
     linuxGitHubReleaseURL: 'https://github.com/mattermost/desktop/releases/tag',
     managedResources: ['trusted'],
     allowedProtocols: [
-        'mattermost',
+        'orlu',
         'ftp',
         'mailto',
         'tel',

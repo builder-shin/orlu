@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import Emm, {AuthenticationOutcome} from '@mattermost/react-native-emm';
@@ -27,7 +27,7 @@ jest.mock('@mattermost/react-native-emm', () => ({
 jest.mock('expo-device', () => ({
     isRootedExperimentalAsync: jest.fn(),
 }));
-jest.mock('@utils/mattermost_managed', () => ({
+jest.mock('@utils/orlu_managed', () => ({
     getIOSAppGroupDetails: jest.fn(() => ({appGroupIdentifier: 'group.test'})),
 }));
 jest.mock('@utils/log', () => ({

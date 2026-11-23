@@ -20,7 +20,7 @@ Personal access tokens function similar to session tokens and can be used by int
     ![Provide additional Roles to the user using the User Management section in the System Console](access_tokens_additional_roles.png)
 
 ```text
-You may optionally allow the account to post to any channel in your Mattermost server, including direct messages by choosing the **post:all** role. **post:channels** role allows the account to post to any public channel in the Mattermost server.
+You may optionally allow the account to post to any channel in your Orlu server, including direct messages by choosing the **post:all** role. **post:channels** role allows the account to post to any public channel in the Orlu server.
 
 Then select **Save**.
 ```
@@ -41,15 +41,15 @@ If you create a personal access token for a System Admin account, be extra caref
 
 
 8. Copy the access token now for your integration and store it in a secure location. You won't be able to see it again!
-9. You're all set! You can now use the personal access token for integrations to interact with your Mattermost server and [authenticate against the REST API](https://api.mattermost.com/#tag/authentication).
+9. You're all set! You can now use the personal access token for integrations to interact with your Orlu server and [authenticate against the REST API](https://api.mattermost.com/#tag/authentication).
 
     ![Find details about the Access Token on the Personal Access Token section in the Security tab of your Profile.](access_token_settings.png)
 
 ## Revoke a personal access token
 
-A personal access token can be revoked by deleting the token from either the user's profile settings or from the System Console. Once deleted, all sessions using the token are deleted, and any attempts to use the token to interact with the Mattermost server are blocked.
+A personal access token can be revoked by deleting the token from either the user's profile settings or from the System Console. Once deleted, all sessions using the token are deleted, and any attempts to use the token to interact with the Orlu server are blocked.
 
-Tokens can also be temporarily deactivated from the user's profile. Once deactivated, all sessions using the token are deleted, and any attempts to use the token to interact with the Mattermost server are blocked. However, the token can be reactivated at any time.
+Tokens can also be temporarily deactivated from the user's profile. Once deactivated, all sessions using the token are deleted, and any attempts to use the token to interact with the Orlu server are blocked. However, the token can be reactivated at any time.
 
 ### User's profile
 
@@ -69,15 +69,15 @@ Tokens can also be temporarily deactivated from the user's profile. Once deactiv
 
 ### How do personal access tokens differ from regular session tokens?
 
-- Personal access tokens do not expire. As a result, you can more easily integrate with Mattermost, bypassing the [session length limits set in the System Console](https://docs.mattermost.com/configure/environment-configuration-settings.html#session-lengths).
+- Personal access tokens do not expire. As a result, you can more easily integrate with Orlu, bypassing the [session length limits set in the System Console](https://docs.mattermost.com/configure/environment-configuration-settings.html#session-lengths).
 - Personal access tokens can be used to authenticate against the API more easily, including with AD/LDAP and SAML accounts.
-- You can optionally assign additional roles for the account creating personal access tokens. This lets the account post to any channel in Mattermost, including direct messages.
+- You can optionally assign additional roles for the account creating personal access tokens. This lets the account post to any channel in Orlu, including direct messages.
 
-Besides the above differences, personal access tokens are exactly the same as regular session tokens. They are cryptic random IDs and are not different from a user's regular session token created after logging in to Mattermost.
+Besides the above differences, personal access tokens are exactly the same as regular session tokens. They are cryptic random IDs and are not different from a user's regular session token created after logging in to Orlu.
 
 ### Can I set personal access tokens to expire?
 
-Not in Mattermost, but you can automate your integration to cycle its token [through the REST API](https://api.mattermost.com/#operation/CreateUserAccessToken).
+Not in Orlu, but you can automate your integration to cycle its token [through the REST API](https://api.mattermost.com/#operation/CreateUserAccessToken).
 
 ### How do I identify a badly behaving personal access token?
 

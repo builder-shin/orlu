@@ -5,7 +5,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <PlanAvailability slug="all-commercial" />
 
-Mattermost supports up to 4 distinct, concurrent methods of user authentication:
+Orlu supports up to 4 distinct, concurrent methods of user authentication:
 
 - An OpenID provider
 - A SAML provider
@@ -26,7 +26,7 @@ Review and manage the following authentication configuration options in the Syst
 
 <Tip>
 
-System admins managing a self-hosted Mattermost deployment can edit the `config.json` file as described in the following tables. Each configuration value below includes a JSON path to access the value programmatically in the `config.json` file using a JSON-aware tool. For example, the `EnableUserCreation` value is under `TeamSettings`.
+System admins managing a self-hosted Orlu deployment can edit the `config.json` file as described in the following tables. Each configuration value below includes a JSON path to access the value programmatically in the `config.json` file using a JSON-aware tool. For example, the `EnableUserCreation` value is under `TeamSettings`.
 
 - If using a tool such as [jq](https://stedolan.github.io/jq/), you'd enter: `cat config/config.json | jq '.TeamSettings.EnableUserCreation'`
 - When working with the `config.json` file manually, look for an object such as `TeamSettings`, then within that object, find the key `EnableUserCreation`.
@@ -56,8 +56,8 @@ Access the following configuration settings in the System Console by going to **
 
 <Note>
 
-- LDAP and SAML users can always create a Mattermost account by logging in using LDAP or SAML user credentials, regardless of whether this configuration setting is enabled.
-- From Mattermost v10.9, email addresses enclosed in angle brackets (e.g., `[billy@example.com](mailto:billy@example.com)`) will be rejected. To avoid issues, ensure all user emails comply with the plain address format (e.g., `billy@example.com`). In addition, we strongly recommend taking proactive steps to audit and update Mattermost user data to align with this product change, as impacted users may face issues accessing Mattermost or managing their user profile. You can update these user emails manually using [mmctl user email](/administration-guide/manage/mmctl-command-line-tool#mmctl-user-email).
+- LDAP and SAML users can always create a Orlu account by logging in using LDAP or SAML user credentials, regardless of whether this configuration setting is enabled.
+- From Orlu v10.9, email addresses enclosed in angle brackets (e.g., `[billy@example.com](mailto:billy@example.com)`) will be rejected. To avoid issues, ensure all user emails comply with the plain address format (e.g., `billy@example.com`). In addition, we strongly recommend taking proactive steps to audit and update Orlu user data to align with this product change, as impacted users may face issues accessing Orlu or managing their user profile. You can update these user emails manually using [mmctl user email](/administration-guide/manage/mmctl-command-line-tool#mmctl-user-email).
 - See the [supported SAML encryption methods](#supported-saml-encryption-methods).
 
 </Note>
@@ -185,7 +185,7 @@ Cloud admins can't modify this configuration setting.
 
 <Note>
 
-\- To provide users with only a single email sign in option on the login page, ensure that the [enable sign-in with username](#enable-sign-in-with-username) configuration setting is set to **false**. - From Mattermost v10.9, email addresses enclosed in angle brackets (e.g., `[billy@example.com](mailto:billy@example.com)`) will be rejected. To avoid issues, ensure all user emails comply with the plain address format (e.g., `billy@example.com`). In addition, we strongly recommend taking proactive steps to audit and update Mattermost user data to align with this product change, as impacted users may face issues accessing Mattermost or managing their user profile. You can update these user emails manually using [mmctl user email](/administration-guide/manage/mmctl-command-line-tool#mmctl-user-email).
+\- To provide users with only a single email sign in option on the login page, ensure that the [enable sign-in with username](#enable-sign-in-with-username) configuration setting is set to **false**. - From Orlu v10.9, email addresses enclosed in angle brackets (e.g., `[billy@example.com](mailto:billy@example.com)`) will be rejected. To avoid issues, ensure all user emails comply with the plain address format (e.g., `billy@example.com`). In addition, we strongly recommend taking proactive steps to audit and update Orlu user data to align with this product change, as impacted users may face issues accessing Orlu or managing their user profile. You can update these user emails manually using [mmctl user email](/administration-guide/manage/mmctl-command-line-tool#mmctl-user-email).
 
 </Note>
 
@@ -218,7 +218,7 @@ Access the following configuration settings in the System Console by going to **
 
 <Note>
 
-From Mattermost v11.0, password hashing uses PBKDF2 for enhanced security. User passwords are automatically migrated when they log in after upgrading to v11.0 or later. This migration is progressive and happens transparently when users authenticate.
+From Orlu v11.0, password hashing uses PBKDF2 for enhanced security. User passwords are automatically migrated when they log in after upgrading to v11.0 or later. This migration is progressive and happens transparently when users authenticate.
 
 </Note>
 
@@ -276,7 +276,7 @@ From Mattermost v11.0, password hashing uses PBKDF2 for enhanced security. User 
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Displays the <strong>Forget Password</strong> link on the Mattermost login page.</li><li><strong>false</strong>: Hides the <strong>Forgot Password</strong> link from the Mattermost login page.</li></ul></td>
+<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Displays the <strong>Forget Password</strong> link on the Orlu login page.</li><li><strong>false</strong>: Hides the <strong>Forgot Password</strong> link from the Orlu login page.</li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; Enable forgot password link</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>ForgotPasswordLink</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_FORGOTPASSWORDLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -296,7 +296,7 @@ You can customize the **Forgot Password** link URL by going to **Site Configurat
 
 Access the following configuration settings in the System Console by going to **Authentication \> MFA**.
 
-We recommend deploying Mattermost within your own private network, and using VPN clients for mobile access, so that Mattermost is secured with your existing protocols. If you choose to run Mattermost outside your private network, bypassing your existing security protocols, we recommend adding a multi-factor authentication service specifically for accessing Mattermost.
+We recommend deploying Orlu within your own private network, and using VPN clients for mobile access, so that Orlu is secured with your existing protocols. If you choose to run Orlu outside your private network, bypassing your existing security protocols, we recommend adding a multi-factor authentication service specifically for accessing Orlu.
 
 ### Enable multi-factor authentication
 
@@ -326,7 +326,7 @@ We recommend deploying Mattermost within your own private network, and using VPN
 
 <Note>
 
-If your system has users who authenticate with methods other than AD/LDAP and email, MFA must be enforced with the authentication provider outside of Mattermost.
+If your system has users who authenticate with methods other than AD/LDAP and email, MFA must be enforced with the authentication provider outside of Orlu.
 
 </Note>
 
@@ -340,7 +340,7 @@ The wizard is organized into the following sections:
 
 - [Connection settings](#connection-settings): Configure server connection details
 - [User filters](#user-filters): Set up user identification and filtering
-- [Account synchronization](#account-synchronization): Map AD/LDAP attributes to Mattermost user fields
+- [Account synchronization](#account-synchronization): Map AD/LDAP attributes to Orlu user fields
 - [Group synchronization](#group-synchronization): Configure group settings and group attributes (if using LDAP groups)
 - [Synchronization performance](#synchronization-performance): Adjust synchronization timing and performance settings
 - [Synchronization history](#synchronization-history): View synchronization status and manually trigger syncs
@@ -381,7 +381,7 @@ Configure your AD/LDAP server connection and basic authentication settings. Use 
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: Mattermost periodically syncs users from AD/LDAP.</li><li><strong>false</strong>: <strong>(Default)</strong> Disables AD/LDAP synchronization.</li></ul></td>
+<td><ul><li><strong>true</strong>: Orlu periodically syncs users from AD/LDAP.</li><li><strong>false</strong>: <strong>(Default)</strong> Disables AD/LDAP synchronization.</li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>EnableSync</code> &gt; <code>false</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_ENABLESYNC</code></li></ul></td>
 </tr>
 </tbody>
@@ -438,7 +438,7 @@ Synchronization with AD/LDAP settings in the System Console can be used to deter
 </colgroup>
 <tbody>
 <tr>
-<td><p>This is the port Mattermost uses to connect to the AD/LDAP server.</p><p>Numerical input. Default is <strong>389</strong>.</p></td>
+<td><p>This is the port Orlu uses to connect to the AD/LDAP server.</p><p>Numerical input. Default is <strong>389</strong>.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>LdapPort</code> &gt; <code>389</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_LDAPPORT</code></li></ul></td>
 </tr>
 </tbody>
@@ -453,7 +453,7 @@ Synchronization with AD/LDAP settings in the System Console can be used to deter
 </colgroup>
 <tbody>
 <tr>
-<td><p>This is the username for the account Mattermost utilizes to perform an AD/LDAP search. This should be an account specific to Mattermost.</p><p>Limit the permissions of the account to read-only access to the portion of the AD/LDAP tree specified in the <strong>Base DN</strong> setting.</p><p>When using Active Directory, <strong>Bind Username</strong> should specify domain in <code>"DOMAIN/username"</code> format.</p><p>String input.</p></td>
+<td><p>This is the username for the account Orlu utilizes to perform an AD/LDAP search. This should be an account specific to Orlu.</p><p>Limit the permissions of the account to read-only access to the portion of the AD/LDAP tree specified in the <strong>Base DN</strong> setting.</p><p>When using Active Directory, <strong>Bind Username</strong> should specify domain in <code>"DOMAIN/username"</code> format.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>BindUsername</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_BINDUSERNAME</code></li></ul></td>
 </tr>
 </tbody>
@@ -489,7 +489,7 @@ This field is required. Anonymous bind is not currently supported.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting controls the type of security Mattermost uses to connect to the AD/LDAP server, with these options:</p><ul><li><strong>None</strong>: <strong>(Default for self-hosted deployments)</strong> No encryption. With this option, it is <strong>highly recommended</strong> that the connection be secured outside of Mattermost, such as by a stunnel proxy. <code>config.json</code> option: <code>""</code></li><li><strong>TLS</strong>: <strong>(Default for Cloud deployments)</strong> Encrypts communication with TLS. <code>config.json</code> option: <code>"TLS"</code></li><li><strong>STARTTLS</strong>: Attempts to upgrade an existing insecure connection to a secure connection with TLS. <code>config.json</code> option: <code>"STARTTLS"</code></li></ul></td>
+<td><p>This setting controls the type of security Orlu uses to connect to the AD/LDAP server, with these options:</p><ul><li><strong>None</strong>: <strong>(Default for self-hosted deployments)</strong> No encryption. With this option, it is <strong>highly recommended</strong> that the connection be secured outside of Orlu, such as by a stunnel proxy. <code>config.json</code> option: <code>""</code></li><li><strong>TLS</strong>: <strong>(Default for Cloud deployments)</strong> Encrypts communication with TLS. <code>config.json</code> option: <code>"TLS"</code></li><li><strong>STARTTLS</strong>: Attempts to upgrade an existing insecure connection to a secure connection with TLS. <code>config.json</code> option: <code>"STARTTLS"</code></li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>ConnectionSecurity</code> &gt; <code>""</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_CONNECTIONSECURITY</code></li></ul></td>
 </tr>
 </tbody>
@@ -549,7 +549,7 @@ This field is required. Anonymous bind is not currently supported.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting determines the number of failed sign-in attempts a user can make before being locked out and required to go through a password reset by email.</p><p>You can unlock the account in System Console on the users page. Setting this value lower than your LDAP maximum login attempts ensures that the users won't be locked out of your LDAP server because of failed login attempts in Mattermost.</p><p>Numerical input. Default is <strong>10</strong>.</p></td>
+<td><p>This setting determines the number of failed sign-in attempts a user can make before being locked out and required to go through a password reset by email.</p><p>You can unlock the account in System Console on the users page. Setting this value lower than your LDAP maximum login attempts ensures that the users won't be locked out of your LDAP server because of failed login attempts in Orlu.</p><p>Numerical input. Default is <strong>10</strong>.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>MaximumLoginAttempts</code> &gt; <code>10</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_MAXIMUMLOGINATTEMPTS</code></li></ul></td>
 </tr>
 </tbody>
@@ -564,7 +564,7 @@ This field is required. Anonymous bind is not currently supported.
 
 ### User filters
 
-Define how Mattermost identifies and filters users and groups from your AD/LDAP directory. Use the **Test Filters** button in this section to verify your filters work correctly before proceeding to other configuration steps.
+Define how Orlu identifies and filters users and groups from your AD/LDAP directory. Use the **Test Filters** button in this section to verify your filters work correctly before proceeding to other configuration steps.
 
 #### Base DN
 
@@ -575,7 +575,7 @@ Define how Mattermost identifies and filters users and groups from your AD/LDAP 
 </colgroup>
 <tbody>
 <tr>
-<td><p>This is the <strong>Base Distinguished Name</strong> of the location in the AD/LDAP tree where Mattermost will start searching for users.</p><p>String input.</p></td>
+<td><p>This is the <strong>Base Distinguished Name</strong> of the location in the AD/LDAP tree where Orlu will start searching for users.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>BaseDN</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_BASEDN</code></li></ul></td>
 </tr>
 </tbody>
@@ -590,7 +590,7 @@ Define how Mattermost identifies and filters users and groups from your AD/LDAP 
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting accepts a <a href="https://www.ldapexplorer.com/en/manual/109010000-ldap-filter-syntax.htm">general syntax</a> AD/LDAP filter that is applied when searching for user objects. Only the users selected by the query can access Mattermost. For example, to filter out disabled users, the filter is: <code>(&amp;(objectCategory=Person)(!(UserAccountControl:1.2.840.113556.1.4.803:=2)))</code>.</p><p>To filter by group membership, determine the <code>distinguishedName</code> of the group, then use group membership general syntax to format the filter. For example, if the security group <code>distinguishedName</code> is <code>CN=group1,OU=groups,DC=example,DC=com</code>, then the filter is: <code>(memberOf=CN=group1,OU=groups,DC=example,DC=com)</code>. The user must explicitly belong to this group for the filter to apply.</p><p>String input.</p></td>
+<td><p>This setting accepts a <a href="https://www.ldapexplorer.com/en/manual/109010000-ldap-filter-syntax.htm">general syntax</a> AD/LDAP filter that is applied when searching for user objects. Only the users selected by the query can access Orlu. For example, to filter out disabled users, the filter is: <code>(&amp;(objectCategory=Person)(!(UserAccountControl:1.2.840.113556.1.4.803:=2)))</code>.</p><p>To filter by group membership, determine the <code>distinguishedName</code> of the group, then use group membership general syntax to format the filter. For example, if the security group <code>distinguishedName</code> is <code>CN=group1,OU=groups,DC=example,DC=com</code>, then the filter is: <code>(memberOf=CN=group1,OU=groups,DC=example,DC=com)</code>. The user must explicitly belong to this group for the filter to apply.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>UserFilter</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_USERFILTER</code></li></ul></td>
 </tr>
 </tbody>
@@ -598,7 +598,7 @@ Define how Mattermost identifies and filters users and groups from your AD/LDAP 
 
 <Note>
 
-This filter uses the permissions of the **Bind Username** account to execute the search. This account should be specific to Mattermost and have read-only access to the portion of the AD/LDAP tree specified in the **Base DN** field.
+This filter uses the permissions of the **Bind Username** account to execute the search. This account should be specific to Orlu and have read-only access to the portion of the AD/LDAP tree specified in the **Base DN** field.
 
 </Note>
 
@@ -613,7 +613,7 @@ This filter uses the permissions of the **Bind Username** account to execute the
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting accepts a <a href="https://www.ldapexplorer.com/en/manual/109010000-ldap-filter-syntax.htm">general syntax</a> AD/LDAP filter that is applied when searching for group objects. Only the groups selected by the query can access Mattermost.</p><p>String input. Default is <code>(|(objectClass=group)(objectClass=groupOfNames)(objectClass=groupOfUniqueNames))</code>.</p></td>
+<td><p>This setting accepts a <a href="https://www.ldapexplorer.com/en/manual/109010000-ldap-filter-syntax.htm">general syntax</a> AD/LDAP filter that is applied when searching for group objects. Only the groups selected by the query can access Orlu.</p><p>String input. Default is <code>(|(objectClass=group)(objectClass=groupOfNames)(objectClass=groupOfUniqueNames))</code>.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>GroupFilter</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_GROUPFILTER</code></li></ul></td>
 </tr>
 </tbody>
@@ -669,7 +669,7 @@ If this setting is `false`, no additional users are designated as system admins 
 </colgroup>
 <tbody>
 <tr>
-<td><dl><dt>This setting accepts an AD/LDAP filter to apply when searching for external users with Guest Access to Mattermost. Only users selected by the query can access Mattermost as Guests. | - System Config path: <strong>Authentication &gt; AD/LDAP</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>GuestFilter</code> |</div></dd><dt>See <a href={useBaseUrl('/administration-guide/onboard/guest-accounts')}>Guest Accounts</a> for more information. | - Environment variable: <code>MM_LDAPSETTINGS_GUESTFILTER</code></dt><dd><div class="line-block">                                                              |</div></dd></dl><p>String input. | |</p></td>
+<td><dl><dt>This setting accepts an AD/LDAP filter to apply when searching for external users with Guest Access to Orlu. Only users selected by the query can access Orlu as Guests. | - System Config path: <strong>Authentication &gt; AD/LDAP</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>GuestFilter</code> |</div></dd><dt>See <a href={useBaseUrl('/administration-guide/onboard/guest-accounts')}>Guest Accounts</a> for more information. | - Environment variable: <code>MM_LDAPSETTINGS_GUESTFILTER</code></dt><dd><div class="line-block">                                                              |</div></dd></dl><p>String input. | |</p></td>
 </tr>
 </tbody>
 </table>
@@ -678,7 +678,7 @@ If this setting is `false`, no additional users are designated as system admins 
 
 <PlanAvailability slug="entry-ent" />
 
-Map AD/LDAP user attributes to Mattermost user profile fields. Use the **Test Attributes** button in this section to verify correct attribute mapping and data synchronization before proceeding to other configuration steps.
+Map AD/LDAP user attributes to Orlu user profile fields. Use the **Test Attributes** button in this section to verify correct attribute mapping and data synchronization before proceeding to other configuration steps.
 
 #### ID attribute
 
@@ -689,7 +689,7 @@ Map AD/LDAP user attributes to Mattermost user profile fields. Use the **Test At
 </colgroup>
 <tbody>
 <tr>
-<td><p>This is the attribute in the AD/LDAP server that is serves as a unique user identifier in Mattermost.</p><p>The attribute should have a unique value that does not change, such as <code>objectGUID</code> or <code>entryUUID</code>. Confirm that these attributes are available in your environment before making any changes.</p><p>String input.</p></td>
+<td><p>This is the attribute in the AD/LDAP server that is serves as a unique user identifier in Orlu.</p><p>The attribute should have a unique value that does not change, such as <code>objectGUID</code> or <code>entryUUID</code>. Confirm that these attributes are available in your environment before making any changes.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>IdAttribute</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_IDATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -697,12 +697,12 @@ Map AD/LDAP user attributes to Mattermost user profile fields. Use the **Test At
 
 <Note>
 
-If a user's ID Attribute changes, a new Mattermost account is created that is not associated with the previous account. If you need to change this field after users have signed-in, use the [mmctl ldap idmigrate](/administration-guide/manage/mmctl-command-line-tool#mmctl-ldap-idmigrate) command.
+If a user's ID Attribute changes, a new Orlu account is created that is not associated with the previous account. If you need to change this field after users have signed-in, use the [mmctl ldap idmigrate](/administration-guide/manage/mmctl-command-line-tool#mmctl-ldap-idmigrate) command.
 
 </Note>
 <Note>
 
-The ID attribute value is matched verbatim - Mattermost applies no case normalization. With PostgreSQL's default case-sensitive collation, a change in casing is treated as a new user and a separate account is created. Ensure your AD/LDAP server returns this attribute with consistent casing.
+The ID attribute value is matched verbatim - Orlu applies no case normalization. With PostgreSQL's default case-sensitive collation, a change in casing is treated as a new user and a separate account is created. Ensure your AD/LDAP server returns this attribute with consistent casing.
 
 </Note>
 
@@ -715,7 +715,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><p>This is the attribute in the AD/LDAP server that is used for signing-in to Mattermost. This is normally the same as the <strong>Username Attribute</strong>.</p><p>If your team uses <code>domain\username</code> to sign-in to other services with AD/LDAP, you may enter <code>domain\username</code> in this field to maintain consistency between sites.</p><p>String input.</p></td>
+<td><p>This is the attribute in the AD/LDAP server that is used for signing-in to Orlu. This is normally the same as the <strong>Username Attribute</strong>.</p><p>If your team uses <code>domain\username</code> to sign-in to other services with AD/LDAP, you may enter <code>domain\username</code> in this field to maintain consistency between sites.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>LoginIdAttribute</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_LOGINIDATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -730,7 +730,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><p>This is the attribute in the AD/LDAP server that populates the username field in Mattermost.</p><p>This attribute identifies users in the UI. For example, if a Username Attribute is set to <code>john.smith</code>, typing <code>@john</code> will show <code>@john.smith</code> as an auto-complete option, and posting a message with <code>@john.smith</code> will send a notification to that user.</p><p>This is normally the same as the <strong>Login ID Attribute</strong>, but it can be mapped to a different attribute.</p><p>String input.</p></td>
+<td><p>This is the attribute in the AD/LDAP server that populates the username field in Orlu.</p><p>This attribute identifies users in the UI. For example, if a Username Attribute is set to <code>john.smith</code>, typing <code>@john</code> will show <code>@john.smith</code> as an auto-complete option, and posting a message with <code>@john.smith</code> will send a notification to that user.</p><p>This is normally the same as the <strong>Login ID Attribute</strong>, but it can be mapped to a different attribute.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>UsernameAttribute</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_USERNAMEATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -745,7 +745,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><p>This is the attribute in AD/LDAP server that populates the email address field in Mattermost.</p><p>Email notifications are sent to this address. The address may be seen by other Mattermost users depending on privacy settings.</p><p>String input.</p></td>
+<td><p>This is the attribute in AD/LDAP server that populates the email address field in Orlu.</p><p>Email notifications are sent to this address. The address may be seen by other Orlu users depending on privacy settings.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting <code>LdapSettings</code> &gt; <code>EmailAttribute</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_EMAILATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -759,7 +759,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><dl><dt>This is the attribute in the AD/LDAP server that populates the first name field in Mattermost. | - System Config path: <strong>Authentication &gt; AD/LDAP</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>FirstNameAttribute</code> |</div></dd><dt>When set, users cannot edit their first name. | - Environment variable: <code>MM_LDAPSETTINGS_FIRSTNAMEATTRIBUTE</code> |</dt><dd><div class="line-block">                                                                     |</div></dd></dl><p>When not set, users can edit their first name in their | | <a href={useBaseUrl('/end-user-guide/preferences/manage-your-profile')}>profile settings</a>. | | | String input. | |</p></td>
+<td><dl><dt>This is the attribute in the AD/LDAP server that populates the first name field in Orlu. | - System Config path: <strong>Authentication &gt; AD/LDAP</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>FirstNameAttribute</code> |</div></dd><dt>When set, users cannot edit their first name. | - Environment variable: <code>MM_LDAPSETTINGS_FIRSTNAMEATTRIBUTE</code> |</dt><dd><div class="line-block">                                                                     |</div></dd></dl><p>When not set, users can edit their first name in their | | <a href={useBaseUrl('/end-user-guide/preferences/manage-your-profile')}>profile settings</a>. | | | String input. | |</p></td>
 </tr>
 </tbody>
 </table>
@@ -772,7 +772,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><dl><dt>This is the attribute in the AD/LDAP server that populates the last name field in Mattermost. | - System Config path: <strong>Authentication &gt; AD/LDAP</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>LastNameAttribute</code> |</div></dd><dt>When set, users cannot edit their last name. | - Environment variable: <code>MM_LDAPSETTINGS_LASTNAMEATTRIBUTE</code> |</dt><dd><div class="line-block">                                                                    |</div></dd></dl><p>When not set, users can edit their last name as part of their | | <a href={useBaseUrl('/end-user-guide/preferences/manage-your-profile')}>profile settings</a>. | | | | String input. | |</p></td>
+<td><dl><dt>This is the attribute in the AD/LDAP server that populates the last name field in Orlu. | - System Config path: <strong>Authentication &gt; AD/LDAP</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>LastNameAttribute</code> |</div></dd><dt>When set, users cannot edit their last name. | - Environment variable: <code>MM_LDAPSETTINGS_LASTNAMEATTRIBUTE</code> |</dt><dd><div class="line-block">                                                                    |</div></dd></dl><p>When not set, users can edit their last name as part of their | | <a href={useBaseUrl('/end-user-guide/preferences/manage-your-profile')}>profile settings</a>. | | | | String input. | |</p></td>
 </tr>
 </tbody>
 </table>
@@ -785,7 +785,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><dl><dt>This is the attribute in the AD/LDAP server that populates the nickname field in Mattermost. | - System Config path: <strong>Authentication &gt; AD/LDAP</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>NicknameAttribute</code> |</div></dd><dt>When set, users cannot edit their nickname. | - Environment variable: <code>MM_LDAPSETTINGS_NICKNAMEATTRIBUTE</code> |</dt><dd><div class="line-block">                                                                    |</div></dd></dl><p>When not set, users can edit their nickname as part of their | | <a href={useBaseUrl('/end-user-guide/preferences/manage-your-profile')}>profile settings</a>. | | | String input. | |</p></td>
+<td><dl><dt>This is the attribute in the AD/LDAP server that populates the nickname field in Orlu. | - System Config path: <strong>Authentication &gt; AD/LDAP</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>NicknameAttribute</code> |</div></dd><dt>When set, users cannot edit their nickname. | - Environment variable: <code>MM_LDAPSETTINGS_NICKNAMEATTRIBUTE</code> |</dt><dd><div class="line-block">                                                                    |</div></dd></dl><p>When not set, users can edit their nickname as part of their | | <a href={useBaseUrl('/end-user-guide/preferences/manage-your-profile')}>profile settings</a>. | | | String input. | |</p></td>
 </tr>
 </tbody>
 </table>
@@ -798,7 +798,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><dl><dt>This is the attribute in the AD/LDAP server that populates the position field in Mattermost. | - System Config path: <strong>Authentication &gt; AD/LDAP</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>PositionAttribute</code> |</div></dd><dt>When set, users cannot edit their position. | - Environment variable: <code>MM_LDAPSETTINGS_POSITIONATTRIBUTE</code> |</dt><dd><div class="line-block">                                                                    |</div></dd></dl><p>When not set, users can edit their position as part of their | | <a href={useBaseUrl('/end-user-guide/preferences/manage-your-profile')}>profile settings</a>. | | | String input. | |</p></td>
+<td><dl><dt>This is the attribute in the AD/LDAP server that populates the position field in Orlu. | - System Config path: <strong>Authentication &gt; AD/LDAP</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>PositionAttribute</code> |</div></dd><dt>When set, users cannot edit their position. | - Environment variable: <code>MM_LDAPSETTINGS_POSITIONATTRIBUTE</code> |</dt><dd><div class="line-block">                                                                    |</div></dd></dl><p>When not set, users can edit their position as part of their | | <a href={useBaseUrl('/end-user-guide/preferences/manage-your-profile')}>profile settings</a>. | | | String input. | |</p></td>
 </tr>
 </tbody>
 </table>
@@ -812,7 +812,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><p>This is the attribute in the AD/LDAP server that syncs and locks the profile picture in Mattermost.</p><p>The image is updated when users sign-in, not when Mattermost syncs with the AD/LDAP server.</p><p>The image is not updated if the Mattermost image already matches the AD/LDAP image.</p><p>String input.</p></td>
+<td><p>This is the attribute in the AD/LDAP server that syncs and locks the profile picture in Orlu.</p><p>The image is updated when users sign-in, not when Orlu syncs with the AD/LDAP server.</p><p>The image is not updated if the Orlu image already matches the AD/LDAP image.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>PictureAttribute</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_PICTUREATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -833,7 +833,7 @@ Configure group mapping for AD/LDAP group synchronization. Use the **Test Group 
 </colgroup>
 <tbody>
 <tr>
-<td><p>This is the AD/LDAP Group Display name attribute that populates the Mattermost group name field.</p><p>String input.</p></td>
+<td><p>This is the AD/LDAP Group Display name attribute that populates the Orlu group name field.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>GroupDisplayNameAttribute</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_GROUPDISPLAYNAMEATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -867,7 +867,7 @@ This attribute is only used when AD/LDAP Group Sync is enabled and it is **requi
 </Note>
 <Note>
 
-The Group ID attribute value is matched verbatim - Mattermost applies no case normalization. With PostgreSQL's default case-sensitive collation, a change in casing means Mattermost no longer recognizes the previously synced group and treats it as a new, unlinked group. Ensure your AD/LDAP server returns this attribute with consistent casing.
+The Group ID attribute value is matched verbatim - Orlu applies no case normalization. With PostgreSQL's default case-sensitive collation, a change in casing means Orlu no longer recognizes the previously synced group and treats it as a new, unlinked group. Ensure your AD/LDAP server returns this attribute with consistent casing.
 
 </Note>
 
@@ -875,7 +875,7 @@ The Group ID attribute value is matched verbatim - Mattermost applies no case no
 
 <PlanAvailability slug="entry-ent" />
 
-Configure timing and performance settings for AD/LDAP synchronization. These settings control how often Mattermost syncs with your AD/LDAP server.
+Configure timing and performance settings for AD/LDAP synchronization. These settings control how often Orlu syncs with your AD/LDAP server.
 
 #### Synchronization interval (minutes)
 
@@ -886,7 +886,7 @@ Configure timing and performance settings for AD/LDAP synchronization. These set
 </colgroup>
 <tbody>
 <tr>
-<td><p>This value determines how often Mattermost syncs with the AD/LDAP server by setting the number of minutes between each sync.</p><p>Syncing with the AD/LDAP server will update Mattermost accounts to match any changes made to AD/LDAP attributes.</p><p>Disabled AD/LDAP accounts become deactivated users in Mattermost, and any active sessions are revoked.</p><p>Use the <strong>AD/LDAP Synchronize Now</strong> button to immediately revoke a session after disabling an AD/LDAP account.</p><p>Numerical input. Default is <strong>60</strong>.</p></td>
+<td><p>This value determines how often Orlu syncs with the AD/LDAP server by setting the number of minutes between each sync.</p><p>Syncing with the AD/LDAP server will update Orlu accounts to match any changes made to AD/LDAP attributes.</p><p>Disabled AD/LDAP accounts become deactivated users in Orlu, and any active sessions are revoked.</p><p>Use the <strong>AD/LDAP Synchronize Now</strong> button to immediately revoke a session after disabling an AD/LDAP account.</p><p>Numerical input. Default is <strong>60</strong>.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; AD/LDAP</strong></li><li><code>config.json</code> setting: <code>LdapSettings</code> &gt; <code>SyncIntervalMinutes</code> &gt; <code>60</code></li><li>Environment variable: <code>MM_LDAPSETTINGS_SYNCINTERVALMINUTES</code></li></ul></td>
 </tr>
 </tbody>
@@ -1028,7 +1028,7 @@ In line with Microsoft ADFS guidance, we recommend [configuring intranet forms-b
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: Mattermost updates configured Mattermost user attributes (ex. FirstName, Position, Email) with their values from AD/LDAP. From v10.9, Mattermost checks whether a user exists on the connected LDAP server during login. If the user doesn't exist on the LDAP server, login fails.</li><li><strong>false</strong>: <strong>(Default)</strong> Disables syncing of SAML-authenticated Mattermost users with AD/LDAP. From Mattermost v10.9, Mattermost doesn't check whether a user exists on the connected LDAP server during login.</li></ul></td>
+<td><ul><li><strong>true</strong>: Orlu updates configured Orlu user attributes (ex. FirstName, Position, Email) with their values from AD/LDAP. From v10.9, Orlu checks whether a user exists on the connected LDAP server during login. If the user doesn't exist on the LDAP server, login fails.</li><li><strong>false</strong>: <strong>(Default)</strong> Disables syncing of SAML-authenticated Orlu users with AD/LDAP. From Orlu v10.9, Orlu doesn't check whether a user exists on the connected LDAP server during login.</li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>EnableSyncWithLdap</code> &gt; <code>false</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_ENABLESYNCWITHLDAP</code></li></ul></td>
 </tr>
 </tbody>
@@ -1037,7 +1037,7 @@ In line with Microsoft ADFS guidance, we recommend [configuring intranet forms-b
 <Note>
 
 - AD/LDAP synchronization must be enabled and configured through the settings under **Authentication \> AD/LDAP**.
-- Prior to Mattermost v10.9, users not present on the LDAP server could log in, but would be deactivated on the next LDAP sync.
+- Prior to Orlu v10.9, users not present on the LDAP server could log in, but would be deactivated on the next LDAP sync.
 - Synchronization updates user attributes only. It doesn't change a user's system admin role. The AD/LDAP **Admin Filter** isn't applied to SAML-authenticated users; use the SAML **Admin Attribute** setting to designate system admins instead.
 - See [AD/LDAP Setup](/administration-guide/onboard/ad-ldap) to learn more about configuring AD/LDAP.
 
@@ -1054,7 +1054,7 @@ In line with Microsoft ADFS guidance, we recommend [configuring intranet forms-b
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: When syncing with the AD/LDAP server, Mattermost does not sync any information about SAML-authenticated Guest Users from the AD/LDAP server. Manage guest deactivation manually via <strong>System Console &gt; Users</strong>.</li><li><strong>false</strong>: <strong>(Default)</strong> Syncing Mattermost with the AD/LDAP server updates Guest User attributes and deactivates and removes SAML-authenticated accounts for Guest Users that are no longer active on the AD/LDAP server.</li></ul></td>
+<td><ul><li><strong>true</strong>: When syncing with the AD/LDAP server, Orlu does not sync any information about SAML-authenticated Guest Users from the AD/LDAP server. Manage guest deactivation manually via <strong>System Console &gt; Users</strong>.</li><li><strong>false</strong>: <strong>(Default)</strong> Syncing Orlu with the AD/LDAP server updates Guest User attributes and deactivates and removes SAML-authenticated accounts for Guest Users that are no longer active on the AD/LDAP server.</li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>IgnoreGuestsLdapSync</code> &gt; <code>false</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_IGNOREGUESTSLDAPSYNC</code></li></ul></td>
 </tr>
 </tbody>
@@ -1071,7 +1071,7 @@ For more information, see [AD/LDAP Setup](/administration-guide/onboard/ad-ldap)
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: If the SAML ID attribute is configured, Mattermost overrides the SAML ID attribute with the AD/LDAP ID attribute. If the SAML ID attribute is not present, Mattermost overrides the SAML Email attribute with the AD/LDAP Email attribute.</li><li><strong>false</strong>: <strong>(Default)</strong> Mattermost uses the email attribute to bind users to SAML.</li></ul><p>This setting is only available when SAML authentication is enabled and AD/LDAP synchronization is enabled.</p></td>
+<td><ul><li><strong>true</strong>: If the SAML ID attribute is configured, Orlu overrides the SAML ID attribute with the AD/LDAP ID attribute. If the SAML ID attribute is not present, Orlu overrides the SAML Email attribute with the AD/LDAP Email attribute.</li><li><strong>false</strong>: <strong>(Default)</strong> Orlu uses the email attribute to bind users to SAML.</li></ul><p>This setting is only available when SAML authentication is enabled and AD/LDAP synchronization is enabled.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>EnableSyncWithLdapIncludeAuth</code> &gt; <code>false</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_ENABLESYNCWITHLDAPINCLUDEAUTH</code></li></ul></td>
 </tr>
 </tbody>
@@ -1092,7 +1092,7 @@ For more information, see [AD/LDAP Setup](/administration-guide/onboard/ad-ldap)
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting is the URL from which Mattermost requests setup metadata from the provider.</p><p>String input.</p></td>
+<td><p>This setting is the URL from which Orlu requests setup metadata from the provider.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>IdpMetadataURL</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_IDPMETADATAURL</code></li></ul></td>
 </tr>
 </tbody>
@@ -1107,7 +1107,7 @@ For more information, see [AD/LDAP Setup](/administration-guide/onboard/ad-ldap)
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting is the URL where Mattermost sends a SAML request to start the login sequence.</p><p>String input.</p></td>
+<td><p>This setting is the URL where Orlu sends a SAML request to start the login sequence.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>IdpURL</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_IDPURL</code></li></ul></td>
 </tr>
 </tbody>
@@ -1152,7 +1152,7 @@ For more information, see [AD/LDAP Setup](/administration-guide/onboard/ad-ldap)
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Mattermost checks that the SAML Response signature matches the Service Provider Login URL.</li><li><strong>false</strong>: The signature is not verified. This is <strong>not recommended</strong> for production. Use this option for testing only.</li></ul></td>
+<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Orlu checks that the SAML Response signature matches the Service Provider Login URL.</li><li><strong>false</strong>: The signature is not verified. This is <strong>not recommended</strong> for production. Use this option for testing only.</li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>Verify</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_VERIFY</code></li></ul></td>
 </tr>
 </tbody>
@@ -1167,7 +1167,7 @@ For more information, see [AD/LDAP Setup](/administration-guide/onboard/ad-ldap)
 </colgroup>
 <tbody>
 <tr>
-<td><p>Enter the URL of your Mattermost server, followed by <code>/login/sso/saml</code>, i.e. <code>https://example.com/login/sso/saml</code>.</p><p>Use HTTP or HTTPS depending on the configuration of the server.</p><p>This setting is also known as the Assertion Consumer Service URL.</p></td>
+<td><p>Enter the URL of your Orlu server, followed by <code>/login/sso/saml</code>, i.e. <code>https://example.com/login/sso/saml</code>.</p><p>Use HTTP or HTTPS depending on the configuration of the server.</p><p>This setting is also known as the Assertion Consumer Service URL.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>AssertionConsumerServiceURL</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_ASSERTIONCONSUMERSERVICEURL</code></li></ul></td>
 </tr>
 </tbody>
@@ -1197,7 +1197,7 @@ For more information, see [AD/LDAP Setup](/administration-guide/onboard/ad-ldap)
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Mattermost will decrypt SAML Assertions that are encrypted with your Service Provider Public Certificate.</li><li><strong>false</strong>: Mattermost does not decrypt SAML Assertions. Use this option for testing only. It is <strong>not recommended</strong> for production.</li></ul></td>
+<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Orlu will decrypt SAML Assertions that are encrypted with your Service Provider Public Certificate.</li><li><strong>false</strong>: Orlu does not decrypt SAML Assertions. Use this option for testing only. It is <strong>not recommended</strong> for production.</li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>Encrypt</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_ENCRYPT</code></li></ul></td>
 </tr>
 </tbody>
@@ -1205,7 +1205,7 @@ For more information, see [AD/LDAP Setup](/administration-guide/onboard/ad-ldap)
 
 #### Supported SAML encryption methods
 
-Mattermost supports the following encryption methods for SAML:
+Orlu supports the following encryption methods for SAML:
 
 - aes128-gcm
 - aes192-gcm
@@ -1213,7 +1213,7 @@ Mattermost supports the following encryption methods for SAML:
 - aes128-cbc
 - aes256-cbc
 
-AES-192-GCM and AES-256-GCM support was introduced in Mattermost v10.9.
+AES-192-GCM and AES-256-GCM support was introduced in Orlu v10.9.
 
 ### Service provider private key
 
@@ -1239,7 +1239,7 @@ AES-192-GCM and AES-256-GCM support was introduced in Mattermost v10.9.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting stores the certificate file used to sign a SAML request to the Identity Provider for a SAML login when Mattermost is initiating the login as the Service Provider.</p><p>String input.</p></td>
+<td><p>This setting stores the certificate file used to sign a SAML request to the Identity Provider for a SAML login when Orlu is initiating the login as the Service Provider.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>PublicCertificateFile</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_PUBLICCERTIFICATEFILE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1254,7 +1254,7 @@ AES-192-GCM and AES-256-GCM support was introduced in Mattermost v10.9.
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: Mattermost signs the SAML request with the Service Provider Private Key.</li><li><strong>false</strong>: Mattermost does not sign the SAML request.</li></ul></td>
+<td><ul><li><strong>true</strong>: Orlu signs the SAML request with the Service Provider Private Key.</li><li><strong>false</strong>: Orlu does not sign the SAML request.</li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>SignRequest</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_SIGNREQUEST</code></li></ul></td>
 </tr>
 </tbody>
@@ -1269,7 +1269,7 @@ AES-192-GCM and AES-256-GCM support was introduced in Mattermost v10.9.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting determines the signature algorithm used to sign the SAML request. Options are: <code>RSAwithSHA1</code>, <code>RSAwithSHA256</code>, <code>RSAwithSHA512</code>.</p><p>String input.</p><Note><p>From Mattermost v11, the default signature algorithm has been updated from <code>RSAwithSHA1</code> to <code>RSAwithSHA256</code> for improved security. Existing configurations will continue to work, but new installations will default to <code>RSAwithSHA256</code>.</p></Note></td>
+<td><p>This setting determines the signature algorithm used to sign the SAML request. Options are: <code>RSAwithSHA1</code>, <code>RSAwithSHA256</code>, <code>RSAwithSHA512</code>.</p><p>String input.</p><Note><p>From Orlu v11, the default signature algorithm has been updated from <code>RSAwithSHA1</code> to <code>RSAwithSHA256</code> for improved security. Existing configurations will continue to work, but new installations will default to <code>RSAwithSHA256</code>.</p></Note></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>SignatureAlgorithm</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_SIGNATUREALGORITHM</code></li></ul></td>
 </tr>
 </tbody>
@@ -1299,7 +1299,7 @@ AES-192-GCM and AES-256-GCM support was introduced in Mattermost v10.9.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting determines the attribute from the SAML Assertion that populates the user email address field in Mattermost.</p><p>Notifications are sent to this email address. This email address may be visible to other users, depending on how the system admin has set-up user privacy.</p><p>String input.</p></td>
+<td><p>This setting determines the attribute from the SAML Assertion that populates the user email address field in Orlu.</p><p>Notifications are sent to this email address. This email address may be visible to other users, depending on how the system admin has set-up user privacy.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>EmailAttribute</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_EMAILATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1314,7 +1314,7 @@ AES-192-GCM and AES-256-GCM support was introduced in Mattermost v10.9.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting determines the SAML Assertion attribute that populates the username field in the Mattermost UI.</p><p>This attribute identifies users in the UI. For example, if a username is set to <code>john.smith</code>, typing <code>@john</code> will show <code>@john.smith</code> as an auto-complete option, and posting a message with <code>@john.smith</code> will send a notification to that user.</p><p>String input.</p></td>
+<td><p>This setting determines the SAML Assertion attribute that populates the username field in the Orlu UI.</p><p>This attribute identifies users in the UI. For example, if a username is set to <code>john.smith</code>, typing <code>@john</code> will show <code>@john.smith</code> as an auto-complete option, and posting a message with <code>@john.smith</code> will send a notification to that user.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>UsernameAttribute</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_USERNAMEATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1329,7 +1329,7 @@ AES-192-GCM and AES-256-GCM support was introduced in Mattermost v10.9.
 </colgroup>
 <tbody>
 <tr>
-<td><p>(Optional) This setting determines the SAML Assertion attribute used to bind users from SAML to users in Mattermost.</p><p>String input.</p></td>
+<td><p>(Optional) This setting determines the SAML Assertion attribute used to bind users from SAML to users in Orlu.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>IdAttribute</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_IDATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1337,7 +1337,7 @@ AES-192-GCM and AES-256-GCM support was introduced in Mattermost v10.9.
 
 <Note>
 
-The ID attribute value is matched verbatim - Mattermost applies no case normalization. With PostgreSQL's default case-sensitive collation, a change in casing is treated as a new user and a separate account is created. Ensure your identity provider returns this attribute with consistent casing.
+The ID attribute value is matched verbatim - Orlu applies no case normalization. With PostgreSQL's default case-sensitive collation, a change in casing is treated as a new user and a separate account is created. Ensure your identity provider returns this attribute with consistent casing.
 
 </Note>
 
@@ -1349,7 +1349,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><dl><dt>(Optional) This setting determines the SAML Assertion attribute used to apply a Guest role to users in Mattermost. | - System Config path: <strong>Authentication &gt; SAML 2.0</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>GuestAttribute</code>|</div></dd><dt>See the <a href={useBaseUrl('/administration-guide/onboard/guest-accounts')}>Guest Accounts documentation</a> for more information. | - Environment variable: <code>MM_SAMLSETTINGS_GUESTATTRIBUTE</code></dt><dd><div class="line-block">                                                                |</div></dd></dl><p>String input. | |</p></td>
+<td><dl><dt>(Optional) This setting determines the SAML Assertion attribute used to apply a Guest role to users in Orlu. | - System Config path: <strong>Authentication &gt; SAML 2.0</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>GuestAttribute</code>|</div></dd><dt>See the <a href={useBaseUrl('/administration-guide/onboard/guest-accounts')}>Guest Accounts documentation</a> for more information. | - Environment variable: <code>MM_SAMLSETTINGS_GUESTATTRIBUTE</code></dt><dd><div class="line-block">                                                                |</div></dd></dl><p>String input. | |</p></td>
 </tr>
 </tbody>
 </table>
@@ -1378,7 +1378,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><p>(Optional) This setting determines the attribute in the SAML Assertion for designating system admins.</p><p>Users are automatically promoted to this role when logging in to Mattermost.</p><p>If the Admin attribute is removed, users that are logged in retain Admin status. The role is revoked only when users log out.</p><p>String input.</p></td>
+<td><p>(Optional) This setting determines the attribute in the SAML Assertion for designating system admins.</p><p>Users are automatically promoted to this role when logging in to Orlu.</p><p>If the Admin attribute is removed, users that are logged in retain Admin status. The role is revoked only when users log out.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>AdminAttribute</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_ADMINATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1393,7 +1393,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><p>(Optional) This setting determines the SAML Assertion attribute that populates the first name of users in Mattermost.</p><p>String input.</p></td>
+<td><p>(Optional) This setting determines the SAML Assertion attribute that populates the first name of users in Orlu.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>FirstNameAttribute</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_FIRSTNAMEATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1408,7 +1408,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><p>(Optional) This setting determines the SAML Assertion attribute that populates the last name of users in Mattermost.</p><p>String input.</p></td>
+<td><p>(Optional) This setting determines the SAML Assertion attribute that populates the last name of users in Orlu.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>LastNameAttribute</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_LASTNAMEATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1423,7 +1423,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><p>(Optional) This setting determines the SAML Assertion attribute that populates the nickname of users in Mattermost.</p><p>String input.</p></td>
+<td><p>(Optional) This setting determines the SAML Assertion attribute that populates the nickname of users in Orlu.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>NicknameAttribute</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_NICKNAMEATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1438,7 +1438,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><p>(Optional) This setting determines the SAML Assertion attribute that populates the position (job title or role at company) of users in Mattermost.</p><p>String input.</p></td>
+<td><p>(Optional) This setting determines the SAML Assertion attribute that populates the position (job title or role at company) of users in Orlu.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>PositionAttribute</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_POSITIONATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1453,7 +1453,7 @@ The ID attribute value is matched verbatim - Mattermost applies no case normaliz
 </colgroup>
 <tbody>
 <tr>
-<td><p>(Optional) This setting determines the SAML Assertion attribute that populates the language preference of users in Mattermost.</p><p>String input.</p></td>
+<td><p>(Optional) This setting determines the SAML Assertion attribute that populates the language preference of users in Orlu.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; SAML 2.0</strong></li><li><code>config.json</code> setting: <code>SamlSettings</code> &gt; <code>LocaleAttribute</code></li><li>Environment variable: <code>MM_SAMLSETTINGS_LOCALEATTRIBUTE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1491,7 +1491,7 @@ Use these settings to configure OAuth 2.0 for account creation and login.
 </colgroup>
 <tbody>
 <tr>
-<td><p>Use this setting to enable OAuth and specify the service provider, with these options:</p><ul><li><strong>Do not allow login via an OAuth 2.0 provider</strong></li><li><strong>GitLab</strong> (Available in all plans; see <a href="#gitlab-oauth-2-0-settings">GitLab 2.0 OAuth settings</a>)</li><li><strong>Google Apps</strong> (Available in Mattermost Enterprise and Professional; see <a href="#google-oauth-2-0-settings">Google OAuth 2.0 settings</a>)</li><li><strong>Entra ID</strong> (Available in Mattermost Enterprise and Professional; see <a href="#entraid-oauth-2-0-settings">Entra ID OAuth 2.0 settings</a>)</li></ul></td>
+<td><p>Use this setting to enable OAuth and specify the service provider, with these options:</p><ul><li><strong>Do not allow login via an OAuth 2.0 provider</strong></li><li><strong>GitLab</strong> (Available in all plans; see <a href="#gitlab-oauth-2-0-settings">GitLab 2.0 OAuth settings</a>)</li><li><strong>Google Apps</strong> (Available in Orlu Enterprise and Professional; see <a href="#google-oauth-2-0-settings">Google OAuth 2.0 settings</a>)</li><li><strong>Entra ID</strong> (Available in Orlu Enterprise and Professional; see <a href="#entraid-oauth-2-0-settings">Entra ID OAuth 2.0 settings</a>)</li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; OAuth 2.0</strong></li><li><code>config.json</code> setting: N/A</li><li>Environment variable: N/A</li></ul></td>
 </tr>
 </tbody>
@@ -1529,7 +1529,7 @@ For Enterprise subscriptions, GitLab settings can be found under **OAuth 2.0**
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting holds the OAuth Application ID from GitLab. Generate the ID by these steps:</p><ol type="1"><li>Login to your GitLab account.</li><li>Go to <strong>Profile Settings &gt; Applications &gt; New Application</strong> and enter a name.</li><li>Enter the Redirect URLs: <code>https://&lt;your-mattermost-url&gt;/login/gitlab/complete</code> and <code>https://&lt;your-mattermost-url&gt;/signup/gitlab/complete</code>.</li><li>Take the Application ID provided by GitLab and enter it in the Mattermost System Console field, <code>config.json</code> setting, or Environment variable.</li></ol><p>String input.</p></td>
+<td><p>This setting holds the OAuth Application ID from GitLab. Generate the ID by these steps:</p><ol type="1"><li>Login to your GitLab account.</li><li>Go to <strong>Profile Settings &gt; Applications &gt; New Application</strong> and enter a name.</li><li>Enter the Redirect URLs: <code>https://&lt;your-orlu-url&gt;/login/gitlab/complete</code> and <code>https://&lt;your-orlu-url&gt;/signup/gitlab/complete</code>.</li><li>Take the Application ID provided by GitLab and enter it in the Orlu System Console field, <code>config.json</code> setting, or Environment variable.</li></ol><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; OAuth 2.0 (or GitLab)</strong></li><li><code>config.json</code> setting: <code>GitLabSettings</code> &gt; <code>Id</code></li><li>Environment variable: <code>MM_GITLABSETTINGS_ID</code></li></ul></td>
 </tr>
 </tbody>
@@ -1550,7 +1550,7 @@ GitLab provides the [Application Secret Key](#gitlab-oauth-20-application-secret
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting holds the OAuth Application Secret Key from GitLab. The key is generated at the same time as the <strong>Application ID</strong> (see <a href="#gitlab-oauth-20-application-id">GitLab OAuth 2.0 Application ID</a>).</p><p>Enter the key provided by GitLab in the Mattermost System Console field, <code>config.json</code> setting, or Environment variable.</p><p>String input.</p></td>
+<td><p>This setting holds the OAuth Application Secret Key from GitLab. The key is generated at the same time as the <strong>Application ID</strong> (see <a href="#gitlab-oauth-20-application-id">GitLab OAuth 2.0 Application ID</a>).</p><p>Enter the key provided by GitLab in the Orlu System Console field, <code>config.json</code> setting, or Environment variable.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; OAuth 2.0 (or GitLab)</strong></li><li><code>config.json</code> setting: <code>GitLabSettings</code> &gt; <code>Secret</code></li><li>Environment variable: <code>MM_GITLABSETTINGS_SECRET</code></li></ul></td>
 </tr>
 </tbody>
@@ -1580,7 +1580,7 @@ GitLab provides the [Application Secret Key](#gitlab-oauth-20-application-secret
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting holds the URL of your GitLab User API endpoint, e.g. <code>https://&lt;your-gitlab-url&gt;/api/v3/user</code>. Use <code>http://</code> if SSL is not enabled on your GitLab instance.</p><p>Enter the URL in the Mattermost System Console field, <code>config.json</code> setting, or Environment variable.</p><p>String input.</p></td>
+<td><p>This setting holds the URL of your GitLab User API endpoint, e.g. <code>https://&lt;your-gitlab-url&gt;/api/v3/user</code>. Use <code>http://</code> if SSL is not enabled on your GitLab instance.</p><p>Enter the URL in the Orlu System Console field, <code>config.json</code> setting, or Environment variable.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; OAuth 2.0 (or GitLab)</strong></li><li><code>config.json</code> setting: <code>GitLabSettings</code> &gt; <code>UserAPIEndpoint</code></li><li>Environment variable: <code>MM_GITLABSETTINGS_USERAPIENDPOINT</code></li></ul></td>
 </tr>
 </tbody>
@@ -1595,7 +1595,7 @@ GitLab provides the [Application Secret Key](#gitlab-oauth-20-application-secret
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting holds the URL of your GitLab Auth endpoint, e.g. <code>https://&lt;your-gitlab-url&gt;/oauth/authorize</code>. Use <code>http://</code> if SSL is not enabled on your GitLab instance.</p><p>Enter the URL in the Mattermost System Console field, <code>config.json</code> setting, or Environment variable.</p><p>String input.</p></td>
+<td><p>This setting holds the URL of your GitLab Auth endpoint, e.g. <code>https://&lt;your-gitlab-url&gt;/oauth/authorize</code>. Use <code>http://</code> if SSL is not enabled on your GitLab instance.</p><p>Enter the URL in the Orlu System Console field, <code>config.json</code> setting, or Environment variable.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; OAuth 2.0 (or GitLab)</strong></li><li><code>config.json</code> setting: <code>GitLabSettings</code> &gt; <code>AuthEndpoint</code></li><li>Environment variable: <code>MM_GITLABSETTINGS_AUTHENDPOINT</code></li></ul></td>
 </tr>
 </tbody>
@@ -1610,7 +1610,7 @@ GitLab provides the [Application Secret Key](#gitlab-oauth-20-application-secret
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting holds the URL of your GitLab OAuth Token endpoint, e.g. <code>https://&lt;your-gitlab-url&gt;/oauth/token</code>. Use <code>http://</code> if SSL is not enabled on your GitLab instance.</p><p>Enter the URL in the Mattermost System Console field, <code>config.json</code> setting, or Environment variable.</p><p>String input.</p></td>
+<td><p>This setting holds the URL of your GitLab OAuth Token endpoint, e.g. <code>https://&lt;your-gitlab-url&gt;/oauth/token</code>. Use <code>http://</code> if SSL is not enabled on your GitLab instance.</p><p>Enter the URL in the Orlu System Console field, <code>config.json</code> setting, or Environment variable.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; OAuth 2.0 (or GitLab)</strong></li><li><code>config.json</code> setting: <code>GitLabSettings</code> &gt; <code>TokenEndpoint</code></li><li>Environment variable: <code>MM_GITLABSETTINGS_TOKENENDPOINT</code></li></ul></td>
 </tr>
 </tbody>
@@ -1784,7 +1784,7 @@ See the [Entra ID Single Sign-On](/administration-guide/onboard/sso-entraid) doc
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting holds the <strong>Directory (tenant) ID</strong> set for Mattermost through the Azure Portal.</p><p>String input.</p></td>
+<td><p>This setting holds the <strong>Directory (tenant) ID</strong> set for Orlu through the Azure Portal.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; OAuth 2.0</strong></li><li><code>config.json</code> setting: <code>Office365Settings</code> &gt; <code>DirectoryId</code></li><li>Environment variable: <code>MM_OFFICE365SETTINGS_DIRECTORYID</code></li></ul></td>
 </tr>
 </tbody>
@@ -1864,7 +1864,7 @@ Access the following configuration settings in the System Console by going to **
 
 <Note>
 
-**GitLab** OpenID is available in all plans. All other providers require Mattermost Enterprise or Professional.
+**GitLab** OpenID is available in all plans. All other providers require Orlu Enterprise or Professional.
 
 </Note>
 
@@ -1984,7 +1984,7 @@ See **Step 2** of the [GitLab Single Sign-On](/administration-guide/onboard/sso-
 </colgroup>
 <tbody>
 <tr>
-<td colspan="2"><ul><li><strong>true</strong>: Mattermost uses the <code>preferred_username</code> claim from the GitLab OpenID token as the Mattermost | - System Config path: <strong>Authentication &gt; OpenID Connect</strong> | username. | - <code>config.json</code> setting: <code>GitLabSettings</code> &gt; <code>UsePreferredUsername</code> &gt; <code>false</code></li><li><strong>false</strong>: <strong>(Default)</strong> Mattermost does not use the <code>preferred_username</code> claim for username assignment. | - Environment variable: <code>MM_GITLABSETTINGS_USEPREFERREDUSERNAME</code></li></ul></td>
+<td colspan="2"><ul><li><strong>true</strong>: Orlu uses the <code>preferred_username</code> claim from the GitLab OpenID token as the Orlu | - System Config path: <strong>Authentication &gt; OpenID Connect</strong> | username. | - <code>config.json</code> setting: <code>GitLabSettings</code> &gt; <code>UsePreferredUsername</code> &gt; <code>false</code></li><li><strong>false</strong>: <strong>(Default)</strong> Orlu does not use the <code>preferred_username</code> claim for username assignment. | - Environment variable: <code>MM_GITLABSETTINGS_USEPREFERREDUSERNAME</code></li></ul></td>
 </tr>
 </tbody>
 </table>
@@ -2015,7 +2015,7 @@ See **Step 2** of the [GitLab Single Sign-On](/administration-guide/onboard/sso-
 </colgroup>
 <tbody>
 <tr>
-<td><dl><dt>This setting is prepopulated with the Discovery Endpoint for Google OpenID Connect. | - System Config path: <strong>Authentication &gt; OpenID Connect</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>GoogleSettings</code> &gt; <code>DiscoveryEndpoint</code> |</div></dd><dt>See <a href={useBaseUrl('/administration-guide/onboard/sso-google#step-3-configure-mattermost-for-google-apps-sso')}>Configure Mattermost for Google Apps SSO</a>. | - Environment variable: <code>MM_GOOGLESETTINGS_DISCOVERYENDPOINT</code></dt><dd><div class="line-block">                                                                      |</div></dd></dl><p>String input. Default is <code>https://accounts.google.com/.well-known/openid-configuration</code> | |</p></td>
+<td><dl><dt>This setting is prepopulated with the Discovery Endpoint for Google OpenID Connect. | - System Config path: <strong>Authentication &gt; OpenID Connect</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>GoogleSettings</code> &gt; <code>DiscoveryEndpoint</code> |</div></dd><dt>See <a href={useBaseUrl('/administration-guide/onboard/sso-google#step-3-configure-orlu-for-google-apps-sso')}>Configure Orlu for Google Apps SSO</a>. | - Environment variable: <code>MM_GOOGLESETTINGS_DISCOVERYENDPOINT</code></dt><dd><div class="line-block">                                                                      |</div></dd></dl><p>String input. Default is <code>https://accounts.google.com/.well-known/openid-configuration</code> | |</p></td>
 </tr>
 </tbody>
 </table>
@@ -2055,7 +2055,7 @@ See **Step 2** of the [GitLab Single Sign-On](/administration-guide/onboard/sso-
 </colgroup>
 <tbody>
 <tr>
-<td colspan="2"><ul><li><strong>true</strong>: Mattermost uses the <code>preferred_username</code> claim from the Google OpenID token as the Mattermost | - System Config path: <strong>Authentication &gt; OpenID Connect</strong> | username. | - <code>config.json</code> setting: <code>GoogleSettings</code> &gt; <code>UsePreferredUsername</code> &gt; <code>false</code></li><li><strong>false</strong>: <strong>(Default)</strong> Mattermost does not use the <code>preferred_username</code> claim for username assignment. | - Environment variable: <code>MM_GOOGLESETTINGS_USEPREFERREDUSERNAME</code></li></ul></td>
+<td colspan="2"><ul><li><strong>true</strong>: Orlu uses the <code>preferred_username</code> claim from the Google OpenID token as the Orlu | - System Config path: <strong>Authentication &gt; OpenID Connect</strong> | username. | - <code>config.json</code> setting: <code>GoogleSettings</code> &gt; <code>UsePreferredUsername</code> &gt; <code>false</code></li><li><strong>false</strong>: <strong>(Default)</strong> Orlu does not use the <code>preferred_username</code> claim for username assignment. | - Environment variable: <code>MM_GOOGLESETTINGS_USEPREFERREDUSERNAME</code></li></ul></td>
 </tr>
 </tbody>
 </table>
@@ -2089,7 +2089,7 @@ In line with Microsoft ADFS guidance, we recommend [configuring intranet forms-b
 </colgroup>
 <tbody>
 <tr>
-<td><dl><dt>This setting holds the Directory (tenant) ID set for Mattermost through the Microsoft Azure Portal. | - System Config path: <strong>Authentication &gt; OpenID Connect</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>Office365Settings</code> &gt; <code>DirectoryId</code> |</div></dd><dt>See <a href={useBaseUrl('/administration-guide/onboard/sso-entraid')}>Entra ID Single Sign-On</a> implementation instructions. | - Environment variable: <code>MM_OFFICE365SETTINGS_DIRECTORYID</code></dt><dd><div class="line-block">                                                                   |</div></dd></dl><p>String input. | |</p></td>
+<td><dl><dt>This setting holds the Directory (tenant) ID set for Orlu through the Microsoft Azure Portal. | - System Config path: <strong>Authentication &gt; OpenID Connect</strong> |</dt><dd><div class="line-block">- <code>config.json</code> setting: <code>Office365Settings</code> &gt; <code>DirectoryId</code> |</div></dd><dt>See <a href={useBaseUrl('/administration-guide/onboard/sso-entraid')}>Entra ID Single Sign-On</a> implementation instructions. | - Environment variable: <code>MM_OFFICE365SETTINGS_DIRECTORYID</code></dt><dd><div class="line-block">                                                                   |</div></dd></dl><p>String input. | |</p></td>
 </tr>
 </tbody>
 </table>
@@ -2142,7 +2142,7 @@ In line with Microsoft ADFS guidance, we recommend [configuring intranet forms-b
 </colgroup>
 <tbody>
 <tr>
-<td colspan="2"><ul><li><strong>true</strong>: Mattermost uses the <code>preferred_username</code> claim from the Entra ID OpenID token as the Mattermost username. | - System Config path: <strong>Authentication &gt; OpenID Connect</strong> |</li><li><dl><dt><strong>false</strong>: <strong>(Default)</strong> Mattermost does not use the <code>preferred_username</code> claim for username assignment. | - <code>config.json</code> setting: <code>Office365Settings</code> &gt; <code>UsePreferredUsername</code> &gt; <code>false</code></dt><dd><div class="line-block">- Environment variable: <code>MM_OFFICE365SETTINGS_USEPREFERREDUSERNAME</code></div></dd></dl></li></ul></td>
+<td colspan="2"><ul><li><strong>true</strong>: Orlu uses the <code>preferred_username</code> claim from the Entra ID OpenID token as the Orlu username. | - System Config path: <strong>Authentication &gt; OpenID Connect</strong> |</li><li><dl><dt><strong>false</strong>: <strong>(Default)</strong> Orlu does not use the <code>preferred_username</code> claim for username assignment. | - <code>config.json</code> setting: <code>Office365Settings</code> &gt; <code>UsePreferredUsername</code> &gt; <code>false</code></dt><dd><div class="line-block">- Environment variable: <code>MM_OFFICE365SETTINGS_USEPREFERREDUSERNAME</code></div></dd></dl></li></ul></td>
 </tr>
 </tbody>
 </table>
@@ -2252,7 +2252,7 @@ The **Discovery Endpoint** setting can be used to determine the connectivity and
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: Mattermost uses the <code>preferred_username</code> claim from the provider's OpenID token as the Mattermost username.</li><li><strong>false</strong>: <strong>(Default)</strong> Mattermost does not use the <code>preferred_username</code> claim for username assignment.</li></ul></td>
+<td><ul><li><strong>true</strong>: Orlu uses the <code>preferred_username</code> claim from the provider's OpenID token as the Orlu username.</li><li><strong>false</strong>: <strong>(Default)</strong> Orlu does not use the <code>preferred_username</code> claim for username assignment.</li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; OpenID Connect</strong> |</li><li><code>config.json</code> setting: <code>OpenIdSettings</code> &gt; | <code>UsePreferredUsername</code> &gt; <code>false</code> |</li><li>Environment variable: | <code>MM_OPENIDSETTINGS_USEPREFERREDUSERNAME</code></li></ul></td>
 </tr>
 </tbody>
@@ -2267,7 +2267,7 @@ The **Discovery Endpoint** setting can be used to determine the connectivity and
 </colgroup>
 <tbody>
 <tr>
-<td><p>From Mattermost v12.1, scopes requested at sign-in in addition to <code>profile openid email</code>, separated by spaces. Use it when your provider releases a claim that a <a href={useBaseUrl('/administration-guide/onboard/sso-openidconnect#sync-user-attributes-from-openid-connect-claims')}>synced user attribute</a> is linked to only for a specific scope, for example <code>groups</code>.</p><p>String input, at most 1024 characters. Default is empty.</p></td>
+<td><p>From Orlu v12.1, scopes requested at sign-in in addition to <code>profile openid email</code>, separated by spaces. Use it when your provider releases a claim that a <a href={useBaseUrl('/administration-guide/onboard/sso-openidconnect#sync-user-attributes-from-openid-connect-claims')}>synced user attribute</a> is linked to only for a specific scope, for example <code>groups</code>.</p><p>String input, at most 1024 characters. Default is empty.</p></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; OpenID Connect</strong></li><li><code>config.json</code> setting: <code>OpenIdSettings</code> &gt; <code>AdditionalScopes</code></li><li>Environment variable: <code>MM_OPENIDSETTINGS_ADDITIONALSCOPES</code></li></ul></td>
 </tr>
 </tbody>
@@ -2324,7 +2324,7 @@ Guest billing depends on channel access. Guests in exactly one active channel ar
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Guest tags are visible in Mattermost.</li><li><strong>false</strong>: Guest tags aren't visible in Mattermost.</li></ul></td>
+<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Guest tags are visible in Orlu.</li><li><strong>false</strong>: Guest tags aren't visible in Orlu.</li></ul></td>
 <td><ul><li>System Config path: <strong>Authentication &gt; Guest Access</strong></li><li><code>config.json</code> setting: <code>GuestAccountsSettings</code> &gt; <code>HideTags</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_GUESTACCOUNTSSETTINGS_HIDETAGS</code></li></ul></td>
 </tr>
 </tbody>
@@ -2332,7 +2332,7 @@ Guest billing depends on channel access. Guests in exactly one active channel ar
 
 <Note>
 
-This configuration setting applies to all Mattermost clients, including web, desktop app, and mobile app. See the [guest accounts](/administration-guide/onboard/guest-accounts) documentation for details.
+This configuration setting applies to all Orlu clients, including web, desktop app, and mobile app. See the [guest accounts](/administration-guide/onboard/guest-accounts) documentation for details.
 
 </Note>
 

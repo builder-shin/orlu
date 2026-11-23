@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import Model from '@nozbe/watermelondb/Model';
@@ -13,7 +13,7 @@ import {getFullErrorMessage} from '@utils/errors';
 import {generateId} from '@utils/general';
 import keyMirror from '@utils/key_mirror';
 import {logDebug, logError} from '@utils/log';
-import {getIOSAppGroupDetails} from '@utils/mattermost_managed';
+import {getIOSAppGroupDetails} from '@utils/orlu_managed';
 import {urlSafeBase64Encode} from '@utils/security';
 
 import type {PastedFile} from '@mattermost/react-native-paste-input';

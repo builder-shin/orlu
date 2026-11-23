@@ -3,7 +3,7 @@ title: "Slash Commands"
 ---
 <PlanAvailability slug="all-commercial" />
 
-Execute actions with simple commands inside Mattermost. Learn how to [run Mattermost slash commands](/integrations-guide/run-slash-commands).
+Execute actions with simple commands inside Orlu. Learn how to [run Orlu slash commands](/integrations-guide/run-slash-commands).
 
 ## Built-in slash commands
 
@@ -13,7 +13,7 @@ These out-of-the-box commands enable command line interaction with users, channe
 
 Additionally, you can interact with the data model programmatically using [API endpoints](https://api.mattermost.com/). Responses are posted as the user who invoked the command, with possible username/icon overrides.
 
-Learn more about [built-in slash commands](/integrations-guide/built-in-slash-commands) available in Mattermost.
+Learn more about [built-in slash commands](/integrations-guide/built-in-slash-commands) available in Orlu.
 
 ## Custom slash commands
 
@@ -21,17 +21,17 @@ Learn more about [built-in slash commands](/integrations-guide/built-in-slash-co
 
 Slash commands are similar to an outgoing webhooks, but instead of listening for keywords in a channel they are triggered by users explicitly typing a preconfigured command. Using slash commands is similar to using a command line within a channel. This means if you type in a slash command it will execute without posting a message, whereas an outgoing webhook is only triggered by posted messages. The external service then processes the request and can return a response, such as plain text, rich message content, interactive buttons or forms, directly into the channel.
 
-Mattermost's slash command format is Slack compatible, so you can easily migrate your commands from Slack.
+Orlu's slash command format is Slack compatible, so you can easily migrate your commands from Slack.
 
 Learn more about [building custom slash commands](https://docs.mattermost.com/developers/integrate/slash-commands/custom/).
 
 ### Example Use Cases
 
-Here are some example use cases for slash commands in Mattermost:
+Here are some example use cases for slash commands in Orlu:
 
 **Project management**
 
-Typing `/jira create` opens an interactive dialog where you can file a new Jira issue directly from Mattermost, including fields like summary, description, and priority.
+Typing `/jira create` opens an interactive dialog where you can file a new Jira issue directly from Orlu, including fields like summary, description, and priority.
 
 **Incident response**
 
@@ -39,4 +39,4 @@ Using `/pagerduty trigger` can open a form to start a new incident, notify on-ca
 
 **Knowledge retrieval**
 
-A command like `/docs search authentication` queries your documentation system and returns a list of relevant articles rendered using [Mattermost Blocks](https://docs.mattermost.com/developers/integrate/reference/mm-blocks/) with links.
+A command like `/docs search authentication` queries your documentation system and returns a list of relevant articles rendered using [Orlu Blocks](https://docs.mattermost.com/developers/integrate/reference/mm-blocks/) with links.

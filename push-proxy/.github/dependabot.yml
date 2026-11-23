@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     reviewers:
-      - "mattermost/cloud-sre"
+      - "orlu/cloud-sre"
     open-pull-requests-limit: 5
     groups:
       Github Actions updates:

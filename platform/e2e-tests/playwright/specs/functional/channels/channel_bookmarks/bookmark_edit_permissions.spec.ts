@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {expect, test} from '@mattermost/playwright-lib';
@@ -23,7 +23,7 @@ test('MM-T5610 edits a bookmark URL and title', {tag: '@channels'}, async ({pw})
     await channelsPage.channelBookmarksBar.editMenuItem.click();
     await editModal.toBeVisible();
     await editModal.linkInput.fill('https://hub.mattermost.com');
-    await expect(editModal.titleInput).toHaveValue('hub.mattermost.com');
+    await expect(editModal.titleInput).toHaveValue('hub.orlu.com');
     await expect(editModal.saveButton).toBeEnabled();
     await editModal.titleInput.fill('Hub Server');
     await editModal.saveButton.click();
@@ -32,7 +32,7 @@ test('MM-T5610 edits a bookmark URL and title', {tag: '@channels'}, async ({pw})
     await expect(channelsPage.channelBookmarksBar.getBookmark('Hub Server')).toBeVisible();
     await expect(channelsPage.channelBookmarksBar.getBookmark('Hub Server')).toHaveAttribute(
         'href',
-        /^https:\/\/hub\.mattermost\.com/,
+        /^https:\/\/hub\.orlu\.com/,
     );
 });
 

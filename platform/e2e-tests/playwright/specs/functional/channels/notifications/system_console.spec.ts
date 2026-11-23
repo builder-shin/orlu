@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {AdminConfig} from '@mattermost/types/config';
@@ -17,7 +17,7 @@ async function resetNotificationsConfig(adminClient: {
 }) {
     await adminClient.patchConfig({
         EmailSettings: {
-            FeedbackName: 'Mattermost Notification',
+            FeedbackName: 'Orlu Notification',
             FeedbackEmail: 'notification@mattertest.com',
         },
         SupportSettings: {
@@ -55,7 +55,7 @@ async function fillRequiredNotificationFields(notifications: {
     notificationReplyToAddress: TextInputSetting;
 }) {
     await notifications.notificationDisplayName.container.scrollIntoViewIfNeeded();
-    await notifications.notificationDisplayName.fill('Mattermost Notification');
+    await notifications.notificationDisplayName.fill('Orlu Notification');
     await notifications.notificationFromAddress.container.scrollIntoViewIfNeeded();
     await notifications.notificationFromAddress.fill('notification@mattertest.com');
     await notifications.supportEmailAddress.container.scrollIntoViewIfNeeded();
@@ -89,7 +89,7 @@ test.describe('System Console Notifications', () => {
         // # Update to default config with required notification fields populated
         await adminClient.patchConfig({
             EmailSettings: {
-                FeedbackName: 'Mattermost Notification',
+                FeedbackName: 'Orlu Notification',
                 FeedbackEmail: 'notification@mattertest.com',
                 PushNotificationContents: 'full',
             },

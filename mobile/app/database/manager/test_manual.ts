@@ -1,11 +1,11 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {Q} from '@nozbe/watermelondb';
 import {Platform} from 'react-native';
 
 import {DatabaseType, MM_TABLES} from '@constants/database';
-import {getIOSAppGroupDetails} from '@utils/mattermost_managed';
+import {getIOSAppGroupDetails} from '@utils/orlu_managed';
 
 import DatabaseManager from './index';
 

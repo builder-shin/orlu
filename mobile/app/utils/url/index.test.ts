@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import GenericClient, {type ClientResponse} from '@mattermost/react-native-network-client';
@@ -222,7 +222,7 @@ describe('getServerUrlAfterRedirect', () => {
         mockedHead.mockResolvedValue({} as ClientResponse);
         await getServerUrlAfterRedirect('https://example.com', false, 'test-secret');
         expect(mockedHead).toHaveBeenCalledWith('https://example.com', {
-            headers: {[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]: 'test-secret'},
+            headers: {[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]: 'test-secret'},
         });
     });
 });

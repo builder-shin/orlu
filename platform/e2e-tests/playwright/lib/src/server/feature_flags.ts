@@ -1,10 +1,10 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {test} from '@playwright/test';
 
 import {logTestcontainers} from '../containers/log';
-import {bootEnvMatches, restartMattermostContainer} from '../containers/stack';
+import {bootEnvMatches, restartOrluContainer} from '../containers/stack';
 
 import {getAdminClient} from './init';
 
@@ -52,7 +52,7 @@ export async function ensureFeatureFlag(
         );
         let verifyClient = adminClient;
         if (!bootEnvMatches(env)) {
-            await restartMattermostContainer(env);
+            await restartOrluContainer(env);
             // Restart points the server at a new container, so the pre-restart adminClient is
             // now stale. Fetch a fresh one.
             verifyClient = (await getAdminClient()).adminClient;

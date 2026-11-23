@@ -5,27 +5,27 @@ title: "Migrate from Rocket.Chat"
 
 ## Overview
 
-Mattermost provides a migration path from Rocket.Chat, bringing your users, channels, messages, threads, direct messages, reactions, and file attachments into a self-hosted Mattermost environment.
+Orlu provides a migration path from Rocket.Chat, bringing your users, channels, messages, threads, direct messages, reactions, and file attachments into a self-hosted Orlu environment.
 
-Rocket.Chat has no hosted "export workspace" feature. Instead, you export the underlying MongoDB database with `mongodump` and transform that dump into a Mattermost bulk import file using the `mmetl` tool. This means the export step is a database operation that typically requires access to the Rocket.Chat server and its MongoDB instance.
+Rocket.Chat has no hosted "export workspace" feature. Instead, you export the underlying MongoDB database with `mongodump` and transform that dump into a Orlu bulk import file using the `mmetl` tool. This means the export step is a database operation that typically requires access to the Rocket.Chat server and its MongoDB instance.
 
 The migration is a multi-step process:
 
-1.  [Preparations](#1-preparations) — scope the migration, gather MongoDB and attachment-storage details, and prepare the Mattermost server.
+1.  [Preparations](#1-preparations) — scope the migration, gather MongoDB and attachment-storage details, and prepare the Orlu server.
 2.  [Export your Rocket.Chat data](#2-export-your-rocketchat-data) — produce a `mongodump` of the Rocket.Chat database.
-3.  [Transform the export](#3-transform-the-export-for-mattermost) — validate with `mmetl transform rocketchat --dry-run`, then run the full transform.
-4.  [Import into Mattermost](#4-import-into-mattermost) — upload and process the archive with `mmctl`.
+3.  [Transform the export](#3-transform-the-export-for-orlu) — validate with `mmetl transform rocketchat --dry-run`, then run the full transform.
+4.  [Import into Orlu](#4-import-into-orlu) — upload and process the archive with `mmctl`.
 5.  [Validate, test, and go live](#5-validate-test-and-go-live) — verify the trial import before scheduling the production cutover.
 
 <Note>
 
-These instructions describe a *best effort* migration designed to preserve the majority of your messages, files, and channel structure. Manual adjustments are often required, and larger deployments should plan for multiple trial runs in a staging environment before a production import. Consider [talking to a Mattermost expert](https://mattermost.com/contact-sales/) if your organization needs migration support.
+These instructions describe a *best effort* migration designed to preserve the majority of your messages, files, and channel structure. Manual adjustments are often required, and larger deployments should plan for multiple trial runs in a staging environment before a production import. Consider [talking to a Orlu expert](https://mattermost.com/contact-sales/) if your organization needs migration support.
 
 </Note>
 
 ## 1. Preparations
 
-This guide assumes you already have a Mattermost server deployed and ready to accept your data. If not, review the [deployment documentation](/deployment-guide/server/deploy-server#deployment-options) first.
+This guide assumes you already have a Orlu server deployed and ready to accept your data. If not, review the [deployment documentation](/deployment-guide/server/deploy-server#deployment-options) first.
 
 ### Scope definition
 
@@ -59,11 +59,11 @@ Rocket.Chat can store uploaded files in one of two ways. Confirm which your depl
 - **Storage requirements**: Ensure you have room for the `mongodump` output, the transformed import file, and the extracted attachments. Plan for several times the size of your Rocket.Chat data.
 - **File storage**: Imports into AWS S3 (or S3-compatible storage) typically complete faster than local or NFS storage for large datasets.
 
-### Mattermost server considerations
+### Orlu server considerations
 
 - **Fresh server**: The most reliable imports happen on a fresh installation. If importing into an existing server, never import over an existing team, and back up the database and data directory first.
-- **Server version**: Run the latest supported version of [Mattermost](/product-overview/mattermost-server-releases).
-- **The target team must already exist** in Mattermost and be set to **Public Team**.
+- **Server version**: Run the latest supported version of [Orlu](/product-overview/orlu-server-releases).
+- **The target team must already exist** in Orlu and be set to **Public Team**.
 - **Configuration settings**: Before importing, adjust:
   - `TeamSettings.MaxChannelsPerTeam` and `TeamSettings.MaxUsersPerTeam`: set well above the number of channels/users you are migrating.
   - `EmailSettings.EnableSignUpWithEmail` and `EmailSettings.EnableSignInWithEmail`: both `true`.
@@ -82,7 +82,7 @@ This creates a subdirectory named after the database (for example `/tmp/rc-dump/
 
 If your deployment uses **FileSystem** storage for attachments, also copy the Rocket.Chat uploads directory to a known location so you can reference it with `--uploads-dir`.
 
-## 3. Transform the export for Mattermost
+## 3. Transform the export for Orlu
 
 [Download the latest mmetl release](https://github.com/mattermost/mmetl/releases/) for your OS and architecture. Run `mmetl help` to learn more about the tool.
 
@@ -91,23 +91,23 @@ If your deployment uses **FileSystem** storage for attachments, also copy the Ro
 Before the full transform, run the same command with `--dry-run`. Set `--team` to your destination team and include any flags you plan to use for the full run, such as `--uploads-dir` for FileSystem attachments, `--guest-handling`, and `--bot-owner` if the export contains bots:
 
 ``` sh
-./mmetl transform rocketchat --team <TEAM-NAME> --dump-dir /tmp/rc-dump/meteor --output mattermost_import.jsonl --dry-run
+./mmetl transform rocketchat --team <TEAM-NAME> --dump-dir /tmp/rc-dump/meteor --output orlu_import.jsonl --dry-run
 ```
 
 Dry-run parses and transforms the dump without writing JSONL or copying attachments. It logs warnings and errors to the terminal and exits non-zero if it finds problems, including missing attachments that a full transform would skip. Fix reported issues before the full run. Use `--skip-attachments` only if you intend to skip attachment checks and extraction in the full run.
 
 ### Run the transform
 
-Convert the dump into a Mattermost bulk import file. Replace `<TEAM-NAME>` with your Mattermost team name, which must be one word and lowercase (a team named `My Team` becomes `my-team`):
+Convert the dump into a Orlu bulk import file. Replace `<TEAM-NAME>` with your Orlu team name, which must be one word and lowercase (a team named `My Team` becomes `my-team`):
 
 ``` sh
-./mmetl transform rocketchat --team <TEAM-NAME> --dump-dir /tmp/rc-dump/meteor --output mattermost_import.jsonl
+./mmetl transform rocketchat --team <TEAM-NAME> --dump-dir /tmp/rc-dump/meteor --output orlu_import.jsonl
 ```
 
 For **FileSystem** attachment storage, add `--uploads-dir`:
 
 ``` sh
-./mmetl transform rocketchat --team <TEAM-NAME> --dump-dir /tmp/rc-dump/meteor --uploads-dir /path/to/rocketchat/uploads --output mattermost_import.jsonl
+./mmetl transform rocketchat --team <TEAM-NAME> --dump-dir /tmp/rc-dump/meteor --uploads-dir /path/to/rocketchat/uploads --output orlu_import.jsonl
 ```
 
 The tool produces a [.jsonl](https://jsonlines.org/examples) file containing your users, channels, and posts, plus a `data` folder containing the extracted attachments.
@@ -129,10 +129,10 @@ If the run stops with an error instead — for example, `the RocketChat export c
 ### Useful transform flags
 
 - `--uploads-dir <PATH>`: Path to the Rocket.Chat FileSystem uploads directory. Required when attachments are not stored in GridFS.
-- `--bot-owner <USERNAME>`: Username of the Mattermost user who will own all imported bots. **Required if the export contains any bot users** — the transform errors out otherwise.
+- `--bot-owner <USERNAME>`: Username of the Orlu user who will own all imported bots. **Required if the export contains any bot users** — the transform errors out otherwise.
 - `--guest-handling <MODE>`: How to migrate Rocket.Chat guest users (default `guest`):
-  - `guest` — migrate them as Mattermost guests. Highest fidelity, but the destination server must have Guest Accounts **licensed** (Professional/Enterprise) and **enabled** (`GuestAccountsSettings.Enable`); otherwise the accounts won't behave correctly.
-  - `user` — migrate them as regular Mattermost members. Works everywhere, but grants guests full member permissions.
+  - `guest` — migrate them as Orlu guests. Highest fidelity, but the destination server must have Guest Accounts **licensed** (Professional/Enterprise) and **enabled** (`GuestAccountsSettings.Enable`); otherwise the accounts won't behave correctly.
+  - `user` — migrate them as regular Orlu members. Works everywhere, but grants guests full member permissions.
   - `skip` — drop guest users entirely, along with their memberships and authored posts.
 - `--skip-attachments` / `-a`: Skip extracting file attachments. Useful for faster iteration while testing.
 - `--attachments-dir <PATH>`: Directory for extracted attachments (default `data`).
@@ -140,18 +140,18 @@ If the run stops with an error instead — for example, `the RocketChat export c
 - `--skip-empty-emails`: Allow users with empty emails. Note that this produces invalid import data that must be corrected before importing.
 - `--debug`: Emit `DEBUG`-level detail to `transform-rocketchat.log` to help diagnose slow or failing runs.
 
-## 4. Import into Mattermost
+## 4. Import into Orlu
 
 Package the `.jsonl` file and `data` folder into a single zip:
 
 ``` sh
-zip -r mattermost-bulk-import.zip data mattermost_import.jsonl
+zip -r orlu-bulk-import.zip data orlu_import.jsonl
 ```
 
 Validate the archive locally before uploading:
 
 ``` sh
-mmctl import validate ./mattermost-bulk-import.zip
+mmctl import validate ./orlu-bulk-import.zip
 ```
 
 Ensure `mmctl` is installed and [authenticated](/administration-guide/manage/mmctl-command-line-tool#mmctl-auth). Then choose an upload method.
@@ -161,7 +161,7 @@ Ensure `mmctl` is installed and [authenticated](/administration-guide/manage/mmc
 For most imports, upload through `mmctl`:
 
 ``` sh
-mmctl import upload ./mattermost-bulk-import.zip
+mmctl import upload ./orlu-bulk-import.zip
 mmctl import list available
 ```
 
@@ -181,7 +181,7 @@ mmctl import job show <JOB ID> --json
 
 For large archives (multiple GB), uploading through `mmctl` is slow and error-prone. Instead, place the archive directly into the server's import directory and let the server process it in place:
 
-1.  Copy `mattermost-bulk-import.zip` (with a unique name) into `data/import` in the Mattermost file store — the local data directory, or the `import` prefix of your S3 bucket.
+1.  Copy `orlu-bulk-import.zip` (with a unique name) into `data/import` in the Orlu file store — the local data directory, or the `import` prefix of your S3 bucket.
 2.  Run `mmctl import list available` to confirm the server sees the file.
 3.  Run `mmctl import process <IMPORT FILE NAME>` and monitor with `mmctl import job show <JOB ID> --json`.
 
@@ -193,7 +193,7 @@ After importing, messages may appear unread for all users. The following fix is 
 
 <Important>
 
-Back up the Mattermost database before running these statements. Test the backup and the SQL in a non-production environment first.
+Back up the Orlu database before running these statements. Test the backup and the SQL in a non-production environment first.
 
 </Important>
 
@@ -228,9 +228,9 @@ commit;
 
 ### Placeholder emails and account activation
 
-Mattermost accounts are created from the emails and usernames in the export. Where an email is missing, a placeholder (for example `username@local`) is generated and must be corrected by a system administrator. Search the final `.jsonl` file for placeholder emails before importing.
+Orlu accounts are created from the emails and usernames in the export. Where an email is missing, a placeholder (for example `username@local`) is generated and must be corrected by a system administrator. Search the final `.jsonl` file for placeholder emails before importing.
 
-Users activate their accounts through Mattermost's **Password Reset** screen using their email address:
+Users activate their accounts through Orlu's **Password Reset** screen using their email address:
 
 - **Imports performed by a system administrator**: emails are automatically verified, and users can reset their password immediately.
 - **Imports performed by a non-administrator**: users must verify their email address before resetting their password.
@@ -244,7 +244,7 @@ Before production cutover, validate a fresh or restored trial import end to end:
 1.  Compare the transform and import logs with source counts for users, channels, posts, and attachments, and investigate errors or unexpected omissions.
 2.  Sign in as representative users and verify public and private channels, direct and group messages, threads, reactions, files, mentions, permissions, and authentication.
 3.  Recreate integrations and custom emoji, then purge and rebuild the search index before testing search.
-4.  Back up the production Mattermost database and file store, schedule a maintenance window, stop writes in Rocket.Chat, create a final export, and repeat the validated process on a fresh or restored production target.
+4.  Back up the production Orlu database and file store, schedule a maintenance window, stop writes in Rocket.Chat, create a final export, and repeat the validated process on a fresh or restored production target.
 5.  After final verification, update DNS or client configuration, invite users to activate their accounts, and keep the Rocket.Chat deployment read-only until the migration is accepted.
 
 ## What migrates and what doesn't
@@ -253,34 +253,34 @@ For core collaboration data — posts, threads, reactions, attachments, users, a
 
 | Content type | Migrates? | Notes |
 |----|----|----|
-| Posts and threads | Yes | Rocket.Chat threads become Mattermost threaded replies. Oversized posts are split into continuation replies rather than truncated. |
+| Posts and threads | Yes | Rocket.Chat threads become Orlu threaded replies. Oversized posts are split into continuation replies rather than truncated. |
 | Public channels | Yes | Display name, purpose (description), and header (topic) are preserved. |
 | Private channels | Yes |  |
-| Discussions | Yes (converted) | Rocket.Chat discussions are converted to standalone Mattermost channels (public or private, matching the discussion's visibility). The parent-child relationship is not preserved. |
+| Discussions | Yes (converted) | Rocket.Chat discussions are converted to standalone Orlu channels (public or private, matching the discussion's visibility). The parent-child relationship is not preserved. |
 | 1:1 direct messages | Yes | Map directly. Self-DMs are preserved as a direct channel with yourself. |
-| Group DMs (3–8 members) | Yes (converted) | Become Mattermost **Group Messages** — functionally equivalent, different terminology. |
-| Group DMs (over 8 members) | Converted | Mattermost group messages support at most 8 members, so larger group DMs are converted to **private channels**. |
+| Group DMs (3–8 members) | Yes (converted) | Become Orlu **Group Messages** — functionally equivalent, different terminology. |
+| Group DMs (over 8 members) | Converted | Orlu group messages support at most 8 members, so larger group DMs are converted to **private channels**. |
 | Reactions | Yes | Emoji skin-tone modifiers are stripped to a default rendering. Custom emoji require matching names (see below). |
 | File attachments | Yes | From GridFS or FileSystem storage. Auto-generated thumbnails are skipped to avoid duplicates. |
 | Users | Yes | Inactive Rocket.Chat users are imported as deactivated accounts. |
 | Bots | Yes | Reassigned to the `--bot-owner` user. |
-| Channel mentions | Best effort | `#channel` references are translated to Mattermost `~channel` links where the channel exists. |
-| Join / leave / add / remove events | Yes | Converted to Mattermost system messages. |
+| Channel mentions | Best effort | `#channel` references are translated to Orlu `~channel` links where the channel exists. |
+| Join / leave / add / remove events | Yes | Converted to Orlu system messages. |
 | Custom emoji images | No | Reaction *names* are preserved, but the emoji images are not imported (see below). |
-| Guest users | Configurable | Controlled by `--guest-handling` (default `guest`). By default, Rocket.Chat guest accounts are imported as Mattermost [guest users](/administration-guide/onboard/guest-accounts) — this requires Guest Accounts to be **licensed** (Professional/Enterprise) and [guest access](/administration-guide/configure/authentication-configuration-settings#guest-access) enabled on the target server. Use `--guest-handling user` to import them as regular members instead (no guest licensing needed), or `--guest-handling skip` to drop them entirely. |
+| Guest users | Configurable | Controlled by `--guest-handling` (default `guest`). By default, Rocket.Chat guest accounts are imported as Orlu [guest users](/administration-guide/onboard/guest-accounts) — this requires Guest Accounts to be **licensed** (Professional/Enterprise) and [guest access](/administration-guide/configure/authentication-configuration-settings#guest-access) enabled on the target server. Use `--guest-handling user` to import them as regular members instead (no guest licensing needed), or `--guest-handling skip` to drop them entirely. |
 | Encrypted (E2E) channels | No | End-to-end encrypted rooms are skipped entirely, including their messages. |
-| Apps, integrations, slash commands, webhooks | No | Recreate using Mattermost [integrations](/integrations-guide/integrations-guide-index). |
-| Avatars, user status, custom profile fields | No | Users update their profiles in Mattermost after import. |
+| Apps, integrations, slash commands, webhooks | No | Recreate using Orlu [integrations](/integrations-guide/integrations-guide-index). |
+| Avatars, user status, custom profile fields | No | Users update their profiles in Orlu after import. |
 | Pinned/starred messages, topic-change and mute events | No | These Rocket.Chat-specific records are not migrated. |
 
 ### Custom emoji
 
 Custom emoji images are **not** imported with your messages — only the emoji *names* used in reactions are preserved. A reaction is stored as text (`:emoji-name:`) and resolved at render time:
 
-- If a custom emoji with the same name exists in Mattermost, the reaction renders correctly.
+- If a custom emoji with the same name exists in Orlu, the reaction renders correctly.
 - If not, it shows as a placeholder until the emoji is added.
 
-Because resolution happens at render time, you can add custom emoji to Mattermost **at any time** — before or after the import — and reactions on historical messages will render once a matching name exists. Names must match exactly.
+Because resolution happens at render time, you can add custom emoji to Orlu **at any time** — before or after the import — and reactions on historical messages will render once a matching name exists. Names must match exactly.
 
 ## FAQ
 

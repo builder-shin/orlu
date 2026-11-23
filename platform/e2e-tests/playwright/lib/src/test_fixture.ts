@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {Browser, Page} from '@playwright/test';
@@ -65,7 +65,7 @@ import {
     keycloakSamlDescriptorUrl,
     ldapServerConfig,
     listAzuriteBlobNames,
-    listMattermostDataFiles,
+    listOrluDataFiles,
     listMinioObjectKeys,
     makeClient,
     openidServerConfig,
@@ -243,7 +243,7 @@ export class PlaywrightExtended {
     readonly keycloakSamlDescriptorUrl;
     readonly ldapServerConfig;
     readonly listAzuriteBlobNames;
-    readonly listMattermostDataFiles;
+    readonly listOrluDataFiles;
     readonly listMinioObjectKeys;
     readonly openidServerConfig;
     readonly opensearchServerConfig;
@@ -374,7 +374,7 @@ export class PlaywrightExtended {
         this.keycloakSamlDescriptorUrl = keycloakSamlDescriptorUrl;
         this.ldapServerConfig = ldapServerConfig;
         this.listAzuriteBlobNames = listAzuriteBlobNames;
-        this.listMattermostDataFiles = listMattermostDataFiles;
+        this.listOrluDataFiles = listOrluDataFiles;
         this.listMinioObjectKeys = listMinioObjectKeys;
         this.openidServerConfig = openidServerConfig;
         this.opensearchServerConfig = opensearchServerConfig;
@@ -467,13 +467,13 @@ export class AxeBuilderExtended {
             const disabledRules: string[] = [];
 
             if (options.disableColorContrast) {
-                // Disabled in pages due to impact to overall theme of Mattermost.
+                // Disabled in pages due to impact to overall theme of Orlu.
                 // Option: make use of custom theme to improve color contrast.
                 disabledRules.push('color-contrast');
             }
 
             if (options.disableLinkInTextBlock) {
-                // Disabled in pages due to impact to overall theme of Mattermost.
+                // Disabled in pages due to impact to overall theme of Orlu.
                 // Option: make use of custom theme to improve color contrast.
                 disabledRules.push('link-in-text-block');
             }

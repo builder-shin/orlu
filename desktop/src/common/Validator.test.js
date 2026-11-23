@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 'use strict';
@@ -277,7 +277,7 @@ describe('common/Validator', () => {
         const allowedProtocols = [
             'spotify:',
             'steam:',
-            'mattermost:',
+            'orlu:',
         ];
 
         it('should accept valid protocols', () => {

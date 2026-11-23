@@ -1,14 +1,14 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {expect, test} from '@mattermost/playwright-lib';
 
 /**
- * @objective Verify that pasting with Ctrl/Cmd+Shift+V skips Mattermost's own paste-formatting
+ * @objective Verify that pasting with Ctrl/Cmd+Shift+V skips Orlu's own paste-formatting
  * logic (e.g. auto-converting a pasted HTML table into markdown table syntax), unlike a normal
  * paste which applies it.
  */
-test('MM-T1434 pasting with Ctrl/Cmd+Shift+V skips Mattermost paste formatting', {tag: '@messaging'}, async ({pw}) => {
+test('MM-T1434 pasting with Ctrl/Cmd+Shift+V skips Orlu paste formatting', {tag: '@messaging'}, async ({pw}) => {
     const {user, team} = await pw.initSetup();
     const {channelsPage} = await pw.testBrowser.login(user);
     await channelsPage.goto(team.name, 'town-square');
@@ -22,7 +22,7 @@ test('MM-T1434 pasting with Ctrl/Cmd+Shift+V skips Mattermost paste formatting',
     // # Paste the HTML table normally
     await postCreate.pasteHtml(html, plainText);
 
-    // * Verify Mattermost formatted it into markdown table syntax
+    // * Verify Orlu formatted it into markdown table syntax
     await expect(input).toHaveValue('| foo | bar |\n| --- | --- |\n');
 
     // # Clear the input, then paste the same HTML table with the "without formatting" flag

@@ -7,7 +7,7 @@ Feedback is used to measure user satisfaction and improve product quality by hea
 
 <Important>
 
-**Mattermost User Satisfaction Surveys are deprecated from Mattermost v10.11** and are no longer included as a pre-packaged plugin for new Mattermost deployments. Existing deployments that have this plugin enabled will continue to work, but we strongly recommend migrating to [user surveys](/administration-guide/configure/manage-user-surveys) for enhanced customization options, and local data storage, without telemetry data transmission back to Mattermost.
+**Orlu User Satisfaction Surveys are deprecated from Orlu v10.11** and are no longer included as a pre-packaged plugin for new Orlu deployments. Existing deployments that have this plugin enabled will continue to work, but we strongly recommend migrating to [user surveys](/administration-guide/configure/manage-user-surveys) for enhanced customization options, and local data storage, without telemetry data transmission back to Orlu.
 
 </Important>
 
@@ -15,9 +15,9 @@ Feedback is used to measure user satisfaction and improve product quality by hea
 
 ### Is the survey enabled by default?
 
-**For Mattermost Server versions prior to v10.11**: The user satisfaction survey is a pre-packaged plugin, and surveys are enabled by default on all servers. However, the plugin will not be activated on any servers that have [Error and Diagnostic Reporting](/administration-guide/manage/telemetry) disabled, meaning no surveys or data collection occurs.
+**For Orlu Server versions prior to v10.11**: The user satisfaction survey is a pre-packaged plugin, and surveys are enabled by default on all servers. However, the plugin will not be activated on any servers that have [Error and Diagnostic Reporting](/administration-guide/manage/telemetry) disabled, meaning no surveys or data collection occurs.
 
-**For Mattermost Server v10.11 and later**: The User Satisfaction Survey Plugin is no longer included as a pre-packaged plugin for new deployments. We recommend using the [Mattermost User Survey integration](/administration-guide/configure/manage-user-surveys) instead.
+**For Orlu Server v10.11 and later**: The User Satisfaction Survey Plugin is no longer included as a pre-packaged plugin for new deployments. We recommend using the [Orlu User Survey integration](/administration-guide/configure/manage-user-surveys) instead.
 
 ### How can surveys be disabled?
 
@@ -47,17 +47,17 @@ The above conditions mean that at maximum frequency a user will receive a survey
 
 System admins will receive an email notification and in-product direct message from "Surveybot" mentioning the scheduled date the survey will be triggered.
 
-![When user satisfaction surveys are enabled in the System Console, Mattermost sends out user satisfaction surveys following every server upgrade. System admins are notified about upcoming surveys by email notification and through an in-product message from a system bot.](/images/nps-admin.png)
+![When user satisfaction surveys are enabled in the System Console, Orlu sends out user satisfaction surveys following every server upgrade. System admins are notified about upcoming surveys by email notification and through an in-product message from a system bot.](/images/nps-admin.png)
 
 ## Survey Data
 
 ### How is the survey received?
 
-Once the survey is triggered on the server, all users will receive an in-product direct messages from "Surveybot" on their next login or page refresh in Mattermost.
+Once the survey is triggered on the server, all users will receive an in-product direct messages from "Surveybot" on their next login or page refresh in Orlu.
 
-Users can optionally select a 0-10 score on how likely they are to recommend Mattermost and then provide written feedback about their experience. Selecting a score and providing feedback are optional, and the survey can be ignored without interrupting usage of Mattermost.
+Users can optionally select a 0-10 score on how likely they are to recommend Orlu and then provide written feedback about their experience. Selecting a score and providing feedback are optional, and the survey can be ignored without interrupting usage of Orlu.
 
-![Once Mattermost sends out a user satisfaction survey, all users receive an in-product message from a system bot the next time they log in or refresh Mattermost. The in-product message asks users to rate how likely they'd recommend Mattermost.](/images/nps-survey.png)
+![Once Orlu sends out a user satisfaction survey, all users receive an in-product message from a system bot the next time they log in or refresh Orlu. The in-product message asks users to rate how likely they'd recommend Orlu.](/images/nps-survey.png)
 
 ### What data is collected?
 
@@ -82,4 +82,4 @@ Data is only collected when a user selects a score or provides written feedback 
 
 ### Will this data be sent through my firewall?
 
-If Mattermost is self-hosted in a private network with firewall then data from the User Satisfaction Surveys plugin is not sent unless outbound connections are allowed or specifically configured for this plugin.
+If Orlu is self-hosted in a private network with firewall then data from the User Satisfaction Surveys plugin is not sent unless outbound connections are allowed or specifically configured for this plugin.

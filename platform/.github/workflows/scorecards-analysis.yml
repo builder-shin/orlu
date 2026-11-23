@@ -10,7 +10,7 @@ permissions: {}
 jobs:
   analysis:
     name: Scorecard analysis
-    if: github.repository_owner == 'mattermost'
+    if: github.repository_owner == 'orlu'
     runs-on: ubuntu-24.04
     permissions:
       contents: read

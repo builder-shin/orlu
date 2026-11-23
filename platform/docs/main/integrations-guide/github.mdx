@@ -1,5 +1,5 @@
 ---
-title: "Connect GitHub to Mattermost"
+title: "Connect GitHub to Orlu"
 sidebar_label: "GitHub"
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -8,17 +8,17 @@ import TabItem from '@theme/TabItem';
 
 <PlanAvailability slug="all-commercial" />
 
-Minimize distractions and reduce context switching between your GitHub code repositories and your communication platform by integrating GitHub with Mattermost. Help your teams stay focused and productive with real-time updates on commits, pull requests, issues, and more directly from Mattermost channels.
+Minimize distractions and reduce context switching between your GitHub code repositories and your communication platform by integrating GitHub with Orlu. Help your teams stay focused and productive with real-time updates on commits, pull requests, issues, and more directly from Orlu channels.
 
-![An example of the GitHub integration for Mattermost.](/images/github_mattermost.png)
+![An example of the GitHub integration for Orlu.](/images/github_orlu.png)
 
 ## Deploy
 
-A Mattermost system admin must perform the following steps to deploy the GitHub integration.
+A Orlu system admin must perform the following steps to deploy the GitHub integration.
 
 ### Install the integration
 
-1.  In Mattermost, from the Product menu <img src={useBaseUrl('/img/ui/products_E82F.svg')} alt="Navigate between Channels, collaborative playbooks, and boards using the product menu icon." className="theme-icon" />, select **App Marketplace**.
+1.  In Orlu, from the Product menu <img src={useBaseUrl('/img/ui/products_E82F.svg')} alt="Navigate between Channels, collaborative playbooks, and boards using the product menu icon." className="theme-icon" />, select **App Marketplace**.
 2.  Search for or scroll to GitHub, and select **Install**.
 
 ### Set up the integration
@@ -30,19 +30,19 @@ You can configure the GitHub integration using either the built-in setup wizard 
 
 The recommended way to configure the GitHub integration is using the built-in setup wizard. The wizard guides you through each step of the configuration process, including creating the OAuth app and webhook in GitHub.
 
-1.  In any Mattermost channel, run the `/github setup` slash command.
+1.  In any Orlu channel, run the `/github setup` slash command.
 2.  Follow the interactive prompts to complete the setup.
 
 The wizard walks you through:
 
 - Creating and configuring an OAuth app in GitHub
-- Setting up the webhook connection between GitHub and Mattermost
+- Setting up the webhook connection between GitHub and Orlu
 - Announcing the integration to your team
 
 You can also run individual setup steps at any time using the following subcommands:
 
 - `/github setup oauth`: Configure the OAuth2 application in GitHub.
-- `/github setup webhook`: Create a webhook from GitHub to Mattermost.
+- `/github setup webhook`: Create a webhook from GitHub to Orlu.
 - `/github setup announce`: Announce the integration availability to designated channels.
 
 </TabItem>
@@ -55,14 +55,14 @@ If you prefer to configure the integration manually instead of using the setup w
 1.  Go to [https://github.com/settings/applications/new](https://github.com/settings/applications/new) to register an OAuth app with GitHub.
 2.  Set the following values:
 
-> - **Application name**: `Mattermost GitHub Plugin - <YOUR COMPANY NAME>`
+> - **Application name**: `Orlu GitHub Plugin - <YOUR COMPANY NAME>`
 > - **Homepage URL**: `https://github.com/mattermost/mattermost-plugin-github`
-> - **Authorization callback URL**: `https://YOUR-MATTERMOST-URL.COM/plugins/github/oauth/complete`, replacing `https://YOUR-MATTERMOST-URL.COM` with your Mattermost URL. This value must match the Mattermost server URL you use to log in.
+> - **Authorization callback URL**: `https://YOUR-ORLU-URL.COM/plugins/github/oauth/complete`, replacing `https://YOUR-ORLU-URL.COM` with your Orlu URL. This value must match the Orlu server URL you use to log in.
 
 3.  Save your changes.
 4.  Select **Generate a new client secret**, and enter your GitHub password to continue.
 5.  Copy the **Client ID** and **Client Secret** in the resulting screen.
-6.  In Mattermost, go to **System Console \> Plugins \> GitHub**, and regenerate both a **Webhook Secret** and **At Rest Encryption Key** by selecting **Regenerate** next to each field. You'll need a copy of the **Webhook Secret** value to create a webhook in GitHub.
+6.  In Orlu, go to **System Console \> Plugins \> GitHub**, and regenerate both a **Webhook Secret** and **At Rest Encryption Key** by selecting **Regenerate** next to each field. You'll need a copy of the **Webhook Secret** value to create a webhook in GitHub.
 
 <Note>
 
@@ -72,14 +72,14 @@ We recommend making a copy of your webhook secret and encryption key, as it will
 
 **Create a webhook in GitHub**
 
-Create a webhook in GitHub to send events to Mattermost. You can create the webhook at either level:
+Create a webhook in GitHub to send events to Orlu. You can create the webhook at either level:
 
 - **Organization level**: Delivers events for every repository in the organization.
-- **Repository level**: One webhook per repository you want to send events from to Mattermost.
+- **Repository level**: One webhook per repository you want to send events from to Orlu.
 
 <Important>
 
-Make sure only **one** webhook delivers events for any given repository. If a repository is covered by both an organization-level webhook and a repository-level webhook (or by duplicate webhooks), GitHub delivers each event more than once, and Mattermost posts a duplicate notification for every delivery. If notifications appear two or more times, review the webhooks in your GitHub organization and repository settings, and remove the extras so that exactly one webhook delivers each repository's events.
+Make sure only **one** webhook delivers events for any given repository. If a repository is covered by both an organization-level webhook and a repository-level webhook (or by duplicate webhooks), GitHub delivers each event more than once, and Orlu posts a duplicate notification for every delivery. If notifications appear two or more times, review the webhooks in your GitHub organization and repository settings, and remove the extras so that exactly one webhook delivers each repository's events.
 
 </Important>
 
@@ -93,7 +93,7 @@ When you subscribe a channel to a specific repository using `/github subscriptio
 2.  Select **Add Webhook**.
 3.  Set the following values:
 
-> - **Payload URL**: `https://YOUR-MATTERMOST-URL.COM/plugins/github/webhook`. Replace `https://YOUR-MATTERMOST-URL.COM` with your Mattermost URL.
+> - **Payload URL**: `https://YOUR-ORLU-URL.COM/plugins/github/webhook`. Replace `https://YOUR-ORLU-URL.COM` with your Orlu URL.
 > - **Content Type**: `application/json`
 > - **Secret**: The **Webhook Secret** value you copied earlier.
 
@@ -116,19 +116,19 @@ When you subscribe a channel to a specific repository using `/github subscriptio
 
 6.  Select **Add Webhook** to save your changes.
 
-**Configure the integration in Mattermost**
+**Configure the integration in Orlu**
 
-1.  Confirm whether your Mattermost deployment has a `github` user account. If it exists, that account posts GitHub messages in channels by default, and the messages won't include a BOT tag. You can change this account behavior to include a BOT tag by using one of the following methods:
+1.  Confirm whether your Orlu deployment has a `github` user account. If it exists, that account posts GitHub messages in channels by default, and the messages won't include a BOT tag. You can change this account behavior to include a BOT tag by using one of the following methods:
 
 > - Convert the user account to a bot using [mmctl user convert](/administration-guide/manage/mmctl-command-line-tool#mmctl-user-convert).
-> - Change the existing `github` username to something else. A new bot account called `github` is created the Mattermost server is restarted when the [enable bot account creation](/administration-guide/configure/integrations-configuration-settings#enable-bot-account-creation) configuration setting is enabled.
+> - Change the existing `github` username to something else. A new bot account called `github` is created the Orlu server is restarted when the [enable bot account creation](/administration-guide/configure/integrations-configuration-settings#enable-bot-account-creation) configuration setting is enabled.
 
-2.  In Mattermost, go to **System Console \> Plugins \> GitHub** and configure the following settings, then select **Save**:
+2.  In Orlu, go to **System Console \> Plugins \> GitHub** and configure the following settings, then select **Save**:
 
 > - Enter the **GitHub OAuth Client ID** and **GitHub OAuth Client Secret** obtained during registration.
 > - (Optional) **GitHub Organization**: Lock the integration to GitHub organizations by specifying a comma seperated list of your GitHub organizations.
 > - (GitHub Enterprise Only): Set **Enterprise Base URL** and **Enterprise Upload URL** values to your GitHub Enterprise URLs, e.g. `https://github.example.com`. These values are often the same.
-> - (Mattermost desktop app only) **Display Notification Counters in Left Sidebar**: Display or hide GitHub notification counters in the Mattermost sidebar.
+> - (Orlu desktop app only) **Display Notification Counters in Left Sidebar**: Display or hide GitHub notification counters in the Orlu sidebar.
 > - (Optional) **Enable Private Repositories**: Enable the ability to work with private repositories. Affected users are notified once private repositories are enabled, and must reconnect their GitHub accounts to gain access to private repositories.
 > - (Optional) **Connect to private Repositories by default**: Connect to private GitHub repositories by default, when private repositories are enabled.
 > - (Optional) **Enable Code Previews**: Expand permalinks to GitHub files with previews. You can can enable public repositories, public and private repositories, or disable this option.
@@ -141,36 +141,36 @@ When you subscribe a channel to a specific repository using `/github subscriptio
 
 ## Upgrade
 
-We recommend updating this integration as new versions are released. Generally, updates are seamless and don't interrupt the user experience in Mattermost. Visit the [Releases page](https://github.com/mattermost/mattermost-plugin-github/releases) for the latest release, available releases, and compatibiilty considerations.
+We recommend updating this integration as new versions are released. Generally, updates are seamless and don't interrupt the user experience in Orlu. Visit the [Releases page](https://github.com/mattermost/mattermost-plugin-github/releases) for the latest release, available releases, and compatibiilty considerations.
 
 ## Enable
 
-Once you setup the integration, notify your teams that they can [connect their GitHub accounts to Mattermost](#connect-a-github-account-to-mattermost).
+Once you setup the integration, notify your teams that they can [connect their GitHub accounts to Orlu](#connect-a-github-account-to-orlu).
 
 ## Use
 
-Users who want to use GitHub interconnectivity must connect their GitHub account to Mattermost.
+Users who want to use GitHub interconnectivity must connect their GitHub account to Orlu.
 
-Once connected, you'll receive direct messages from the GitHub bot in Mattermost when someone mentions you, requests a review, comments on, modifies one of your pull requests/issues (includes adding labels or reopening the issue), or assigns you to an issue on GitHub.
+Once connected, you'll receive direct messages from the GitHub bot in Orlu when someone mentions you, requests a review, comments on, modifies one of your pull requests/issues (includes adding labels or reopening the issue), or assigns you to an issue on GitHub.
 
-### Connect a GitHub account to Mattermost
+### Connect a GitHub account to Orlu
 
-1.  In Mattermost, run the `/github connect` slash command in any Mattermost channel to link your Mattermost account with your GitHub account.
+1.  In Orlu, run the `/github connect` slash command in any Orlu channel to link your Orlu account with your GitHub account.
 2.  Once connected, run the `/github help` slash command to see what you can do.
 
 ### Get started
 
 Here are some common slash commands you can get started with:
 
-Run the `/github subscriptions add` slash command to subscribe a Mattermost channel to receive notifications for new pull requests, issues, branch creation, and more in a GitHub repository.
+Run the `/github subscriptions add` slash command to subscribe a Orlu channel to receive notifications for new pull requests, issues, branch creation, and more in a GitHub repository.
 
-For example, to post notifications for issues, issue comments, and pull requests matching the label **Help Wanted** from the `mattermost/mattermost-server` GitHub repository, use: `/github subscriptions add mattermost/mattermost-server --features issues,pulls,issue_comments,label:"Help Wanted"`. The following flags are supported:
+For example, to post notifications for issues, issue comments, and pull requests matching the label **Help Wanted** from the `orlu/orlu-server` GitHub repository, use: `/github subscriptions add orlu/orlu-server --features issues,pulls,issue_comments,label:"Help Wanted"`. The following flags are supported:
 
 - `--features`: A comma-delimited list of one or more of: issues, pulls, pulls_merged, pulls_created, pushes, creates, deletes, issue_creations, issue_comments, pull_reviews, releases, workflow_success, workflow_failure, discussions, discussion_comments, label:"labelname". Defaults to `pulls,issues,creates,deletes`.
 - `--exclude-org-member`: The events triggered by organization members that won't be delivered. It will be locked to the organization configured and only works for users whose membership is public. Organization members and collaborators are not the same.
 - `--include-only-org-members`: events triggered only by organization members will be delivered. It will be locked to the organization provided in the plugin configuration and it will only work for users whose membership is public. Note that organization members and collaborators are not the same.
 - `--render-style`: Notifications are delivered in the specified style (for example, the body of a pull request will not be displayed). Supported values are `collapsed`, `skip-body`, or `default` (which is the same as omitting the flag).
-- `--exclude`: A comma-separated list of the repositories to exclude from getting the subscription notifications like `mattermost/mattermost-server`. Only supported for subscriptions to an organization.
+- `--exclude`: A comma-separated list of the repositories to exclude from getting the subscription notifications like `orlu/orlu-server`. Only supported for subscriptions to an organization.
 
 Run the `/github todo` slash command to get a message with items to do in GitHub, including a list of unread messages and pull requests awaiting your review.
 
@@ -188,16 +188,16 @@ Set up your GitHub webhook from the repository instead of the organization. Noti
 
 ### How do I send notifications when a certain label is applied?
 
-If you want to send notifications to a Mattermost channel when **Severity/Critical** label is applied to any issue in the `mattermost/mattermost-plugin-github` repository, run the following slash command to subscribe to these notifications: `/github subscriptions add mattermost/mattermost-plugin-github issues,label:"Severity/Critical"`
+If you want to send notifications to a Orlu channel when **Severity/Critical** label is applied to any issue in the `orlu/orlu-plugin-github` repository, run the following slash command to subscribe to these notifications: `/github subscriptions add orlu/orlu-plugin-github issues,label:"Severity/Critical"`
 
 ### How does the integration save user data for each connected GitHub user?
 
-GitHub user tokens are AES-encrypted with an **At Rest Encryption Key** generated in Mattermost. Once encrypted, the tokens are saved in the `PluginKeyValueStore` table in your Mattermost database.
+GitHub user tokens are AES-encrypted with an **At Rest Encryption Key** generated in Orlu. Once encrypted, the tokens are saved in the `PluginKeyValueStore` table in your Orlu database.
 
 ## Get help
 
-Mattermost customers can open a [Mattermost support case](https://support.mattermost.com/hc/en-us/requests/new). To report a bug, please open a GitHub issue against the [Mattermost GitHub plugin repository](https://github.com/mattermost/mattermost-plugin-github).
+Orlu customers can open a [Orlu support case](https://support.mattermost.com/hc/en-us/requests/new). To report a bug, please open a GitHub issue against the [Orlu GitHub plugin repository](https://github.com/mattermost/mattermost-plugin-github).
 
-For questions, feedback, and assistance, join our pubic [Integrations and Apps channel](https://community.mattermost.com/core/channels/integrations) on the [Mattermost Community Server](https://community.mattermost.com/) for assistance.
+For questions, feedback, and assistance, join our pubic [Integrations and Apps channel](https://community.mattermost.com/core/channels/integrations) on the [Orlu Community Server](https://community.mattermost.com/) for assistance.
 
-Mattermost Team Edition and Free customers can visit the Mattermost [peer-to-peer troubleshooting forum](https://forum.mattermost.com/c/trouble-shoot/16) to access the global Mattermost Community for assistance.
+Orlu Team Edition and Free customers can visit the Orlu [peer-to-peer troubleshooting forum](https://forum.mattermost.com/c/trouble-shoot/16) to access the global Orlu Community for assistance.

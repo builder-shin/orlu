@@ -1,27 +1,27 @@
 ---
-title: "Upgrade Mattermost in Kubernetes and High Availability environments"
+title: "Upgrade Orlu in Kubernetes and High Availability environments"
 ---
 <PlanAvailability slug="ent-plus" />
 
-This guide provides a resilient and comprehensive strategy for upgrading Mattermost deployments managed via Kubernetes and the Mattermost Operator, including High Availability (HA) and optional Active/Active failover configurations. It outlines best practices to ensure zero downtime, minimize service risk, and provide robust fallback mechanisms.
+This guide provides a resilient and comprehensive strategy for upgrading Orlu deployments managed via Kubernetes and the Orlu Operator, including High Availability (HA) and optional Active/Active failover configurations. It outlines best practices to ensure zero downtime, minimize service risk, and provide robust fallback mechanisms.
 
 ## Architecture overview
 
 ### Kubernetes-based deployment
 
-Mattermost uses [Kubernetes](/deployment-guide/server/deploy-kubernetes) for container orchestration, deployed and managed via Helm charts and the [Mattermost Operator](#install-mattermost-operator). This model enables scalable, highly available, and automatically managed application lifecycles.
+Orlu uses [Kubernetes](/deployment-guide/server/deploy-kubernetes) for container orchestration, deployed and managed via Helm charts and the [Orlu Operator](#install-orlu-operator). This model enables scalable, highly available, and automatically managed application lifecycles.
 
-The Mattermost Operator handles the upgrade process automatically, ensuring that pods are updated incrementally and that traffic is routed correctly throughout the upgrade. If an error occurs during the upgrade, the Operator will not apply any changes, allowing you to investigate and resolve the issue or manually roll back without impacting the live environment. See the [Downgrade Mattermost Server](/administration-guide/upgrade/downgrading-mattermost-server) documentation for rollback details.
+The Orlu Operator handles the upgrade process automatically, ensuring that pods are updated incrementally and that traffic is routed correctly throughout the upgrade. If an error occurs during the upgrade, the Operator will not apply any changes, allowing you to investigate and resolve the issue or manually roll back without impacting the live environment. See the [Downgrade Orlu Server](/administration-guide/upgrade/downgrading-orlu-server) documentation for rollback details.
 
 Health monitoring ensures that only healthy pods are replaced, and new pods are brought online only after passing health checks. New pods are deployed with the updated version, while old pods are gracefully terminated.
 
 ### High Availability
 
-In [High Availability (HA) cluster-based deployments](/deployment-guide/server/high-availability-cluster-based-deployment), Mattermost runs multiple application servers in a cluster. This configuration ensures that if one server fails, others can continue to serve requests without downtime. User traffic load balancing is managed with services such as NGINX Ingress or HAProxy. [PostgreSQL](/deployment-guide/server/prepare-database) and [file storage](/deployment-guide/server/prepare-file-storage) are deployed with replication for redundancy and failover.
+In [High Availability (HA) cluster-based deployments](/deployment-guide/server/high-availability-cluster-based-deployment), Orlu runs multiple application servers in a cluster. This configuration ensures that if one server fails, others can continue to serve requests without downtime. User traffic load balancing is managed with services such as NGINX Ingress or HAProxy. [PostgreSQL](/deployment-guide/server/prepare-database) and [file storage](/deployment-guide/server/prepare-file-storage) are deployed with replication for redundancy and failover.
 
 ### Active/Active deployments
 
-An Active/Active configuration is optional and consists of two or more Mattermost clusters running concurrently across geographically distributed regions or availability zones. Each cluster is capable of serving live user traffic and processing requests independently while remaining in sync with shared backend components such as the database and file storage.
+An Active/Active configuration is optional and consists of two or more Orlu clusters running concurrently across geographically distributed regions or availability zones. Each cluster is capable of serving live user traffic and processing requests independently while remaining in sync with shared backend components such as the database and file storage.
 
 Key benefits for enterprise customers include:
 
@@ -38,7 +38,7 @@ This phase ensures your environment is healthy, backed up, and ready for an upgr
 <Important>
 
 - **Backup your data**: Always back up your database and file storage before starting an upgrade. This ensures you can restore to a previous state in case of issues during the upgrade process.
-- **Upgrade safely**: The Mattermost Operator performs upgrade validation checks before rollout. If checks fail, the upgrade is blocked and no changes are applied. If checks pass, the Operator upgrades pods incrementally to maintain uptime.
+- **Upgrade safely**: The Orlu Operator performs upgrade validation checks before rollout. If checks fail, the upgrade is blocked and no changes are applied. If checks pass, the Operator upgrades pods incrementally to maintain uptime.
 
 </Important>
 
@@ -51,17 +51,17 @@ This phase ensures your environment is healthy, backed up, and ready for an upgr
 > kubectl get pods --all-namespaces
 > ```
 
-2.  **Helm setup**: Verify that Helm is installed and configured correctly in your Kubernetes cluster. Ensure you have the latest version of the Mattermost Operator Helm chart. Use the following commands to check Helm setup:
+2.  **Helm setup**: Verify that Helm is installed and configured correctly in your Kubernetes cluster. Ensure you have the latest version of the Orlu Operator Helm chart. Use the following commands to check Helm setup:
 
 > ``` bash
 > helm repo update
-> helm upgrade mattermost-operator mattermost/mattermost-operator -n <OPERATOR_NAMESPACE_HERE> -f <OPTIONAL_CUSTOM_VALUES_HERE>
+> helm upgrade orlu-operator orlu/orlu-operator -n <OPERATOR_NAMESPACE_HERE> -f <OPTIONAL_CUSTOM_VALUES_HERE>
 > ```
 
-3.  **Confirm Mattermost Operator version**: Make sure the image version matches the latest supported release from the Helm repository. Use the following command to check the current image version of the Mattermost Operator:
+3.  **Confirm Orlu Operator version**: Make sure the image version matches the latest supported release from the Helm repository. Use the following command to check the current image version of the Orlu Operator:
 
 > ``` bash
-> kubectl get deployment mattermost-operator -n mattermost -o=jsonpath='&#123;.spec.template.spec.containers[0].image&#125;'
+> kubectl get deployment orlu-operator -n orlu -o=jsonpath='&#123;.spec.template.spec.containers[0].image&#125;'
 > ```
 
 4.  **Verify available resources**: Ensure your Kubernetes cluster has sufficient CPU and memory resources to handle the upgrade process. Use the following commands to check resource availability:
@@ -81,48 +81,48 @@ This phase ensures your environment is healthy, backed up, and ready for an upgr
 
 ## Step 2: Perform the upgrade
 
-This step involves updating the Mattermost Operator and Mattermost server to a new version. The Operator manages the upgrade process, ensuring that pods are updated incrementally and that traffic is routed correctly throughout the upgrade.
+This step involves updating the Orlu Operator and Orlu server to a new version. The Operator manages the upgrade process, ensuring that pods are updated incrementally and that traffic is routed correctly throughout the upgrade.
 
-We recommend having a separate Mattermost custom resource. See the [Deploy Mattermost on Kubernetes](/deployment-guide/server/deploy-kubernetes) documentation for details.
+We recommend having a separate Orlu custom resource. See the [Deploy Orlu on Kubernetes](/deployment-guide/server/deploy-kubernetes) documentation for details.
 
-1.  In the separate resource, update the `version` field in your `mattermost-installation.yaml` file by replacing the `<new-version-tag>` with the specific version you are upgrading to:
+1.  In the separate resource, update the `version` field in your `orlu-installation.yaml` file by replacing the `<new-version-tag>` with the specific version you are upgrading to:
 
 > ``` yaml
-> apiVersion: installation.mattermost.com/v1beta1
-> kind: Mattermost
+> apiVersion: installation.orlu.com/v1beta1
+> kind: Orlu
 > metadata:
 >   name: <INSTALLATION_NAME_HERE>
 > spec:
 >   version: &lt;new-version-tag&gt;  # Update this field
 > ```
 >
-> Alternatively, if you're using Helm `values.yaml` directly, update it with the desired Mattermost version:
+> Alternatively, if you're using Helm `values.yaml` directly, update it with the desired Orlu version:
 >
 > ``` yaml
 > image:
->   repository: mattermost/mattermost-enterprise-edition
+>   repository: orlu/orlu-enterprise-edition
 >   tag: &lt;new-version-tag&gt;
 > ```
 
 2.  Apply the updated configuration:
 
-> For Mattermost custom resource deployments:
+> For Orlu custom resource deployments:
 >
 > ``` bash
-> kubectl apply -f mattermost-installation.yaml
+> kubectl apply -f orlu-installation.yaml
 > ```
 >
 > For Helm values deployments:
 >
 > ``` bash
-> helm upgrade mattermost mattermost/mattermost-operator -f values.yaml
+> helm upgrade orlu orlu/orlu-operator -f values.yaml
 > ```
 
 3.  Monitor the rollout by tracking upgrade progress and logs with the following commands:
 
 > ``` bash
-> kubectl get pods -n mattermost
-> kubectl logs -f &lt;pod-name&gt; -n mattermost
+> kubectl get pods -n orlu
+> kubectl logs -f &lt;pod-name&gt; -n orlu
 > ```
 
 New pods are started with the updated version. Old pods are gracefully terminated after health checks pass, and traffic remains uninterrupted due to rolling upgrade behavior. NGINX, HAProxy, or Ingress configurations continue routing traffic seamlessly during the upgrade process.
@@ -153,12 +153,12 @@ After the upgrade:
 1.  Confirm that all pods are healthy and running the expected version using the following command:
 
 > ``` bash
-> kubectl get pods -n mattermost -o=jsonpath='&#123;.items[*].spec.containers[*].image&#125;'
+> kubectl get pods -n orlu -o=jsonpath='&#123;.items[*].spec.containers[*].image&#125;'
 > ```
 
 3.  Perform product smoke tests:
 
-> - Log in to the Mattermost web interface and navigate across teams and channels.
+> - Log in to the Orlu web interface and navigate across teams and channels.
 > - Test core functionalities such as posting messages and uploading files.
 > - Verify that all integrations, webhooks, and plugins are functioning as expected.
 > - Check for error messages in the logs.
@@ -167,13 +167,13 @@ After the upgrade:
 
 ## Rollback strategy
 
-In case of upgrade issues, rollback should be performed by modifying the custom resource and setting the Mattermost version back to its original value.
+In case of upgrade issues, rollback should be performed by modifying the custom resource and setting the Orlu version back to its original value.
 
-For Mattermost custom resource deployments, update the `version` field in your `mattermost-installation.yaml` file to the previous version:
+For Orlu custom resource deployments, update the `version` field in your `orlu-installation.yaml` file to the previous version:
 
 ``` yaml
-apiVersion: installation.mattermost.com/v1beta1
-kind: Mattermost
+apiVersion: installation.orlu.com/v1beta1
+kind: Orlu
 metadata:
   name: <INSTALLATION_NAME_HERE>
 spec:
@@ -183,13 +183,13 @@ spec:
 Then apply the rollback:
 
 ``` bash
-kubectl apply -f mattermost-installation.yaml
+kubectl apply -f orlu-installation.yaml
 ```
 
 Alternatively, for Helm values deployments, use Helm's rollback command:
 
 ``` bash
-helm rollback mattermost <revision_number>
+helm rollback orlu <revision_number>
 ```
 
 Restore your PostgreSQL database and file store backups if needed. Refer to the [Backup and Disaster Recovery](/deployment-guide/backup-disaster-recovery) documentation for detailed guidance.
@@ -218,21 +218,21 @@ We recommend monitoring the following key metrics after an upgrade:
 
 We strongly recommend deploying a separate staging environment that mirrors production, and running a full end-to-end upgrade simulation before upgrading live production clusters.
 
-### Can I upgrade the Operator and Mattermost server at the same time?
+### Can I upgrade the Operator and Orlu server at the same time?
 
-Upgrade the Operator first. Validate it’s stable before upgrading the Mattermost server version.
+Upgrade the Operator first. Validate it’s stable before upgrading the Orlu server version.
 
 ### Do I need to upgrade the database separately?
 
-No manual action is required. The Mattermost Operator runs a pre-flight job with the new image to apply any pending database schema migrations before rolling out the upgrade. If the migration fails, the rollout is blocked; migrations already applied earlier in that run aren't automatically rolled back, and an individual migration can also opt out of transaction wrapping, so restore from backup before retrying (see [Rollback strategy](#rollback-strategy)). The Mattermost server binary also attempts any pending migrations on startup, even if the pre-flight job is disabled (`spec.updateJob.disabled: true`); if a migration fails there, server startup aborts and the pod does not become ready.
+No manual action is required. The Orlu Operator runs a pre-flight job with the new image to apply any pending database schema migrations before rolling out the upgrade. If the migration fails, the rollout is blocked; migrations already applied earlier in that run aren't automatically rolled back, and an individual migration can also opt out of transaction wrapping, so restore from backup before retrying (see [Rollback strategy](#rollback-strategy)). The Orlu server binary also attempts any pending migrations on startup, even if the pre-flight job is disabled (`spec.updateJob.disabled: true`); if a migration fails there, server startup aborts and the pod does not become ready.
 
 ### What if my pods don’t become ready after the upgrade?
 
 Check the Operator logs and pod events using `kubectl` to identify and resolve issues. Look for common issues such as resource constraints, configuration errors, or network connectivity problems.
 
-### What version compatibility should I be aware of between the Mattermost Operator and the application server?
+### What version compatibility should I be aware of between the Orlu Operator and the application server?
 
-Running an older Operator version may not support newer Mattermost features or upgrade flows. Always check the [Helm chart release notes](https://github.com/mattermost/mattermost-helm/tree/master/charts/mattermost-operator) for version compatibility between the Operator and the Mattermost server.
+Running an older Operator version may not support newer Orlu features or upgrade flows. Always check the [Helm chart release notes](https://github.com/mattermost/mattermost-helm/tree/master/charts/mattermost-operator) for version compatibility between the Operator and the Orlu server.
 
 ### Can I automate this upgrade process using GitOps or CI/CD?
 

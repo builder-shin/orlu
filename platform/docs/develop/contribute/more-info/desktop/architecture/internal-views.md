@@ -29,7 +29,7 @@ This window is managed by the `MainWindow` module located at [main/windows/mainW
 
 ![Settings Window screenshot](/img/desktop-architecture/settings-window.png)
 
-This window is created when the user opens **Preferences** from the **File** menu. It contains an interface where the user can change settings specific to the Desktop App client that do not affect their Mattermost servers. This window is a child window of the Main Window and will close/hide when the Main Window is closed/hidden.
+This window is created when the user opens **Preferences** from the **File** menu. It contains an interface where the user can change settings specific to the Desktop App client that do not affect their Orlu servers. This window is a child window of the Main Window and will close/hide when the Main Window is closed/hidden.
 
 This window is managed by the `SettingsWindow` module located at [main/windows/settingsWindow](https://github.com/mattermost/desktop/blob/master/src/main/windows/settingsWindow.ts).
 
@@ -41,13 +41,13 @@ This window is managed by the `SettingsWindow` module located at [main/windows/s
 
 These are the internally managed views that are rendered on top of existing windows, adding additional functionality. Each of these views are represented by a `BrowserView` object.
 
-Most of these views exist as they act as augments to the existing interface and must be rendered over top of the external sandbox Mattermost `BrowserViews`.
+Most of these views exist as they act as augments to the existing interface and must be rendered over top of the external sandbox Orlu `BrowserViews`.
 
 #### Loading screen
 
 ![Loading Screen screenshot](/img/desktop-architecture/loading-screen.png)
 
-This is a `BrowserView` that renders over top of external Mattermost views that are loading. It is a cosmetic view that avoids the user having a white screen while the application is loading. The view is ephemeral should only be visible while the current external Mattermost view is loading.
+This is a `BrowserView` that renders over top of external Orlu views that are loading. It is a cosmetic view that avoids the user having a white screen while the application is loading. The view is ephemeral should only be visible while the current external Orlu view is loading.
 
 This view is managed by the `LoadingScreen` module located at [main/views/loadingScreen](https://github.com/mattermost/desktop/blob/master/src/main/views/loadingScreen.ts). Its parent is the Main Window.
 

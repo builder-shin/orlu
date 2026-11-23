@@ -1,19 +1,19 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {AGENTS_PLUGIN_ID, DEMO_PLUGIN_ID, REQUIRED_PLUGINS} from './constants';
 import {ensureCustomProfileAttributeFields} from './custom-profile-attributes';
-import {createMattermostClient, login} from './http-client';
+import {createOrluClient, login} from './http-client';
 import {ensureTrialLicense} from './license';
 import {logInfo, logWarn} from './log';
 import {ensureAgentsPlugin, ensureDemoPluginReady, installRequiredPlugin} from './plugins';
 import {configureTestServer, getServerMmVersion} from './server-config';
 
-import type {MattermostClient, ProvisionCredentials} from './types';
+import type {OrluClient, ProvisionCredentials} from './types';
 
 type AgentsStatusResponse = {available?: boolean};
 
-async function verifyAgentsSetup(client: MattermostClient, token: string): Promise<boolean> {
+async function verifyAgentsSetup(client: OrluClient, token: string): Promise<boolean> {
     const statusRes = await client.request<AgentsStatusResponse>('GET', '/api/v4/agents/status', undefined, token);
     if (statusRes.data?.available === true) {
         return true;
@@ -24,10 +24,10 @@ async function verifyAgentsSetup(client: MattermostClient, token: string): Promi
 }
 
 export async function provisionServer(serverUrl: string, credentials: ProvisionCredentials): Promise<void> {
-    const client = createMattermostClient(serverUrl);
+    const client = createOrluClient(serverUrl);
     const token = await login(client, credentials);
     const serverMmVersion = await getServerMmVersion(client, token);
-    logInfo(`Mattermost server version: ${serverMmVersion}`);
+    logInfo(`Orlu server version: ${serverMmVersion}`);
 
     await ensureTrialLicense(client, token);
     await configureTestServer(client, token);

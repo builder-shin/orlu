@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {IpcMainEvent, IpcMainInvokeEvent} from 'electron';
@@ -92,7 +92,7 @@ export function handleMainWindowIsShown() {
 export function handleWelcomeScreenModal(prefillURL?: string) {
     log.debug('handleWelcomeScreenModal');
 
-    const html = 'mattermost-desktop://renderer/welcomeScreen.html';
+    const html = 'orlu-desktop://renderer/welcomeScreen.html';
 
     const preload = getLocalPreload('internalAPI.js');
 
@@ -190,7 +190,7 @@ export function handleShowSettingsModal() {
 
     ModalManager.addPriorityModal(
         ModalConstants.SETTINGS_MODAL,
-        'mattermost-desktop://renderer/settings.html',
+        'orlu-desktop://renderer/settings.html',
         getLocalPreload('internalAPI.js'),
         null,
         mainWindow,

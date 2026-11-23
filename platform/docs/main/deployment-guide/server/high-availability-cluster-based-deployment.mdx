@@ -5,16 +5,16 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <PlanAvailability slug="ent-plus" />
 
-A high availability cluster-based deployment enables a Mattermost system to maintain service during outages and hardware failures through the use of redundant infrastructure.
+A high availability cluster-based deployment enables a Orlu system to maintain service during outages and hardware failures through the use of redundant infrastructure.
 
-High availability in Mattermost consists of running redundant Mattermost application servers, redundant database servers, and redundant load balancers. The failure of any one of these components does not interrupt operation of the system.
+High availability in Orlu consists of running redundant Orlu application servers, redundant database servers, and redundant load balancers. The failure of any one of these components does not interrupt operation of the system.
 
-Mattermost Enterprise supports:
+Orlu Enterprise supports:
 
-1. Clustered Mattermost servers, which minimize latency by:
+1. Clustered Orlu servers, which minimize latency by:
 
 - Storing static assets over a global CDN.
-- Deploying multiple Mattermost servers to host API communication closer to the location of end users.
+- Deploying multiple Orlu servers to host API communication closer to the location of end users.
 
 They can also be used to handle scale and failure handoffs in disaster recovery scenarios.
 
@@ -30,46 +30,46 @@ Moreover, search replicas are also supported to handle search queries.
 
 ## Preparation
 
-- Review [available reference architectures](/deployment-guide/scale/scaling-for-enterprise#available-reference-architectures) for guidance on scaling Mattermost for the applicable number of users. Reference architecture guidance includes recommendations for the number of Mattermost nodes, database writer and reader nodes, Elasticsearch nodes, and proxy nodes, as well as file storage estimates depending on anticipated usage patterns.
-- Determine whether the file storage configuration for Mattermost will be Amazon S3, an S3-compatible file storage service, or network-attached storage (NAS) mounted on each Mattermost node. If Mattermost nodes are left configured with local file system storage on the host file system on each node rather than a NAS location, high availability will not function correctly and may corrupt your file storage.
-- For Kubernetes deployments, review [Deploy Mattermost on Kubernetes](/deployment-guide/server/deploy-kubernetes).
-- For non-Kubernetes deployments, install or upgrade Mattermost to the desired version on one server provisioned for Mattermost. Refer to [Deploy Mattermost on Linux](/deployment-guide/server/deploy-linux) for installation details. [Install a license key](/administration-guide/manage/admin/installing-license-key) to apply an Enterprise or Enterprise Advanced license key to the installed node.
-- **Recommended:** If using `config.json` for Mattermost configuration, refer to [Store configuration in your database](/administration-guide/configure/configuration-in-your-database) to migrate the Mattermost instance to using the database for configuration. It is also possible to continue using `config.json` files. However, when high availability is enabled, the System Console is set to read-only mode to ensure all the `config.json` files on the Mattermost servers are always identical.
+- Review [available reference architectures](/deployment-guide/scale/scaling-for-enterprise#available-reference-architectures) for guidance on scaling Orlu for the applicable number of users. Reference architecture guidance includes recommendations for the number of Orlu nodes, database writer and reader nodes, Elasticsearch nodes, and proxy nodes, as well as file storage estimates depending on anticipated usage patterns.
+- Determine whether the file storage configuration for Orlu will be Amazon S3, an S3-compatible file storage service, or network-attached storage (NAS) mounted on each Orlu node. If Orlu nodes are left configured with local file system storage on the host file system on each node rather than a NAS location, high availability will not function correctly and may corrupt your file storage.
+- For Kubernetes deployments, review [Deploy Orlu on Kubernetes](/deployment-guide/server/deploy-kubernetes).
+- For non-Kubernetes deployments, install or upgrade Orlu to the desired version on one server provisioned for Orlu. Refer to [Deploy Orlu on Linux](/deployment-guide/server/deploy-linux) for installation details. [Install a license key](/administration-guide/manage/admin/installing-license-key) to apply an Enterprise or Enterprise Advanced license key to the installed node.
+- **Recommended:** If using `config.json` for Orlu configuration, refer to [Store configuration in your database](/administration-guide/configure/configuration-in-your-database) to migrate the Orlu instance to using the database for configuration. It is also possible to continue using `config.json` files. However, when high availability is enabled, the System Console is set to read-only mode to ensure all the `config.json` files on the Orlu servers are always identical.
 - Review [Calls self-hosted deployment](/deployment-guide/calls/calls-deployment-guide) to develop an appropriately-scaled Calls deployment plan.
-- If you anticipate your Mattermost server reaching more than 2.5 million posts, review [Enterprise search](/deployment-guide/scale/enterprise-search) for options to ensure optimum search performance.
-- For Mattermost deployments for more than 100,000 users, review the [Redis](/deployment-guide/scale/redis) deployment guide.
+- If you anticipate your Orlu server reaching more than 2.5 million posts, review [Enterprise search](/deployment-guide/scale/enterprise-search) for options to ensure optimum search performance.
+- For Orlu deployments for more than 100,000 users, review the [Redis](/deployment-guide/scale/redis) deployment guide.
 
 ## Deployment guide
 
-Set up and maintain a high availability cluster-based deployment on your Mattermost servers.
+Set up and maintain a high availability cluster-based deployment on your Orlu servers.
 
 <Note>
 
-Back up your Mattermost database and file storage locations before configuring high availability. For more information about backing up, see [backup disaster recovery](/deployment-guide/backup-disaster-recovery).
+Back up your Orlu database and file storage locations before configuring high availability. For more information about backing up, see [backup disaster recovery](/deployment-guide/backup-disaster-recovery).
 
 </Note>
 
-### Mattermost servers
+### Orlu servers
 
 1. **Recommended:** [Store configuration in your database](/administration-guide/configure/configuration-in-your-database) rather than `config.json` to simplify configuration management across all servers in the cluster.
 
-2. **Set up additional Mattermost servers:** Provision additional Mattermost servers using an identical configuration to your current deployment.
+2. **Set up additional Orlu servers:** Provision additional Orlu servers using an identical configuration to your current deployment.
 
-   - **Kubernetes deployments:** Update the `replicas` field in the `spec` section of your `mattermost-installation.yaml` file to the desired number of servers (e.g., `replicas: 2` for a two-server cluster), then apply the updated manifest with `kubectl apply -f mattermost-installation.yaml`.
+   - **Kubernetes deployments:** Update the `replicas` field in the `spec` section of your `orlu-installation.yaml` file to the desired number of servers (e.g., `replicas: 2` for a two-server cluster), then apply the updated manifest with `kubectl apply -f orlu-installation.yaml`.
 
-   - **Non-Kubernetes deployments:** Follow the [Deploy Mattermost on Linux](/deployment-guide/server/deploy-linux) instructions to install the same version of Mattermost on each additional server.
+   - **Non-Kubernetes deployments:** Follow the [Deploy Orlu on Linux](/deployment-guide/server/deploy-linux) instructions to install the same version of Orlu on each additional server.
 
    If configuration is stored in the database, ensure the `MM_CONFIG` environment variable on each server points to the same database connection string. If using `config.json` files, ensure each server has an identical copy.
 
-3. **Configure system limits:** On each Mattermost server, set the process limit to 8192 and the maximum number of open files to 65536.
+3. **Configure system limits:** On each Orlu server, set the process limit to 8192 and the maximum number of open files to 65536.
 
    Edit the systemd service file to set resource limits:
 
    ```bash
-   sudo sed -i '/\[Service\]/a LimitNOFILE=65536\nLimitNPROC=8192' /etc/systemd/system/mattermost.service
+   sudo sed -i '/\[Service\]/a LimitNOFILE=65536\nLimitNPROC=8192' /etc/systemd/system/orlu.service
    ```
 
-   If you prefer to edit manually, add these lines in the `[Service]` section of `/etc/systemd/system/mattermost.service`:
+   If you prefer to edit manually, add these lines in the `[Service]` section of `/etc/systemd/system/orlu.service`:
 
    ```ini
    [Service]
@@ -81,24 +81,24 @@ Back up your Mattermost database and file storage locations before configuring h
 
    ```bash
    sudo systemctl daemon-reload
-   sudo systemctl restart mattermost
+   sudo systemctl restart orlu
    ```
 
    Verify the limits are applied:
 
    ```bash
    # Check the actual process limits
-   cat /proc/$(pgrep -f mattermost | head -1)/limits | grep -E "Max open files|Max processes"
+   cat /proc/$(pgrep -f orlu | head -1)/limits | grep -E "Max open files|Max processes"
    ```
 
    You should see `Max open files` set to 65536.
 
-4. **Optimize network settings:** On each Mattermost server, configure kernel parameters to increase WebSocket connection limits and optimize TCP settings.
+4. **Optimize network settings:** On each Orlu server, configure kernel parameters to increase WebSocket connection limits and optimize TCP settings.
 
-   Create a sysctl configuration file for Mattermost:
+   Create a sysctl configuration file for Orlu:
 
    ```bash
-   sudo tee /etc/sysctl.d/mattermost.conf > /dev/null <<EOF
+   sudo tee /etc/sysctl.d/orlu.conf > /dev/null <<EOF
    # Extending default port range to handle lots of concurrent connections.
    net.ipv4.ip_local_port_range = 1025 65000
 
@@ -148,7 +148,7 @@ Back up your Mattermost database and file storage locations before configuring h
    Apply the settings immediately:
 
    ```bash
-   sudo sysctl -p /etc/sysctl.d/mattermost.conf
+   sudo sysctl -p /etc/sysctl.d/orlu.conf
    ```
 
 5. **Enable time synchronization:** Each server in the cluster must have synchronized time to ensure messages are posted in the correct order and cluster communication functions properly.
@@ -183,7 +183,7 @@ Back up your Mattermost database and file storage locations before configuring h
 
 6. **Verify individual server functionality:** Before enabling clustering, verify each server is functioning independently by accessing its private IP address directly.
 
-   Get the private IP address of each Mattermost server:
+   Get the private IP address of each Orlu server:
 
    ```bash
    # Get all IP addresses for the server
@@ -193,14 +193,14 @@ Back up your Mattermost database and file storage locations before configuring h
    ip addr show | grep "inet " | grep -v 127.0.0.1 | awk '{print $2}' | cut -d/ -f1
    ```
 
-   Test that Mattermost is accessible on each server using its private IP address:
+   Test that Orlu is accessible on each server using its private IP address:
 
    ```bash
    # Replace with your server's actual IP address
    curl http://192.168.1.10:8065
    ```
 
-   You should see HTML output from the Mattermost application. Repeat this verification for each Mattermost server in your cluster.
+   You should see HTML output from the Orlu application. Repeat this verification for each Orlu server in your cluster.
 
 7. **Configure cluster settings:** Enable high availability by configuring the `ClusterSettings` section. Use [mmctl](/administration-guide/manage/mmctl-command-line-tool) to set cluster settings:
 
@@ -221,19 +221,19 @@ Back up your Mattermost database and file storage locations before configuring h
 
    See the [high availability configuration settings](/administration-guide/configure/environment-configuration-settings#high-availability) documentation for details on all available cluster settings, including `OverrideHostname` for non-standard network configurations.
 
-8. **Restart Mattermost servers:** Restart each Mattermost server in the cluster to apply the new configuration.
+8. **Restart Orlu servers:** Restart each Orlu server in the cluster to apply the new configuration.
 
    ```bash
-   sudo systemctl restart mattermost
+   sudo systemctl restart orlu
    ```
 
 9. **Verify cluster communication:** Open **System Console > Environment > High Availability** to verify that each server in the cluster is communicating as expected with green status indicators. If not, investigate the log files for additional information.
 
 ### Proxy server
 
-The proxy server exposes the cluster of Mattermost servers to external clients. The proxy distributes traffic across all Mattermost servers in the cluster and provides health checking to route traffic only to healthy servers.
+The proxy server exposes the cluster of Orlu servers to external clients. The proxy distributes traffic across all Orlu servers in the cluster and provides health checking to route traffic only to healthy servers.
 
-Mattermost is designed to work with various load balancing solutions:
+Orlu is designed to work with various load balancing solutions:
 
 - **Software proxies:** NGINX
 - **Cloud load balancers:** Amazon Elastic Load Balancer (ELB/ALB), Azure Load Balancer, Google Cloud Load Balancing
@@ -268,23 +268,23 @@ For high-scale deployments, the NGINX proxy documentation includes additional **
    sudo dnf install nginx
    ```
 
-2. **Configure high availability backend:** Create an NGINX configuration that defines all Mattermost servers in the cluster with high-performance settings optimized for high availability deployments.
+2. **Configure high availability backend:** Create an NGINX configuration that defines all Orlu servers in the cluster with high-performance settings optimized for high availability deployments.
 
    Set configuration variables for your environment:
 
    ```bash
    # Ubuntu/Debian: Use sites-available directory
-   NGINX_CONF="/etc/nginx/sites-available/mattermost"
+   NGINX_CONF="/etc/nginx/sites-available/orlu"
 
    # RHEL/CentOS: Use conf.d directory instead
-   # NGINX_CONF="/etc/nginx/conf.d/mattermost.conf"
+   # NGINX_CONF="/etc/nginx/conf.d/orlu.conf"
 
-   # Set your Mattermost server IP addresses
+   # Set your Orlu server IP addresses
    MM_SERVER_1="192.168.1.10"
    MM_SERVER_2="192.168.1.11"
 
    # Set your domain name
-   MM_DOMAIN="mattermost.example.com"
+   MM_DOMAIN="orlu.example.com"
    ```
 
    Create the NGINX configuration file with high-performance settings:
@@ -297,7 +297,7 @@ For high-scale deployments, the NGINX proxy documentation includes additional **
          keepalive 256;
    }
 
-   proxy_cache_path /var/cache/nginx levels=1:2 keys_zone=mattermost_cache:10m max_size=3g inactive=120m use_temp_path=off;
+   proxy_cache_path /var/cache/nginx levels=1:2 keys_zone=orlu_cache:10m max_size=3g inactive=120m use_temp_path=off;
 
    server {
      listen 80 reuseport;
@@ -337,7 +337,7 @@ For high-scale deployments, the NGINX proxy documentation includes additional **
            proxy_read_timeout 600s;
            proxy_http_version 1.1;
            proxy_pass http://backend;
-           proxy_cache mattermost_cache;
+           proxy_cache orlu_cache;
            proxy_cache_revalidate on;
            proxy_cache_min_uses 2;
            proxy_cache_use_stale timeout;
@@ -359,7 +359,7 @@ For high-scale deployments, the NGINX proxy documentation includes additional **
            proxy_read_timeout 600s;
            proxy_http_version 1.1;
            proxy_pass http://backend;
-           proxy_cache mattermost_cache;
+           proxy_cache orlu_cache;
            proxy_cache_revalidate on;
            proxy_cache_min_uses 2;
            proxy_cache_use_stale timeout;
@@ -376,7 +376,7 @@ For high-scale deployments, the NGINX proxy documentation includes additional **
    **Ubuntu/Debian:**
 
    ```bash
-   sudo ln -sf /etc/nginx/sites-available/mattermost /etc/nginx/sites-enabled/mattermost
+   sudo ln -sf /etc/nginx/sites-available/orlu /etc/nginx/sites-enabled/orlu
    sudo rm -f /etc/nginx/sites-enabled/default
    ```
 
@@ -392,13 +392,13 @@ For high-scale deployments, the NGINX proxy documentation includes additional **
 
 5. **Configure TLS:** For production deployments, configure TLS on your NGINX proxy. See [Set up TLS](/deployment-guide/server/setup-tls) for detailed instructions on configuring TLS with NGINX. You can either use Let's Encrypt for automatic certificate management or provide your own TLS certificates.
 
-6. **Configure health checks:** The upstream block above sets `max_fails=0`, which disables NGINX's passive quarantining - backends are not marked unavailable based on failed-request counts. Individual failed requests are still retried against other backends via NGINX's default `proxy_next_upstream` behavior. To detect failed servers and remove them from rotation, monitor the Mattermost API endpoint `http://SERVER_IP:8065/api/v4/system/ping` (which returns `Status 200` for healthy servers) using an active health check at your load balancer or monitoring system.
+6. **Configure health checks:** The upstream block above sets `max_fails=0`, which disables NGINX's passive quarantining - backends are not marked unavailable based on failed-request counts. Individual failed requests are still retried against other backends via NGINX's default `proxy_next_upstream` behavior. To detect failed servers and remove them from rotation, monitor the Orlu API endpoint `http://SERVER_IP:8065/api/v4/system/ping` (which returns `Status 200` for healthy servers) using an active health check at your load balancer or monitoring system.
 
-7. **Verify proxy functionality:** Test access through the proxy using your configured domain name and verify traffic is distributed across backend servers by checking Mattermost server logs.
+7. **Verify proxy functionality:** Test access through the proxy using your configured domain name and verify traffic is distributed across backend servers by checking Orlu server logs.
 
 ### File storage
 
-In a high availability deployment, all Mattermost servers in the cluster must have access to the same file storage. Local file system storage on each individual server will not work correctly in HA and may corrupt your file storage.
+In a high availability deployment, all Orlu servers in the cluster must have access to the same file storage. Local file system storage on each individual server will not work correctly in HA and may corrupt your file storage.
 
 **Supported file storage options for high availability:**
 
@@ -436,35 +436,35 @@ Amazon S3 and S3-compatible storage solutions (such as MinIO, Digital Ocean Spac
    mmctl config set FileSettings.AmazonS3Endpoint s3.your-domain.com
    ```
 
-2. **Verify configuration:** Restart Mattermost and test file uploads to ensure files are being stored correctly in S3.
+2. **Verify configuration:** Restart Orlu and test file uploads to ensure files are being stored correctly in S3.
 
    See the [file storage configuration settings](/administration-guide/configure/environment-configuration-settings#file-storage) documentation for complete details on all available S3 configuration options.
 
 #### Configure NFS shared storage
 
-As an alternative to Amazon S3 or S3-compatible storage, network-attached storage (NAS) using NFS allows all Mattermost servers to access the same file directory over the network.
+As an alternative to Amazon S3 or S3-compatible storage, network-attached storage (NAS) using NFS allows all Orlu servers to access the same file directory over the network.
 
-1. **Ensure consistent user IDs:** The `mattermost` user must have the same UID and GID on the NFS server and all Mattermost servers.
+1. **Ensure consistent user IDs:** The `orlu` user must have the same UID and GID on the NFS server and all Orlu servers.
 
-   Check the UID/GID on your Mattermost servers:
+   Check the UID/GID on your Orlu servers:
 
    ```bash
-   id mattermost
+   id orlu
    ```
 
-   The output shows something like `uid=500(mattermost) gid=500(mattermost)`. Note these values.
+   The output shows something like `uid=500(orlu) gid=500(orlu)`. Note these values.
 
-   On the NFS server, create the `mattermost` user with matching UID/GID (replace `500` with your actual values):
+   On the NFS server, create the `orlu` user with matching UID/GID (replace `500` with your actual values):
 
    ```bash
-   sudo useradd -r -U -u 500 -M -d /opt/mattermost -s /bin/bash mattermost
+   sudo useradd -r -U -u 500 -M -d /opt/orlu -s /bin/bash orlu
    ```
 
    If the user already exists with a different UID:
 
    ```bash
-   sudo usermod -u 500 mattermost
-   sudo groupmod -g 500 mattermost
+   sudo usermod -u 500 orlu
+   sudo groupmod -g 500 orlu
    ```
 
 2. **Set up NFS server:** Install NFS server packages and configure the shared directory.
@@ -482,28 +482,28 @@ As an alternative to Amazon S3 or S3-compatible storage, network-attached storag
    sudo dnf install nfs-utils
    ```
 
-   Create the shared directory with `mattermost` ownership:
+   Create the shared directory with `orlu` ownership:
 
    ```bash
-   sudo mkdir -p /mnt/mattermost-data
-   sudo chown mattermost:mattermost /mnt/mattermost-data
-   sudo chmod 755 /mnt/mattermost-data
+   sudo mkdir -p /mnt/orlu-data
+   sudo chown orlu:orlu /mnt/orlu-data
+   sudo chmod 755 /mnt/orlu-data
    ```
 
-   Add an entry to `/etc/exports`. Replace `NETWORK/CIDR` with your network range (e.g., `192.168.1.0/24`) and use the `mattermost` UID/GID values:
+   Add an entry to `/etc/exports`. Replace `NETWORK/CIDR` with your network range (e.g., `192.168.1.0/24`) and use the `orlu` UID/GID values:
 
    ```text
-   /mnt/mattermost-data NETWORK/CIDR(rw,sync,anonuid=500,anongid=500)
+   /mnt/orlu-data NETWORK/CIDR(rw,sync,anonuid=500,anongid=500)
    ```
 
    Examples:
 
    ```text
    # For subnet 192.168.1.0/24
-   /mnt/mattermost-data 192.168.1.0/24(rw,sync,anonuid=500,anongid=500)
+   /mnt/orlu-data 192.168.1.0/24(rw,sync,anonuid=500,anongid=500)
 
    # For specific servers only
-   /mnt/mattermost-data 192.168.1.10(rw,sync,anonuid=500,anongid=500) 192.168.1.11(rw,sync,anonuid=500,anongid=500)
+   /mnt/orlu-data 192.168.1.10(rw,sync,anonuid=500,anongid=500) 192.168.1.11(rw,sync,anonuid=500,anongid=500)
    ```
 
    Enable and start the NFS server:
@@ -539,23 +539,23 @@ As an alternative to Amazon S3 or S3-compatible storage, network-attached storag
    sudo firewall-cmd --reload
    ```
 
-3. **Mount NFS on Mattermost servers:** Install NFS client packages and mount the share on each Mattermost server.
+3. **Mount NFS on Orlu servers:** Install NFS client packages and mount the share on each Orlu server.
 
    **Ubuntu/Debian:**
 
    ```bash
    sudo apt update
    sudo apt install nfs-common
-   sudo mkdir -p /opt/mattermost/data
-   sudo mount -t nfs -o rw,hard NFS_SERVER_IP:/mnt/mattermost-data /opt/mattermost/data
+   sudo mkdir -p /opt/orlu/data
+   sudo mount -t nfs -o rw,hard NFS_SERVER_IP:/mnt/orlu-data /opt/orlu/data
    ```
 
    **RHEL/CentOS/Rocky Linux:**
 
    ```bash
    sudo dnf install nfs-utils
-   sudo mkdir -p /opt/mattermost/data
-   sudo mount -t nfs -o rw,hard NFS_SERVER_IP:/mnt/mattermost-data /opt/mattermost/data
+   sudo mkdir -p /opt/orlu/data
+   sudo mount -t nfs -o rw,hard NFS_SERVER_IP:/mnt/orlu-data /opt/orlu/data
    ```
 
    Replace `NFS_SERVER_IP` with your NFS server's IP address.
@@ -563,53 +563,53 @@ As an alternative to Amazon S3 or S3-compatible storage, network-attached storag
    Verify the mount shows correct ownership:
 
    ```bash
-   df -h /opt/mattermost/data
-   ls -ld /opt/mattermost/data
+   df -h /opt/orlu/data
+   ls -ld /opt/orlu/data
    ```
 
-4. **Configure automatic mounting:** Add to `/etc/fstab` on each Mattermost server:
+4. **Configure automatic mounting:** Add to `/etc/fstab` on each Orlu server:
 
    ```text
-   NFS_SERVER_IP:/mnt/mattermost-data /opt/mattermost/data nfs rw,hard 0 0
+   NFS_SERVER_IP:/mnt/orlu-data /opt/orlu/data nfs rw,hard 0 0
    ```
 
    Example:
 
    ```text
-   192.168.1.100:/mnt/mattermost-data /opt/mattermost/data nfs rw,hard 0 0
+   192.168.1.100:/mnt/orlu-data /opt/orlu/data nfs rw,hard 0 0
    ```
 
    <Note>
 
-   The `hard` option causes I/O operations to block until NFS recovers, which protects against partial writes and file corruption during transient network or NFS server outages. If availability is more important than data integrity for your deployment, you can use `soft` to let operations time out instead, but this can return I/O errors to Mattermost during transient issues and risks file corruption, so it's not recommended for shared application data.
+   The `hard` option causes I/O operations to block until NFS recovers, which protects against partial writes and file corruption during transient network or NFS server outages. If availability is more important than data integrity for your deployment, you can use `soft` to let operations time out instead, but this can return I/O errors to Orlu during transient issues and risks file corruption, so it's not recommended for shared application data.
 
    </Note>
 
 5. **Test file access:** Verify write permissions from each server:
 
    ```bash
-   sudo -u mattermost touch /opt/mattermost/data/test-$(hostname)
-   ls -l /opt/mattermost/data/
+   sudo -u orlu touch /opt/orlu/data/test-$(hostname)
+   ls -l /opt/orlu/data/
    ```
 
-   Files should be visible on all servers with `mattermost:mattermost` ownership.
+   Files should be visible on all servers with `orlu:orlu` ownership.
 
-6. **Configure Mattermost:** Set the file storage directory:
+6. **Configure Orlu:** Set the file storage directory:
 
    ```bash
-   sudo -u mattermost /opt/mattermost/bin/mmctl --local config set FileSettings.Directory /opt/mattermost/data
+   sudo -u orlu /opt/orlu/bin/mmctl --local config set FileSettings.Directory /opt/orlu/data
    ```
 
-7. **Restart Mattermost:** Apply the configuration on all servers:
+7. **Restart Orlu:** Apply the configuration on all servers:
 
    ```bash
-   sudo systemctl restart mattermost
+   sudo systemctl restart orlu
    ```
 
-8. **Verify:** Check that Mattermost creates directories in shared storage:
+8. **Verify:** Check that Orlu creates directories in shared storage:
 
    ```bash
-   ls -la /opt/mattermost/data/
+   ls -la /opt/orlu/data/
    ```
 
    You should see directories like `users`, `teams`, etc. Test file uploads to confirm files are accessible across all servers.
@@ -619,13 +619,13 @@ As an alternative to Amazon S3 or S3-compatible storage, network-attached storag
 If you need to migrate existing files from local storage to S3 or NFS, the migration process is beyond the scope of this document. However, the general approach involves:
 
 1. Setting up your new shared storage (S3 or NFS)
-2. Copying all files from the local directory (typically `/opt/mattermost/data`) to the new storage location
-3. Updating the Mattermost configuration to point to the new storage
+2. Copying all files from the local directory (typically `/opt/orlu/data`) to the new storage location
+3. Updating the Orlu configuration to point to the new storage
 4. Verifying that all files are accessible
 
 ### Database
 
-In a high availability deployment, the database requires careful configuration to ensure optimal performance and reliability. Mattermost supports using read replicas to distribute database load and search replicas to isolate search queries.
+In a high availability deployment, the database requires careful configuration to ensure optimal performance and reliability. Orlu supports using read replicas to distribute database load and search replicas to isolate search queries.
 
 <Warning>
 
@@ -639,7 +639,7 @@ Additionally, incorrect connection pool settings, missing vacuuming configuratio
 
 #### Understanding database query distribution
 
-Mattermost distributes database queries across your database infrastructure as follows:
+Orlu distributes database queries across your database infrastructure as follows:
 
 - **Write requests** and some specific read requests are sent to the primary database
 - **Read requests** (excluding those that must go to the primary) are distributed among available read replicas. If no read replicas are configured, these are sent to the primary
@@ -658,13 +658,13 @@ Amazon Aurora PostgreSQL provides managed database service with built-in high av
 - The cluster provides a **reader endpoint** that load balances across available read replicas
 - Aurora handles automatic failover, promoting a replica to primary when needed
 
-**Configure Mattermost for Aurora:**
+**Configure Orlu for Aurora:**
 
 1. **Configure the primary database connection:** Point the DataSource to the Aurora cluster writer endpoint (not individual instance endpoints):
 
    ```bash
    # Use the cluster writer endpoint for the primary connection
-   mmctl config set SqlSettings.DataSource "postgres://username:password@your-cluster.cluster-xxxxx.region.rds.amazonaws.com:5432/mattermost?sslmode=require&connect_timeout=10"
+   mmctl config set SqlSettings.DataSource "postgres://username:password@your-cluster.cluster-xxxxx.region.rds.amazonaws.com:5432/orlu?sslmode=require&connect_timeout=10"
    ```
 
    <Important>
@@ -673,7 +673,7 @@ Amazon Aurora PostgreSQL provides managed database service with built-in high av
 
    </Important>
 
-2. **Configure read replicas:** Mattermost supports two ways to point `DataSourceReplicas` at your Aurora readers. Both are valid. Choose based on how often your set of reader instances changes.
+2. **Configure read replicas:** Orlu supports two ways to point `DataSourceReplicas` at your Aurora readers. Both are valid. Choose based on how often your set of reader instances changes.
 
    **Option A: Aurora cluster reader endpoint.** Add the reader endpoint as a single entry, and shorten the connection lifetime so read connections keep spreading across reader instances:
 
@@ -683,7 +683,7 @@ Amazon Aurora PostgreSQL provides managed database service with built-in high av
    {
      "SqlSettings": {
        "DataSourceReplicas": [
-         "postgres://username:password@your-cluster.cluster-ro-xxxxx.region.rds.amazonaws.com:5432/mattermost?sslmode=require&connect_timeout=10"
+         "postgres://username:password@your-cluster.cluster-ro-xxxxx.region.rds.amazonaws.com:5432/orlu?sslmode=require&connect_timeout=10"
        ],
        "ConnMaxLifetimeMilliseconds": 300000
      }
@@ -714,8 +714,8 @@ Amazon Aurora PostgreSQL provides managed database service with built-in high av
    {
      "SqlSettings": {
        "DataSourceReplicas": [
-         "postgres://username:password@your-cluster-instance-1.xxxxx.region.rds.amazonaws.com:5432/mattermost?sslmode=require&connect_timeout=10",
-         "postgres://username:password@your-cluster-instance-2.xxxxx.region.rds.amazonaws.com:5432/mattermost?sslmode=require&connect_timeout=10"
+         "postgres://username:password@your-cluster-instance-1.xxxxx.region.rds.amazonaws.com:5432/orlu?sslmode=require&connect_timeout=10",
+         "postgres://username:password@your-cluster-instance-2.xxxxx.region.rds.amazonaws.com:5432/orlu?sslmode=require&connect_timeout=10"
        ]
      }
    }
@@ -728,8 +728,8 @@ Amazon Aurora PostgreSQL provides managed database service with built-in high av
    rm /tmp/replica-config.json
    ```
 
-   - **Pros:** Mattermost rotates read queries across the entries one query at a time, which spreads load more evenly than the reader endpoint, regardless of connection lifetime.
-   - **Cons:** The list must be updated every time a reader instance is added, removed, or replaced. New readers receive no traffic until they're added, so this option doesn't work with Aurora Replica Auto Scaling. Mattermost marks a replica offline only after a connection error, not a timeout, and sends reads to the primary only when every listed replica is offline. A reader that becomes unresponsive stays in rotation, and the queries sent to it wait until the [query timeout](/administration-guide/configure/environment-configuration-settings#query-timeout) expires. Each entry also gets its own connection pool, so connection counts grow with the number of readers.
+   - **Pros:** Orlu rotates read queries across the entries one query at a time, which spreads load more evenly than the reader endpoint, regardless of connection lifetime.
+   - **Cons:** The list must be updated every time a reader instance is added, removed, or replaced. New readers receive no traffic until they're added, so this option doesn't work with Aurora Replica Auto Scaling. Orlu marks a replica offline only after a connection error, not a timeout, and sends reads to the primary only when every listed replica is offline. A reader that becomes unresponsive stays in rotation, and the queries sent to it wait until the [query timeout](/administration-guide/configure/environment-configuration-settings#query-timeout) expires. Each entry also gets its own connection pool, so connection counts grow with the number of readers.
 
    Use Option A if your reader instances change over time or you use Aurora Replica Auto Scaling. Use Option B if your set of reader instances is fixed and you need the most even read load.
 
@@ -741,7 +741,7 @@ Amazon Aurora PostgreSQL provides managed database service with built-in high av
    mmctl config set SqlSettings.MaxIdleConns 50
    ```
 
-   The recommended ratio is 2:1 (MaxOpenConns:MaxIdleConns). These settings apply **per data source, per Mattermost server node**, not as a cluster-wide total: each node opens its own connection pool, sized to `MaxOpenConns`, for the primary database and for each entry in `DataSourceReplicas` and `DataSourceSearchReplicas`.
+   The recommended ratio is 2:1 (MaxOpenConns:MaxIdleConns). These settings apply **per data source, per Orlu server node**, not as a cluster-wide total: each node opens its own connection pool, sized to `MaxOpenConns`, for the primary database and for each entry in `DataSourceReplicas` and `DataSourceSearchReplicas`.
 
    A single reader endpoint entry gets a single pool, no matter how many reader instances sit behind it. If you replace several reader instance entries with one reader endpoint entry, raise `MaxOpenConns` and `MaxIdleConns` to keep the same read capacity. For example, replacing 3 instance entries at `MaxOpenConns` 100 needs `MaxOpenConns` 300 to allow the same 300 read connections per node. Because the primary uses the same setting, also confirm the writer's `max_connections` can handle the higher value.
 
@@ -751,13 +751,13 @@ Amazon Aurora PostgreSQL provides managed database service with built-in high av
 
    For example, with one primary and two reader instance entries, each node has 3 data sources. Across a 3-node cluster, at the default `MaxOpenConns` of 100, that's 3 x 3 x 100 = 900 possible connections.
 
-4. **Verify database configuration:** Restart Mattermost and check that database connections are healthy:
+4. **Verify database configuration:** Restart Orlu and check that database connections are healthy:
 
    ```bash
-   sudo systemctl restart mattermost
+   sudo systemctl restart orlu
 
    # Check logs for database connection messages
-   sudo journalctl -u mattermost -n 100
+   sudo journalctl -u orlu -n 100
    ```
 
 Amazon RDS and Aurora expose PostgreSQL configuration through DB parameter groups (RDS) and DB cluster parameter groups (Aurora), which let you tune memory, replication, and other settings. Aurora's defaults are generally well-tuned for most workloads. Monitor performance using Amazon CloudWatch and the RDS Performance Insights feature.
@@ -834,21 +834,21 @@ For self-managed PostgreSQL deployments, you have full control over database con
    SELECT client_addr, state, sync_state FROM pg_stat_replication;
    ```
 
-**Configure Mattermost for self-managed PostgreSQL:**
+**Configure Orlu for self-managed PostgreSQL:**
 
 1. **Configure database connections** using mmctl or environment variables:
 
    ```bash
    # Primary database connection
-   mmctl config set SqlSettings.DataSource "postgres://mattermost_user:password@primary-db.example.com:5432/mattermost?sslmode=require&connect_timeout=10"
+   mmctl config set SqlSettings.DataSource "postgres://orlu_user:password@primary-db.example.com:5432/orlu?sslmode=require&connect_timeout=10"
 
    # Read replica connections - create a configuration patch file
    cat > /tmp/replica-config.json <<'EOF'
    {
      "SqlSettings": {
        "DataSourceReplicas": [
-         "postgres://mattermost_user:password@replica1-db.example.com:5432/mattermost?sslmode=require&connect_timeout=10",
-         "postgres://mattermost_user:password@replica2-db.example.com:5432/mattermost?sslmode=require&connect_timeout=10"
+         "postgres://orlu_user:password@replica1-db.example.com:5432/orlu?sslmode=require&connect_timeout=10",
+         "postgres://orlu_user:password@replica2-db.example.com:5432/orlu?sslmode=require&connect_timeout=10"
        ]
      }
    }
@@ -865,14 +865,14 @@ For self-managed PostgreSQL deployments, you have full control over database con
    mmctl config set SqlSettings.MaxIdleConns 50
    ```
 
-2. **Apply configuration changes** without restarting Mattermost (if already running):
+2. **Apply configuration changes** without restarting Orlu (if already running):
 
    Go to **System Console > Environment > Web Server**, then select **Reload Configuration from Disk**, followed by **System Console > Environment > Database** and select **Recycle Database Connections**.
 
-   Alternatively, restart the Mattermost service:
+   Alternatively, restart the Orlu service:
 
    ```bash
-   sudo systemctl restart mattermost
+   sudo systemctl restart orlu
    ```
 
 **Recommended PostgreSQL configuration settings:**
@@ -891,7 +891,7 @@ Add or modify the following settings:
 ```ini
 # Connection settings
 # Adjust based on your hardware - this is for r5.xlarge or equivalent
-# Coordinate with Mattermost MaxOpenConns setting
+# Coordinate with Orlu MaxOpenConns setting
 max_connections = 1024
 
 # Random page cost - set to 1.1 for SSD storage
@@ -989,7 +989,7 @@ Adjust these values based on your monitoring data. See the [PostgreSQL autovacuu
 
 For large deployments, consider configuring dedicated search replicas to isolate resource-intensive search queries from regular database operations.
 
-Search replicas are PostgreSQL read replicas that are configured in Mattermost specifically to handle search queries:
+Search replicas are PostgreSQL read replicas that are configured in Orlu specifically to handle search queries:
 
 ```bash
 # Configure dedicated search replicas - create a configuration patch file
@@ -997,8 +997,8 @@ cat > /tmp/search-replica-config.json <<'EOF'
 {
   "SqlSettings": {
     "DataSourceSearchReplicas": [
-      "postgres://mattermost_user:password@search-replica1.example.com:5432/mattermost?sslmode=require&connect_timeout=10",
-      "postgres://mattermost_user:password@search-replica2.example.com:5432/mattermost?sslmode=require&connect_timeout=10"
+      "postgres://orlu_user:password@search-replica1.example.com:5432/orlu?sslmode=require&connect_timeout=10",
+      "postgres://orlu_user:password@search-replica2.example.com:5432/orlu?sslmode=require&connect_timeout=10"
     ]
   }
 }
@@ -1058,11 +1058,11 @@ If you need to manually promote a read replica to primary (for maintenance, disa
 
    Use the AWS Console or CLI to promote the read replica to a standalone instance.
 
-3. **Update Mattermost configuration** to point to the new primary:
+3. **Update Orlu configuration** to point to the new primary:
 
    ```bash
    # Update the DataSource to point to the new primary
-   mmctl config set SqlSettings.DataSource "postgres://user:password@new-primary.example.com:5432/mattermost?sslmode=require"
+   mmctl config set SqlSettings.DataSource "postgres://user:password@new-primary.example.com:5432/orlu?sslmode=require"
    ```
 
 4. **Reload configuration without downtime:**
@@ -1079,7 +1079,7 @@ For comprehensive disaster recovery planning:
 - Implement regular database backups using `pg_dump`, `pg_basebackup`, or managed backup services
 - Test restore procedures regularly
 - Document and practice failover procedures
-- Consider cross-region replication for geographic redundancy (note: multi-region Mattermost clusters are not officially supported but can work with proper network configuration)
+- Consider cross-region replication for geographic redundancy (note: multi-region Orlu clusters are not officially supported but can work with proper network configuration)
 
 See the [backup and disaster recovery](/deployment-guide/backup-disaster-recovery) documentation for more information.
 
@@ -1089,7 +1089,7 @@ Once your high availability cluster is deployed and operational, consider these 
 
 **Calls deployment**
 
-If you're using Mattermost Calls for voice and screen sharing communication, review [Calls self-hosted deployment](/deployment-guide/calls/calls-deployment-guide) to plan an appropriately-scaled Calls infrastructure that matches your HA deployment.
+If you're using Orlu Calls for voice and screen sharing communication, review [Calls self-hosted deployment](/deployment-guide/calls/calls-deployment-guide) to plan an appropriately-scaled Calls infrastructure that matches your HA deployment.
 
 **Enterprise search**
 
@@ -1123,14 +1123,14 @@ In short, you should use:
 
 ### State
 
-The Mattermost server is designed to have very little state to allow for horizontal scaling. The items in state considered for scaling Mattermost are listed below:
+The Orlu server is designed to have very little state to allow for horizontal scaling. The items in state considered for scaling Orlu are listed below:
 
 - In memory session cache for quick validation and channel access.
 - In memory online/offline cache for quick response.
 - System configuration file that is loaded and stored in memory.
 - WebSocket connections from clients used to send messages.
 
-When the Mattermost server is configured for high availability, the servers use an inter-node communication protocol on a different listening address to keep the state in sync. When a state changes it is written back to the database and an inter-node message is sent to notify the other servers of the state change. The true state of the items can always be read from the database. Mattermost also uses inter-node communication to forward WebSocket messages to the other servers in the cluster for real-time messages such as "[User X] is typing."
+When the Orlu server is configured for high availability, the servers use an inter-node communication protocol on a different listening address to keep the state in sync. When a state changes it is written back to the database and an inter-node message is sent to notify the other servers of the state change. The true state of the items can always be read from the database. Orlu also uses inter-node communication to forward WebSocket messages to the other servers in the cluster for real-time messages such as "[User X] is typing."
 
 ### Leader election
 
@@ -1140,13 +1140,13 @@ The process is based on a widely used [bully leader election algorithm](https://
 
 <Note>
 
-From Mattermost v11.4, debug-level log messages help identify which node is executing specific Recurring Tasks (Scheduled Posts, Post Reminders, and DND Status Reset). Non-leader nodes log messages like `Skipping scheduled posts job startup since this is not the leader node` to indicate they are correctly deferring execution of these Recurring Tasks to the leader. These are normal operational messages, not errors. These debug messages do not apply to other job types such as Elasticsearch indexing, SAML sync, or LDAP sync. See [Cluster job execution debug messages](/administration-guide/manage/logging#cluster-job-execution-debug-messages) for details.
+From Orlu v11.4, debug-level log messages help identify which node is executing specific Recurring Tasks (Scheduled Posts, Post Reminders, and DND Status Reset). Non-leader nodes log messages like `Skipping scheduled posts job startup since this is not the leader node` to indicate they are correctly deferring execution of these Recurring Tasks to the leader. These are normal operational messages, not errors. These debug messages do not apply to other job types such as Elasticsearch indexing, SAML sync, or LDAP sync. See [Cluster job execution debug messages](/administration-guide/manage/logging#cluster-job-execution-debug-messages) for details.
 
 </Note>
 
 ### Job server
 
-Mattermost runs periodic tasks via the [job server](/administration-guide/configure/experimental-configuration-settings#experimental-job-configuration-settings). These tasks include:
+Orlu runs periodic tasks via the [job server](/administration-guide/configure/experimental-configuration-settings#experimental-job-configuration-settings). These tasks include:
 
 - LDAP sync
 - Data retention
@@ -1172,8 +1172,8 @@ mmctl config set JobSettings.RunScheduler true
 
 <Note>
 
-- We strongly recommend not changing this setting from the default setting of `true` as this prevents the `ClusterLeader` from being able to run the scheduler. As a result, recurring jobs such as LDAP sync, Compliance Export, and data retention will no longer be scheduled. In previous Mattermost Server versions, and this documentation, the instructions stated to run the Job Server with `RunScheduler: false`. The cluster design has evolved and this is no longer the case.
-- From Mattermost v11.4, you can verify that Recurring Tasks (Scheduled Posts, Post Reminders, and DND Status Reset) are running on the correct node by enabling debug logging. Non-leader nodes will log messages indicating they are skipping execution of these specific Recurring Tasks, which is expected behavior. These debug messages don't apply to other job types. See [Cluster job execution debug messages](/administration-guide/manage/logging#cluster-job-execution-debug-messages) for more information.
+- We strongly recommend not changing this setting from the default setting of `true` as this prevents the `ClusterLeader` from being able to run the scheduler. As a result, recurring jobs such as LDAP sync, Compliance Export, and data retention will no longer be scheduled. In previous Orlu Server versions, and this documentation, the instructions stated to run the Job Server with `RunScheduler: false`. The cluster design has evolved and this is no longer the case.
+- From Orlu v11.4, you can verify that Recurring Tasks (Scheduled Posts, Post Reminders, and DND Status Reset) are running on the correct node by enabling debug logging. Non-leader nodes will log messages indicating they are skipping execution of these specific Recurring Tasks, which is expected behavior. These debug messages don't apply to other job types. See [Cluster job execution debug messages](/administration-guide/manage/logging#cluster-job-execution-debug-messages) for more information.
 
 </Note>
 

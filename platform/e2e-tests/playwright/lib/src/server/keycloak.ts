@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {test} from '@playwright/test';
@@ -136,7 +136,7 @@ export async function deleteKeycloakUser(userId: string): Promise<void> {
 }
 
 // Matches the SAML client's clientId in keycloak-realm-export.json.
-const SAML_SERVICE_PROVIDER_ID = 'mattermost';
+const SAML_SERVICE_PROVIDER_ID = 'orlu';
 
 // Fetched by the server itself, so this must resolve inside the Testcontainers network — unlike
 // IdpURL/IdpDescriptorURL below, which the browser follows directly.
@@ -242,7 +242,7 @@ type OpenIdServerConfigOptions = {
 };
 
 /**
- * Points the server at the `mattermost-openid` client provisioned in keycloak-realm-export.json.
+ * Points the server at the `orlu-openid` client provisioned in keycloak-realm-export.json.
  * AuthEndpoint is browser-facing while TokenEndpoint/UserAPIEndpoint are called by the server
  * itself, so they use the Testcontainers alias (see ensureKeycloakRealmFrontendUrl()).
  *

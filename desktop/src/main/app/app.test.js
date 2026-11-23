@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {app} from 'electron';
@@ -92,7 +92,7 @@ describe('main/app/app', () => {
     });
 
     describe('handleAppWillFinishLaunching', () => {
-        const deepLinkURL = 'mattermost://server-1.com';
+        const deepLinkURL = 'orlu://server-1.com';
         const testURL = 'http://server-1.com';
 
         beforeEach(() => {
@@ -215,7 +215,7 @@ describe('main/app/app', () => {
             expect(CertificateStore.save).toHaveBeenCalled();
         });
 
-        it('should load URL using MattermostWebContentsView when trusting certificate', async () => {
+        it('should load URL using OrluWebContentsView when trusting certificate', async () => {
             MessageModal.showMessageModal.mockResolvedValue({response: 0});
             await handleAppCertificateError(event, webContents, testURL, 'error-1', certificate, callback);
             expect(callback).toHaveBeenCalledWith(true);

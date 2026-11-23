@@ -1,10 +1,10 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {execFile, execFileSync} from 'node:child_process';
 import {promisify} from 'node:util';
 
-import {MATTERMOST_FIXED_HOST_PORT, TESTCONTAINERS_LABEL_KEY, TESTCONTAINERS_LABEL_VALUE} from './constants';
+import {ORLU_FIXED_HOST_PORT, TESTCONTAINERS_LABEL_KEY, TESTCONTAINERS_LABEL_VALUE} from './constants';
 import {logTestcontainers} from './log';
 
 const execFileAsync = promisify(execFile);
@@ -21,7 +21,7 @@ export async function removeOrphanedServerContainers(keepId?: string): Promise<v
         'ps',
         '--no-trunc',
         '--filter',
-        `publish=${MATTERMOST_FIXED_HOST_PORT}`,
+        `publish=${ORLU_FIXED_HOST_PORT}`,
         '--filter',
         STACK_LABEL_FILTER,
         '--format',
@@ -37,7 +37,7 @@ export async function removeOrphanedServerContainers(keepId?: string): Promise<v
         await execFileAsync('docker', ['rm', '-f', id]);
         logTestcontainers(
             `removed orphaned server container ${name} (${id.slice(0, 12)}, ${status}) holding port ` +
-                `${MATTERMOST_FIXED_HOST_PORT}; left by an interrupted run.`,
+                `${ORLU_FIXED_HOST_PORT}; left by an interrupted run.`,
         );
     }
 }

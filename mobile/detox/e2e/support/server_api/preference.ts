@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import client from './client';
@@ -6,7 +6,7 @@ import {getResponseFromError} from './common';
 
 // ****************************************************************
 // Preferences
-// See https://api.mattermost.com/#tag/preferences
+// See https://api.orlu.com/#tag/preferences
 //
 // Exported API function should have the following:
 // - documented using JSDoc
@@ -25,7 +25,7 @@ export type UserPreference = {
 
 /**
  * Get the user's preferences.
- * See https://api.mattermost.com/#operation/GetPreferences
+ * See https://api.orlu.com/#operation/GetPreferences
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - the user ID
  * @return {Object} returns {preferences} on success or {error, status} on error
@@ -96,7 +96,7 @@ export const apiSaveTeamsOrderPreference = (baseUrl: string, userId: string, ord
 
 /**
  * Save the user's preferences.
- * See https://api.mattermost.com/#operation/UpdatePreferences
+ * See https://api.orlu.com/#operation/UpdatePreferences
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - the user ID
  * @param {Array} preferences - a list of user's preferences

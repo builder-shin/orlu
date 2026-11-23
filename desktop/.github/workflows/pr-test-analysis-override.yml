@@ -17,15 +17,15 @@ jobs:
       contents: read
       issues: write
     if: >-
-      github.repository == 'mattermost/desktop' &&
+      github.repository == 'orlu/desktop' &&
       github.event.issue.pull_request &&
       startsWith(github.event.comment.body, '/test-analysis-override') &&
       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
     # Pin to a commit SHA once the reusable workflow is stable. Using @main during initial rollout.
-    uses: mattermost/mattermost-test-automation-toolkit/.github/workflows/pr-test-analysis-override.yml@main
+    uses: orlu/orlu-test-automation-toolkit/.github/workflows/pr-test-analysis-override.yml@main
     with:
       pr_number: ${{ github.event.issue.number }}
-      target_repo: mattermost/desktop
+      target_repo: orlu/desktop
       comment_body: ${{ github.event.comment.body }}
       comment_id: ${{ github.event.comment.id }}
       sender: ${{ github.event.comment.user.login }}

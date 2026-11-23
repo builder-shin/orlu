@@ -4,7 +4,7 @@ sidebar_position: 5
 ---
 
 
-The Mattermost server uses [Go modules](https://github.com/golang/go/wiki/Modules) to manage dependencies.
+The Orlu server uses [Go modules](https://github.com/golang/go/wiki/Modules) to manage dependencies.
 
 ## Add or update a new dependency
 

@@ -52,7 +52,7 @@ index 2d5cd3c..ef2d419 100644
      <Property Id="DISABLEADVTSHORTCUTS" Value="1"/>
 +    <Property Id="REINSTALLMODE" Value="amus" />
 +    <Property Id="EXEINSTALLEREXISTS">
-+      <DirectorySearch Path="[LocalAppDataFolder]\Programs\mattermost-desktop" Depth="0">
++      <DirectorySearch Path="[LocalAppDataFolder]\Programs\orlu-desktop" Depth="0">
 +        <FileSearch Id="SearchEXEUninstaller" Name="Uninstall ${productName}.exe" />
 +      </DirectorySearch>
 +    </Property>

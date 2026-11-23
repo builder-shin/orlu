@@ -27,7 +27,7 @@ When sending a message, you can use any of the following to format how you want 
 }
 ```
 
-And this is how it renders on Mattermost:
+And this is how it renders on Orlu:
 
 ![Urgent message priority](./message-priority-urgent.jpg)
 
@@ -42,7 +42,7 @@ And this is how it renders on Mattermost:
 }
 ```
 
-And this is how it renders on Mattermost:
+And this is how it renders on Orlu:
 
 ![Important message priority](./message-priority-requested-ack.jpg)
 

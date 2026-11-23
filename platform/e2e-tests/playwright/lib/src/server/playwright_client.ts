@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {Client4} from '@mattermost/client';
@@ -17,7 +17,7 @@ import {getFileFromAsset} from '@/file';
 
 /**
  * Client4 extended with Playwright test-setup helpers.
- * Prefer not adding general Mattermost API wrappers here — keep those on Client4 —
+ * Prefer not adding general Orlu API wrappers here — keep those on Client4 —
  * except for test-only compatibility shims needed against older server images.
  */
 export class PlaywrightClient4 extends Client4 {

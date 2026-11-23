@@ -148,7 +148,7 @@ Release flow: `release-X.Y` branch → `release.sh start` (first RC) → push ta
 Every source file must start with:
 
 ```
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 ```
 

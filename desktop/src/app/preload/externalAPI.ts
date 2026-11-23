@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {IpcRendererEvent} from 'electron';
@@ -197,14 +197,14 @@ window.addEventListener('focus', () => {
     shouldSecureInput(document.activeElement, true);
 });
 
-// exit fullscreen embedded elements like youtube - https://mattermost.atlassian.net/browse/MM-19226
+// exit fullscreen embedded elements like youtube - https://orlu.atlassian.net/browse/MM-19226
 ipcRenderer.on('exit-fullscreen', () => {
     if (document.fullscreenElement && document.fullscreenElement.nodeName.toLowerCase() === 'iframe') {
         document.exitFullscreen();
     }
 });
 
-// mattermost-webapp is SPA. So cache is not cleared due to no navigation.
+// orlu-webapp is SPA. So cache is not cleared due to no navigation.
 // We needed to manually clear cache to free memory in long-term-use.
 // http://seenaburns.com/debugging-electron-memory-usage/
 const CLEAR_CACHE_INTERVAL = 6 * 60 * 60 * 1000; // 6 hours

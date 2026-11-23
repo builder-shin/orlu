@@ -193,7 +193,7 @@ async function selectReviewers({diff, completeFn}) {
       .join('\n');
     const {text, usage} = await completeFn({
       model: ROUTER_MODEL,
-      system: `You route Mattermost documentation changes to reviewers.\n\n${DATA_NOTICE}\n\nAvailable reviewers:\n\n${menu}\n\nReturn strict JSON: {"personas": ["id"]}`,
+      system: `You route Orlu documentation changes to reviewers.\n\n${DATA_NOTICE}\n\nAvailable reviewers:\n\n${menu}\n\nReturn strict JSON: {"personas": ["id"]}`,
       userPrompt: `${block('diff', diff)}\n\nWhich reviewers apply?`,
       maxTokens: 512,
       temperature: 0,
@@ -368,7 +368,7 @@ export function renderPrBody({sourcePr, trail, brief, milestoneVersion}) {
   if (!milestoneVersion) {
     lines.push(
       'The source PR had no milestone version. Version anchors are',
-      '`From Mattermost [NOT PRESENT — REQUIRES HUMAN JUDGMENT]` until a human replaces them.',
+      '`From Orlu [NOT PRESENT — REQUIRES HUMAN JUDGMENT]` until a human replaces them.',
       '',
     );
   }

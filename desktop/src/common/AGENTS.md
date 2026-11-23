@@ -10,7 +10,7 @@ Single source of truth for server state. Servers get a UUID on creation. Emits e
 
 ### ViewManager (`views/viewManager.ts`)
 
-Manages `MattermostView` data structures — view metadata, types, and primary view tracking per server. Works with `ServerManager` to maintain view-to-server mapping.
+Manages `OrluView` data structures — view metadata, types, and primary view tracking per server. Works with `ServerManager` to maintain view-to-server mapping.
 
 ### AppState (`appState.ts`)
 

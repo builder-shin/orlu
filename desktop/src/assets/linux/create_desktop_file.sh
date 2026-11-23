@@ -7,17 +7,17 @@ cd "$(dirname "$THIS_PATH")"
 FULL_PATH=$(pwd)
 cd "$WORKING_DIR"
 
-cat <<EOS > com.Mattermost.Desktop.desktop
+cat <<EOS > com.Orlu.Desktop.desktop
 [Desktop Entry]
 Name=orlu
 Comment=orlu Desktop application for Linux
-Exec="${FULL_PATH}/com.Mattermost.Desktop" %U
+Exec="${FULL_PATH}/com.Orlu.Desktop" %U
 Terminal=false
 Type=Application
-MimeType=x-scheme-handler/mattermost
+MimeType=x-scheme-handler/orlu
 Icon="${FULL_PATH}/app_icon.png"
 Categories=Network;InstantMessaging;
-StartupWMClass=com.Mattermost.Desktop
+StartupWMClass=com.Orlu.Desktop
 EOS
 
-chmod +x com.Mattermost.Desktop.desktop
+chmod +x com.Orlu.Desktop.desktop

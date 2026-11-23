@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import fs from 'node:fs';
@@ -6,7 +6,7 @@ import path from 'node:path';
 
 import chalk from 'chalk';
 
-import {MATTERMOST_SERVER_IMAGE} from './containers/default_images';
+import {ORLU_SERVER_IMAGE} from './containers/default_images';
 import {logTestcontainers} from './containers/log';
 
 const ENV_FILE_PATH = path.resolve(process.cwd(), '.env.testcontainers');
@@ -103,7 +103,7 @@ export function getUpgradeFromServerImage(): string {
         throw new Error(
             chalk.red(
                 `${UPGRADE_FROM_SERVER_IMAGE_ENV} must be set to run the upgrade-from project. ` +
-                    `Example: ${UPGRADE_FROM_SERVER_IMAGE_ENV}=mattermostdevelopment/mattermost-enterprise-edition:release-11.9 npm run test:upgrade:from`,
+                    `Example: ${UPGRADE_FROM_SERVER_IMAGE_ENV}=orludevelopment/orlu-enterprise-edition:release-11.9 npm run test:upgrade:from`,
             ),
         );
     }
@@ -115,7 +115,7 @@ export function getUpgradeFromServerImage(): string {
  * running from-image persisted in `.env.testcontainers`.
  */
 export function getUpgradeToServerImage(): string {
-    return process.env.SERVER_IMAGE?.trim() || MATTERMOST_SERVER_IMAGE;
+    return process.env.SERVER_IMAGE?.trim() || ORLU_SERVER_IMAGE;
 }
 
 /**
@@ -167,11 +167,11 @@ export function assertUpgradeToRequiresPriorFromRun(): void {
     }
 }
 
-/** Called when upgrade-to phase cannot adopt a live Mattermost container (see startStack). */
+/** Called when upgrade-to phase cannot adopt a live Orlu container (see startStack). */
 export function upgradeToStackNotRunningError(): Error {
     return new Error(
         chalk.red(
-            'The Mattermost container from upgrade-from is not running, so upgrade-to cannot adopt the stack.\n' +
+            'The Orlu container from upgrade-from is not running, so upgrade-to cannot adopt the stack.\n' +
                 'Do not run "npm run testcontainers:down" between the two phases.\n' +
                 'Recover with:\n' +
                 '  npm run testcontainers:down\n' +

@@ -2,11 +2,11 @@
 title: "MVP"
 ---
 
-Hundreds of developers around the world contribute to Mattermost open source projects. Our Hall of Fame honors the best of the best.
+Hundreds of developers around the world contribute to Orlu open source projects. Our Hall of Fame honors the best of the best.
 
 ![MVP Award](/img/mvp_award.png)
 
-The title of “Most Valued Professional” is awarded to an outstanding contributor for a key Mattermost release.
+The title of “Most Valued Professional” is awarded to an outstanding contributor for a key Orlu release.
 
 | Version | Release date       | MVP                                                                               |
 |---------|--------------------|-----------------------------------------------------------------------------------|

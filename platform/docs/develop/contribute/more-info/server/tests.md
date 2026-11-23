@@ -12,13 +12,13 @@ A flaky test is one that exhibits both passing and failing results when run mult
    - If the test is new, fix the flakiness in your PR before merging
 
 2. **For Existing Flaky Tests**
-   - Create a JIRA ticket titled "Flaky Test: \{TestName\}", e.g. "Flaky Test: TestGetMattermostLog"
+   - Create a JIRA ticket titled "Flaky Test: \{TestName\}", e.g. "Flaky Test: TestGetOrluLog"
    - Copy the test failure message into the JIRA ticket description
    - Add the `flaky-test` and `triage-global` labels
    - Create a PR to skip the test by adding:
 
      ```go
-     t.Skip("https://mattermost.atlassian.net/browse/MM-XXXXX")
+     t.Skip("https://orlu.atlassian.net/browse/MM-XXXXX")
      ```
 
      where MM-XXXXX is your JIRA ticket number

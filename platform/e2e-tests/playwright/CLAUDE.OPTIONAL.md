@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Purpose
 
-This is the Playwright E2E testing suite for Mattermost. It contains end-to-end tests for validating the Mattermost web application functionality using the Playwright testing framework.
+This is the Playwright E2E testing suite for Orlu. It contains end-to-end tests for validating the Orlu web application functionality using the Playwright testing framework.
 
 ## Key Commands
 
@@ -87,7 +87,7 @@ npm run show-report
 ### Key Components
 
 1. **`lib/` Directory**: Contains the shared library (`@mattermost/playwright-lib`) that provides:
-    - Page objects for Mattermost UI pages
+    - Page objects for Orlu UI pages
     - Component abstractions for UI elements
     - Test utilities and fixtures
     - Server setup and management functions
@@ -128,7 +128,7 @@ npm run show-report
 
 Tests can be configured through environment variables:
 
-- `PW_BASE_URL` - Mattermost server URL (default: http://localhost:8065)
+- `PW_BASE_URL` - Orlu server URL (default: http://localhost:8065)
 - `PW_ADMIN_USERNAME` - Admin username (default: sysadmin)
 - `PW_ADMIN_PASSWORD` - Admin password (default: Sys@dmin-sample1)
 - `PW_HEADLESS` - Run tests headless (default: true)
@@ -139,12 +139,12 @@ Tests can be configured through environment variables:
 - `PW_USE_TESTCONTAINERS` - Selects `testcontainers` mode, see Server Setup below (default: false)
 - `PW_TESTCONTAINERS_SERVICES` - Comma-separated additional services to start, e.g. `minio,openldap` (default: `minio,openldap,keycloak,elasticsearch`; set to an empty string to start none)
 - `PW_TESTCONTAINERS_REUSE` - Reuse containers across repeated local runs instead of recreating them; tear down explicitly with `npm run testcontainers:down` (default: true)
-- `SERVER_IMAGE` - Mattermost server image `testcontainers` mode starts (default: `mattermostdevelopment/mattermost-enterprise-edition:master`)
+- `SERVER_IMAGE` - Orlu server image `testcontainers` mode starts (default: `orludevelopment/orlu-enterprise-edition:master`)
 - `MM_ENV` - Comma-separated `KEY=VALUE` server config overrides for `testcontainers` mode (default: none)
 
 ## Server Setup
 
-Before running tests, a Mattermost server must be available. Two options:
+Before running tests, a Orlu server must be available. Two options:
 
 1. **Run from source**:
 

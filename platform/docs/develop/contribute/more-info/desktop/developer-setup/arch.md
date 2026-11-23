@@ -1,6 +1,6 @@
 ---
 ---
-**NOTE:** We don't officially support Arch Linux for use with the Mattermost Desktop App. The provided guide is unofficial.
+**NOTE:** We don't officially support Arch Linux for use with the Orlu Desktop App. The provided guide is unofficial.
 
 1. Open a terminal
 2. Install nvm via

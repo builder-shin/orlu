@@ -7,7 +7,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Channels are used to organize conversations across different topics. The channels you're a member of display in the left pane. Learn how to create channels by visiting the [create channels](/end-user-guide/collaborate/create-channels) documentation.
 
-There are 5 types of channels in Mattermost:
+There are 5 types of channels in Orlu:
 
 - [Public channels](#public-channels)
 - [Private channels](#private-channels)
@@ -33,8 +33,8 @@ Private channels are channels for sensitive topics and are only visible to selec
 
 <Note>
 
-- Mattermost Enterprise and Professional customers can restrict channel management to system and channel admins.
-- In a Mattermost Team Edition instance, any member of a private channel can add or remove other members from private channels.
+- Orlu Enterprise and Professional customers can restrict channel management to system and channel admins.
+- In a Orlu Team Edition instance, any member of a private channel can add or remove other members from private channels.
 
 </Note>
 
@@ -48,8 +48,8 @@ Direct messages update the numbered badge count and trigger a notification unles
 
 <Note>
 
-- From Mattermost v10, when sending a direct message, Mattermost warns you that the recipient's availability is set to [Do Not Disturb](/end-user-guide/preferences/set-your-status-availability#set-your-availability), and when the recipient's local time is outside of regular business hours (between 10PM and 6AM). This warning displays directly above the message text field.
-- When a Mattermost user is deactivated in the system, your [direct message channel](/end-user-guide/collaborate/channel-types#direct-message-channels) with that user are [archived](#archived-channels) and marked as read-only. An **Archived** icon <img src={useBaseUrl('/img/ui/archive-outline_F120E.svg')} alt="Archived channels are identified with a File Box icon." className="theme-icon" /> displays next to archived channels.
+- From Orlu v10, when sending a direct message, Orlu warns you that the recipient's availability is set to [Do Not Disturb](/end-user-guide/preferences/set-your-status-availability#set-your-availability), and when the recipient's local time is outside of regular business hours (between 10PM and 6AM). This warning displays directly above the message text field.
+- When a Orlu user is deactivated in the system, your [direct message channel](/end-user-guide/collaborate/channel-types#direct-message-channels) with that user are [archived](#archived-channels) and marked as read-only. An **Archived** icon <img src={useBaseUrl('/img/ui/archive-outline_F120E.svg')} alt="Archived channels are identified with a File Box icon." className="theme-icon" /> displays next to archived channels.
 
 </Note>
 
@@ -57,18 +57,18 @@ Direct messages update the numbered badge count and trigger a notification unles
 
 Group message channels are for conversations between 3 to 7 people. Only members of the conversation can see group messages. Group messages always display a new message badge.
 
-Want to have a group conversation with more than 7 people? [Create a private channel](/end-user-guide/collaborate/create-channels). Alternatively, from Mattermost v9.1, you can [convert group messages to a private channel](/end-user-guide/collaborate/convert-group-messages).
+Want to have a group conversation with more than 7 people? [Create a private channel](/end-user-guide/collaborate/create-channels). Alternatively, from Orlu v9.1, you can [convert group messages to a private channel](/end-user-guide/collaborate/convert-group-messages).
 
 <Note>
 
 - You can start a group message with people on other teams when [unless the system admin has disabled your ability to do so](/administration-guide/configure/site-configuration-settings#enable-users-to-open-direct-message-channels-with).
-- From Mattermost v9.1, group messages increase the numbered badge count and trigger a notification unless the direct message is muted, or your notifications are disabled. Control how you're notified about group message conversations by going to **Settings \> Notifications**. See the [notification documentation](/end-user-guide/preferences/manage-your-notifications) to learn more.
+- From Orlu v9.1, group messages increase the numbered badge count and trigger a notification unless the direct message is muted, or your notifications are disabled. Control how you're notified about group message conversations by going to **Settings \> Notifications**. See the [notification documentation](/end-user-guide/preferences/manage-your-notifications) to learn more.
 - Any group message history you have with a deactivated user remains available [unless your system admin disables your ability to do so](/administration-guide/configure/site-configuration-settings#allow-users-to-view-archived-channels).
 
 </Note>
 
 ## Archived channels
 
-Archived channels are deactivated public, private, direct message, or group message channels that are no longer used. Archived channels are identified with a **File Box** <img src={useBaseUrl('/img/ui/archive-outline_F120E.svg')} alt="Archived channels are identified with a File Box icon." className="theme-icon" /> icon. From Mattermost v11.5, archived private channels are identified with a distinct **Archive Lock** icon to visually differentiate them from archived public channels.
+Archived channels are deactivated public, private, direct message, or group message channels that are no longer used. Archived channels are identified with a **File Box** <img src={useBaseUrl('/img/ui/archive-outline_F120E.svg')} alt="Archived channels are identified with a File Box icon." className="theme-icon" /> icon. From Orlu v11.5, archived private channels are identified with a distinct **Archive Lock** icon to visually differentiate them from archived public channels.
 
 [Archiving a channel](/end-user-guide/collaborate/archive-unarchive-channels#archive-a-channel) marks it read-only to prevent new messages from being sent and preserve channel history. You can continue to access archived channels, unless your system admin has [disabled](/administration-guide/configure/site-configuration-settings#allow-users-to-view-archived-channels) your ability to do so.

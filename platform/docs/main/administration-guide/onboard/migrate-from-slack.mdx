@@ -5,7 +5,7 @@ title: "Slack Migration Guide"
 
 ## Overview
 
-Mattermost provides a reliable migration path from Slack, enabling you to bring your organization’s collaboration history into a secure, self-hosted Mattermost environment. The migration process supports full workspaces, including users, channels and message history, direct messages, and threads so your teams can continue working without losing valuable context.
+Orlu provides a reliable migration path from Slack, enabling you to bring your organization’s collaboration history into a secure, self-hosted Orlu environment. The migration process supports full workspaces, including users, channels and message history, direct messages, and threads so your teams can continue working without losing valuable context.
 
 <Note>
 
@@ -13,14 +13,14 @@ Evaluating the move from Slack? Start with the high-level [migration overview](/
 
 </Note>
 
-This process involves preparing your environment, exporting data from Slack, converting that data into a compatible format, and then importing it into Mattermost.
+This process involves preparing your environment, exporting data from Slack, converting that data into a compatible format, and then importing it into Orlu.
 
-1. [Understand Slack to Mattermost feature mapping](#what-migrates--what-doesnt):
+1. [Understand Slack to Orlu feature mapping](#what-migrates--what-doesnt):
     - Review how workspaces, channels, conversations, posts, users, and integrations migrate.
-2. [Prepare your Mattermost environment](#2-prepare-your-mattermost-environment):
+2. [Prepare your Orlu environment](#2-prepare-your-orlu-environment):
     - Scope history, export size, and attachments.
-    - Confirm infrastructure and Mattermost server settings.
-    - Back up your Mattermost environment before importing.
+    - Confirm infrastructure and Orlu server settings.
+    - Back up your Orlu environment before importing.
 3. [Export data from Slack](#3-export-your-data-from-slack):
     - Generate an export using Slack’s tools and documentation.
     - Identify whether you have a single-workspace or Enterprise Grid export.
@@ -29,7 +29,7 @@ This process involves preparing your environment, exporting data from Slack, con
     - Validate the export, then run `transform slack --dry-run` before the full transform.
     - The full transform produces a JSONL file and a `data/` attachments directory.
     - For multiple exports, transform each archive separately and import them chronologically.
-5. [Package and import the data into Mattermost](#5-package-and-import-into-mattermost):
+5. [Package and import the data into Orlu](#5-package-and-import-into-orlu):
     - Package the transformed data using the [bulk loading](/administration-guide/onboard/bulk-loading-data) documentation.
     - Upload and process the archive with `mmctl`.
 6. [Validate the migration](#6-validate-the-migration):
@@ -40,24 +40,24 @@ Slack’s data control policies and export capabilities can change at any time, 
 
 <Note>
 
-Consider [Mattermost Professional Services](https://mattermost.com/resources/help/services/) if your organization needs support migrating from Slack to Mattermost.
+Consider [Orlu Professional Services](https://mattermost.com/resources/help/services/) if your organization needs support migrating from Slack to Orlu.
 
 </Note>
 
-## 1. Understand Slack to Mattermost feature mapping \{#what-migrates--what-doesnt}
+## 1. Understand Slack to Orlu feature mapping \{#what-migrates--what-doesnt}
 
-The tables below show what comes with you from Slack and what you set up again in Mattermost.
+The tables below show what comes with you from Slack and what you set up again in Orlu.
 
 ### Workspaces and Channels
 
 | Content type | Migrates? | Notes |
 | --- | --- | --- |
-| Enterprise Grid Workspaces | Yes | Map to Mattermost teams. See [Enterprise Grid exports](#enterprise-grid-exports) |
+| Enterprise Grid Workspaces | Yes | Map to Orlu teams. See [Enterprise Grid exports](#enterprise-grid-exports) |
 | Public / private channels | Yes | Archived Slack channels import as archived when timestamps are available |
-| 1:1 DMs | Yes | Map directly to Mattermost direct messages |
-| Group DMs | Yes | Up to 8 members become Mattermost Group Messages; larger groups become private channels |
-| Slack Connect | No | Not migrated as Connect, but channels can be mapped to a single Mattermost team. For Mattermost interoperability afterward, see [Connected workspaces](/administration-guide/onboard/connected-workspaces) |
-| Starred conversations | No | Mattermost allows users to [Save messages](/end-user-guide/collaborate/save-pin-messages) |
+| 1:1 DMs | Yes | Map directly to Orlu direct messages |
+| Group DMs | Yes | Up to 8 members become Orlu Group Messages; larger groups become private channels |
+| Slack Connect | No | Not migrated as Connect, but channels can be mapped to a single Orlu team. For Orlu interoperability afterward, see [Connected workspaces](/administration-guide/onboard/connected-workspaces) |
+| Starred conversations | No | Orlu allows users to [Save messages](/end-user-guide/collaborate/save-pin-messages) |
 
 ### Posts and content
 
@@ -66,11 +66,11 @@ The tables below show what comes with you from Slack and what you set up again i
 | Posts and threads | Yes | Message history and thread replies come with you |
 | File attachments | Yes | Files attached to messages come with you. Posts with many files may be split across replies |
 | Reactions | Yes | Emoji reactions come with the post. Custom emoji images must be readded separately. See [Custom emoji](#custom-emoji) |
-| Channel mentions | Yes | Become Mattermost channel mentions when the channel is included in the export |
+| Channel mentions | Yes | Become Orlu channel mentions when the channel is included in the export |
 | Links to Slack posts | Yes | Original Slack URLs are kept and will work while Slack remains accessible |
 | External links | Yes | Remain unchanged in post content |
 | Standard emoji | Yes | Skin-tone variants are not kept |
-| Custom emoji | No | Add them in Mattermost with the same names. See [Custom emoji](#custom-emoji) |
+| Custom emoji | No | Add them in Orlu with the same names. See [Custom emoji](#custom-emoji) |
 | Canvases | No | Download any you need from the links in `canvases.json` before you leave Slack |
 
 ### Users and bots \{#users-and-bots}
@@ -78,32 +78,32 @@ The tables below show what comes with you from Slack and what you set up again i
 | Content type | Migrates? | Notes |
 | --- | --- | --- |
 | Users | Yes | Name, email, and title come with the user. See [User emails](#user-emails) and [Guest users](#guest-users) |
-| Deactivated or deleted users | Yes | Imported as deactivated Mattermost users, including their channel memberships |
-| Bots | Yes | Must be owned by a Mattermost user via `--bot-owner` flag. See [Useful transform flags](#useful-transform-flags) |
+| Deactivated or deleted users | Yes | Imported as deactivated Orlu users, including their channel memberships |
+| Bots | Yes | Must be owned by a Orlu user via `--bot-owner` flag. See [Useful transform flags](#useful-transform-flags) |
 | User groups | No | Recreate with [Custom Groups](/end-user-guide/collaborate/organize-using-custom-user-groups) |
 | Profile pictures | No | Users add their own picture. See [Manage your profile](/end-user-guide/preferences/manage-your-profile) |
-| Presence | No | Users set [status and availability](/end-user-guide/preferences/set-your-status-availability) in Mattermost |
+| Presence | No | Users set [status and availability](/end-user-guide/preferences/set-your-status-availability) in Orlu |
 | Custom profile fields | No | Recreate them as [user attributes](/administration-guide/manage/admin/user-attributes) |
 
 ### Integrations
 
-Integrations are not included in the Slack export file, so Mattermost has no way to migrate them. Recreate each one in Mattermost using the mapping below. Incoming webhook payloads and custom slash command requests that already use Slack’s format can be reused; point them at the new Mattermost URL.
+Integrations are not included in the Slack export file, so Orlu has no way to migrate them. Recreate each one in Orlu using the mapping below. Incoming webhook payloads and custom slash command requests that already use Slack’s format can be reused; point them at the new Orlu URL.
 
-| Slack integration | Migrates? | Mattermost mapping | What to recreate |
+| Slack integration | Migrates? | Orlu mapping | What to recreate |
 | --- | --- | --- | --- |
-| Slack Marketplace apps | No | [Pre-built plugins](/integrations-guide/popular-integrations), such as Jira, GitHub, GitLab, and Zoom | Install the matching plugin and set up channels, credentials, and notifications again. Use a webhook, slash command, or [custom plugin](/integrations-guide/plugins) when Mattermost has no equivalent |
+| Slack Marketplace apps | No | [Pre-built plugins](/integrations-guide/popular-integrations), such as Jira, GitHub, GitLab, and Zoom | Install the matching plugin and set up channels, credentials, and notifications again. Use a webhook, slash command, or [custom plugin](/integrations-guide/plugins) when Orlu has no equivalent |
 | Custom apps | No | [Plugins](/integrations-guide/plugins) and the [REST API](/integrations-guide/restful-api) | Rebuild the app, including its tokens and where it is installed |
 | Incoming webhooks | No | [Incoming webhooks](/integrations-guide/incoming-webhooks). Payloads are [Slack-compatible](/integrations-guide/incoming-webhooks#slack-compatibility) | Each webhook URL and the channel it posts to |
 | Outgoing webhooks | No | [Outgoing webhooks](/integrations-guide/outgoing-webhooks) | Trigger words, channels, and callback URLs |
-| Slash commands | No | [Built-in](/integrations-guide/built-in-slash-commands) and [custom slash commands](/integrations-guide/slash-commands). Custom command requests are Slack-compatible | Each custom command name, request URL, and channel scope. Use the built-in command when Mattermost already provides one |
+| Slash commands | No | [Built-in](/integrations-guide/built-in-slash-commands) and [custom slash commands](/integrations-guide/slash-commands). Custom command requests are Slack-compatible | Each custom command name, request URL, and channel scope. Use the built-in command when Orlu already provides one |
 | Bot users | No | Bot accounts migrate. See [Users and bots](#users-and-bots). Behavior is a bot account with the REST API or a plugin | What the bot does. Assign an owner with `--bot-owner` |
 | Workflow Builder | No | [Playbooks](/end-user-guide/workflow-automation/workflow-automation-index) for in-channel processes, and [no-code automation](/integrations-guide/no-code-automation) (n8n, Zapier, Make) for multi-app workflows | Triggers, steps, forms, and destinations |
-| Block Kit | No | [Mattermost Blocks](https://docs.mattermost.com/developers/integrate/reference/mm-blocks/) and [interactive dialogs](https://docs.mattermost.com/developers/integrate/plugins/interactive-dialogs/) | Buttons, menus, and forms. Posted message text still imports with the post |
+| Block Kit | No | [Orlu Blocks](https://docs.mattermost.com/developers/integrate/reference/mm-blocks/) and [interactive dialogs](https://docs.mattermost.com/developers/integrate/plugins/interactive-dialogs/) | Buttons, menus, and forms. Posted message text still imports with the post |
 | Events API | No | [Outgoing webhooks](/integrations-guide/outgoing-webhooks) for keyword triggers; plugins or the REST API for other events | The subscriptions and the service that receives them |
 
-## 2. Prepare your Mattermost environment
+## 2. Prepare your Orlu environment
 
-This guide assumes you already have a Mattermost Server ready to accept data. If not, use the [deployment documentation](/deployment-guide/server/deploy-server#deployment-options) together with the guidance below to make informed decisions about your database and file storage infrastructure.
+This guide assumes you already have a Orlu Server ready to accept data. If not, use the [deployment documentation](/deployment-guide/server/deploy-server#deployment-options) together with the guidance below to make informed decisions about your database and file storage infrastructure.
 
 ### Scope the migration
 
@@ -117,13 +117,13 @@ This guide assumes you already have a Mattermost Server ready to accept data. If
 
 - **Test environment**: Always migrate to development or staging first. Most migrations need several iterations.
 - **Operating system**: `mmetl` is supported on Linux and macOS. Windows is not supported. Avoid WSL; filesystem performance is usually too slow for large transforms.
-- **Storage**: Plan for at least three times the Slack export size for the archive, unpacked data, and Mattermost import package.
+- **Storage**: Plan for at least three times the Slack export size for the archive, unpacked data, and Orlu import package.
 - **File store**: Imports into S3-compatible storage typically complete faster than local disk or NFS. Prefer S3 for large imports.
 
-### Mattermost server settings
+### Orlu server settings
 
-- **Fresh server**: The most reliable imports use a fresh Mattermost installation. If importing into an existing server, never import over an existing team.
-- **Server version**: Use the latest supported [Mattermost](/product-overview/mattermost-server-releases) release.
+- **Fresh server**: The most reliable imports use a fresh Orlu installation. If importing into an existing server, never import over an existing team.
+- **Server version**: Use the latest supported [Orlu](/product-overview/orlu-server-releases) release.
 - **Backups**: Back up the database and file store before importing into an existing environment. If an import fails, roll back or reset.
   - If merging multiple Slack workspaces into a single team is the desired end-result, we recommend completing the import to separate teams, validating the results, then using [mmctl](/administration-guide/manage/mmctl-command-line-tool#mmctl-channel-move) to move channels between teams.
 - **Configuration** before import:
@@ -133,11 +133,11 @@ This guide assumes you already have a Mattermost Server ready to accept data. If
   - [`EmailSettings.EnableSignUpWithEmail`](/administration-guide/configure/authentication-configuration-settings#enable-account-creation-with-email) and [`EmailSettings.EnableSignInWithEmail`](/administration-guide/configure/authentication-configuration-settings#enable-sign-in-with-email): both `true`.
   - [`FileSettings.MaxFileSize`](/administration-guide/configure/environment-configuration-settings#maximum-file-size): higher than the largest attachment in the Slack export.
   - [`ElasticsearchSettings.EnableIndexing`](/administration-guide/configure/environment-configuration-settings#enable-elasticsearch-indexing), [`EnableSearching`](/administration-guide/configure/environment-configuration-settings#enable-elasticsearch-for-search-queries), and [`EnableAutocomplete`](/administration-guide/configure/environment-configuration-settings#enable-elasticsearch-for-autocomplete-queries): set to `false` during import. Purge and reindex after import if you use Elasticsearch.
-- **Guest Accounts**: If you will keep Slack guests as Mattermost guests (default `mmetl` behavior), ensure Guest Accounts are licensed and [enabled](/administration-guide/configure/authentication-configuration-settings#enable-guest-access) ([`GuestAccountsSettings.Enable`](/administration-guide/configure/authentication-configuration-settings#enable-guest-access)).
+- **Guest Accounts**: If you will keep Slack guests as Orlu guests (default `mmetl` behavior), ensure Guest Accounts are licensed and [enabled](/administration-guide/configure/authentication-configuration-settings#enable-guest-access) ([`GuestAccountsSettings.Enable`](/administration-guide/configure/authentication-configuration-settings#enable-guest-access)).
 
 ## 3. Export your data from Slack
 
-Mattermost does not export data from Slack for you. Use Slack’s own export tools and documentation:
+Orlu does not export data from Slack for you. Use Slack’s own export tools and documentation:
 
 - [Export your workspace data](https://slack.com/help/articles/201658943-Export-your-workspace-data)
 - [How to read Slack data exports](https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports)
@@ -192,11 +192,11 @@ Use `mmetl transform slack` on this archive (see [Transform](#4-transform-the-ex
 
 Slack Enterprise Grid combines multiple workspaces in one management plane. The export is a single archive with org-level and per-workspace data.
 
-**How data maps to Mattermost**
+**How data maps to Orlu**
 
-- Slack **workspaces** roughly correspond to Mattermost **teams**.
-- Channels in Grid belong to individual workspaces. Shared channels across workspaces must be mapped to a **single** Mattermost team. Mattermost does not support shared channels between teams the way Slack does.
-- For most customers, importing into **one Mattermost team** is simplest. Use **multiple teams** only when you intentionally want workspace separation.
+- Slack **workspaces** roughly correspond to Orlu **teams**.
+- Channels in Grid belong to individual workspaces. Shared channels across workspaces must be mapped to a **single** Orlu team. Orlu does not support shared channels between teams the way Slack does.
+- For most customers, importing into **one Orlu team** is simplest. Use **multiple teams** only when you intentionally want workspace separation.
 - Org-wide DMs that span workspaces are assigned to a single team, and cross-workspace participants import as placeholder accounts; see [What happens to org-wide DMs in an Enterprise Grid export?](#org-wide-dms).
 
 **Typical Grid layout**
@@ -235,7 +235,7 @@ Shared channels often appear at the root; per-workspace data lives under `/teams
 
 ## 4. Transform the export with mmetl
 
-[`mmetl`](https://github.com/mattermost/mmetl) converts a Slack export into Mattermost’s bulk import format: a [JSONL](https://jsonlines.org/) file plus a `data/` directory of attachments.
+[`mmetl`](https://github.com/mattermost/mmetl) converts a Slack export into Orlu’s bulk import format: a [JSONL](https://jsonlines.org/) file plus a `data/` directory of attachments.
 
 1. [Download the latest mmetl release](https://github.com/mattermost/mmetl/releases/) for your OS and architecture.
 2. Run `mmetl help` (or `./mmetl help`) to explore commands.
@@ -252,7 +252,7 @@ Skip this subsection unless you have a Slack **Enterprise Grid** export. Grid ar
 
 `grid-transform` infers each Slack workspace ID from the `teams/<name>/` folders already in the archive and prints the mapping. Shared channels at the archive root are moved into the workspace named on the first post that has a `team` field.
 
-3. [Validate](#validate-the-slack-export) each resulting archive with `transform slack --dry-run`, then transform each one using `--team` for its Mattermost team (that flag is independent of Slack's folder names).
+3. [Validate](#validate-the-slack-export) each resulting archive with `transform slack --dry-run`, then transform each one using `--team` for its Orlu team (that flag is independent of Slack's folder names).
 
 If inference fails, pass `--team-map-path teams.json`:
 
@@ -264,17 +264,17 @@ If inference fails, pass `--team-map-path teams.json`:
 ```
 
 - **Key**: Slack workspace ID as it appears in a message's `team` field (typically `T...`).
-- **Value**: The existing `teams/<name>/` folder in the export. Must match Slack's folder name exactly. This is the output zip name, not the Mattermost `--team` value.
+- **Value**: The existing `teams/<name>/` folder in the export. Must match Slack's folder name exactly. This is the output zip name, not the Orlu `--team` value.
 
 ### 4.2 Validate the Slack export \{#validate-the-slack-export}
 
-For a single-workspace export, use the original zip. For Enterprise Grid, use each per-workspace zip produced by `grid-transform`. Set `--team` to the destination Mattermost team and use the same transform flags you plan to use for the full run (including `--bot-owner` if the export contains bots):
+For a single-workspace export, use the original zip. For Enterprise Grid, use each per-workspace zip produced by `grid-transform`. Set `--team` to the destination Orlu team and use the same transform flags you plan to use for the full run (including `--bot-owner` if the export contains bots):
 
 ``` sh
 ./mmetl transform slack \
   --team my-team \
   --file slack_export.zip \
-  --output mattermost_import.jsonl \
+  --output orlu_import.jsonl \
   --bot-owner admin \
   --dry-run
 ```
@@ -285,7 +285,7 @@ Dry-run parses and transforms the export without writing JSONL or copying attach
 
 Use a small export (or `--skip-attachments`) for the first run so you can learn the flow quickly.
 
-1. Confirm the destination team already exists in Mattermost. The team name must be lowercase and hyphenated (for example, team display name **My Team** to `my-team`). **Allow any user with an account on this server to join this team** must be enabled.
+1. Confirm the destination team already exists in Orlu. The team name must be lowercase and hyphenated (for example, team display name **My Team** to `my-team`). **Allow any user with an account on this server to join this team** must be enabled.
 
 2. Transform:
 
@@ -293,7 +293,7 @@ Use a small export (or `--skip-attachments`) for the first run so you can learn 
 ./mmetl transform slack \
   --team my-team \
   --file slack_export.zip \
-  --output mattermost_import.jsonl \
+  --output orlu_import.jsonl \
   --bot-owner admin
 ```
 
@@ -301,7 +301,7 @@ If any Slack user is missing an email, transform fails unless you pass `--defaul
 
 3. Expected outputs in the working directory:
 
-- `mattermost_import.jsonl`: users, channels, posts, and related records
+- `orlu_import.jsonl`: users, channels, posts, and related records
 - `data/` (or your `--attachments-dir`): attachment files under `bulk-export-attachments/`
 - `transform-slack.log`: INFO-level progress (use `--debug` for more detail). See [Appendix B](#appendix-b-mmetl-parsing-phases) for what each phase means.
 
@@ -323,11 +323,11 @@ If any Slack user is missing an email, transform fails unless you pass `--defaul
 **Recommended incremental approach**
 
 1. Transform and import one channel’s worth of history (or a short time window) with `--skip-attachments`.
-2. Validate in Mattermost.
+2. Validate in Orlu.
 3. Expand to a full workspace export, still without attachments if needed.
 4. Re-run with attachments for the final package.
 
-Bulk import into Mattermost is **idempotent**: re-importing the same posts does not create duplicates. That makes iterative testing safe. Weekly export/transform/import cycles during a phased cutover are a supported pattern.
+Bulk import into Orlu is **idempotent**: re-importing the same posts does not create duplicates. That makes iterative testing safe. Weekly export/transform/import cycles during a phased cutover are a supported pattern.
 
 ### 4.4 Handle multiple exports \{#5-handle-multiple-exports}
 
@@ -337,9 +337,9 @@ Customers often receive several Slack dumps (for example, six archives covering 
 
 - Transform each archive separately into its own `.jsonl` + `data/` tree (or merge carefully only if you understand the bulk format).
 - Import chronologically when practical (newest first).
-- Rely on Mattermost bulk import **idempotency**: overlapping posts with the same author and `create_at` are not duplicated.
+- Rely on Orlu bulk import **idempotency**: overlapping posts with the same author and `create_at` are not duplicated.
 - Keep team names and `--guest-handling` / `--bot-owner` choices consistent across batches.
-- For very large histories, prefer several medium imports over one multi-hundred-GB upload (see [Package and import](#5-package-and-import-into-mattermost)).
+- For very large histories, prefer several medium imports over one multi-hundred-GB upload (see [Package and import](#5-package-and-import-into-orlu)).
 
 ### Useful transform flags
 
@@ -348,12 +348,12 @@ Customers often receive several Slack dumps (for example, six archives covering 
 - `--attachments-dir` / `-d`: Attachments output directory (default `data`).
 - `--default-email-domain <DOMAIN>`: Synthesize missing emails as `username@DOMAIN`. See [User emails](#user-emails).
 - `--skip-empty-emails`: Keep users with empty emails (produces invalid import data you must fix manually). See [User emails](#user-emails).
-- `--discard-invalid-props` / `-p`: Drop posts whose props exceed Mattermost limits.
+- `--discard-invalid-props` / `-p`: Drop posts whose props exceed Orlu limits.
 - `--guest-handling=guest|user|skip`: See [Guest users](#guest-users).
-- `--bot-owner <MATTERMOST_USERNAME>`: Required when the export contains bot users.
+- `--bot-owner <ORLU_USERNAME>`: Required when the export contains bot users.
 - `--debug`: Verbose logging in `transform-slack.log`. See [Appendix B](#appendix-b-mmetl-parsing-phases) for how to read the phases in that log.
 
-## 5. Package and import into Mattermost
+## 5. Package and import into Orlu
 
 When `mmetl` finishes, you should have:
 
@@ -369,33 +369,33 @@ In some cases, depending on the transform configuration, you may need to review 
 Zip them together:
 
 ``` sh
-zip -r mattermost-bulk-import.zip data mattermost_import.jsonl
+zip -r orlu-bulk-import.zip data orlu_import.jsonl
 ```
 
 Validate the export locally:
 
 ``` sh
-mmctl import validate ./mattermost-bulk-import.zip
+mmctl import validate ./orlu-bulk-import.zip
 ```
 
-Then follow the Mattermost **[Bulk loading data](/administration-guide/onboard/bulk-loading-data)** guide to import the zip with `mmctl`. That guide covers authentication, job status, and the full import data format.
+Then follow the Orlu **[Bulk loading data](/administration-guide/onboard/bulk-loading-data)** guide to import the zip with `mmctl`. That guide covers authentication, job status, and the full import data format.
 
 ### 5.3 Choose an upload method \{#choose-an-upload-method}
 
 | Situation | Recommended method |
 | --- | --- |
 | Smaller packages (rough guide: under ~25 GB) | `mmctl import upload`, then `mmctl import process` (see [bulk loading](/administration-guide/onboard/bulk-loading-data#not-using-mmctl-local-mode)) |
-| Large packages (multi-GB / multi-year history, tens of thousands of channels) | Place the zip on the Mattermost server and process **in place**; avoid uploading through the API |
+| Large packages (multi-GB / multi-year history, tens of thousands of channels) | Place the zip on the Orlu server and process **in place**; avoid uploading through the API |
 
 **Large imports (file store / local process)**
 
 For large datasets, copying the file onto the server is usually more reliable than `mmctl import upload`:
 
-1. Copy `mattermost-bulk-import.zip` to the server (for example into the Mattermost `data/import` directory, or another path readable by the server process).
+1. Copy `orlu-bulk-import.zip` to the server (for example into the Orlu `data/import` directory, or another path readable by the server process).
 2. On the server, in [mmctl local mode](/administration-guide/manage/mmctl-command-line-tool#local-mode), process the file directly:
 
 ``` sh
-mmctl import process --bypass-upload ./mattermost-bulk-import.zip --local
+mmctl import process --bypass-upload ./orlu-bulk-import.zip --local
 ```
 
 Notes:
@@ -406,7 +406,7 @@ Notes:
 
 ## 6. Validate the migration
 
-After each import, confirm the job completed and compare representative data in Mattermost with the Slack export. Account for the gaps described in [feature mapping](#what-migrates--what-doesnt) before the production cutover.
+After each import, confirm the job completed and compare representative data in Orlu with the Slack export. Account for the gaps described in [feature mapping](#what-migrates--what-doesnt) before the production cutover.
 
 ### 6.1 Check the import job
 
@@ -463,7 +463,7 @@ commit;
 
 Bulk import (the `mmetl` + `mmctl import` path in this guide) always marks imported user emails as verified. Users do not need a separate email confirmation step.
 
-Imported users receive a generated password they do not know. They activate their accounts by using **Password Reset** on the Mattermost login page with the email address from the import (normally their Slack email).
+Imported users receive a generated password they do not know. They activate their accounts by using **Password Reset** on the Orlu login page with the email address from the import (normally their Slack email).
 
 To move authentication to LDAP or SAML after import, see [mmctl user migrate-auth](/administration-guide/manage/mmctl-command-line-tool#mmctl-user-migrate-auth).
 
@@ -471,7 +471,7 @@ To move authentication to LDAP or SAML after import, see [mmctl user migrate-aut
 
 ### Can I import in batches, or must I import everything at once?
 
-Batches are fine and recommended. Transform and import incrementally; Mattermost bulk import is idempotent. See [Handle multiple exports](#5-handle-multiple-exports).
+Batches are fine and recommended. Transform and import incrementally; Orlu bulk import is idempotent. See [Handle multiple exports](#5-handle-multiple-exports).
 
 ### Do I need to create users before running the import?
 
@@ -479,7 +479,7 @@ No. Users (and bots, with `--bot-owner`) are created from the import file. Creat
 
 ### Do I need to import custom emoji before messages?
 
-No. Reactions are stored by emoji name and can import before the custom emoji exists. Add matching custom emoji whenever convenient; once the name exists in Mattermost, those reactions render. See [Custom emoji](#custom-emoji).
+No. Reactions are stored by emoji name and can import before the custom emoji exists. Add matching custom emoji whenever convenient; once the name exists in Orlu, those reactions render. See [Custom emoji](#custom-emoji).
 
 ### What happens if I run the same import twice?
 
@@ -487,19 +487,19 @@ Duplicate posts are not created. Matching records are skipped or updated per bul
 
 ### What should I do with Slack Connect channels?
 
-There is no Slack Connect migration path: `mmetl` does not map external org membership or Connect semantics. If a Connect channel is present in the export, it may still transform as a normal public or private channel with only members from your workspace. For ongoing cross-organization collaboration in Mattermost, use [Connected workspaces](/administration-guide/onboard/connected-workspaces).
+There is no Slack Connect migration path: `mmetl` does not map external org membership or Connect semantics. If a Connect channel is present in the export, it may still transform as a normal public or private channel with only members from your workspace. For ongoing cross-organization collaboration in Orlu, use [Connected workspaces](/administration-guide/onboard/connected-workspaces).
 
 ### How do I handle a very large import (multiple GB)?
 
-Package with `mmetl`, copy the zip to the Mattermost server, and use `mmctl import process --bypass-upload --local`. See [Choose an upload method](#choose-an-upload-method) and [Bulk loading data](/administration-guide/onboard/bulk-loading-data).
+Package with `mmetl`, copy the zip to the Orlu server, and use `mmctl import process --bypass-upload --local`. See [Choose an upload method](#choose-an-upload-method) and [Bulk loading data](/administration-guide/onboard/bulk-loading-data).
 
 ### Will Slack URLs embedded in messages still work?
 
-Channel mentions are translated to Mattermost `~channel` form when possible. Links to specific Slack posts remain Slack URLs and work while Slack is accessible.
+Channel mentions are translated to Orlu `~channel` form when possible. Links to specific Slack posts remain Slack URLs and work while Slack is accessible.
 
 ### What happens to org-wide DMs in an Enterprise Grid export? \{#org-wide-dms}
 
-`mmetl grid-transform` has no special handling for org-wide conversations. Root-level `dms.json` and `mpims.json` entries follow the same path as every other conversation: `grid-transform` reads the conversation's post files and assigns the whole conversation to the workspace named on the first post that carries a `team` field. A DM that spans two workspaces therefore lands in exactly **one** Mattermost team — it is never split across teams or duplicated into both. Two consequences to plan for:
+`mmetl grid-transform` has no special handling for org-wide conversations. Root-level `dms.json` and `mpims.json` entries follow the same path as every other conversation: `grid-transform` reads the conversation's post files and assigns the whole conversation to the workspace named on the first post that carries a `team` field. A DM that spans two workspaces therefore lands in exactly **one** Orlu team — it is never split across teams or duplicated into both. Two consequences to plan for:
 
 - **Participants from the other workspace become placeholder accounts.** `grid-transform` does not merge user lists between workspaces, so the participant who is not a member of the assigned workspace is missing from that team's `users.json`. `mmetl transform slack` then creates a deactivated placeholder user named after the Slack user ID, with a `<USERID>@local` email address. Correct those addresses before you import; see [User emails](#user-emails).
 - **Unassignable conversations are dropped.** If a conversation's posts carry no `team` field, or the workspace ID is not in the team mapping, `grid-transform` logs an error to `grid-transform-slack.log` and skips it. Skipped conversations are not written to any per-workspace zip, so review that log before you continue rather than relying on the exit code.
@@ -508,7 +508,7 @@ If preserving cross-workspace DM history matters, decide in advance which team s
 
 ### How are Slack guests imported?
 
-By default (`--guest-handling=guest`), Slack guests are exported as Mattermost guests when Guest Accounts are enabled and licensed. Guests with no public/private channel membership are skipped; use `--guest-handling=user` to import those as regular members. See [Guest users](#guest-users).
+By default (`--guest-handling=guest`), Slack guests are exported as Orlu guests when Guest Accounts are enabled and licensed. Guests with no public/private channel membership are skipped; use `--guest-handling=user` to import those as regular members. See [Guest users](#guest-users).
 
 ### What if mmetl suddenly fails to parse an export that used to work?
 
@@ -516,23 +516,23 @@ Slack may have changed the export format. Update `mmetl` from [GitHub Releases](
 
 ### What additional considerations are there for Slack Enterprise Grid?
 
-Use `mmetl grid-transform` to split the archive, then transform each workspace archive separately. `grid-transform` infers workspace IDs from the `teams/<name>/` folders; pass `--team-map-path teams.json` only if inference fails. Shared channels must land in a single Mattermost team. See [Enterprise Grid exports](#enterprise-grid-exports).
+Use `mmetl grid-transform` to split the archive, then transform each workspace archive separately. `grid-transform` infers workspace IDs from the `teams/<name>/` folders; pass `--team-map-path teams.json` only if inference fails. Shared channels must land in a single Orlu team. See [Enterprise Grid exports](#enterprise-grid-exports).
 
 ### Are there features of Slack that are not supported?
 
-See [Slack to Mattermost feature mapping](#what-migrates--what-doesnt). Core collaboration data can be migrated subject to those tables; apps, workflows, and similar integrations must be rebuilt using [Mattermost integrations](/integrations-guide/integrations-guide-index).
+See [Slack to Orlu feature mapping](#what-migrates--what-doesnt). Core collaboration data can be migrated subject to those tables; apps, workflows, and similar integrations must be rebuilt using [Orlu integrations](/integrations-guide/integrations-guide-index).
 
 ## Appendix A: Custom emoji, guests, and user emails \{#appendix}
 
-Custom emoji, guest accounts, and user emails each need a decision during the migration. The Slack export does not bring them across in a form Mattermost can use as-is. Message history can still import while you settle these.
+Custom emoji, guest accounts, and user emails each need a decision during the migration. The Slack export does not bring them across in a form Orlu can use as-is. Message history can still import while you settle these.
 
-- **[Custom emoji](#custom-emoji).** Reactions on imported posts keep the emoji name. Add the image in Mattermost for the reaction to display.
-- **[Guest users](#guest-users).** Decide whether Slack guests become Mattermost guests, regular members, or are left out of the import.
+- **[Custom emoji](#custom-emoji).** Reactions on imported posts keep the emoji name. Add the image in Orlu for the reaction to display.
+- **[Guest users](#guest-users).** Decide whether Slack guests become Orlu guests, regular members, or are left out of the import.
 - **[User emails](#user-emails).** Every imported user needs an email address. Users missing one in the Slack export need an address before import.
 
 ### Custom emoji \{#custom-emoji}
 
-Reactions import with the post, stored by emoji name. Custom emoji images have to be added in Mattermost.
+Reactions import with the post, stored by emoji name. Custom emoji images have to be added in Orlu.
 
 - Standard emoji such as `thumbsup` and `heart` display with no extra setup.
 - Add each custom emoji with the same name, in lowercase. Historical reactions display as soon as that name exists. Add them before or after the message import in the [custom emoji UI](/end-user-guide/collaborate/react-with-emojis-gifs#upload-custom-emojis), or as [`emoji` objects](/administration-guide/onboard/bulk-loading-data#emoji-object) in the bulk import. Turn on [custom emoji](/administration-guide/configure/site-configuration-settings#enable-custom-emoji) in the System Console if needed.
@@ -544,11 +544,11 @@ Set `--guest-handling` on `mmetl transform slack` to choose what happens to Slac
 
 | Mode | What happens |
 | --- | --- |
-| `guest` (default) | They become Mattermost guests, limited to the public and private channels they were in. [Guest Accounts](/administration-guide/onboard/guest-accounts) must be [enabled](/administration-guide/configure/authentication-configuration-settings#enable-guest-access) and licensed. |
+| `guest` (default) | They become Orlu guests, limited to the public and private channels they were in. [Guest Accounts](/administration-guide/onboard/guest-accounts) must be [enabled](/administration-guide/configure/authentication-configuration-settings#enable-guest-access) and licensed. |
 | `user` | They become regular members. |
 | `skip` | They are left out, along with their channel memberships, posts, and reactions. |
 
-A guest who was only in direct or group messages cannot be a Mattermost guest. That account is skipped unless you use `--guest-handling=user`.
+A guest who was only in direct or group messages cannot be a Orlu guest. That account is skipped unless you use `--guest-handling=user`.
 
 ### User emails \{#user-emails}
 
@@ -604,7 +604,7 @@ Large transforms move through four phases. Watch `transform-slack.log` (and cons
    {"level":"info","msg":"Slack Import: Converted channel mentions"}
    ```
 
-4. **Converting post markup**: Slack formatting to Mattermost Markdown; usually the fastest phase.
+4. **Converting post markup**: Slack formatting to Orlu Markdown; usually the fastest phase.
 
    Example (requires `--debug`):
 

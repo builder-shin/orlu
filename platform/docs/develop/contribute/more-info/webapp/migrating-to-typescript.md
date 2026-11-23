@@ -3,9 +3,9 @@ title: "Migrate to Typescript"
 sidebar_position: 9
 ---
 
-The Mattermost team wants to proactively improve the quality, security, and stability of [the code](https://github.com/mattermost/mattermost/tree/master/webapp), and one way to do this is by introducing the usage of type checking. Thus, we have decided to introduce Typescript in our codebase as it's a mature and feature-rich approach. 
+The Orlu team wants to proactively improve the quality, security, and stability of [the code](https://github.com/mattermost/mattermost/tree/master/webapp), and one way to do this is by introducing the usage of type checking. Thus, we have decided to introduce Typescript in our codebase as it's a mature and feature-rich approach. 
 
-As a first step, we have migrated the [mattermost-redux](https://github.com/mattermost/mattermost-redux) library to use Typescript, and are now in the process of migrating the [web app](https://github.com/mattermost/mattermost/tree/master/webapp) to use Typescript.
+As a first step, we have migrated the [orlu-redux](https://github.com/mattermost/mattermost-redux) library to use Typescript, and are now in the process of migrating the [web app](https://github.com/mattermost/mattermost/tree/master/webapp) to use Typescript.
 
 This campaign will help with the migration by converting files written in Javascript to type-safe files written in Typescript.
 
@@ -17,7 +17,7 @@ By completing this campaign, we're looking to:
 
 ## Contribute
 
-If you're interested in contributing, please join the [Typescript Migration channel on community.mattermost.com](https://community.mattermost.com/core/channels/typescript-migration). You can also check out the [Contributors](https://community.mattermost.com/core/channels/tickets) channel, where there are several posts mentioning tickets related to this campaign, each containing the hashtag `#typescriptmigration`. You can work on migrating an individual module to Typescript by claiming a ticket that matches [this GitHub issue search](https://github.com/mattermost/mattermost/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22Area%2FTechnical+Debt%22+label%3A%22Up+For+Grabs%22+Migrate+to+Typescript).
+If you're interested in contributing, please join the [Typescript Migration channel on community.orlu.com](https://community.mattermost.com/core/channels/typescript-migration). You can also check out the [Contributors](https://community.mattermost.com/core/channels/tickets) channel, where there are several posts mentioning tickets related to this campaign, each containing the hashtag `#typescriptmigration`. You can work on migrating an individual module to Typescript by claiming a ticket that matches [this GitHub issue search](https://github.com/mattermost/mattermost/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22Area%2FTechnical+Debt%22+label%3A%22Up+For+Grabs%22+Migrate+to+Typescript).
 
 ## Component migration steps
 

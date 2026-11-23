@@ -1,7 +1,7 @@
 {
-  "Mattermost": {
-    "target": "Mattermost",
-    "note": "Brand name; never translate. Declined with a hyphen in the existing catalog ('Mattermost-a', 'Mattermost-u'); prefer rephrasing to avoid declension."
+  "Orlu": {
+    "target": "Orlu",
+    "note": "Brand name; never translate. Declined with a hyphen in the existing catalog ('Orlu-a', 'Orlu-u'); prefer rephrasing to avoid declension."
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
@@ -11,8 +11,8 @@
     "target": "Team Edition",
     "note": "Keep in English. Existing 'Timsko izdanje' (about.teamEditiont0) is a legacy rendering."
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud",
+  "Orlu Cloud": {
+    "target": "Orlu Cloud",
     "note": "Keep in English. Do not render 'Cloud' as 'Oblak' (about.cloudEdition does)."
   },
   "Channels": {

@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {capitalize, getRandomId} from '@support/utils';
@@ -9,7 +9,7 @@ import {getResponseFromError} from './common';
 
 // ****************************************************************
 // Channels
-// See https://api.mattermost.com/#tag/channels
+// See https://api.orlu.com/#tag/channels
 //
 // Exported API function should have the following:
 // - documented using JSDoc
@@ -21,7 +21,7 @@ import {getResponseFromError} from './common';
 
 /**
  * Add user to channel.
- * See https://api.mattermost.com/#operation/AddChannelMember
+ * See https://api.orlu.com/#operation/AddChannelMember
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - The ID of user to add into the channel
  * @param {string} channelId - The channel ID
@@ -42,7 +42,7 @@ export const apiAddUserToChannel = async (baseUrl: string, userId: string, chann
 
 /**
  * Create a channel.
- * See https://api.mattermost.com/#operation/CreateChannel
+ * See https://api.orlu.com/#operation/CreateChannel
  * @param {string} baseUrl - the base server URL
  * @param {string} option.teamId - The team ID of the team to create the channel on
  * @param {string} option.type - 'O' (default) for a public channel, 'P' for a private channel
@@ -87,7 +87,7 @@ export const apiCreateChannel = async (baseUrl: string, {teamId = null, type = '
 
 /**
  * Create a direct message channel.
- * See https://api.mattermost.com/#operation/CreateDirectChannel
+ * See https://api.orlu.com/#operation/CreateDirectChannel
  * @param {string} baseUrl - the base server URL
  * @param {Array} userIds - the two user IDs to be in the direct message
  * @return {Object} returns {channel} on success or {error, status} on error
@@ -117,7 +117,7 @@ export const apiCreateDirectChannel = async (baseUrl: string, userIds: string[] 
 
 /**
  * Create a group message channel.
- * See https://api.mattermost.com/#operation/CreateGroupChannel
+ * See https://api.orlu.com/#operation/CreateGroupChannel
  * @param {string} baseUrl - the base server URL
  * @param {Array} userIds - user IDs to be in the group message channel
  * @return {Object} returns {channel} on success or {error, status} on error
@@ -144,7 +144,7 @@ export const apiCreateGroupChannel = async (baseUrl: string, userIds: string[] =
 
 /**
  * Delete a channel.
- * See https://api.mattermost.com/#operation/DeleteChannel
+ * See https://api.orlu.com/#operation/DeleteChannel
  * @param {string} baseUrl - the base server URL
  * @param {string} channelId - The channel ID to be deleted
  * @return {Object} returns {deleted} on success or {error, status} on error
@@ -161,7 +161,7 @@ export const apiDeleteChannel = async (baseUrl: string, channelId: string): Prom
 
 /**
  * Get a channel by name.
- * See https://api.mattermost.com/#operation/GetChannelByName
+ * See https://api.orlu.com/#operation/GetChannelByName
  * @param {string} baseUrl - the base server URL
  * @param {string} teamId - team ID
  * @param {string} channelName - channel name
@@ -179,7 +179,7 @@ export const apiGetChannelByName = async (baseUrl: string, teamId: string, chann
 
 /**
  * Get a channel by name and team name.
- * See https://api.mattermost.com/#operation/GetChannelByNameForTeamName
+ * See https://api.orlu.com/#operation/GetChannelByNameForTeamName
  * @param {string} baseUrl - the base server URL
  * @param {string} teamName - team name
  * @param {string} channelName - channel name
@@ -197,7 +197,7 @@ export const apiGetChannelByNameAndTeamName = async (baseUrl: string, teamName: 
 
 /**
  * Get channels for user.
- * See https://api.mattermost.com/#operation/GetChannelsForTeamForUser
+ * See https://api.orlu.com/#operation/GetChannelsForTeamForUser
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - The user ID
  * @param {string} teamId - The team ID the user belongs to
@@ -215,7 +215,7 @@ export const apiGetChannelsForUser = async (baseUrl: string, userId: string, tea
 
 /**
  * Get unread messages.
- * See https://api.mattermost.com/#operation/GetChannelUnread
+ * See https://api.orlu.com/#operation/GetChannelUnread
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - The user ID to perform view actions for
  * @param {string} channelId - The channel ID that is being viewed
@@ -231,7 +231,7 @@ export const apiGetUnreadMessages = async (baseUrl: string, userId: string, chan
 
 /**
  * Restore a channel.
- * See https://api.mattermost.com/#operation/RestoreChannel
+ * See https://api.orlu.com/#operation/RestoreChannel
  * @param {string} baseUrl - the base server URL
  * @param {string} channelId - The channel ID to be restored
  * @return {Object} returns {restored} on success or {error, status} on error
@@ -248,7 +248,7 @@ export const apiRestoreChannel = async (baseUrl: string, channelId: string): Pro
 
 /**
  * Remove user from channel.
- * See https://api.mattermost.com/#operation/RemoveUserFromChannel
+ * See https://api.orlu.com/#operation/RemoveUserFromChannel
  * @param {string} baseUrl - the base server URL
  * @param {string} channelId - The channel ID
  * @param {string} userId - The user ID to be removed from channel
@@ -268,7 +268,7 @@ export const apiRemoveUserFromChannel = async (baseUrl: string, channelId: strin
 
 /**
  * View channel.
- * See https://api.mattermost.com/#operation/ViewChannel
+ * See https://api.orlu.com/#operation/ViewChannel
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - The user ID to perform view actions for
  * @param {string} channelId - The channel ID that is being viewed

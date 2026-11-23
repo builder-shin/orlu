@@ -1,4 +1,4 @@
-Submit feature requests to https://mattermost.com/suggestions/. File non-security related bugs here in the following format: 
+Submit feature requests to https://orlu.com/suggestions/. File non-security related bugs here in the following format: 
 
 #### Summary
 Issue in one concise sentence.
@@ -7,8 +7,8 @@ Issue in one concise sentence.
 
 - Device Name: 
 - OS Version: 
-- Mattermost App Version: 
-- Mattermost Server Version:
+- Orlu App Version: 
+- Orlu Server Version:
 
 #### Steps to reproduce
 How can we reproduce the issue?

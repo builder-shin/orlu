@@ -1,6 +1,6 @@
 name: Setup build environment
 description: >
-  Builds the mattermost-build-server images if they don't yet exist on Docker
+  Builds the orlu-build-server images if they don't yet exist on Docker
   Hub (e.g. during a Go or Node version bump), and uploads them as artifacts
   for downstream jobs. Run once per workflow before any build or test jobs.
 
@@ -25,9 +25,9 @@ runs:
       shell: bash
       run: |
         {
-          echo "image=mattermost/mattermost-build-server"
+          echo "image=orlu/orlu-build-server"
           echo "artifact=buildenv-image"
-          echo "fips-image=mattermost/mattermost-build-server-fips"
+          echo "fips-image=orlu/orlu-build-server-fips"
           echo "fips-artifact=buildenv-fips-image"
           echo "tmpdir=/tmp/buildenv-save"
         } >> "${GITHUB_OUTPUT}"

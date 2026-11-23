@@ -172,7 +172,7 @@ jobs:
             ./webapp/platform/shared/coverage
           retention-days: 1
 
-  test-mattermost-redux:
+  test-orlu-redux:
     needs: check-lint
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -181,7 +181,7 @@ jobs:
       actions: write
       checks: write
       pull-requests: write
-    name: test (mattermost-redux)
+    name: test (orlu-redux)
     defaults:
       run:
         working-directory: webapp/channels
@@ -198,11 +198,11 @@ jobs:
         env:
           NODE_OPTIONS: --max_old_space_size=5120
         run: |
-          npm run test-ci -- --config jest.config.mattermost-redux.js
+          npm run test-ci -- --config jest.config.orlu-redux.js
       - name: ci/upload-coverage-artifact
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: coverage-mattermost-redux
+          name: coverage-orlu-redux
           path: ./webapp/channels/coverage
           retention-days: 1
 
@@ -250,7 +250,7 @@ jobs:
       contents: read
       actions: read
     runs-on: ubuntu-24.04
-    needs: [test-platform, test-mattermost-redux, test-channels]
+    needs: [test-platform, test-orlu-redux, test-channels]
     if: ${{ github.event_name != 'pull_request' || !startsWith(github.event.pull_request.base.ref, 'release-') }}
     defaults:
       run:
@@ -291,10 +291,10 @@ jobs:
             fi
           done
 
-          # Copy mattermost-redux coverage
-          if [ -f "coverage-artifacts/coverage-mattermost-redux/coverage/coverage-final.json" ]; then
-            cp "coverage-artifacts/coverage-mattermost-redux/coverage/coverage-final.json" "coverage/mattermost-redux.json"
-            echo "Copied mattermost-redux coverage"
+          # Copy orlu-redux coverage
+          if [ -f "coverage-artifacts/coverage-orlu-redux/coverage/coverage-final.json" ]; then
+            cp "coverage-artifacts/coverage-orlu-redux/coverage/coverage-final.json" "coverage/orlu-redux.json"
+            echo "Copied orlu-redux coverage"
           fi
 
           # Merge all coverage using nyc

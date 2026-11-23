@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 /* eslint-disable no-process-env */
@@ -22,7 +22,7 @@ import {sleep, uploadMultipartFile} from './http-client';
 import {logInfo, logWarn} from './log';
 
 import type {
-    MattermostClient,
+    OrluClient,
     PluginInstallResult,
     PluginListEntry,
     PluginStatus,
@@ -46,7 +46,7 @@ function fetchLatestPluginVersion(repo: string): Promise<string> {
             path: `/repos/${repo}/releases/latest`,
             method: 'GET',
             headers: {
-                'User-Agent': 'mattermost-mobile-provision',
+                'User-Agent': 'orlu-mobile-provision',
                 Accept: 'application/vnd.github+json',
                 ...(process.env.GITHUB_TOKEN ? {Authorization: `Bearer ${process.env.GITHUB_TOKEN}`} : {}),
             },
@@ -106,7 +106,7 @@ async function resolveAgentsPluginUrl(): Promise<string> {
     }
 }
 
-async function getPluginStatus(client: MattermostClient, token: string, pluginId: string): Promise<PluginStatus | null> {
+async function getPluginStatus(client: OrluClient, token: string, pluginId: string): Promise<PluginStatus | null> {
     const res = await client.request<PluginStatus[]>('GET', '/api/v4/plugins/statuses', undefined, token);
     if (res.status >= 400 || !Array.isArray(res.data)) {
         return null;
@@ -120,7 +120,7 @@ function failDemoPluginReadiness(message: string): never {
     throw new Error(message);
 }
 
-async function waitForDemoPluginRunning(client: MattermostClient, token: string): Promise<void> {
+async function waitForDemoPluginRunning(client: OrluClient, token: string): Promise<void> {
     const deadline = Date.now() + DEMO_PLUGIN_READY_TIMEOUT_MS;
 
     /* eslint-disable no-await-in-loop -- poll plugin status until it reports running */
@@ -144,7 +144,7 @@ async function waitForDemoPluginRunning(client: MattermostClient, token: string)
     logInfo(`Plugin ${DEMO_PLUGIN_ID} is running.`);
 }
 
-async function getCommandVerificationTeamId(client: MattermostClient, token: string): Promise<string> {
+async function getCommandVerificationTeamId(client: OrluClient, token: string): Promise<string> {
     const teamsRes = await client.request<Team[]>('GET', '/api/v4/teams?page=0&per_page=1', undefined, token);
     if (teamsRes.status < 400 && Array.isArray(teamsRes.data) && teamsRes.data[0]?.id) {
         return teamsRes.data[0].id;
@@ -165,7 +165,7 @@ async function getCommandVerificationTeamId(client: MattermostClient, token: str
     return createdTeam.id;
 }
 
-async function waitForDialogCommand(client: MattermostClient, token: string, teamId: string): Promise<void> {
+async function waitForDialogCommand(client: OrluClient, token: string, teamId: string): Promise<void> {
     const deadline = Date.now() + DEMO_PLUGIN_READY_TIMEOUT_MS;
 
     const hasDialog = (commands: SlashCommand[]) => commands.some((command) => command.trigger === 'dialog');
@@ -211,14 +211,14 @@ async function waitForDialogCommand(client: MattermostClient, token: string, tea
     logInfo('/dialog command is registered.');
 }
 
-export async function ensureDemoPluginReady(client: MattermostClient, token: string): Promise<void> {
+export async function ensureDemoPluginReady(client: OrluClient, token: string): Promise<void> {
     await waitForDemoPluginRunning(client, token);
     const teamId = await getCommandVerificationTeamId(client, token);
     await waitForDialogCommand(client, token, teamId);
 }
 
 async function installPluginFromUrl(
-    client: MattermostClient,
+    client: OrluClient,
     token: string,
     pluginId: string,
     pluginUrl: string,
@@ -253,7 +253,7 @@ async function installPluginFromUrl(
     return {ok: true};
 }
 
-async function installAgentsPluginFromMarketplace(client: MattermostClient, token: string): Promise<boolean> {
+async function installAgentsPluginFromMarketplace(client: OrluClient, token: string): Promise<boolean> {
     logInfo(`Installing ${AGENTS_PLUGIN_ID} from Marketplace...`);
     const installRes = await client.request<ApiErrorBody>('POST', '/api/v4/plugins/marketplace', {id: AGENTS_PLUGIN_ID}, token);
     if (installRes.status >= 400) {
@@ -271,7 +271,7 @@ async function installAgentsPluginFromMarketplace(client: MattermostClient, toke
     return true;
 }
 
-export async function ensureAgentsPlugin(client: MattermostClient, token: string): Promise<boolean> {
+export async function ensureAgentsPlugin(client: OrluClient, token: string): Promise<boolean> {
     const pluginsRes = await client.request<PluginsPayload>('GET', '/api/v4/plugins', undefined, token);
     const status = await getPluginStatus(client, token, AGENTS_PLUGIN_ID);
     const isActive = pluginsRes.data?.active?.some((plugin) => plugin.id === AGENTS_PLUGIN_ID);
@@ -309,12 +309,12 @@ export async function ensureAgentsPlugin(client: MattermostClient, token: string
         logWarn(`Plugin ${AGENTS_PLUGIN_ID} failed after Marketplace install: ${postStatus?.error}`);
     }
 
-    logWarn('Could not install a compatible mattermost-ai plugin build.');
+    logWarn('Could not install a compatible orlu-ai plugin build.');
     return false;
 }
 
 async function installPluginFromFile(
-    client: MattermostClient,
+    client: OrluClient,
     token: string,
     pluginId: string,
     filePath: string,
@@ -378,7 +378,7 @@ async function installPluginFromFile(
 }
 
 export async function installRequiredPlugin(
-    client: MattermostClient,
+    client: OrluClient,
     token: string,
     {id: pluginId, url: pluginUrl, fixture: fixtureFilename}: RequiredPlugin,
 ): Promise<void> {

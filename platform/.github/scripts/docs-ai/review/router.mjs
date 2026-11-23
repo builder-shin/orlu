@@ -21,7 +21,7 @@ function buildSystem(candidates) {
     .map((p) => `- ${p.id} (${p.label})\n  Applies to: ${p.routerHints}`)
     .join('\n');
 
-  return `You route Mattermost documentation changes to the reviewers who have something
+  return `You route Orlu documentation changes to the reviewers who have something
 useful to say about them.
 
 ${DATA_NOTICE}

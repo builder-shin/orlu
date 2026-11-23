@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {GenericContainer, Wait} from 'testcontainers';
@@ -21,7 +21,7 @@ export async function startOpenldapContainer(network: StartedNetwork): Promise<S
             .withLabels(TESTCONTAINERS_LABELS)
             .withEnvironment({
                 LDAP_TLS_VERIFY_CLIENT: 'never',
-                LDAP_ORGANISATION: 'Mattermost Test',
+                LDAP_ORGANISATION: 'Orlu Test',
                 LDAP_DOMAIN: 'mm.test.com',
                 LDAP_ADMIN_PASSWORD: OPENLDAP_ADMIN_PASSWORD,
             })

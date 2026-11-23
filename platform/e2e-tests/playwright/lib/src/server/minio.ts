@@ -1,11 +1,11 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {Client as MinioClient} from 'minio';
 import {test} from '@playwright/test';
 
 import {MINIO_ACCESS_KEY, MINIO_ALIAS, MINIO_BUCKET, MINIO_PORT, MINIO_SECRET_KEY} from '../containers/constants';
-import {bootEnvMatches, restartMattermostContainer} from '../containers/stack';
+import {bootEnvMatches, restartOrluContainer} from '../containers/stack';
 
 import {uploadProbeImage} from './filestore';
 import {getAdminClient} from './init';
@@ -44,7 +44,7 @@ export async function listMinioObjectKeys(bucket: string = MINIO_BUCKET): Promis
     return keys;
 }
 
-// FileSettings' backend is chosen once when the Mattermost process boots and never re-read from a
+// FileSettings' backend is chosen once when the Orlu process boots and never re-read from a
 // running server's config, so pointing the server at Minio can only happen via the env vars the
 // container starts with — always via the network alias, since the server itself always runs
 // inside the Testcontainers network.
@@ -74,7 +74,7 @@ export async function ensureMinio(): Promise<void> {
         await ensureMinioBucket();
         const env = minioServerEnv();
         if (!bootEnvMatches(env)) {
-            await restartMattermostContainer(env);
+            await restartOrluContainer(env);
         }
 
         const {adminClient, adminUser} = await getAdminClient();

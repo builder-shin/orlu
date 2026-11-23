@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {fork, type ChildProcess} from 'node:child_process';
@@ -68,7 +68,7 @@ export function setupFileServer(): Promise<string> {
 
 /**
  * Host used in file-server URLs embedded in posts. Must be reachable from both the host-side
- * browser (Markdown images load directly) and the Mattermost container (link previews / metadata).
+ * browser (Markdown images load directly) and the Orlu container (link previews / metadata).
  * On macOS/Windows the bridge gateway does not reach host listeners, so use host.docker.internal;
  * on Linux use the bridge gateway IP (works both sides; host.docker.internal is often absent from host DNS).
  */

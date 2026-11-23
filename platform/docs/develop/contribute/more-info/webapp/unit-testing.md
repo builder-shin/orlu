@@ -114,8 +114,8 @@ Below is a brief guide on how to do component testing:
     ```
 8.  Mock async ``redux`` actions as necessary while providing a readable action type and having them pass their arguments.
     ```javascript
-    jest.mock('mattermost-redux/actions/channels', () => {
-        const original = jest.requireActual('mattermost-redux/actions/channels');
+    jest.mock('orlu-redux/actions/channels', () => {
+        const original = jest.requireActual('orlu-redux/actions/channels');
         return {
             ...original,
             fetchMyChannelsAndMembers: (...args) => ({type: 'MOCK_FETCH_CHANNELS_AND_MEMBERS', args}),

@@ -7,7 +7,7 @@ describe("getTestData", () => {
         zephyrFolderId: 27504432,
         branch: "feature-branch",
         buildImage:
-            "mattermostdevelopment/mattermost-enterprise-edition:1234567",
+            "orludevelopment/orlu-enterprise-edition:1234567",
         buildNumber: "feature-branch-12345678",
         githubRunUrl:
             "https://github.com/mattermost/mattermost/actions/runs/12345678",
@@ -25,13 +25,13 @@ describe("getTestData", () => {
             // Check test cycle metadata
             expect(result.testCycle.projectKey).toBe("MM");
             expect(result.testCycle.name).toBe(
-                "mmctl: E2E Tests with feature-branch, mattermostdevelopment/mattermost-enterprise-edition:1234567, feature-branch-12345678",
+                "mmctl: E2E Tests with feature-branch, orludevelopment/orlu-enterprise-edition:1234567, feature-branch-12345678",
             );
             expect(result.testCycle.statusName).toBe("Done");
             expect(result.testCycle.folderId).toBe(27504432);
             expect(result.testCycle.description).toContain("Test Summary:");
             expect(result.testCycle.description).toContain(
-                "github.com/mattermost/mattermost/actions/runs",
+                "github.com/orlu/orlu/actions/runs",
             );
 
             // Check JUnit stats
@@ -217,7 +217,7 @@ describe("getTestData", () => {
                 "branch: feature-branch",
             );
             expect(result.testCycle.description).toContain(
-                "build image: mattermostdevelopment/mattermost-enterprise-edition:1234567",
+                "build image: orludevelopment/orlu-enterprise-edition:1234567",
             );
             expect(result.testCycle.description).toContain(
                 "build number: feature-branch-12345678",

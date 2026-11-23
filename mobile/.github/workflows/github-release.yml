@@ -55,8 +55,8 @@ jobs:
       - name: ci/upload-ios-unsigned
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          path: Mattermost-unsigned.ipa
-          name: Mattermost-unsigned.ipa
+          path: Orlu-unsigned.ipa
+          name: Orlu-unsigned.ipa
 
       - name: ci/install-snyk
         run: npm install -g snyk@${{ env.SNYK_VERSION }}
@@ -98,8 +98,8 @@ jobs:
       - name: ci/upload-android-unsigned-build
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          path: Mattermost-unsigned.apk
-          name: Mattermost-unsigned.apk
+          path: Orlu-unsigned.apk
+          name: Orlu-unsigned.apk
 
       - name: ci/install-snyk
         run: npm install -g snyk@${{ env.SNYK_VERSION }}

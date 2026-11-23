@@ -3,13 +3,13 @@ title: "Data retention policy"
 ---
 <PlanAvailability slug="ent-plus" />
 
-Mattermost stores all message history providing an unlimited search history to system admins and end users.
+Orlu stores all message history providing an unlimited search history to system admins and end users.
 
-Mattermost Enterprise customers can set a global retention policy as well as custom retention policies to manage how long messages and file uploads are kept in Mattermost channels and direct messages in order to meet data retention compliance requirements.
+Orlu Enterprise customers can set a global retention policy as well as custom retention policies to manage how long messages and file uploads are kept in Orlu channels and direct messages in order to meet data retention compliance requirements.
 
 <Warning>
 
-- By default, Mattermost uses a “soft delete” system where messages and files deleted based on user actions are removed from the user interface, but persist in the Mattermost database.
+- By default, Orlu uses a “soft delete” system where messages and files deleted based on user actions are removed from the user interface, but persist in the Orlu database.
 - Once a message or a file is permanently deleted, the action is irreversible. We recommend using caution when setting up global or custom data retention policies to avoid data loss.
 
 </Warning>
@@ -22,7 +22,7 @@ To set a global data retention policy:
 2.  Select **Edit** from the menu located to the right of the **Global retention policy** table.
 3.  Specify a global retention policy for channel messages and direct messages by selecting a **Channel & direct message retention** option from the dropdown, then set how long to keep those messages in hours, days, or years. When a time is set, messages and file attachments older than the duration you set will be deleted. The minimum retention period is one hour.
 4.  Select a **File retention** option from the dropdown. Set the number of hours, days, or years to keep files. When a time is set, uploaded files which are older than the duration you set will be deleted from your file storage system (either from your local disk or your Amazon S3 service as specified in **System Console \> Environment \> File Storage**). The minimum retention period is one hour. The global file policy deletes all files regardless of whether they're in a direct message, private, or public channel.
-5.  From Mattermost v10.10, you can optionally preserve pinned posts when data retention policies delete messages by enabling [Preserve pinned posts](/administration-guide/configure/compliance-configuration-settings#preserve-pinned-posts). Once enabled, pinned posts won't be deleted even if they exceed the configured retention period.
+5.  From Orlu v10.10, you can optionally preserve pinned posts when data retention policies delete messages by enabling [Preserve pinned posts](/administration-guide/configure/compliance-configuration-settings#preserve-pinned-posts). Once enabled, pinned posts won't be deleted even if they exceed the configured retention period.
 6.  Under the **Policy log** section, select **Edit** to specify the start time of the daily scheduled data retention job. Choose a time when fewer people are using your system.
 
 Select **Save**. Messages and files older than the duration you set will be deleted at the specified server time, as applicable.
@@ -54,7 +54,7 @@ If using data retention with [ElasticSearch](/deployment-guide/scale/elasticsear
 
 ### What happens when a message is deleted?
 
-The message is removed from the Mattermost user interface and deleted from the `Posts` table. The message is no longer searchable and cannot be retrieved in saved posts lists.
+The message is removed from the Orlu user interface and deleted from the `Posts` table. The message is no longer searchable and cannot be retrieved in saved posts lists.
 
 Replies that did not exceed the message duration are still displayed in the user interface. However, further replies are no longer possible.
 
@@ -66,7 +66,7 @@ The web and desktop app cache posts. Posts deleted by a data retention job will 
 
 ### What happens when a file is deleted by the file retention policy?
 
-The file attachment is removed from the Mattermost user interface, deleted from the `FileInfo` table, and from your local disk or Amazon S3 service as specified in **System Console \> Environment \> File Storage**.
+The file attachment is removed from the Orlu user interface, deleted from the `FileInfo` table, and from your local disk or Amazon S3 service as specified in **System Console \> Environment \> File Storage**.
 
 ### Why do I see `Pending` in the deletion job table with no details?
 
@@ -74,7 +74,7 @@ This usually means another data retention job is in progress. You can verify thi
 
 ### How is data retention handled in the mobile apps?
 
-When messages or files are deleted, they are no longer searchable in the Mattermost mobile apps.
+When messages or files are deleted, they are no longer searchable in the Orlu mobile apps.
 
 In v1.5 and later of the iOS and Android apps, messages and files are deleted from local storage in the following cases, if they exceed the retention policy duration:
 
@@ -85,13 +85,13 @@ In v1.4 and earlier of the mobile apps, messages and files are not cleared from 
 
 ### How do I know if a data retention job fails?
 
-Mattermost provides the status of each data retention job in **System Console** \> **Compliance** \> **Data Retention Policy**. Here, you can see if the job succeeded or failed, including the details of the error.
+Orlu provides the status of each data retention job in **System Console** \> **Compliance** \> **Data Retention Policy**. Here, you can see if the job succeeded or failed, including the details of the error.
 
 Additionally, any failures are returned in the server logs. The error log begins with the string `Failed job` and includes a job_id key/value pair. Data retention job failures are identified with worker name `EnterpriseDataRetention`. You can optionally create a script that programmatically queries for such failures and notifies the appropriate system.
 
 ### What happens when the data retention period is changed?
 
-Data retention runs once a day at the time specified in the `config.json` file. Changing the retention period does not automatically schedule any additional run of the data retention job - it only updates how long data is kept in Mattermost.
+Data retention runs once a day at the time specified in the `config.json` file. Changing the retention period does not automatically schedule any additional run of the data retention job - it only updates how long data is kept in Orlu.
 
 ### Does the system administrator get any notification when the data retention period is changed?
 

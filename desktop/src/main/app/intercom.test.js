@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {app} from 'electron';
@@ -78,7 +78,7 @@ describe('main/app/intercom', () => {
             ModalManager.addModal.mockReturnValue(promise);
 
             handleWelcomeScreenModal();
-            expect(ModalManager.addModal).toHaveBeenCalledWith('welcomeScreen', 'mattermost-desktop://renderer/welcomeScreen.html', '/some/preload.js', {prefillURL: undefined}, {}, true);
+            expect(ModalManager.addModal).toHaveBeenCalledWith('welcomeScreen', 'orlu-desktop://renderer/welcomeScreen.html', '/some/preload.js', {prefillURL: undefined}, {}, true);
         });
     });
 
@@ -104,7 +104,7 @@ describe('main/app/intercom', () => {
 
         it('should open settings modal using addPriorityModal', () => {
             handleShowSettingsModal();
-            expect(ModalManager.addPriorityModal).toHaveBeenCalledWith('settingsModal', 'mattermost-desktop://renderer/settings.html', '/some/preload.js', null, {});
+            expect(ModalManager.addPriorityModal).toHaveBeenCalledWith('settingsModal', 'orlu-desktop://renderer/settings.html', '/some/preload.js', null, {});
         });
 
         it('should not open settings modal if no main window', () => {

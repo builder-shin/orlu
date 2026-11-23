@@ -1,12 +1,12 @@
 {
-  "name": "mattermost-desktop",
+  "name": "orlu-desktop",
   "productName": "orlu",
   "version": "6.4.0",
   "description": "orlu",
   "main": "dist/index.js",
   "author": "orlu <feedback@mattermost.com>",
   "license": "Apache-2.0",
-  "desktopName": "com.Mattermost.Desktop",
+  "desktopName": "com.Orlu.Desktop",
   "homepage": "https://mattermost.com",
   "engines": {
     "node": ">=24.0.0"

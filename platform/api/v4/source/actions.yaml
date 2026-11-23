@@ -120,7 +120,7 @@
         - integration_actions
       summary: Submit a dialog
       description: >
-        Endpoint used by the Mattermost clients to submit a dialog. See
+        Endpoint used by the Orlu clients to submit a dialog. See
         https://docs.mattermost.com/developer/interactive-dialogs.html for more
         information on interactive dialogs.
 
@@ -194,7 +194,7 @@
                 $ref: "#/components/schemas/AppError"
         "502":
           description: The upstream integration returned a 5xx (other than 503).
-            Surfaced as Bad Gateway because the failure is upstream of Mattermost.
+            Surfaced as Bad Gateway because the failure is upstream of Orlu.
           content:
             application/json:
               schema:
@@ -212,7 +212,7 @@
         - integration_actions
       summary: Lookup dialog elements
       description: >
-        Endpoint used by the Mattermost clients to lookup dynamic dialog
+        Endpoint used by the Orlu clients to lookup dynamic dialog
         elements. See https://docs.mattermost.com/developer/interactive-dialogs.html
         for more information on interactive dialogs.
 
@@ -288,7 +288,7 @@
                 $ref: "#/components/schemas/AppError"
         "502":
           description: The upstream integration returned a 5xx (other than 503).
-            Surfaced as Bad Gateway because the failure is upstream of Mattermost.
+            Surfaced as Bad Gateway because the failure is upstream of Orlu.
           content:
             application/json:
               schema:
@@ -306,7 +306,7 @@
         - integration_actions
       summary: Execute a dialog action button
       description: >
-        Endpoint used by the Mattermost clients when a user clicks an
+        Endpoint used by the Orlu clients when a user clicks an
         `action_button` element inside an interactive dialog. The server
         generates a new trigger ID and forwards the button's context to the
         integration URL; the integration can then open a child (stacked) dialog

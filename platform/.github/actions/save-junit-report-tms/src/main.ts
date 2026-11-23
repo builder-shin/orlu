@@ -280,7 +280,7 @@ export async function writeGitHubSummary(
     testCycleKey: string,
 ): Promise<void> {
     const timeInMinutes = (junitStats.totalTime / 60).toFixed(1);
-    const zephyrUrl = `https://mattermost.atlassian.net/projects/${projectKey}?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCycle/${testCycleKey}`;
+    const zephyrUrl = `https://orlu.atlassian.net/projects/${projectKey}?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCycle/${testCycleKey}`;
 
     const summary = core.summary
         .addHeading("mmctl: E2E Test Report", 2)
@@ -539,7 +539,7 @@ export async function run(): Promise<void> {
         );
     }
     core.info(
-        `View in Zephyr: https://mattermost.atlassian.net/projects/${projectKey}?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCycle/${createdTestCycle.key}`,
+        `View in Zephyr: https://orlu.atlassian.net/projects/${projectKey}?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/v2/testCycle/${createdTestCycle.key}`,
     );
 
     if (failedTestKeys.length > 0) {

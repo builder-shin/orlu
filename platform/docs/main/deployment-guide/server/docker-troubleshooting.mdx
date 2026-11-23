@@ -3,10 +3,10 @@ title: "Docker deployment troubleshooting"
 ---
 ## Permission issues on M1 Mac
 
-If you're deploying the Mattermost server using Docker on an M1 Mac and encountering permission issues in the Docker container, re-create the required directories and set their permissions, then skip the following command because it causes the deploy to stop working.
+If you're deploying the Orlu server using Docker on an M1 Mac and encountering permission issues in the Docker container, re-create the required directories and set their permissions, then skip the following command because it causes the deploy to stop working.
 
 ``` sh
-sudo chown -R 2000:2000 ./volumes/app/mattermost
+sudo chown -R 2000:2000 ./volumes/app/orlu
 ```
 
 If you're experiencing issues deploying on Docker generally, ensure the docker daemon is enabled and running:
@@ -15,7 +15,7 @@ If you're experiencing issues deploying on Docker generally, ensure the docker d
 sudo systemctl enable --now docker
 ```
 
-To remove all data and settings for your Mattermost deployment:
+To remove all data and settings for your Orlu deployment:
 
 ``` sh
 sudo rm -rf ./volumes
@@ -25,13 +25,13 @@ sudo rm -rf ./volumes
 
 For an in-depth guide to configuring the TLS certificate and key for NGINX, please refer to [this document in the repository](https://github.com/mattermost/docker/blob/main/docs/issuing-letsencrypt-certificate.md).
 
-## Install a different version of Mattermost
+## Install a different version of Orlu
 
 1.  Shut down your deployment.
 
 2.  Run `git pull` to fetch any recent changes to the repository, paying attention to any potential `env.example` changes.
 
-3.  Adjust the `MATTERMOST_IMAGE_TAG` in the `.env` file to point your desired [enterprise](https://hub.docker.com/r/mattermost/mattermost-enterprise-edition/tags?page=1&ordering=last_updated) or [team](https://hub.docker.com/r/mattermost/mattermost-team-edition/tags?page=1&ordering=last_updated) image version.
+3.  Adjust the `ORLU_IMAGE_TAG` in the `.env` file to point your desired [enterprise](https://hub.docker.com/r/mattermost/mattermost-enterprise-edition/tags?page=1&ordering=last_updated) or [team](https://hub.docker.com/r/mattermost/mattermost-team-edition/tags?page=1&ordering=last_updated) image version.
 
     <div class="important">
 
@@ -41,17 +41,17 @@ For an in-depth guide to configuring the TLS certificate and key for NGINX, plea
 
     </div>
 
-    **For production environments**, we recommend using specific version tags such as `MATTERMOST_IMAGE_TAG=release-10.5` rather than generic tags like `MATTERMOST_IMAGE_TAG=release-10`. Generic `release-x` tags are intended for development use only and do not automatically receive new patch releases within that major version. Using specific version tags ensures a more reproducible and deterministic environment for your production deployment.
+    **For production environments**, we recommend using specific version tags such as `ORLU_IMAGE_TAG=release-10.5` rather than generic tags like `ORLU_IMAGE_TAG=release-10`. Generic `release-x` tags are intended for development use only and do not automatically receive new patch releases within that major version. Using specific version tags ensures a more reproducible and deterministic environment for your production deployment.
 
     </div>
 
-4.  Redeploy Mattermost.
+4.  Redeploy Orlu.
 
 ## Unintentional version downgrades
 
-If you experience an unintentional downgrade when using generic `MATTERMOST_IMAGE_TAG=release-x` tags, this is because these tags are designed for development use and may not point to the latest patch release within that major version.
+If you experience an unintentional downgrade when using generic `ORLU_IMAGE_TAG=release-x` tags, this is because these tags are designed for development use and may not point to the latest patch release within that major version.
 
-**Solution**: Use a more specific version tag for your Docker image, such as `MATTERMOST_IMAGE_TAG=release-10.5`, to avoid unexpected version changes and ensure consistent deployments.
+**Solution**: Use a more specific version tag for your Docker image, such as `ORLU_IMAGE_TAG=release-10.5`, to avoid unexpected version changes and ensure consistent deployments.
 
 <Note>
 
@@ -59,6 +59,6 @@ A [pipeline improvement](https://github.com/mattermost/mattermost/issues/30656) 
 
 </Note>
 
-## Upgrading from `mattermost-docker`
+## Upgrading from `orlu-docker`
 
-For an in-depth guide to upgrading from the deprecated [mattermost-docker repository](https://github.com/mattermost/mattermost-docker), please refer to [this document](https://github.com/mattermost/docker/blob/main/scripts/UPGRADE.md). For additional help, please refer to [this issue](https://github.com/mattermost/mattermost-docker/issues/489).
+For an in-depth guide to upgrading from the deprecated [orlu-docker repository](https://github.com/mattermost/mattermost-docker), please refer to [this document](https://github.com/mattermost/docker/blob/main/scripts/UPGRADE.md). For additional help, please refer to [this issue](https://github.com/mattermost/mattermost-docker/issues/489).

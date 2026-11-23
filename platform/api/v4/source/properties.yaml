@@ -650,7 +650,7 @@
         - properties
       summary: Get property values for the system
       description: >
-        Get all property values attached to the Mattermost instance itself
+        Get all property values attached to the Orlu instance itself
         within a group. System-scoped values are readable by any authenticated
         user. This endpoint is the dedicated route for `system` object type;
         the `{object_type}/values/{target_id}` route returns 400 for `system`.
@@ -724,7 +724,7 @@
         - properties
       summary: Update property values for the system
       description: >
-        Update one or more property values attached to the Mattermost instance
+        Update one or more property values attached to the Orlu instance
         itself. Uses upsert semantics: creates the value if it doesn't exist,
         updates it if it does. Requires system administrator access. All field
         IDs must reference `system` object-type fields in the specified group;

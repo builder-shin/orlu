@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {BrowserWindow} from 'electron';
@@ -24,7 +24,7 @@ import {
     SERVER_SWITCHED,
 } from 'common/communication';
 import {Logger} from 'common/log';
-import type {MattermostServer} from 'common/servers/MattermostServer';
+import type {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import NotificationManager from 'main/notifications';
 import {getAdjustedWindowBoundaries} from 'main/utils';
@@ -208,7 +208,7 @@ export class ModalManager extends EventEmitter {
         return modalView?.uncloseable;
     };
 
-    private handleServerRemoved = (server: MattermostServer) => {
+    private handleServerRemoved = (server: OrluServer) => {
         this.modalQueue.filter((modal) => modal.serverId === server.id).forEach((modal) => {
             modal.reject(undefined);
             this.modalPromises.delete(modal.key);

@@ -1,11 +1,11 @@
-Mattermost Server
+Orlu Server
 
-©2015-present Mattermost,Inc. All Rights Reserved. See LICENSE for license information.
+©2015-present Orlu,Inc. All Rights Reserved. See LICENSE for license information.
 
 NOTICES:
 --------
 
-This document includes a list of open source components used in Mattermost Server, including those that have been modified.
+This document includes a list of open source components used in Orlu Server, including those that have been modified.
 
 --------
 
@@ -269,39 +269,39 @@ limitations under the License.
 
 This product contains '@mattermost/client'.
 
-JavaScript/TypeScript client for Mattermost
+JavaScript/TypeScript client for Orlu
 
 * HOMEPAGE:
   * https://github.com/mattermost/mattermost-server/tree/master/webapp/platform/client#readme
 
 * LICENSE: MIT
 
-Mattermost Licensing
+Orlu Licensing
 
 SOFTWARE LICENSING
 
-You are licensed to use compiled versions of the Mattermost platform produced by Mattermost, Inc. under an MIT LICENSE
+You are licensed to use compiled versions of the Orlu platform produced by Orlu, Inc. under an MIT LICENSE
 
 -	See MIT-COMPILED-LICENSE.md included in compiled versions for details
 
-You may be licensed to use source code to create compiled versions not produced by Mattermost, Inc. in one of two ways:
+You may be licensed to use source code to create compiled versions not produced by Orlu, Inc. in one of two ways:
 
 1. Under the Free Software Foundation’s GNU AGPL v.3.0, subject to the exceptions outlined in this policy; or
-2. Under a commercial license available from Mattermost, Inc. by contacting commercial@mattermost.com
+2. Under a commercial license available from Orlu, Inc. by contacting commercial@orlu.com
 
 You are licensed to use the source code in Admin Tools and Configuration Files (server/templates/, server/i18n/, model/,
 plugin/, server/boards/, server/playbooks/, webapp/ and all subdirectories thereof) under the Apache License v2.0.
 
 We promise that we will not enforce the copyleft provisions in AGPL v3.0 against you if your application (a) does not
-link to the Mattermost Platform directly, but exclusively uses the Mattermost Admin Tools and Configuration Files, and
-(b) you have not modified, added to or adapted the source code of Mattermost in a way that results in the creation of
-a “modified version” or “work based on” Mattermost as these terms are defined in the AGPL v3.0 license.
+link to the Orlu Platform directly, but exclusively uses the Orlu Admin Tools and Configuration Files, and
+(b) you have not modified, added to or adapted the source code of Orlu in a way that results in the creation of
+a “modified version” or “work based on” Orlu as these terms are defined in the AGPL v3.0 license.
 
-MATTERMOST TRADEMARK GUIDELINES
+ORLU TRADEMARK GUIDELINES
 
-Your use of the mark Mattermost is subject to Mattermost, Inc's prior written approval and our organization’s Trademark
+Your use of the mark Orlu is subject to Orlu, Inc's prior written approval and our organization’s Trademark
 Standards of Use at https://mattermost.com/trademark-standards-of-use/. For trademark approval or any questions
-you have about using these trademarks, please email trademark@mattermost.com
+you have about using these trademarks, please email trademark@orlu.com
 
 ------------------------------------------------------------------------------------------------------------------------------
 
@@ -1179,7 +1179,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 
 ## @mattermost/compass-icons
 
-This product contains '@mattermost/compass-icons' by Mattermost.
+This product contains '@mattermost/compass-icons' by Orlu.
 
 * LICENSE: MIT
 
@@ -1191,7 +1191,7 @@ This product contains '@mattermost/compass-icons' by Mattermost.
 
 This product contains '@mattermost/compass-ui'.
 
-Compass design system UI components for Mattermost products
+Compass design system UI components for Orlu products
 
 
 
@@ -1209,7 +1209,7 @@ Shared types for the Desktop App API provided to the Web App
 * LICENSE: MIT
 
 Copyright (c) 2015-2016 Yuya Ochiai
-Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 
                                  Apache License
                            Version 2.0, January 2004
@@ -1420,39 +1420,39 @@ Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
 
 This product contains '@mattermost/types'.
 
-Shared type definitions used by the Mattermost web app
+Shared type definitions used by the Orlu web app
 
 * HOMEPAGE:
   * https://github.com/mattermost/mattermost-server/tree/master/webapp/platform/types#readme
 
 * LICENSE: MIT
 
-Mattermost Licensing
+Orlu Licensing
 
 SOFTWARE LICENSING
 
-You are licensed to use compiled versions of the Mattermost platform produced by Mattermost, Inc. under an MIT LICENSE
+You are licensed to use compiled versions of the Orlu platform produced by Orlu, Inc. under an MIT LICENSE
 
 -	See MIT-COMPILED-LICENSE.md included in compiled versions for details
 
-You may be licensed to use source code to create compiled versions not produced by Mattermost, Inc. in one of two ways:
+You may be licensed to use source code to create compiled versions not produced by Orlu, Inc. in one of two ways:
 
 1. Under the Free Software Foundation’s GNU AGPL v.3.0, subject to the exceptions outlined in this policy; or
-2. Under a commercial license available from Mattermost, Inc. by contacting commercial@mattermost.com
+2. Under a commercial license available from Orlu, Inc. by contacting commercial@orlu.com
 
 You are licensed to use the source code in Admin Tools and Configuration Files (server/templates/, server/i18n/, model/,
 plugin/, server/boards/, server/playbooks/, webapp/ and all subdirectories thereof) under the Apache License v2.0.
 
 We promise that we will not enforce the copyleft provisions in AGPL v3.0 against you if your application (a) does not
-link to the Mattermost Platform directly, but exclusively uses the Mattermost Admin Tools and Configuration Files, and
-(b) you have not modified, added to or adapted the source code of Mattermost in a way that results in the creation of
-a “modified version” or “work based on” Mattermost as these terms are defined in the AGPL v3.0 license.
+link to the Orlu Platform directly, but exclusively uses the Orlu Admin Tools and Configuration Files, and
+(b) you have not modified, added to or adapted the source code of Orlu in a way that results in the creation of
+a “modified version” or “work based on” Orlu as these terms are defined in the AGPL v3.0 license.
 
-MATTERMOST TRADEMARK GUIDELINES
+ORLU TRADEMARK GUIDELINES
 
-Your use of the mark Mattermost is subject to Mattermost, Inc's prior written approval and our organization’s Trademark
+Your use of the mark Orlu is subject to Orlu, Inc's prior written approval and our organization’s Trademark
 Standards of Use at https://mattermost.com/trademark-standards-of-use/. For trademark approval or any questions
-you have about using these trademarks, please email trademark@mattermost.com
+you have about using these trademarks, please email trademark@orlu.com
 
 ------------------------------------------------------------------------------------------------------------------------------
 
@@ -8707,9 +8707,9 @@ A markdown parser built for speed
 
 ---
 
-## mattermost/go-i18n
+## orlu/go-i18n
 
-This product contains 'mattermost/go-i18n' by Mattermost.
+This product contains 'orlu/go-i18n' by Orlu.
 
 Translate your Go program into multiple languages.
 
@@ -8738,9 +8738,9 @@ THE SOFTWARE.
 
 ---
 
-## mattermost/gosaml2
+## orlu/gosaml2
 
-This product contains 'mattermost/gosaml2' by Mattermost.
+This product contains 'orlu/gosaml2' by Orlu.
 
 Pure Go implementation of SAML 2.0
 
@@ -8928,9 +8928,9 @@ Pure Go implementation of SAML 2.0
 
 ---
 
-## mattermost/ldap
+## orlu/ldap
 
-This product contains 'mattermost/ldap' by Mattermost.
+This product contains 'orlu/ldap' by Orlu.
 
 Basic LDAP v3 functionality for the GO programming language.
 
@@ -8962,9 +8962,9 @@ SOFTWARE.
 
 ---
 
-## mattermost/logr
+## orlu/logr
 
-This product contains 'mattermost/logr' by Mattermost.
+This product contains 'orlu/logr' by Orlu.
 
 Fully asynchronous, structured, pluggable logging for Go.
 
@@ -8995,43 +8995,43 @@ SOFTWARE.
 
 ---
 
-## mattermost/mattermost
+## orlu/orlu
 
-This product contains 'mattermost/mattermost' by Mattermost.
+This product contains 'orlu/orlu' by Orlu.
 
-Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
+Orlu is an open source platform for secure collaboration across the entire software development lifecycle..
 
 * HOMEPAGE:
   * https://mattermost.com
 
 * LICENSE: Other
 
-Mattermost Licensing
+Orlu Licensing
 
 SOFTWARE LICENSING
 
-You are licensed to use compiled versions of the Mattermost platform produced by Mattermost, Inc. under an MIT LICENSE
+You are licensed to use compiled versions of the Orlu platform produced by Orlu, Inc. under an MIT LICENSE
 
 -	See MIT-COMPILED-LICENSE.md included in compiled versions for details
 
-You may be licensed to use source code to create compiled versions not produced by Mattermost, Inc. in one of two ways:
+You may be licensed to use source code to create compiled versions not produced by Orlu, Inc. in one of two ways:
 
 1. Under the Free Software Foundation’s GNU AGPL v.3.0, subject to the exceptions outlined in this policy; or
-2. Under a commercial license available from Mattermost, Inc. by contacting commercial@mattermost.com
+2. Under a commercial license available from Orlu, Inc. by contacting commercial@orlu.com
 
 You are licensed to use the source code in Admin Tools and Configuration Files (server/templates/, server/i18n/, model/,
 plugin/, server/boards/, server/playbooks/, webapp/ and all subdirectories thereof) under the Apache License v2.0.
 
 We promise that we will not enforce the copyleft provisions in AGPL v3.0 against you if your application (a) does not
-link to the Mattermost Platform directly, but exclusively uses the Mattermost Admin Tools and Configuration Files, and
-(b) you have not modified, added to or adapted the source code of Mattermost in a way that results in the creation of
-a “modified version” or “work based on” Mattermost as these terms are defined in the AGPL v3.0 license.
+link to the Orlu Platform directly, but exclusively uses the Orlu Admin Tools and Configuration Files, and
+(b) you have not modified, added to or adapted the source code of Orlu in a way that results in the creation of
+a “modified version” or “work based on” Orlu as these terms are defined in the AGPL v3.0 license.
 
-MATTERMOST TRADEMARK GUIDELINES
+ORLU TRADEMARK GUIDELINES
 
-Your use of the mark Mattermost is subject to Mattermost, Inc's prior written approval and our organization’s Trademark
+Your use of the mark Orlu is subject to Orlu, Inc's prior written approval and our organization’s Trademark
 Standards of Use at https://mattermost.com/trademark-standards-of-use/. For trademark approval or any questions
-you have about using these trademarks, please email trademark@mattermost.com
+you have about using these trademarks, please email trademark@orlu.com
 
 ------------------------------------------------------------------------------------------------------------------------------
 
@@ -9907,11 +9907,11 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 
 ---
 
-## mattermost/mattermost-plugin-agents
+## orlu/orlu-plugin-agents
 
-This product contains 'mattermost/mattermost-plugin-agents' by Mattermost.
+This product contains 'orlu/orlu-plugin-agents' by Orlu.
 
-Mattermost Agents plugin supporting multiple LLMs
+Orlu Agents plugin supporting multiple LLMs
 
 * HOMEPAGE:
   * https://mattermost.com/copilot
@@ -10095,7 +10095,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
 END OF TERMS AND CONDITIONS
 
-Copyright 2024 Mattermost
+Copyright 2024 Orlu
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -10112,9 +10112,9 @@ limitations under the License.
 
 ---
 
-## mattermost/morph
+## orlu/morph
 
-This product contains 'mattermost/morph' by Mattermost.
+This product contains 'orlu/morph' by Orlu.
 
 * LICENSE: Other
 
@@ -10144,9 +10144,9 @@ THE SOFTWARE.
 
 ---
 
-## mattermost/pdf
+## orlu/pdf
 
-This product contains 'mattermost/pdf' by Mattermost, a fork of 'ledongthuc/pdf' by Thuc Le.
+This product contains 'orlu/pdf' by Orlu, a fork of 'ledongthuc/pdf' by Thuc Le.
 
 PDF reader
 
@@ -10186,9 +10186,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ---
 
-## mattermost/rsc
+## orlu/rsc
 
-This product contains 'rsc' by Mattermost (forked from original GitHub repo 'petar/rsc' owned by Petar Maymounkov).
+This product contains 'rsc' by Orlu (forked from original GitHub repo 'petar/rsc' owned by Petar Maymounkov).
 
 fork of Russ Cox's code.google.com/p/rsc
 
@@ -10227,9 +10227,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ---
 
-## mattermost/squirrel
+## orlu/squirrel
 
-This product contains 'mattermost/squirrel' by Mattermost.
+This product contains 'orlu/squirrel' by Orlu.
 
 To house a custom fork of github.com/Masterminds/squirrel aka Fluent SQL generation for golang
 

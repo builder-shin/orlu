@@ -23,7 +23,7 @@ Review and manage the following site configuration options in the System Console
 
 <Tip>
 
-System admins managing a self-hosted Mattermost deployment can edit the `config.json` file as described in the following tables. Each configuration value below includes a JSON path to access the value programmatically in the `config.json` file using a JSON-aware tool. For example, the `SiteName` value is under `TeamSettings`.
+System admins managing a self-hosted Orlu deployment can edit the `config.json` file as described in the following tables. Each configuration value below includes a JSON path to access the value programmatically in the `config.json` file using a JSON-aware tool. For example, the `SiteName` value is under `TeamSettings`.
 
 - If using a tool such as [jq](https://stedolan.github.io/jq/), you'd enter: `cat config/config.json | jq '.TeamSettings.SiteName'`
 - When working with the `config.json` file manually, look for an object such as `TeamSettings`, then within that object, find the key `SiteName`.
@@ -45,7 +45,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><p>Name of the site shown in login screens and user interface.</p><p>String input. Maximum 30 characters. Default is <code>Mattermost</code></p></td>
+<td><p>Name of the site shown in login screens and user interface.</p><p>String input. Maximum 30 characters. Default is <code>Orlu</code></p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>TeamSettings</code> &gt; <code>SiteName</code></li><li>Environment variable: <code>MM_TEAMSETTINGS_SITENAME</code></li></ul></td>
 </tr>
 </tbody>
@@ -104,7 +104,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td>Text that will be shown below the <strong>Custom brand image</strong> on the login page. | - System Config path: <strong>Site Configuration &gt; Customization</strong> | You can format this text using the same <a href={useBaseUrl('/end-user-guide/collaborate/format-messages')}>Markdown formatting</a> | - <code>config.json</code> setting: <code>TeamSettings</code> &gt; <code>CustomBrandText</code> as in Mattermost messages. | - Environment variable: <code>MM_TEAMSETTINGS_CUSTOMBRANDTEXT</code> | | | String input. Maximum 500 characters. <a href="#enable-custom-branding">Enable custom branding</a> | | must be set to <strong>true</strong> to display the text. | |</td>
+<td>Text that will be shown below the <strong>Custom brand image</strong> on the login page. | - System Config path: <strong>Site Configuration &gt; Customization</strong> | You can format this text using the same <a href={useBaseUrl('/end-user-guide/collaborate/format-messages')}>Markdown formatting</a> | - <code>config.json</code> setting: <code>TeamSettings</code> &gt; <code>CustomBrandText</code> as in Orlu messages. | - Environment variable: <code>MM_TEAMSETTINGS_CUSTOMBRANDTEXT</code> | | | String input. Maximum 500 characters. <a href="#enable-custom-branding">Enable custom branding</a> | | must be set to <strong>true</strong> to display the text. | |</td>
 </tr>
 </tbody>
 </table>
@@ -186,7 +186,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><blockquote><ul><li><strong>true</strong>: <strong>(Default)</strong> A link to the <a href="https://mattermost.com/community/">Mattermost Community</a> appears as <strong>Ask the community</strong> under the <strong>Help</strong> menu in the channel header.</li><li><strong>false</strong>: The link does not appear.</li></ul><p>The link does not display on mobile apps.</p></blockquote></td>
+<td><blockquote><ul><li><strong>true</strong>: <strong>(Default)</strong> A link to the <a href="https://mattermost.com/community/">Orlu Community</a> appears as <strong>Ask the community</strong> under the <strong>Help</strong> menu in the channel header.</li><li><strong>false</strong>: The link does not appear.</li></ul><p>The link does not display on mobile apps.</p></blockquote></td>
 <td><blockquote><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>SupportSettings</code> &gt; <code>EnableAskCommunityLink</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SUPPORTSETTINGS_ENABLEASKCOMMUNITYLINK</code></li></ul></blockquote></td>
 </tr>
 </tbody>
@@ -222,7 +222,7 @@ If this value is empty, the Help link is hidden on the login and sign up pages. 
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL for the Terms of Use of a self-hosted site. A link to the terms appears at the bottom of the sign-up and login pages.</p><p>The default URL links to a <a href="https://mattermost.com/terms-of-use/">Terms of Use</a> page hosted on <code>mattermost.com</code>. This includes the Mattermost Acceptable Use Policy explaining the terms under which Mattermost software is provided to end users. If you change the default link to add your own terms, the new terms <strong>must include a link</strong> to the default terms so end users are aware of the Mattermost Acceptable Use Policy.</p><p>String input. Default is <code>https://about.mattermost.com/default-terms/</code>.</p></td>
+<td><p>This field sets the URL for the Terms of Use of a self-hosted site. A link to the terms appears at the bottom of the sign-up and login pages.</p><p>The default URL links to a <a href="https://mattermost.com/terms-of-use/">Terms of Use</a> page hosted on <code>orlu.com</code>. This includes the Orlu Acceptable Use Policy explaining the terms under which Orlu software is provided to end users. If you change the default link to add your own terms, the new terms <strong>must include a link</strong> to the default terms so end users are aware of the Orlu Acceptable Use Policy.</p><p>String input. Default is <code>https://about.mattermost.com/default-terms/</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>SupportSettings</code> &gt; <code>TermsOfServiceLink</code></li><li>Environment variable: <code>MM_SUPPORTSETTINGS_TERMSOFSERVICELINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -230,7 +230,7 @@ If this value is empty, the Help link is hidden on the login and sign up pages. 
 
 <Note>
 
-\- Customers with a Mattermost subscription may replace or override the Acceptable Use Policy with their own acceptable use or conduct policies, based on contractual terms with Mattermost, so long as your own terms either incorporate the Acceptable Use Policy or include equivalent terms. If you change the default link to add your own terms for using the service you provide, your new terms must include a [link to the default terms](https://mattermost.com/terms-of-use/#acceptable-use-policy) so end users are aware of the Mattermost Acceptable Use Policy for Mattermost software. - This setting is applicable to self-hosted deployments only and doesn't change the **Terms of Use** link in the **About Mattermost** window.
+\- Customers with a Orlu subscription may replace or override the Acceptable Use Policy with their own acceptable use or conduct policies, based on contractual terms with Orlu, so long as your own terms either incorporate the Acceptable Use Policy or include equivalent terms. If you change the default link to add your own terms for using the service you provide, your new terms must include a [link to the default terms](https://mattermost.com/terms-of-use/#acceptable-use-policy) so end users are aware of the Orlu Acceptable Use Policy for Orlu software. - This setting is applicable to self-hosted deployments only and doesn't change the **Terms of Use** link in the **About Orlu** window.
 
 </Note>
 
@@ -251,7 +251,7 @@ If this value is empty, the Help link is hidden on the login and sign up pages. 
 
 <Note>
 
-\- This setting is applicable to self-hosted deployments only and doesn't change the **Privacy Policy** link in the **About Mattermost** window.
+\- This setting is applicable to self-hosted deployments only and doesn't change the **Privacy Policy** link in the **About Orlu** window.
 
 </Note>
 
@@ -285,7 +285,7 @@ This setting is applicable to self-hosted deployments only.
 </colgroup>
 <tbody>
 <tr>
-<td><p>When the <strong>Forgot Password</strong> link is enabled on the Mattermost login page, users are taken to a custom URL to recover or change their password.</p><p>Leave this field blank to use Mattermost's Password Reset workflow.</p></td>
+<td><p>When the <strong>Forgot Password</strong> link is enabled on the Orlu login page, users are taken to a custom URL to recover or change their password.</p><p>Leave this field blank to use Orlu's Password Reset workflow.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Forgot password custom link</strong></li><li><code>config.json</code> setting: <code>SupportSettings</code> &gt; <code>ForgetPasswordLink</code></li><li>Environment variable: <code>MM_SUPPORTSETTINGS_FORGETPASSWORDLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -293,18 +293,18 @@ This setting is applicable to self-hosted deployments only.
 
 <Note>
 
-This configuration setting applies to all Mattermost clients, including web, desktop app, and mobile app. You can control whether the **Forgot Password** link is visible or hidden in clients by going to **Authentication \> Password \> Enable Forgot Password Link**. See the [configuration](/administration-guide/configure/authentication-configuration-settings#enable-forgot-password-link) documentation for details.
+This configuration setting applies to all Orlu clients, including web, desktop app, and mobile app. You can control whether the **Forgot Password** link is visible or hidden in clients by going to **Authentication \> Password \> Enable Forgot Password Link**. See the [configuration](/administration-guide/configure/authentication-configuration-settings#enable-forgot-password-link) documentation for details.
 
 </Note>
 
 ### Report a Problem
 
-With self-hosted deployments, you can specify how the **Report a Problem** option behaves in the Mattermost app via the **Help** menu:
+With self-hosted deployments, you can specify how the **Report a Problem** option behaves in the Orlu app via the **Help** menu:
 
-- **Default**: Customers with a Mattermost license can open a support case by email with the Mattermost support team. Unlicensed Mattermost deployments are directed to the [troubleshooting forums](https://mattermost.com/pl/report_a_problem_unlicensed).
-- **Email address**: Enables you to [enter an email address](/administration-guide/configure/site-configuration-settings#report-a-problem-email-address) that users will be prompted to send a message to when they choose **Report a Problem** in Mattermost.
-- **Custom link**: Enables you to [enter a URL](/administration-guide/configure/site-configuration-settings#report-a-problem-link) that users will be directed to when they choose **Report a Problem** in Mattermost.
-- **Hide link**: Removes the **Report a Problem** option from Mattermost.
+- **Default**: Customers with a Orlu license can open a support case by email with the Orlu support team. Unlicensed Orlu deployments are directed to the [troubleshooting forums](https://mattermost.com/pl/report_a_problem_unlicensed).
+- **Email address**: Enables you to [enter an email address](/administration-guide/configure/site-configuration-settings#report-a-problem-email-address) that users will be prompted to send a message to when they choose **Report a Problem** in Orlu.
+- **Custom link**: Enables you to [enter a URL](/administration-guide/configure/site-configuration-settings#report-a-problem-link) that users will be directed to when they choose **Report a Problem** in Orlu.
+- **Hide link**: Removes the **Report a Problem** option from Orlu.
 
 ### Report a Problem link
 
@@ -369,7 +369,7 @@ This setting is applicable to self-hosted deployments only.
 
 </Note>
 
-### Mattermost apps download page link
+### Orlu apps download page link
 
 <table>
 <colgroup>
@@ -378,7 +378,7 @@ This setting is applicable to self-hosted deployments only.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL for the Download Apps link in the <strong>Product</strong> menu. If this field is empty, the link does not appear.</p><p>If you have an Enterprise App Store, set the link to the appropriate download page for your Mattermost apps.</p><p>String input. Default is <code>https://mattermost.com/pl/download-apps</code>.</p></td>
+<td><p>This field sets the URL for the Download Apps link in the <strong>Product</strong> menu. If this field is empty, the link does not appear.</p><p>If you have an Enterprise App Store, set the link to the appropriate download page for your Orlu apps.</p><p>String input. Default is <code>https://mattermost.com/pl/download-apps</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>NativeAppSettings</code> &gt; <code>AppDownloadLink</code></li><li>Environment variable: <code>MM_NATIVEAPPSETTINGS_APPDOWNLOADLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -399,7 +399,7 @@ This setting is applicable to self-hosted deployments only.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL to download the Mattermost Android app. Users who access the Mattermost site on a mobile browser will be prompted to download the app through this link. If this field is empty, the prompt does not appear.</p><p>If you have an Enterprise App Store, link to your Android app.</p><p>String input. Default is <code>https://mattermost.com/pl/android-app/</code>.</p></td>
+<td><p>This field sets the URL to download the Orlu Android app. Users who access the Orlu site on a mobile browser will be prompted to download the app through this link. If this field is empty, the prompt does not appear.</p><p>If you have an Enterprise App Store, link to your Android app.</p><p>String input. Default is <code>https://mattermost.com/pl/android-app/</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>NativeAppSettings</code> &gt; <code>AndroidAppDownloadLink</code></li><li>Environment variable: <code>MM_NATIVEAPPSETTINGS_ANDROIDAPPDOWNLOADLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -420,7 +420,7 @@ This setting is applicable to self-hosted deployments only.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL to download the Mattermost iOS app. Users who access the site on a mobile browser will be prompted to download the app through this link. If this field is empty, the prompt does not appear.</p><p>If you use an Enterprise App Store, link to your iOS app.</p><p>String input. Default is <code>https://mattermost.com/pl/ios-app/</code>.</p></td>
+<td><p>This field sets the URL to download the Orlu iOS app. Users who access the site on a mobile browser will be prompted to download the app through this link. If this field is empty, the prompt does not appear.</p><p>If you use an Enterprise App Store, link to your iOS app.</p><p>String input. Default is <code>https://mattermost.com/pl/ios-app/</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>NativeAppSettings</code> &gt; <code>IosAppDownloadLink</code></li><li>Environment variable: <code>MM_NATIVEAPPSETTINGS_IOSAPPDOWNLOADLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -441,7 +441,7 @@ This setting is applicable to self-hosted deployments only.
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Users are prompted with a tutorial when they open Mattermost for the first time after account creation.</li><li><strong>false</strong>: The tutorial is disabled. Users are placed in Town Square when they open Mattermost for the first time after account creation.</li></ul></td>
+<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Users are prompted with a tutorial when they open Orlu for the first time after account creation.</li><li><strong>false</strong>: The tutorial is disabled. Users are placed in Town Square when they open Orlu for the first time after account creation.</li></ul></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>EnableTutorial</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SERVICESETTINGS_ENABLETUTORIAL</code></li></ul></td>
 </tr>
 </tbody>
@@ -485,7 +485,7 @@ This setting is applicable to self-hosted deployments only.
 </colgroup>
 <tbody>
 <tr>
-<td>Specify the minimum version of the Mattermost Desktop App required to connect to this server | - System Config path: <strong>Site Configuration &gt; Customization</strong> | (e.g., <code>5.10.0</code>). Users connecting with a Desktop App version below this minimum are shown | - <code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>MinimumDesktopAppVersion</code> | an update required screen and cannot use the application until they update. | - Environment variable: <code>MM_SERVICESETTINGS_MINIMUMDESKTOPAPPVERSION</code> | | | The update screen includes a download link configured via the | | <a href={useBaseUrl('/administration-guide/configure/site-configuration-settings#mattermost-apps-download-page-link')}>Mattermost apps download page link</a> setting. | | | Must be a valid semantic version (e.g., <code>5.0.0</code>). Leave blank to allow all Desktop App | | versions to connect. | | | | String input. Default is empty (no minimum enforced). | |</td>
+<td>Specify the minimum version of the Orlu Desktop App required to connect to this server | - System Config path: <strong>Site Configuration &gt; Customization</strong> | (e.g., <code>5.10.0</code>). Users connecting with a Desktop App version below this minimum are shown | - <code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>MinimumDesktopAppVersion</code> | an update required screen and cannot use the application until they update. | - Environment variable: <code>MM_SERVICESETTINGS_MINIMUMDESKTOPAPPVERSION</code> | | | The update screen includes a download link configured via the | | <a href={useBaseUrl('/administration-guide/configure/site-configuration-settings#orlu-apps-download-page-link')}>Orlu apps download page link</a> setting. | | | Must be a valid semantic version (e.g., <code>5.0.0</code>). Leave blank to allow all Desktop App | | versions to connect. | | | | String input. Default is empty (no minimum enforced). | |</td>
 </tr>
 </tbody>
 </table>
@@ -494,7 +494,7 @@ This setting is applicable to self-hosted deployments only.
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-Define valid custom URL schemes for redirect links provided by custom-built mobile Mattermost apps. This ensures users are redirected to the custom-built mobile app and not Mattermost's mobile client.
+Define valid custom URL schemes for redirect links provided by custom-built mobile Orlu apps. This ensures users are redirected to the custom-built mobile app and not Orlu's mobile client.
 
 When configured, after OAuth or SAML user authentication is complete, custom URL schemes sent by mobile clients are validated to ensure they don't include default schemes such as `http` or `https`. Mobile users are then redirected back to the mobile app using the custom scheme URL provided by the mobile client. We recommend that you update your mobile client values as well with valid custom URL schemes.
 
@@ -521,7 +521,7 @@ When configured, after OAuth or SAML user authentication is complete, custom URL
 </colgroup>
 <tbody>
 <tr>
-<td><p>From Mattermost v10.2 and Mobile v2.2.1, this setting configures the mobile app to use an external mobile browser to perform SSO authentication.</p><ul><li><strong>true</strong>: The mobile app uses the default internal mobile browser to perform SSO authentication.</li><li><strong>false</strong>: <strong>(Default)</strong> The mobile app uses an external mobile browser to perform SSO authentication.</li></ul></td>
+<td><p>From Orlu v10.2 and Mobile v2.2.1, this setting configures the mobile app to use an external mobile browser to perform SSO authentication.</p><ul><li><strong>true</strong>: The mobile app uses the default internal mobile browser to perform SSO authentication.</li><li><strong>false</strong>: <strong>(Default)</strong> The mobile app uses an external mobile browser to perform SSO authentication.</li></ul></td>
 <td><ul><li>System Config path: N/A</li><li><code>config.json</code> setting: <code>NativeAppSettings.MobileExternalBrowser</code></li><li>Environment variable: <code>MM_NATIVEAPPSETTINGS_MOBILEEXTERNALBROWSER</code></li></ul></td>
 </tr>
 </tbody>
@@ -557,7 +557,7 @@ Access the following configuration settings in the System Console by going to **
 
 <Note>
 
-Changing this configuration setting changes the default server language for users who haven't set a language preference via **Settings**. Mattermost applies the user's language preference when specified.
+Changing this configuration setting changes the default server language for users who haven't set a language preference via **Settings**. Orlu applies the user's language preference when specified.
 
 </Note>
 
@@ -578,7 +578,7 @@ Changing this configuration setting changes the default server language for user
 
 <Note>
 
-Changing this configuration setting changes the default client language for users who haven't set a language preference via **Settings**. Mattermost applies the user's language preference when specified.
+Changing this configuration setting changes the default client language for users who haven't set a language preference via **Settings**. Orlu applies the user's language preference when specified.
 
 </Note>
 
@@ -629,7 +629,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><p>The translation provider to use for autotranslation.</p><ul><li><code>libretranslate</code>: Use a self-hosted LibreTranslate server for translations.</li><li><code>agents</code>: Use the Mattermost Agents plugin with an LLM backend for translations.</li></ul><p>Default is <code>""</code> (no provider selected).</p></td>
+<td><p>The translation provider to use for autotranslation.</p><ul><li><code>libretranslate</code>: Use a self-hosted LibreTranslate server for translations.</li><li><code>agents</code>: Use the Orlu Agents plugin with an LLM backend for translations.</li></ul><p>Default is <code>""</code> (no provider selected).</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Localization</strong></li><li><code>config.json</code> setting: <code>AutoTranslationSettings</code> &gt; <code>Provider</code></li><li>Environment variable: <code>MM_AUTOTRANSLATIONSETTINGS_PROVIDER</code></li></ul></td>
 </tr>
 </tbody>
@@ -644,7 +644,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><p>The URL of the LibreTranslate server used for translations. The Mattermost server must be able to reach this URL.</p><p>String value.</p></td>
+<td><p>The URL of the LibreTranslate server used for translations. The Orlu server must be able to reach this URL.</p><p>String value.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Localization</strong></li><li><code>config.json</code> setting: <code>AutoTranslationSettings</code> &gt; <code>LibreTranslate</code> &gt; <code>URL</code></li><li>Environment variable: <code>MM_AUTOTRANSLATIONSETTINGS_LIBRETRANSLATE_URL</code></li></ul></td>
 </tr>
 </tbody>
@@ -674,7 +674,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><p>The service ID of the LLM configured in the Mattermost Agents plugin to use for translations. Configure LLM services in the Agents plugin settings.</p><p>String value.</p></td>
+<td><p>The service ID of the LLM configured in the Orlu Agents plugin to use for translations. Configure LLM services in the Agents plugin settings.</p><p>String value.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Localization</strong></li><li><code>config.json</code> setting: <code>AutoTranslationSettings</code> &gt; <code>Agents</code> &gt; <code>LLMServiceID</code></li><li>Environment variable: <code>MM_AUTOTRANSLATIONSETTINGS_AGENTS_LLMSERVICEID</code></li></ul></td>
 </tr>
 </tbody>
@@ -754,7 +754,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td>The <strong>Max users per team</strong> is the maximum total number of users per team, | - System Config path: <strong>Site Configuration &gt; Users and Teams</strong> | including activated and deactivated users. | - <code>config.json</code> setting: <code>TeamSettings</code> &gt; <code>MaxUsersPerTeam</code> &gt; <code>50</code> | | - Environment variable: <code>MM_TEAMSETTINGS_MAXUSERSPERTEAM</code> | In Mattermost, a team of people should be a small organization with a | | specific goal. In the physical world, a team could sit around a single | | table. The default maximum (50) should be enough for most teams, but | | with appropriate <a href="https://docs.mattermost.com/install/             |                                                                             |software-hardware-requirements.html">hardware</a>, this limit can be increased to | | thousands of users. | | | | <a href={useBaseUrl('/end-user-guide/collaborate/collaborate-within-channels')}>Channels</a> | are another way of organizing communications within teams on various topics. | | | | Numerical input. Default is <strong>50</strong> self-hosted deployments, and <strong>10000</strong> | | for Cloud deployments. | |</td>
+<td>The <strong>Max users per team</strong> is the maximum total number of users per team, | - System Config path: <strong>Site Configuration &gt; Users and Teams</strong> | including activated and deactivated users. | - <code>config.json</code> setting: <code>TeamSettings</code> &gt; <code>MaxUsersPerTeam</code> &gt; <code>50</code> | | - Environment variable: <code>MM_TEAMSETTINGS_MAXUSERSPERTEAM</code> | In Orlu, a team of people should be a small organization with a | | specific goal. In the physical world, a team could sit around a single | | table. The default maximum (50) should be enough for most teams, but | | with appropriate <a href="https://docs.mattermost.com/install/             |                                                                             |software-hardware-requirements.html">hardware</a>, this limit can be increased to | | thousands of users. | | | | <a href={useBaseUrl('/end-user-guide/collaborate/collaborate-within-channels')}>Channels</a> | are another way of organizing communications within teams on various topics. | | | | Numerical input. Default is <strong>50</strong> self-hosted deployments, and <strong>10000</strong> | | for Cloud deployments. | |</td>
 </tr>
 </tbody>
 </table>
@@ -798,7 +798,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><p>This setting determines whether a user can open a direct message channel with anyone on the Mattermost server or only to members of the same team. This setting only affects the options presented in the user interface. It does not affect permissions on the backend server.</p><ul><li><strong>Any user on the Mattermost server</strong>: <strong>(Default)</strong> Users can send a direct message to any user through the <strong>Direct Messages &gt; More</strong> menu. <code>config.json</code> setting: <code>"any"</code></li><li><strong>Any member of the team</strong>: The <strong>Direct Messages &gt; More</strong> menu only allows direct messages to users on the same team. Pressing <kbd>Ctrl</kbd> <kbd>K</kbd> on Windows or Linux, or <kbd>⌘</kbd> <kbd>K</kbd> on Mac, only lists other users on the team currently being viewed. A user who is a member of multiple teams can only send direct messages to the team that is being viewed. However, the user can receive messages from other teams, regardless of the team currently being viewed. <code>config.json</code> setting: <code>"team"</code></li></ul></td>
+<td><p>This setting determines whether a user can open a direct message channel with anyone on the Orlu server or only to members of the same team. This setting only affects the options presented in the user interface. It does not affect permissions on the backend server.</p><ul><li><strong>Any user on the Orlu server</strong>: <strong>(Default)</strong> Users can send a direct message to any user through the <strong>Direct Messages &gt; More</strong> menu. <code>config.json</code> setting: <code>"any"</code></li><li><strong>Any member of the team</strong>: The <strong>Direct Messages &gt; More</strong> menu only allows direct messages to users on the same team. Pressing <kbd>Ctrl</kbd> <kbd>K</kbd> on Windows or Linux, or <kbd>⌘</kbd> <kbd>K</kbd> on Mac, only lists other users on the team currently being viewed. A user who is a member of multiple teams can only send direct messages to the team that is being viewed. However, the user can receive messages from other teams, regardless of the team currently being viewed. <code>config.json</code> setting: <code>"team"</code></li></ul></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Users and Teams</strong></li><li><code>config.json</code> setting: <code>TeamSettings</code> &gt; <code>RestrictDirectMessage</code></li><li>Environment variable: <code>MM_TEAMSETTINGS_RESTRICTDIRECTMESSAGE</code></li></ul></td>
 </tr>
 </tbody>
@@ -870,7 +870,7 @@ Access the following configuration settings in the System Console by going to **
 
 <Note>
 
-\- From Mattermost v11, this configuration setting is always enabled and no longer configurable. Users can always access archived channels where they are members. - Cloud admins can't modify this configuration setting.
+\- From Orlu v11, this configuration setting is always enabled and no longer configurable. Users can always access archived channels where they are members. - Cloud admins can't modify this configuration setting.
 
 </Note>
 
@@ -915,7 +915,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><p>From Mattermost v11.6.0, when enabled, team and channel URLs are anonymized, meaning the URL no longer contains the team or channel name. This prevents team and channel names from being identified through web addresses.</p><p>When this setting is enabled, the team and channel creation workflows no longer include a step for users to define a URL; teams and channels are created with an automatically generated anonymous URL. This applies only to newly created teams and channels; existing teams and channels are not affected.</p><ul><li><strong>true</strong>: Team and channel URLs are anonymized.</li><li><strong>false</strong>: Team and channel URLs include the team or channel name.</li></ul></td>
+<td><p>From Orlu v11.6.0, when enabled, team and channel URLs are anonymized, meaning the URL no longer contains the team or channel name. This prevents team and channel names from being identified through web addresses.</p><p>When this setting is enabled, the team and channel creation workflows no longer include a step for users to define a URL; teams and channels are created with an automatically generated anonymous URL. This applies only to newly created teams and channels; existing teams and channels are not affected.</p><ul><li><strong>true</strong>: Team and channel URLs are anonymized.</li><li><strong>false</strong>: Team and channel URLs include the team or channel name.</li></ul></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Users and Teams</strong></li><li><code>config.json</code> setting: <code>PrivacySettings</code> &gt; <code>UseAnonymousURLs</code></li><li>Environment variable: <code>MM_PRIVACYSETTINGS_USEANONYMOUSURLS</code></li></ul></td>
 </tr>
 </tbody>
@@ -975,7 +975,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Users with appropriate permissions can create custom user groups, and users can @mention custom user groups in Mattermost conversations.</li><li><strong>false</strong>: Custom user groups cannot be created.</li></ul></td>
+<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Users with appropriate permissions can create custom user groups, and users can @mention custom user groups in Orlu conversations.</li><li><strong>false</strong>: Custom user groups cannot be created.</li></ul></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Users and Teams</strong></li><li><code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>EnableCustomGroups</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SERVICESETTINGS_ENABLECUSTOMGROUPS</code></li></ul></td>
 </tr>
 </tbody>
@@ -1013,7 +1013,7 @@ Access the following configuration settings in the System Console by going to **
 
 ### Channel category sorting
 
-From Mattermost v11.8, channel category sorting is enabled by default. When enabled, channel admins can choose a default sidebar category when creating or editing a channel. Channel admins can select an existing category, type a new category name, or clear the default category from channel settings. Members who join the channel see it under that category in their sidebar. When disabled, the default category selector is hidden.
+From Orlu v11.8, channel category sorting is enabled by default. When enabled, channel admins can choose a default sidebar category when creating or editing a channel. Channel admins can select an existing category, type a new category name, or clear the default category from channel settings. Members who join the channel see it under that category in their sidebar. When disabled, the default category selector is hidden.
 
 <table>
 <colgroup>
@@ -1066,7 +1066,7 @@ Access the following configuration settings in the System Console by going to **
 
 <Note>
 
-\- Cloud admins can't modify this configuration setting. - If this setting is **false**, and the SMTP server is set up, account-related emails (such as authentication messages) will be sent regardless of this setting. - Email invitations and account deactivation emails aren't affected by this setting. - If you don't plan on [configuring Mattermost for email](/administration-guide/configure/smtp-email), disabling this configuration setting in larger deployments may improve server performance in the following areas, particularly in high-traffic environments where performance is a key concern:
+\- Cloud admins can't modify this configuration setting. - If this setting is **false**, and the SMTP server is set up, account-related emails (such as authentication messages) will be sent regardless of this setting. - Email invitations and account deactivation emails aren't affected by this setting. - If you don't plan on [configuring Orlu for email](/administration-guide/configure/smtp-email), disabling this configuration setting in larger deployments may improve server performance in the following areas, particularly in high-traffic environments where performance is a key concern:
 
 - **Reduced Server Load**: Generating and sending emails requires processing power and resources. By disabling email notifications, you reduce the load on the server, which can be reallocated to other tasks.
 - **Decreased I/O Operations**: Sending emails involves input/output (I/O) operations, such as writing to logs and databases, and handling communication with the email server. Reducing these I/O operations can improve overall system efficiency.
@@ -1142,7 +1142,7 @@ Cloud admins can't modify this configuration setting.
 
 - Cloud admins can't modify this configuration setting.
 - This setting only applies when [email batching](#enable-email-batching) is enabled.
-- We recommend increasing the buffer size from the default value if you see the following error in the Mattermost logs: `Email batching job's receiving buffer was full. Please increase the EmailBatchingBufferSize. Falling back to sending immediate mail.` Increasing this value will ensure emails are queued up, without impacting server performance.
+- We recommend increasing the buffer size from the default value if you see the following error in the Orlu logs: `Email batching job's receiving buffer was full. Please increase the EmailBatchingBufferSize. Falling back to sending immediate mail.` Increasing this value will ensure emails are queued up, without impacting server performance.
 - Notifications are sent immediately when the receiving buffer is full.
 
 </Note>
@@ -1182,7 +1182,7 @@ Cloud admins can't modify this configuration setting.
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>Send full message contents</strong>: <strong>(Default)</strong> Email notifications include the full message contents, along with the name of the sender and the channel. <code>config.json</code> setting: <code>"full"</code></li><li><strong>Send generic description with only sender name</strong>: Only the name of the sender and team name are included in email notifications. Use this option if Mattermost contains confidential information and policy dictates it cannot be stored in email. <code>config.json</code> setting: <code>"generic"</code></li></ul></td>
+<td><ul><li><strong>Send full message contents</strong>: <strong>(Default)</strong> Email notifications include the full message contents, along with the name of the sender and the channel. <code>config.json</code> setting: <code>"full"</code></li><li><strong>Send generic description with only sender name</strong>: Only the name of the sender and team name are included in email notifications. Use this option if Orlu contains confidential information and policy dictates it cannot be stored in email. <code>config.json</code> setting: <code>"generic"</code></li></ul></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Notifications</strong></li><li><code>config.json</code> setting: <code>EmailSettings</code> &gt; <code>EmailNotificationContentsType</code></li><li>Environment variable: <code>MM_EMAILSETTINGS_EMAILNOTIFICATIONCONTENTSTYPE</code></li></ul></td>
 </tr>
 </tbody>
@@ -1212,7 +1212,7 @@ Cloud admins can't modify this configuration setting.
 </colgroup>
 <tbody>
 <tr>
-<td><p>Display name for email notifications sent from the Mattermost system.</p><p>String input. No default setting. This field is required when changing settings in the System Console.</p></td>
+<td><p>Display name for email notifications sent from the Orlu system.</p><p>String input. No default setting. This field is required when changing settings in the System Console.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Notifications</strong></li><li><code>config.json</code> setting: <code>EmailSettings</code> &gt; <code>FeedbackName</code></li><li>Environment variable: <code>MM_EMAILSETTINGS_FEEDBACKNAME</code></li></ul></td>
 </tr>
 </tbody>
@@ -1227,7 +1227,7 @@ Cloud admins can't modify this configuration setting.
 </colgroup>
 <tbody>
 <tr>
-<td><p>Email address for notification emails from the Mattermost system. This address should be monitored by a system admin.</p><p>String input. Default is <code>test@example.com</code>. This field is required when changing settings in the System Console.</p></td>
+<td><p>Email address for notification emails from the Orlu system. This address should be monitored by a system admin.</p><p>String input. Default is <code>test@example.com</code>. This field is required when changing settings in the System Console.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Notifications</strong></li><li><code>config.json</code> setting: <code>EmailSettings</code> &gt; <code>FeedbackEmail</code></li><li>Environment variable: <code>MM_EMAILSETTINGS_FEEDBACKEMAIL</code></li></ul></td>
 </tr>
 </tbody>
@@ -1263,7 +1263,7 @@ Cloud admins can't modify this configuration setting.
 </colgroup>
 <tbody>
 <tr>
-<td><p>Email address used in the reply-to header when sending notification emails from the Mattermost system. This address should be monitored by a system admin.</p><p>String input. Default is <code>test@example.com</code>.</p></td>
+<td><p>Email address used in the reply-to header when sending notification emails from the Orlu system. This address should be monitored by a system admin.</p><p>String input. Default is <code>test@example.com</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Notifications</strong></li><li><code>config.json</code> setting: <code>EmailSettings</code> &gt; <code>ReplyToAddress</code></li><li>Environment variable: <code>MM_EMAILSETTINGS_REPLYTOADDRESS</code></li></ul></td>
 </tr>
 </tbody>
@@ -1293,7 +1293,7 @@ Cloud admins can't modify this configuration setting.
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><p><strong>Generic description with only sender name</strong>: Push notifications include the sender's name, but not the channel name or message contents. <code>config.json</code> setting: <code>"generic_no_channel"</code></p></li><li><p><strong>Generic description with sender and channel names</strong>: <strong>(Default)</strong> Push notifications include the name of the sender and channel, but not the message contents. <code>config.json</code> setting: <code>"generic"</code></p></li><li><p><strong>Full message content sent in the notification payload</strong>: Includes the message contents in the push notification payload, which may be sent through <a href="https://developer.apple.com/documentation/usernotifications">Apple's Push Notification service</a> or <a href="https://firebase.google.com/docs/cloud-messaging">Google's Firebase Cloud Messaging</a> . We <strong>highly recommended</strong> this option only be used with an <code>https</code> protocol to encrypt the connection and protect confidential information. <code>config.json</code> setting: <code>"full"</code></p></li><li><p><strong>Full message content fetched from the server on receipt</strong> (<em>Available in Mattermost Enterprise</em>): The notification payload contains no message content. Instead it contains a unique message ID used to fetch message content from the Mattermost server when a push notification is received via a <a href="https://developer.apple.com/documentation/usernotifications/modifying-content-in-newly-delivered-notifications">notification service app extension</a> on iOS or <a href="https://developer.android.com/develop/ui/views/notifications/expanded">an expandable notification pattern</a> on Android.</p><p>If the server cannot be reached, a generic push notification is displayed without message content or sender name. For customers who wrap the Mattermost mobile application in a secure container, the container must fetch the message contents using the unique message ID when push notifications are received.</p><p>If the container is unable to execute the fetch, the push notification contents cannot be received by the customer's mobile application without passing the message contents through Apple's or Google's notification service. <code>config.json</code> setting: <code>"id_loaded"</code></p></li></ul></td>
+<td><ul><li><p><strong>Generic description with only sender name</strong>: Push notifications include the sender's name, but not the channel name or message contents. <code>config.json</code> setting: <code>"generic_no_channel"</code></p></li><li><p><strong>Generic description with sender and channel names</strong>: <strong>(Default)</strong> Push notifications include the name of the sender and channel, but not the message contents. <code>config.json</code> setting: <code>"generic"</code></p></li><li><p><strong>Full message content sent in the notification payload</strong>: Includes the message contents in the push notification payload, which may be sent through <a href="https://developer.apple.com/documentation/usernotifications">Apple's Push Notification service</a> or <a href="https://firebase.google.com/docs/cloud-messaging">Google's Firebase Cloud Messaging</a> . We <strong>highly recommended</strong> this option only be used with an <code>https</code> protocol to encrypt the connection and protect confidential information. <code>config.json</code> setting: <code>"full"</code></p></li><li><p><strong>Full message content fetched from the server on receipt</strong> (<em>Available in Orlu Enterprise</em>): The notification payload contains no message content. Instead it contains a unique message ID used to fetch message content from the Orlu server when a push notification is received via a <a href="https://developer.apple.com/documentation/usernotifications/modifying-content-in-newly-delivered-notifications">notification service app extension</a> on iOS or <a href="https://developer.android.com/develop/ui/views/notifications/expanded">an expandable notification pattern</a> on Android.</p><p>If the server cannot be reached, a generic push notification is displayed without message content or sender name. For customers who wrap the Orlu mobile application in a secure container, the container must fetch the message contents using the unique message ID when push notifications are received.</p><p>If the container is unable to execute the fetch, the push notification contents cannot be received by the customer's mobile application without passing the message contents through Apple's or Google's notification service. <code>config.json</code> setting: <code>"id_loaded"</code></p></li></ul></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Notifications</strong></li><li><code>config.json</code> setting: <code>EmailSettings</code> &gt; <code>PushNotificationContents</code></li><li>Environment variable: <code>MM_EMAILSETTINGS_PUSHNOTIFICATIONCONTENTS</code></li></ul></td>
 </tr>
 </tbody>
@@ -1308,7 +1308,7 @@ Cloud admins can't modify this configuration setting.
 </colgroup>
 <tbody>
 <tr>
-<td><p>Enable or disable notification metrics data collection.</p><ul><li><strong>true</strong>: <strong>(Default)</strong> Mattermost notification data collection is enabled for client-side web and desktop app users.</li><li><strong>false</strong>: Mattermost notification data collection is disabled.</li></ul></td>
+<td><p>Enable or disable notification metrics data collection.</p><ul><li><strong>true</strong>: <strong>(Default)</strong> Orlu notification data collection is enabled for client-side web and desktop app users.</li><li><strong>false</strong>: Orlu notification data collection is disabled.</li></ul></td>
 <td><ul><li>System Config path: <strong>Environment &gt; Performance Monitoring</strong></li><li><code>config.json</code> setting: <code>MetricsSettings</code> &gt; <code>EnableNotificationMetrics</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_METRICSSETTINGS_ENABLENOTIFICATIONMETRICS</code></li></ul></td>
 </tr>
 </tbody>
@@ -1316,7 +1316,7 @@ Cloud admins can't modify this configuration setting.
 
 <Note>
 
-See the [performance monitoring](/administration-guide/scale/deploy-prometheus-grafana-for-performance-monitoring#getting-started) documentation to learn more about Mattermost Notification Health metrics.
+See the [performance monitoring](/administration-guide/scale/deploy-prometheus-grafana-for-performance-monitoring#getting-started) documentation to learn more about Orlu Notification Health metrics.
 
 </Note>
 
@@ -1338,7 +1338,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: Enable system-wide notifications to display at the top of the Mattermost interface for all users across all teams.</li><li><strong>false</strong>: <strong>(Default)</strong> Disable system-wide notifications.</li></ul></td>
+<td><ul><li><strong>true</strong>: Enable system-wide notifications to display at the top of the Orlu interface for all users across all teams.</li><li><strong>false</strong>: <strong>(Default)</strong> Disable system-wide notifications.</li></ul></td>
 <td colspan="2"><ul><li>System Config path: <strong>Site Configuration &gt; System-wide notifications</strong></li><li><code>config.json</code> setting: <code>AnnouncementSettings</code> &gt; <code>SystemWideNotifications</code> &gt; <code>false</code></li><li>Environment variable: <code>MM_ANNOUNCEMENTSETTINGS_SYSTEMWIDENOTIFICATIONS</code></li></ul></td>
 </tr>
 </tbody>
@@ -1443,7 +1443,7 @@ Access the following configuration settings in the System Console by going to **
 
 <Note>
 
-While Mattermost supports up to 6000 custom emojis, an increase in custom emojis can slow your server's performance.
+While Orlu supports up to 6000 custom emojis, an increase in custom emojis can slow your server's performance.
 
 </Note>
 
@@ -1478,7 +1478,7 @@ Access the following configuration settings in the System Console by going to **
 
 <Important>
 
-Customers upgrading from a legacy Mattermost release prior to v7.0 must review the [administrator's guide to enabling threaded discussions](https://support.mattermost.com/hc/en-us/articles/6880701948564-Administrator-s-guide-to-enabling-Collapsed-Reply-Threads) (formerly known as Collapsed Reply Threads) prior to enabling this functionality.
+Customers upgrading from a legacy Orlu release prior to v7.0 must review the [administrator's guide to enabling threaded discussions](https://support.mattermost.com/hc/en-us/articles/6880701948564-Administrator-s-guide-to-enabling-Collapsed-Reply-Threads) (formerly known as Collapsed Reply Threads) prior to enabling this functionality.
 
 </Important>
 
@@ -1497,7 +1497,7 @@ Customers upgrading from a legacy Mattermost release prior to v7.0 must review t
 
 <Tip>
 
-[Mattermost Enterprise or Professional](https://mattermost.com/pricing) customers can additionally request message acknowledgements to track that specific, time-sensitive messages have been seen and actioned. See the [message priority](/end-user-guide/collaborate/message-priority) documentation to learn more.
+[Orlu Enterprise or Professional](https://mattermost.com/pricing) customers can additionally request message acknowledgements to track that specific, time-sensitive messages have been seen and actioned. See the [message priority](/end-user-guide/collaborate/message-priority) documentation to learn more.
 
 </Tip>
 
@@ -1691,7 +1691,7 @@ Disabling this configuration setting in larger deployments may improve server pe
 </colgroup>
 <tbody>
 <tr>
-<td><p>Use this setting to disable previews of links for specific domains.</p><p>String input of a comma-separated list of domains, for example: <code>"mattermost.com, images.example.com"</code></p></td>
+<td><p>Use this setting to disable previews of links for specific domains.</p><p>String input of a comma-separated list of domains, for example: <code>"orlu.com, images.example.com"</code></p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Posts</strong></li><li><code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>RestrictLinkPreviews</code></li><li>Environment variable: <code>MM_SERVICESETTINGS_RESTRICTLINKPREVIEWS</code></li></ul></td>
 </tr>
 </tbody>
@@ -1705,7 +1705,7 @@ Disabling this configuration setting in larger deployments may improve server pe
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: <strong>(Default)</strong> <a href={useBaseUrl('/end-user-guide/collaborate/share-links')}>Share links to Mattermost messages</a> | - System Config path: <strong>Site Configuration &gt; Posts</strong> will generate a preview for any users that have access to the original message. | - <code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>EnablePermalinkPreviews</code> &gt; <code>true</code> |</li><li><strong>false</strong>: Share links do not generate a preview. | - Environment variable: <code>MM_SERVICESETTINGS_ENABLEPERMALINKPREVIEWS</code> |</li></ul></td>
+<td><ul><li><strong>true</strong>: <strong>(Default)</strong> <a href={useBaseUrl('/end-user-guide/collaborate/share-links')}>Share links to Orlu messages</a> | - System Config path: <strong>Site Configuration &gt; Posts</strong> will generate a preview for any users that have access to the original message. | - <code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>EnablePermalinkPreviews</code> &gt; <code>true</code> |</li><li><strong>false</strong>: Share links do not generate a preview. | - Environment variable: <code>MM_SERVICESETTINGS_ENABLEPERMALINKPREVIEWS</code> |</li></ul></td>
 </tr>
 </tbody>
 </table>
@@ -1806,7 +1806,7 @@ Enabling LaTeX rendering isn't recommended in environments where not all users a
 </colgroup>
 <tbody>
 <tr>
-<td><p>The maximum number of Markdown elements (such as emojis, links, or table cells), that can be included in a single piece of text in a message.</p><p>Numerical input. Default is <strong>0</strong> which applies a Mattermost-specified limit.</p></td>
+<td><p>The maximum number of Markdown elements (such as emojis, links, or table cells), that can be included in a single piece of text in a message.</p><p>Numerical input. Default is <strong>0</strong> which applies a Orlu-specified limit.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Posts</strong></li><li><code>config.json</code> setting: <code>DisplaySettings</code> &gt; <code>MaxMarkdownNodes</code> &gt; <code>0</code></li><li>Environment variable: <code>MM_DISPLAYSETTINGS_MAXMARKDOWNNODES</code></li></ul></td>
 </tr>
 </tbody>
@@ -1814,7 +1814,7 @@ Enabling LaTeX rendering isn't recommended in environments where not all users a
 
 <Note>
 
-This limit applies to all Mattermost clients, including web, desktop app, and mobile app.
+This limit applies to all Orlu clients, including web, desktop app, and mobile app.
 
 </Note>
 
@@ -1827,7 +1827,7 @@ This limit applies to all Mattermost clients, including web, desktop app, and mo
 </colgroup>
 <tbody>
 <tr>
-<td><p>If a key is provided in this setting, Mattermost displays titles of embedded YouTube videos and detects if a video is no longer available. Setting a key should also prevent Google from throttling access to embedded videos that receive a high number of views.</p><p>String input.</p></td>
+<td><p>If a key is provided in this setting, Orlu displays titles of embedded YouTube videos and detects if a video is no longer available. Setting a key should also prevent Google from throttling access to embedded videos that receive a high number of views.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Posts</strong></li><li><code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>GoogleDeveloperKey</code></li><li>Environment variable: <code>MM_SERVICESETTINGS_GOOGLEDEVELOPERKEY</code></li></ul></td>
 </tr>
 </tbody>
@@ -1849,7 +1849,7 @@ This limit applies to all Mattermost clients, including web, desktop app, and mo
 </colgroup>
 <tbody>
 <tr>
-<td><p>Enable or disable the ability to synchronize draft messages across all supported Mattermost clients.</p><ul><li><strong>true</strong>: <strong>(Default)</strong> Message drafts are saved on the server and may be accessed from different clients. Users may still disable server synchronization of draft messages by going to <strong>Settings &gt; Advanced Settings</strong>.</li><li><strong>false</strong>: Draft messages are stored locally on each device.</li></ul></td>
+<td><p>Enable or disable the ability to synchronize draft messages across all supported Orlu clients.</p><ul><li><strong>true</strong>: <strong>(Default)</strong> Message drafts are saved on the server and may be accessed from different clients. Users may still disable server synchronization of draft messages by going to <strong>Settings &gt; Advanced Settings</strong>.</li><li><strong>false</strong>: Draft messages are stored locally on each device.</li></ul></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Posts</strong></li><li><code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>AllowSyncedDrafts</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SERVICESETTINGS_ALLOWSYNCEDDRAFTS</code></li></ul></td>
 </tr>
 </tbody>
@@ -2196,7 +2196,7 @@ With self-hosted deployments, you can access the following configuration setting
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: Allows users to create <a href={useBaseUrl('/end-user-guide/collaborate/share-files-in-messages')}>public links</a> to files attached to Mattermost messages. | - System Config path: <strong>Site Configuration &gt; Public Links</strong></li><li><dl><dt><strong>false</strong>: <strong>(Default)</strong> Prevents users from creating public links to files and disables all previously created links. | - <code>config.json</code> setting: <code>FileSettings</code> &gt; <code>EnablePublicLink</code> &gt; <code>false</code> |</dt><dd><div class="line-block">- Environment variable: <code>MM_FILESETTINGS_ENABLEPUBLICLINK</code> |</div></dd></dl></li></ul></td>
+<td><ul><li><strong>true</strong>: Allows users to create <a href={useBaseUrl('/end-user-guide/collaborate/share-files-in-messages')}>public links</a> to files attached to Orlu messages. | - System Config path: <strong>Site Configuration &gt; Public Links</strong></li><li><dl><dt><strong>false</strong>: <strong>(Default)</strong> Prevents users from creating public links to files and disables all previously created links. | - <code>config.json</code> setting: <code>FileSettings</code> &gt; <code>EnablePublicLink</code> &gt; <code>false</code> |</dt><dd><div class="line-block">- Environment variable: <code>MM_FILESETTINGS_ENABLEPUBLICLINK</code> |</div></dd></dl></li></ul></td>
 </tr>
 </tbody>
 </table>
@@ -2216,7 +2216,7 @@ When set to **false**, anyone who tries to visit a previously created public lin
 </colgroup>
 <tbody>
 <tr>
-<td><p>32-character salt added to the URL of public file links. Changing this setting will <strong>invalidate</strong> all previously generated links. The salt is randomly generated when Mattermost is installed, and can be regenerated by selecting <strong>Regenerate</strong> in the System Console.</p><p>String input.</p></td>
+<td><p>32-character salt added to the URL of public file links. Changing this setting will <strong>invalidate</strong> all previously generated links. The salt is randomly generated when Orlu is installed, and can be regenerated by selecting <strong>Regenerate</strong> in the System Console.</p><p>String input.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Public Links</strong></li><li><code>config.json</code> setting: <code>FileSettings</code> &gt; <code>PublicLinkSalt</code></li><li>Environment variable: <code>MM_FILESETTINGS_PUBLICLINKSALT</code></li></ul></td>
 </tr>
 </tbody>
@@ -2264,9 +2264,9 @@ When connected workspaces are enabled, system admins can [create and manage conn
 
 ### Enable connected workspaces
 
-Enable the ability to establish secure connections between Mattermost instances, and invite secured connections to shared channels where users can participate as they would in any public and private channel.
+Enable the ability to establish secure connections between Orlu instances, and invite secured connections to shared channels where users can participate as they would in any public and private channel.
 
-Connected workspaces requires Mattermost Enterprise servers running v10.2 or later.
+Connected workspaces requires Orlu Enterprise servers running v10.2 or later.
 
 By default, both configuration settings are disabled and must be enabled in order to share channels with secure connections. Enabling connected workspace functionality requires a server restart.
 
@@ -2279,7 +2279,7 @@ This feature's two `config.json` settings include:
 
 - Neither setting is available in the System Console and can only be set in `config.json` under `ConnectedWorkspacesSettings`.
 - System admins for Cloud deployments can submit a request to have these required configuration settings enabled for their Cloud deployment instance.
-- Following an upgrade to Mattermost v10.2 or later, existing configuration values for shared channels, including `EnableSharedChannels` and `EnableRemoteClusterService` are automatically converted to connected workspace configuration settings in the `config.json` file. The [deprecated shared channels experimental settings](/administration-guide/configure/deprecated-configuration-settings#shared-channels-settings) remain in the `config.json` file to support backwards compatibility.
+- Following an upgrade to Orlu v10.2 or later, existing configuration values for shared channels, including `EnableSharedChannels` and `EnableRemoteClusterService` are automatically converted to connected workspace configuration settings in the `config.json` file. The [deprecated shared channels experimental settings](/administration-guide/configure/deprecated-configuration-settings#shared-channels-settings) remain in the `config.json` file to support backwards compatibility.
 
 </Note>
 
@@ -2302,7 +2302,7 @@ Disable member status and availability synchronization between connected workspa
 
 <Note>
 
-Enabling these features can increase the load on your Mattermost server’s CPU, memory, and database due to frequent updates, database queries, and API communication. Excessive sync frequency and retries can overwhelm system resources, potentially causing performance degradation or instability. Monitor your system carefully when enabling these features.
+Enabling these features can increase the load on your Orlu server’s CPU, memory, and database due to frequent updates, database queries, and API communication. Excessive sync frequency and retries can overwhelm system resources, potentially causing performance degradation or instability. Monitor your system carefully when enabling these features.
 
 </Note>
 
@@ -2340,7 +2340,7 @@ Automatically synchronize users when a new connection between workspaces is esta
 
 <Note>
 
-Enabling these features can increase the load on your Mattermost server’s CPU, memory, and database due to frequent updates, database queries, and API communication. Excessive sync frequency and retries can overwhelm system resources, potentially causing performance degradation or instability. Monitor your system carefully when enabling these features.
+Enabling these features can increase the load on your Orlu server’s CPU, memory, and database due to frequent updates, database queries, and API communication. Excessive sync frequency and retries can overwhelm system resources, potentially causing performance degradation or instability. Monitor your system carefully when enabling these features.
 
 </Note>
 
@@ -2361,7 +2361,7 @@ Enabling these features can increase the load on your Mattermost server’s CPU,
 
 <Note>
 
-Enabling these features can increase the load on your Mattermost server’s CPU, memory, and database due to frequent updates, database queries, and API communication. Excessive sync frequency and retries can overwhelm system resources, potentially causing performance degradation or instability. Monitor your system carefully when enabling these features.
+Enabling these features can increase the load on your Orlu server’s CPU, memory, and database due to frequent updates, database queries, and API communication. Excessive sync frequency and retries can overwhelm system resources, potentially causing performance degradation or instability. Monitor your system carefully when enabling these features.
 
 </Note>
 
@@ -2382,7 +2382,7 @@ Enabling these features can increase the load on your Mattermost server’s CPU,
 
 <Note>
 
-Enabling these features can increase the load on your Mattermost server’s CPU, memory, and database due to frequent updates, database queries, and API communication. Excessive sync frequency and retries can overwhelm system resources, potentially causing performance degradation or instability. Monitor your system carefully when enabling these features.
+Enabling these features can increase the load on your Orlu server’s CPU, memory, and database due to frequent updates, database queries, and API communication. Excessive sync frequency and retries can overwhelm system resources, potentially causing performance degradation or instability. Monitor your system carefully when enabling these features.
 
 </Note>
 
@@ -2390,7 +2390,7 @@ Enabling these features can increase the load on your Mattermost server’s CPU,
 
 ## Classification Markings
 
-From Mattermost v11.8, system admins can configure classification markings in the System Console by going to **Site Configuration \> Classification Markings**.
+From Orlu v11.8, system admins can configure classification markings in the System Console by going to **Site Configuration \> Classification Markings**.
 
 Classification markings define reusable classification levels that can be displayed as global or channel-level banners in the web and desktop apps. Each classification level includes a name, color, and rank order. You can select a preset, such as US DoD, NATO, UK GSCP, Canada, or Australia PSPF, or define custom classification levels. Levels are ordered using the same **Ranked** attribute type available in [Attribute management](/administration-guide/manage/admin/attribute-management#create-an-attribute), so each level sits at a defined position from lowest to highest.
 
@@ -2417,9 +2417,9 @@ Configure classification markings:
 
 ### Classification and channel attributes
 
-From Mattermost v12.0, when the `ChannelAttributes` feature flag is enabled, Classification is also represented as a global attribute under **System Attributes \> Attribute Management**. Its definition is read-only there: classification levels, ranks, colors, and the global banner continue to be managed on the Classification Markings page. The resources Classification applies to and its channel display locations are managed from Attribute Management.
+From Orlu v12.0, when the `ChannelAttributes` feature flag is enabled, Classification is also represented as a global attribute under **System Attributes \> Attribute Management**. Its definition is read-only there: classification levels, ranks, colors, and the global banner continue to be managed on the Classification Markings page. The resources Classification applies to and its channel display locations are managed from Attribute Management.
 
-When Classification Markings are enabled, Mattermost adds a **Channels** resource to Classification and configures it for banner display by default. Channel admins then assign the classification value from Channel Info or **Channel Settings \> Info**. The previous Classification control under **Channel Settings \> Configuration** is hidden.
+When Classification Markings are enabled, Orlu adds a **Channels** resource to Classification and configures it for banner display by default. Channel admins then assign the classification value from Channel Info or **Channel Settings \> Info**. The previous Classification control under **Channel Settings \> Configuration** is hidden.
 
 When Classification is included in a channel banner, the selected level's color controls the banner color. A channel banner manager can customize the banner text and combine Classification with other channel attributes. Removing the Classification token from the banner returns control of the banner color to the channel without clearing the classification value.
 

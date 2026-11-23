@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 'use strict';
@@ -22,7 +22,7 @@ import {
 } from 'common/communication';
 import ServerManager from 'common/servers/serverManager';
 import {TAB_BAR_HEIGHT, DEFAULT_RHS_WINDOW_WIDTH} from 'common/utils/constants';
-import {ViewType} from 'common/views/MattermostView';
+import {ViewType} from 'common/views/OrluView';
 import ViewManager from 'common/views/viewManager';
 import performanceMonitor from 'main/performanceMonitor';
 
@@ -297,7 +297,7 @@ describe('PopoutManager', () => {
 
             expect(BaseWindow).toHaveBeenCalledWith({x: 540, y: 540});
             expect(performanceMonitor.registerView).toHaveBeenCalledWith('PopoutWindow-new-window-id', mockBaseWindow.browserWindow.webContents);
-            expect(mockBaseWindow.browserWindow.loadURL).toHaveBeenCalledWith('mattermost-desktop://renderer/popout.html');
+            expect(mockBaseWindow.browserWindow.loadURL).toHaveBeenCalledWith('orlu-desktop://renderer/popout.html');
             expect(WebContentsManager.createView).toHaveBeenCalledWith(mockWindowView, mockBaseWindow);
             expect(popoutManager.popoutWindows.get('new-window-id')).toBe(mockBaseWindow);
             expect(mockBaseWindow.browserWindow.show).toHaveBeenCalled();
@@ -683,7 +683,7 @@ describe('PopoutManager', () => {
             expect(mockWebContentsView.on).toHaveBeenCalledWith(expect.any(String), expect.any(Function));
 
             // Verify the window was started
-            expect(mockBaseWindow.browserWindow.loadURL).toHaveBeenCalledWith('mattermost-desktop://renderer/popout.html');
+            expect(mockBaseWindow.browserWindow.loadURL).toHaveBeenCalledWith('orlu-desktop://renderer/popout.html');
         });
 
         it('should not handle non-WINDOW type addition', () => {
@@ -734,7 +734,7 @@ describe('PopoutManager', () => {
             expect(popoutManager.popoutWindows.has('new-window-id')).toBe(true);
 
             // Verify the window was started even without web contents view
-            expect(mockBaseWindow.browserWindow.loadURL).toHaveBeenCalledWith('mattermost-desktop://renderer/popout.html');
+            expect(mockBaseWindow.browserWindow.loadURL).toHaveBeenCalledWith('orlu-desktop://renderer/popout.html');
         });
 
         it('should set up event listeners for the new window', () => {

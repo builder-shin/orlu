@@ -13,7 +13,7 @@ Review and manage the following [experimental](/administration-guide/manage/feat
 
 <Tip>
 
-System admins managing a self-hosted Mattermost deployment can edit the `config.json` file as described in the following tables. Each configuration value below includes a JSON path to access the value programmatically in the `config.json` file using a JSON-aware tool. For example, the `LinkMetadataTimeoutMilliseconds` value is under `ExperimentalSettings`.
+System admins managing a self-hosted Orlu deployment can edit the `config.json` file as described in the following tables. Each configuration value below includes a JSON path to access the value programmatically in the `config.json` file using a JSON-aware tool. For example, the `LinkMetadataTimeoutMilliseconds` value is under `ExperimentalSettings`.
 
 - If using a tool such as [jq](https://stedolan.github.io/jq/), you'd enter: `cat config/config.json | jq '.ExperimentalSettings.LinkMetadataTimeoutMilliseconds'`
 - When working with the `config.json` file manually, look for an object such as `ExperimentalSettings`, then within that object, find the key `LinkMetadataTimeoutMilliseconds`.
@@ -94,16 +94,16 @@ This setting determines whether team leave/join system messages are posted in th
 
 ### Enable Mobile Watermark
 
-Available on [Enterprise Advanced](https://mattermost.com/pricing/) from Mattermost v11.7 onward.
+Available on [Enterprise Advanced](https://mattermost.com/pricing/) from Orlu v11.7 onward.
 
-**True**: Authenticated Mattermost mobile sessions display a watermark overlay showing the user's username, the server domain, the current date (YYYY-MM-DD), and the current time (HH:mm). This experimental capability is intended to support data loss prevention (DLP) workflows by helping identify the user, server, and time associated with mobile screenshots or shared screen captures.
+**True**: Authenticated Orlu mobile sessions display a watermark overlay showing the user's username, the server domain, the current date (YYYY-MM-DD), and the current time (HH:mm). This experimental capability is intended to support data loss prevention (DLP) workflows by helping identify the user, server, and time associated with mobile screenshots or shared screen captures.
 
-**False**: No watermark overlay is displayed in the Mattermost mobile app.
+**False**: No watermark overlay is displayed in the Orlu mobile app.
 
 <Note>
 
 - This is an experimental setting. Behavior, defaults, and visual presentation may change in future releases.
-- This setting only applies to the Mattermost mobile app. It does not add a watermark to the Mattermost web app or desktop apps.
+- This setting only applies to the Orlu mobile app. It does not add a watermark to the Orlu web app or desktop apps.
 - The watermark overlay is a visual aid and does not, by itself, prevent screenshots, screen recordings, file exports, or other forms of data extraction. Use it in combination with other mobile security controls, such as [screenshot and screen recording prevention](/deployment-guide/mobile/mobile-security-features#screenshot-and-screen-recording-prevention), where appropriate.
 
 </Note>
@@ -136,7 +136,7 @@ This setting configures the number of milliseconds to wait between fetching user
 
 <Note>
 
-Decrease this configuration setting value to increase how often Mattermost checks for and retrieves updated user profile datails. Reducing this value can be particularly helpful to reduce the likelyhood of usernames being displayed in channels as **Someone** due to outdated or missing data.
+Decrease this configuration setting value to increase how often Orlu checks for and retrieves updated user profile datails. Reducing this value can be particularly helpful to reduce the likelyhood of usernames being displayed in channels as **Someone** due to outdated or missing data.
 
 </Note>
 
@@ -161,9 +161,9 @@ If the team URL of the primary team is `https://example.mattermost.com/myteam/`,
 
 This setting disables re-fetching of channel and channel members on browser focus.
 
-**True**: Mattermost won't refetch channels and channel members when the browser regains focus. This may result in improved performance for users with many channels and channel members.
+**True**: Orlu won't refetch channels and channel members when the browser regains focus. This may result in improved performance for users with many channels and channel members.
 
-**False**: (Default) Mattermost will refetch channels and channel members when the browser regains focus.
+**False**: (Default) Orlu will refetch channels and channel members when the browser regains focus.
 
 <table>
 <colgroup>
@@ -180,9 +180,9 @@ This setting disables re-fetching of channel and channel members on browser focu
 
 This setting disables attempts to detect when the computer has woken up and refetch data.
 
-**True**: Mattermost won't attempt to detect when the computer has woken up and refetch data. This might reduce the amount of regular network traffic the app is sending.
+**True**: Orlu won't attempt to detect when the computer has woken up and refetch data. This might reduce the amount of regular network traffic the app is sending.
 
-**False**: (**Default**) Mattermost attempts to detect when the computer has woken up and refreshes data.
+**False**: (**Default**) Orlu attempts to detect when the computer has woken up and refreshes data.
 
 <table>
 <colgroup>
@@ -241,7 +241,7 @@ This setting resolves issues where YouTube video previews display as unavailable
 
 <Important>
 
-**From Mattermost v11, Bleve search has been deprecated.** These configuration settings are only available for Mattermost versions prior to v11.0. For v11.0 and later, [Elasticsearch](/deployment-guide/scale/elasticsearch-setup) or [OpenSearch](/deployment-guide/scale/opensearch-setup) for [enterprise search](/deployment-guide/scale/enterprise-search) capabilities.
+**From Orlu v11, Bleve search has been deprecated.** These configuration settings are only available for Orlu versions prior to v11.0. For v11.0 and later, [Elasticsearch](/deployment-guide/scale/elasticsearch-setup) or [OpenSearch](/deployment-guide/scale/opensearch-setup) for [enterprise search](/deployment-guide/scale/enterprise-search) capabilities.
 
 </Important>
 
@@ -270,7 +270,7 @@ Directory path to use for storing bleve indexes.
 
 <Tip>
 
-The bleve index directory path isn't required to exist within the `mattermost` directory. When it exists outside of the `mattermost` directory, no additional steps are needed to preserve or reindex these files as part of a Mattermost upgrade. See our [Upgrading Mattermost Server](/administration-guide/upgrade/upgrading-mattermost-server) documentation for details.
+The bleve index directory path isn't required to exist within the `orlu` directory. When it exists outside of the `orlu` directory, no additional steps are needed to preserve or reindex these files as part of a Orlu upgrade. See our [Upgrading Orlu Server](/administration-guide/upgrade/upgrading-orlu-server) documentation for details.
 
 </Tip>
 
@@ -382,7 +382,7 @@ Used to control the buffer of outstanding Push Notification messages to be sent.
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-**True**: **(Default for Cloud deployments)** Restricts the system admin from viewing and modifying a subset of server configuration settings from the System Console. Not recommended for use in on-prem installations. This is intended to support Mattermost Private Cloud in giving the system admin role to users but restricting certain actions only for Cloud Admins.
+**True**: **(Default for Cloud deployments)** Restricts the system admin from viewing and modifying a subset of server configuration settings from the System Console. Not recommended for use in on-prem installations. This is intended to support Orlu Private Cloud in giving the system admin role to users but restricting certain actions only for Cloud Admins.
 
 **False**: **(Default for self-host deployments)** No restrictions are applied to the system admin role.
 
@@ -409,11 +409,11 @@ The ability to restrict the system admin from viewing and modifying a subset of 
 
 <Important>
 
-**Certificate-based authentication has been deprecated from Mattermost v11.0.** This setting must be set to `false` to start the server from v11. Setting this to `true` will prevent the server from starting.
+**Certificate-based authentication has been deprecated from Orlu v11.0.** This setting must be set to `false` to start the server from v11. Setting this to `true` will prevent the server from starting.
 
 </Important>
 
-**True**: Enables client-side certification for your Mattermost server. See [the documentation](/administration-guide/onboard/certificate-based-authentication) to learn more.
+**True**: Enables client-side certification for your Orlu server. See [the documentation](/administration-guide/onboard/certificate-based-authentication) to learn more.
 
 **False**: **(Default)** Client-side certification is disabled.
 
@@ -434,7 +434,7 @@ The ability to restrict the system admin from viewing and modifying a subset of 
 
 <Important>
 
-**Certificate-based authentication has been deprecated from Mattermost v11.0.** This setting is no longer functional from Mattermost v11.0 and should be left at the default value.
+**Certificate-based authentication has been deprecated from Orlu v11.0.** This setting is no longer functional from Orlu v11.0 and should be left at the default value.
 
 </Important>
 
@@ -510,7 +510,7 @@ Maximum image resolution size for message attachments in pixels.
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-Indicates how many images can be decoded concurrently at once. The default value of `-1` configures Mattermost to automatically use the number of CPUs present.
+Indicates how many images can be decoded concurrently at once. The default value of `-1` configures Orlu to automatically use the number of CPUs present.
 
 <Note>
 
@@ -552,7 +552,7 @@ Font used in auto-generated profile pics with colored backgrounds.
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-By default, Mattermost uses Signature V4 to sign API calls to AWS, but under some circumstances, V2 is required. For more information about when to use V2, see [https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html).
+By default, Orlu uses Signature V4 to sign API calls to AWS, but under some circumstances, V2 is required. For more information about when to use V2, see [https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html).
 
 **True**: Use Signature Version 2 Signing Process.
 
@@ -715,7 +715,7 @@ This setting isn't available in the System Console and can only be set in `confi
 
 **True**: Enables plugin uploads by system admins at **Plugins \> Management**. If you do not plan to upload a plugin, set to `false` to control which plugins are installed on your server. See [documentation](https://docs.mattermost.com/developers/integrate/plugins/using-and-managing-plugins) to learn more.
 
-**False**: Disables plugin uploads on your Mattermost server.
+**False**: Disables plugin uploads on your Orlu server.
 
 <table style={{width: '90%'}}>
 <colgroup>
@@ -751,9 +751,9 @@ This setting isn't available in the System Console and can only be set in `confi
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-**True**: Enables plugin health check to ensure all plugins are periodically monitored, and restarted or deactivated based on their health status. The health check runs every 30 seconds. If the plugin is detected to fail 3 times within an hour, the Mattermost server attempts to restart it. If the restart fails 3 successive times, it's automatically disabled.
+**True**: Enables plugin health check to ensure all plugins are periodically monitored, and restarted or deactivated based on their health status. The health check runs every 30 seconds. If the plugin is detected to fail 3 times within an hour, the Orlu server attempts to restart it. If the restart fails 3 successive times, it's automatically disabled.
 
-**False**: Disables plugin health check on your Mattermost server.
+**False**: Disables plugin health check on your Orlu server.
 
 <table style={{width: '92%'}}>
 <colgroup>
@@ -770,7 +770,7 @@ This setting isn't available in the System Console and can only be set in `confi
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-The location of the plugin files. If blank, they are stored in the `./plugins` directory. The path that you set must exist and Mattermost must have write permissions in it.
+The location of the plugin files. If blank, they are stored in the `./plugins` directory. The path that you set must exist and Orlu must have write permissions in it.
 
 <table style={{width: '95%'}}>
 <colgroup>
@@ -787,7 +787,7 @@ The location of the plugin files. If blank, they are stored in the `./plugins` d
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-The location of client plugin files. If blank, they are stored in the `./client/plugins` directory. The path that you set must exist and Mattermost must have write permissions in it.
+The location of client plugin files. If blank, they are stored in the `./client/plugins` directory. The path that you set must exist and Orlu must have write permissions in it.
 
 <table style={{width: '95%'}}>
 <colgroup>
@@ -857,7 +857,7 @@ This setting applies to the new sidebar only. You must disable the [Enable Legac
 
 ### Enable channel category sorting
 
-From Mattermost v10.10, when this [experimental](/administration-guide/manage/feature-labels#experimental) feature is enabled, users can assign channels to new or existing channel categories when creating or renaming channels.
+From Orlu v10.10, when this [experimental](/administration-guide/manage/feature-labels#experimental) feature is enabled, users can assign channels to new or existing channel categories when creating or renaming channels.
 
 **This configuration setting applies only to cloud-based deployments.**
 
@@ -899,7 +899,7 @@ This setting isn't available in the System Console and can only be set in `confi
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-This configuration setting specifies a list of strings where each string is a flag used to set the content security policy (CSP) for the Mattermost Web App. Each flag must be in the format `flag=true` (e.g. `unsafe-eval=true,unsafe-inline=true`). Not recommended for production environments.
+This configuration setting specifies a list of strings where each string is a flag used to set the content security policy (CSP) for the Orlu Web App. Each flag must be in the format `flag=true` (e.g. `unsafe-eval=true,unsafe-inline=true`). Not recommended for production environments.
 
 The following values are currently supported:
 
@@ -923,7 +923,7 @@ This configuration setting is disabled by default and requires [developer mode](
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-If this setting is enabled, users can search for messages in their Mattermost instance.
+If this setting is enabled, users can search for messages in their Orlu instance.
 
 <table style={{width: '92%'}}>
 <colgroup>
@@ -945,7 +945,7 @@ Disabling this experimental configuration setting in larger deployments may impr
 - Faster Write Operations: When post search is enabled, indexing has to be updated with every new post, edit, or deletion. Disabling search avoids this overhead, allowing for faster write operations.
 - Performance Consistency: Without the search feature, the application avoids potential performance bottlenecks and can maintain more consistent performance levels, especially under heavy usage scenarios with a high number of posts.
 - Simplified System Maintenance: Managing search indexes can be complex and resource-intensive. Disabling search simplifies this aspect of system maintenance, potentially reducing the risk of performance issues related to search index corruption or degradation.
-- However, the ability to search messages in Mattermost is a critical feature for many users, and disabling this feature will result in users seeing an error if they attempt to use the Mattermost Search box. It’s important to balance performance improvements with the needs of your organization and users.
+- However, the ability to search messages in Orlu is a critical feature for many users, and disabling this feature will result in users seeing an error if they attempt to use the Orlu Search box. It’s important to balance performance improvements with the needs of your organization and users.
 
 </Note>
 
@@ -1033,7 +1033,7 @@ This self-hosted deployment setting isn't available in the System Console and ca
 
 <Tip>
 
-When trying to use local mode with mmctl, ensure you're using the same user when running the server and mmctl, or clean up the socket file before switching to a new user. If you encounter an error like `socket file "/var/tmp/mattermost_local.socket" doesn't exists, please check the server configuration for local mode`, this can be resolved by setting this configuration setting to `true`.
+When trying to use local mode with mmctl, ensure you're using the same user when running the server and mmctl, or clean up the socket file before switching to a new user. If you encounter an error like `socket file "/var/tmp/orlu_local.socket" doesn't exists, please check the server configuration for local mode`, this can be resolved by setting this configuration setting to `true`.
 
 </Tip>
 
@@ -1043,7 +1043,7 @@ This self-hosted deployment setting isn't available in the System Console and ca
 
 The path for the socket that the server will create for mmctl to connect and communicate through local mode. If the default value for this key is changed, you will need to point mmctl to the new socket path when in local mode, using the `--local-socket-path /new/path/to/socket` flag in addition to the `--local` flag.
 
-If nothing is specified, the default path that both the server and mmctl assumes is `/var/tmp/mattermost_local.socket`.
+If nothing is specified, the default path that both the server and mmctl assumes is `/var/tmp/orlu_local.socket`.
 
 <table>
 <colgroup>
@@ -1051,7 +1051,7 @@ If nothing is specified, the default path that both the server and mmctl assumes
 </colgroup>
 <tbody>
 <tr>
-<td>This feature's <code>config.json</code> setting is <code>"LocalModeSocketLocation": "/var/tmp/mattermost_local.socket"</code> with string input.</td>
+<td>This feature's <code>config.json</code> setting is <code>"LocalModeSocketLocation": "/var/tmp/orlu_local.socket"</code> with string input.</td>
 </tr>
 </tbody>
 </table>
@@ -1085,19 +1085,19 @@ Even if `town-square` isn't listed, every user is added to that channels automat
 
 ## Experimental job configuration settings
 
-With self-hosted deployments, you can configure how Mattermost schedules and completes periodic tasks such as the deletion of old posts with Data Retention enabled or indexing posts with Elasticsearch. These settings control which Mattermost servers are designated as a Scheduler, a server that queues the tasks at the correct times, and as a Worker, a server that completes the given tasks.
+With self-hosted deployments, you can configure how Orlu schedules and completes periodic tasks such as the deletion of old posts with Data Retention enabled or indexing posts with Elasticsearch. These settings control which Orlu servers are designated as a Scheduler, a server that queues the tasks at the correct times, and as a Worker, a server that completes the given tasks.
 
-When running Mattermost on a single machine, both `RunJobs` and `RunScheduler` should be enabled. Without both of these enabled, Mattermost will not function properly.
+When running Orlu on a single machine, both `RunJobs` and `RunScheduler` should be enabled. Without both of these enabled, Orlu will not function properly.
 
-When running Mattermost in High Availability mode, `RunJobs` should be enabled on one or more servers while `RunScheduler` should be enabled on all servers under normal circumstances. A High Availability cluster-based deployment will have one Scheduler and one or more Workers. See the below sections for more information.
+When running Orlu in High Availability mode, `RunJobs` should be enabled on one or more servers while `RunScheduler` should be enabled on all servers under normal circumstances. A High Availability cluster-based deployment will have one Scheduler and one or more Workers. See the below sections for more information.
 
 ### Run jobs
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-Set whether or not this Mattermost server will handle tasks created by the Scheduler. When running Mattermost on a single machine, this setting should always be enabled.
+Set whether or not this Orlu server will handle tasks created by the Scheduler. When running Orlu on a single machine, this setting should always be enabled.
 
-When running Mattermost in [High Availablity mode](/deployment-guide/server/high-availability-cluster-based-deployment), one or more servers should have this setting enabled. We recommend that your High Availability cluster-based deployment has one or more dedicated Workers with this setting enabled while the remaining Mattermost app servers have it disabled.
+When running Orlu in [High Availablity mode](/deployment-guide/server/high-availability-cluster-based-deployment), one or more servers should have this setting enabled. We recommend that your High Availability cluster-based deployment has one or more dedicated Workers with this setting enabled while the remaining Orlu app servers have it disabled.
 
 <table>
 <colgroup>
@@ -1114,19 +1114,19 @@ When running Mattermost in [High Availablity mode](/deployment-guide/server/high
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-Set whether or not this Mattermost server will schedule tasks that will be completed by a Worker. When running Mattermost on a single machine, this setting should always be enabled.
+Set whether or not this Orlu server will schedule tasks that will be completed by a Worker. When running Orlu on a single machine, this setting should always be enabled.
 
-When running Mattermost in [High Availablity mode](/deployment-guide/server/high-availability-cluster-based-deployment), this setting should always be enabled. In a High Availability cluster-based deployment, exactly one of the servers will be designated as the Scheduler at a time to ensure that duplicate tasks aren't created. See [High Availability documentation](/deployment-guide/server/high-availability-cluster-based-deployment) for more details.
+When running Orlu in [High Availablity mode](/deployment-guide/server/high-availability-cluster-based-deployment), this setting should always be enabled. In a High Availability cluster-based deployment, exactly one of the servers will be designated as the Scheduler at a time to ensure that duplicate tasks aren't created. See [High Availability documentation](/deployment-guide/server/high-availability-cluster-based-deployment) for more details.
 
 <Warning>
 
-We strongly recommend that you not change this setting from the default setting of `true` as this prevents the `ClusterLeader` from being able to run the scheduler. As a result, recurring jobs such as LDAP sync, Compliance Export, and data retention will no longer be scheduled. In previous Mattermost Server versions, and this documentation, the instructions stated to run the Job Server with `RunScheduler: false`. The cluster design has evolved and this is no longer the case.
+We strongly recommend that you not change this setting from the default setting of `true` as this prevents the `ClusterLeader` from being able to run the scheduler. As a result, recurring jobs such as LDAP sync, Compliance Export, and data retention will no longer be scheduled. In previous Orlu Server versions, and this documentation, the instructions stated to run the Job Server with `RunScheduler: false`. The cluster design has evolved and this is no longer the case.
 
 </Warning>
 
 <Tip>
 
-From Mattermost v11.4, debug-level log messages are available to help verify that specific Recurring Tasks (Scheduled Posts, Post Reminders, and DND Status Reset) are executing correctly in a cluster. Non-leader nodes log messages when they skip execution of these Recurring Tasks, confirming that leader election is functioning as expected. These debug messages do not apply to other job types such as Elasticsearch indexing, SAML sync, or LDAP sync. See [Cluster job execution debug messages](/administration-guide/manage/logging#cluster-job-execution-debug-messages) for details.
+From Orlu v11.4, debug-level log messages are available to help verify that specific Recurring Tasks (Scheduled Posts, Post Reminders, and DND Status Reset) are executing correctly in a cluster. Non-leader nodes log messages when they skip execution of these Recurring Tasks, confirming that leader election is functioning as expected. These debug messages do not apply to other job types such as Elasticsearch indexing, SAML sync, or LDAP sync. See [Cluster job execution debug messages](/administration-guide/manage/logging#cluster-job-execution-debug-messages) for details.
 
 </Tip>
 

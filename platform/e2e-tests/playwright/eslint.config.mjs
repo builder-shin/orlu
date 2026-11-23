@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import globals from 'globals';
@@ -13,7 +13,7 @@ export default [
             '**/playwright-report',
             '**/test-results',
             '**/results',
-            '.mattermost_data/**',
+            '.orlu_data/**',
             'lib/src/containers/assets/webhook/tests/**',
         ],
     },
@@ -59,7 +59,7 @@ export default [
                     source: 'string',
                     style: 'line',
                     content:
-                        'Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.\nSee LICENSE.txt for license information.',
+                        'Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.\nSee LICENSE.txt for license information.',
                     trailingNewlines: 2,
                 },
             ],

@@ -3,21 +3,21 @@ title: "Migrate between self-hosted and Cloud"
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-This document outlines the process for migrating an existing Mattermost instance [from self-hosted to Cloud](#migrate-from-self-hosted-to-cloud), and [from Cloud to self-hosted](#migrate-from-cloud-to-self-hosted).
+This document outlines the process for migrating an existing Orlu instance [from self-hosted to Cloud](#migrate-from-self-hosted-to-cloud), and [from Cloud to self-hosted](#migrate-from-cloud-to-self-hosted).
 
 <Note>
 
-Migrating an existing Mattermost instance to another using the same deployment method follows the same process that's documented below, regardless as to whether the source or destination of the migration is in the Cloud or self-hosted. **These steps will work for both Cloud and self-hosted Mattermost instances**.
+Migrating an existing Orlu instance to another using the same deployment method follows the same process that's documented below, regardless as to whether the source or destination of the migration is in the Cloud or self-hosted. **These steps will work for both Cloud and self-hosted Orlu instances**.
 
 </Note>
 
 ## Migrate from self-hosted to Cloud
 
-When you migrate from self-hosted to Cloud, you'll need to open a ticket with the Mattermost Support team so they can assist you with the process. The information below describes the migration process. Before you get started, visit our [Support site](https://support.mattermost.com/hc/en-us/requests/new) to open a ticket.
+When you migrate from self-hosted to Cloud, you'll need to open a ticket with the Orlu Support team so they can assist you with the process. The information below describes the migration process. Before you get started, visit our [Support site](https://support.mattermost.com/hc/en-us/requests/new) to open a ticket.
 
 <Important>
 
-- This migration process is only available to customers using paid Mattermost editions.
+- This migration process is only available to customers using paid Orlu editions.
 - We recommend reviewing the knowledge base article on [migrating from self-hosted to Cloud](https://support.mattermost.com/hc/en-us/articles/4412503667604-Migrating-from-Self-hosted-Mattermost-Instance-to-Cloud-Mattermost-Instance) before starting a migration to familiarize yourself with key considerations, required prerequisites, and our guidance on testing your export.
 
 </Important>
@@ -26,7 +26,7 @@ Before you begin your migration, take note of the following information before y
 
 **User Authentication**
 
-If you are using the email login method, users will need to reset their passwords after the migration has been completed. Other authentication methods, such as LDAP and GitLab SSO, required changes to your infrastructure allowing the specific authentication method to function in Mattermost cloud.
+If you are using the email login method, users will need to reset their passwords after the migration has been completed. Other authentication methods, such as LDAP and GitLab SSO, required changes to your infrastructure allowing the specific authentication method to function in Orlu cloud.
 
 **Plugins**
 
@@ -40,7 +40,7 @@ The migration only includes data from Channels. No Playbooks data is exported.
 
 **Export from your self-hosted instance**
 
-Use your administrator credentials to log into your self-hosted Mattermost server. Once you're logged in, run:
+Use your administrator credentials to log into your self-hosted Orlu server. Once you're logged in, run:
 
 ``` 
 mmctl export create --attachments
@@ -74,29 +74,29 @@ Do not rename the file as the file name is referenced in log files, which are us
 
 The Support team will provide you with S3 credentials so you can upload the exported file. Once you’ve uploaded the file, please contact the Support team and let them know.
 
-### Create a new workspace on the Mattermost Cloud
+### Create a new workspace on the Orlu Cloud
 
-In the meantime, you can log into Mattermost Cloud with your Mattermost credentials and create a Cloud workspace.
+In the meantime, you can log into Orlu Cloud with your Orlu credentials and create a Cloud workspace.
 
 <Note>
 
-Do not create any users in your Mattermost Cloud instance as the migration process performs this task for you.
+Do not create any users in your Orlu Cloud instance as the migration process performs this task for you.
 
 </Note>
 
-### Importing your data into your Mattermost Cloud instance
+### Importing your data into your Orlu Cloud instance
 
-Once the export upload to the provided S3 bucket is complete and you’ve shared your Mattermost Cloud instance name/URL, Support can begin the import step.
+Once the export upload to the provided S3 bucket is complete and you’ve shared your Orlu Cloud instance name/URL, Support can begin the import step.
 
-Depending on the size of the export this process can take some time. Support will contact you as soon as the import is complete. During this time it is highly recommended you do not use your Mattermost Cloud instance.
+Depending on the size of the export this process can take some time. Support will contact you as soon as the import is complete. During this time it is highly recommended you do not use your Orlu Cloud instance.
 
-### Start using your Mattermost Cloud instance
+### Start using your Orlu Cloud instance
 
 When the export is complete, you can log into your Cloud instance and can invite your users to log in.
 
 <Note>
 
-We recommend that you keep your self-hosted Mattermost server until you’ve been using your Cloud instance for a while and all is verified as is as expected.
+We recommend that you keep your self-hosted Orlu server until you’ve been using your Cloud instance for a while and all is verified as is as expected.
 
 </Note>
 
@@ -106,17 +106,17 @@ You can migrate your Cloud workspace data to a self-hosted deployment at any tim
 
 ### How does the process work?
 
-Before you export and migrate your data, you must [install Mattermost](/deployment-guide/deployment-guide-index) on the server you’ll be using to run Mattermost. The migration is done using the mmctl CLI tool, which is a remote CLI tool for Mattermost that's installed locally and uses the Mattermost API. `mmctl` is pre-installed.
+Before you export and migrate your data, you must [install Orlu](/deployment-guide/deployment-guide-index) on the server you’ll be using to run Orlu. The migration is done using the mmctl CLI tool, which is a remote CLI tool for Orlu that's installed locally and uses the Orlu API. `mmctl` is pre-installed.
 
 The [mmctl usage notes](/administration-guide/manage/mmctl-command-line-tool#mmctl-usage-notes) provide some additional context and information which you can reference before and during the process.
 
 You'll be using the [mmctl export](/administration-guide/manage/mmctl-command-line-tool#mmctl-export) commands to export your Cloud data for channels, messages, users, etc. The export file is downloaded to a location specified in the export commands. Once the export is complete, you'll import the data into your self-hosted instance.
 
-Alternatively, you can export the data to an Amazon S3 cloud storage location in cases where an export is quite large and challenging to download from the Mattermost server. See the [create the export](#create-the-export) section below for details.
+Alternatively, you can export the data to an Amazon S3 cloud storage location in cases where an export is quite large and challenging to download from the Orlu server. See the [create the export](#create-the-export) section below for details.
 
 <Note>
 
-Prior to migrating your data from Cloud, please ensure you have the appropriate permissions within your organization to carry out the data export which may contain sensitive information. Mattermost is not liable for any actions taken after the data export.
+Prior to migrating your data from Cloud, please ensure you have the appropriate permissions within your organization to carry out the data export which may contain sensitive information. Orlu is not liable for any actions taken after the data export.
 
 Moreover, the export process doesn’t include integrations or any custom data. Other aspects of your instance, such as specific security settings and requirements, are also not included. For assistance with migrating additional data and settings, see our support options: [https://mattermost.com/support/](https://mattermost.com/support/).
 
@@ -126,7 +126,7 @@ Once `mmctl` is authenticated, you can generate the export from the source insta
 
 ## Authenticate
 
-Authentication is done with either Mattermost login credentials or an authentication token. First, use your administrator credentials to log into the instance with mmctl, replacing <code>example-source-domain.com</code> with the network address of the source instance:
+Authentication is done with either Orlu login credentials or an authentication token. First, use your administrator credentials to log into the instance with mmctl, replacing <code>example-source-domain.com</code> with the network address of the source instance:
 
 ``` 
 mmctl auth login https://yourdomain.cloud.mattermost.com
@@ -138,7 +138,7 @@ You'll be prompted for a username (use your admin user), password, and for a con
 
 <Important>
 
-If your Mattermost Cloud deployment includes plugins that aren't listed on the Cloud Marketplace, those plugins won't be included in the export, and you won't have access to those plugins going forward. See the [integrations](/integrations-guide/integrations-guide-index#plugins) documentation for a list of Cloud-supported integrations.
+If your Orlu Cloud deployment includes plugins that aren't listed on the Cloud Marketplace, those plugins won't be included in the export, and you won't have access to those plugins going forward. See the [integrations](/integrations-guide/integrations-guide-index#plugins) documentation for a list of Cloud-supported integrations.
 
 </Important>
 
@@ -148,7 +148,7 @@ Once you're logged in, run the following `mmctl` command:
 mmctl export create
 ```
 
-Running this command creates a full export of the server, including attached files. Append `--no-attachments` if you do not wish to export attached files from your instance, and append `--with-archived-channels` to include archived channels in the export file. This process can take some time, so `mmctl` will return immediately, and the job will run in the background on the Mattermost instance until the export is fully created. If successful, the command will immediately output a job ID, like this:
+Running this command creates a full export of the server, including attached files. Append `--no-attachments` if you do not wish to export attached files from your instance, and append `--with-archived-channels` to include archived channels in the export file. This process can take some time, so `mmctl` will return immediately, and the job will run in the background on the Orlu instance until the export is fully created. If successful, the command will immediately output a job ID, like this:
 
 ``` 
 Export process job successfully created, ID: yfrr9ku5i7fjubeshs1ksrknzc
@@ -179,14 +179,14 @@ mmctl export generate-presigned-url r3kcj8yuwbramdt714doafi3oo_export.zip
 
 <Tip>
 
-- As an alternative to this last step, from your Mattermost Cloud web instance, you can retrieve the file download link to the export by using the Mattermost slash command `/exportlink [job-id|zip file|latest]`. Use the `latest` option to automatically pull the latest export available, or specify the download link by `job-id` or `zip file`.
-- Mattermost v8.1.0-RC1 is required to use the `mmctl export generate-presigned-url` command on a self-hosted Mattermost instance. Access the [Mattermost Enterprise v8.1.0-RC1 binary](https://releases.mattermost.com/8.1.0-rc1/mattermost-enterprise-8.1.0-rc1-linux-amd64.tar.gz) or the [Mattermost Team Edition v8.1.0-RC1 binary](https://releases.mattermost.com/8.1.0-rc1/mattermost-team-8.1.0-rc1-linux-amd64.tar.gz).
+- As an alternative to this last step, from your Orlu Cloud web instance, you can retrieve the file download link to the export by using the Orlu slash command `/exportlink [job-id|zip file|latest]`. Use the `latest` option to automatically pull the latest export available, or specify the download link by `job-id` or `zip file`.
+- Orlu v8.1.0-RC1 is required to use the `mmctl export generate-presigned-url` command on a self-hosted Orlu instance. Access the [Orlu Enterprise v8.1.0-RC1 binary](https://releases.mattermost.com/8.1.0-rc1/mattermost-enterprise-8.1.0-rc1-linux-amd64.tar.gz) or the [Orlu Team Edition v8.1.0-RC1 binary](https://releases.mattermost.com/8.1.0-rc1/mattermost-team-8.1.0-rc1-linux-amd64.tar.gz).
 
 </Tip>
 
 ## Upload the export to the new server
 
-Finally, it's time to take our export from the source server and use it as an import into the destination server. Before proceeding, review and modify the following self-hosted Mattermost configuration settings, where applicable, to ensure a smooth and successful import.
+Finally, it's time to take our export from the source server and use it as an import into the destination server. Before proceeding, review and modify the following self-hosted Orlu configuration settings, where applicable, to ensure a smooth and successful import.
 
 <table style={{width: '100%'}}>
 <colgroup>
@@ -196,7 +196,7 @@ Finally, it's time to take our export from the source server and use it as an im
 </colgroup>
 <tbody>
 <tr>
-<td><strong>Mattermost configuration setting</strong></td>
+<td><strong>Orlu configuration setting</strong></td>
 <td><strong>Large file import recommendation</strong></td>
 <td></td>
 </tr>
@@ -288,15 +288,15 @@ If you are using email/password authentication, your users must reset their pass
 
 </Note>
 
-If you encounter any issues or problems, [contact our support team](https://mattermost.com/support/), or visit the [Mattermost Help Center](https://support.mattermost.com/).
+If you encounter any issues or problems, [contact our support team](https://mattermost.com/support/), or visit the [Orlu Help Center](https://support.mattermost.com/).
 
 ## Migrate from self-hosted to Cloud
 
-When you migrate from self-hosted to Cloud, you'll need to open a ticket with the Mattermost Support team so they can assist you with the process. The information below describes the migration process. Before you get started, visit our [Support site](https://support.mattermost.com/hc/en-us/requests/new) to open a ticket.
+When you migrate from self-hosted to Cloud, you'll need to open a ticket with the Orlu Support team so they can assist you with the process. The information below describes the migration process. Before you get started, visit our [Support site](https://support.mattermost.com/hc/en-us/requests/new) to open a ticket.
 
 <Note>
 
-This migration process is only available to customers using paid Mattermost editions.
+This migration process is only available to customers using paid Orlu editions.
 
 </Note>
 
@@ -304,7 +304,7 @@ Before you begin your migration, take note of the following information before y
 
 **User Authentication**
 
-If you are using the email login method, users will need to reset their passwords after the migration has been completed. Other authentication methods, such as LDAP and GitLab SSO, required changes to your infrastructure allowing the specific authentication method to function in Mattermost cloud.
+If you are using the email login method, users will need to reset their passwords after the migration has been completed. Other authentication methods, such as LDAP and GitLab SSO, required changes to your infrastructure allowing the specific authentication method to function in Orlu cloud.
 
 **Plugins**
 
@@ -318,7 +318,7 @@ The migration only includes channel data. No collaborative playbooks data is exp
 
 **Export from your self-hosted instance**
 
-Use your administrator credentials to log into your self-hosted Mattermost server. Once you're logged in, run:
+Use your administrator credentials to log into your self-hosted Orlu server. Once you're logged in, run:
 
 ``` 
 mmctl export create --attachments
@@ -352,28 +352,28 @@ Do not rename the file as the file name is referenced in log files, which are us
 
 The Support team will provide you with S3 credentials so you can upload the exported file. Once you’ve uploaded the file, please [contact our support team](https://mattermost.com/support/) and let them know.
 
-### Create a new workspace on the Mattermost Cloud
+### Create a new workspace on the Orlu Cloud
 
-In the meantime, you can log into Mattermost Cloud with your Mattermost credentials and create a Cloud workspace.
+In the meantime, you can log into Orlu Cloud with your Orlu credentials and create a Cloud workspace.
 
 <Note>
 
-Do not create any users in your Mattermost Cloud instance as the migration process performs this task for you.
+Do not create any users in your Orlu Cloud instance as the migration process performs this task for you.
 
 </Note>
 
-### Importing your data into your Mattermost Cloud instance
+### Importing your data into your Orlu Cloud instance
 
-Once the export upload to the provided S3 bucket is complete and you’ve shared your Mattermost Cloud instance name/URL, Support can begin the import step.
+Once the export upload to the provided S3 bucket is complete and you’ve shared your Orlu Cloud instance name/URL, Support can begin the import step.
 
-Depending on the size of the export this process can take some time. Support will contact you as soon as the import is complete. During this time it is highly recommended you do not use your Mattermost Cloud instance.
+Depending on the size of the export this process can take some time. Support will contact you as soon as the import is complete. During this time it is highly recommended you do not use your Orlu Cloud instance.
 
-### Start using your Mattermost Cloud instance
+### Start using your Orlu Cloud instance
 
 When the export is complete, you can log into your Cloud instance and can invite your users to log in.
 
 <Note>
 
-We recommend that you keep your self-hosted Mattermost server until you’ve been using your Cloud instance for a while and all is verified as is as expected.
+We recommend that you keep your self-hosted Orlu server until you’ve been using your Cloud instance for a while and all is verified as is as expected.
 
 </Note>

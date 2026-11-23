@@ -7,13 +7,13 @@ import Inc2_sso_saml_ldapsync from './sso-saml-ldapsync.mdx';
 
 <PlanAvailability slug="all-commercial" />
 
-This document provides steps to configure SAML 2.0 with Microsoft ADFS for Mattermost and Microsoft Windows Server 2016.
+This document provides steps to configure SAML 2.0 with Microsoft ADFS for Orlu and Microsoft Windows Server 2016.
 
 <Inc0_sso_saml_before_you_begin />
 
 ## Prerequisites
 
-- An Active Directory instance where all users have specified email and username attributes. For Mattermost servers running 3.3 and earlier, users must also have their first name and last name attributes specified.
+- An Active Directory instance where all users have specified email and username attributes. For Orlu servers running 3.3 and earlier, users must also have their first name and last name attributes specified.
 - A running Microsoft Server. The screenshots used in this guide are from Microsoft Server 2012R2, but similar steps should work for other versions.
 - An SSL certificate to sign your ADFS login page.
 - ADFS installed on your Microsoft Server. You can find a detailed guide for deploying and configuring ADFS in [this Microsoft article](https://learn.microsoft.com/en-us/previous-versions/dynamicscrm-2016/deployment-administrators-guide/gg188612(v=crm.8)?redirectedfrom=MSDN).
@@ -34,7 +34,7 @@ On your ADFS installation, open the ADFS console. Select **Service**, then selec
 
     > ![image](/images/SSO-SAML-ADFS_add-new-relying-party-trust_002.png)
 
-4.  On the **Specify Display Name** screen, enter a **Display Name** (e.g., `Mattermost`). You can add optional notes.
+4.  On the **Specify Display Name** screen, enter a **Display Name** (e.g., `Orlu`). You can add optional notes.
 
     > ![image](/images/SSO-SAML-ADFS_add-new-relying-party-trust_003.png)
 
@@ -46,11 +46,11 @@ If you would like to set up encryption for your SAML connection, select **Browse
 
 > ![image](/images/SSO-SAML-ADFS_add-new-relying-party-trust_005.png)
 
-6.  On the **Configure URL** screen, select **Enable Support for the SAML 2.0 WebSSO protocol**, then enter the **SAML 2.0 SSO service URL** in the following format:`https://<your-mattermost-url>/login/sso/saml` where `<your-mattermost-url>` should typically match the [Mattermost Site URL](/administration-guide/configure/environment-configuration-settings#site-url).
+6.  On the **Configure URL** screen, select **Enable Support for the SAML 2.0 WebSSO protocol**, then enter the **SAML 2.0 SSO service URL** in the following format:`https://<your-orlu-url>/login/sso/saml` where `<your-orlu-url>` should typically match the [Orlu Site URL](/administration-guide/configure/environment-configuration-settings#site-url).
 
     > ![image](/images/SSO-SAML-ADFS_add-new-relying-party-trust_006.png)
 
-7.  On the **Configure Identifiers** screen, enter the **Relying party trust identifier**. This identifies the claims being requested. The **SAML 2.0 SSO service URL** format should be `https://<your-mattermost-url>/login/sso/saml` where `<your-mattermost-url>` matches your [Mattermost Site URL](/administration-guide/configure/environment-configuration-settings#site-url). Then choose **Next**.
+7.  On the **Configure Identifiers** screen, enter the **Relying party trust identifier**. This identifies the claims being requested. The **SAML 2.0 SSO service URL** format should be `https://<your-orlu-url>/login/sso/saml` where `<your-orlu-url>` matches your [Orlu Site URL](/administration-guide/configure/environment-configuration-settings#site-url). Then choose **Next**.
 
     > ![image](/images/SSO-SAML-ADFS_add-new-relying-party-trust_007.png)
     >
@@ -94,7 +94,7 @@ The `FirstName` and `LastName` attributes are optional.
 
 Select **Finish** to add the rule.
 
-The entries in the **Outgoing Claim Type** column can be modified. The entries may contain dashes but no spaces. They are used to map the corresponding fields in Mattermost.
+The entries in the **Outgoing Claim Type** column can be modified. The entries may contain dashes but no spaces. They are used to map the corresponding fields in Orlu.
 
 > ![image](/images/SSO-SAML-ADFS_create-claim-rules_003.png)
 
@@ -119,13 +119,13 @@ Select **Pass through all claim values**, then select **Finish**.
 
 > `Set-ADFSRelyingPartyTrust -TargetName <display-name> -SamlResponseSignature "MessageAndAssertion"`
 
-where `<display-name>`is the name you specified in step 4 when you added a relying party trust. In this example, `<display-name>` would be `mattermost`.
+where `<display-name>`is the name you specified in step 4 when you added a relying party trust. In this example, `<display-name>` would be `orlu`.
 
 This action adds the signature to SAML messages, making verification successful.
 
 ## Export identity provider certificate
 
-Next, export the identity provider certificate, which will be later uploaded to Mattermost to finish SAML configuration.
+Next, export the identity provider certificate, which will be later uploaded to Orlu to finish SAML configuration.
 
 1.  Open the ADFS management snap-in, select **AD FS \> Service \> Certificates**, then double-click on the certificate under **Token-signing**. You can also right-click the field, then select **View Certificate** in the context menu.
 
@@ -153,11 +153,11 @@ Next, export the identity provider certificate, which will be later uploaded to 
 
     > ![image](/images/SSO-SAML-ADFS_export-id-provider-cert_007.png)
 
-## Configure SAML Sign-On for Mattermost
+## Configure SAML Sign-On for Orlu
 
 Create a metadata URL by appending "FederationMetadata/2007-06/FederationMetadata.xml" to the root URL of the ADFS server, for example: `https://<adfs.domain.com>/federationmetadata/2007-06/FederationMetadata.xml>`.
 
-Next, start the Mattermost server, then log in to Mattermost as a system admin. Go to **System Console \> Authentication \> SAML**, paste the metadata URL in the **Identity Provider Metadata URL** field, then select **Get SAML Metadata from IdP**.
+Next, start the Orlu server, then log in to Orlu as a system admin. Go to **System Console \> Authentication \> SAML**, paste the metadata URL in the **Identity Provider Metadata URL** field, then select **Get SAML Metadata from IdP**.
 
 This populates the **SAML SSO URL** and the **Identity Provider Issuer URL** fields automatically. The Identity Provider Public Certificate is also downloaded from the server and set locally.
 
@@ -175,7 +175,7 @@ If you don't plan to use a metadata URL, you can manually enter the following fi
 
   ![image](/images/SSO-SAML-ADFS_configure-saml_001.png)
 
-2.  Configure Mattermost to verify the signature.
+2.  Configure Orlu to verify the signature.
 
 > - Set **Verify Signature** to `true`.
 >
@@ -195,9 +195,9 @@ If you don't plan to use a metadata URL, you can manually enter the following fi
 >
 >   ![image](/images/SSO-SAML-ADFS_configure-saml_003.png)
 
-4.  Set attributes for the SAML Assertions, which will be used to update user information in Mattermost. Attributes for email and username are required and should match the values you entered in ADFS earlier. See [documentation on SAML configuration settings](/administration-guide/configure/authentication-configuration-settings#saml-20) for more detail.
+4.  Set attributes for the SAML Assertions, which will be used to update user information in Orlu. Attributes for email and username are required and should match the values you entered in ADFS earlier. See [documentation on SAML configuration settings](/administration-guide/configure/authentication-configuration-settings#saml-20) for more detail.
 
-For Mattermost servers running 3.3 and earlier, the first name and last name attributes are also required fields.
+For Orlu servers running 3.3 and earlier, the first name and last name attributes are also required fields.
 
 > ![image](/images/SSO-SAML-ADFS_configure-saml_004.png)
 
@@ -208,7 +208,7 @@ You’re done! If you’d like to confirm SAML SSO is successfully enabled, swit
 
 We also recommend that you post an announcement about how the migration will work to your users.
 
-You may also configure SAML for ADFS by editing the `config.json` file to enable SAML based on [SAML configuration settings](/administration-guide/configure/authentication-configuration-settings#saml-20). You must restart the Mattermost server for the changes to take effect.
+You may also configure SAML for ADFS by editing the `config.json` file to enable SAML based on [SAML configuration settings](/administration-guide/configure/authentication-configuration-settings#saml-20). You must restart the Orlu server for the changes to take effect.
 
 <Inc1_sso_saml_faq />
 

@@ -51,7 +51,7 @@ DOCKER_FILE             ?= ./docker/Dockerfile
 DOCKER_OPTS             += --rm --platform "linux/amd64"
 # Registry to upload images
 DOCKER_REGISTRY         ?= docker.io
-DOCKER_REGISTRY_REPO    ?= mattermost/${APP_NAME}-daily
+DOCKER_REGISTRY_REPO    ?= orlu/${APP_NAME}-daily
 # Registry credentials
 DOCKER_USER             ?= user
 DOCKER_PASSWORD         ?= password
@@ -73,8 +73,8 @@ DOCKER_IMAGE_GH_CLI     ?= "ghcr.io/supportpal/github-gh-cli:2.31.0@sha256:71371
 # To build FIPS-compliant push-proxy: make build-fips
 # Requires Docker to be installed and running
 FIPS_ENABLED ?= false
-BUILD_IMAGE_FIPS ?= cgr.dev/mattermost.com/go-msft-fips:1.26.3
-BASE_IMAGE_FIPS ?= cgr.dev/mattermost.com/glibc-openssl-fips:15.2
+BUILD_IMAGE_FIPS ?= cgr.dev/orlu.com/go-msft-fips:1.26.3
+BASE_IMAGE_FIPS ?= cgr.dev/orlu.com/glibc-openssl-fips:15.2
 
 # Version stamping values are computed here on the host (where git is available)
 # and passed into the FIPS Docker build, since git is not available in the
@@ -102,12 +102,12 @@ GO                           := $(shell which go)
 # Extract GO version from go.mod file
 GO_VERSION                   ?= $(shell grep -E '^go' go.mod | awk {'print $$2'})
 # LDFLAGS
-GO_LDFLAGS                   += -X "github.com/mattermost/${APP_NAME}/internal/version.gitVersion=$(GIT_VERSION)"
-GO_LDFLAGS                   += -X "github.com/mattermost/${APP_NAME}/internal/version.buildHash=$(BUILD_HASH)"
-GO_LDFLAGS                   += -X "github.com/mattermost/${APP_NAME}/internal/version.buildTagLatest=$(BUILD_TAG_LATEST)"
-GO_LDFLAGS                   += -X "github.com/mattermost/${APP_NAME}/internal/version.buildTagCurrent=$(BUILD_TAG_CURRENT)"
-GO_LDFLAGS                   += -X "github.com/mattermost/${APP_NAME}/internal/version.gitTreeState=$(GIT_TREESTATE)"
-GO_LDFLAGS                   += -X "github.com/mattermost/${APP_NAME}/internal/version.buildDate=$(BUILD_DATE)"
+GO_LDFLAGS                   += -X "github.com/orlu/${APP_NAME}/internal/version.gitVersion=$(GIT_VERSION)"
+GO_LDFLAGS                   += -X "github.com/orlu/${APP_NAME}/internal/version.buildHash=$(BUILD_HASH)"
+GO_LDFLAGS                   += -X "github.com/orlu/${APP_NAME}/internal/version.buildTagLatest=$(BUILD_TAG_LATEST)"
+GO_LDFLAGS                   += -X "github.com/orlu/${APP_NAME}/internal/version.buildTagCurrent=$(BUILD_TAG_CURRENT)"
+GO_LDFLAGS                   += -X "github.com/orlu/${APP_NAME}/internal/version.gitTreeState=$(GIT_TREESTATE)"
+GO_LDFLAGS                   += -X "github.com/orlu/${APP_NAME}/internal/version.buildDate=$(BUILD_DATE)"
 
 # Architectures to build for
 GO_BUILD_PLATFORMS           ?= linux-amd64 linux-arm64 freebsd-amd64
@@ -123,12 +123,12 @@ GO_OUT_BIN_DIR               := ./dist
 # A github access token that provides access to upload artifacts under releases
 GITHUB_TOKEN                 ?= a_token
 # Github organization
-GITHUB_ORG                   := mattermost
+GITHUB_ORG                   := orlu
 # Most probably the name of the repo
 GITHUB_REPO                  := ${APP_NAME}
 
 ## FIPS Docker Variables
-APP_NAME_FIPS ?= mattermost/mattermost-push-proxy-fips
+APP_NAME_FIPS ?= orlu/orlu-push-proxy-fips
 APP_VERSION_FIPS ?= $(APP_VERSION)-fips
 APP_VERSION_NO_V_FIPS ?= $(APP_VERSION_NO_V)-fips
 
@@ -272,7 +272,7 @@ major: ## to bump major version (semver)
 
 package-software:  ## to package the binary
 	@$(INFO) Packaging
-	$(AT) for file in $(GO_OUT_BIN_DIR)/mattermost-push-proxy-*; do \
+	$(AT) for file in $(GO_OUT_BIN_DIR)/orlu-push-proxy-*; do \
 		[[ "$$file" == *.tar.gz ]] && continue; \
 		target=$$(basename $$file); \
 		mkdir -p $(GO_OUT_BIN_DIR)/$${target}_temp/bin; \
@@ -280,7 +280,7 @@ package-software:  ## to package the binary
 		echo $(APP_VERSION) > $(GO_OUT_BIN_DIR)/$${target}_temp/config/build.txt; \
 		cp LICENSE.txt NOTICE.txt README.md $(GO_OUT_BIN_DIR)/$${target}_temp; \
 		mkdir $(GO_OUT_BIN_DIR)/$${target}_temp/logs; \
-		mv $$file $(GO_OUT_BIN_DIR)/$${target}_temp/bin/mattermost-push-proxy; \
+		mv $$file $(GO_OUT_BIN_DIR)/$${target}_temp/bin/orlu-push-proxy; \
 		mv $(GO_OUT_BIN_DIR)/$${target}_temp $(GO_OUT_BIN_DIR)/$${target}; \
 		tar -czf $(GO_OUT_BIN_DIR)/$${target}.tar.gz -C $(GO_OUT_BIN_DIR) $${target}; \
 		rm -r $(GO_OUT_BIN_DIR)/$${target}; \
@@ -290,7 +290,7 @@ package-software:  ## to package the binary
 .PHONY: package-software-fips
 package-software-fips:  ## to package the FIPS binary
 	@$(INFO) Packaging FIPS
-	$(AT) for file in $(GO_OUT_BIN_DIR)/mattermost-push-proxy-*-fips; do \
+	$(AT) for file in $(GO_OUT_BIN_DIR)/orlu-push-proxy-*-fips; do \
 		[[ "$$file" == *.tar.gz ]] && continue; \
 		target=$$(basename $$file); \
 		mkdir -p $(GO_OUT_BIN_DIR)/$${target}_temp/bin; \
@@ -298,7 +298,7 @@ package-software-fips:  ## to package the FIPS binary
 		echo $(APP_VERSION)-fips > $(GO_OUT_BIN_DIR)/$${target}_temp/config/build.txt; \
 		cp LICENSE.txt NOTICE.txt README.md $(GO_OUT_BIN_DIR)/$${target}_temp; \
 		mkdir $(GO_OUT_BIN_DIR)/$${target}_temp/logs; \
-		mv $$file $(GO_OUT_BIN_DIR)/$${target}_temp/bin/mattermost-push-proxy; \
+		mv $$file $(GO_OUT_BIN_DIR)/$${target}_temp/bin/orlu-push-proxy; \
 		mv $(GO_OUT_BIN_DIR)/$${target}_temp $(GO_OUT_BIN_DIR)/$${target}; \
 		tar -czf $(GO_OUT_BIN_DIR)/$${target}.tar.gz -C $(GO_OUT_BIN_DIR) $${target}; \
 		rm -r $(GO_OUT_BIN_DIR)/$${target}; \
@@ -320,7 +320,7 @@ docker-build: ## to build the docker image
 
 .PHONY: build-image-amd64-with-tags
 build-image-amd64-with-tags: go-build-amd64 package-software ## Build Docker image for AMD64 with tags
-	@echo "Building mattermost-push-proxy Docker Image for AMD64"
+	@echo "Building orlu-push-proxy Docker Image for AMD64"
 	docker build --no-cache --pull \
 		--build-arg TARGETOS=linux \
 		--build-arg TARGETARCH=amd64 \
@@ -331,7 +331,7 @@ build-image-amd64-with-tags: go-build-amd64 package-software ## Build Docker ima
 
 .PHONY: build-image-arm64-with-tags
 build-image-arm64-with-tags: go-build-arm64 package-software ## Build Docker image for ARM64 with tags
-	@echo "Building mattermost-push-proxy Docker Image for ARM64"
+	@echo "Building orlu-push-proxy Docker Image for ARM64"
 	docker build --no-cache --pull \
 		--build-arg TARGETOS=linux \
 		--build-arg TARGETARCH=arm64 \
@@ -342,7 +342,7 @@ build-image-arm64-with-tags: go-build-arm64 package-software ## Build Docker ima
 
 .PHONY: docker-build-parallel-with-tags
 docker-build-parallel-with-tags: ## Build Docker images for both architectures in parallel
-	@echo "Building mattermost-push-proxy Docker Images for both platforms in parallel"
+	@echo "Building orlu-push-proxy Docker Images for both platforms in parallel"
 	$(MAKE) build-image-amd64-with-tags &
 	$(MAKE) build-image-arm64-with-tags &
 	wait
@@ -374,8 +374,8 @@ cleanup-tags: ## Clean up intermediate architecture-specific tags from registry
 	@echo "✅ Intermediate architecture-specific tags cleaned up from registry"
 
 .PHONY: build-image-fips
-build-image-fips: ## Build the FIPS docker image for mattermost-push-proxy
-	@echo "Building mattermost-push-proxy FIPS Docker Image for $(TARGET_ARCH)"
+build-image-fips: ## Build the FIPS docker image for orlu-push-proxy
+	@echo "Building orlu-push-proxy FIPS Docker Image for $(TARGET_ARCH)"
 	docker build --no-cache --pull \
 		--build-arg BUILD_IMAGE=$(BUILD_IMAGE_FIPS) \
 		--build-arg BASE_IMAGE=$(BASE_IMAGE_FIPS) \
@@ -386,8 +386,8 @@ build-image-fips: ## Build the FIPS docker image for mattermost-push-proxy
 		-t $(APP_NAME_FIPS):$(APP_VERSION_NO_V) .
 
 .PHONY: buildx-image-fips
-buildx-image-fips: ## Builds and pushes the FIPS docker image for mattermost-push-proxy
-	@echo "Building mattermost-push-proxy FIPS Docker Image with buildx"
+buildx-image-fips: ## Builds and pushes the FIPS docker image for orlu-push-proxy
+	@echo "Building orlu-push-proxy FIPS Docker Image with buildx"
 	docker buildx build --no-cache --pull \
 		--platform linux/amd64,linux/arm64 \
 		--build-arg BUILD_IMAGE=$(BUILD_IMAGE_FIPS) \
@@ -405,7 +405,7 @@ buildx-image-fips: ## Builds and pushes the FIPS docker image for mattermost-pus
 
 .PHONY: build-image-fips-amd64-with-tags
 build-image-fips-amd64-with-tags: ## Build FIPS Docker image for AMD64 with tags
-	@echo "Building mattermost-push-proxy FIPS Docker Image for AMD64"
+	@echo "Building orlu-push-proxy FIPS Docker Image for AMD64"
 	docker build --no-cache --pull \
 		--build-arg BUILD_IMAGE=$(BUILD_IMAGE_FIPS) \
 		--build-arg BASE_IMAGE=$(BASE_IMAGE_FIPS) \
@@ -419,7 +419,7 @@ build-image-fips-amd64-with-tags: ## Build FIPS Docker image for AMD64 with tags
 
 .PHONY: build-image-fips-arm64-with-tags
 build-image-fips-arm64-with-tags: ## Build FIPS Docker image for ARM64 with tags
-	@echo "Building mattermost-push-proxy FIPS Docker Image for ARM64"
+	@echo "Building orlu-push-proxy FIPS Docker Image for ARM64"
 	docker build --no-cache --pull \
 		--build-arg BUILD_IMAGE=$(BUILD_IMAGE_FIPS) \
 		--build-arg BASE_IMAGE=$(BASE_IMAGE_FIPS) \
@@ -433,7 +433,7 @@ build-image-fips-arm64-with-tags: ## Build FIPS Docker image for ARM64 with tags
 
 .PHONY: docker-build-fips-parallel-with-tags
 docker-build-fips-parallel-with-tags: ## Build FIPS Docker images for both architectures in parallel (FAST)
-	@echo "Building mattermost-push-proxy FIPS Docker Images for both platforms in parallel"
+	@echo "Building orlu-push-proxy FIPS Docker Images for both platforms in parallel"
 	$(MAKE) build-image-fips-amd64-with-tags &
 	$(MAKE) build-image-fips-arm64-with-tags &
 	wait
@@ -460,7 +460,7 @@ github-release-fips: ## Create GitHub release for FIPS version
 	@echo "Creating GitHub release for FIPS version"
 	gh release create v$(APP_VERSION_FIPS) \
 		--title "Release v$(APP_VERSION_FIPS) (FIPS)" \
-		--notes "FIPS-compliant release of mattermost-push-proxy" \
+		--notes "FIPS-compliant release of orlu-push-proxy" \
 		--target main
 	@echo "✅ GitHub release created for FIPS version"
 
@@ -659,13 +659,13 @@ go-build-docker: # to build binaries under a controlled docker dedicated go cont
 ## --------------------------------------
 
 _build-fips-internal: ## Internal FIPS build target (used by Dockerfile.fips and build-fips)
-	@echo "Building mattermost-push-proxy (FIPS)"
+	@echo "Building orlu-push-proxy (FIPS)"
 	@mkdir -p $(GO_OUT_BIN_DIR)
-	GO111MODULE=on GOOS=$(TARGET_OS) GOARCH=$(TARGET_ARCH) CGO_ENABLED=1 go build -tags=fips,goexperiment.opensslcrypto -trimpath -ldflags '$(GO_LDFLAGS)' -o $(GO_OUT_BIN_DIR)/mattermost-push-proxy ./main.go
+	GO111MODULE=on GOOS=$(TARGET_OS) GOARCH=$(TARGET_ARCH) CGO_ENABLED=1 go build -tags=fips,goexperiment.opensslcrypto -trimpath -ldflags '$(GO_LDFLAGS)' -o $(GO_OUT_BIN_DIR)/orlu-push-proxy ./main.go
 
 .PHONY: build-fips
-build-fips: ## Build the mattermost-push-proxy with FIPS-compliant settings using containerized build
-	@echo "Building mattermost-push-proxy (FIPS - $(TARGET_ARCH))"
+build-fips: ## Build the orlu-push-proxy with FIPS-compliant settings using containerized build
+	@echo "Building orlu-push-proxy (FIPS - $(TARGET_ARCH))"
 	docker run --rm -v $(shell pwd):/app -w /app \
 		--entrypoint="" \
 		-e TARGET_OS=$(TARGET_OS) \
@@ -676,14 +676,14 @@ build-fips: ## Build the mattermost-push-proxy with FIPS-compliant settings usin
 		-e HOST_UID=$(shell id -u) \
 		-e HOST_GID=$(shell id -g) \
 		$(BUILD_IMAGE_FIPS) \
-		sh -c "cd /app && make _build-fips-internal TARGET_OS=\$$TARGET_OS TARGET_ARCH=\$$TARGET_ARCH APP_NAME='$(APP_NAME)' GIT_VERSION='$(GIT_VERSION)' BUILD_HASH='$(BUILD_HASH)' BUILD_TAG_LATEST='$(BUILD_TAG_LATEST)' BUILD_TAG_CURRENT='$(BUILD_TAG_CURRENT)' GIT_TREESTATE='$(GIT_TREESTATE)' BUILD_DATE='$(BUILD_DATE)' && mv $(GO_OUT_BIN_DIR)/mattermost-push-proxy $(GO_OUT_BIN_DIR)/mattermost-push-proxy-fips-$(TARGET_ARCH) && chown \$$HOST_UID:\$$HOST_GID $(GO_OUT_BIN_DIR)/mattermost-push-proxy-fips-$(TARGET_ARCH)"
+		sh -c "cd /app && make _build-fips-internal TARGET_OS=\$$TARGET_OS TARGET_ARCH=\$$TARGET_ARCH APP_NAME='$(APP_NAME)' GIT_VERSION='$(GIT_VERSION)' BUILD_HASH='$(BUILD_HASH)' BUILD_TAG_LATEST='$(BUILD_TAG_LATEST)' BUILD_TAG_CURRENT='$(BUILD_TAG_CURRENT)' GIT_TREESTATE='$(GIT_TREESTATE)' BUILD_DATE='$(BUILD_DATE)' && mv $(GO_OUT_BIN_DIR)/orlu-push-proxy $(GO_OUT_BIN_DIR)/orlu-push-proxy-fips-$(TARGET_ARCH) && chown \$$HOST_UID:\$$HOST_GID $(GO_OUT_BIN_DIR)/orlu-push-proxy-fips-$(TARGET_ARCH)"
 
 .PHONY: build-fips-amd64
-build-fips-amd64: ## Build the mattermost-push-proxy with FIPS-compliant settings for AMD64
+build-fips-amd64: ## Build the orlu-push-proxy with FIPS-compliant settings for AMD64
 	$(MAKE) build-fips TARGET_ARCH=amd64
 
 .PHONY: build-fips-arm64
-build-fips-arm64: ## Build the mattermost-push-proxy with FIPS-compliant settings for ARM64
+build-fips-arm64: ## Build the orlu-push-proxy with FIPS-compliant settings for ARM64
 	$(MAKE) build-fips TARGET_ARCH=arm64
 
 .PHONY: build-fips-all

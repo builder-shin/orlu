@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {Event, WebContentsConsoleMessageEventParams, WebContentsWillFrameNavigateEventParams} from 'electron';
@@ -7,11 +7,11 @@ import type {Logger} from 'common/log';
 import {getLevel} from 'common/log';
 import {parseURL} from 'common/utils/url';
 
-import {generateHandleConsoleMessage, generateWillFrameNavigate, isAllowedSubframeNavigation, isCustomProtocol, isMattermostProtocol} from './webContentEventsCommon';
+import {generateHandleConsoleMessage, generateWillFrameNavigate, isAllowedSubframeNavigation, isCustomProtocol, isOrluProtocol} from './webContentEventsCommon';
 
 // Mock the electron-builder.json protocols
 jest.mock('common/constants', () => ({
-    MATTERMOST_PROTOCOL: 'mattermost',
+    ORLU_PROTOCOL: 'orlu',
 }));
 
 // Mock the log module
@@ -247,8 +247,8 @@ describe('webContentEventsCommon', () => {
             expect(isCustomProtocol(new URL('https://example.com'))).toBe(false);
         });
 
-        it('should return false for mattermost protocol URLs', () => {
-            expect(isCustomProtocol(new URL('mattermost://server1'))).toBe(false);
+        it('should return false for orlu protocol URLs', () => {
+            expect(isCustomProtocol(new URL('orlu://server1'))).toBe(false);
         });
 
         it('should return true for custom protocol URLs', () => {
@@ -271,8 +271,8 @@ describe('webContentEventsCommon', () => {
             expect(isCustomProtocol(new URL('HTTP://example.com'))).toBe(false);
         });
 
-        it('should handle URLs with different case mattermost protocol', () => {
-            expect(isCustomProtocol(new URL('MATTERMOST://server1'))).toBe(false);
+        it('should handle URLs with different case orlu protocol', () => {
+            expect(isCustomProtocol(new URL('ORLU://server1'))).toBe(false);
         });
     });
 
@@ -355,39 +355,39 @@ describe('webContentEventsCommon', () => {
         });
     });
 
-    describe('isMattermostProtocol', () => {
-        it('should return true for mattermost protocol URLs', () => {
-            expect(isMattermostProtocol(new URL('mattermost://server1'))).toBe(true);
+    describe('isOrluProtocol', () => {
+        it('should return true for orlu protocol URLs', () => {
+            expect(isOrluProtocol(new URL('orlu://server1'))).toBe(true);
         });
 
         it('should return false for http URLs', () => {
-            expect(isMattermostProtocol(new URL('http://example.com'))).toBe(false);
+            expect(isOrluProtocol(new URL('http://example.com'))).toBe(false);
         });
 
         it('should return false for https URLs', () => {
-            expect(isMattermostProtocol(new URL('https://example.com'))).toBe(false);
+            expect(isOrluProtocol(new URL('https://example.com'))).toBe(false);
         });
 
         it('should return false for other custom protocol URLs', () => {
-            expect(isMattermostProtocol(new URL('custom://example.com'))).toBe(false);
+            expect(isOrluProtocol(new URL('custom://example.com'))).toBe(false);
         });
 
         it('should return false for file protocol URLs', () => {
-            expect(isMattermostProtocol(new URL('file:///path/to/file'))).toBe(false);
+            expect(isOrluProtocol(new URL('file:///path/to/file'))).toBe(false);
         });
 
-        it('should handle URLs with different case mattermost protocol', () => {
-            expect(isMattermostProtocol(new URL('MATTERMOST://server1'))).toBe(true);
+        it('should handle URLs with different case orlu protocol', () => {
+            expect(isOrluProtocol(new URL('ORLU://server1'))).toBe(true);
         });
 
-        it('should handle mattermost URLs with paths and query parameters', () => {
-            expect(isMattermostProtocol(new URL('mattermost://server1/path?param=value'))).toBe(true);
+        it('should handle orlu URLs with paths and query parameters', () => {
+            expect(isOrluProtocol(new URL('orlu://server1/path?param=value'))).toBe(true);
         });
 
-        it('should handle mattermost URLs with different servers', () => {
-            expect(isMattermostProtocol(new URL('mattermost://server1'))).toBe(true);
-            expect(isMattermostProtocol(new URL('mattermost://server2'))).toBe(true);
-            expect(isMattermostProtocol(new URL('mattermost://my-server.com'))).toBe(true);
+        it('should handle orlu URLs with different servers', () => {
+            expect(isOrluProtocol(new URL('orlu://server1'))).toBe(true);
+            expect(isOrluProtocol(new URL('orlu://server2'))).toBe(true);
+            expect(isOrluProtocol(new URL('orlu://my-server.com'))).toBe(true);
         });
     });
 });

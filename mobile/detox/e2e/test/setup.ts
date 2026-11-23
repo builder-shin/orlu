@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 /* eslint-disable no-await-in-loop, no-console */
 
@@ -11,7 +11,7 @@ import {safeEnableSynchronization} from '@support/utils';
 
 import {logError, logWarn} from '../../provision/log';
 
-const BUNDLE_ID = 'com.mattermost.rnbeta';
+const BUNDLE_ID = 'com.orlu.rnbeta';
 
 function getSimulatorId(): string {
     try {
@@ -77,7 +77,7 @@ function clearIOSAppData(): void {
     }
 
     if (!cachedAppGroupContainer) {
-        cachedAppGroupContainer = resolveContainerPath(simId, 'group.com.mattermost.rnbeta');
+        cachedAppGroupContainer = resolveContainerPath(simId, 'group.com.orlu.rnbeta');
     }
     if (cachedAppGroupContainer) {
         if (existsSync(cachedAppGroupContainer)) {

@@ -1,14 +1,14 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 /**
- * Provisions a Mattermost test server for E2E tests.
+ * Provisions a Orlu test server for E2E tests.
  *
  * Usage: npx tsx provision/index.ts <server_url>
  *
  * Environment variables:
  *   ADMIN_USERNAME / ADMIN_PASSWORD - admin credentials (required)
- *   AGENTS_PLUGIN_DOWNLOAD_URL - optional override for mattermost-ai install URL
+ *   AGENTS_PLUGIN_DOWNLOAD_URL - optional override for orlu-ai install URL
  */
 
 import {readCredentialsFromEnv} from './env';

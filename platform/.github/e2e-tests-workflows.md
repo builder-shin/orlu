@@ -6,9 +6,9 @@ Three automated E2E test pipelines cover different stages of the development lif
 
 | Pipeline | Trigger | Editions Tested | Image Source |
 |----------|---------|----------------|--------------|
-| **PR** (`e2e-tests-ci.yml`) | Argo Events on `Enterprise CI/docker-image` status | enterprise | `mattermostdevelopment/**` |
-| **Merge to master/release** (`e2e-tests-on-merge.yml`) | Platform delivery after docker build (`delivery-platform/.github/workflows/mattermost-platform-delivery.yaml`) | enterprise, fips | `mattermostdevelopment/**` |
-| **Release cut** (`e2e-tests-on-release.yml`) | Platform release after docker build (`delivery-platform/.github/workflows/release-mattermost-platform.yml`) | enterprise, fips, team (future) | `mattermost/**` |
+| **PR** (`e2e-tests-ci.yml`) | Argo Events on `Enterprise CI/docker-image` status | enterprise | `orludevelopment/**` |
+| **Merge to master/release** (`e2e-tests-on-merge.yml`) | Platform delivery after docker build (`delivery-platform/.github/workflows/orlu-platform-delivery.yaml`) | enterprise, fips | `orludevelopment/**` |
+| **Release cut** (`e2e-tests-on-release.yml`) | Platform release after docker build (`delivery-platform/.github/workflows/release-orlu-platform.yml`) | enterprise, fips, team (future) | `orlu/**` |
 
 All pipelines follow the **smoke-then-full** pattern: smoke tests run first, full tests only run if smoke passes.
 
@@ -195,7 +195,7 @@ For PRs from forks, `body.branches` may be empty so the workflow falls back to `
 **Manual trigger (CLI):**
 ```bash
 gh workflow run e2e-tests-ci.yml \
-  --repo mattermost/mattermost \
+  --repo orlu/orlu \
   --field pr_number="35171"
 ```
 
@@ -222,8 +222,8 @@ Runs E2E tests after every push/merge to `master` or `release-*` branches.
 **Trigger chain:**
 ```
 Push to master/release-*
-  ─► Argo Events (mattermost-platform-package sensor)
-  ─► delivery-platform/.github/workflows/mattermost-platform-delivery.yaml
+  ─► Argo Events (orlu-platform-package sensor)
+  ─► delivery-platform/.github/workflows/orlu-platform-delivery.yaml
   ─► builds docker images (enterprise + fips)
   ─► trigger-e2e-tests job dispatches e2e-tests-on-merge.yml
 ```
@@ -243,14 +243,14 @@ Push to master/release-*
 ```bash
 # For master
 gh workflow run e2e-tests-on-merge.yml \
-  --repo mattermost/mattermost \
+  --repo orlu/orlu \
   --field branch="master" \
   --field commit_sha="<full_commit_sha>" \
   --field server_image_tag="<image_tag>"
 
 # For release branch
 gh workflow run e2e-tests-on-merge.yml \
-  --repo mattermost/mattermost \
+  --repo orlu/orlu \
   --field branch="release-11.4" \
   --field commit_sha="<full_commit_sha>" \
   --field server_image_tag="<image_tag>"
@@ -274,7 +274,7 @@ Runs E2E tests after a release cut against the published release images.
 **Trigger chain:**
 ```
 Manual release cut
-  ─► delivery-platform/.github/workflows/release-mattermost-platform.yml
+  ─► delivery-platform/.github/workflows/release-orlu-platform.yml
   ─► builds and publishes release docker images
   ─► trigger-e2e-tests job dispatches e2e-tests-on-release.yml
 ```
@@ -304,7 +304,7 @@ Stable example (11.4.0) — includes `MAJOR.MINOR` alias:
 **Manual trigger (CLI):**
 ```bash
 gh workflow run e2e-tests-on-release.yml \
-  --repo mattermost/mattermost \
+  --repo orlu/orlu \
   --field branch="release-11.4" \
   --field commit_sha="<full_commit_sha>" \
   --field server_image_tag="11.4.0" \
@@ -413,7 +413,7 @@ The wrappers (`e2e-tests-cypress.yml`, `e2e-tests-playwright.yml`) accept these 
 | Input | Default | Description |
 |-------|---------|-------------|
 | `server_edition` | `enterprise` | Edition: `enterprise`, `fips`, or `team` |
-| `server_image_repo` | `mattermostdevelopment` | Docker namespace: `mattermostdevelopment` or `mattermost` |
+| `server_image_repo` | `orludevelopment` | Docker namespace: `orludevelopment` or `orlu` |
 | `server_image_tag` | derived from `commit_sha` | Docker image tag |
 | `server_image_aliases` | _(empty)_ | Alias tags shown in commit status description |
 | `ref_branch` | _(empty)_ | Source branch name for webhook messages (e.g., `master` or `release-11.4`) |
@@ -438,9 +438,9 @@ The server image is derived as:
 ```
 
 Where `edition_image_name` maps to:
-- `enterprise` -> `mattermost-enterprise-edition`
-- `fips` -> `mattermost-enterprise-fips-edition`
-- `team` -> `mattermost-team-edition`
+- `enterprise` -> `orlu-enterprise-edition`
+- `fips` -> `orlu-enterprise-fips-edition`
+- `team` -> `orlu-team-edition`
 
 ---
 
@@ -453,8 +453,8 @@ After full tests complete, a webhook notification is sent to the configured `REP
 ### PR
 
 ```
-:open-pull-request: mattermost-pr-35205
-:docker: mattermostdevelopment/mattermost-enterprise-edition:abc1234
+:open-pull-request: orlu-pr-35205
+:docker: orludevelopment/orlu-enterprise-edition:abc1234
 100% passed (1313), 440 specs | full report
 ```
 
@@ -462,7 +462,7 @@ After full tests complete, a webhook notification is sent to the configured `REP
 
 ```
 :git_merge: abc1234 on master
-:docker: mattermostdevelopment/mattermost-enterprise-edition:abc1234_def5678
+:docker: orludevelopment/orlu-enterprise-edition:abc1234_def5678
 100% passed (1313), 440 specs | full report
 ```
 
@@ -470,7 +470,7 @@ After full tests complete, a webhook notification is sent to the configured `REP
 
 ```
 :git_merge: abc1234 on release-11.4
-:docker: mattermostdevelopment/mattermost-enterprise-edition:abc1234_def5678
+:docker: orludevelopment/orlu-enterprise-edition:abc1234_def5678
 100% passed (1313), 440 specs | full report
 ```
 
@@ -478,7 +478,7 @@ After full tests complete, a webhook notification is sent to the configured `REP
 
 ```
 :github_round: abc1234 on release-11.4
-:docker: mattermost/mattermost-enterprise-edition:11.4.0-rc3
+:docker: orlu/orlu-enterprise-edition:11.4.0-rc3
 100% passed (1313), 440 specs | full report
 ```
 

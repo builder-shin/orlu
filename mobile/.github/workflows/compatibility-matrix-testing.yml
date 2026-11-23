@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       MOBILE_VERSION:
-        description: "The mattermost mobile version to test"
+        description: "The orlu mobile version to test"
         required: true
 
 # Cancel overlapping CMT runs for the same ref; matterwick cleans up cancelled servers via workflow_run completed.
@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
           ref: ${{ inputs.MOBILE_VERSION }}
 
-      - name: cmt/calculate-mattermost-sha
+      - name: cmt/calculate-orlu-sha
         id: repo
         run: echo "MOBILE_SHA=$(git rev-parse HEAD)" >> "${GITHUB_OUTPUT}"
 
@@ -115,7 +115,7 @@ jobs:
         env:
           TSIO_BASE: ${{ needs.cmt-identity.outputs.tsio-base-config }}
         run: |
-          URL=$(jq -nr --argjson cfg "$TSIO_BASE" --arg base "https://test-io.test.mattermost.com" '
+          URL=$(jq -nr --argjson cfg "$TSIO_BASE" --arg base "https://test-io.test.orlu.com" '
             ($cfg.composite_identity) as $id
             | ($id.repository | split("/") | .[-1]) as $repo
             | ($id.branch // "main"
@@ -252,7 +252,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: ios-build-simulator-${{ github.run_id }}
-          path: Mattermost-simulator-*.app.zip
+          path: Orlu-simulator-*.app.zip
 
   build-android-apk:
     runs-on: ubuntu-latest-8-cores
@@ -279,7 +279,7 @@ jobs:
           STORE_FILE: ${{ secrets.MM_MOBILE_STORE_FILE }}
           STORE_ALIAS: ${{ secrets.MM_MOBILE_STORE_ALIAS }}
           STORE_PASSWORD: ${{ secrets.MM_MOBILE_STORE_PASSWORD }}
-          MATTERMOST_BUILD_GH_TOKEN: ${{ secrets.MATTERMOST_BUILD_GH_TOKEN }}
+          ORLU_BUILD_GH_TOKEN: ${{ secrets.ORLU_BUILD_GH_TOKEN }}
 
       - name: Detox build
         run: |
@@ -322,7 +322,7 @@ jobs:
           STORE_FILE: ${{ secrets.MM_MOBILE_STORE_FILE }}
           STORE_ALIAS: ${{ secrets.MM_MOBILE_STORE_ALIAS }}
           STORE_PASSWORD: ${{ secrets.MM_MOBILE_STORE_PASSWORD }}
-          MATTERMOST_BUILD_GH_TOKEN: ${{ secrets.MATTERMOST_BUILD_GH_TOKEN }}
+          ORLU_BUILD_GH_TOKEN: ${{ secrets.ORLU_BUILD_GH_TOKEN }}
 
       - name: Build Maestro Android APK
         uses: ./.github/actions/build-android-maestro-apk
@@ -610,11 +610,11 @@ jobs:
       # Per-shard TSIO groups are finalized in each matrix leg, which leaves channel
       # notify off so N legs do not spam. This umbrella polls every shard group and
       # posts one aggregated summary (no second commit status) — same path as PR/main.
-      - name: Post Mattermost CMT channel rollup
+      - name: Post Orlu CMT channel rollup
         if: always()
         env:
           JOB_CONFIGS: ${{ needs.cmt-identity.outputs.tsio-job-configs }}
-          MATTERMOST_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
+          ORLU_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
           UPSTREAM_SUCCEEDED: ${{ steps.upstream.outputs.succeeded }}
         run: |
           node detox/utils/tsio-channel-notify-rollup.js \

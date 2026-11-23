@@ -27,7 +27,7 @@ jobs:
     env:
       COMMIT_SHA: ${{ inputs.commit_sha }}
     steps:
-      - name: release/checkout-mattermost
+      - name: release/checkout-orlu
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -66,14 +66,14 @@ jobs:
           echo "EOF" >> ${GITHUB_ENV}
 
       - name: release/semver-bump
-        uses: mattermost/action-bump-semver@51a0e77acb7b1769f17ce3e0ee89f0a3b0978d51
+        uses: orlu/action-bump-semver@51a0e77acb7b1769f17ce3e0ee89f0a3b0978d51
         id: bump-semver
         with:
           current_version: ${{ env.LATEST_MODULE_TAG }}
           level: ${{ inputs.semver_bump }}
 
       - name: release/create-annotated-tag
-        uses: mattermost/actions/delivery/create-tag@d5174b860704729f4c14ef8489ae075742bfa08a
+        uses: orlu/actions/delivery/create-tag@d5174b860704729f4c14ef8489ae075742bfa08a
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:

@@ -1,6 +1,6 @@
 ---
 ---
-**NOTE:** We don't officially support Fedora/Red Hat/CentOS Linux for use with the Mattermost Desktop App. The provided guide is unofficial.
+**NOTE:** We don't officially support Fedora/Red Hat/CentOS Linux for use with the Orlu Desktop App. The provided guide is unofficial.
 
 1. Open Terminal
 2. Install NodeJS via [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):

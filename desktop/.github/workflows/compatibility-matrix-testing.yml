@@ -58,7 +58,7 @@ jobs:
         with:
           ref: ${{ inputs.DESKTOP_VERSION }}
 
-      - name: cmt/calculate-mattermost-sha
+      - name: cmt/calculate-orlu-sha
         id: repo
         run: echo "DESKTOP_SHA=$(git rev-parse HEAD)" >> ${GITHUB_OUTPUT}
 
@@ -122,12 +122,12 @@ jobs:
     steps:
       # Best-effort: a transient status-API hiccup here must never block the
       # actual test matrix from running — the per-OS e2e jobs below need this job.
-      - uses: mattermost/actions/delivery/update-commit-status@218fd96a63451259dc100e1292a5e44af92fe15d
+      - uses: orlu/actions/delivery/update-commit-status@218fd96a63451259dc100e1292a5e44af92fe15d
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          repository_full_name: mattermost/desktop
+          repository_full_name: orlu/desktop
           commit_sha: ${{ needs.calculate-commit-hash.outputs.DESKTOP_SHA }}
           context: e2e/compatibility-matrix-testing
           description: "Compatibility Matrix Testing for ${{ inputs.DESKTOP_VERSION }} version"
@@ -152,11 +152,11 @@ jobs:
   #   "server": [
   #     {
   #       "version": "9.6.1",
-  #       "url": "https://delivery-cmt-8467830017-9-6-1.test.mattermost.cloud/"
+  #       "url": "https://delivery-cmt-8467830017-9-6-1.test.orlu.cloud/"
   #     },
   #     {
   #       "version": "9.5.2",
-  #       "url": "https://delivery-cmt-8467830017-9-5-2.test.mattermost.cloud/"
+  #       "url": "https://delivery-cmt-8467830017-9-5-2.test.orlu.cloud/"
   #     }
   #   ]
   # }
@@ -303,7 +303,7 @@ jobs:
           # Incoming webhook for the Desktop CMT/RC results channel (separate from
           # PR MM_DESKTOP_E2E_WEBHOOK_URL and master MM_E2E_MASTER_HEALTH_WEBHOOK_URL).
           # Optional — when unset, TSIO status still flips and channel notify is skipped.
-          MATTERMOST_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
+          ORLU_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
           # TSIO only sees test-case-level results — a job-level failure with no
           # matching failed test (hung worker teardown, crashed runner, npm ci
           # failure) would otherwise still read as "100% passed".

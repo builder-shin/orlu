@@ -17,13 +17,13 @@ The renderer processes are controller by Chrome instances, so each of them will 
 
 You can access these instances by going to the **View > Developer Tools** menu (under the 3-dot menu on Windows/Linux, and in the top bar on macOS) and selecting:
 - **Developer Tools for Application Wrapper** for anything involving the top bar.
-- **Developer Tools for Current Tab** for anything involving the Mattermost view or the preload script.
+- **Developer Tools for Current Tab** for anything involving the Orlu view or the preload script.
     
 <Note title="Note">
 For this one, make sure you're currently on the tab where you want to load the Developer Tools. You can have instances open for tabs you aren't currently viewing, but to open them in the first place requires it to be opened.
 </Note>
 
-- **Developer Tools for Call Widget** if you are using Mattermost Calls and the calls widget is currently open.
+- **Developer Tools for Call Widget** if you are using Orlu Calls and the calls widget is currently open.
 
 There are other `BrowserViews` that are governed seperately from the main application wrapper, including:
 - Dropdown Menu
@@ -51,7 +51,7 @@ This view is ephemeral and based on whether a link is hovered with the mouse, so
 </Note>
 
 
-## Debug the Mattermost Server/webapp
+## Debug the Orlu Server/webapp
 
 Some issues are only reproducible on the Desktop App, though the code that is causing the issue may not live in the Desktop App.
 
@@ -61,5 +61,5 @@ Here are some ways of determining whether this is true:
 
 If you have determined that the issue doesn't apply to the Desktop App code base directly, you can file a ticket in the appropriate repository, such as the [server and web app](https://github.com/mattermost/mattermost) repository.
 
-If you are having trouble determining where the issue lies, feel free to post in the [Developers: Desktop App](https://community.mattermost.com/core/channels/desktop-app) on Mattermost Community, or you can file a ticket in the [server and web app](https://github.com/mattermost/mattermost) repository and it will be triaged and transferred to the appropriate location.
+If you are having trouble determining where the issue lies, feel free to post in the [Developers: Desktop App](https://community.mattermost.com/core/channels/desktop-app) on Orlu Community, or you can file a ticket in the [server and web app](https://github.com/mattermost/mattermost) repository and it will be triaged and transferred to the appropriate location.
 

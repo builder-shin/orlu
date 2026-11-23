@@ -32,7 +32,7 @@
         - cloud
       summary: Get cloud products
       description: >
-        Retrieve a list of all products that are offered for Mattermost Cloud.
+        Retrieve a list of all products that are offered for Orlu Cloud.
 
         ##### Permissions
 
@@ -64,7 +64,7 @@
         - cloud
       summary: Get cloud customer
       description: >
-        Retrieves the customer information for the Mattermost Cloud customer bound to this installation.
+        Retrieves the customer information for the Orlu Cloud customer bound to this installation.
 
         ##### Permissions
 
@@ -93,7 +93,7 @@
         - cloud
       summary: Update cloud customer
       description: >
-        Updates the customer information for the Mattermost Cloud customer bound to this installation.
+        Updates the customer information for the Orlu Cloud customer bound to this installation.
 
         ##### Permissions
 
@@ -141,7 +141,7 @@
         - cloud
       summary: Update cloud customer address
       description: >
-        Updates the company address for the Mattermost Cloud customer bound to this installation.
+        Updates the company address for the Orlu Cloud customer bound to this installation.
 
         ##### Permissions
 
@@ -245,7 +245,7 @@
         - cloud
       summary: Get cloud subscription
       description: >
-        Retrieves the subscription information for the Mattermost Cloud customer bound to this installation.
+        Retrieves the subscription information for the Orlu Cloud customer bound to this installation.
 
         ##### Permissions
 
@@ -418,7 +418,7 @@
 
         ##### Permissions
 
-        This endpoint should only be accessed by CWS, in a Mattermost Cloud instance
+        This endpoint should only be accessed by CWS, in a Orlu Cloud instance
 
         __Minimum server version__: 5.30
         __Note:__ This is intended for internal use and is subject to change.

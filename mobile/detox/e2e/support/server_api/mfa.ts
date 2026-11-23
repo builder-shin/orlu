@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {generateTotp} from '@support/utils/totp';
@@ -9,7 +9,7 @@ import User from './user';
 
 // ****************************************************************
 // MFA
-// See https://api.mattermost.com/#tag/users
+// See https://api.orlu.com/#tag/users
 //
 // Exported API function should have the following:
 // - documented using JSDoc
@@ -21,7 +21,7 @@ import User from './user';
 
 /**
  * Generate an MFA secret for the current user.
- * See https://api.mattermost.com/#operation/GenerateMfaSecret
+ * See https://api.orlu.com/#operation/GenerateMfaSecret
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns {secret, qrCode} on success or {error, status} on error
  */
@@ -37,7 +37,7 @@ export const apiGenerateMfaSecret = async (baseUrl: string): Promise<any> => {
 
 /**
  * Activate MFA for the current user using a TOTP code.
- * See https://api.mattermost.com/#operation/UpdateUserMfa
+ * See https://api.orlu.com/#operation/UpdateUserMfa
  * @param {string} baseUrl - the base server URL
  * @param {string} code - the TOTP code generated from the secret
  * @return {Object} returns {status} on success or {error, status} on error

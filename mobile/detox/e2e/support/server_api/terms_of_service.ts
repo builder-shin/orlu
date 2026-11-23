@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import client from './client';
@@ -7,12 +7,12 @@ import System from './system';
 
 // ****************************************************************
 // Terms of Service
-// See https://api.mattermost.com/#tag/terms-of-service
+// See https://api.orlu.com/#tag/terms-of-service
 // ****************************************************************
 
 /**
  * Create custom terms of service.
- * See https://api.mattermost.com/#operation/CreateTermsOfService
+ * See https://api.orlu.com/#operation/CreateTermsOfService
  * @param {string} baseUrl - the base server URL
  * @param {string} text - markdown/plain terms body
  * @return {Object} returns {terms} on success or {error, status} on error

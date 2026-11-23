@@ -3,20 +3,20 @@ title: "Contribute code"
 sidebar_position: 1
 ---
 
-This site is for developers who want to contribute code to the core Mattermost project. If you’re looking for other ways to contribute, [head over to our website](https://mattermost.com/contribute/). Before getting started, it’s a good idea to review our guide on [integrating and extending Mattermost](/developers/integrate/getting-started) because you might be able to build the improvements you want without needing to contribute them upstream.
+This site is for developers who want to contribute code to the core Orlu project. If you’re looking for other ways to contribute, [head over to our website](https://mattermost.com/contribute/). Before getting started, it’s a good idea to review our guide on [integrating and extending Orlu](/developers/integrate/getting-started) because you might be able to build the improvements you want without needing to contribute them upstream.
 
 
 ## Technical overview
 
-The Mattermost core repositories include:
-* [Server](/developers/contribute/more-info/server) - Highly-scalable Mattermost installation written in Go
+The Orlu core repositories include:
+* [Server](/developers/contribute/more-info/server) - Highly-scalable Orlu installation written in Go
 * [Web App](/developers/contribute/more-info/webapp) - JavaScript client app built on React and Redux
 * [Mobile Apps](/developers/contribute/more-info/mobile) - JavaScript client apps for Android and iOS built on React Native
 * [Desktop App](/developers/contribute/more-info/desktop) - An Electron wrapper around the web app project that runs on Windows, Linux, and macOS
-* [Core Plugins](/developers/contribute/more-info/plugins) - A core set of officially-maintained plugins that provide a variety of improvements to Mattermost.
-* Core Integrations - Major Mattermost features including [Focalboard](/developers/contribute/more-info/focalboard) and [Playbooks](https://github.com/mattermost/mattermost-plugin-playbooks).
+* [Core Plugins](/developers/contribute/more-info/plugins) - A core set of officially-maintained plugins that provide a variety of improvements to Orlu.
+* Core Integrations - Major Orlu features including [Focalboard](/developers/contribute/more-info/focalboard) and [Playbooks](https://github.com/mattermost/mattermost-plugin-playbooks).
 
-Improvements to Mattermost may require you to contribute to multiple projects; if you’re unsure where to start, the server repository is generally the best way to get introduced to the codebase.
+Improvements to Orlu may require you to contribute to multiple projects; if you’re unsure where to start, the server repository is generally the best way to get introduced to the codebase.
 
 
 ## How to contribute code
@@ -28,4 +28,4 @@ Once you’ve created some code that you want to contribute, follow our [pull re
 
 ## How to get help with your contribution
 
-Our contributor community is segmented into [guilds](/developers/contribute/more-info/getting-started/guilds) that focus on specific components within the Mattermost ecosystem. Each guild has a leader and a channel on our [community chat server](https://docs.mattermost.com/guides/community-chat.html) where you can ask questions about your contribution.
+Our contributor community is segmented into [guilds](/developers/contribute/more-info/getting-started/guilds) that focus on specific components within the Orlu ecosystem. Each guild has a leader and a channel on our [community chat server](https://docs.mattermost.com/guides/community-chat.html) where you can ask questions about your contribution.

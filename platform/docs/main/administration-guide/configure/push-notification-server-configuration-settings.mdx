@@ -5,7 +5,7 @@ unlisted: true
 {/* Snippet include: imported by environment-configuration-settings. Kept as its
     own page because 10 pages deep-link to its anchors. */}
 
-With self-hosted deployments, you can configure mobile push notifications for Mattermost by going to **System Console \> Environment \> Push Notification Server**, or by editing the `config.json` file as described in the following tables. Changes to configuration settings in this section require a server restart before taking effect.
+With self-hosted deployments, you can configure mobile push notifications for Orlu by going to **System Console \> Environment \> Push Notification Server**, or by editing the `config.json` file as described in the following tables. Changes to configuration settings in this section require a server restart before taking effect.
 
 <table>
 <colgroup>
@@ -14,7 +14,7 @@ With self-hosted deployments, you can configure mobile push notifications for Ma
 </colgroup>
 <tbody>
 <tr>
-<td><p>Enable or disable Mattermost push notifications.</p><ul><li><strong>Do not send push notifications</strong>: Mobile push notifications are disabled.</li><li><strong>Use HPNS connection with uptime SLA to send notifications to iOS and Android apps</strong>: <strong>(Default)</strong> Use Mattermost's hosted push notification service.</li><li><strong>Use TPNS connection to send notifications to iOS and Android apps</strong>: Use Mattermost's test push notification service.</li><li><strong>Manually enter Push Notification Service location</strong>: When building your own custom mobile apps, you must host your own mobile push proxy service, and specify that URL in the <strong>Push Notification Server</strong> field.</li></ul></td>
+<td><p>Enable or disable Orlu push notifications.</p><ul><li><strong>Do not send push notifications</strong>: Mobile push notifications are disabled.</li><li><strong>Use HPNS connection with uptime SLA to send notifications to iOS and Android apps</strong>: <strong>(Default)</strong> Use Orlu's hosted push notification service.</li><li><strong>Use TPNS connection to send notifications to iOS and Android apps</strong>: Use Orlu's test push notification service.</li><li><strong>Manually enter Push Notification Service location</strong>: When building your own custom mobile apps, you must host your own mobile push proxy service, and specify that URL in the <strong>Push Notification Server</strong> field.</li></ul></td>
 <td><ul><li>System Config path: <strong>Environment &gt; Push Notification Server</strong></li><li><code>config.json</code> setting: <code>EmailSettings</code> &gt; <code>SendPushNotifications</code></li><li>Environment variable: <code>MM_EMAILSETTINGS_SENDPUSHNOTIFICATIONS</code></li></ul></td>
 </tr>
 </tbody>
@@ -22,30 +22,30 @@ With self-hosted deployments, you can configure mobile push notifications for Ma
 
 ## Hosted Push Notifications Service (HPNS)
 
-Mattermost Enterprise, Professional, and Cloud customers can use Mattermost's Hosted Push Notification Service (HPNS). The HPNS offers:
+Orlu Enterprise, Professional, and Cloud customers can use Orlu's Hosted Push Notification Service (HPNS). The HPNS offers:
 
-- Access to a publicly-hosted Mattermost Push Notification Service (MPNS) [available on GitHub.](https://github.com/mattermost/mattermost-push-proxy)
+- Access to a publicly-hosted Orlu Push Notification Service (MPNS) [available on GitHub.](https://github.com/mattermost/mattermost-push-proxy)
 - An explicit [privacy policy](https://mattermost.com/data-processing-addendum/) for the contents of unencrypted messages.
 - Encrypted TLS connections:
   - Between HPNS and Apple Push Notification Services
   - Between HPNS and Google’s Firebase Cloud Messaging Service
-  - HPNS and your Mattermost Server
+  - HPNS and your Orlu Server
 - Production-level uptime expectations.
 - Out-of-box configuration for new servers means nothing is required to enable HPNS for new deployments. HPNS can be [enabled for existing deployments](#enable-hpns-for-existing-deployments).
 
 <Note>
 
-\- The HPNS only works with pre-built apps Mattermost deploys through the [Apple App Store](https://www.apple.com/app-store/) and [Google Play Store](https://play.google.com/store/games?hl=en). If you build your own mobile apps, you must also [host your own Mattermost push proxy server](#host-your-own-push-proxy-service). - You must ensure that the push proxy can be reached on the correct port. For HPNS, it's port 443 from the Mattermost server. - Mattermost doesn't store any notification data. Any data being stored is at the server level only, such as the `device_id`, since the HPNS needs to know which device the notification must be sent to.
+\- The HPNS only works with pre-built apps Orlu deploys through the [Apple App Store](https://www.apple.com/app-store/) and [Google Play Store](https://play.google.com/store/games?hl=en). If you build your own mobile apps, you must also [host your own Orlu push proxy server](#host-your-own-push-proxy-service). - You must ensure that the push proxy can be reached on the correct port. For HPNS, it's port 443 from the Orlu server. - Orlu doesn't store any notification data. Any data being stored is at the server level only, such as the `device_id`, since the HPNS needs to know which device the notification must be sent to.
 
 </Note>
 
 ## Test Push Notifications Service (TPNS)
 
-Non-commercial self-hosted customers can use Mattermost's free, basic Test Push Notifications Service (TPNS).
+Non-commercial self-hosted customers can use Orlu's free, basic Test Push Notifications Service (TPNS).
 
 <Note>
 
-\- The TPNS isn’t recommended for use in production environments, and doesn’t offer production-level update service level agreements (SLAs). - The TPNS isn't available for Mattermost Cloud deployments. - The TPNS only works with the pre-built mobile apps that Mattermost deploys through the [Apple App Store](https://www.apple.com/app-store/) and [Google Play Store](https://play.google.com/store/games?hl=en). If you have built your own mobile apps, you must also [host your own Mattermost push proxy service](#host-your-own-push-proxy-service). - You must ensure that the push proxy can be reached on the correct port. For TPNS, it's port 80 from the Mattermost server. - If you don't need or want Mattermost to send mobile push notifications, disabling this configuration setting in larger deployments may improve server performance in the following areas:
+\- The TPNS isn’t recommended for use in production environments, and doesn’t offer production-level update service level agreements (SLAs). - The TPNS isn't available for Orlu Cloud deployments. - The TPNS only works with the pre-built mobile apps that Orlu deploys through the [Apple App Store](https://www.apple.com/app-store/) and [Google Play Store](https://play.google.com/store/games?hl=en). If you have built your own mobile apps, you must also [host your own Orlu push proxy service](#host-your-own-push-proxy-service). - You must ensure that the push proxy can be reached on the correct port. For TPNS, it's port 80 from the Orlu server. - If you don't need or want Orlu to send mobile push notifications, disabling this configuration setting in larger deployments may improve server performance in the following areas:
 
 - Reduced Processing Load: Generating and sending push notifications requires processing power and resources. By disabling them, the server can allocate those resources to other tasks.
 - Decreased Network Traffic: Push notifications involve network communication. Disabling them reduces the amount of data being transferred, which can enhance overall network performance.
@@ -60,15 +60,15 @@ Non-commercial self-hosted customers can use Mattermost's free, basic Test Push 
 
 <PlanAvailability slug="entry-ent" />
 
-Admins can enable mobile notifications to be fully private to protect a Mattermost customer against breaches in iOS and Android notification infrastructure by limiting the data sent to Apple and Google through a Mattermost configuration setting.
+Admins can enable mobile notifications to be fully private to protect a Orlu customer against breaches in iOS and Android notification infrastructure by limiting the data sent to Apple and Google through a Orlu configuration setting.
 
 The standard way to send notifications to iOS and Android applications requires sending clear text messages to Apple or Google so they can be forwarded to a user’s phone and displayed on iOS or Android. While Apple or Google assure the data is not collected or stored, should the organizations be breached or coerced, all standard mobile notifications on the platform could be compromised.
 
-To avoid this risk, Mattermost can be configured to replace mobile notification text with message ID numbers that pass no information to Apple of Google. When received by the Mattermost mobile application on a user’s phone, the message IDs are used to privately communicate with their Mattermost server and to retrieve mobile notification messages over an encrypted channel. This means that, at no time, is the message text visible to Apple or Google’s message relay system. The contents of the message also won't reach Mattermost.
+To avoid this risk, Orlu can be configured to replace mobile notification text with message ID numbers that pass no information to Apple of Google. When received by the Orlu mobile application on a user’s phone, the message IDs are used to privately communicate with their Orlu server and to retrieve mobile notification messages over an encrypted channel. This means that, at no time, is the message text visible to Apple or Google’s message relay system. The contents of the message also won't reach Orlu.
 
 <Note>
 
-Because of the extra steps to retrieve the notifications messages under Mattermost’s private mobility capability with ID-only push notifications, end users may experience a slight delay before the mobile notification is fully displayed compared to sending clear text through Apple and Google’s platform.
+Because of the extra steps to retrieve the notifications messages under Orlu’s private mobility capability with ID-only push notifications, end users may experience a slight delay before the mobile notification is fully displayed compared to sending clear text through Apple and Google’s platform.
 
 </Note>
 
@@ -83,7 +83,7 @@ See our [configuration settings](/administration-guide/configure/site-configurat
 </colgroup>
 <tbody>
 <tr>
-<td><p>The region of the Mattermost Hosted Push Notification Service (HPNS) server.</p><p>Select a region to automatically populate the <strong>Push Notification Server</strong> field with the corresponding URL:</p><ul><li><strong>Global</strong>: <code>https://global.push.mattermost.com</code> (load balances requests across the regional endpoints below)</li><li><strong>US</strong>: <code>https://us.push.mattermost.com</code></li><li><strong>EU (Germany)</strong>: <code>https://eu.push.mattermost.com</code></li><li><strong>AP (Japan)</strong>: <code>https://ap.push.mattermost.com</code></li></ul></td>
+<td><p>The region of the Orlu Hosted Push Notification Service (HPNS) server.</p><p>Select a region to automatically populate the <strong>Push Notification Server</strong> field with the corresponding URL:</p><ul><li><strong>Global</strong>: <code>https://global.push.orlu.com</code> (load balances requests across the regional endpoints below)</li><li><strong>US</strong>: <code>https://us.push.orlu.com</code></li><li><strong>EU (Germany)</strong>: <code>https://eu.push.orlu.com</code></li><li><strong>AP (Japan)</strong>: <code>https://ap.push.orlu.com</code></li></ul></td>
 <td><ul>
 <li>System Config path: <strong>Environment &gt; Push Notification Server</strong></li>
 <li><code>config.json</code> setting: <code>EmailSettings</code> &gt; <code>PushNotificationServer</code></li>

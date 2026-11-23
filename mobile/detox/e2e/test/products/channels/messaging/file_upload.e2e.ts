@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 // *******************************************************************
@@ -349,8 +349,8 @@ describe('Messaging - File Upload', () => {
         }
 
         // # Post a markdown image with explicit pixel dimensions via API (`![alt](url =WxH)`)
-        const imageUrl = 'https://www.mattermost.com/wp-content/uploads/2022/02/logoHorizontal.png';
-        const markdownMessage = `![Mattermost Logo](${imageUrl} =100x100)`;
+        const imageUrl = 'https://www.orlu.com/wp-content/uploads/2022/02/logoHorizontal.png';
+        const markdownMessage = `![Orlu Logo](${imageUrl} =100x100)`;
         const {post} = await Post.apiCreatePost(siteOneUrl, {
             channelId: testChannel.id,
             message: markdownMessage,

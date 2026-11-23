@@ -1,7 +1,7 @@
 {
-  "Mattermost": {
-    "target": "Mattermost",
-    "note": "Brand name; never translate. Compounds take a hyphen: 'Mattermost-serveren', 'Mattermost-teamet'."
+  "Orlu": {
+    "target": "Orlu",
+    "note": "Brand name; never translate. Compounds take a hyphen: 'Orlu-serveren', 'Orlu-teamet'."
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
@@ -11,8 +11,8 @@
     "target": "Team Edition",
     "note": "Keep in English. The legacy 'Team versjon' (about.teamEditiont0) is not to be followed."
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud",
+  "Orlu Cloud": {
+    "target": "Orlu Cloud",
     "note": "Keep in English. Do not render 'Cloud' as 'Sky' (about.cloudEdition does; legacy)."
   },
   "Channels": {
@@ -372,7 +372,7 @@
   },
   "agent": {
     "target": "agent",
-    "note": "Masculine: en agent, agenten, agenter. 'AI agent' = 'KI-agent'; the product 'Mattermost Agents' stays in English."
+    "note": "Masculine: en agent, agenten, agenter. 'AI agent' = 'KI-agent'; the product 'Orlu Agents' stays in English."
   },
   "burn-on-read": {
     "target": "Burn-on-Read",

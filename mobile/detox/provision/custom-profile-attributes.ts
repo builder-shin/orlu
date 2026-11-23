@@ -1,15 +1,15 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {logInfo, logWarn} from './log';
 
-import type {MattermostClient} from './types';
+import type {OrluClient} from './types';
 
 const USER_ATTRIBUTE_FIELD_NAMES = ['Bio', 'Department', 'Team'] as const;
 
 type CustomProfileAttributeField = {id: string; name: string};
 
-export async function ensureCustomProfileAttributeFields(client: MattermostClient, token: string): Promise<boolean> {
+export async function ensureCustomProfileAttributeFields(client: OrluClient, token: string): Promise<boolean> {
     const listRes = await client.request<CustomProfileAttributeField[]>(
         'GET',
         '/api/v4/custom_profile_attributes/fields',

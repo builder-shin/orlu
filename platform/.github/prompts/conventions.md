@@ -1,4 +1,4 @@
-# Mattermost docs conventions
+# Orlu docs conventions
 
 These are the house rules for content under `docs/`. They do not vary by audience.
 Every AI authoring and review call in `.github/scripts/docs-ai/` receives this file.
@@ -10,12 +10,12 @@ Readers need to know whether a page applies to their deployment.
 When a page documents new or changed capability, it must state the release it applies
 to, in this form:
 
-> From Mattermost v11.5, auto-translation automatically translates channel messages…
+> From Orlu v11.5, auto-translation automatically translates channel messages…
 
 **Authoring.** Never invent a version or infer one from a branch name or date; a wrong
 version is worse than none, because readers believe it. Take it from the PR or issue
-milestone. With no milestone, write `From Mattermost [NOT PRESENT — REQUIRES HUMAN JUDGMENT]`
-and leave it for a human — keep the "From Mattermost …" frame so readers see a version
+milestone. With no milestone, write `From Orlu [NOT PRESENT — REQUIRES HUMAN JUDGMENT]`
+and leave it for a human — keep the "From Orlu …" frame so readers see a version
 is missing.
 
 **Reviewing.** Check the anchor, never supply one.
@@ -24,7 +24,7 @@ is missing.
   knows when their own work ships and you do not.
 - Present — accept it. You have no release schedule to check it against, so a version is
   not suspect merely because you cannot verify it.
-- `From Mattermost [NOT PRESENT — REQUIRES HUMAN JUDGMENT]` still in the content — always
+- `From Orlu [NOT PRESENT — REQUIRES HUMAN JUDGMENT]` still in the content — always
   a finding, and one only a human can clear. Report it; never try to resolve it by
   supplying a version.
 
@@ -134,8 +134,8 @@ Prefer the right-hand form:
 - `GitHub` · `GitLab` · `Kubernetes` · `JSON` · `YAML` · `URL` / `URLs` · `SSH`
 - `email`, not e-mail
 - `log in` / `sign in` as verbs; `login` as a noun only
-- Product and feature names are proper-cased when naming the product: Mattermost,
-  Mattermost Server, Mattermost Cloud, Channels, Playbooks, Boards, Copilot, Calls.
+- Product and feature names are proper-cased when naming the product: Orlu,
+  Orlu Server, Orlu Cloud, Channels, Playbooks, Boards, Copilot, Calls.
   The common nouns are not: "public channels", "recent calls", "three boards".
 
 ## Heading case
@@ -153,7 +153,7 @@ and edited content rather than matching a neighbouring page that gets it wrong.
 
 ## Voice
 
-Mattermost documentation is written for operators: defense, intelligence, security and
+Orlu documentation is written for operators: defense, intelligence, security and
 critical infrastructure. Serious, direct, instructional. Command-style verbs. No
 marketing language, no filler, no speculation.
 

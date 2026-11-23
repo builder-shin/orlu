@@ -14,7 +14,7 @@ Review and manage the following integration configuration options in the System 
 
 <Tip>
 
-System admins managing a self-hosted Mattermost deployment can edit the `config.json` file as described in the following tables. Each configuration value below includes a JSON path to access the value programmatically in the `config.json` file using a JSON-aware tool. For example, the `EnableIncomingWebhooks` value is under `ServiceSettings`.
+System admins managing a self-hosted Orlu deployment can edit the `config.json` file as described in the following tables. Each configuration value below includes a JSON path to access the value programmatically in the `config.json` file using a JSON-aware tool. For example, the `EnableIncomingWebhooks` value is under `ServiceSettings`.
 
 - If using a tool such as [jq](https://stedolan.github.io/jq/), you'd enter: `cat config/config.json | jq '.ServiceSettings.EnableIncomingWebhooks'`
 - When working with the `config.json` file manually, look for an object such as `ServiceSettings`, then within that object, find the key `EnableIncomingWebhooks`.
@@ -31,9 +31,9 @@ Access the following configuration settings in the System Console by going to **
 
 Developers building integrations can create webhook URLs for public channels and private channels. See the [incoming webhooks](https://docs.mattermost.com/developers/integrate/webhooks/incoming/) developer documentation to learn about creating webhooks, viewing samples, and letting community know about integrations you've built.
 
-**True**: Incoming webhooks are allowed. To manage incoming webhooks, select **Integrations** from the Mattermost Product menu. The webhook URLs created can be used by external applications to create posts in any public or private channels that you have access to.
+**True**: Incoming webhooks are allowed. To manage incoming webhooks, select **Integrations** from the Orlu Product menu. The webhook URLs created can be used by external applications to create posts in any public or private channels that you have access to.
 
-**False**: The **Integrations \> Incoming Webhooks** section of the Mattermost Product menu is hidden and all incoming webhooks are disabled.
+**False**: The **Integrations \> Incoming Webhooks** section of the Orlu Product menu is hidden and all incoming webhooks are disabled.
 
 <Important>
 
@@ -56,9 +56,9 @@ Security note: By enabling this feature, users may be able to perform [phishing 
 
 Developers building integrations can create webhook tokens for public channels. Trigger words are used to fire new message events to external integrations. For security reasons, outgoing webhooks are only available in public channels. See the [outgoing webhooks](https://docs.mattermost.com/developers/integrate/webhooks/outgoing/) developer documentation to learn about creating webhooks and viewing samples.
 
-**True**: Outgoing webhooks will be allowed. To manage outgoing webhooks, select **Integrations** from the Mattermost Product menu.
+**True**: Outgoing webhooks will be allowed. To manage outgoing webhooks, select **Integrations** from the Orlu Product menu.
 
-**False**: The **Integrations \> Outgoing Webhooks** of the Mattermost Product menu is hidden and all outgoing webhooks are disabled.
+**False**: The **Integrations \> Outgoing Webhooks** of the Orlu Product menu is hidden and all outgoing webhooks are disabled.
 
 <Important>
 
@@ -86,13 +86,13 @@ Disabling this configuration setting in larger deployments may improve server pe
 - Improved Response Time: When outgoing webhooks are enabled, the server waits for the external services to return responses, potentially slowing down the performance if the external services are slow or unresponsive. Disabling them removes this dependency, leading to faster response times for user requests.
 - Lower Memory Usage: Webhooks need memory to process and store data about the requests and responses. Disabling them can free up memory which can be used to improve overall server performance.
 - Simplified Error Handling: Managing errors and retries for outgoing webhook failures can add complexity and overhead. Disabling outgoing webhooks can simplify error handling and reduce the processing overhead associated with it.
-- However, outgoing webhooks are often essential for integrating Mattermost with other services and workflows. It’s important to balance performance improvements with the needs of your organization and users.
+- However, outgoing webhooks are often essential for integrating Orlu with other services and workflows. It’s important to balance performance improvements with the needs of your organization and users.
 
 </Note>
 
 ### Enable custom slash commands
 
-Slash commands send events to external integrations that send a response back to Mattermost.
+Slash commands send events to external integrations that send a response back to Orlu.
 
 **True**: Allow users to create custom slash commands from **Main Menu \> Integrations \> Commands**.
 
@@ -111,9 +111,9 @@ Slash commands send events to external integrations that send a response back to
 
 ### Enable OAuth 2.0 service provider
 
-**True**: Mattermost acts as an OAuth 2.0 service provider allowing Mattermost to authorize API requests from external applications.
+**True**: Orlu acts as an OAuth 2.0 service provider allowing Orlu to authorize API requests from external applications.
 
-**False**: Mattermost does not function as an OAuth 2.0 service provider.
+**False**: Orlu does not function as an OAuth 2.0 service provider.
 
 <table>
 <colgroup>
@@ -151,7 +151,7 @@ Cloud admins can't modify this configuration setting.
 
 <Important>
 
-**Security Warning**: When enabled, the DCR endpoint (`/api/v4/oauth/apps/register`) is **publicly accessible without authentication**. Any user or application can register OAuth clients on your Mattermost server. Only enable this setting if you understand and accept this security model, or have additional network-level access controls in place.
+**Security Warning**: When enabled, the DCR endpoint (`/api/v4/oauth/apps/register`) is **publicly accessible without authentication**. Any user or application can register OAuth clients on your Orlu server. Only enable this setting if you understand and accept this security model, or have additional network-level access controls in place.
 
 </Important>
 
@@ -347,7 +347,7 @@ Access the following configuration settings in the System Console by going to **
 
 <Important>
 
-[Link previews](/administration-guide/configure/site-configuration-settings#enable-message-link-previews) must be enabled in order to display GIF link previews. Mattermost deployments restricted to access behind a firewall must open port 443 (for all request types) for this feature to work.
+[Link previews](/administration-guide/configure/site-configuration-settings#enable-message-link-previews) must be enabled in order to display GIF link previews. Orlu deployments restricted to access behind a firewall must open port 443 (for all request types) for this feature to work.
 
 </Important>
 
@@ -364,7 +364,7 @@ Enable HTTP cross-origin requests from specific domains.
 - Type `*` to allow CORS from any domain.
 - Enter a specific domain or multiple domains separated by spaces.
 - Type `null` to prevent CORS from any domain.
-- Leave blank to disable it and use the Mattermost **Site URL** instead.
+- Leave blank to disable it and use the Orlu **Site URL** instead.
 
 <Note>
 
@@ -440,7 +440,7 @@ The following configuration settings are applicable only to self-hosted deployme
 
 ### Frame ancestors
 
-Enter a space-separated list of domains that are allowed to embed the Mattermost web client via an iFrame. Leave blank to disallow embedding. Leave blank to disable embedding. Blank by default.
+Enter a space-separated list of domains that are allowed to embed the Orlu web client via an iFrame. Leave blank to disallow embedding. Leave blank to disable embedding. Blank by default.
 
 <table style={{width: '56%'}}>
 <colgroup>
@@ -455,6 +455,6 @@ Enter a space-separated list of domains that are allowed to embed the Mattermost
 
 <Note>
 
-Embedding Mattermost via an iFrame can provide seamless integration for collaboration into an organization’s existing tools and workflows. However, you must ensure that correct configurations are in place to allow communication between the iframe and the parent domain without violating security.
+Embedding Orlu via an iFrame can provide seamless integration for collaboration into an organization’s existing tools and workflows. However, you must ensure that correct configurations are in place to allow communication between the iframe and the parent domain without violating security.
 
 </Note>

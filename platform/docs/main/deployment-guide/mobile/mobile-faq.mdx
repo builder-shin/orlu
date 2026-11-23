@@ -1,13 +1,13 @@
 ---
 title: "Mobile apps FAQ"
 ---
-## Can I connect to multiple Mattermost servers using the mobile apps?
+## Can I connect to multiple Orlu servers using the mobile apps?
 
-Yes, using Mattermost mobile app v2.0. Mobile v1.x only supports connecting to one server at a time.
+Yes, using Orlu mobile app v2.0. Mobile v1.x only supports connecting to one server at a time.
 
 ## What data is stored?
 
-The data that can be found on the device depends solely on whether or not the user is logged in to the Mattermost server, and is independent of the state of the device's connection or the state of the app. While logged in, anything that the user is normally allowed to see is eligible for storage on the device, which includes the following content:
+The data that can be found on the device depends solely on whether or not the user is logged in to the Orlu server, and is independent of the state of the device's connection or the state of the app. While logged in, anything that the user is normally allowed to see is eligible for storage on the device, which includes the following content:
 
 - Messages
 - Files and images that are attached to messages
@@ -19,7 +19,7 @@ Currently, cache cannot be reset remotely on connected mobile devices.
 
 ### What about push notifications?
 
-Push notification storage is managed by the operating system on the device. Mattermost can be configured to send limited amounts of information that does not include the message text or channel name, and it can also be configured to not send push notifications at all.
+Push notification storage is managed by the operating system on the device. Orlu can be configured to send limited amounts of information that does not include the message text or channel name, and it can also be configured to not send push notifications at all.
 
 ## Where is the data stored and how is that data protected?
 
@@ -45,14 +45,14 @@ Yes. To host your own push notification server, you'll need to compile the mobil
 
 ## How do push notifications work?
 
-Your Mattermost server sends push notifications to a hosted push proxy server, which relays them via mobile push notification services provided by Apple and Google.
+Your Orlu server sends push notifications to a hosted push proxy server, which relays them via mobile push notification services provided by Apple and Google.
 
 To ensure push notifications are coming from a trusted source, Apple and Google only allow push notifications sent from a service using a key or signature corresponding to a secret compiled into the mobile app itself.
 
 The full process is outlined below:
 
-1.  An action triggering a push notification is detected in the Mattermost server running in your private network.
-2.  Your Mattermost server sends a push notification message to a Mattermost Push Notification Service (MPNS), either self-hosted in your private network, or publicly hosted by Mattermost, Inc.
+1.  An action triggering a push notification is detected in the Orlu server running in your private network.
+2.  Your Orlu server sends a push notification message to a Orlu Push Notification Service (MPNS), either self-hosted in your private network, or publicly hosted by Orlu, Inc.
 3.  MPNS sends a push notification message to either Apple Push Notification Service (APNS) or to Google’s Firebase Cloud Messaging (FCM) service over a TLS connection.
 
 > - If sent to Apple, the message has a signature corresponding to a secret compiled in the iOS app.
@@ -60,19 +60,19 @@ The full process is outlined below:
 
 Regardless of whether you're using iOS or Android, the MPNS needs to have access to the appropriate secret compiled into the mobile app.
 
-This means if you use the Mattermost apps from the [Apple App Store](https://www.apple.com/app-store/) or [Google Play Store](https://play.google.com/store/games?hl=en), you need to use the hosted push notification service from Mattermost, Inc. If you compile the apps yourself, you must also compile and use your own MPNS with the corresponding secret.
+This means if you use the Orlu apps from the [Apple App Store](https://www.apple.com/app-store/) or [Google Play Store](https://play.google.com/store/games?hl=en), you need to use the hosted push notification service from Orlu, Inc. If you compile the apps yourself, you must also compile and use your own MPNS with the corresponding secret.
 
 4.  Either APNS or FCM receives the push notification message from MPNS over TLS, and then relays the message to the user's iOS or Android device to be displayed.
 
 <Note>
 
-The use of push notifications with iOS and Android applications will require a moment where the contents of push notifications are visible and unencrypted by a server controlled by either Apple or Google. This is standard for any iOS or Android app. For this reason, there is an option available in Mattermost Enterprise to omit the contents of Mattermost messages from push notifications, or to configure message contents to be fetched from the server when notifications reach the device. See our [Configuration Settings](/administration-guide/configure/site-configuration-settings#push-notification-contents) documentation for details.
+The use of push notifications with iOS and Android applications will require a moment where the contents of push notifications are visible and unencrypted by a server controlled by either Apple or Google. This is standard for any iOS or Android app. For this reason, there is an option available in Orlu Enterprise to omit the contents of Orlu messages from push notifications, or to configure message contents to be fetched from the server when notifications reach the device. See our [Configuration Settings](/administration-guide/configure/site-configuration-settings#push-notification-contents) documentation for details.
 
 </Note>
 
 ## Is TLS v1.3 supported?
 
-Yes. Mattermost mobile app v2.0 supports both TLS v1.2 and TLS v1.3 for websocket connections.
+Yes. Orlu mobile app v2.0 supports both TLS v1.2 and TLS v1.3 for websocket connections.
 
 ## What post metadata is sent in mobile push notifications?
 
@@ -92,13 +92,13 @@ Additional metadata may be sent depending on the System Console setting for [Pus
 
 - **Generic description with sender and channel names**: `Channel name` metadata will be included.
 - **Full message content sent in the notification payload**: `Post content` and `Channel name` metadata will be included.
-- **Full message content fetched from the server on receipt** (available in Mattermost Enterprise): `Post content` and `Channel name` are not included in the notification payload, instead the `Post ID` is used to fetch `Post content` and `Channel name` from the server after the push notification is received on the device.
+- **Full message content fetched from the server on receipt** (available in Orlu Enterprise): `Post content` and `Channel name` are not included in the notification payload, instead the `Post ID` is used to fetch `Post content` and `Channel name` from the server after the push notification is received on the device.
 
 ## How can I use ID-Only Push Notifications to protect notification content from being exposed to third-party services?
 
 When it comes to mobile data privacy, many organizations prioritize secure handling of messaging data, particularly when it may contain mission-critical or proprietary information. These organizations may have concerns about using mobile notifications because data must pass through third-party entities like Apple Push Notification Service (APNS) or Google Firebase Cloud Messaging (FCM) before it reaches a device.
 
-This poses a potential risk for organizations that operate under strict compliance requirements and cannot expose message data to external entities. To solve this, we offer an option for greater protection for Mattermost push notification message data by only sending a unique message ID in the notification payload rather than the full message data (available in Mattermost Enterprise). Once the device receives the ID, it then fetches the message content directly from the server and displays the notification per usual.
+This poses a potential risk for organizations that operate under strict compliance requirements and cannot expose message data to external entities. To solve this, we offer an option for greater protection for Orlu push notification message data by only sending a unique message ID in the notification payload rather than the full message data (available in Orlu Enterprise). Once the device receives the ID, it then fetches the message content directly from the server and displays the notification per usual.
 
 External entities, such as APNS and FCM, handle only the ID and are unable to read any part of the message itself. If your organization has strict privacy or compliance needs, the [ID-Only Push Notification](/administration-guide/configure/site-configuration-settings#push-notification-contents) setting offers a high level of privacy while still allowing your team members to benefit from mobile push notifications.
 
@@ -124,11 +124,11 @@ The following payload shows an example of the json that is transmitted to the pu
 
 where the following definitions are applied:
 
-- `ack_id`: An ephemeral identifier generated per notification that determines whether the notification sent was received by the device (using same method that generates identifiers to the rest of the models in the server). This information is available in the `notifications.log` file on the Mattermost server. The `ack_id` is only used for receipt delivery from the mobile app to the Mattermost server to confirm whether the notification sent was received.
+- `ack_id`: An ephemeral identifier generated per notification that determines whether the notification sent was received by the device (using same method that generates identifiers to the rest of the models in the server). This information is available in the `notifications.log` file on the Orlu server. The `ack_id` is only used for receipt delivery from the mobile app to the Orlu server to confirm whether the notification sent was received.
 - `server_id`: A server identifier created on the server, called `DiagnosticId`. In the future, this value will be used in the mobile app (for multi-server support) to identify which server the notification belongs to.
-- `device_id`: The token that APNs and FCM return when you allow the device to receive notifications. So when the user logs into Mattermost, Mattermost sends this `device_id` to attach it to the session. If the session is terminated, the `device_id` is no longer present in the server database because the session record is removed. When the user logs back in, the `device_id` is registered again with the same value because the identifier is specific to the device. This value won't be the same across apps or devices owned by the same person, but will be the same for each session the user creates from the same app on the same device.
+- `device_id`: The token that APNs and FCM return when you allow the device to receive notifications. So when the user logs into Orlu, Orlu sends this `device_id` to attach it to the session. If the session is terminated, the `device_id` is no longer present in the server database because the session record is removed. When the user logs back in, the `device_id` is registered again with the same value because the identifier is specific to the device. This value won't be the same across apps or devices owned by the same person, but will be the same for each session the user creates from the same app on the same device.
 - `version`: Tells the mobile app how data is structured so it can parse it properly. Current value is `v2`.
-- `is_id_loaded`: (Mattermost Enterprise only) When true, the mobile app look for the contents of the notification on the server because those details are not part of the payload.
+- `is_id_loaded`: (Orlu Enterprise only) When true, the mobile app look for the contents of the notification on the server because those details are not part of the payload.
 
 ## What are my options for securing the mobile apps?
 
@@ -137,11 +137,11 @@ The following options for secure mobile app deployments are available:
 1.  Securing network connection to mobile apps
 
 > - Use HTTPS and WSS network connections to encrypt transport.
-> - Use of a mobile VPN client on mobile devices to establish secure connection to Mattermost server within private network.
+> - Use of a mobile VPN client on mobile devices to establish secure connection to Orlu server within private network.
 
 2.  Use multifactor authentication options
 
-> - If a VPN client with multifactor authentication is not in use, it's highly recommended that MFA is required on authenticating into Mattermost, either within Mattermost itself or via your SSO provider.
+> - If a VPN client with multifactor authentication is not in use, it's highly recommended that MFA is required on authenticating into Orlu, either within Orlu itself or via your SSO provider.
 
 ## What are my options for securing push notifications?
 
@@ -157,45 +157,45 @@ The following options are available for securing your push notification service:
 
 3.  Encrypting connections for apps you compile yourself:
 
-> - When using a privately-hosted Mattermost Push Notification Service (MPNS), use encrypted TLS connections between:
+> - When using a privately-hosted Orlu Push Notification Service (MPNS), use encrypted TLS connections between:
 >   - MNPS and Apple Push Notification Service (APNS)
 >   - MPNS and Google’s Firebase Cloud Messaging (FCM)
->   - MPNS and your Mattermost server
+>   - MPNS and your Orlu server
 
 4.  Securing apps installed through the Apple App Store and Google Play:
 
-> - When using Mattermost mobile apps from the App Store and Google Play, purchase an annual subscription to Mattermost Enterprise or Professional to use Mattermost's [Hosted Push Notification Service (HPNS)](/administration-guide/configure/environment-configuration-settings#enable-push-notifications).
+> - When using Orlu mobile apps from the App Store and Google Play, purchase an annual subscription to Orlu Enterprise or Professional to use Orlu's [Hosted Push Notification Service (HPNS)](/administration-guide/configure/environment-configuration-settings#enable-push-notifications).
 
 <Note>
 
-For configuration details, see guides for [deploying the Mattermost mobile app](/deployment-guide/mobile/mobile-app-deployment) and [deploying your own version of the apps](/deployment-guide/mobile/distribute-custom-mobile-apps).
+For configuration details, see guides for [deploying the Orlu mobile app](/deployment-guide/mobile/mobile-app-deployment) and [deploying your own version of the apps](/deployment-guide/mobile/distribute-custom-mobile-apps).
 
 </Note>
 
 ## Why do I sometimes see a delay in receiving a push notification?
 
-[Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) and [Google Fire Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) determine when your device receives a push notification from Mattermost. Thus, a delay is usually as a result of those services.
+[Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) and [Google Fire Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) determine when your device receives a push notification from Orlu. Thus, a delay is usually as a result of those services.
 
 The technical flow for the device to receive a push notification is as follows:
 
-1.  User posts a message in Mattermost.
-2.  Mattermost server identifies if notifications need to be sent.
-3.  If yes, Mattermost server sends a payload containing the push notification to the push proxy.
+1.  User posts a message in Orlu.
+2.  Orlu server identifies if notifications need to be sent.
+3.  If yes, Orlu server sends a payload containing the push notification to the push proxy.
 4.  The push proxy parses the notification and relays it to APNS and FCM.
-5.  APNS and FCM informs the relevant devices that there is a push notification for Mattermost. This usually happens almost immediately, but may be delayed by a couple of minutes.
-6.  Mattermost processes the notification and displays it on the user's device.
+5.  APNS and FCM informs the relevant devices that there is a push notification for Orlu. This usually happens almost immediately, but may be delayed by a couple of minutes.
+6.  Orlu processes the notification and displays it on the user's device.
 
-## How do I deploy Mattermost with Enterprise Mobility Management (EMM) providers?
+## How do I deploy Orlu with Enterprise Mobility Management (EMM) providers?
 
-Mattermost enables customers with high privacy and custom security requirements to deploy mobile app and push notification services using keys that they alone control.
+Orlu enables customers with high privacy and custom security requirements to deploy mobile app and push notification services using keys that they alone control.
 
 [Learn more about using AppConfig for EMM providers](/deployment-guide/mobile/deploy-mobile-apps-using-emm-provider).
 
-## How do I host the Mattermost push notification service?
+## How do I host the Orlu push notification service?
 
-First, you can use the [Mattermost Hosted Push Notification Service (HPNS)](/administration-guide/configure/environment-configuration-settings#enable-push-notifications). Organizations can also [host their own push proxy server](/deployment-guide/mobile/host-your-own-push-proxy-service) instead. This is applicable when you want to:
+First, you can use the [Orlu Hosted Push Notification Service (HPNS)](/administration-guide/configure/environment-configuration-settings#enable-push-notifications). Organizations can also [host their own push proxy server](/deployment-guide/mobile/host-your-own-push-proxy-service) instead. This is applicable when you want to:
 
-1.  Customize the Mattermost mobile apps;
+1.  Customize the Orlu mobile apps;
 2.  Deploy your own push notification service, or
 3.  Repackage the mobile apps with BlueCedar or AppDome (both of which are not officially supported but have been successfully deployed by some organizations).
 
@@ -215,10 +215,10 @@ For a more specific example of how to use this feature, see the following sectio
 
 You can preconfigure the server URL and other settings by overriding default `config.json` settings and building the mobile apps yourself.
 
-1.  Fork the [mattermost-mobile repository](https://github.com/mattermost/mattermost-mobile).
-2.  Create the file `/assets/override/config.json` in your forked mattermost-mobile repository.
+1.  Fork the [orlu-mobile repository](https://github.com/mattermost/mattermost-mobile).
+2.  Create the file `/assets/override/config.json` in your forked orlu-mobile repository.
 3.  Copy and paste all the settings from `assets/base/config.json` to the newly-created `/assets/override/config.json` file that you want to override.
-4.  To override the server URL, set `DefaultServerURL` to the server URL of your Mattermost server in `/assets/override/config.json`.
+4.  To override the server URL, set `DefaultServerURL` to the server URL of your Orlu server in `/assets/override/config.json`.
 5.  (Optional) If you want to prevent users from changing the server URL, set `AutoSelectServerUrl` to `true`.
 6.  (Optional) Override any other settings you like.
 
@@ -226,19 +226,19 @@ After the above, your `/assets/override/config.json` file would look something l
 
 > ``` json
 > &#123;
->     "DefaultServerURL": "my-mattermost-instance.example.com",
+>     "DefaultServerURL": "my-orlu-instance.example.com",
 >     "AutoSelectServerUrl": true,
 >     "ExperimentalUsernamePressIsMention": true
 > &#125;
 > ```
 
-7.  Finally, [compile your own version](https://docs.mattermost.com/developers/contribute/more-info/mobile/build-your-own/) of the Mattermost mobile app and Mattermost push proxy server.
+7.  Finally, [compile your own version](https://docs.mattermost.com/developers/contribute/more-info/mobile/build-your-own/) of the Orlu mobile app and Orlu push proxy server.
 
-## How can I get Google SSO to work with the Mattermost mobile app?
+## How can I get Google SSO to work with the Orlu mobile app?
 
 The apps on the Apple App Store and Google Play Store cannot support Google SSO out of the box. This is because Google requires a unique Google API key that's specific to each organization.
 
-If you need Google SSO support, you can create a custom version of the app for your own organization. Fork the [mattermost-mobile](https://github.com/mattermost/mattermost-mobile) repository and add support for Google SSO before compiling the app yourself. If this is something you’re interested in, please [file an issue in GitHub](https://github.com/mattermost/mattermost-mobile/issues) to start the discussion.
+If you need Google SSO support, you can create a custom version of the app for your own organization. Fork the [orlu-mobile](https://github.com/mattermost/mattermost-mobile) repository and add support for Google SSO before compiling the app yourself. If this is something you’re interested in, please [file an issue in GitHub](https://github.com/mattermost/mattermost-mobile/issues) to start the discussion.
 
 ## How do I configure deep linking?
 
@@ -286,50 +286,50 @@ Many services such as Microsoft Azure provide options for [managing network traf
 
 When your IT policy requires a corporate proxy to scan and audit all outbound traffic the following options are available:
 
-### Deploy Mattermost in a proxy-aware configuration with a pre-proxy relay
+### Deploy Orlu in a proxy-aware configuration with a pre-proxy relay
 
-The Mattermost push notification service is designed to send traffic directly to the [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) and [Google Fire Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) services.
+The Orlu push notification service is designed to send traffic directly to the [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) and [Google Fire Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) services.
 
-In a proxy-aware configuration, a pre-proxy relay accepts messages from the [Mattermost Push Proxy](https://docs.mattermost.com/developers/contribute/more-info/mobile/push-notifications/service/) and forwards them to a corporate proxy enforcing your internal IT requirements, before transmitting to their final destination.
+In a proxy-aware configuration, a pre-proxy relay accepts messages from the [Orlu Push Proxy](https://docs.mattermost.com/developers/contribute/more-info/mobile/push-notifications/service/) and forwards them to a corporate proxy enforcing your internal IT requirements, before transmitting to their final destination.
 
 See a sample architectural overview below:
 
-![The Mattermost push notification service is designed to send traffic directly to the Apple Push Notification Service (APNS) and Google Fire Cloud Messaging (FCM) services. However, if your organization requires a corporate proxy to scan and audit all outbound traffic, you can deploy Mattermost in a proxy-aware configuration with a pre-proxy relay. The relay accepts messages from the Mattermost Push Proxy, and forwards them to a corporate proxy that enforces your internal IT requirements before delivering the notification to a mobile device. This configuration requires a trusted root certificate.](/images/mobile-pre-proxy-relay.png)
+![The Orlu push notification service is designed to send traffic directly to the Apple Push Notification Service (APNS) and Google Fire Cloud Messaging (FCM) services. However, if your organization requires a corporate proxy to scan and audit all outbound traffic, you can deploy Orlu in a proxy-aware configuration with a pre-proxy relay. The relay accepts messages from the Orlu Push Proxy, and forwards them to a corporate proxy that enforces your internal IT requirements before delivering the notification to a mobile device. This configuration requires a trusted root certificate.](/images/mobile-pre-proxy-relay.png)
 
-This enables the **pre-proxy relay** to act as the APNS and to forward the request to its final destination via your corporate proxy, not requiring the APNS traffic to be proxy-aware. The APNS traffic is redirected to the pre-proxy relay via `/etc/hosts` entry. The entry uses a trusted CA that signs a certificate for the Mattermost Push Proxy to trust the pre-proxy relay. See the Apple Developer documentation on [user notifications](https://developer.apple.com/documentation/usernotifications) for more information.
+This enables the **pre-proxy relay** to act as the APNS and to forward the request to its final destination via your corporate proxy, not requiring the APNS traffic to be proxy-aware. The APNS traffic is redirected to the pre-proxy relay via `/etc/hosts` entry. The entry uses a trusted CA that signs a certificate for the Orlu Push Proxy to trust the pre-proxy relay. See the Apple Developer documentation on [user notifications](https://developer.apple.com/documentation/usernotifications) for more information.
 
 Google's [FCM traffic](https://firebase.google.com/docs/cloud-messaging) is proxy-aware via environment variables, so no actions are required for it.
 
 Moreover, APNS traffic requires HTTP/2, so your corporate proxy server must support HTTP/2 requests in order to send the push notifications to Apple devices. HTTP/2 support for the pre-proxy relay is also required.
 
-### Deploy Mattermost with connection restricted post-proxy relay in DMZ or a trusted cloud environment
+### Deploy Orlu with connection restricted post-proxy relay in DMZ or a trusted cloud environment
 
 Some legacy corporate proxy configurations may be incompatible with the requirements of modern mobile architectures, such as the requirement of HTTP/2 requests from Apple to send push notifications to iOS devices.
 
-In this case, a post-proxy relay can be deployed to take messages from the Mattermost server passing through your corporate IT proxy in the incompatible format, e.g. HTTP/1.1, transform it to HTTP/2 and relay it to its final destination, either to the [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) and [Google Fire Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) services.
+In this case, a post-proxy relay can be deployed to take messages from the Orlu server passing through your corporate IT proxy in the incompatible format, e.g. HTTP/1.1, transform it to HTTP/2 and relay it to its final destination, either to the [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) and [Google Fire Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) services.
 
-This **post-proxy relay** [can be configured using the Mattermost Push Proxy installation guide](https://docs.mattermost.com/developers/contribute/more-info/mobile/push-notifications/service/) with connection restrictions to meet your custom security and compliance requirements.
+This **post-proxy relay** [can be configured using the Orlu Push Proxy installation guide](https://docs.mattermost.com/developers/contribute/more-info/mobile/push-notifications/service/) with connection restrictions to meet your custom security and compliance requirements.
 
 In place of a DMZ, you can also host in a trusted cloud environment such as AWS or Azure depending on your internal approvals and policies.
 
-![The Mattermost push notification service is designed to send traffic directly to the Apple Push Notification Service (APNS) and Google Fire Cloud Messaging (FCM) services. However, if your organization doesn't support HTTP/2 requests to send push notifications to mobile devices, you can deploy a post-proxy relay to take messages form the Mattermost server, transform it from the incompatible format, and relay it to its final destination. The post-proxy relay can be configured using connection restrictions to meet your custom security and compliance requirements.](/images/mobile-post-proxy-relay.png)
+![The Orlu push notification service is designed to send traffic directly to the Apple Push Notification Service (APNS) and Google Fire Cloud Messaging (FCM) services. However, if your organization doesn't support HTTP/2 requests to send push notifications to mobile devices, you can deploy a post-proxy relay to take messages form the Orlu server, transform it from the incompatible format, and relay it to its final destination. The post-proxy relay can be configured using connection restrictions to meet your custom security and compliance requirements.](/images/mobile-post-proxy-relay.png)
 
-### Whitelist Mattermost push notification proxy to bypass your corporate proxy server
+### Whitelist Orlu push notification proxy to bypass your corporate proxy server
 
-Depending on your internal IT policy and approved waivers/exceptions, you may choose to deploy the [Mattermost Push Proxy](https://docs.mattermost.com/developers/contribute/more-info/mobile/push-notifications/service/) to connect directly to [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) without your corporate proxy.
+Depending on your internal IT policy and approved waivers/exceptions, you may choose to deploy the [Orlu Push Proxy](https://docs.mattermost.com/developers/contribute/more-info/mobile/push-notifications/service/) to connect directly to [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) without your corporate proxy.
 
 You will need to [whitelist one subdomain and one port from Apple](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/CommunicatingwithAPNs.html#//apple_ref/doc/uid/TP40008194-CH11-SW1) for this option:
 
 - Development server: `api.development.push.apple.com:443`
 - Production server: `api.push.apple.com:443`
 
-### Run App Store versions of the Mattermost mobile apps
+### Run App Store versions of the Orlu mobile apps
 
-You can use the mobile applications hosted by Mattermost in the [Apple App Store](https://apps.apple.com/ca/app/mattermost/id1257222717) or [Google Play Store](https://play.google.com/store/apps/details?id=com.mattermost.rn) and connect with the [Mattermost Hosted Push Notification Service (HPNS)](/administration-guide/configure/push-notification-server-configuration-settings#hosted-push-notifications-service-hpns) through your corporate proxy.
+You can use the mobile applications hosted by Orlu in the [Apple App Store](https://apps.apple.com/ca/app/orlu/id1257222717) or [Google Play Store](https://play.google.com/store/apps/details?id=com.orlu.rn) and connect with the [Orlu Hosted Push Notification Service (HPNS)](/administration-guide/configure/push-notification-server-configuration-settings#hosted-push-notifications-service-hpns) through your corporate proxy.
 
 <Note>
 
-The use of hosted applications by Mattermost [can be deployed with Enterprise Mobility Management solutions via AppConfig](/deployment-guide/mobile/deploy-mobile-apps-using-emm-provider) but wrapping is not supported. See the [product documentation](/deployment-guide/mobile/deploy-mobile-apps-using-emm-provider#manage-app-configuration-using-appconfig) for details.
+The use of hosted applications by Orlu [can be deployed with Enterprise Mobility Management solutions via AppConfig](/deployment-guide/mobile/deploy-mobile-apps-using-emm-provider) but wrapping is not supported. See the [product documentation](/deployment-guide/mobile/deploy-mobile-apps-using-emm-provider#manage-app-configuration-using-appconfig) for details.
 
 </Note>
 
@@ -346,7 +346,7 @@ Based on the [Apple Developer Documentation on registering apps with APNS](https
 - The user reinstalled the app
 - The user installed the app on a different device
 
-If the device has a `deviceId`, when the user logs into a Mattermost server, an audit log entry `login` will store the `deviceId`, and the `deviceId` will also be added in the session data in the database. However, it's possible the `deviceId` isn't available, due to several reasons including:
+If the device has a `deviceId`, when the user logs into a Orlu server, an audit log entry `login` will store the `deviceId`, and the `deviceId` will also be added in the session data in the database. However, it's possible the `deviceId` isn't available, due to several reasons including:
 
 - The device is not connected to the network
 - The notification service is not reachable for any reason
@@ -359,10 +359,10 @@ Since the `deviceId` relates to the application, connections through the web bro
 
 ## Where can I find mobile message notification logs?
 
-Notification messages are logged to the `notifications.log` file. System admins must enable notification logs in the `config.json` file by setting `EnableFile` to `true`, and specifying an optional file location via `FileLocation`. When no location is configured, the `notifications.log` file is stored in the default Mattermost directory. See the [logging configuration settings](/administration-guide/configure/environment-configuration-settings#logging) documentation for details.
+Notification messages are logged to the `notifications.log` file. System admins must enable notification logs in the `config.json` file by setting `EnableFile` to `true`, and specifying an optional file location via `FileLocation`. When no location is configured, the `notifications.log` file is stored in the default Orlu directory. See the [logging configuration settings](/administration-guide/configure/environment-configuration-settings#logging) documentation for details.
 
 The team members / users can access their notification logs based on their device platform. Android users can view the logs using `logcat`. iOS users can acess the logs in the `console app` on their MacOS.
 
 ## How do I gather mobile app logs?
 
-See the Mattermost Support Knowledge Base article on [gathering mobile app logs](https://support.mattermost.com/hc/en-us/articles/30147601934100-How-to-Gather-Mobile-App-Logs) for details.
+See the Orlu Support Knowledge Base article on [gathering mobile app logs](https://support.mattermost.com/hc/en-us/articles/30147601934100-How-to-Gather-Mobile-App-Logs) for details.

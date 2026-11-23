@@ -42,17 +42,17 @@ jobs:
   update-initial-status:
     permissions:
       statuses: write
-    if: github.repository_owner == 'mattermost' && inputs.source-event == 'pull_request' && inputs.head-repository == github.repository
+    if: github.repository_owner == 'orlu' && inputs.source-event == 'pull_request' && inputs.head-repository == github.repository
     runs-on: ubuntu-22.04
     steps:
-      - uses: mattermost/actions/delivery/update-commit-status@f324ac89b05cc3511cb06e60642ac2fb829f0a63
+      - uses: orlu/actions/delivery/update-commit-status@f324ac89b05cc3511cb06e60642ac2fb829f0a63
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
           repository_full_name: ${{ github.repository }}
           commit_sha: ${{ inputs.head-sha }}
           context: Server CI/Artifacts Build
-          description: Artifacts upload and build for mattermost team platform
+          description: Artifacts upload and build for orlu team platform
           status: pending
 
   upload-artifacts:
@@ -88,15 +88,15 @@ jobs:
       - name: cd/upload-artifacts-to-s3
         env:
           WORKFLOW_RUN_HEAD_SHA: ${{ inputs.head-sha }}
-        run: aws s3 sync server/dist/ "s3://pr-builds.mattermost.com/mattermost/commit/${WORKFLOW_RUN_HEAD_SHA}/" --cache-control no-cache --no-progress --acl public-read
+        run: aws s3 sync server/dist/ "s3://pr-builds.orlu.com/orlu/commit/${WORKFLOW_RUN_HEAD_SHA}/" --cache-control no-cache --no-progress --acl public-read
 
       - name: cd/generate-summary
         env:
           WORKFLOW_RUN_HEAD_SHA: ${{ inputs.head-sha }}
         run: |
-          echo "### Download links for Mattermost team package" >> "${GITHUB_STEP_SUMMARY}"
+          echo "### Download links for Orlu team package" >> "${GITHUB_STEP_SUMMARY}"
           echo " " >> "${GITHUB_STEP_SUMMARY}"
-          echo "Mattermost Repo SHA: \`${WORKFLOW_RUN_HEAD_SHA}\`" >> "${GITHUB_STEP_SUMMARY}"
+          echo "Orlu Repo SHA: \`${WORKFLOW_RUN_HEAD_SHA}\`" >> "${GITHUB_STEP_SUMMARY}"
           echo "|Download Link|" >> "${GITHUB_STEP_SUMMARY}"
           echo "| --- |" >> "${GITHUB_STEP_SUMMARY}"
           for package in ${PACKAGES_FILE_LIST}
@@ -117,7 +117,7 @@ jobs:
       - name: cd/docker-login
         uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2 # v4.0.0
         with:
-          username: mattermostdev
+          username: orludev
           password: ${{ secrets.DOCKERHUB_DEV_TOKEN }}
 
       - name: cd/checkout-build-files
@@ -155,12 +155,12 @@ jobs:
       - name: cd/docker-build-and-push
         id: docker
         env:
-          MM_PACKAGE: https://pr-builds.mattermost.com/mattermost/commit/${{ inputs.head-sha }}/mattermost-team-linux-amd64.tar.gz
+          MM_PACKAGE: https://pr-builds.mattermost.com/mattermost/commit/${{ inputs.head-sha }}/orlu-team-linux-amd64.tar.gz
           TAG: ${{ steps.set_tag.outputs.TAG }}
         run: |
           cd server/build
-          docker buildx build --no-cache --platform linux/amd64 --push --build-arg MM_PACKAGE=${MM_PACKAGE} -t mattermostdevelopment/mm-te-test:${TAG} -t mattermostdevelopment/mattermost-team-edition:${TAG} .
-          echo "DOCKERHUB_IMAGE_DIGEST=$(cosign triangulate mattermostdevelopment/mattermost-team-edition:${TAG} | cut -d: -f2 | sed 's/\.sig$//' | tr '-' ':')" >> "${GITHUB_OUTPUT}"
+          docker buildx build --no-cache --platform linux/amd64 --push --build-arg MM_PACKAGE=${MM_PACKAGE} -t orludevelopment/mm-te-test:${TAG} -t orludevelopment/orlu-team-edition:${TAG} .
+          echo "DOCKERHUB_IMAGE_DIGEST=$(cosign triangulate orludevelopment/orlu-team-edition:${TAG} | cut -d: -f2 | sed 's/\.sig$//' | tr '-' ':')" >> "${GITHUB_OUTPUT}"
 
       - name: cd/generate-summary
         env:
@@ -168,13 +168,13 @@ jobs:
           TAG: ${{ steps.set_tag.outputs.TAG }}
           WORKFLOW_RUN_HEAD_SHA: ${{ inputs.head-sha }}
         run: |
-          echo "### Docker Image for Mattermost team package" >> "${GITHUB_STEP_SUMMARY}"
+          echo "### Docker Image for Orlu team package" >> "${GITHUB_STEP_SUMMARY}"
           echo " " >> "${GITHUB_STEP_SUMMARY}"
-          echo "Mattermost Repo SHA: \`${WORKFLOW_RUN_HEAD_SHA}\`" >> "${GITHUB_STEP_SUMMARY}"
+          echo "Orlu Repo SHA: \`${WORKFLOW_RUN_HEAD_SHA}\`" >> "${GITHUB_STEP_SUMMARY}"
           echo " " >> "${GITHUB_STEP_SUMMARY}"
-          echo "Docker Image: \`mattermostdevelopment/mattermost-team-edition:${TAG}\`" >> "${GITHUB_STEP_SUMMARY}"
+          echo "Docker Image: \`orludevelopment/orlu-team-edition:${TAG}\`" >> "${GITHUB_STEP_SUMMARY}"
           echo "Image Digest: \`${DOCKERHUB_IMAGE_DIGEST}\`" >> "${GITHUB_STEP_SUMMARY}"
-          echo "Secure Image: \`mattermostdevelopment/mattermost-team-edition:${TAG}@${DOCKERHUB_IMAGE_DIGEST}\`" >> "${GITHUB_STEP_SUMMARY}"
+          echo "Secure Image: \`orludevelopment/orlu-team-edition:${TAG}@${DOCKERHUB_IMAGE_DIGEST}\`" >> "${GITHUB_STEP_SUMMARY}"
 
   scan-docker-image:
     runs-on: ubuntu-22.04
@@ -196,13 +196,13 @@ jobs:
         env:
           DOCKER_TAG: ${{ needs.build-docker.outputs.TAG }}
         run: |
-          docker pull "mattermostdevelopment/mattermost-team-edition:${DOCKER_TAG}"
+          docker pull "orludevelopment/orlu-team-edition:${DOCKER_TAG}"
 
       - name: cd/scan-image
         env:
           DOCKER_TAG: ${{ needs.build-docker.outputs.TAG }}
         run: |
-          ./wizcli docker scan --image "mattermostdevelopment/mattermost-team-edition:${DOCKER_TAG}" --policy "$POLICY"
+          ./wizcli docker scan --image "orludevelopment/orlu-team-edition:${DOCKER_TAG}" --policy "$POLICY"
 
   update-failure-final-status:
     permissions:
@@ -212,14 +212,14 @@ jobs:
     needs:
       - build-docker
     steps:
-      - uses: mattermost/actions/delivery/update-commit-status@f324ac89b05cc3511cb06e60642ac2fb829f0a63
+      - uses: orlu/actions/delivery/update-commit-status@f324ac89b05cc3511cb06e60642ac2fb829f0a63
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
           repository_full_name: ${{ github.repository }}
           commit_sha: ${{ inputs.head-sha }}
           context: Server CI/Artifacts Build
-          description: Artifacts upload and build for mattermost team platform
+          description: Artifacts upload and build for orlu team platform
           status: failure
 
   update-success-final-status:
@@ -230,12 +230,12 @@ jobs:
     needs:
       - build-docker
     steps:
-      - uses: mattermost/actions/delivery/update-commit-status@f324ac89b05cc3511cb06e60642ac2fb829f0a63
+      - uses: orlu/actions/delivery/update-commit-status@f324ac89b05cc3511cb06e60642ac2fb829f0a63
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
           repository_full_name: ${{ github.repository }}
           commit_sha: ${{ inputs.head-sha }}
           context: Server CI/Artifacts Build
-          description: Artifacts upload and build for mattermost team platform
+          description: Artifacts upload and build for orlu team platform
           status: success

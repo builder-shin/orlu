@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {execFile} from 'node:child_process';
@@ -12,10 +12,10 @@ import {isUpgradeToPhaseProjectActive} from '../upgrade_env';
 import {
     INBUCKET_ALIAS,
     INBUCKET_SMTP_PORT,
-    MATTERMOST_DATA_DIR,
-    MATTERMOST_ALIAS,
-    MATTERMOST_FIXED_HOST_PORT,
-    MATTERMOST_PORT,
+    ORLU_DATA_DIR,
+    ORLU_ALIAS,
+    ORLU_FIXED_HOST_PORT,
+    ORLU_PORT,
     POSTGRES_ALIAS,
     POSTGRES_DB,
     POSTGRES_PASSWORD,
@@ -37,7 +37,7 @@ import {wait} from '@/util';
 // stray testConfig.serverEnv (MM_ENV) or bootEnvOverrides entry to avoid breaking the server's own
 // connectivity. Does not configure additional services (LDAP/Keycloak/etc.) — each spec enables
 // those itself via pw.ensure<Service>().
-export function resolveMattermostBootEnv(extraEnv: Record<string, string> = {}): Record<string, string> {
+export function resolveOrluBootEnv(extraEnv: Record<string, string> = {}): Record<string, string> {
     return {
         ...SERVER_ENV_BASELINE,
         // testConfig.subpathMode boots directly on the subpath; serverEnv/extraEnv can still
@@ -53,8 +53,8 @@ const POSTGRES_DSN = `postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRE
 
 function structuralEnv(): Record<string, string> {
     return {
-        // Config lives in Postgres (DatabaseStore) rather than /mattermost/config/config.json, so
-        // it survives restartMattermostContainer() and the upgrade swap instead of being reset to
+        // Config lives in Postgres (DatabaseStore) rather than /orlu/config/config.json, so
+        // it survives restartOrluContainer() and the upgrade swap instead of being reset to
         // the image's shipped defaults.
         MM_CONFIG: POSTGRES_DSN,
         MM_SQLSETTINGS_DRIVERNAME: 'postgres',
@@ -86,7 +86,7 @@ class ServerWaitStrategy implements WaitStrategy {
     // Subpath mode 302-redirects the bare path instead of returning 200.
     private readonly ping = Wait.forHttp(
         testConfig.subpathMode ? `${SUBPATH_DEFAULT}/api/v4/system/ping` : '/api/v4/system/ping',
-        MATTERMOST_PORT,
+        ORLU_PORT,
     ).forStatusCode(200);
 
     withStartupTimeout(startupTimeoutMs: number): this {
@@ -157,12 +157,12 @@ async function removeLeftoverServerContainers(): Promise<void> {
 }
 
 // Joins the network by name (withNetworkMode) rather than a StartedNetwork object, since
-// restartMattermostContainer() calls this from a worker process that only has the network's name.
-export async function startMattermostContainer(
+// restartOrluContainer() calls this from a worker process that only has the network's name.
+export async function startOrluContainer(
     networkName: string,
     extraEnv: Record<string, string> = {},
 ): Promise<StartedTestContainer> {
-    const env = resolveMattermostBootEnv(extraEnv);
+    const env = resolveOrluBootEnv(extraEnv);
 
     // Containers this start creates are removed if the process is interrupted or the start fails, so they can't be
     // left holding the server's port (SIGKILL can't be handled; the next start removes what it leaves).
@@ -195,31 +195,31 @@ function startServerWithRetry(networkName: string, env: Record<string, string>):
     return startWithRetry('server', async () => {
         await removeLeftoverServerContainers();
         await removeOrphanedServerContainers();
-        await waitForHostPortFree(MATTERMOST_FIXED_HOST_PORT);
+        await waitForHostPortFree(ORLU_FIXED_HOST_PORT);
 
         let builder = new GenericContainer(testConfig.serverImage)
             .withPlatform('linux/amd64') // The published server images are amd64-only.
             .withNetworkMode(networkName)
-            .withNetworkAliases(MATTERMOST_ALIAS)
+            .withNetworkAliases(ORLU_ALIAS)
             .withLabels(TESTCONTAINERS_LABELS)
             // Ensures host.docker.internal resolves to the Docker host (via host-gateway).
             .withExtraHosts([{host: 'host.docker.internal', ipAddress: 'host-gateway'}])
             // Fixed rather than random: a random host port would change on every
-            // restartMattermostContainer(), staling a host-reachable ServiceSettings.SiteURL
+            // restartOrluContainer(), staling a host-reachable ServiceSettings.SiteURL
             // (see server_env.ts's ensureSiteUrl()) the moment the container is replaced.
-            .withExposedPorts({container: MATTERMOST_PORT, host: MATTERMOST_FIXED_HOST_PORT})
+            .withExposedPorts({container: ORLU_PORT, host: ORLU_FIXED_HOST_PORT})
             .withEnvironment(env)
             // Bind-mounted unconditionally so local-disk FileSettings data survives
-            // restartMattermostContainer()'s docker rm -f; a harmless empty directory when a
+            // restartOrluContainer()'s docker rm -f; a harmless empty directory when a
             // different FileSettings backend (Minio/Azurite) is active.
-            .withBindMounts([{source: MATTERMOST_DATA_DIR, target: '/mattermost/data', mode: 'rw'}])
+            .withBindMounts([{source: ORLU_DATA_DIR, target: '/orlu/data', mode: 'rw'}])
             .withStartupTimeout(5 * 60_000)
             .withWaitStrategy(new ServerWaitStrategy());
 
         // Upgrade-swap-to skips reuse: the old container was rm -f'd and reuse could reattach to an
         // unrelated leftover on the same image tag. upgrade-from still needs withReuse() so Ryuk
         // doesn't reap the server before upgrade-to can adopt the stack. *Active: this restart can
-        // run from a worker process (see restartMattermostContainer()), where only the env-var-aware
+        // run from a worker process (see restartOrluContainer()), where only the env-var-aware
         // check resolves correctly (see upgrade_env.ts).
         if (testConfig.testcontainersReuse && !isUpgradeToPhaseProjectActive()) {
             builder = builder.withReuse();

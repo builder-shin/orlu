@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {execFile} from 'node:child_process';
@@ -13,7 +13,7 @@ import {testConfig} from '@/test_config';
 
 const execFileAsync = promisify(execFile);
 
-const MMCTL_ENTRYPOINT = '/mattermost/bin/mmctl';
+const MMCTL_ENTRYPOINT = '/orlu/bin/mmctl';
 const MMCTL_CONFIG_DIR = '/tmp/mmctl-xdg';
 const MMCTL_CREDENTIALS_NAME = 'e2e';
 
@@ -127,11 +127,11 @@ export async function runMmctl(args: string[], username: string, authToken: stri
  * config before global setup creates the first user.
  */
 export async function runMmctlLocal(args: string[]): Promise<MmctlResult> {
-    if (!testConfig.mattermostContainerId) {
-        throw new Error('No running Mattermost container to exec mmctl --local in.');
+    if (!testConfig.orluContainerId) {
+        throw new Error('No running Orlu container to exec mmctl --local in.');
     }
 
-    const execArgs = ['exec', testConfig.mattermostContainerId, MMCTL_ENTRYPOINT, '--local', ...args];
+    const execArgs = ['exec', testConfig.orluContainerId, MMCTL_ENTRYPOINT, '--local', ...args];
     try {
         const {stdout, stderr} = await execFileAsync('docker', execArgs, {timeout: 60_000});
         return {exitCode: 0, output: `${stdout}${stderr}`};

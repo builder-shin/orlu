@@ -54,11 +54,11 @@ jobs:
           load: true
           push: false
           pull: false
-          tags: mattermost/mattermost-build-server:test
+          tags: orlu/orlu-build-server:test
 
       - name: buildenv/test
         run: |
-          docker run --rm mattermost/mattermost-build-server:test /bin/sh -c "go version && node --version"
+          docker run --rm orlu/orlu-build-server:test /bin/sh -c "go version && node --version"
 
       - name: buildenv/calculate-tag
         id: tag
@@ -75,7 +75,7 @@ jobs:
           load: false
           push: true
           pull: true
-          tags: mattermost/mattermost-build-server:${{ steps.tag.outputs.TAG }}
+          tags: orlu/orlu-build-server:${{ steps.tag.outputs.TAG }}
 
   build-image-fips:
     permissions:
@@ -105,11 +105,11 @@ jobs:
           load: true
           push: false
           pull: false
-          tags: mattermost/mattermost-build-server-fips:test
+          tags: orlu/orlu-build-server-fips:test
 
       - name: buildenv/test
         run: |
-          docker run --rm --entrypoint bash mattermost/mattermost-build-server-fips:test -c "go version && node --version"
+          docker run --rm --entrypoint bash orlu/orlu-build-server-fips:test -c "go version && node --version"
 
       - name: buildenv/calculate-tag
         id: tag
@@ -126,4 +126,4 @@ jobs:
           load: false
           push: true
           pull: true
-          tags: mattermost/mattermost-build-server-fips:${{ steps.tag.outputs.TAG }}
+          tags: orlu/orlu-build-server-fips:${{ steps.tag.outputs.TAG }}

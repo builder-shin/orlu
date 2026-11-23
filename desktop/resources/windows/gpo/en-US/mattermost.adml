@@ -4,9 +4,9 @@
 	<description/>
 	<resources >
 		<stringTable >
-			<string id="RequiresMattermost43">Requires orlu Desktop 4.3 or later</string>
-            <string id="RequiresMattermost51">Requires orlu Desktop 5.1 or later</string>
-			<string id="mattermost">orlu</string>
+			<string id="RequiresOrlu43">Requires orlu Desktop 4.3 or later</string>
+            <string id="RequiresOrlu51">Requires orlu Desktop 5.1 or later</string>
+			<string id="orlu">orlu</string>
 			
       		<string id="EnableAutoUpdater">EnableAutoUpdater</string>
 			<string id="EnableAutoUpdaterDescription">If this policy is enabled, users will receive notifications when new versions of the desktop app are available. System Administrator privileges on the computer are required to install the update.</string>
