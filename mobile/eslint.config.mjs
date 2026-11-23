@@ -9,7 +9,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import stylistic from "@stylistic/eslint-plugin";
 
 // Load custom rulesets
-import eslintOrlu, {jestConfig} from "./eslint/eslint-mattermost.mjs";
+import eslintOrlu, {jestConfig} from "./eslint/eslint-orlu.mjs";
 import eslintReact from "./eslint/eslint-react.mjs";
 
 export default defineConfig([

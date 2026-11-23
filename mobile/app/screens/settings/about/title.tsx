@@ -24,7 +24,7 @@ const getStyleSheet = makeStyleSheetFromTheme((theme) => {
 
 const messages = defineMessages({
     mattermost: {
-        id: 'about.mattermost',
+        id: 'about.orlu',
         defaultMessage: 'orlu',
     },
     teamEditiont0: {

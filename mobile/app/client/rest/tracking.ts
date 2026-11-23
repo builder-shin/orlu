@@ -84,7 +84,7 @@ export default class ClientTracking {
         // Clear the header with setPreauthSecretHeader(''); clear storage with removePreauthSecret.
         // The secret is still persisted below, but it is only sent over TLS.
         if (preauthSecret && isSecureUrl(this.apiClient.baseUrl)) {
-            this.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET] = preauthSecret;
+            this.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET] = preauthSecret;
         }
 
         // Nothing is persisted before there is a session: an unauthenticated ping must not store a
@@ -114,13 +114,13 @@ export default class ClientTracking {
     setPreauthSecretHeader(preauthSecret: string) {
         const headerValue = isSecureUrl(this.apiClient.baseUrl) ? preauthSecret : '';
         if (headerValue) {
-            this.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET] = headerValue;
+            this.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET] = headerValue;
         } else {
-            delete this.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET];
+            delete this.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET];
         }
 
         return this.apiClient.addHeaders({
-            [ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]: headerValue,
+            [ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]: headerValue,
         });
     }
 
@@ -466,7 +466,7 @@ export default class ClientTracking {
 
         const bearerToken = headers[ClientConstants.HEADER_TOKEN] || headers[ClientConstants.HEADER_TOKEN.toLowerCase()];
         if (bearerToken) {
-            const existingSharedPassword = this.requestHeaders[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET];
+            const existingSharedPassword = this.requestHeaders[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET];
             this.setClientCredentials(bearerToken, existingSharedPassword);
         }
 

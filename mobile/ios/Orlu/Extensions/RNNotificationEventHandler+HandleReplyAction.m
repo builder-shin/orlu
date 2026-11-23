@@ -134,7 +134,7 @@ static void sendReplyUsingOrlu(UNNotificationResponse *response,
   [req setValue:[NSString stringWithFormat:@"Bearer %@", sessionToken] forHTTPHeaderField:@"Authorization"];
   [req setValue:@"application/json; charset=utf-8" forHTTPHeaderField:@"Content-Type"];
   if ([preauthSecret isKindOfClass:NSString.class] && preauthSecret.length > 0) {
-    [req setValue:preauthSecret forHTTPHeaderField:@"X-Mattermost-Preauth-Secret"];
+    [req setValue:preauthSecret forHTTPHeaderField:@"X-Orlu-Preauth-Secret"];
   }
   NSString *sessionAttributesHeader = [SessionAttributesOutboundHeader getOutboundHeader:urlString];
   if (sessionAttributesHeader.length > 0) {

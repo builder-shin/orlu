@@ -24,6 +24,12 @@ describe('getUserAgentLabel and getPlatformLabel', () => {
             expectedPlatform: 'macos',
         },
         {
+            description: 'Orlu desktop app on Mac',
+            input: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Electron/38.0.0 Safari/537.36 Orlu/6.4.0',
+            expectedAgent: 'desktop',
+            expectedPlatform: 'macos',
+        },
+        {
             description: 'Desktop app on Linux',
             input: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.6261.156 Electron/29.3.0 Safari/537.36 Mattermost/5.9.0-develop.1',
             expectedAgent: 'desktop',

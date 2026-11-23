@@ -20,8 +20,8 @@ export const UPDATE_DOWNLOAD_ITEM: Omit<DownloadedItem, 'filename' | 'state'> = 
 
 export const MAILTO_PREFIX = 'mailto:';
 
-// 웹앱의 '앱에서 열기' 링크가 mattermost:// 로 열므로 스킴 값은 그대로 둔다
-export const ORLU_PROTOCOL = 'mattermost';
+// 웹앱의 '앱에서 열기' 링크와 데스크톱 로그인 복귀가 이 스킴(orlu://)을 쓴다
+export const ORLU_PROTOCOL = 'orlu';
 
 // Regular expressions
 export const REGEX_EMAIL = /[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*/; // based on W3C input type email regex

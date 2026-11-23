@@ -13,7 +13,7 @@ import {getFullErrorMessage} from '@utils/errors';
 import {generateId} from '@utils/general';
 import keyMirror from '@utils/key_mirror';
 import {logDebug, logError} from '@utils/log';
-import {getIOSAppGroupDetails} from '@utils/mattermost_managed';
+import {getIOSAppGroupDetails} from '@utils/orlu_managed';
 import {urlSafeBase64Encode} from '@utils/security';
 
 import type {PastedFile} from '@mattermost/react-native-paste-input';

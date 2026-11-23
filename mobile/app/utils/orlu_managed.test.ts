@@ -9,7 +9,7 @@ import {
     deleteIOSDatabase,
     renameIOSDatabase,
     deleteEntitiesFile,
-} from './mattermost_managed';
+} from './orlu_managed';
 
 jest.mock('@mattermost/rnutils', () => ({
     getConstants: jest.fn(),

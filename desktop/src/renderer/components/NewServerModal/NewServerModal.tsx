@@ -209,7 +209,7 @@ class NewServerModal extends React.PureComponent<Props, State> {
             return {
                 type: STATUS.WARNING,
                 value: this.props.intl.formatMessage({
-                    id: 'renderer.components.newServerModal.warning.notMattermost',
+                    id: 'renderer.components.newServerModal.warning.notOrlu',
                     defaultMessage: 'The server URL provided does not appear to point to a valid orlu server. Please verify the URL and check your connection.',
                 }),
             };

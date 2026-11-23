@@ -85,7 +85,7 @@ export async function getServerUrlAfterRedirect(serverUrl: string, useHttp = fal
     let url = sanitizeUrl(serverUrl, useHttp);
 
     const headers = {
-        ...(preauthSecret && isSecureUrl(url)) ? {[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]: preauthSecret} : {},
+        ...(preauthSecret && isSecureUrl(url)) ? {[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]: preauthSecret} : {},
     };
 
     try {

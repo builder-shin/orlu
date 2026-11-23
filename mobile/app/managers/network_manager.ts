@@ -127,11 +127,11 @@ class NetworkManagerSingleton {
     };
 
     private buildConfig = async (serverUrl: string, preauthSecret?: string) => {
-        const userAgent = `Mattermost Mobile/${nativeApplicationVersion}+${nativeBuildVersion} (${osName}; ${osVersion}; ${modelName})`;
+        const userAgent = `Orlu Mobile/${nativeApplicationVersion}+${nativeBuildVersion} (${osName}; ${osVersion}; ${modelName})`;
         const managedConfig = ManagedApp.enabled ? Emm.getManagedConfig<ManagedConfig>() : undefined;
         const headers: Record<string, string> = {
             [ClientConstants.HEADER_USER_AGENT]: userAgent,
-            ...(preauthSecret && isSecureUrl(serverUrl) ? {[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]: preauthSecret} : {}),
+            ...(preauthSecret && isSecureUrl(serverUrl) ? {[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]: preauthSecret} : {}),
             ...this.DEFAULT_CONFIG.headers,
         };
 

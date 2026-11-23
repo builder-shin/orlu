@@ -80,7 +80,7 @@ jest.mock('react-native-permissions', () => ({
     PERMISSIONS: {ANDROID: {WRITE_EXTERNAL_STORAGE: 'WRITE_EXTERNAL_STORAGE'}},
 }));
 jest.mock('@utils/log', () => ({logError: jest.fn()}));
-jest.mock('@utils/mattermost_managed', () => ({
+jest.mock('@utils/orlu_managed', () => ({
     getIOSAppGroupDetails: () => ({appGroupSharedDirectory: 'appGroupSharedDirectory'}),
     deleteEntitiesFile: jest.fn(),
 }));

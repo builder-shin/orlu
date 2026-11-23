@@ -12,7 +12,7 @@ import {showAuthenticationInterruptedAlert, showNotSecuredAlert} from '@utils/al
 import {getFullErrorMessage} from '@utils/errors';
 import {isMainActivity} from '@utils/helpers';
 import {logDebug} from '@utils/log';
-import {getIOSAppGroupDetails} from '@utils/mattermost_managed';
+import {getIOSAppGroupDetails} from '@utils/orlu_managed';
 import {handleAppStateResume} from '@utils/security/app_state';
 import {getAuthenticationOutcome, probeDeviceSecured} from '@utils/security/authentication';
 import {AuthenticationSource} from '@utils/security/constants';

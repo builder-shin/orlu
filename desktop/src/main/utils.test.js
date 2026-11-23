@@ -41,8 +41,8 @@ jest.mock('fs', () => ({
 
 describe('main/utils', () => {
     describe('composeUserAgent', () => {
-        it('should replace the app name token with the single Mattermost/<version> token', () => {
-            expect(Utils.composeUserAgent()).toBe('Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Electron/38.0.0 Safari/537.36 Mattermost/6.4.0');
+        it('should replace the app name token with the single Orlu/<version> token', () => {
+            expect(Utils.composeUserAgent()).toBe('Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Electron/38.0.0 Safari/537.36 Orlu/6.4.0');
         });
 
         it('should not add the Orlu token in browser mode', () => {

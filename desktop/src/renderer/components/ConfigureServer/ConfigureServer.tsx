@@ -173,7 +173,7 @@ function ConfigureServer({
         if (validationResult?.status === URLValidationStatus.NotOrlu) {
             message = {
                 type: STATUS.WARNING,
-                value: formatMessage({id: 'renderer.components.configureServer.url.notMattermost', defaultMessage: 'The server URL provided does not appear to point to a valid orlu server. Please verify the URL and check your connection.'}),
+                value: formatMessage({id: 'renderer.components.configureServer.url.notOrlu', defaultMessage: 'The server URL provided does not appear to point to a valid orlu server. Please verify the URL and check your connection.'}),
             };
         }
 

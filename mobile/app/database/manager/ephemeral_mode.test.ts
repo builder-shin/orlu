@@ -18,7 +18,7 @@ jest.mock('@queries/app/servers', () => ({
     getServer: jest.fn(),
 }));
 
-jest.mock('@utils/mattermost_managed', () => ({
+jest.mock('@utils/orlu_managed', () => ({
     getIOSAppGroupDetails: jest.fn(() => ({
         appGroupIdentifier: 'group.test',
         appGroupSharedDirectory: '/tmp/test',

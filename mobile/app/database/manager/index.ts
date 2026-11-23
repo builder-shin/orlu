@@ -32,7 +32,7 @@ import {PlaybookRunModel, PlaybookChecklistModel, PlaybookChecklistItemModel, Pl
 import {getActiveServer, getServer, getServerByIdentifier} from '@queries/app/servers';
 import {deleteFile} from '@utils/file';
 import {logDebug, logError} from '@utils/log';
-import {deleteIOSDatabase, getIOSAppGroupDetails, renameIOSDatabase} from '@utils/mattermost_managed';
+import {deleteIOSDatabase, getIOSAppGroupDetails, renameIOSDatabase} from '@utils/orlu_managed';
 import {urlSafeBase64Encode} from '@utils/security';
 import {removeProtocol} from '@utils/url';
 

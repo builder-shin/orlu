@@ -37,7 +37,7 @@ jest.mock('react-native-keychain', () => ({
     getAllGenericPasswordServices: jest.fn(),
 }));
 jest.mock('@utils/log');
-jest.mock('@utils/mattermost_managed', () => ({
+jest.mock('@utils/orlu_managed', () => ({
     getIOSAppGroupDetails: jest.fn().mockReturnValue({
         appGroupIdentifier: 'group.com.mattermost.test',
     }),

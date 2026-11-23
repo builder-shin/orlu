@@ -7,7 +7,7 @@ import * as KeyChain from 'react-native-keychain';
 import DatabaseManager from '@database/manager';
 import {getFullErrorMessage} from '@utils/errors';
 import {logDebug, logWarning} from '@utils/log';
-import {getIOSAppGroupDetails} from '@utils/mattermost_managed';
+import {getIOSAppGroupDetails} from '@utils/orlu_managed';
 
 // Account value written into the pre-auth secret keychain entry. Must stay in lockstep with
 // ios/Gekidou/Sources/Gekidou/Keychain.swift getPreauthSecret(for:).

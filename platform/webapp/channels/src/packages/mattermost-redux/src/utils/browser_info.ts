@@ -59,13 +59,15 @@ export function getBrowserInfo() {
     return {browser, browserVersion};
 }
 
+// orlu 데스크톱 앱은 "Orlu/<버전>"을 보낸다. 이름을 바꾸기 전에 설치한 앱은 "Mattermost/<버전>"을 보내므로 둘 다 받는다.
 export function isDesktopApp(): boolean {
-    return window.navigator.userAgent.indexOf('Mattermost') !== -1 && window.navigator.userAgent.indexOf('Electron') !== -1;
+    const userAgent = window.navigator.userAgent;
+    return (userAgent.indexOf('Orlu/') !== -1 || userAgent.indexOf('Mattermost') !== -1) && userAgent.indexOf('Electron') !== -1;
 }
 
 export function getDesktopVersion(): string {
     // use if the value window.desktop.version is not set yet
-    const regex = /Mattermost\/(\d+\.\d+\.\d+)/gm;
+    const regex = /(?:Orlu|Mattermost)\/(\d+\.\d+\.\d+)/gm;
     const match = regex.exec(window.navigator.appVersion)?.[1] || '';
     return match;
 }

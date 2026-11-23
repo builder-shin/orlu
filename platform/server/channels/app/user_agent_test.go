@@ -184,6 +184,22 @@ var testUserAgents = []testUserAgent{
 		ExpectedBrowserVersion: "5.9.0",
 	},
 	{
+		Name:                   "Orlu Desktop App (Mac)",
+		UserAgent:              "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.127 Electron/31.2.1 Safari/537.36 Orlu/6.4.0",
+		ExpectedPlatformName:   "Macintosh",
+		ExpectedOSName:         "Mac OS",
+		ExpectedBrowserName:    "Desktop App",
+		ExpectedBrowserVersion: "6.4.0",
+	},
+	{
+		Name:                   "Orlu Mobile App (iOS)",
+		UserAgent:              "Orlu Mobile/2.46.0+700 (iOS; 18.1; iPhone 15)",
+		ExpectedPlatformName:   "iPhone",
+		ExpectedOSName:         "iOS",
+		ExpectedBrowserName:    "Mobile App",
+		ExpectedBrowserVersion: "2.46.0+700",
+	},
+	{
 		Name:                   "Mobile App (Android, Samsung Galaxy Fold Z)",
 		UserAgent:              "Mattermost Mobile/2.20.0+6000556 (samsung/q4qcsx/q4q:14/UP1A.231005.007/F936WVLU4FXE3:user/release-keys; 14; SM-F936W)",
 		ExpectedPlatformName:   "Android",
@@ -386,6 +402,10 @@ func TestGetDesktopAppVersion(t *testing.T) {
 		version string
 		ok      bool
 	}{
+		{"Orlu/6.4.0", "6.4.0", true},
+		{"Mozilla/5.0 ... Electron/38.0.0 Safari/537.36 Orlu/6.4.0", "6.4.0", true},
+		{"Orlu Mobile/2.46.0", "", false},
+		{"SomeOrlu/2.0.0", "", false},
 		{"Mattermost/5.0.0", "5.0.0", true},
 		{"Mattermost/5.3.1 Chrome/110.0.5481.177", "5.3.1", true},
 		{"Mozilla/5.0 ... Mattermost/5.9.0", "5.9.0", true},

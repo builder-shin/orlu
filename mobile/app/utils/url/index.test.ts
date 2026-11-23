@@ -222,7 +222,7 @@ describe('getServerUrlAfterRedirect', () => {
         mockedHead.mockResolvedValue({} as ClientResponse);
         await getServerUrlAfterRedirect('https://example.com', false, 'test-secret');
         expect(mockedHead).toHaveBeenCalledWith('https://example.com', {
-            headers: {[ClientConstants.HEADER_X_MATTERMOST_PREAUTH_SECRET]: 'test-secret'},
+            headers: {[ClientConstants.HEADER_X_ORLU_PREAUTH_SECRET]: 'test-secret'},
         });
     });
 });

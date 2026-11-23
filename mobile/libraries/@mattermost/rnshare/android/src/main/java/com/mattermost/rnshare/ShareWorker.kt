@@ -33,7 +33,7 @@ import java.util.Objects
 
 class ShareWorker(private val context: Context, workerParameters: WorkerParameters) : Worker(context, workerParameters) {
     companion object {
-        private const val HEADER_X_MATTERMOST_PREAUTH_SECRET = "X-Mattermost-Preauth-Secret"
+        private const val HEADER_X_ORLU_PREAUTH_SECRET = "X-Orlu-Preauth-Secret"
         private const val HEADER_SESSION_ATTRIBUTES = "X-MM-Session-Attributes"
 
         var getSessionAttributesHeader: ((String) -> String?)? = null
@@ -145,7 +145,7 @@ class ShareWorker(private val context: Context, workerParameters: WorkerParamete
         }
 
         if (preauthSecret != null) {
-            requestBuilder.header(HEADER_X_MATTERMOST_PREAUTH_SECRET, preauthSecret)
+            requestBuilder.header(HEADER_X_ORLU_PREAUTH_SECRET, preauthSecret)
         }
 
         val request = requestBuilder.build()
@@ -185,7 +185,7 @@ class ShareWorker(private val context: Context, workerParameters: WorkerParamete
             }
 
             if (preauthSecret != null) {
-                requestBuilder.header(HEADER_X_MATTERMOST_PREAUTH_SECRET, preauthSecret)
+                requestBuilder.header(HEADER_X_ORLU_PREAUTH_SECRET, preauthSecret)
             }
 
             val request = requestBuilder.build()

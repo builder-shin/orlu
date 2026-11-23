@@ -78,14 +78,14 @@ export function getLocalPreload(file: string) {
 export function composeUserAgent(browserMode?: boolean) {
     const baseUserAgent = app.userAgentFallback.split(' ');
 
-    // filter out the app name tag (productName/version) that gets added earlier on, the server only detects "Mattermost/<version>"
-    const filteredUserAgent = baseUserAgent.filter((ua) => !ua.startsWith('Mattermost') && !ua.startsWith('orlu'));
+    // filter out the app name tag (productName/version) that gets added earlier on, the server only detects "Orlu/<version>"
+    const filteredUserAgent = baseUserAgent.filter((ua) => !ua.toLowerCase().startsWith('orlu'));
 
     if (browserMode) {
         return filteredUserAgent.join(' ');
     }
 
-    return `${filteredUserAgent.join(' ')} Mattermost/${app.getVersion()}`;
+    return `${filteredUserAgent.join(' ')} Orlu/${app.getVersion()}`;
 }
 
 export function isStringWithLength(string: unknown): boolean {

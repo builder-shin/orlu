@@ -68,9 +68,9 @@ export class PreAuthManager {
         details: Electron.OnBeforeSendHeadersListenerDetails,
     ): Record<string, string | string[]> => {
         const server = ServerManager.lookupServerByURL(details.url, false, true);
-        if (server?.preAuthSecret && !('X-Mattermost-Preauth-Secret' in details.requestHeaders)) {
+        if (server?.preAuthSecret && !('X-Orlu-Preauth-Secret' in details.requestHeaders)) {
             return {
-                'X-Mattermost-Preauth-Secret': server.preAuthSecret,
+                'X-Orlu-Preauth-Secret': server.preAuthSecret,
             };
         }
         return {};
