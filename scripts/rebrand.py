@@ -30,10 +30,15 @@ COMPANY = re.compile(r'Mattermost,?\s+Inc\b')
 IDENT_BEFORE = re.compile(r'[A-Za-z0-9_./@\-]\Z')
 IDENT_AFTER = re.compile(r'[A-Za-z0-9_\-/@]|\.\w')
 ESCAPE_BEFORE = re.compile(r'(?<!\\)\\[ntr]\Z')  # JSON/JS 문자열 안의 \n 다음은 단어 경계로 본다
+KOREAN_NAME = '매터모스트'  # 한국어 번역에 쓰인 음역. 받침이 없어 조사(를/가/와)는 그대로 맞는다
+
+
+def has_name(s):
+    return 'Mattermost' in s or KOREAN_NAME in s
 
 
 def brand(s):
-    s = COMPANY.sub(NEW, COPYRIGHT_START_YEAR.sub(r'\1\2', s))
+    s = COMPANY.sub(NEW, COPYRIGHT_START_YEAR.sub(r'\1\2', s)).replace(KOREAN_NAME, NEW)
     out, last = [], 0
     for m in re.finditer('Mattermost', s):
         before, after = s[:m.start()], s[m.end():]
@@ -67,7 +72,7 @@ def rebrand_json(path):
     lines = text.split('\n')
     for i, line in enumerate(lines):
         m = PAIR.match(line)
-        if m and m.group(2) not in SKIP_KEYS and 'Mattermost' in m.group(3):
+        if m and m.group(2) not in SKIP_KEYS and has_name(m.group(3)):
             lines[i] = m.group(1) + brand(m.group(3)) + m.group(4)
     new = '\n'.join(lines)
     if json.loads(new) != transform_obj(json.loads(text)):
@@ -123,6 +128,7 @@ def self_test():
         'Upgrade to Mattermost Enterprise': 'Upgrade to orlu Enterprise',
         'Contact Mattermost to renew': 'Contact orlu to renew',
         'https://mattermost.com': 'https://mattermost.com',
+        '매터모스트를 시작합니다': 'orlu를 시작합니다',
     }
     for given, want in cases.items():
         got = brand(given)
@@ -145,7 +151,7 @@ def main():
                 continue
             path = ROOT / rel
             old = path.read_text(encoding='utf-8')
-            if 'Mattermost' not in old:
+            if not has_name(old):
                 continue
             new = handler(path)
             if new != old:
