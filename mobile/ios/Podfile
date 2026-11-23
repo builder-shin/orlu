@@ -121,6 +121,12 @@ post_install do |installer|
       bc.build_settings['OTHER_LDFLAGS']        = ['$(inherited)', '-ObjC']
       bc.build_settings['STRIP_SWIFT_SYMBOLS']  = 'NO'
       bc.build_settings['ENABLE_BITCODE']       = 'NO'
+      # Xcode 27 rejects pod targets below iOS 15, and ExpoRouter uses iOS 16 APIs without availability checks
+      min_target = t.name == 'ExpoRouter' ? '16.0' : min_ios_version_supported
+      deployment_target = bc.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if deployment_target && deployment_target.to_f < min_target.to_f
+        bc.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_target
+      end
     end
 
   end
