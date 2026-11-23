@@ -27056,8 +27056,8 @@
     "description": "Description text under the title on the organization-name step of the workspace setup wizard."
   },
   "onboarding_wizard.organization.empty": {
-    "defaultMessage": "You must enter an organization name",
-    "description": "Validation error on the organization-name step of the setup wizard when the field is left blank."
+    "defaultMessage": "Organization name must include at least one English letter or number",
+    "description": "Validation error on the organization-name step of the setup wizard when the name has no characters usable in a team URL (e.g. only Korean)."
   },
   "onboarding_wizard.organization.length": {
     "defaultMessage": "Organization name must be between {min} and {max} characters",

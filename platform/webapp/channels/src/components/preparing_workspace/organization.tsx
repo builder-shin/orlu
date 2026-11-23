@@ -106,6 +106,11 @@ const Organization = (props: Props) => {
             setTriedNext(true);
         }
 
+        // 팀 URL을 만들 수 없는 이름(예: 한글만)이면 팀 없이 온보딩이 끝나므로 여기서 멈추고 오류를 보여준다
+        if (validation.error) {
+            return;
+        }
+
         // if there is already a team, maybe because a page reload, then just update the teamname
         const thereIsAlreadyATeam = teams.length > 0;
         teamApiError.current = null;

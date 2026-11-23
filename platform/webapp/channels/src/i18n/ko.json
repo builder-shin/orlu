@@ -6767,7 +6767,7 @@
   "onboarding_wizard.launching_workspace.title": "지금 워크스페이스 시작하기",
   "onboarding_wizard.next": "계속",
   "onboarding_wizard.organization.description": "이 정보를 사용하여 작업 공간을 개인화할 수 있습니다.",
-  "onboarding_wizard.organization.empty": "조직 이름을 입력해야 합니다.",
+  "onboarding_wizard.organization.empty": "조직 이름에 영문 또는 숫자가 하나 이상 있어야 합니다.",
   "onboarding_wizard.organization.length": "조직 이름은 {min} ~ {max} 자 사이여야 합니다.",
   "onboarding_wizard.organization.other": "잘못된 조직 이름입니다: {reason}",
   "onboarding_wizard.organization.placeholder": "조직 이름",

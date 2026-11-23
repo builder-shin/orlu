@@ -22,7 +22,7 @@ const OrganizationStatus = (props: {error: (UrlValidationCheck['error'] | typeof
             children = (
                 <FormattedMessage
                     id='onboarding_wizard.organization.empty'
-                    defaultMessage='You must enter an organization name'
+                    defaultMessage='Organization name must include at least one English letter or number'
                 />
             );
             break;
