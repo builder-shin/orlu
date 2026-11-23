@@ -15,7 +15,7 @@ Integration posts that use Orlu Blocks show structured content—including text,
 
 1. **Confirm the integration payload.** The post must include a non-empty `props.mm_blocks` array (or a legacy format such as [message attachments](/developers/integrate/reference/message-attachments) that the client translates). Verify the webhook, bot, plugin, or REST API payload before testing in a client.
 2. **Check the feature flag (self-hosted admins).** Orlu Blocks are controlled by the `MmBlocksEnabled` feature flag (enabled by default). Self-hosted deployments can disable Orlu Blocks by setting `MM_FEATUREFLAGS_MMBLOCKSENABLED=false`. When disabled, native Orlu Blocks payloads are not rendered and their actions are rejected.
-3. **Update the client.** Orlu Blocks require a current Orlu web, desktop, or mobile app. See [client availability](https://docs.orlu.com/end-user-guide/access/client-availability.html) in the product documentation for platform support.
+3. **Update the client.** Orlu Blocks require a current Orlu web, desktop, or mobile app. See [client availability](https://docs.mattermost.com/end-user-guide/access/client-availability.html) in the product documentation for platform support.
 4. **Reload the channel.** Pull to refresh on mobile, or switch channels and return, to fetch the latest post data.
 
 ## Buttons or menus do not respond
@@ -25,7 +25,7 @@ Integration posts that use Orlu Blocks show structured content—including text,
 **Try the following:**
 
 1. **Validate the action registry.** Every `action_id` on a button, `static_select`, or markdown action must have a matching entry in `props.mm_blocks_actions`. Unused registry entries and unreferenced action IDs are rejected at post-create time. See [The `mm_blocks_actions` registry](/developers/integrate/reference/mm-blocks#the-mm_blocks_actions-registry).
-2. **Wait for the action to finish.** Some integrations show a loading state while Orlu calls an external service. Slow integrations may time out based on your server's [integration request timeout](https://docs.orlu.com/configure/configuration-settings.html#integration-request-timeout) setting.
+2. **Wait for the action to finish.** Some integrations show a loading state while Orlu calls an external service. Slow integrations may time out based on your server's [integration request timeout](https://docs.mattermost.com/configure/configuration-settings.html#integration-request-timeout) setting.
 3. **Check whether the control is disabled.** Integrations can send buttons and menus with `"disabled": true`. Disabled controls cannot be activated.
 4. **Verify outbound server connectivity.** External actions require Orlu **server nodes** (not end-user devices) to make **outbound** requests to each integration action endpoint URL configured in the post. These endpoints typically use **HTTPS on TCP port 443**; if a URL uses another scheme or port, that destination must be reachable outbound from the server. Allow only the specific integration endpoints your organization uses—this is not an inbound connection requirement. For server-side 400 errors, see [Why does an interactive button or menu return a 400 error?](/developers/integrate/plugins/interactive-messages#why-does-an-interactive-button-or-menu-return-a-400-error).
 5. **Look for follow-up messages.** Successful actions may update the original post or return an ephemeral reply visible only to the user who clicked. Check the thread panel if the post is part of a thread.
@@ -83,6 +83,6 @@ Older integrations that use [message attachments](/developers/integrate/referenc
 
 - **Payload format and actions:** See the [Orlu Blocks reference](/developers/integrate/reference/mm-blocks) for block schema, action types, and migration guidance.
 - **Interactive message errors:** See [interactive messages](/developers/integrate/plugins/interactive-messages) for post-action responses, error handling, and legacy attachment actions.
-- **Mobile deployment issues:** See [mobile deployment troubleshooting](https://docs.orlu.com/deploy/mobile-troubleshoot.html) for connectivity, push notification, and app install problems unrelated to Orlu Blocks content.
+- **Mobile deployment issues:** See [mobile deployment troubleshooting](https://docs.mattermost.com/deploy/mobile-troubleshoot.html) for connectivity, push notification, and app install problems unrelated to Orlu Blocks content.
 
-If you continue to experience issues, visit the [Orlu Troubleshooting forum](https://forum.orlu.com/c/trouble-shoot/16) or contact your system administrator.
+If you continue to experience issues, visit the [Orlu Troubleshooting forum](https://forum.mattermost.com/c/trouble-shoot/16) or contact your system administrator.

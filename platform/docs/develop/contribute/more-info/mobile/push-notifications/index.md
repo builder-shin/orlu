@@ -3,7 +3,7 @@ title: "Set up push notifications"
 sidebar_position: 3
 ---
 
-When building a custom version of the Orlu mobile app, you will also need to host your own [Orlu Push Notification Service](https://github.com/orlu/orlu-push-proxy/releases) and make a few modifications to your Orlu mobile app to be able to get push notifications.
+When building a custom version of the Orlu mobile app, you will also need to host your own [Orlu Push Notification Service](https://github.com/mattermost/mattermost-push-proxy/releases) and make a few modifications to your Orlu mobile app to be able to get push notifications.
 
 1. Setup the custom mobile apps to receive push notifications
     - [Android](/developers/contribute/more-info/mobile/push-notifications/android)

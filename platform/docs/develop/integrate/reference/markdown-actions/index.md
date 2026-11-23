@@ -68,7 +68,7 @@ The following payload posts a message with two markdown action buttons. The body
 }
 ```
 
-You can send this payload using the [create post REST API](https://api.orlu.com/#operation/CreatePost), an [incoming webhook](/developers/integrate/webhooks/incoming), or from a [plugin](/developers/integrate/plugins/components/server).
+You can send this payload using the [create post REST API](https://api.mattermost.com/#operation/CreatePost), an [incoming webhook](/developers/integrate/webhooks/incoming), or from a [plugin](/developers/integrate/plugins/components/server).
 
 ### Submit using the REST API
 
@@ -247,4 +247,4 @@ Markdown action buttons follow the same security model as message attachment act
 - [Interactive messages](/developers/integrate/plugins/interactive-messages) — overview and legacy attachment actions.
 - [Message attachments](/developers/integrate/reference/message-attachments) — broader message format reference.
 - [Incoming webhooks](/developers/integrate/webhooks/incoming) — submitting posts via webhooks.
-- [REST API: create post](https://api.orlu.com/#operation/CreatePost)
+- [REST API: create post](https://api.mattermost.com/#operation/CreatePost)

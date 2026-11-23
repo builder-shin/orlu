@@ -9,7 +9,7 @@ This page demonstrates how to review your results and to verify if your extracti
 
 
 <Note title="NOTE">
-These steps haven't been updated since Orlu has switched to using a [monorepo](https://github.com/orlu/orlu). We're in the process of updating our I18n workflow and these corresponding docs.
+These steps haven't been updated since Orlu has switched to using a [monorepo](https://github.com/mattermost/mattermost). We're in the process of updating our I18n workflow and these corresponding docs.
 
 In the meantime, these commands can be run from within each package (`webapp/boards`, `webapp/channels`, and `webapp/playbooks`) to update their corresponding translation files.
 </Note>
@@ -38,4 +38,4 @@ Be aware that when you use the `"t"` function, only the translation id is extrac
 </Note>
 
 
-For further discussion about translations or to ask for help, refer to the following Orlu channels: [Localization](https://community.orlu.com/core/channels/localization) and [Contributors](https://community.orlu.com/core/channels/tickets).
+For further discussion about translations or to ask for help, refer to the following Orlu channels: [Localization](https://community.mattermost.com/core/channels/localization) and [Contributors](https://community.mattermost.com/core/channels/tickets).

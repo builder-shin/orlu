@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@orlu/playwright-lib';
+import {expect, test} from '@mattermost/playwright-lib';
 
 /**
  * @objective Verify channel autocomplete closes when a second tilde turns channel syntax into strikethrough syntax.

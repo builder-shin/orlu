@@ -113,7 +113,7 @@ If your Orlu instance can't connect to your Jira instance, you won't be able to 
 > - Replace `ORLU-SITE-URL` with the site URL of your Orlu instance.
 > - Replace `ORLU-WEBHOOK-SECRET` with the secret generated in Orlu by going to **System Console \> Plugins \> Jira**.
 
-For example, if the team URL is `contributors`, channel URL is `town-square`, site URL is `https://community.orlu.com`, and the generated webhook secret is `MYSECRET`, the final webhook URL would be: `https://community.orlu.com/plugins/jira/webhook?secret=MYSECRET&team=contributors&channel=town-square`.
+For example, if the team URL is `contributors`, channel URL is `town-square`, site URL is `https://community.mattermost.com`, and the generated webhook secret is `MYSECRET`, the final webhook URL would be: `https://community.mattermost.com/plugins/jira/webhook?secret=MYSECRET&team=contributors&channel=town-square`.
 
 4.  (Optional) Set a description and a custom JQL query to determine which tickets trigger events. For information on JQL queries, see the [Atlassian help documentation](https://support.atlassian.com/jira-software-cloud/docs/what-is-advanced-search-in-jira-cloud/).
 5.  Set which issue events send messages to Orlu channels, then select **Save**. The following issue events are supported: issues created, issues deleted, and issues updated (including reopened or resolved when the assignee changes).
@@ -130,7 +130,7 @@ By default, the legacy webhook integration publishes notifications for issue cre
 - `updated_status=1`: transitioned issed to a different status, such as Done or In Progress
 - `updated_summary=1`: renamed issue
 
-Here's an example of a webhook configured to create a post for comment events: `https://community.orlu.com/plugins/jira/webhook?secret=MYSECRET&team=contributors&channel=town-square&updated_comments=1`
+Here's an example of a webhook configured to create a post for comment events: `https://community.mattermost.com/plugins/jira/webhook?secret=MYSECRET&team=contributors&channel=town-square&updated_comments=1`
 
 Any previously configured webhooks set up in Jira that point to specific channels are supported and will continue to work.
 
@@ -200,7 +200,7 @@ Assign issues to other Jira users without leaving Orlu using the `/jira assign` 
 
 ## Upgrade
 
-We recommend updating this integration as new versions are released. Generally, updates are seamless and don't interrupt the user experience in Orlu. Visit the [Releases page](https://github.com/orlu/orlu-plugin-jira/releases) for the latest release, available releases, and compatibiilty considerations.
+We recommend updating this integration as new versions are released. Generally, updates are seamless and don't interrupt the user experience in Orlu. Visit the [Releases page](https://github.com/mattermost/mattermost-plugin-jira/releases) for the latest release, available releases, and compatibiilty considerations.
 
 ## Frequenly asked questions
 
@@ -259,17 +259,17 @@ Generate a new secret by going to **System Console \> Plugins \> Jira**. Paste t
 
 ## Customize
 
-This integration contains both a server and web app portion. Visit the [Orlu Developer Workflow](https://docs.orlu.com/developers/integrate/plugins/developer-workflow/) and [Orlu Developer environment setup](https://docs.orlu.com/developers/integrate/plugins/developer-setup/) for information about developing, customizing, and extending Orlu functionality.
+This integration contains both a server and web app portion. Visit the [Orlu Developer Workflow](https://docs.mattermost.com/developers/integrate/plugins/developer-workflow/) and [Orlu Developer environment setup](https://docs.mattermost.com/developers/integrate/plugins/developer-setup/) for information about developing, customizing, and extending Orlu functionality.
 
 ## Get help
 
-Customers with a Orlu subscription can open a [Orlu support case](https://support.orlu.com/hc/en-us/requests/new). Community deployments can report a bug by opening a GitHub issue against the [Orlu Jira plugin repository](https://github.com/orlu/orlu-plugin-jira), or visit the Orlu [peer-to-peer troubleshooting forum](https://forum.orlu.com/c/trouble-shoot/16) to access the global Orlu Community for assistance.
+Customers with a Orlu subscription can open a [Orlu support case](https://support.mattermost.com/hc/en-us/requests/new). Community deployments can report a bug by opening a GitHub issue against the [Orlu Jira plugin repository](https://github.com/mattermost/mattermost-plugin-jira), or visit the Orlu [peer-to-peer troubleshooting forum](https://forum.mattermost.com/c/trouble-shoot/16) to access the global Orlu Community for assistance.
 
-For questions, feedback, and assistance, join our pubic [Integrations and Apps channel](https://community.orlu.com/core/channels/integrations) on the [Orlu Community Server](https://community.orlu.com/) for assistance.
+For questions, feedback, and assistance, join our pubic [Integrations and Apps channel](https://community.mattermost.com/core/channels/integrations) on the [Orlu Community Server](https://community.mattermost.com/) for assistance.
 
 <Tip>
 
-Download [this Jira workflows datasheet](https://orlu.com/orlu-jira-datasheet/) to learn more about using Orlu and Jira, including:
+Download [this Jira workflows datasheet](https://mattermost.com/mattermost-jira-datasheet/) to learn more about using Orlu and Jira, including:
 
 - Key benefits to integrating Jira and Orlu
 - Common Jira Workflows on Orlu

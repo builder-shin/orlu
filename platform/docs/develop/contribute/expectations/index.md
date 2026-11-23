@@ -3,12 +3,12 @@ title: "Contributor expectations"
 sidebar_position: 3
 ---
 
-To contribute to Orlu, you must sign the [Contributor License Agreement](https://orlu.com/orlu-contributor-agreement/). Doing so adds you to our list of [Orlu Approved Contributors](https://docs.google.com/spreadsheets/d/1NTCeG-iL_VS9bFqtmHSfwETo5f-8MQ7oMDE5IUYJi_Y/pubhtml?gid=0&single=true). 
-Please also read our [community expectations](/developers/contribute/good-decisions/) and note that we all abide by the [Orlu Code of Conduct (CoC)](https://handbook.orlu.com/contributors/contributors/guidelines/contribution-guidelines), and by joining our contributor community, you agree to abide by it as well.
+To contribute to Orlu, you must sign the [Contributor License Agreement](https://mattermost.com/mattermost-contributor-agreement/). Doing so adds you to our list of [Orlu Approved Contributors](https://docs.google.com/spreadsheets/d/1NTCeG-iL_VS9bFqtmHSfwETo5f-8MQ7oMDE5IUYJi_Y/pubhtml?gid=0&single=true). 
+Please also read our [community expectations](/developers/contribute/good-decisions/) and note that we all abide by the [Orlu Code of Conduct (CoC)](https://handbook.mattermost.com/contributors/contributors/guidelines/contribution-guidelines), and by joining our contributor community, you agree to abide by it as well.
 
 
 <Note title="Tip">
-Love swag? If you choose to provide us with your mailing address in the signed agreement, you'll receive a [Limited Edition Orlu Mug](https://forum.orlu.com/t/limited-edition-orlu-mugs/143) as a thank you gift after your first pull request is merged.
+Love swag? If you choose to provide us with your mailing address in the signed agreement, you'll receive a [Limited Edition Orlu Mug](https://forum.mattermost.com/t/limited-edition-mattermost-mugs/143) as a thank you gift after your first pull request is merged.
 </Note>
 
 
@@ -16,7 +16,7 @@ Love swag? If you choose to provide us with your mailing address in the signed a
 ## Before contributing
 
 There are many ways to contribute to Orlu beyond a core Orlu repository:
-- You can create lightweight external applications that don’t require customizations to the Orlu user experience by using [incoming](/developers/integrate/webhooks/incoming) and [outgoing](/developers/integrate/webhooks/outgoing) webhooks, or by using [the Orlu API](https://api.orlu.com/).
+- You can create lightweight external applications that don’t require customizations to the Orlu user experience by using [incoming](/developers/integrate/webhooks/incoming) and [outgoing](/developers/integrate/webhooks/outgoing) webhooks, or by using [the Orlu API](https://api.mattermost.com/).
 - You can activate external functionality within Orlu by creating custom [slash commands](/developers/integrate/slash-commands/).
 - You can extend, modify, and deeply integrate with the Orlu server and its UI/UX by using [plugins](/developers/integrate/plugins/). However, please note that plugin development comes with the highest level of overhead and must be written in Go and React.
 - You can use Orlu from other applications, by [embedding and launching](/developers/integrate/customization/embedding/) Orlu within other applications and mobile apps.
@@ -31,14 +31,14 @@ To get started:
      - [Mobile Apps](/developers/contribute/more-info/mobile/): JavaScript client apps for Android and iOS built on React Native.
      - [Desktop App](/developers/contribute/more-info/desktop/): An Electron wrapper around the web app project that runs on Windows, Linux, and macOS.
      - [Core Plugins](/developers/contribute/more-info/plugins/): A core set of officially-maintained plugins that provide a variety of improvements to Orlu.
-     - [Boards](/developers/contribute/more-info/focalboard/) and [Playbooks](https://github.com/orlu/orlu-plugin-playbooks) core integrations.
+     - [Boards](/developers/contribute/more-info/focalboard/) and [Playbooks](https://github.com/mattermost/mattermost-plugin-playbooks) core integrations.
 
 2. To contribute to documentation, you should be able to edit any page and get to the source file in the documentation repository by selecting the **Edit on GitHub** button in the top right of its respective published page. You can read more about this process on the [why and how to contribute page](/developers/contribute/why-contribute/#you-want-to-help-with-content). You can contribute to the following Orlu documentation sites:
 
-    - [Product documentation](https://github.com/orlu/docs)
-    - [Developer documentation](https://github.com/orlu/orlu-developer-documentation)
-    - [API reference documentation](https://github.com/orlu/orlu-api-reference)
-    - [Handbook documentation](https://github.com/orlu/orlu-handbook)
+    - [Product documentation](https://github.com/mattermost/docs)
+    - [Developer documentation](https://github.com/mattermost/mattermost-developer-documentation)
+    - [API reference documentation](https://github.com/mattermost/mattermost-api-reference)
+    - [Handbook documentation](https://github.com/mattermost/mattermost-handbook)
 
 ## During the contribution process
 
@@ -57,17 +57,17 @@ If you need to take a break from an assigned issue during, for example, the Hack
 
 Thoroughly test your contributions! We recommend the following testing best practices for your contribution:
 1. Detail exactly what you expect to happen in the product when others test your contributions.
-2. Identify updates to existing [product](https://docs.orlu.com/), [developer](https://developers.orlu.com/), and/or [API](https://api.orlu.com/) documentation based on your contributions, and identify documentation gaps for new features or functionality. 
+2. Identify updates to existing [product](https://docs.mattermost.com/), [developer](https://developers.mattermost.com/), and/or [API](https://api.mattermost.com/) documentation based on your contributions, and identify documentation gaps for new features or functionality. 
 
 
 <Note title="Note">
-Contributors and reviewers are strongly encouraged to work with the Orlu Technical Writing team via the [Documentation Working Group channel](https://community.orlu.com/core/channels/dwg-documentation-working-group) on the Orlu Community Server before approving community contributions. See the Orlu Handbook for additional details on [engaging the Orlu Technical Writing team](https://handbook.orlu.com/operations/research-and-development/product/technical-writing-team-handbook/work-with-us#how-to-engage-with-us), and for [submitting documentation with your PR](https://handbook.orlu.com/operations/research-and-development/product/technical-writing-team-handbook/writing-community-documentation#submit-documentation-with-your-pr).
+Contributors and reviewers are strongly encouraged to work with the Orlu Technical Writing team via the [Documentation Working Group channel](https://community.mattermost.com/core/channels/dwg-documentation-working-group) on the Orlu Community Server before approving community contributions. See the Orlu Handbook for additional details on [engaging the Orlu Technical Writing team](https://handbook.mattermost.com/operations/research-and-development/product/technical-writing-team-handbook/work-with-us#how-to-engage-with-us), and for [submitting documentation with your PR](https://handbook.mattermost.com/operations/research-and-development/product/technical-writing-team-handbook/writing-community-documentation#submit-documentation-with-your-pr).
 </Note>
 
 
 
-3. If your PR adds a new plugin API method or hook, please add an example to the [Plugin Starter Template](https://github.com/orlu/orlu-plugin-starter-template).
-4. If your code adds a new user interface string, include it in the proper localization file, either for [the server](https://github.com/orlu/orlu/blob/master/server/i18n/en.json), [the webapp](https://github.com/orlu/orlu/blob/master/webapp/channels/src/i18n/en.json), or [mobile](https://github.com/orlu/orlu-mobile/blob/master/assets/base/i18n/en.json). 
+3. If your PR adds a new plugin API method or hook, please add an example to the [Plugin Starter Template](https://github.com/mattermost/mattermost-plugin-starter-template).
+4. If your code adds a new user interface string, include it in the proper localization file, either for [the server](https://github.com/mattermost/mattermost/blob/master/server/i18n/en.json), [the webapp](https://github.com/mattermost/mattermost/blob/master/webapp/channels/src/i18n/en.json), or [mobile](https://github.com/mattermost/mattermost-mobile/blob/master/assets/base/i18n/en.json). 
 
 
 
@@ -80,4 +80,4 @@ When working within the webapp repository, additionally run `make i18n-extract` 
 
 Always consider who will consume your content, and write directly to your target audience.
 
-Write clearly and be concise. Write informally, in the present tense, and address the reader directly. See our [voice, tone, and writing style guidelines](https://handbook.orlu.com/operations/operations/company-processes/publishing/publishing-guidelines/voice-tone-and-writing-style-guidelines), and the [Orlu Documentation Style Guide](https://handbook.orlu.com/operations/operations/company-processes/publishing/publishing-guidelines/voice-tone-and-writing-style-guidelines) for details on general writing principles, syntax used to format content, and common terms used to describe product functionality.
+Write clearly and be concise. Write informally, in the present tense, and address the reader directly. See our [voice, tone, and writing style guidelines](https://handbook.mattermost.com/operations/operations/company-processes/publishing/publishing-guidelines/voice-tone-and-writing-style-guidelines), and the [Orlu Documentation Style Guide](https://handbook.mattermost.com/operations/operations/company-processes/publishing/publishing-guidelines/voice-tone-and-writing-style-guidelines) for details on general writing principles, syntax used to format content, and common terms used to describe product functionality.

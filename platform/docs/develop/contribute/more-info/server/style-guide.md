@@ -338,7 +338,7 @@ Any PR that can potentially have a performance impact on the `orlu/server` codeb
 
 To propose a new rule, follow the process below:
 
-- Add it to the agenda in the [Server](https://community.orlu.com/core/channels/developers-server) Guild meeting, and propose it.
+- Add it to the agenda in the [Server](https://community.mattermost.com/core/channels/developers-server) Guild meeting, and propose it.
 - If it gets accepted, create a go-vet rule (if possible), or a golangci-lint rule to prevent new regressions from creeping in.
 - Fix all existing issues.
 - Add it to this guide.

@@ -12,7 +12,7 @@ The main activity of Guilds is a regular meeting. These meetings are public, and
 The Web Platform Guild covers all areas related to front-end web development and Electron desktop app development at Orlu.
 
 - **Guild Lead:** Harrison Healey
-- **Guild channel:** [~Developers: WebApp](https://community.orlu.com/core/channels/webapp)
+- **Guild channel:** [~Developers: WebApp](https://community.mattermost.com/core/channels/webapp)
 - **Guild meeting time:** *(see header of Guild channel for meeting invite)*
 
 ## Mobile guild
@@ -20,7 +20,7 @@ The Web Platform Guild covers all areas related to front-end web development and
 The Mobile Guild covers all areas related to mobile application development and React Native.
 
 - **Guild Lead:** Elias Nahum
-- **Guild channel:** [~Developers: Mobile](https://community.orlu.com/core/channels/native-mobile-apps)
+- **Guild channel:** [~Developers: Mobile](https://community.mattermost.com/core/channels/native-mobile-apps)
 - **Guild meeting time:** *(see header of Guild channel for meeting invite)*
 
 ## Server guild
@@ -28,7 +28,7 @@ The Mobile Guild covers all areas related to mobile application development and 
 The Server Guild covers all areas related to our server codebase and general Go development at Orlu.
 
 - **Guild Lead:** Agniva De Sarker
-- **Guild channel:** [~Developers: Server](https://community.orlu.com/core/channels/developers-server)
+- **Guild channel:** [~Developers: Server](https://community.mattermost.com/core/channels/developers-server)
 - **Guild meeting time:** *(see header of Guild channel for meeting invite)*
 
 ## QA guild
@@ -36,6 +36,6 @@ The Server Guild covers all areas related to our server codebase and general Go 
 The QA Guild covers all areas related to Quality Assurance and automated testing infrastructure at Orlu.
 
 - **Guild Lead:** Saturnino Abril
-- **Guild channel:** [~QA: Weekly Meetings](https://community.orlu.com/core/channels/qa-weekly-meetings)
+- **Guild channel:** [~QA: Weekly Meetings](https://community.mattermost.com/core/channels/qa-weekly-meetings)
 - **Guild meeting time:** *(see header of Guild channel for meeting invite)*
 

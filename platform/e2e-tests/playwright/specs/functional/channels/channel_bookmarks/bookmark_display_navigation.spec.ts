@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test, testConfig} from '@orlu/playwright-lib';
+import {expect, test, testConfig} from '@mattermost/playwright-lib';
 
 import {createLinkBookmark, createLinkBookmarks} from './support';
 
@@ -12,7 +12,7 @@ test('MM-T5609 displays the bookmarks bar correctly with an announcement banner'
     const {adminClient, team, user, userClient} = await pw.initSetup();
     const channel = await adminClient.createPublicChannel(team.id, `Banner ${pw.random.id()}`);
     await adminClient.addToChannel(user.id, channel.id);
-    await createLinkBookmark(userClient, channel.id, 'Orlu Community', 'https://community.orlu.com');
+    await createLinkBookmark(userClient, channel.id, 'Orlu Community', 'https://community.mattermost.com');
     const bannerText = `Announcement ${pw.random.id()}`;
 
     // # Enable an announcement banner above a channel with a bookmark

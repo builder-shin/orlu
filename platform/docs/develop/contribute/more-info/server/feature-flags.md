@@ -70,7 +70,7 @@ When the feature is rolled out to customers, logs will show if there are crashes
 
 ## Self-hosted releases
 
-For self-hosted releases, typically a flagged feature will be released in an enabled state. That said, you can release a feature to self-hosted disabled, [it's not unprecedented](https://github.com/orlu/orlu/blob/master/server/public/model/feature_flags.go#L75).
+For self-hosted releases, typically a flagged feature will be released in an enabled state. That said, you can release a feature to self-hosted disabled, [it's not unprecedented](https://github.com/mattermost/mattermost/blob/master/server/public/model/feature_flags.go#L75).
 
 ## Tests
 
@@ -78,7 +78,7 @@ Tests should be written to verify all states of the feature flag. Tests should c
 
 ## Examples of feature flags
 
-Some [examples are here](https://github.com/orlu/orlu/blob/master/server/public/model/feature_flags.go#L75).
+Some [examples are here](https://github.com/mattermost/mattermost/blob/master/server/public/model/feature_flags.go#L75).
 
 ## FAQ
 

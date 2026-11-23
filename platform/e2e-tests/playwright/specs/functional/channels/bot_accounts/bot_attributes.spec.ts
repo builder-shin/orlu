@@ -2,10 +2,10 @@
 // See LICENSE.txt for license information.
 
 import type {Page} from '@playwright/test';
-import {Client4} from '@orlu/client';
-import type {UserPropertyField} from '@orlu/types/properties_user';
+import {Client4} from '@mattermost/client';
+import type {UserPropertyField} from '@mattermost/types/properties_user';
 
-import {expect, getAdminClient, getRandomId, hasEnterpriseLicense, test, testConfig} from '@orlu/playwright-lib';
+import {expect, getAdminClient, getRandomId, hasEnterpriseLicense, test, testConfig} from '@mattermost/playwright-lib';
 
 import {
     type CpaFieldsMap,

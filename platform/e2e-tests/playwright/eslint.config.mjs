@@ -3,7 +3,7 @@
 
 import globals from 'globals';
 
-import eslintPlugin from '@orlu/eslint-plugin';
+import eslintPlugin from '@mattermost/eslint-plugin';
 
 export default [
     {

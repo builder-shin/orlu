@@ -101,7 +101,7 @@ jobs:
           echo "| --- |" >> "${GITHUB_STEP_SUMMARY}"
           for package in ${PACKAGES_FILE_LIST}
             do
-              echo "|[${package}](https://pr-builds.orlu.com/orlu/commit/${WORKFLOW_RUN_HEAD_SHA}/${package})|" >> "${GITHUB_STEP_SUMMARY}"
+              echo "|[${package}](https://pr-builds.mattermost.com/mattermost/commit/${WORKFLOW_RUN_HEAD_SHA}/${package})|" >> "${GITHUB_STEP_SUMMARY}"
           done
 
   build-docker:
@@ -155,7 +155,7 @@ jobs:
       - name: cd/docker-build-and-push
         id: docker
         env:
-          MM_PACKAGE: https://pr-builds.orlu.com/orlu/commit/${{ inputs.head-sha }}/orlu-team-linux-amd64.tar.gz
+          MM_PACKAGE: https://pr-builds.mattermost.com/mattermost/commit/${{ inputs.head-sha }}/orlu-team-linux-amd64.tar.gz
           TAG: ${{ steps.set_tag.outputs.TAG }}
         run: |
           cd server/build

@@ -10,18 +10,18 @@ The mmctl is a CLI tool for the Orlu server which is installed locally and uses 
 
 Being installed locally enables system admins for both self-hosted and Cloud Orlu instances to run CLI commands even in instances where there's no access to the server (e.g., via SSH).
 
-This feature was developed to a large extent by community contributions and we'd like to extend our gratitude to the contributors who have worked on this project. We are currently accepting pull requests for Help Wanted issues in the [orlu-server](https://github.com/orlu/orlu/issues?q=is%3Aissue+is%3Aopen+label%3A%22Help+Wanted%22+label%3AArea%2Fmmctl) repo. You can learn more about the unit test coverage campaign for mmctl in the [Unit testing mmctl commands](https://orlu.com/blog/unit-testing-mmctl-commands/) blog post.
+This feature was developed to a large extent by community contributions and we'd like to extend our gratitude to the contributors who have worked on this project. We are currently accepting pull requests for Help Wanted issues in the [orlu-server](https://github.com/mattermost/mattermost/issues?q=is%3Aissue+is%3Aopen+label%3A%22Help+Wanted%22+label%3AArea%2Fmmctl) repo. You can learn more about the unit test coverage campaign for mmctl in the [Unit testing mmctl commands](https://mattermost.com/blog/unit-testing-mmctl-commands/) blog post.
 
 ## mmctl usage notes
 
-- System admins have two ways to run `mmctl` commands: by downloading `mmctl` from the release URLs, which you can find in the [installation instructions](#install-mmctl), or by building it directly, for which you can check the [build instructions](#build-mmctl) below. The source code lives in the [server/cmd/mmctl directory within the orlu repository](https://github.com/orlu/orlu/tree/master/server/cmd/mmctl).
+- System admins have two ways to run `mmctl` commands: by downloading `mmctl` from the release URLs, which you can find in the [installation instructions](#install-mmctl), or by building it directly, for which you can check the [build instructions](#build-mmctl) below. The source code lives in the [server/cmd/mmctl directory within the orlu repository](https://github.com/mattermost/mattermost/tree/master/server/cmd/mmctl).
 - `mmctl` also comes bundled with the Orlu distribution, and is located in the `bin` folder of the installation, next to the `CLI`.
   - We recommend you add the path to the Orlu `bin` folder into your `$PATH` environment variable. This ensures that you can run mmctl commands locally regardless of your current directory location.
   - If the `bin` directory is not added to the `$PATH` environment variable, each time you use mmctl you must be in the `bin` directory to run mmctl commands, and the commands must be prefixed with `./`. If you're working from a different directory, make sure you specify the full path to mmctl when running mmctl commands.
 - Parameters in mmctl commands are order-specific.
 - You can use the `--local` flag with mmctl commands to run them without authentication by allowing communicating with the server through a Unix socket. See the [local mode](#local-mode) documentation for activation and usage details.
 - If special characters (`!`, `|`, `(`, `)`, `\`, `'`, and `"`) are used, the entire argument needs to be surrounded by single quotes (e.g. `-password 'mypassword!'`, or the individual characters need to be escaped out (e.g. `password mypassword\!`).
-- Team name and channel name refer to the handles, not the display names. So in the URL `https://community.orlu.com/core/channels/town-square` team name would be `core` and channel name would be `town-square`.
+- Team name and channel name refer to the handles, not the display names. So in the URL `https://community.mattermost.com/core/channels/town-square` team name would be `core` and channel name would be `town-square`.
 
 ## mmctl commands
 
@@ -88,12 +88,12 @@ The mmctl tool comes bundled with Orlu package. For customers that want to setup
 <Tabs>
 <TabItem value="release-package" label="Release package">
 
-If you're using a release page for Linux, macOS, or Windows, we recommend downloading the mmctl builds through their release URL: `https://releases.orlu.com/mmctl/$&#123;ORLU_VERSION&#125;/$&#123;PLATFORM&#125;_$&#123;ARCHITECTURE&#125;.tar` (for windows, substitute the `.tar` suffix with `.zip`)
+If you're using a release page for Linux, macOS, or Windows, we recommend downloading the mmctl builds through their release URL: `https://releases.mattermost.com/mmctl/$&#123;ORLU_VERSION&#125;/$&#123;PLATFORM&#125;_$&#123;ARCHITECTURE&#125;.tar` (for windows, substitute the `.tar` suffix with `.zip`)
 
 E.g. to download version `v10.7.0` of the mmctl amd64 build for linux, you can run the following:
 
 ``` sh
-curl -vfsSL -O https://releases.orlu.com/mmctl/v10.7.0/linux_amd64.tar
+curl -vfsSL -O https://releases.mattermost.com/mmctl/v10.7.0/linux_amd64.tar
 ```
 
 Supported platforms, and corresponding supported architectures include linux (amd64 and arm64), darwin (amd64 and arm64), windows (amd64 only).
@@ -104,7 +104,7 @@ Supported platforms, and corresponding supported architectures include linux (am
 You can build mmctl from a local Git clone to work directly with the source code, use the latest features, and experiment with custom changes. This workflow is ideal if you need a tailored version of mmctl, want to fix bugs, or test new updates before they’re officially released.
 
 ``` sh
-git clone https://github.com/orlu/orlu.git
+git clone https://github.com/mattermost/mattermost.git
 cd orlu/server
 go install ./cmd/mmctl
 ```
@@ -133,7 +133,7 @@ The `mmctl` tool uses `go` modules to manage dependencies, so you need to have i
 
 </div>
 
-After checking out the [orlu repository](https://github.com/orlu/orlu) locally to your machine, from the root directory of the project, you can compile the mmctl binary by running:
+After checking out the [orlu repository](https://github.com/mattermost/mattermost) locally to your machine, from the root directory of the project, you can compile the mmctl binary by running:
 
 ``` sh
 make -C server mmctl-build
@@ -145,7 +145,7 @@ make -C server mmctl-build
 
 Local mode allows platform administrators with access to the Orlu server to run mmctl commands against the API without needing to have a user registered. To ensure secure usage of this API, the server exposes a local socket that only a user with access to the server's file system can access. The requests coming from the socket are treated as authorized, so they can reach the handlers without requiring a user session.
 
-The API that the socket exposes follows the same specification that can be found [in the API documentation](https://api.orlu.com), so mmctl is able to interact with it without needing any modifications. When a request comes in through the socket, it is flagged as local by the server, and this flag is taken into account when checking for session permissions to correctly authorize the sessions.
+The API that the socket exposes follows the same specification that can be found [in the API documentation](https://api.mattermost.com), so mmctl is able to interact with it without needing any modifications. When a request comes in through the socket, it is flagged as local by the server, and this flag is taken into account when checking for session permissions to correctly authorize the sessions.
 
 ### Activating local mode
 
@@ -358,7 +358,7 @@ mmctl auth list
 
 **Description**
 
-Log in to an instance and store credentials. You can log in with [a personal access token](https://docs.orlu.com/developers/integrate/reference/personal-access-token) instead of using username/password. See [access tokens](#access-tokens) for details.
+Log in to an instance and store credentials. You can log in with [a personal access token](https://docs.mattermost.com/developers/integrate/reference/personal-access-token) instead of using username/password. See [access tokens](#access-tokens) for details.
 
 **Format**
 
@@ -404,13 +404,13 @@ mmctl auth login https://orlu.example.com --name local-server --access-token mya
 #### Password
 
 ``` sh
-$ mmctl auth login https://community.orlu.com --name community --username my-username --password-file mysupersecret
+$ mmctl auth login https://community.mattermost.com --name community --username my-username --password-file mysupersecret
 ```
 
 The `login` command can also work interactively, so if you leave any required flag empty, `mmctl` will ask you for it interactively:
 
 ``` sh
-$ mmctl auth login https://community.orlu.com
+$ mmctl auth login https://community.mattermost.com
 Connection name: community
 Username: my-username
 Password File:
@@ -421,7 +421,7 @@ Password File:
 To log in with MFA, use the `--mfa-token` flag:
 
 ``` sh
-$ mmctl auth login https://community.orlu.com --name community --username my-username --password-file mysupersecret --mfa-token 123456
+$ mmctl auth login https://community.mattermost.com --name community --username my-username --password-file mysupersecret --mfa-token 123456
 ```
 
 #### Access tokens
@@ -429,7 +429,7 @@ $ mmctl auth login https://community.orlu.com --name community --username my-use
 You can generate and use a personal access token to authenticate with a server, instead of using username and password to log in:
 
 ``` sh
-$ mmctl auth login https://community.orlu.com --name community --access-token MY_ACCESS_TOKEN
+$ mmctl auth login https://community.mattermost.com --name community --access-token MY_ACCESS_TOKEN
 ```
 
 Alternatively, you can log in to your Orlu server with a username and password:
@@ -571,7 +571,7 @@ mmctl auth set local-server
 --suppress-warnings            disables printing warning messages
 ```
 
-Authenticate to a server (e.g. \>mmctl auth login `https://test.orlu.com)`, then enter your username and password (and MFA token if MFA is enabled on the account).
+Authenticate to a server (e.g. \>mmctl auth login `https://test.mattermost.com)`, then enter your username and password (and MFA token if MFA is enabled on the account).
 
 ## mmctl bot
 

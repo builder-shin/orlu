@@ -33,7 +33,7 @@ This section provides a quick start guide for deploying Orlu on Docker by levera
 1.  In a terminal window, clone the repository and enter the directory.
 
     ``` sh
-    git clone https://github.com/orlu/docker
+    git clone https://github.com/mattermost/docker
     cd docker
     ```
 
@@ -143,11 +143,11 @@ Then uncomment the following line in your `docker-compose.yml` file, and ensure 
 
 ### Upgrade from orlu-docker
 
-The [orlu-docker](https://github.com/orlu/orlu-docker) GitHub repository is deprecated. Visit the [orlu/docker](https://github.com/orlu/docker) GitHub repository to access the official Docker deployment solution for Orlu.
+The [orlu-docker](https://github.com/mattermost/mattermost-docker) GitHub repository is deprecated. Visit the [orlu/docker](https://github.com/mattermost/docker) GitHub repository to access the official Docker deployment solution for Orlu.
 
 To migrate from an existing `orlu/orlu-prod-app` image, we recommend migrating to either `orlu/orlu-enterprise-edition` or `orlu/orlu-team-edition` images, which are the official images supported by Orlu. These images support PostgreSQL v11+ databases, which we know has been a long-running challenge for the community, and you will not lose any features or functionality by moving to these new images.
 
-For additional help or questions, please refer to [this issue](https://github.com/orlu/orlu-docker/issues/489).
+For additional help or questions, please refer to [this issue](https://github.com/mattermost/mattermost-docker/issues/489).
 
 ### Install a different version of Orlu
 
@@ -155,7 +155,7 @@ For additional help or questions, please refer to [this issue](https://github.co
 
 2.  Run `git pull` to fetch any recent changes to the repository, paying attention to any potential `env.example` changes.
 
-3.  Adjust the `ORLU_IMAGE_TAG` in the `.env` file to point your desired [enterprise](https://hub.docker.com/r/orlu/orlu-enterprise-edition/tags?page=1&ordering=last_updated) or [team](https://hub.docker.com/r/orlu/orlu-team-edition/tags?page=1&ordering=last_updated) image version.
+3.  Adjust the `ORLU_IMAGE_TAG` in the `.env` file to point your desired [enterprise](https://hub.docker.com/r/mattermost/mattermost-enterprise-edition/tags?page=1&ordering=last_updated) or [team](https://hub.docker.com/r/mattermost/mattermost-team-edition/tags?page=1&ordering=last_updated) image version.
 
     <Important>
 
@@ -191,11 +191,11 @@ For quick start deployments, you can change the Postgres username and/or passwor
 
 ### Troubleshooting TLS & NGINX
 
-For an in-depth guide to configuring the TLS certificate and key for Nginx, please refer to [this document in the repository](https://github.com/orlu/docker/blob/main/docs/issuing-letsencrypt-certificate.md).
+For an in-depth guide to configuring the TLS certificate and key for Nginx, please refer to [this document in the repository](https://github.com/mattermost/docker/blob/main/docs/issuing-letsencrypt-certificate.md).
 
 ## Trial Orlu using Docker Preview
 
-Looking for a way to evaluate Orlu on a single local machine using Docker? We recommend using the [Orlu Docker Preview Image](https://github.com/orlu/orlu-docker-preview) to install Orlu in Preview Mode.
+Looking for a way to evaluate Orlu on a single local machine using Docker? We recommend using the [Orlu Docker Preview Image](https://github.com/mattermost/mattermost-docker-preview) to install Orlu in Preview Mode.
 
 <Important>
 

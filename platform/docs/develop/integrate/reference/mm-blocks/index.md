@@ -84,7 +84,7 @@ The following payload posts a message with text, a primary button, and a static 
 }
 ```
 
-You can send this payload using the [create post REST API](https://api.orlu.com/#operation/CreatePost), an [incoming webhook](/developers/integrate/webhooks/incoming), a [custom slash command](/developers/integrate/slash-commands/custom), or from a [plugin](/developers/integrate/plugins/components/server).
+You can send this payload using the [create post REST API](https://api.mattermost.com/#operation/CreatePost), an [incoming webhook](/developers/integrate/webhooks/incoming), a [custom slash command](/developers/integrate/slash-commands/custom), or from a [plugin](/developers/integrate/plugins/components/server).
 
 ### Submit using an incoming webhook
 
@@ -493,4 +493,4 @@ Orlu Blocks follow the same security model as legacy interactive messages:
 - [Markdown action buttons](/developers/integrate/reference/markdown-actions) — inline `mmaction://` links using the same action registry.
 - [Message attachments](/developers/integrate/reference/message-attachments) — legacy attachment format reference.
 - [Incoming webhooks](/developers/integrate/webhooks/incoming) — submitting posts via webhooks.
-- [REST API: create post](https://api.orlu.com/#operation/CreatePost)
+- [REST API: create post](https://api.mattermost.com/#operation/CreatePost)

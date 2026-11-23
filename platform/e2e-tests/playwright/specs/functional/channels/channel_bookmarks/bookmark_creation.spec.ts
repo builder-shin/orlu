@@ -3,7 +3,7 @@
 
 import path from 'node:path';
 
-import {expect, test} from '@orlu/playwright-lib';
+import {expect, test} from '@mattermost/playwright-lib';
 
 /**
  * @objective Verify that on a licensed server the Bookmarks Bar option is available in the channel menu with
@@ -47,7 +47,7 @@ test('MM-T5602 adds a link bookmark to the channel bookmarks bar', {tag: '@chann
 
     // # Enter a link and add the bookmark
     await channelsPage.bookmarkCreateModal.toBeVisible();
-    await channelsPage.bookmarkCreateModal.addLink('https://www.orlu.com');
+    await channelsPage.bookmarkCreateModal.addLink('https://www.mattermost.com');
 
     // * Verify the bookmark appears in the channel bookmarks bar
     await channelsPage.channelBookmarksBar.toBeVisible();

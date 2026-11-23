@@ -24,9 +24,9 @@ APPS = {
     'desktop': 'desktop/i18n',
     'mobile': 'mobile/assets/base/i18n',
 }
-BANNED = ['매터모스트', 'Orlu', '글타래', '전자우편', '데스크탑', '당신', '하십시오', '성공적으로']
-# Orlu가 들어가도 되는 문맥 (라이선스·URL·코드 식별자)
-BANNED_OK = re.compile(r'Orlu (MIT Compiled|Source Available) License|orlu\.com|[\w./@-]Orlu|Orlu[\w/-]')
+BANNED = ['매터모스트', 'Mattermost', '글타래', '전자우편', '데스크탑', '당신', '하십시오', '성공적으로']
+# Mattermost가 들어가도 되는 문맥 (라이선스·URL·코드 식별자)
+BANNED_OK = re.compile(r'Mattermost (MIT Compiled|Source Available) License|mattermost\.com|[\w./@-]Mattermost|Mattermost[\w/-]')
 TAG = re.compile(r'</?([A-Za-z][\w-]*)\s*/?>')
 GO_TEMPLATE = re.compile(r'\{\{[^}]*\}\}')
 PRINTF = re.compile(r'%(?:\[\d+\])?[-+# 0]*\d*(?:\.\d+)?[vsdqfgtxXeE]')
@@ -157,7 +157,7 @@ def problems(app, en, ko):
     if set(TAG.findall(en)) != set(TAG.findall(ko)):
         errors.append(f'태그 다름: {sorted(set(TAG.findall(en)))} / {sorted(set(TAG.findall(ko)))}')
     for word in BANNED:
-        if word in ko and not (word == 'Orlu' and BANNED_OK.search(ko)):
+        if word in ko and not (word == 'Mattermost' and BANNED_OK.search(ko)):
             warnings.append(f'피할 표현: {word}')
     return errors, warnings
 
@@ -192,7 +192,7 @@ def self_test():
     assert problems('server', 'Hi {{.Name}}', '{{.Name}} 님 안녕하세요') == ([], [])
     assert problems('server', '%v added %v', '%v 님이 %v 님을 추가했습니다') == ([], [])
     assert problems('server', 'from %s to %d', '%d에서 %s로')[0]
-    assert problems('web', 'About Orlu', '매터모스트 정보')[1]
+    assert problems('web', 'About Mattermost', '매터모스트 정보')[1]
     assert problems('web', "It''s {x}", '{x}입니다') == ([], [])
 
 

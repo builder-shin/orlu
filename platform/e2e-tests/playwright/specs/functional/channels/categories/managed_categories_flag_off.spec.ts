@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, getRandomId, test} from '@orlu/playwright-lib';
+import {expect, getRandomId, test} from '@mattermost/playwright-lib';
 
 async function disableManagedCategories(adminClient: any) {
     await adminClient.patchConfig({

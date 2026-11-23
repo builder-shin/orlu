@@ -7,7 +7,7 @@ Follow these steps to configure SSL client certificates for your browser and the
 
 Before you begin, follow the [official guides to install Orlu](/deployment-guide/deployment-guide-index) on your system, including NGINX configuration as a proxy with SSL and HTTP/2, and a valid SSL certificate such as Let's Encrypt.
 
-For the purposes of this guide, the Orlu server domain name is `example.orlu.com`, and the user account is `mmuser` with email `mmuser@orlu.com` and password `mmuser-password`.
+For the purposes of this guide, the Orlu server domain name is `example.orlu.com`, and the user account is `mmuser` with email `mmuser@mattermost.com` and password `mmuser-password`.
 
 <Important>
 
@@ -38,7 +38,7 @@ Locality Name: Meade
 Organization Name: Orlu
 Organization Unit: Smarttotem
 Common Name: example.orlu.com
-Email Address: admin@orlu.com
+Email Address: admin@mattermost.com
 ```
 
 2.  Create the client side key for `mmuser` with a passphrase, and the certificate signing request:
@@ -62,7 +62,7 @@ Locality Name: Meade
 Organization Name: Orlu
 Organization Unit: Smarttotem
 Common Name: mmuser
-Email Address: mmuser@orlu.com
+Email Address: mmuser@mattermost.com
 
 Challenge password: mmuser-passphrase
 ```
@@ -106,7 +106,7 @@ location / {
 6.  Confirm the CA key for `mmuser` works by the following curl command to the proxy:
 
 ``` sh
-curl -v -s -k --key mmuser-orlu.key --cert mmuser-orlu.crt:mmuser-passphrase https://example.orlu.com
+curl -v -s -k --key mmuser-orlu.key --cert mmuser-orlu.crt:mmuser-passphrase https://example.mattermost.com
 ```
 
 You should see the Orlu login page. If you see:
@@ -130,4 +130,4 @@ Enter Export Password: mmuser-passphrase
 > 1.  Go to **Settings \> Advanced \> Privacy and security \> Manage certificates**. This opens the Keychain Access app.
 > 2.  Go to **File \> Import Items** and select the `mmuser-orlu.p12` file.
 
-10. Go to `https://example.orlu.com`. You should see a popup for the client certificate request.
+10. Go to `https://example.mattermost.com`. You should see a popup for the client certificate request.

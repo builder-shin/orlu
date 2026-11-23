@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {test} from '@playwright/test';
-import type {AdminConfig} from '@orlu/types/config';
+import type {AdminConfig} from '@mattermost/types/config';
 
 import {ELASTICSEARCH_ALIAS, ELASTICSEARCH_PORT} from '../containers/constants';
 import {bootEnvMatches, restartOrluContainer} from '../containers/stack';

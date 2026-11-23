@@ -5,7 +5,7 @@ sidebar_label: "Message priority"
 sidebar_position: 50
 ---
 
-Messages can be sent with a priority level to help users identify the importance of the message. For more information about message priority, see [formatting text](https://docs.orlu.com/collaborate/message-priority.html).
+Messages can be sent with a priority level to help users identify the importance of the message. For more information about message priority, see [formatting text](https://docs.mattermost.com/collaborate/message-priority.html).
 
 ## Priority options
 
@@ -48,5 +48,5 @@ And this is how it renders on Orlu:
 
 ## Related documentation
 
-- [Message priority](https://docs.orlu.com/collaborate/message-priority.html)
-- [CreatePost API](https://api.orlu.com/#operation/CreatePost)
+- [Message priority](https://docs.mattermost.com/collaborate/message-priority.html)
+- [CreatePost API](https://api.mattermost.com/#operation/CreatePost)

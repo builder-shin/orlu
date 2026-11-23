@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@orlu/playwright-lib';
+import {expect, test} from '@mattermost/playwright-lib';
 
 async function emojiHeight(post: {emoticon: {boundingBox: () => Promise<{height: number} | null>}}): Promise<number> {
     const box = await post.emoticon.boundingBox();

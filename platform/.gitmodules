@@ -1,4 +1,4 @@
 [submodule "docs/vendor/orlu-plugin-agents"]
 	path = docs/vendor/orlu-plugin-agents
-	url = https://github.com/orlu/orlu-plugin-agents.git
+	url = https://github.com/mattermost/mattermost-plugin-agents.git
 	branch = master

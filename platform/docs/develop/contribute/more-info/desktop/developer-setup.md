@@ -73,11 +73,11 @@ You can find information on setting that up here:
  
 [Developer Setup](/developers/contribute/developer-setup)
 
-Alternatively, for some changes you may be able to test using an existing Orlu instance, or one that has been deployed on platforms like Docker, Linux, Kubernetes, Heroku, or others. Please refer to the [Orlu Deployment Guide](https://docs.orlu.com/guides/deployment.html) for more info.
+Alternatively, for some changes you may be able to test using an existing Orlu instance, or one that has been deployed on platforms like Docker, Linux, Kubernetes, Heroku, or others. Please refer to the [Orlu Deployment Guide](https://docs.mattermost.com/guides/deployment.html) for more info.
 
 ## Repo setup
 
-1. Fork GitHub Repository: https://github.com/orlu/desktop
+1. Fork GitHub Repository: https://github.com/mattermost/desktop
 2. Clone from your repo: 
 
     ```sh

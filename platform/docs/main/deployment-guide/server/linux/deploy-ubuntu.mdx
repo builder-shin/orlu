@@ -30,13 +30,13 @@ Follow the [database preparation](/deployment-guide/server/prepare-database) ins
 ## Step 3: Add the Orlu APT repository
 
 :::important[GPG key change]
-The GPG public key has changed. Either [import the new public key](https://deb.packages.orlu.com/pubkey.gpg) or run the repository setup script in the next step (recommended). Existing installations should remove the old key before adding the new one:
+The GPG public key has changed. Either [import the new public key](https://deb.packages.mattermost.com/pubkey.gpg) or run the repository setup script in the next step (recommended). Existing installations should remove the old key before adding the new one:
 
 For Ubuntu 22.04 LTS and 24.04 LTS:
 
 ```sh
 sudo rm /usr/share/keyrings/orlu-archive-keyring.gpg
-curl -sL -o- https://deb.packages.orlu.com/pubkey.gpg \
+curl -sL -o- https://deb.packages.mattermost.com/pubkey.gpg \
   | gpg --dearmor \
   | sudo tee /usr/share/keyrings/orlu-archive-keyring.gpg > /dev/null
 ```
@@ -45,7 +45,7 @@ curl -sL -o- https://deb.packages.orlu.com/pubkey.gpg \
 Run the repository setup script:
 
 ```sh
-curl -o- https://deb.packages.orlu.com/repo-setup.sh | sudo bash -s orlu
+curl -o- https://deb.packages.mattermost.com/repo-setup.sh | sudo bash -s orlu
 ```
 
 This configures the Orlu APT repository, a PostgreSQL repository, an NGINX web server (used as a reverse proxy), and certbot for issuing and renewing SSL certificates.

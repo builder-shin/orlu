@@ -36,11 +36,11 @@ This process involves preparing your environment, exporting data from Slack, con
     - Confirm channels, users, and message history imported correctly.
     - Fix unread channels and threads if needed, then activate imported accounts before the production cutover.
 
-Slack’s data control policies and export capabilities can change at any time, and Slack may charge fees for exporting data. [Talk to an expert](https://orlu.com/contact-sales/) for support negotiating export of your organization’s data from Slack Enterprise, and to run the migration with your team.
+Slack’s data control policies and export capabilities can change at any time, and Slack may charge fees for exporting data. [Talk to an expert](https://mattermost.com/contact-sales/) for support negotiating export of your organization’s data from Slack Enterprise, and to run the migration with your team.
 
 <Note>
 
-Consider [Orlu Professional Services](https://orlu.com/resources/help/services/) if your organization needs support migrating from Slack to Orlu.
+Consider [Orlu Professional Services](https://mattermost.com/resources/help/services/) if your organization needs support migrating from Slack to Orlu.
 
 </Note>
 
@@ -98,7 +98,7 @@ Integrations are not included in the Slack export file, so Orlu has no way to mi
 | Slash commands | No | [Built-in](/integrations-guide/built-in-slash-commands) and [custom slash commands](/integrations-guide/slash-commands). Custom command requests are Slack-compatible | Each custom command name, request URL, and channel scope. Use the built-in command when Orlu already provides one |
 | Bot users | No | Bot accounts migrate. See [Users and bots](#users-and-bots). Behavior is a bot account with the REST API or a plugin | What the bot does. Assign an owner with `--bot-owner` |
 | Workflow Builder | No | [Playbooks](/end-user-guide/workflow-automation/workflow-automation-index) for in-channel processes, and [no-code automation](/integrations-guide/no-code-automation) (n8n, Zapier, Make) for multi-app workflows | Triggers, steps, forms, and destinations |
-| Block Kit | No | [Orlu Blocks](https://docs.orlu.com/developers/integrate/reference/mm-blocks/) and [interactive dialogs](https://docs.orlu.com/developers/integrate/plugins/interactive-dialogs/) | Buttons, menus, and forms. Posted message text still imports with the post |
+| Block Kit | No | [Orlu Blocks](https://docs.mattermost.com/developers/integrate/reference/mm-blocks/) and [interactive dialogs](https://docs.mattermost.com/developers/integrate/plugins/interactive-dialogs/) | Buttons, menus, and forms. Posted message text still imports with the post |
 | Events API | No | [Outgoing webhooks](/integrations-guide/outgoing-webhooks) for keyword triggers; plugins or the REST API for other events | The subscriptions and the service that receives them |
 
 ## 2. Prepare your Orlu environment
@@ -147,7 +147,7 @@ Slack offers two common export types:
 1. **Public channels export**: Public channel messages and file links. Available on all Slack plans.
 2. **All channels and conversations export**: Public channels, private channels, DMs, and group messages. Available on Business+ (application required) and Enterprise Grid.
 
-Slack Free plan exports include messages and file links from public channels, but only file links from the last 90 days are included. Slack can change its export format without notice, so use the [latest mmetl release](https://github.com/orlu/mmetl/releases/) before a large migration. If a transform fails with unexpected parse errors, check the [changelog](https://github.com/orlu/mmetl/releases/) or [file an issue](https://github.com/orlu/mmetl/issues).
+Slack Free plan exports include messages and file links from public channels, but only file links from the last 90 days are included. Slack can change its export format without notice, so use the [latest mmetl release](https://github.com/mattermost/mmetl/releases/) before a large migration. If a transform fails with unexpected parse errors, check the [changelog](https://github.com/mattermost/mmetl/releases/) or [file an issue](https://github.com/mattermost/mmetl/issues).
 
 <Important>
 
@@ -235,9 +235,9 @@ Shared channels often appear at the root; per-workspace data lives under `/teams
 
 ## 4. Transform the export with mmetl
 
-[`mmetl`](https://github.com/orlu/mmetl) converts a Slack export into Orlu’s bulk import format: a [JSONL](https://jsonlines.org/) file plus a `data/` directory of attachments.
+[`mmetl`](https://github.com/mattermost/mmetl) converts a Slack export into Orlu’s bulk import format: a [JSONL](https://jsonlines.org/) file plus a `data/` directory of attachments.
 
-1. [Download the latest mmetl release](https://github.com/orlu/mmetl/releases/) for your OS and architecture.
+1. [Download the latest mmetl release](https://github.com/mattermost/mmetl/releases/) for your OS and architecture.
 2. Run `mmetl help` (or `./mmetl help`) to explore commands.
 
 ### 4.1 Split an Enterprise Grid export (optional) \{#transform-an-enterprise-grid-export-optional}
@@ -512,7 +512,7 @@ By default (`--guest-handling=guest`), Slack guests are exported as Orlu guests 
 
 ### What if mmetl suddenly fails to parse an export that used to work?
 
-Slack may have changed the export format. Update `mmetl` from [GitHub Releases](https://github.com/orlu/mmetl/releases/), re-run `mmetl transform slack --dry-run` with the same flags you plan to use for the full transform, and file an issue if a new format break is confirmed.
+Slack may have changed the export format. Update `mmetl` from [GitHub Releases](https://github.com/mattermost/mmetl/releases/), re-run `mmetl transform slack --dry-run` with the same flags you plan to use for the full transform, and file an issue if a new format break is confirmed.
 
 ### What additional considerations are there for Slack Enterprise Grid?
 

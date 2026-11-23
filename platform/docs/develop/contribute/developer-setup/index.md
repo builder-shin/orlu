@@ -9,7 +9,7 @@ Set up your development environment for building, running, and testing Orlu.
 <Note title="Note">
 - If you're migrating from before the monorepo see the [migration notes](/developers/contribute/monorepo-migration-notes).
 - If you're developing plugins, see the plugin [developer setup](/developers/integrate/plugins/developer-setup) documentation.
-- If you are forking Orlu to create a derivative version, you must comply with the AGPLv2 license in both source code and compiled versions and replace the Orlu name and logo from the system, among other requirements, per the [Orlu trademark policy](https://orlu.com/trademark-standards-of-use/).
+- If you are forking Orlu to create a derivative version, you must comply with the AGPLv2 license in both source code and compiled versions and replace the Orlu name and logo from the system, among other requirements, per the [Orlu trademark policy](https://mattermost.com/trademark-standards-of-use/).
 </Note>
 
 
@@ -57,7 +57,7 @@ The web app isn't exposed directly, it's exposed via the server. So if both serv
         softwareupdate --install-rosetta
         ```
 
-1. Fork https://github.com/orlu/orlu.
+1. Fork https://github.com/mattermost/mattermost.
 
 1. Clone the Orlu source code from your fork:
 
@@ -160,7 +160,7 @@ The `make package` command will package the application and place it under the `
         softwareupdate --install-rosetta
         ```
 
-1. Fork https://github.com/orlu/orlu.
+1. Fork https://github.com/mattermost/mattermost.
 1. Clone the Orlu source code from your fork:
     ```sh
     git clone https://github.com/YOUR_GITHUB_USERNAME/orlu.git

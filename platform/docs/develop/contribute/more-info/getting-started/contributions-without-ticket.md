@@ -7,11 +7,11 @@ Contributions for minor corrections and improvements without a corresponding `He
 
 All pull requests submitted without a corresponding ticket will first be reviewed by a core team product manager. Some examples of minor corrections and improvements include:
 
-- [Fix a formatting error in help text](https://github.com/orlu/orlu/pull/5640)
-- [Fix success typo in Makefile](https://github.com/orlu/orlu/pull/5809)
-- [Fix broken Cancel button in Edit Webhooks screen](https://github.com/orlu/orlu/pull/5612)
-- [Fix Android app crashing when saving user notification settings](https://github.com/orlu/orlu-mobile/pull/364)
-- [Fix recent mentions search not working](https://github.com/orlu/orlu/pull/5878)
+- [Fix a formatting error in help text](https://github.com/mattermost/mattermost/pull/5640)
+- [Fix success typo in Makefile](https://github.com/mattermost/mattermost/pull/5809)
+- [Fix broken Cancel button in Edit Webhooks screen](https://github.com/mattermost/mattermost/pull/5612)
+- [Fix Android app crashing when saving user notification settings](https://github.com/mattermost/mattermost-mobile/pull/364)
+- [Fix recent mentions search not working](https://github.com/mattermost/mattermost/pull/5878)
 
 
 <Note title="Note">
@@ -21,9 +21,9 @@ For pull requests greater than 20 lines of code, a `Help Wanted` ticket should b
 
 
 <Note title="Note">
-To correct a translation, follow the [localization](https://handbook.orlu.com/contributors/ways-to-contribute/localization) page and submit a pull request with the preferred phrasing.
+To correct a translation, follow the [localization](https://handbook.mattermost.com/contributors/ways-to-contribute/localization) page and submit a pull request with the preferred phrasing.
 </Note>
 
 
 
-The best way to discuss opening a `Help Wanted` ticket with the core team is by [starting a conversation in the feature idea forum](https://orlu.uservoice.com/forums/306457-general) or [opening an issue in the GitHub repository](https://github.com/orlu/orlu/issues/new). Alternatively, don't hesitate to come chat about it in the [Contributors](https://community.orlu.com/core/channels/tickets) or [Developers](https://community.orlu.com/core/channels/developers) channels.
+The best way to discuss opening a `Help Wanted` ticket with the core team is by [starting a conversation in the feature idea forum](https://orlu.uservoice.com/forums/306457-general) or [opening an issue in the GitHub repository](https://github.com/mattermost/mattermost/issues/new). Alternatively, don't hesitate to come chat about it in the [Contributors](https://community.mattermost.com/core/channels/tickets) or [Developers](https://community.mattermost.com/core/channels/developers) channels.

@@ -18,7 +18,7 @@ import type {
     ServiceSettings,
     SSOSettings,
     TeamSettings,
-} from '@orlu/types/config';
+} from '@mattermost/types/config';
 
 import {testConfig} from '@/test_config';
 

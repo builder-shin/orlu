@@ -15,7 +15,7 @@ But there are many additional services ready to work with your local environment
 ENABLED_DOCKER_SERVICES="postgres mysql inbucket minio openldap dejavu keycloak elasticsearch grafana prometheus promtail loki"
 ```
 
-To customize which services are started, either export the above environment variable or copy [`config.mk`](https://github.com/orlu/orlu/blob/master/server/config.mk) as `config.override.mk` to tune appropriately.
+To customize which services are started, either export the above environment variable or copy [`config.mk`](https://github.com/mattermost/mattermost/blob/master/server/config.mk) as `config.override.mk` to tune appropriately.
 
 ## postgres
 
@@ -121,7 +121,7 @@ From https://www.keycloak.org/documentation:
 
 > Keycloak is an open source identity and access management solution.
 
-Keycloak can be used as a SAML identity provider with your local setup. See the setup instructions [here](https://github.com/orlu/orlu/blob/master/server/build/docker/keycloak/README.md).
+Keycloak can be used as a SAML identity provider with your local setup. See the setup instructions [here](https://github.com/mattermost/mattermost/blob/master/server/build/docker/keycloak/README.md).
 
 # Other Docker services
 

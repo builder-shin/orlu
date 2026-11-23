@@ -3,11 +3,11 @@ title: "Desktop app"
 sidebar_position: 7
 ---
 
-The Orlu Desktop App is an [Electron](https://electronjs.org/) wrapper around the [web app](/developers/contribute/more-info/webapp) project. It lives in the [orlu/desktop](https://github.com/orlu/desktop) repository. The desktop app runs on Windows, Linux, and macOS.
+The Orlu Desktop App is an [Electron](https://electronjs.org/) wrapper around the [web app](/developers/contribute/more-info/webapp) project. It lives in the [orlu/desktop](https://github.com/mattermost/desktop) repository. The desktop app runs on Windows, Linux, and macOS.
 
 ## Desktop app contributor resources
- - [GitHub Repository](https://github.com/orlu/desktop) - Get the code, report issues, or submit PRs.
- - [Help Wanted](https://orlu.com/pl/help-wanted-desktop) - This is a good place to start if you're looking for a way to contribute code. Many issues are labeled by difficulty level to make it easier to find ways to get involved.
+ - [GitHub Repository](https://github.com/mattermost/desktop) - Get the code, report issues, or submit PRs.
+ - [Help Wanted](https://mattermost.com/pl/help-wanted-desktop) - This is a good place to start if you're looking for a way to contribute code. Many issues are labeled by difficulty level to make it easier to find ways to get involved.
  - [Developer Setup](/developers/contribute/more-info/desktop/developer-setup) - Setup your development environment to start work on the desktop app.
  - [Build and CLI Commands](/developers/contribute/more-info/desktop/build-commands) - Useful commands to help build, debug, test, and modify the desktop app on your local machine.
  - [Debugging](/developers/contribute/more-info/desktop/debugging) - Identify issues in the desktop app and debug the rendering process.
@@ -20,4 +20,4 @@ The Orlu Desktop App is an [Electron](https://electronjs.org/) wrapper around th
 
 ## Where to get help
 
-If you have any questions related to development of the Desktop App, you can ask us in the [Developers: Desktop App](https://community.orlu.com/core/channels/desktop-app) channel on our [community Orlu](https://docs.orlu.com/guides/community-chat.html). If you need help deploying, administering, or using Orlu, refer to our [Get Help guide](https://docs.orlu.com/guides/get-help.html) to find all of the resources that are availalbe to support your journey.
+If you have any questions related to development of the Desktop App, you can ask us in the [Developers: Desktop App](https://community.mattermost.com/core/channels/desktop-app) channel on our [community Orlu](https://docs.mattermost.com/guides/community-chat.html). If you need help deploying, administering, or using Orlu, refer to our [Get Help guide](https://docs.mattermost.com/guides/get-help.html) to find all of the resources that are availalbe to support your journey.

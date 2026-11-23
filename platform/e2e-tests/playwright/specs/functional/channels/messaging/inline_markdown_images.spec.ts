@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@orlu/playwright-lib';
+import {expect, test} from '@mattermost/playwright-lib';
 
 /**
  * @objective Verify an inline Markdown image opens in the image preview.
@@ -9,7 +9,7 @@ import {expect, test} from '@orlu/playwright-lib';
 test('MM-T187 Inline markdown images open preview window', {tag: '@messaging'}, async ({pw}) => {
     const {user, team} = await pw.initSetup();
     const imageUrl =
-        'https://raw.githubusercontent.com/orlu/orlu/master/e2e-tests/cypress/tests/fixtures/image-small-height.png';
+        'https://raw.githubusercontent.com/mattermost/mattermost/master/e2e-tests/cypress/tests/fixtures/image-small-height.png';
 
     // # Log in and post an inline Markdown image
     const {channelsPage} = await pw.testBrowser.login(user);
@@ -35,7 +35,7 @@ test('MM-T188 Inline markdown image that is a link, opens the link', {tag: '@mes
     const {user, team} = await pw.initSetup();
     const linkUrl = 'https://www.google.com';
     const imageUrl =
-        'https://raw.githubusercontent.com/orlu/orlu/master/e2e-tests/cypress/tests/fixtures/orlu-icon_128x128.png';
+        'https://raw.githubusercontent.com/mattermost/mattermost/master/e2e-tests/cypress/tests/fixtures/mattermost-icon_128x128.png';
     const label = 'Build Status';
 
     // # Log in and post a linked inline Markdown image

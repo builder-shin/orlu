@@ -3,7 +3,7 @@
 
 import {AlreadyExistsError, Attribute, Change, Client} from 'ldapts';
 import {test} from '@playwright/test';
-import type {AdminConfig} from '@orlu/types/config';
+import type {AdminConfig} from '@mattermost/types/config';
 
 import {
     OPENLDAP_ADMIN_DN,

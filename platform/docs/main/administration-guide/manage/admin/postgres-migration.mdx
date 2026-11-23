@@ -54,7 +54,7 @@ Because of these reasons we also don't support migrations directly from MariaDB 
 
 ### Unsupported authentication for MySQL
 
-If you are facing an error due to authentication with MySQL v8, pull the latest `orlu/orlu-pgloader` Docker image, or build it yourself from the [orlu-pgloader-docker](https://github.com/orlu/orlu-pgloader-docker) repository, then retry the migration. If neither is possible, use a `pgloader` built from January 2025 onward, which is required for MySQL's default `caching_sha2_password` authentication plugin.
+If you are facing an error due to authentication with MySQL v8, pull the latest `orlu/orlu-pgloader` Docker image, or build it yourself from the [orlu-pgloader-docker](https://github.com/mattermost/mattermost-pgloader-docker) repository, then retry the migration. If neither is possible, use a `pgloader` built from January 2025 onward, which is required for MySQL's default `caching_sha2_password` authentication plugin.
 
 If authentication errors persist, set the default authentication method to `mysql_native_password` in your MySQL configuration.
 
@@ -250,4 +250,4 @@ These tables may be empty or unused in your current environment. If so, they do 
 
 ## Contact Support
 
-Orlu customers looking for guidance tailored to their Orlu deployment can contact a [Orlu Expert](https://orlu.com/contact-sales/) for guidance.
+Orlu customers looking for guidance tailored to their Orlu deployment can contact a [Orlu Expert](https://mattermost.com/contact-sales/) for guidance.

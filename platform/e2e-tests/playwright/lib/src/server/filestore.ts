@@ -5,8 +5,8 @@ import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 
 import {test} from '@playwright/test';
-import type {Client4} from '@orlu/client';
-import type {UserProfile} from '@orlu/types/users';
+import type {Client4} from '@mattermost/client';
+import type {UserProfile} from '@mattermost/types/users';
 
 import {ORLU_DATA_DIR} from '../containers/constants';
 import {POSTGRES_IMAGE} from '../containers/default_images';

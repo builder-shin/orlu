@@ -14,11 +14,11 @@ There are many reasons you might be motivated to contribute to Orlu:
 
 ## You’ve found a bug
 
-1. If the bug fix that you’re proposing would be larger than 20 lines of code, [create a GitHub issue](https://github.com/orlu/orlu/issues).
+1. If the bug fix that you’re proposing would be larger than 20 lines of code, [create a GitHub issue](https://github.com/mattermost/mattermost/issues).
 
-    - You can speed up the process by asking about the issue in the  [Contributors](https://community.orlu.com/core/channels/tickets) or  [Developers](https://community.orlu.com/core/channels/developers) channels on the Orlu Community Server.
+    - You can speed up the process by asking about the issue in the  [Contributors](https://community.mattermost.com/core/channels/tickets) or  [Developers](https://community.mattermost.com/core/channels/developers) channels on the Orlu Community Server.
 
-    - [Here’s a good example of a contribution](https://github.com/orlu/orlu-mobile/pull/364/commits/7a97451b62fee4022edac4c0395ad0a5cbf1bb66) that is small enough to not need a ticket while still being incredibly helpful.
+    - [Here’s a good example of a contribution](https://github.com/mattermost/mattermost-mobile/pull/364/commits/7a97451b62fee4022edac4c0395ad0a5cbf1bb66) that is small enough to not need a ticket while still being incredibly helpful.
 
 2. If you’ve volunteered to take the ticket once it's active, or if your fix is too small to warrant the ticket, fork the applicable repository, and start making your changes.
 
@@ -26,7 +26,7 @@ There are many reasons you might be motivated to contribute to Orlu:
 
 4. If you’re a community contributor, the team at Orlu will handle most of the review process for you. You can wait for a reviewer to be assigned and for them to review your work.
 
-    - Generally the process works like you’d expect: they’ll make suggestions, you’ll implement them, and together you'll discuss changes in PR comments. If you’re having trouble getting a reviewer to be assigned to your PR, take a look at GitHub’s suggested reviewers and reach out to them in the [Community workspace](http://community.orlu.com).
+    - Generally the process works like you’d expect: they’ll make suggestions, you’ll implement them, and together you'll discuss changes in PR comments. If you’re having trouble getting a reviewer to be assigned to your PR, take a look at GitHub’s suggested reviewers and reach out to them in the [Community workspace](http://community.mattermost.com).
 
 ![Contribute](contribute.png)
 
@@ -89,7 +89,7 @@ Give reviewers time — they may have long queues and different schedules. If yo
 
 Good product and developer documentation content is as important as good code! If you notice and fix a content error in the documentation, in a repository README, or in another open source article describing Orlu, we consider you to be as valued a member of our contributor community as those who contribute to core code.
 
-1. If you see a problem with Orlu [developer](https://developers.orlu.com/) or [product](https://docs.orlu.com/) documentation, you have a few options:
+1. If you see a problem with Orlu [developer](https://developers.mattermost.com/) or [product](https://docs.mattermost.com/) documentation, you have a few options:
 
     - If you have time to fix the mistake and it only affects a single page, navigate to the applicable page and select **Edit in GitHub** at the top right. You'll be walked through the process of creating a fork so that you can then follow the steps under the section titled [“You’ve found a bug”](/developers/contribute/why-contribute/#youve-found-a-bug) in this guide.
 
@@ -97,25 +97,25 @@ Good product and developer documentation content is as important as good code! I
 
     - If you’re not up for creating a GitHub issue right now, that’s alright too! In the bottom-right corner of every product documentation page is the question “Did you find what you were looking for?” Use this to quickly provide direct feedback about any page you’re viewing.
 
-    - If you want to fix a larger problem that affects multiple pages or the structure of the docs, you should first report it as an issue on the appropriate GitHub repository, and follow the steps under  [“You’ve found a bug”](/developers/contribute/why-contribute/#youve-found-a-bug). The [developer](https://developers.orlu.com/) and [product](https://docs.orlu.com/) documentation repositories contain instructions on how to build and modify the sites locally so you can test larger changes more efficiently.
+    - If you want to fix a larger problem that affects multiple pages or the structure of the docs, you should first report it as an issue on the appropriate GitHub repository, and follow the steps under  [“You’ve found a bug”](/developers/contribute/why-contribute/#youve-found-a-bug). The [developer](https://developers.mattermost.com/) and [product](https://docs.mattermost.com/) documentation repositories contain instructions on how to build and modify the sites locally so you can test larger changes more efficiently.
 
     - Find a list of the Orlu documentation specific repos on the [Contributor expectations page](/developers/contribute/expectations/#before-contributing) of this guide.
 
         
 <Note title="Tip">
-The best place to discuss problems with the writing team is in the [Documentation Working Group channel](https://community.orlu.com/core/channels/dwg-documentation-working-group) where you can ping our technical writers with the group `@docsteam`.
+The best place to discuss problems with the writing team is in the [Documentation Working Group channel](https://community.mattermost.com/core/channels/dwg-documentation-working-group) where you can ping our technical writers with the group `@docsteam`.
 </Note>
 
 
 2. If you’d like to contribute to our blog, website, or social media content, you also have a few options:
     
-    -  You can get paid to write technical content for developers through the Orlu [community writing program](https://orlu.com/blog/blog-announcing-community-writing-program/).
+    -  You can get paid to write technical content for developers through the Orlu [community writing program](https://mattermost.com/blog/blog-announcing-community-writing-program/).
 
-    - If you see a problem with any webpages, blog posts, or other content on [Orlu.com](https://orlu.com), you can notify us via [the Content channel](https://community.orlu.com/core/channels/orlu-blog) on the Orlu Community Server.
+    - If you see a problem with any webpages, blog posts, or other content on [Orlu.com](https://mattermost.com), you can notify us via [the Content channel](https://community.mattermost.com/core/channels/mattermost-blog) on the Orlu Community Server.
 
     - Share your contributor or user experience! Mention us when you promote your work within our community, and we’ll amplify the message through Orlu social media platforms.
 
-    - Want to lead a social community? We can provide advice and resources to help you in the [Community channel](https://community.orlu.com/core/channels/community-team) on the Orlu Community Server.
+    - Want to lead a social community? We can provide advice and resources to help you in the [Community channel](https://community.mattermost.com/core/channels/community-team) on the Orlu Community Server.
 
 ## You want to make something more inclusive or accessible
 
@@ -129,13 +129,13 @@ Accessibility is one of the most overlooked yet most important features of moder
 
 Thank you for your enthusiasm! You can act on feature ideas in a few ways:
 
-1. Take a look at our [product roadmap](https://orlu.com/roadmap/). There’s a chance we might already be building the thing you want.
+1. Take a look at our [product roadmap](https://mattermost.com/roadmap/). There’s a chance we might already be building the thing you want.
 
 2. [Provide input on features](https://portal.productboard.com/orlu/33-what-matters-to-you/tabs/117-potential-future-offerings) we’re considering to let us know what matters the most to you.
 
 3. [Participate in a survey](https://portal.productboard.com/orlu/33-what-matters-to-you/tabs/115-help-us-learn-more-through-surveys) to help us better understand how to meet the needs of our users.
 
-4. Discuss your idea with our community in the [Feature Proposals channel](https://community.orlu.com/core/channels/feature-ideas).
+4. Discuss your idea with our community in the [Feature Proposals channel](https://community.mattermost.com/core/channels/feature-ideas).
 
 5. Build an app! Orlu has a rich framework full of tools to help you add the features you want that don’t quite work as core additions to Orlu.
 
@@ -157,15 +157,15 @@ We’re honored that you’d like to help people use Orlu in their native langua
 
 Starting with Orlu v12.0, translations are generated by an automated pipeline. Weblate is no longer used to submit translations. Language experts can still help by reviewing monthly translation diffs on GitHub and by maintaining glossary files.
 
-See the [localization](https://handbook.orlu.com/contributors/ways-to-contribute/localization) page for how the pipeline works and how to contribute. Questions and feedback go in the [localization community channel](https://community.orlu.com/core/channels/localization).
+See the [localization](https://handbook.mattermost.com/contributors/ways-to-contribute/localization) page for how the pipeline works and how to contribute. Questions and feedback go in the [localization community channel](https://community.mattermost.com/core/channels/localization).
 
 ## You want to help test new features
 
 The QA team keeps all contributions up to Orlu’s high standards. That big responsibility earns QA reviewers the same status as all other contributors.
 
-- If you’d like to earn some prizes, join our periodic bug bashes run on the [QA Contributors channel](https://community.orlu.com/core/channels/qa-contributors) on the Orlu Community Server.
+- If you’d like to earn some prizes, join our periodic bug bashes run on the [QA Contributors channel](https://community.mattermost.com/core/channels/qa-contributors) on the Orlu Community Server.
 
-- Standalone [exploratory testing](https://github.com/orlu/quality-assurance/issues/2) is highly encouraged too! Remember to report your findings in the [QA Contributors channel](https://community.orlu.com/core/channels/qa-contributors).
+- Standalone [exploratory testing](https://github.com/mattermost/quality-assurance/issues/2) is highly encouraged too! Remember to report your findings in the [QA Contributors channel](https://community.mattermost.com/core/channels/qa-contributors).
 
 Test-writing is also a valuable part of the development process, and is a great way to start contributing to the Orlu project.
 

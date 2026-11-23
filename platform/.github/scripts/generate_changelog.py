@@ -90,7 +90,7 @@ Here are your instructions:
     - `### WebSocket Event Changes` — new or changed WebSocket events, if applicable
     - `### Audit Log Event Changes` — new or changed audit log events
     - `### Go Version` — Always include this section. The Go version content will be injected automatically — output only this heading with no content beneath it.
-    - `### Open Source Components` — open source component additions or removals. Format each item as: "Added ``<package>`` to <repo_url>." or "Removed ``<package>`` from <repo_url>." Example: "Added ``x/text`` to https://github.com/orlu/orlu/." Only include if there are relevant notes.
+    - `### Open Source Components` — open source component additions or removals. Format each item as: "Added ``<package>`` to <repo_url>." or "Removed ``<package>`` from <repo_url>." Example: "Added ``x/text`` to https://github.com/mattermost/mattermost/." Only include if there are relevant notes.
     - `### Security` — security-related fixes not already covered under Bug Fixes
     - `### Contributors` — contributor acknowledgements. Only include if the raw notes contain contributor information; otherwise omit this section entirely (it is usually added manually after generation).
 
@@ -408,7 +408,7 @@ def main():
     heading = (
         f"## Release {version_short} - "
         f"[{release_label}]"
-        f"(https://docs.orlu.com/product-overview/release-policy.html#release-types)"
+        f"(https://docs.mattermost.com/product-overview/release-policy.html#release-types)"
         f" \\{{#{anchor_slug}}}"
     )
 
@@ -436,7 +436,7 @@ def main():
         if not blog_url:
             # Auto-construct short URL (no patch suffix): v11.6.0 → orlu-v11-6-is-now-available
             version_slug = re.sub(r"-\d+$", "", VERSION.lstrip("v").replace(".", "-"))
-            blog_url = f"https://orlu.com/blog/orlu-v{version_slug}-is-now-available/"
+            blog_url = f"https://mattermost.com/blog/mattermost-v{version_slug}-is-now-available/"
             print(f"ℹ️  No blog post URL provided — using auto-constructed URL: {blog_url}")
         # Format as a Markdown link matching existing changelog style: [this blog post](url)
         blog_link = f"[this blog post]({blog_url})"

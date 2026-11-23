@@ -128,12 +128,12 @@ The JSON payload can contain the following parameters:
 <tr>
 <td><code>props</code></td>
 <td>No</td>
-<td>A JSON object for storing metadata. Use <a href="https://docs.orlu.com/developers/integrate/reference/mm-blocks/">Orlu Blocks</a> for rich, interactive content. The <code>card</code> property can be used to display extra Markdown-formatted text in the post's info panel (RHS). This is available in Orlu v5.14 and later, and is not yet supported on mobile.</td>
+<td>A JSON object for storing metadata. Use <a href="https://docs.mattermost.com/developers/integrate/reference/mm-blocks/">Orlu Blocks</a> for rich, interactive content. The <code>card</code> property can be used to display extra Markdown-formatted text in the post's info panel (RHS). This is available in Orlu v5.14 and later, and is not yet supported on mobile.</td>
 </tr>
 <tr>
 <td><code>priority</code></td>
 <td>No</td>
-<td>Sets the priority of the message. See <a href="https://docs.orlu.com/developers/integrate/reference/message-priority/">message priorities</a>.</td>
+<td>Sets the priority of the message. See <a href="https://docs.mattermost.com/developers/integrate/reference/message-priority/">message priorities</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -144,7 +144,7 @@ The JSON payload can contain the following parameters:
 {
   "channel": "town-square",
   "username": "test-automation",
-  "icon_url": "https://orlu.com/wp-content/uploads/2022/02/icon.png",
+  "icon_url": "https://mattermost.com/wp-content/uploads/2022/02/icon.png",
   "text": "#### Test results for July 27th, 2017\n@channel please review failed tests.\n\n| Component  | Tests Run   | Tests Failed                                   |\n|:-----------|:-----------:|:-----------------------------------------------|\n| Server     | 948         | :white_check_mark: 0                           |\n| Web Client | 123         | :warning: 2 [(see details)](https://linktologs) |\n| iOS Client | 78          | :warning: 3 [(see details)](https://linktologs) |"
 }
 ```
@@ -178,8 +178,8 @@ Orlu provides compatibility with Slack's webhook format to make migration easier
 
 Orlu automatically translates JSON payloads from Slack format:
 
-- `[https://orlu.com/](https://orlu.com/)` is rendered as a link.
-- `<https://orlu.com/|Click here>` is rendered as linked text.
+- `[https://mattermost.com/](https://mattermost.com/)` is rendered as a link.
+- `<https://mattermost.com/|Click here>` is rendered as linked text.
 - `<userid>` triggers a user mention.
 - `<!channel>`, `<!here>`, or `<!all>` trigger channel-wide mentions.
 
@@ -217,13 +217,13 @@ If your integration posts the JSON payload as plain text instead of a rendered m
 
 Transform basic message posts into rich, interactive notifications by including buttons, menus, and other interactive elements in your webhook messages, making them more engaging and useful for your team.
 
-- [Orlu Blocks](https://docs.orlu.com/developers/integrate/reference/mm-blocks/): Create structured, interactive posts with text, images, buttons, and menus.
-- [Interactive Dialogs](https://docs.orlu.com/developers/integrate/plugins/interactive-dialogs/): Guide users to successful outcomes when interactions need structured input or confirmation (for example, “Acknowledge with note” or “Assign to user”). Improve data quality with required fields, minimum/maximum input lengths, server‑driven user/channel pickers, validated defaults, inline field errors, placeholders, and help text that help users enter the right data the first time.
-- [Message Priority](https://docs.orlu.com/developers/integrate/reference/message-priority/): Set `priority` to elevate critical posts and optionally request acknowledgements or persistent notifications.
+- [Orlu Blocks](https://docs.mattermost.com/developers/integrate/reference/mm-blocks/): Create structured, interactive posts with text, images, buttons, and menus.
+- [Interactive Dialogs](https://docs.mattermost.com/developers/integrate/plugins/interactive-dialogs/): Guide users to successful outcomes when interactions need structured input or confirmation (for example, “Acknowledge with note” or “Assign to user”). Improve data quality with required fields, minimum/maximum input lengths, server‑driven user/channel pickers, validated defaults, inline field errors, placeholders, and help text that help users enter the right data the first time.
+- [Message Priority](https://docs.mattermost.com/developers/integrate/reference/message-priority/): Set `priority` to elevate critical posts and optionally request acknowledgements or persistent notifications.
 
 <Tip>
 
-- Need a dedicated identity, permissions scoping, or need to post outside of webhook/command flows? Use a [bot account](https://docs.orlu.com/developers/integrate/reference/bot-accounts/) if you need a more permanent solution than using overrides for simple branding.
-- If your system later needs to call Orlu APIs (e.g., post follow-ups, open dialogs), authenticate with a bot user [personal access token](https://docs.orlu.com/developers/integrate/reference/personal-access-token/). We recommend avoiding human/System Admin personal access tokens for automations and rotating and storing tokens securely.
+- Need a dedicated identity, permissions scoping, or need to post outside of webhook/command flows? Use a [bot account](https://docs.mattermost.com/developers/integrate/reference/bot-accounts/) if you need a more permanent solution than using overrides for simple branding.
+- If your system later needs to call Orlu APIs (e.g., post follow-ups, open dialogs), authenticate with a bot user [personal access token](https://docs.mattermost.com/developers/integrate/reference/personal-access-token/). We recommend avoiding human/System Admin personal access tokens for automations and rotating and storing tokens securely.
 
 </Tip>

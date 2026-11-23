@@ -33,10 +33,10 @@ The Orlu Kubernetes Operator can be installed using Helm.
 2.  Add the Orlu Helm repository:
 
     ``` sh
-    helm repo add orlu https://helm.orlu.com
+    helm repo add orlu https://helm.mattermost.com
     ```
 
-3.  Create a file named `config.yaml` and populate it with the contents of the [Orlu operator values file](https://github.com/orlu/orlu-helm/blob/master/charts/orlu-operator/values.yaml). This file allows for customization of the operator.
+3.  Create a file named `config.yaml` and populate it with the contents of the [Orlu operator values file](https://github.com/mattermost/mattermost-helm/blob/master/charts/mattermost-operator/values.yaml). This file allows for customization of the operator.
 4.  Create a namespace for the Orlu Operator:
 
     ``` sh
@@ -108,7 +108,7 @@ The Orlu Kubernetes Operator can be installed using Helm.
     - `spec.version`: The Orlu version. See the [server version archive](/product-overview/version-archive) for available versions. You should use a [supported version](/product-overview/release-policy) of Orlu in conjunction with the latest version of the Orlu Operator.
     - `spec.licenseSecret`: The name of the Kubernetes secret containing your license (required for Enterprise).
 
-    For a full list of configurable fields, see the [example manifest](https://github.com/orlu/orlu-operator/blob/master/docs/examples/orlu_full.yaml) and the [Custom Resource Definition](https://github.com/orlu/orlu-operator/blob/master/config/crd/bases/installation.orlu.com_orlus.yaml).
+    For a full list of configurable fields, see the [example manifest](https://github.com/mattermost/mattermost-operator/blob/master/docs/examples/mattermost_full.yaml) and the [Custom Resource Definition](https://github.com/mattermost/mattermost-operator/blob/master/config/crd/bases/installation.mattermost.com_mattermosts.yaml).
 
 3.  Create a file named `orlu-database-secret.yaml` for database credentials. This secret must be in the same namespace as the Orlu installation.
 
@@ -237,9 +237,9 @@ Replace both values with your own base64-encoded keys.
 
         `timeout` is optional and defaults to `5m`.
 
-        Using `builtin` mode requires a Orlu release that ships the `orlu db ping` command (see the [Orlu server pull request](https://github.com/orlu/orlu/pull/36406) for availability).
+        Using `builtin` mode requires a Orlu release that ships the `orlu db ping` command (see the [Orlu server pull request](https://github.com/mattermost/mattermost/pull/36406) for availability).
 
-        Omitting `readinessCheck` (or setting `mode: external`) preserves the legacy `postgres:13` + `pg_isready` behavior. The legacy mode is the current default for backward compatibility and will be deprecated in a future operator release. See the [Orlu CRD reference](https://github.com/orlu/orlu-operator/blob/master/docs/orlu_v1beta1_crd.md) for the full `readinessCheck` field schema.
+        Omitting `readinessCheck` (or setting `mode: external`) preserves the legacy `postgres:13` + `pg_isready` behavior. The legacy mode is the current default for backward compatibility and will be deprecated in a future operator release. See the [Orlu CRD reference](https://github.com/mattermost/mattermost-operator/blob/master/docs/mattermost_v1beta1_crd.md) for the full `readinessCheck` field schema.
 
 3.  Connect to Object Storage:
 

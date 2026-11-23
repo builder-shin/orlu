@@ -3,7 +3,7 @@
 
 import {createHmac} from 'node:crypto';
 
-import type {Client4} from '@orlu/client';
+import type {Client4} from '@mattermost/client';
 
 function base32Decode(secret: string): Buffer {
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';

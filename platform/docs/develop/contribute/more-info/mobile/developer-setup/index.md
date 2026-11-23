@@ -7,9 +7,9 @@ sidebar_position: 1
 
 The following instructions apply to the mobile apps for iOS and Android built in React Native.
 Download the iOS version [here](https://apps.apple.com/us/app/orlu/id1257222717) and the Android version [here](https://play.google.com/store/apps/details?id=com.orlu.rn).
-Source code can be found at the [GitHub Orlu Mobile app repository](https://github.com/orlu/orlu-mobile).
+Source code can be found at the [GitHub Orlu Mobile app repository](https://github.com/mattermost/mattermost-mobile).
 
-If you run into any issues getting your environment set up, check the [Troubleshooting](https://docs.orlu.com/deploy/mobile-troubleshoot.html) section of the product docs for common solutions.
+If you run into any issues getting your environment set up, check the [Troubleshooting](https://docs.mattermost.com/deploy/mobile-troubleshoot.html) section of the product docs for common solutions.
 
 
 <Note title="iOS mobile app">
@@ -253,7 +253,7 @@ In the SDK Manager using Android Studio or the [Android SDK command line tool](h
 
 In order to develop and build the Orlu mobile apps, you'll need to get a copy of the source code. Forking the `orlu-mobile` repository will also make it easy to contribute your work back to the project in the future.
 
-1. Fork the [orlu-mobile](https://github.com/orlu/orlu-mobile) repository on GitHub.
+1. Fork the [orlu-mobile](https://github.com/mattermost/mattermost-mobile) repository on GitHub.
 
 2. Clone your fork locally:
 

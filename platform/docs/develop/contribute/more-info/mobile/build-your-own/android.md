@@ -12,7 +12,7 @@ At times, you may want to build your own Orlu mobile app. The most common use ca
 
 ### 1. Package name and source files
 
-* Ensure the package ID of the mobile app remains the same as the one in the original [orlu-mobile GitHub repository](https://github.com/orlu/orlu-mobile) in `com.orlu.rnbeta`.
+* Ensure the package ID of the mobile app remains the same as the one in the original [orlu-mobile GitHub repository](https://github.com/mattermost/mattermost-mobile) in `com.orlu.rnbeta`.
 * Source files for the main package remain under the `android/app/src/main/java/com/orlu/rnbeta` folder.
 
 ### 2. Generate a signing key
@@ -100,7 +100,7 @@ To make it easier to customize your build, we've defined a few environment varia
 ---
 
 <Note title="Note">
-To configure your variables create the file `./orlu-mobile/fastlane/.env` where `.env` is the filename. You can find the sample file `env_vars_example` [here](https://github.com/orlu/orlu-mobile/blob/master/fastlane/env_vars_example).
+To configure your variables create the file `./orlu-mobile/fastlane/.env` where `.env` is the filename. You can find the sample file `env_vars_example` [here](https://github.com/mattermost/mattermost-mobile/blob/master/fastlane/env_vars_example).
 </Note>
 
 

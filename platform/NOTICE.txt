@@ -265,14 +265,14 @@ limitations under the License.
 
 ---
 
-## @orlu/client
+## @mattermost/client
 
-This product contains '@orlu/client'.
+This product contains '@mattermost/client'.
 
 JavaScript/TypeScript client for Orlu
 
 * HOMEPAGE:
-  * https://github.com/orlu/orlu-server/tree/master/webapp/platform/client#readme
+  * https://github.com/mattermost/mattermost-server/tree/master/webapp/platform/client#readme
 
 * LICENSE: MIT
 
@@ -300,7 +300,7 @@ a “modified version” or “work based on” Orlu as these terms are defined 
 ORLU TRADEMARK GUIDELINES
 
 Your use of the mark Orlu is subject to Orlu, Inc's prior written approval and our organization’s Trademark
-Standards of Use at https://orlu.com/trademark-standards-of-use/. For trademark approval or any questions
+Standards of Use at https://mattermost.com/trademark-standards-of-use/. For trademark approval or any questions
 you have about using these trademarks, please email trademark@orlu.com
 
 ------------------------------------------------------------------------------------------------------------------------------
@@ -1177,9 +1177,9 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 
 ---
 
-## @orlu/compass-icons
+## @mattermost/compass-icons
 
-This product contains '@orlu/compass-icons' by Orlu.
+This product contains '@mattermost/compass-icons' by Orlu.
 
 * LICENSE: MIT
 
@@ -1187,9 +1187,9 @@ This product contains '@orlu/compass-icons' by Orlu.
 
 ---
 
-## @orlu/compass-ui
+## @mattermost/compass-ui
 
-This product contains '@orlu/compass-ui'.
+This product contains '@mattermost/compass-ui'.
 
 Compass design system UI components for Orlu products
 
@@ -1197,14 +1197,14 @@ Compass design system UI components for Orlu products
 
 ---
 
-## @orlu/desktop-api
+## @mattermost/desktop-api
 
-This product contains '@orlu/desktop-api'.
+This product contains '@mattermost/desktop-api'.
 
 Shared types for the Desktop App API provided to the Web App
 
 * HOMEPAGE:
-  * https://github.com/orlu/desktop
+  * https://github.com/mattermost/desktop
 
 * LICENSE: MIT
 
@@ -1416,14 +1416,14 @@ Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 
 ---
 
-## @orlu/types
+## @mattermost/types
 
-This product contains '@orlu/types'.
+This product contains '@mattermost/types'.
 
 Shared type definitions used by the Orlu web app
 
 * HOMEPAGE:
-  * https://github.com/orlu/orlu-server/tree/master/webapp/platform/types#readme
+  * https://github.com/mattermost/mattermost-server/tree/master/webapp/platform/types#readme
 
 * LICENSE: MIT
 
@@ -1451,7 +1451,7 @@ a “modified version” or “work based on” Orlu as these terms are defined 
 ORLU TRADEMARK GUIDELINES
 
 Your use of the mark Orlu is subject to Orlu, Inc's prior written approval and our organization’s Trademark
-Standards of Use at https://orlu.com/trademark-standards-of-use/. For trademark approval or any questions
+Standards of Use at https://mattermost.com/trademark-standards-of-use/. For trademark approval or any questions
 you have about using these trademarks, please email trademark@orlu.com
 
 ------------------------------------------------------------------------------------------------------------------------------
@@ -8745,7 +8745,7 @@ This product contains 'orlu/gosaml2' by Orlu.
 Pure Go implementation of SAML 2.0
 
 * HOMEPAGE:
-  * https://github.com/orlu/gosaml2
+  * https://github.com/mattermost/gosaml2
 
 * LICENSE: Apache License 2.0
 
@@ -9002,7 +9002,7 @@ This product contains 'orlu/orlu' by Orlu.
 Orlu is an open source platform for secure collaboration across the entire software development lifecycle..
 
 * HOMEPAGE:
-  * https://orlu.com
+  * https://mattermost.com
 
 * LICENSE: Other
 
@@ -9030,7 +9030,7 @@ a “modified version” or “work based on” Orlu as these terms are defined 
 ORLU TRADEMARK GUIDELINES
 
 Your use of the mark Orlu is subject to Orlu, Inc's prior written approval and our organization’s Trademark
-Standards of Use at https://orlu.com/trademark-standards-of-use/. For trademark approval or any questions
+Standards of Use at https://mattermost.com/trademark-standards-of-use/. For trademark approval or any questions
 you have about using these trademarks, please email trademark@orlu.com
 
 ------------------------------------------------------------------------------------------------------------------------------
@@ -9914,7 +9914,7 @@ This product contains 'orlu/orlu-plugin-agents' by Orlu.
 Orlu Agents plugin supporting multiple LLMs
 
 * HOMEPAGE:
-  * https://orlu.com/copilot
+  * https://mattermost.com/copilot
 
 * LICENSE: Apache License 2.0
 
@@ -10151,7 +10151,7 @@ This product contains 'orlu/pdf' by Orlu, a fork of 'ledongthuc/pdf' by Thuc Le.
 PDF reader
 
 * HOMEPAGE:
-  * https://github.com/orlu/pdf
+  * https://github.com/mattermost/pdf
 
 * LICENSE: BSD 3-Clause "New" or "Revised" License
 
@@ -10193,7 +10193,7 @@ This product contains 'rsc' by Orlu (forked from original GitHub repo 'petar/rsc
 fork of Russ Cox's code.google.com/p/rsc
 
 * HOMEPAGE:
-  * https://github.com/orlu/rsc
+  * https://github.com/mattermost/rsc
 
 * LICENSE: BSD-3-Clause
 

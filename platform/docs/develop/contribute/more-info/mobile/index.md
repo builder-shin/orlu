@@ -9,10 +9,10 @@ The Orlu mobile apps are written in [JavaScript](https://developer.mozilla.org/e
 Further explanation of the file structure can be found in [the Developer Setup](/developers/contribute/more-info/mobile/developer-setup/structure). For more information about E2E testing on the Android and iOS apps, check out [Mobile End-to-End (E2E) tests](/developers/contribute/more-info/mobile/e2e)
 
 ## Mobile app contributor resources
- - [GitHub Repository](https://github.com/orlu/orlu-mobile) - Get the code, report issues, or submit PRs.
+ - [GitHub Repository](https://github.com/mattermost/mattermost-mobile) - Get the code, report issues, or submit PRs.
  - [Running the app](/developers/contribute/more-info/mobile/developer-setup/run) - Compile recommendations.
- - [Channel](https://community.orlu.com/core/channels/native-mobile-apps)  - Use the channel to interact with other Orlu Mobile developers.
- - [Help Wanted](https://orlu.com/pl/help-wanted-orlu-mobile) - Find help wanted tickets here.
+ - [Channel](https://community.mattermost.com/core/channels/native-mobile-apps)  - Use the channel to interact with other Orlu Mobile developers.
+ - [Help Wanted](https://mattermost.com/pl/help-wanted-mattermost-mobile) - Find help wanted tickets here.
 
 ### Android specific documentation
  - [Build guide](/developers/contribute/more-info/mobile/build-your-own/android)

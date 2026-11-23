@@ -1,7 +1,7 @@
 {
   "name": "orlu-api-reference",
   "version": "1.0.0",
-  "description": "This repository holds the API reference documentation for Orlu available at https://developers.orlu.com/api-reference",
+  "description": "This repository holds the API reference documentation for Orlu available at https://developers.mattermost.com/api-reference",
   "main": "index.js",
   "dependencies": {
     "@redocly/cli": "^1.13.0",
@@ -22,11 +22,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/orlu/orlu.git"
+    "url": "https://github.com/mattermost/mattermost.git"
   },
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/orlu/orlu/issues"
+    "url": "https://github.com/mattermost/mattermost/issues"
   }
 }

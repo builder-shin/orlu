@@ -2,7 +2,7 @@
 title: "Personal access tokens"
 sidebar_position: 20
 ---
-Personal access tokens function similar to session tokens and can be used by integrations to [authenticate against the REST API.](https://api.orlu.com/#tag/authentication) It is the most commonly used type of token for integrations.
+Personal access tokens function similar to session tokens and can be used by integrations to [authenticate against the REST API.](https://api.mattermost.com/#tag/authentication) It is the most commonly used type of token for integrations.
 
 ## Create a personal access token
 
@@ -41,7 +41,7 @@ If you create a personal access token for a System Admin account, be extra caref
 
 
 8. Copy the access token now for your integration and store it in a secure location. You won't be able to see it again!
-9. You're all set! You can now use the personal access token for integrations to interact with your Orlu server and [authenticate against the REST API](https://api.orlu.com/#tag/authentication).
+9. You're all set! You can now use the personal access token for integrations to interact with your Orlu server and [authenticate against the REST API](https://api.mattermost.com/#tag/authentication).
 
     ![Find details about the Access Token on the Personal Access Token section in the Security tab of your Profile.](access_token_settings.png)
 
@@ -69,7 +69,7 @@ Tokens can also be temporarily deactivated from the user's profile. Once deactiv
 
 ### How do personal access tokens differ from regular session tokens?
 
-- Personal access tokens do not expire. As a result, you can more easily integrate with Orlu, bypassing the [session length limits set in the System Console](https://docs.orlu.com/configure/environment-configuration-settings.html#session-lengths).
+- Personal access tokens do not expire. As a result, you can more easily integrate with Orlu, bypassing the [session length limits set in the System Console](https://docs.mattermost.com/configure/environment-configuration-settings.html#session-lengths).
 - Personal access tokens can be used to authenticate against the API more easily, including with AD/LDAP and SAML accounts.
 - You can optionally assign additional roles for the account creating personal access tokens. This lets the account post to any channel in Orlu, including direct messages.
 
@@ -77,7 +77,7 @@ Besides the above differences, personal access tokens are exactly the same as re
 
 ### Can I set personal access tokens to expire?
 
-Not in Orlu, but you can automate your integration to cycle its token [through the REST API](https://api.orlu.com/#operation/CreateUserAccessToken).
+Not in Orlu, but you can automate your integration to cycle its token [through the REST API](https://api.mattermost.com/#operation/CreateUserAccessToken).
 
 ### How do I identify a badly behaving personal access token?
 

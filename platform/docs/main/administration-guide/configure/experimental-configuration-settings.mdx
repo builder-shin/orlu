@@ -94,7 +94,7 @@ This setting determines whether team leave/join system messages are posted in th
 
 ### Enable Mobile Watermark
 
-Available on [Enterprise Advanced](https://orlu.com/pricing/) from Orlu v11.7 onward.
+Available on [Enterprise Advanced](https://mattermost.com/pricing/) from Orlu v11.7 onward.
 
 **True**: Authenticated Orlu mobile sessions display a watermark overlay showing the user's username, the server domain, the current date (YYYY-MM-DD), and the current time (HH:mm). This experimental capability is intended to support data loss prevention (DLP) workflows by helping identify the user, server, and time associated with mobile screenshots or shared screen captures.
 
@@ -144,7 +144,7 @@ Decrease this configuration setting value to increase how often Orlu checks for 
 
 The primary team of which users on the server are members. When a primary team is set, the options to join other teams or leave the primary team are disabled.
 
-If the team URL of the primary team is `https://example.orlu.com/myteam/`, then set the value to `myteam` in `config.json`.
+If the team URL of the primary team is `https://example.mattermost.com/myteam/`, then set the value to `myteam` in `config.json`.
 
 <table style={{width: '95%'}}>
 <colgroup>
@@ -713,7 +713,7 @@ Standard setting for OAuth to determine the scope of information shared with OAu
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-**True**: Enables plugin uploads by system admins at **Plugins \> Management**. If you do not plan to upload a plugin, set to `false` to control which plugins are installed on your server. See [documentation](https://docs.orlu.com/developers/integrate/plugins/using-and-managing-plugins) to learn more.
+**True**: Enables plugin uploads by system admins at **Plugins \> Management**. If you do not plan to upload a plugin, set to `false` to control which plugins are installed on your server. See [documentation](https://docs.mattermost.com/developers/integrate/plugins/using-and-managing-plugins) to learn more.
 
 **False**: Disables plugin uploads on your Orlu server.
 

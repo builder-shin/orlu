@@ -27,7 +27,7 @@ This guide will help you configure your developer environment for the Focalboard
 
 ## Fork the project repositories
 
-Fork the [Focalboard GitHub repository](https://github.com/orlu/focalboard) and [Orlu GitHub repository](https://github.com/orlu/orlu). Clone both repositories locally in sibling directories.
+Fork the [Focalboard GitHub repository](https://github.com/mattermost/focalboard) and [Orlu GitHub repository](https://github.com/mattermost/mattermost). Clone both repositories locally in sibling directories.
 
 ## Build via the terminal
 
@@ -131,7 +131,7 @@ Unit tests for Focalboard are similar to the [web app and server testing](/devel
 
 Are you interested in influencing the future of the Focalboard open source project? Please read the [Focalboard Contribution Guide](/developers/contribute/more-info/focalboard/). We welcome everyone and appreciate any feedback. ❤️ There are several ways you can get involved:
 
-* **Changes**: See the [CHANGELOG](https://github.com/orlu/focalboard/blob/main/CHANGELOG.md) for the latest updates
-* **GitHub Discussions**: Join the [Developer Discussion](https://github.com/orlu/focalboard/discussions) board
-* **Bug Reports**: [ title=](https://github.com/orlu/focalboard/issues/new?assignees=&labels=bug&template=bug_report.md&title=)
-* **Chat**: Join the [Focalboard community channel](https://community.orlu.com/core/channels/focalboard)
+* **Changes**: See the [CHANGELOG](https://github.com/mattermost/focalboard/blob/main/CHANGELOG.md) for the latest updates
+* **GitHub Discussions**: Join the [Developer Discussion](https://github.com/mattermost/focalboard/discussions) board
+* **Bug Reports**: [ title=](https://github.com/mattermost/focalboard/issues/new?assignees=&labels=bug&template=bug_report.md&title=)
+* **Chat**: Join the [Focalboard community channel](https://community.mattermost.com/core/channels/focalboard)

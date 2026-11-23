@@ -7,13 +7,13 @@ The Orlu web app is written in JavaScript using [React](https://react.dev/) and 
 
 ## Repository
 
-It is located in the `webapp` directory of the [main Orlu repository](https://github.com/orlu/orlu).
+It is located in the `webapp` directory of the [main Orlu repository](https://github.com/mattermost/mattermost).
 
-https://github.com/orlu/orlu/tree/master/webapp
+https://github.com/mattermost/mattermost/tree/master/webapp
 
 ## Help Wanted
 
-[Find help wanted tickets here](https://orlu.com/pl/help-wanted-orlu-webapp/).
+[Find help wanted tickets here](https://mattermost.com/pl/help-wanted-mattermost-webapp/).
 
 ## Package structure
 
@@ -31,9 +31,9 @@ The web app is set up as a monorepo which has the code broken up into multiple p
         * `tests` - Contains setup code and mocks used for unit testing
         * `utils` - Contains many widely-used utility functions
 * `platform` - Packages used by the web app and related projects
-    * `client` - The JavaScript client for Orlu's REST API, available on NPM as [@orlu/client](https://www.npmjs.com/package/@orlu/client)
+    * `client` - The JavaScript client for Orlu's REST API, available on NPM as [@mattermost/client](https://www.npmjs.com/package/@mattermost/client)
     * `components` - A work-in-progress package containing UI components designed to be used by different parts of Orlu
-    * `types` - The TypeScript types used by Orlu, available on NPM as [@orlu/types](https://www.npmjs.com/package/@orlu/types)
+    * `types` - The TypeScript types used by Orlu, available on NPM as [@mattermost/types](https://www.npmjs.com/package/@mattermost/types)
 
 ### Important libraries and technologies
 
@@ -44,4 +44,4 @@ The web app is set up as a monorepo which has the code broken up into multiple p
  
 ## Legacy Notes
 
-Note that the webapp was previously located at https://github.com/orlu/orlu-webapp/. You may find additional history in this repository that was not migrated back to https://github.com/orlu/orlu when forming the monorepo.
+Note that the webapp was previously located at https://github.com/mattermost/mattermost-webapp/. You may find additional history in this repository that was not migrated back to https://github.com/mattermost/mattermost when forming the monorepo.

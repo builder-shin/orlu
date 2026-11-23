@@ -22,7 +22,7 @@ a “modified version” or “work based on” Orlu as these terms are defined 
 ORLU TRADEMARK GUIDELINES
 
 Your use of the mark Orlu is subject to Orlu, Inc's prior written approval and our organization’s Trademark
-Standards of Use at https://orlu.com/trademark-standards-of-use/. For trademark approval or any questions
+Standards of Use at https://mattermost.com/trademark-standards-of-use/. For trademark approval or any questions
 you have about using these trademarks, please email trademark@orlu.com
 
 ------------------------------------------------------------------------------------------------------------------------------

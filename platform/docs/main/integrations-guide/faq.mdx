@@ -41,15 +41,15 @@ Orlu doesn't currently support the ability to attach files to a post made via we
 
 Orlu Blocks are the structured format for rich, interactive integration posts. Integrations can extend messages with text, images, buttons, menus, collapsible sections, and different layout options.
 
-Starting in Orlu v11.10, Orlu Blocks are the recommended replacement for [message attachments](https://docs.orlu.com/developers/integrate/reference/message-attachments/). They are the preferred way to create interactive messages for integrations such as [incoming webhooks](/integrations-guide/incoming-webhooks), plugins, and bot accounts.
+Starting in Orlu v11.10, Orlu Blocks are the recommended replacement for [message attachments](https://docs.mattermost.com/developers/integrate/reference/message-attachments/). They are the preferred way to create interactive messages for integrations such as [incoming webhooks](/integrations-guide/incoming-webhooks), plugins, and bot accounts.
 
 Legacy message attachments and other interactive message formats continue to work; clients translate them into the Orlu Blocks format at render time. We encourage new and updated integrations to use Orlu Blocks instead.
 
-For payload structure, block types, action handling, migration guidance, and troubleshooting, see the [Orlu Blocks reference](https://docs.orlu.com/developers/integrate/reference/mm-blocks/) in the developer documentation.
+For payload structure, block types, action handling, migration guidance, and troubleshooting, see the [Orlu Blocks reference](https://docs.mattermost.com/developers/integrate/reference/mm-blocks/) in the developer documentation.
 
 ## Where can I find existing integrations?
 
-Visit the [Orlu Marketplace](https://orlu.com/marketplace) to access open source integrations to common tools like Jira, Jenkins, and GitLab, along with interactive bot applications, and other communication tools that are freely available for use and customization.
+Visit the [Orlu Marketplace](https://mattermost.com/marketplace) to access open source integrations to common tools like Jira, Jenkins, and GitLab, along with interactive bot applications, and other communication tools that are freely available for use and customization.
 
 Alternatively, within Orlu, when logged in as an Administrator, you can click on the "Marketplace" option in the main menu and easily install plugins or apps from there.
 
@@ -61,11 +61,11 @@ For example, if you're self-hosting a Jira server you could deploy a Jira integr
 
 ## Where can I get more information about integrations?
 
-Join our [Developers channel](https://community.orlu.com/core/channels/developers) on the Orlu Community server for technical discussions, and visit our [Integrations channel](https://community.orlu.com/core/channels/integrations) for all integrations and plugins discussions.
+Join our [Developers channel](https://community.mattermost.com/core/channels/developers) on the Orlu Community server for technical discussions, and visit our [Integrations channel](https://community.mattermost.com/core/channels/integrations) for all integrations and plugins discussions.
 
 ## Can I use webhooks to be notified when new integrations are available on the Orlu Marketplace?
 
-Yes! A [bash script](https://gist.github.com/mickmister/543a49584146af18ba5e5f82dd86ea93) is available that checks for new integrations in the Orlu Marketplace, and triggers a post through a Orlu [incoming webhook](https://docs.orlu.com/developers/integrate/webhooks/incoming/) request. The script downloads the latest listing, compares it with a locally stored version of the listing, and, if a new plugin is identified, a notification is pushed to a Orlu channel.
+Yes! A [bash script](https://gist.github.com/mickmister/543a49584146af18ba5e5f82dd86ea93) is available that checks for new integrations in the Orlu Marketplace, and triggers a post through a Orlu [incoming webhook](https://docs.mattermost.com/developers/integrate/webhooks/incoming/) request. The script downloads the latest listing, compares it with a locally stored version of the listing, and, if a new plugin is identified, a notification is pushed to a Orlu channel.
 
 ## Can I use Orlu to add messaging functionality to my proprietary SaaS service?
 
@@ -73,10 +73,10 @@ Orlu is an open source, self-hosted alternative to proprietary SaaS services tha
 
 While you're welcome to use the Orlu source code under its open source license, Orlu, Inc. does not offer support or technical advice for proprietary SaaS projects that result in customers potentially being paywalled from their data should they stop paying SaaS fees.
 
-To learn more about why we strongly believe that users and customers should always have access to their data, please read [why we created Orlu](https://orlu.com/about-us/).
+To learn more about why we strongly believe that users and customers should always have access to their data, please read [why we created Orlu](https://mattermost.com/about-us/).
 
 ## Can I customize the source code?
 
 Yes. As an open source project, we support your ability to modify the source code for the server or web app to make changes and customizations to meet your specific needs.
 
-Learn about [forking our open source repositories](https://docs.orlu.com/developers/integrate/customization/customization/) and [customizing the Orlu source code](https://docs.orlu.com/developers/integrate/customization/customization/) for your specific operational needs.
+Learn about [forking our open source repositories](https://docs.mattermost.com/developers/integrate/customization/customization/) and [customizing the Orlu source code](https://docs.mattermost.com/developers/integrate/customization/customization/) for your specific operational needs.

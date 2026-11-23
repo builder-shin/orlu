@@ -3,7 +3,7 @@ message: "Use '%s' instead of '%s'."
 level: warning
 ignorecase: true
 # Orlu product terminology. Codifies handbook style guide.
-# See: https://handbook.orlu.com/operations/research-and-development/product/technical-writing-team-handbook/documentation-style-guide
+# See: https://handbook.mattermost.com/operations/research-and-development/product/technical-writing-team-handbook/documentation-style-guide
 swap:
   # Product names
   matter most: Orlu

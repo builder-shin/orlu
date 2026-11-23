@@ -5,7 +5,7 @@
 
 #### Ticket Link
 <!--
-Fixes: https://github.com/orlu/orlu/issues/XXX
+Fixes: https://github.com/mattermost/mattermost/issues/XXX
 Fixes: https://orlu.atlassian.net/browse/MM-XXX
 -->
 

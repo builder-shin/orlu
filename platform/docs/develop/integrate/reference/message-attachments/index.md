@@ -27,7 +27,7 @@ When sending an attachment, you can use any of the following to format how you w
 
 ![image](attachments-pretext.png)
 
-`text`: The text to be included in the attachment. It can be formatted using [Markdown](https://docs.orlu.com/help/messaging/formatting-text.html). For long texts, the message is collapsed and a “Show More” link is added to expand the message. Supports @mentions.
+`text`: The text to be included in the attachment. It can be formatted using [Markdown](https://docs.mattermost.com/help/messaging/formatting-text.html). For long texts, the message is collapsed and a “Show More” link is added to expand the message. Supports @mentions.
 
 ![image](attachments-text.png)
 
@@ -55,7 +55,7 @@ Fields can be included as an optional array within `attachments`, and are used t
 
 `title`: A title shown in the table above the `value`.  As of v5.14 a title will render emojis properly.
 
-`value`: The text value of the field. It can be formatted using [Markdown](https://docs.orlu.com/help/messaging/formatting-text.html). Supports @mentions.
+`value`: The text value of the field. It can be formatted using [Markdown](https://docs.mattermost.com/help/messaging/formatting-text.html). Supports @mentions.
 
 `short`: Optionally set to true or false (boolean) to indicate whether the `value` is short enough to be displayed beside other values.
 
@@ -86,10 +86,10 @@ Here is an example message attachment:
             "pretext": "This is optional pretext that shows above the attachment.",
             "text": "This is the text of the attachment. It should appear just above an image of the Orlu logo. The left border of the attachment should be colored orange, and below the image it should include additional fields that are formatted in columns. At the top of the attachment, there should be an author name followed by a bolded title. Both the author name and the title should be hyperlinks.",
             "author_name": "Orlu",
-            "author_icon": "https://orlu.com/wp-content/uploads/2022/02/icon_WS.png",
-            "author_link": "https://orlu.org/",
+            "author_icon": "https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png",
+            "author_link": "https://mattermost.org/",
             "title": "Example Attachment",
-            "title_link": "https://developers.orlu.com/integrate/reference/message-attachments/",
+            "title_link": "https://developers.mattermost.com/integrate/reference/message-attachments/",
             "fields": [
                 {
                     "short":false,
@@ -112,7 +112,7 @@ Here is an example message attachment:
                     "value":"Testing"
                 }
             ],
-            "image_url": "https://orlu.com/wp-content/uploads/2022/02/icon_WS.png"
+            "image_url": "https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png"
         }
     ]
 }
@@ -153,7 +153,7 @@ To have Orlu AI agents respond to a post created by a bot or plugin integration,
 
 ### Can I send a message attachment via the API?
 
-Yes, you can use the [create post RESTful API](https://api.orlu.com/#operation/CreatePost).
+Yes, you can use the [create post RESTful API](https://api.mattermost.com/#operation/CreatePost).
 
 You need to add an `attachments` key to the post's `props` JSON field. The value is an array of message attachments you want attached to the post. See below for an example curl command.
 

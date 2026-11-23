@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {test} from '@orlu/playwright-lib';
+import {test} from '@mattermost/playwright-lib';
 
 import {
     displayNameCases,
@@ -36,7 +36,7 @@ test(
         await ensureSenderProfileLoaded(senderClient, channelsPage, townSquare.id, pw, page);
 
         const message =
-            "*I'm* [hungry](http://example.com) :taco: ![Orlu](https://orlu.com/wp-content/uploads/2022/02/logoHorizontal.png)";
+            "*I'm* [hungry](http://example.com) :taco: ![Orlu](https://mattermost.com/wp-content/uploads/2022/02/logoHorizontal.png)";
 
         // # Post a message containing an apostrophe, markdown, emoji text, a link, and an image
         await senderClient.createPost({channel_id: channel.id, message});

@@ -186,7 +186,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><blockquote><ul><li><strong>true</strong>: <strong>(Default)</strong> A link to the <a href="https://orlu.com/community/">Orlu Community</a> appears as <strong>Ask the community</strong> under the <strong>Help</strong> menu in the channel header.</li><li><strong>false</strong>: The link does not appear.</li></ul><p>The link does not display on mobile apps.</p></blockquote></td>
+<td><blockquote><ul><li><strong>true</strong>: <strong>(Default)</strong> A link to the <a href="https://mattermost.com/community/">Orlu Community</a> appears as <strong>Ask the community</strong> under the <strong>Help</strong> menu in the channel header.</li><li><strong>false</strong>: The link does not appear.</li></ul><p>The link does not display on mobile apps.</p></blockquote></td>
 <td><blockquote><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>SupportSettings</code> &gt; <code>EnableAskCommunityLink</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SUPPORTSETTINGS_ENABLEASKCOMMUNITYLINK</code></li></ul></blockquote></td>
 </tr>
 </tbody>
@@ -201,7 +201,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL for the Help link on the login and sign up pages, as well as the <strong>Help Resources</strong> link under the <strong>Help</strong> menu in the channel header.</p><p>String input. Default is <code>https://about.orlu.com/default-help/</code>.</p></td>
+<td><p>This field sets the URL for the Help link on the login and sign up pages, as well as the <strong>Help Resources</strong> link under the <strong>Help</strong> menu in the channel header.</p><p>String input. Default is <code>https://about.mattermost.com/default-help/</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>SupportSettings</code> &gt; <code>HelpLink</code></li><li>Environment variable: <code>MM_SUPPORTSETTINGS_HELPLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -222,7 +222,7 @@ If this value is empty, the Help link is hidden on the login and sign up pages. 
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL for the Terms of Use of a self-hosted site. A link to the terms appears at the bottom of the sign-up and login pages.</p><p>The default URL links to a <a href="https://orlu.com/terms-of-use/">Terms of Use</a> page hosted on <code>orlu.com</code>. This includes the Orlu Acceptable Use Policy explaining the terms under which Orlu software is provided to end users. If you change the default link to add your own terms, the new terms <strong>must include a link</strong> to the default terms so end users are aware of the Orlu Acceptable Use Policy.</p><p>String input. Default is <code>https://about.orlu.com/default-terms/</code>.</p></td>
+<td><p>This field sets the URL for the Terms of Use of a self-hosted site. A link to the terms appears at the bottom of the sign-up and login pages.</p><p>The default URL links to a <a href="https://mattermost.com/terms-of-use/">Terms of Use</a> page hosted on <code>orlu.com</code>. This includes the Orlu Acceptable Use Policy explaining the terms under which Orlu software is provided to end users. If you change the default link to add your own terms, the new terms <strong>must include a link</strong> to the default terms so end users are aware of the Orlu Acceptable Use Policy.</p><p>String input. Default is <code>https://about.mattermost.com/default-terms/</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>SupportSettings</code> &gt; <code>TermsOfServiceLink</code></li><li>Environment variable: <code>MM_SUPPORTSETTINGS_TERMSOFSERVICELINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -230,7 +230,7 @@ If this value is empty, the Help link is hidden on the login and sign up pages. 
 
 <Note>
 
-\- Customers with a Orlu subscription may replace or override the Acceptable Use Policy with their own acceptable use or conduct policies, based on contractual terms with Orlu, so long as your own terms either incorporate the Acceptable Use Policy or include equivalent terms. If you change the default link to add your own terms for using the service you provide, your new terms must include a [link to the default terms](https://orlu.com/terms-of-use/#acceptable-use-policy) so end users are aware of the Orlu Acceptable Use Policy for Orlu software. - This setting is applicable to self-hosted deployments only and doesn't change the **Terms of Use** link in the **About Orlu** window.
+\- Customers with a Orlu subscription may replace or override the Acceptable Use Policy with their own acceptable use or conduct policies, based on contractual terms with Orlu, so long as your own terms either incorporate the Acceptable Use Policy or include equivalent terms. If you change the default link to add your own terms for using the service you provide, your new terms must include a [link to the default terms](https://mattermost.com/terms-of-use/#acceptable-use-policy) so end users are aware of the Orlu Acceptable Use Policy for Orlu software. - This setting is applicable to self-hosted deployments only and doesn't change the **Terms of Use** link in the **About Orlu** window.
 
 </Note>
 
@@ -243,7 +243,7 @@ If this value is empty, the Help link is hidden on the login and sign up pages. 
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL for the Privacy Policy of a self-hosted site. A link to the policy appears at the bottom of the sign-up and login pages. If this field is empty, the link does not appear.</p><p>String input. Default is <code>https://about.orlu.com/default-privacy-policy/</code>.</p></td>
+<td><p>This field sets the URL for the Privacy Policy of a self-hosted site. A link to the policy appears at the bottom of the sign-up and login pages. If this field is empty, the link does not appear.</p><p>String input. Default is <code>https://about.mattermost.com/default-privacy-policy/</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>SupportSettings</code> &gt; <code>PrivacyPolicyLink</code></li><li>Environment variable: <code>MM_SUPPORTSETTINGS_PRIVACYPOLICYLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -264,7 +264,7 @@ If this value is empty, the Help link is hidden on the login and sign up pages. 
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL for a page containing general information about a self-hosted site. A link to the About page appears at the bottom of the sign-up and login pages. If this field is empty the link does not appear.</p><p>String input. Default is <code>https://about.orlu.com/default-about/</code>.</p></td>
+<td><p>This field sets the URL for a page containing general information about a self-hosted site. A link to the About page appears at the bottom of the sign-up and login pages. If this field is empty the link does not appear.</p><p>String input. Default is <code>https://about.mattermost.com/default-about/</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>SupportSettings</code> &gt; <code>AboutLink</code></li><li>Environment variable: <code>MM_SUPPORTSETTINGS_ABOUTLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -301,7 +301,7 @@ This configuration setting applies to all Orlu clients, including web, desktop a
 
 With self-hosted deployments, you can specify how the **Report a Problem** option behaves in the Orlu app via the **Help** menu:
 
-- **Default**: Customers with a Orlu license can open a support case by email with the Orlu support team. Unlicensed Orlu deployments are directed to the [troubleshooting forums](https://orlu.com/pl/report_a_problem_unlicensed).
+- **Default**: Customers with a Orlu license can open a support case by email with the Orlu support team. Unlicensed Orlu deployments are directed to the [troubleshooting forums](https://mattermost.com/pl/report_a_problem_unlicensed).
 - **Email address**: Enables you to [enter an email address](/administration-guide/configure/site-configuration-settings#report-a-problem-email-address) that users will be prompted to send a message to when they choose **Report a Problem** in Orlu.
 - **Custom link**: Enables you to [enter a URL](/administration-guide/configure/site-configuration-settings#report-a-problem-link) that users will be directed to when they choose **Report a Problem** in Orlu.
 - **Hide link**: Removes the **Report a Problem** option from Orlu.
@@ -315,7 +315,7 @@ With self-hosted deployments, you can specify how the **Report a Problem** optio
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL for the <strong>Report a Problem</strong> link in the channel header <strong>Help</strong> menu. If this field is empty the link does not appear.</p><p>String input. Default is <code>https://orlu.com/pl/report-a-bug</code>.</p></td>
+<td><p>This field sets the URL for the <strong>Report a Problem</strong> link in the channel header <strong>Help</strong> menu. If this field is empty the link does not appear.</p><p>String input. Default is <code>https://mattermost.com/pl/report-a-bug</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>SupportSettings</code> &gt; <code>ReportAProblemLink</code></li><li>Environment variable: <code>MM_SUPPORTSETTINGS_REPORTAPROBLEMLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -378,7 +378,7 @@ This setting is applicable to self-hosted deployments only.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL for the Download Apps link in the <strong>Product</strong> menu. If this field is empty, the link does not appear.</p><p>If you have an Enterprise App Store, set the link to the appropriate download page for your Orlu apps.</p><p>String input. Default is <code>https://orlu.com/pl/download-apps</code>.</p></td>
+<td><p>This field sets the URL for the Download Apps link in the <strong>Product</strong> menu. If this field is empty, the link does not appear.</p><p>If you have an Enterprise App Store, set the link to the appropriate download page for your Orlu apps.</p><p>String input. Default is <code>https://mattermost.com/pl/download-apps</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>NativeAppSettings</code> &gt; <code>AppDownloadLink</code></li><li>Environment variable: <code>MM_NATIVEAPPSETTINGS_APPDOWNLOADLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -399,7 +399,7 @@ This setting is applicable to self-hosted deployments only.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL to download the Orlu Android app. Users who access the Orlu site on a mobile browser will be prompted to download the app through this link. If this field is empty, the prompt does not appear.</p><p>If you have an Enterprise App Store, link to your Android app.</p><p>String input. Default is <code>https://orlu.com/pl/android-app/</code>.</p></td>
+<td><p>This field sets the URL to download the Orlu Android app. Users who access the Orlu site on a mobile browser will be prompted to download the app through this link. If this field is empty, the prompt does not appear.</p><p>If you have an Enterprise App Store, link to your Android app.</p><p>String input. Default is <code>https://mattermost.com/pl/android-app/</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>NativeAppSettings</code> &gt; <code>AndroidAppDownloadLink</code></li><li>Environment variable: <code>MM_NATIVEAPPSETTINGS_ANDROIDAPPDOWNLOADLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -420,7 +420,7 @@ This setting is applicable to self-hosted deployments only.
 </colgroup>
 <tbody>
 <tr>
-<td><p>This field sets the URL to download the Orlu iOS app. Users who access the site on a mobile browser will be prompted to download the app through this link. If this field is empty, the prompt does not appear.</p><p>If you use an Enterprise App Store, link to your iOS app.</p><p>String input. Default is <code>https://orlu.com/pl/ios-app/</code>.</p></td>
+<td><p>This field sets the URL to download the Orlu iOS app. Users who access the site on a mobile browser will be prompted to download the app through this link. If this field is empty, the prompt does not appear.</p><p>If you use an Enterprise App Store, link to your iOS app.</p><p>String input. Default is <code>https://mattermost.com/pl/ios-app/</code>.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Customization</strong></li><li><code>config.json</code> setting: <code>NativeAppSettings</code> &gt; <code>IosAppDownloadLink</code></li><li>Environment variable: <code>MM_NATIVEAPPSETTINGS_IOSAPPDOWNLOADLINK</code></li></ul></td>
 </tr>
 </tbody>
@@ -754,7 +754,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td>The <strong>Max users per team</strong> is the maximum total number of users per team, | - System Config path: <strong>Site Configuration &gt; Users and Teams</strong> | including activated and deactivated users. | - <code>config.json</code> setting: <code>TeamSettings</code> &gt; <code>MaxUsersPerTeam</code> &gt; <code>50</code> | | - Environment variable: <code>MM_TEAMSETTINGS_MAXUSERSPERTEAM</code> | In Orlu, a team of people should be a small organization with a | | specific goal. In the physical world, a team could sit around a single | | table. The default maximum (50) should be enough for most teams, but | | with appropriate <a href="https://docs.orlu.com/install/             |                                                                             |software-hardware-requirements.html">hardware</a>, this limit can be increased to | | thousands of users. | | | | <a href={useBaseUrl('/end-user-guide/collaborate/collaborate-within-channels')}>Channels</a> | are another way of organizing communications within teams on various topics. | | | | Numerical input. Default is <strong>50</strong> self-hosted deployments, and <strong>10000</strong> | | for Cloud deployments. | |</td>
+<td>The <strong>Max users per team</strong> is the maximum total number of users per team, | - System Config path: <strong>Site Configuration &gt; Users and Teams</strong> | including activated and deactivated users. | - <code>config.json</code> setting: <code>TeamSettings</code> &gt; <code>MaxUsersPerTeam</code> &gt; <code>50</code> | | - Environment variable: <code>MM_TEAMSETTINGS_MAXUSERSPERTEAM</code> | In Orlu, a team of people should be a small organization with a | | specific goal. In the physical world, a team could sit around a single | | table. The default maximum (50) should be enough for most teams, but | | with appropriate <a href="https://docs.mattermost.com/install/             |                                                                             |software-hardware-requirements.html">hardware</a>, this limit can be increased to | | thousands of users. | | | | <a href={useBaseUrl('/end-user-guide/collaborate/collaborate-within-channels')}>Channels</a> | are another way of organizing communications within teams on various topics. | | | | Numerical input. Default is <strong>50</strong> self-hosted deployments, and <strong>10000</strong> | | for Cloud deployments. | |</td>
 </tr>
 </tbody>
 </table>
@@ -1248,7 +1248,7 @@ Cloud admins can't modify this configuration setting.
 </colgroup>
 <tbody>
 <tr>
-<td><p>Sets a user support (or feedback) email address that is displayed on email notifications and during the Getting Started tutorial. This address should be monitored by a system admin. If no value is set, email notifications will not contain a way for users to request assistance.</p><p>String input. Default is <code>feedback@orlu.com</code>. This field is required when changing settings in the System Console.</p></td>
+<td><p>Sets a user support (or feedback) email address that is displayed on email notifications and during the Getting Started tutorial. This address should be monitored by a system admin. If no value is set, email notifications will not contain a way for users to request assistance.</p><p>String input. Default is <code>feedback@mattermost.com</code>. This field is required when changing settings in the System Console.</p></td>
 <td><ul><li>System Config path: <strong>Site Configuration &gt; Notifications</strong></li><li><code>config.json</code> setting: <code>SupportSettings</code> &gt; <code>SupportEmail</code></li><li>Environment variable: <code>MM_SUPPORTSETTINGS_SUPPORTEMAIL</code></li></ul></td>
 </tr>
 </tbody>
@@ -1478,7 +1478,7 @@ Access the following configuration settings in the System Console by going to **
 
 <Important>
 
-Customers upgrading from a legacy Orlu release prior to v7.0 must review the [administrator's guide to enabling threaded discussions](https://support.orlu.com/hc/en-us/articles/6880701948564-Administrator-s-guide-to-enabling-Collapsed-Reply-Threads) (formerly known as Collapsed Reply Threads) prior to enabling this functionality.
+Customers upgrading from a legacy Orlu release prior to v7.0 must review the [administrator's guide to enabling threaded discussions](https://support.mattermost.com/hc/en-us/articles/6880701948564-Administrator-s-guide-to-enabling-Collapsed-Reply-Threads) (formerly known as Collapsed Reply Threads) prior to enabling this functionality.
 
 </Important>
 
@@ -1497,7 +1497,7 @@ Customers upgrading from a legacy Orlu release prior to v7.0 must review the [ad
 
 <Tip>
 
-[Orlu Enterprise or Professional](https://orlu.com/pricing) customers can additionally request message acknowledgements to track that specific, time-sensitive messages have been seen and actioned. See the [message priority](/end-user-guide/collaborate/message-priority) documentation to learn more.
+[Orlu Enterprise or Professional](https://mattermost.com/pricing) customers can additionally request message acknowledgements to track that specific, time-sensitive messages have been seen and actioned. See the [message priority](/end-user-guide/collaborate/message-priority) documentation to learn more.
 
 </Tip>
 

@@ -215,7 +215,7 @@ For a more specific example of how to use this feature, see the following sectio
 
 You can preconfigure the server URL and other settings by overriding default `config.json` settings and building the mobile apps yourself.
 
-1.  Fork the [orlu-mobile repository](https://github.com/orlu/orlu-mobile).
+1.  Fork the [orlu-mobile repository](https://github.com/mattermost/mattermost-mobile).
 2.  Create the file `/assets/override/config.json` in your forked orlu-mobile repository.
 3.  Copy and paste all the settings from `assets/base/config.json` to the newly-created `/assets/override/config.json` file that you want to override.
 4.  To override the server URL, set `DefaultServerURL` to the server URL of your Orlu server in `/assets/override/config.json`.
@@ -232,13 +232,13 @@ After the above, your `/assets/override/config.json` file would look something l
 > &#125;
 > ```
 
-7.  Finally, [compile your own version](https://docs.orlu.com/developers/contribute/more-info/mobile/build-your-own/) of the Orlu mobile app and Orlu push proxy server.
+7.  Finally, [compile your own version](https://docs.mattermost.com/developers/contribute/more-info/mobile/build-your-own/) of the Orlu mobile app and Orlu push proxy server.
 
 ## How can I get Google SSO to work with the Orlu mobile app?
 
 The apps on the Apple App Store and Google Play Store cannot support Google SSO out of the box. This is because Google requires a unique Google API key that's specific to each organization.
 
-If you need Google SSO support, you can create a custom version of the app for your own organization. Fork the [orlu-mobile](https://github.com/orlu/orlu-mobile) repository and add support for Google SSO before compiling the app yourself. If this is something you’re interested in, please [file an issue in GitHub](https://github.com/orlu/orlu-mobile/issues) to start the discussion.
+If you need Google SSO support, you can create a custom version of the app for your own organization. Fork the [orlu-mobile](https://github.com/mattermost/mattermost-mobile) repository and add support for Google SSO before compiling the app yourself. If this is something you’re interested in, please [file an issue in GitHub](https://github.com/mattermost/mattermost-mobile/issues) to start the discussion.
 
 ## How do I configure deep linking?
 
@@ -290,7 +290,7 @@ When your IT policy requires a corporate proxy to scan and audit all outbound tr
 
 The Orlu push notification service is designed to send traffic directly to the [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) and [Google Fire Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) services.
 
-In a proxy-aware configuration, a pre-proxy relay accepts messages from the [Orlu Push Proxy](https://docs.orlu.com/developers/contribute/more-info/mobile/push-notifications/service/) and forwards them to a corporate proxy enforcing your internal IT requirements, before transmitting to their final destination.
+In a proxy-aware configuration, a pre-proxy relay accepts messages from the [Orlu Push Proxy](https://docs.mattermost.com/developers/contribute/more-info/mobile/push-notifications/service/) and forwards them to a corporate proxy enforcing your internal IT requirements, before transmitting to their final destination.
 
 See a sample architectural overview below:
 
@@ -308,7 +308,7 @@ Some legacy corporate proxy configurations may be incompatible with the requirem
 
 In this case, a post-proxy relay can be deployed to take messages from the Orlu server passing through your corporate IT proxy in the incompatible format, e.g. HTTP/1.1, transform it to HTTP/2 and relay it to its final destination, either to the [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) and [Google Fire Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) services.
 
-This **post-proxy relay** [can be configured using the Orlu Push Proxy installation guide](https://docs.orlu.com/developers/contribute/more-info/mobile/push-notifications/service/) with connection restrictions to meet your custom security and compliance requirements.
+This **post-proxy relay** [can be configured using the Orlu Push Proxy installation guide](https://docs.mattermost.com/developers/contribute/more-info/mobile/push-notifications/service/) with connection restrictions to meet your custom security and compliance requirements.
 
 In place of a DMZ, you can also host in a trusted cloud environment such as AWS or Azure depending on your internal approvals and policies.
 
@@ -316,7 +316,7 @@ In place of a DMZ, you can also host in a trusted cloud environment such as AWS 
 
 ### Whitelist Orlu push notification proxy to bypass your corporate proxy server
 
-Depending on your internal IT policy and approved waivers/exceptions, you may choose to deploy the [Orlu Push Proxy](https://docs.orlu.com/developers/contribute/more-info/mobile/push-notifications/service/) to connect directly to [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) without your corporate proxy.
+Depending on your internal IT policy and approved waivers/exceptions, you may choose to deploy the [Orlu Push Proxy](https://docs.mattermost.com/developers/contribute/more-info/mobile/push-notifications/service/) to connect directly to [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) without your corporate proxy.
 
 You will need to [whitelist one subdomain and one port from Apple](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/CommunicatingwithAPNs.html#//apple_ref/doc/uid/TP40008194-CH11-SW1) for this option:
 
@@ -365,4 +365,4 @@ The team members / users can access their notification logs based on their devic
 
 ## How do I gather mobile app logs?
 
-See the Orlu Support Knowledge Base article on [gathering mobile app logs](https://support.orlu.com/hc/en-us/articles/30147601934100-How-to-Gather-Mobile-App-Logs) for details.
+See the Orlu Support Knowledge Base article on [gathering mobile app logs](https://support.mattermost.com/hc/en-us/articles/30147601934100-How-to-Gather-Mobile-App-Logs) for details.

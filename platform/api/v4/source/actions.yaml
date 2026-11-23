@@ -6,7 +6,7 @@
       description: >
         Open an interactive dialog using a trigger ID provided by a slash
         command, or some other action payload. See
-        https://docs.orlu.com/developer/interactive-dialogs.html for more
+        https://docs.mattermost.com/developer/interactive-dialogs.html for more
         information on interactive dialogs.
 
 
@@ -53,7 +53,7 @@
                       type: array
                       description: >
                         Input elements, see
-                        https://docs.orlu.com/developer/interactive-dialogs.html#elements.
+                        https://docs.mattermost.com/developer/interactive-dialogs.html#elements.
                         Supported element types include `text`, `textarea`, `select`,
                         `radio`, `bool`, `checkbox_group`, `checkbox_matrix`, and
                         `action_button`.
@@ -121,7 +121,7 @@
       summary: Submit a dialog
       description: >
         Endpoint used by the Orlu clients to submit a dialog. See
-        https://docs.orlu.com/developer/interactive-dialogs.html for more
+        https://docs.mattermost.com/developer/interactive-dialogs.html for more
         information on interactive dialogs.
 
         __Minimum server version: 5.6__
@@ -213,7 +213,7 @@
       summary: Lookup dialog elements
       description: >
         Endpoint used by the Orlu clients to lookup dynamic dialog
-        elements. See https://docs.orlu.com/developer/interactive-dialogs.html
+        elements. See https://docs.mattermost.com/developer/interactive-dialogs.html
         for more information on interactive dialogs.
 
         __Minimum server version: 11.0__
@@ -311,7 +311,7 @@
         generates a new trigger ID and forwards the button's context to the
         integration URL; the integration can then open a child (stacked) dialog
         with that trigger ID. See
-        https://docs.orlu.com/developer/interactive-dialogs.html for more
+        https://docs.mattermost.com/developer/interactive-dialogs.html for more
         information on interactive dialogs.
 
 

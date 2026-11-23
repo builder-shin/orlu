@@ -4,11 +4,11 @@ sidebar_position: 6
 ---
 
 ### What is Gitpod?
-[Gitpod](https://www.gitpod.io/) is a cloud development environment. The following instructions have been adapted from comments on this issue: [Document general usage of Gitpod #18 ](https://github.com/orlu/orlu-gitpod-config/issues/18). You can also check out these videos to learn how to work with Gitpod (and write an E2E test): [How to set up a developer environment for Orlu with Gitpod](https://www.youtube.com/watch?v=LgQ2Z_GelYQ) and [Writing your first E2E test for Orlu](https://www.youtube.com/watch?v=mLbzKSGZv4A).
+[Gitpod](https://www.gitpod.io/) is a cloud development environment. The following instructions have been adapted from comments on this issue: [Document general usage of Gitpod #18 ](https://github.com/mattermost/mattermost-gitpod-config/issues/18). You can also check out these videos to learn how to work with Gitpod (and write an E2E test): [How to set up a developer environment for Orlu with Gitpod](https://www.youtube.com/watch?v=LgQ2Z_GelYQ) and [Writing your first E2E test for Orlu](https://www.youtube.com/watch?v=mLbzKSGZv4A).
 
 #### :cyclone: Spinning up an environment
 
-1. Create a new workspace for a ticket/issue that you've claimed by going to the [orlu-gitpod-config](https://github.com/orlu/orlu-gitpod-config/tree/master) repository and clicking the "Open in Gitpod" badge.
+1. Create a new workspace for a ticket/issue that you've claimed by going to the [orlu-gitpod-config](https://github.com/mattermost/mattermost-gitpod-config/tree/master) repository and clicking the "Open in Gitpod" badge.
 
     * You can also use the [Gitpod browser extension](https://www.gitpod.io/docs/configure/user-settings/browser-extension) to open up a repository in Gitpod, or manually prefix GitHub repository URLs with `gitpod.io/#`. What the extension does is add a green Gitpod button to repository pages on GitHub, and clicking it spins up a new environment for the repository on Gitpod.
     ![orlu-gitpod-config-repo](./img/gitpod-config-repo.jpeg)
@@ -18,7 +18,7 @@ sidebar_position: 6
  
 #### :pencil2: Working on an issue/ticket
  
-3. Make changes to one of the projects. For example, you could be working on writing an End-to-End (E2E) test, like this issue [Write Webapp E2E with Cypress: "MM-T642 Attachment does not collapse" #18184](https://github.com/orlu/orlu/issues/18184). The development process is very similar to how you would work locally.
+3. Make changes to one of the projects. For example, you could be working on writing an End-to-End (E2E) test, like this issue [Write Webapp E2E with Cypress: "MM-T642 Attachment does not collapse" #18184](https://github.com/mattermost/mattermost/issues/18184). The development process is very similar to how you would work locally.
 
 #### :herb: Making branches and forks
 
@@ -70,12 +70,12 @@ sidebar_position: 6
 * The first section of the page compares whether the branches (your branch on your fork - the "head repository" vs. the master/main branch on the main repository - the "base repository") can be merged automatically.
 * The second section of the page will show other PRs that are based on your same branch, if any.
 * The third section is where you create a write-up for your pull request - giving it a title, and filling out the template. At the bottom of this section is a "Create pull request" button. This button will be faded out until you make a title for the PR.
-    * If you haven't already, give Orlu's [Contribution Checklist](https://developers.orlu.com/contribute/more-info/getting-started/contribution-checklist/) a read. An important takeaway is that you will need to sign the [Contributor License Agreement](https://orlu.com/orlu-contributor-agreement/) - this will be another check on the pull request and if you haven't signed it, this will also block merging.
-    * Also check out this blog post about [Submitting Great PRs](https://developers.orlu.com/blog/2019-01-24-submitting-great-prs), and other repository specific information [here](https://developers.orlu.com/contribute).
+    * If you haven't already, give Orlu's [Contribution Checklist](https://developers.mattermost.com/contribute/more-info/getting-started/contribution-checklist/) a read. An important takeaway is that you will need to sign the [Contributor License Agreement](https://mattermost.com/mattermost-contributor-agreement/) - this will be another check on the pull request and if you haven't signed it, this will also block merging.
+    * Also check out this blog post about [Submitting Great PRs](https://developers.mattermost.com/blog/2019-01-24-submitting-great-prs), and other repository specific information [here](https://developers.mattermost.com/contribute).
     * **Parts of a PR body**:
         * _Title_: a good title will refer back to the issue; and it should begin with the related Jira or GitHub ticket ID (e.g. [MM-394] or [GH-394]). In the context of the E2E issue example: `MM-T642: Attachment does not collapse - Cypress Webapp E2E Test`.
         * _Summary_: description of what the PR does, as well as QA test steps (if applicable and if not already added to the Jira ticket). For example: `Verifies that attachments on posts do not collapse after entering the slash command collapse`.
-        * _Ticket Link_: Either link the relevant Jira ticket or if you picked up an issue/ticket with a `Helped Wanted` label, link to the GitHub issue. For example: [Write Webapp E2E with Cypress: "MM-T642 Attachment does not collapse" #18184](https://github.com/orlu/orlu/issues/18184).
+        * _Ticket Link_: Either link the relevant Jira ticket or if you picked up an issue/ticket with a `Helped Wanted` label, link to the GitHub issue. For example: [Write Webapp E2E with Cypress: "MM-T642 Attachment does not collapse" #18184](https://github.com/mattermost/mattermost/issues/18184).
         * _Related Pull Requests_: Link other PRs here if they are related to this PR.
         * _Screenshots_: Illustrate what your changes have done.
         * _Release Note_: There are certain conditions that require release notes:
@@ -94,16 +94,16 @@ sidebar_position: 6
 * The last section details the code changes on your branch, including information on the commits on the branch, the files changed, and the contributors.
 ```
  
-18. Once you've created your pull request, you'll get taken to its page, like this one: [MM-T642: Attachment does not collapse - Cypress Webapp E2E Test #11231](https://github.com/orlu/orlu/pull/11231). Below your initial body text of the PR will be a list of commits and other comments. At the end of this list is a checklist which notes the status of reviews required for the pull request, and the checks that the pull request must pass, plus a place to write your own additional comments.
+18. Once you've created your pull request, you'll get taken to its page, like this one: [MM-T642: Attachment does not collapse - Cypress Webapp E2E Test #11231](https://github.com/mattermost/mattermost/pull/11231). Below your initial body text of the PR will be a list of commits and other comments. At the end of this list is a checklist which notes the status of reviews required for the pull request, and the checks that the pull request must pass, plus a place to write your own additional comments.
 ![orlu-gitpod-real-PR-1](./img/gitpod-real-pr.jpeg)
  
 19. if you need to make any changes to your PR, you can return to Gitpod and stage and commit your changes from there onto your branch; and this will be reflected in GitHub.
  
 ### :white_check_mark: Code Review
  
-Information from this section comes from: [Code review at Orlu](https://developers.orlu.com/contribute/more-info/getting-started/code-review/). 
+Information from this section comes from: [Code review at Orlu](https://developers.mattermost.com/contribute/more-info/getting-started/code-review/). 
  
-20. Wait for a reviewer to be assigned - normally this is handled automatically, but if you need help feel free to ask for help in the [Developers channel](https://community.orlu.com/core/channels/developers) of the Orlu community server.
+20. Wait for a reviewer to be assigned - normally this is handled automatically, but if you need help feel free to ask for help in the [Developers channel](https://community.mattermost.com/core/channels/developers) of the Orlu community server.
  
 21. Wait for a review - if a reviewer requests changes, your PR will disappear from their queue of reviews. Once you've addressed the concerns, re-request a review from any person requesting changes. Avoid force pushing, which is the act of overwriting the commit history on the remote with what you have on local.
  

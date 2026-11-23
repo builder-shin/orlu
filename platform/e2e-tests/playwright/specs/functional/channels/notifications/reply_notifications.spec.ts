@@ -2,10 +2,10 @@
 // See LICENSE.txt for license information.
 
 import type {Page} from '@playwright/test';
-import type {Channel} from '@orlu/types/channels';
-import {CollapsedThreads} from '@orlu/types/config';
-import type {Team} from '@orlu/types/teams';
-import type {UserProfile, UserNotifyProps} from '@orlu/types/users';
+import type {Channel} from '@mattermost/types/channels';
+import {CollapsedThreads} from '@mattermost/types/config';
+import type {Team} from '@mattermost/types/teams';
+import type {UserProfile, UserNotifyProps} from '@mattermost/types/users';
 
 import {
     duration,
@@ -14,7 +14,7 @@ import {
     type ChannelsPage,
     type PlaywrightClient4,
     type PlaywrightExtended,
-} from '@orlu/playwright-lib';
+} from '@mattermost/playwright-lib';
 
 test.describe('Reply notifications', () => {
     let adminClient: PlaywrightClient4;

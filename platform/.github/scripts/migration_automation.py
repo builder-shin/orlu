@@ -47,11 +47,11 @@ MODEL = "claude-sonnet-4-6"
 # that is by design.  To pin to a specific revision instead, replace "main"
 # with a commit SHA (e.g. "/abc1234/plugins/...").
 MARKETPLACE_BASE = (
-    "https://raw.githubusercontent.com/orlu/orlu-ai-marketplace"
+    "https://raw.githubusercontent.com/mattermost/mattermost-ai-marketplace"
     "/main/plugins/review-migration/skills/review-migration"
 )
 MM_GUIDE_URL = (
-    "https://developers.orlu.com/contribute/more-info/server/schema-migration-guide/"
+    "https://developers.mattermost.com/contribute/more-info/server/schema-migration-guide/"
 )
  
 # Retry configuration

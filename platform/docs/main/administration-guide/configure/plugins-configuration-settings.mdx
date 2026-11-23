@@ -46,7 +46,7 @@ Access the following configuration settings in the System Console by going to **
 </colgroup>
 <tbody>
 <tr>
-<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Enables plugins on your Orlu server. See the <a href="https://docs.orlu.com/developers/integrate/plugins/using-and-managing-plugins/">Use plugins with Orlu</a> documentation for details.</li><li><strong>false</strong>: Disables plugins on your Orlu server.</li></ul></td>
+<td><ul><li><strong>true</strong>: <strong>(Default)</strong> Enables plugins on your Orlu server. See the <a href="https://docs.mattermost.com/developers/integrate/plugins/using-and-managing-plugins/">Use plugins with Orlu</a> documentation for details.</li><li><strong>false</strong>: Disables plugins on your Orlu server.</li></ul></td>
 <td><ul><li>System Config path: <strong>Plugins &gt; Plugin Management</strong></li><li><code>config.json</code> setting: <code>PluginSettings</code> &gt; <code>Enable</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_PLUGINSETTINGS_ENABLE</code></li></ul></td>
 </tr>
 </tbody>
@@ -407,7 +407,7 @@ Use this setting as a system admin to confirm calls work as expected. When **fal
 </colgroup>
 <tbody>
 <tr>
-<td><p>The URL to a running <a href="https://github.com/orlu/rtcd">rtcd</a> service instance that will host the calls.</p><p>When set (non empty) all the calls will be handled by this external service.</p><p>This is an optional field. Changing this setting requires a plugin restart to take effect.</p></td>
+<td><p>The URL to a running <a href="https://github.com/mattermost/rtcd">rtcd</a> service instance that will host the calls.</p><p>When set (non empty) all the calls will be handled by this external service.</p><p>This is an optional field. Changing this setting requires a plugin restart to take effect.</p></td>
 <td><ul><li>System Config path: <strong>Plugins &gt; Calls</strong></li><li><code>config.json</code> setting: <code>PluginSettings</code> &gt; <code>Plugins</code> &gt; <code>com.orlu.calls</code> &gt; <code>rtcdserviceurl</code></li><li>Environment variable: <code>MM_CALLS_RTCD_SERVICE_URL</code></li></ul></td>
 </tr>
 </tbody>
@@ -807,7 +807,7 @@ This setting is applicable only to self-hosted deployments.
 
 <Note>
 
-\- This setting is applicable only to self-hosted deployments. - This setting is available starting in plugin version 0.26.2. The model size setting will affect the performance of the job service. Refer to the [performance and scalability recommendations](https://github.com/orlu/calls-offloader/blob/master/docs/performance.md) documentation for more information.
+\- This setting is applicable only to self-hosted deployments. - This setting is available starting in plugin version 0.26.2. The model size setting will affect the performance of the job service. Refer to the [performance and scalability recommendations](https://github.com/mattermost/calls-offloader/blob/master/docs/performance.md) documentation for more information.
 
 </Note>
 
@@ -830,7 +830,7 @@ This setting is applicable only to self-hosted deployments.
 
 <Note>
 
-\- This setting is applicable only to self-hosted deployments. - This setting is available starting in plugin version 0.26.2. The live captions number of transcribers setting will affect the performance of the job service. Refer to the [performance and scalability recommendations](https://github.com/orlu/calls-offloader/blob/master/docs/performance.md) documentation for more information.
+\- This setting is applicable only to self-hosted deployments. - This setting is available starting in plugin version 0.26.2. The live captions number of transcribers setting will affect the performance of the job service. Refer to the [performance and scalability recommendations](https://github.com/mattermost/calls-offloader/blob/master/docs/performance.md) documentation for more information.
 
 </Note>
 
@@ -853,7 +853,7 @@ This setting is applicable only to self-hosted deployments.
 
 <Note>
 
-\- This setting is applicable only to self-hosted deployments. - This setting is available starting in plugin version 0.26.2. The live captions number of threads per transcriber setting will affect the performance of the job service. Refer to the [performance and scalability recommendations](https://github.com/orlu/calls-offloader/blob/master/docs/performance.md) documentation for more information
+\- This setting is applicable only to self-hosted deployments. - This setting is available starting in plugin version 0.26.2. The live captions number of threads per transcriber setting will affect the performance of the job service. Refer to the [performance and scalability recommendations](https://github.com/mattermost/calls-offloader/blob/master/docs/performance.md) documentation for more information
 
 </Note>
 
@@ -1603,7 +1603,7 @@ Orlu for Microsoft Teams enables you to break through siloes in a mixed Orlu and
 
 <Tip>
 
-Download our [Orlu for Microsoft Teams datasheet](https://orlu.com/orlu-for-microsoft-teams-datasheet/) to learn how Orlu helps your organization get more from your Microsoft tools.
+Download our [Orlu for Microsoft Teams datasheet](https://mattermost.com/mattermost-for-microsoft-teams-datasheet/) to learn how Orlu helps your organization get more from your Microsoft tools.
 
 </Tip>
 
@@ -1882,7 +1882,7 @@ When bundling custom plugins:
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-Specify the [Chimera](https://github.com/orlu/chimera) URL used by Orlu plugins to connect with pre-created OAuth applications.
+Specify the [Chimera](https://github.com/mattermost/chimera) URL used by Orlu plugins to connect with pre-created OAuth applications.
 
 <table>
 <colgroup>

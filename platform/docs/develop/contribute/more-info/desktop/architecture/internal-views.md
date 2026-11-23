@@ -17,7 +17,7 @@ These are the internally-managed windows acting as the main user interface point
 
 This is the primary view that encapsulates the core of the Desktop App interface. Most `BrowserView` objects are rendered using this window as their parent, and are affected by the behavior of this window. Most other controls, including the tray icon and taskbar/dock icon, interact with this window, and most of their functionality is tied to it as well.
 
-This window is managed by the `MainWindow` module located at [main/windows/mainWindow](https://github.com/orlu/desktop/blob/master/src/main/windows/mainWindow.ts).
+This window is managed by the `MainWindow` module located at [main/windows/mainWindow](https://github.com/mattermost/desktop/blob/master/src/main/windows/mainWindow.ts).
 
 ##### Hooks
 - `init()`: Creates the `BrowserWindow` object for the Main Window and adds all appropriate listeners.
@@ -31,7 +31,7 @@ This window is managed by the `MainWindow` module located at [main/windows/mainW
 
 This window is created when the user opens **Preferences** from the **File** menu. It contains an interface where the user can change settings specific to the Desktop App client that do not affect their Orlu servers. This window is a child window of the Main Window and will close/hide when the Main Window is closed/hidden.
 
-This window is managed by the `SettingsWindow` module located at [main/windows/settingsWindow](https://github.com/orlu/desktop/blob/master/src/main/windows/settingsWindow.ts).
+This window is managed by the `SettingsWindow` module located at [main/windows/settingsWindow](https://github.com/mattermost/desktop/blob/master/src/main/windows/settingsWindow.ts).
 
 ##### Hooks
 - `show()`: Shows the Settings Window if it exists and will create it if does not. When the window is closed, the `BrowserWindow` object is dereferenced.
@@ -49,7 +49,7 @@ Most of these views exist as they act as augments to the existing interface and 
 
 This is a `BrowserView` that renders over top of external Orlu views that are loading. It is a cosmetic view that avoids the user having a white screen while the application is loading. The view is ephemeral should only be visible while the current external Orlu view is loading.
 
-This view is managed by the `LoadingScreen` module located at [main/views/loadingScreen](https://github.com/orlu/desktop/blob/master/src/main/views/loadingScreen.ts). Its parent is the Main Window.
+This view is managed by the `LoadingScreen` module located at [main/views/loadingScreen](https://github.com/mattermost/desktop/blob/master/src/main/views/loadingScreen.ts). Its parent is the Main Window.
 
 ##### Hooks
 - `show()`: Displays the Loading Screen over top of any other `BrowserView` currently rendered in the Main Window and begins the animation.

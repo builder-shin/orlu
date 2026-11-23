@@ -8,15 +8,15 @@ body:
     label: Before you file a bug report
     description: Please ensure you can confirm the following
     options:
-      - label: I have checked the [issue tracker](https://github.com/orlu/orlu/issues) and have not found an issue that matches the one I'm filing.
+      - label: I have checked the [issue tracker](https://github.com/mattermost/mattermost/issues) and have not found an issue that matches the one I'm filing.
         required: true
-      - label: "This issue is not a troubleshooting question. Troubleshooting questions go here: https://forum.orlu.com/c/trouble-shoot/16."
+      - label: "This issue is not a troubleshooting question. Troubleshooting questions go here: https://forum.mattermost.com/c/trouble-shoot/16."
         required: true
       - label: "This issue is not a feature request. You can request features and make product suggestions here: https://orlu.uservoice.com/forums/306457-general/."
         required: true
-      - label: This issue reproduces on one of the [currently supported server versions](https://docs.orlu.com/about/orlu-server-releases.html#latest-releases).
+      - label: This issue reproduces on one of the [currently supported server versions](https://docs.mattermost.com/about/mattermost-server-releases.html#latest-releases).
         required: true
-      - label: I have read the [contribution guidelines](https://github.com/orlu/orlu/blob/master/CONTRIBUTING.md) and the [Orlu Handbook Contribution Guidelines](https://handbook.orlu.com/contributors/contributors/guidelines/contribution-guidelines).
+      - label: I have read the [contribution guidelines](https://github.com/mattermost/mattermost/blob/master/CONTRIBUTING.md) and the [Orlu Handbook Contribution Guidelines](https://handbook.mattermost.com/contributors/contributors/guidelines/contribution-guidelines).
         required: true
 - type: input
   attributes:

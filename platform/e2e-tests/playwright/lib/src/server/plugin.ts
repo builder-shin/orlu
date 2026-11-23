@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@orlu/client';
-import type {PluginManifest} from '@orlu/types/plugins';
+import type {Client4} from '@mattermost/client';
+import type {PluginManifest} from '@mattermost/types/plugins';
 
 import {aiPluginId, callsPluginId, npsPluginId, playbooksPluginId} from '@/constant';
 

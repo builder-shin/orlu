@@ -51,13 +51,13 @@ If you are seeing this message all the time, and your internet connection seems 
 You can set up an internal server to proxy the connection out of their network to the Orlu Hosted Push Notification Service (HPNS) by following the steps below:
 
 1.  Make sure your proxy server is properly configured to support SSL. Confirm it works by checking the URL at [https://www.digicert.com/help/](https://www.digicert.com/help/).
-2.  Setup a proxy to forward requests to the HPNS URL matching your server's [push notification server location](/administration-guide/configure/push-notification-server-configuration-settings#push-notification-server): `https://global.push.orlu.com`, `https://us.push.orlu.com`, `https://eu.push.orlu.com`, or `https://ap.push.orlu.com`.
+2.  Setup a proxy to forward requests to the HPNS URL matching your server's [push notification server location](/administration-guide/configure/push-notification-server-configuration-settings#push-notification-server): `https://global.push.mattermost.com`, `https://us.push.mattermost.com`, `https://eu.push.mattermost.com`, or `https://ap.push.mattermost.com`.
 3.  In Orlu set **System Console** \> **Notification Settings** \> **Mobile Push** \> **Enable Push Notifications** in prior versions or **System Console \> Environment \> Push Notification Server \> Enable Push Notifications** in versions after 5.12 to "Manually enter Push Notification Service location"
 4.  Enter the URL of your proxy in the **Push Notification Server** field.
 
 <Note>
 
-Depending on how your proxy is configured you may need to add a port number and create a URL like `https://push.internalproxy.com:8000` mapped to your region's HPNS URL, such as `https://us.push.orlu.com`.
+Depending on how your proxy is configured you may need to add a port number and create a URL like `https://push.internalproxy.com:8000` mapped to your region's HPNS URL, such as `https://us.push.mattermost.com`.
 
 </Note>
 
@@ -137,7 +137,7 @@ If you did not receive a push notification when testing push notifications, use 
 
 `[2016/04/21 03:16:44 UTC] [DEBG] Sending push notification to 608xyz0... wi msg of '@accountb: Hello'`
 
-> - If the log message displays, it means a message was sent to the HPNS server and was not received by your mobile app. Please [create a support ticket](https://support.orlu.com/hc/en-us/requests/new) with the subject "HPNS issue" for help from Orlu's Support team.
+> - If the log message displays, it means a message was sent to the HPNS server and was not received by your mobile app. Please [create a support ticket](https://support.mattermost.com/hc/en-us/requests/new) with the subject "HPNS issue" for help from Orlu's Support team.
 > - If the log message does not display, it means no mobile push notification was sent to “Account A”. Please repeat the process starting at step 2 and double-check each step.
 
 <Important>
@@ -150,4 +150,4 @@ If push notifications are not being delivered on the mobile device, confirm that
 
 ## Integration posts (Orlu Blocks) do not render or respond
 
-If buttons, menus, or structured content from an integration post is missing or unresponsive on mobile, see the [Orlu Blocks reference](https://docs.orlu.com/developers/integrate/reference/mm-blocks/) in the developer documentation.
+If buttons, menus, or structured content from an integration post is missing or unresponsive on mobile, see the [Orlu Blocks reference](https://docs.mattermost.com/developers/integrate/reference/mm-blocks/) in the developer documentation.

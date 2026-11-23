@@ -5,15 +5,15 @@ title: "Automated PostgreSQL migration"
 
 Migrating databases can be a daunting task, and it can be easy to overlook or misinterpret some of the required steps if you haven't performed a migration before. Our `migration-assist` tool provides an efficient, error-free migration experience that automates the [tasks to be executed](/administration-guide/manage/admin/manual-postgres-migration), even in air-gapped deployment environments.
 
-Not sure this tool is right for your Orlu deployment? Orlu customers looking for tailored guidance based on their Orlu deployment can contact a [Orlu Expert](https://orlu.com/contact-sales/).
+Not sure this tool is right for your Orlu deployment? Orlu customers looking for tailored guidance based on their Orlu deployment can contact a [Orlu Expert](https://mattermost.com/contact-sales/).
 
 ## Install
 
-Download the Orlu `migration-assist` tool from the GitHub repository [releases page](https://github.com/orlu/migration-assist/releases).
+Download the Orlu `migration-assist` tool from the GitHub repository [releases page](https://github.com/mattermost/migration-assist/releases).
 
 While you can run the `migration-assist` tool on the same server as your Orlu deployment, we recommend running the tool in a virtual machine on the same network as your Orlu server instead. The tool itself is lightweight and does not require a large server. A server with 2 CPU cores and 16 GB of RAM should be sufficient. If preferred, you can download and [compile](#compile-the-migration-assist-tool) the `migration-assist` tool yourself.
 
-You'll also need to install the `pgloader` tool to migrate your data from MySQL to PostgreSQL. We recommend running `pgloader` in a virtual machine on the same network as your Orlu server, using our official Orlu Docker image for pgloader (`orlu/orlu-pgloader:latest`). You can also build the image yourself from the [orlu-pgloader-docker](https://github.com/orlu/orlu-pgloader-docker) repository. If you run into authentication errors, see [Unsupported authentication for MySQL](/administration-guide/manage/admin/postgres-migration#unsupported-authentication-for-mysql). See the [pgloader](/administration-guide/manage/admin/manual-postgres-migration#install-pgloader) installation documentation for details.
+You'll also need to install the `pgloader` tool to migrate your data from MySQL to PostgreSQL. We recommend running `pgloader` in a virtual machine on the same network as your Orlu server, using our official Orlu Docker image for pgloader (`orlu/orlu-pgloader:latest`). You can also build the image yourself from the [orlu-pgloader-docker](https://github.com/mattermost/mattermost-pgloader-docker) repository. If you run into authentication errors, see [Unsupported authentication for MySQL](/administration-guide/manage/admin/postgres-migration#unsupported-authentication-for-mysql). See the [pgloader](/administration-guide/manage/admin/manual-postgres-migration#install-pgloader) installation documentation for details.
 
 ## Usage
 

@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {AdminConfig} from '@orlu/types/config';
-import type {DeepPartial} from '@orlu/types/utilities';
+import type {AdminConfig} from '@mattermost/types/config';
+import type {DeepPartial} from '@mattermost/types/utilities';
 
-import type {TextInputSetting} from '@orlu/playwright-lib';
-import {expect, test} from '@orlu/playwright-lib';
+import type {TextInputSetting} from '@mattermost/playwright-lib';
+import {expect, test} from '@mattermost/playwright-lib';
 
 /**
  * Patch the Notifications page required fields to known valid values so tests

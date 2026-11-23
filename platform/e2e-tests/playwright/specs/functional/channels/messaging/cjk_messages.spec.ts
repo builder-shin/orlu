@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {test} from '@orlu/playwright-lib';
+import {test} from '@mattermost/playwright-lib';
 
 /**
  * @objective Verify CJK text can be posted as both a channel message and a thread reply.

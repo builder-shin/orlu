@@ -13,12 +13,12 @@ Migrating an existing Orlu instance to another using the same deployment method 
 
 ## Migrate from self-hosted to Cloud
 
-When you migrate from self-hosted to Cloud, you'll need to open a ticket with the Orlu Support team so they can assist you with the process. The information below describes the migration process. Before you get started, visit our [Support site](https://support.orlu.com/hc/en-us/requests/new) to open a ticket.
+When you migrate from self-hosted to Cloud, you'll need to open a ticket with the Orlu Support team so they can assist you with the process. The information below describes the migration process. Before you get started, visit our [Support site](https://support.mattermost.com/hc/en-us/requests/new) to open a ticket.
 
 <Important>
 
 - This migration process is only available to customers using paid Orlu editions.
-- We recommend reviewing the knowledge base article on [migrating from self-hosted to Cloud](https://support.orlu.com/hc/en-us/articles/4412503667604-Migrating-from-Self-hosted-Orlu-Instance-to-Cloud-Orlu-Instance) before starting a migration to familiarize yourself with key considerations, required prerequisites, and our guidance on testing your export.
+- We recommend reviewing the knowledge base article on [migrating from self-hosted to Cloud](https://support.mattermost.com/hc/en-us/articles/4412503667604-Migrating-from-Self-hosted-Mattermost-Instance-to-Cloud-Mattermost-Instance) before starting a migration to familiarize yourself with key considerations, required prerequisites, and our guidance on testing your export.
 
 </Important>
 
@@ -118,7 +118,7 @@ Alternatively, you can export the data to an Amazon S3 cloud storage location in
 
 Prior to migrating your data from Cloud, please ensure you have the appropriate permissions within your organization to carry out the data export which may contain sensitive information. Orlu is not liable for any actions taken after the data export.
 
-Moreover, the export process doesn’t include integrations or any custom data. Other aspects of your instance, such as specific security settings and requirements, are also not included. For assistance with migrating additional data and settings, see our support options: [https://orlu.com/support/](https://orlu.com/support/).
+Moreover, the export process doesn’t include integrations or any custom data. Other aspects of your instance, such as specific security settings and requirements, are also not included. For assistance with migrating additional data and settings, see our support options: [https://mattermost.com/support/](https://mattermost.com/support/).
 
 </Note>
 
@@ -129,7 +129,7 @@ Once `mmctl` is authenticated, you can generate the export from the source insta
 Authentication is done with either Orlu login credentials or an authentication token. First, use your administrator credentials to log into the instance with mmctl, replacing <code>example-source-domain.com</code> with the network address of the source instance:
 
 ``` 
-mmctl auth login https://yourdomain.cloud.orlu.com
+mmctl auth login https://yourdomain.cloud.mattermost.com
 ```
 
 You'll be prompted for a username (use your admin user), password, and for a connection name. The connection name can be anything you want, and it's used to identify this set of credentials in the future, for your convenience. Then you will be able to start the export process.
@@ -180,7 +180,7 @@ mmctl export generate-presigned-url r3kcj8yuwbramdt714doafi3oo_export.zip
 <Tip>
 
 - As an alternative to this last step, from your Orlu Cloud web instance, you can retrieve the file download link to the export by using the Orlu slash command `/exportlink [job-id|zip file|latest]`. Use the `latest` option to automatically pull the latest export available, or specify the download link by `job-id` or `zip file`.
-- Orlu v8.1.0-RC1 is required to use the `mmctl export generate-presigned-url` command on a self-hosted Orlu instance. Access the [Orlu Enterprise v8.1.0-RC1 binary](https://releases.orlu.com/8.1.0-rc1/orlu-enterprise-8.1.0-rc1-linux-amd64.tar.gz) or the [Orlu Team Edition v8.1.0-RC1 binary](https://releases.orlu.com/8.1.0-rc1/orlu-team-8.1.0-rc1-linux-amd64.tar.gz).
+- Orlu v8.1.0-RC1 is required to use the `mmctl export generate-presigned-url` command on a self-hosted Orlu instance. Access the [Orlu Enterprise v8.1.0-RC1 binary](https://releases.mattermost.com/8.1.0-rc1/mattermost-enterprise-8.1.0-rc1-linux-amd64.tar.gz) or the [Orlu Team Edition v8.1.0-RC1 binary](https://releases.mattermost.com/8.1.0-rc1/mattermost-team-8.1.0-rc1-linux-amd64.tar.gz).
 
 </Tip>
 
@@ -288,11 +288,11 @@ If you are using email/password authentication, your users must reset their pass
 
 </Note>
 
-If you encounter any issues or problems, [contact our support team](https://orlu.com/support/), or visit the [Orlu Help Center](https://support.orlu.com/).
+If you encounter any issues or problems, [contact our support team](https://mattermost.com/support/), or visit the [Orlu Help Center](https://support.mattermost.com/).
 
 ## Migrate from self-hosted to Cloud
 
-When you migrate from self-hosted to Cloud, you'll need to open a ticket with the Orlu Support team so they can assist you with the process. The information below describes the migration process. Before you get started, visit our [Support site](https://support.orlu.com/hc/en-us/requests/new) to open a ticket.
+When you migrate from self-hosted to Cloud, you'll need to open a ticket with the Orlu Support team so they can assist you with the process. The information below describes the migration process. Before you get started, visit our [Support site](https://support.mattermost.com/hc/en-us/requests/new) to open a ticket.
 
 <Note>
 
@@ -308,7 +308,7 @@ If you are using the email login method, users will need to reset their password
 
 **Plugins**
 
-If you’re using plugins that aren’t listed on the Marketplace, they won’t be included in the export and you won’t have access to them going forward. You can view the list of plugins [in the Support knowledgebase](https://support.orlu.com/hc/en-us/articles/5346624843924-Orlu-Plugin-Marketplace-List-as-of-November-12th-2024).
+If you’re using plugins that aren’t listed on the Marketplace, they won’t be included in the export and you won’t have access to them going forward. You can view the list of plugins [in the Support knowledgebase](https://support.mattermost.com/hc/en-us/articles/5346624843924-Mattermost-Plugin-Marketplace-List-as-of-November-12th-2024).
 
 **Data**
 
@@ -350,7 +350,7 @@ Do not rename the file as the file name is referenced in log files, which are us
 
 </Note>
 
-The Support team will provide you with S3 credentials so you can upload the exported file. Once you’ve uploaded the file, please [contact our support team](https://orlu.com/support/) and let them know.
+The Support team will provide you with S3 credentials so you can upload the exported file. Once you’ve uploaded the file, please [contact our support team](https://mattermost.com/support/) and let them know.
 
 ### Create a new workspace on the Orlu Cloud
 

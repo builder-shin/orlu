@@ -10,7 +10,7 @@ describe("getTestData", () => {
             "orludevelopment/orlu-enterprise-edition:1234567",
         buildNumber: "feature-branch-12345678",
         githubRunUrl:
-            "https://github.com/orlu/orlu/actions/runs/12345678",
+            "https://github.com/mattermost/mattermost/actions/runs/12345678",
     };
 
     describe("Basic JUnit report parsing", () => {
@@ -233,7 +233,7 @@ describe("getTestData", () => {
             const result = await getTestData(reportPath, config);
 
             expect(result.testCycle.description).toContain(
-                "https://github.com/orlu/orlu/actions/runs/12345678",
+                "https://github.com/mattermost/mattermost/actions/runs/12345678",
             );
         });
     });

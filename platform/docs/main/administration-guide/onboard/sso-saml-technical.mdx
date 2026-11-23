@@ -143,7 +143,7 @@ When enabled, SAML synchronization with AD/LDAP occurs in phases:
 
 1.  Get all the current LDAP users from the Orlu database who have `Users.AuthService` set to `ldap`. This is a SQL query issued against the Orlu database: `SELECT * FROM Users WHERE AuthService = 'ldap'`.
 2.  Get all the current SAML users from the Orlu database who have `Users.AuthService` set to `saml`. This is a SQL query issued against the Orlu database: `SELECT * FROM Users WHERE AuthService = 'saml'`.
-3.  Get all the current LDAP users from the LDAP server as defined by `LdapSettings.UserFilter`. This is an [LDAP query](https://github.com/orlu/orlu/blob/master/server/scripts/ldap-check.sh) issued against the LDAP server. Users are retrieved in batches as defined by `LdapSettings.MaxPageSize`.
+3.  Get all the current LDAP users from the LDAP server as defined by `LdapSettings.UserFilter`. This is an [LDAP query](https://github.com/mattermost/mattermost/blob/master/server/scripts/ldap-check.sh) issued against the LDAP server. Users are retrieved in batches as defined by `LdapSettings.MaxPageSize`.
 4.  Update LDAP attributes. For each existing Orlu user retrieved in step 1, attempt to find a match against the list of LDAP users from step 3. To find matches, `Users.AuthData` field of the Orlu user is compared against the `LdapSettings.IdAttribute` LDAP setting.
 
 > - If any attribute of the user has changed, that attribute is copied from the LDAP server and the user is marked as updated.
@@ -160,7 +160,7 @@ When enabled, SAML synchronization with AD/LDAP occurs in phases:
 
 You can obtain the XML file by calling the Orlu RESTful API endpoint at `/api/v4/saml/metadata`.
 
-For other useful SAML API calls, see the [API reference](https://api.orlu.com/#tag/SAML).
+For other useful SAML API calls, see the [API reference](https://api.mattermost.com/#tag/SAML).
 
 ### Can I update user attributes using the API?
 

@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {test} from '@orlu/playwright-lib';
-import type {PlaywrightExtended} from '@orlu/playwright-lib';
+import {test} from '@mattermost/playwright-lib';
+import type {PlaywrightExtended} from '@mattermost/playwright-lib';
 
 /**
  * @objective Verify a system message does not show a user availability status in standard message display.

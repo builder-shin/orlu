@@ -21,7 +21,7 @@ $ xcode-select --install
 ### 2. Bundle ID and entitlements
 
 * Follow the steps 1, 2, and 3 for [Run on iOS Devices](/developers/contribute/more-info/mobile/developer-setup/run#run-on-ios-devices) in the Developer Setup.
-* After configuring the app in the previous step, **ensure** the bundle ID for each target of the mobile app remains the same as the one in the original [orlu-mobile GitHub repository](https://github.com/orlu/orlu-mobile) (`com.orlu.rnbeta`, `com.orlu.rnbeta.OrluShare`, and `com.orlu.rnbeta.NotificationService`).
+* After configuring the app in the previous step, **ensure** the bundle ID for each target of the mobile app remains the same as the one in the original [orlu-mobile GitHub repository](https://github.com/mattermost/mattermost-mobile) (`com.orlu.rnbeta`, `com.orlu.rnbeta.OrluShare`, and `com.orlu.rnbeta.NotificationService`).
 
 ### 3. Code sign
 
@@ -68,7 +68,7 @@ To make it easier to customize your build, we've defined a few environment varia
 ---
 
 <Note title="Note">
-To configure your variables create the file `./orlu-mobile/fastlane/.env` where `.env` is the filename. You can find the sample file `env_vars_example` [here](https://github.com/orlu/orlu-mobile/blob/master/fastlane/env_vars_example).
+To configure your variables create the file `./orlu-mobile/fastlane/.env` where `.env` is the filename. You can find the sample file `env_vars_example` [here](https://github.com/mattermost/mattermost-mobile/blob/master/fastlane/env_vars_example).
 </Note>
 
 

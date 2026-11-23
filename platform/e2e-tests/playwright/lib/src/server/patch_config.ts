@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@orlu/client';
+import type {Client4} from '@mattermost/client';
 
 import {describeLockoutRisk} from './lockout';
 import {resetConfigWith} from './reset_config_with';

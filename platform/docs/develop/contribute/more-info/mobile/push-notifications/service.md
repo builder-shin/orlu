@@ -8,7 +8,7 @@ Now that the app can receive push notifications, we need to make sure that the O
 ### Requirements
 
 - A Linux or FreeBSD box server with at least 1GB of memory.
-- A copy of the [Orlu Push Notification Service](https://github.com/orlu/orlu-push-proxy/releases).
+- A copy of the [Orlu Push Notification Service](https://github.com/mattermost/mattermost-push-proxy/releases).
 - [Custom Android and/or iOS](/developers/contribute/more-info/mobile/build-your-own) Orlu mobile apps.
 - An APNs Auth Key (`.p8`) obtained by following the [iOS Push Notifications guide](/developers/contribute/more-info/mobile/push-notifications/ios).
 - A Firebase Cloud Messaging Server key obtained by following the [Android Push Notifications guide](/developers/contribute/more-info/mobile/push-notifications/android).
@@ -19,12 +19,12 @@ For the sake of making this guide simple we located the files at `/home/ubuntu/o
 
 1. Download the latest Orlu Push Notification Service:
 
-    `wget https://github.com/orlu/orlu-push-proxy/releases/download/vX.X.X/orlu-push-proxy-linux-amd64.tar.gz`  
+    `wget https://github.com/mattermost/mattermost-push-proxy/releases/download/vX.X.X/mattermost-push-proxy-linux-amd64.tar.gz`  
     or  
-    `wget https://github.com/orlu/orlu-push-proxy/releases/download/vX.X.X/orlu-push-proxy-freebsd-amd64.tar.gz` 
+    `wget https://github.com/mattermost/mattermost-push-proxy/releases/download/vX.X.X/mattermost-push-proxy-freebsd-amd64.tar.gz` 
 
 ```text
-In this command, `vX.X.X` refers to the release version you want to download. See [Orlu Push Notification Service releases](https://github.com/orlu/orlu-push-proxy/releases).
+In this command, `vX.X.X` refers to the release version you want to download. See [Orlu Push Notification Service releases](https://github.com/mattermost/mattermost-push-proxy/releases).
 ```
 
 2. If you're upgrading a previous version of the Orlu Push Notification Service make sure to back up your `orlu-push-proxy.json` file before continuing.
@@ -171,4 +171,4 @@ This could also be because you generated a key for the wrong bundle ID. The bund
 
 ### Reporting issues
 
-For issues with repro steps, please report to https://github.com/orlu/orlu/issues
+For issues with repro steps, please report to https://github.com/mattermost/mattermost/issues

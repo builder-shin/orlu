@@ -203,4 +203,4 @@ See the main [README.md](../../README.md#visual-testing) for visual testing guid
 - Review existing tests in `specs/accessibility/` for patterns
 - Check automated scan guidelines for axe-core usage
 - See interaction testing docs for keyboard navigation patterns
-- Ask questions in [~e2e-testing](https://community.orlu.com/core/channels/e2e-testing) channels at Orlu Community.
+- Ask questions in [~e2e-testing](https://community.mattermost.com/core/channels/e2e-testing) channels at Orlu Community.

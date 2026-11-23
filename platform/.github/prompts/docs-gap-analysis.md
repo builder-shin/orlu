@@ -40,7 +40,7 @@ an action:
 
 - `docs/api/reference/**` is generated from the OpenAPI spec at build time
   (`docs-cd.yml` regenerates it from `api/v4/source/` and publishes to
-  https://docs.orlu.com). Changes under `api/v4/source/` are part of this pull
+  https://docs.mattermost.com). Changes under `api/v4/source/` are part of this pull
   request and publish with the site. Note them in `impacts` as already handled if you
   like, but the action is never "edit the generated page" — fix the OpenAPI source.
 - `docs/main/agents/docs/**` is synced from another repository.

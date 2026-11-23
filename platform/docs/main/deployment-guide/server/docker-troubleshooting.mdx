@@ -23,7 +23,7 @@ sudo rm -rf ./volumes
 
 ## TLS and NGINX issues
 
-For an in-depth guide to configuring the TLS certificate and key for NGINX, please refer to [this document in the repository](https://github.com/orlu/docker/blob/main/docs/issuing-letsencrypt-certificate.md).
+For an in-depth guide to configuring the TLS certificate and key for NGINX, please refer to [this document in the repository](https://github.com/mattermost/docker/blob/main/docs/issuing-letsencrypt-certificate.md).
 
 ## Install a different version of Orlu
 
@@ -31,7 +31,7 @@ For an in-depth guide to configuring the TLS certificate and key for NGINX, plea
 
 2.  Run `git pull` to fetch any recent changes to the repository, paying attention to any potential `env.example` changes.
 
-3.  Adjust the `ORLU_IMAGE_TAG` in the `.env` file to point your desired [enterprise](https://hub.docker.com/r/orlu/orlu-enterprise-edition/tags?page=1&ordering=last_updated) or [team](https://hub.docker.com/r/orlu/orlu-team-edition/tags?page=1&ordering=last_updated) image version.
+3.  Adjust the `ORLU_IMAGE_TAG` in the `.env` file to point your desired [enterprise](https://hub.docker.com/r/mattermost/mattermost-enterprise-edition/tags?page=1&ordering=last_updated) or [team](https://hub.docker.com/r/mattermost/mattermost-team-edition/tags?page=1&ordering=last_updated) image version.
 
     <div class="important">
 
@@ -55,10 +55,10 @@ If you experience an unintentional downgrade when using generic `ORLU_IMAGE_TAG=
 
 <Note>
 
-A [pipeline improvement](https://github.com/orlu/orlu/issues/30656) is in progress to ensure that generic `release-x` tags are updated to the latest version from the corresponding release branch. Once this improvement is implemented, the behavior of these tags will be more predictable.
+A [pipeline improvement](https://github.com/mattermost/mattermost/issues/30656) is in progress to ensure that generic `release-x` tags are updated to the latest version from the corresponding release branch. Once this improvement is implemented, the behavior of these tags will be more predictable.
 
 </Note>
 
 ## Upgrading from `orlu-docker`
 
-For an in-depth guide to upgrading from the deprecated [orlu-docker repository](https://github.com/orlu/orlu-docker), please refer to [this document](https://github.com/orlu/docker/blob/main/scripts/UPGRADE.md). For additional help, please refer to [this issue](https://github.com/orlu/orlu-docker/issues/489).
+For an in-depth guide to upgrading from the deprecated [orlu-docker repository](https://github.com/mattermost/mattermost-docker), please refer to [this document](https://github.com/mattermost/docker/blob/main/scripts/UPGRADE.md). For additional help, please refer to [this issue](https://github.com/mattermost/mattermost-docker/issues/489).

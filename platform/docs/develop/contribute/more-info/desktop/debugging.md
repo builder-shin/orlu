@@ -59,7 +59,7 @@ Here are some ways of determining whether this is true:
 - Does the issue reproduce on the browser? Specifically Chrome?
 - Does the issue surround a piece of code on the server/webapp that only applies to the Desktop App? You can check this by seeing if there is a call to `isDesktopApp` in the webapp.
 
-If you have determined that the issue doesn't apply to the Desktop App code base directly, you can file a ticket in the appropriate repository, such as the [server and web app](https://github.com/orlu/orlu) repository.
+If you have determined that the issue doesn't apply to the Desktop App code base directly, you can file a ticket in the appropriate repository, such as the [server and web app](https://github.com/mattermost/mattermost) repository.
 
-If you are having trouble determining where the issue lies, feel free to post in the [Developers: Desktop App](https://community.orlu.com/core/channels/desktop-app) on Orlu Community, or you can file a ticket in the [server and web app](https://github.com/orlu/orlu) repository and it will be triaged and transferred to the appropriate location.
+If you are having trouble determining where the issue lies, feel free to post in the [Developers: Desktop App](https://community.mattermost.com/core/channels/desktop-app) on Orlu Community, or you can file a ticket in the [server and web app](https://github.com/mattermost/mattermost) repository and it will be triaged and transferred to the appropriate location.
 

@@ -23,7 +23,7 @@ Before downgrading the Orlu server, we strongly recommend the following preparat
 > 2.  Back up your application by copying into an archive folder (e.g. `orlu-back-YYYY-MM-DD-HH-mm`). Ensure to copy your Orlu configuration files and any other necessary application files.
 
 2.  Carefully review the Orlu changelog for the version you are downgrading to in order to understand any potential issues or incompatibilities.
-3.  Verify the current schema version of your database using the [orlu db version --all](/administration-guide/manage/command-line-tools#orlu-db-version) command. Also, if you aren't sure about the target schema, you can verify the target schema version (i.e., applied migrations) by checking the public [GitHub repository](https://github.com/orlu/orlu/blob/master/server/channels/db/migrations/migrations.list) (Select the tag for desired version).
+3.  Verify the current schema version of your database using the [orlu db version --all](/administration-guide/manage/command-line-tools#orlu-db-version) command. Also, if you aren't sure about the target schema, you can verify the target schema version (i.e., applied migrations) by checking the public [GitHub repository](https://github.com/mattermost/mattermost/blob/master/server/channels/db/migrations/migrations.list) (Select the tag for desired version).
 
 ## Perform the downgrade
 

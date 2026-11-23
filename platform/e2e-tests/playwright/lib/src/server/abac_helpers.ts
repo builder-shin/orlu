@@ -2,8 +2,8 @@
 // See LICENSE.txt for license information.
 
 import type {Page} from '@playwright/test';
-import type {Client4} from '@orlu/client';
-import type {UserProfile} from '@orlu/types/users';
+import type {Client4} from '@mattermost/client';
+import type {UserProfile} from '@mattermost/types/users';
 
 import {getRandomId, newTestPassword} from '../util';
 
