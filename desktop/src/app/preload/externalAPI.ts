@@ -4,7 +4,7 @@
 import type {IpcRendererEvent} from 'electron';
 import {contextBridge, ipcRenderer, webFrame} from 'electron';
 
-import type {DesktopAPI} from '@orlu/desktop-api';
+import type {DesktopAPI} from '@mattermost/desktop-api';
 
 import {
     NOTIFY_MENTION,

@@ -1,8 +1,8 @@
 <!-- Thank you for contributing a pull request! Here are a few tips to help you:
 
-1. If this is your first contribution, make sure you've read the Contribution Checklist https://developers.orlu.com/contribute/getting-started/contribution-checklist/
-2. Read our blog post about "Submitting Great PRs" https://developers.orlu.com/blog/2019-01-24-submitting-great-prs
-3. Take a look at other repository specific documentation at https://developers.orlu.com/contribute
+1. If this is your first contribution, make sure you've read the Contribution Checklist https://developers.mattermost.com/contribute/getting-started/contribution-checklist/
+2. Read our blog post about "Submitting Great PRs" https://developers.mattermost.com/blog/2019-01-24-submitting-great-prs
+3. Take a look at other repository specific documentation at https://developers.mattermost.com/contribute
 -->
 
 #### Summary
@@ -14,7 +14,7 @@ A brief description of what this pull request does.
 <!--
 If this pull request addresses a Help Wanted ticket, please link the relevant GitHub issue, e.g.
 
-  Fixes https://github.com/orlu/desktop/issues/XXXXX
+  Fixes https://github.com/mattermost/desktop/issues/XXXXX
 
 Otherwise, link the JIRA ticket.
 -->
@@ -25,8 +25,8 @@ Place an '[x]' (no spaces) in all applicable fields. Please remove unrelated fie
 -->
 - [ ] Added or updated unit tests (required for all new features)
 - [ ] Has UI changes
-- [ ] read and understood our [Contributing Guidelines](https://github.com/orlu/desktop/blob/master/CONTRIBUTING.md)
-- [ ] completed [Orlu Contributor Agreement](https://orlu.com/contribute/)
+- [ ] read and understood our [Contributing Guidelines](https://github.com/mattermost/desktop/blob/master/CONTRIBUTING.md)
+- [ ] completed [Orlu Contributor Agreement](https://mattermost.com/contribute/)
 - [ ] executed `npm run lint:js` for proper code formatting
 - [ ] Run E2E tests by adding label `E2E/Run`
 

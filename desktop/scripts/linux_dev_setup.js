@@ -21,7 +21,7 @@ Type=Application
 Icon=orlu-desktop
 StartupWMClass=com.Orlu.Desktop
 Comment=Orlu
-MimeType=x-scheme-handler/orlu-dev;
+MimeType=x-scheme-handler/mattermost-dev;
 Categories=contrib/net;
 `,
         );
@@ -30,13 +30,13 @@ Categories=contrib/net;
         if (!fs.existsSync(defaultsListPath)) {
             fs.writeFileSync(defaultsListPath, '[Default Applications]\n');
         }
-        fs.appendFileSync(defaultsListPath, 'x-scheme-handler/orlu-dev=orlu-desktop-dev.desktop\n');
+        fs.appendFileSync(defaultsListPath, 'x-scheme-handler/mattermost-dev=orlu-desktop-dev.desktop\n');
 
         const mimeCachePath = path.resolve(xdgDir, 'mimeinfo.cache');
         if (!fs.existsSync(mimeCachePath)) {
             fs.writeFileSync(mimeCachePath, '[MIME Cache]\n');
         }
-        fs.appendFileSync(mimeCachePath, 'x-scheme-handler/orlu-dev=orlu-desktop-dev.desktop\n');
+        fs.appendFileSync(mimeCachePath, 'x-scheme-handler/mattermost-dev=orlu-desktop-dev.desktop\n');
 
         console.log('NOTE: You may need to log in and out of your session to ensure that deep linking works correctly.');
     }

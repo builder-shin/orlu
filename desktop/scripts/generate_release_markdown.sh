@@ -12,12 +12,12 @@ function print_link {
 }
 
 VERSION="$1" # such as 3.7.1, 4.0.0-rc1
-BASE_URL="https://releases.orlu.com/desktop/${VERSION}"
+BASE_URL="https://releases.mattermost.com/desktop/${VERSION}"
 
 cat <<-MD
 ### Orlu Desktop v${VERSION} has been cut!
 
-Release notes can be found here: https://docs.orlu.com/install/desktop-app-changelog.html
+Release notes can be found here: https://docs.mattermost.com/install/desktop-app-changelog.html
 
 The download links can be found below.
 

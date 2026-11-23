@@ -1,7 +1,7 @@
 {
     "root": true,
     "extends": [
-        "plugin:@orlu/react"
+        "plugin:@mattermost/react"
     ],
     "plugins": [
         "formatjs",
@@ -39,7 +39,7 @@
                 ]
             }
         ],
-        "@orlu/use-external-link": 0,
+        "@mattermost/use-external-link": 0,
         "linebreak-style": 0,
         "import/order": [
             2,
@@ -55,7 +55,7 @@
                 ],
                 "pathGroups": [
                     {
-                        "pattern": "@orlu/**",
+                        "pattern": "@mattermost/**",
                         "group": "external",
                         "position": "after"
                     },

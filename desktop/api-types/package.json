@@ -1,11 +1,11 @@
 {
-  "name": "@orlu/desktop-api",
+  "name": "@mattermost/desktop-api",
   "version": "6.3.0-2",
   "description": "Shared types for the Desktop App API provided to the Web App",
   "keywords": [
     "orlu"
   ],
-  "homepage": "https://github.com/orlu/desktop",
+  "homepage": "https://github.com/mattermost/desktop",
   "license": "MIT",
   "files": [
     "lib"
@@ -14,7 +14,7 @@
   "types": "lib/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "github:orlu/desktop",
+    "url": "github:mattermost/desktop",
     "directory": "api-types"
   },
   "peerDependencies": {

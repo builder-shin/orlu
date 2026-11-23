@@ -107,7 +107,7 @@ export class ServerInfo {
     private onGetPlugins = (data: Array<{id: string; version: string}>) => {
         this.remoteInfo.hasFocalboard = this.remoteInfo.hasFocalboard || data.some((plugin) => plugin.id === 'focalboard');
         this.remoteInfo.hasPlaybooks = data.some((plugin) => plugin.id === 'playbooks');
-        this.remoteInfo.hasUserSurvey = data.some((plugin) => plugin.id === 'com.orlu.nps');
+        this.remoteInfo.hasUserSurvey = data.some((plugin) => plugin.id === 'com.mattermost.nps');
     };
 
     private onGetSessionAttributesManifest = (data: SAField[]) => {

@@ -336,7 +336,7 @@ describe('app/serverViewState', () => {
             expect(result.status).toBe(URLValidationStatus.Invalid);
         });
 
-        it.each(['Orlu', 'orlu'])('should use the host as the server name when the site name is the default "%s"', async (siteName) => {
+        it.each(['Mattermost', 'orlu'])('should use the host as the server name when the site name is the default "%s"', async (siteName) => {
             ServerInfo.mockImplementation(({url}) => ({
                 pingServer: jest.fn().mockImplementation(() => ({status: 'OK'})),
                 fetchConfigData: jest.fn().mockImplementation(() => ({

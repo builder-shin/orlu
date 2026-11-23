@@ -508,7 +508,7 @@ describe('main/PermissionsManager', () => {
                 {id: 2},
                 'display-capture',
                 cb,
-                {requestingUrl: 'http://anyurl.com/plugins/com.orlu.calls/standalone/widget.html', securityOrigin: 'http://anyurl.com', mediaTypes: ['video']},
+                {requestingUrl: 'http://anyurl.com/plugins/com.mattermost.calls/standalone/widget.html', securityOrigin: 'http://anyurl.com', mediaTypes: ['video']},
             );
             expect(cb).toHaveBeenCalledWith(true);
             expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
@@ -526,7 +526,7 @@ describe('main/PermissionsManager', () => {
                 {id: 2},
                 'display-capture',
                 cb,
-                {requestingUrl: 'http://anyurl.com/plugins/com.orlu.calls/standalone/widget.html', securityOrigin: 'http://anyurl.com', mediaTypes: ['video']},
+                {requestingUrl: 'http://anyurl.com/plugins/com.mattermost.calls/standalone/widget.html', securityOrigin: 'http://anyurl.com', mediaTypes: ['video']},
             );
             expect(cb).toHaveBeenCalledWith(false);
         });

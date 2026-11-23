@@ -122,12 +122,12 @@ describe('main/views/webContentsEvents', () => {
         });
 
         it('should allow navigation when protocol is mailto', () => {
-            willNavigate(event, 'mailto:test@orlu.com');
+            willNavigate(event, 'mailto:test@mattermost.com');
             expect(event.preventDefault).not.toBeCalled();
         });
 
         it('should allow navigation when it isChannelExportUrl', () => {
-            willNavigate(event, 'http://server-1.com/plugins/com.orlu.plugin-channel-export/api/v1/export');
+            willNavigate(event, 'http://server-1.com/plugins/com.mattermost.plugin-channel-export/api/v1/export');
             expect(event.preventDefault).not.toBeCalled();
         });
 

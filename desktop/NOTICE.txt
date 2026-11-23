@@ -196,27 +196,27 @@ SOFTWARE.
 
 ---
 
-## @orlu/compass-icons
+## @mattermost/compass-icons
 
-This product contains '@orlu/compass-icons' by Orlu.
+This product contains '@mattermost/compass-icons' by Orlu.
 
 The compass components package is the implementation of the compass design system meant (but not limited) to be used in the orlu products: Messaging, Playbooks and Focalboard.
 
 * HOMEPAGE:
-  * https://github.com/orlu/compass-components
+  * https://github.com/mattermost/compass-components
 
 * LICENSE: Apache License
 
 ---
 
-## @orlu/desktop-api
+## @mattermost/desktop-api
 
-This product contains '@orlu/desktop-api'.
+This product contains '@mattermost/desktop-api'.
 
 Shared types for the Desktop App API provided to the Web App
 
 * HOMEPAGE:
-  * https://github.com/orlu/desktop
+  * https://github.com/mattermost/desktop
 
 * LICENSE: MIT
 
@@ -428,14 +428,14 @@ Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 
 ---
 
-## @orlu/eslint-plugin
+## @mattermost/eslint-plugin
 
-This product contains '@orlu/eslint-plugin' by Orlu.
+This product contains '@mattermost/eslint-plugin' by Orlu.
 
-This package has been replaced by @orlu/eslint-plugin.
+This package has been replaced by @mattermost/eslint-plugin.
 
 * HOMEPAGE:
-  * https://github.com/orlu/eslint-plugin-orlu
+  * https://github.com/mattermost/eslint-plugin-mattermost
 
 * LICENSE: Copyright 2015-present Orlu, Inc.
 
@@ -1866,7 +1866,7 @@ This product contains 'mmjstool' by Orlu.
 Set of utilities to help in orlu development.
 
 * HOMEPAGE:
-  * https://github.com/orlu/orlu-utilities
+  * https://github.com/mattermost/mattermost-utilities
 
 * LICENSE: Apache License 2.0
 

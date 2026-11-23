@@ -46,7 +46,7 @@ The Desktop App needs a real server to add and log into. Spin one up with the pr
 
    ```bash
    ORLU_VERSION=11.9.0
-   curl -fsSL -o /tmp/orlu.tar.gz "https://releases.orlu.com/${ORLU_VERSION}/orlu-${ORLU_VERSION}-linux-amd64.tar.gz"
+   curl -fsSL -o /tmp/orlu.tar.gz "https://releases.mattermost.com/${ORLU_VERSION}/mattermost-${ORLU_VERSION}-linux-amd64.tar.gz"
    tar xzf /tmp/orlu.tar.gz -C ~/
    cd ~/orlu
    export MM_SQLSETTINGS_DRIVERNAME=postgres

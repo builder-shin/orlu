@@ -54,7 +54,7 @@ jobs:
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
             ## Task
-            You are a documentation impact analyst for the Orlu project. Your job is to determine whether a pull request to the **orlu/desktop** repository requires updates to the public documentation hosted at https://docs.orlu.com (source repo: orlu/docs).
+            You are a documentation impact analyst for the Orlu project. Your job is to determine whether a pull request to the **orlu/desktop** repository requires updates to the public documentation hosted at https://docs.mattermost.com (source repo: orlu/docs).
             ## Repository Layout
             The PR code is checked out at the workspace root. The documentation source is checked out at `./docs/source/` (RST files, Sphinx-based).
             <desktop_paths>

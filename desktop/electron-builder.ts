@@ -60,9 +60,9 @@ const config = {
     ],
     protocols: [
         {
-            name: 'orlu',
+            name: 'mattermost',
             schemes: [
-                'orlu',
+                'mattermost',
             ],
         },
     ],

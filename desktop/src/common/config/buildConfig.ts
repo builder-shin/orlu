@@ -6,7 +6,7 @@ import type {BuildConfig} from 'types/config';
 
 import {DEFAULT_ACADEMY_LINK, DEFAULT_HELP_LINK, DEFAULT_UPGRADE_LINK} from '../../common/constants';
 
-// For detailed guides, please refer to https://docs.orlu.com/deployment/desktop-app-deployment.html
+// For detailed guides, please refer to https://docs.mattermost.com/deployment/desktop-app-deployment.html
 
 /**
  * Build-time configuration. End-users can't change these parameters.
@@ -36,14 +36,14 @@ const buildConfig: BuildConfig = {
     upgradeLink: DEFAULT_UPGRADE_LINK,
     enableServerManagement: false,
     enableUpdateNotifications: true,
-    updateNotificationURL: 'https://releases.orlu.com/desktop',
-    macAppStoreUpdateURL: 'macappstore://apps.apple.com/us/app/orlu-desktop/id1614666244',
+    updateNotificationURL: 'https://releases.mattermost.com/desktop',
+    macAppStoreUpdateURL: 'macappstore://apps.apple.com/us/app/mattermost-desktop/id1614666244',
     windowsStoreUpdateURL: 'ms-windows-store://pdp/?productid=XP8BR8MH3LPKLT',
-    linuxUpdateURL: 'https://docs.orlu.com/deployment-guide/desktop/linux-desktop-install.html',
-    linuxGitHubReleaseURL: 'https://github.com/orlu/desktop/releases/tag',
+    linuxUpdateURL: 'https://docs.mattermost.com/deployment-guide/desktop/linux-desktop-install.html',
+    linuxGitHubReleaseURL: 'https://github.com/mattermost/desktop/releases/tag',
     managedResources: ['trusted'],
     allowedProtocols: [
-        'orlu',
+        'mattermost',
         'ftp',
         'mailto',
         'tel',

@@ -6,7 +6,7 @@ import {ipcMain, nativeTheme, session} from 'electron';
 import isDev from 'electron-is-dev';
 import Joi from 'joi';
 
-import type {Theme} from '@orlu/desktop-api';
+import type {Theme} from '@mattermost/desktop-api';
 
 import popoutMenu from 'app/popoutMenu';
 import WebContentsEventManager from 'app/views/webContentEvents';

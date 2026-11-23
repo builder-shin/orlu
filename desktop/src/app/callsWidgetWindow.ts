@@ -397,7 +397,7 @@ export class CallsWidgetWindow {
         // Need to capture and handle redirects for security.
         this.popOut.webContents.on('will-redirect', (event: Event) => {
             // There's no reason we would allow a redirect from the call's popout. Eventually we may, so revise then.
-            // Note for the future: the code from https://github.com/orlu/desktop/pull/2580 will not work for us.
+            // Note for the future: the code from https://github.com/mattermost/desktop/pull/2580 will not work for us.
             event.preventDefault();
         });
 

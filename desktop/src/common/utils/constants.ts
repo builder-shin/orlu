@@ -28,7 +28,7 @@ export const MINIMUM_WINDOW_HEIGHT = 500;
 // Calls
 export const MINIMUM_CALLS_WIDGET_WIDTH = 284;
 export const MINIMUM_CALLS_WIDGET_HEIGHT = 90;
-export const CALLS_PLUGIN_ID = 'com.orlu.calls';
+export const CALLS_PLUGIN_ID = 'com.mattermost.calls';
 
 export const DOWNLOADS_DROPDOWN_HEIGHT = 360;
 export const DOWNLOADS_DROPDOWN_WIDTH = 280;

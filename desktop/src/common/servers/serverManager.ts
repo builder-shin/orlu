@@ -3,7 +3,7 @@
 
 import EventEmitter from 'events';
 
-import type {Theme} from '@orlu/desktop-api';
+import type {Theme} from '@mattermost/desktop-api';
 
 import {
     SERVER_ADDED,

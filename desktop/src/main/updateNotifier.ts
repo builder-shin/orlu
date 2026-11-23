@@ -233,7 +233,7 @@ export class UpdateNotifier {
     };
 
     private getDownloadURL = (version: string, platformName: string, fileExt: string, archName: string): string => {
-        return `orlu-desktop-${version}-${platformName}-${archName}.${fileExt}`;
+        return `mattermost-desktop-${version}-${platformName}-${archName}.${fileExt}`;
     };
 
     private skipVersion = (): void => {

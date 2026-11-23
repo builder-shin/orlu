@@ -9,23 +9,23 @@ body:
       ## STOP! Before you file a bug report
       Check that the issue is truly a Desktop App issue and not an issue with our Web App. The Desktop App makes use of the Orlu Web App to render Orlu. This repository is for issues with the Desktop App wrapper.
       You can do this by going to your web browser (preferably Chrome) and attempting to reproduce the issue there.
-      If it does, the issue should be reported to the [main Orlu repository](https://github.com/orlu/orlu/issues).
+      If it does, the issue should be reported to the [main Orlu repository](https://github.com/mattermost/mattermost/issues).
 - type: checkboxes
   attributes:
     label: Checks before filing an issue
     description: Please ensure you can confirm the following
     options:
-      - label: This issue doesn't reproduce on web browsers (such as in Chrome). If it does, [issue reports go to the Orlu Server repository](https://github.com/orlu/orlu-server/issues).
+      - label: This issue doesn't reproduce on web browsers (such as in Chrome). If it does, [issue reports go to the Orlu Server repository](https://github.com/mattermost/mattermost-server/issues).
         required: true
-      - label: I have checked the [issue tracker](https://github.com/orlu/desktop/issues) and have not found an issue that matches the one I'm filing. This should include closed issues.
+      - label: I have checked the [issue tracker](https://github.com/mattermost/desktop/issues) and have not found an issue that matches the one I'm filing. This should include closed issues.
         required: true
-      - label: "This issue is not a troubleshooting question. Troubleshooting questions go here: https://forum.orlu.com/c/trouble-shoot/16."
+      - label: "This issue is not a troubleshooting question. Troubleshooting questions go here: https://forum.mattermost.com/c/trouble-shoot/16."
         required: true
-      - label: "This issue is not a feature request. You can request features and make product suggestions here: https://orlu.com/suggestions/."
+      - label: "This issue is not a feature request. You can request features and make product suggestions here: https://mattermost.com/suggestions/."
         required: true
-      - label: This issue reproduces on the most recent [stable version](https://github.com/orlu/desktop/releases/latest), or the most recent [prerelease version](https://github.com/orlu/desktop/releases) of the Orlu Desktop App.
+      - label: This issue reproduces on the most recent [stable version](https://github.com/mattermost/desktop/releases/latest), or the most recent [prerelease version](https://github.com/mattermost/desktop/releases) of the Orlu Desktop App.
         required: true
-      - label: I have read the [contribution guidelines](https://github.com/orlu/desktop/blob/master/CONTRIBUTING.md).
+      - label: I have read the [contribution guidelines](https://github.com/mattermost/desktop/blob/master/CONTRIBUTING.md).
         required: true
 - type: input
   attributes:

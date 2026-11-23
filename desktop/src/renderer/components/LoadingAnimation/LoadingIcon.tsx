@@ -112,7 +112,7 @@ function LoadingAnimation() {
                     className='LoadingAnimation__compass-base-container'
                     mask='url(#LoadingAnimation__base-wipe-mask)'
                 >
-                    {/* orlu: Orlu 나침반 로고 대신 orlu 워드마크를 보여 준다 */}
+                    {/* orlu: 업스트림 나침반 로고 대신 orlu 워드마크를 보여 준다 */}
                     <text
                         x='52'
                         y='52'
