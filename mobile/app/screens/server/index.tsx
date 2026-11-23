@@ -201,7 +201,9 @@ const Server = ({
             launchError,
             launchType,
             license,
-            serverDisplayName: displayName,
+
+            // Auto-connect runs before the displayName state update lands, so fall back to the configured name.
+            serverDisplayName: displayName || LocalConfig.DefaultServerName,
             serverUrl,
             ssoOptions,
             ssoType,
