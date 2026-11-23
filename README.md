@@ -40,6 +40,7 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
 화면에 보이는 이름은 모두 `orlu`다.
 
 - 번역 문구와 소스의 기본 문구(`defaultMessage`, `localizeMessage`)는 [`scripts/rebrand.py`](scripts/rebrand.py)가 바꾼다. 다시 실행해도 안전하고, 새로 들어온 문구만 바뀐다.
+- 데스크톱 앱은 서버 주소를 묻지 않고 `https://orlu.beginbuddy.com`에 바로 연결한다(`desktop/src/common/config/buildConfig.ts`의 `defaultServers`). 서버 추가·편집 메뉴는 껐다(`enableServerManagement: false`). 서버 주소가 바뀌면 이 값을 고치고 앱을 다시 빌드한다.
 - 그 밖의 화면 문구는 손으로 고쳤다: 하드코딩된 사이트 이름 기본값, 저작권 줄, 로그인/로딩 화면 로고, 파비콘·앱 아이콘·메일 로고 이미지(임시로 글자 'orlu'), 서버 기본 사이트 이름(`TeamSettingsDefaultSiteName`), 데스크톱·모바일 앱 표시 이름. upstream 반영 때 이 줄들이 충돌하면 orlu 쪽을 유지한다.
 - 그대로 둔 것
   - 코드 식별자, 패키지·모듈 경로, URL, 헤더 이름, 번들 ID·appId, URL 스킴(`mattermost://`).
