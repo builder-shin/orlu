@@ -11,14 +11,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/orlu/orlu-push-proxy.git"
+    "url": "git+https://github.com/mattermost/mattermost-push-proxy.git"
   },
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/orlu/orlu-push-proxy/issues"
+    "url": "https://github.com/mattermost/mattermost-push-proxy/issues"
   },
-  "homepage": "https://github.com/orlu/orlu-push-proxy#readme",
+  "homepage": "https://github.com/mattermost/mattermost-push-proxy#readme",
   "dependencies": {
     "redoc-cli": "^0.9.9",
     "swagger-cli": "^4.0.4"

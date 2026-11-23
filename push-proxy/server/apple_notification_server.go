@@ -19,8 +19,8 @@ import (
 	"github.com/sideshow/apns2/token"
 	"golang.org/x/net/http2"
 
-	"github.com/orlu/orlu/server/public/model"
-	"github.com/orlu/orlu/server/public/shared/mlog"
+	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/mattermost/mattermost/server/public/shared/mlog"
 )
 
 // Thresholds for how much validity remains before the Apple push certificate

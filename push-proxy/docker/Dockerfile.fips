@@ -1,6 +1,6 @@
 # Build the orlu-push-proxy (FIPS version)
-ARG BUILD_IMAGE=cgr.dev/orlu.com/go-msft-fips:1.24.6
-ARG BASE_IMAGE=cgr.dev/orlu.com/glibc-openssl-fips:15.2
+ARG BUILD_IMAGE=cgr.dev/mattermost.com/go-msft-fips:1.24.6
+ARG BASE_IMAGE=cgr.dev/mattermost.com/glibc-openssl-fips:15.2
 
 FROM ${BUILD_IMAGE} AS builder
 
@@ -39,7 +39,7 @@ RUN make _build-fips-internal TARGET_OS=$TARGETOS TARGET_ARCH=$TARGETARCH \
 FROM ${BASE_IMAGE}
 
 LABEL name="Orlu Push Proxy (FIPS)" \
-  maintainer="sre@orlu.com" \
+  maintainer="sre@mattermost.com" \
   vendor="Orlu" \
   distribution-scope="public" \
   url="https://orlu.dev" \

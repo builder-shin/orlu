@@ -1,6 +1,6 @@
 # Orlu Push Proxy ![CircleCI branch](https://img.shields.io/circleci/project/github/orlu/orlu-push-proxy/master.svg)
 
-See https://developers.orlu.com/contribute/mobile/push-notifications/service/
+See https://developers.mattermost.com/contribute/mobile/push-notifications/service/
 
 ## VoIP push notifications (iOS Calls)
 

@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/orlu/orlu/server/public/model"
+	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	apns "github.com/sideshow/apns2"
 	"github.com/stretchr/testify/assert"
