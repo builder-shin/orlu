@@ -6,7 +6,7 @@ You can read more about GPOs [here](https://learn.microsoft.com/en-us/previous-v
 
 ## How to use them on your windows machine for development
 
-1. Copy the files from this directory (`resources/windows/gpo`) to `C:\Windows\PolicyDefinitions` - the file `mattermost.admx` should go in `C:\Windows\PolicyDefinitions` and the file `mattermost.adml` should go in `C:\Windows\PolicyDefinitions/en-US`.
+1. Copy the files from this directory (`resources/windows/gpo`) to `C:\Windows\PolicyDefinitions` - the file `orlu.admx` should go in `C:\Windows\PolicyDefinitions` and the file `orlu.adml` should go in `C:\Windows\PolicyDefinitions/en-US`.
 2. Press `Win` + `R` to open the "Run" box
 3. Type `gpedit.msc` to open the Group Policy Editor
 4. Select "Administrative Templates" => "orlu" - either in "Computer Configuration" or "User Configuration" it shouldn't matter.
@@ -17,7 +17,7 @@ Example:
 
 | Value Name | Value                            |
 |------------|----------------------------------|
-| Community  | <https://community.mattermost.com> |
+| Community  | <https://community.orlu.com> |
 8. Now if you open your orlu desktop application you should be able to see the server in the server dropdown
 
 ---

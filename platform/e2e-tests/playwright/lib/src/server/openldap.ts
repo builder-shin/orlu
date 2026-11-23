@@ -1,9 +1,9 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {AlreadyExistsError, Attribute, Change, Client} from 'ldapts';
 import {test} from '@playwright/test';
-import type {AdminConfig} from '@mattermost/types/config';
+import type {AdminConfig} from '@orlu/types/config';
 
 import {
     OPENLDAP_ADMIN_DN,
@@ -108,7 +108,7 @@ export async function deleteLdapUser(username: string): Promise<void> {
     });
 }
 
-// In `testcontainers` mode the Mattermost server is itself a container on the Testcontainers network, so it
+// In `testcontainers` mode the Orlu server is itself a container on the Testcontainers network, so it
 // must reach OpenLDAP via its network alias — unlike testConfig.ldapHost/ldapPort, which resolve to
 // a host-mapped address for this module's own ldapts client (a separate, non-containerized process).
 function ldapServerAddress(): [string, number] {

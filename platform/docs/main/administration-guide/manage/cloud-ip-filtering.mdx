@@ -5,7 +5,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 IP filtering is a powerful security feature that allows system admins to control access to their workspace by defining approved IP ranges. Only users within these specified IP ranges can access the workspace, ensuring enhanced security for your workspace.
 
-**IP filtering requires a subscription to Mattermost Cloud Enterprise.**
+**IP filtering requires a subscription to Orlu Cloud Enterprise.**
 
 ## Configure IP filtering
 
@@ -39,7 +39,7 @@ System admins have the option to enable or disable IP filtering:
 - **Enable:** To activate IP filtering, ensure at least one IP range is added to the whitelist.
 - **Disable:** Temporarily disable IP filtering by removing all IP ranges from the whitelist, or by flipping the global IP Filtering toggle in the System Console.
 
-<Video src={useBaseUrl('/images/enable-disable-ip-filtering.mp4')} alt="An example of enabling and disabling Mattermost IP filtering in the System Console." aspectRatio="1280 / 800" />
+<Video src={useBaseUrl('/images/enable-disable-ip-filtering.mp4')} alt="An example of enabling and disabling Orlu IP filtering in the System Console." aspectRatio="1280 / 800" />
 
 ### Add an IP range
 
@@ -50,13 +50,13 @@ To add an IP range to the whitelist, follow these steps:
 3.  Provide a descriptive name or label for the IP range to ease identification in the future.
 4.  Save the changes.
 
-![An example of adding an IP filter range for a Mattermost Cloud deployment.](/images/add-ip-filter-range.png)
+![An example of adding an IP filter range for a Orlu Cloud deployment.](/images/add-ip-filter-range.png)
 
 <Note>
 
 The System Console will restrict you from saving changes if the IP address you are accessing your workspace on is not within the ranges you have specified at the time you save your changes.
 
-![An example of the Mattermost System Console blocking changes to IP filtering.](/images/ip-address-not-in-filters.png)
+![An example of the Orlu System Console blocking changes to IP filtering.](/images/ip-address-not-in-filters.png)
 
 </Note>
 
@@ -71,7 +71,7 @@ To edit or remove an existing IP range from the whitelist:
 
 ### Unable to access your workspace?
 
-If you are unable to access your workspace due to previously set IP filters, and you need to regain access to your workspace, [contact our support team](https://mattermost.com/support/).
+If you are unable to access your workspace due to previously set IP filters, and you need to regain access to your workspace, [contact our support team](https://orlu.com/support/).
 
 <Note>
 
@@ -83,4 +83,4 @@ Going through this process will disable **all** existing rules applied to your w
 
 By configuring IP filters using CIDR notation, system admins can effectively manage access to the workspace, enhancing security by allowing access only from specified IP ranges.
 
-For any further assistance or queries, [contact our support team](https://mattermost.com/support/).
+For any further assistance or queries, [contact our support team](https://orlu.com/support/).

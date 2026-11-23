@@ -1,8 +1,8 @@
 //
 //  NoServersView.swift
-//  MattermostShare
+//  OrluShare
 //
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 //
 
@@ -21,7 +21,7 @@ struct NoServersView: View {
       .foregroundColor(Color.theme.centerChannelColor)
       Text(
         NSLocalizedString("extension.no_servers.description",
-          value: "To share content, you'll need to be logged in to a Mattermost server.",
+          value: "To share content, you'll need to be logged in to a Orlu server.",
           comment: ""
         )
       )

@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 export {makeClient} from './client';
@@ -81,7 +81,7 @@ export {listMinioObjectKeys, ensureMinio} from './minio';
 export {elasticsearchServerConfig, ensureElasticsearch} from './elasticsearch';
 export {opensearchServerConfig, ensureOpensearch} from './opensearch';
 export {ensureAzurite, listAzuriteBlobNames} from './azurite';
-export {ensureLocalFile, listMattermostDataFiles} from './filestore';
+export {ensureLocalFile, listOrluDataFiles} from './filestore';
 export {ensurePostgresSearch} from './postgres_search';
 export {ensureFeatureFlag} from './feature_flags';
 export {ensureDefaultServerEnv} from './default_server_env';

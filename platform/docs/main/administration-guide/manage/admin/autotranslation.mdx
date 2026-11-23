@@ -3,21 +3,21 @@ title: "Set up auto-translation (Beta)"
 ---
 <PlanAvailability slug="ent-adv" />
 
-From Mattermost v11.5, auto-translation automatically translates channel messages into each user's preferred display language. This enables multilingual teams to collaborate without language barriers.
+From Orlu v11.5, auto-translation automatically translates channel messages into each user's preferred display language. This enables multilingual teams to collaborate without language barriers.
 
-Auto-translation uses an asynchronous queue-based architecture. When a message is posted in a channel with auto-translation enabled, the message is queued for translation into every configured target language. Translated messages replace the original display for users whose display language matches a target language, and they can view the original text at any time by selecting the translation icon on the message. A user's translation target language is determined by their Mattermost display language (set via **Settings \> Display \> Language**); decoupling the translation target from the display language is not currently supported.
+Auto-translation uses an asynchronous queue-based architecture. When a message is posted in a channel with auto-translation enabled, the message is queued for translation into every configured target language. Translated messages replace the original display for users whose display language matches a target language, and they can view the original text at any time by selecting the translation icon on the message. A user's translation target language is determined by their Orlu display language (set via **Settings \> Display \> Language**); decoupling the translation target from the display language is not currently supported.
 
 Two translation provider options are available:
 
 - **LibreTranslate**: A self-hosted, open-source machine translation engine.
-- **Agents**: Uses the [Mattermost Agents plugin](/administration-guide/configure/agents-admin-guide) with a configured LLM backend.
+- **Agents**: Uses the [Orlu Agents plugin](/administration-guide/configure/agents-admin-guide) with a configured LLM backend.
 
 ## Before you begin
 
-- A Mattermost **Enterprise Advanced** license is required.
+- A Orlu **Enterprise Advanced** license is required.
 - Choose a translation provider and ensure its infrastructure is available:
-  - **LibreTranslate**: A running LibreTranslate server reachable from the Mattermost server.
-  - **Agents**: The [Mattermost Agents plugin](/administration-guide/configure/agents-admin-guide) installed and configured with at least one LLM service.
+  - **LibreTranslate**: A running LibreTranslate server reachable from the Orlu server.
+  - **Agents**: The [Orlu Agents plugin](/administration-guide/configure/agents-admin-guide) installed and configured with at least one LLM service.
 
 ## Set up Auto-translation
 
@@ -39,17 +39,17 @@ Once your LibreTranslate server is running:
 
 <Important>
 
-The Mattermost server must be able to reach the LibreTranslate URL over the network. Ensure firewall rules and DNS resolution allow connectivity between the Mattermost server and the LibreTranslate instance.
+The Orlu server must be able to reach the LibreTranslate URL over the network. Ensure firewall rules and DNS resolution allow connectivity between the Orlu server and the LibreTranslate instance.
 
 </Important>
 
 #### Set up the Agents provider
 
-The Agents provider uses the Mattermost Agents plugin to translate messages via a configured LLM service.
+The Agents provider uses the Orlu Agents plugin to translate messages via a configured LLM service.
 
 Prerequisites:
 
-- The [Mattermost Agents plugin](/administration-guide/configure/agents-admin-guide) is installed and enabled.
+- The [Orlu Agents plugin](/administration-guide/configure/agents-admin-guide) is installed and enabled.
 - At least one LLM service is configured in the Agents plugin.
 
 To configure:
@@ -77,7 +77,7 @@ To configure:
 
 <Note>
 
-The languages available in the **Languages allowed** list are controlled by the **Available languages** setting (`AvailableLocales`) under **Site Configuration \> Localization**. If that field is blank, all supported languages are available; otherwise only listed languages appear as selectable auto-translation targets. Note that some locales (such as `zh-Hans`) are in beta — portions of the Mattermost UI may still display in English, which is a UI localization limitation and does not affect message translation.
+The languages available in the **Languages allowed** list are controlled by the **Available languages** setting (`AvailableLocales`) under **Site Configuration \> Localization**. If that field is blank, all supported languages are available; otherwise only listed languages appear as selectable auto-translation targets. Note that some locales (such as `zh-Hans`) are in beta — portions of the Orlu UI may still display in English, which is a UI localization limitation and does not affect message translation.
 
 </Note>
 
@@ -125,7 +125,7 @@ Where:
 - **pct_autotranslated** — fraction of posts in auto-translation-enabled channels (0.0–1.0).
 - **num_languages** — number of configured target languages.
 - **avg_provider_latency_ms** — mean response time from the translation provider in milliseconds.
-- **num_app_nodes** — number of Mattermost application nodes.
+- **num_app_nodes** — number of Orlu application nodes.
 - **1.2** — headroom factor (20%) to absorb traffic bursts.
 
 The following table shows results from load tests with 6,500 concurrent users, 2 app nodes, ~5 posts/sec, and ~2 s mean provider latency. The provider latency distribution used in testing was realistic, with buckets ranging from 500 ms to 10 s weighted toward the 500 ms–1.5 s range, producing a ~2 s mean.
@@ -176,19 +176,19 @@ In the 6-language test the formula yields 33, but workers were capped at 32 due 
 
 ### Monitor with Prometheus
 
-Mattermost exposes the following Prometheus metrics for auto-translation:
+Orlu exposes the following Prometheus metrics for auto-translation:
 
-- `mattermost_autotranslation_queue_depth_total` *(Gauge)* — current tasks waiting in the queue. A steadily rising value means workers can't keep up with incoming posts.
+- `orlu_autotranslation_queue_depth_total` *(Gauge)* — current tasks waiting in the queue. A steadily rising value means workers can't keep up with incoming posts.
 
-- `mattermost_autotranslation_provider_call_duration_seconds` *(Histogram; labels: provider, result)* — translation provider latency. This is the `avg_provider_latency_ms` value used in the formula above. Calculate the average with the following PromQL query:
+- `orlu_autotranslation_provider_call_duration_seconds` *(Histogram; labels: provider, result)* — translation provider latency. This is the `avg_provider_latency_ms` value used in the formula above. Calculate the average with the following PromQL query:
 
   ``` promql
-  rate(mattermost_autotranslation_provider_call_duration_seconds_sum{result="success"}[10m])
+  rate(orlu_autotranslation_provider_call_duration_seconds_sum{result="success"}[10m])
   /
-  rate(mattermost_autotranslation_provider_call_duration_seconds_count{result="success"}[10m])
+  rate(orlu_autotranslation_provider_call_duration_seconds_count{result="success"}[10m])
   ```
 
-- `mattermost_autotranslation_worker_task_duration_seconds` *(Histogram)* — total time for a worker to process one post across all target languages.
+- `orlu_autotranslation_worker_task_duration_seconds` *(Histogram)* — total time for a worker to process one post across all target languages.
 
 ### Configuration reference
 
@@ -208,8 +208,8 @@ mmctl config set AutoTranslationSettings.Workers <number>
 - Verify auto-translation is enabled globally in **System Console \> Site Configuration \> Localization**.
 - Verify auto-translation is enabled for the specific channel.
 - Confirm a translation provider is selected and properly configured.
-- Check that the Mattermost server can reach the translation provider (LibreTranslate URL or Agents plugin).
-- Review Mattermost server logs for translation errors.
+- Check that the Orlu server can reach the translation provider (LibreTranslate URL or Agents plugin).
+- Review Orlu server logs for translation errors.
 
 ### What happens when the translation provider is unavailable?
 

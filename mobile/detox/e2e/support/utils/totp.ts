@@ -1,9 +1,9 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {createHmac} from 'crypto';
 
-// RFC 4648 base32 alphabet (no padding), as used by Mattermost MFA secrets.
+// RFC 4648 base32 alphabet (no padding), as used by Orlu MFA secrets.
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 const base32Decode = (secret: string): Buffer => {
@@ -27,7 +27,7 @@ const base32Decode = (secret: string): Buffer => {
 
 /**
  * Generate a TOTP code (RFC 6238) for the given base32 secret.
- * Mattermost uses the standard defaults: SHA1, 6 digits, 30s period.
+ * Orlu uses the standard defaults: SHA1, 6 digits, 30s period.
  * @param {string} secret - base32-encoded MFA secret
  * @param {number} period - time step in seconds (default 30)
  * @param {number} digits - number of digits in the code (default 6)
@@ -47,7 +47,7 @@ export const generateTotp = (secret: string, period = 30, digits = 6): string =>
 
 /**
  * Wait until the current TOTP time step advances past the one in effect when
- * this function is called. Mattermost records each used time step (DisallowReuse)
+ * this function is called. Orlu records each used time step (DisallowReuse)
  * and rejects a code from a step that was already consumed (e.g. the step used to
  * activate MFA), so a login code must come from a fresh window.
  * @param {number} period - time step in seconds (default 30)

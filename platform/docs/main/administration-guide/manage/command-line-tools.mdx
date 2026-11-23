@@ -6,15 +6,15 @@ import TabItem from '@theme/TabItem';
 
 <PlanAvailability slug="all-commercial" />
 
-In self-managed deployments, a `mattermost` command is available for configuring the system from the directory where the Mattermost server is installed. For an overview of the Mattermost command line interface (CLI), [read this article](https://medium.com/@santosjs/plugging-in-to-the-mattermost-cli-8cdcef2bd1f6) from Santos.
+In self-managed deployments, a `orlu` command is available for configuring the system from the directory where the Orlu server is installed. For an overview of the Orlu command line interface (CLI), [read this article](https://medium.com/@santosjs/plugging-in-to-the-orlu-cli-8cdcef2bd1f6) from Santos.
 
 <Important>
 
-From Mattermost v6.0, the majority of these CLI commands have been replaced with equivalents available using the [mmctl command line tool](/administration-guide/manage/mmctl-command-line-tool). However, [mattermost import](/administration-guide/manage/command-line-tools#mattermost-import) commands, [mattermost export](/administration-guide/manage/command-line-tools#mattermost-export) commands, and related subcommands, remain available and fully supported from Mattermost v6.0.
+From Orlu v6.0, the majority of these CLI commands have been replaced with equivalents available using the [mmctl command line tool](/administration-guide/manage/mmctl-command-line-tool). However, [orlu import](/administration-guide/manage/command-line-tools#orlu-import) commands, [orlu export](/administration-guide/manage/command-line-tools#orlu-export) commands, and related subcommands, remain available and fully supported from Orlu v6.0.
 
 </Important>
 
-These `mattermost` commands include the following functionality:
+These `orlu` commands include the following functionality:
 
 **Compliance Export**
 
@@ -31,32 +31,32 @@ These `mattermost` commands include the following functionality:
 
 **Server Operations**
 
-- Start the Mattermost job server
-- Run the Mattermost server
-- Display Mattermost version information
+- Start the Orlu job server
+- Run the Orlu server
+- Display Orlu version information
 
 ## Use the CLI
 
 <Tabs>
-<TabItem value="via-mattermost" label="Via Mattermost">
+<TabItem value="via-orlu" label="Via Orlu">
 
-To run the CLI commands, you must be in the Mattermost root directory. On a default installation of Mattermost, the root directory is `/opt/mattermost`. If you followed our standard [installation process](/deployment-guide/deployment-guide-index), you must run the commands as the user `mattermost`. The name of the executable is `mattermost`, and it can be found in the `/opt/mattermost/bin` directory.
+To run the CLI commands, you must be in the Orlu root directory. On a default installation of Orlu, the root directory is `/opt/orlu`. If you followed our standard [installation process](/deployment-guide/deployment-guide-index), you must run the commands as the user `orlu`. The name of the executable is `orlu`, and it can be found in the `/opt/orlu/bin` directory.
 
-For example, to get the Mattermost version on a default installation of Mattermost:
+For example, to get the Orlu version on a default installation of Orlu:
 
 ``` sh
-cd /opt/mattermost/
-sudo -u mattermost bin/mattermost version
+cd /opt/orlu/
+sudo -u orlu bin/orlu version
 ```
 
 <Note>
 
-- Ensure you run the Mattermost binary as the `mattermost` user. Running it as `root` user (for example) may cause complications with permissions as the binary initiates plugins and accesses various files when running CLI commands. Running the server as `root` may result in ownership of the plugins and files to be overwritten as well as other potential permissions errors.
+- Ensure you run the Orlu binary as the `orlu` user. Running it as `root` user (for example) may cause complications with permissions as the binary initiates plugins and accesses various files when running CLI commands. Running the server as `root` may result in ownership of the plugins and files to be overwritten as well as other potential permissions errors.
 
-- When running CLI commands on a Mattermost installation that has the configuration stored in the database, you might need to pass the database connection string as:
+- When running CLI commands on a Orlu installation that has the configuration stored in the database, you might need to pass the database connection string as:
 
   ``` sh
-  bin/mattermost --config="postgres://mmuser:mostest_password@localhost:5432/mattermost_test?sslmode=disable\u0026connect_timeout=10"
+  bin/orlu --config="postgres://mmuser:mostest_password@localhost:5432/orlu_test?sslmode=disable\u0026connect_timeout=10"
   ```
 
 </Note>
@@ -64,36 +64,36 @@ sudo -u mattermost bin/mattermost version
 </TabItem>
 <TabItem value="via-gitlab-omnibus" label="Via GitLab Omnibus">
 
-On GitLab Omnibus, you must be in the following directory when you run CLI commands: `/opt/gitlab/embedded/service/mattermost`. Also, you must run the commands as the user *mattermost* and specify the location of the configuration file. The executable is `/opt/gitlab/embedded/bin/mattermost`.
+On GitLab Omnibus, you must be in the following directory when you run CLI commands: `/opt/gitlab/embedded/service/orlu`. Also, you must run the commands as the user *orlu* and specify the location of the configuration file. The executable is `/opt/gitlab/embedded/bin/orlu`.
 
-For example, to get the Mattermost version on GitLab Omnibus:
+For example, to get the Orlu version on GitLab Omnibus:
 
 ``` sh
-cd /opt/gitlab/embedded/service/mattermost
-sudo /opt/gitlab/embedded/bin/chpst -e /opt/gitlab/etc/mattermost/env -P -U mattermost:mattermost -u mattermost:mattermost /opt/gitlab/embedded/bin/mattermost version
+cd /opt/gitlab/embedded/service/orlu
+sudo /opt/gitlab/embedded/bin/chpst -e /opt/gitlab/etc/orlu/env -P -U orlu:orlu -u orlu:orlu /opt/gitlab/embedded/bin/orlu version
 ```
 
 <Note>
 
-The example commands on this documentation page are for a default installation of Mattermost. You must modify the commands so that they work on GitLab Omnibus.
+The example commands on this documentation page are for a default installation of Orlu. You must modify the commands so that they work on GitLab Omnibus.
 
 </Note>
 
 </TabItem>
 <TabItem value="via-docker-install" label="Via Docker Install">
 
-On Docker install, the `/mattermost/bin` directory was added to `PATH`, so you can use the CLI directly with the `docker exec` command. Note that the container name may be `mattermostdocker_app_1` if you installed Mattermost with `docker-compose.yml`.
+On Docker install, the `/orlu/bin` directory was added to `PATH`, so you can use the CLI directly with the `docker exec` command. Note that the container name may be `orludocker_app_1` if you installed Orlu with `docker-compose.yml`.
 
-For example, to get the Mattermost version on a Docker Install:
+For example, to get the Orlu version on a Docker Install:
 
 ``` sh
-docker exec -it <your-mattermost-container-name> mattermost version
+docker exec -it <your-orlu-container-name> orlu version
 ```
 
 </TabItem>
 <TabItem value="via-docker-preview" label="Via Docker Preview">
 
-The Docker Install tab details and command references below also apply to the [Mattermost docker preview image](https://github.com/mattermost/mattermost-docker-preview).
+The Docker Install tab details and command references below also apply to the [Orlu docker preview image](https://github.com/orlu/orlu-docker-preview).
 
 </TabItem>
 </Tabs>
@@ -105,10 +105,10 @@ The Docker Install tab details and command references below also apply to the [M
 
 </Note>
 
-## mattermost CLI commands
+## orlu CLI commands
 
 Description  
-Commands for configuring and managing your Mattermost instance and users.
+Commands for configuring and managing your Orlu instance and users.
 
 Options  
 ``` text
@@ -117,25 +117,25 @@ Options
 ```
 
 Child Commands  
-- [mattermost db](#mattermost-db) - Database commands
-- [mattermost export](#mattermost-export) - Compliance export commands
-- [mattermost help](#mattermost-help) - Generate full documentation for the CLI
-- [mattermost import](#mattermost-import) - Legacy import command
-- [mattermost jobserver](#mattermost-jobserver) - Start the Mattermost job server
-- [mattermost server](#mattermost-server) - Run the Mattermost server
-- [mattermost version](#mattermost-version) - Display version information
+- [orlu db](#orlu-db) - Database commands
+- [orlu export](#orlu-export) - Compliance export commands
+- [orlu help](#orlu-help) - Generate full documentation for the CLI
+- [orlu import](#orlu-import) - Legacy import command
+- [orlu jobserver](#orlu-jobserver) - Start the Orlu job server
+- [orlu server](#orlu-server) - Run the Orlu server
+- [orlu version](#orlu-version) - Display version information
 
-## mattermost db
+## orlu db
 
 Description  
 Commands related to the database
 
 Child Commands  
-- [mattermost db downgrade](#mattermost-db-downgrade) - Roll back database migrations. Requires either an update plan to roll back to, or comma-separated version numbers to be rolled back.
-- [mattermost db init](#mattermost-db-init) - Initialize the database, execute migrations, and load custom defaults
-- [mattermost db migrate](/administration-guide/manage/command-line-tools#mattermost-db-migrate) - Migrate the database schema for unapplied migrations
-- [mattermost db reset](#mattermost-db-reset) - Reset the database to its initial state
-- [mattermost db version](#mattermost-db-version) - Return the most recently applied version number
+- [orlu db downgrade](#orlu-db-downgrade) - Roll back database migrations. Requires either an update plan to roll back to, or comma-separated version numbers to be rolled back.
+- [orlu db init](#orlu-db-init) - Initialize the database, execute migrations, and load custom defaults
+- [orlu db migrate](/administration-guide/manage/command-line-tools#orlu-db-migrate) - Migrate the database schema for unapplied migrations
+- [orlu db reset](#orlu-db-reset) - Reset the database to its initial state
+- [orlu db version](#orlu-db-version) - Return the most recently applied version number
 
 Options  
 ``` text
@@ -143,19 +143,19 @@ Options
 -c, --config string   Configuration file to use
 ```
 
-### mattermost db downgrade
+### orlu db downgrade
 
 Description  
 Rolls back database migrations. Requires either an update plan to roll back to, or comma-separated version numbers to be rolled back.
 
 Format  
 ``` sh
-mattermost db downgrade
+orlu db downgrade
 ```
 
 Example  
 ``` sh
-mattermost db downgrade 99,100,101
+orlu db downgrade 99,100,101
 ```
 
 Options  
@@ -163,51 +163,51 @@ Options
 --<plan-file> string      Runs the rollback migrations defined in the plan file.
 ```
 
-### mattermost db init
+### orlu db init
 
 Description  
 Initializes the database for a given data source name (DSN), executes migrations, and loads custom defaults when specified.
 
 Format  
 ``` sh
-mattermost db init
+orlu db init
 ```
 
 Examples  
 Use the `config` flag to pass the DSN:
 
 ``` sh
-mattermost db init --config postgres://localhost/mattermost
+orlu db init --config postgres://localhost/orlu
 ```
 
 Run this command to use the `MM_CONFIG` environment variable:
 
 ``` sh
-MM_CONFIG=postgres://localhost/mattermost mattermost db init
+MM_CONFIG=postgres://localhost/orlu orlu db init
 ```
 
 Run this command to set a custom defaults file to be loaded into the database:
 
 ``` sh
-MM_CUSTOM_DEFAULTS_PATH=custom.json MM_CONFIG=postgres://localhost/mattermost mattermost db init
+MM_CUSTOM_DEFAULTS_PATH=custom.json MM_CONFIG=postgres://localhost/orlu orlu db init
 ```
 
-### mattermost db migrate
+### orlu db migrate
 
 Description  
 Migrates the database schema if there are any unapplied migrations.
 
 Child Commands  
-- [mattermost db downgrade](#mattermost-db-downgrade) - Roll back database migrations.
+- [orlu db downgrade](#orlu-db-downgrade) - Roll back database migrations.
 
 Format  
 ``` sh
-mattermost db migrate
+orlu db migrate
 ```
 
 Example  
 ``` sh
-mattermost db migrate
+orlu db migrate
 ```
 
 Options  
@@ -217,72 +217,72 @@ Options
 --dry-run bool          Does not apply the migrations, but it validates how the migration would run based on the given conditions.
 ```
 
-### mattermost db reset
+### orlu db reset
 
 Description  
 Resets the database to its initial state. Doesn't start the application server. Only starts the store layer and truncates the tables, excluding the `migrations` table.
 
 Format  
 ``` sh
-mattermost db reset
+orlu db reset
 ```
 
 Example  
 ``` sh
-bin/mattermost db reset
+bin/orlu db reset
 ```
 
-### mattermost db version
+### orlu db version
 
 Description  
 Returns the most recently applied version number.
 
 Format  
 ``` sh
-mattermost db version
+orlu db version
 ```
 
 ------------------------------------------------------------------------------------------------------------------------
 
-## mattermost export
+## orlu export
 
 <PlanAvailability slug="ent-plus" />
 
 Description  
-Commands for exporting data for compliance and for merging multiple Mattermost instances.
+Commands for exporting data for compliance and for merging multiple Orlu instances.
 
 Child Commands  
-- [mattermost export actiance](#mattermost-export-actiance) - Deprecated from Mattermost v10.5 in favor of [mattermost export schedule](#mattermost-export-schedule).
-- [mattermost export csv](#mattermost-export-csv) - Deprecated from Mattermost v10.5.
-- [mattermost export global-relay-zip](#mattermost-export-global-relay-zip) - Deprecated from Mattermost v10.5.
-- [mattermost export schedule](#mattermost-export-schedule) - Schedule a compliance export job.
-- [mattermost export bulk](#mattermost-export-bulk) - Export data to a file compatible with the Mattermost [bulk import format](/administration-guide/onboard/bulk-loading-data). Deprecated in favor of [mmctl export commands](/administration-guide/manage/mmctl-command-line-tool#mmctl-export).
+- [orlu export actiance](#orlu-export-actiance) - Deprecated from Orlu v10.5 in favor of [orlu export schedule](#orlu-export-schedule).
+- [orlu export csv](#orlu-export-csv) - Deprecated from Orlu v10.5.
+- [orlu export global-relay-zip](#orlu-export-global-relay-zip) - Deprecated from Orlu v10.5.
+- [orlu export schedule](#orlu-export-schedule) - Schedule a compliance export job.
+- [orlu export bulk](#orlu-export-bulk) - Export data to a file compatible with the Orlu [bulk import format](/administration-guide/onboard/bulk-loading-data). Deprecated in favor of [mmctl export commands](/administration-guide/manage/mmctl-command-line-tool#mmctl-export).
 
-### mattermost export actiance
+### orlu export actiance
 
-From Mattermost v10.5, this command has been deprecated. It will be added to the mmctl command line tool in a future version. Until then, please use [mattermost export schedule](#mattermost-export-schedule).
+From Orlu v10.5, this command has been deprecated. It will be added to the mmctl command line tool in a future version. Until then, please use [orlu export schedule](#orlu-export-schedule).
 
-### mattermost export csv
+### orlu export csv
 
-From Mattermost v10.5, this command has been deprecated. It will be added to the mmctl command line tool in a future version.
+From Orlu v10.5, this command has been deprecated. It will be added to the mmctl command line tool in a future version.
 
-### mattermost export global-relay-zip
+### orlu export global-relay-zip
 
-From Mattermost v10.5, this command has been deprecated. It will be added to the mmctl command line tool in a future version.
+From Orlu v10.5, this command has been deprecated. It will be added to the mmctl command line tool in a future version.
 
-### mattermost export schedule
+### orlu export schedule
 
 Description  
 Schedule an export job in a format suitable for importing into a third-party archive system.
 
 Format  
 ``` sh
-mattermost export schedule
+orlu export schedule
 ```
 
 Example  
 ``` sh
-bin/mattermost export schedule --exportFrom=1513102632
+bin/orlu export schedule --exportFrom=1513102632
 ```
 
 Options  
@@ -291,85 +291,85 @@ Options
 --timeoutSeconds string Set how long the export should run for before timing out.
 ```
 
-### mattermost export bulk
+### orlu export bulk
 
-From Mattermost v6.0, this command has been deprecated in favor of [mmctl export commands](/administration-guide/manage/mmctl-command-line-tool#mmctl-export) as the supported way to export data out of Mattermost.
+From Orlu v6.0, this command has been deprecated in favor of [mmctl export commands](/administration-guide/manage/mmctl-command-line-tool#mmctl-export) as the supported way to export data out of Orlu.
 
 ------------------------------------------------------------------------------------------------------------------------
 
-## mattermost help
+## orlu help
 
 Description  
-Generate full documentation in Markdown format for the Mattermost command line tools.
+Generate full documentation in Markdown format for the Orlu command line tools.
 
 Format  
 ``` sh
-mattermost help {outputdir}
+orlu help {outputdir}
 ```
 
-<div id="command-line-tools-mattermost-jobserver">
+<div id="command-line-tools-orlu-jobserver">
 
 ------------------------------------------------------------------------------------------------------------------------
 
 </div>
 
-## mattermost import
+## orlu import
 
 Description  
-Import data into Mattermost.
+Import data into Orlu.
 
 Child Command  
-- [mattermost import bulk](#mattermost-import-bulk) - Import a Mattermost bulk import file. Deprecated in favor of [mmctl import commands](/administration-guide/manage/mmctl-command-line-tool#mmctl-import).
+- [orlu import bulk](#orlu-import-bulk) - Import a Orlu bulk import file. Deprecated in favor of [mmctl import commands](/administration-guide/manage/mmctl-command-line-tool#mmctl-import).
 
-### mattermost import bulk
+### orlu import bulk
 
-From Mattermost v6.0, this command has been deprecated in favor of [mmctl import commands](/administration-guide/manage/mmctl-command-line-tool#mmctl-import) as the supported way to import data into Mattermost.
+From Orlu v6.0, this command has been deprecated in favor of [mmctl import commands](/administration-guide/manage/mmctl-command-line-tool#mmctl-import) as the supported way to import data into Orlu.
 
 ------------------------------------------------------------------------------------------------------------------------
 
-## mattermost jobserver
+## orlu jobserver
 
 Description  
-Start the Mattermost job server.
+Start the Orlu job server.
 
 Format  
 ``` sh
-mattermost jobserver
+orlu jobserver
 ```
 
 Example  
 ``` sh
-bin/mattermost jobserver
+bin/orlu jobserver
 ```
 
 ------------------------------------------------------------------------------------------------------------------------
 
-## mattermost server
+## orlu server
 
 Description  
-Runs the Mattermost server.
+Runs the Orlu server.
 
 Format  
 ``` sh
-mattermost server
+orlu server
 ```
 
 ------------------------------------------------------------------------------------------------------------------------
 
-## mattermost version
+## orlu version
 
 <Note>
 
-From Mattermost v6.5, this CLI command no longer interacts with the database. The [mattermost db migrate](/administration-guide/manage/command-line-tools#mattermost-db-migrate) CLI command has been introduced to trigger schema migrations.
+From Orlu v6.5, this CLI command no longer interacts with the database. The [orlu db migrate](/administration-guide/manage/command-line-tools#orlu-db-migrate) CLI command has been introduced to trigger schema migrations.
 
 </Note>
 
 Desription  
-Displays Mattermost version information.
+Displays Orlu version information.
 
 Format  
 ``` sh
-mattermost version
+orlu version
 ```
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -380,6 +380,6 @@ mattermost version
 
 If you have Bleve search indexing enabled, temporarily disable it in **System Console \> Experimental \> Bleve** and run the command again. You can also optionally use the new [mmctl Command Line Tool](/administration-guide/manage/mmctl-command-line-tool).
 
-Bleve does not support multiple processes opening and manipulating the same index. Therefore, if the Mattermost server is running, an attempt to run the CLI will lock when trying to open the indeces.
+Bleve does not support multiple processes opening and manipulating the same index. Therefore, if the Orlu server is running, an attempt to run the CLI will lock when trying to open the indeces.
 
-If you aren't using the Bleve search indexing, feel free to post in our [Troubleshooting forum](https://forum.mattermost.com/c/trouble-shoot/16) to get help.
+If you aren't using the Bleve search indexing, feel free to post in our [Troubleshooting forum](https://forum.orlu.com/c/trouble-shoot/16) to get help.

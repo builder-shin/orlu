@@ -3,7 +3,7 @@ title: "Build a component"
 sidebar_position: 4
 ---
 
-This page describes how to build a new React component in the Mattermost web app. A new component must meet the following requirements:
+This page describes how to build a new React component in the Orlu web app. A new component must meet the following requirements:
 
 1. Is pure, meaning that all information required to render is passed in by props.
 2. Has no direct store interaction. Use `connect` to wrap the component if needed.
@@ -86,8 +86,8 @@ The container will then handle getting data from the Redux state in `mapStateToP
 import {connect} from 'react-redux';
 import {bindActionCreators, Dispatch} from 'redux';
 
-import {removeItem} from 'mattermost-redux/actions/items';
-import {getItems} from 'mattermost-redux/selectors/entities/items';
+import {removeItem} from 'orlu-redux/actions/items';
+import {getItems} from 'orlu-redux/selectors/entities/items';
 
 import {GlobalState} from 'types/store';
 

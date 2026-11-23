@@ -3,9 +3,9 @@ title: "Cloud Dedicated Bring Your Own Key"
 ---
 Bring Your Own Key (BYOK) provides Enterprise Cloud customers with autonomy over their encryption key life cycle. BYOK supports encryption at rest with custom KMS keys that the enterprise provides and maintains.
 
-**BYOK requires a subscription to Mattermost Cloud Enterprise Dedicated**, which offers enhanced data security and compliance by ensuring that enterprises have full control over their data encryption processes.
+**BYOK requires a subscription to Orlu Cloud Enterprise Dedicated**, which offers enhanced data security and compliance by ensuring that enterprises have full control over their data encryption processes.
 
-In Mattermost Cloud Enterprise Dedicated, you can use KMS keys in 2 ways:
+In Orlu Cloud Enterprise Dedicated, you can use KMS keys in 2 ways:
 
 - One KMS key for all services; or,
 
@@ -17,7 +17,7 @@ In Mattermost Cloud Enterprise Dedicated, you can use KMS keys in 2 ways:
 
 ## Configure BYOK
 
-1.  Enterprise customer provides their AWS KMS ARN to the Mattermost Infrastructure SRE team.
+1.  Enterprise customer provides their AWS KMS ARN to the Orlu Infrastructure SRE team.
 2.  Enterprise customer adds the following blocks to their KMS Policy for the AWS KMS ARN provided:
 
 ``` json
@@ -25,7 +25,7 @@ In Mattermost Cloud Enterprise Dedicated, you can use KMS keys in 2 ways:
     "Sid": "Allow use of the key",
     "Effect": "Allow",
     "Principal": {
-        "AWS": "arn:aws:iam::<MATTERMOST_AWS_ACCOUNT_ID>:user/mattermost-cloud-<environment>-provisioning-<VPC_ID>"
+        "AWS": "arn:aws:iam::<ORLU_AWS_ACCOUNT_ID>:user/orlu-cloud-<environment>-provisioning-<VPC_ID>"
     },
     "Action": [
         "kms:Encrypt",
@@ -40,7 +40,7 @@ In Mattermost Cloud Enterprise Dedicated, you can use KMS keys in 2 ways:
     "Sid": "Allow use of the key role nodes",
     "Effect": "Allow",
     "Principal": {
-        "AWS": "arn:aws:iam::<MATTERMOST_AWS_ACCOUNT_ID>:role/nodes.<CLUSTER_ID>-kops.k8s.local"
+        "AWS": "arn:aws:iam::<ORLU_AWS_ACCOUNT_ID>:role/nodes.<CLUSTER_ID>-kops.k8s.local"
     },
     "Action": [
         "kms:Encrypt",
@@ -53,13 +53,13 @@ In Mattermost Cloud Enterprise Dedicated, you can use KMS keys in 2 ways:
 },
 ```
 
-3.  The Mattermost Infrastructure SRE team updates the kops cluster and S3, RDS resources after the KMS policy is updated on the customer's end.
+3.  The Orlu Infrastructure SRE team updates the kops cluster and S3, RDS resources after the KMS policy is updated on the customer's end.
 
-Alternatively, the Enterprise customer can provide an external key (non-KMS) to the Mattermost Infrastructure SRE team that Mattermost maintains on behalf of the customer. This path offers less control to customers but simplifies the setup process.
+Alternatively, the Enterprise customer can provide an external key (non-KMS) to the Orlu Infrastructure SRE team that Orlu maintains on behalf of the customer. This path offers less control to customers but simplifies the setup process.
 
 ### Requirements
 
-- Customers must own their AWS Account. (In the alternative path mentioned above this is delegated to Mattermost.)
+- Customers must own their AWS Account. (In the alternative path mentioned above this is delegated to Orlu.)
 - Customers oversee the maintenance life cycle of their custom KMS key.
 - A valid AWS KMS ARN for encrypting storage and databases should be provided to the Infrastructure SRE team.
 - The customer should incorporate the provided policy blocks from the Infrastructure SRE team into their KMS key policy.
@@ -71,6 +71,6 @@ Alternatively, the Enterprise customer can provide an external key (non-KMS) to 
 
 ## Conclusion
 
-If you are a large enterprise with compliance requirements, or are working in highly-regulated industries, using Mattermost Cloud Dedicated with BYOK ensures full data control.
+If you are a large enterprise with compliance requirements, or are working in highly-regulated industries, using Orlu Cloud Dedicated with BYOK ensures full data control.
 
-For any further assistance or queries, talk to a [Mattermost Expert](https://mattermost.com/contact-sales/)
+For any further assistance or queries, talk to a [Orlu Expert](https://orlu.com/contact-sales/)

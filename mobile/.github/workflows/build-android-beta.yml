@@ -37,7 +37,7 @@ jobs:
           STORE_FILE: "${{ secrets.MM_MOBILE_STORE_FILE }}"
           STORE_ALIAS: "${{ secrets.MM_MOBILE_STORE_ALIAS }}"
           STORE_PASSWORD: "${{ secrets.MM_MOBILE_STORE_PASSWORD }}"
-          MATTERMOST_BUILD_GH_TOKEN: "${{ secrets.MATTERMOST_BUILD_GH_TOKEN }}"
+          ORLU_BUILD_GH_TOKEN: "${{ secrets.ORLU_BUILD_GH_TOKEN }}"
 
       - name: Configure AWS credentials s3 bucket
         id: configure-aws-credentials-s3-bucket
@@ -48,10 +48,10 @@ jobs:
 
       - name: ci/build-and-deploy-android-beta
         env:
-          MATTERMOST_WEBHOOK_URL: "${{ secrets.MM_MOBILE_BETA_MATTERMOST_WEBHOOK_URL }}"
+          ORLU_WEBHOOK_URL: "${{ secrets.MM_MOBILE_BETA_ORLU_WEBHOOK_URL }}"
           SENTRY_AUTH_TOKEN: "${{ secrets.MM_MOBILE_SENTRY_AUTH_TOKEN }}"
           SENTRY_DSN_ANDROID: ${{ secrets.MM_MOBILE_BETA_SENTRY_DSN_ANDROID }}
-          SUPPLY_JSON_KEY: ${{ github.workspace }}/mattermost-mobile-private/android/mattermost-credentials.json
+          SUPPLY_JSON_KEY: ${{ github.workspace }}/orlu-mobile-private/android/orlu-credentials.json
         run: |
           echo "::group::Build"
           bundle exec fastlane android build --env android.beta
@@ -64,7 +64,7 @@ jobs:
       - name: ci/upload-android-beta-s3-bucket
         env:
           AWS_BUCKET_NAME: "${{ secrets.MM_MOBILE_RELEASE_AWS_NEW_BUCKET_NAME }}"
-          MATTERMOST_WEBHOOK_URL: "${{ secrets.MM_MOBILE_BETA_MATTERMOST_WEBHOOK_URL }}"
+          ORLU_WEBHOOK_URL: "${{ secrets.MM_MOBILE_BETA_ORLU_WEBHOOK_URL }}"
         run: |
           echo "::group::Upload to new S3 bucket"
           bundle exec fastlane android upload_artifacts_to_s3 --env android.beta s3_client_oidc:true

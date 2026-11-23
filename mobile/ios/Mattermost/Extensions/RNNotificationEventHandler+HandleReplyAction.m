@@ -59,7 +59,7 @@ static inline void updateBadgeToDeliveredCount(void) {
 
 #pragma mark - Core sendReply (no RNNotifications headers)
 
-static void sendReplyUsingMattermost(UNNotificationResponse *response,
+static void sendReplyUsingOrlu(UNNotificationResponse *response,
                                     void (^completion)(void)) {
   NSDictionary *parsedResponse = nil;
 
@@ -134,7 +134,7 @@ static void sendReplyUsingMattermost(UNNotificationResponse *response,
   [req setValue:[NSString stringWithFormat:@"Bearer %@", sessionToken] forHTTPHeaderField:@"Authorization"];
   [req setValue:@"application/json; charset=utf-8" forHTTPHeaderField:@"Content-Type"];
   if ([preauthSecret isKindOfClass:NSString.class] && preauthSecret.length > 0) {
-    [req setValue:preauthSecret forHTTPHeaderField:@"X-Mattermost-Preauth-Secret"];
+    [req setValue:preauthSecret forHTTPHeaderField:@"X-Orlu-Preauth-Secret"];
   }
   NSString *sessionAttributesHeader = [SessionAttributesOutboundHeader getOutboundHeader:urlString];
   if (sessionAttributesHeader.length > 0) {
@@ -176,7 +176,7 @@ static void sendReplyUsingMattermost(UNNotificationResponse *response,
       void (^completion)(void)
     ){
       if ([response.actionIdentifier isEqualToString:ReplyActionID]) {
-        sendReplyUsingMattermost(response, completion);
+        sendReplyUsingOrlu(response, completion);
       } else if (original_didReceive_impl) {
         original_didReceive_impl(_self, sel, response, completion);
       } else {

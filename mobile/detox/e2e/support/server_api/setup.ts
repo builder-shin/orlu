@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {isTransportFailure} from '@support/utils/transport_retry';
@@ -14,7 +14,7 @@ const isTransientServerError = (error: any): boolean => {
         return false;
     }
 
-    // Cloudflare JSON body uses `status`; Mattermost API errors use `status_code`.
+    // Cloudflare JSON body uses `status`; Orlu API errors use `status_code`.
     const statusCode = error.status_code ?? error.statusCode ?? error.status;
     if (error.cloudflare_error === true || error.error_code === 524) {
         return true;
@@ -22,7 +22,7 @@ const isTransientServerError = (error: any): boolean => {
 
     // The edge answered with an HTML interstitial (cloud cold start, or a Cloudflare bot
     // challenge) and the client's own retries were not enough. The request never reached
-    // Mattermost, so replaying it here is side-effect-free.
+    // Orlu, so replaying it here is side-effect-free.
     if (isHtmlInterstitialError(error)) {
         return true;
     }

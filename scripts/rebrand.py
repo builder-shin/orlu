@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""화면에 보이는 제품 이름 'Mattermost'를 'orlu'로 바꾼다.
+"""화면에 보이는 제품 이름 'Orlu'를 'orlu'로 바꾼다.
 
 업스트림을 반영한 뒤 다시 실행하면 새로 들어온 문구만 바뀐다 (이미 바뀐 곳은 그대로).
 
 바꾸는 곳
   - 번역 JSON의 문구 값 (웹앱, 서버, 데스크톱, 모바일의 모든 언어)
   - 소스의 기본 문구: defaultMessage, localizeMessage('id', '기본 문구')
-  화면에 보이는 저작권 표기(Mattermost, Inc.)와 에디션·플러그인 이름도 orlu로 바꾼다.
+  화면에 보이는 저작권 표기(Orlu, Inc.)와 에디션·플러그인 이름도 orlu로 바꾼다.
 안 바꾸는 곳
-  - 코드 식별자, 패키지, URL, 헤더 이름 (MattermostServer, X-Mattermost-..., mattermost.com)
+  - 코드 식별자, 패키지, URL, 헤더 이름 (OrluServer, X-Orlu-..., orlu.com)
   - 소스 파일의 저작권 헤더와 LICENSE/NOTICE 파일 (라이선스 조건이라 유지)
   - 테스트 파일 (테스트가 쓰는 문구는 테스트 쪽에서 맞춘다)
 그 밖의 화면 문구(로고, 앱 이름, 하드코딩된 문자열)는 손으로 고쳤다. README 참고.
@@ -24,9 +24,9 @@ from pathlib import Path
 NEW = 'orlu'
 ROOT = Path(__file__).resolve().parent.parent
 
-# 화면 저작권 줄: 'Copyright 2015 - {currentYear} Mattermost, Inc.' → 'Copyright {currentYear} orlu.'
-COPYRIGHT_START_YEAR = re.compile(r'((?:Copyright|©)\s*)2015\s*-\s*((?:\{\w+\}|\d{4})\s*Mattermost,?\s+Inc\b)')
-COMPANY = re.compile(r'Mattermost,?\s+Inc\b')
+# 화면 저작권 줄: 'Copyright 2015 - {currentYear} Orlu, Inc.' → 'Copyright {currentYear} orlu.'
+COPYRIGHT_START_YEAR = re.compile(r'((?:Copyright|©)\s*)2015\s*-\s*((?:\{\w+\}|\d{4})\s*Orlu,?\s+Inc\b)')
+COMPANY = re.compile(r'Orlu,?\s+Inc\b')
 IDENT_BEFORE = re.compile(r'[A-Za-z0-9_./@\-]\Z')
 IDENT_AFTER = re.compile(r'[A-Za-z0-9_\-/@]|\.\w')
 ESCAPE_BEFORE = re.compile(r'(?<!\\)\\[ntr]\Z')  # JSON/JS 문자열 안의 \n 다음은 단어 경계로 본다
@@ -34,13 +34,13 @@ KOREAN_NAME = '매터모스트'  # 한국어 번역에 쓰인 음역. 받침이 
 
 
 def has_name(s):
-    return 'Mattermost' in s or KOREAN_NAME in s
+    return 'Orlu' in s or KOREAN_NAME in s
 
 
 def brand(s):
     s = COMPANY.sub(NEW, COPYRIGHT_START_YEAR.sub(r'\1\2', s)).replace(KOREAN_NAME, NEW)
     out, last = [], 0
-    for m in re.finditer('Mattermost', s):
+    for m in re.finditer('Orlu', s):
         before, after = s[:m.start()], s[m.end():]
         if IDENT_BEFORE.search(before) and not ESCAPE_BEFORE.search(before):
             continue
@@ -111,30 +111,30 @@ TARGETS = [
 
 def self_test():
     cases = {
-        'Welcome to Mattermost!': 'Welcome to orlu!',
-        'Mattermost에서 알림': 'orlu에서 알림',
-        'Entra ID.\nMattermost uses': 'Entra ID.\norlu uses',
-        'About Mattermost': 'About orlu',
-        'Mattermost.': 'orlu.',
-        'Download the Mattermost Desktop App': 'Download the orlu Desktop App',
-        r'line\nMattermost': r'line\norlu',
-        '"Mattermost"': '"orlu"',
-        'X-Mattermost-Session': 'X-Mattermost-Session',
-        'MattermostLogo': 'MattermostLogo',
-        '@mattermost/types Mattermost/5.0': '@mattermost/types Mattermost/5.0',
-        'Copyright 2015 - {currentYear} Mattermost, Inc. All rights reserved': 'Copyright {currentYear} orlu. All rights reserved',
-        '© 2024 Mattermost Inc.': '© 2024 orlu.',
-        'send data to Mattermost, Inc. Read': 'send data to orlu. Read',
-        'Upgrade to Mattermost Enterprise': 'Upgrade to orlu Enterprise',
-        'Contact Mattermost to renew': 'Contact orlu to renew',
-        'https://mattermost.com': 'https://mattermost.com',
+        'Welcome to Orlu!': 'Welcome to orlu!',
+        'Orlu에서 알림': 'orlu에서 알림',
+        'Entra ID.\nOrlu uses': 'Entra ID.\norlu uses',
+        'About Orlu': 'About orlu',
+        'Orlu.': 'orlu.',
+        'Download the Orlu Desktop App': 'Download the orlu Desktop App',
+        r'line\nOrlu': r'line\norlu',
+        '"Orlu"': '"orlu"',
+        'X-Orlu-Session': 'X-Orlu-Session',
+        'OrluLogo': 'OrluLogo',
+        '@orlu/types Orlu/5.0': '@orlu/types Orlu/5.0',
+        'Copyright 2015 - {currentYear} Orlu, Inc. All rights reserved': 'Copyright {currentYear} orlu. All rights reserved',
+        '© 2024 Orlu Inc.': '© 2024 orlu.',
+        'send data to Orlu, Inc. Read': 'send data to orlu. Read',
+        'Upgrade to Orlu Enterprise': 'Upgrade to orlu Enterprise',
+        'Contact Orlu to renew': 'Contact orlu to renew',
+        'https://orlu.com': 'https://orlu.com',
         '매터모스트를 시작합니다': 'orlu를 시작합니다',
     }
     for given, want in cases.items():
         got = brand(given)
         assert got == want, f'brand({given!r}) = {got!r}, want {want!r}'
-    src = "defaultMessage='About Mattermost'\nlocalizeMessage('a.b', \"Quit Mattermost\")\nconst x = 'Mattermost';"
-    want = "defaultMessage='About orlu'\nlocalizeMessage('a.b', \"Quit orlu\")\nconst x = 'Mattermost';"
+    src = "defaultMessage='About Orlu'\nlocalizeMessage('a.b', \"Quit Orlu\")\nconst x = 'Orlu';"
+    want = "defaultMessage='About orlu'\nlocalizeMessage('a.b', \"Quit orlu\")\nconst x = 'Orlu';"
     out = src
     for pattern in MESSAGE_DEFAULTS:
         out = pattern.sub(lambda m: m.group(1) + m.group(2) + brand(m.group(3)) + m.group(2), out)

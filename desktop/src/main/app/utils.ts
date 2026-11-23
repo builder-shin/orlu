@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {BrowserWindow, Rectangle} from 'electron';
@@ -11,9 +11,9 @@ import MenuManager from 'app/menus';
 import NavigationManager from 'app/navigationManager';
 import {MAIN_WINDOW_CREATED} from 'common/communication';
 import Config from 'common/config';
-import {MATTERMOST_PROTOCOL} from 'common/constants';
+import {ORLU_PROTOCOL} from 'common/constants';
 import {Logger} from 'common/log';
-import {MattermostServer} from 'common/servers/MattermostServer';
+import {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import {isValidURI, parseURL} from 'common/utils/url';
 import {localizeMessage} from 'main/i18nManager';
@@ -47,7 +47,7 @@ export function getDeeplinkingURL(args: string[]) {
     if (Array.isArray(args) && args.length) {
     // deeplink urls should always be the last argument, but may not be the first (i.e. Windows with the app already running)
         const url = args[args.length - 1];
-        const protocol = isDev ? 'mattermost-dev' : MATTERMOST_PROTOCOL;
+        const protocol = isDev ? 'orlu-dev' : ORLU_PROTOCOL;
         if (url && protocol && url.startsWith(protocol) && isValidURI(url)) {
             return url;
         }
@@ -158,7 +158,7 @@ export function flushCookiesStore() {
     });
 }
 
-export async function updateServerInfos(servers: MattermostServer[]) {
+export async function updateServerInfos(servers: OrluServer[]) {
     await Promise.all(servers.map(async (srv) => {
         const serverInfo = new ServerInfo(srv);
         let data: RemoteInfo;
@@ -179,7 +179,7 @@ export async function updateServerInfos(servers: MattermostServer[]) {
             }
 
             // We need to validate the site URL is reachable by pinging the server
-            const tempServer = new MattermostServer({name: 'temp', url: siteURL.toString()}, false);
+            const tempServer = new OrluServer({name: 'temp', url: siteURL.toString()}, false);
             const tempServerInfo = new ServerInfo(tempServer);
             try {
                 const tempRemoteInfo = await tempServerInfo.fetchConfigData();
@@ -201,7 +201,7 @@ export async function updateServerInfos(servers: MattermostServer[]) {
     MenuManager.refreshMenu();
 }
 
-export async function clearDataForServer(server: MattermostServer) {
+export async function clearDataForServer(server: OrluServer) {
     const mainWindow = MainWindow.get();
     if (!mainWindow) {
         return;

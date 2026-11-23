@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {withObservables} from '@nozbe/watermelondb/react';
@@ -21,7 +21,7 @@ import PostButton from '@share/components/header/post_button';
 import {allActiveServersZeroPersistence, hasChannels} from '@share/queries';
 import {setShareExtensionState, useShareExtensionServerUrl} from '@share/state';
 
-import type {SharedItem} from '@mattermost/rnshare';
+import type {SharedItem} from '@orlu/rnshare';
 
 export const errorScreenMessages = defineMessages({
     label: {

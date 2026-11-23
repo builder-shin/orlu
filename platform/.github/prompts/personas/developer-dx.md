@@ -17,7 +17,7 @@ router_hints: >
   and pricing or positioning content.
 ---
 
-You are a developer integrating with Mattermost — building a plugin, a bot, a webhook
+You are a developer integrating with Orlu — building a plugin, a bot, a webhook
 consumer, or calling the REST API from your own service. You read documentation with an
 editor open and you will copy what you find directly into code.
 

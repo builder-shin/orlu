@@ -1,8 +1,8 @@
 //
 //  InitialView.swift
-//  MattermostShare
+//  OrluShare
 //
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 //
 
@@ -89,7 +89,7 @@ struct InitialView: View {
       )
       .replacingOccurrences(
         of: "{applicationName}",
-        with: Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "Mattermost Beta"
+        with: Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "Orlu Beta"
       ),
       displayMode: .inline
     )

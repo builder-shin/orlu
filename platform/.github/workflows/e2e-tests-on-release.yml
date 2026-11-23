@@ -75,7 +75,7 @@ jobs:
     with:
       commit_sha: ${{ inputs.commit_sha }}
       server_image_tag: ${{ inputs.server_image_tag }}
-      server_image_repo: mattermost
+      server_image_repo: orlu
       server_image_aliases: ${{ inputs.server_image_aliases }}
       server: onprem
       enable_reporting: true
@@ -101,7 +101,7 @@ jobs:
     with:
       commit_sha: ${{ inputs.commit_sha }}
       server_image_tag: ${{ inputs.server_image_tag }}
-      server_image_repo: mattermost
+      server_image_repo: orlu
       server_image_aliases: ${{ inputs.server_image_aliases }}
       server: onprem
       enable_reporting: true
@@ -125,7 +125,7 @@ jobs:
     with:
       commit_sha: ${{ inputs.commit_sha }}
       server_image_tag: ${{ inputs.server_image_tag }}
-      server_image_repo: mattermost
+      server_image_repo: orlu
       server_image_aliases: ${{ inputs.server_image_aliases }}
       server: onprem
       enable_reporting: true
@@ -152,7 +152,7 @@ jobs:
       commit_sha: ${{ inputs.commit_sha }}
       server_image_tag: ${{ inputs.server_image_tag }}
       server_edition: fips
-      server_image_repo: mattermost
+      server_image_repo: orlu
       server_image_aliases: ${{ inputs.server_image_aliases }}
       server: onprem
       enable_reporting: true
@@ -180,7 +180,7 @@ jobs:
       commit_sha: ${{ inputs.commit_sha }}
       server_image_tag: ${{ inputs.server_image_tag }}
       server_edition: fips
-      server_image_repo: mattermost
+      server_image_repo: orlu
       server_image_aliases: ${{ inputs.server_image_aliases }}
       server: onprem
       enable_reporting: true

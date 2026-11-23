@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import fs from 'fs';
@@ -24,7 +24,7 @@ jest.mock('fs', () => ({
 
 jest.mock('electron', () => ({
     app: {
-        name: 'Mattermost',
+        name: 'Orlu',
     },
     ipcMain: {
         on: jest.fn(),
@@ -328,7 +328,7 @@ describe('main/PermissionsManager', () => {
                 'main.permissionsManager.checkPermission.dialog.message.media',
                 '{appName} ({url}) is requesting the "{permission}" permission.',
                 {
-                    appName: 'Mattermost',
+                    appName: 'Orlu',
                     url: 'http://anyurl.com (via http://meet.anyurl.com)',
                     permission: 'media',
                     externalURL: undefined,
@@ -508,7 +508,7 @@ describe('main/PermissionsManager', () => {
                 {id: 2},
                 'display-capture',
                 cb,
-                {requestingUrl: 'http://anyurl.com/plugins/com.mattermost.calls/standalone/widget.html', securityOrigin: 'http://anyurl.com', mediaTypes: ['video']},
+                {requestingUrl: 'http://anyurl.com/plugins/com.orlu.calls/standalone/widget.html', securityOrigin: 'http://anyurl.com', mediaTypes: ['video']},
             );
             expect(cb).toHaveBeenCalledWith(true);
             expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
@@ -526,7 +526,7 @@ describe('main/PermissionsManager', () => {
                 {id: 2},
                 'display-capture',
                 cb,
-                {requestingUrl: 'http://anyurl.com/plugins/com.mattermost.calls/standalone/widget.html', securityOrigin: 'http://anyurl.com', mediaTypes: ['video']},
+                {requestingUrl: 'http://anyurl.com/plugins/com.orlu.calls/standalone/widget.html', securityOrigin: 'http://anyurl.com', mediaTypes: ['video']},
             );
             expect(cb).toHaveBeenCalledWith(false);
         });

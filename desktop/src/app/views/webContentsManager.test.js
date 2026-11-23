@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {ipcMain, session} from 'electron';
@@ -42,8 +42,8 @@ jest.mock('app/serverHub', () => ({
     showNewServerModal: jest.fn(),
 }));
 
-jest.mock('common/servers/MattermostServer', () => ({
-    MattermostServer: jest.fn(),
+jest.mock('common/servers/OrluServer', () => ({
+    OrluServer: jest.fn(),
 }));
 
 jest.mock('common/utils/url', () => ({
@@ -141,8 +141,8 @@ jest.mock('common/servers/serverManager', () => {
     };
 });
 
-jest.mock('./MattermostWebContentsView', () => ({
-    MattermostWebContentsView: jest.fn(),
+jest.mock('./OrluWebContentsView', () => ({
+    OrluWebContentsView: jest.fn(),
 }));
 
 jest.mock('app/mainWindow/modals/modalManager', () => ({

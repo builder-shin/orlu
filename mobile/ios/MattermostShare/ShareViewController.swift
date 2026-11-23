@@ -1,8 +1,8 @@
 //
 //  ShareViewController.swift
-//  MattermostShare
+//  OrluShare
 //
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 //
 
@@ -114,7 +114,7 @@ class ShareViewController: UIViewController {
          let channel = channelId {
         os_log(
             OSLogType.default,
-            "Mattermost BackgroundSession: Sharing content to serverUrl=%{public}@ in channelId=%{public}@ with message=%{public}@ and attaching %{public}@ files",
+            "Orlu BackgroundSession: Sharing content to serverUrl=%{public}@ in channelId=%{public}@ with message=%{public}@ and attaching %{public}@ files",
             url,
             channel,
             message,

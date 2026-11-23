@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {runMmctlLocal} from '../containers/mmctl_container';
@@ -81,7 +81,7 @@ export async function clearAdminLockout(error: unknown): Promise<boolean> {
 
     if (fix.onlyIf) {
         // Cannot confirm without a container.
-        if (!testConfig.mattermostContainerId || testConfig.adminUsername.includes('@')) {
+        if (!testConfig.orluContainerId || testConfig.adminUsername.includes('@')) {
             return false;
         }
         const current = await runMmctlLocal(['config', 'get', fix.onlyIf.key]);
@@ -90,7 +90,7 @@ export async function clearAdminLockout(error: unknown): Promise<boolean> {
         }
     }
 
-    if (!testConfig.mattermostContainerId) {
+    if (!testConfig.orluContainerId) {
         throw new Error(
             `Admin is locked out: ${fix.reason}, and there is no server container to run mmctl --local in. ` +
                 `Turn off ${Object.keys(fix.settings).join(', ')} manually.`,

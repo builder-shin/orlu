@@ -73,7 +73,7 @@ runs:
       - name: Start mitmproxy via mitmdump and stop it (to get .mitmproxy folder)
         shell: bash
         run: |
-          pm2 start mitmdump --log /Users/runner/work/mattermost-mobile/mattermost-mobile/mitmdump.log -- --allow-hosts '${{ steps.remove-protocol.outputs.SITE_1_HOST }}' --ignore-hosts 'localhost' -s /Users/runner/work/mattermost-mobile/mattermost-mobile/scripts/mitmdump-flow-parsing.py
+          pm2 start mitmdump --log /Users/runner/work/orlu-mobile/orlu-mobile/mitmdump.log -- --allow-hosts '${{ steps.remove-protocol.outputs.SITE_1_HOST }}' --ignore-hosts 'localhost' -s /Users/runner/work/orlu-mobile/orlu-mobile/scripts/mitmdump-flow-parsing.py
 
           sleep 5;
 

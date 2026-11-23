@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {Page} from '@playwright/test';
@@ -44,7 +44,7 @@ export default class SignupPage {
         this.page = page;
 
         this.title = page.getByRole('heading', {name: 'Let’s get started'});
-        this.subtitle = page.getByText('Create your Mattermost account to start collaborating with your team');
+        this.subtitle = page.getByText('Create your Orlu account to start collaborating with your team');
         this.bodyCard = page.getByTestId('signup-body-card');
         this.loginLink = page.getByText('Log in');
         this.emailInput = page.locator('#input_email');

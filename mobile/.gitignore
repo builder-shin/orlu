@@ -3,7 +3,7 @@ dist
 build-ios
 *.zip
 server.PID
-mattermost.keystore
+orlu.keystore
 tmp/
 .env
 env.d.ts
@@ -98,8 +98,8 @@ coverage
 .tmp
 
 # E2E testing
-mattermost-license.txt
-*.mattermost-license
+orlu-license.txt
+*.orlu-license
 detox/artifacts
 detox/detox_pixel_*
 detox/e2e/support/fixtures/*.tar.gz
@@ -129,11 +129,11 @@ android/app/src/main/res/raw/*
 
 # Intune submodule (private repository - internal builds only)
 # Track submodule reference but ignore content
-libraries/@mattermost/intune/*
-!libraries/@mattermost/intune/.gitkeep
+libraries/@orlu/intune/*
+!libraries/@orlu/intune/.gitkeep
 
 # Prevent committing Intune module in node_modules
-node_modules/@mattermost/intune
+node_modules/@orlu/intune
 # Claude Code
 .claude/settings.local.json
 .codex/

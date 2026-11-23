@@ -1,15 +1,15 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {v4 as uuid} from 'uuid';
 
-import type {Theme} from '@mattermost/desktop-api';
+import type {Theme} from '@orlu/desktop-api';
 
 import {parseURL} from 'common/utils/url';
 
 import type {UniqueServer, Server} from 'types/config';
 
-export class MattermostServer {
+export class OrluServer {
     id: string;
     name: string;
     url!: URL;

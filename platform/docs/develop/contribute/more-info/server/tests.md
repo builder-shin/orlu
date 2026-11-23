@@ -12,13 +12,13 @@ A flaky test is one that exhibits both passing and failing results when run mult
    - If the test is new, fix the flakiness in your PR before merging
 
 2. **For Existing Flaky Tests**
-   - Create a JIRA ticket titled "Flaky Test: \{TestName\}", e.g. "Flaky Test: TestGetMattermostLog"
+   - Create a JIRA ticket titled "Flaky Test: \{TestName\}", e.g. "Flaky Test: TestGetOrluLog"
    - Copy the test failure message into the JIRA ticket description
    - Add the `flaky-test` and `triage-global` labels
    - Create a PR to skip the test by adding:
 
      ```go
-     t.Skip("https://mattermost.atlassian.net/browse/MM-XXXXX")
+     t.Skip("https://orlu.atlassian.net/browse/MM-XXXXX")
      ```
 
      where MM-XXXXX is your JIRA ticket number
@@ -28,11 +28,11 @@ This process helps us track and systematically address flaky tests while prevent
 
 ## Writing Parallel Tests
 
-Leveraging parallel tests can drastically reduce execution time for entire test packages, such as [`api4`](https://github.com/mattermost/mattermost/tree/master/server/channels/api4) and [`app`](https://github.com/mattermost/mattermost/tree/master/server/channels/app), which are notably heavy with hundreds of tests. However, careful implementation is essential to ensure reliability and prevent flakiness. Follow these guidelines when writing parallel tests:
+Leveraging parallel tests can drastically reduce execution time for entire test packages, such as [`api4`](https://github.com/orlu/orlu/tree/master/server/channels/api4) and [`app`](https://github.com/orlu/orlu/tree/master/server/channels/app), which are notably heavy with hundreds of tests. However, careful implementation is essential to ensure reliability and prevent flakiness. Follow these guidelines when writing parallel tests:
 
 ### Enabling Parallel Tests
 
-In [`api4`](https://github.com/mattermost/mattermost/tree/master/server/channels/api4), [`app`](https://github.com/mattermost/mattermost/tree/master/server/channels/app), [`platform`](https://github.com/mattermost/mattermost/tree/master/server/channels/app/platform), [`email`](https://github.com/mattermost/mattermost/tree/master/server/channels/app/email), [`jobs`](https://github.com/mattermost/mattermost/tree/master/server/channels/jobs) packages:
+In [`api4`](https://github.com/orlu/orlu/tree/master/server/channels/api4), [`app`](https://github.com/orlu/orlu/tree/master/server/channels/app), [`platform`](https://github.com/orlu/orlu/tree/master/server/channels/app/platform), [`email`](https://github.com/orlu/orlu/tree/master/server/channels/app/email), [`jobs`](https://github.com/orlu/orlu/tree/master/server/channels/jobs) packages:
 
 ```go
 func TestExample(t *testing.T) {
@@ -62,7 +62,7 @@ func TestExample(t *testing.T) {
 
 ```
 
-If [`sqlstore`](https://github.com/mattermost/mattermost/tree/master/server/channels/store/sqlstore) package:
+If [`sqlstore`](https://github.com/orlu/orlu/tree/master/server/channels/store/sqlstore) package:
 
 ```go
 func TestExample(t *testing.T) {

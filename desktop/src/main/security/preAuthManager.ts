@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {type Certificate, type WebContents, type Event, app, type AuthenticationResponseDetails, type AuthInfo} from 'electron';
@@ -10,7 +10,7 @@ import {SERVER_REMOVED} from 'common/communication';
 import {ModalConstants} from 'common/constants';
 import {SECURE_STORAGE_KEYS} from 'common/constants/secureStorage';
 import {Logger} from 'common/log';
-import type {MattermostServer} from 'common/servers/MattermostServer';
+import type {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import {isTrustedURL as isTrustedURLHelper, parseURL} from 'common/utils/url';
 import secureStorage from 'main/secureStorage';
@@ -21,9 +21,9 @@ import type {CertificateModalData} from 'types/certificate';
 
 const log = new Logger('PreAuthManager');
 const preload = getLocalPreload('internalAPI.js');
-const loginModalHtml = 'mattermost-desktop://renderer/loginModal.html';
-const preAuthModalHtml = 'mattermost-desktop://renderer/preAuthHeaderModal.html';
-const html = 'mattermost-desktop://renderer/certificateModal.html';
+const loginModalHtml = 'orlu-desktop://renderer/loginModal.html';
+const preAuthModalHtml = 'orlu-desktop://renderer/preAuthHeaderModal.html';
+const html = 'orlu-desktop://renderer/certificateModal.html';
 
 export class PreAuthManager {
     constructor() {
@@ -68,9 +68,9 @@ export class PreAuthManager {
         details: Electron.OnBeforeSendHeadersListenerDetails,
     ): Record<string, string | string[]> => {
         const server = ServerManager.lookupServerByURL(details.url, false, true);
-        if (server?.preAuthSecret && !('X-Mattermost-Preauth-Secret' in details.requestHeaders)) {
+        if (server?.preAuthSecret && !('X-Orlu-Preauth-Secret' in details.requestHeaders)) {
             return {
-                'X-Mattermost-Preauth-Secret': server.preAuthSecret,
+                'X-Orlu-Preauth-Secret': server.preAuthSecret,
             };
         }
         return {};
@@ -121,7 +121,7 @@ export class PreAuthManager {
         }
     };
 
-    private handleServerRemoved = (server: MattermostServer) => {
+    private handleServerRemoved = (server: OrluServer) => {
         log.debug('handleServerRemoved', {serverId: server.id});
 
         // Clean up associated secret

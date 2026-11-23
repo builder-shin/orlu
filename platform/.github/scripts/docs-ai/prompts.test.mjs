@@ -15,7 +15,7 @@ import {conventions, reviewContract, writerPrompt} from './lib/personas.mjs';
 test('conventions state the version anchoring rule', () => {
   // The requirement most likely to be silently dropped in an edit, and the
   // whole pipeline depends on the prompt carrying it.
-  assert.match(conventions(), /From Mattermost v/);
+  assert.match(conventions(), /From Orlu v/);
   assert.match(conventions(), /ask which release/);
 });
 
@@ -67,8 +67,8 @@ test('review contract names the fields the reviewer parses', () => {
 test('writer prompt states the path= output contract and version rule', () => {
   const prompt = writerPrompt();
   assert.match(prompt, /path=/);
-  assert.match(prompt, /From Mattermost vX\.Y/);
-  assert.match(prompt, /From Mattermost \[NOT PRESENT — REQUIRES HUMAN JUDGMENT\]/);
+  assert.match(prompt, /From Orlu vX\.Y/);
+  assert.match(prompt, /From Orlu \[NOT PRESENT — REQUIRES HUMAN JUDGMENT\]/);
   assert.match(prompt, /milestone\.version/);
   assert.match(prompt, /docs\/api\/reference/);
 });

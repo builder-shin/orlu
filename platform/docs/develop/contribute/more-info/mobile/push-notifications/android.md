@@ -22,7 +22,7 @@ dashboard
 ![image](/img/mobile/firebase_dashboard.png)
 
 - Click **Add Firebase to your Android App**
-- Enter the package ID of your custom Mattermost app as the **Android package name**.
+- Enter the package ID of your custom Orlu app as the **Android package name**.
 - Enter an **App nickname** so you can identify it with ease
 - Click **REGISTER APP**
 - Once the app has been registered, download the **google-services.json** file which will be used later
@@ -38,5 +38,5 @@ changes in the project.
 
 - Replace `android/app/google-services.json` with the one you downloaded earlier
 
-At this point, you can build the Mattermost app for Android and setup the [Mattermost Push Notification Service](/developers/contribute/more-info/mobile/push-notifications/service).
+At this point, you can build the Orlu app for Android and setup the [Orlu Push Notification Service](/developers/contribute/more-info/mobile/push-notifications/service).
 

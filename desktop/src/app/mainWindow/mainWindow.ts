@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import fs from 'fs';
@@ -38,7 +38,7 @@ import {
 } from 'common/communication';
 import Config from 'common/config';
 import {Logger} from 'common/log';
-import type {MattermostServer} from 'common/servers/MattermostServer';
+import type {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import {DEFAULT_WINDOW_HEIGHT, DEFAULT_WINDOW_WIDTH} from 'common/utils/constants';
 import * as Validator from 'common/Validator';
@@ -116,7 +116,7 @@ export class MainWindow extends EventEmitter {
         this.win.browserWindow.webContents.on('devtools-focused', this.emitShortcutMenuUpdate);
         this.win.browserWindow.webContents.on('devtools-closed', this.emitShortcutMenuUpdate);
 
-        const localURL = 'mattermost-desktop://renderer/index.html';
+        const localURL = 'orlu-desktop://renderer/index.html';
         performanceMonitor.registerView('MainWindow', this.win.browserWindow.webContents);
         this.win.registerThemeManager(ThemeManager.registerMainWindowView);
         this.win.browserWindow.loadURL(localURL).catch(
@@ -356,7 +356,7 @@ export class MainWindow extends EventEmitter {
         this.sendToRenderer(SERVER_ADDED, serverId, setAsCurrentServer);
     };
 
-    private handleServerRemoved = (server: MattermostServer) => {
+    private handleServerRemoved = (server: OrluServer) => {
         this.sendToRenderer(SERVER_REMOVED, server.id);
     };
 

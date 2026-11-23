@@ -45,7 +45,7 @@ To be able to run the app on an Android device you'll need to follow these steps
 
 1. **Enable debugging over USB**
 
-   Most Android devices can only install and run apps downloaded from Google Play by default. In order to be able to install the Mattermost Mobile app in the device during development you will need to enable USB Debugging on your device in the **Developer options** menu by going to **Settings > About phone** and then tap the Build number row at the bottom seven times, then go back to **Settings > Developer options** and enable **USB debugging**.
+   Most Android devices can only install and run apps downloaded from Google Play by default. In order to be able to install the Orlu Mobile app in the device during development you will need to enable USB Debugging on your device in the **Developer options** menu by going to **Settings > About phone** and then tap the Build number row at the bottom seven times, then go back to **Settings > Developer options** and enable **USB debugging**.
 
 2. **Plug in your device via USB**
 
@@ -82,11 +82,11 @@ To be able to run the app on an iOS device you'll need to have [Xcode](https://d
 
 2. **Open the project in Xcode**
 
-   Navigate to the `ios` folder in your `mattermost-mobile` project, then open the file `Mattermost.xcworkspace` in Xcode.
+   Navigate to the `ios` folder in your `orlu-mobile` project, then open the file `Orlu.xcworkspace` in Xcode.
 
 3. **Configure code signing and capabilities**
 
-   Select the **Mattermost** project in the Xcode Project Navigator, then select the **Mattermost** target. Look for the **Signing & Capabilities** tab.
+   Select the **Orlu** project in the Xcode Project Navigator, then select the **Orlu** target. Look for the **Signing & Capabilities** tab.
 
    - Go to the **Signing** section and make sure your Apple developer account or team is selected under the Team dropdown and change the [Bundle Identifier](https://developer.apple.com/documentation/appstoreconnectapi/bundle_ids).
      Xcode will register your provisioning profiles in your account for the Bundle Identifier you've entered if it doesn't exist.
@@ -99,7 +99,7 @@ To be able to run the app on an iOS device you'll need to have [Xcode](https://d
 
    
 <Note title="Important">
-Repeat the steps for the `MattermostShare` and `NotificationService` targets. Each target must use a **different** *Bundle Identifier*.
+Repeat the steps for the `OrluShare` and `NotificationService` targets. Each target must use a **different** *Bundle Identifier*.
 </Note>
 
 

@@ -467,7 +467,7 @@
         Must have `manage_system` permission.
       operationId: TestEmail
       requestBody:
-        description: Mattermost configuration
+        description: Orlu configuration
         required: true
         content:
           application/json:
@@ -514,7 +514,7 @@
         - system
       summary: Checks the validity of a Site URL
       description: >
-        Sends a Ping request to the mattermost server using the specified Site
+        Sends a Ping request to the orlu server using the specified Site
         URL.
 
 
@@ -569,7 +569,7 @@
         __Minimum server version__: 11.10
       operationId: TestFileStoreConnection
       requestBody:
-        description: Mattermost configuration
+        description: Orlu configuration
         required: false
         content:
           application/json:
@@ -606,7 +606,7 @@
       deprecated: true
       operationId: TestS3Connection
       requestBody:
-        description: Mattermost configuration
+        description: Orlu configuration
         required: true
         content:
           application/json:
@@ -687,7 +687,7 @@
         Must have `manage_system` permission.
       operationId: UpdateConfig
       requestBody:
-        description: Mattermost configuration
+        description: Orlu configuration
         required: true
         content:
           application/json:
@@ -832,7 +832,7 @@
         to update a plugins configurations.
       operationId: PatchConfig
       requestBody:
-        description: Mattermost configuration
+        description: Orlu configuration
         required: true
         content:
           application/json:
@@ -1149,7 +1149,7 @@
         - system
       summary: Invalidate all the caches
       description: >
-        Purge all the in-memory caches for the Mattermost server. This can have
+        Purge all the in-memory caches for the Orlu server. This can have
         a temporary negative effect on performance while the caches are
         re-populated.
 
@@ -1368,7 +1368,7 @@
         - system
       summary: Get latest public server release information
       description: >
-        Retrieves metadata about the latest Mattermost server release from GitHub.
+        Retrieves metadata about the latest Orlu server release from GitHub.
 
         ##### Permissions
         Must have `manage_system` permission.
@@ -1576,7 +1576,7 @@
         - system
       summary: Get an image by url
       description: >
-        Fetches an image via Mattermost image proxy.
+        Fetches an image via Orlu image proxy.
 
         __Minimum server version__: 3.10
 
@@ -1601,9 +1601,9 @@
         - system
       summary: Executes an inplace upgrade from Team Edition to Enterprise Edition
       description: >
-        It downloads the Mattermost Enterprise Edition of your current version
+        It downloads the Orlu Enterprise Edition of your current version
         and replace your current version with it. After the upgrade you need to
-        restart the Mattermost server.
+        restart the Orlu server.
 
         __Minimum server version__: 5.27
 
@@ -1675,7 +1675,7 @@
         - system
       summary: Restart the system after an upgrade from Team Edition to Enterprise Edition
       description: >
-        It restarts the current running mattermost instance to execute the new
+        It restarts the current running orlu instance to execute the new
         Enterprise binary.
 
         __Minimum server version__: 5.27
@@ -1708,7 +1708,7 @@
         __Minimum server version__: 5.28.0
 
 
-        __Local mode only__: This endpoint is only available through [local mode](https://docs.mattermost.com/administration/mmctl-cli-tool.html#local-mode).
+        __Local mode only__: This endpoint is only available through [local mode](https://docs.orlu.com/administration/mmctl-cli-tool.html#local-mode).
       operationId: CheckIntegrity
       responses:
         "200":
@@ -1723,9 +1723,9 @@
     get:
       tags:
         - system
-      summary: Download a zip file which contains helpful and useful information for troubleshooting your mattermost instance.
+      summary: Download a zip file which contains helpful and useful information for troubleshooting your orlu instance.
       description: |
-        Download a zip file which contains helpful and useful information for troubleshooting your mattermost instance.
+        Download a zip file which contains helpful and useful information for troubleshooting your orlu instance.
         __Minimum server version: 5.32__
         ##### Permissions
         Must have any of the system console read permissions.

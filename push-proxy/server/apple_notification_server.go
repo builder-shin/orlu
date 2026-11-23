@@ -1,4 +1,4 @@
-// Copyright (c) 2015 Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015 Orlu, Inc. All Rights Reserved.
 // See License.txt for license information.
 
 package server
@@ -19,8 +19,8 @@ import (
 	"github.com/sideshow/apns2/token"
 	"golang.org/x/net/http2"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/orlu/orlu/server/public/model"
+	"github.com/orlu/orlu/server/public/shared/mlog"
 )
 
 // Thresholds for how much validity remains before the Apple push certificate

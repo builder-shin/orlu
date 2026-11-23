@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {useNavigation} from '@react-navigation/native';
@@ -94,7 +94,7 @@ const SearchChannels = ({
     return (
         <Animated.View
             entering={FadeInDown.duration(100)}
-            exiting={Platform.select({ios: FadeOutUp.duration(100)}) /* https://mattermost.atlassian.net/browse/MM-63814?focusedCommentId=178584 */}
+            exiting={Platform.select({ios: FadeOutUp.duration(100)}) /* https://orlu.atlassian.net/browse/MM-63814?focusedCommentId=178584 */}
             style={style.flex}
         >
             <FlatList

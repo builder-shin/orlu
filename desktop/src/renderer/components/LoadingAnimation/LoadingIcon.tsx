@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import React from 'react';
@@ -112,7 +112,7 @@ function LoadingAnimation() {
                     className='LoadingAnimation__compass-base-container'
                     mask='url(#LoadingAnimation__base-wipe-mask)'
                 >
-                    {/* orlu: Mattermost 나침반 로고 대신 orlu 워드마크를 보여 준다 */}
+                    {/* orlu: Orlu 나침반 로고 대신 orlu 워드마크를 보여 준다 */}
                     <text
                         x='52'
                         y='52'

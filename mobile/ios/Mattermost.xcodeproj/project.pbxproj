@@ -138,7 +138,7 @@
 		7FB50D222856E1AB0035ACB5 /* ShareUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB50D212856E1AB0035ACB5 /* ShareUIView.swift */; };
 		7FC5698928563FDB000B0905 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC5698828563FDB000B0905 /* ShareViewController.swift */; };
 		7FC5698C28563FDB000B0905 /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7FC5698A28563FDB000B0905 /* MainInterface.storyboard */; };
-		7FC5699028563FDB000B0905 /* MattermostShare.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 7FC5698628563FDB000B0905 /* MattermostShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7FC5699028563FDB000B0905 /* OrluShare.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 7FC5698628563FDB000B0905 /* OrluShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7FCEFB9326B7934F006DC1DE /* SDWebImageDownloaderOperation+Swizzle.mm in Sources */ = {isa = PBXBuildFile; fileRef = 7FCEFB9226B7934F006DC1DE /* SDWebImageDownloaderOperation+Swizzle.mm */; };
 		7FD482292864D69700A5B18B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7FD482282864D69700A5B18B /* Assets.xcassets */; };
 		7FD4825C2864DC4200A5B18B /* compass-icons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 531BEBC52513E93C00BC05B1 /* compass-icons.ttf */; };
@@ -152,11 +152,11 @@
 		83ABFD132C1C90D90029685B /* calls_cheerful.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 83ABFD0F2C1C90D90029685B /* calls_cheerful.mp3 */; };
 		83ABFD142C1C90D90029685B /* calls_calm.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 83ABFD102C1C90D90029685B /* calls_calm.mp3 */; };
 		83ABFD152C1C90D90029685B /* calls_urgent.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 83ABFD112C1C90D90029685B /* calls_urgent.mp3 */; };
-		A8404C71A72745D3D79CF299 /* Pods_MattermostShare.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 46F51987161143CBA45CB13A /* Pods_MattermostShare.framework */; };
+		A8404C71A72745D3D79CF299 /* Pods_OrluShare.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 46F51987161143CBA45CB13A /* Pods_OrluShare.framework */; };
 		C9A107102BBD7C8700753CDC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C9A1070F2BBD7C8700753CDC /* PrivacyInfo.xcprivacy */; };
 		C9A107122BBDA00200753CDC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C9A107112BBDA00200753CDC /* PrivacyInfo.xcprivacy */; };
 		C9A107142BBDBC8F00753CDC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C9A107132BBDBC8F00753CDC /* PrivacyInfo.xcprivacy */; };
-		EC5A74C9C7BE208EB8ECA076 /* Pods_Mattermost.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1FA24657E0EE0B2378EFED0E /* Pods_Mattermost.framework */; };
+		EC5A74C9C7BE208EB8ECA076 /* Pods_Orlu.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1FA24657E0EE0B2378EFED0E /* Pods_Orlu.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -172,7 +172,7 @@
 			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 7FC5698528563FDB000B0905;
-			remoteInfo = MattermostShare;
+			remoteInfo = OrluShare;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -193,7 +193,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				7FC5699028563FDB000B0905 /* MattermostShare.appex in Embed App Extensions */,
+				7FC5699028563FDB000B0905 /* OrluShare.appex in Embed App Extensions */,
 				7F581D39221ED5C60099E66B /* NotificationService.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
@@ -203,15 +203,15 @@
 
 /* Begin PBXFileReference section */
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		00E356F21AD99517003FC87E /* MattermostTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MattermostTests.m; sourceTree = "<group>"; };
-		13B07F961A680F5B00A75B9A /* Mattermost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mattermost.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		13B07FB01A68108700A75B9A /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Mattermost/AppDelegate.swift; sourceTree = "<group>"; };
-		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Mattermost/Images.xcassets; sourceTree = "<group>"; };
-		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Mattermost/Info.plist; sourceTree = "<group>"; };
-		1FA24657E0EE0B2378EFED0E /* Pods_Mattermost.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Mattermost.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		24C9C33C1C823BB8E1B3E161 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Mattermost/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		00E356F21AD99517003FC87E /* OrluTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OrluTests.m; sourceTree = "<group>"; };
+		13B07F961A680F5B00A75B9A /* Orlu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Orlu.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07FB01A68108700A75B9A /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Orlu/AppDelegate.swift; sourceTree = "<group>"; };
+		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Orlu/Images.xcassets; sourceTree = "<group>"; };
+		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Orlu/Info.plist; sourceTree = "<group>"; };
+		1FA24657E0EE0B2378EFED0E /* Pods_Orlu.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Orlu.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		24C9C33C1C823BB8E1B3E161 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Orlu/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		27C667A8295241B600E590D5 /* Sentry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sentry.swift; sourceTree = "<group>"; };
-		46F51987161143CBA45CB13A /* Pods_MattermostShare.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MattermostShare.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		46F51987161143CBA45CB13A /* Pods_OrluShare.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OrluShare.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		482CD108BF5FC3AC64EB73F4 /* Pods_NotificationService.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NotificationService.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		495BC95F23565ABF00C40C83 /* libXCDYouTubeKit.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = libXCDYouTubeKit.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		495BC96123565ADD00C40C83 /* libYoutubePlayer-in-WKWebView.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = "libYoutubePlayer-in-WKWebView.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -223,7 +223,7 @@
 		536CC6C123E79287002C478C /* RNNotificationEventHandler+HandleReplyAction.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "RNNotificationEventHandler+HandleReplyAction.m"; sourceTree = "<group>"; };
 		536CC6C223E79287002C478C /* RNNotificationEventHandler+HandleReplyAction.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "RNNotificationEventHandler+HandleReplyAction.h"; sourceTree = "<group>"; };
 		54956DEFEBB74EF78C3A6AE5 /* Pretendard-SemiBold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Pretendard-SemiBold.otf"; path = "../assets/fonts/Pretendard-SemiBold.otf"; sourceTree = "<group>"; };
-		5DC9B91994D9C1D5E83DBFEC /* Pods-Mattermost.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Mattermost.release.xcconfig"; path = "Target Support Files/Pods-Mattermost/Pods-Mattermost.release.xcconfig"; sourceTree = "<group>"; };
+		5DC9B91994D9C1D5E83DBFEC /* Pods-Orlu.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Orlu.release.xcconfig"; path = "Target Support Files/Pods-Orlu/Pods-Orlu.release.xcconfig"; sourceTree = "<group>"; };
 		672D984729F1927E004228D6 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = InfoPlist.strings; sourceTree = "<group>"; };
 		672D984A29F1927E004228D6 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = InfoPlist.strings; sourceTree = "<group>"; };
 		672D984D29F1927E004228D6 /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fa; path = InfoPlist.strings; sourceTree = "<group>"; };
@@ -247,7 +247,7 @@
 		672D988329F1927F004228D6 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = InfoPlist.strings; sourceTree = "<group>"; };
 		672D988629F1927F004228D6 /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = InfoPlist.strings; sourceTree = "<group>"; };
 		67AE0FC42A0556A500810C56 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = Localizable.strings; sourceTree = "<group>"; };
-		67B756EB6E00A82ACA4CA532 /* Pods-MattermostShare.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MattermostShare.release.xcconfig"; path = "Target Support Files/Pods-MattermostShare/Pods-MattermostShare.release.xcconfig"; sourceTree = "<group>"; };
+		67B756EB6E00A82ACA4CA532 /* Pods-OrluShare.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OrluShare.release.xcconfig"; path = "Target Support Files/Pods-OrluShare/Pods-OrluShare.release.xcconfig"; sourceTree = "<group>"; };
 		67FEADD72A0E96DD00DDF4AE /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Localizable.strings; sourceTree = "<group>"; };
 		67FEADDB2A12602A00DDF4AE /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = Localizable.strings; sourceTree = "<group>"; };
 		67FEADDF2A12603600DDF4AE /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bg; path = Localizable.strings; sourceTree = "<group>"; };
@@ -274,7 +274,7 @@
 		7EA84AC8A268F71872C0B505 /* ringback.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = ringback.mp3; path = ../assets/sounds/ringback.mp3; sourceTree = "<group>"; };
 		7F0F4B0924BA173900E14C60 /* SplashScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = SplashScreenResource/SplashScreen.storyboard; sourceTree = "<group>"; };
 		7F151D3D221B062700FAD8F3 /* RuntimeUtils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RuntimeUtils.swift; sourceTree = "<group>"; };
-		7F151D43221B082A00FAD8F3 /* Mattermost-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "Mattermost-Bridging-Header.h"; path = "Mattermost/Mattermost-Bridging-Header.h"; sourceTree = "<group>"; };
+		7F151D43221B082A00FAD8F3 /* Orlu-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "Orlu-Bridging-Header.h"; path = "Orlu/Orlu-Bridging-Header.h"; sourceTree = "<group>"; };
 		7F1EB88427FDE361002E7EEC /* GekidouWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GekidouWrapper.swift; sourceTree = "<group>"; };
 		7F1EBFCD286F2AE200824AF1 /* MultipleAttachmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleAttachmentView.swift; sourceTree = "<group>"; };
 		7F1EBFCF286F2B2C00824AF1 /* RemoveAttachmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoveAttachmentView.swift; sourceTree = "<group>"; };
@@ -283,13 +283,13 @@
 		7F292A701E8AB73400A450A3 /* SplashScreenResource */ = {isa = PBXFileReference; lastKnownFileType = folder; path = SplashScreenResource; sourceTree = "<group>"; };
 		7F428809286672F6006B48E1 /* ServerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerService.swift; sourceTree = "<group>"; };
 		7F42880B2866A9C0006B48E1 /* ChannelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelService.swift; sourceTree = "<group>"; };
-		7F43D6051F6BF9EB001FC614 /* libPods-Mattermost.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = "libPods-Mattermost.a"; path = "../../../../../../../Library/Developer/Xcode/DerivedData/Mattermost-czlinsdviifujheezzjvmisotjrm/Build/Products/Debug-iphonesimulator/libPods-Mattermost.a"; sourceTree = "<group>"; };
+		7F43D6051F6BF9EB001FC614 /* libPods-Orlu.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = "libPods-Orlu.a"; path = "../../../../../../../Library/Developer/Xcode/DerivedData/Orlu-czlinsdviifujheezzjvmisotjrm/Build/Products/Debug-iphonesimulator/libPods-Orlu.a"; sourceTree = "<group>"; };
 		7F537B2828A517580086D6B3 /* NotificationHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotificationHelper.swift; sourceTree = "<group>"; };
 		7F581D32221ED5C60099E66B /* NotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7F581D34221ED5C60099E66B /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		7F581D36221ED5C60099E66B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7F581F77221EEA5A0099E66B /* NotificationService.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NotificationService.entitlements; sourceTree = "<group>"; };
-		7F63D2C21E6DD98A001FAE12 /* Mattermost.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = Mattermost.entitlements; path = Mattermost/Mattermost.entitlements; sourceTree = "<group>"; };
+		7F63D2C21E6DD98A001FAE12 /* Orlu.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = Orlu.entitlements; path = Orlu/Orlu.entitlements; sourceTree = "<group>"; };
 		7F7E9F442864E6C60064BFAF /* Color.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Color.swift; sourceTree = "<group>"; };
 		7F7E9F452864E6C60064BFAF /* View.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = View.swift; sourceTree = "<group>"; };
 		7F7E9F492864E6EB0064BFAF /* AttachmentModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AttachmentModel.swift; sourceTree = "<group>"; };
@@ -328,11 +328,11 @@
 		7FA9A98D28673EC200AB35A1 /* ShareViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewModel.swift; sourceTree = "<group>"; };
 		7FA9A98F2868BD8800AB35A1 /* LocalFileManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LocalFileManager.swift; sourceTree = "<group>"; };
 		7FB50D212856E1AB0035ACB5 /* ShareUIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareUIView.swift; sourceTree = "<group>"; };
-		7FC5698628563FDB000B0905 /* MattermostShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MattermostShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7FC5698628563FDB000B0905 /* OrluShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OrluShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7FC5698828563FDB000B0905 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		7FC5698B28563FDB000B0905 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/MainInterface.storyboard; sourceTree = "<group>"; };
 		7FC5698D28563FDB000B0905 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		7FC569962856436E000B0905 /* MattermostShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MattermostShare.entitlements; sourceTree = "<group>"; };
+		7FC569962856436E000B0905 /* OrluShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OrluShare.entitlements; sourceTree = "<group>"; };
 		7FCEFB9126B7934F006DC1DE /* SDWebImageDownloaderOperation+Swizzle.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "SDWebImageDownloaderOperation+Swizzle.h"; sourceTree = "<group>"; };
 		7FCEFB9226B7934F006DC1DE /* SDWebImageDownloaderOperation+Swizzle.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = "SDWebImageDownloaderOperation+Swizzle.mm"; sourceTree = "<group>"; };
 		7FD482282864D69700A5B18B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -354,8 +354,8 @@
 		83ABFD0F2C1C90D90029685B /* calls_cheerful.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = calls_cheerful.mp3; path = ../assets/sounds/calls_cheerful.mp3; sourceTree = "<group>"; };
 		83ABFD102C1C90D90029685B /* calls_calm.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = calls_calm.mp3; path = ../assets/sounds/calls_calm.mp3; sourceTree = "<group>"; };
 		83ABFD112C1C90D90029685B /* calls_urgent.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = calls_urgent.mp3; path = ../assets/sounds/calls_urgent.mp3; sourceTree = "<group>"; };
-		9D9253EA23925A9CCA9D3BA7 /* Pods-MattermostShare.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MattermostShare.debug.xcconfig"; path = "Target Support Files/Pods-MattermostShare/Pods-MattermostShare.debug.xcconfig"; sourceTree = "<group>"; };
-		A2E822D11329CB23A14952CC /* Pods-Mattermost.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Mattermost.debug.xcconfig"; path = "Target Support Files/Pods-Mattermost/Pods-Mattermost.debug.xcconfig"; sourceTree = "<group>"; };
+		9D9253EA23925A9CCA9D3BA7 /* Pods-OrluShare.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OrluShare.debug.xcconfig"; path = "Target Support Files/Pods-OrluShare/Pods-OrluShare.debug.xcconfig"; sourceTree = "<group>"; };
+		A2E822D11329CB23A14952CC /* Pods-Orlu.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Orlu.debug.xcconfig"; path = "Target Support Files/Pods-Orlu/Pods-Orlu.debug.xcconfig"; sourceTree = "<group>"; };
 		C9A1070F2BBD7C8700753CDC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C9A107112BBDA00200753CDC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C9A107132BBDBC8F00753CDC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -369,7 +369,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EC5A74C9C7BE208EB8ECA076 /* Pods_Mattermost.framework in Frameworks */,
+				EC5A74C9C7BE208EB8ECA076 /* Pods_Orlu.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -385,20 +385,20 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A8404C71A72745D3D79CF299 /* Pods_MattermostShare.framework in Frameworks */,
+				A8404C71A72745D3D79CF299 /* Pods_OrluShare.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		00E356EF1AD99517003FC87E /* MattermostTests */ = {
+		00E356EF1AD99517003FC87E /* OrluTests */ = {
 			isa = PBXGroup;
 			children = (
-				00E356F21AD99517003FC87E /* MattermostTests.m */,
+				00E356F21AD99517003FC87E /* OrluTests.m */,
 				00E356F01AD99517003FC87E /* Supporting Files */,
 			);
-			path = MattermostTests;
+			path = OrluTests;
 			sourceTree = "<group>";
 		};
 		00E356F01AD99517003FC87E /* Supporting Files */ = {
@@ -451,12 +451,12 @@
 		0D52827284B080D9214D1C50 /* ExpoModulesProviders */ = {
 			isa = PBXGroup;
 			children = (
-				C762A55DC3202B2296E0F5E2 /* Mattermost */,
+				C762A55DC3202B2296E0F5E2 /* Orlu */,
 			);
 			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
-		13B07FAE1A68108700A75B9A /* Mattermost */ = {
+		13B07FAE1A68108700A75B9A /* Orlu */ = {
 			isa = PBXGroup;
 			children = (
 				7FFD23BF2BFE008600FB34FA /* Extensions */,
@@ -466,12 +466,12 @@
 				13B07FB01A68108700A75B9A /* AppDelegate.swift */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
-				7F63D2C21E6DD98A001FAE12 /* Mattermost.entitlements */,
-				7F151D43221B082A00FAD8F3 /* Mattermost-Bridging-Header.h */,
+				7F63D2C21E6DD98A001FAE12 /* Orlu.entitlements */,
+				7F151D43221B082A00FAD8F3 /* Orlu-Bridging-Header.h */,
 				7F0F4B0924BA173900E14C60 /* SplashScreen.storyboard */,
 				C9A1070F2BBD7C8700753CDC /* PrivacyInfo.xcprivacy */,
 			);
-			name = Mattermost;
+			name = Orlu;
 			sourceTree = "<group>";
 		};
 		27C667AB2952425700E590D5 /* ErrorReporting */ = {
@@ -485,10 +485,10 @@
 		33E107B4DC21A5C48B09F800 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				A2E822D11329CB23A14952CC /* Pods-Mattermost.debug.xcconfig */,
-				5DC9B91994D9C1D5E83DBFEC /* Pods-Mattermost.release.xcconfig */,
-				9D9253EA23925A9CCA9D3BA7 /* Pods-MattermostShare.debug.xcconfig */,
-				67B756EB6E00A82ACA4CA532 /* Pods-MattermostShare.release.xcconfig */,
+				A2E822D11329CB23A14952CC /* Pods-Orlu.debug.xcconfig */,
+				5DC9B91994D9C1D5E83DBFEC /* Pods-Orlu.release.xcconfig */,
+				9D9253EA23925A9CCA9D3BA7 /* Pods-OrluShare.debug.xcconfig */,
+				67B756EB6E00A82ACA4CA532 /* Pods-OrluShare.release.xcconfig */,
 				D5BFAE74F433C89928647CA1 /* Pods-NotificationService.debug.xcconfig */,
 				EE4DF6C6FE37476E065D85ED /* Pods-NotificationService.release.xcconfig */,
 			);
@@ -522,10 +522,10 @@
 				7FFE32BD1FD9CCAA0038C7A0 /* QuartzBookPack.framework */,
 				7FFE32BE1FD9CCAA0038C7A0 /* SDWebImage.framework */,
 				7FFE32BF1FD9CCAA0038C7A0 /* Sentry.framework */,
-				7F43D6051F6BF9EB001FC614 /* libPods-Mattermost.a */,
+				7F43D6051F6BF9EB001FC614 /* libPods-Orlu.a */,
 				81061F4CBB31484A94D5A8EE /* libz.tbd */,
-				1FA24657E0EE0B2378EFED0E /* Pods_Mattermost.framework */,
-				46F51987161143CBA45CB13A /* Pods_MattermostShare.framework */,
+				1FA24657E0EE0B2378EFED0E /* Pods_Orlu.framework */,
+				46F51987161143CBA45CB13A /* Pods_OrluShare.framework */,
 				482CD108BF5FC3AC64EB73F4 /* Pods_NotificationService.framework */,
 			);
 			name = Frameworks;
@@ -538,7 +538,7 @@
 				672D984629F1927E004228D6 /* InfoPlist.strings */,
 			);
 			name = de.lproj;
-			path = Mattermost/i18n/de.lproj;
+			path = Orlu/i18n/de.lproj;
 			sourceTree = "<group>";
 		};
 		672D984829F1927E004228D6 /* ja.lproj */ = {
@@ -548,7 +548,7 @@
 				672D984929F1927E004228D6 /* InfoPlist.strings */,
 			);
 			name = ja.lproj;
-			path = Mattermost/i18n/ja.lproj;
+			path = Orlu/i18n/ja.lproj;
 			sourceTree = "<group>";
 		};
 		672D984B29F1927E004228D6 /* fa.lproj */ = {
@@ -558,7 +558,7 @@
 				672D984C29F1927E004228D6 /* InfoPlist.strings */,
 			);
 			name = fa.lproj;
-			path = Mattermost/i18n/fa.lproj;
+			path = Orlu/i18n/fa.lproj;
 			sourceTree = "<group>";
 		};
 		672D984E29F1927F004228D6 /* pl.lproj */ = {
@@ -568,7 +568,7 @@
 				672D984F29F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = pl.lproj;
-			path = Mattermost/i18n/pl.lproj;
+			path = Orlu/i18n/pl.lproj;
 			sourceTree = "<group>";
 		};
 		672D985129F1927F004228D6 /* ar.lproj */ = {
@@ -578,7 +578,7 @@
 				672D985229F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = ar.lproj;
-			path = Mattermost/i18n/ar.lproj;
+			path = Orlu/i18n/ar.lproj;
 			sourceTree = "<group>";
 		};
 		672D985429F1927F004228D6 /* sv.lproj */ = {
@@ -588,7 +588,7 @@
 				672D985529F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = sv.lproj;
-			path = Mattermost/i18n/sv.lproj;
+			path = Orlu/i18n/sv.lproj;
 			sourceTree = "<group>";
 		};
 		672D985729F1927F004228D6 /* ru.lproj */ = {
@@ -598,7 +598,7 @@
 				672D985829F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = ru.lproj;
-			path = Mattermost/i18n/ru.lproj;
+			path = Orlu/i18n/ru.lproj;
 			sourceTree = "<group>";
 		};
 		672D985A29F1927F004228D6 /* ro.lproj */ = {
@@ -608,7 +608,7 @@
 				672D985B29F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = ro.lproj;
-			path = Mattermost/i18n/ro.lproj;
+			path = Orlu/i18n/ro.lproj;
 			sourceTree = "<group>";
 		};
 		672D985D29F1927F004228D6 /* bg.lproj */ = {
@@ -618,7 +618,7 @@
 				672D985E29F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = bg.lproj;
-			path = Mattermost/i18n/bg.lproj;
+			path = Orlu/i18n/bg.lproj;
 			sourceTree = "<group>";
 		};
 		672D986029F1927F004228D6 /* tr.lproj */ = {
@@ -628,7 +628,7 @@
 				672D986129F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = tr.lproj;
-			path = Mattermost/i18n/tr.lproj;
+			path = Orlu/i18n/tr.lproj;
 			sourceTree = "<group>";
 		};
 		672D986329F1927F004228D6 /* zh-TW.lproj */ = {
@@ -638,7 +638,7 @@
 				672D986429F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = "zh-TW.lproj";
-			path = "Mattermost/i18n/zh-TW.lproj";
+			path = "Orlu/i18n/zh-TW.lproj";
 			sourceTree = "<group>";
 		};
 		672D986629F1927F004228D6 /* en.lproj */ = {
@@ -648,7 +648,7 @@
 				672D986729F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = en.lproj;
-			path = Mattermost/i18n/en.lproj;
+			path = Orlu/i18n/en.lproj;
 			sourceTree = "<group>";
 		};
 		672D986929F1927F004228D6 /* en_AU.lproj */ = {
@@ -658,7 +658,7 @@
 				672D986A29F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = en_AU.lproj;
-			path = Mattermost/i18n/en_AU.lproj;
+			path = Orlu/i18n/en_AU.lproj;
 			sourceTree = "<group>";
 		};
 		672D986C29F1927F004228D6 /* hu.lproj */ = {
@@ -668,7 +668,7 @@
 				672D986D29F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = hu.lproj;
-			path = Mattermost/i18n/hu.lproj;
+			path = Orlu/i18n/hu.lproj;
 			sourceTree = "<group>";
 		};
 		672D986F29F1927F004228D6 /* fr.lproj */ = {
@@ -678,7 +678,7 @@
 				672D987029F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = fr.lproj;
-			path = Mattermost/i18n/fr.lproj;
+			path = Orlu/i18n/fr.lproj;
 			sourceTree = "<group>";
 		};
 		672D987229F1927F004228D6 /* ko.lproj */ = {
@@ -688,7 +688,7 @@
 				672D987329F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = ko.lproj;
-			path = Mattermost/i18n/ko.lproj;
+			path = Orlu/i18n/ko.lproj;
 			sourceTree = "<group>";
 		};
 		672D987529F1927F004228D6 /* zh-CN.lproj */ = {
@@ -698,7 +698,7 @@
 				672D987629F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = "zh-CN.lproj";
-			path = "Mattermost/i18n/zh-CN.lproj";
+			path = "Orlu/i18n/zh-CN.lproj";
 			sourceTree = "<group>";
 		};
 		672D987829F1927F004228D6 /* es.lproj */ = {
@@ -708,7 +708,7 @@
 				672D987929F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = es.lproj;
-			path = Mattermost/i18n/es.lproj;
+			path = Orlu/i18n/es.lproj;
 			sourceTree = "<group>";
 		};
 		672D987B29F1927F004228D6 /* it.lproj */ = {
@@ -718,7 +718,7 @@
 				672D987C29F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = it.lproj;
-			path = Mattermost/i18n/it.lproj;
+			path = Orlu/i18n/it.lproj;
 			sourceTree = "<group>";
 		};
 		672D987E29F1927F004228D6 /* nl.lproj */ = {
@@ -728,7 +728,7 @@
 				672D987F29F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = nl.lproj;
-			path = Mattermost/i18n/nl.lproj;
+			path = Orlu/i18n/nl.lproj;
 			sourceTree = "<group>";
 		};
 		672D988129F1927F004228D6 /* pt-BR.lproj */ = {
@@ -738,7 +738,7 @@
 				672D988229F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = "pt-BR.lproj";
-			path = "Mattermost/i18n/pt-BR.lproj";
+			path = "Orlu/i18n/pt-BR.lproj";
 			sourceTree = "<group>";
 		};
 		672D988429F1927F004228D6 /* uk.lproj */ = {
@@ -748,7 +748,7 @@
 				672D988529F1927F004228D6 /* InfoPlist.strings */,
 			);
 			name = uk.lproj;
-			path = Mattermost/i18n/uk.lproj;
+			path = Orlu/i18n/uk.lproj;
 			sourceTree = "<group>";
 		};
 		7F42880528664AB2006B48E1 /* Utils */ = {
@@ -912,7 +912,7 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
-		7FC5698728563FDB000B0905 /* MattermostShare */ = {
+		7FC5698728563FDB000B0905 /* OrluShare */ = {
 			isa = PBXGroup;
 			children = (
 				7F7E9F432864E6AF0064BFAF /* Extensions */,
@@ -922,13 +922,13 @@
 				7F428808286672C0006B48E1 /* ViewModels */,
 				7F7E9F542864E7380064BFAF /* Views */,
 				7FD482282864D69700A5B18B /* Assets.xcassets */,
-				7FC569962856436E000B0905 /* MattermostShare.entitlements */,
+				7FC569962856436E000B0905 /* OrluShare.entitlements */,
 				7FC5698828563FDB000B0905 /* ShareViewController.swift */,
 				7FC5698A28563FDB000B0905 /* MainInterface.storyboard */,
 				7FC5698D28563FDB000B0905 /* Info.plist */,
 				C9A107132BBDBC8F00753CDC /* PrivacyInfo.xcprivacy */,
 			);
-			path = MattermostShare;
+			path = OrluShare;
 			sourceTree = "<group>";
 		};
 		7FFD23BE2BFE004300FB34FA /* Helpers */ = {
@@ -937,7 +937,7 @@
 				7F537B2828A517580086D6B3 /* NotificationHelper.swift */,
 			);
 			name = Helpers;
-			path = Mattermost/Helpers;
+			path = Orlu/Helpers;
 			sourceTree = "<group>";
 		};
 		7FFD23BF2BFE008600FB34FA /* Extensions */ = {
@@ -949,7 +949,7 @@
 				7FCEFB9226B7934F006DC1DE /* SDWebImageDownloaderOperation+Swizzle.mm */,
 			);
 			name = Extensions;
-			path = Mattermost/Extensions;
+			path = Orlu/Extensions;
 			sourceTree = "<group>";
 		};
 		7FFD23C02BFE011400FB34FA /* Utils */ = {
@@ -958,7 +958,7 @@
 				7F151D3D221B062700FAD8F3 /* RuntimeUtils.swift */,
 			);
 			name = Utils;
-			path = Mattermost/Utils;
+			path = Orlu/Utils;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -974,12 +974,12 @@
 			children = (
 				7FDEF5352C2D01CC0093AADB /* certs */,
 				27C667AB2952425700E590D5 /* ErrorReporting */,
-				13B07FAE1A68108700A75B9A /* Mattermost */,
+				13B07FAE1A68108700A75B9A /* Orlu */,
 				7F581D33221ED5C60099E66B /* NotificationService */,
 				7F292A701E8AB73400A450A3 /* SplashScreenResource */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
-				00E356EF1AD99517003FC87E /* MattermostTests */,
-				7FC5698728563FDB000B0905 /* MattermostShare */,
+				00E356EF1AD99517003FC87E /* OrluTests */,
+				7FC5698728563FDB000B0905 /* OrluShare */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				0156F464626F49C2977D7982 /* Resources */,
 				37DF8AC51F5F0D410079BF89 /* Recovered References */,
@@ -994,27 +994,27 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				13B07F961A680F5B00A75B9A /* Mattermost.app */,
+				13B07F961A680F5B00A75B9A /* Orlu.app */,
 				7F581D32221ED5C60099E66B /* NotificationService.appex */,
-				7FC5698628563FDB000B0905 /* MattermostShare.appex */,
+				7FC5698628563FDB000B0905 /* OrluShare.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C762A55DC3202B2296E0F5E2 /* Mattermost */ = {
+		C762A55DC3202B2296E0F5E2 /* Orlu */ = {
 			isa = PBXGroup;
 			children = (
 				24C9C33C1C823BB8E1B3E161 /* ExpoModulesProvider.swift */,
 			);
-			name = Mattermost;
+			name = Orlu;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		13B07F861A680F5B00A75B9A /* Mattermost */ = {
+		13B07F861A680F5B00A75B9A /* Orlu */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Mattermost" */;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Orlu" */;
 			buildPhases = (
 				9E7ABD6DA71763BDB48CF0AF /* [CP] Check Pods Manifest.lock */,
 				37BA87DA6600D2B4EF69B92E /* [Expo] Configure project */,
@@ -1034,9 +1034,9 @@
 				7F581D38221ED5C60099E66B /* PBXTargetDependency */,
 				7FC5698F28563FDB000B0905 /* PBXTargetDependency */,
 			);
-			name = Mattermost;
+			name = Orlu;
 			productName = "Hello World";
-			productReference = 13B07F961A680F5B00A75B9A /* Mattermost.app */;
+			productReference = 13B07F961A680F5B00A75B9A /* Orlu.app */;
 			productType = "com.apple.product-type.application";
 		};
 		7F581D31221ED5C60099E66B /* NotificationService */ = {
@@ -1058,9 +1058,9 @@
 			productReference = 7F581D32221ED5C60099E66B /* NotificationService.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		7FC5698528563FDB000B0905 /* MattermostShare */ = {
+		7FC5698528563FDB000B0905 /* OrluShare */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 7FC5699328563FDB000B0905 /* Build configuration list for PBXNativeTarget "MattermostShare" */;
+			buildConfigurationList = 7FC5699328563FDB000B0905 /* Build configuration list for PBXNativeTarget "OrluShare" */;
 			buildPhases = (
 				B4B91EB14FB23380D69DE5DA /* [CP] Check Pods Manifest.lock */,
 				7FC5698228563FDB000B0905 /* Sources */,
@@ -1072,9 +1072,9 @@
 			);
 			dependencies = (
 			);
-			name = MattermostShare;
-			productName = MattermostShare;
-			productReference = 7FC5698628563FDB000B0905 /* MattermostShare.appex */;
+			name = OrluShare;
+			productName = OrluShare;
+			productReference = 7FC5698628563FDB000B0905 /* OrluShare.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -1123,7 +1123,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Mattermost" */;
+			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Orlu" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
@@ -1158,9 +1158,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				13B07F861A680F5B00A75B9A /* Mattermost */,
+				13B07F861A680F5B00A75B9A /* Orlu */,
 				7F581D31221ED5C60099E66B /* NotificationService */,
-				7FC5698528563FDB000B0905 /* MattermostShare */,
+				7FC5698528563FDB000B0905 /* OrluShare */,
 			);
 		};
 /* End PBXProject section */
@@ -1351,18 +1351,18 @@
 			inputPaths = (
 				"$(SRCROOT)/.xcode.env",
 				"$(SRCROOT)/.xcode.env.local",
-				"$(SRCROOT)/Mattermost/Mattermost.entitlements",
-				"$(SRCROOT)/Pods/Target Support Files/Pods-Mattermost/expo-configure-project.sh",
+				"$(SRCROOT)/Orlu/Orlu.entitlements",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-Orlu/expo-configure-project.sh",
 			);
 			name = "[Expo] Configure project";
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(SRCROOT)/Pods/Target Support Files/Pods-Mattermost/ExpoModulesProvider.swift",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-Orlu/ExpoModulesProvider.swift",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Mattermost/expo-configure-project.sh\"\n";
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Orlu/expo-configure-project.sh\"\n";
 		};
 		6057DEFA8FA135F06DC93594 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1370,7 +1370,7 @@
 			files = (
 			);
 			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Mattermost/Pods-Mattermost-frameworks.sh",
+				"${PODS_ROOT}/Target Support Files/Pods-Orlu/Pods-Orlu-frameworks.sh",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/WebRTC-SDK/WebRTC.framework/WebRTC",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermesvm.framework/hermesvm",
 			);
@@ -1381,7 +1381,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Mattermost/Pods-Mattermost-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Orlu/Pods-Orlu-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		9E7ABD6DA71763BDB48CF0AF /* [CP] Check Pods Manifest.lock */ = {
@@ -1399,7 +1399,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Mattermost-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-Orlu-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1412,7 +1412,7 @@
 			files = (
 			);
 			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MattermostShare/Pods-MattermostShare-resources.sh",
+				"${PODS_ROOT}/Target Support Files/Pods-OrluShare/Pods-OrluShare-resources.sh",
 				"${PODS_CONFIGURATION_BUILD_DIR}/SQLite.swift/SQLite.swift.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/Sentry/Sentry.bundle",
 			);
@@ -1423,7 +1423,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MattermostShare/Pods-MattermostShare-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-OrluShare/Pods-OrluShare-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		AE4769B235D14E6C9C64EA78 /* Upload Debug Symbols to Sentry */ = {
@@ -1455,7 +1455,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MattermostShare-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-OrluShare-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1468,7 +1468,7 @@
 			files = (
 			);
 			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Mattermost/Pods-Mattermost-resources.sh",
+				"${PODS_ROOT}/Target Support Files/Pods-Orlu/Pods-Orlu-resources.sh",
 				"${PODS_CONFIGURATION_BUILD_DIR}/Alamofire/Alamofire.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/CocoaLumberjack/CocoaLumberjackPrivacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/RCT-Folly/RCT-Folly_privacy.bundle",
@@ -1482,7 +1482,7 @@
 				"${PODS_CONFIGURATION_BUILD_DIR}/SwiftyJSON/SwiftyJSON.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/boost/boost_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/glog/glog_privacy.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/mattermost-calls-native/MMCallsNativeResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/orlu-calls-native/MMCallsNativeResources.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/ratex-react-native/RaTeXFonts.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/react-native-cameraroll/RNCameraRollPrivacyInfo.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/react-native-image-picker/RNImagePickerPrivacyInfo.bundle",
@@ -1521,7 +1521,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Mattermost/Pods-Mattermost-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Orlu/Pods-Orlu-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -1613,7 +1613,7 @@
 		};
 		7FC5698F28563FDB000B0905 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 7FC5698528563FDB000B0905 /* MattermostShare */;
+			target = 7FC5698528563FDB000B0905 /* OrluShare */;
 			targetProxy = 7FC5698E28563FDB000B0905 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -1984,19 +1984,19 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A2E822D11329CB23A14952CC /* Pods-Mattermost.debug.xcconfig */;
+			baseConfigurationReference = A2E822D11329CB23A14952CC /* Pods-Orlu.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = "$(inherited)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = Mattermost/Mattermost.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Orlu/Orlu.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 835;
 				DEVELOPMENT_TEAM = UQ8HT4Q2XM;
 				ENABLE_BITCODE = NO;
 				HEADER_SEARCH_PATHS = "$(inherited)";
-				INFOPLIST_FILE = Mattermost/Info.plist;
+				INFOPLIST_FILE = Orlu/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2012,11 +2012,11 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mattermost.rnbeta;
-				PRODUCT_NAME = Mattermost;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orlu.rnbeta;
+				PRODUCT_NAME = Orlu;
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Mattermost/Mattermost-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Orlu/Orlu-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2026,19 +2026,19 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5DC9B91994D9C1D5E83DBFEC /* Pods-Mattermost.release.xcconfig */;
+			baseConfigurationReference = 5DC9B91994D9C1D5E83DBFEC /* Pods-Orlu.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = "$(inherited)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = Mattermost/Mattermost.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Orlu/Orlu.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 835;
 				DEVELOPMENT_TEAM = UQ8HT4Q2XM;
 				ENABLE_BITCODE = NO;
 				HEADER_SEARCH_PATHS = "$(inherited)";
-				INFOPLIST_FILE = Mattermost/Info.plist;
+				INFOPLIST_FILE = Orlu/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2051,11 +2051,11 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mattermost.rnbeta;
-				PRODUCT_NAME = Mattermost;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orlu.rnbeta;
+				PRODUCT_NAME = Orlu;
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Mattermost/Mattermost-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Orlu/Orlu-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
@@ -2103,7 +2103,7 @@
 					"-DFB_SONARKIT_ENABLED=1",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mattermost.rnbeta.NotificationService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orlu.rnbeta.NotificationService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -2151,7 +2151,7 @@
 				MTL_FAST_MATH = YES;
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mattermost.rnbeta.NotificationService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orlu.rnbeta.NotificationService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -2163,7 +2163,7 @@
 		};
 		7FC5699128563FDB000B0905 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9D9253EA23925A9CCA9D3BA7 /* Pods-MattermostShare.debug.xcconfig */;
+			baseConfigurationReference = 9D9253EA23925A9CCA9D3BA7 /* Pods-OrluShare.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APPLICATION_EXTENSION_API_ONLY = YES;
@@ -2182,7 +2182,7 @@
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CODE_SIGN_ENTITLEMENTS = MattermostShare/MattermostShare.entitlements;
+				CODE_SIGN_ENTITLEMENTS = OrluShare/OrluShare.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
@@ -2191,7 +2191,7 @@
 				DEVELOPMENT_TEAM = UQ8HT4Q2XM;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MattermostShare/Info.plist;
+				INFOPLIST_FILE = OrluShare/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2202,7 +2202,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mattermost.rnbeta.MattermostShare;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orlu.rnbeta.OrluShare;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -2215,7 +2215,7 @@
 		};
 		7FC5699228563FDB000B0905 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 67B756EB6E00A82ACA4CA532 /* Pods-MattermostShare.release.xcconfig */;
+			baseConfigurationReference = 67B756EB6E00A82ACA4CA532 /* Pods-OrluShare.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				APPLICATION_EXTENSION_API_ONLY = YES;
@@ -2234,7 +2234,7 @@
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CODE_SIGN_ENTITLEMENTS = MattermostShare/MattermostShare.entitlements;
+				CODE_SIGN_ENTITLEMENTS = OrluShare/OrluShare.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
@@ -2244,7 +2244,7 @@
 				DEVELOPMENT_TEAM = UQ8HT4Q2XM;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MattermostShare/Info.plist;
+				INFOPLIST_FILE = OrluShare/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2254,7 +2254,7 @@
 				MARKETING_VERSION = 1.0;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mattermost.rnbeta.MattermostShare;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orlu.rnbeta.OrluShare;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -2444,7 +2444,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Mattermost" */ = {
+		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Orlu" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
@@ -2462,7 +2462,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7FC5699328563FDB000B0905 /* Build configuration list for PBXNativeTarget "MattermostShare" */ = {
+		7FC5699328563FDB000B0905 /* Build configuration list for PBXNativeTarget "OrluShare" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7FC5699128563FDB000B0905 /* Debug */,
@@ -2471,7 +2471,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Mattermost" */ = {
+		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Orlu" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				83CBBA201A601CBA00E9B192 /* Debug */,

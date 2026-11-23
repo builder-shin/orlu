@@ -12,7 +12,7 @@
             "ApplePushUseDevelopment":false,
             "ApplePushCertPrivate":"",
             "ApplePushCertPassword":"",
-            "ApplePushTopic":"com.mattermost.Mattermost",
+            "ApplePushTopic":"com.orlu.Orlu",
             "AppleAuthKeyFile": "",
             "AppleAuthKeyID": "",
             "AppleTeamID": ""
@@ -22,7 +22,7 @@
             "ApplePushUseDevelopment":false,
             "ApplePushCertPrivate":"",
             "ApplePushCertPassword":"",
-            "ApplePushTopic":"com.mattermost.react.native",
+            "ApplePushTopic":"com.orlu.react.native",
             "AppleAuthKeyFile": "",
             "AppleAuthKeyID": "",
             "AppleTeamID": ""

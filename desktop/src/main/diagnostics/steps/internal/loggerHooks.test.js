@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {MASK_EMAIL, MASK_PATH} from 'common/constants';
@@ -52,7 +52,7 @@ describe('main/diagnostics/loggerHooks', () => {
     });
 
     it('should mask URLs', () => {
-        const URLs = ['http://www.google.com', 'https://community.mattermost.com', 'https://someWebsite.com'];
+        const URLs = ['http://www.google.com', 'https://community.orlu.com', 'https://someWebsite.com'];
         const message = {
             data: [`${URLs[0]} https://${URLs[1]} http://${URLs[2]}`],
         };

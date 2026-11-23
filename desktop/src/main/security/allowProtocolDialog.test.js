@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 'use strict';
 
@@ -156,7 +156,7 @@ describe('main/allowProtocolDialog', () => {
 
         it('should not open message box if main window is missing', () => {
             MainWindow.get.mockImplementation(() => null);
-            allowProtocolDialog.handleDialogEvent('mattermost://community.mattermost.com');
+            allowProtocolDialog.handleDialogEvent('orlu://community.orlu.com');
             expect(shell.openExternal).not.toBeCalled();
             expect(MessageModal.showMessageModal).not.toBeCalled();
         });
@@ -169,33 +169,33 @@ describe('main/allowProtocolDialog', () => {
             it('should open the window but not save when clicking Yes', async () => {
                 const promise = Promise.resolve({response: 0});
                 MessageModal.showMessageModal.mockImplementation(() => promise);
-                allowProtocolDialog.handleDialogEvent('mattermost://community.mattermost.com');
+                allowProtocolDialog.handleDialogEvent('orlu://community.orlu.com');
                 await promise;
 
-                expect(shell.openExternal).toBeCalledWith('mattermost://community.mattermost.com');
-                expect(allowProtocolDialog.allowedProtocols).not.toContain('mattermost:');
+                expect(shell.openExternal).toBeCalledWith('orlu://community.orlu.com');
+                expect(allowProtocolDialog.allowedProtocols).not.toContain('orlu:');
                 expect(fs.writeFile).not.toBeCalled();
             });
 
             it('should open the window and save when clicking Yes and Save', async () => {
                 const promise = Promise.resolve({response: 1});
                 MessageModal.showMessageModal.mockImplementation(() => promise);
-                allowProtocolDialog.handleDialogEvent('mattermost://community.mattermost.com');
+                allowProtocolDialog.handleDialogEvent('orlu://community.orlu.com');
                 await promise;
 
-                expect(shell.openExternal).toBeCalledWith('mattermost://community.mattermost.com');
-                expect(allowProtocolDialog.allowedProtocols).toContain('mattermost:');
+                expect(shell.openExternal).toBeCalledWith('orlu://community.orlu.com');
+                expect(allowProtocolDialog.allowedProtocols).toContain('orlu:');
                 expect(fs.writeFile).toBeCalled();
             });
 
             it('should do nothing when clicking No', async () => {
                 const promise = Promise.resolve({response: 2});
                 MessageModal.showMessageModal.mockImplementation(() => promise);
-                allowProtocolDialog.handleDialogEvent('mattermost://community.mattermost.com');
+                allowProtocolDialog.handleDialogEvent('orlu://community.orlu.com');
                 await promise;
 
                 expect(shell.openExternal).not.toBeCalled();
-                expect(allowProtocolDialog.allowedProtocols).not.toContain('mattermost:');
+                expect(allowProtocolDialog.allowedProtocols).not.toContain('orlu:');
                 expect(fs.writeFile).not.toBeCalled();
             });
 
@@ -203,24 +203,24 @@ describe('main/allowProtocolDialog', () => {
                 const promise = Promise.resolve({response: 0});
                 MessageModal.showMessageModal.mockImplementation(() => promise);
                 shell.openExternal.mockReturnValue(Promise.reject(new Error('bad protocol')));
-                allowProtocolDialog.handleDialogEvent('bad-protocol://community.mattermost.com');
+                allowProtocolDialog.handleDialogEvent('bad-protocol://community.orlu.com');
                 await promise;
 
-                expect(shell.openExternal).toBeCalledWith('bad-protocol://community.mattermost.com');
+                expect(shell.openExternal).toBeCalledWith('bad-protocol://community.orlu.com');
             });
 
             it('should not show another prompt for the same server and protocol while one is pending', () => {
                 MessageModal.showMessageModal.mockImplementation(() => new Promise(() => {}));
-                allowProtocolDialog.handleDialogEvent('mattermost://community.mattermost.com', 'server-1');
-                allowProtocolDialog.handleDialogEvent('mattermost://other.mattermost.com', 'server-1');
+                allowProtocolDialog.handleDialogEvent('orlu://community.orlu.com', 'server-1');
+                allowProtocolDialog.handleDialogEvent('orlu://other.orlu.com', 'server-1');
 
                 expect(MessageModal.showMessageModal).toHaveBeenCalledTimes(1);
             });
 
             it('should show a prompt for the same protocol from a different server', () => {
                 MessageModal.showMessageModal.mockImplementation(() => new Promise(() => {}));
-                allowProtocolDialog.handleDialogEvent('mattermost://community.mattermost.com', 'server-1');
-                allowProtocolDialog.handleDialogEvent('mattermost://community.mattermost.com', 'server-2');
+                allowProtocolDialog.handleDialogEvent('orlu://community.orlu.com', 'server-1');
+                allowProtocolDialog.handleDialogEvent('orlu://community.orlu.com', 'server-2');
 
                 expect(MessageModal.showMessageModal).toHaveBeenCalledTimes(2);
             });
@@ -228,8 +228,8 @@ describe('main/allowProtocolDialog', () => {
             it('should show a prompt again once the pending one is answered', async () => {
                 const promise = Promise.resolve({response: 2});
                 MessageModal.showMessageModal.mockImplementation(() => promise);
-                await allowProtocolDialog.handleDialogEvent('mattermost://community.mattermost.com', 'server-1');
-                await allowProtocolDialog.handleDialogEvent('mattermost://community.mattermost.com', 'server-1');
+                await allowProtocolDialog.handleDialogEvent('orlu://community.orlu.com', 'server-1');
+                await allowProtocolDialog.handleDialogEvent('orlu://community.orlu.com', 'server-1');
 
                 expect(MessageModal.showMessageModal).toHaveBeenCalledTimes(2);
             });

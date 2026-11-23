@@ -143,7 +143,7 @@ An outline of the JSON audit logging schema is provided below. See the [JSON dat
 
 ## Audit event types
 
-The following tables list the comprehensive audit event types (`event_name` values) that are captured in Mattermost audit logs:
+The following tables list the comprehensive audit event types (`event_name` values) that are captured in Orlu audit logs:
 
 ### User Management Events
 
@@ -563,9 +563,9 @@ The following tables list the comprehensive audit event types (`event_name` valu
 
 <Note>
 
-From Mattermost v11.5.0, audit log entries for posts and content access events include a `non_channel_member_access` field in the `meta` object. When a user accesses posts or content in a channel they are not a member of, this field is set to `true`. Admins can use this indicator to identify and review unauthorized or unexpected content access in their audit logs.
+From Orlu v11.5.0, audit log entries for posts and content access events include a `non_channel_member_access` field in the `meta` object. When a user accesses posts or content in a channel they are not a member of, this field is set to `true`. Admins can use this indicator to identify and review unauthorized or unexpected content access in their audit logs.
 
-From Mattermost v11.11.0, audit log entries for requests authenticated via a Personal Access Token include a `user_access_token_id` field in the `meta` object, identifying the token used. This lets admins trace which token was used for a given request without cross-referencing the `Sessions` database table.
+From Orlu v11.11.0, audit log entries for requests authenticated via a Personal Access Token include a `user_access_token_id` field in the `meta` object, identifying the token used. This lets admins trace which token was used for a given request without cross-referencing the `Sessions` database table.
 
 </Note>
 
@@ -1811,7 +1811,7 @@ Recap events include a `channel_id` in the event parameters, indicating which ch
 
 <Note>
 
-This comprehensive list includes all audit events captured by Mattermost across all major system operations. Additional events may be logged depending on your Mattermost version, enabled features, and configuration settings. Enterprise and Enterprise Advanced features may generate additional audit events.
+This comprehensive list includes all audit events captured by Orlu across all major system operations. Additional events may be logged depending on your Orlu version, enabled features, and configuration settings. Enterprise and Enterprise Advanced features may generate additional audit events.
 
 </Note>
 
@@ -1834,7 +1834,7 @@ This comprehensive list includes all audit events captured by Mattermost across 
 <tr>
 <td>timestamp</td>
 <td>int64</td>
-<td colspan="2"><dl><dt>Date/time when event or activity has taken place. |</dt><dd><div class="line-block"></div></dd></dl><p>Mattermost currently supports three log formats: plain, JSON, and | <a href="https://go2docs.graylog.org/current/getting_in_log_data/gelf.html">GELF</a>. | | - Plain log format uses <a href="https://www.rfc-editor.org/rfc/rfc3339">RFC3339</a> by default. | See the <a href={useBaseUrl('/administration-guide/manage/logging#plain-log-format-configuration-options')}>plain log format configuration</a> documentation for supported options. | - JSON log format uses <a href="https://www.rfc-editor.org/rfc/rfc3339">RFC3339</a> by default. | See the <a href={useBaseUrl('/administration-guide/manage/logging#json-log-format-configuration-options')}>JSON log format configuration</a> documentation for supported options. | | - GELF log format uses <a href="https://www.unixtimestamp.com/">unixtime</a>. | See the <a href={useBaseUrl('/administration-guide/manage/logging#gelf-log-format-configuration-options')}>GELF log format configuration</a> documentation for supported options. |</p></td>
+<td colspan="2"><dl><dt>Date/time when event or activity has taken place. |</dt><dd><div class="line-block"></div></dd></dl><p>Orlu currently supports three log formats: plain, JSON, and | <a href="https://go2docs.graylog.org/current/getting_in_log_data/gelf.html">GELF</a>. | | - Plain log format uses <a href="https://www.rfc-editor.org/rfc/rfc3339">RFC3339</a> by default. | See the <a href={useBaseUrl('/administration-guide/manage/logging#plain-log-format-configuration-options')}>plain log format configuration</a> documentation for supported options. | - JSON log format uses <a href="https://www.rfc-editor.org/rfc/rfc3339">RFC3339</a> by default. | See the <a href={useBaseUrl('/administration-guide/manage/logging#json-log-format-configuration-options')}>JSON log format configuration</a> documentation for supported options. | | - GELF log format uses <a href="https://www.unixtimestamp.com/">unixtime</a>. | See the <a href={useBaseUrl('/administration-guide/manage/logging#gelf-log-format-configuration-options')}>GELF log format configuration</a> documentation for supported options. |</p></td>
 </tr>
 <tr>
 <td>event_name</td>

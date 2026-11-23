@@ -1,7 +1,7 @@
 ---
-title: "Prepare your Mattermost Server environment"
+title: "Prepare your Orlu Server environment"
 ---
-Everything in this section has to exist before you run the installer. The database, file storage, and network access are hard prerequisites, because the install fails or the server won't start without them. The reverse proxy and TLS are prerequisites for a production deployment specifically: don't expose Mattermost to users without them.
+Everything in this section has to exist before you run the installer. The database, file storage, and network access are hard prerequisites, because the install fails or the server won't start without them. The reverse proxy and TLS are prerequisites for a production deployment specifically: don't expose Orlu to users without them.
 
 Work through the pages in order. If you haven't sized the deployment yet, start with [Plan](/deployment-guide/server/server-deployment-planning) and confirm your hosts against the [software and hardware requirements](/deployment-guide/software-hardware-requirements) first.
 
@@ -18,7 +18,7 @@ Work through the pages in order. If you haven't sized the deployment yet, start 
   },
   {
     title: 'Prepare your network',
-    description: 'The ports and protocols Mattermost needs in each direction, and how to route outbound traffic through a proxy.',
+    description: 'The ports and protocols Orlu needs in each direction, and how to route outbound traffic through a proxy.',
     to: '/deployment-guide/server/prepare-network',
   },
 ]} />
@@ -32,7 +32,7 @@ The pages above get a server running. These make it safe to put in front of user
 - [Use an image proxy](/deployment-guide/server/image-proxy) - Load external images through a proxy so third-party servers can't track who viewed them.
 - [Set pre-authentication secrets](/deployment-guide/server/pre-authentication-secrets) - Require a shared secret before clients can reach the server.
 
-Running an existing MySQL deployment? See [Set up the Mattermost MySQL database](/deployment-guide/server/prepare-mattermost-mysql-database). MySQL support is being removed in Mattermost v11, so new deployments must use PostgreSQL.
+Running an existing MySQL deployment? See [Set up the Orlu MySQL database](/deployment-guide/server/prepare-orlu-mysql-database). MySQL support is being removed in Orlu v11, so new deployments must use PostgreSQL.
 
 ## Next steps
 
@@ -42,4 +42,4 @@ Once the prerequisites are in place, choose your install method:
 - [Deploy on Linux](/deployment-guide/server/deploy-linux)
 - [Deploy with Containers](/deployment-guide/server/deploy-containers)
 
-The trade-offs between the three are compared in [Deploy the Mattermost server](/deployment-guide/server/deploy-server#deployment-options).
+The trade-offs between the three are compared in [Deploy the Orlu server](/deployment-guide/server/deploy-server#deployment-options).

@@ -1,9 +1,9 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {PortalHost, PortalProvider} from '@gorhom/portal';
-import {Provider as EMMProvider} from '@mattermost/react-native-emm';
-import RNUtils from '@mattermost/rnutils';
+import {Provider as EMMProvider} from '@orlu/react-native-emm';
+import RNUtils from '@orlu/rnutils';
 import {Stack, useNavigationContainerRef} from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import {useCallback, useEffect, useMemo, useState} from 'react';

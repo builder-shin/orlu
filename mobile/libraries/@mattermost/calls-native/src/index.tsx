@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {NativeEventEmitter, NativeModules, Platform, type EmitterSubscription} from 'react-native';
@@ -19,7 +19,7 @@ import {
 } from './NativeMMCallsNative';
 
 const LINKING_ERROR =
-  'The package \'@mattermost/calls-native\' doesn\'t seem to be linked. Make sure: \n\n' +
+  'The package \'@orlu/calls-native\' doesn\'t seem to be linked. Make sure: \n\n' +
   Platform.select({ios: "- You have run 'pod install'\n", default: ''}) +
   '- You rebuilt the app after installing the package\n' +
   '- You are not using Expo Go\n';

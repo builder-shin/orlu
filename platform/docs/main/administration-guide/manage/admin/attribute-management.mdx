@@ -4,7 +4,7 @@ title: "Attribute management"
 
 <PlanAvailability slug="ent-plus" />
 
-From Mattermost v12.0, you define an attribute once in **Attribute Management**, then choose which resources can use it. An attribute such as *Department* or *Clearance* has a single definition (display name, name, type, options, and an optional AD/LDAP, SAML, or OpenID Connect source) that's shared by every resource it applies to. Attribute Management replaces the **User Attributes** page used in earlier releases. For servers before v12.0, see [User attributes](/administration-guide/manage/admin/user-attributes).
+From Orlu v12.0, you define an attribute once in **Attribute Management**, then choose which resources can use it. An attribute such as *Department* or *Clearance* has a single definition (display name, name, type, options, and an optional AD/LDAP, SAML, or OpenID Connect source) that's shared by every resource it applies to. Attribute Management replaces the **User Attributes** page used in earlier releases. For servers before v12.0, see [User attributes](/administration-guide/manage/admin/user-attributes).
 
 Attributes defined here are the attributes you reference in [attribute-based access control (ABAC)](/administration-guide/manage/admin/attribute-based-access-control) policies, for example `user.attributes.department`.
 
@@ -14,7 +14,7 @@ To open Attribute Management, go to **System Console \> System Attributes \> Att
 
 <Important>
 
-The first time a Mattermost v12.0 server starts with an Enterprise or Enterprise Advanced license, it converts each existing user attribute into an attribute that applies to **Users** in Attribute Management. This conversion runs once and can't be reversed.
+The first time a Orlu v12.0 server starts with an Enterprise or Enterprise Advanced license, it converts each existing user attribute into an attribute that applies to **Users** in Attribute Management. This conversion runs once and can't be reversed.
 
 </Important>
 
@@ -70,27 +70,27 @@ You can define up to 200 attributes in total, and up to 20 attributes can apply 
 
 ## Link an attribute to an external source
 
-Synchronize an attribute's user values from your identity provider instead of managing them in Mattermost. AD/LDAP, SAML, or OpenID Connect sign-in must already be configured. See [AD/LDAP groups](/administration-guide/onboard/ad-ldap-groups-synchronization), [SAML 2.0](/administration-guide/configure/authentication-configuration-settings#saml-20), or [OpenID Connect](/administration-guide/onboard/sso-openidconnect) for details.
+Synchronize an attribute's user values from your identity provider instead of managing them in Orlu. AD/LDAP, SAML, or OpenID Connect sign-in must already be configured. See [AD/LDAP groups](/administration-guide/onboard/ad-ldap-groups-synchronization), [SAML 2.0](/administration-guide/configure/authentication-configuration-settings#saml-20), or [OpenID Connect](/administration-guide/onboard/sso-openidconnect) for details.
 
 1.  In the **Definition** section, select **Link to external source**, then select **AD/LDAP**, **SAML**, or **OpenID Connect**.
 2.  Enter the name of the attribute in your AD/LDAP directory or SAML response, or the claim in the OpenID Connect ID token or userinfo response, to sync the value from, then save.
 
 You can link both AD/LDAP and SAML to the same attribute, but not together with OpenID Connect. Linked sources are listed under **Synced with**.
 
-From Mattermost v12.1, you can link an attribute to an OpenID Connect claim, which is synced every time a user signs in through OpenID Connect. An attribute linked to OpenID Connect can't also be linked to AD/LDAP or SAML. See [Sync user attributes from OpenID Connect claims](/administration-guide/onboard/sso-openidconnect#sync-user-attributes-from-openid-connect-claims) for details.
+From Orlu v12.1, you can link an attribute to an OpenID Connect claim, which is synced every time a user signs in through OpenID Connect. An attribute linked to OpenID Connect can't also be linked to AD/LDAP or SAML. See [Sync user attributes from OpenID Connect claims](/administration-guide/onboard/sso-openidconnect#sync-user-attributes-from-openid-connect-claims) for details.
 
-From Mattermost v12.1, **Select** and **Multiselect** attributes keep their type when you link them:
+From Orlu v12.1, **Select** and **Multiselect** attributes keep their type when you link them:
 
 - A **Select** attribute stores the first value the identity provider sends, and a **Multiselect** attribute stores every value, such as each group a user belongs to.
-- The synchronization manages the options. Each new value it sends is added as an option, up to 500 options, and options that no user or channel holds any more are removed, including options added before the attribute was linked. While the attribute is linked, its options can't be added, renamed, or removed in Mattermost.
+- The synchronization manages the options. Each new value it sends is added as an option, up to 500 options, and options that no user or channel holds any more are removed, including options added before the attribute was linked. While the attribute is linked, its options can't be added, renamed, or removed in Orlu.
 - The attribute must apply to **Users**, because its options come from the values synchronized to users. A linked **Select** or **Multiselect** attribute can't be saved until it applies to **Users**.
 
 <Note>
 
 - Linking an external source keeps a **Text**, **Phone**, **URL**, **Select**, or **Multiselect** attribute's type. Any other type changes to **Text**. Before v12.1, linking changes every type to **Text**.
 - While the attribute applies to a resource, its type can't change, so you can link an external source only to an attribute whose type is kept.
-- Values synced from an external source apply to **Users** only, and users can't edit them in Mattermost. In the **Users** resource settings, **Managed by** shows the source.
-- When the identity provider stops sending a value for a user, the next synchronization removes it from that user in Mattermost. A value Mattermost can't store, such as one over the length limit or one that would need an option past the 500-option limit, removes the user's previous value the same way, so an outdated value can't keep satisfying an access control policy.
+- Values synced from an external source apply to **Users** only, and users can't edit them in Orlu. In the **Users** resource settings, **Managed by** shows the source.
+- When the identity provider stops sending a value for a user, the next synchronization removes it from that user in Orlu. A value Orlu can't store, such as one over the length limit or one that would need an option past the 500-option limit, removes the user's previous value the same way, so an outdated value can't keep satisfying an access control policy.
 
 </Note>
 
@@ -135,7 +135,7 @@ Select an attribute's row, or select **More actions** \> **Edit attribute**, mak
 
 <Warning>
 
-Removing a resource from **Applies to** permanently deletes every value stored for the attribute on that resource. Mattermost asks you to confirm with **Remove and save**. This action can't be undone.
+Removing a resource from **Applies to** permanently deletes every value stored for the attribute on that resource. Orlu asks you to confirm with **Remove and save**. This action can't be undone.
 
 </Warning>
 

@@ -1,7 +1,7 @@
 {
     "root": true,
     "extends": [
-        "plugin:@mattermost/react"
+        "plugin:@orlu/react"
     ],
     "plugins": [
         "formatjs",
@@ -19,7 +19,7 @@
             2,
             "line",
             [
-                " Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.",
+                " Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.",
                 " See LICENSE.txt for license information."
             ]
         ],
@@ -39,7 +39,7 @@
                 ]
             }
         ],
-        "@mattermost/use-external-link": 0,
+        "@orlu/use-external-link": 0,
         "linebreak-style": 0,
         "import/order": [
             2,
@@ -55,7 +55,7 @@
                 ],
                 "pathGroups": [
                     {
-                        "pattern": "@mattermost/**",
+                        "pattern": "@orlu/**",
                         "group": "external",
                         "position": "after"
                     },
@@ -173,7 +173,7 @@
                     "line",
                     [
                         " Copyright (c) 2015-2016 Yuya Ochiai",
-                        " Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.",
+                        " Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.",
                         " See LICENSE.txt for license information."
                     ]
                 ]

@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {execFile} from 'node:child_process';
@@ -33,10 +33,10 @@ const HIGHLIGHT_PATTERNS: RegExp[] = [
 ];
 
 /**
- * Snapshots Mattermost (and Postgres) container logs for an upgrade phase into
+ * Snapshots Orlu (and Postgres) container logs for an upgrade phase into
  * `logs/upgrade/`, which CI already uploads via `ci/upload-debug-artifacts`.
  *
- * Must run for `from` before upgrade-swap-to replaces the Mattermost container —
+ * Must run for `from` before upgrade-swap-to replaces the Orlu container —
  * teardown-only collection would only ever see the to-image.
  */
 export async function saveUpgradePhaseLogs(phase: UpgradeLogPhase): Promise<void> {
@@ -46,14 +46,14 @@ export async function saveUpgradePhaseLogs(phase: UpgradeLogPhase): Promise<void
 
     fs.mkdirSync(UPGRADE_LOG_DIR, {recursive: true});
 
-    if (testConfig.mattermostContainerId) {
+    if (testConfig.orluContainerId) {
         await writeDockerLogs(
-            testConfig.mattermostContainerId,
-            path.join(UPGRADE_LOG_DIR, `${phase}-mattermost.log`),
-            path.join(UPGRADE_LOG_DIR, `${phase}-mattermost.highlights.txt`),
+            testConfig.orluContainerId,
+            path.join(UPGRADE_LOG_DIR, `${phase}-orlu.log`),
+            path.join(UPGRADE_LOG_DIR, `${phase}-orlu.highlights.txt`),
         );
     } else {
-        logTestcontainers(`saveUpgradePhaseLogs(${phase}): no Mattermost container id — skipped`);
+        logTestcontainers(`saveUpgradePhaseLogs(${phase}): no Orlu container id — skipped`);
     }
 
     const postgresId = await findLabeledContainerId(/postgres/i);

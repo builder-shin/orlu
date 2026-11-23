@@ -15,7 +15,7 @@ jobs:
       contents: read
       security-events: write # for github/codeql-action/autobuild to send a status report
     name: Analyze
-    if: github.repository_owner == 'mattermost'
+    if: github.repository_owner == 'orlu'
     runs-on: ubuntu-24.04
 
     strategy:

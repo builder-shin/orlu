@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {IpcMainEvent, Rectangle, Event, IpcMainInvokeEvent, WebContentsWillRedirectEventParams} from 'electron';
@@ -9,7 +9,7 @@ import MainWindow from 'app/mainWindow/mainWindow';
 import MessageModal from 'app/mainWindow/modals/messageModal';
 import NavigationManager from 'app/navigationManager';
 import TabManager from 'app/tabs/tabManager';
-import type {MattermostWebContentsView} from 'app/views/MattermostWebContentsView';
+import type {OrluWebContentsView} from 'app/views/OrluWebContentsView';
 import webContentsEventManager from 'app/views/webContentEvents';
 import {generateWillFrameNavigate} from 'app/views/webContentEventsCommon';
 import WebContentsManager from 'app/views/webContentsManager';
@@ -61,7 +61,7 @@ const log = new Logger('CallsWidgetWindow');
 
 export class CallsWidgetWindow {
     private win?: BrowserWindow;
-    private mainView?: MattermostWebContentsView;
+    private mainView?: OrluWebContentsView;
     private options?: CallsWidgetWindowConfig;
     private missingScreensharePermissions?: boolean;
     private seenErrorMessage?: boolean;
@@ -184,7 +184,7 @@ export class CallsWidgetWindow {
         return u.toString();
     };
 
-    private init = (view: MattermostWebContentsView, options: CallsWidgetWindowConfig) => {
+    private init = (view: OrluWebContentsView, options: CallsWidgetWindowConfig) => {
         this.win = new BrowserWindow({
             width: MINIMUM_CALLS_WIDGET_WIDTH,
             height: MINIMUM_CALLS_WIDGET_HEIGHT,
@@ -397,7 +397,7 @@ export class CallsWidgetWindow {
         // Need to capture and handle redirects for security.
         this.popOut.webContents.on('will-redirect', (event: Event) => {
             // There's no reason we would allow a redirect from the call's popout. Eventually we may, so revise then.
-            // Note for the future: the code from https://github.com/mattermost/desktop/pull/2580 will not work for us.
+            // Note for the future: the code from https://github.com/orlu/desktop/pull/2580 will not work for us.
             event.preventDefault();
         });
 
@@ -420,7 +420,7 @@ export class CallsWidgetWindow {
 
         // Set the userAgent so that the widget's popout is considered a desktop window in the webapp code.
         // 'did-frame-finish-load' is the earliest moment that allows us to call loadURL without throwing an error.
-        // https://mattermost.atlassian.net/browse/MM-52756 is the proper fix for this.
+        // https://orlu.atlassian.net/browse/MM-52756 is the proper fix for this.
         this.popOut.webContents.once('did-frame-finish-load', async () => {
             if (!this.popOut || this.popOut.isDestroyed() || this.popOut.webContents.isDestroyed()) {
                 return;

@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {BlobServiceClient, StorageSharedKeyCredential} from '@azure/storage-blob';
@@ -11,7 +11,7 @@ import {
     AZURITE_BLOB_PORT,
     AZURITE_CONTAINER,
 } from '../containers/constants';
-import {bootEnvMatches, restartMattermostContainer} from '../containers/stack';
+import {bootEnvMatches, restartOrluContainer} from '../containers/stack';
 
 import {uploadProbeImage} from './filestore';
 import {getAdminClient} from './init';
@@ -42,7 +42,7 @@ export async function listAzuriteBlobNames(container: string = AZURITE_CONTAINER
     return names;
 }
 
-// FileSettings' backend is chosen once when the Mattermost process boots and never re-read from a
+// FileSettings' backend is chosen once when the Orlu process boots and never re-read from a
 // running server's config, so pointing the server at Azurite can only happen via the env vars the
 // container starts with — always via the network alias, since the server itself always runs
 // inside the Testcontainers network. AzureEndpoint under the "custom" cloud is the full service
@@ -75,7 +75,7 @@ export async function ensureAzurite(): Promise<void> {
         await ensureAzuriteContainer();
         const env = azuriteServerEnv();
         if (!bootEnvMatches(env)) {
-            await restartMattermostContainer(env);
+            await restartOrluContainer(env);
         }
 
         const {adminClient, adminUser} = await getAdminClient();

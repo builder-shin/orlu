@@ -1,9 +1,9 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import EventEmitter from 'events';
 
-import type {Theme} from '@mattermost/desktop-api';
+import type {Theme} from '@orlu/desktop-api';
 
 import {
     SERVER_ADDED,
@@ -18,7 +18,7 @@ import {
 } from 'common/communication';
 import Config from 'common/config';
 import {Logger} from 'common/log';
-import {MattermostServer} from 'common/servers/MattermostServer';
+import {OrluServer} from 'common/servers/OrluServer';
 import {getFormattedPathName, isInternalURL, parseURL} from 'common/utils/url';
 
 import type {ConfigServer, Server} from 'types/config';
@@ -27,7 +27,7 @@ import type {RemoteInfo} from 'types/server';
 const log = new Logger('ServerManager');
 
 export class ServerManager extends EventEmitter {
-    private servers: Map<string, MattermostServer>;
+    private servers: Map<string, OrluServer>;
     private remoteInfo: Map<string, RemoteInfo>;
     private serverOrder: string[];
     private currentServerId?: string;
@@ -88,9 +88,9 @@ export class ServerManager extends EventEmitter {
     addServer = (server: Server, initialLoadURL?: URL) => {
         log.debug('addServer');
 
-        const mattermostServer = this.createServer(server, false, initialLoadURL);
-        this.addServerToMap(mattermostServer, true);
-        return mattermostServer;
+        const orluServer = this.createServer(server, false, initialLoadURL);
+        this.addServerToMap(orluServer, true);
+        return orluServer;
     };
 
     setLoggedIn = (serverId: string, loggedIn: boolean) => {
@@ -113,14 +113,14 @@ export class ServerManager extends EventEmitter {
     };
 
     private createServer = (server: Server, isPredefined: boolean, initialLoadURL?: URL) => {
-        let newServer = new MattermostServer(server, isPredefined, initialLoadURL);
+        let newServer = new OrluServer(server, isPredefined, initialLoadURL);
         while (this.servers.has(newServer.id)) {
-            newServer = new MattermostServer(server, isPredefined, initialLoadURL);
+            newServer = new OrluServer(server, isPredefined, initialLoadURL);
         }
         return newServer;
     };
 
-    private addServerToMap = (newServer: MattermostServer, setAsCurrentServer: boolean, persist: boolean = true) => {
+    private addServerToMap = (newServer: OrluServer, setAsCurrentServer: boolean, persist: boolean = true) => {
         // This is the only place where we log the server name
         log.debug('addServerToMap', newServer.id, newServer.name);
 
@@ -311,7 +311,7 @@ export class ServerManager extends EventEmitter {
         this.currentServerId = undefined;
 
         // Add the servers from the config
-        let initialServers: MattermostServer[] = [];
+        let initialServers: OrluServer[] = [];
 
         // Add the unordered predefined servers first
         const unorderedPredefinedServers = Config.predefinedServers.filter((server) =>
@@ -361,8 +361,8 @@ export class ServerManager extends EventEmitter {
         this.persistServers();
     };
 
-    private filterOutDuplicateServers = (servers: MattermostServer[]) => {
-        const uniqueServers = new Map<string, MattermostServer>();
+    private filterOutDuplicateServers = (servers: OrluServer[]) => {
+        const uniqueServers = new Map<string, OrluServer>();
         servers.forEach((server) => {
             if (!uniqueServers.has(`${server.url.toString()}`) || server.isPredefined) {
                 uniqueServers.set(`${server.url.toString()}`, server);

@@ -1,6 +1,6 @@
 {
-  "Mattermost": {
-    "target": "Mattermost"
+  "Orlu": {
+    "target": "Orlu"
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
@@ -10,8 +10,8 @@
     "target": "Team Edition",
     "note": "Legacy strings render this as 'Edizione squadra'/'Edizione Team'; as a product name it should stay in English."
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud"
+  "Orlu Cloud": {
+    "target": "Orlu Cloud"
   },
   "Channels": {
     "target": "Channels",

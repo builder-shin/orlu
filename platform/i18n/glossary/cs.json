@@ -1,7 +1,7 @@
 {
-  "Mattermost": {
-    "target": "Mattermost",
-    "note": "Brand name; keep uninflected in all cases (v Mattermost, do Mattermost). A few legacy strings decline it ('Mattermostu') — avoid."
+  "Orlu": {
+    "target": "Orlu",
+    "note": "Brand name; keep uninflected in all cases (v Orlu, do Orlu). A few legacy strings decline it ('Orluu') — avoid."
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
@@ -11,8 +11,8 @@
     "target": "Team Edition",
     "note": "Keep in English. Existing catalog once renders it as 'Týmová edice' (about dialog) — do not follow."
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud"
+  "Orlu Cloud": {
+    "target": "Orlu Cloud"
   },
   "Channels": {
     "target": "Channels",
@@ -378,7 +378,7 @@
   },
   "agent": {
     "target": "agent",
-    "note": "AI assistant. Masculine animate: plural 'agenti', genitive plural 'agentů'. 'AI agents' → 'agenti AI'. Product name 'Mattermost Agents' stays in English."
+    "note": "AI assistant. Masculine animate: plural 'agenti', genitive plural 'agentů'. 'AI agents' → 'agenti AI'. Product name 'Orlu Agents' stays in English."
   },
   "burn-on-read": {
     "target": "zničit po přečtení",

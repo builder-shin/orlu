@@ -5,10 +5,10 @@ import {resolveAllowed} from './paths.mjs';
 // Outer fence length must match so nested ``` code samples do not truncate the page.
 const BLOCK_RE = /^(`{3,})(?:\w+)?[ \t]+path=([^\s`]+)[ \t]*\n([\s\S]*?)\n\1[ \t]*$/gm;
 
-export const VERSION_ANCHOR_RE = /From Mattermost v\d+\.\d+/;
+export const VERSION_ANCHOR_RE = /From Orlu v\d+\.\d+/;
 export const HUMAN_JUDGMENT_MARKER = '[NOT PRESENT — REQUIRES HUMAN JUDGMENT]';
-/** Escape hatch when the release is unknown — keeps the "From Mattermost …" frame. */
-export const HUMAN_JUDGMENT_VERSION_ANCHOR = `From Mattermost ${HUMAN_JUDGMENT_MARKER}`;
+/** Escape hatch when the release is unknown — keeps the "From Orlu …" frame. */
+export const HUMAN_JUDGMENT_VERSION_ANCHOR = `From Orlu ${HUMAN_JUDGMENT_MARKER}`;
 
 // Line-start import; capture module. Optional "X from" covers `import X from 'm'` and `import 'm'`.
 const MDX_IMPORT_RE = /^import\s+(?:.*?\s+from\s+)?['"]([^'"]+)['"]\s*;?\s*$/;
@@ -43,20 +43,20 @@ export function versionFromMilestone(title) {
 
 export function hasVersionAnchor(content, version) {
   if (content.includes(HUMAN_JUDGMENT_VERSION_ANCHOR)) return true;
-  if (version) return content.includes(`From Mattermost ${version}`);
+  if (version) return content.includes(`From Orlu ${version}`);
   return VERSION_ANCHOR_RE.test(content);
 }
 
 // Every authored page needs an anchor. A known milestone version may be that version
 // or the human-judgment phrase. With no milestone, only the human-judgment phrase
-// counts — a guessed "From Mattermost vX.Y" is not an anchor.
+// counts — a guessed "From Orlu vX.Y" is not an anchor.
 export function assertVersionAnchors(files, {milestoneVersion, required = true} = {}) {
   if (!required) return;
   for (const f of files) {
     if (milestoneVersion) {
       if (!hasVersionAnchor(f.content, milestoneVersion)) {
         throw new Error(
-          `${f.path}: missing version anchor (expected "From Mattermost ${milestoneVersion}" or "${HUMAN_JUDGMENT_VERSION_ANCHOR}")`,
+          `${f.path}: missing version anchor (expected "From Orlu ${milestoneVersion}" or "${HUMAN_JUDGMENT_VERSION_ANCHOR}")`,
         );
       }
       continue;

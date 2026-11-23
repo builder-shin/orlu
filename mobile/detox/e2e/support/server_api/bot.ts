@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {capitalize, getRandomId} from '@support/utils';
@@ -8,7 +8,7 @@ import {getResponseFromError} from './common';
 
 // ****************************************************************
 // Bots
-// See https://api.mattermost.com/#tag/bots
+// See https://api.orlu.com/#tag/bots
 //
 // Exported API function should have the following:
 // - documented using JSDoc
@@ -20,7 +20,7 @@ import {getResponseFromError} from './common';
 
 /**
  * Create a bot.
- * See https://api.mattermost.com/#operation/CreateBot
+ * See https://api.orlu.com/#operation/CreateBot
  * @param {string} baseUrl - the base server URL
  * @param {string} option.prefix - prefix to username and display name
  * @param {Object} option.bot - bot object to be created

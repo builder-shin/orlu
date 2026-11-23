@@ -1,11 +1,11 @@
-Mattermost Mobile
+Orlu Mobile
 
-© 2016-present Mattermost, Inc.  All Rights Reserved.  See LICENSE.txt for license information.
+© 2016-present Orlu, Inc.  All Rights Reserved.  See LICENSE.txt for license information.
 
 NOTICES:
 --------
 
-This document includes a list of open source components used in Mattermost Mobile, including those that have been modified.
+This document includes a list of open source components used in Orlu Mobile, including those that have been modified.
 
 --------
 
@@ -188,46 +188,46 @@ SOFTWARE.
 
 ---
 
-## @mattermost/calls
+## @orlu/calls
 
-This product contains '@mattermost/calls' by Mattermost.
+This product contains '@orlu/calls' by Orlu.
 
-Calls enables voice calling and screen sharing functionality in Mattermost channels.
+Calls enables voice calling and screen sharing functionality in Orlu channels.
 
 * HOMEPAGE:
-  * https://github.com/mattermost/calls-common
+  * https://github.com/orlu/calls-common
 
 * LICENSE: Apache License
 
 ---
 
-## @mattermost/compass-icons
+## @orlu/compass-icons
 
-This product contains '@mattermost/compass-icons' by Mattermost.
+This product contains '@orlu/compass-icons' by Orlu.
 
 Simple steps to adding new icons to the Compass Icons font
 
 * HOMEPAGE:
-  * https://github.com/mattermost/compass-icons
+  * https://github.com/orlu/compass-icons
 
 * LICENSE: Apache License
 
 ---
 
-## @mattermost/react-native-emm
+## @orlu/react-native-emm
 
-This product contains '@mattermost/react-native-emm' by Mattermost.
+This product contains '@orlu/react-native-emm' by Orlu.
 
 A React Native Module for EMM managed configurations
 
 * HOMEPAGE:
-  * https://github.com/mattermost/react-native-emm
+  * https://github.com/orlu/react-native-emm
 
 * LICENSE: MIT
 
 MIT License
 
-Copyright (c) 2020 Mattermost
+Copyright (c) 2020 Orlu
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -250,47 +250,47 @@ SOFTWARE.
 
 ---
 
-## @mattermost/react-native-network-client
+## @orlu/react-native-network-client
 
-This product contains '@mattermost/react-native-network-client' by Mattermost.
+This product contains '@orlu/react-native-network-client' by Orlu.
 
 Configurable network clients for React Native. Uses Alamofire for iOS and OkHttp for Android.
 
 * HOMEPAGE:
-  * https://github.com/mattermost/react-native-network-client
+  * https://github.com/orlu/react-native-network-client
 
 * LICENSE: Apache License 2.0
 
 ---
 
-## @mattermost/react-native-paste-input
+## @orlu/react-native-paste-input
 
-This product contains '@mattermost/react-native-paste-input' by Mattermost.
+This product contains '@orlu/react-native-paste-input' by Orlu.
 
 React Native TextInput component have functionality to capture text input from a user by using the soft and hardware keyboards but lacks the ability to restrict copy & paste options as well as allwing pasting different files formats copied from other apps, like images & videos from the Photos gallery app.
 
 * HOMEPAGE:
-  * https://github.com/mattermost/react-native-paste-input
+  * https://github.com/orlu/react-native-paste-input
 
 * LICENSE: MIT
 
 
 ---
 
-## @mattermost/react-native-turbo-log
+## @orlu/react-native-turbo-log
 
-This product contains '@mattermost/react-native-turbo-log' by Mattermost, Inc..
+This product contains '@orlu/react-native-turbo-log' by Orlu, Inc..
 
 test
 
 * HOMEPAGE:
-  * https://github.com/mattermost/react-native-turbo-log#readme
+  * https://github.com/orlu/react-native-turbo-log#readme
 
 * LICENSE: MIT
 
 MIT License
 
-Copyright (c) 2022 Mattermost, Inc.
+Copyright (c) 2022 Orlu, Inc.
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -311,20 +311,20 @@ SOFTWARE.
 
 ---
 
-## @mattermost/secure-pdf-viewer
+## @orlu/secure-pdf-viewer
 
-This product contains '@mattermost/secure-pdf-viewer' by Mattermost.
+This product contains '@orlu/secure-pdf-viewer' by Orlu.
 
 Securely view PDF documents without allowing them to be downloaded to their devices.
 
 * HOMEPAGE:
-  * https://github.com/mattermost/secure-pdf-viewer
+  * https://github.com/orlu/secure-pdf-viewer
 
 * LICENSE: MIT
 
 MIT License
 
-Copyright (c) 2022 Mattermost, Inc.
+Copyright (c) 2022 Orlu, Inc.
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

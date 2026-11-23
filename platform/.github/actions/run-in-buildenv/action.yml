@@ -23,9 +23,9 @@ inputs:
     required: false
     default: "false"
   working-directory:
-    description: "Working directory inside the container (absolute path under /mattermost/)"
+    description: "Working directory inside the container (absolute path under /orlu/)"
     required: false
-    default: "/mattermost/server"
+    default: "/orlu/server"
 
 runs:
   using: composite
@@ -58,7 +58,7 @@ runs:
         RUN_ID: ${{ github.run_id }}
       run: |
         SCRIPT=$(mktemp)
-        printf 'git config --global --add safe.directory /mattermost\n' > "${SCRIPT}"
+        printf 'git config --global --add safe.directory /orlu\n' > "${SCRIPT}"
         printf '%s\n' "${CMD}" >> "${SCRIPT}"
         # Reuse the Go caches warmed by server-ci-cache-warm and restored by
         # restore-go-cache (under RUNNER_TEMP, outside the checkout).
@@ -67,9 +67,9 @@ runs:
           -e HEAD_REF -e REF_NAME -e RUN_ID \
           -e GOMODCACHE=/gocache/mod \
           -e GOCACHE=/gocache/build \
-          -e GOBIN=/mattermost/server/bin \
+          -e GOBIN=/orlu/server/bin \
           -v "${RUNNER_TEMP}/go-cache:/gocache" \
-          -v "$PWD:/mattermost" \
+          -v "$PWD:/orlu" \
           -v "${SCRIPT}:/run-script.sh" \
           -w "${WORKING_DIR}" \
           "${IMAGE}" \

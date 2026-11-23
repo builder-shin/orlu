@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {Image} from 'expo-image';
@@ -10,7 +10,7 @@ import CompassIcon from '@components/compass_icon';
 import {imageDimensions} from '@share/utils';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 
-import type {SharedItem} from '@mattermost/rnshare';
+import type {SharedItem} from '@orlu/rnshare';
 
 type Props = {
     contentMode: 'small' | 'large';

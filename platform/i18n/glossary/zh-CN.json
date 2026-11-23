@@ -1,6 +1,6 @@
 {
-  "Mattermost": {
-    "target": "Mattermost"
+  "Orlu": {
+    "target": "Orlu"
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
@@ -9,8 +9,8 @@
   "Team Edition": {
     "target": "Team Edition"
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud"
+  "Orlu Cloud": {
+    "target": "Orlu Cloud"
   },
   "Channels": {
     "target": "Channels",

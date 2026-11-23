@@ -7,13 +7,13 @@ import TabItem from '@theme/TabItem';
 
 <PlanAvailability slug="all-commercial" />
 
-You can send messages in public and private channels as well as to other users in Mattermost. Depending on when you compose a message, you can send it immediately, [schedule it for later](/end-user-guide/collaborate/schedule-messages), or [set its priority](/end-user-guide/collaborate/message-priority).
+You can send messages in public and private channels as well as to other users in Orlu. Depending on when you compose a message, you can send it immediately, [schedule it for later](/end-user-guide/collaborate/schedule-messages), or [set its priority](/end-user-guide/collaborate/message-priority).
 
-Mattermost may notify you when a recipient's availability is set to [Do Not Disturb](/end-user-guide/preferences/set-your-status-availability#set-your-availability), and the recipient's local time is outside of regular business hours (between 10PM and 6AM). This warning displays directly above the message text field.
+Orlu may notify you when a recipient's availability is set to [Do Not Disturb](/end-user-guide/preferences/set-your-status-availability#set-your-availability), and the recipient's local time is outside of regular business hours (between 10PM and 6AM). This warning displays directly above the message text field.
 
 <Note>
 
-From Mattermost v11.5, you can access help resources for message formatting by selecting the **Help** link below the message text field.
+From Orlu v11.5, you can access help resources for message formatting by selecting the **Help** link below the message text field.
 
 </Note>
 
@@ -27,14 +27,14 @@ Enter a message in the text field, then select **Send** <img src={useBaseUrl('/i
 You can also use a keyboard to send messages:
 
 - Press <kbd>Enter</kbd> on Windows or Linux, or <kbd>↵</kbd> on Mac.
-- You can configure Mattermost to require <kbd>Shift</kbd> <kbd>Enter</kbd> on Windows or Linux, or <kbd>⇧</kbd> <kbd>↵</kbd> on Mac to send multi-line messages. Select the **gear** <img src={useBaseUrl('/img/ui/settings-outline_F08BB.svg')} alt="Use the Settings icon to customize your Mattermost user experience." className="theme-icon" /> icon to go to **Settings**, then select **Advanced \> Send messages on CTRL+ENTER**.
+- You can configure Orlu to require <kbd>Shift</kbd> <kbd>Enter</kbd> on Windows or Linux, or <kbd>⇧</kbd> <kbd>↵</kbd> on Mac to send multi-line messages. Select the **gear** <img src={useBaseUrl('/img/ui/settings-outline_F08BB.svg')} alt="Use the Settings icon to customize your Orlu user experience." className="theme-icon" /> icon to go to **Settings**, then select **Advanced \> Send messages on CTRL+ENTER**.
 
 </Tip>
 
 </TabItem>
 <TabItem value="mobile" label="Mobile">
 
-1.  Tap the text field at the bottom of the Mattermost app to type a message.
+1.  Tap the text field at the bottom of the Orlu app to type a message.
 
 ![Type a message in the text box at the bottom of the mobile app.](/images/mobile-type-a-message-in-a-channel.jpg)
 
@@ -50,9 +50,9 @@ You can also use a keyboard to send messages:
 
 You can use AI to enhance your messages before sending them. This feature helps you improve writing quality, fix spelling, adjust message length, or transform your text based on specific needs.
 
-From Mattermost v11.5, when you use AI Rewrite while composing a reply in a thread, the AI incorporates context from the thread to generate suggestions that better fit the ongoing conversation.
+From Orlu v11.5, when you use AI Rewrite while composing a reply in a thread, the AI incorporates context from the thread to generate suggestions that better fit the ongoing conversation.
 
-From Mattermost v11.7, Rewrite is accessed through the **AI Actions** <img src={useBaseUrl('/img/ui/creation-outline_F1C2B.svg')} alt="AI Actions icon." className="theme-icon" /> menu, alongside any custom prompts your system admin has made available.
+From Orlu v11.7, Rewrite is accessed through the **AI Actions** <img src={useBaseUrl('/img/ui/creation-outline_F1C2B.svg')} alt="AI Actions icon." className="theme-icon" /> menu, alongside any custom prompts your system admin has made available.
 
 On Web/Desktop or Mobile:
 
@@ -72,7 +72,7 @@ On Web/Desktop or Mobile:
 
 <Tip>
 
-From Mattermost v11.7, system admins can publish custom prompts that appear alongside Rewrite in the **AI Actions** <img src={useBaseUrl('/img/ui/creation-outline_F1C2B.svg')} alt="AI Actions icon." className="theme-icon" /> menu. If you don't see a custom prompt you expect, check with your system admin.
+From Orlu v11.7, system admins can publish custom prompts that appear alongside Rewrite in the **AI Actions** <img src={useBaseUrl('/img/ui/creation-outline_F1C2B.svg')} alt="AI Actions icon." className="theme-icon" /> menu. If you don't see a custom prompt you expect, check with your system admin.
 
 </Tip>
 
@@ -86,7 +86,7 @@ Messages that have been rewritten using AI are automatically marked as AI-genera
 
 <PlanAvailability slug="entry-adv" />
 
-From Mattermost v11.3, burn-on-read messages stay concealed until recipients reveal them. After revealing, the message is deleted for that recipient when the timer expires. Burn-on-read messages can't be replied to or edited. You can send burn-on-read messages unless your system admin has [disabled the ability to do so](/administration-guide/configure/site-configuration-settings#enable-burn-on-read-messages) in your Mattermost instance, or has [restricted who can send them](/administration-guide/manage/admin/abac-system-wide-policies#permission-policies) based on user attributes. When a user attribute policy restricts you, the **Burn-on-read** icon isn't available in the message toolbar and existing burn-on-read drafts can't be sent. Any burn-on-read messages you already scheduled will still send at their scheduled time, but can't be rescheduled or sent immediately.
+From Orlu v11.3, burn-on-read messages stay concealed until recipients reveal them. After revealing, the message is deleted for that recipient when the timer expires. Burn-on-read messages can't be replied to or edited. You can send burn-on-read messages unless your system admin has [disabled the ability to do so](/administration-guide/configure/site-configuration-settings#enable-burn-on-read-messages) in your Orlu instance, or has [restricted who can send them](/administration-guide/manage/admin/abac-system-wide-policies#permission-policies) based on user attributes. When a user attribute policy restricts you, the **Burn-on-read** icon isn't available in the message toolbar and existing burn-on-read drafts can't be sent. Any burn-on-read messages you already scheduled will still send at their scheduled time, but can't be rescheduled or sent immediately.
 
 <Tabs>
 <TabItem value="web-desktop" label="Web/Desktop">
@@ -98,7 +98,7 @@ From Mattermost v11.3, burn-on-read messages stay concealed until recipients rev
 </TabItem>
 <TabItem value="mobile" label="Mobile">
 
-From Mattermost mobile v2.38.0, you can send burn-on-read messages from the mobile app.
+From Orlu mobile v2.38.0, you can send burn-on-read messages from the mobile app.
 
 1.  Compose your message.
 2.  Tap the **Burn-on-read** <img src={useBaseUrl('/img/ui/fire_F0238.svg')} alt="Burn on Read icon." className="theme-icon" /> icon in the message toolbar.
@@ -114,9 +114,9 @@ As the message sender, hover over the **Burn-on-read** <img src={useBaseUrl('/im
 
 ## Draft messages
 
-From Mattermost v7.7, when composing new messages, it's easy to return to a message in progress later, unless your system admin has [disabled global drafts](/administration-guide/configure/site-configuration-settings#enable-server-syncing-of-message-drafts) in the System Console.
+From Orlu v7.7, when composing new messages, it's easy to return to a message in progress later, unless your system admin has [disabled global drafts](/administration-guide/configure/site-configuration-settings#enable-server-syncing-of-message-drafts) in the System Console.
 
-By default, message drafts are synchronized on the Mattermost server and are accessible everywhere you access Mattermost, including a web browser or the desktop app. Limit drafts to your current Mattermost client only by going to **Settings \> Advanced \> Allow message drafts to sync with the server** to disable draft synchronization.
+By default, message drafts are synchronized on the Orlu server and are accessible everywhere you access Orlu, including a web browser or the desktop app. Limit drafts to your current Orlu client only by going to **Settings \> Advanced \> Allow message drafts to sync with the server** to disable draft synchronization.
 
 <Tabs>
 <TabItem value="web-desktop" label="Web/Desktop">
@@ -130,7 +130,7 @@ Draft messages are added to a **Drafts** view available at the top of the channe
 
 When composing a message, you can simply choose to complete it later. The partially composed message is kept in the text field and an **Edit** option <img src={useBaseUrl('/img/ui/pencil-outline_F0CB6.svg')} alt="Edit icon." className="theme-icon" /> displays next to the channel name.
 
-From Mattermost v10.5, you'll find local draft messages under **Drafts**. Drafts synchronized to the Mattermost server will be listed under **Drafts** in a future mobile app release.
+From Orlu v10.5, you'll find local draft messages under **Drafts**. Drafts synchronized to the Orlu server will be listed under **Drafts** in a future mobile app release.
 
 <Video src={useBaseUrl('/images/mobile-draft-a-message.mp4')} alt="You can sync a daft message by exiting the channel mid-way while composing the message." aspectRatio="600 / 1194" />
 
@@ -145,7 +145,7 @@ All users can edit their own sent messages, unless the system admin has [restric
 <Tabs>
 <TabItem value="web-desktop" label="Web/Desktop">
 
-1.  Using Mattermost in a web browser or the desktop app, select the **More** <img src={useBaseUrl('/img/ui/dots-horizontal_F01D8.svg')} alt="Use the More icon to access additional message options." className="theme-icon" /> icon next to a message that you've sent.
+1.  Using Orlu in a web browser or the desktop app, select the **More** <img src={useBaseUrl('/img/ui/dots-horizontal_F01D8.svg')} alt="Use the More icon to access additional message options." className="theme-icon" /> icon next to a message that you've sent.
 
 > ![Select the More option to edit or delete a sent message.](/images/more-actions.png)
 
@@ -153,7 +153,7 @@ All users can edit their own sent messages, unless the system admin has [restric
 
 <Tip>
 
-From Mattermost v10.5, using a web browser or the Mattermost Desktop app, you can also change or remove message attachments when editing your sent messages.
+From Orlu v10.5, using a web browser or the Orlu Desktop app, you can also change or remove message attachments when editing your sent messages.
 
 </Tip>
 
@@ -170,7 +170,7 @@ From Mattermost v10.5, using a web browser or the Mattermost Desktop app, you ca
 
 <Tip>
 
-From Mattermost v10.11 and mobile app v2.31.0, when editing messages on mobile, you can also view, delete, and save message attachments as you would when using Mattermost in a web browser or the desktop app.
+From Orlu v10.11 and mobile app v2.31.0, when editing messages on mobile, you can also view, delete, and save message attachments as you would when using Orlu in a web browser or the desktop app.
 
 </Tip>
 
@@ -180,13 +180,13 @@ From Mattermost v10.11 and mobile app v2.31.0, when editing messages on mobile, 
 
 ### Restore a previous version of an edited message
 
-From Mattermost v7.9, [Mattermost Enterprise or Professional](https://mattermost.com/pricing) customers can [edit or delete messages](#edit-or-delete-messages) after sending them if your system admin hasn't restricted the ability to do so using [advanced permissions](/administration-guide/onboard/advanced-permissions).
+From Orlu v7.9, [Orlu Enterprise or Professional](https://orlu.com/pricing) customers can [edit or delete messages](#edit-or-delete-messages) after sending them if your system admin hasn't restricted the ability to do so using [advanced permissions](/administration-guide/onboard/advanced-permissions).
 
 Message recipients can't see your message edit history, and restoring a previous message version won't trigger new [@mention notifications](/end-user-guide/collaborate/mention-people).
 
 <Note>
 
-Restoring a previous version of the message is available in the Mattermost desktop app or a web browser. The ability to restore using the mobile app isn't supported.
+Restoring a previous version of the message is available in the Orlu desktop app or a web browser. The ability to restore using the mobile app isn't supported.
 
 </Note>
 
@@ -204,7 +204,7 @@ Restoring a previous version of the message is available in the Mattermost deskt
 
 All users can delete their own sent messages, unless the system admin has [restricted the ability to do so](/administration-guide/onboard/advanced-permissions).
 
-1.  Using Mattermost in a web browser or the desktop app, select the **More** <img src={useBaseUrl('/img/ui/dots-horizontal_F01D8.svg')} alt="Use the More icon to access additional message options." className="theme-icon" /> icon next to a message that you want to delete.
+1.  Using Orlu in a web browser or the desktop app, select the **More** <img src={useBaseUrl('/img/ui/dots-horizontal_F01D8.svg')} alt="Use the More icon to access additional message options." className="theme-icon" /> icon next to a message that you want to delete.
 2.  Select **Delete** to delete your own messages. Select **Delete** again to confirm.
 
 </TabItem>
@@ -226,11 +226,11 @@ All users can delete their own sent messages, unless the system admin has [restr
 
 <Tip>
 
-Using a RTL plugin, Mattermost can automatically detect and display messages written using right-to-left scripts, such as Arabic, Hebrew, or Persian. Your system admin must install the [RTL Plugin](https://github.com/QueraTeam/mattermost-rtl) to enable this functionality.
+Using a RTL plugin, Orlu can automatically detect and display messages written using right-to-left scripts, such as Arabic, Hebrew, or Persian. Your system admin must install the [RTL Plugin](https://github.com/QueraTeam/orlu-rtl) to enable this functionality.
 
 </Tip>
 
-Do more with your Mattermost messages using the following features:
+Do more with your Orlu messages using the following features:
 
 - [Format messages](/end-user-guide/collaborate/format-messages)
 - [Mention people](/end-user-guide/collaborate/mention-people)

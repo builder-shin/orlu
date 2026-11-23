@@ -3,13 +3,13 @@ title: "Application architecture"
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Mattermost is an open-source collaboration platform that offers secure messaging, file sharing, and integrations for team communication. It's self-hosted, providing IT admins full control over data, security, integrations, and customization. The platform is built with modular components to ensure scalability, flexibility, and extensibility.
+Orlu is an open-source collaboration platform that offers secure messaging, file sharing, and integrations for team communication. It's self-hosted, providing IT admins full control over data, security, integrations, and customization. The platform is built with modular components to ensure scalability, flexibility, and extensibility.
 
-<img src={useBaseUrl('/images/network-diagram.svg')} class="bg-white" alt="Mattermost network diagram shows how the components can be deployed. Includes optional configurations for scaling for larger enterprise organizations." />
+<img src={useBaseUrl('/images/network-diagram.svg')} class="bg-white" alt="Orlu network diagram shows how the components can be deployed. Includes optional configurations for scaling for larger enterprise organizations." />
 
 ## Workflow overview
 
-Users connect through various access points (web, mobile, desktop, email). Their requests are processed by the application layer (Mattermost Server), which manages API communications, authentication, notifications, and data workflows.
+Users connect through various access points (web, mobile, desktop, email). Their requests are processed by the application layer (Orlu Server), which manages API communications, authentication, notifications, and data workflows.
 
 The backend infrastructure supports these operations by storing all data and files in well-architected storage systems.
 
@@ -21,9 +21,9 @@ The technical architecture revolves around 3 main layers: [Access layer](#access
 
 ### Access layer
 
-The Access Layer includes all the ways users interact with Mattermost, ensuring secure, scalable, and reliable communication across preferred platforms. High availability measures provide uninterrupted functionality for users, even in the face of server or network failures.
+The Access Layer includes all the ways users interact with Orlu, ensuring secure, scalable, and reliable communication across preferred platforms. High availability measures provide uninterrupted functionality for users, even in the face of server or network failures.
 
-- **Web Interface**: Users can access Mattermost through a web browser (Chrome, Firefox, Safari, Edge). The web client communicates with the Mattermost server over HTTPS protocols. High availability for web interfaces can be achieved through load-balanced reverse proxies (e.g., NGINX or HAProxy) that distribute user traffic across multiple Mattermost server instances. Backup proxy servers can ensure failover scenarios to keep the web interface operational during outages.
+- **Web Interface**: Users can access Orlu through a web browser (Chrome, Firefox, Safari, Edge). The web client communicates with the Orlu server over HTTPS protocols. High availability for web interfaces can be achieved through load-balanced reverse proxies (e.g., NGINX or HAProxy) that distribute user traffic across multiple Orlu server instances. Backup proxy servers can ensure failover scenarios to keep the web interface operational during outages.
 - **Desktop and Mobile Apps**: Native apps for iOS, Android, macOS, Windows, and Linux provide seamless functionality across devices. These apps rely on secure APIs to interact with the server for real-time messaging and updates. High availability can be ensured by deploying redundant server clusters to handle API requests, along with failover mechanisms that automatically redirect traffic to healthy servers. Mobile apps also benefit from retry mechanisms and fallback services for push notifications to maintain real-time responsiveness.
 - **Email Interaction**: Support for email clients like Outlook, Gmail, or Thunderbird enables integration of email notifications (e.g., new message alerts, invitations) into users' typical workflows. The Access Layer ensures that users are always connected via platforms of their choice while maintaining secure, synchronized communication paths. Email services can be configured with multiple SMTP servers for redundancy, ensuring that notifications are sent without delay even if a primary mail server becomes unavailable.
 
@@ -31,9 +31,9 @@ The Access Layer plays a critical role in ensuring that users are always connect
 
 ### Application layer
 
-The Mattermost Server is the heart of the platform and responsible for processing all user and system operations. It's composed of multiple modular elements as follows:
+The Orlu Server is the heart of the platform and responsible for processing all user and system operations. It's composed of multiple modular elements as follows:
 
-<img src={useBaseUrl('/images/architecture_basics.png')} class="bg-white" alt="Mattermost architecture basics" />
+<img src={useBaseUrl('/images/architecture_basics.png')} class="bg-white" alt="Orlu architecture basics" />
 
 **RESTful JSON Web Service**: Handles all incoming API requests (from web clients, apps, and integrations) and ensures that responses are formatted in JSON. Acts as the communication bridge between the clients (Access Layer) and backend systems. To ensure high availability, this layer can be distributed across multiple servers and load-balanced, preventing service disruptions due to high traffic or server failure.
 
@@ -52,9 +52,9 @@ High availability is achieved through database replication, failover strategies,
 
 ### Backend infrastructure
 
-The backend infrastructure provides the storage and data handling capabilities required for Mattermost operations. It consists of the following components:
+The backend infrastructure provides the storage and data handling capabilities required for Orlu operations. It consists of the following components:
 
-**Database Systems**: Mattermost uses PostgreSQL as its primary database (supports Amazon RDS for cloud-hosted PostgreSQL) to store all persistent data, such as:
+**Database Systems**: Orlu uses PostgreSQL as its primary database (supports Amazon RDS for cloud-hosted PostgreSQL) to store all persistent data, such as:
 
 - Messages
 - User accounts and credentials
@@ -71,13 +71,13 @@ To ensure high availability, database systems can leverage clustering, replicati
 
 High availability measures ensure scalable and fail-safe support for millions of messages and files while guaranteeing data consistency.
 
-**System Extensions**: Mattermost is not only a collaboration tool but also a platform designed for extensibility. Key extensibility features include:
+**System Extensions**: Orlu is not only a collaboration tool but also a platform designed for extensibility. Key extensibility features include:
 
-**Self-Hosted Integrations**: Connect Mattermost to other local or cloud-based systems like Jira, GitLab, or any custom integrations your team needs. Leverage built-in APIs and webhooks to automate workflows and trigger system-to-system communications. For high availability, integrations can employ redundant communication channels and retry mechanisms to handle transient failures gracefully.
+**Self-Hosted Integrations**: Connect Orlu to other local or cloud-based systems like Jira, GitLab, or any custom integrations your team needs. Leverage built-in APIs and webhooks to automate workflows and trigger system-to-system communications. For high availability, integrations can employ redundant communication channels and retry mechanisms to handle transient failures gracefully.
 
 **Third-Party Authentication**: Bind integrations to third-party platforms (e.g., Slack-importing APIs, OAuth services). Third-party identity services ensure consistent and secure user access flows. Third-party identity services can leverage load-balancing and failover strategies to ensure consistent and secure user access flows, even under high traffic or outages.
 
-**Security and Scalability Features**: Security and scalability are baked into the architecture, making Mattermost ideal for enterprise use cases:
+**Security and Scalability Features**: Security and scalability are baked into the architecture, making Orlu ideal for enterprise use cases:
 
 **Security**
 
@@ -85,9 +85,9 @@ High availability measures ensure scalable and fail-safe support for millions of
 - Configurable SSL/TLS encryption ensures data security during transmission.
 - Granular user permissions and roles secure sensitive information within teams.
 
-**Scalability and High Availability**: The Enterprise Edition supports deploying multiple Mattermost servers in a clustered environment to balance user requests across multiple servers for reliability and performance in large organizations. Clustering ensures automatic failover so that user traffic is shifted to functioning servers in case of outages.
+**Scalability and High Availability**: The Enterprise Edition supports deploying multiple Orlu servers in a clustered environment to balance user requests across multiple servers for reliability and performance in large organizations. Clustering ensures automatic failover so that user traffic is shifted to functioning servers in case of outages.
 
-**Notifications and communication services**: Mattermost supports asynchronous and real-time communication, enhanced by notification systems tailored for different workflows:
+**Notifications and communication services**: Orlu supports asynchronous and real-time communication, enhanced by notification systems tailored for different workflows:
 
 - **Push Notifications**: Delivered to mobile devices for message alerts or mentions. High availability is achieved with backup notification services and retry mechanisms for reliable delivery.
 - **Email Integration**: Provides regular notifications when users are offline or inactive. Failover mail servers and distributed configurations ensure email notifications are sent without interruption.
@@ -96,50 +96,50 @@ These services ensure continuous engagement and communication.
 
 ### Communication protocols
 
-There are also communication protocols (HTTPS and WS) that define the type of connection the user makes with the Mattermost server. High availability measures ensure reliable and resilient connections between clients and the Mattermost server, especially in production environments.
+There are also communication protocols (HTTPS and WS) that define the type of connection the user makes with the Orlu server. High availability measures ensure reliable and resilient connections between clients and the Orlu server, especially in production environments.
 
 **HTTPS Connection** (Secure Hypertext Transfer Protocol)
 
-- HTTPS connections to the Mattermost server render pages and provide access to core platform functionality, but do not include real-time interactivity (which is enabled by WSS connections).
-- HTTPS is a secure, encrypted protocol and is highly recommended for production. Unencrypted HTTP connections may be used in initial testing and configuration, but should never be used in a production environment. For high availability, HTTPS traffic should be handled by a reverse proxy (e.g., NGINX or HAProxy) with load balancer configurations to distribute connections across multiple Mattermost server instances. Redundant proxy servers ensure failover capabilities, providing uninterrupted service.
+- HTTPS connections to the Orlu server render pages and provide access to core platform functionality, but do not include real-time interactivity (which is enabled by WSS connections).
+- HTTPS is a secure, encrypted protocol and is highly recommended for production. Unencrypted HTTP connections may be used in initial testing and configuration, but should never be used in a production environment. For high availability, HTTPS traffic should be handled by a reverse proxy (e.g., NGINX or HAProxy) with load balancer configurations to distribute connections across multiple Orlu server instances. Redundant proxy servers ensure failover capabilities, providing uninterrupted service.
 
 **WSS Connection** (Secure WebSocket Protocol)
 
-Secure WebSocket (WSS) connections to the Mattermost Server enable real-time updates and notifications between clients and the server.
+Secure WebSocket (WSS) connections to the Orlu Server enable real-time updates and notifications between clients and the server.
 
-If a WSS connection is not available and HTTPS is substituted, the system will appear to work but real-time updates and notifications will not. In this mode of operation, updates will only appear on a page refresh. WSS has a persistent connection to the Mattermost server when a client is connected, while HTTPS has an intermittent connection and only connects to the server when a page or file is requested.
+If a WSS connection is not available and HTTPS is substituted, the system will appear to work but real-time updates and notifications will not. In this mode of operation, updates will only appear on a page refresh. WSS has a persistent connection to the Orlu server when a client is connected, while HTTPS has an intermittent connection and only connects to the server when a page or file is requested.
 
-High availability for WSS connections can be achieved through clustering Mattermost servers and load balancing WebSocket connections across those cluster nodes. Proxy servers and WebSocket-specific configurations (such as sticky sessions or connection persistence) are essential to maintain real-time interactivity during server or network failures.
+High availability for WSS connections can be achieved through clustering Orlu servers and load balancing WebSocket connections across those cluster nodes. Proxy servers and WebSocket-specific configurations (such as sticky sessions or connection persistence) are essential to maintain real-time interactivity during server or network failures.
 
-<img src={useBaseUrl('/images/architecture_with_protocol.png')} class="bg-white" alt="Mattermost architecture with protocol connections" />
+<img src={useBaseUrl('/images/architecture_with_protocol.png')} class="bg-white" alt="Orlu architecture with protocol connections" />
 
 By incorporating high availability strategies into communication protocols, the platform ensures secure, scalable, and reliable connections for both regular user interactions (via HTTPS) and real-time updates (via WSS). These measures are critical for mission-critical environments and distributed deployments where continuous communication is necessary.
 
 **Behind a VPN**
 
-Mattermost is intended to be installed within a private network which can offer multiple factors of authentication, including secure access to computing devices and physical locations. If outside access is required, a virtual private network client (VPN), such as [OpenVPN](https://openvpn.net/), with additional authentication used to connect to Mattermost for web, desktop, and mobile experiences, is recommended.
+Orlu is intended to be installed within a private network which can offer multiple factors of authentication, including secure access to computing devices and physical locations. If outside access is required, a virtual private network client (VPN), such as [OpenVPN](https://openvpn.net/), with additional authentication used to connect to Orlu for web, desktop, and mobile experiences, is recommended.
 
 **Non-VPN setup**
 
-If Mattermost is accessible from the open internet, the following is recommended:
+If Orlu is accessible from the open internet, the following is recommended:
 
-1.  An IT admin should be assigned to set up appropriate network security, subscribe to [the Mattermost security bulletin](https://mattermost.com/security-updates/#sign-up), and [apply new security updates](/administration-guide/upgrade/upgrading-mattermost-server).
+1.  An IT admin should be assigned to set up appropriate network security, subscribe to [the Orlu security bulletin](https://orlu.com/security-updates/#sign-up), and [apply new security updates](/administration-guide/upgrade/upgrading-orlu-server).
 2.  The organization enables [SAML Single Sign-on](/administration-guide/onboard/sso-saml) or enable [MFA](/administration-guide/onboard/multi-factor-authentication).
 
-If Mattermost is accessible from the open internet with no VPN or MFA set up, we recommended using it only for non-confidential, unimportant conversations where impact of a compromised system is not essential.
+If Orlu is accessible from the open internet with no VPN or MFA set up, we recommended using it only for non-confidential, unimportant conversations where impact of a compromised system is not essential.
 
-#### Mattermost services ports
+#### Orlu services ports
 
-The following tables list the Mattermost services ports for Mattermost Server, push proxy, and mobile app clients. System admins with clients that need to speak to the Mattermost server without a proxy can open specific firewall ports as needed.
+The following tables list the Orlu services ports for Orlu Server, push proxy, and mobile app clients. System admins with clients that need to speak to the Orlu server without a proxy can open specific firewall ports as needed.
 
-**Mattermost Server**
+**Orlu Server**
 
 *Inbound ports*
 
 | Service | Config Setting | Port (default) | Protocol | Notes |
 |---|---|---|---|---|
 | HTTP/WebSocket | `ServiceSettings.ListenAddress` | 8065 / 80 / 443 (TLS) | TCP | External (no proxy) / Internal (with proxy). Ports 80 and 443 are typically used when running HTTPS. |
-| Cluster (HA) | `ClusterSettings.GossipPort` | 8074 | TCP/UDP | Internal only. Must be reachable between all Mattermost Server nodes. Both TCP and UDP must be open. HA only. |
+| Cluster (HA) | `ClusterSettings.GossipPort` | 8074 | TCP/UDP | Internal only. Must be reachable between all Orlu Server nodes. Both TCP and UDP must be open. HA only. |
 | Metrics | `MetricsSettings.ListenAddress` | 8067 | TCP | Internal only. Restrict access to trusted monitoring hosts (e.g., Prometheus). Must not be exposed to the public internet. Only required when metrics collection is enabled. |
 
 *Outbound ports*
@@ -158,7 +158,7 @@ The following tables list the Mattermost services ports for Mattermost Server, p
 
 | Service | Config Setting | Port (default) | Protocol | Notes |
 |---|---|---|---|---|
-| Push Proxy | `ListenAddress` | 8066 | TCP | Internal only. Must be reachable only from Mattermost Server nodes. Required when running a self-hosted push proxy. |
+| Push Proxy | `ListenAddress` | 8066 | TCP | Internal only. Must be reachable only from Orlu Server nodes. Required when running a self-hosted push proxy. |
 
 **Mobile Clients**
 

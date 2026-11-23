@@ -3,11 +3,11 @@ title: "REST API"
 sidebar_position: 4
 ---
 
-The REST API is a JSON web service that facilitates communication between Mattermost clients, as well as integrations, and the server. The server is currently on API version 4.
+The REST API is a JSON web service that facilitates communication between Orlu clients, as well as integrations, and the server. The server is currently on API version 4.
 
 ### Reference
 
-Looking for the API reference? You can find it here: [https://api.mattermost.com](https://api.mattermost.com).
+Looking for the API reference? You can find it here: [https://api.orlu.com](https://api.orlu.com).
 
 ### Add an endpoint
 
@@ -23,13 +23,13 @@ To add an endpoint to API version 4, all of the following must be completed:
 - [Legacy Notes](#legacy-notes)
 
 #### Document the endpoint
-At Mattermost, the [OpenAPI specification](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md) is used for API documentation. The API documentation lives in the main Mattermost repository alongside the server: [api](https://github.com/mattermost/mattermost/tree/master/api).
+At Orlu, the [OpenAPI specification](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md) is used for API documentation. The API documentation lives in the main Orlu repository alongside the server: [api](https://github.com/orlu/orlu/tree/master/api).
 
 To document an endpoint, follow these steps:
 
-1. Find the `.yaml` file in the [api/v4/source](https://github.com/mattermost/mattermost/tree/master/api/v4/source) directory that fits your endpoint.
-    - For example, if you were adding the `GET /users/{user_id}` endpoint you would be looking for the [users.yaml](https://github.com/mattermost/mattermost/blob/master/api/v4/source/users.yaml) file.
-    - If the file doesn't exist yet, you may need to create it and then update the [Makefile](https://github.com/mattermost/mattermost/tree/master/api/Makefile) to include the file.
+1. Find the `.yaml` file in the [api/v4/source](https://github.com/orlu/orlu/tree/master/api/v4/source) directory that fits your endpoint.
+    - For example, if you were adding the `GET /users/{user_id}` endpoint you would be looking for the [users.yaml](https://github.com/orlu/orlu/blob/master/api/v4/source/users.yaml) file.
+    - If the file doesn't exist yet, you may need to create it and then update the [Makefile](https://github.com/orlu/orlu/tree/master/api/Makefile) to include the file.
 
 2. Copy an existing endpoint from the same or a different file.
 
@@ -41,14 +41,14 @@ To document an endpoint, follow these steps:
     - `Parameters` - the URL and body parameters
     - `Responses` - the success and error responses
 
-4.  Confirm you don't have any syntax errors by running `make build` within the [api](https://github.com/mattermost/mattermost/tree/master/api/) directory.
+4.  Confirm you don't have any syntax errors by running `make build` within the [api](https://github.com/orlu/orlu/tree/master/api/) directory.
 
 5.  Continue with the implementation of your API handler, updating this documentation as needed.
 
 #### Implement the API handler
 To implement the API handler, you'll first need to [setup your developer environment](/developers/contribute/developer-setup), and then follow these steps:
 
-1.  Add the declaration for your endpoint. For an example, check out the [/api4/user.go](https://github.com/mattermost/mattermost/blob/master/server/channels/api4/user.go) file.
+1.  Add the declaration for your endpoint. For an example, check out the [/api4/user.go](https://github.com/orlu/orlu/blob/master/server/channels/api4/user.go) file.
 
 2.  Implement the handler for your endpoint. Follow this general pattern for handlers:
 
@@ -61,16 +61,16 @@ To implement the API handler, you'll first need to [setup your developer environ
         // 5. Format the response and write the response.
     }
     ```
-    For examples, see the [createUser()](https://github.com/mattermost/mattermost/blob/d693f880431741e3e1482503c4e80d6148b0f1bf/server/channels/api4/user.go#L111) and the [getUser()](https://github.com/mattermost/mattermost/blob/d693f880431741e3e1482503c4e80d6148b0f1bf/server/channels/api4/user.go#L177) handlers.
+    For examples, see the [createUser()](https://github.com/orlu/orlu/blob/d693f880431741e3e1482503c4e80d6148b0f1bf/server/channels/api4/user.go#L111) and the [getUser()](https://github.com/orlu/orlu/blob/d693f880431741e3e1482503c4e80d6148b0f1bf/server/channels/api4/user.go#L177) handlers.
 
-3.  Run the server by runing `make run-server` within the [server](https://github.com/mattermost/mattermost/tree/master/server/) directory.
+3.  Run the server by runing `make run-server` within the [server](https://github.com/orlu/orlu/tree/master/server/) directory.
 
 4.  Use `curl` or [Postman](https://www.getpostman.com/) to test the basics of your endpoint.
 
 #### Update the Golang driver
-The Go driver for APIv4 is in [/model/client4.go](https://github.com/mattermost/mattermost/blob/master/server/public/model/client4.go). To add a function to support your new endpoint:
+The Go driver for APIv4 is in [/model/client4.go](https://github.com/orlu/orlu/blob/master/server/public/model/client4.go). To add a function to support your new endpoint:
 
-1.  Copy over an existing driver function, such as [CreateUser](https://github.com/mattermost/mattermost/blob/master/server/public/model/client4.go#L827).
+1.  Copy over an existing driver function, such as [CreateUser](https://github.com/orlu/orlu/blob/master/server/public/model/client4.go#L827).
 
 2.  Paste the function into the section for your endpoint. For example, `POST /teams` would go in the Teams section.
 
@@ -79,9 +79,9 @@ The Go driver for APIv4 is in [/model/client4.go](https://github.com/mattermost/
 #### Write a unit test
 The most important part of this process is to make sure the new endpoint works correctly. Follow these steps to write a unit test:
 
-1.  Open the test Go file related to your endpoint, or create one if necessary. For example, if you put your handler in [/api4/user.go](https://github.com/mattermost/mattermost/blob/master/server/channels/api4/user.go), your test will go in [/api4/user\_test.go](https://github.com/mattermost/mattermost/blob/master/server/channels/api4/user_test.go).
+1.  Open the test Go file related to your endpoint, or create one if necessary. For example, if you put your handler in [/api4/user.go](https://github.com/orlu/orlu/blob/master/server/channels/api4/user.go), your test will go in [/api4/user\_test.go](https://github.com/orlu/orlu/blob/master/server/channels/api4/user_test.go).
 
-2.  Write your test based on the other tests in your file (or folder). There are several helper functions in [/api4/apitestlib.go](https://github.com/mattermost/mattermost/blob/master/server/channels/api4/apitestlib.go) that you may use.
+2.  Write your test based on the other tests in your file (or folder). There are several helper functions in [/api4/apitestlib.go](https://github.com/orlu/orlu/blob/master/server/channels/api4/apitestlib.go) that you may use.
 
 3.  Ensure that your test covers the following:
     - All combinations of correct inputs to your endpoint.
@@ -91,11 +91,11 @@ The most important part of this process is to make sure the new endpoint works c
     - Requests with insufficient permissions return a **403 Forbidden** status code (for endpoints requiring permission).
     - Requests to non-existent resources or URLs return a **404 Not Found** status code.
 
-Returning the correct error code might require investigation in the [app](https://github.com/mattermost/mattermost/tree/master/server/channels/app) or [store](https://github.com/mattermost/mattermost/tree/master/server/channels/store) to find the source of errors. Status codes on errors should be set at the creation of the error. 
+Returning the correct error code might require investigation in the [app](https://github.com/orlu/orlu/tree/master/server/channels/app) or [store](https://github.com/orlu/orlu/tree/master/server/channels/store) to find the source of errors. Status codes on errors should be set at the creation of the error. 
 
 #### Submit your pull request (PR)
-Submit your pull request against the [mattermost/mattermost](https://github.com/mattermost/mattermost) repository by [following these instructions](/developers/contribute/more-info/server/developer-workflow).
+Submit your pull request against the [orlu/orlu](https://github.com/orlu/orlu) repository by [following these instructions](/developers/contribute/more-info/server/developer-workflow).
 
 ### Legacy Notes
 
-The Mattermost API used to be defined in https://github.com/mattermost/mattermost-api-reference, but the source has since been moved to the [mattermost/mattermost](https://github.com/mattermost/mattermost) to streamline making code and documentation changes at the same time.
+The Orlu API used to be defined in https://github.com/orlu/orlu-api-reference, but the source has since been moved to the [orlu/orlu](https://github.com/orlu/orlu) to streamline making code and documentation changes at the same time.

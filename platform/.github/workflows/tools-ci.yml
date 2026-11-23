@@ -6,7 +6,7 @@ on:
       - release-*
   pull_request:
     paths:
-      - "tools/mattermost-govet/**"
+      - "tools/orlu-govet/**"
       - "tools/mmgotool/**"
       - ".github/workflows/tools-ci.yml"
 
@@ -25,13 +25,13 @@ jobs:
       fail-fast: false
       matrix:
         tool:
-          - mattermost-govet
+          - orlu-govet
           - mmgotool
     defaults:
       run:
         working-directory: tools/${{ matrix.tool }}
     steps:
-      - name: Checkout mattermost project
+      - name: Checkout orlu project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -49,13 +49,13 @@ jobs:
       fail-fast: false
       matrix:
         tool:
-          - mattermost-govet
+          - orlu-govet
           - mmgotool
     defaults:
       run:
         working-directory: tools/${{ matrix.tool }}
     steps:
-      - name: Checkout mattermost project
+      - name: Checkout orlu project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false

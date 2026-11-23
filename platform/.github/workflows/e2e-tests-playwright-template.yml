@@ -42,10 +42,10 @@ on:
         required: false
         default: enterprise
       server_image_repo:
-        description: "Docker registry: mattermostdevelopment (default) or mattermost"
+        description: "Docker registry: orludevelopment (default) or orlu"
         type: string
         required: false
-        default: mattermostdevelopment
+        default: orludevelopment
       server_image_aliases:
         description: "Comma-separated alias tags for description"
         type: string
@@ -103,7 +103,7 @@ permissions:
   id-token: write
 
 env:
-  SERVER_IMAGE: "${{ inputs.server_image_repo }}/${{ inputs.server_edition == 'fips' && 'mattermost-enterprise-fips-edition' || inputs.server_edition == 'team' && 'mattermost-team-edition' || 'mattermost-enterprise-edition' }}:${{ inputs.server_image_tag }}"
+  SERVER_IMAGE: "${{ inputs.server_image_repo }}/${{ inputs.server_edition == 'fips' && 'orlu-enterprise-fips-edition' || inputs.server_edition == 'team' && 'orlu-team-edition' || 'orlu-enterprise-edition' }}:${{ inputs.server_image_tag }}"
 
 jobs:
   prepare-run:
@@ -187,7 +187,7 @@ jobs:
       - name: ci/setup-webapp-node-modules
         uses: ./.github/actions/webapp-setup
       - name: ci/cache-playwright-deps
-        # Caches node_modules + the rolled-up @mattermost/playwright-lib dist
+        # Caches node_modules + the rolled-up @orlu/playwright-lib dist
         # so workers don't re-run rollup on every job.
         id: cache-playwright
         uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
@@ -198,7 +198,7 @@ jobs:
             e2e-tests/playwright/lib/node_modules
           key: e2e-playwright-deps-${{ runner.os }}-${{ hashFiles('e2e-tests/playwright/package-lock.json', 'e2e-tests/playwright/lib/src/**', 'e2e-tests/playwright/lib/package.json', 'e2e-tests/playwright/lib/rollup.config.js', 'e2e-tests/playwright/lib/tsconfig.json') }}
       - name: ci/install-playwright-deps
-        # `npm ci` creates symlinks at node_modules/@mattermost/{client,types}
+        # `npm ci` creates symlinks at node_modules/@orlu/{client,types}
         # → webapp/platform/{client,types}; targets must already be built.
         # The postinstall then builds lib/dist via rollup. Skip browser
         # download here — chromium is cached separately below.
@@ -237,7 +237,7 @@ jobs:
           ref: ${{ inputs.commit_sha }}
           fetch-depth: 1
       - name: ci/dispatch-begin
-        uses: mattermost/mattermost-test-system-io/.github/actions/test-system-io-dispatch-begin@1631d8fcea24f4545a0b3b7f77e41c2fe0be4418 # 2026-07-28
+        uses: orlu/orlu-test-system-io/.github/actions/test-system-io-dispatch-begin@1631d8fcea24f4545a0b3b7f77e41c2fe0be4418 # 2026-07-28
         with:
           use-staging: ${{ vars.E2E_USE_STAGING_TEST_IO_URL != 'false' }}
           framework: playwright
@@ -270,7 +270,7 @@ jobs:
       BRANCH: "${{ inputs.branch }}"
       BUILD_ID: "${{ inputs.build_id }}"
       CI_BASE_URL: "full-test-${{ matrix.worker_index }}"
-      # testcontainers mode: global setup brings up Postgres, Inbucket, the Mattermost
+      # testcontainers mode: global setup brings up Postgres, Inbucket, the Orlu
       # server, and these services itself. Every worker enables the same fixed set because
       # dispatch pulls specs from a shared queue, so no worker knows in advance which
       # service-tagged spec (e.g. @ldap, @saml, @elasticsearch) it will draw.
@@ -326,7 +326,7 @@ jobs:
         working-directory: e2e-tests/playwright
         run: npx playwright test --project=setup
       - name: ci/dispatch-run
-        uses: mattermost/mattermost-test-system-io/.github/actions/test-system-io-dispatch-run@1631d8fcea24f4545a0b3b7f77e41c2fe0be4418 # 2026-07-28
+        uses: orlu/orlu-test-system-io/.github/actions/test-system-io-dispatch-run@1631d8fcea24f4545a0b3b7f77e41c2fe0be4418 # 2026-07-28
         with:
           use-staging: ${{ vars.E2E_USE_STAGING_TEST_IO_URL != 'false' }}
           framework: playwright
@@ -368,7 +368,7 @@ jobs:
       - name: ci/run-summary
         id: summary
         continue-on-error: true
-        uses: mattermost/mattermost-test-system-io/.github/actions/test-system-io-summary@e2d5032cfa71a3ad11b0975b135cd221564f2787 # 2026-08-06
+        uses: orlu/orlu-test-system-io/.github/actions/test-system-io-summary@e2d5032cfa71a3ad11b0975b135cd221564f2787 # 2026-08-06
         with:
           use-staging: ${{ vars.E2E_USE_STAGING_TEST_IO_URL != 'false' }}
           composite-identity: ${{ needs.prepare-run.outputs.composite-identity-json }}

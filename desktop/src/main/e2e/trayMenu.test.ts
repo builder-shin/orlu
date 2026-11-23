@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {Menu, MenuItem} from 'electron';
@@ -83,10 +83,10 @@ describe('main/e2e/trayMenu', () => {
         it('should click a tray menu item by exact label', () => {
             const showClick = jest.fn();
             const clickTrayMenuItem = createClickTrayMenuItem(() => createTrayMenu([
-                createMenuItem({label: 'Show Mattermost', click: showClick}),
+                createMenuItem({label: 'Show Orlu', click: showClick}),
             ]));
 
-            clickTrayMenuItem('Show Mattermost');
+            clickTrayMenuItem('Show Orlu');
 
             expect(showClick).toHaveBeenCalled();
         });

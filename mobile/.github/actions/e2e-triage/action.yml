@@ -60,7 +60,7 @@ runs:
     # A triage failure must never change the outcome of the E2E run itself.
     - name: e2e/triage
       continue-on-error: true
-      uses: mattermost/mattermost-test-automation-toolkit/actions/e2e-test-triage@main # actions/e2e-test-triage
+      uses: orlu/orlu-test-automation-toolkit/actions/e2e-test-triage@main # actions/e2e-test-triage
       with:
         composite-identity: ${{ inputs.composite-identity }}
         status-context: ${{ inputs.status-context }}

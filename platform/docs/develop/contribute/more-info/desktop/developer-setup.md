@@ -3,7 +3,7 @@ title: "Developer setup"
 sidebar_position: 1
 ---
 
-Set up your development environment for building, running, and testing the Mattermost Desktop App.
+Set up your development environment for building, running, and testing the Orlu Desktop App.
 
 ## Dependencies
 
@@ -19,7 +19,7 @@ Set up your development environment for building, running, and testing the Matte
     
 <Note title="Section moved">
 
-This section's content used to be transcluded from `contribute/more-info/desktop/developer-setup/macos.md` via Hugo's `{/* TODO: unconverted Hugo shortcode {{% content %}} (sources/mattermost-developer-documentation/site/content/contribute/more-info/desktop/developer-setup.md) */}` shortcode. In the new IA each include is its own page — see the sidebar.
+This section's content used to be transcluded from `contribute/more-info/desktop/developer-setup/macos.md` via Hugo's `{/* TODO: unconverted Hugo shortcode {{% content %}} (sources/orlu-developer-documentation/site/content/contribute/more-info/desktop/developer-setup.md) */}` shortcode. In the new IA each include is its own page — see the sidebar.
 
 </Note>
 
@@ -29,7 +29,7 @@ This section's content used to be transcluded from `contribute/more-info/desktop
     
 <Note title="Section moved">
 
-This section's content used to be transcluded from `contribute/more-info/desktop/developer-setup/ubuntu.md` via Hugo's `{/* TODO: unconverted Hugo shortcode {{% content %}} (sources/mattermost-developer-documentation/site/content/contribute/more-info/desktop/developer-setup.md) */}` shortcode. In the new IA each include is its own page — see the sidebar.
+This section's content used to be transcluded from `contribute/more-info/desktop/developer-setup/ubuntu.md` via Hugo's `{/* TODO: unconverted Hugo shortcode {{% content %}} (sources/orlu-developer-documentation/site/content/contribute/more-info/desktop/developer-setup.md) */}` shortcode. In the new IA each include is its own page — see the sidebar.
 
 </Note>
 
@@ -39,7 +39,7 @@ This section's content used to be transcluded from `contribute/more-info/desktop
     
 <Note title="Section moved">
 
-This section's content used to be transcluded from `contribute/more-info/desktop/developer-setup/windows.md` via Hugo's `{/* TODO: unconverted Hugo shortcode {{% content %}} (sources/mattermost-developer-documentation/site/content/contribute/more-info/desktop/developer-setup.md) */}` shortcode. In the new IA each include is its own page — see the sidebar.
+This section's content used to be transcluded from `contribute/more-info/desktop/developer-setup/windows.md` via Hugo's `{/* TODO: unconverted Hugo shortcode {{% content %}} (sources/orlu-developer-documentation/site/content/contribute/more-info/desktop/developer-setup.md) */}` shortcode. In the new IA each include is its own page — see the sidebar.
 
 </Note>
 
@@ -49,7 +49,7 @@ This section's content used to be transcluded from `contribute/more-info/desktop
     
 <Note title="Section moved">
 
-This section's content used to be transcluded from `contribute/more-info/desktop/developer-setup/arch.md` via Hugo's `{/* TODO: unconverted Hugo shortcode {{% content %}} (sources/mattermost-developer-documentation/site/content/contribute/more-info/desktop/developer-setup.md) */}` shortcode. In the new IA each include is its own page — see the sidebar.
+This section's content used to be transcluded from `contribute/more-info/desktop/developer-setup/arch.md` via Hugo's `{/* TODO: unconverted Hugo shortcode {{% content %}} (sources/orlu-developer-documentation/site/content/contribute/more-info/desktop/developer-setup.md) */}` shortcode. In the new IA each include is its own page — see the sidebar.
 
 </Note>
 
@@ -59,25 +59,25 @@ This section's content used to be transcluded from `contribute/more-info/desktop
     
 <Note title="Section moved">
 
-This section's content used to be transcluded from `contribute/more-info/desktop/developer-setup/redhat.md` via Hugo's `{/* TODO: unconverted Hugo shortcode {{% content %}} (sources/mattermost-developer-documentation/site/content/contribute/more-info/desktop/developer-setup.md) */}` shortcode. In the new IA each include is its own page — see the sidebar.
+This section's content used to be transcluded from `contribute/more-info/desktop/developer-setup/redhat.md` via Hugo's `{/* TODO: unconverted Hugo shortcode {{% content %}} (sources/orlu-developer-documentation/site/content/contribute/more-info/desktop/developer-setup.md) */}` shortcode. In the new IA each include is its own page — see the sidebar.
 
 </Note>
 
 </div>
 
-#### Mattermost Server
+#### Orlu Server
 
-To develop with the Desktop App, we recommend that you set up a Mattermost server specifically for this purpose. This lets you customize it as needed in cases where there are specific integration requirements needed for testing.
+To develop with the Desktop App, we recommend that you set up a Orlu server specifically for this purpose. This lets you customize it as needed in cases where there are specific integration requirements needed for testing.
 
 You can find information on setting that up here:
  
 [Developer Setup](/developers/contribute/developer-setup)
 
-Alternatively, for some changes you may be able to test using an existing Mattermost instance, or one that has been deployed on platforms like Docker, Linux, Kubernetes, Heroku, or others. Please refer to the [Mattermost Deployment Guide](https://docs.mattermost.com/guides/deployment.html) for more info.
+Alternatively, for some changes you may be able to test using an existing Orlu instance, or one that has been deployed on platforms like Docker, Linux, Kubernetes, Heroku, or others. Please refer to the [Orlu Deployment Guide](https://docs.orlu.com/guides/deployment.html) for more info.
 
 ## Repo setup
 
-1. Fork GitHub Repository: https://github.com/mattermost/desktop
+1. Fork GitHub Repository: https://github.com/orlu/desktop
 2. Clone from your repo: 
 
     ```sh

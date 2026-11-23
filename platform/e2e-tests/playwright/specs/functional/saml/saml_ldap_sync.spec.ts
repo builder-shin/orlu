@@ -1,13 +1,13 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {duration, expect, test} from '@mattermost/playwright-lib';
+import {duration, expect, test} from '@orlu/playwright-lib';
 
 import {runLdapSyncAndWait} from './ldap_sync_wait';
 
 /**
  * @objective Verify that with EnableSyncWithLdap on, an LDAP name change is pulled into the
- * Mattermost profile on sync rather than the unchanged SAML assertion.
+ * Orlu profile on sync rather than the unchanged SAML assertion.
  *
  * @precondition
  * Keycloak and OpenLDAP running, with matching users in both directories.

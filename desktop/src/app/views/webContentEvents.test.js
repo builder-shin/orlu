@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 'use strict';
@@ -68,7 +68,7 @@ jest.mock('main/app/utils', () => ({
 }));
 
 jest.mock('common/constants', () => ({
-    MATTERMOST_PROTOCOL: 'mattermost',
+    ORLU_PROTOCOL: 'orlu',
     MAX_URL_LENGTH: 8192,
 }));
 
@@ -122,12 +122,12 @@ describe('main/views/webContentsEvents', () => {
         });
 
         it('should allow navigation when protocol is mailto', () => {
-            willNavigate(event, 'mailto:test@mattermost.com');
+            willNavigate(event, 'mailto:test@orlu.com');
             expect(event.preventDefault).not.toBeCalled();
         });
 
         it('should allow navigation when it isChannelExportUrl', () => {
-            willNavigate(event, 'http://server-1.com/plugins/com.mattermost.plugin-channel-export/api/v1/export');
+            willNavigate(event, 'http://server-1.com/plugins/com.orlu.plugin-channel-export/api/v1/export');
             expect(event.preventDefault).not.toBeCalled();
         });
 
@@ -304,14 +304,14 @@ describe('main/views/webContentsEvents', () => {
             expect(PluginsPopUpsManager.handleNewWindow).toHaveBeenCalledWith(1, {url: 'about:blank'});
         });
 
-        it('should divert to allowProtocolDialog for custom protocols that are not mattermost or http', () => {
+        it('should divert to allowProtocolDialog for custom protocols that are not orlu or http', () => {
             const url = 'spotify:album:2OZbaW9tgO62ndm375lFZr';
             expect(newWindow({url})).toStrictEqual({action: 'deny'});
             expect(allowProtocolDialog.handleDialogEvent).toBeCalledWith(url, undefined);
         });
         describe('should block malicious URLs', () => {
             it('should sanitize argument injection before passing to protocol dialog', () => {
-                const maliciousUrl = String.raw`customproto:///" --data-dir "\\deans-mbp\mattermost`;
+                const maliciousUrl = String.raw`customproto:///" --data-dir "\\deans-mbp\orlu`;
                 expect(newWindow({url: maliciousUrl})).toStrictEqual({action: 'deny'});
                 expect(openExternalSafely).not.toBeCalled();
                 expect(allowProtocolDialog.handleDialogEvent).toBeCalledWith(maliciousUrl, undefined);
@@ -407,7 +407,7 @@ describe('main/views/webContentsEvents', () => {
             });
 
             it('should allow OneNote URLs with backslashes', () => {
-                const onenoteUrl = String.raw`onenote:///D:\OneNote\Apps\Mattermost.one#Sch%C3%B6ne%20neue%20Seite&page-id={840EDD0C-B6FB-481E-A342-E39AEDA50EE6}`;
+                const onenoteUrl = String.raw`onenote:///D:\OneNote\Apps\Orlu.one#Sch%C3%B6ne%20neue%20Seite&page-id={840EDD0C-B6FB-481E-A342-E39AEDA50EE6}`;
                 expect(newWindow({url: onenoteUrl})).toStrictEqual({action: 'deny'});
                 expect(allowProtocolDialog.handleDialogEvent).toBeCalledWith(onenoteUrl, undefined);
             });

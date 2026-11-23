@@ -1,11 +1,11 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import * as dotenv from 'dotenv';
 
 import {
-    MATTERMOST_ALIAS,
-    MATTERMOST_PORT,
+    ORLU_ALIAS,
+    ORLU_PORT,
     NGINX_ALIAS,
     NGINX_PORT,
     NGINX_SSL_PORT,
@@ -13,7 +13,7 @@ import {
     WEBHOOK_ALIAS,
     WEBHOOK_PORT,
 } from './containers/constants';
-import {MATTERMOST_SERVER_IMAGE} from './containers/default_images';
+import {ORLU_SERVER_IMAGE} from './containers/default_images';
 import {SERVER_ENV_BASELINE} from './containers/env_baseline';
 import {
     getUpgradeFromServerImage,
@@ -108,7 +108,7 @@ export class TestConfig {
     /**
      * Gateway IP (e.g. 172.18.0.1) of the Testcontainers bridge network in `testcontainers` mode — an
      * address on the Docker host itself, reachable both from the browser and from inside the
-     * Mattermost container, so a single mock file server URL works for both without a network
+     * Orlu container, so a single mock file server URL works for both without a network
      * alias or mapped port. Empty in `external` mode, where plain localhost already works for
      * both since neither runs in a container.
      */
@@ -120,7 +120,7 @@ export class TestConfig {
      */
     testcontainersServices: TestContainersServiceName[];
 
-    // Testcontainers — container (postgres, inbucket, webhook, mattermost)
+    // Testcontainers — container (postgres, inbucket, webhook, orlu)
     /**
      * Postgres connection string for specs needing direct DB access to bypass API-level
      * validation. In `testcontainers` mode the default port is a placeholder — startStack() overwrites
@@ -131,7 +131,7 @@ export class TestConfig {
     /** Base URL of the Cypress/Playwright webhook sidecar (`e2e-tests/cypress`: `npm run start:webhook`). */
     webhookBaseUrl: string;
     /**
-     * How OTHER containers (not the test process) reach Mattermost — used when a URL is embedded
+     * How OTHER containers (not the test process) reach Orlu — used when a URL is embedded
      * in a request body the server itself later dereferences (e.g. a webhook callback URL). In
      * `external` mode this equals baseURL. In `testcontainers` mode it's the fixed Docker network alias,
      * since a container can't reach another container's host-mapped port via `localhost`.
@@ -139,21 +139,21 @@ export class TestConfig {
     internalBaseURL: string;
     /** Same distinction as internalBaseURL, for the webhook sidecar's own address. */
     webhookInternalUrl: string;
-    /** Prebuilt Mattermost server image `testcontainers` mode starts. Same env var Compose-based CI already uses. */
+    /** Prebuilt Orlu server image `testcontainers` mode starts. Same env var Compose-based CI already uses. */
     serverImage: string;
     /** Arbitrary MM_* config overrides merged over the test-oriented baseline, comma-separated KEY=VALUE pairs. */
     serverEnv: Record<string, string>;
     /**
-     * ID of the currently-running Mattermost container. Global setup and worker processes are
-     * separate OS processes — this is how a worker's restartMattermostContainer() (e.g. to switch
+     * ID of the currently-running Orlu container. Global setup and worker processes are
+     * separate OS processes — this is how a worker's restartOrluContainer() (e.g. to switch
      * file storage backends) finds the container to replace without an in-process object handle.
      */
-    mattermostContainerId: string;
+    orluContainerId: string;
     /**
-     * The full set of env vars the current Mattermost container actually booted with — baseline
+     * The full set of env vars the current Orlu container actually booted with — baseline
      * plus every boot-time-only setting a pw.ensure*() has switched via
-     * restartMattermostContainer() so far. Each ensure*() checks this before restarting, so it
-     * only restarts when something actually needs to change, and restartMattermostContainer()
+     * restartOrluContainer() so far. Each ensure*() checks this before restarting, so it
+     * only restarts when something actually needs to change, and restartOrluContainer()
      * merges into this record rather than replacing it, so a restart for one setting doesn't
      * undo another restart's change.
      *
@@ -206,7 +206,7 @@ export class TestConfig {
             (this.subpathMode ? `${this.nginxUrl}${SUBPATH_DEFAULT}` : 'http://localhost:8065');
         this.adminUsername = process.env.PW_ADMIN_USERNAME || 'sysadmin';
         this.adminPassword = process.env.PW_ADMIN_PASSWORD || 'Sys@dmin-sample1';
-        this.adminEmail = process.env.PW_ADMIN_EMAIL || 'sysadmin@sample.mattermost.com';
+        this.adminEmail = process.env.PW_ADMIN_EMAIL || 'sysadmin@sample.orlu.com';
         this.ensurePluginsInstalled =
             typeof process.env?.PW_ENSURE_PLUGINS_INSTALLED === 'string'
                 ? process.env.PW_ENSURE_PLUGINS_INSTALLED.split(',').filter((plugin) => Boolean(plugin))
@@ -214,7 +214,7 @@ export class TestConfig {
         this.haClusterEnabled = parseBool(process.env.PW_HA_CLUSTER_ENABLED, this.serverDeployment === 'ha');
         this.haClusterNodeCount = parseNumber(process.env.PW_HA_CLUSTER_NODE_COUNT, 2);
         this.haClusterName = process.env.PW_HA_CLUSTER_NAME || 'mm_dev_cluster';
-        this.pushNotificationServer = process.env.PW_PUSH_NOTIFICATION_SERVER || 'https://push-test.mattermost.com';
+        this.pushNotificationServer = process.env.PW_PUSH_NOTIFICATION_SERVER || 'https://push-test.orlu.com';
         this.resetBeforeTest = parseBool(process.env.PW_RESET_BEFORE_TEST, false);
 
         // Testcontainers — general
@@ -231,18 +231,18 @@ export class TestConfig {
             this.testcontainersServices = [...this.testcontainersServices, 'nginx'];
         }
 
-        // Testcontainers — container (postgres, inbucket, webhook, mattermost)
+        // Testcontainers — container (postgres, inbucket, webhook, orlu)
         this.postgresUrl =
             process.env.PW_POSTGRES_URL ||
-            'postgres://mmuser:mostest_password@localhost:5432/mattermost_test?sslmode=disable&connect_timeout=10&binary_parameters=yes';
+            'postgres://mmuser:mostest_password@localhost:5432/orlu_test?sslmode=disable&connect_timeout=10&binary_parameters=yes';
         this.smtpURL = process.env.PW_SMTP_URL || 'http://localhost:9001';
         this.webhookBaseUrl = process.env.PW_WEBHOOK_BASE_URL || 'http://localhost:3000';
         // Fixed Docker network aliases, not derived from any started container object — stable
-        // across a restartMattermostContainer() call, unlike baseURL's host-mapped port. Carries
+        // across a restartOrluContainer() call, unlike baseURL's host-mapped port. Carries
         // the subpath prefix too: in subpath mode the server 302-redirects any API call missing
         // it, which drops the body/method on most HTTP clients (e.g. the webhook sidecar's POSTs).
         this.internalBaseURL = this.useTestContainers
-            ? `http://${MATTERMOST_ALIAS}:${MATTERMOST_PORT}${this.subpathMode ? SUBPATH_DEFAULT : ''}`
+            ? `http://${ORLU_ALIAS}:${ORLU_PORT}${this.subpathMode ? SUBPATH_DEFAULT : ''}`
             : this.baseURL;
         this.webhookInternalUrl = this.useTestContainers
             ? `http://${WEBHOOK_ALIAS}:${WEBHOOK_PORT}`
@@ -257,10 +257,10 @@ export class TestConfig {
             this.serverImage = getUpgradeToServerImage();
         } else {
             this.serverImage =
-                process.env.PW_TESTCONTAINERS_SERVER_IMAGE || process.env.SERVER_IMAGE || MATTERMOST_SERVER_IMAGE;
+                process.env.PW_TESTCONTAINERS_SERVER_IMAGE || process.env.SERVER_IMAGE || ORLU_SERVER_IMAGE;
         }
         this.serverEnv = parseKeyValueList(process.env.MM_ENV);
-        this.mattermostContainerId = process.env.PW_TESTCONTAINERS_MATTERMOST_CONTAINER_ID || '';
+        this.orluContainerId = process.env.PW_TESTCONTAINERS_ORLU_CONTAINER_ID || '';
         // Prefer a previously-persisted boot env, since it reflects the container's actual
         // current state; only compute the default when it's genuinely absent (first boot). A
         // stale file pointing at a container that's no longer running is detected and reset
@@ -344,8 +344,8 @@ function parseKeyValueList(actualValue: string | undefined): Record<string, stri
     return result;
 }
 
-// Mirrors startMattermostContainer()'s actual default boot env: baseline plus the subpath SiteURL
-// override (same as resolveMattermostBootEnv() in mattermost_container.ts) plus MM_ENV overrides
+// Mirrors startOrluContainer()'s actual default boot env: baseline plus the subpath SiteURL
+// override (same as resolveOrluBootEnv() in orlu_container.ts) plus MM_ENV overrides
 // (same precedence), plus the two settings it never sets itself, so the server falls back to
 // its own defaults for those.
 function computeDefaultBootEnv(

@@ -14,7 +14,7 @@ on:
       server_repos:
         description: 'Comma-separated repos to pull PRs from'
         required: true
-        default: 'mattermost/mattermost,mattermost/enterprise'
+        default: 'orlu/orlu,orlu/enterprise'
         type: string
       release_type:
         description: 'Release type: "feature" (default) or "esr" (Extended Support Release)'
@@ -33,7 +33,7 @@ on:
         required: false
         type: string
       blog_post_url:
-        description: 'Blog post URL for the Improvements section — if omitted, auto-constructed from version (e.g. https://mattermost.com/blog/mattermost-v11-9-is-now-available/)'
+        description: 'Blog post URL for the Improvements section — if omitted, auto-constructed from version (e.g. https://orlu.com/blog/orlu-v11-9-is-now-available/)'
         required: false
         type: string
 
@@ -45,22 +45,22 @@ jobs:
       pull-requests: read
 
     steps:
-      # App 1: Read-only access to mattermost/mattermost and mattermost/enterprise.
+      # App 1: Read-only access to orlu/orlu and orlu/enterprise.
       # Used by the Python script to fetch merged PRs and their release notes.
-      # The built-in GITHUB_TOKEN is not sufficient because mattermost/enterprise
+      # The built-in GITHUB_TOKEN is not sufficient because orlu/enterprise
       # is a separate private repository.
       # Credentials needed in Settings → Secrets and variables → Actions:
-      #   CHANGELOG_READ_CLIENT_ID   (variable)  — Client ID from the mattermost+enterprise GitHub App
-      #   CHANGELOG_READ_PRIVATE_KEY (secret)    — Private key from the mattermost+enterprise GitHub App
+      #   CHANGELOG_READ_CLIENT_ID   (variable)  — Client ID from the orlu+enterprise GitHub App
+      #   CHANGELOG_READ_PRIVATE_KEY (secret)    — Private key from the orlu+enterprise GitHub App
       - name: Get read token (source repos)
         uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
         id: readToken
         with:
           client-id: ${{ vars.CHANGELOG_READ_CLIENT_ID }}
           private-key: ${{ secrets.CHANGELOG_READ_PRIVATE_KEY }}
-          owner: mattermost
+          owner: orlu
 
-      # App 2: Read/write access to this repo (mattermost/mattermost).
+      # App 2: Read/write access to this repo (orlu/orlu).
       # Used to check out the repo, push the changelog branch, and open the PR.
       # NOTE: the built-in GITHUB_TOKEN could technically do this now that the changelog
       # lives in this repo, but PRs opened with GITHUB_TOKEN do not trigger other
@@ -76,7 +76,7 @@ jobs:
         with:
           client-id: ${{ vars.CHANGELOG_WRITE_CLIENT_ID }}
           private-key: ${{ secrets.CHANGELOG_WRITE_PRIVATE_KEY }}
-          owner: mattermost
+          owner: orlu
 
       - name: Checkout repo
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -102,7 +102,7 @@ jobs:
           RELEASE_DATE: ${{ inputs.release_date }}
           GO_VERSION: ${{ inputs.go_version }}
           BLOG_POST_URL: ${{ inputs.blog_post_url }}
-          CHANGELOG_PATH: docs/main/product-overview/mattermost-v11-changelog.mdx
+          CHANGELOG_PATH: docs/main/product-overview/orlu-v11-changelog.mdx
         run: python .github/scripts/generate_changelog.py
 
       - name: Create Pull Request
@@ -113,7 +113,7 @@ jobs:
           SERVER_REPOS: ${{ inputs.server_repos }}
           COMMIT_USER_NAME: ${{ vars.CHANGELOG_GIT_USERNAME }}
           COMMIT_USER_EMAIL: ${{ vars.CHANGELOG_GIT_EMAIL }}
-          CHANGELOG_FILE: docs/main/product-overview/mattermost-v11-changelog.mdx
+          CHANGELOG_FILE: docs/main/product-overview/orlu-v11-changelog.mdx
         run: |
           git config user.name "$COMMIT_USER_NAME"
           git config user.email "$COMMIT_USER_EMAIL"
@@ -123,7 +123,7 @@ jobs:
           git commit -m "docs: add changelog for $VERSION"
           git push origin "changelog/$VERSION" --force
           gh pr create \
-            --repo mattermost/mattermost \
+            --repo orlu/orlu \
             --title "$VERSION Changelog" \
             --body "Auto-generated changelog for milestone \`$MILESTONE\` from \`$SERVER_REPOS\`." \
             --base master \

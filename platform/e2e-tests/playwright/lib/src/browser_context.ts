@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {writeFile} from 'node:fs/promises';
@@ -7,7 +7,7 @@ import fs from 'node:fs';
 
 import type {Browser, BrowserContext, Page} from '@playwright/test';
 import {request} from '@playwright/test';
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
 import {testConfig} from './test_config';
 import {pages} from './ui/pages';

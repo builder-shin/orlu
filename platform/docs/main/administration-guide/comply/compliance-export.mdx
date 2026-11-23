@@ -6,9 +6,9 @@ import TabItem from '@theme/TabItem';
 
 <PlanAvailability slug="ent-plus" />
 
-Mattermost Enterprise customers can archive history or transfer message data to third-party systems for auditing and compliance purposes with compliance exports. Supported integrations include [Smarsh (Actiance) Vantage](#actiance-xml), [Global Relay](#global-relay-eml), and [Proofpoint](#proofpoint).
+Orlu Enterprise customers can archive history or transfer message data to third-party systems for auditing and compliance purposes with compliance exports. Supported integrations include [Smarsh (Actiance) Vantage](#actiance-xml), [Global Relay](#global-relay-eml), and [Proofpoint](#proofpoint).
 
-From Mattermost v10.5, compliance exports include performance improvements for large daily data sets with changes affecting output formats, system performance, and logic. Compliance exports provide compliance teams complete information to reconstruct the state of a channel, and to determine who had visibility on an initial message, or when the message was edited or deleted. Compliance teams can track a message by its MessageId as it is edited or deleted, and across batches and exports periods.
+From Orlu v10.5, compliance exports include performance improvements for large daily data sets with changes affecting output formats, system performance, and logic. Compliance exports provide compliance teams complete information to reconstruct the state of a channel, and to determine who had visibility on an initial message, or when the message was edited or deleted. Compliance teams can track a message by its MessageId as it is edited or deleted, and across batches and exports periods.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Use the following guides to configure exports for [CSV](#csv), [Smarsh / Actianc
 
 <Note>
 
-- For self-hosted deployments, compliance exports are written to the `exports` subdirectory of the configured filestore in the chosen format. This will either be in the [Local Storage directory](/administration-guide/configure/environment-configuration-settings#file-storage) or the Mattermost S3 bucket if S3 storage is configured.
+- For self-hosted deployments, compliance exports are written to the `exports` subdirectory of the configured filestore in the chosen format. This will either be in the [Local Storage directory](/administration-guide/configure/environment-configuration-settings#file-storage) or the Orlu S3 bucket if S3 storage is configured.
 - Alternatively, you can specify an alternate filestore target and generate an S3 presigned URL for compliance exports. See the [dedicated export filestore target](/administration-guide/configure/environment-configuration-settings#enable-dedicated-export-filestore-target) configuration settings documentation for details.
 - Compliance exports don't contain posts sent before the feature was enabled. For self-hosted deployments, you can export past history via the `export` [command line tool](/administration-guide/manage/mmctl-command-line-tool).
 
@@ -42,11 +42,11 @@ Use the following guides to configure exports for [CSV](#csv), [Smarsh / Actianc
 5.  Select **Save**.
 
 <Tabs>
-<TabItem value="from-mattermost-v10-5" label="From Mattermost v10.5">
+<TabItem value="from-orlu-v10-5" label="From Orlu v10.5">
 
 You can review export job status in the System Console.
 
-When the daily compliance export job is finished, a parent directory is created named based on when the export was started and the `startTimestamp` and `endTimestamp` of the export, e.g, `administration-guide/comply/compliance-export-2024-08-13-05h08m-1723105062492-1723109100075`. That parent directory contains 1 zip file for each batch, named based on the batch number and the start and end timestamps of the messages in that batch, e.g, `batch001-1723105062492-1723106622163.zip`. Each zip file contains the same information available in previous Mattermost server releases.
+When the daily compliance export job is finished, a parent directory is created named based on when the export was started and the `startTimestamp` and `endTimestamp` of the export, e.g, `administration-guide/comply/compliance-export-2024-08-13-05h08m-1723105062492-1723109100075`. That parent directory contains 1 zip file for each batch, named based on the batch number and the start and end timestamps of the messages in that batch, e.g, `batch001-1723105062492-1723106622163.zip`. Each zip file contains the same information available in previous Orlu server releases.
 
 Working from the same example above, the directory would look like this:
 
@@ -79,7 +79,7 @@ batch001-1723105062492-1723106622163.zip
   - **FileDeleted** indicates that this message is recording that a file was deleted.
 
 </TabItem>
-<TabItem value="prior-to-mattermost-v10-5" label="Prior to Mattermost v10.5">
+<TabItem value="prior-to-orlu-v10-5" label="Prior to Orlu v10.5">
 
 The daily compliance export job creates a `.zip` file with a unique job identifier of all messages posted in the last 24 hours. You can unzip the file to easily transform the default `.csv` format into a desired format for your third-party archive system.
 
@@ -106,11 +106,11 @@ In Actiance XML exports, channel type is prepended to the channel names.
 </Note>
 
 <Tabs>
-<TabItem value="from-mattermost-v10-5" label="From Mattermost v10.5">
+<TabItem value="from-orlu-v10-5" label="From Orlu v10.5">
 
 You can review export job status in the System Console. Once you've selected Actiance XML as your file format, you can set up an integration with Actiance Vantage archive system.
 
-When the daily compliance export job is finished, a parent directory is created named based on when the export was started and the `startTimestamp` and `endTimestamp` of the export, e.g, `administration-guide/comply/compliance-export-2024-08-13-05h08m-1723105062492-1723109100075`. That parent directory contains 1 zip file for each batch, named based on the batch number and the start and end timestamps of the messages in that batch, e.g, `batch001-1723105062492-1723106622163.zip`. Each zip file contains the same information available in previous Mattermost server releases.
+When the daily compliance export job is finished, a parent directory is created named based on when the export was started and the `startTimestamp` and `endTimestamp` of the export, e.g, `administration-guide/comply/compliance-export-2024-08-13-05h08m-1723105062492-1723109100075`. That parent directory contains 1 zip file for each batch, named based on the batch number and the start and end timestamps of the messages in that batch, e.g, `batch001-1723105062492-1723106622163.zip`. Each zip file contains the same information available in previous Orlu server releases.
 
 Working from the same example above, the directory would look like this:
 
@@ -131,7 +131,7 @@ batch001-1723105062492-1723106622163.zip
 
 ## Updated Actiance XML export fields
 
-If an XML field is empty, it won't be exported. This is a change from previous Mattermost releases, where empty XML nodes were exported.
+If an XML field is empty, it won't be exported. This is a change from previous Orlu releases, where empty XML nodes were exported.
 
 - `MessageId` is the unique `messageId`.
 - `DateTimeUTC` is always the post's `CreateAt` time.
@@ -144,7 +144,7 @@ If an XML field is empty, it won't be exported. This is a change from previous M
   - `FileDeleted` indicates that the message is recording that a file was deleted.
 
 </TabItem>
-<TabItem value="prior-to-mattermost-v10-5" label="Prior to Mattermost v10.5">
+<TabItem value="prior-to-orlu-v10-5" label="Prior to Orlu v10.5">
 
 The daily compliance export job creates a `.zip` file with a unique job identifier of all messages posted in the last 24 hours. Once you've selected Actiance XML as your file format, you can set up an integration with Actiance Vantage archive system. For a sample Actiance output, [download an Actiance XML export file here](/files/samples/actiance_export.xml).
 
@@ -167,7 +167,7 @@ For more information on Global Relay archive system, visit [their website](https
 
 <Note>
 
-Messages larger than 250 MB will have their attachments removed because they are too large to send to Global Relay. An error is added to the server logs with id `global_relay_attachments_removed`. It includes the post ID the attachments were removed from, as well as the attachment IDs. A [ticket is queued to better handle large messages](https://mattermost.atlassian.net/browse/MM-10038).
+Messages larger than 250 MB will have their attachments removed because they are too large to send to Global Relay. An error is added to the server logs with id `global_relay_attachments_removed`. It includes the post ID the attachments were removed from, as well as the attachment IDs. A [ticket is queued to better handle large messages](https://orlu.atlassian.net/browse/MM-10038).
 
 </Note>
 
@@ -189,7 +189,7 @@ See the [Global Relay](#global-relay-eml) section for details on updated Global 
 
 ### Are Playbooks and Boards data included in compliance exports?
 
-No. Compliance exports only include channel messages, direct messages, file uploads, and posts from plugins/bots/webhooks. Data from Mattermost Playbooks (including run activities, status updates, and retrospectives) and Mattermost Boards (including cards, comments, and board activities) are not included in the compliance export functionality. Organizations requiring compliance archiving of Playbooks and Boards data should consider separate data retention strategies for these features.
+No. Compliance exports only include channel messages, direct messages, file uploads, and posts from plugins/bots/webhooks. Data from Orlu Playbooks (including run activities, status updates, and retrospectives) and Orlu Boards (including cards, comments, and board activities) are not included in the compliance export functionality. Organizations requiring compliance archiving of Playbooks and Boards data should consider separate data retention strategies for these features.
 
 ### How do I export past history?
 
@@ -197,7 +197,7 @@ Run the `export` [command line tool](/administration-guide/manage/mmctl-command-
 
 ### How do I download compliance export jobs using mmctl?
 
-From Mattermost Server v10.11, system administrators can download compliance export jobs using the [mmctl compliance_export download](/administration-guide/manage/mmctl-command-line-tool#mmctl-compliance-export-download) command. This provides a command-line interface for retrieving completed compliance export jobs by job ID.
+From Orlu Server v10.11, system administrators can download compliance export jobs using the [mmctl compliance_export download](/administration-guide/manage/mmctl-command-line-tool#mmctl-compliance-export-download) command. This provides a command-line interface for retrieving completed compliance export jobs by job ID.
 
 ### What happens if I export data manually?
 
@@ -213,7 +213,7 @@ No. There's no limit to the number of rows within Compliance Monitoring CSV file
 
 ### How do I know if a compliance export job fails?
 
-Mattermost provides the status of each compliance export job in **System Console \> Compliance \> Compliance Export**. Here, you can see if the job succeeded or failed, including the number of messages and files exported.
+Orlu provides the status of each compliance export job in **System Console \> Compliance \> Compliance Export**. Here, you can see if the job succeeded or failed, including the number of messages and files exported.
 
 In addition, any failures are returned in the server logs for self-hosted deployments. The error log begins with the string `Failed job` and includes a `job_id key/value` pair. Compliance export job failures are identified with worker name `MessageExportWorker`. You can optionally create a script that programmatically queries for such failures and notifies the appropriate system.
 

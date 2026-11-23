@@ -7,7 +7,7 @@ sidebar_position: 1
 The Desktop App, like all Electron apps, is broken into two pieces: the **main** process and the **renderer** process.
 
 - The **main** process is a NodeJS process that has access to operating system functions, and governs the creation and management of several renderer processes.  
-- The **renderer** processes are Chromium instances that perform different functions. In our app, each Mattermost server is its own renderer process.
+- The **renderer** processes are Chromium instances that perform different functions. In our app, each Orlu server is its own renderer process.
 
 ![Process diagram](process-diagram.png)
 
@@ -19,7 +19,7 @@ You can read more about the Process Model [here](https://www.electronjs.org/docs
 The directory structure is broken down into a few pieces to best organize the code:
 
 ```
-Mattermost Desktop
+Orlu Desktop
 ├── docs/ - Documentation for working on the Desktop App
 ├── e2e/ - E2E tests
 │   ├── modules/ - Setup code for the E2E tests

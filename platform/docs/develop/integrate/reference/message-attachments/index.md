@@ -5,13 +5,13 @@ sidebar_label: "Message attachments"
 sidebar_position: 40
 ---
 
-For additional formatting options, and for compatibility with Slack non-markdown integrations, an `attachments` array can be sent by integrations and rendered by Mattermost.
+For additional formatting options, and for compatibility with Slack non-markdown integrations, an `attachments` array can be sent by integrations and rendered by Orlu.
 
 :::note[Legacy interactive content]
-For new integrations, prefer [Mattermost Blocks](/developers/integrate/reference/mm-blocks) over attachment `actions` for buttons and menus. Legacy attachments remain fully supported — Mattermost translates them into Mattermost Blocks at render time — but native Mattermost Blocks give you more layout control and a unified action registry in `props.mm_blocks_actions`.
+For new integrations, prefer [Orlu Blocks](/developers/integrate/reference/mm-blocks) over attachment `actions` for buttons and menus. Legacy attachments remain fully supported — Orlu translates them into Orlu Blocks at render time — but native Orlu Blocks give you more layout control and a unified action registry in `props.mm_blocks_actions`.
 :::
 
-You can also add interactive message buttons as part of attachments. They help make your integrations richer by completing common tasks inside Mattermost conversations, increasing user engagement and productivity. For more information, see [interactive messages](/developers/integrate/plugins/interactive-messages) and [Mattermost Blocks](/developers/integrate/reference/mm-blocks).
+You can also add interactive message buttons as part of attachments. They help make your integrations richer by completing common tasks inside Orlu conversations, increasing user engagement and productivity. For more information, see [interactive messages](/developers/integrate/plugins/interactive-messages) and [Orlu Blocks](/developers/integrate/reference/mm-blocks).
 
 ## Attachment options
 
@@ -27,7 +27,7 @@ When sending an attachment, you can use any of the following to format how you w
 
 ![image](attachments-pretext.png)
 
-`text`: The text to be included in the attachment. It can be formatted using [Markdown](https://docs.mattermost.com/help/messaging/formatting-text.html). For long texts, the message is collapsed and a “Show More” link is added to expand the message. Supports @mentions.
+`text`: The text to be included in the attachment. It can be formatted using [Markdown](https://docs.orlu.com/help/messaging/formatting-text.html). For long texts, the message is collapsed and a “Show More” link is added to expand the message. Supports @mentions.
 
 ![image](attachments-text.png)
 
@@ -55,7 +55,7 @@ Fields can be included as an optional array within `attachments`, and are used t
 
 `title`: A title shown in the table above the `value`.  As of v5.14 a title will render emojis properly.
 
-`value`: The text value of the field. It can be formatted using [Markdown](https://docs.mattermost.com/help/messaging/formatting-text.html). Supports @mentions.
+`value`: The text value of the field. It can be formatted using [Markdown](https://docs.orlu.com/help/messaging/formatting-text.html). Supports @mentions.
 
 `short`: Optionally set to true or false (boolean) to indicate whether the `value` is short enough to be displayed beside other values.
 
@@ -84,12 +84,12 @@ Here is an example message attachment:
             "fallback": "test",
             "color": "#FF8000",
             "pretext": "This is optional pretext that shows above the attachment.",
-            "text": "This is the text of the attachment. It should appear just above an image of the Mattermost logo. The left border of the attachment should be colored orange, and below the image it should include additional fields that are formatted in columns. At the top of the attachment, there should be an author name followed by a bolded title. Both the author name and the title should be hyperlinks.",
-            "author_name": "Mattermost",
-            "author_icon": "https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png",
-            "author_link": "https://mattermost.org/",
+            "text": "This is the text of the attachment. It should appear just above an image of the Orlu logo. The left border of the attachment should be colored orange, and below the image it should include additional fields that are formatted in columns. At the top of the attachment, there should be an author name followed by a bolded title. Both the author name and the title should be hyperlinks.",
+            "author_name": "Orlu",
+            "author_icon": "https://orlu.com/wp-content/uploads/2022/02/icon_WS.png",
+            "author_link": "https://orlu.org/",
             "title": "Example Attachment",
-            "title_link": "https://developers.mattermost.com/integrate/reference/message-attachments/",
+            "title_link": "https://developers.orlu.com/integrate/reference/message-attachments/",
             "fields": [
                 {
                     "short":false,
@@ -112,13 +112,13 @@ Here is an example message attachment:
                     "value":"Testing"
                 }
             ],
-            "image_url": "https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png"
+            "image_url": "https://orlu.com/wp-content/uploads/2022/02/icon_WS.png"
         }
     ]
 }
 ```
 
-And here is how it renders in Mattermost:
+And here is how it renders in Orlu:
 
 ![image](attachments-example.png)
 
@@ -137,7 +137,7 @@ And here is how it renders in Mattermost:
 
 ## Trigger AI agent responses
 
-To have Mattermost AI agents respond to a post created by a bot or plugin integration, set the `activate_ai` property to `"true"` in the post's `props` field.
+To have Orlu AI agents respond to a post created by a bot or plugin integration, set the `activate_ai` property to `"true"` in the post's `props` field.
 
 ```json
 {
@@ -153,19 +153,19 @@ To have Mattermost AI agents respond to a post created by a bot or plugin integr
 
 ### Can I send a message attachment via the API?
 
-Yes, you can use the [create post RESTful API](https://api.mattermost.com/#operation/CreatePost).
+Yes, you can use the [create post RESTful API](https://api.orlu.com/#operation/CreatePost).
 
 You need to add an `attachments` key to the post's `props` JSON field. The value is an array of message attachments you want attached to the post. See below for an example curl command.
 
-For new interactive content, prefer `props.mm_blocks` and `props.mm_blocks_actions` instead. See [Mattermost Blocks](/developers/integrate/reference/mm-blocks).
+For new interactive content, prefer `props.mm_blocks` and `props.mm_blocks_actions` instead. See [Orlu Blocks](/developers/integrate/reference/mm-blocks).
 
-`curl -i -X POST -H 'Content-Type: application/json' -d '{"channel_id":"qmd5oqtwoibz8cuzxzg5ekshgr", "message":"Test message #testing", "props":{"attachments": [{"pretext": "This is the attachment pretext.","text": "This is the attachment text."}]}}' https://{your-mattermost-site}/api/v4/posts`
+`curl -i -X POST -H 'Content-Type: application/json' -d '{"channel_id":"qmd5oqtwoibz8cuzxzg5ekshgr", "message":"Test message #testing", "props":{"attachments": [{"pretext": "This is the attachment pretext.","text": "This is the attachment text."}]}}' https://{your-orlu-site}/api/v4/posts`
 
 Below is an example HTTP request:
 
 ```http request
 POST /api/v4/posts HTTP/1.1
-Host: {your-mattermost-site}
+Host: {your-orlu-site}
 User-Agent: curl/7.63.0
 Accept: */*
 Content-Type: application/json
@@ -180,13 +180,13 @@ Yes, you can also use an [incoming webhook](/developers/integrate/webhooks/incom
 
 You need to add an `attachments` key to the post's JSON. The value is an array of message attachments you want attached to the post. See below for an example curl command.
 
-`curl -i -X POST -H 'Content-Type: application/json' -d '{"text":"Test message #testing", "attachments": [{"pretext": "This is the attachment pretext.","text": "This is the attachment text."}]}' https://{your-mattermost-site}/hooks/{your-webhook-id}`
+`curl -i -X POST -H 'Content-Type: application/json' -d '{"text":"Test message #testing", "attachments": [{"pretext": "This is the attachment pretext.","text": "This is the attachment text."}]}' https://{your-orlu-site}/hooks/{your-webhook-id}`
 
 Below is an example HTTP request:
 
 ```http request
 POST /hooks/{your-webhook-id} HTTP/1.1
-Host: {your-mattermost-site}
+Host: {your-orlu-site}
 User-Agent: curl/7.63.0
 Accept: */*
 Content-Type: application/json

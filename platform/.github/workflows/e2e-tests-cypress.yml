@@ -31,8 +31,8 @@ on:
       server_image_repo:
         type: string
         required: false
-        default: mattermostdevelopment
-        description: "Docker registry: mattermostdevelopment (default) or mattermost"
+        default: orludevelopment
+        description: "Docker registry: orludevelopment (default) or orlu"
       server_image_aliases:
         type: string
         required: false
@@ -120,11 +120,11 @@ jobs:
           # Determine server image name
           EDITION="${INPUT_SERVER_EDITION}"
           REPO="${INPUT_SERVER_IMAGE_REPO}"
-          REPO="${REPO:-mattermostdevelopment}"
+          REPO="${REPO:-orludevelopment}"
           case "$EDITION" in
-            fips) IMAGE_NAME="mattermost-enterprise-fips-edition" ;;
-            team) IMAGE_NAME="mattermost-team-edition" ;;
-            *)    IMAGE_NAME="mattermost-enterprise-edition" ;;
+            fips) IMAGE_NAME="orlu-enterprise-fips-edition" ;;
+            team) IMAGE_NAME="orlu-team-edition" ;;
+            *)    IMAGE_NAME="orlu-enterprise-edition" ;;
           esac
           SERVER_IMAGE="${REPO}/${IMAGE_NAME}:${SERVER_IMAGE_TAG}"
           echo "server_image=${SERVER_IMAGE}" >> $GITHUB_OUTPUT

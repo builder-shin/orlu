@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {APIRequestContext} from '@playwright/test';
@@ -22,13 +22,13 @@ export async function isWebhookTestServerReachable(
 }
 
 /**
- * POST /setup on the webhook sidecar so it can call back into Mattermost (dialogs, OAuth, etc.).
+ * POST /setup on the webhook sidecar so it can call back into Orlu (dialogs, OAuth, etc.).
  * Required before routes that use `baseUrl` / admin credentials.
  */
 export async function setupWebhookTestServer(
     request: APIRequestContext,
     opts: {
-        mattermostBaseUrl: string;
+        orluBaseUrl: string;
         adminUsername: string;
         adminPassword: string;
         webhookBaseUrl?: string;
@@ -38,7 +38,7 @@ export async function setupWebhookTestServer(
     const res = await request.post(`${webhookBaseUrl}/setup`, {
         headers: {'Content-Type': 'application/json'},
         data: {
-            baseUrl: opts.mattermostBaseUrl,
+            baseUrl: opts.orluBaseUrl,
             webhookBaseUrl,
             adminUsername: opts.adminUsername,
             adminPassword: opts.adminPassword,

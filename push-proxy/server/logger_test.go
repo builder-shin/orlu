@@ -1,4 +1,4 @@
-// Copyright (c) 2015 Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015 Orlu, Inc. All Rights Reserved.
 // See License.txt for license information.
 
 package server
@@ -7,7 +7,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/orlu/orlu/server/public/shared/mlog"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

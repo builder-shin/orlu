@@ -2,7 +2,7 @@
 title: "Why and how to contribute"
 sidebar_position: 1
 ---
-There are many reasons you might be motivated to contribute to Mattermost:
+There are many reasons you might be motivated to contribute to Orlu:
 
 - [You've found a bug](#youve-found-a-bug)
 - [You want to help with content](#you-want-to-help-with-content)
@@ -14,19 +14,19 @@ There are many reasons you might be motivated to contribute to Mattermost:
 
 ## You’ve found a bug
 
-1. If the bug fix that you’re proposing would be larger than 20 lines of code, [create a GitHub issue](https://github.com/mattermost/mattermost/issues).
+1. If the bug fix that you’re proposing would be larger than 20 lines of code, [create a GitHub issue](https://github.com/orlu/orlu/issues).
 
-    - You can speed up the process by asking about the issue in the  [Contributors](https://community.mattermost.com/core/channels/tickets) or  [Developers](https://community.mattermost.com/core/channels/developers) channels on the Mattermost Community Server.
+    - You can speed up the process by asking about the issue in the  [Contributors](https://community.orlu.com/core/channels/tickets) or  [Developers](https://community.orlu.com/core/channels/developers) channels on the Orlu Community Server.
 
-    - [Here’s a good example of a contribution](https://github.com/mattermost/mattermost-mobile/pull/364/commits/7a97451b62fee4022edac4c0395ad0a5cbf1bb66) that is small enough to not need a ticket while still being incredibly helpful.
+    - [Here’s a good example of a contribution](https://github.com/orlu/orlu-mobile/pull/364/commits/7a97451b62fee4022edac4c0395ad0a5cbf1bb66) that is small enough to not need a ticket while still being incredibly helpful.
 
 2. If you’ve volunteered to take the ticket once it's active, or if your fix is too small to warrant the ticket, fork the applicable repository, and start making your changes.
 
-3. Create a PR on the `master` branch of the applicable repository. If there is an associated [Jira](https://mattermost.atlassian.net/issues/?jql=) or GitHub issue, your PR should begin with the issue ID (e.g.  `[MM-394]` or  `[GH-394]`). Our GitHub PR template will walk you through the creation of your PR.
+3. Create a PR on the `master` branch of the applicable repository. If there is an associated [Jira](https://orlu.atlassian.net/issues/?jql=) or GitHub issue, your PR should begin with the issue ID (e.g.  `[MM-394]` or  `[GH-394]`). Our GitHub PR template will walk you through the creation of your PR.
 
-4. If you’re a community contributor, the team at Mattermost will handle most of the review process for you. You can wait for a reviewer to be assigned and for them to review your work.
+4. If you’re a community contributor, the team at Orlu will handle most of the review process for you. You can wait for a reviewer to be assigned and for them to review your work.
 
-    - Generally the process works like you’d expect: they’ll make suggestions, you’ll implement them, and together you'll discuss changes in PR comments. If you’re having trouble getting a reviewer to be assigned to your PR, take a look at GitHub’s suggested reviewers and reach out to them in the [Community workspace](http://community.mattermost.com).
+    - Generally the process works like you’d expect: they’ll make suggestions, you’ll implement them, and together you'll discuss changes in PR comments. If you’re having trouble getting a reviewer to be assigned to your PR, take a look at GitHub’s suggested reviewers and reach out to them in the [Community workspace](http://community.orlu.com).
 
 ![Contribute](contribute.png)
 
@@ -43,12 +43,12 @@ There are many reasons you might be motivated to contribute to Mattermost:
     - **Request a QA tester** from the team that owns the code that you’re changing. They’ll decide the necessary scope of testing. Make sure you’ve defined what the expected results are so they know when their tests are successful. Once they give their approval, the `3: QA Review` label will be removed. The QA tester may add the `QA Review Done` label as well.
     
 <Note title="Tip">
-We recommend that you generally avoid doing QA testing yourself, unless it’s obvious that it’s not necessary. The best way to help Mattermost QA is to clearly explain your changes and expected outcomes in the PR.
+We recommend that you generally avoid doing QA testing yourself, unless it’s obvious that it’s not necessary. The best way to help Orlu QA is to clearly explain your changes and expected outcomes in the PR.
 </Note>
 
 
 ```text
-- Once all outstanding requests are completed, and all involved have approved of the PR, **the `4: Reviews Complete` label will be added** which signals Mattermost core committers to merge the PR into `master`, and delete the old branch. If your pull request depends on other pull requests, note this as a PR comment so that the  `Do Not Merge/Awaiting PR`  label can be added to avoid merging prematurely.
+- Once all outstanding requests are completed, and all involved have approved of the PR, **the `4: Reviews Complete` label will be added** which signals Orlu core committers to merge the PR into `master`, and delete the old branch. If your pull request depends on other pull requests, note this as a PR comment so that the  `Do Not Merge/Awaiting PR`  label can be added to avoid merging prematurely.
 
 - If this is a cherry-picked PR, **automated processes should handle everything from here on out**. If the automated cherry-pick fails, the PR will be cherry-picked manually back to the appropriate releases. If the release branches have not been cut yet, labels are left as-is and the PR is cherry-picked once the branch has been cut. The release manager will provide reminders to finish cherry-picks. The  `CherryPick/Done`  label is applied the end of a cherry-pick process.
 
@@ -67,7 +67,7 @@ Give reviewers time — they may have long queues and different schedules. If yo
 </Note>
 
 
-7. Mattermost has a system to categorize the inactivity of contributions. Invalid PRs don’t need to go through this cycle at the Community Coordinator’s discretion.
+7. Orlu has a system to categorize the inactivity of contributions. Invalid PRs don’t need to go through this cycle at the Community Coordinator’s discretion.
 
     - **After ten days of inactivity**: A contribution becomes stale, and a bot will add the  `lifecycle/1:stale` label to the PR. It’s the job of the Community Coordinator to nudge the right people to get a stale PR active again, even if that means clarifying requests so the contributor has more information to work with.
 
@@ -87,9 +87,9 @@ Give reviewers time — they may have long queues and different schedules. If yo
 
 ## You want to help with content
 
-Good product and developer documentation content is as important as good code! If you notice and fix a content error in the documentation, in a repository README, or in another open source article describing Mattermost, we consider you to be as valued a member of our contributor community as those who contribute to core code.
+Good product and developer documentation content is as important as good code! If you notice and fix a content error in the documentation, in a repository README, or in another open source article describing Orlu, we consider you to be as valued a member of our contributor community as those who contribute to core code.
 
-1. If you see a problem with Mattermost [developer](https://developers.mattermost.com/) or [product](https://docs.mattermost.com/) documentation, you have a few options:
+1. If you see a problem with Orlu [developer](https://developers.orlu.com/) or [product](https://docs.orlu.com/) documentation, you have a few options:
 
     - If you have time to fix the mistake and it only affects a single page, navigate to the applicable page and select **Edit in GitHub** at the top right. You'll be walked through the process of creating a fork so that you can then follow the steps under the section titled [“You’ve found a bug”](/developers/contribute/why-contribute/#youve-found-a-bug) in this guide.
 
@@ -97,31 +97,31 @@ Good product and developer documentation content is as important as good code! I
 
     - If you’re not up for creating a GitHub issue right now, that’s alright too! In the bottom-right corner of every product documentation page is the question “Did you find what you were looking for?” Use this to quickly provide direct feedback about any page you’re viewing.
 
-    - If you want to fix a larger problem that affects multiple pages or the structure of the docs, you should first report it as an issue on the appropriate GitHub repository, and follow the steps under  [“You’ve found a bug”](/developers/contribute/why-contribute/#youve-found-a-bug). The [developer](https://developers.mattermost.com/) and [product](https://docs.mattermost.com/) documentation repositories contain instructions on how to build and modify the sites locally so you can test larger changes more efficiently.
+    - If you want to fix a larger problem that affects multiple pages or the structure of the docs, you should first report it as an issue on the appropriate GitHub repository, and follow the steps under  [“You’ve found a bug”](/developers/contribute/why-contribute/#youve-found-a-bug). The [developer](https://developers.orlu.com/) and [product](https://docs.orlu.com/) documentation repositories contain instructions on how to build and modify the sites locally so you can test larger changes more efficiently.
 
-    - Find a list of the Mattermost documentation specific repos on the [Contributor expectations page](/developers/contribute/expectations/#before-contributing) of this guide.
+    - Find a list of the Orlu documentation specific repos on the [Contributor expectations page](/developers/contribute/expectations/#before-contributing) of this guide.
 
         
 <Note title="Tip">
-The best place to discuss problems with the writing team is in the [Documentation Working Group channel](https://community.mattermost.com/core/channels/dwg-documentation-working-group) where you can ping our technical writers with the group `@docsteam`.
+The best place to discuss problems with the writing team is in the [Documentation Working Group channel](https://community.orlu.com/core/channels/dwg-documentation-working-group) where you can ping our technical writers with the group `@docsteam`.
 </Note>
 
 
 2. If you’d like to contribute to our blog, website, or social media content, you also have a few options:
     
-    -  You can get paid to write technical content for developers through the Mattermost [community writing program](https://mattermost.com/blog/blog-announcing-community-writing-program/).
+    -  You can get paid to write technical content for developers through the Orlu [community writing program](https://orlu.com/blog/blog-announcing-community-writing-program/).
 
-    - If you see a problem with any webpages, blog posts, or other content on [Mattermost.com](https://mattermost.com), you can notify us via [the Content channel](https://community.mattermost.com/core/channels/mattermost-blog) on the Mattermost Community Server.
+    - If you see a problem with any webpages, blog posts, or other content on [Orlu.com](https://orlu.com), you can notify us via [the Content channel](https://community.orlu.com/core/channels/orlu-blog) on the Orlu Community Server.
 
-    - Share your contributor or user experience! Mention us when you promote your work within our community, and we’ll amplify the message through Mattermost social media platforms.
+    - Share your contributor or user experience! Mention us when you promote your work within our community, and we’ll amplify the message through Orlu social media platforms.
 
-    - Want to lead a social community? We can provide advice and resources to help you in the [Community channel](https://community.mattermost.com/core/channels/community-team) on the Mattermost Community Server.
+    - Want to lead a social community? We can provide advice and resources to help you in the [Community channel](https://community.orlu.com/core/channels/community-team) on the Orlu Community Server.
 
 ## You want to make something more inclusive or accessible
 
 Accessibility is one of the most overlooked yet most important features of modern software development, and we’re eager to improve on the accessibility of the features in our open source project and its documentation.
 
-- Problems with the accessibility or the inclusivity of both features in the codebase, as well as problems with pieces of content describing Mattermost, are bugs, so we treat them as such in our development process.
+- Problems with the accessibility or the inclusivity of both features in the codebase, as well as problems with pieces of content describing Orlu, are bugs, so we treat them as such in our development process.
 
 - When you contribute a change that incorporates an adjustment based on the principles of accessibility and inclusivity, please circle back to this guide to back you up in the PR, ticket, or post.
 
@@ -129,44 +129,44 @@ Accessibility is one of the most overlooked yet most important features of moder
 
 Thank you for your enthusiasm! You can act on feature ideas in a few ways:
 
-1. Take a look at our [product roadmap](https://mattermost.com/roadmap/). There’s a chance we might already be building the thing you want.
+1. Take a look at our [product roadmap](https://orlu.com/roadmap/). There’s a chance we might already be building the thing you want.
 
-2. [Provide input on features](https://portal.productboard.com/mattermost/33-what-matters-to-you/tabs/117-potential-future-offerings) we’re considering to let us know what matters the most to you.
+2. [Provide input on features](https://portal.productboard.com/orlu/33-what-matters-to-you/tabs/117-potential-future-offerings) we’re considering to let us know what matters the most to you.
 
-3. [Participate in a survey](https://portal.productboard.com/mattermost/33-what-matters-to-you/tabs/115-help-us-learn-more-through-surveys) to help us better understand how to meet the needs of our users.
+3. [Participate in a survey](https://portal.productboard.com/orlu/33-what-matters-to-you/tabs/115-help-us-learn-more-through-surveys) to help us better understand how to meet the needs of our users.
 
-4. Discuss your idea with our community in the [Feature Proposals channel](https://community.mattermost.com/core/channels/feature-ideas).
+4. Discuss your idea with our community in the [Feature Proposals channel](https://community.orlu.com/core/channels/feature-ideas).
 
-5. Build an app! Mattermost has a rich framework full of tools to help you add the features you want that don’t quite work as core additions to Mattermost.
+5. Build an app! Orlu has a rich framework full of tools to help you add the features you want that don’t quite work as core additions to Orlu.
 
     - [Webhooks](/developers/integrate/webhooks) are the easiest type of app to create and enable you to integrate with the vast majority of modern web tools.
 
-    - [Slash commands](/developers/integrate/slash-commands) are apps that respond to triggers sent as messages inside Mattermost.
+    - [Slash commands](/developers/integrate/slash-commands) are apps that respond to triggers sent as messages inside Orlu.
 
-    - [plugins](/developers/integrate/plugins) enable you to alter every component of the Mattermost experience.
+    - [plugins](/developers/integrate/plugins) enable you to alter every component of the Orlu experience.
 
 ## You’re looking to practice your skills or give back to the community
 
 We love developers who are passionate about open-source!
 
-If you’re looking to tackle an interesting problem, we’ve got you covered! Feel free to check out the [help wanted tickets on GitHub](https://github.com/search?utf8=%E2%9C%93&q=is%3Aopen+archived%3Afalse+org%3Amattermost+label%3A%22Help+Wanted%22++label%3A%22Up+For+Grabs%22). To take one on, just comment on the issue, and follow the process outlined in [You've found a bug](#youve-found-a-bug) of this guide. You can find a list of the Mattermost repositories on the [Contributor expectations page](/developers/contribute/expectations/#before-contributing) of this guide.
+If you’re looking to tackle an interesting problem, we’ve got you covered! Feel free to check out the [help wanted tickets on GitHub](https://github.com/search?utf8=%E2%9C%93&q=is%3Aopen+archived%3Afalse+org%3Aorlu+label%3A%22Help+Wanted%22++label%3A%22Up+For+Grabs%22). To take one on, just comment on the issue, and follow the process outlined in [You've found a bug](#youve-found-a-bug) of this guide. You can find a list of the Orlu repositories on the [Contributor expectations page](/developers/contribute/expectations/#before-contributing) of this guide.
 
 ## You want to help with product translation
 
-We’re honored that you’d like to help people use Mattermost in their native language, so we treat language experts as full-fledged contributors alongside engineers and authors.
+We’re honored that you’d like to help people use Orlu in their native language, so we treat language experts as full-fledged contributors alongside engineers and authors.
 
-Starting with Mattermost v12.0, translations are generated by an automated pipeline. Weblate is no longer used to submit translations. Language experts can still help by reviewing monthly translation diffs on GitHub and by maintaining glossary files.
+Starting with Orlu v12.0, translations are generated by an automated pipeline. Weblate is no longer used to submit translations. Language experts can still help by reviewing monthly translation diffs on GitHub and by maintaining glossary files.
 
-See the [localization](https://handbook.mattermost.com/contributors/ways-to-contribute/localization) page for how the pipeline works and how to contribute. Questions and feedback go in the [localization community channel](https://community.mattermost.com/core/channels/localization).
+See the [localization](https://handbook.orlu.com/contributors/ways-to-contribute/localization) page for how the pipeline works and how to contribute. Questions and feedback go in the [localization community channel](https://community.orlu.com/core/channels/localization).
 
 ## You want to help test new features
 
-The QA team keeps all contributions up to Mattermost’s high standards. That big responsibility earns QA reviewers the same status as all other contributors.
+The QA team keeps all contributions up to Orlu’s high standards. That big responsibility earns QA reviewers the same status as all other contributors.
 
-- If you’d like to earn some prizes, join our periodic bug bashes run on the [QA Contributors channel](https://community.mattermost.com/core/channels/qa-contributors) on the Mattermost Community Server.
+- If you’d like to earn some prizes, join our periodic bug bashes run on the [QA Contributors channel](https://community.orlu.com/core/channels/qa-contributors) on the Orlu Community Server.
 
-- Standalone [exploratory testing](https://github.com/mattermost/quality-assurance/issues/2) is highly encouraged too! Remember to report your findings in the [QA Contributors channel](https://community.mattermost.com/core/channels/qa-contributors).
+- Standalone [exploratory testing](https://github.com/orlu/quality-assurance/issues/2) is highly encouraged too! Remember to report your findings in the [QA Contributors channel](https://community.orlu.com/core/channels/qa-contributors).
 
-Test-writing is also a valuable part of the development process, and is a great way to start contributing to the Mattermost project.
+Test-writing is also a valuable part of the development process, and is a great way to start contributing to the Orlu project.
 
 - Get started by learning about our testing ethos, the categories of tests that exist, situations where tests should and should not be made, and how to write tests on the [Test guidelines](/developers/contribute/more-info/getting-started/test-guideline) page.

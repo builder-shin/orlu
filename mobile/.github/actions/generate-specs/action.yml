@@ -1,4 +1,4 @@
-# Copyright 2024 Mattermost, Inc.
+# Copyright 2024 Orlu, Inc.
 name: "generate-specs"
 description: This action used to split Detox integration tests based on the parallelism provided
 

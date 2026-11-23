@@ -1,7 +1,7 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify a user who only exists in Keycloak is provisioned via SAML SSO on first login
@@ -71,7 +71,7 @@ test('suspended Keycloak user cannot log in via SAML', {tag: '@saml'}, async ({p
     // * Verify Keycloak keeps the user on its disabled-account page
     await expect(pw.keycloakLoginPage.accountDisabledMessage).toBeVisible();
 
-    // * Verify no Mattermost account was created
+    // * Verify no Orlu account was created
     await expect(adminClient.getUserByUsername(keycloakUser.username)).rejects.toThrow();
 });
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {smtpUrl} from '@support/test_config';
@@ -28,7 +28,7 @@ export const getEmailResetEmailTemplate = (userEmail: string): string[] => {
         'You updated your email',
         '----------------------',
         '',
-        `Your email address for Mattermost has been changed to ${userEmail}.`,
+        `Your email address for Orlu has been changed to ${userEmail}.`,
         'If you did not make this change, please contact the system administrator.',
         '',
         'To change your notification preferences, log in to your team site and go to Settings > Notifications.',
@@ -47,15 +47,15 @@ export const getEmailResetEmailTemplate = (userEmail: string): string[] => {
 export const getJoinEmailTemplate = (siteUrl: string, sender: string, userEmail: string, team: any, isGuest = false): string[] => {
     return [
         `${sender} invited you to join the ${team.display_name} team.`,
-        `${isGuest ? 'You were invited as a guest to collaborate with the team' : 'Start collaborating with your team on Mattermost'}`,
+        `${isGuest ? 'You were invited as a guest to collaborate with the team' : 'Start collaborating with your team on Orlu'}`,
         '',
         `<join-link-check> Join now ( ${siteUrl}/signup_user_complete/?d=${encodeURIComponent(JSON.stringify({display_name: team.display_name.replace(' ', '+'), email: userEmail, name: team.name}))}&t=<actual-token> )`,
         '',
-        'What is Mattermost?',
-        'Mattermost is a flexible, open source messaging platform that enables secure team collaboration.',
-        'Learn more ( mattermost.com )',
+        'What is Orlu?',
+        'Orlu is a flexible, open source messaging platform that enables secure team collaboration.',
+        'Learn more ( orlu.com )',
         '',
-        `© ${currentYear} Mattermost, Inc. 530 Lytton Avenue, Second floor, Palo Alto, CA, 94301`,
+        `© ${currentYear} Orlu, Inc. 530 Lytton Avenue, Second floor, Palo Alto, CA, 94301`,
     ];
 };
 
@@ -86,7 +86,7 @@ export const getMentionEmailTemplate = (siteUrl: string, sender: string, message
         'Want to change your notifications settings?',
         `Login to ${siteName} ( ${siteUrl} ) and go to Settings > Notifications`,
         '',
-        `© ${currentYear} Mattermost, Inc. 530 Lytton Avenue, Second floor, Palo Alto, CA, 94301`,
+        `© ${currentYear} Orlu, Inc. 530 Lytton Avenue, Second floor, Palo Alto, CA, 94301`,
     ];
 };
 
@@ -104,7 +104,7 @@ export const getPasswordResetEmailTemplate = (siteUrl: string): string[] => {
         '',
         'The password reset link expires in 24 hours.',
         '',
-        `© ${currentYear} Mattermost, Inc. 530 Lytton Avenue, Second floor, Palo Alto, CA, 94301`,
+        `© ${currentYear} Orlu, Inc. 530 Lytton Avenue, Second floor, Palo Alto, CA, 94301`,
     ];
 };
 
@@ -122,10 +122,10 @@ export const getEmailVerifyEmailTemplate = (siteUrl: string, userEmail: string):
         '',
         `<email-verify-link-check> Verify Email ( ${siteUrl}/do_verify_email?token=<actual-token>&email=${encodeURIComponent(userEmail)} )`,
         '',
-        'This email address was used to create an account with Mattermost.',
+        'This email address was used to create an account with Orlu.',
         'If it was not you, you can safely ignore this email.',
         '',
-        `© ${currentYear} Mattermost, Inc. 530 Lytton Avenue, Second floor, Palo Alto, CA, 94301`,
+        `© ${currentYear} Orlu, Inc. 530 Lytton Avenue, Second floor, Palo Alto, CA, 94301`,
     ];
 };
 
@@ -151,9 +151,9 @@ export const getWelcomeEmailTemplate = (siteUrl: string, userEmail: string, site
         'Download the desktop and mobile apps',
         'For the best experience, download the apps for PC, Mac, iOS and Android.',
         '',
-        'Download ( https://mattermost.com/download/#mattermostApps )',
+        'Download ( https://orlu.com/download/#orluApps )',
         '',
-        `© ${currentYear} Mattermost, Inc. 530 Lytton Avenue, Second floor, Palo Alto, CA, 94301`,
+        `© ${currentYear} Orlu, Inc. 530 Lytton Avenue, Second floor, Palo Alto, CA, 94301`,
     ];
 };
 

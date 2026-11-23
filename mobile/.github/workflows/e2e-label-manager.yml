@@ -321,7 +321,7 @@ jobs:
         id: refresh
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
-          github-token: ${{ secrets.MATTERMOST_BUILD_GH_TOKEN }}
+          github-token: ${{ secrets.ORLU_BUILD_GH_TOKEN }}
           script: |
             const owner = context.repo.owner;
             const repo = context.repo.repo;
@@ -418,7 +418,7 @@ jobs:
   #
   # Separate job on purpose. Checking out the PR and running a local action means
   # running PR-authored code, so it must not share a runner with the step that
-  # receives MATTERMOST_BUILD_GH_TOKEN. This job holds no secret and only the two
+  # receives ORLU_BUILD_GH_TOKEN. This job holds no secret and only the two
   # permissions the status post needs.
   #
   # No explicit app_impacting gate needed: this job needs refresh-e2e-run-label,
@@ -467,7 +467,7 @@ jobs:
       - name: Add E2E/Run (PAT — emits labeled webhook for Matterwick)
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
-          github-token: ${{ secrets.MATTERMOST_BUILD_GH_TOKEN }}
+          github-token: ${{ secrets.ORLU_BUILD_GH_TOKEN }}
           script: |
             const owner = context.repo.owner;
             const repo = context.repo.repo;

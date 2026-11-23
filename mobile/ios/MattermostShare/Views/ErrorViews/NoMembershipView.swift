@@ -1,8 +1,8 @@
 //
 //  NoMembershipView.swift
-//  MattermostShare
+//  OrluShare
 //
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 //
 
@@ -21,7 +21,7 @@ struct NoMembershipView: View {
       .foregroundColor(Color.theme.centerChannelColor)
       Text(
         NSLocalizedString("extension.no_memberships.description",
-          value: "To share content, you'll need to be a member of a team on a Mattermost server.",
+          value: "To share content, you'll need to be a member of a team on a Orlu server.",
           comment: ""
         )
       )

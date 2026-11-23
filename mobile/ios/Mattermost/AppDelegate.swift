@@ -6,9 +6,9 @@ import RNKeychain
 import RNNotifications
 import RNSentry
 import react_native_paste_input
-import mattermost_calls_native
-import mattermost_rnutils
-import mattermost_hardware_keyboard
+import orlu_calls_native
+import orlu_rnutils
+import orlu_hardware_keyboard
 import TurboLogIOSNative
 import UIKit
 import UserNotifications
@@ -18,8 +18,8 @@ import os.log
 import MSAL
 #endif
 
-#if canImport(mattermost_intune)
-import mattermost_intune
+#if canImport(orlu_intune)
+import orlu_intune
 #endif
 
 private let notificationClearAction = "clear"
@@ -42,9 +42,9 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
         handleEventsForBackgroundURLSession identifier: String,
         completionHandler: @escaping () -> Void
     ) {
-        os_log("Mattermost will attach session from handleEventsForBackgroundURLSession!! identifier=%{public}@", identifier)
+        os_log("Orlu will attach session from handleEventsForBackgroundURLSession!! identifier=%{public}@", identifier)
         GekidouWrapper.default.attachSession(identifier, completionHandler: completionHandler)
-        os_log("Mattermost session ATTACHED from handleEventsForBackgroundURLSession!! identifier=%{public}@", identifier)
+        os_log("Orlu session ATTACHED from handleEventsForBackgroundURLSession!! identifier=%{public}@", identifier)
     }
 
     override func application(
@@ -81,12 +81,12 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
         GekidouWrapper.default.configureTurboLogForGekidou()
         GekidouWrapper.default.registerSessionAttributesOutboundHeader()
 
-        // Bootstrap @mattermost/calls-native: allocates the singleton
+        // Bootstrap @orlu/calls-native: allocates the singleton
         // PKPushRegistry + CXProvider on the main queue, synchronously,
         // before any VoIP push delegate can fire.
         CallsBridge.shared.bootstrap()
 
-        #if canImport(mattermost_intune)
+        #if canImport(orlu_intune)
         // Initialize Intune MAM delegates BEFORE React Native
         IntuneAccess.initializeIntuneDelegates()
         #endif
@@ -121,9 +121,9 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
         // The window and React Native are started by SceneDelegate (the iOS 27 SDK requires the scene life cycle).
         let result = super.application(application, didFinishLaunchingWithOptions: launchOptions)
 
-        os_log("Mattermost started!!")
+        os_log("Orlu started!!")
 
-        #if canImport(mattermost_intune)
+        #if canImport(orlu_intune)
         // Restore enrollments if needed (silent, non-blocking)
         IntuneAccess.checkAndRestoreEnrollmentOnLaunch()
         #endif
@@ -191,10 +191,10 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
                         if let json = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
                             notification["data"] = json
                         } else {
-                            TurboLogger.write(level: .warning, message: "Mattermost AppDelegate: JSON serialization returned nil without error")
+                            TurboLogger.write(level: .warning, message: "Orlu AppDelegate: JSON serialization returned nil without error")
                         }
                     } catch {
-                        TurboLogger.write(level: .error, message: "Mattermost AppDelegate: JSON serialization error \(error.localizedDescription)")
+                        TurboLogger.write(level: .error, message: "Orlu AppDelegate: JSON serialization error \(error.localizedDescription)")
                     }
                 }
                 RNNotifications.didReceiveBackgroundNotification(notification, withCompletionHandler: completionHandler)
@@ -301,7 +301,7 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
     // MARK: - Hardware Keyboard
 
     override var keyCommands: [UIKeyCommand]? {
-        return MattermostHardwareKeyboardWrapper.registerKeyCommands(
+        return OrluHardwareKeyboardWrapper.registerKeyCommands(
             enterPressed: #selector(sendEnter(_:)),
             shiftEnterPressed: #selector(sendShiftEnter(_:)),
             findChannels: #selector(sendFindChannels(_:))
@@ -309,15 +309,15 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
     }
 
     @objc private func sendEnter(_ sender: UIKeyCommand) {
-        MattermostHardwareKeyboardWrapper.enterKeyPressed()
+        OrluHardwareKeyboardWrapper.enterKeyPressed()
     }
 
     @objc private func sendShiftEnter(_ sender: UIKeyCommand) {
-        MattermostHardwareKeyboardWrapper.shiftEnterKeyPressed()
+        OrluHardwareKeyboardWrapper.shiftEnterKeyPressed()
     }
 
     @objc private func sendFindChannels(_ sender: UIKeyCommand) {
-        MattermostHardwareKeyboardWrapper.findChannels()
+        OrluHardwareKeyboardWrapper.findChannels()
     }
 }
 
@@ -355,7 +355,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
 
         factory.startReactNative(
-            withModuleName: "Mattermost",
+            withModuleName: "Orlu",
             in: window,
             launchOptions: launchOptions
         )

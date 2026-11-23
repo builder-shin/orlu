@@ -3,7 +3,7 @@ title: "Bulk import data"
 ---
 <PlanAvailability slug="all-commercial" />
 
-Large quantities of data can be imported from a [JSONL](https://jsonlines.org) file into Mattermost at the command line using the bulk import feature. This feature is most suitable for migrating data from an existing system, or for pre-populating a new installation with data.
+Large quantities of data can be imported from a [JSONL](https://jsonlines.org) file into Orlu at the command line using the bulk import feature. This feature is most suitable for migrating data from an existing system, or for pre-populating a new installation with data.
 
 You can import the following data types:
 
@@ -37,7 +37,7 @@ If the import is interrupted for any reason, it continues from where it left off
 
 **You can run the bulk import command on a live system**
 
-Although you don't need to shut down Mattermost to run the command, changes made by users of the system between runs can be overwritten if the corresponding fields exist in the data file.
+Although you don't need to shut down Orlu to run the command, changes made by users of the system between runs can be overwritten if the corresponding fields exist in the data file.
 
 **Some data fields are optional**
 
@@ -45,25 +45,25 @@ Not all fields are mandatory. If an optional field is missing from the object th
 
 **The bulk import command is not a synchronization tool**
 
-You cannot use the bulk import command to remove any objects or their fields from the Mattermost database. The command only creates or overwrites fields.
+You cannot use the bulk import command to remove any objects or their fields from the Orlu database. The command only creates or overwrites fields.
 
 <Important>
 
-The bulk import command runs in the mmctl and operates in the security context of the mmctl. This means it has full permissions to access and alter everything in the Mattermost database.
+The bulk import command runs in the mmctl and operates in the security context of the mmctl. This means it has full permissions to access and alter everything in the Orlu database.
 
 </Important>
 
 ## Bulk import data
 
-Before running the bulk import command, you must first create a [JSONL](https://jsonlines.org) file that contains the data that you want to import in your Mattermost directory. The file can have any name, but in this example it's called `data.jsonl`. The format of the file is described in the [data-format](/administration-guide/onboard/bulk-loading-data#data-format) section.
+Before running the bulk import command, you must first create a [JSONL](https://jsonlines.org) file that contains the data that you want to import in your Orlu directory. The file can have any name, but in this example it's called `data.jsonl`. The format of the file is described in the [data-format](/administration-guide/onboard/bulk-loading-data#data-format) section.
 
 Next, zip it by running the `zip -r data.zip data.jsonl` command.
 
 ### Using mmctl local mode
 
-From Mattermost v9.5, the mmctl bulk import process command in [local mode](/administration-guide/manage/mmctl-command-line-tool#local-mode) supports processing an import file without uploading it to the server.
+From Orlu v9.5, the mmctl bulk import process command in [local mode](/administration-guide/manage/mmctl-command-line-tool#local-mode) supports processing an import file without uploading it to the server.
 
-Run `mmctl import process --bypass-upload <file>.zip --local` to start your import and enable the Mattermost server to read from the file directly.
+Run `mmctl import process --bypass-upload <file>.zip --local` to start your import and enable the Orlu server to read from the file directly.
 
 ### Not using mmctl local mode
 
@@ -93,16 +93,16 @@ Channel
 Optional. If present, Channel objects must occur after all Team objects and before any User objects.
 
 User  
-Optional. If present, User objects must occur after the Team and Channel objects in the file and before any Post objects. Each User object defines the teams and channels that the user is a member of. If the corresponding teams and channels are not in the data file, then they must exist in the Mattermost database.
+Optional. If present, User objects must occur after the Team and Channel objects in the file and before any Post objects. Each User object defines the teams and channels that the user is a member of. If the corresponding teams and channels are not in the data file, then they must exist in the Orlu database.
 
 Post  
-Optional. If present, Post objects must occur after the last User object but before any DirectChannel objects. Each Post object defines the team, the channel, and the username of the user who posted the message. If the corresponding team, channel, or user are not in the data file, then they must exist in the Mattermost database.
+Optional. If present, Post objects must occur after the last User object but before any DirectChannel objects. Each Post object defines the team, the channel, and the username of the user who posted the message. If the corresponding team, channel, or user are not in the data file, then they must exist in the Orlu database.
 
 DirectChannel  
 Optional. If present, DirectChannel objects must occur after all Post objects in the file and before any DirectPost objects.
 
 DirectPost  
-Optional. If present, DirectPost objects must occur after all other objects in the file. Each DirectPost object defines the usernames of the channel members and the username of the user who posted the message. If the corresponding usernames are not in the data file, then they must exist in the Mattermost database.
+Optional. If present, DirectPost objects must occur after all other objects in the file. Each DirectPost object defines the usernames of the channel members and the username of the user who posted the message. If the corresponding usernames are not in the data file, then they must exist in the Orlu database.
 
 With the exception of the Version object, each object has a field or a combination of fields that is used as the unique identifier of that object. The bulk import command uses the unique identifier to determine if the object being imported is a new object or an update to an existing object.
 
@@ -254,7 +254,7 @@ For clarity, the object is shown using regular JSON formatting, but in the data 
 
 ## Scheme object
 
-Scheme objects represent Permissions Schemes in the Mattermost permissions system. If present, Scheme objects must occur after the Version object and before any Team objects.
+Scheme objects represent Permissions Schemes in the Orlu permissions system. If present, Scheme objects must occur after the Version object and before any Team objects.
 
 ### Example Scheme object
 
@@ -400,7 +400,7 @@ This object is a member of the Scheme object.
   <tr class="row-odd">
     <td valign="middle">permissions</td>
     <td valign="middle">array</td>
-    <td>The permissions the role should grant. This is an array of strings where the strings are the names of individual permissions in the Mattermost permissions system.</td>
+    <td>The permissions the role should grant. This is an array of strings where the strings are the names of individual permissions in the Orlu permissions system.</td>
     <td align="center" valign="middle">Yes</td>
     <td align="center" valign="middle">No</td>
   </tr>
@@ -717,7 +717,7 @@ For clarity, the object is shown using regular JSON formatting, but in the data 
   <tr class="row-odd">
     <td valign="middle">auth_data</td>
     <td valign="middle">string</td>
-    <td>The authentication data if <kbd>auth_service</kbd> is used. The value depends on the <kbd>auth_service</kbd> that is specified.<br />      The data comes from the following fields for the respective auth_services:<br />      <kbd>""</kbd> or not provided - must be omitted.<br />      <kbd>"gitlab"</kbd> - The value of the Id attribute provided in the GitLab auth data.<br />      <kbd>"ldap"</kbd> - The value of the LDAP attribute specified as the "ID Attribute" in the Mattermost LDAP configuration.<br />      <kbd>"saml"</kbd> - The value of the SAML Email address attribute.<br />      <kbd>"google"</kbd> - The value of the OAuth Id attribute.<br />      <kbd>"office365"</kbd> - The value of the OAuth Id attribute.</td>
+    <td>The authentication data if <kbd>auth_service</kbd> is used. The value depends on the <kbd>auth_service</kbd> that is specified.<br />      The data comes from the following fields for the respective auth_services:<br />      <kbd>""</kbd> or not provided - must be omitted.<br />      <kbd>"gitlab"</kbd> - The value of the Id attribute provided in the GitLab auth data.<br />      <kbd>"ldap"</kbd> - The value of the LDAP attribute specified as the "ID Attribute" in the Orlu LDAP configuration.<br />      <kbd>"saml"</kbd> - The value of the SAML Email address attribute.<br />      <kbd>"google"</kbd> - The value of the OAuth Id attribute.<br />      <kbd>"office365"</kbd> - The value of the OAuth Id attribute.</td>
     <td align="center" valign="middle">No</td>
     <td align="center" valign="middle">No</td>
   </tr>
@@ -766,7 +766,7 @@ For clarity, the object is shown using regular JSON formatting, but in the data 
   <tr class="row-odd">
     <td valign="middle">locale</td>
     <td valign="middle">string</td>
-    <td>The user’s locale. This must be a valid locale for which Mattermost has been localised.</td>
+    <td>The user’s locale. This must be a valid locale for which Orlu has been localised.</td>
     <td align="center" valign="middle">No</td>
     <td align="center" valign="middle">No</td>
   </tr>
@@ -787,7 +787,7 @@ For clarity, the object is shown using regular JSON formatting, but in the data 
   <tr class="row-odd">
     <td valign="middle">theme</td>
     <td valign="middle">string</td>
-    <td>The user’s theme. Formatted as a Mattermost theme string.</td>
+    <td>The user’s theme. Formatted as a Orlu theme string.</td>
     <td align="center" valign="middle">No</td>
     <td align="center" valign="middle">No</td>
   </tr>
@@ -957,7 +957,7 @@ This object is a member of the User object.
   <tr class="row-odd">
     <td valign="middle">theme</td>
     <td valign="middle">string</td>
-    <td>The user’s theme for the specified team. Formatted as a Mattermost theme string.</td>
+    <td>The user’s theme for the specified team. Formatted as a Orlu theme string.</td>
     <td align="center" valign="middle">Yes</td>
     <td align="center" valign="middle">No</td>
   </tr>
@@ -1159,7 +1159,7 @@ For clarity, the object is shown using regular JSON formatting, but in the data 
   <tr class="row-odd">
     <td valign="middle">props</td>
     <td valign="middle">object</td>
-    <td>The props for a post. Contains additional formatting information used by integrations and bot posts. For a more detailed explanation see the <a href="https://docs.mattermost.com/developer/message-attachments.html">message attachments documentation</a>.</td>
+    <td>The props for a post. Contains additional formatting information used by integrations and bot posts. For a more detailed explanation see the <a href="https://docs.orlu.com/developer/message-attachments.html">message attachments documentation</a>.</td>
     <td align="center" valign="middle">Yes</td>
     <td align="center" valign="middle">Yes</td>
   </tr>
@@ -1319,7 +1319,7 @@ This object is a member of the Post/DirectPost object.
 
 ## DirectChannel object
 
-A direct channel can have from two to eight users as members of the channel. If there are only two members, Mattermost treats it as a Direct Message channel. If there are three or more members, Mattermost treats it as a Group Message channel.
+A direct channel can have from two to eight users as members of the channel. If there are only two members, Orlu treats it as a Direct Message channel. If there are three or more members, Orlu treats it as a Group Message channel.
 
 ### Example DirectChannel object
 
@@ -1504,11 +1504,11 @@ For clarity, the object is shown using regular JSON formatting, but in the data 
 
 ## Common issues
 
-Run the bulk import command as the *mattermost* user. Running it as *root* or any other user will cause issues with file permissions on imported attachments.
+Run the bulk import command as the *orlu* user. Running it as *root* or any other user will cause issues with file permissions on imported attachments.
 
 Ensure that [file attachments are enabled](/administration-guide/configure/site-configuration-settings#allow-file-sharing), that you have enough free space in your [file storage system](/administration-guide/configure/environment-configuration-settings#file-storage-system) to support the incoming attachments, and that your [maximum file size](/administration-guide/configure/environment-configuration-settings#maximum-file-size) is appropriate.
 
-Make sure you have enough free space for logs on the Mattermost server as well as free space on the database server for both the database itself and transaction logs.
+Make sure you have enough free space for logs on the Orlu server as well as free space on the database server for both the database itself and transaction logs.
 
 Disable anti-virus or any other plugins that might interfere with attachment uploading. They could potentially block uploading of attachments and cause the import to fail if configured incorrectly. If you need anti-virus scanning, scan the attachment folder before the import.
 
@@ -1518,4 +1518,4 @@ Disable anti-virus or any other plugins that might interfere with attachment upl
 
 If you have Bleve search indexing enabled, temporarily disable it in **System Console \> Experimental \> Bleve** and run the command again.
 
-Bleve does not support multiple processes opening and manipulating the same index. Therefore, if the Mattermost server is running, an attempt to run the bulk import tool will lock when trying to open the indeces.
+Bleve does not support multiple processes opening and manipulating the same index. Therefore, if the Orlu server is running, an attempt to run the bulk import tool will lock when trying to open the indeces.

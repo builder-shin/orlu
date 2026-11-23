@@ -1,7 +1,7 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import RNUtils from '@mattermost/rnutils';
+import RNUtils from '@orlu/rnutils';
 import {Platform} from 'react-native';
 
 type IOSDeleteDatabase = { databaseName?: string; shouldRemoveDirectory?: boolean }
@@ -33,7 +33,7 @@ export const getIOSAppGroupDetails = (): IOSAppGroupDetails => {
  * @param {string} databaseName
  * @param {boolean} shouldRemoveDirectory
  * e.g :
- * MattermostManaged.deleteDatabaseDirectory(databaseName, shouldRemoveDirectory, (error: any, success: any) => {    });
+ * OrluManaged.deleteDatabaseDirectory(databaseName, shouldRemoveDirectory, (error: any, success: any) => {    });
  */
 export const deleteIOSDatabase = async ({
     databaseName = '',

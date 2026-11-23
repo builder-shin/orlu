@@ -1,8 +1,8 @@
 //
 //  ContentView.swift
-//  MattermostShare
+//  OrluShare
 //
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 //
 
@@ -72,7 +72,7 @@ struct ContentView: View {
       } else {
         ErrorLabelView(
           error: NSLocalizedString("share_extension.channel_error",
-            value: "You are not a member of a team on the selected server. Select another server or open Mattermost to join a team.",
+            value: "You are not a member of a team on the selected server. Select another server or open Orlu to join a team.",
             comment: ""
           )
         )

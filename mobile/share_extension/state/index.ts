@@ -1,7 +1,7 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import MattermostShare, {type ShareExtensionDataToSend, type SharedItem} from '@mattermost/rnshare';
+import OrluShare, {type ShareExtensionDataToSend, type SharedItem} from '@orlu/rnshare';
 import {useEffect, useState} from 'react';
 import {BehaviorSubject} from 'rxjs';
 
@@ -17,7 +17,7 @@ interface ShareExtensionState {
 }
 
 const defaultState: ShareExtensionState = {
-    closeExtension: MattermostShare.close,
+    closeExtension: OrluShare.close,
     channelId: undefined,
     files: [],
     globalError: false,

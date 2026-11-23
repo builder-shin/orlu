@@ -1,6 +1,6 @@
 {
-  "Mattermost": {
-    "target": "Mattermost"
+  "Orlu": {
+    "target": "Orlu"
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition"
@@ -9,8 +9,8 @@
     "target": "Team Edition",
     "note": "Repo once renders this as 'Phiên bản cho Nhóm'; per doNotTranslate keep the English edition name."
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud"
+  "Orlu Cloud": {
+    "target": "Orlu Cloud"
   },
   "Channels": {
     "target": "Channels",

@@ -1,17 +1,17 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {test} from '@playwright/test';
-import type {AdminConfig} from '@mattermost/types/config';
+import type {AdminConfig} from '@orlu/types/config';
 
 import {OPENSEARCH_ADMIN_PASSWORD, OPENSEARCH_ALIAS, OPENSEARCH_PORT} from '../containers/constants';
-import {bootEnvMatches, restartMattermostContainer} from '../containers/stack';
+import {bootEnvMatches, restartOrluContainer} from '../containers/stack';
 
 import {getAdminClient} from './init';
 
 import {testConfig} from '@/test_config';
 
-// The Mattermost server always connects to OpenSearch itself (indexing/search requests), so it
+// The Orlu server always connects to OpenSearch itself (indexing/search requests), so it
 // needs the Testcontainers network alias, not a host-mapped address.
 export function opensearchServerConfig(): Partial<AdminConfig['ElasticsearchSettings']> {
     return {
@@ -46,7 +46,7 @@ export async function ensureOpensearch(): Promise<void> {
 
     const env = {MM_ELASTICSEARCHSETTINGS_BACKEND: 'opensearch'};
     if (!bootEnvMatches(env)) {
-        await restartMattermostContainer(env);
+        await restartOrluContainer(env);
     }
 
     try {

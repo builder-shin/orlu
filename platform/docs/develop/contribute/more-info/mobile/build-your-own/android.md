@@ -3,17 +3,17 @@ title: "Build the Android mobile app"
 sidebar_position: 1
 ---
 
-At times, you may want to build your own Mattermost mobile app. The most common use cases are:
+At times, you may want to build your own Orlu mobile app. The most common use cases are:
 
-* To white label the Mattermost mobile app.
-* To use your own deployment of the Mattermost Push Notification Service (always required if you are building your own version of the mobile app).
+* To white label the Orlu mobile app.
+* To use your own deployment of the Orlu Push Notification Service (always required if you are building your own version of the mobile app).
 
 # Build preparations
 
 ### 1. Package name and source files
 
-* Ensure the package ID of the mobile app remains the same as the one in the original [mattermost-mobile GitHub repository](https://github.com/mattermost/mattermost-mobile) in `com.mattermost.rnbeta`.
-* Source files for the main package remain under the `android/app/src/main/java/com/mattermost/rnbeta` folder.
+* Ensure the package ID of the mobile app remains the same as the one in the original [orlu-mobile GitHub repository](https://github.com/orlu/orlu-mobile) in `com.orlu.rnbeta`.
+* Source files for the main package remain under the `android/app/src/main/java/com/orlu/rnbeta` folder.
 
 ### 2. Generate a signing key
 
@@ -50,9 +50,9 @@ Now that we have created the keystore file we can tell the build process to use 
 - Edit the `gradle.properties` file in your `$HOME` directory (e.g. `$HOME/.gradle/gradle.properties`), or create it if one does not exist, and add the following:
 
     ```sh
-    MATTERMOST_RELEASE_STORE_FILE=/full/path/to/directory/containing/my-release-key.keystore
-    MATTERMOST_RELEASE_KEY_ALIAS=my-key-alias
-    MATTERMOST_RELEASE_PASSWORD=*****
+    ORLU_RELEASE_STORE_FILE=/full/path/to/directory/containing/my-release-key.keystore
+    ORLU_RELEASE_KEY_ALIAS=my-key-alias
+    ORLU_RELEASE_PASSWORD=*****
     ```
 ---
 
@@ -86,8 +86,8 @@ To make it easier to customize your build, we've defined a few environment varia
 | `BUILD_NUMBER`                         | Set the build number of the app at build time to a specific value, rather than incrementing the last build number.                                                                                                                                                                               |                            | No       |
 | `INCREMENT_BUILD_NUMBER_MESSAGE`   | Set the commit message when changing the app build number.                                                                                                                                                                                                                                       | Bump app build number to   | No       |
 | `ANDROID_BUILD_TASK`                   | The build tasks for Android. This is a comma-separated list of tasks that can have two values: 'assemble' and 'bundle'. <br/><br/>`assemble` is used for building `APK` file and `bundle` is used for building `AAB` file.                                                                         | assemble                   | No       |
-| `APP_NAME`                             | The name of the app as it is going to be shown on the device home screen.                                                                                                                                                                                                                        | Mattermost Beta            | Yes      |
-| `APP_SCHEME`                           | The URL naming scheme for the app as used in direct deep links to app content from outside the app.                                                                                                                                                                                              | mattermost                 | No       |
+| `APP_NAME`                             | The name of the app as it is going to be shown on the device home screen.                                                                                                                                                                                                                        | Orlu Beta            | Yes      |
+| `APP_SCHEME`                           | The URL naming scheme for the app as used in direct deep links to app content from outside the app.                                                                                                                                                                                              | orlu                 | No       |
 | `REPLACE_ASSETS`                       | Override the assets as described in [White Labeling](/developers/contribute/more-info/mobile/build-your-own/white-label). <br/><br/>Valid values are: `true`, `false`                                                                                                                           | `false`                    | No       |
 | `MAIN_APP_IDENTIFIER`                  | The package identifier for the app.                                                                                                                                                                                                                                                              |                            | Yes      |
 | `BUILD_FOR_RELEASE`                    | Defines if the app should be built in release mode. <br/><br/>Valid values are: `true`, `false` <br/><br/>**Make sure you set this value to true if you plan to submit this app Google Play or distribute it in any other way**.                                                                     | `false`                    | Yes      |
@@ -100,7 +100,7 @@ To make it easier to customize your build, we've defined a few environment varia
 ---
 
 <Note title="Note">
-To configure your variables create the file `./mattermost-mobile/fastlane/.env` where `.env` is the filename. You can find the sample file `env_vars_example` [here](https://github.com/mattermost/mattermost-mobile/blob/master/fastlane/env_vars_example).
+To configure your variables create the file `./orlu-mobile/fastlane/.env` where `.env` is the filename. You can find the sample file `env_vars_example` [here](https://github.com/orlu/orlu-mobile/blob/master/fastlane/env_vars_example).
 </Note>
 
 

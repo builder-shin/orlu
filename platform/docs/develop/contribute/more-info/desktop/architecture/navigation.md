@@ -5,13 +5,13 @@ sidebar_position: 2
 
 The Desktop App exercises relatively strict control over the user's ability to navigate through the web. This is done for a few reasons:
 - **Security:** Since we expose certain Electron (and therefore NodeJS) APIs to the front-end application, we want to be in control of what scripts are run in the front-end. We make a concerted effort to lock down the exposed APIs to only what is necessary; however, to avoid any privacy or security breaches, it's best to avoid allowing the user to navigate to any page that isn't explicitly trusted.
-- **User Experience:** Our application is ONLY designed to work with the Mattermost Web App and thus allowing the user to navigate to other places that are not the Web App is not a supported use case, and could create some undesirable effects.
+- **User Experience:** Our application is ONLY designed to work with the Orlu Web App and thus allowing the user to navigate to other places that are not the Web App is not a supported use case, and could create some undesirable effects.
 
 ![Navigation diagram](/img/desktop-architecture/navigation-diagram.png)
 
 ### Internal navigation
   
-The Mattermost Web App is self-contained, with the majority of links provided by `react-router` and thus most navigation is handled by that module. However, in the Desktop App, we have a major feature that allows users to navigate between distinct tabs bound to the same server. There are two ways that this style of navigation happens in the Web App:
+The Orlu Web App is self-contained, with the majority of links provided by `react-router` and thus most navigation is handled by that module. However, in the Desktop App, we have a major feature that allows users to navigate between distinct tabs bound to the same server. There are two ways that this style of navigation happens in the Web App:
 - A user clicks on a link provided by the `react-router` `Link` component
 - The application calls `browserHistory.push` directly within the Web App based on the user action
 Both of these methods will make use of the `browserHistory` module within the Web App.
@@ -19,10 +19,10 @@ Both of these methods will make use of the `browserHistory` module within the We
 When one of the above methods is used, normally the Web App would update the browser's URL and change the state of the page. In the Desktop App, we instead send the arguments of the call to `browserHistory.push` up to the Electron Main Process. The information is received at the method `WindowManager.handleBrowserHistoryPush`, where we perform the following actions:
 - **Clean the path name by removing any part of the server's subpath pathname.** 
     - When the arguments are sent up to the Desktop App, it includes the subpath of the server hosting it. 
-    - As an example, if the server URL is `http://server-1.com/mattermost`, any path that is received will start with `/mattermost` and we will need to remove that component. The same would be true for any other path following the origin `http://server-1.com`.
+    - As an example, if the server URL is `http://server-1.com/orlu`, any path that is received will start with `/orlu` and we will need to remove that component. The same would be true for any other path following the origin `http://server-1.com`.
 - **Retrieve the view matching the path name**
     - After removing the leading subpath (if applicable), we check to see if a portion of the path matches one of the other tabs, signally that we will need to switch to that tab.
-    - For server `http://server-1.com/mattermost`, if the pathname is `/mattermost/boards/board1`, we would get the *Boards* view matching the server.
+    - For server `http://server-1.com/orlu`, if the pathname is `/orlu/boards/board1`, we would get the *Boards* view matching the server.
 - **Display the correct view and send the cleaned path to its renderer process**
     - We then explicitly display the new view if it's not currently in focus. If it's closed, we open it and load the corresponding URL with the provided path.
     - *Exception*: If we're redirecting to the root of the application and the user is not logged in, it will generate an unnecessary refresh. In this case, we do not send the path name down.
@@ -59,13 +59,13 @@ There are two cases where we do allow the application to open a new window:
 Any other case will be automatically denied for security reasons.
 
 #### Links within the same window
-By default, the Mattermost Web App marks any link external to its application as `target=_blank`, so that the application doesn't try to open it in the same window. Any other links should therefore be internal to the application.
+By default, the Orlu Web App marks any link external to its application as `target=_blank`, so that the application doesn't try to open it in the same window. Any other links should therefore be internal to the application.
 
 We *deny* any sort of in-window navigation with the following exceptions: if the link is a `mailto:` link (which always opens the default mail program), OR if we are in the custom login flow.
 
 #### Custom login flow
 In order to facilitate logging into to the app using an external provider (e.g. Okta) in the same way that one would in the browser, we add an exception to the navigation flow that bypasses the `will-navigate` check.
 
-When a user clicks on a login link that redirects them to a matching URL scheme (listed [here](https://github.com/mattermost/desktop/blob/master/src/common/utils/constants.ts#L48)), we will activate the custom login flow. The URL *MUST* still be internal to the application before we activate this flow, or any URL matching this pattern would allow the app to circumvent the navigation protection.
+When a user clicks on a login link that redirects them to a matching URL scheme (listed [here](https://github.com/orlu/desktop/blob/master/src/common/utils/constants.ts#L48)), we will activate the custom login flow. The URL *MUST* still be internal to the application before we activate this flow, or any URL matching this pattern would allow the app to circumvent the navigation protection.
 
 While the current window is in the custom login flow, all links that emit the `will-navigate` event will be allowed. Anything that opens a new window will still be restricted based on the rules for new windows. We leave the custom login flow once the app has navigated back to an URL internal to the application

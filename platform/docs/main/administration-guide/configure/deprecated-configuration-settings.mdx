@@ -1,7 +1,7 @@
 ---
 title: "Deprecated configuration settings"
 ---
-The following Mattermost configuration settings are deprecated and are no longer supported in current Mattermost releases:
+The following Orlu configuration settings are deprecated and are no longer supported in current Orlu releases:
 
 - [Bleve settings](#bleve-settings)
 - [Elasticsearch settings](#elasticsearch-settings)
@@ -30,11 +30,11 @@ The following Mattermost configuration settings are deprecated and are no longer
 
 ## Bleve settings
 
-*Bleve search has been deprecated from Mattermost v11.0. We recommend using Elasticsearch or OpenSearch for enterprise search capabilities.*
+*Bleve search has been deprecated from Orlu v11.0. We recommend using Elasticsearch or OpenSearch for enterprise search capabilities.*
 
 ### Enable Bleve indexing
 
-*Deprecated from Mattermost v11.0*
+*Deprecated from Orlu v11.0*
 
 This setting was available in the System Console by going to **Experimental \> Bleve**, or by editing the `config.json` file.
 
@@ -55,7 +55,7 @@ This setting was available in the System Console by going to **Experimental \> B
 
 ### Index directory
 
-*Deprecated from Mattermost v11.0*
+*Deprecated from Orlu v11.0*
 
 This setting was available in the System Console by going to **Experimental \> Bleve**, or by editing the `config.json` file.
 
@@ -82,7 +82,7 @@ Select **Purge Index** to remove the contents of the Bleve index directory. Sear
 
 ### Enable Bleve for search queries
 
-*Deprecated from Mattermost v11.0*
+*Deprecated from Orlu v11.0*
 
 This setting was available in the System Console by going to **Experimental \> Bleve**, or by editing the `config.json` file.
 
@@ -103,7 +103,7 @@ This setting was available in the System Console by going to **Experimental \> B
 
 ### Enable Bleve for autocomplete queries
 
-*Deprecated from Mattermost v11.0*
+*Deprecated from Orlu v11.0*
 
 This setting was available in the System Console by going to **Experimental \> Bleve**, or by editing the `config.json` file.
 
@@ -170,7 +170,7 @@ Determines the maximum time window for a batch of posts being indexed by the Bul
 
 ### Enable reliable websockets
 
-*This configuration setting has been deprecated, and the ability to buffer messages during a connection loss has been promoted to general availability from Mattermost v6.3. This setting is enabled for older clients to maintain backwards compatibility.*
+*This configuration setting has been deprecated, and the ability to buffer messages during a connection loss has been promoted to general availability from Orlu v6.3. This setting is enabled for older clients to maintain backwards compatibility.*
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
@@ -229,7 +229,7 @@ For deployments seeking additional tracking of system behavior using Segment.com
 
 Enable this setting to limit the number of config settings sent to users prior to login.
 
-Supported for Mattermost server v5.1.0 and later, and Mattermost Mobile apps v1.10.0 and later.
+Supported for Orlu server v5.1.0 and later, and Orlu Mobile apps v1.10.0 and later.
 
 <table>
 <colgroup>
@@ -244,7 +244,7 @@ Supported for Mattermost server v5.1.0 and later, and Mattermost Mobile apps v1.
 
 ### Disable legacy MFA API endpoint
 
-Deprecated. Not used in Mattermost v6.0 and later.
+Deprecated. Not used in Orlu v6.0 and later.
 
 ------------------------------------------------------------------------------------------------------------------------
 
@@ -256,7 +256,7 @@ Deprecated. Not used in Mattermost v6.0 and later.
 
 This setting isn't available in the System Console and can only be set in `config.json`. It's a legacy setting used to encrypt data stored at rest in the database, and no fields are encrypted using `AtRestEncryptKey`.
 
-A 32-character key for encrypting and decrypting sensitive fields in the database. When using high availability, this value must be identical in each instance of Mattermost.
+A 32-character key for encrypting and decrypting sensitive fields in the database. When using high availability, this value must be identical in each instance of Orlu.
 
 <table style={{width: '76%'}}>
 <colgroup>
@@ -330,11 +330,11 @@ Set an endpoint URL for Amazon S3 buckets.
 
 ### MessageRetentionDays
 
-*Deprecated in Mattermost v9.5 release in favor of MessageRetentionHours*
+*Deprecated in Orlu v9.5 release in favor of MessageRetentionHours*
 
-Set how long Mattermost keeps messages across all teams and channels. This setting doesn't apply to custom retention policies. The minimum time is 1 hour.
+Set how long Orlu keeps messages across all teams and channels. This setting doesn't apply to custom retention policies. The minimum time is 1 hour.
 
-From Mattermost v9.5, this setting has been replaced by [MessageRetentionHours](/administration-guide/configure/compliance-configuration-settings#global-retention-policy-for-messages) which provides more granular control over message retention periods.
+From Orlu v9.5, this setting has been replaced by [MessageRetentionHours](/administration-guide/configure/compliance-configuration-settings#global-retention-policy-for-messages) which provides more granular control over message retention periods.
 
 <table>
 <colgroup>
@@ -349,11 +349,11 @@ From Mattermost v9.5, this setting has been replaced by [MessageRetentionHours](
 
 ### FileRetentionDays
 
-*Deprecated in Mattermost v9.5 release in favor of FileRetentionHours*
+*Deprecated in Orlu v9.5 release in favor of FileRetentionHours*
 
-Set how long Mattermost keeps files across all teams and channels. This setting doesn't apply to custom retention policies. The minimum time is 1 hour.
+Set how long Orlu keeps files across all teams and channels. This setting doesn't apply to custom retention policies. The minimum time is 1 hour.
 
-From Mattermost v9.5, this setting has been replaced by [FileRetentionHours](/administration-guide/configure/compliance-configuration-settings#global-retention-policy-for-files) which provides more granular control over file retention periods.
+From Orlu v9.5, this setting has been replaced by [FileRetentionHours](/administration-guide/configure/compliance-configuration-settings#global-retention-policy-for-files) which provides more granular control over file retention periods.
 
 <table>
 <colgroup>
@@ -391,11 +391,11 @@ From Mattermost v9.5, this setting has been replaced by [FileRetentionHours](/ad
 
 ### Allow team admins to edit others' posts
 
-Deprecated. Not used in Mattermost v6.0 and later.
+Deprecated. Not used in Orlu v6.0 and later.
 
 ### Enable team creation
 
-Deprecated. Not used in Mattermost v6.0 and later.
+Deprecated. Not used in Orlu v6.0 and later.
 
 ------------------------------------------------------------------------------------------------------------------------
 
@@ -426,15 +426,15 @@ Deprecated. Not used in Mattermost v6.0 and later.
 
 ### Enable legacy sidebar
 
-Deprecated. Not used in Mattermost v6.0 and later.
+Deprecated. Not used in Orlu v6.0 and later.
 
 ### Experimental sidebar features
 
-*Deprecated. Not used in Mattermost v5.32 and later*
+*Deprecated. Not used in Orlu v5.32 and later*
 
 <Note>
 
-This experimental configuration setting has been deprecated, and the ability to organize channels in the sidebar has been promoted to general availability from Mattermost v5.32. See the [Organizing Your Sidebar documentation](/end-user-guide/preferences/customize-your-channel-sidebar) for details on customizing the sidebar.
+This experimental configuration setting has been deprecated, and the ability to organize channels in the sidebar has been promoted to general availability from Orlu v5.32. See the [Organizing Your Sidebar documentation](/end-user-guide/preferences/customize-your-channel-sidebar) for details on customizing the sidebar.
 
 </Note>
 
@@ -457,15 +457,15 @@ This experimental configuration setting has been deprecated, and the ability to 
 
 ### Sidebar organization
 
-Deprecated. Not used in Mattermost v6.0 and later.
+Deprecated. Not used in Orlu v6.0 and later.
 
 ### Enable X to leave channels from left hand sidebar
 
-Deprecated. Not used in Mattermost v6.0 and later.
+Deprecated. Not used in Orlu v6.0 and later.
 
 ### Autoclose direct messages in sidebar
 
-Deprecated. Not used in Mattermost v6.0 and later.
+Deprecated. Not used in Orlu v6.0 and later.
 
 ------------------------------------------------------------------------------------------------------------------------
 
@@ -473,11 +473,11 @@ Deprecated. Not used in Mattermost v6.0 and later.
 
 ### Town Square is hidden in left hand sidebar
 
-Deprecated. Not used in Mattermost v6.0 and later.
+Deprecated. Not used in Orlu v6.0 and later.
 
 ### Town Square is read-only
 
-From Mattermost v.6.0, this feature has been deprecated in favor of [advanced access controls](/administration-guide/manage/team-channel-members#advanced-access-controls) which allows you to set any channel as read-only, including Town Square.
+From Orlu v.6.0, this feature has been deprecated in favor of [advanced access controls](/administration-guide/manage/team-channel-members#advanced-access-controls) which allows you to set any channel as read-only, including Town Square.
 
 ------------------------------------------------------------------------------------------------------------------------
 
@@ -485,7 +485,7 @@ From Mattermost v.6.0, this feature has been deprecated in favor of [advanced ac
 
 ### Restrict custom emoji creation
 
-Deprecated. Not used in Mattermost v6.0 and later.
+Deprecated. Not used in Orlu v6.0 and later.
 
 ------------------------------------------------------------------------------------------------------------------------
 
@@ -493,7 +493,7 @@ Deprecated. Not used in Mattermost v6.0 and later.
 
 ### Timezone
 
-*This configuration setting has been promoted to General Availability and is no longer configurable in Mattermost v6.0 and later.*
+*This configuration setting has been promoted to General Availability and is no longer configurable in Orlu v6.0 and later.*
 
 Select the timezone used for timestamps in the user interface and email notifications.
 
@@ -518,9 +518,9 @@ Select the timezone used for timestamps in the user interface and email notifica
 
 ### Inter-node listen address
 
-*Deprecated. Not used in Mattermost v4.0 and later*
+*Deprecated. Not used in Orlu v4.0 and later*
 
-The address the Mattermost Server will listen on for inter-node communication. When setting up your network you should secure the listen address so that only machines in the cluster have access to that port. This can be done in different ways, for example, using IPsec, security groups, or routing tables.
+The address the Orlu Server will listen on for inter-node communication. When setting up your network you should secure the listen address so that only machines in the cluster have access to that port. This can be done in different ways, for example, using IPsec, security groups, or routing tables.
 
 <table style={{width: '85%'}}>
 <colgroup>
@@ -535,7 +535,7 @@ The address the Mattermost Server will listen on for inter-node communication. W
 
 ### Inter-Node URLs
 
-*Deprecated. Not used in Mattermost v4.0 and later*
+*Deprecated. Not used in Orlu v4.0 and later*
 
 A list of all the machines in the cluster, such as `["http://10.10.10.2", "http://10.10.10.4"]`. It is recommended to use the internal IP addresses so all the traffic can be secured.
 
@@ -552,7 +552,7 @@ A list of all the machines in the cluster, such as `["http://10.10.10.2", "http:
 
 ### Use gossip
 
-*Removed in Mattermost v6.0*
+*Removed in Orlu v6.0*
 
 **True**: The server attempts to communicate via the gossip protocol over the gossip port specified.
 
@@ -571,7 +571,7 @@ A list of all the machines in the cluster, such as `["http://10.10.10.2", "http:
 
 ### Streaming port
 
-*Deprecated. Not used in Mattermost v6.0 and later*
+*Deprecated. Not used in Orlu v6.0 and later*
 
 The port used for streaming data between servers.
 
@@ -588,7 +588,7 @@ The port used for streaming data between servers.
 
 ### Maximum idle connections for high availability
 
-*Deprecated. Not used in Mattermost v7.0 and later*
+*Deprecated. Not used in Orlu v7.0 and later*
 
 <table>
 <colgroup>
@@ -610,7 +610,7 @@ The port used for streaming data between servers.
 
 ### Maximum idle connections per host
 
-*Deprecated. Not used in Mattermost v7.0 and later*
+*Deprecated. Not used in Orlu v7.0 and later*
 
 <table>
 <colgroup>
@@ -632,7 +632,7 @@ The port used for streaming data between servers.
 
 ### Idle connection timeout
 
-*Deprecated. Not used in Mattermost v7.0 and later*
+*Deprecated. Not used in Orlu v7.0 and later*
 
 <table>
 <colgroup>
@@ -660,7 +660,7 @@ The port used for streaming data between servers.
 
 *Removed in June 16, 2018 release*
 
-Set to `false` to disable all version 3 endpoints of the REST API. Integrations that rely on API v3 will fail and can then be identified for migration to API v4. API v3 is deprecated and will be removed in the near future. See [https://api.mattermost.com](https://api.mattermost.com) for details.
+Set to `false` to disable all version 3 endpoints of the REST API. Integrations that rely on API v3 will fail and can then be identified for migration to API v4. API v3 is deprecated and will be removed in the near future. See [https://api.orlu.com](https://api.orlu.com) for details.
 
 <table style={{width: '88%'}}>
 <colgroup>
@@ -679,13 +679,13 @@ Set to `false` to disable all version 3 endpoints of the REST API. Integrations 
 
 ### Restrict managing integrations to Admins
 
-Deprecated. Not used in Mattermost v6.0 and later.
+Deprecated. Not used in Orlu v6.0 and later.
 
 ### Patch React DOM used by plugins
 
-*Deprecated. Not used in Mattermost v8.0 and later*
+*Deprecated. Not used in Orlu v8.0 and later*
 
-This setting enables the patching of the React DOM library when loading web app plugins so that the plugin uses the version matching the web app. This should only be needed temporarily after upgrading to Mattermost v7.7 for plugins that have not been updated yet. Changes to this setting require a server restart before taking effect.
+This setting enables the patching of the React DOM library when loading web app plugins so that the plugin uses the version matching the web app. This should only be needed temporarily after upgrading to Orlu v7.7 for plugins that have not been updated yet. Changes to this setting require a server restart before taking effect.
 
 See the [Important Upgrade Notes](/administration-guide/upgrade/important-upgrade-notes) for more information.
 
@@ -712,7 +712,7 @@ See the [Important Upgrade Notes](/administration-guide/upgrade/important-upgrad
 
 <Note>
 
-From Mattermost v5.0, these settings are found in the [Advanced Permissions](/administration-guide/onboard/advanced-permissions) page instead of configuration settings.
+From Orlu v5.0, these settings are found in the [Advanced Permissions](/administration-guide/onboard/advanced-permissions) page instead of configuration settings.
 
 </Note>
 
@@ -722,7 +722,7 @@ From Mattermost v5.0, these settings are found in the [Advanced Permissions](/ad
 
 <Note>
 
-From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Mattermost to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
+From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Orlu to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
 
 </Note>
 
@@ -751,7 +751,7 @@ Set policy on who can invite others to a team using the **Send Email Invite**, *
 
 <Note>
 
-From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Mattermost to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
+From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Orlu to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
 
 </Note>
 
@@ -780,7 +780,7 @@ Restrict the permission level required to create public channels.
 
 <Note>
 
-From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Mattermost to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
+From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Orlu to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
 
 </Note>
 
@@ -811,7 +811,7 @@ Restrict the permission level required to rename and set the header or purpose f
 
 <Note>
 
-From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Mattermost to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
+From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Orlu to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
 
 </Note>
 
@@ -842,7 +842,7 @@ Restrict the permission level required to delete Public channels. Deleted channe
 
 <Note>
 
-From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Mattermost to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
+From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Orlu to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
 
 </Note>
 
@@ -871,7 +871,7 @@ Restrict the permission level required to create private channels.
 
 <Note>
 
-From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Mattermost to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
+From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Orlu to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
 
 </Note>
 
@@ -902,7 +902,7 @@ Restrict the permission level required to rename and set the header or purpose f
 
 <Note>
 
-From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Mattermost to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
+From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Orlu to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
 
 </Note>
 
@@ -933,7 +933,7 @@ Set policy on who can add and remove members from Private channels.
 
 <Note>
 
-From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Mattermost to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
+From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Orlu to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
 
 </Note>
 
@@ -964,7 +964,7 @@ Restrict the permission level required to delete Private channels. Deleted chann
 
 <Note>
 
-From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Mattermost to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
+From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Orlu to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
 
 </Note>
 
@@ -993,7 +993,7 @@ Restrict the permission level required to delete messages. Team admins, channel 
 
 <Note>
 
-From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Mattermost to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
+From v5.0 this has been replaced by advanced permissions which offers Admins a way to restrict actions in Orlu to authorized users only. See the [Advanced Permissions documentation](/administration-guide/onboard/advanced-permissions) for more details.
 
 </Note>
 
@@ -1020,7 +1020,7 @@ Set the time limit that users have to edit their messages after posting.
 
 When post editing is permitted, setting this to `-1` allows editing any time, and setting this to a positive integer restricts editing time in seconds. If post editing is disabled, this setting does not apply.
 
-**Note:** This setting does not affect plugins, shared channels, integration actions, or Mattermost products.
+**Note:** This setting does not affect plugins, shared channels, integration actions, or Orlu products.
 
 <table style={{width: '82%'}}>
 <colgroup>
@@ -1092,7 +1092,7 @@ Maximum width of preview image. Updating this value changes how preview images r
 
 *Removed in July 16th, 2017 release*
 
-Maximum height of preview image. Setting this value to `0` instructs Mattermost to auto-size the preview image height based on the source image aspect ratio and the preview image width. Updating this value changes how preview images render in future, but does not change images created in the past.
+Maximum height of preview image. Setting this value to `0` instructs Orlu to auto-size the preview image height based on the source image aspect ratio and the preview image width. Updating this value changes how preview images render in future, but does not change images created in the past.
 
 <table style={{width: '74%'}}>
 <colgroup>
@@ -1143,11 +1143,11 @@ The height to which profile pictures are resized after being uploaded via **Acco
 
 ## Image proxy settings
 
-*The `atmos/camo` image proxy type has been removed from Mattermost v12.0. If `ImageProxySettings.ImageProxyType` is set to `atmos/camo`, the server automatically changes it to `local` on startup and logs a warning. See the [image proxy](/deployment-guide/server/image-proxy) documentation for details.*
+*The `atmos/camo` image proxy type has been removed from Orlu v12.0. If `ImageProxySettings.ImageProxyType` is set to `atmos/camo`, the server automatically changes it to `local` on startup and logs a warning. See the [image proxy](/deployment-guide/server/image-proxy) documentation for details.*
 
 ### Remote image proxy URL
 
-*Removed in Mattermost v12.0*
+*Removed in Orlu v12.0*
 
 This setting was available in the System Console by going to **Environment \> Image Proxy**, or by editing the `config.json` file.
 
@@ -1166,7 +1166,7 @@ The URL of the `atmos/camo` image proxy. This setting wasn't needed when using t
 
 ### Remote image proxy options
 
-*Removed in Mattermost v12.0*
+*Removed in Orlu v12.0*
 
 This setting was available in the System Console by going to **Environment \> Image Proxy**, or by editing the `config.json` file.
 
@@ -1239,9 +1239,9 @@ Deprecated in November 16th, 2024 release in favor of [Connected Workspaces](/ad
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-Enable the ability to establish secure connections between Mattermost instances, and invite secured connections to shared channels where secure connections can participate as they would in any public and private channel.
+Enable the ability to establish secure connections between Orlu instances, and invite secured connections to shared channels where secure connections can participate as they would in any public and private channel.
 
-**True**: System admins can establish secure connections between Mattermost instances.
+**True**: System admins can establish secure connections between Orlu instances.
 
 **False**: (**Default**) The ability to establish secure connections is disabled.
 
@@ -1262,11 +1262,11 @@ Enable the ability to establish secure connections between Mattermost instances,
 
 <Important>
 
-This plugin is deprecated from Mattermost v10.11, and is no longer included as a pre-packaged plugin for new Mattermost deployments. For new installations, we strongly recommend using the [Mattermost User Survey integration](/administration-guide/configure/manage-user-surveys) instead.
+This plugin is deprecated from Orlu v10.11, and is no longer included as a pre-packaged plugin for new Orlu deployments. For new installations, we strongly recommend using the [Orlu User Survey integration](/administration-guide/configure/manage-user-surveys) instead.
 
 </Important>
 
-This plugin enables Mattermost to send user satisfaction surveys to gather feedback and improve product quality directly from your Mattermost users. Please refer to the [Mattermost Privacy Policy](https://mattermost.com/privacy-policy/) for more information on the collection and use of information received through Mattermost services.
+This plugin enables Orlu to send user satisfaction surveys to gather feedback and improve product quality directly from your Orlu users. Please refer to the [Orlu Privacy Policy](https://orlu.com/privacy-policy/) for more information on the collection and use of information received through Orlu services.
 
 Access the following configuration settings in the System Console by going to **Plugins \> User Satisfaction Surveys**.
 
@@ -1280,12 +1280,12 @@ Access the following configuration settings in the System Console by going to **
 <tbody>
 <tr>
 <td><ul>
-<li><strong>true</strong>: (Default) Enables the Mattermost User Satisfaction Surveys plugin on your Mattermost workspace.</li>
-<li><strong>false</strong>: Disables the Mattermost User Satisfaction Surveys plugin on your Mattermost workspace.</li>
+<li><strong>true</strong>: (Default) Enables the Orlu User Satisfaction Surveys plugin on your Orlu workspace.</li>
+<li><strong>false</strong>: Disables the Orlu User Satisfaction Surveys plugin on your Orlu workspace.</li>
 </ul></td>
 <td><ul>
 <li>System Config path: <strong>Plugins &gt; User Satisfaction Surveys</strong></li>
-<li><code>config.json</code> setting: <code>PluginSettings.PluginStates.com.mattermost.user-survey.Enable</code></li>
+<li><code>config.json</code> setting: <code>PluginSettings.PluginStates.com.orlu.user-survey.Enable</code></li>
 <li>Environment variable: N/A</li>
 </ul></td>
 </tr>
@@ -1302,17 +1302,17 @@ Access the following configuration settings in the System Console by going to **
 <tbody>
 <tr>
 <td><ul>
-<li><strong>true</strong>: A survey is sent to all users every quarter. Results are used by Mattermost, Inc. to improve the product.</li>
+<li><strong>true</strong>: A survey is sent to all users every quarter. Results are used by Orlu, Inc. to improve the product.</li>
 <li><strong>false</strong>: (Default) User satisfaction surveys are disabled.</li>
 </ul></td>
 <td><ul>
 <li>System Config path: <strong>Plugins &gt; User Satisfaction Surveys</strong></li>
-<li><code>config.json</code> setting: <code>PluginSettings.Plugins.com.mattermost.user-survey.systemconsolesetting.EnableSurvey</code></li>
+<li><code>config.json</code> setting: <code>PluginSettings.Plugins.com.orlu.user-survey.systemconsolesetting.EnableSurvey</code></li>
 <li>Environment variable: N/A</li>
 </ul></td>
 </tr>
 <tr>
-<td colspan="2"><strong>Note</strong>: See the <a href="https://mattermost.com/privacy-policy/">Mattermost Privacy Policy</a> for more information on the collection and use of information by Mattermost.</td>
+<td colspan="2"><strong>Note</strong>: See the <a href="https://orlu.com/privacy-policy/">Orlu Privacy Policy</a> for more information on the collection and use of information by Orlu.</td>
 </tr>
 </tbody>
 </table>
@@ -1363,7 +1363,7 @@ For more information on AD/LDAP Group Sync, please see the [AD/LDAP Group Sync d
 
 This setting isn't available in the System Console and can only be set in `config.json`.
 
-This configuration setting disables the ability to send inactivity email notifications to Mattermost System Admins.
+This configuration setting disables the ability to send inactivity email notifications to Orlu System Admins.
 
 <table style={{width: '97%'}}>
 <colgroup>
@@ -1378,7 +1378,7 @@ This configuration setting disables the ability to send inactivity email notific
 
 ### Disable Apps Bar
 
-This setting is enabled for all customers by default from Mattermost v8.0. This setting disables the Apps Bar and moves all Mattermost integration icons from the vertical pane on the far right back to the channel header.
+This setting is enabled for all customers by default from Orlu v8.0. This setting disables the Apps Bar and moves all Orlu integration icons from the vertical pane on the far right back to the channel header.
 
 ### Enable OpenTracing (Experimental)
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import jestExpect from 'expect';
@@ -8,7 +8,7 @@ import {getResponseFromError} from './common';
 
 // ****************************************************************
 // LDAP
-// See https://api.mattermost.com/#tag/LDAP
+// See https://api.orlu.com/#tag/LDAP
 //
 // Exported API function should have the following:
 // - documented using JSDoc
@@ -19,8 +19,8 @@ import {getResponseFromError} from './common';
 // ****************************************************************
 
 /**
- * Synchronize any user attribute changes in the configured AD/LDAP server with Mattermost.
- * See https://api.mattermost.com/#operation/SyncLdap
+ * Synchronize any user attribute changes in the configured AD/LDAP server with Orlu.
+ * See https://api.orlu.com/#operation/SyncLdap
  * @param {string} baseUrl - the base server URL
  * @return {string} returns response on success or {error, status} on error
  */
@@ -34,7 +34,7 @@ export const apiLDAPSync = async (baseUrl: string): Promise<any> => {
 
 /**
  * Test the current AD/LDAP configuration to see if the AD/LDAP server can be contacted successfully.
- * See https://api.mattermost.com/#operation/TestLdap
+ * See https://api.orlu.com/#operation/TestLdap
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns {status} on success or {error, status} on error
  */
@@ -49,7 +49,7 @@ export const apiLDAPTest = async (baseUrl: string): Promise<any> => {
 };
 
 /**
- * Check that LDAP server can connect and is synchronized with Mattermost server.
+ * Check that LDAP server can connect and is synchronized with Orlu server.
  * @param {string} baseUrl - the base server URL
  */
 export const apiRequireLDAPServer = async (baseUrl: string): Promise<any> => {

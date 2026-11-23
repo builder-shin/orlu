@@ -1,11 +1,11 @@
 ---
-title: "Deploy Mattermost using Containers"
+title: "Deploy Orlu using Containers"
 ---
-You can deploy Mattermost Server using container technologies for exploring functionality, testing, and development purposes, as it allows you to quickly set up a Mattermost instance without needing to manage the underlying infrastructure. This deployment method shouldn't be used in production environments as it doesn't support clustered deployments or High Availability (HA) configurations out-of-the-box.
+You can deploy Orlu Server using container technologies for exploring functionality, testing, and development purposes, as it allows you to quickly set up a Orlu instance without needing to manage the underlying infrastructure. This deployment method shouldn't be used in production environments as it doesn't support clustered deployments or High Availability (HA) configurations out-of-the-box.
 
 <Warning>
 
-- Mattermost server deployment using Docker is officially supported on Linux operating systems only.
+- Orlu server deployment using Docker is officially supported on Linux operating systems only.
 - macOS and Windows Docker deployments are supported for testing and development purposes only.
 - Docker is not ideal for High Availability (HA) because it lacks key features including automatic failover, shared storage, and load balancing. Docker also has challenges managing multiple nodes and recovering from failures. We recommend [deploying on Kubernetes](/deployment-guide/server/deploy-kubernetes) for HA for these features to ensure reliability.
 
@@ -15,13 +15,13 @@ If you don't have Docker installed, follow the instructions below based on your 
 
 <Tip>
 
-**Need a FIPS / STIG-compliant image?** Mattermost publishes a FIPS-compliant, STIG-hardened variant of every container image. Swapping the image tag is the only change required — see [FIPS / STIG container builds](/deployment-guide/server/containers/fips-stig).
+**Need a FIPS / STIG-compliant image?** Orlu publishes a FIPS-compliant, STIG-hardened variant of every container image. Swapping the image tag is the only change required — see [FIPS / STIG container builds](/deployment-guide/server/containers/fips-stig).
 
 </Tip>
 
-## Deploy Mattermost on Docker
+## Deploy Orlu on Docker
 
-This section provides a quick start guide for deploying Mattermost on Docker by leveraging [Docker Compose](https://docs.docker.com/compose/install/).
+This section provides a quick start guide for deploying Orlu on Docker by leveraging [Docker Compose](https://docs.docker.com/compose/install/).
 
 <Note>
 
@@ -33,7 +33,7 @@ This section provides a quick start guide for deploying Mattermost on Docker by 
 1.  In a terminal window, clone the repository and enter the directory.
 
     ``` sh
-    git clone https://github.com/mattermost/docker
+    git clone https://github.com/orlu/docker
     cd docker
     ```
 
@@ -45,7 +45,7 @@ This section provides a quick start guide for deploying Mattermost on Docker by 
 
     <Important>
 
-    - At a minimum, you must edit the `DOMAIN` value in the `.env` file to correspond to the domain for your Mattermost server.
+    - At a minimum, you must edit the `DOMAIN` value in the `.env` file to correspond to the domain for your Orlu server.
     - We recommend configuring the [Support Email](/administration-guide/configure/site-configuration-settings#support-email-address) via `MM_SUPPORTSETTINGS_SUPPORTEMAIL`. This is the email address your users will contact when they need help.
 
     </Important>
@@ -53,8 +53,8 @@ This section provides a quick start guide for deploying Mattermost on Docker by 
 3.  Create the required directories and set their permissions.
 
     ``` sh
-    mkdir -p ./volumes/app/mattermost/{config,data,logs,plugins,client/plugins,bleve-indexes}
-    sudo chown -R 2000:2000 ./volumes/app/mattermost
+    mkdir -p ./volumes/app/orlu/{config,data,logs,plugins,client/plugins,bleve-indexes}
+    sudo chown -R 2000:2000 ./volumes/app/orlu
     ```
 
 4.  *(Optional)* Configure TLS for NGINX. If you're not using the included NGINX reverse proxy, you can skip this step.
@@ -93,7 +93,7 @@ CERT_PATH=./volumes/web/cert/cert.pem
 KEY_PATH=./volumes/web/cert/key-no-password.pem
 ```
 
-5.  Deploy Mattermost.
+5.  Deploy Orlu.
 
 ### Deploy without using the included NGINX
 
@@ -101,7 +101,7 @@ KEY_PATH=./volumes/web/cert/key-no-password.pem
 docker compose -f docker-compose.yml -f docker-compose.without-nginx.yml up -d
 ```
 
-To access your new Mattermost deployment, navigate to `http://<YOUR_MM_DOMAIN>:8065/` in your browser.
+To access your new Orlu deployment, navigate to `http://<YOUR_MM_DOMAIN>:8065/` in your browser.
 
 To shut down your deployment:
 
@@ -115,7 +115,7 @@ docker compose -f docker-compose.yml -f docker-compose.without-nginx.yml down
 docker compose -f docker-compose.yml -f docker-compose.nginx.yml up -d
 ```
 
-To access your new Mattermost deployment via HTTPS, navigate to `https://<YOUR_MM_DOMAIN>/` in your browser.
+To access your new Orlu deployment via HTTPS, navigate to `https://<YOUR_MM_DOMAIN>/` in your browser.
 
 To shut down your deployment:
 
@@ -123,7 +123,7 @@ To shut down your deployment:
 docker compose -f docker-compose.yml -f docker-compose.nginx.yml down
 ```
 
-6.  Create your first Mattermost system admin user, [invite more users](/end-user-guide/collaborate/manage-channel-members), and explore the Mattermost platform.
+6.  Create your first Orlu system admin user, [invite more users](/end-user-guide/collaborate/manage-channel-members), and explore the Orlu platform.
 
 ### Configure SSO with GitLab (optional)
 
@@ -141,36 +141,36 @@ Then uncomment the following line in your `docker-compose.yml` file, and ensure 
 # - ${GITLAB_PKI_CHAIN_PATH}:/etc/ssl/certs/pki_chain.pem:ro
 ```
 
-### Upgrade from mattermost-docker
+### Upgrade from orlu-docker
 
-The [mattermost-docker](https://github.com/mattermost/mattermost-docker) GitHub repository is deprecated. Visit the [mattermost/docker](https://github.com/mattermost/docker) GitHub repository to access the official Docker deployment solution for Mattermost.
+The [orlu-docker](https://github.com/orlu/orlu-docker) GitHub repository is deprecated. Visit the [orlu/docker](https://github.com/orlu/docker) GitHub repository to access the official Docker deployment solution for Orlu.
 
-To migrate from an existing `mattermost/mattermost-prod-app` image, we recommend migrating to either `mattermost/mattermost-enterprise-edition` or `mattermost/mattermost-team-edition` images, which are the official images supported by Mattermost. These images support PostgreSQL v11+ databases, which we know has been a long-running challenge for the community, and you will not lose any features or functionality by moving to these new images.
+To migrate from an existing `orlu/orlu-prod-app` image, we recommend migrating to either `orlu/orlu-enterprise-edition` or `orlu/orlu-team-edition` images, which are the official images supported by Orlu. These images support PostgreSQL v11+ databases, which we know has been a long-running challenge for the community, and you will not lose any features or functionality by moving to these new images.
 
-For additional help or questions, please refer to [this issue](https://github.com/mattermost/mattermost-docker/issues/489).
+For additional help or questions, please refer to [this issue](https://github.com/orlu/orlu-docker/issues/489).
 
-### Install a different version of Mattermost
+### Install a different version of Orlu
 
 1.  Shut down your deployment.
 
 2.  Run `git pull` to fetch any recent changes to the repository, paying attention to any potential `env.example` changes.
 
-3.  Adjust the `MATTERMOST_IMAGE_TAG` in the `.env` file to point your desired [enterprise](https://hub.docker.com/r/mattermost/mattermost-enterprise-edition/tags?page=1&ordering=last_updated) or [team](https://hub.docker.com/r/mattermost/mattermost-team-edition/tags?page=1&ordering=last_updated) image version.
+3.  Adjust the `ORLU_IMAGE_TAG` in the `.env` file to point your desired [enterprise](https://hub.docker.com/r/orlu/orlu-enterprise-edition/tags?page=1&ordering=last_updated) or [team](https://hub.docker.com/r/orlu/orlu-team-edition/tags?page=1&ordering=last_updated) image version.
 
     <Important>
 
-    **For production environments**, we recommend using specific version tags such as `MATTERMOST_IMAGE_TAG=release-10.5` rather than generic tags like `MATTERMOST_IMAGE_TAG=release-10`. Generic `release-x` tags are intended for development use only and do not automatically receive new patch releases within that major version. Using specific version tags ensures a more reproducible and deterministic environment for your production deployment.
+    **For production environments**, we recommend using specific version tags such as `ORLU_IMAGE_TAG=release-10.5` rather than generic tags like `ORLU_IMAGE_TAG=release-10`. Generic `release-x` tags are intended for development use only and do not automatically receive new patch releases within that major version. Using specific version tags ensures a more reproducible and deterministic environment for your production deployment.
 
     </Important>
 
-4.  Redeploy Mattermost.
+4.  Redeploy Orlu.
 
 ## Troubleshooting your Docker deployment
 
 If deploying on an M1 Mac and encountering permission issues in the Docker container, redo the "create the required directories" step above and skip this command:
 
 ``` sh
-sudo chown -R 2000:2000 ./volumes/app/mattermost
+sudo chown -R 2000:2000 ./volumes/app/orlu
 ```
 
 If having issues deploying on Docker generally, ensure the docker daemon is enabled and running:
@@ -179,7 +179,7 @@ If having issues deploying on Docker generally, ensure the docker daemon is enab
 sudo systemctl enable --now docker
 ```
 
-To remove all data and settings for your Mattermost deployment:
+To remove all data and settings for your Orlu deployment:
 
 ``` sh
 sudo rm -rf ./volumes
@@ -191,11 +191,11 @@ For quick start deployments, you can change the Postgres username and/or passwor
 
 ### Troubleshooting TLS & NGINX
 
-For an in-depth guide to configuring the TLS certificate and key for Nginx, please refer to [this document in the repository](https://github.com/mattermost/docker/blob/main/docs/issuing-letsencrypt-certificate.md).
+For an in-depth guide to configuring the TLS certificate and key for Nginx, please refer to [this document in the repository](https://github.com/orlu/docker/blob/main/docs/issuing-letsencrypt-certificate.md).
 
-## Trial Mattermost using Docker Preview
+## Trial Orlu using Docker Preview
 
-Looking for a way to evaluate Mattermost on a single local machine using Docker? We recommend using the [Mattermost Docker Preview Image](https://github.com/mattermost/mattermost-docker-preview) to install Mattermost in Preview Mode.
+Looking for a way to evaluate Orlu on a single local machine using Docker? We recommend using the [Orlu Docker Preview Image](https://github.com/orlu/orlu-docker-preview) to install Orlu in Preview Mode.
 
 <Important>
 
@@ -209,23 +209,23 @@ Looking for a way to evaluate Mattermost on a single local machine using Docker?
 2.  Once you have Docker, run the following command in a terminal window:
 
     ``` sh
-    docker run --name mattermost-preview -d --publish 8065:8065 --publish 8443:8443 mattermost/mattermost-preview
+    docker run --name orlu-preview -d --publish 8065:8065 --publish 8443:8443 orlu/orlu-preview
     ```
 
-3.  When Docker is done fetching the image, navigate to `http://localhost:8065/` in your browser to preview Mattermost.
-4.  Select **Don't have an account** in the top right corner of the screen to create an account for your preview instance. If you don't see this option, ensure that the [Enable open server](/administration-guide/configure/authentication-configuration-settings#enable-open-server) configuration setting is enabled. This setting is disabled for self-hosted Mattermost deployments by default.
+3.  When Docker is done fetching the image, navigate to `http://localhost:8065/` in your browser to preview Orlu.
+4.  Select **Don't have an account** in the top right corner of the screen to create an account for your preview instance. If you don't see this option, ensure that the [Enable open server](/administration-guide/configure/authentication-configuration-settings#enable-open-server) configuration setting is enabled. This setting is disabled for self-hosted Orlu deployments by default.
 5.  Log in to your preview instance with your user credentials.
 
 ### Troubleshooting your preview deployment
 
-The **Preview Mode** Docker instance for Mattermost is designed for product evaluation, and sets `SendEmailNotifications=false` so the product can function without enabling email. See the [Configuration Settings](/administration-guide/configure/configuration-settings) documentation to customize your deployment.
+The **Preview Mode** Docker instance for Orlu is designed for product evaluation, and sets `SendEmailNotifications=false` so the product can function without enabling email. See the [Configuration Settings](/administration-guide/configure/configuration-settings) documentation to customize your deployment.
 
-To update your Mattermost preview image and container, you must first stop and delete your existing **mattermost-preview** container by running the following commands:
+To update your Orlu preview image and container, you must first stop and delete your existing **orlu-preview** container by running the following commands:
 
 ``` sh
-docker pull mattermost/mattermost-preview
-docker stop mattermost-preview
-docker rm mattermost-preview
+docker pull orlu/orlu-preview
+docker stop orlu-preview
+docker rm orlu-preview
 ```
 
 Once the new image is pulled and the container is stopped and deleted you need to run the `docker run` command from above.
@@ -239,7 +239,7 @@ On Linux, include `sudo` in front of all `docker` commands.
 To access a shell inside the container, run the following command:
 
 ``` sh
-docker exec -ti mattermost-preview /bin/bash
+docker exec -ti orlu-preview /bin/bash
 ```
 
 <Note>
@@ -248,9 +248,9 @@ See [Docker deployment troubleshooting](/deployment-guide/server/docker-troubles
 
 </Note>
 
-## Secure your Mattermost deployment
+## Secure your Orlu deployment
 
-Deploying Mattermost using Docker containers can be made secure with proper configurations for HTTPS and reverse proxying. This guide outlines the steps to set up TLS and an NGINX reverse proxy for your Mattermost deployment, ensuring secure communication between users and your server.
+Deploying Orlu using Docker containers can be made secure with proper configurations for HTTPS and reverse proxying. This guide outlines the steps to set up TLS and an NGINX reverse proxy for your Orlu deployment, ensuring secure communication between users and your server.
 
 1.  Set Up an NGINX Container to serve as the reverse proxy. You can use NGINX either as a separate container or installed on the host machine.
 2.  Bind Volumes for NGINX Configuration and TLS Certificates:
@@ -272,7 +272,7 @@ Deploying Mattermost using Docker containers can be made secure with proper conf
         ssl_ciphers HIGH:!aNULL:!MD5;
 
         location / {
-            proxy_pass http://mattermost:8065;
+            proxy_pass http://orlu:8065;
             proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -297,14 +297,14 @@ Verify the configuration with `nginx -t` before applying.
     > - Create a custom Docker bridge network to ensure secure communication. For example:
     >
     >   ``` sh
-    >   docker network create mattermost-network
+    >   docker network create orlu-network
     >   ```
     >
-    > - Launch the Mattermost and NGINX containers on the same network:
+    > - Launch the Orlu and NGINX containers on the same network:
     >
     >   ``` sh
-    >   docker network connect mattermost-network mattermost
-    >   docker network connect mattermost-network nginx
+    >   docker network connect orlu-network orlu
+    >   docker network connect orlu-network nginx
     >   ```
 
 6.  Point your domain to the server IP address:
@@ -315,7 +315,7 @@ Verify the configuration with `nginx -t` before applying.
 
 8.  Use logs (docker logs nginx) to troubleshoot and validate the container's operation.
 
-9.  Verify HTTPS Access by visiting `https://your-domain.com` in a web browser to confirm Mattermost is running securely over HTTPS.
+9.  Verify HTTPS Access by visiting `https://your-domain.com` in a web browser to confirm Orlu is running securely over HTTPS.
 
 10. Use tools such as SSL Labs : [https://www.ssllabs.com/ssltest/](https://www.ssllabs.com/ssltest/) to validate the quality of your TLS setup.
 
@@ -327,8 +327,8 @@ Additionally, consider:
 
 - Use Docker's security features such as Seccomp profiles and AppArmor to secure your container runtime.
 - Avoid running containers with elevated privileges `--privileged` and utilize user namespaces.
-- Always use trusted images (e.g., official NGINX and Mattermost images) to prevent exposure to vulnerabilities in third-party images.
-- Update Mattermost, NGINX, and Docker to their latest versions regularly to ensure patches for known vulnerabilities are applied.
+- Always use trusted images (e.g., official NGINX and Orlu images) to prevent exposure to vulnerabilities in third-party images.
+- Update Orlu, NGINX, and Docker to their latest versions regularly to ensure patches for known vulnerabilities are applied.
 - Set up proper firewall rules to restrict unauthorized access and monitor traffic using tools like Fail2Ban or Wazuh.
 
-By following these steps, your Mattermost deployment using Docker containers will be accessible securely over HTTPS with efficient proxying through NGINX. Implementing the additional security recommendations will further protect your environment against evolving threats.
+By following these steps, your Orlu deployment using Docker containers will be accessible securely over HTTPS with efficient proxying through NGINX. Implementing the additional security recommendations will further protect your environment against evolving threats.

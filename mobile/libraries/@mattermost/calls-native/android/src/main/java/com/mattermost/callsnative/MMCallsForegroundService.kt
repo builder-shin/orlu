@@ -1,4 +1,4 @@
-package com.mattermost.callsnative
+package com.orlu.callsnative
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -13,7 +13,7 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 
 /**
- * Keeps the microphone alive while the user is in a Mattermost call and the
+ * Keeps the microphone alive while the user is in a Orlu call and the
  * app is in the background. Android requires any process holding the mic in
  * background to run inside a foreground service with FOREGROUND_SERVICE_MICROPHONE
  * type since API 34.

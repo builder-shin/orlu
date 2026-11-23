@@ -55,7 +55,7 @@ on:
         required: true
         type: string
       SITE_3_URL:
-        description: "URL of the shared fifth Mattermost test server"
+        description: "URL of the shared fifth Orlu test server"
         required: true
         type: string
       pr_number:
@@ -102,7 +102,7 @@ env:
   # .github/actions/compute-e2e-build-fingerprint/action.yml or cached
   # binaries built under the previous INTUNE setting will be served.
   INTUNE_ENABLED: 'false'
-  DETOX_AWS_S3_BUCKET: "mattermost-detox-report"
+  DETOX_AWS_S3_BUCKET: "orlu-detox-report"
 
 jobs:
   # Compute content fingerprints for S3 build caching.
@@ -466,7 +466,7 @@ jobs:
           scope: ${{ needs.compute-build-fingerprints.outputs.cache-scope }}
           platform: ios
           bucket: ${{ env.DETOX_AWS_S3_BUCKET }}
-          cache-path: 'Mattermost-simulator-*.app.zip'
+          cache-path: 'Orlu-simulator-*.app.zip'
           mode: restore
 
       - name: Skip build if cache hit
@@ -494,14 +494,14 @@ jobs:
 
       # Always upload artifact (from cache or fresh build) so test jobs can download it.
       - name: Upload iOS Simulator Build
-        if: always() && hashFiles('Mattermost-simulator-*.app.zip') != ''
+        if: always() && hashFiles('Orlu-simulator-*.app.zip') != ''
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: ios-build-simulator-${{ github.run_id }}
-          path: Mattermost-simulator-*.app.zip
+          path: Orlu-simulator-*.app.zip
 
       - name: Save iOS build to S3
-        if: env.SKIP_BUILD != 'true' && hashFiles('Mattermost-simulator-*.app.zip') != ''
+        if: env.SKIP_BUILD != 'true' && hashFiles('Orlu-simulator-*.app.zip') != ''
         continue-on-error: true
         uses: ./.github/actions/s3-build-cache
         env:
@@ -512,7 +512,7 @@ jobs:
           scope: ${{ needs.compute-build-fingerprints.outputs.cache-scope }}
           platform: ios
           bucket: ${{ env.DETOX_AWS_S3_BUCKET }}
-          cache-path: 'Mattermost-simulator-*.app.zip'
+          cache-path: 'Orlu-simulator-*.app.zip'
           mode: save
 
   build-android-apk:
@@ -568,7 +568,7 @@ jobs:
           STORE_FILE: ${{ secrets.MM_MOBILE_STORE_FILE }}
           STORE_ALIAS: ${{ secrets.MM_MOBILE_STORE_ALIAS }}
           STORE_PASSWORD: ${{ secrets.MM_MOBILE_STORE_PASSWORD }}
-          MATTERMOST_BUILD_GH_TOKEN: ${{ secrets.MATTERMOST_BUILD_GH_TOKEN }}
+          ORLU_BUILD_GH_TOKEN: ${{ secrets.ORLU_BUILD_GH_TOKEN }}
 
       # Cache Gradle dependencies — same key as e2e-detox-release.yml so the
       # PR + release workflows share cache. Saves 3-5 min on warm runs by
@@ -664,7 +664,7 @@ jobs:
           STORE_FILE: ${{ secrets.MM_MOBILE_STORE_FILE }}
           STORE_ALIAS: ${{ secrets.MM_MOBILE_STORE_ALIAS }}
           STORE_PASSWORD: ${{ secrets.MM_MOBILE_STORE_PASSWORD }}
-          MATTERMOST_BUILD_GH_TOKEN: ${{ secrets.MATTERMOST_BUILD_GH_TOKEN }}
+          ORLU_BUILD_GH_TOKEN: ${{ secrets.ORLU_BUILD_GH_TOKEN }}
 
       - name: Build Maestro Android APK
         if: env.SKIP_BUILD != 'true'
@@ -932,7 +932,7 @@ jobs:
         continue-on-error: true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
-          github-token: ${{ secrets.MATTERMOST_BUILD_GH_TOKEN }}
+          github-token: ${{ secrets.ORLU_BUILD_GH_TOKEN }}
           script: |
             const owner = context.repo.owner;
             const repo = context.repo.repo;
@@ -1049,10 +1049,10 @@ jobs:
   # generate-report / maestro job after that job's upload (total_reports_expected=1).
   # No combined e2e/mobile finalizer — avoids cross-job clobber and pending races.
 
-  # One Mattermost channel rollup (best-effort). Per-job finalize leaves channel
+  # One Orlu channel rollup (best-effort). Per-job finalize leaves channel
   # notify off so N legs do not spam; this job posts a single summary.
   tsio-channel-notify:
-    name: Post Mattermost E2E channel rollup
+    name: Post Orlu E2E channel rollup
     runs-on: ubuntu-24.04
     if: >-
       always() &&
@@ -1083,9 +1083,9 @@ jobs:
       - name: Aggregate per-job TSIO groups and notify channel
         env:
           JOB_CONFIGS: ${{ needs.calculate-tsio-identity.outputs.job-configs }}
-          MATTERMOST_E2E_WEBHOOK_URL: ${{ secrets.MM_MOBILE_E2E_WEBHOOK_URL }}
-          MATTERMOST_MASTER_HEALTH_WEBHOOK_URL: ${{ secrets.MM_E2E_MASTER_HEALTH_WEBHOOK_URL }}
-          MATTERMOST_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
+          ORLU_E2E_WEBHOOK_URL: ${{ secrets.MM_MOBILE_E2E_WEBHOOK_URL }}
+          ORLU_MASTER_HEALTH_WEBHOOK_URL: ${{ secrets.MM_E2E_MASTER_HEALTH_WEBHOOK_URL }}
+          ORLU_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
         run: |
           UPSTREAM="true"
           for r in "${{ needs.run-detox-ios.result }}" "${{ needs.run-detox-android.result }}" "${{ needs.run-maestro-ios.result }}" "${{ needs.run-maestro-android.result }}"; do

@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 /* eslint-disable no-console, no-process-env */
@@ -25,7 +25,7 @@
  *      - ZEPHYR_API_KEY=[api_key]
  *      - JIRA_PROJECT_KEY=[project_key], e.g. "MM",
  *      - ZEPHYR_FOLDER_ID=[folder_id], e.g. 847997
- *   For sending hooks to Mattermost channels
+ *   For sending hooks to Orlu channels
  *      - FULL_REPORT, WEBHOOK_URL and TEST_CYCLE_LINK_PREFIX
  *   Test type
  *      - TYPE=[type], e.g. "PR", "RELEASE", "MAIN"

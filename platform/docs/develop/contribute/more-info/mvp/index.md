@@ -2,11 +2,11 @@
 title: "MVP"
 ---
 
-Hundreds of developers around the world contribute to Mattermost open source projects. Our Hall of Fame honors the best of the best.
+Hundreds of developers around the world contribute to Orlu open source projects. Our Hall of Fame honors the best of the best.
 
 ![MVP Award](/img/mvp_award.png)
 
-The title of “Most Valued Professional” is awarded to an outstanding contributor for a key Mattermost release.
+The title of “Most Valued Professional” is awarded to an outstanding contributor for a key Orlu release.
 
 | Version | Release date       | MVP                                                                               |
 |---------|--------------------|-----------------------------------------------------------------------------------|
@@ -16,7 +16,7 @@ The title of “Most Valued Professional” is awarded to an outstanding contrib
 | 10.12   | September 16, 2025 | [Lucas Reis](https://github.com/panoramix360)  
 | 10.11   | August 15, 2025    | [Alan Lew](https://github.com/neflyte) 
 | 10.10   | July 16, 2025      | [Harsh Aulakh](https://github.com/AulakhHarsh) 
-| 10.9    | June 16, 2025      | [Pineoak](https://translate.mattermost.com/user/pineoak-audio/) 
+| 10.9    | June 16, 2025      | [Pineoak](https://translate.orlu.com/user/pineoak-audio/) 
 | 10.8    | May 16, 2025       | [Lucas Reis](https://github.com/panoramix360)  
 | 10.7    | April 16, 2025     | [Clément Collin](https://github.com/cinlloc)  
 | 10.6    | March 14, 2025     | [Vicktor](https://github.com/Victor-Nyagudi)  
@@ -27,7 +27,7 @@ The title of “Most Valued Professional” is awarded to an outstanding contrib
 | 10.1    | October 16, 2024   | [Ivy Gesare](https://github.com/Gesare5)  
 | 10.0    | September 16, 2024 | [Rita Anene](https://github.com/Camillarhi)  
 | 9.11    | August 16, 2024    | [Arya Khochare](https://github.com/Aryakoste)  
-| 9.10    | July 16, 2024      | [Frank Paul Silye](https://translate.mattermost.com/user/frankps)  
+| 9.10    | July 16, 2024      | [Frank Paul Silye](https://translate.orlu.com/user/frankps)  
 | 9.9     | June 14, 2024      | [Anna Os](https://github.com/annaos) and [Ezekiel](https://github.com/ezekielchow)  
 | 9.8     | May 16, 2024       | [Varghese Jose](https://github.com/varghesejose2020)  
 | 9.7     | April 16, 2024     | [Tanmay Thole](https://github.com/tanmaythole)  

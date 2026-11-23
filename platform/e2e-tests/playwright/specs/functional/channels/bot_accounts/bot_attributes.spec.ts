@@ -1,11 +1,11 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {Page} from '@playwright/test';
-import {Client4} from '@mattermost/client';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import {Client4} from '@orlu/client';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {expect, getAdminClient, getRandomId, hasEnterpriseLicense, test, testConfig} from '@mattermost/playwright-lib';
+import {expect, getAdminClient, getRandomId, hasEnterpriseLicense, test, testConfig} from '@orlu/playwright-lib';
 
 import {
     type CpaFieldsMap,

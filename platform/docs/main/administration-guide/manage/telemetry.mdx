@@ -1,30 +1,30 @@
 ---
 title: "Telemetry"
 ---
-As described in the privacy policy in each Mattermost server, telemetry data optionally shared from your Mattermost servers is used to identify security and reliability issues, to analyze and fix software problems, to help improve the quality of Mattermost software and related services, and to make design decisions for future releases.
+As described in the privacy policy in each Orlu server, telemetry data optionally shared from your Orlu servers is used to identify security and reliability issues, to analyze and fix software problems, to help improve the quality of Orlu software and related services, and to make design decisions for future releases.
 
-Telemetry data is encrypted in transit, does not include personally identifiable information or message contents, and details of how the information is used and processed is available in our [Privacy Policy](https://mattermost.com/privacy-policy/).
+Telemetry data is encrypted in transit, does not include personally identifiable information or message contents, and details of how the information is used and processed is available in our [Privacy Policy](https://orlu.com/privacy-policy/).
 
 We use the data for the following purposes to:
 
 - Identify security and reliability issues.
 - Analyze and fix software problems.
-- Help improve the quality of Mattermost software and related services.
+- Help improve the quality of Orlu software and related services.
 - Make design decisions for future releases.
 
 <Note>
 
-Telemetry data collection is enabled by default for all Mattermost deployments. Self-hosted system admins can opt out of sharing telemetry data from Mattermost self-hosted servers within the System Console. Cloud system admins can't disable telemetry for Mattermost Cloud deployments.
+Telemetry data collection is enabled by default for all Orlu deployments. Self-hosted system admins can opt out of sharing telemetry data from Orlu self-hosted servers within the System Console. Cloud system admins can't disable telemetry for Orlu Cloud deployments.
 
 </Note>
 
 ## Security update check feature
 
-New threats to system security constantly arise. To alert you of relevant, high priority security updates, Mattermost servers are configured to share diagnostic information with Mattermost Inc. so that we can provide appropriate alerts.
+New threats to system security constantly arise. To alert you of relevant, high priority security updates, Orlu servers are configured to share diagnostic information with Orlu Inc. so that we can provide appropriate alerts.
 
 The following data is collected once every 24 hours:
 
-- Mattermost server build number and version
+- Orlu server build number and version
 - Type of build (Enterprise Edition or Team Edition)
 - Server operating system
 - The server diagnostic ID (same as the ID accessing the push notification proxy, and is used to prevent double-counting of telemetry data)
@@ -42,13 +42,13 @@ To opt out, you can disable this security update check feature for self-hosted d
 
 ## Error and diagnostics reporting feature
 
-When enabled, server errors and panics are automatically sent to the Mattermost-hosted [Sentry](https://sentry.io/welcome/) endpoint for diagnosis. No message content or personally identifiable information is included.
+When enabled, server errors and panics are automatically sent to the Orlu-hosted [Sentry](https://sentry.io/welcome/) endpoint for diagnosis. No message content or personally identifiable information is included.
 
-Mattermost error and diagnostic data is collected for the following purposes:
+Orlu error and diagnostic data is collected for the following purposes:
 
 - To add improvements that are specific to your usage, upgrade, and deployment patterns, including identifying security and reliability issues.
 - To analyze and fix software problems.
-- To help improve the quality of Mattermost software and related services.
+- To help improve the quality of Orlu software and related services.
 - To make design decisions for future releases.
 
 ### Opt out
@@ -78,7 +78,7 @@ Includes duration on how long the action took place like startup, team/channel s
 - post_list:permalink
 
 Device information  
-The information being collected is non-personally identifiable. Except for system_version, device information is based from [react-native-device-info](https://github.com/mattermost/react-native-device-info#react-native-device-info) library. Refer to the linked documentation to learn more. Complete list of device information are the following:
+The information being collected is non-personally identifiable. Except for system_version, device information is based from [react-native-device-info](https://github.com/orlu/react-native-device-info#react-native-device-info) library. Refer to the linked documentation to learn more. Complete list of device information are the following:
 
 - api_level
 - build_number

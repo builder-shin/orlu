@@ -13,7 +13,7 @@ The Support Packet is used to help customers diagnose and troubleshoot issues. U
 <Important>
 
 - Before generating a Support Packet, go to **System Console \> Environment \> Logging** and ensure **Output logs to file** is set to **true**, and set **File Log Level** to **DEBUG**
-- From Mattermost v11.4, support packet generation is recorded in the audit log (when [audit logging is enabled and configured](/administration-guide/manage/logging#audit-logging)). The audit event includes the username, timestamp, success/failure status, whether logs were included, plugin packets requested, and the output filename. This audit trail helps track access to potentially sensitive log data for compliance purposes.
+- From Orlu v11.4, support packet generation is recorded in the audit log (when [audit logging is enabled and configured](/administration-guide/manage/logging#audit-logging)). The audit event includes the username, timestamp, success/failure status, whether logs were included, plugin packets requested, and the output filename. This audit trail helps track access to potentially sensitive log data for compliance purposes.
 
 </Important>
 
@@ -29,7 +29,7 @@ The Support Packet is used to help customers diagnose and troubleshoot issues. U
 </TabItem>
 <TabItem value="mmctl" label="mmctl">
 
-Run the [mmctl system supportpacket](/administration-guide/manage/mmctl-command-line-tool#mmctl-system-supportpacket) command to generate and download a Support Packet to share with Mattermost Support.
+Run the [mmctl system supportpacket](/administration-guide/manage/mmctl-command-line-tool#mmctl-system-supportpacket) command to generate and download a Support Packet to share with Orlu Support.
 
 ``` sh
 go run ./cmd/mmctl system supportpacket
@@ -37,7 +37,7 @@ go run ./cmd/mmctl system supportpacket
 
 ``` text
 Downloading Support Packet
-Downloaded Support Packet to mattermost_support_packet_.zip
+Downloaded Support Packet to orlu_support_packet_.zip
 ```
 
 </TabItem>
@@ -46,22 +46,22 @@ Downloaded Support Packet to mattermost_support_packet_.zip
 
 ## Sanitize confidential data
 
-Please sanitize any confidential data you wish to exclude before sharing the packet with Mattermost.
+Please sanitize any confidential data you wish to exclude before sharing the packet with Orlu.
 
-When present, the following information is automatically sanitized during packet generation: `LdapSettings.BindPassword`, `FileSettings.PublicLinkSalt`, `FileSettings.AmazonS3SecretAccessKey`, `EmailSettings.SMTPPassword`, `GitLabSettings.Secret`, `GoogleSettings.Secret`, `Office365Settings.Secret`, `OpenIdSettings.Secret`, `SqlSettings.DataSource`, `SqlSettings.AtRestEncryptKey`, `ElasticsearchSettings.Password`, `All SqlSettings.DataSourceReplicas`, `All SqlSettings.DataSourceSearchReplicas`, `MessageExportSettings.GlobalRelaySettings.SmtpPassword`, `ServiceSettings.SplitKey`, `FileSettings.ExportAmazonS3SecretAccessKey`, `ServiceSettings.GoogleDeveloperKey`, and `ServiceSettings.GiphySdkKey` (from Mattermost v11.6.0).
+When present, the following information is automatically sanitized during packet generation: `LdapSettings.BindPassword`, `FileSettings.PublicLinkSalt`, `FileSettings.AmazonS3SecretAccessKey`, `EmailSettings.SMTPPassword`, `GitLabSettings.Secret`, `GoogleSettings.Secret`, `Office365Settings.Secret`, `OpenIdSettings.Secret`, `SqlSettings.DataSource`, `SqlSettings.AtRestEncryptKey`, `ElasticsearchSettings.Password`, `All SqlSettings.DataSourceReplicas`, `All SqlSettings.DataSourceSearchReplicas`, `MessageExportSettings.GlobalRelaySettings.SmtpPassword`, `ServiceSettings.SplitKey`, `FileSettings.ExportAmazonS3SecretAccessKey`, `ServiceSettings.GoogleDeveloperKey`, and `ServiceSettings.GiphySdkKey` (from Orlu v11.6.0).
 
 <Important>
 
 Plugins may not be sanitized during packet generation.
 
-- From Mattermost v10.1, plugins can mark their configuration as hidden. If a plugin marks its configuration as hidden, the configuration is sanitized during packet generation.
-- Otherwise, ensure you sanitize any additional confidential details in the `plugin.json` file before sharing it with Mattermost. Replace details with example strings that contain the same special characters if possible, as special characters are common causes of configuration errors.
+- From Orlu v10.1, plugins can mark their configuration as hidden. If a plugin marks its configuration as hidden, the configuration is sanitized during packet generation.
+- Otherwise, ensure you sanitize any additional confidential details in the `plugin.json` file before sharing it with Orlu. Replace details with example strings that contain the same special characters if possible, as special characters are common causes of configuration errors.
 
 </Important>
 
-## Share the packet with Mattermost
+## Share the packet with Orlu
 
-Add the generated Support Packet to a [standard support request](https://support.mattermost.com/hc/en-us/requests/new), or share with with the Mattermost team you're working with.
+Add the generated Support Packet to a [standard support request](https://support.orlu.com/hc/en-us/requests/new), or share with with the Orlu team you're working with.
 
 <Important>
 
@@ -71,7 +71,7 @@ Disable debug logging once you've generated the Support Packet. Debug logging ca
 
 ## Contents of a Support Packet
 
-The contents of a Mattermost Support Packet can differ by server version. Select the tab that corresponds to your Mattermost version to see the files included in the Support Packet.
+The contents of a Orlu Support Packet can differ by server version. Select the tab that corresponds to your Orlu version to see the files included in the Support Packet.
 
 <Tabs>
 <TabItem value="v11-0-and-later" label="v11.0 and later">
@@ -82,8 +82,8 @@ The following cluster-wide files are located in the root directory of the Suppor
 
 - [metadata.yaml](#metadata)
 - `plugins.json` (all active and inactive plugins)
-- `sanitized_config.json` (sanitized copy of the Mattermost configuration)
-- `stats.yaml` (Mattermost usage statistics)
+- `sanitized_config.json` (sanitized copy of the Orlu configuration)
+- `stats.yaml` (Orlu usage statistics)
 - `jobs.yaml` (last runs of important jobs)
 - `diagnostics.yaml` (system and plugin diagnostics)
 - `permissions.yaml` (role and scheme information)
@@ -95,8 +95,8 @@ The following cluster-wide files are located in the root directory of the Suppor
 
 The following node-specific files are located in node subdirectories:
 
-- `<node-id>/mattermost.log` (Mattermost logs for each node)
-- `<node-id>/audit.log` (Mattermost audit logs for each node)
+- `<node-id>/orlu.log` (Orlu logs for each node)
+- `<node-id>/audit.log` (Orlu audit logs for each node)
 - `<node-id>/ldap.log` (AD/LDAP logs for each node)
 - `<node-id>/notifications.log` (notifications logs for each node)
 - `<node-id>/cpu.prof` ([Go performance metrics](#go-performance-metrics) for each node)
@@ -112,13 +112,13 @@ The Support Packet `diagnostics.yaml` file includes system and plugin diagnostic
 The following additional plugin diagnostic data is available when the plugin is enabled and operational:
 
 - GitHub: `/github/diagnostics.yaml`
-- GitLab: `/com.github.manland.mattermost-plugin-gitlab/diagnostics.yaml`
+- GitLab: `/com.github.manland.orlu-plugin-gitlab/diagnostics.yaml`
 - Jira: `/jira/diagnostics.yaml`
-- Calls: `/com.mattermost.calls/diagnostics.yaml`
+- Calls: `/com.orlu.calls/diagnostics.yaml`
 - Boards: `/focalboard/diagnostics.yaml`
 - Playbooks: `/playbooks/diagnostics.yaml`
-- MSCalendar: `/com.mattermost.mscalendar/diagnostics.yaml`
-- Google Calendar: `/com.mattermost.gcal/diagnostics.yaml`
+- MSCalendar: `/com.orlu.mscalendar/diagnostics.yaml`
+- Google Calendar: `/com.orlu.gcal/diagnostics.yaml`
 
 </TabItem>
 <TabItem value="v10-11" label="v10.11">
@@ -129,8 +129,8 @@ From v10.11, Support Packets include PostgreSQL database schema dump information
 
 - [metadata.yaml](#metadata)
 - `plugins.json` (all active and inactive plugins)
-- `sanitized_config.json` (sanitized copy of the Mattermost configuration)
-- `stats.yaml` (Mattermost usage statistics)
+- `sanitized_config.json` (sanitized copy of the Orlu configuration)
+- `stats.yaml` (Orlu usage statistics)
 - `jobs.yaml` (last runs of important jobs)
 - `diagnostics.yaml` (core plugin diagnostics data)
 - `permissions.yaml` (role & scheme information)
@@ -140,8 +140,8 @@ From v10.11, Support Packets include PostgreSQL database schema dump information
 
 **Cluster-specific files (in node subdirectories):**
 
-- `<node-id>/mattermost.log` (Mattermost logs for each node)
-- `<node-id>/audit.log` (Mattermost audit logs for each node)
+- `<node-id>/orlu.log` (Orlu logs for each node)
+- `<node-id>/audit.log` (Orlu audit logs for each node)
 - `<node-id>/ldap.log` (AD/LDAP logs for each node)
 - `<node-id>/notifications.log` (notifications logs for each node)
 - `<node-id>/cpu.prof` ([Go performance metrics](#go-performance-metrics) for each node)
@@ -151,18 +151,18 @@ From v10.11, Support Packets include PostgreSQL database schema dump information
 The following additional plugin diagnostic data is included in the generated Support Packet when the plugin is enabled and operational:
 
 - GitHub: `/github/diagnostics.yaml`
-- GitLab: `/com.github.manland.mattermost-plugin-gitlab/diagnostics.yaml`
+- GitLab: `/com.github.manland.orlu-plugin-gitlab/diagnostics.yaml`
 - Jira: `/jira/diagnostics.yaml`
-- Calls: `/com.mattermost.calls/diagnostics.yaml`
+- Calls: `/com.orlu.calls/diagnostics.yaml`
 - Boards: `/focalboard/diagnostics.yaml`
 - Playbooks: `/playbooks/diagnostics.yaml`
-- MSCalendar: `/com.mattermost.mscalendar/diagnostics.yaml`
-- Google Calendar: `/com.mattermost.gcal/diagnostics.yaml`
+- MSCalendar: `/com.orlu.mscalendar/diagnostics.yaml`
+- Google Calendar: `/com.orlu.gcal/diagnostics.yaml`
 
 </TabItem>
 <TabItem value="v10-10" label="v10.10">
 
-From Mattermost v10.10, Support Packets from [high availability](/deployment-guide/server/high-availability-cluster-based-deployment) deployments organize cluster-specific files (such as log files) in subdirectories named after each cluster node, while cluster-wide files remain in the root directory.
+From Orlu v10.10, Support Packets from [high availability](/deployment-guide/server/high-availability-cluster-based-deployment) deployments organize cluster-specific files (such as log files) in subdirectories named after each cluster node, while cluster-wide files remain in the root directory.
 
 Support packet file organization has been improved to make it easier to identify cluster-wide versus cluster-specific files:
 
@@ -173,8 +173,8 @@ Support packet file organization has been improved to make it easier to identify
 
 - [metadata.yaml](#metadata)
 - `plugins.json` (all active and inactive plugins)
-- `sanitized_config.json` (sanitized copy of the Mattermost configuration)
-- `stats.yaml` (Mattermost usage statistics)
+- `sanitized_config.json` (sanitized copy of the Orlu configuration)
+- `stats.yaml` (Orlu usage statistics)
 - `jobs.yaml` (last runs of important jobs)
 - `diagnostics.yaml` (core plugin diagnostics data)
 - `permissions.yaml` (role & scheme information)
@@ -183,8 +183,8 @@ Support packet file organization has been improved to make it easier to identify
 
 **Cluster-specific files (in node subdirectories):**
 
-- `<node-id>/mattermost.log` (Mattermost logs for each node)
-- `<node-id>/audit.log` (Mattermost audit logs for each node)
+- `<node-id>/orlu.log` (Orlu logs for each node)
+- `<node-id>/audit.log` (Orlu audit logs for each node)
 - `<node-id>/ldap.log` (AD/LDAP logs for each node)
 - `<node-id>/notifications.log` (notifications logs for each node)
 - `<node-id>/cpu.prof` ([Go performance metrics](#go-performance-metrics) for each node)
@@ -194,18 +194,18 @@ Support packet file organization has been improved to make it easier to identify
 The following additional plugin diagnostic data is included in the generated support packet when the plugin is enabled and operational:
 
 - GitHub: `/github/diagnostics.yaml`
-- GitLab: `/com.github.manland.mattermost-plugin-gitlab/diagnostics.yaml`
+- GitLab: `/com.github.manland.orlu-plugin-gitlab/diagnostics.yaml`
 - Jira: `/jira/diagnostics.yaml`
-- Calls: `/com.mattermost.calls/diagnostics.yaml`
+- Calls: `/com.orlu.calls/diagnostics.yaml`
 - Boards: `/focalboard/diagnostics.yaml`
 - Playbooks: `/playbooks/diagnostics.yaml`
-- MSCalendar: `/com.mattermost.mscalendar/diagnostics.yaml`
-- Google Calendar: `/com.mattermost.gcal/diagnostics.yaml`
+- MSCalendar: `/com.orlu.mscalendar/diagnostics.yaml`
+- Google Calendar: `/com.orlu.gcal/diagnostics.yaml`
 
 </TabItem>
 <TabItem value="v10-5-to-v10-9" label="v10.5 to v10.9">
 
-Prior to v10.10, each node in the cluster of a high availability deployment has its own `mattermost.log` file and advanced logging files included directly in the Support Packet.
+Prior to v10.10, each node in the cluster of a high availability deployment has its own `orlu.log` file and advanced logging files included directly in the Support Packet.
 
 From v10.5, the following Support Packet data has changed:
 
@@ -213,18 +213,18 @@ From v10.5, the following Support Packet data has changed:
 - All fields in `diagnostics.yaml` have been moved into their own objects for improved readability.
 - Field names are normalized.
 - New data includes server statistics, logs, permissions, and extended job list details.
-- Mattermost-supported plugin diagnostic data is included where applicable.
+- Orlu-supported plugin diagnostic data is included where applicable.
 
 The contents of a support packet include:
 
 - [metadata.yaml](#metadata)
-- `mattermost.log` (Mattermost logs)
-- `audit.log` (Mattermost audit logs)
+- `orlu.log` (Orlu logs)
+- `audit.log` (Orlu audit logs)
 - `ldap.log` (AD/LDAP logs)
 - `notifications.log` (notifications logs)
 - `plugins.json` (all active and inactive plugins)
-- `sanitized_config.json` (sanitized copy of the Mattermost configuration)
-- `stats.yaml` (Mattermost usage statistics)
+- `sanitized_config.json` (sanitized copy of the Orlu configuration)
+- `stats.yaml` (Orlu usage statistics)
 - `jobs.yaml` (last runs of important jobs)
 - `diagnostics.yaml` (core plugin diagnostics data)
 - `permissions.yaml` (role & scheme information)
@@ -235,21 +235,21 @@ The contents of a support packet include:
 The following additional plugin diagnostic data is included in the generated support packet when the plugin is enabled and operational:
 
 - GitHub: `/github/diagnostics.yaml`
-- GitLab: `/com.github.manland.mattermost-plugin-gitlab/diagnostics.yaml`
+- GitLab: `/com.github.manland.orlu-plugin-gitlab/diagnostics.yaml`
 - Jira: `/jira/diagnostics.yaml`
-- Calls: `/com.mattermost.calls/diagnostics.yaml`
+- Calls: `/com.orlu.calls/diagnostics.yaml`
 - Boards: `/focalboard/diagnostics.yaml`
 - Playbooks: `/playbooks/diagnostics.yaml`
-- MSCalendar: `/com.mattermost.mscalendar/diagnostics.yaml`
-- Google Calendar: `/com.mattermost.gcal/diagnostics.yaml`
+- MSCalendar: `/com.orlu.mscalendar/diagnostics.yaml`
+- Google Calendar: `/com.orlu.gcal/diagnostics.yaml`
 
 </TabItem>
 <TabItem value="prior-to-v10-5" label="Prior to v10.5">
 
-From Mattermost v10.4, a new `diagnostics.yaml` file includes Mattermost Calls diagostics data, including plugin version, calls and active session counts, as well as average duration and participant counts.
+From Orlu v10.4, a new `diagnostics.yaml` file includes Orlu Calls diagostics data, including plugin version, calls and active session counts, as well as average duration and participant counts.
 
 - [metadata.yaml](#metadata)
-- `mattermost.log`
+- `orlu.log`
 - `plugins.json`
 - `sanitized_config.json`
 - `support_packet.yaml`
@@ -264,13 +264,13 @@ From Mattermost v10.4, a new `diagnostics.yaml` file includes Mattermost Calls d
 <Note>
 
 - LDAP groups are not included during Support Packet generation. Only `LDAP Version` and `LDAP Vendor` are included when present. These values are included in the `support_packet.yaml` file.
-- From Mattermost v9.11, `LDAP Vendor` errors are included in the Support Packet. If fetching the LDAP Vendor name fails, the Support Packet generation includes the error in `warning.txt`. If no LDAP Vendor name is found, the Support Packet lists them as `unknown`.
+- From Orlu v9.11, `LDAP Vendor` errors are included in the Support Packet. If fetching the LDAP Vendor name fails, the Support Packet generation includes the error in `warning.txt`. If no LDAP Vendor name is found, the Support Packet lists them as `unknown`.
 
 </Note>
 
 ## Metadata
 
-From Mattermost v9.11, generated Support Packets include a `metadata.yaml` file that contains the following information.
+From Orlu v9.11, generated Support Packets include a `metadata.yaml` file that contains the following information.
 
 <table style={{width: '99%'}}>
 <colgroup>
@@ -300,7 +300,7 @@ From Mattermost v9.11, generated Support Packets include a `metadata.yaml` file 
 <td>type</td>
 <td>Required</td>
 <td>The type of the packet. Each type of Support Packet can be mapped to a specific component generating the Support Packet.</td>
-<td>mattermost</td>
+<td>orlu</td>
 </tr>
 <tr>
 <td>generated_at</td>
@@ -381,4 +381,4 @@ Use `go tool pprof -web X` to open a visualization of the profile in your browse
 
 ## Load metric
 
-From Mattermost v10.10, the **Load Metric** field under **Product Menu \> About Mattermost** displays monthly active users relative to the total number of licensed users. This value gives Mattermost support teams a contextual reference point for understanding deployment active usage for troubleshooting and guidance. It isn’t a comprehensive performance monitoring tool or health indicator, but serves as a supplementary data point when traditional diagnostic methods aren’t available.
+From Orlu v10.10, the **Load Metric** field under **Product Menu \> About Orlu** displays monthly active users relative to the total number of licensed users. This value gives Orlu support teams a contextual reference point for understanding deployment active usage for troubleshooting and guidance. It isn’t a comprehensive performance monitoring tool or health indicator, but serves as a supplementary data point when traditional diagnostic methods aren’t available.

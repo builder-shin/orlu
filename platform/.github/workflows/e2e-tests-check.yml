@@ -83,5 +83,5 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           IMAGE_TAG: ${{ steps.check.outputs.image_tag }}
         run: |
-          echo "Triggering E2E tests for PR #${PR_NUMBER} with mattermostdevelopment/mattermost-enterprise-edition:${IMAGE_TAG}"
+          echo "Triggering E2E tests for PR #${PR_NUMBER} with orludevelopment/orlu-enterprise-edition:${IMAGE_TAG}"
           gh workflow run e2e-tests-ci.yml --field pr_number="${PR_NUMBER}"

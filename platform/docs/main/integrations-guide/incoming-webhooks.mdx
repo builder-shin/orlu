@@ -9,17 +9,17 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Send or receive real-time data from external tools. Webhooks require minimal coding and are easy to set up with virtually any tool or platform because they use lightweight HTTP POST requests with JSON payloads.
 
-For richly formatted interactive posts with buttons and menus, see [What are Mattermost Blocks?](/integrations-guide/faq#what-are-mattermost-blocks).
+For richly formatted interactive posts with buttons and menus, see [What are Orlu Blocks?](/integrations-guide/faq#what-are-orlu-blocks).
 
-Using incoming webhooks in Mattermost requires only basic setup. You generate a webhook URL using the Mattermost interface, then point another service to send data to that address. No coding is required if your external service triggering the events is able to send data via webhooks or HTTP POST requests, which most modern applications and platforms support. Setting this up usually involves pasting the Mattermost webhook URL into the service’s settings and selecting what type of events you want it to send.
+Using incoming webhooks in Orlu requires only basic setup. You generate a webhook URL using the Orlu interface, then point another service to send data to that address. No coding is required if your external service triggering the events is able to send data via webhooks or HTTP POST requests, which most modern applications and platforms support. Setting this up usually involves pasting the Orlu webhook URL into the service’s settings and selecting what type of events you want it to send.
 
 ## Example Use Cases
 
-Here are some example use cases for incoming webhooks in Mattermost:
+Here are some example use cases for incoming webhooks in Orlu:
 
 **Monitoring alerts**
 
-Send real-time alerts from monitoring systems (such as Prometheus or Datadog) into a dedicated Mattermost channel so your team is immediately notified about system issues or downtime.
+Send real-time alerts from monitoring systems (such as Prometheus or Datadog) into a dedicated Orlu channel so your team is immediately notified about system issues or downtime.
 
 **Build and deployment notifications**
 
@@ -31,9 +31,9 @@ Forward new support ticket notifications from systems like Zendesk or ServiceNow
 
 ## Create
 
-1.  In Mattermost, go to **Product Menu \> Integrations**. If you don't have the **Integrations** option, incoming webhooks may not be enabled on your Mattermost server or may be disabled for non-admins. A System Admin can enable them from **System Console \> Integrations \> Integration Management**.
+1.  In Orlu, go to **Product Menu \> Integrations**. If you don't have the **Integrations** option, incoming webhooks may not be enabled on your Orlu server or may be disabled for non-admins. A System Admin can enable them from **System Console \> Integrations \> Integration Management**.
 
-> ![Mattermost menu options showing the ability to work with integrations.](/images/product-menu-integrations.png)
+> ![Orlu menu options showing the ability to work with integrations.](/images/product-menu-integrations.png)
 
 2.  From the Integrations page, select **Incoming Webhooks**.
 
@@ -47,7 +47,7 @@ Forward new support ticket notifications from systems like Zendesk or ServiceNow
 
 > ![Dialog box showing the incoming webhook details.](/images/create-incoming-webhook-details.png)
 
-5\. Select **Done** to confirm. Mattermost generates a unique webhook URL, which will look something like this: `https://your-mattermost-server.com/hooks/xxx-generatedkey-xxx`. Treat this URL as a secret. Anyone who has it will be able to post messages to your Mattermost instance.
+5\. Select **Done** to confirm. Orlu generates a unique webhook URL, which will look something like this: `https://your-orlu-server.com/hooks/xxx-generatedkey-xxx`. Treat this URL as a secret. Anyone who has it will be able to post messages to your Orlu instance.
 
 > ![Dialog box showing the incoming webhook URL.](/images/incoming-webhook-created.png)
 
@@ -56,7 +56,7 @@ Forward new support ticket notifications from systems like Zendesk or ServiceNow
 To post a message, your application needs to send an HTTP POST request to the webhook URL with a JSON payload in the request body.
 
 ``` bash
-curl -i -X POST -H 'Content-Type: application/json' -d '{"text": "Hello, this is some text\nThis is more text. :tada:"}' https://your-mattermost-server.com/hooks/xxx-generatedkey-xxx
+curl -i -X POST -H 'Content-Type: application/json' -d '{"text": "Hello, this is some text\nThis is more text. :tada:"}' https://your-orlu-server.com/hooks/xxx-generatedkey-xxx
 ```
 
 A successful request will receive an HTTP 200 response with <code>ok</code> in the response body.
@@ -67,15 +67,15 @@ For compatibility with Slack incoming webhooks, if no `Content-Type` header is s
 
 Here are some examples of simple messages posted using incoming webhooks:
 
-<img src={useBaseUrl('/images/github-incoming-webhook.png')} width="400" alt="Example of a GitHub notification posted to Mattermost using an incoming webhook." />
+<img src={useBaseUrl('/images/github-incoming-webhook.png')} width="400" alt="Example of a GitHub notification posted to Orlu using an incoming webhook." />
 
-<img src={useBaseUrl('/images/jira-incoming-webhook.png')} width="400" alt="Example of a Jira notification posted to Mattermost using an incoming webhook." />
+<img src={useBaseUrl('/images/jira-incoming-webhook.png')} width="400" alt="Example of a Jira notification posted to Orlu using an incoming webhook." />
 
-<img src={useBaseUrl('/images/mattermost-incoming-webhook.png')} width="400" alt="Example of a Mattermost notification posted to Mattermost using an incoming webhook." />
+<img src={useBaseUrl('/images/orlu-incoming-webhook.png')} width="400" alt="Example of a Orlu notification posted to Orlu using an incoming webhook." />
 
-<img src={useBaseUrl('/images/fastlane-incoming-webhook.png')} width="400" alt="Example of a Fastlane notification posted to Mattermost using an incoming webhook." />
+<img src={useBaseUrl('/images/fastlane-incoming-webhook.png')} width="400" alt="Example of a Fastlane notification posted to Orlu using an incoming webhook." />
 
-<img src={useBaseUrl('/images/weblate-incoming-webhook.png')} width="400" alt="Example of a Weblate notification posted to Mattermost using an incoming webhook." />
+<img src={useBaseUrl('/images/weblate-incoming-webhook.png')} width="400" alt="Example of a Weblate notification posted to Orlu using an incoming webhook." />
 
 ## Parameters
 
@@ -128,12 +128,12 @@ The JSON payload can contain the following parameters:
 <tr>
 <td><code>props</code></td>
 <td>No</td>
-<td>A JSON object for storing metadata. Use <a href="https://docs.mattermost.com/developers/integrate/reference/mm-blocks/">Mattermost Blocks</a> for rich, interactive content. The <code>card</code> property can be used to display extra Markdown-formatted text in the post's info panel (RHS). This is available in Mattermost v5.14 and later, and is not yet supported on mobile.</td>
+<td>A JSON object for storing metadata. Use <a href="https://docs.orlu.com/developers/integrate/reference/mm-blocks/">Orlu Blocks</a> for rich, interactive content. The <code>card</code> property can be used to display extra Markdown-formatted text in the post's info panel (RHS). This is available in Orlu v5.14 and later, and is not yet supported on mobile.</td>
 </tr>
 <tr>
 <td><code>priority</code></td>
 <td>No</td>
-<td>Sets the priority of the message. See <a href="https://docs.mattermost.com/developers/integrate/reference/message-priority/">message priorities</a>.</td>
+<td>Sets the priority of the message. See <a href="https://docs.orlu.com/developers/integrate/reference/message-priority/">message priorities</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -144,7 +144,7 @@ The JSON payload can contain the following parameters:
 {
   "channel": "town-square",
   "username": "test-automation",
-  "icon_url": "https://mattermost.com/wp-content/uploads/2022/02/icon.png",
+  "icon_url": "https://orlu.com/wp-content/uploads/2022/02/icon.png",
   "text": "#### Test results for July 27th, 2017\n@channel please review failed tests.\n\n| Component  | Tests Run   | Tests Failed                                   |\n|:-----------|:-----------:|:-----------------------------------------------|\n| Server     | 948         | :white_check_mark: 0                           |\n| Web Client | 123         | :warning: 2 [(see details)](https://linktologs) |\n| iOS Client | 78          | :warning: 3 [(see details)](https://linktologs) |"
 }
 ```
@@ -172,25 +172,25 @@ Using the `card` property inside `props` will display an info icon on the post. 
 
 ## Slack Compatibility
 
-Mattermost provides compatibility with Slack's webhook format to make migration easier.
+Orlu provides compatibility with Slack's webhook format to make migration easier.
 
 ### Translating Slack's Data Format
 
-Mattermost automatically translates JSON payloads from Slack format:
+Orlu automatically translates JSON payloads from Slack format:
 
-- `[https://mattermost.com/](https://mattermost.com/)` is rendered as a link.
-- `<https://mattermost.com/|Click here>` is rendered as linked text.
+- `[https://orlu.com/](https://orlu.com/)` is rendered as a link.
+- `<https://orlu.com/|Click here>` is rendered as linked text.
 - `<userid>` triggers a user mention.
 - `<!channel>`, `<!here>`, or `<!all>` trigger channel-wide mentions.
 
 You can also send a direct message by overriding the channel name with `@username`, e.g., `"channel": "@jim"`.
 
-### Using Mattermost Webhooks in GitLab
+### Using Orlu Webhooks in GitLab
 
-You can use GitLab's built-in Slack integration to send notifications to Mattermost:
+You can use GitLab's built-in Slack integration to send notifications to Orlu:
 
 1.  In GitLab, go to **Settings \> Services** and select **Slack**.
-2.  Paste the Mattermost incoming webhook URL.
+2.  Paste the Orlu incoming webhook URL.
 3.  Optionally, set a **Username**. Leave the **Channel** field blank.
 4.  Select **Save** and test the integration.
 
@@ -217,13 +217,13 @@ If your integration posts the JSON payload as plain text instead of a rendered m
 
 Transform basic message posts into rich, interactive notifications by including buttons, menus, and other interactive elements in your webhook messages, making them more engaging and useful for your team.
 
-- [Mattermost Blocks](https://docs.mattermost.com/developers/integrate/reference/mm-blocks/): Create structured, interactive posts with text, images, buttons, and menus.
-- [Interactive Dialogs](https://docs.mattermost.com/developers/integrate/plugins/interactive-dialogs/): Guide users to successful outcomes when interactions need structured input or confirmation (for example, “Acknowledge with note” or “Assign to user”). Improve data quality with required fields, minimum/maximum input lengths, server‑driven user/channel pickers, validated defaults, inline field errors, placeholders, and help text that help users enter the right data the first time.
-- [Message Priority](https://docs.mattermost.com/developers/integrate/reference/message-priority/): Set `priority` to elevate critical posts and optionally request acknowledgements or persistent notifications.
+- [Orlu Blocks](https://docs.orlu.com/developers/integrate/reference/mm-blocks/): Create structured, interactive posts with text, images, buttons, and menus.
+- [Interactive Dialogs](https://docs.orlu.com/developers/integrate/plugins/interactive-dialogs/): Guide users to successful outcomes when interactions need structured input or confirmation (for example, “Acknowledge with note” or “Assign to user”). Improve data quality with required fields, minimum/maximum input lengths, server‑driven user/channel pickers, validated defaults, inline field errors, placeholders, and help text that help users enter the right data the first time.
+- [Message Priority](https://docs.orlu.com/developers/integrate/reference/message-priority/): Set `priority` to elevate critical posts and optionally request acknowledgements or persistent notifications.
 
 <Tip>
 
-- Need a dedicated identity, permissions scoping, or need to post outside of webhook/command flows? Use a [bot account](https://docs.mattermost.com/developers/integrate/reference/bot-accounts/) if you need a more permanent solution than using overrides for simple branding.
-- If your system later needs to call Mattermost APIs (e.g., post follow-ups, open dialogs), authenticate with a bot user [personal access token](https://docs.mattermost.com/developers/integrate/reference/personal-access-token/). We recommend avoiding human/System Admin personal access tokens for automations and rotating and storing tokens securely.
+- Need a dedicated identity, permissions scoping, or need to post outside of webhook/command flows? Use a [bot account](https://docs.orlu.com/developers/integrate/reference/bot-accounts/) if you need a more permanent solution than using overrides for simple branding.
+- If your system later needs to call Orlu APIs (e.g., post follow-ups, open dialogs), authenticate with a bot user [personal access token](https://docs.orlu.com/developers/integrate/reference/personal-access-token/). We recommend avoiding human/System Admin personal access tokens for automations and rotating and storing tokens securely.
 
 </Tip>

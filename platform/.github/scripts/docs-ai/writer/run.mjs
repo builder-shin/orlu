@@ -83,7 +83,7 @@ async function main() {
   const milestoneVersion = versionFromMilestone(milestoneTitle);
   if (!milestoneVersion) {
     console.error(
-      '[writer] no milestone version; pages will use "From Mattermost [NOT PRESENT — REQUIRES HUMAN JUDGMENT]"',
+      '[writer] no milestone version; pages will use "From Orlu [NOT PRESENT — REQUIRES HUMAN JUDGMENT]"',
     );
   }
 

@@ -2,7 +2,7 @@
 """
 .github/scripts/check_config_changes_ci.py
  
-CI script that detects notable changes across several Mattermost source files
+CI script that detects notable changes across several Orlu source files
 and appends structured release-note entries to the PR description.
  
 Checkers
@@ -17,7 +17,7 @@ All inputs come from environment variables set by the GitHub Actions workflow:
   PR_NUMBER        — pull request number
   BASE_SHA         — base commit SHA
   HEAD_SHA         — head commit SHA
-  REPO             — owner/repo  (e.g. mattermost/mattermost)
+  REPO             — owner/repo  (e.g. orlu/orlu)
   DEFAULT_BRANCH   — repository default branch (e.g. master); used to ignore
                      commits the PR head inherited from trunk when the GitHub
                      base was retargeted onto an older line of history
@@ -42,7 +42,7 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 PR_NUMBER    = int(os.environ["PR_NUMBER"]) if "PR_NUMBER" in os.environ else 0
 BASE_SHA     = os.environ.get("BASE_SHA", "")
 HEAD_SHA     = os.environ.get("HEAD_SHA", "")
-REPO         = os.environ.get("REPO", "mattermost/mattermost")
+REPO         = os.environ.get("REPO", "orlu/orlu")
 DEFAULT_BRANCH = os.environ.get("DEFAULT_BRANCH", "master")
  
 BASE_URL = "https://api.github.com"
@@ -425,7 +425,7 @@ def check_audit_events(patches: dict[str, str]) -> CheckResult:
 # ── Checker 4 — Dockerfile.buildenv (Go version) ──────────────────────────────
  
 # The Go version lives in the base image tag, e.g.:
-#   FROM mattermost/golang-bullseye:1.25.8@sha256:...
+#   FROM orlu/golang-bullseye:1.25.8@sha256:...
 _DOCKERFILE_PATH = "server/build/Dockerfile.buildenv"
 _IMAGE_VER_RE    = re.compile(r"^FROM \S+:([0-9]+\.[0-9]+(?:\.[0-9]+)?)")
  
@@ -565,7 +565,7 @@ def inject_note(body: str, note: str) -> str:
     Insert `note` using this priority order:
  
     1. INSIDE the ```release-note block, before its closing ```
-       (Mattermost convention — keeps everything in one place for reviewers)
+       (Orlu convention — keeps everything in one place for reviewers)
     2. After a recognised release-notes section header (## Release Notes, etc.)
     3. Fallback: append a new ## Release Notes section at the end
     """
@@ -573,7 +573,7 @@ def inject_note(body: str, note: str) -> str:
     if not note:
         return body
  
-    # 1. Mattermost-style ```release-note ... ``` block — inject INSIDE the fence.
+    # 1. Orlu-style ```release-note ... ``` block — inject INSIDE the fence.
     #    If the fence currently contains only a placeholder (NONE / N/A / ---),
     #    replace the placeholder rather than appending alongside it.
     release_note_block = re.search(
@@ -640,7 +640,7 @@ def load_env() -> None:
     PR_NUMBER = int(os.environ["PR_NUMBER"])
     BASE_SHA = os.environ["BASE_SHA"]
     HEAD_SHA = os.environ["HEAD_SHA"]
-    REPO = os.environ.get("REPO", "mattermost/mattermost")
+    REPO = os.environ.get("REPO", "orlu/orlu")
     DEFAULT_BRANCH = os.environ.get("DEFAULT_BRANCH", "master")
     HEADERS["Authorization"] = f"token {GITHUB_TOKEN}"
     reset_git_caches()

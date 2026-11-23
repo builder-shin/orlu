@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {execFile} from 'node:child_process';
@@ -12,8 +12,8 @@ import {GenericContainer, Wait} from 'testcontainers';
 import type {StartedNetwork, StartedTestContainer} from 'testcontainers';
 
 import {
-    MATTERMOST_ALIAS,
-    MATTERMOST_PORT,
+    ORLU_ALIAS,
+    ORLU_PORT,
     NGINX_ALIAS,
     NGINX_FIXED_HOST_PORT,
     NGINX_PORT,
@@ -141,7 +141,7 @@ function locationBlocks(backend: string): string {
 }
 
 function nginxConfig(ssl: boolean): string {
-    const backend = `http://${MATTERMOST_ALIAS}:${MATTERMOST_PORT}`;
+    const backend = `http://${ORLU_ALIAS}:${ORLU_PORT}`;
     const server = ssl
         ? `listen ${NGINX_SSL_PORT} ssl;
     ssl_certificate ${CERT_PATH};
@@ -150,7 +150,7 @@ function nginxConfig(ssl: boolean): string {
 
     return `
 # Resolves the backend at request time (not config-load time) so this container can start before
-# Mattermost is up.
+# Orlu is up.
 resolver 127.0.0.11 valid=10s;
 
 server {

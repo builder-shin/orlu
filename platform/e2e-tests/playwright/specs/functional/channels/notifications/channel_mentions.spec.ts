@@ -1,7 +1,7 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {duration, expect, test} from '@mattermost/playwright-lib';
+import {duration, expect, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify disabling "Ignore mentions" counts @channel, @here, and @all as mentions.

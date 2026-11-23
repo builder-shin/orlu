@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {IpcMainEvent} from 'electron';
@@ -86,7 +86,7 @@ export class ServerDropdownView {
         this.view.setBackgroundColor('#00000000');
         performanceMonitor.registerView('ServerDropdownView', this.view.webContents);
         ThemeManager.registerMainWindowView(this.view.webContents);
-        this.view.webContents.loadURL('mattermost-desktop://renderer/dropdown.html');
+        this.view.webContents.loadURL('orlu-desktop://renderer/dropdown.html');
 
         this.setOrderedServers();
         this.windowBounds = MainWindow.getBounds();

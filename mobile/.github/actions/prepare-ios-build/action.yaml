@@ -129,8 +129,8 @@ runs:
       id: intune-hash
       shell: bash
       run: |
-        if [ -e "libraries/@mattermost/intune/.git" ]; then
-          INTUNE_HASH=$(cd libraries/@mattermost/intune && git rev-parse --short HEAD)
+        if [ -e "libraries/@orlu/intune/.git" ]; then
+          INTUNE_HASH=$(cd libraries/@orlu/intune && git rev-parse --short HEAD)
           echo "hash=${INTUNE_HASH}" >> $GITHUB_OUTPUT
         else
           echo "hash=none" >> $GITHUB_OUTPUT
@@ -141,7 +141,7 @@ runs:
       with:
         path: |
           ios/Pods
-          libraries/@mattermost/intune/ios/Frameworks
+          libraries/@orlu/intune/ios/Frameworks
         key: ${{ runner.os }}-pods-v4-intune-${{ inputs.intune-enabled }}-${{ steps.intune-hash.outputs.hash }}-${{ hashFiles('ios/Podfile.lock') }}
         restore-keys: |
           ${{ runner.os }}-pods-v4-intune-${{ inputs.intune-enabled }}-${{ steps.intune-hash.outputs.hash }}-

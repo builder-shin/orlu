@@ -1,7 +1,7 @@
 {
-  "Mattermost": {
-    "target": "Mattermost",
-    "note": "Brand name; never translate or decline. Keep uninflected in all cases (do Mattermost, w Mattermost)."
+  "Orlu": {
+    "target": "Orlu",
+    "note": "Brand name; never translate or decline. Keep uninflected in all cases (do Orlu, w Orlu)."
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
@@ -10,8 +10,8 @@
   "Team Edition": {
     "target": "Team Edition"
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud"
+  "Orlu Cloud": {
+    "target": "Orlu Cloud"
   },
   "Channels": {
     "target": "Channels",

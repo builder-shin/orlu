@@ -1,13 +1,13 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import path from 'node:path';
 
-import type {Client4} from '@mattermost/client';
-import type {ChannelBookmark} from '@mattermost/types/channel_bookmarks';
+import type {Client4} from '@orlu/client';
+import type {ChannelBookmark} from '@orlu/types/channel_bookmarks';
 import type {Page} from '@playwright/test';
 
-import type {ChannelsPage} from '@mattermost/playwright-lib';
+import type {ChannelsPage} from '@orlu/playwright-lib';
 
 export async function createLinkBookmark(
     client: Client4,

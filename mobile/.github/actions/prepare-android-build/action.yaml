@@ -29,18 +29,18 @@ runs:
       if: ${{ inputs.sign == 'true' }}
       uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       with:
-        repository: mattermost/mattermost-mobile-private
-        token: ${{ env.MATTERMOST_BUILD_GH_TOKEN }}
-        path: ${{ github.workspace }}/mattermost-mobile-private
+        repository: orlu/orlu-mobile-private
+        token: ${{ env.ORLU_BUILD_GH_TOKEN }}
+        path: ${{ github.workspace }}/orlu-mobile-private
 
     - name: ci/append-keystore-to-android-build-for-signing
       if: ${{ inputs.sign == 'true' }}
       shell: bash
       run: |
         echo "::group::append-keystore-to-android-build-for-signing"
-        cp ${{ github.workspace }}/mattermost-mobile-private/android/${STORE_FILE} android/app/${STORE_FILE}
+        cp ${{ github.workspace }}/orlu-mobile-private/android/${STORE_FILE} android/app/${STORE_FILE}
         echo "" | tee -a android/gradle.properties > /dev/null
-        echo MATTERMOST_RELEASE_STORE_FILE=${STORE_FILE} | tee -a android/gradle.properties > /dev/null
+        echo ORLU_RELEASE_STORE_FILE=${STORE_FILE} | tee -a android/gradle.properties > /dev/null
         echo ${STORE_ALIAS} | tee -a android/gradle.properties > /dev/null
         echo ${STORE_PASSWORD} | tee -a android/gradle.properties > /dev/null
         echo "::endgroup::"

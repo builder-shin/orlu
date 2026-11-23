@@ -1,4 +1,4 @@
-// Copyright (c) 2015 Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015 Orlu, Inc. All Rights Reserved.
 // See License.txt for license information.
 
 package server
@@ -20,9 +20,9 @@ import (
 	throttled "gopkg.in/throttled/throttled.v1"
 	throttledStore "gopkg.in/throttled/throttled.v1/store"
 
-	"github.com/mattermost/mattermost-push-proxy/internal/version"
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/orlu/orlu-push-proxy/internal/version"
+	"github.com/orlu/orlu/server/public/model"
+	"github.com/orlu/orlu/server/public/shared/mlog"
 )
 
 const (
@@ -234,7 +234,7 @@ func (s *Server) Stop() {
 }
 
 func root(w http.ResponseWriter, r *http.Request) {
-	_, _ = w.Write([]byte("<html><body>Mattermost Push Proxy</body></html>"))
+	_, _ = w.Write([]byte("<html><body>Orlu Push Proxy</body></html>"))
 }
 
 func (s *Server) version(w http.ResponseWriter, _ *http.Request) {

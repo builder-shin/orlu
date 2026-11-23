@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import assert from 'node:assert/strict';
@@ -10,13 +10,13 @@ import {client, isHtmlInterstitialError, isPreConnectionFailure, PRE_CONNECTION_
 
 /**
  * Trimmed from a real failure body in PR 10050's 40b8e5ea run: Cloudflare answered the Detox
- * runners' API calls with its bot check instead of proxying to Mattermost. Kept verbatim in the
+ * runners' API calls with its bot check instead of proxying to Orlu. Kept verbatim in the
  * parts that matter, because the defect this file guards was a matcher that did not recognise
  * this exact markup — a paraphrased fixture would not have caught it.
  */
 const CHALLENGE_HTML = [
     '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">',
-    '<title>Mattermost captcha challenge</title></head><body>',
+    '<title>Orlu captcha challenge</title></head><body>',
     '<h1>Just a moment...</h1><h2>Enable JavaScript and cookies to continue</h2>',
     "<script>(function(){window._cf_chl_opt = {cFPWv: 'b'};})();</script>",
     '</body></html>',

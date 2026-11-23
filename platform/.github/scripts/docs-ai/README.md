@@ -68,7 +68,7 @@ router_hints: >               # when the router should select this persona
   Apply to administration, deployment and configuration content…
 ---
 
-You are a senior Mattermost system administrator…
+You are a senior Orlu system administrator…
 ```
 
 Every key is required except `code_signals`, which is required only with `impact` scope.
@@ -136,9 +136,9 @@ Opening a branch and PR needs a GitHub App (`DOCS_AI_APP_CLIENT_ID` /
 PRs it opens would not re-trigger `docs-review.yml`. Soft-skip when unset.
 
 When the merged PR has a milestone whose title contains `vMAJOR.MINOR`, that is the
-`From Mattermost vX.Y` version anchor. With no milestone, or a title that does not
+`From Orlu vX.Y` version anchor. With no milestone, or a title that does not
 parse, the draft still opens and uses
-`From Mattermost [NOT PRESENT — REQUIRES HUMAN JUDGMENT]` for a human to replace.
+`From Orlu [NOT PRESENT — REQUIRES HUMAN JUDGMENT]` for a human to replace.
 
 `docs-writer-merged-pr.yml`'s sync job also needs `DOCS_AI_BOT_LOGIN` (the App's
 `{slug}[bot]` login). Label flips run only when the closed PR's head repo is this

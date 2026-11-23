@@ -1,10 +1,10 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 /**
  * EMM managed-configuration control for the iOS simulator.
  *
- * `@mattermost/react-native-emm` reads the MDM payload from
+ * `@orlu/react-native-emm` reads the MDM payload from
  * `UserDefaults.standard["com.apple.configuration.managed"]` — the same key an MDM
  * (Intune, Jamf, ...) writes on an enrolled device. On a simulator that dictionary can be
  * seeded with `simctl spawn <udid> defaults write <bundle id> ...`, which exercises the
@@ -34,7 +34,7 @@ export type ManagedConfigInput = Partial<Record<
 
 // The Detox iOS app id. `.detoxrc.json` only carries the binary path; Maestro's
 // MAESTRO_APP_ID is the same value.
-const IOS_BUNDLE_ID = process.env.MM_E2E_IOS_BUNDLE_ID || 'com.mattermost.rnbeta';
+const IOS_BUNDLE_ID = process.env.MM_E2E_IOS_BUNDLE_ID || 'com.orlu.rnbeta';
 
 const simctlDefaults = (args: string[]): string => {
     return execFileSync('xcrun', ['simctl', 'spawn', device.id, 'defaults', ...args], {stdio: 'pipe'}).toString();

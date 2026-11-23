@@ -1,9 +1,9 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {Page} from '@playwright/test';
-import type {Client4} from '@mattermost/client';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Client4} from '@orlu/client';
+import type {UserProfile} from '@orlu/types/users';
 
 import {getRandomId, newTestPassword} from '../util';
 
@@ -16,7 +16,7 @@ export async function createUserWithAttributes(
     attributes: Record<string, string>,
 ): Promise<UserProfile> {
     const randomId = getRandomId();
-    // Ensure username starts with a letter (Mattermost requirement)
+    // Ensure username starts with a letter (Orlu requirement)
     const username = `user${randomId}`.toLowerCase();
 
     // Create user without attributes first

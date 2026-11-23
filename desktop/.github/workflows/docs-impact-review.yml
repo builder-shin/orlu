@@ -26,7 +26,7 @@ jobs:
       - name: Checkout documentation repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: mattermost/docs
+          repository: orlu/docs
           ref: master
           path: docs
           persist-credentials: false
@@ -54,7 +54,7 @@ jobs:
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
             ## Task
-            You are a documentation impact analyst for the Mattermost project. Your job is to determine whether a pull request to the **mattermost/desktop** repository requires updates to the public documentation hosted at https://docs.mattermost.com (source repo: mattermost/docs).
+            You are a documentation impact analyst for the Orlu project. Your job is to determine whether a pull request to the **orlu/desktop** repository requires updates to the public documentation hosted at https://docs.orlu.com (source repo: orlu/docs).
             ## Repository Layout
             The PR code is checked out at the workspace root. The documentation source is checked out at `./docs/source/` (RST files, Sphinx-based).
             <desktop_paths>
@@ -95,12 +95,12 @@ jobs:
             Each code change can impact multiple audiences. Identify all affected personas and prioritize by breadth of impact.
             <personas>
             ### System Administrator
-            Deploys, configures, and manages the Mattermost Desktop App across an organization.
+            Deploys, configures, and manages the Orlu Desktop App across an organization.
             - **Reads:** `administration-guide/`, `deployment-guide/`, `security-guide/`
             - **Cares about:** MSI/enterprise deployment, Group Policy / managed config, auto-update settings, certificate management, allowed origins, proxy configuration, push notification handling, silent install flags, system requirements (OS versions, Electron version)
             - **Impact signals:** changes to `src/main/autoupdate/`, `src/main/config/`, `src/main/certificateManager.ts`, `src/main/trustedOrigins.ts`, `src/common/config/`, `package.json` (Electron version bumps), new CLI flags or environment variables
             ### End User
-            Uses the Mattermost Desktop App daily for messaging and collaboration.
+            Uses the Orlu Desktop App daily for messaging and collaboration.
             - **Reads:** `end-user-guide/`, `get-help/`
             - **Cares about:** UI changes, keyboard shortcuts, notification behavior, system tray features, multi-server/tab management, spell check, screen sharing, deep link handling, accessibility changes
             - **Impact signals:** changes to `src/renderer/components/`, `src/main/windows/`, `src/main/tray/`, `src/main/notifications/`, `src/common/tabs/`
@@ -110,7 +110,7 @@ jobs:
             - **Cares about:** certificate pinning/management, trusted origin controls, protocol allowlists, preload script surface area, permissions requested from the OS, auto-update signing
             - **Impact signals:** changes to `src/main/certificateManager.ts`, `src/main/certificateStore.ts`, `src/main/trustedOrigins.ts`, `src/main/allowedProtocols.ts`, `src/preload/`
             ### Developer / Integrator
-            Builds integrations with or extensions for the Mattermost Desktop App.
+            Builds integrations with or extensions for the Orlu Desktop App.
             - **Reads:** `integrations-guide/`, developer docs
             - **Cares about:** IPC APIs exposed via preload, deep link protocol registration, custom URL schemes, desktop app JS bridge for plugins/integrations
             - **Impact signals:** changes to `src/preload/`, IPC channel definitions, custom protocol registration in `src/main/`

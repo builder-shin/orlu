@@ -1,6 +1,6 @@
 # iOS Simulator Setup Guide for AI Agents
 
-This guide documents the process for setting up and running the Mattermost Mobile app on an iOS simulator.
+This guide documents the process for setting up and running the Orlu Mobile app on an iOS simulator.
 
 ## Prerequisites Check
 
@@ -122,9 +122,9 @@ npm run ios -- --simulator="iPhone 16e"
 If `npm run ios` fails, run xcodebuild directly for clearer errors:
 
 ```bash
-xcodebuild -workspace ios/Mattermost.xcworkspace \
+xcodebuild -workspace ios/Orlu.xcworkspace \
   -configuration Debug \
-  -scheme Mattermost \
+  -scheme Orlu \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   2>&1 | grep -E "error:|fatal error"
 ```
@@ -135,7 +135,7 @@ If builds fail mysteriously, try a clean build:
 
 ```bash
 # Clean Xcode derived data
-rm -rf ~/Library/Developer/Xcode/DerivedData/Mattermost-*
+rm -rf ~/Library/Developer/Xcode/DerivedData/Orlu-*
 
 # Clean and reinstall pods
 cd ios
@@ -149,7 +149,7 @@ RCT_NEW_ARCH_ENABLED=0 arch -x86_64 pod install
 For complex build issues, open in Xcode for better debugging:
 
 ```bash
-open ios/Mattermost.xcworkspace
+open ios/Orlu.xcworkspace
 ```
 
 Then select your simulator target and press Cmd+B to build.

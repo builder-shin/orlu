@@ -7,14 +7,14 @@ import TabItem from '@theme/TabItem';
 
 <PlanAvailability slug="all-commercial" />
 
-Using a web browser, the desktop app, or the mobile app, you can [join a call](#join-a-call) or [start a call](#start-a-call), [share your screen](#share-your-screen), raise your hand, [react using emojis](#react-using-emojis) during a call, [chat in a thread](#chat-in-a-call), and continue working in Mattermost during a call.
+Using a web browser, the desktop app, or the mobile app, you can [join a call](#join-a-call) or [start a call](#start-a-call), [share your screen](#share-your-screen), raise your hand, [react using emojis](#react-using-emojis) during a call, [chat in a thread](#chat-in-a-call), and continue working in Orlu during a call.
 
 <Note>
 
-- All Mattermost customers can start, join, and participate in 1:1 audio calls with optional screen sharing.
-- For group calls up to 50 concurrent users, Mattermost Enterprise, Professional, or Mattermost Cloud is required.
+- All Orlu customers can start, join, and participate in 1:1 audio calls with optional screen sharing.
+- For group calls up to 50 concurrent users, Orlu Enterprise, Professional, or Orlu Cloud is required.
 - Enterprise customers can also [record calls](#record-a-call), enable [live text captions](/end-user-guide/collaborate/make-calls#live-captions-during-calls) during calls, and [transcribe recorded calls](#transcribe-recorded-calls). We recommend that Enterprise self-hosted customers looking for group calls beyond 50 concurrent users consider using the [dedicated RTCD service](/deployment-guide/calls/calls-deployment-guide).
-- Mattermost Cloud users can start calling right out of the box. For Mattermost self-hosted deployments, System admins need to enable and configure the plugin [using the System Console](/administration-guide/configure/plugins-configuration-settings#calls).
+- Orlu Cloud users can start calling right out of the box. For Orlu self-hosted deployments, System admins need to enable and configure the plugin [using the System Console](/administration-guide/configure/plugins-configuration-settings#calls).
 
 </Note>
 
@@ -31,10 +31,10 @@ To join a call, select **Join call** in a channel, group message, or direct mess
 
 </Tip>
 
-From Mattermost v9.4:
+From Orlu v9.4:
 
-- You can join the same call using a web browser, the desktop app, and the mobile app. You can mute, unmute, react, share your screen, and configure voice settings independently for each Mattermost client you're using. You'll appear multiple times as a call participant in the call widget when you join one call on multiple clients.
-- You'll see incoming call notifications for direct and group messages when a new call is started. Multiple calls will result in multiple incoming call notifications. If you're already in a call, and you receive a new incoming call notification, Mattermost prompts you to **Join** the incoming call, or dismiss the notification.
+- You can join the same call using a web browser, the desktop app, and the mobile app. You can mute, unmute, react, share your screen, and configure voice settings independently for each Orlu client you're using. You'll appear multiple times as a call participant in the call widget when you join one call on multiple clients.
+- You'll see incoming call notifications for direct and group messages when a new call is started. Multiple calls will result in multiple incoming call notifications. If you're already in a call, and you receive a new incoming call notification, Orlu prompts you to **Join** the incoming call, or dismiss the notification.
 
 ## Start a call
 
@@ -67,7 +67,7 @@ On iOS, audio will automatically come through a connected device. You can overri
 
 ## Call a phone number
 
-If your system admin has enabled outbound phone dialing for Calls, you can call a phone number from Mattermost using a web browser.
+If your system admin has enabled outbound phone dialing for Calls, you can call a phone number from Orlu using a web browser.
 
 ### Call a person's phone
 
@@ -75,10 +75,10 @@ You can call a person's phone when they have a phone number in their profile. Ph
 
 1.  Open a direct message with the person and select **Start call** in the channel header. Alternatively, select the person's name or profile picture to open their profile, then select the **Phone** icon.
 2.  Choose one of the following options:
-    - **Start an Audio Call** starts a Mattermost call in the direct message.
+    - **Start an Audio Call** starts a Orlu call in the direct message.
     - **Call** followed by the attribute name, such as **Call Mobile**, dials that phone number. Each of the person's phone numbers is listed as its own option, with the number shown below it.
 
-If the person has no phone number in their profile, or a call is already in progress in the direct message, the button starts a Mattermost call as usual. You can't call the phone numbers of bots or deactivated users.
+If the person has no phone number in their profile, or a call is already in progress in the direct message, the button starts a Orlu call as usual. You can't call the phone numbers of bots or deactivated users.
 
 ### Call any phone number
 
@@ -92,13 +92,13 @@ Phone calls take place in your direct message with the **Calls** bot. A call car
 <Note>
 
 - You can't place a phone call while you're in another call. Leave the current call first.
-- Your system admin can limit phone calls to members of specific teams, or to an approved list of numbers. If a call isn't permitted, Mattermost tells you when you try to dial.
+- Your system admin can limit phone calls to members of specific teams, or to an approved list of numbers. If a call isn't permitted, Orlu tells you when you try to dial.
 
 </Note>
 
 ## Host controls
 
-From Mattermost v9.9, and Mattermost mobile v2.17, call host controls are available and include the ability to [transfer host duties](#transfer-host-duties), [remove call participants](#remove-call-participants), [stop a screen share](#stop-a-screen-share), [mute or unmute participants](#mute-participants), [lower raised hands](#lower-raised-hands), and [end the call for everyone](#end-the-call-for-everyone).
+From Orlu v9.9, and Orlu mobile v2.17, call host controls are available and include the ability to [transfer host duties](#transfer-host-duties), [remove call participants](#remove-call-participants), [stop a screen share](#stop-a-screen-share), [mute or unmute participants](#mute-participants), [lower raised hands](#lower-raised-hands), and [end the call for everyone](#end-the-call-for-everyone).
 
 Host controls are available to call hosts and admins in both the call widget by selecting the **More** <img src={useBaseUrl('/img/ui/dots-horizontal_F01D8.svg')} alt="Use the More icon to access additional message options." className="theme-icon" /> icon next to a participant's name, and in the expanded the call window as hosts hover over a call participant in the list.
 
@@ -126,7 +126,7 @@ Lower a raised hand by accessing the host controls and selecting **Lower hand**.
 
 ### End the call for everyone
 
-From Mattermost v10.2 and mobile v2.19, call hosts who choose to leave a call are prompted to confirm whether they want to leave or end the call for all participants.
+From Orlu v10.2 and mobile v2.19, call hosts who choose to leave a call are prompted to confirm whether they want to leave or end the call for all participants.
 
 ## Share your screen
 
@@ -134,7 +134,7 @@ During a call, call participants can share their screen with other call particip
 
 <Note>
 
-Screensharing is available in the Mattermost desktop app or a web browser. The ability to screenshare using the mobile app isn't supported.
+Screensharing is available in the Orlu desktop app or a web browser. The ability to screenshare using the mobile app isn't supported.
 
 </Note>
 
@@ -146,7 +146,7 @@ To share your screen:
 
 ### Share audio during screen sharing
 
-From Mattermost Calls plugin v1.9.0, you can share audio along with your screen during screen sharing. To enable this feature, you must first turn on the **Share sound with screen** preference in your Calls settings by going to **Settings \> Plugin Preferences \> Calls**. This setting is stored locally on each client and is not synchronized across devices.
+From Orlu Calls plugin v1.9.0, you can share audio along with your screen during screen sharing. To enable this feature, you must first turn on the **Share sound with screen** preference in your Calls settings by going to **Settings \> Plugin Preferences \> Calls**. This setting is stored locally on each client and is not synchronized across devices.
 
 <Note>
 
@@ -191,7 +191,7 @@ A chat thread is created automatically for every new call.
 <Tabs>
 <TabItem value="web-desktop" label="Web/Desktop">
 
-Open the chat thread in the widget by selecting the **Gear** <img src={useBaseUrl('/img/ui/settings-outline_F08BB.svg')} alt="Use the Settings icon to customize your Mattermost user experience." className="theme-icon" /> icon, then select **Show chat thread**. Alternatively, expand the call window using the arrows in the top-right of the call widget. From there, select the chat icon to access the chat thread.
+Open the chat thread in the widget by selecting the **Gear** <img src={useBaseUrl('/img/ui/settings-outline_F08BB.svg')} alt="Use the Settings icon to customize your Orlu user experience." className="theme-icon" /> icon, then select **Show chat thread**. Alternatively, expand the call window using the arrows in the top-right of the call widget. From there, select the chat icon to access the chat thread.
 
 </TabItem>
 <TabItem value="mobile" label="Mobile">
@@ -208,7 +208,7 @@ Expand the call window using the arrows in the top-right of the active call bann
 
 <PlanAvailability slug="ent-plus" />
 
-From Mattermost v7.7, if you're the host of a meeting, you can record the call, unless your system admin has [disabled the host's ability to do so](/administration-guide/configure/plugins-configuration-settings#enable-call-recordings).
+From Orlu v7.7, if you're the host of a meeting, you can record the call, unless your system admin has [disabled the host's ability to do so](/administration-guide/configure/plugins-configuration-settings#enable-call-recordings).
 
 Call recordings include audio, any screen sharing during the call, and text transcriptions, when [enabled](/administration-guide/configure/plugins-configuration-settings#enable-call-transcriptions).
 
@@ -249,13 +249,13 @@ Alternatively, expand the call window using the arrows in the top-right of the a
 
 <PlanAvailability slug="ent-plus" />
 
-From Mattermost v9.7, and Mattermost mobile app v.2.16, all call participants can display real-time text captions by selecting the **More** <img src={useBaseUrl('/img/ui/dots-horizontal_F01D8.svg')} alt="Use the More icon to access additional message options." className="theme-icon" /> icon and **Show live captions** when the call is being recorded, and when [live captions are enabled](/administration-guide/configure/plugins-configuration-settings#enable-live-captions). Live captions can be helpful in cases where noise is preventing you from hearing the audio of participants clearly.
+From Orlu v9.7, and Orlu mobile app v.2.16, all call participants can display real-time text captions by selecting the **More** <img src={useBaseUrl('/img/ui/dots-horizontal_F01D8.svg')} alt="Use the More icon to access additional message options." className="theme-icon" /> icon and **Show live captions** when the call is being recorded, and when [live captions are enabled](/administration-guide/configure/plugins-configuration-settings#enable-live-captions). Live captions can be helpful in cases where noise is preventing you from hearing the audio of participants clearly.
 
-By default, live captions display in English. Your Mattermost system admin can [specify a different language for live captions](/administration-guide/configure/plugins-configuration-settings#live-captions-language) in the System Console.
+By default, live captions display in English. Your Orlu system admin can [specify a different language for live captions](/administration-guide/configure/plugins-configuration-settings#live-captions-language) in the System Console.
 
 <Note>
 
-- The ability to enable live captions during Mattermost calls is currently in [Beta](/administration-guide/manage/feature-labels#beta).
+- The ability to enable live captions during Orlu calls is currently in [Beta](/administration-guide/manage/feature-labels#beta).
 - Your system admin must enable [call recordings](/administration-guide/configure/plugins-configuration-settings#enable-call-recordings) to enable live captions.
 
 </Note>
@@ -264,7 +264,7 @@ By default, live captions display in English. Your Mattermost system admin can [
 
 <PlanAvailability slug="ent-plus" />
 
-From Mattermost v9.4, and Mattermost mobile app v.2.13, call recordings can include text captions, and a transcription text file can be generated, unless your system admin has [disabled the ability to transcribe call recordings](/administration-guide/configure/plugins-configuration-settings#enable-call-transcriptions).
+From Orlu v9.4, and Orlu mobile app v.2.13, call recordings can include text captions, and a transcription text file can be generated, unless your system admin has [disabled the ability to transcribe call recordings](/administration-guide/configure/plugins-configuration-settings#enable-call-transcriptions).
 
 When call recording stops, the transcription file is posted in the call thread as a TXT file attachment. It's available to all users in the channel both during the call, and after the call has ended. Additionally, users viewing the call recording can show or hide text captions using the Closed Captioning option in the video player.
 
@@ -279,11 +279,11 @@ When call recording stops, the transcription file is posted in the call thread a
 
 ### Can I set a ring tone for incoming calls?
 
-Yes! From Mattermost v8.0 and Calls v0.17.0, desktop app and web users can go to **Settings \> Notifications \> Desktop Notifications** to enable Mattermost to alert you to incoming calls through direct or group messages with a specific ring tone and a desktop notification, unless the system admin has [disabled your ability to do so](/administration-guide/configure/plugins-configuration-settings#enable-call-ringing).
+Yes! From Orlu v8.0 and Calls v0.17.0, desktop app and web users can go to **Settings \> Notifications \> Desktop Notifications** to enable Orlu to alert you to incoming calls through direct or group messages with a specific ring tone and a desktop notification, unless the system admin has [disabled your ability to do so](/administration-guide/configure/plugins-configuration-settings#enable-call-ringing).
 
 ### Is video supported?
 
-From Mattermost Calls plugin v1.12.0, experimental video support is available in direct message (DM) calls on the desktop and web apps. It's disabled by default; a system admin can enable it using the [Enable video calls in DMs (Experimental)](/administration-guide/configure/plugins-configuration-settings#enable-video-calls-in-dms-experimental) plugin setting in the System Console. The following limitations apply:
+From Orlu Calls plugin v1.12.0, experimental video support is available in direct message (DM) calls on the desktop and web apps. It's disabled by default; a system admin can enable it using the [Enable video calls in DMs (Experimental)](/administration-guide/configure/plugins-configuration-settings#enable-video-calls-in-dms-experimental) plugin setting in the System Console. The following limitations apply:
 
 - Video is available in DM calls only. All other calls continue to support voice calling and screen sharing only.
 - Video isn't available on the mobile app. Mobile users can't start a video call, and when they join a DM call that includes video, it behaves like an audio call — they hear voice and see shared screens, but don't see video.
@@ -295,34 +295,34 @@ No. Any member with sufficient permission to access the channel can join the cal
 
 ### Is there encryption?
 
-Media (audio/video) is encrypted using security standards as part of WebRTC. It's mainly a combination of DTLS and SRTP. It's not e2e encrypted in the sense that in the current design all media needs to go through Mattermost which acts as a media router and has complete access to it. Media is then encrypted back to the clients so it's secured during transit. In short: only the participant clients and the Mattermost server have access to unencrypted call data.
+Media (audio/video) is encrypted using security standards as part of WebRTC. It's mainly a combination of DTLS and SRTP. It's not e2e encrypted in the sense that in the current design all media needs to go through Orlu which acts as a media router and has complete access to it. Media is then encrypted back to the clients so it's secured during transit. In short: only the participant clients and the Orlu server have access to unencrypted call data.
 
 ### Are there any third-party services involved?
 
-The only external service used is Mattermost official STUN server (`stun.global.calls.mattermost.com`) which is configured as default. This is primarily used to find the public address of the Mattermost server. The only information sent to this service is the IP addresses of clients connecting as no other traffic goes through it. It can be removed in the System Console if you want to provide an `ICE Host Override` setting instead.
+The only external service used is Orlu official STUN server (`stun.global.calls.orlu.com`) which is configured as default. This is primarily used to find the public address of the Orlu server. The only information sent to this service is the IP addresses of clients connecting as no other traffic goes through it. It can be removed in the System Console if you want to provide an `ICE Host Override` setting instead.
 
 ## Troubleshooting
 
 ### My audio doesn't work when I join a call
 
-If you can hear the other participants in the call but they can't hear you, select the Gear icon <img src={useBaseUrl('/img/ui/settings-outline_F08BB.svg')} alt="Use the Settings icon to customize your Mattermost user experience." className="theme-icon" /> next to the call end button in the widget. From there, you can check and change your audio output and microphone settings. Select <img src={useBaseUrl('/img/ui/settings-outline_F08BB.svg')} alt="Use the Settings icon to customize your Mattermost user experience." className="theme-icon" /> again to close the menu. Alternatively, you can [manage your audio and microphone preferences](/end-user-guide/preferences/manage-your-plugin-preferences) in **Settings**.
+If you can hear the other participants in the call but they can't hear you, select the Gear icon <img src={useBaseUrl('/img/ui/settings-outline_F08BB.svg')} alt="Use the Settings icon to customize your Orlu user experience." className="theme-icon" /> next to the call end button in the widget. From there, you can check and change your audio output and microphone settings. Select <img src={useBaseUrl('/img/ui/settings-outline_F08BB.svg')} alt="Use the Settings icon to customize your Orlu user experience." className="theme-icon" /> again to close the menu. Alternatively, you can [manage your audio and microphone preferences](/end-user-guide/preferences/manage-your-plugin-preferences) in **Settings**.
 
 ### My call is disconnected after a few seconds
 
 This is usually a sign that the underlying UDP channel has not been established and the connection times out after ~10 seconds. When the connection has been established correctly an `rtc connected` line should appear in the client-side logs (JS console). There isn't a single solution as it depends on your infrastructure/deployment specifics. However, if you're a system or network admin, you may need to open up the UDP port or configure the network accordingly.
 
-### I can't screen share using Mattermost desktop on macOS
+### I can't screen share using Orlu desktop on macOS
 
-There's a known bug on macOS with some versions of Chrome (which is used by Mattermost desktop). If you've given screen sharing permissions to Mattermost desktop, and are still unable to screen share, do the following:
+There's a known bug on macOS with some versions of Chrome (which is used by Orlu desktop). If you've given screen sharing permissions to Orlu desktop, and are still unable to screen share, do the following:
 
-1.  Quit Mattermost.
+1.  Quit Orlu.
 2.  Open Terminal.
-3.  In the terminal, run: `tccutil reset ScreenCapture Mattermost.Desktop`
-4.  Restart Mattermost and start a call.
+3.  In the terminal, run: `tccutil reset ScreenCapture Orlu.Desktop`
+4.  Restart Orlu and start a call.
 5.  Select **Screen share** and give it permissions again.
-6.  Restart Mattermost again.
+6.  Restart Orlu again.
 
-If the issue persists please post on the Mattermost Community Server in the [Developer: Calls](https://community.mattermost.com/core/channels/developers-channel-call) channel to troubleshoot further.
+If the issue persists please post on the Orlu Community Server in the [Developer: Calls](https://community.orlu.com/core/channels/developers-channel-call) channel to troubleshoot further.
 
 ## Debugging
 
@@ -394,5 +394,5 @@ Open `about://webrtc` in the browser that you're using for the active call.
 
 Debug information is helpful to our community as there may be other community members having the same issue as you. We recommend that debug information be shared in either of the two options below:
 
-- Post in [Developers: Calls](https://community.mattermost.com/core/channels/developers-channel-call) channel: prefer this method when possible but keep in mind the channel is public.
-- Post in [Team: Calls](https://community.mattermost.com/private-core/channels/calls-team) channel: use this channel if posting sensitive information.
+- Post in [Developers: Calls](https://community.orlu.com/core/channels/developers-channel-call) channel: prefer this method when possible but keep in mind the channel is public.
+- Post in [Team: Calls](https://community.orlu.com/private-core/channels/calls-team) channel: use this channel if posting sensitive information.

@@ -4,7 +4,7 @@ migration_automation.py
  
 Triggered by GitHub Actions when a new .up.sql file lands on master.
  
-Each Mattermost migration ships as a pair of files: NNNNNN_slug.up.sql
+Each Orlu migration ships as a pair of files: NNNNNN_slug.up.sql
 (applied on upgrade) and NNNNNN_slug.down.sql (applied on rollback).  The
 workflow filters on .up.sql files only because:
   - The .up.sql is the canonical identifier for a new migration.
@@ -43,15 +43,15 @@ MODEL = "claude-sonnet-4-6"
  
 # The marketplace URL intentionally points to /main so the script always uses
 # the latest version of Ben Cooke's review-migration skill.  Any push to
-# mattermost-ai-marketplace/main WILL change the skill used by this workflow —
+# orlu-ai-marketplace/main WILL change the skill used by this workflow —
 # that is by design.  To pin to a specific revision instead, replace "main"
 # with a commit SHA (e.g. "/abc1234/plugins/...").
 MARKETPLACE_BASE = (
-    "https://raw.githubusercontent.com/mattermost/mattermost-ai-marketplace"
+    "https://raw.githubusercontent.com/orlu/orlu-ai-marketplace"
     "/main/plugins/review-migration/skills/review-migration"
 )
 MM_GUIDE_URL = (
-    "https://developers.mattermost.com/contribute/more-info/server/schema-migration-guide/"
+    "https://developers.orlu.com/contribute/more-info/server/schema-migration-guide/"
 )
  
 # Retry configuration
@@ -65,7 +65,7 @@ MIGRATION_PATH_RE = re.compile(
 )
  
 RELEASE_NOTES_SKILL = """
-You are helping a Mattermost release manager write database migration release notes.
+You are helping a Orlu release manager write database migration release notes.
  
 When given a migration review report, produce two things:
  
@@ -228,7 +228,7 @@ def run_review(
     reference_md: str,
     guide_text: str,
 ) -> str:
-    system = f"""You are a Mattermost database migration reviewer.
+    system = f"""You are a Orlu database migration reviewer.
  
 Your instructions (the review-migration skill):
 {skill_md}
@@ -236,7 +236,7 @@ Your instructions (the review-migration skill):
 Supplementary internal reference:
 {reference_md}
  
-Official Mattermost DB Migration Guide (source of truth for rules and lock types):
+Official Orlu DB Migration Guide (source of truth for rules and lock types):
 {guide_text[:12000]}
 """
     user = f"""Review this migration and produce the full report in the markdown
@@ -326,7 +326,7 @@ def main() -> None:
         )
         sys.exit(1)
  
-    print("Fetching Mattermost DB Migration Guide…")
+    print("Fetching Orlu DB Migration Guide…")
     try:
         guide_text = fetch_url(MM_GUIDE_URL)
     except Exception as e:

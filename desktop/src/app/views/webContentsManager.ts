@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {IpcMainEvent, IpcMainInvokeEvent} from 'electron';
@@ -6,7 +6,7 @@ import {ipcMain, nativeTheme, session} from 'electron';
 import isDev from 'electron-is-dev';
 import Joi from 'joi';
 
-import type {Theme} from '@mattermost/desktop-api';
+import type {Theme} from '@orlu/desktop-api';
 
 import popoutMenu from 'app/popoutMenu';
 import WebContentsEventManager from 'app/views/webContentEvents';
@@ -33,20 +33,20 @@ import {DEFAULT_CHANGELOG_LINK} from 'common/constants';
 import {Logger} from 'common/log';
 import ServerManager from 'common/servers/serverManager';
 import {ipcValidate, themeSchema} from 'common/Validator';
-import {ViewType, type MattermostView} from 'common/views/MattermostView';
+import {ViewType, type OrluView} from 'common/views/OrluView';
 import ViewManager from 'common/views/viewManager';
 import {flushCookiesStore} from 'main/app/utils';
 import PermissionsManager from 'main/security/permissionsManager';
 import ThemeManager from 'main/themeManager';
 import {openExternalSafely} from 'main/utils';
 
-import {MattermostWebContentsView} from './MattermostWebContentsView';
+import {OrluWebContentsView} from './OrluWebContentsView';
 
 const log = new Logger('WebContentsManager');
 
 export class WebContentsManager {
-    private webContentsViews: Map<string, MattermostWebContentsView>;
-    private webContentsIdToView: Map<number, MattermostWebContentsView>;
+    private webContentsViews: Map<string, OrluWebContentsView>;
+    private webContentsIdToView: Map<number, OrluWebContentsView>;
     private focusedWebContentsView?: string;
 
     constructor() {
@@ -92,7 +92,7 @@ export class WebContentsManager {
         return this.webContentsIdToView.get(webContentsId);
     };
 
-    getFocusedView = (): MattermostWebContentsView | undefined => {
+    getFocusedView = (): OrluWebContentsView | undefined => {
         if (!this.focusedWebContentsView) {
             return undefined;
         }
@@ -107,8 +107,8 @@ export class WebContentsManager {
         });
     };
 
-    createView = (view: MattermostView, parentWindow: BaseWindow): MattermostWebContentsView => {
-        const webContentsView = new MattermostWebContentsView(view, {webPreferences: {spellcheck: Config.useSpellChecker}}, parentWindow.browserWindow);
+    createView = (view: OrluView, parentWindow: BaseWindow): OrluWebContentsView => {
+        const webContentsView = new OrluWebContentsView(view, {webPreferences: {spellcheck: Config.useSpellChecker}}, parentWindow.browserWindow);
         webContentsView.getWebContentsView().webContents.on('focus', () => {
             this.focusedWebContentsView = view.id;
         });
@@ -140,7 +140,7 @@ export class WebContentsManager {
         view?.reload(view.currentURL);
     };
 
-    private addViewToMap = (view: MattermostWebContentsView): void => {
+    private addViewToMap = (view: OrluWebContentsView): void => {
         log.debug('addViewToMap', {viewId: view.id, webContentsId: view.webContentsId});
 
         this.webContentsViews.set(view.id, view);
@@ -196,7 +196,7 @@ export class WebContentsManager {
         this.setLoggedIn(view, loggedIn);
     };
 
-    private setLoggedIn = (view: MattermostWebContentsView, loggedIn: boolean) => {
+    private setLoggedIn = (view: OrluWebContentsView, loggedIn: boolean) => {
         ServerManager.setLoggedIn(view.serverId, loggedIn);
         if (!loggedIn) {
             const primaryView = ViewManager.getPrimaryView(view.serverId);

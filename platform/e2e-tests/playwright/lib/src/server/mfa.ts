@@ -1,9 +1,9 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {createHmac} from 'node:crypto';
 
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 
 function base32Decode(secret: string): Buffer {
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';

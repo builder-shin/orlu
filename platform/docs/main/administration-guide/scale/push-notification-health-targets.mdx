@@ -3,11 +3,11 @@ title: "Push notification health targets"
 ---
 <PlanAvailability slug="entry-ent" />
 
-When using the [Mattermost Notification Health](https://grafana.com/grafana/dashboards/21305-mattermost-notification-health) Grafana dashboard to track different types of notifications sent from Mattermost, we recommend adhering to the following mobile push notification health targets to ensure a performant production deployment of Mattermost.
+When using the [Orlu Notification Health](https://grafana.com/grafana/dashboards/21305-orlu-notification-health) Grafana dashboard to track different types of notifications sent from Orlu, we recommend adhering to the following mobile push notification health targets to ensure a performant production deployment of Orlu.
 
 <Note>
 
-- Accessing and enabling Mattermost Notification Health Monitoring requires `MetricsSettings.Enable` set to `true`.
+- Accessing and enabling Orlu Notification Health Monitoring requires `MetricsSettings.Enable` set to `true`.
 - `MetricsSettings.EnableNotificationMetrics` must be enabled in the [Performance Monitoring](/administration-guide/configure/environment-configuration-settings#enable-notification-monitoring) configuration.
 - System admins can [disable notification monitoring data collection](/administration-guide/configure/site-configuration-settings#enable-notification-monitoring) through the System Console.
 
@@ -25,7 +25,7 @@ Monitor this delivery rate to ensure that users are receiving their notification
 
 The **Push Notifications Errors by Reason** panel is a critical tool for maintaining the reliability and effectiveness of the push notification system. These values provide a breakdown of the errors encountered when sending push notifications, categorized by the specific reason for each error.
 
-This information helps admins to pinpoint common problems affecting push notification delivery, diagnose and fix issues more efficiently, detect patterns and trends, identify intermittent issues before they become more serious, and enhance the overall user experience with the Mattermost platform.
+This information helps admins to pinpoint common problems affecting push notification delivery, diagnose and fix issues more efficiently, detect patterns and trends, identify intermittent issues before they become more serious, and enhance the overall user experience with the Orlu platform.
 
 Missing profile errors are generally safe to ignore. However, if you see occurences of this error increase, verify logs for `push_proxy_send_error`.
 
@@ -51,19 +51,19 @@ Closer alignment between the send and acknowledge lines in this graph indicates 
 
 ## Total Acked Push Notifications
 
-The **Total Acked Push Notifications** value indicates the total number of push notifications that have been acknowledged by mobile devices. This metric helps admins understand how many push notifications sent from the Mattermost server were successfully received and acknowledged by mobile devices. It's an important indicator of the reliability and effectiveness of the push notification system, as it ensures that messages are being delivered and received as intended. Any value over 80% is considered normal.
+The **Total Acked Push Notifications** value indicates the total number of push notifications that have been acknowledged by mobile devices. This metric helps admins understand how many push notifications sent from the Orlu server were successfully received and acknowledged by mobile devices. It's an important indicator of the reliability and effectiveness of the push notification system, as it ensures that messages are being delivered and received as intended. Any value over 80% is considered normal.
 
-![The Total Acked Push Notifications value helps admins understand how many push notifications sent from the Mattermost server were successfully received and acknowledged by mobile devices.](/images/total-acked-push-notifications.png)
+![The Total Acked Push Notifications value helps admins understand how many push notifications sent from the Orlu server were successfully received and acknowledged by mobile devices.](/images/total-acked-push-notifications.png)
 
 There are several scenarios where notifications may not be acknowledged which cover the remaining ~10-20% of notifications, as follows:
 
 Servers removed without users logging out
 
-- When a server is removed from the mobile app, and you can no longer contact the server using the mobile app, the server never logs the user session out. Therefore, Mattermost continues to send notifications to the mobile device. These sent notifications, can't be acknowledged because Mattermost would be missing the information about the server URL.
+- When a server is removed from the mobile app, and you can no longer contact the server using the mobile app, the server never logs the user session out. Therefore, Orlu continues to send notifications to the mobile device. These sent notifications, can't be acknowledged because Orlu would be missing the information about the server URL.
 
 iOS notifications are disabled
 
-- When notifications are disabled on iOS devices, notifications aren't processed by the mobile app. Therefore, we cannot acknowledge those notifications. Mattermost tracks whether the device has notifications disabled, but this information is only updated when the app starts. So any change without re-starting the app can lead to notifications not being acknowledged.
+- When notifications are disabled on iOS devices, notifications aren't processed by the mobile app. Therefore, we cannot acknowledge those notifications. Orlu tracks whether the device has notifications disabled, but this information is only updated when the app starts. So any change without re-starting the app can lead to notifications not being acknowledged.
 
 Notifications are dropped at the Push Notification Service
 

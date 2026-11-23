@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {execFile} from 'node:child_process';
@@ -51,7 +51,7 @@ export async function stopNetwork(): Promise<void> {
     const network = startedNetwork;
     startedNetwork = undefined;
 
-    // A container a worker process swapped in via restartMattermostContainer() (a different OS
+    // A container a worker process swapped in via restartOrluContainer() (a different OS
     // process, invisible to this one) can still be mid-detach from the network at this exact
     // moment, which Docker reports as "has active endpoints". Ryuk removes the network anyway
     // once that settles, so retry briefly rather than surfacing a scary but harmless error.

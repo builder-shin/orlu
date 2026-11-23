@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {
@@ -18,7 +18,7 @@ import type {
     ServiceSettings,
     SSOSettings,
     TeamSettings,
-} from '@mattermost/types/config';
+} from '@orlu/types/config';
 
 import {testConfig} from '@/test_config';
 
@@ -67,7 +67,7 @@ const onPremServerConfig = (): Partial<TestAdminConfig> => {
             ClusterName: testConfig.haClusterName,
         },
         EmailSettings: {
-            FeedbackName: 'Mattermost',
+            FeedbackName: 'Orlu',
             PushNotificationServer: testConfig.pushNotificationServer,
             EnableSignUpWithEmail: true,
             EnableSignInWithEmail: true,

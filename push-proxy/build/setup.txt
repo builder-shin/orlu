@@ -16,7 +16,7 @@ sudo stop matter-push-proxy
 rm -f matter-push-proxy.tar.gz
 rm -rf ~/matter-push-proxy
 
-wget https://github.com/mattermost/push-proxy/releases/download/v0.1.0/matter-push-proxy.tar.gz
+wget https://github.com/orlu/push-proxy/releases/download/v0.1.0/matter-push-proxy.tar.gz
 
 mkdir -p ~/matter-push-proxy
 

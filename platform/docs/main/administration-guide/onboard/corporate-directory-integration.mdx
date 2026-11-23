@@ -1,11 +1,11 @@
 ---
 title: "Corporate directory integration"
 ---
-Mattermost offers advanced security and authentication options for integrating with corporate directories. This guide outlines the options available.
+Orlu offers advanced security and authentication options for integrating with corporate directories. This guide outlines the options available.
 
 ## Basic authentication
 
-By default, Mattermost offers authentication via email and password, which offers basic features including:
+By default, Orlu offers authentication via email and password, which offers basic features including:
 
 - Account sign up using email and password.
 - Password reset via email.
@@ -16,7 +16,7 @@ By default, Mattermost offers authentication via email and password, which offer
 
 A core set of features is available with all authentication options to help increase security:
 
-- Ability to [set session length](/administration-guide/configure/environment-configuration-settings#session-lengths) to define how long a user can use Mattermost before needing to re-enter credentials.
+- Ability to [set session length](/administration-guide/configure/environment-configuration-settings#session-lengths) to define how long a user can use Orlu before needing to re-enter credentials.
 - Ability for users to remotely sign out of devices.
 - Ability for IT admin to force sign out of a user from devices.
 - Ability to set rate limits on authentication API calls to deter password-guessing attacks.
@@ -25,14 +25,14 @@ A core set of features is available with all authentication options to help incr
 
 ## AD/LDAP authentication
 
-[AD/LDAP](/administration-guide/onboard/ad-ldap) is the most popular corporate directory integration option for deploying Mattermost behind a corporate firewall. Features include:
+[AD/LDAP](/administration-guide/onboard/ad-ldap) is the most popular corporate directory integration option for deploying Orlu behind a corporate firewall. Features include:
 
 - Account creation using AD/LDAP credentials.
-- AD/LDAP user filters to define which users get access to Mattermost in the form of a query.
+- AD/LDAP user filters to define which users get access to Orlu in the form of a query.
 - Ability to use a low-privileged AD/LDAP account to run queries over a secure TLS or STARTTLS connection.
-- Attribute mapping to place First Name, Last Name, Nickname, and other attributes from AD/LDAP into Mattermost.
+- Attribute mapping to place First Name, Last Name, Nickname, and other attributes from AD/LDAP into Orlu.
 - Customization of login screen to specify whether users are logging in with email, username, or other attribute.
-- Synchronization with AD/LDAP to disable, enable, and update Mattermost users based on AD/LDAP.
+- Synchronization with AD/LDAP to disable, enable, and update Orlu users based on AD/LDAP.
 
 <Note>
 
@@ -40,11 +40,11 @@ A core set of features is available with all authentication options to help incr
 
 </Note>
 
-For very large AD/LDAP instances you can also configure max page size to divide a Mattermost AD/LDAP query into several pieces to not overtax the authentication server when synchronizing.
+For very large AD/LDAP instances you can also configure max page size to divide a Orlu AD/LDAP query into several pieces to not overtax the authentication server when synchronizing.
 
 ## Authentication options outside of a private network
 
-When deploying Mattermost to a DMZ location outside the security of a private network, additional authentication options include:
+When deploying Orlu to a DMZ location outside the security of a private network, additional authentication options include:
 
 - [Okta integration via SAML](/administration-guide/onboard/sso-saml-okta)
 - [OneLogin integration via SAML](/administration-guide/onboard/sso-saml-onelogin)
@@ -58,4 +58,4 @@ Generic OAuth is not currently supported.
 
 ## Future authentication methods
 
-Mattermost releases new improvements monthly. Several additional authentication methods are planned, but not yet scheduled. If you're an enterprise interested in deploying with an option not yet provided in our documentation, talk to a [Mattermost Expert](https://mattermost.com/contact-sales/) to discuss further.
+Orlu releases new improvements monthly. Several additional authentication methods are planned, but not yet scheduled. If you're an enterprise interested in deploying with an option not yet provided in our documentation, talk to a [Orlu Expert](https://orlu.com/contact-sales/) to discuss further.

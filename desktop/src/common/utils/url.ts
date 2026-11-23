@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {isHttpsUri, isHttpUri, isUri} from 'valid-url';
@@ -89,7 +89,7 @@ export const isImageProxyUrl = (serverURL: URL, inputURL: URL) => isUrlType('api
 export const isPublicFilesUrl = (serverURL: URL, inputURL: URL) => isUrlType('files', serverURL, inputURL);
 export const isAdminUrl = (serverURL: URL, inputURL: URL) => isUrlType('admin_console', serverURL, inputURL);
 export const isPluginUrl = (serverURL: URL, inputURL: URL) => isUrlType('plugins', serverURL, inputURL);
-export const isChannelExportUrl = (serverURL: URL, inputURL: URL) => isUrlType('plugins/com.mattermost.plugin-channel-export/api/v1/export', serverURL, inputURL);
+export const isChannelExportUrl = (serverURL: URL, inputURL: URL) => isUrlType('plugins/com.orlu.plugin-channel-export/api/v1/export', serverURL, inputURL);
 export const isMagicLinkUrl = (serverURL: URL, inputURL: URL) => isUrlType('login/one_time_link', serverURL, inputURL);
 export const isManagedResource = (serverURL: URL, inputURL: URL) => [...buildConfig.managedResources].some((testPath) => isUrlType(testPath, serverURL, inputURL));
 export const isTeamUrl = (serverURL: URL, inputURL: URL, withApi?: boolean) => {

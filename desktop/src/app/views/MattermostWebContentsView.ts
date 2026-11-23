@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {type BrowserWindow, WebContentsView, app, ipcMain} from 'electron';
@@ -28,7 +28,7 @@ import type {Logger} from 'common/log';
 import ServerManager from 'common/servers/serverManager';
 import {RELOAD_INTERVAL, MAX_SERVER_RETRIES, SECOND, MAX_LOADING_SCREEN_SECONDS} from 'common/utils/constants';
 import {isInternalURL, parseURL} from 'common/utils/url';
-import {type MattermostView} from 'common/views/MattermostView';
+import {type OrluView} from 'common/views/OrluView';
 import ViewManager from 'common/views/viewManager';
 import {updateServerInfos} from 'main/app/utils';
 import DeveloperMode from 'main/developerMode';
@@ -48,8 +48,8 @@ enum Status {
     WAITING_MM,
     ERROR = -1,
 }
-export class MattermostWebContentsView extends EventEmitter {
-    private view: MattermostView;
+export class OrluWebContentsView extends EventEmitter {
+    private view: OrluView;
     private parentWindow: BrowserWindow;
 
     private log: Logger;
@@ -65,7 +65,7 @@ export class MattermostWebContentsView extends EventEmitter {
     private altPressStatus: boolean;
     private lastPath?: string;
 
-    constructor(view: MattermostView, options: WebContentsViewConstructorOptions, parentWindow: BrowserWindow) {
+    constructor(view: OrluView, options: WebContentsViewConstructorOptions, parentWindow: BrowserWindow) {
         super();
         this.view = view;
         this.parentWindow = parentWindow;
@@ -86,7 +86,7 @@ export class MattermostWebContentsView extends EventEmitter {
         LocalNetworkAccessManager.registerWebContents(this.webContentsView.webContents);
         this.resetLoadingStatus();
 
-        this.log = ViewManager.getViewLog(this.id, 'MattermostWebContentsView');
+        this.log = ViewManager.getViewLog(this.id, 'OrluWebContentsView');
         this.log.verbose('View created', this.id, this.view.title);
 
         this.webContentsView.webContents.on('update-target-url', this.handleUpdateTarget);

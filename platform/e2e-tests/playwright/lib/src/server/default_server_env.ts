@@ -1,10 +1,10 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {withStackLock} from '../containers/lock';
 import {logTestcontainers} from '../containers/log';
-import {resolveMattermostBootEnv} from '../containers/mattermost_container';
-import {getMattermostContainerEnv, restartMattermostContainer} from '../containers/stack';
+import {resolveOrluBootEnv} from '../containers/orlu_container';
+import {getOrluContainerEnv, restartOrluContainer} from '../containers/stack';
 
 import {defaultBootEnv, reloadTestConfig, testConfig} from '@/test_config';
 import {isUpgradePathProjectSelected} from '@/upgrade_env';
@@ -12,8 +12,8 @@ import {isUpgradePathProjectSelected} from '@/upgrade_env';
 // MM_* vars on the running server that differ from a fresh boot: changed values to restore, extras to remove.
 // Only the baseline's keys and ones the harness added are considered, so the image's own env is left alone.
 async function envDrift(): Promise<{set: Record<string, string>; unset: string[]}> {
-    const expected = resolveMattermostBootEnv(defaultBootEnv());
-    const live = await getMattermostContainerEnv();
+    const expected = resolveOrluBootEnv(defaultBootEnv());
+    const live = await getOrluContainerEnv();
 
     const set: Record<string, string> = {};
     const unset: string[] = [];
@@ -43,7 +43,7 @@ export async function ensureDefaultServerEnv(): Promise<void> {
     // Under the lock, with the current container id: another process may have replaced the server since this one started.
     await withStackLock('check server env', async () => {
         reloadTestConfig();
-        if (!testConfig.mattermostContainerId) {
+        if (!testConfig.orluContainerId) {
             return;
         }
 
@@ -52,7 +52,7 @@ export async function ensureDefaultServerEnv(): Promise<void> {
             return;
         }
 
-        await restartMattermostContainer(set, unset);
+        await restartOrluContainer(set, unset);
 
         const remaining = await envDrift();
         const keys = [...Object.keys(remaining.set), ...remaining.unset];

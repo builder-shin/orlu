@@ -1,6 +1,6 @@
 {
     "id": "b452bc2b-8c3d-4132-b096-8cb983bfa0fa",
-    "realm": "mattermost",
+    "realm": "orlu",
     "notBefore": 0,
     "defaultSignatureAlgorithm": "RS256",
     "revokeRefreshToken": false,
@@ -65,7 +65,7 @@
             },
             {
                 "id": "44215b4f-7373-48b2-9882-ff6ea744c2b9",
-                "name": "default-roles-mattermost",
+                "name": "default-roles-orlu",
                 "description": "${role_default-roles}",
                 "composite": true,
                 "composites": {
@@ -287,8 +287,8 @@
                     "attributes": {}
                 }
             ],
-            "mattermost": [],
-            "mattermost-openid": [
+            "orlu": [],
+            "orlu-openid": [
                 {
                     "id": "4ee3d3fb-4a1d-4933-b45f-cde999835106",
                     "name": "uma_protection",
@@ -411,7 +411,7 @@
     ],
     "defaultRole": {
         "id": "44215b4f-7373-48b2-9882-ff6ea744c2b9",
-        "name": "default-roles-mattermost",
+        "name": "default-roles-orlu",
         "description": "${role_default-roles}",
         "composite": true,
         "clientRole": false,
@@ -522,17 +522,17 @@
         {
             "id": "bf6d32c1-6364-4ac0-8dca-10d69ebfefa1",
             "createdTimestamp": 1714991464428,
-            "username": "service-account-mattermost-openid",
+            "username": "service-account-orlu-openid",
             "enabled": true,
             "totp": false,
             "emailVerified": false,
-            "serviceAccountClientId": "mattermost-openid",
+            "serviceAccountClientId": "orlu-openid",
             "credentials": [],
             "disableableCredentialTypes": [],
             "requiredActions": [],
-            "realmRoles": ["default-roles-mattermost"],
+            "realmRoles": ["default-roles-orlu"],
             "clientRoles": {
-                "mattermost-openid": ["uma_protection"]
+                "orlu-openid": ["uma_protection"]
             },
             "notBefore": 0,
             "groups": []
@@ -558,12 +558,12 @@
             "clientId": "account",
             "name": "${client_account}",
             "rootUrl": "${authBaseUrl}",
-            "baseUrl": "/realms/mattermost/account/",
+            "baseUrl": "/realms/orlu/account/",
             "surrogateAuthRequired": false,
             "enabled": true,
             "alwaysDisplayInConsole": false,
             "clientAuthenticatorType": "client-secret",
-            "redirectUris": ["/realms/mattermost/account/*"],
+            "redirectUris": ["/realms/orlu/account/*"],
             "webOrigins": [],
             "notBefore": 0,
             "bearerOnly": false,
@@ -589,12 +589,12 @@
             "clientId": "account-console",
             "name": "${client_account-console}",
             "rootUrl": "${authBaseUrl}",
-            "baseUrl": "/realms/mattermost/account/",
+            "baseUrl": "/realms/orlu/account/",
             "surrogateAuthRequired": false,
             "enabled": true,
             "alwaysDisplayInConsole": false,
             "clientAuthenticatorType": "client-secret",
-            "redirectUris": ["/realms/mattermost/account/*"],
+            "redirectUris": ["/realms/orlu/account/*"],
             "webOrigins": [],
             "notBefore": 0,
             "bearerOnly": false,
@@ -686,7 +686,7 @@
         },
         {
             "id": "88e48acd-0b87-4e5b-a1e0-94ba87c9471c",
-            "clientId": "mattermost",
+            "clientId": "orlu",
             "name": "",
             "description": "",
             "rootUrl": "",
@@ -803,7 +803,7 @@
         },
         {
             "id": "427658c0-080b-426b-b37b-d69e4ced5890",
-            "clientId": "mattermost-openid",
+            "clientId": "orlu-openid",
             "name": "",
             "description": "",
             "rootUrl": "",
@@ -976,12 +976,12 @@
             "clientId": "security-admin-console",
             "name": "${client_security-admin-console}",
             "rootUrl": "${authAdminUrl}",
-            "baseUrl": "/admin/mattermost/console/",
+            "baseUrl": "/admin/orlu/console/",
             "surrogateAuthRequired": false,
             "enabled": true,
             "alwaysDisplayInConsole": false,
             "clientAuthenticatorType": "client-secret",
-            "redirectUris": ["/admin/mattermost/console/*"],
+            "redirectUris": ["/admin/orlu/console/*"],
             "webOrigins": ["+"],
             "notBefore": 0,
             "bearerOnly": false,

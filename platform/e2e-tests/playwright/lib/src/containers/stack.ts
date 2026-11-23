@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {execFile} from 'node:child_process';
@@ -20,9 +20,9 @@ import {
     INBUCKET_WEB_PORT,
     KEYCLOAK_ALIAS,
     KEYCLOAK_PORT,
-    MATTERMOST_DATA_DIR,
-    MATTERMOST_ALIAS,
-    MATTERMOST_PORT,
+    ORLU_DATA_DIR,
+    ORLU_ALIAS,
+    ORLU_PORT,
     MINIO_ALIAS,
     MINIO_PORT,
     OPENLDAP_ALIAS,
@@ -54,7 +54,7 @@ import {
 } from './default_images';
 import {startInbucketContainer} from './inbucket_container';
 import {logTestcontainers, warnTestcontainers} from './log';
-import {resolveMattermostBootEnv, startMattermostContainer} from './mattermost_container';
+import {resolveOrluBootEnv, startOrluContainer} from './orlu_container';
 import {withStackLock} from './lock';
 import {getNetwork, getNetworkGatewayIp, stopNetwork} from './network';
 import {removeOrphanedServerContainers} from './orphans';
@@ -78,7 +78,7 @@ type StartedStack = {
     postgres: StartedPostgreSqlContainer;
     inbucket: StartedTestContainer;
     webhook: StartedTestContainer;
-    mattermost: StartedTestContainer;
+    orlu: StartedTestContainer;
     additional: Partial<Record<TestContainersServiceName, StartedTestContainer>>;
 };
 
@@ -91,7 +91,7 @@ let started: StartedStack | undefined;
 let reused = false;
 
 /**
- * Brings up a bridge network, Postgres, Inbucket, the Mattermost server, and whichever
+ * Brings up a bridge network, Postgres, Inbucket, the Orlu server, and whichever
  * additional services testConfig.testcontainersServices names. No-op if `testcontainers` mode isn't
  * selected (PW_USE_TESTCONTAINERS unset), already started (repeated calls within the same
  * process, e.g. a stray double-invocation, are harmless), or already reused. Otherwise first
@@ -125,7 +125,7 @@ async function startStackLocked(): Promise<void> {
     testConfig.bootEnvOverrides = defaultBootEnv();
 
     // The bind-mounted data dir persists across container restarts; reset only on a fresh boot.
-    // Mattermost runs as UID 2000 and creates 0750 dirs (see makeMattermostDataHostReadable). The
+    // Orlu runs as UID 2000 and creates 0750 dirs (see makeOrluDataHostReadable). The
     // host workspace is a different user, so this empty mount must be world-writable or the
     // server cannot create those dirs. Host chown to 2000 is not reliable (non-root CI, rootless
     // Docker, Docker Desktop UID mapping).
@@ -149,14 +149,14 @@ async function startStackLocked(): Promise<void> {
     await logServerImageAge(testConfig.serverImage);
 
     // Tracks every container that actually comes up, independent of whether the group as a whole
-    // (or the mattermost start after it) ultimately succeeds — so a failure partway through still
+    // (or the orlu start after it) ultimately succeeds — so a failure partway through still
     // knows exactly what to tear down instead of leaking whatever already started.
     const startedContainers: StartedTestContainer[] = [];
     const trackAndLog = <T extends StartedTestContainer>(name: string, promise: Promise<T>): Promise<T> => {
         const startedAt = Date.now();
 
         // The biggest blind spot is the server: its own wait strategy alone can take minutes
-        // (see mattermost_container.ts), during which nothing else prints — so ping every 30s to
+        // (see orlu_container.ts), during which nothing else prints — so ping every 30s to
         // make clear the run hasn't stalled.
         const heartbeat = setInterval(() => {
             logTestcontainers(`still waiting on ${name} (${elapsedSeconds(startedAt)}s elapsed)...`);
@@ -189,9 +189,9 @@ async function startStackLocked(): Promise<void> {
             additional[name] = additionalContainers[index];
         });
 
-        const mattermost = await trackAndLog('server', startMattermostContainer(network.getName()));
+        const orlu = await trackAndLog('server', startOrluContainer(network.getName()));
 
-        started = {network, postgres, inbucket, webhook, mattermost, additional};
+        started = {network, postgres, inbucket, webhook, orlu, additional};
     } catch (error) {
         await Promise.allSettled(startedContainers.map((container) => container.stop()));
         await stopNetwork();
@@ -210,7 +210,7 @@ async function removeStrandedServerContainers(): Promise<void> {
     try {
         await withStackLock('clean up after the run', async () => {
             reloadTestConfig();
-            await removeOrphanedServerContainers(testConfig.mattermostContainerId);
+            await removeOrphanedServerContainers(testConfig.orluContainerId);
         });
     } catch (error) {
         warnTestcontainers(`could not clean up stranded server containers: ${String(error)}`);
@@ -218,7 +218,7 @@ async function removeStrandedServerContainers(): Promise<void> {
 }
 
 /**
- * True if .env.testcontainers points at a Mattermost container that's still running — i.e. some
+ * True if .env.testcontainers points at a Orlu container that's still running — i.e. some
  * OTHER process already brought up a stack this process should reuse instead of duplicating.
  * Always a different process (the only channel between them is the env file, not runtime IPC);
  * covers PW_TESTCONTAINERS_REUSE=true across separate local invocations, and a CI dispatcher that
@@ -230,7 +230,7 @@ async function removeStrandedServerContainers(): Promise<void> {
  * is confirmed.
  */
 async function reuseExistingStack(): Promise<boolean> {
-    if (!testConfig.mattermostContainerId || !(await isContainerRunning(testConfig.mattermostContainerId))) {
+    if (!testConfig.orluContainerId || !(await isContainerRunning(testConfig.orluContainerId))) {
         return false;
     }
 
@@ -324,7 +324,7 @@ export async function stopStack(options: {force?: boolean} = {}): Promise<void> 
     const shouldStop = options.force || !testConfig.testcontainersReuse;
     if (shouldStop) {
         await Promise.allSettled([
-            stack.mattermost.stop(),
+            stack.orlu.stop(),
             stack.inbucket.stop(),
             stack.webhook.stop(),
             stack.postgres.stop(),
@@ -343,15 +343,15 @@ export async function stopStack(options: {force?: boolean} = {}): Promise<void> 
 
 /**
  * True if every key in `env` already has the given value in testConfig.bootEnvOverrides — i.e.
- * the currently-running Mattermost container was already booted this way, so a pw.ensure*() can
- * skip restartMattermostContainer() for these settings.
+ * the currently-running Orlu container was already booted this way, so a pw.ensure*() can
+ * skip restartOrluContainer() for these settings.
  */
 export function bootEnvMatches(env: Record<string, string>): boolean {
     return Object.entries(env).every(([key, value]) => testConfig.bootEnvOverrides[key] === value);
 }
 
 /**
- * Stops the current Mattermost container and starts a fresh one with additional env merged in —
+ * Stops the current Orlu container and starts a fresh one with additional env merged in —
  * used for settings like FileSettings.DriverName, ElasticsearchSettings.Backend, or
  * MM_FEATUREFLAGS_* which are never re-read from a running server, so patchConfig alone can't
  * change them.
@@ -371,20 +371,20 @@ export function bootEnvMatches(env: Record<string, string>): boolean {
  * Always performs the restart without checking whether `env` is already active — callers (e.g.
  * ensureMinio()/ensureAzurite()) own that decision via bootEnvMatches().
  */
-export async function restartMattermostContainer(env: Record<string, string>, unset: string[] = []): Promise<void> {
-    await withStackLock('restart the server', () => restartMattermostContainerLocked(env, unset));
+export async function restartOrluContainer(env: Record<string, string>, unset: string[] = []): Promise<void> {
+    await withStackLock('restart the server', () => restartOrluContainerLocked(env, unset));
 }
 
-async function restartMattermostContainerLocked(env: Record<string, string>, unset: string[]): Promise<void> {
+async function restartOrluContainerLocked(env: Record<string, string>, unset: string[]): Promise<void> {
     // Another process may have replaced the server while this one waited for the lock.
     reloadTestConfig();
 
     if (!testConfig.useTestContainers) {
-        throw new Error('restartMattermostContainer requires PW_USE_TESTCONTAINERS=true.');
+        throw new Error('restartOrluContainer requires PW_USE_TESTCONTAINERS=true.');
     }
-    if (!testConfig.mattermostContainerId || !testConfig.testcontainersNetworkName) {
+    if (!testConfig.orluContainerId || !testConfig.testcontainersNetworkName) {
         throw new Error(
-            'No running Testcontainers stack to restart (missing Mattermost container id or network name).',
+            'No running Testcontainers stack to restart (missing Orlu container id or network name).',
         );
     }
 
@@ -396,20 +396,20 @@ async function restartMattermostContainerLocked(env: Record<string, string>, uns
     }
     testConfig.bootEnvOverrides = overrides;
 
-    await execFileAsync('docker', ['rm', '-f', testConfig.mattermostContainerId]);
+    await execFileAsync('docker', ['rm', '-f', testConfig.orluContainerId]);
 
-    const mattermost = await startMattermostContainer(
+    const orlu = await startOrluContainer(
         testConfig.testcontainersNetworkName,
         testConfig.bootEnvOverrides,
     );
 
     // In subpath mode the restarted container still boots with the subpath SiteURL
-    // (resolveMattermostBootEnv()) and nginx is untouched by this restart, so baseURL must keep
-    // pointing through the proxy rather than directly at the Mattermost container.
+    // (resolveOrluBootEnv()) and nginx is untouched by this restart, so baseURL must keep
+    // pointing through the proxy rather than directly at the Orlu container.
     testConfig.baseURL = testConfig.subpathMode
         ? `${testConfig.nginxUrl}${SUBPATH_DEFAULT}`
-        : resolveUrl(mattermost, MATTERMOST_PORT, MATTERMOST_ALIAS);
-    testConfig.mattermostContainerId = mattermost.getId();
+        : resolveUrl(orlu, ORLU_PORT, ORLU_ALIAS);
+    testConfig.orluContainerId = orlu.getId();
     clearClientCache();
 
     const change = describeRestartChange(redactServerEnv(env), unset);
@@ -433,16 +433,16 @@ function describeRestartChange(set: Record<string, string>, unset: string[]): st
 }
 
 /** The env the running server container was actually started with. */
-export async function getMattermostContainerEnv(): Promise<Record<string, string>> {
+export async function getOrluContainerEnv(): Promise<Record<string, string>> {
     const {stdout} = await execFileAsync('docker', [
         'inspect',
         '--format',
         '{{json .Config.Env}}',
-        testConfig.mattermostContainerId,
+        testConfig.orluContainerId,
     ]).catch((error: Error) => {
         if (String(error.message).includes('no such object')) {
             throw new Error(
-                `Server container ${testConfig.mattermostContainerId} no longer exists (a restart or start likely failed). Run "npm run testcontainers:down" and retry.`,
+                `Server container ${testConfig.orluContainerId} no longer exists (a restart or start likely failed). Run "npm run testcontainers:down" and retry.`,
                 {cause: error},
             );
         }
@@ -462,7 +462,7 @@ export async function getMattermostContainerEnv(): Promise<Record<string, string
 // every second boot, and so on every retest. Falls back to clearing from a container, as root.
 async function resetLocalStorageDir(): Promise<void> {
     try {
-        fs.rmSync(MATTERMOST_DATA_DIR, {recursive: true, force: true});
+        fs.rmSync(ORLU_DATA_DIR, {recursive: true, force: true});
     } catch (error) {
         // Not matched on errno: EACCES on Linux, ENOTEMPTY on macOS, same cause.
         const code = (error as NodeJS.ErrnoException).code ?? 'unknown';
@@ -472,28 +472,28 @@ async function resetLocalStorageDir(): Promise<void> {
         } catch (containerError) {
             // Starting dirty would carry a previous run's uploads into this run's assertions.
             throw new Error(
-                `Could not clear ${MATTERMOST_DATA_DIR} (host: ${code}, container: ` +
+                `Could not clear ${ORLU_DATA_DIR} (host: ${code}, container: ` +
                     `${(containerError as Error).message}). Remove it manually and re-run.`,
             );
         }
     }
 
-    fs.mkdirSync(MATTERMOST_DATA_DIR, {recursive: true});
-    fs.chmodSync(MATTERMOST_DATA_DIR, 0o777);
+    fs.mkdirSync(ORLU_DATA_DIR, {recursive: true});
+    fs.chmodSync(ORLU_DATA_DIR, 0o777);
 }
 
 // Clears the mount's contents (not the mount point) as root, which the host uid mapping does not
-// restrict. Same shape as makeMattermostDataHostReadable(): Postgres image, already pulled per run.
+// restrict. Same shape as makeOrluDataHostReadable(): Postgres image, already pulled per run.
 // `find -delete` needs no shell — the server image ships none.
 async function clearLocalStorageInContainer(): Promise<void> {
-    fs.mkdirSync(MATTERMOST_DATA_DIR, {recursive: true});
+    fs.mkdirSync(ORLU_DATA_DIR, {recursive: true});
     await execFileAsync('docker', [
         'run',
         '--rm',
         '--user',
         '0',
         '-v',
-        `${MATTERMOST_DATA_DIR}:/data`,
+        `${ORLU_DATA_DIR}:/data`,
         POSTGRES_IMAGE,
         'find',
         '/data',
@@ -504,7 +504,7 @@ async function clearLocalStorageInContainer(): Promise<void> {
 }
 
 // Identifies whichever spec/test is currently driving a restart, so .env.testcontainers's history
-// shows why the server ended up in its current state. restartMattermostContainer() is always
+// shows why the server ended up in its current state. restartOrluContainer() is always
 // called from inside a running test, so test.info() should resolve; the fallback only guards a
 // future caller that isn't.
 function describeCurrentTest(): string {
@@ -516,7 +516,7 @@ function describeCurrentTest(): string {
     }
 }
 
-// startMattermostContainer()'s wait strategy blocks on a scheduler log line whose first tick is
+// startOrluContainer()'s wait strategy blocks on a scheduler log line whose first tick is
 // deliberately delayed 60s after startup (see that function's comment), so a restart alone can
 // exceed the suite's default 60s test timeout before the test has done any of its own work.
 // Playwright's timeout wouldn't cancel the still-in-flight restart, so a timed-out retry can race
@@ -605,7 +605,7 @@ const ADDITIONAL_CONTAINER_METADATA: Record<TestContainersServiceName, Container
 
 function containerEntries(stack: StartedStack): Array<[string, StartedTestContainer, ContainerMetadata]> {
     const base: Array<[string, StartedTestContainer, ContainerMetadata]> = [
-        ['server', stack.mattermost, {alias: MATTERMOST_ALIAS, port: MATTERMOST_PORT, image: testConfig.serverImage}],
+        ['server', stack.orlu, {alias: ORLU_ALIAS, port: ORLU_PORT, image: testConfig.serverImage}],
         ['postgres', stack.postgres, {alias: POSTGRES_ALIAS, port: POSTGRES_PORT, image: POSTGRES_IMAGE}],
         ['inbucket', stack.inbucket, {alias: INBUCKET_ALIAS, port: INBUCKET_WEB_PORT, image: INBUCKET_IMAGE}],
         ['webhook', stack.webhook, {alias: WEBHOOK_ALIAS, port: WEBHOOK_PORT, image: 'built, webhook sidecar'}],
@@ -699,7 +699,7 @@ function redactEnvFileForArchive(contents: string): string {
 }
 
 function formatServerEnvSummary(): string {
-    const env = resolveMattermostBootEnv(testConfig.bootEnvOverrides);
+    const env = resolveOrluBootEnv(testConfig.bootEnvOverrides);
     const lines = Object.entries(env)
         .filter(([key]) => key.startsWith('MM_'))
         .sort(([a], [b]) => a.localeCompare(b))
@@ -714,7 +714,7 @@ function logStackStopped(stack: StartedStack): void {
 }
 
 function logStackLeftRunning(stack: StartedStack): void {
-    const serverUrl = resolveUrl(stack.mattermost, MATTERMOST_PORT, MATTERMOST_ALIAS);
+    const serverUrl = resolveUrl(stack.orlu, ORLU_PORT, ORLU_ALIAS);
     logTestcontainers(
         `left running (PW_TESTCONTAINERS_REUSE=true) — server reachable at ${serverUrl}; may tear down with: "npm run testcontainers:down"`,
     );
@@ -724,12 +724,12 @@ function logStackLeftRunning(stack: StartedStack): void {
 // real resolved values immediately — the generated env file (resetEnvFile) is what hands these
 // same values to worker processes.
 function applyResolvedConfig(stack: StartedStack): void {
-    testConfig.baseURL = resolveUrl(stack.mattermost, MATTERMOST_PORT, MATTERMOST_ALIAS);
+    testConfig.baseURL = resolveUrl(stack.orlu, ORLU_PORT, ORLU_ALIAS);
     testConfig.smtpURL = resolveUrl(stack.inbucket, INBUCKET_WEB_PORT, INBUCKET_ALIAS);
     testConfig.postgresUrl = resolvePostgresUrl(stack.postgres);
     testConfig.webhookBaseUrl = resolveUrl(stack.webhook, WEBHOOK_PORT, WEBHOOK_ALIAS);
     testConfig.testcontainersNetworkName = stack.network.getName();
-    testConfig.mattermostContainerId = stack.mattermost.getId();
+    testConfig.orluContainerId = stack.orlu.getId();
 
     if (stack.additional.openldap) {
         const [host, port] = resolveHostAndPort(stack.additional.openldap, OPENLDAP_PORT, OPENLDAP_ALIAS);
@@ -760,7 +760,7 @@ function applyResolvedConfig(stack: StartedStack): void {
             ? resolveUrl(stack.additional.nginx, NGINX_SSL_PORT, NGINX_ALIAS, 'https')
             : resolveUrl(stack.additional.nginx, NGINX_PORT, NGINX_ALIAS);
 
-        // Container already booted with this SiteURL (resolveMattermostBootEnv()) — reflect it here.
+        // Container already booted with this SiteURL (resolveOrluBootEnv()) — reflect it here.
         if (testConfig.subpathMode) {
             testConfig.baseURL = `${testConfig.nginxUrl}${SUBPATH_DEFAULT}`;
             testConfig.bootEnvOverrides = {
@@ -795,7 +795,7 @@ function envFileLines(label: string): string[] {
         `PW_AZURITE_URL=${testConfig.azuriteUrl}`,
         `PW_NGINX_URL=${testConfig.nginxUrl}`,
         `PW_TESTCONTAINERS_NETWORK_NAME=${testConfig.testcontainersNetworkName}`,
-        `PW_TESTCONTAINERS_MATTERMOST_CONTAINER_ID=${testConfig.mattermostContainerId}`,
+        `PW_TESTCONTAINERS_ORLU_CONTAINER_ID=${testConfig.orluContainerId}`,
         // Persist the image currently running (separate from process SERVER_IMAGE / to-image).
         `PW_TESTCONTAINERS_SERVER_IMAGE=${testConfig.serverImage}`,
         // Unredacted: the next process reads this back into bootEnvOverrides so upgrade-to and
@@ -845,7 +845,7 @@ async function collectLogs(stack: StartedStack): Promise<void> {
     fs.mkdirSync(LOG_DIR, {recursive: true});
 
     const targets: Array<[string, StartedTestContainer]> = [
-        ['mattermost', stack.mattermost],
+        ['orlu', stack.orlu],
         ['postgres', stack.postgres],
         ['inbucket', stack.inbucket],
         ['webhook', stack.webhook],

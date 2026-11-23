@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {fireEvent} from '@testing-library/react-native';
@@ -11,7 +11,7 @@ import TestHelper from '@test/test_helper';
 
 import Single from './single';
 
-import type {SharedItem} from '@mattermost/rnshare';
+import type {SharedItem} from '@orlu/rnshare';
 import type {Database} from '@nozbe/watermelondb';
 
 jest.mock('@share/state', () => ({

@@ -1,5 +1,5 @@
 {
-  "name": "Mattermost Desktop Cloud Agent",
+  "name": "Orlu Desktop Cloud Agent",
   "user": "ubuntu",
   "build": {
     "dockerfile": "Dockerfile",

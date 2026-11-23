@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import client from './client';
@@ -6,7 +6,7 @@ import {getResponseFromError} from './common';
 
 // ****************************************************************
 // Access Control (ABAC)
-// See https://api.mattermost.com/#tag/access-control
+// See https://api.orlu.com/#tag/access-control
 //
 // Exported API function should have the following:
 // - documented using JSDoc

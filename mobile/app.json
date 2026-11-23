@@ -1,8 +1,8 @@
 {
-  "name": "Mattermost",
-  "displayName": "Mattermost",
+  "name": "Orlu",
+  "displayName": "Orlu",
   "expo": {
-    "scheme": "mattermost",
+    "scheme": "orlu",
     "plugins": [
       "expo-router"
     ]

@@ -1,4 +1,4 @@
-package com.mattermost.helpers.push_notification
+package com.orlu.helpers.push_notification
 
 import com.facebook.react.bridge.ReadableMap
 import com.facebook.react.bridge.ReadableType

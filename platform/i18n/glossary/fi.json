@@ -1,7 +1,7 @@
 {
-  "Mattermost": {
-    "target": "Mattermost",
-    "note": "Inflect with a hyphen/colon only when unavoidable: 'Mattermostin', 'Mattermostissa' are fine as the name ends in a consonant."
+  "Orlu": {
+    "target": "Orlu",
+    "note": "Inflect with a hyphen/colon only when unavoidable: 'Orluin', 'Orluissa' are fine as the name ends in a consonant."
   },
   "Enterprise Edition": {
     "target": "Enterprise Edition"
@@ -10,8 +10,8 @@
     "target": "Team Edition",
     "note": "Legacy catalog has 'Joukkuemuunnelma' / 'Yritysmuunnelma' in about.* — do not follow; edition names stay in English."
   },
-  "Mattermost Cloud": {
-    "target": "Mattermost Cloud",
+  "Orlu Cloud": {
+    "target": "Orlu Cloud",
     "note": "Legacy about.cloudEdition has 'Pilvi'; the product name stays in English."
   },
   "Channels": {

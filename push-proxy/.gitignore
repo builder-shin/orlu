@@ -28,7 +28,7 @@ _testmain.go
 *.prof
 
 # Log files
-*mattermost.log
+*orlu.log
 
 # Vim temporary files
 *.swp
@@ -52,13 +52,13 @@ certs.bak
 *.env
 
 # Ignore binary
-/mattermost-push-proxy
+/orlu-push-proxy
 
 node_modules
 # Swagger output file
 index.html
 
-config/mattermost-push-proxy.json
+config/orlu-push-proxy.json
 # Ignore config.json
 cmd/renew_apple_cert/convert_cert/config/**
 cmd/renew_apple_cert/convert_cert/config.json

@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 const semver = require('semver');
 
@@ -19,7 +19,7 @@ function getMacVersions() {
 }
 
 const config = {
-    appId: 'Mattermost.Desktop',
+    appId: 'Orlu.Desktop',
     copyright: `Copyright ${new Date().getFullYear()} orlu.`,
     artifactName: '${version}/${name}-${version}-${os}-${arch}.${ext}',
     directories: {
@@ -62,7 +62,7 @@ const config = {
         {
             name: 'orlu',
             schemes: [
-                'mattermost',
+                'orlu',
             ],
         },
     ],
@@ -94,8 +94,8 @@ const config = {
             'rpm',
             'flatpak',
         ],
-        appId: 'com.Mattermost.Desktop',
-        executableName: 'com.Mattermost.Desktop',
+        appId: 'com.Orlu.Desktop',
+        executableName: 'com.Orlu.Desktop',
         desktop: {
             entry: {
                 StartupWMClass: pkg.desktopName,
@@ -203,10 +203,10 @@ const config = {
         ],
         signExts: ['.dll', '.node'],
         azureSignOptions: process.env.AZURE_CLIENT_ID ? {
-            certificateProfileName: 'mattermost-desktop-app',
+            certificateProfileName: 'orlu-desktop-app',
             codeSigningAccountName: 'DesktopAppCodeSigning',
             endpoint: 'https://eus.codesigning.azure.net',
-            publisherName: 'CN="Mattermost, Inc.", O="Mattermost, Inc.", L=Palo Alto, S=California, C=US',
+            publisherName: 'CN="Orlu, Inc.", O="Orlu, Inc.", L=Palo Alto, S=California, C=US',
         } : null,
     },
     msi: {

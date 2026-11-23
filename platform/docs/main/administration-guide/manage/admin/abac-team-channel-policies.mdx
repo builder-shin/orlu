@@ -8,7 +8,7 @@ Team Admins can create and manage attribute-based membership policies for privat
 
 <Note>
 
-From Mattermost v11.10, Team Settings has four tabs: **Info**, **Access**, **Team Membership**, and **Channel Membership**. This page covers the **Channel Membership** tab — policies that Team Admins configure for *channels* within their team. For team-level membership policies (controlling who can join the team itself), see [Team membership access policies](/administration-guide/manage/admin/abac-team-membership).
+From Orlu v11.10, Team Settings has four tabs: **Info**, **Access**, **Team Membership**, and **Channel Membership**. This page covers the **Channel Membership** tab — policies that Team Admins configure for *channels* within their team. For team-level membership policies (controlling who can join the team itself), see [Team membership access policies](/administration-guide/manage/admin/abac-team-membership).
 
 </Note>
 
@@ -65,7 +65,7 @@ Team Admins only see policies whose access rules their own user attributes satis
 
 <Important>
 
-Self-exclusion prevention is enforced during save. If your defined rules would exclude your own user account, Mattermost will block the save and display an error. Adjust your rules to include your own attributes before saving.
+Self-exclusion prevention is enforced during save. If your defined rules would exclude your own user account, Orlu will block the save and display an error. Adjust your rules to include your own attributes before saving.
 
 </Important>
 
@@ -114,7 +114,7 @@ If a System Admin adds a channel from another team to a policy that was previous
 
 ## Synchronization
 
-When you save a policy or modify channel assignments, Mattermost creates a membership synchronization job. Changes are applied as soon as the job completes. Synchronization also runs automatically on a schedule to handle attribute changes from external systems such as LDAP or SAML. The interval is set by `AccessControlSettings.SyncJobIntervalSeconds` and defaults to 3600 seconds (60 minutes). User attributes used for access control evaluation are refreshed on a separate schedule controlled by `AccessControlSettings.AttributeRefreshIntervalSeconds`, which defaults to 30 seconds.
+When you save a policy or modify channel assignments, Orlu creates a membership synchronization job. Changes are applied as soon as the job completes. Synchronization also runs automatically on a schedule to handle attribute changes from external systems such as LDAP or SAML. The interval is set by `AccessControlSettings.SyncJobIntervalSeconds` and defaults to 3600 seconds (60 minutes). User attributes used for access control evaluation are refreshed on a separate schedule controlled by `AccessControlSettings.AttributeRefreshIntervalSeconds`, which defaults to 30 seconds.
 
 ## Troubleshooting and FAQs
 
@@ -134,7 +134,7 @@ There are two reasons a policy may not appear in your **Channel Membership** tab
 
 ### What happens when I save rules that would exclude me?
 
-Mattermost validates your access rules against your own user attributes before saving. If the rules would remove you from any assigned channel, the save is blocked and an error is shown. Adjust the rules to include your own attributes, or reset them using the **Undo** option in the save panel.
+Orlu validates your access rules against your own user attributes before saving. If the rules would remove you from any assigned channel, the save is blocked and an error is shown. Adjust the rules to include your own attributes, or reset them using the **Undo** option in the save panel.
 
 ### Can I assign a channel to more than one team-level policy?
 
@@ -146,4 +146,4 @@ No. Team-level policies are always additive. Users must satisfy both the system-
 
 ### How are membership changes communicated to users?
 
-Users receive standard Mattermost notifications when they are removed from or added to channels due to policy changes, consistent with other membership change notifications.
+Users receive standard Orlu notifications when they are removed from or added to channels due to policy changes, consistent with other membership change notifications.

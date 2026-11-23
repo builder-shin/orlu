@@ -5,7 +5,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <PlanAvailability slug="all-commercial" />
 
-Team settings enable system and team administrators to adjust settings applied to a specific team. Using Mattermost in a web browser or the desktop app, select the team name to access **Team Settings**.
+Team settings enable system and team administrators to adjust settings applied to a specific team. Using Orlu in a web browser or the desktop app, select the team name to access **Team Settings**.
 
 ![Access team settings from the team name.](/images/team-settings.png)
 
@@ -70,7 +70,7 @@ System and team administrators control whether the team is public or private usi
 
 <Note>
 
-From Mattermost v11.10, these cards replace the **Allow any user to join** checkbox. This change applies to every team on every deployment. **Public Team** is equivalent to the checkbox being enabled, and **Private Team** is equivalent to it being disabled.
+From Orlu v11.10, these cards replace the **Allow any user to join** checkbox. This change applies to every team on every deployment. **Public Team** is equivalent to the checkbox being enabled, and **Private Team** is equivalent to it being disabled.
 
 </Note>
 
@@ -96,7 +96,7 @@ When enabled, only users that have an email domain from the approved domain list
 
 <Important>
 
-Mattermost deployments using [email authentication](/administration-guide/configure/authentication-configuration-settings#enable-sign-in-with-email) must also enable the [require email verification configuration setting](/administration-guide/configure/authentication-configuration-settings#require-email-verification) for domain restrictions to be effective.
+Orlu deployments using [email authentication](/administration-guide/configure/authentication-configuration-settings#enable-sign-in-with-email) must also enable the [require email verification configuration setting](/administration-guide/configure/authentication-configuration-settings#require-email-verification) for domain restrictions to be effective.
 
 </Important>
 
@@ -108,7 +108,7 @@ The **Invite Code** is used as part of the URL in team invitation links. Select 
 
 <PlanAvailability slug="entry-adv" />
 
-From Mattermost v11.10, the **Team Membership** tab is available to Team Admins when [Attribute-Based Access Control (ABAC)](/administration-guide/manage/admin/attribute-based-access-control) is enabled by a System Admin. It allows Team Admins to view the system policy applied to their team and define attribute-based rules that control who can be a member of the team itself.
+From Orlu v11.10, the **Team Membership** tab is available to Team Admins when [Attribute-Based Access Control (ABAC)](/administration-guide/manage/admin/attribute-based-access-control) is enabled by a System Admin. It allows Team Admins to view the system policy applied to their team and define attribute-based rules that control who can be a member of the team itself.
 
 On private teams these rules are enforced: users who don't match can't join, and members who no longer match are removed at the next sync. On public teams the rules are advisory — qualifying users are highlighted as recommended, but anyone can still join.
 
@@ -122,7 +122,7 @@ The **Channel Membership** tab is available to Team Admins when [Attribute-Based
 
 <Note>
 
-This tab was previously labelled **Membership Policies**. It was renamed in Mattermost v11.10 to distinguish it from the new **Team Membership** tab.
+This tab was previously labelled **Membership Policies**. It was renamed in Orlu v11.10 to distinguish it from the new **Team Membership** tab.
 
 </Note>
 

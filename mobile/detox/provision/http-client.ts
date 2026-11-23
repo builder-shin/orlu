@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ import FormData from 'form-data';
 
 import {logInfo} from './log';
 
-import type {ApiResponse, HttpMethod, MattermostClient, ProvisionCredentials} from './types';
+import type {ApiResponse, HttpMethod, OrluClient, ProvisionCredentials} from './types';
 
 function parseJsonBody<T>(data: string): T {
     if (!data) {
@@ -30,7 +30,7 @@ export function sleep(ms: number): Promise<void> {
     });
 }
 
-export function createMattermostClient(serverUrl: string): MattermostClient {
+export function createOrluClient(serverUrl: string): OrluClient {
     const request = <T = unknown>(
         method: HttpMethod,
         requestPath: string,
@@ -83,7 +83,7 @@ export function createMattermostClient(serverUrl: string): MattermostClient {
 }
 
 export async function uploadMultipartFile<T = unknown>(
-    client: MattermostClient,
+    client: OrluClient,
     method: HttpMethod,
     requestPath: string,
     filePath: string,
@@ -121,7 +121,7 @@ export async function uploadMultipartFile<T = unknown>(
 
 type LoginErrorBody = {message?: string};
 
-export async function login(client: MattermostClient, credentials: ProvisionCredentials): Promise<string> {
+export async function login(client: OrluClient, credentials: ProvisionCredentials): Promise<string> {
     logInfo(`Logging in to ${client.serverUrl}...`);
     const res = await client.request<{message?: string}>('POST', '/api/v4/users/login', {
         login_id: credentials.username,

@@ -1,6 +1,6 @@
 # Performance Profiling Utilities
 
-This directory contains three specialized performance profiling utilities for measuring and analyzing performance in the Mattermost Mobile app. These tools are designed to help identify bottlenecks and optimize rendering performance.
+This directory contains three specialized performance profiling utilities for measuring and analyzing performance in the Orlu Mobile app. These tools are designed to help identify bottlenecks and optimize rendering performance.
 
 ## Table of Contents
 

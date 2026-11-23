@@ -1,10 +1,10 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {screen} from 'electron';
 
 import MainWindow from 'app/mainWindow/mainWindow';
-import {MattermostServer} from 'common/servers/MattermostServer';
+import {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import {ServerInfo} from 'main/server/serverInfo';
 
@@ -77,11 +77,11 @@ jest.mock('app/navigationManager', () => ({
 }));
 
 jest.mock('./initialize', () => ({
-    mainProtocol: 'mattermost',
+    mainProtocol: 'orlu',
 }));
 
-jest.mock('common/servers/MattermostServer', () => ({
-    MattermostServer: jest.fn().mockImplementation((config) => ({
+jest.mock('common/servers/OrluServer', () => ({
+    OrluServer: jest.fn().mockImplementation((config) => ({
         id: config.id || 'server-1',
         name: config.name || 'Test Server',
         url: config.url || 'http://localhost:8065',
@@ -99,15 +99,15 @@ jest.mock('main/server/serverInfo', () => ({
 describe('main/app/utils', () => {
     describe('getDeeplinkingURL', () => {
         it('should return undefined if deeplinking URL is not last argument', () => {
-            expect(getDeeplinkingURL(['mattermost', 'mattermost://server-1.com', '--oops'])).toBeUndefined();
+            expect(getDeeplinkingURL(['orlu', 'orlu://server-1.com', '--oops'])).toBeUndefined();
         });
 
         it('should return undefined if deeplinking URL is not valid', () => {
-            expect(getDeeplinkingURL(['mattermost', 'mattermost://,a<lolbad'])).toBeUndefined();
+            expect(getDeeplinkingURL(['orlu', 'orlu://,a<lolbad'])).toBeUndefined();
         });
 
         it('should return url if deeplinking URL is valid', () => {
-            expect(getDeeplinkingURL(['mattermost', 'mattermost://server-1.com'])).toBe('mattermost://server-1.com');
+            expect(getDeeplinkingURL(['orlu', 'orlu://server-1.com'])).toBe('orlu://server-1.com');
         });
     });
 
@@ -256,7 +256,7 @@ describe('main/app/utils', () => {
         });
 
         it('should catch error when ServerInfo.fetchRemoteInfo throws', async () => {
-            const mockServer = new MattermostServer({id: 'server-1', name: 'Test Server', url: 'http://localhost:8065'});
+            const mockServer = new OrluServer({id: 'server-1', name: 'Test Server', url: 'http://localhost:8065'});
             const mockError = new Error('Network error');
             const mockServerInfoInstance = {
                 fetchRemoteInfo: jest.fn().mockRejectedValue(mockError),
@@ -270,7 +270,7 @@ describe('main/app/utils', () => {
         });
 
         it('should record the server as unvalidated when the site URL cannot be parsed', async () => {
-            const mockServer = new MattermostServer({id: 'server-1', name: 'Test Server', url: 'http://localhost:8065'});
+            const mockServer = new OrluServer({id: 'server-1', name: 'Test Server', url: 'http://localhost:8065'});
             const data = {siteURL: 'not-a-url'};
             const mockServerInfoInstance = {
                 fetchRemoteInfo: jest.fn().mockResolvedValue(data),
@@ -280,13 +280,13 @@ describe('main/app/utils', () => {
 
             await updateServerInfos([mockServer]);
 
-            expect(MattermostServer).not.toHaveBeenCalledWith({name: 'temp', url: 'not-a-url'}, false);
+            expect(OrluServer).not.toHaveBeenCalledWith({name: 'temp', url: 'not-a-url'}, false);
             expect(mockServerInfoInstance.fetchConfigData).not.toHaveBeenCalled();
             expect(ServerManager.updateRemoteInfo).toHaveBeenCalledWith('server-1', data, false);
         });
 
         it('should record the server as validated when the site URL matches', async () => {
-            const mockServer = new MattermostServer({id: 'server-1', name: 'Test Server', url: 'http://localhost:8065'});
+            const mockServer = new OrluServer({id: 'server-1', name: 'Test Server', url: 'http://localhost:8065'});
             const data = {siteURL: 'http://localhost:8065'};
             const mockServerInfoInstance = {
                 fetchRemoteInfo: jest.fn().mockResolvedValue(data),
@@ -296,7 +296,7 @@ describe('main/app/utils', () => {
 
             await updateServerInfos([mockServer]);
 
-            expect(MattermostServer).toHaveBeenCalledWith({name: 'temp', url: 'http://localhost:8065/'}, false);
+            expect(OrluServer).toHaveBeenCalledWith({name: 'temp', url: 'http://localhost:8065/'}, false);
             expect(ServerManager.updateRemoteInfo).toHaveBeenCalledWith('server-1', data, true);
         });
     });

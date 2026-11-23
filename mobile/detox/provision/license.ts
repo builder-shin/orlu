@@ -1,14 +1,14 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {logInfo, logWarn} from './log';
 
-import type {MattermostClient} from './types';
+import type {OrluClient} from './types';
 
 type LicenseClientResponse = {IsLicensed?: string; SkuShortName?: string};
 type ApiErrorBody = {message?: string};
 
-export async function ensureTrialLicense(client: MattermostClient, token: string): Promise<void> {
+export async function ensureTrialLicense(client: OrluClient, token: string): Promise<void> {
     const licenseRes = await client.request<LicenseClientResponse>('GET', '/api/v4/license/client?format=old', undefined, token);
     const sku = licenseRes.data.SkuShortName?.toLowerCase();
     if (licenseRes.data.IsLicensed === 'true' && sku && sku !== 'entry') {
@@ -26,8 +26,8 @@ export async function ensureTrialLicense(client: MattermostClient, token: string
         terms_accepted: true,
         receive_emails_accepted: true,
         contact_name: 'E2E Test',
-        contact_email: 'admin@example.mattermost.com',
-        company_name: 'Mattermost E2E',
+        contact_email: 'admin@example.orlu.com',
+        company_name: 'Orlu E2E',
         company_country: 'US',
         company_size: 'ONE_TO_50',
     }, token);

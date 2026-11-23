@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {DEFAULT_MAX_FILE_SIZE_BYTES} from '@support/constants/file_settings';
@@ -7,7 +7,7 @@ import {DEMO_PLUGIN_ID} from './constants';
 import {sleep} from './http-client';
 import {logInfo, logWarn} from './log';
 
-import type {MattermostClient} from './types';
+import type {OrluClient} from './types';
 
 type ApiErrorBody = {message?: string};
 
@@ -17,7 +17,7 @@ const CONFIG_PATCH_RETRY_BASE_DELAY_MS = 2_000;
 const TEST_SERVER_CONFIG_PATCH = {
     PluginSettings: {
         Plugins: {
-            'com.mattermost.calls': {
+            'com.orlu.calls': {
                 DefaultEnabled: true,
             },
             [DEMO_PLUGIN_ID]: {
@@ -49,7 +49,7 @@ const TEST_SERVER_CONFIG_PATCH = {
     },
 };
 
-export async function getServerMmVersion(client: MattermostClient, token: string): Promise<string> {
+export async function getServerMmVersion(client: OrluClient, token: string): Promise<string> {
     const res = await client.request<{Version?: string; version?: string}>('GET', '/api/v4/config/client?format=old', undefined, token);
     if (res.status >= 400) {
         logWarn('Could not read server version — assuming 0.0.0.');
@@ -59,7 +59,7 @@ export async function getServerMmVersion(client: MattermostClient, token: string
     return res.data?.Version || res.data?.version || '0.0.0';
 }
 
-async function patchTestServerConfig(client: MattermostClient, token: string) {
+async function patchTestServerConfig(client: OrluClient, token: string) {
     /* eslint-disable no-await-in-loop -- retry an idempotent config patch after transient cloud failures */
     for (let attempt = 1; attempt <= CONFIG_PATCH_MAX_ATTEMPTS; attempt++) {
         try {
@@ -90,7 +90,7 @@ async function patchTestServerConfig(client: MattermostClient, token: string) {
     throw new Error('Config patch retries exhausted.');
 }
 
-export async function configureTestServer(client: MattermostClient, token: string): Promise<void> {
+export async function configureTestServer(client: OrluClient, token: string): Promise<void> {
     logInfo('Updating suite-mutable server and plugin settings...');
     const updateRes = await patchTestServerConfig(client, token);
     if (updateRes.status >= 400) {

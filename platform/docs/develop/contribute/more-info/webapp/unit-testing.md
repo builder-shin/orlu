@@ -13,7 +13,7 @@ If you need to unit test something related to Redux, please check out [Redux Uni
 #### Writing unit tests
 Below is a brief guide on how to do component testing:
 
-1. Use our [testing library helpers](https://github.com/mattermost/mattermost/blob/master/webapp/channels/src/tests/react_testing_utils.tsx) to render a component and its child components. Use `screen` to interact with the rendered component and assert on the expected results. Match snapshots using default or expected props. Note that while using snapshots is convenient, do not rely solely on this for every test case, as changes can be easily overlooked when using the command `jest --updateSnapshot` to update multiple snapshots at once. For example:
+1. Use our [testing library helpers](https://github.com/orlu/orlu/blob/master/webapp/channels/src/tests/react_testing_utils.tsx) to render a component and its child components. Use `screen` to interact with the rendered component and assert on the expected results. Match snapshots using default or expected props. Note that while using snapshots is convenient, do not rely solely on this for every test case, as changes can be easily overlooked when using the command `jest --updateSnapshot` to update multiple snapshots at once. For example:
     ```javascript
     import {render, screen, userEvent} from 'tests/react_testing_utils';
     const baseProps = {
@@ -114,8 +114,8 @@ Below is a brief guide on how to do component testing:
     ```
 8.  Mock async ``redux`` actions as necessary while providing a readable action type and having them pass their arguments.
     ```javascript
-    jest.mock('mattermost-redux/actions/channels', () => {
-        const original = jest.requireActual('mattermost-redux/actions/channels');
+    jest.mock('orlu-redux/actions/channels', () => {
+        const original = jest.requireActual('orlu-redux/actions/channels');
         return {
             ...original,
             fetchMyChannelsAndMembers: (...args) => ({type: 'MOCK_FETCH_CHANNELS_AND_MEMBERS', args}),
@@ -167,7 +167,7 @@ Below is a brief guide on how to do component testing:
 
 * If you get an error similar to `UnhandledPromiseRejectionWarning: TypeError: Cannot read property 'filter' of undefined`:
 
-    - Check if the code being tested uses native timer functions (i.e., `setTimeout`, `setInterval`, `clearTimeout`, `clearInterval`). You can mock the timers and/or run fake timers (e.g. `jest.useFakeTimers()`) if necessary. Note that `jest.useFakeTimers()` is already used in the [Jest global setup](https://github.com/mattermost/mattermost/blob/master/webapp/channels/src/tests/setup.js), but there are cases where it needs to run specifically depending on how the component uses the native timer functions.
+    - Check if the code being tested uses native timer functions (i.e., `setTimeout`, `setInterval`, `clearTimeout`, `clearInterval`). You can mock the timers and/or run fake timers (e.g. `jest.useFakeTimers()`) if necessary. Note that `jest.useFakeTimers()` is already used in the [Jest global setup](https://github.com/orlu/orlu/blob/master/webapp/channels/src/tests/setup.js), but there are cases where it needs to run specifically depending on how the component uses the native timer functions.
     <br/><br/>
 
 * If you get an error similar to `UnhandledPromiseRejectionWarning: TypeError: (0 , \_fff.hhh) is not a function`:

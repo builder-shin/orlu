@@ -57,14 +57,14 @@ test('extractDocsPaths drops deny-listed paths that match the path regex', () =>
 
 test('versionFromMilestone reads vMAJOR.MINOR', () => {
   assert.equal(versionFromMilestone('v11.7.0'), 'v11.7');
-  assert.equal(versionFromMilestone('Mattermost v10.12'), 'v10.12');
+  assert.equal(versionFromMilestone('Orlu v10.12'), 'v10.12');
   assert.equal(versionFromMilestone('no version here'), null);
 });
 
 test('hasVersionAnchor accepts the convention or the framed human marker', () => {
-  assert.equal(hasVersionAnchor('From Mattermost v11.7, users can…'), true);
+  assert.equal(hasVersionAnchor('From Orlu v11.7, users can…'), true);
   assert.equal(
-    hasVersionAnchor('From Mattermost [NOT PRESENT — REQUIRES HUMAN JUDGMENT], users can…'),
+    hasVersionAnchor('From Orlu [NOT PRESENT — REQUIRES HUMAN JUDGMENT], users can…'),
     true,
   );
   assert.equal(hasVersionAnchor('See [NOT PRESENT — REQUIRES HUMAN JUDGMENT].'), false);
@@ -72,10 +72,10 @@ test('hasVersionAnchor accepts the convention or the framed human marker', () =>
 });
 
 test('hasVersionAnchor requires the milestone version when supplied', () => {
-  assert.equal(hasVersionAnchor('From Mattermost v9.5, legacy…', 'v11.7'), false);
-  assert.equal(hasVersionAnchor('From Mattermost v11.7, new…', 'v11.7'), true);
+  assert.equal(hasVersionAnchor('From Orlu v9.5, legacy…', 'v11.7'), false);
+  assert.equal(hasVersionAnchor('From Orlu v11.7, new…', 'v11.7'), true);
   assert.equal(
-    hasVersionAnchor('From Mattermost [NOT PRESENT — REQUIRES HUMAN JUDGMENT]', 'v11.7'),
+    hasVersionAnchor('From Orlu [NOT PRESENT — REQUIRES HUMAN JUDGMENT]', 'v11.7'),
     true,
   );
   assert.equal(hasVersionAnchor('[NOT PRESENT — REQUIRES HUMAN JUDGMENT]', 'v11.7'), false);
@@ -96,7 +96,7 @@ test('assertVersionAnchors rejects a stale anchor that is not the milestone', ()
   assert.throws(
     () =>
       assertVersionAnchors(
-        [{path: 'docs/main/x.mdx', content: '---\ntitle: X\n---\n\nFrom Mattermost v9.5, …\n'}],
+        [{path: 'docs/main/x.mdx', content: '---\ntitle: X\n---\n\nFrom Orlu v9.5, …\n'}],
         {milestoneVersion: 'v11.7'},
       ),
     /missing version anchor/,
@@ -104,7 +104,7 @@ test('assertVersionAnchors rejects a stale anchor that is not the milestone', ()
 });
 
 test('assertVersionAnchors requires the human-judgment phrase when no milestone was supplied', () => {
-  const marker = 'From Mattermost [NOT PRESENT — REQUIRES HUMAN JUDGMENT]';
+  const marker = 'From Orlu [NOT PRESENT — REQUIRES HUMAN JUDGMENT]';
   assert.doesNotThrow(() =>
     assertVersionAnchors(
       [{path: 'docs/main/x.mdx', content: `---\ntitle: X\n---\n\n${marker}, users can…\n`}],
@@ -114,7 +114,7 @@ test('assertVersionAnchors requires the human-judgment phrase when no milestone 
   assert.throws(
     () =>
       assertVersionAnchors(
-        [{path: 'docs/main/x.mdx', content: '---\ntitle: X\n---\n\nFrom Mattermost v11.7, guessed.\n'}],
+        [{path: 'docs/main/x.mdx', content: '---\ntitle: X\n---\n\nFrom Orlu v11.7, guessed.\n'}],
         {},
       ),
     /no milestone version was supplied/,
@@ -128,7 +128,7 @@ test('parseFileBlocks reads path= fences', () => {
     'title: A',
     '---',
     '',
-    'From Mattermost v11.7, a.',
+    'From Orlu v11.7, a.',
     '```',
     '',
     '```mdx path=docs/main/administration-guide/b.mdx',
@@ -136,7 +136,7 @@ test('parseFileBlocks reads path= fences', () => {
     'title: B',
     '---',
     '',
-    'From Mattermost v11.7, b.',
+    'From Orlu v11.7, b.',
     '```',
   ].join('\n');
   const files = parseFileBlocks(text);
@@ -152,7 +152,7 @@ test('parseFileBlocks preserves nested three-backtick samples inside a longer fe
     'title: Example',
     '---',
     '',
-    'From Mattermost v11.7, run:',
+    'From Orlu v11.7, run:',
     '',
     '```bash',
     'mmctl config get ServiceSettings.SiteURL',
@@ -330,7 +330,7 @@ test('assertSafeMdx allows theme imports and house JSX; rejects odd imports and 
           '',
           '<PlanAvailability slug="ent-adv" />',
           '',
-          'From Mattermost v11.7, …',
+          'From Orlu v11.7, …',
           '',
           '```js',
           'export default function demo() {}',
@@ -483,12 +483,12 @@ test('authorLoop keeps prior files when a revision drops the version anchor', as
     }
     authorCalls += 1;
     if (prompt.includes('Revise the pages')) {
-      if (prompt.includes('current-draft path=' + path) && prompt.includes('From Mattermost v11.7')) {
+      if (prompt.includes('current-draft path=' + path) && prompt.includes('From Orlu v11.7')) {
         sawCurrentDraft = true;
       }
       return {text: fileBlock('Foo is available.'), usage: {}};
     }
-    return {text: fileBlock('From Mattermost v11.7, Foo is available.'), usage: {}};
+    return {text: fileBlock('From Orlu v11.7, Foo is available.'), usage: {}};
   };
 
   const {files, trail} = await authorLoop({
@@ -500,6 +500,6 @@ test('authorLoop keeps prior files when a revision drops the version anchor', as
   assert.equal(authorCalls, 2);
   assert.equal(sawCurrentDraft, true);
   assert.equal(files.length, 1);
-  assert.match(files[0].content, /From Mattermost v11\.7/);
+  assert.match(files[0].content, /From Orlu v11\.7/);
   assert.ok(trail.openConcerns.some((c) => /Revision rejected/.test(c.summary)));
 });

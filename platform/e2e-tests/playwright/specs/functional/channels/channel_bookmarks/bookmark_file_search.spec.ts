@@ -1,7 +1,7 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test, type ChannelsPage} from '@mattermost/playwright-lib';
+import {expect, test, type ChannelsPage} from '@orlu/playwright-lib';
 
 import {addFileBookmark} from './support';
 

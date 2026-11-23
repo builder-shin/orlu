@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <policyDefinitions revision="0.1" schemaVersion="1.0">
 	<policyNamespaces>
-		<target prefix="mattermost" namespace="Mattermost.Policies"/>
+		<target prefix="orlu" namespace="Orlu.Policies"/>
 	</policyNamespaces>
 	<resources minRequiredRevision="0.1"/>
 	<supportedOn>
 		<definitions>
-			<definition name="RequiresMattermost43" displayName="$(string.RequiresMattermost43)"/>
-            <definition name="RequiresMattermost51" displayName="$(string.RequiresMattermost51)"/>
+			<definition name="RequiresOrlu43" displayName="$(string.RequiresOrlu43)"/>
+            <definition name="RequiresOrlu51" displayName="$(string.RequiresOrlu51)"/>
 		</definitions>
 	</supportedOn>
 	<categories>
-		<category displayName="$(string.mattermost)" name="mattermost"></category>
+		<category displayName="$(string.orlu)" name="orlu"></category>
 	</categories>
 	<policies>
-    	<policy name="EnableAutoUpdater" class="Machine" displayName="$(string.EnableAutoUpdater)" explainText="$(string.EnableAutoUpdaterDescription)" key="Software\Policies\Mattermost" valueName="EnableAutoUpdater">
-			<parentCategory ref="mattermost"/>
-			<supportedOn ref="RequiresMattermost51"/>
+    	<policy name="EnableAutoUpdater" class="Machine" displayName="$(string.EnableAutoUpdater)" explainText="$(string.EnableAutoUpdaterDescription)" key="Software\Policies\Orlu" valueName="EnableAutoUpdater">
+			<parentCategory ref="orlu"/>
+			<supportedOn ref="RequiresOrlu51"/>
 			<enabledValue>
 				<decimal value="1"/>
 			</enabledValue>
@@ -24,9 +24,9 @@
 				<decimal value="0"/>
 			</disabledValue>
 		</policy>
-		<policy name="EnableServerManagement" class="Both" displayName="$(string.EnableServerManagement)" explainText="$(string.EnableServerManagementDescription)" key="Software\Policies\Mattermost" valueName="EnableServerManagement">
-			<parentCategory ref="mattermost"/>
-			<supportedOn ref="RequiresMattermost43"/>
+		<policy name="EnableServerManagement" class="Both" displayName="$(string.EnableServerManagement)" explainText="$(string.EnableServerManagementDescription)" key="Software\Policies\Orlu" valueName="EnableServerManagement">
+			<parentCategory ref="orlu"/>
+			<supportedOn ref="RequiresOrlu43"/>
 			<enabledValue>
 				<decimal value="1"/>
 			</enabledValue>
@@ -34,18 +34,18 @@
 				<decimal value="0"/>
 			</disabledValue>
 		</policy>
-		<policy name="DefaultServerList" class="Both" displayName="$(string.DefaultServerList)" explainText="$(string.DefaultServerListDescription)" presentation="$(presentation.DefaultServerList)" key="Software\Policies\Mattermost">
-			<parentCategory ref="mattermost" />
-			<supportedOn ref="RequiresMattermost43" />
+		<policy name="DefaultServerList" class="Both" displayName="$(string.DefaultServerList)" explainText="$(string.DefaultServerListDescription)" presentation="$(presentation.DefaultServerList)" key="Software\Policies\Orlu">
+			<parentCategory ref="orlu" />
+			<supportedOn ref="RequiresOrlu43" />
 			<elements>
-				<list id="DefaultServerList" key="Software\Policies\Mattermost\DefaultServerList" additive="true" explicitValue="true" />
+				<list id="DefaultServerList" key="Software\Policies\Orlu\DefaultServerList" additive="true" explicitValue="true" />
 			</elements>
 		</policy>
-		<policy name="TrustedEmbeddedMediaOrigins" class="Both" displayName="$(string.TrustedEmbeddedMediaOrigins)" explainText="$(string.TrustedEmbeddedMediaOriginsDescription)" presentation="$(presentation.TrustedEmbeddedMediaOrigins)" key="Software\Policies\Mattermost">
-			<parentCategory ref="mattermost" />
-			<supportedOn ref="RequiresMattermost51" />
+		<policy name="TrustedEmbeddedMediaOrigins" class="Both" displayName="$(string.TrustedEmbeddedMediaOrigins)" explainText="$(string.TrustedEmbeddedMediaOriginsDescription)" presentation="$(presentation.TrustedEmbeddedMediaOrigins)" key="Software\Policies\Orlu">
+			<parentCategory ref="orlu" />
+			<supportedOn ref="RequiresOrlu51" />
 			<elements>
-				<list id="TrustedEmbeddedMediaOrigins" key="Software\Policies\Mattermost\TrustedEmbeddedMediaOrigins" additive="true" explicitValue="true" />
+				<list id="TrustedEmbeddedMediaOrigins" key="Software\Policies\Orlu\TrustedEmbeddedMediaOrigins" additive="true" explicitValue="true" />
 			</elements>
 		</policy>
 	</policies>

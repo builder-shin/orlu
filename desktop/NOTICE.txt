@@ -1,11 +1,11 @@
-Mattermost Desktop
+Orlu Desktop
 
-© 2016-2017 Mattermost, Inc.  All Rights Reserved.  See LICENSE.txt for license information.
+© 2016-2017 Orlu, Inc.  All Rights Reserved.  See LICENSE.txt for license information.
 
 NOTICES:
 --------
 
-This document includes a list of open source components used in Mattermost Desktop, including those that have been modified.
+This document includes a list of open source components used in Orlu Desktop, including those that have been modified.
 
 --------
 
@@ -196,32 +196,32 @@ SOFTWARE.
 
 ---
 
-## @mattermost/compass-icons
+## @orlu/compass-icons
 
-This product contains '@mattermost/compass-icons' by Mattermost.
+This product contains '@orlu/compass-icons' by Orlu.
 
-The compass components package is the implementation of the compass design system meant (but not limited) to be used in the mattermost products: Messaging, Playbooks and Focalboard.
+The compass components package is the implementation of the compass design system meant (but not limited) to be used in the orlu products: Messaging, Playbooks and Focalboard.
 
 * HOMEPAGE:
-  * https://github.com/mattermost/compass-components
+  * https://github.com/orlu/compass-components
 
 * LICENSE: Apache License
 
 ---
 
-## @mattermost/desktop-api
+## @orlu/desktop-api
 
-This product contains '@mattermost/desktop-api'.
+This product contains '@orlu/desktop-api'.
 
 Shared types for the Desktop App API provided to the Web App
 
 * HOMEPAGE:
-  * https://github.com/mattermost/desktop
+  * https://github.com/orlu/desktop
 
 * LICENSE: MIT
 
 Copyright (c) 2015-2016 Yuya Ochiai
-Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 
                                  Apache License
                            Version 2.0, January 2004
@@ -428,16 +428,16 @@ Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
 
 ---
 
-## @mattermost/eslint-plugin
+## @orlu/eslint-plugin
 
-This product contains '@mattermost/eslint-plugin' by Mattermost.
+This product contains '@orlu/eslint-plugin' by Orlu.
 
-This package has been replaced by @mattermost/eslint-plugin.
+This package has been replaced by @orlu/eslint-plugin.
 
 * HOMEPAGE:
-  * https://github.com/mattermost/eslint-plugin-mattermost
+  * https://github.com/orlu/eslint-plugin-orlu
 
-* LICENSE: Copyright 2015-present Mattermost, Inc.
+* LICENSE: Copyright 2015-present Orlu, Inc.
 
                                  Apache License
                            Version 2.0, January 2004
@@ -1861,12 +1861,12 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## mmjstool
 
-This product contains 'mmjstool' by Mattermost.
+This product contains 'mmjstool' by Orlu.
 
-Set of utilities to help in mattermost development.
+Set of utilities to help in orlu development.
 
 * HOMEPAGE:
-  * https://github.com/mattermost/mattermost-utilities
+  * https://github.com/orlu/orlu-utilities
 
 * LICENSE: Apache License 2.0
 

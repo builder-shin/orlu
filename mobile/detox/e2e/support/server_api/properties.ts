@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {timeouts, wait} from '@support/utils';
@@ -148,7 +148,7 @@ export const apiPatchSystemPropertyValues = async (baseUrl: string, groupName: s
  *
  * Levels are identified by their `id` field. The `levelId` option selects which
  * level the global banner should display, matching Playwright webapp E2E
- * (keyed by option ID, not name). Option IDs must be valid Mattermost IDs
+ * (keyed by option ID, not name). Option IDs must be valid Orlu IDs
  * (exactly 26 alphanumeric characters).
  *
  * @returns Object containing the created field IDs and option IDs keyed by name

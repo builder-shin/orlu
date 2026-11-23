@@ -5,7 +5,7 @@ sidebar_position: 3
 
 # What are feature flags
 
-Feature flag is a software development technique that turns functionality on and off without deploying new code. Feature flags allow us to be more confident in shipping features continuously to Mattermost Cloud. Feature flags also allow us to control which features are enabled on a cluster level.
+Feature flag is a software development technique that turns functionality on and off without deploying new code. Feature flags allow us to be more confident in shipping features continuously to Orlu Cloud. Feature flags also allow us to control which features are enabled on a cluster level.
 
 # How to use feature flags
 
@@ -46,7 +46,7 @@ Feature flag values can be changed via environment variables. The environment va
 
 ## Cloud
 
-Feature flag adjustments (ie, turning something on or off) in the Mattermost Cloud environment are owned and controlled by the Cloud team. To change the value for a feature flag, please open a ticket.
+Feature flag adjustments (ie, turning something on or off) in the Orlu Cloud environment are owned and controlled by the Cloud team. To change the value for a feature flag, please open a ticket.
 
 ## Timelines for rollouts
 
@@ -70,7 +70,7 @@ When the feature is rolled out to customers, logs will show if there are crashes
 
 ## Self-hosted releases
 
-For self-hosted releases, typically a flagged feature will be released in an enabled state. That said, you can release a feature to self-hosted disabled, [it's not unprecedented](https://github.com/mattermost/mattermost/blob/master/server/public/model/feature_flags.go#L75).
+For self-hosted releases, typically a flagged feature will be released in an enabled state. That said, you can release a feature to self-hosted disabled, [it's not unprecedented](https://github.com/orlu/orlu/blob/master/server/public/model/feature_flags.go#L75).
 
 ## Tests
 
@@ -78,7 +78,7 @@ Tests should be written to verify all states of the feature flag. Tests should c
 
 ## Examples of feature flags
 
-Some [examples are here](https://github.com/mattermost/mattermost/blob/master/server/public/model/feature_flags.go#L75).
+Some [examples are here](https://github.com/orlu/orlu/blob/master/server/public/model/feature_flags.go#L75).
 
 ## FAQ
 

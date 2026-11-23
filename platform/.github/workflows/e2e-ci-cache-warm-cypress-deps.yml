@@ -41,7 +41,7 @@ jobs:
     # 6-hour timeout and block subsequent warm runs.
     timeout-minutes: 30
     steps:
-      - name: Checkout mattermost project
+      - name: Checkout orlu project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -55,7 +55,7 @@ jobs:
       - name: ci/restore-npm-cache
         if: steps.deps.outputs.cache-hit != 'true'
         uses: ./.github/actions/restore-e2e-npm-cache
-      # Provides the @mattermost/eslint-plugin target the cypress install
+      # Provides the @orlu/eslint-plugin target the cypress install
       # symlinks to.
       - name: ci/setup-webapp-node-modules
         if: steps.deps.outputs.cache-hit != 'true'

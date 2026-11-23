@@ -1,12 +1,12 @@
 ---
-title: "Deploy Mattermost with the Mattermost Operator"
-sidebar_label: "Mattermost Operator"
+title: "Deploy Orlu with the Orlu Operator"
+sidebar_label: "Orlu Operator"
 ---
-You can use the Mattermost Kubernetes Operator to deploy Mattermost on Kubernetes using S3-compatible storage and a managed database service. While the operator supports a range of configurations, we strongly recommend using a cloud-native approach for production environments.
+You can use the Orlu Kubernetes Operator to deploy Orlu on Kubernetes using S3-compatible storage and a managed database service. While the operator supports a range of configurations, we strongly recommend using a cloud-native approach for production environments.
 
 <Tip>
 
-**Need a FIPS / STIG-compliant image?** Point the Operator manifest's `version`/image field at `mattermost/mattermost-enterprise-fips-edition` image and the rest of this procedure is unchanged. See [FIPS / STIG container builds](/deployment-guide/server/containers/fips-stig).
+**Need a FIPS / STIG-compliant image?** Point the Operator manifest's `version`/image field at `orlu/orlu-enterprise-fips-edition` image and the rest of this procedure is unchanged. See [FIPS / STIG container builds](/deployment-guide/server/containers/fips-stig).
 
 </Tip>
 
@@ -19,74 +19,74 @@ Before you begin, ensure you have the following:
 
 ## Installation steps
 
-The installation process involves setting up necessary operators and then deploying Mattermost itself.
+The installation process involves setting up necessary operators and then deploying Orlu itself.
 
 ### Step 1: Install the NGINX Ingress Controller
 
-Follow the instructions in the [Kubernetes deployment documentation](https://kubernetes.github.io/ingress-nginx/deploy/) to install the NGINX ingress controller on your Kubernetes cluster. Mattermost recommends installing the Nginx Operator via helm, regardless of platform you are installing to.
+Follow the instructions in the [Kubernetes deployment documentation](https://kubernetes.github.io/ingress-nginx/deploy/) to install the NGINX ingress controller on your Kubernetes cluster. Orlu recommends installing the Nginx Operator via helm, regardless of platform you are installing to.
 
-### Step 2: Install the Mattermost Operator
+### Step 2: Install the Orlu Operator
 
-The Mattermost Kubernetes Operator can be installed using Helm.
+The Orlu Kubernetes Operator can be installed using Helm.
 
 1.  Install Helm (version 3.13.0 or later). See the [Helm quickstart documentation](https://helm.sh/docs/using_helm/) for installation instructions.
-2.  Add the Mattermost Helm repository:
+2.  Add the Orlu Helm repository:
 
     ``` sh
-    helm repo add mattermost https://helm.mattermost.com
+    helm repo add orlu https://helm.orlu.com
     ```
 
-3.  Create a file named `config.yaml` and populate it with the contents of the [Mattermost operator values file](https://github.com/mattermost/mattermost-helm/blob/master/charts/mattermost-operator/values.yaml). This file allows for customization of the operator.
-4.  Create a namespace for the Mattermost Operator:
+3.  Create a file named `config.yaml` and populate it with the contents of the [Orlu operator values file](https://github.com/orlu/orlu-helm/blob/master/charts/orlu-operator/values.yaml). This file allows for customization of the operator.
+4.  Create a namespace for the Orlu Operator:
 
     ``` sh
-    kubectl create ns mattermost-operator
+    kubectl create ns orlu-operator
     ```
 
-5.  Install the Mattermost Operator. If you don't specify a version, the latest version of the Mattermost Operator will be installed. We recommend using the latest version of the Mattermost Operator.
+5.  Install the Orlu Operator. If you don't specify a version, the latest version of the Orlu Operator will be installed. We recommend using the latest version of the Orlu Operator.
 
     ``` sh
-    helm install <your-release-name> mattermost/mattermost-operator -n <namespace_name>
+    helm install <your-release-name> orlu/orlu-operator -n <namespace_name>
     ```
 
     For example:
 
     ``` sh
-    helm install mattermost-operator mattermost/mattermost-operator -n mattermost-operator
+    helm install orlu-operator orlu/orlu-operator -n orlu-operator
     ```
 
     To use your custom `config.yaml` file:
 
     ``` sh
-    helm install mattermost-operator mattermost/mattermost-operator -n mattermost-operator -f config.yaml
+    helm install orlu-operator orlu/orlu-operator -n orlu-operator -f config.yaml
     ```
 
-### Step 3: Deploy Mattermost
+### Step 3: Deploy Orlu
 
 <Note>
 
-- A Mattermost Enterprise license is required for multi-server deployments.
+- A Orlu Enterprise license is required for multi-server deployments.
 - For single-server deployments without an Enterprise license, add `Replicas: 1` to the `spec` section in step 2 below. See the [high availability documentation](/deployment-guide/server/high-availability-cluster-based-deployment) for more on highly-available deployments.
 
 </Note>
 
-1.  **(Mattermost Enterprise only)** Create a Mattermost license secret. Create a file named `mattermost-license-secret.yaml` with the following content, replacing `[LICENSE_FILE_CONTENTS]` with your actual license:
+1.  **(Orlu Enterprise only)** Create a Orlu license secret. Create a file named `orlu-license-secret.yaml` with the following content, replacing `[LICENSE_FILE_CONTENTS]` with your actual license:
 
     ``` yaml
     apiVersion: v1
     kind: Secret
     metadata:
-      name: my-mattermost-license
+      name: my-orlu-license
     type: Opaque
     stringData:
       license: <LICENSE_FILE_CONTENTS>
     ```
 
-2.  Create a Mattermost installation manifest file named `mattermost-installation.yaml`. File names in this guide are suggestions; you can use different names. Use the following template, adjusting the values as needed:
+2.  Create a Orlu installation manifest file named `orlu-installation.yaml`. File names in this guide are suggestions; you can use different names. Use the following template, adjusting the values as needed:
 
     ``` yaml
-    apiVersion: installation.mattermost.com/v1beta1
-    kind: Mattermost
+    apiVersion: installation.orlu.com/v1beta1
+    kind: Orlu
     metadata:
       name: <INSTALLATION_NAME_HERE>
     spec:
@@ -102,15 +102,15 @@ The Mattermost Kubernetes Operator can be installed using Helm.
 
     Key fields in the manifest include:
 
-    - `metadata.name`: The name of your Mattermost deployment in Kubernetes.
+    - `metadata.name`: The name of your Orlu deployment in Kubernetes.
     - `spec.size`: The size of your installation (e.g., "100users", "1000users", etc.).
-    - `spec.ingress.host`: The DNS name for your Mattermost installation.
-    - `spec.version`: The Mattermost version. See the [server version archive](/product-overview/version-archive) for available versions. You should use a [supported version](/product-overview/release-policy) of Mattermost in conjunction with the latest version of the Mattermost Operator.
+    - `spec.ingress.host`: The DNS name for your Orlu installation.
+    - `spec.version`: The Orlu version. See the [server version archive](/product-overview/version-archive) for available versions. You should use a [supported version](/product-overview/release-policy) of Orlu in conjunction with the latest version of the Orlu Operator.
     - `spec.licenseSecret`: The name of the Kubernetes secret containing your license (required for Enterprise).
 
-    For a full list of configurable fields, see the [example manifest](https://github.com/mattermost/mattermost-operator/blob/master/docs/examples/mattermost_full.yaml) and the [Custom Resource Definition](https://github.com/mattermost/mattermost-operator/blob/master/config/crd/bases/installation.mattermost.com_mattermosts.yaml).
+    For a full list of configurable fields, see the [example manifest](https://github.com/orlu/orlu-operator/blob/master/docs/examples/orlu_full.yaml) and the [Custom Resource Definition](https://github.com/orlu/orlu-operator/blob/master/config/crd/bases/installation.orlu.com_orlus.yaml).
 
-3.  Create a file named `mattermost-database-secret.yaml` for database credentials. This secret must be in the same namespace as the Mattermost installation.
+3.  Create a file named `orlu-database-secret.yaml` for database credentials. This secret must be in the same namespace as the Orlu installation.
 
     ``` yaml
     apiVersion: v1
@@ -124,7 +124,7 @@ The Mattermost Kubernetes Operator can be installed using Helm.
     type: Opaque
     ```
 
-    Example for AWS Aurora with PostgreSQL (`DB_CONNECTION_CHECK_URL`, `DB_CONNECTION_STRING`, and `MM_SQLSETTINGS_DATASOURCEREPLICAS` are the base64-encoded form of your Aurora connection URL, e.g. `postgres://user:password@host:5432/mattermost`):
+    Example for AWS Aurora with PostgreSQL (`DB_CONNECTION_CHECK_URL`, `DB_CONNECTION_STRING`, and `MM_SQLSETTINGS_DATASOURCEREPLICAS` are the base64-encoded form of your Aurora connection URL, e.g. `postgres://user:password@host:5432/orlu`):
 
     ``` yaml
     apiVersion: v1
@@ -140,13 +140,13 @@ The Mattermost Kubernetes Operator can be installed using Helm.
 
 <Note>
 
-The `DB_CONNECTION_CHECK_URL` value is consumed by the operator's legacy `postgres:13` + `pg_isready` readiness init container (the default `external` mode of `spec.database.readinessCheck`). New deployments are encouraged to set `spec.database.readinessCheck.mode: builtin` (see Step 5 below), in which case the readiness init container runs the in-image `mattermost db ping` command and the `DB_CONNECTION_CHECK_URL` field is no longer required. The legacy `external` mode remains the default for backward compatibility but is slated for deprecation in a future operator release.
+The `DB_CONNECTION_CHECK_URL` value is consumed by the operator's legacy `postgres:13` + `pg_isready` readiness init container (the default `external` mode of `spec.database.readinessCheck`). New deployments are encouraged to set `spec.database.readinessCheck.mode: builtin` (see Step 5 below), in which case the readiness init container runs the in-image `orlu db ping` command and the `DB_CONNECTION_CHECK_URL` field is no longer required. The legacy `external` mode remains the default for backward compatibility but is slated for deprecation in a future operator release.
 
 </Note>
 
 ### Step 4: Create the Filestore Secret
 
-Create a file named `mattermost-filestore-secret.yaml` to store the credentials for your object storage service (e.g., AWS S3 or any S3-compatible service). This secret must be created in the same namespace where you intend to install Mattermost. The file should contain the following YAML structure:
+Create a file named `orlu-filestore-secret.yaml` to store the credentials for your object storage service (e.g., AWS S3 or any S3-compatible service). This secret must be created in the same namespace where you intend to install Orlu. The file should contain the following YAML structure:
 
 ``` yaml
 apiVersion: v1
@@ -207,9 +207,9 @@ Replace both values with your own base64-encoded keys.
 
 </Important>
 
-### Step 5: Configure the Mattermost Installation Manifest
+### Step 5: Configure the Orlu Installation Manifest
 
-1.  Modify the `mattermost-installation.yaml` file (created in step 2) to connect Mattermost to your external database and object storage. Refer to the supported fields for guidance on where to add these configurations within the YAML structure.
+1.  Modify the `orlu-installation.yaml` file (created in step 2) to connect Orlu to your external database and object storage. Refer to the supported fields for guidance on where to add these configurations within the YAML structure.
 2.  Connect to the database:
 
     1.  Add the following to the `spec` section of your manifest:
@@ -223,7 +223,7 @@ Replace both values with your own base64-encoded keys.
 
         Replace `<database-secret-name>` with the name of the database secret you created (e.g., `my-postgres-connection`).
 
-    2.  **(Recommended)** Configure the database-readiness init container to use the in-image `mattermost db ping` command instead of the legacy `postgres:13` + `pg_isready` flow. This avoids the need to pull a separate `postgres:13` image (the primary motivation for air-gapped clusters that can't mirror it) and keeps your readiness check in sync with the Mattermost release you're running.
+    2.  **(Recommended)** Configure the database-readiness init container to use the in-image `orlu db ping` command instead of the legacy `postgres:13` + `pg_isready` flow. This avoids the need to pull a separate `postgres:13` image (the primary motivation for air-gapped clusters that can't mirror it) and keeps your readiness check in sync with the Orlu release you're running.
 
         ``` yaml
         spec:
@@ -237,9 +237,9 @@ Replace both values with your own base64-encoded keys.
 
         `timeout` is optional and defaults to `5m`.
 
-        Using `builtin` mode requires a Mattermost release that ships the `mattermost db ping` command (see the [Mattermost server pull request](https://github.com/mattermost/mattermost/pull/36406) for availability).
+        Using `builtin` mode requires a Orlu release that ships the `orlu db ping` command (see the [Orlu server pull request](https://github.com/orlu/orlu/pull/36406) for availability).
 
-        Omitting `readinessCheck` (or setting `mode: external`) preserves the legacy `postgres:13` + `pg_isready` behavior. The legacy mode is the current default for backward compatibility and will be deprecated in a future operator release. See the [Mattermost CRD reference](https://github.com/mattermost/mattermost-operator/blob/master/docs/mattermost_v1beta1_crd.md) for the full `readinessCheck` field schema.
+        Omitting `readinessCheck` (or setting `mode: external`) preserves the legacy `postgres:13` + `pg_isready` behavior. The legacy mode is the current default for backward compatibility and will be deprecated in a future operator release. See the [Orlu CRD reference](https://github.com/orlu/orlu-operator/blob/master/docs/orlu_v1beta1_crd.md) for the full `readinessCheck` field schema.
 
 3.  Connect to Object Storage:
 
@@ -256,24 +256,24 @@ Replace both values with your own base64-encoded keys.
 
         Replace `<storage-service-url>` with the URL of your storage service (e.g., `s3.amazonaws.com`), `<bucket-name>` with the name of your storage bucket, and `<filestore-secret-name>` with the name of the filestore secret you created (e.g., `my-s3-credentials`).
 
-4.  If you are using Amazon S3, it's recommended to enable server-side encryption (SSE) and SSL. Add the following environment variables to the `mattermostEnv` section:
+4.  If you are using Amazon S3, it's recommended to enable server-side encryption (SSE) and SSL. Add the following environment variables to the `orluEnv` section:
 
     ``` yaml
     spec:
-      mattermostEnv:
+      orluEnv:
         MM_FILESETTINGS_AMAZONS3SSL: true
         MM_FILESETTINGS_AMAZONS3SSE: true
     ```
 
-## Review Mattermost Resource Status
+## Review Orlu Resource Status
 
-After a Mattermost installation has been created with the Operator, you can review its status with the following:
+After a Orlu installation has been created with the Operator, you can review its status with the following:
 
 ``` sh
-kubectl -n [namespace] get mattermost
+kubectl -n [namespace] get orlu
 ```
 
-The `kubectl describe` command can be used to obtain more information about the Mattermost server pods:
+The `kubectl describe` command can be used to obtain more information about the Orlu server pods:
 
 ``` sh
 kubectl -n [namespace] describe pod
@@ -289,11 +289,11 @@ kubectl -n [namespace] logs -f [pod name]
 
 If the `-n [namespace]` is omitted, then the default namespace of the current context is used. We recommend specifying the namespace based on your deployment.
 
-This command can be used to review the Mattermost Operator or Mattermost server logs as needed.
+This command can be used to review the Orlu Operator or Orlu server logs as needed.
 
 <Note>
 
-- If you're new to Kubernetes or prefer a managed solution, consider using a service like [Amazon EKS](https://aws.amazon.com/eks/), [Azure Kubernetes Service](https://azure.microsoft.com/en-ca/products/kubernetes-service/), [Google Kubernetes Engine](https://cloud.google.com/kubernetes-engine/), or [DigitalOcean Kubernetes](https://www.digitalocean.com/products/kubernetes/). While this guidance focuses on using external, managed services for your database and file storage, the Mattermost Operator *does* offer the flexibility to use other solutions. For example, you could choose to deploy a PostgreSQL database within your Kubernetes cluster using the CloudNative PG operator (or externally however you wish), or use any self-hosted S3-compatible storage service.
+- If you're new to Kubernetes or prefer a managed solution, consider using a service like [Amazon EKS](https://aws.amazon.com/eks/), [Azure Kubernetes Service](https://azure.microsoft.com/en-ca/products/kubernetes-service/), [Google Kubernetes Engine](https://cloud.google.com/kubernetes-engine/), or [DigitalOcean Kubernetes](https://www.digitalocean.com/products/kubernetes/). While this guidance focuses on using external, managed services for your database and file storage, the Orlu Operator *does* offer the flexibility to use other solutions. For example, you could choose to deploy a PostgreSQL database within your Kubernetes cluster using the CloudNative PG operator (or externally however you wish), or use any self-hosted S3-compatible storage service.
 - While using managed cloud services is generally simpler to maintain and our recommended approach for production deployments, using self-managed S3-compatible storage services and CloudNative PG for PostgreSQL are also valid options if you have the expertise to manage them.
 - If you choose to use self-managed components, you'll need to adapt the instructions accordingly, pointing to your internal services instead.
 - To customize your production deployment, refer to the [configuration settings documentation](/administration-guide/configure/configuration-settings).
@@ -303,6 +303,6 @@ This command can be used to review the Mattermost Operator or Mattermost server 
 
 ## Frequently Asked Questions
 
-### What is the Operator's version compatibility with Mattermost Server?
+### What is the Operator's version compatibility with Orlu Server?
 
-While generally speaking, the Operator should be compatible with most, or all versions of Mattermost Server, we recommend always using the latest version of the Operator in conjunction with a [supported version](/product-overview/release-policy) of Mattermost Server.
+While generally speaking, the Operator should be compatible with most, or all versions of Orlu Server, we recommend always using the latest version of the Operator in conjunction with a [supported version](/product-overview/release-policy) of Orlu Server.

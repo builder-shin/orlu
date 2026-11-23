@@ -109,7 +109,7 @@ env:
   ADMIN_PASSWORD: ${{ secrets.MM_MOBILE_E2E_ADMIN_PASSWORD }}
   SITE_1_URL: ${{ inputs.MM_TEST_SERVER_URL }}
   TYPE: ${{ inputs.run-type }}
-  DETOX_AWS_S3_BUCKET: "mattermost-detox-report"
+  DETOX_AWS_S3_BUCKET: "orlu-detox-report"
   AWS_REGION: "us-east-1"
   # iOS .app artifact is uploaded by e2e-detox-pr.yml under ios-build-simulator-<run_id>.
   # ios-build-simulator-<run_id>. When this template is nested, that run_id is
@@ -235,7 +235,7 @@ jobs:
             echo "Fixture file not found at $FIXTURE — skipping document setup"
             exit 0
           fi
-          APP_DATA=$(xcrun simctl get_app_container "$SIMULATOR_ID" com.mattermost.rnbeta data 2>/dev/null || true)
+          APP_DATA=$(xcrun simctl get_app_container "$SIMULATOR_ID" com.orlu.rnbeta data 2>/dev/null || true)
           if [ -z "$APP_DATA" ]; then
             echo "App data container not found — app may not be installed yet; skipping"
             exit 0
@@ -291,10 +291,10 @@ jobs:
         if: always()
         run: |
           mkdir -p build
-          # Filter sim log to Mattermost/WebRTC processes only.
+          # Filter sim log to Orlu/WebRTC processes only.
           xcrun simctl spawn "$SIMULATOR_ID" log stream \
             --level=debug \
-            --predicate 'process == "Mattermost" OR process == "MattermostRN" OR senderImagePath CONTAINS "WebRTC" OR senderImagePath CONTAINS "calls-native"' \
+            --predicate 'process == "Orlu" OR process == "OrluRN" OR senderImagePath CONTAINS "WebRTC" OR senderImagePath CONTAINS "calls-native"' \
             > build/sim-device.log 2> build/sim-device.err &
           echo $! > build/sim-device.pid
           echo "==> Device log capture started (pid $(cat build/sim-device.pid))"
@@ -310,7 +310,7 @@ jobs:
           for attempt in 1 2 3; do
             if "$HOME/.maestro/bin/maestro" --device "$SIMULATOR_ID" test \
                 --env "SITE_1_URL=$SITE_1_URL" \
-                --env "MAESTRO_APP_ID=${MAESTRO_APP_ID:-com.mattermost.rnbeta}" \
+                --env "MAESTRO_APP_ID=${MAESTRO_APP_ID:-com.orlu.rnbeta}" \
                 detox/maestro/preflight/_connect_check.yml; then
               echo "==> Pre-flight connect OK (attempt $attempt)"
               exit 0
@@ -434,7 +434,7 @@ jobs:
             --env TEST_CHANNEL_NAME="${TEST_CHANNEL_NAME}" \
             --env TEST_TEAM_NAME="${TEST_TEAM_NAME}" \
             --env ADMIN_TOKEN="${ADMIN_TOKEN}" \
-            --env MAESTRO_APP_ID="com.mattermost.rnbeta" \
+            --env MAESTRO_APP_ID="com.orlu.rnbeta" \
             detox/maestro/flows/account/attach_logs_disabled_when_download_logs_off.yml
 
       - name: Run MM-T3261_1 with ReportAProblemType=link (iOS)
@@ -462,7 +462,7 @@ jobs:
           # and handleReport() emailed instead of opening the browser.
           echo "==> Patching SupportSettings.ReportAProblemType=link on ${SITE_1_URL}"
           bash detox/maestro/scripts/apply_client_config_value.sh \
-            "${SITE_1_URL}" "$ADMIN_TOKEN" '{"SupportSettings":{"ReportAProblemType":"link","ReportAProblemLink":"https://mattermost.com/pl/report_a_problem_licensed"}}' \
+            "${SITE_1_URL}" "$ADMIN_TOKEN" '{"SupportSettings":{"ReportAProblemType":"link","ReportAProblemLink":"https://orlu.com/pl/report_a_problem_licensed"}}' \
             ReportAProblemType link || {
               rc=$?
               # 3 = this installation forbids the write (run 34452126763 proved it is set by an
@@ -496,7 +496,7 @@ jobs:
             --env TEST_CHANNEL_NAME="${TEST_CHANNEL_NAME}" \
             --env TEST_TEAM_NAME="${TEST_TEAM_NAME}" \
             --env ADMIN_TOKEN="${ADMIN_TOKEN}" \
-            --env MAESTRO_APP_ID="com.mattermost.rnbeta" \
+            --env MAESTRO_APP_ID="com.orlu.rnbeta" \
             detox/maestro/flows/account/report_problem_link_mode.yml
 
       - name: Restore AllowDownloadLogs baseline (self-healing)
@@ -603,10 +603,10 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Resolved TSIO job: $(echo "$CFG" | jq -r '.composite_identity.name') context=$(echo "$CFG" | jq -r '.status_context')"
 
-      # TSIO accepts framework=maestro (JUnit XML) since mattermost-test-system-io#76.
+      # TSIO accepts framework=maestro (JUnit XML) since orlu-test-system-io#76.
       - name: Upload report to Test System IO
         if: always() && inputs.tsio-config != '' && vars.TSIO_UPLOAD_ENABLED != 'false' && hashFiles('build/maestro-report.xml') != '' && steps.tsio-cfg.outputs.config != ''
-        uses: mattermost/mattermost-test-system-io/.github/actions/test-system-io-report-upload@0661accd8cc9ab9dde6ec93f6f5ad40d06deb0d3 # release-0.14.0 / main@0661acc (#93 unique release tags per run)
+        uses: orlu/orlu-test-system-io/.github/actions/test-system-io-report-upload@0661accd8cc9ab9dde6ec93f6f5ad40d06deb0d3 # release-0.14.0 / main@0661acc (#93 unique release tags per run)
         with:
           composite-identity: ${{ toJSON(fromJSON(steps.tsio-cfg.outputs.config).composite_identity) }}
           total-reports-expected: ${{ fromJSON(steps.tsio-cfg.outputs.config).total_reports_expected }}
@@ -632,9 +632,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           TSIO_CONFIG: ${{ steps.tsio-cfg.outputs.config }}
           E2E_OVERRIDE: ${{ steps.e2e-override.outputs.override }}
-          MATTERMOST_E2E_WEBHOOK_URL: ${{ secrets.MM_MOBILE_E2E_WEBHOOK_URL }}
-          MATTERMOST_MASTER_HEALTH_WEBHOOK_URL: ${{ secrets.MM_E2E_MASTER_HEALTH_WEBHOOK_URL }}
-          MATTERMOST_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
+          ORLU_E2E_WEBHOOK_URL: ${{ secrets.MM_MOBILE_E2E_WEBHOOK_URL }}
+          ORLU_MASTER_HEALTH_WEBHOOK_URL: ${{ secrets.MM_E2E_MASTER_HEALTH_WEBHOOK_URL }}
+          ORLU_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
         run: |
           set +e
           UPSTREAM="true"
@@ -694,7 +694,7 @@ jobs:
           # Point at the HTML report generated above. It's uploaded inside
           # detox/artifacts/maestro-ios/, which lands at the maestro-ios/
           # path segment under the S3 prefix.
-          echo "TARGET_URL=https://${S3_BUCKET:-mattermost-detox-report}.s3.amazonaws.com/maestro-ios-${{ github.run_id }}/maestro-ios/maestro-report.html" >> "$GITHUB_OUTPUT"
+          echo "TARGET_URL=https://${S3_BUCKET:-orlu-detox-report}.s3.amazonaws.com/maestro-ios-${{ github.run_id }}/maestro-ios/maestro-report.html" >> "$GITHUB_OUTPUT"
 
       - name: Record job cancellation
         id: shard-cancelled
@@ -1058,7 +1058,7 @@ jobs:
             --env TEST_CHANNEL_NAME="${TEST_CHANNEL_NAME}" \
             --env TEST_TEAM_NAME="${TEST_TEAM_NAME}" \
             --env ADMIN_TOKEN="${ADMIN_TOKEN}" \
-            --env MAESTRO_APP_ID="com.mattermost.rnbeta" \
+            --env MAESTRO_APP_ID="com.orlu.rnbeta" \
             detox/maestro/flows/account/attach_logs_disabled_when_download_logs_off.yml
 
       - name: Restore AllowDownloadLogs baseline (self-healing)
@@ -1144,7 +1144,7 @@ jobs:
             --env TEST_CHANNEL_NAME="${TEST_CHANNEL_NAME}" \
             --env TEST_TEAM_NAME="${TEST_TEAM_NAME}" \
             --env ADMIN_TOKEN="${ADMIN_TOKEN}" \
-            --env MAESTRO_APP_ID="com.mattermost.rnbeta" \
+            --env MAESTRO_APP_ID="com.orlu.rnbeta" \
             detox/maestro/flows/account/report_problem_mail_mode.yml
 
       - name: Run MM-T3261_1 with ReportAProblemType=link (Android)
@@ -1172,7 +1172,7 @@ jobs:
           # and handleReport() emailed instead of opening the browser.
           echo "==> Patching SupportSettings.ReportAProblemType=link on ${SITE_1_URL}"
           bash detox/maestro/scripts/apply_client_config_value.sh \
-            "${SITE_1_URL}" "$ADMIN_TOKEN" '{"SupportSettings":{"ReportAProblemType":"link","ReportAProblemLink":"https://mattermost.com/pl/report_a_problem_licensed"}}' \
+            "${SITE_1_URL}" "$ADMIN_TOKEN" '{"SupportSettings":{"ReportAProblemType":"link","ReportAProblemLink":"https://orlu.com/pl/report_a_problem_licensed"}}' \
             ReportAProblemType link || {
               rc=$?
               # 3 = this installation forbids the write (run 34452126763 proved it is set by an
@@ -1206,7 +1206,7 @@ jobs:
             --env TEST_CHANNEL_NAME="${TEST_CHANNEL_NAME}" \
             --env TEST_TEAM_NAME="${TEST_TEAM_NAME}" \
             --env ADMIN_TOKEN="${ADMIN_TOKEN}" \
-            --env MAESTRO_APP_ID="com.mattermost.rnbeta" \
+            --env MAESTRO_APP_ID="com.orlu.rnbeta" \
             detox/maestro/flows/account/report_problem_link_mode.yml
 
       - name: Stop Android logcat capture
@@ -1302,10 +1302,10 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Resolved TSIO job: $(echo "$CFG" | jq -r '.composite_identity.name') context=$(echo "$CFG" | jq -r '.status_context')"
 
-      # TSIO accepts framework=maestro (JUnit XML) since mattermost-test-system-io#76.
+      # TSIO accepts framework=maestro (JUnit XML) since orlu-test-system-io#76.
       - name: Upload report to Test System IO
         if: always() && inputs.tsio-config != '' && vars.TSIO_UPLOAD_ENABLED != 'false' && hashFiles('build/maestro-report.xml') != '' && steps.tsio-cfg.outputs.config != ''
-        uses: mattermost/mattermost-test-system-io/.github/actions/test-system-io-report-upload@0661accd8cc9ab9dde6ec93f6f5ad40d06deb0d3 # release-0.14.0 / main@0661acc (#93 unique release tags per run)
+        uses: orlu/orlu-test-system-io/.github/actions/test-system-io-report-upload@0661accd8cc9ab9dde6ec93f6f5ad40d06deb0d3 # release-0.14.0 / main@0661acc (#93 unique release tags per run)
         with:
           composite-identity: ${{ toJSON(fromJSON(steps.tsio-cfg.outputs.config).composite_identity) }}
           total-reports-expected: ${{ fromJSON(steps.tsio-cfg.outputs.config).total_reports_expected }}
@@ -1331,9 +1331,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           TSIO_CONFIG: ${{ steps.tsio-cfg.outputs.config }}
           E2E_OVERRIDE: ${{ steps.e2e-override.outputs.override }}
-          MATTERMOST_E2E_WEBHOOK_URL: ${{ secrets.MM_MOBILE_E2E_WEBHOOK_URL }}
-          MATTERMOST_MASTER_HEALTH_WEBHOOK_URL: ${{ secrets.MM_E2E_MASTER_HEALTH_WEBHOOK_URL }}
-          MATTERMOST_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
+          ORLU_E2E_WEBHOOK_URL: ${{ secrets.MM_MOBILE_E2E_WEBHOOK_URL }}
+          ORLU_MASTER_HEALTH_WEBHOOK_URL: ${{ secrets.MM_E2E_MASTER_HEALTH_WEBHOOK_URL }}
+          ORLU_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
         run: |
           set +e
           UPSTREAM="true"
@@ -1391,7 +1391,7 @@ jobs:
           S3_BUCKET: ${{ env.DETOX_AWS_S3_BUCKET }}
         run: |
           # Point at the HTML report generated above.
-          echo "TARGET_URL=https://${S3_BUCKET:-mattermost-detox-report}.s3.amazonaws.com/maestro-android-${{ github.run_id }}/maestro-android/maestro-report.html" >> "$GITHUB_OUTPUT"
+          echo "TARGET_URL=https://${S3_BUCKET:-orlu-detox-report}.s3.amazonaws.com/maestro-android-${{ github.run_id }}/maestro-android/maestro-report.html" >> "$GITHUB_OUTPUT"
 
       - name: Record shard cancellation
         id: shard-cancelled

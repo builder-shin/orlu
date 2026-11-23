@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 /* eslint-disable quote-props */
 
@@ -28,7 +28,7 @@ export const MINIMUM_WINDOW_HEIGHT = 500;
 // Calls
 export const MINIMUM_CALLS_WIDGET_WIDTH = 284;
 export const MINIMUM_CALLS_WIDGET_HEIGHT = 90;
-export const CALLS_PLUGIN_ID = 'com.mattermost.calls';
+export const CALLS_PLUGIN_ID = 'com.orlu.calls';
 
 export const DOWNLOADS_DROPDOWN_HEIGHT = 360;
 export const DOWNLOADS_DROPDOWN_WIDTH = 280;
@@ -50,7 +50,7 @@ export const URLValidationStatus = {
     Invalid: 'INVALID',
     Insecure: 'INSECURE',
     URLExists: 'URL_EXISTS',
-    NotMattermost: 'NOT_MATTERMOST',
+    NotOrlu: 'NOT_ORLU',
     URLNotMatched: 'URL_NOT_MATCHED',
     URLUpdated: 'URL_UPDATED',
     PreAuthRequired: 'PREAUTH_REQUIRED',

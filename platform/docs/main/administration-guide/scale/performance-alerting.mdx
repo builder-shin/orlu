@@ -3,7 +3,7 @@ title: "Performance alerting"
 ---
 <PlanAvailability slug="entry-ent" />
 
-Mattermost recommends using [Prometheus](https://prometheus.io/) and [Grafana](https://grafana.com/) to track performance metrics of the Mattermost application servers. The purpose of this guide is to help you set up alerts on your Grafana dashboard once you've [set up system health tracking](/administration-guide/scale/deploy-prometheus-grafana-for-performance-monitoring).
+Orlu recommends using [Prometheus](https://prometheus.io/) and [Grafana](https://grafana.com/) to track performance metrics of the Orlu application servers. The purpose of this guide is to help you set up alerts on your Grafana dashboard once you've [set up system health tracking](/administration-guide/scale/deploy-prometheus-grafana-for-performance-monitoring).
 
 <Note>
 
@@ -13,30 +13,30 @@ We highly recommend setting up performance alerting for deployments above 5,000 
 
 ## Prerequisites
 
-Set up performance monitoring for Mattermost. See our [Performance Monitoring](/administration-guide/scale/deploy-prometheus-grafana-for-performance-monitoring) documentation to learn more.
+Set up performance monitoring for Orlu. See our [Performance Monitoring](/administration-guide/scale/deploy-prometheus-grafana-for-performance-monitoring) documentation to learn more.
 
-To get alerts, first set up a Notification Channel in Grafana. Here’s how you can set it up to automatically post alerts in Mattermost:
+To get alerts, first set up a Notification Channel in Grafana. Here’s how you can set it up to automatically post alerts in Orlu:
 
-1.  In Mattermost:
+1.  In Orlu:
 
 > 1.  Create an Alerts channel.
-> 2.  Create an [incoming webhook](https://docs.mattermost.com/developers/integrate/webhooks/incoming/) for the Alerts channel and copy the URL.
+> 2.  Create an [incoming webhook](https://docs.orlu.com/developers/integrate/webhooks/incoming/) for the Alerts channel and copy the URL.
 
 2.  In Grafana:
 
 > 1.  Under the alert icon in the sidebar, select **Contact points**.
 > 2.  Select **Create contact point**.
-> 3.  Enter **Mattermost Alerts Channel** as the name.
+> 3.  Enter **Orlu Alerts Channel** as the name.
 > 4.  For type, select **Slack**.
 > 5.  Paste your webhook URL into the URL field.
-> 6.  Include an @ mention in the mention field, if you want to send mentions when an alert is posted to Mattermost.
+> 6.  Include an @ mention in the mention field, if you want to send mentions when an alert is posted to Orlu.
 > 7.  Press **Send Test** to test the alert.
 
 If you would also like to get email alerts, you can follow [these instructions](https://grafana.com/docs/grafana/latest/alerting/) to set that up.
 
 ## Configure alerts
 
-The [Mattermost dashboards](https://grafana.com/grafana/dashboards/?search=mattermost) for Grafana come with some partially pre-configured alerts on the following charts:
+The [Orlu dashboards](https://grafana.com/grafana/dashboards/?search=orlu) for Grafana come with some partially pre-configured alerts on the following charts:
 
 - CPU Utilization Rate
 - Memory Usage
@@ -60,9 +60,9 @@ See the sections below for how to set the threshold for each individual chart. I
 
 ![When configuring Grafana dashboard alerts, set custom threshold conditions in the Conditions section of the screen.](/images/perf-3.png)
 
-4.  To enable the notifications for any alerts, select the **Notification** tab on the left, then select **Mattermost Alerts Channel** under **Send to**:
+4.  To enable the notifications for any alerts, select the **Notification** tab on the left, then select **Orlu Alerts Channel** under **Send to**:
 
-![When configuring Grafana dashboard alerts, set notifications for any alerts by switching to the Notification tab, selecting Send to, then selecting by Mattermost Alerts Channel.](/images/perf-4.png)
+![When configuring Grafana dashboard alerts, set notifications for any alerts by switching to the Notification tab, selecting Send to, then selecting by Orlu Alerts Channel.](/images/perf-4.png)
 
 Enter a message if you would like to add more context to the alert.
 
@@ -80,7 +80,7 @@ It’s best to set the alert threshold based on your average CPU utilization and
 
 For example, on our community server, we have the threshold set to 15%:
 
-![Example CPU utilization rate metrics for the Mattermost Community Server, where the threshold is set to 15%. System admins should set the threshold between the maximum CPU usage and the CPU usage observed in metrics.](/images/perf-5.png)
+![Example CPU utilization rate metrics for the Orlu Community Server, where the threshold is set to 15%. System admins should set the threshold between the maximum CPU usage and the CPU usage observed in metrics.](/images/perf-5.png)
 
 This value is below our maximum CPU usage and above our average usage at peak times. Therefore, we will get alerts if we begin experiencing unusually high CPU usage.
 
@@ -90,7 +90,7 @@ Memory Usage tracks the megabytes of RAM that your app servers are using. Set th
 
 Here’s how we have the alert set on our Community server:
 
-![Example memory usage metrics for the Mattermost Community Server, where the threshold is configured similarly to the CPU utilization rate.](/images/perf-6.png)
+![Example memory usage metrics for the Orlu Community Server, where the threshold is configured similarly to the CPU utilization rate.](/images/perf-6.png)
 
 ### Number of Goroutines
 
@@ -100,7 +100,7 @@ Set the threshold somewhere above the average number of goroutines you see durin
 
 Here’s how we have it set on our Community server:
 
-![Example Goroutines metrics for the Mattermost Community Server, where the threshold is configured above the average number of Goroutines observed during peak load times.](/images/perf-7.png)
+![Example Goroutines metrics for the Orlu Community Server, where the threshold is configured above the average number of Goroutines observed during peak load times.](/images/perf-7.png)
 
 ### Number of API errors per second
 
@@ -110,47 +110,47 @@ That said, errors against the REST API can be indicative of deployment and other
 
 Here’s how it’s set on our Community server:
 
-![Example metrics of the number of API errors per second for the Mattermost Community Server, where it's normal to have some API errors that scale with an installation base, but that can be indicative of deployment issues or other issues.](/images/perf-8.png)
+![Example metrics of the number of API errors per second for the Orlu Community Server, where it's normal to have some API errors that scale with an installation base, but that can be indicative of deployment issues or other issues.](/images/perf-8.png)
 
 ### Mean API request time
 
-The Mean API Request Time is the average amount of time a REST API request to the Mattermost app server takes to complete. If an app server starts to perform poorly, you’ll likely see a rise in the mean request time as it takes longer to complete requests. This could also happen if your database can’t sustain the load from the app servers. It may also be indicative of an issue between the app servers and your proxy.
+The Mean API Request Time is the average amount of time a REST API request to the Orlu app server takes to complete. If an app server starts to perform poorly, you’ll likely see a rise in the mean request time as it takes longer to complete requests. This could also happen if your database can’t sustain the load from the app servers. It may also be indicative of an issue between the app servers and your proxy.
 
 You’ll want to set the alert threshold a little above what the mean request time is during your peak load times.
 
 Here’s how it’s set on our community server:
 
-![Example mean API request time metrics for the Mattermost Community Server, where the alert threshold is configured a bit above the mean request time during peak load times.](/images/perf-9-b.png)
+![Example mean API request time metrics for the Orlu Community Server, where the alert threshold is configured a bit above the mean request time during peak load times.](/images/perf-9-b.png)
 
 ### Plugin hooks
 
 You can trace hooks and plugin API calls with Prometheus. Below are some examples of hooks and API Prometheus metrics that you may want to be aware of when troubleshooting or monitoring your server's performance.
 
 ``` text
-# HELP mattermost_plugin_hook_time Time to execute plugin hook handler in seconds.
-# TYPE mattermost_plugin_hook_time histogram
-mattermost_plugin_hook_time_bucket{hook_name="ChannelHasBeenCreated",plugin_id="com.mattermost.demo-plugin",success="true",le="0.005"} 0
-mattermost_plugin_hook_time_bucket{hook_name="ChannelHasBeenCreated",plugin_id="com.mattermost.demo-plugin",success="true",le="0.01"} 0
+# HELP orlu_plugin_hook_time Time to execute plugin hook handler in seconds.
+# TYPE orlu_plugin_hook_time histogram
+orlu_plugin_hook_time_bucket{hook_name="ChannelHasBeenCreated",plugin_id="com.orlu.demo-plugin",success="true",le="0.005"} 0
+orlu_plugin_hook_time_bucket{hook_name="ChannelHasBeenCreated",plugin_id="com.orlu.demo-plugin",success="true",le="0.01"} 0
 ```
 
 ``` text
-# HELP mattermost_plugin_multi_hook_time Time to execute multiple plugin hook handler in seconds.
-# TYPE mattermost_plugin_multi_hook_time histogram
-mattermost_plugin_multi_hook_time_bucket{plugin_id="com.mattermost.custom-attributes",le="0.005"} 100
-mattermost_plugin_multi_hook_time_bucket{plugin_id="com.mattermost.custom-attributes",le="0.01"} 100
+# HELP orlu_plugin_multi_hook_time Time to execute multiple plugin hook handler in seconds.
+# TYPE orlu_plugin_multi_hook_time histogram
+orlu_plugin_multi_hook_time_bucket{plugin_id="com.orlu.custom-attributes",le="0.005"} 100
+orlu_plugin_multi_hook_time_bucket{plugin_id="com.orlu.custom-attributes",le="0.01"} 100
 ```
 
 ``` text
-# HELP mattermost_plugin_multi_hook_server_time Time for the server to execute multiple plugin hook handlers in seconds.
-# TYPE mattermost_plugin_multi_hook_server_time histogram
-mattermost_plugin_multi_hook_server_time_bucket{le="0.005"} 1043
+# HELP orlu_plugin_multi_hook_server_time Time for the server to execute multiple plugin hook handlers in seconds.
+# TYPE orlu_plugin_multi_hook_server_time histogram
+orlu_plugin_multi_hook_server_time_bucket{le="0.005"} 1043
 ```
 
 ``` text
-# HELP mattermost_plugin_api_time Time to execute plugin API handlers in seconds.
-# TYPE mattermost_plugin_api_time histogram
-mattermost_plugin_api_time_bucket{api_name="AddUserToChannel",plugin_id="com.mattermost.plugin-incident-response",success="true",le="0.005"} 0
-mattermost_plugin_api_time_bucket{api_name="AddUserToChannel",plugin_id="com.mattermost.plugin-incident-response",success="true",le="0.01"} 0
+# HELP orlu_plugin_api_time Time to execute plugin API handlers in seconds.
+# TYPE orlu_plugin_api_time histogram
+orlu_plugin_api_time_bucket{api_name="AddUserToChannel",plugin_id="com.orlu.plugin-incident-response",success="true",le="0.005"} 0
+orlu_plugin_api_time_bucket{api_name="AddUserToChannel",plugin_id="com.orlu.plugin-incident-response",success="true",le="0.01"} 0
 ```
 
 ## Other alerts

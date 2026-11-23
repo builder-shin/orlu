@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {shell, clipboard} from 'electron';
@@ -206,24 +206,24 @@ describe('app/menus/appMenu/help', () => {
         it('should show academy link when available', () => {
             localizeMessage.mockImplementation((id) => {
                 if (id === 'main.menus.app.help.academy') {
-                    return 'Mattermost Academy';
+                    return 'Orlu Academy';
                 }
                 return id;
             });
             const menu = createHelpMenu();
-            const academyItem = menu.submenu.find((item) => item.label === 'Mattermost Academy');
+            const academyItem = menu.submenu.find((item) => item.label === 'Orlu Academy');
             expect(academyItem).not.toBe(undefined);
         });
 
         it('should call shell.openExternal with academy link when academy is clicked', () => {
             localizeMessage.mockImplementation((id) => {
                 if (id === 'main.menus.app.help.academy') {
-                    return 'Mattermost Academy';
+                    return 'Orlu Academy';
                 }
                 return id;
             });
             const menu = createHelpMenu();
-            const academyItem = menu.submenu.find((item) => item.label === 'Mattermost Academy');
+            const academyItem = menu.submenu.find((item) => item.label === 'Orlu Academy');
             academyItem.click();
             expect(shell.openExternal).toHaveBeenCalledWith('http://academy.site.com');
         });
@@ -291,7 +291,7 @@ describe('app/menus/appMenu/help', () => {
             const menu = createHelpMenu();
             const reportProblemItem = menu.submenu.find((item) => item.label === 'Report a problem');
             reportProblemItem.click();
-            expect(shell.openExternal).toHaveBeenCalledWith('https://support.mattermost.com/hc/en-us/requests/new');
+            expect(shell.openExternal).toHaveBeenCalledWith('https://support.orlu.com/hc/en-us/requests/new');
         });
 
         it('should use default report problem link for team edition', () => {
@@ -307,7 +307,7 @@ describe('app/menus/appMenu/help', () => {
             const menu = createHelpMenu();
             const reportProblemItem = menu.submenu.find((item) => item.label === 'Report a problem');
             reportProblemItem.click();
-            expect(shell.openExternal).toHaveBeenCalledWith('https://mattermost.com/pl/report-a-bug');
+            expect(shell.openExternal).toHaveBeenCalledWith('https://orlu.com/pl/report-a-bug');
         });
 
         describe('should only show report problem link if the link is a valid http or https URL', () => {

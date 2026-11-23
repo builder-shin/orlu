@@ -1,10 +1,10 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {IpcMainEvent, IpcMainInvokeEvent, WebContents} from 'electron';
 import {ipcMain, nativeTheme} from 'electron';
 
-import type {Theme} from '@mattermost/desktop-api';
+import type {Theme} from '@orlu/desktop-api';
 
 import {
     DARK_MODE_CHANGE,
@@ -17,7 +17,7 @@ import {
 } from 'common/communication';
 import Config from 'common/config';
 import ServerManager from 'common/servers/serverManager';
-import {ViewType} from 'common/views/MattermostView';
+import {ViewType} from 'common/views/OrluView';
 import ViewManager from 'common/views/viewManager';
 import {isLightColor} from 'main/utils';
 

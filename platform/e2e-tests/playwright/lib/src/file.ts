@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import path from 'node:path';
@@ -11,7 +11,7 @@ import {resolvePlaywrightPath} from './util';
 const commonAssetPath = path.resolve(__dirname, 'asset');
 export const assetPath = resolvePlaywrightPath('asset');
 
-type AvailableFilename = 'mattermost-icon_128x128.png';
+type AvailableFilename = 'orlu-icon_128x128.png';
 
 /**
  * Reads file data and creates a File object.

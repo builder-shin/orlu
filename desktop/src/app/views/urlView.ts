@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import type {BrowserWindow, IpcMainEvent, WebContents} from 'electron';
@@ -25,7 +25,7 @@ export class URLView {
 
         this.urlView = new WebContentsView({webPreferences: {preload: getLocalPreload('internalAPI.js')}});
         this.urlView.setBackgroundColor('#00000000');
-        this.urlView.webContents.loadURL('mattermost-desktop://renderer/urlView.html');
+        this.urlView.webContents.loadURL('orlu-desktop://renderer/urlView.html');
 
         parent.contentView.addChildView(this.urlView);
         performanceMonitor.registerView(`URLView-${parent.webContents.id}`, this.urlView.webContents);

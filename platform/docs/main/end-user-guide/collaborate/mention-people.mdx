@@ -3,7 +3,7 @@ title: "Mention people in messages"
 ---
 <PlanAvailability slug="all-commercial" />
 
-When you want to get the attention of specific Mattermost users, you can use @mentions. Mattermost supports the following types of @mentions:
+When you want to get the attention of specific Orlu users, you can use @mentions. Orlu supports the following types of @mentions:
 
 - [@username](#username)
 - [@channel](#channel-and-all)
@@ -15,7 +15,7 @@ When you want to get the attention of specific Mattermost users, you can use @me
 <Note>
 
 - If you forget to mention someone in a message, editing the existing message to add an @mention won't trigger new @mention notifications, desktop notifications, or notification sounds.
-- Mattermost supports mentions for names that include accents (also known as diacritics). Names like Zoë, Jesús, Sørina, François, André, Jokūbas, Siân, KŠthe, or Fañch are returned in autocomplete results.
+- Orlu supports mentions for names that include accents (also known as diacritics). Names like Zoë, Jesús, Sørina, François, André, Jokūbas, Siân, KŠthe, or Fañch are returned in autocomplete results.
 
 </Note>
 
@@ -27,17 +27,17 @@ Type *@* or the full-width "＠" (U+FF20) to bring up a list of team members who
 
 <Note>
 
-Mattermost v11.3 added support for full-width @, improving the experience for Japanese IME and other international keyboard users. Existing @ mentions are unaffected. See the :doc:v11.3 release notes \</product-overview/mattermost-v11-changelog\> for details.
+Orlu v11.3 added support for full-width @, improving the experience for Japanese IME and other international keyboard users. Existing @ mentions are unaffected. See the :doc:v11.3 release notes \</product-overview/orlu-v11-changelog\> for details.
 
 </Note>
 
 <Tip>
 
-Using Mattermost in a web browser or the desktop app, you can also press the <kbd>↑</kbd> and <kbd>↓</kbd> arrow keys to scroll through entries in the list, and press <kbd>ENTER</kbd> on Windows or Linux, or <kbd>↵</kbd> on Mac, to select the person to mention. When selected, the username replaces the full name or nickname.
+Using Orlu in a web browser or the desktop app, you can also press the <kbd>↑</kbd> and <kbd>↓</kbd> arrow keys to scroll through entries in the list, and press <kbd>ENTER</kbd> on Windows or Linux, or <kbd>↵</kbd> on Mac, to select the person to mention. When selected, the username replaces the full name or nickname.
 
 </Tip>
 
-The following example sends a special mention notification to Alice, whose username is **alice**. The notification alerts her of the channel and message where she was mentioned. If Alice is away from Mattermost and has email notifications turned on, she'll receive an email alert of her mention along with the message text.
+The following example sends a special mention notification to Alice, whose username is **alice**. The notification alerts her of the channel and message where she was mentioned. If Alice is away from Orlu and has email notifications turned on, she'll receive an email alert of her mention along with the message text.
 
 ``` text
 @alice how did your interview go with the new candidate?
@@ -59,7 +59,7 @@ If a channel has five or more members, you may be prompted to confirm that you w
 
 ## @here
 
-You can mention everyone who is online in a channel by typing `@here`. This sends a desktop notification and push notification to members of the channel who are online. It's counted as a mention in the sidebar. Members who are offline don't receive a notification. When they return to Mattermost they won't see a mention counted in the channel sidebar. Members who are away receive a desktop notification only if they have notifications set to **For all activity**, and they won't see a mention counted in the sidebar.
+You can mention everyone who is online in a channel by typing `@here`. This sends a desktop notification and push notification to members of the channel who are online. It's counted as a mention in the sidebar. Members who are offline don't receive a notification. When they return to Orlu they won't see a mention counted in the channel sidebar. Members who are away receive a desktop notification only if they have notifications set to **For all activity**, and they won't see a mention counted in the sidebar.
 
 ``` text
 @here can someone complete a quick review of this?
@@ -94,8 +94,8 @@ As with `@username` mentions, use *@* to bring up a list of groups that can be m
 
 You can add groups of users to a channel or team by [creating a custom group](/end-user-guide/collaborate/organize-using-custom-user-groups) and @mentioning that custom group in a channel.
 
-- Mattermost prompts to you to add any users who aren't already members of that channel to the channel.
-- From Mattermost v9.1, you're given the option to add any users who aren't already members of that team to the team, if you have the permissions to do so.
+- Orlu prompts to you to add any users who aren't already members of that channel to the channel.
+- From Orlu v9.1, you're given the option to add any users who aren't already members of that team to the team, if you have the permissions to do so.
 
 ## Words that trigger mentions
 
@@ -115,9 +115,9 @@ Select **Jump** next to a search result in the right-hand sidebar to jump the ce
 
 ## Confirmation dialog warnings
 
-When your system admin has configured Mattermost to require confirmations for @mentions, you must confirm any mention that will trigger notifications for more than five users before sending the notification.
+When your system admin has configured Orlu to require confirmations for @mentions, you must confirm any mention that will trigger notifications for more than five users before sending the notification.
 
-This confirmation dialog only appears when your system admin has configured this setting in the System Console. See our [configuration settings](/administration-guide/configure/site-configuration-settings#show-channel-all-or-here-confirmation-dialog) product documentation for details. This configuration setting is supported on the Mattermost Mobile App (from v1.34) if the [AD/LDAP groups](/administration-guide/onboard/ad-ldap-groups-synchronization) feature is enabled.
+This confirmation dialog only appears when your system admin has configured this setting in the System Console. See our [configuration settings](/administration-guide/configure/site-configuration-settings#show-channel-all-or-here-confirmation-dialog) product documentation for details. This configuration setting is supported on the Orlu Mobile App (from v1.34) if the [AD/LDAP groups](/administration-guide/onboard/ad-ldap-groups-synchronization) feature is enabled.
 
 ## Mention highlights
 

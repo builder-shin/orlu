@@ -1,4 +1,4 @@
-package com.mattermost.helpers.push_notification
+package com.orlu.helpers.push_notification
 
 import com.facebook.react.bridge.ReadableMap
 import com.facebook.react.bridge.ReadableType
@@ -13,8 +13,8 @@ import org.mockito.Mockito.*
  * actually a Map (e.g., when a proxy returns an HTML error page as a String),
  * and handles every ReadableType explicitly to avoid UnexpectedNativeTypeException.
  *
- * Sentry issue: MATTERMOST-MOBILE-ANDROID-AWY6
- * https://mattermost-mr.sentry.io/issues/6911684498/
+ * Sentry issue: ORLU-MOBILE-ANDROID-AWY6
+ * https://orlu-mr.sentry.io/issues/6911684498/
  */
 class GeneralErrorHandlingTest {
 

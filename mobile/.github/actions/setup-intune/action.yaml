@@ -1,4 +1,4 @@
-# Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+# Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 # See LICENSE.txt for license information.
 
 name: Setup Intune
@@ -24,16 +24,16 @@ runs:
       run: |
         echo "::group::Initialize Intune submodule"
         # Check if submodule is already initialized
-        if [ -e "libraries/@mattermost/intune/.git" ]; then
+        if [ -e "libraries/@orlu/intune/.git" ]; then
           echo "ℹ️  Intune submodule already initialized, updating..."
-          git submodule update --remote libraries/@mattermost/intune
+          git submodule update --remote libraries/@orlu/intune
         else
           echo "📥 Initializing Intune submodule..."
-          git submodule update --init --recursive libraries/@mattermost/intune
+          git submodule update --init --recursive libraries/@orlu/intune
         fi
 
         # Display submodule info
-        cd libraries/@mattermost/intune
+        cd libraries/@orlu/intune
         echo "📦 Intune submodule initialized:"
         echo "   Branch: $(git rev-parse --abbrev-ref HEAD)"
         echo "   Commit: $(git rev-parse --short HEAD)"
@@ -48,11 +48,11 @@ runs:
       run: |
         echo "::group::Link Intune module"
         # Install the module without saving to package.json
-        npm install --install-links --no-save ./libraries/@mattermost/intune
+        npm install --install-links --no-save ./libraries/@orlu/intune
 
         # Verify symlink was created
-        if [ -L "node_modules/@mattermost/intune" ] || [ -d "node_modules/@mattermost/intune" ]; then
-          echo "✅ Intune module linked to node_modules/@mattermost/intune"
+        if [ -L "node_modules/@orlu/intune" ] || [ -d "node_modules/@orlu/intune" ]; then
+          echo "✅ Intune module linked to node_modules/@orlu/intune"
         else
           echo "❌ Failed to link Intune module"
           exit 1

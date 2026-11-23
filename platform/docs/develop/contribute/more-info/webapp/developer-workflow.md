@@ -3,13 +3,13 @@ title: "Web app workflow"
 sidebar_position: 3
 ---
 
-This page contains most of the information required for a developer to work with the Mattermost web app. Note that everything in this document will refer to working in the `webapp` directory of [the main Mattermost repository](https://github.com/mattermost/mattermost) unless otherwise stated.
+This page contains most of the information required for a developer to work with the Orlu web app. Note that everything in this document will refer to working in the `webapp` directory of [the main Orlu repository](https://github.com/orlu/orlu) unless otherwise stated.
 
 ### Workflow
 
 1. If you haven't done so already, [set up your developer environment](/developers/contribute/developer-setup).
 
-2. On your fork, create a feature branch for your changes. Name it `MM-$NUMBER_$DESCRIPTION` where `$NUMBER` is the [Jira](https://mattermost.atlassian.net) ticket number you are working on and `$DESCRIPTION` is a short description of your changes. Example branch names are `MM-18150_plugin-panic-log` and `MM-22037_uppercase-email`. You can also use the name `GH-$NUMBER_$DESCRIPTION` for tickets come from [GitHub Issues](https://github.com/mattermost/mattermost/issues).
+2. On your fork, create a feature branch for your changes. Name it `MM-$NUMBER_$DESCRIPTION` where `$NUMBER` is the [Jira](https://orlu.atlassian.net) ticket number you are working on and `$DESCRIPTION` is a short description of your changes. Example branch names are `MM-18150_plugin-panic-log` and `MM-22037_uppercase-email`. You can also use the name `GH-$NUMBER_$DESCRIPTION` for tickets come from [GitHub Issues](https://github.com/orlu/orlu/issues).
 
 3. Make the code changes required to complete your ticket, making sure to write or modify unit tests where appropriate. Use `make test` to run the unit tests.
 
@@ -22,19 +22,19 @@ This page contains most of the information required for a developer to work with
 
 5. If you added or changed any translatable text, you will need to update the English translation files to make them available to translators for other languages. You can do that by navigating to `channels` and running `make i18n-extract` to update `src/i18n/en.json`.
     * Remember to double check that any newly added strings have the correct values in case they weren't detected correctly.
-    * Generally, only `en.json` should be modified directly from this repository. Other languages' translation files are updated using [Weblate](https://translate.mattermost.com).
+    * Generally, only `en.json` should be modified directly from this repository. Other languages' translation files are updated using [Weblate](https://translate.orlu.com).
 
 6. Before submitting a PR, make sure to check your coding style and run the automated tests on your changes. These are checked automatically by CI, but they should be run manually before submitting changes to ensure the review process goes smoothly.
     * To check the code style and run the linter, run `make check-style`. If any problems are encountered, they may be able to be automatically fixed by using `make fix-style`.
     * To run the type checker, use `make check-types`.
     * To run the unit tests, run `make test`.
 
-7. Commit your changes, push your branch and [create a pull request](https://developers.mattermost.com/blog/submitting-great-prs/).
+7. Commit your changes, push your branch and [create a pull request](https://developers.orlu.com/blog/submitting-great-prs/).
 
 8. Respond to feedback on your pull request and make changes as necessary by committing to your branch and pushing it. Your branch should be kept roughly up to date by [merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging#_basic_merging) master into it periodically. This can either be done using [`git merge`](https://git-scm.com/docs/git-merge) or, as long as there are no conflicts, by commenting `/update-branch` on the PR.
 
-9. That's it! Rejoice that you've helped make Mattermost better.
+9. That's it! Rejoice that you've helped make Orlu better.
 
-### Useful Mattermost commands
+### Useful Orlu commands
 
-During development you may want to reset the database and generate random data for testing your changes. See [the corresponding section of the server developer workflow](/developers/contribute/more-info/server/developer-workflow#useful-mattermost-commands) for how to do that.
+During development you may want to reset the database and generate random data for testing your changes. See [the corresponding section of the server developer workflow](/developers/contribute/more-info/server/developer-workflow#useful-orlu-commands) for how to do that.

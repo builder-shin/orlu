@@ -1,9 +1,9 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 // Single place to check and bump every image.
-// The Mattermost server's default is overridable via the SERVER_IMAGE env var (testConfig.serverImage).
-export const MATTERMOST_SERVER_IMAGE = 'mattermostdevelopment/mattermost-enterprise-edition:master';
+// The Orlu server's default is overridable via the SERVER_IMAGE env var (testConfig.serverImage).
+export const ORLU_SERVER_IMAGE = 'orludevelopment/orlu-enterprise-edition:master';
 export const POSTGRES_IMAGE = 'postgres:15';
 export const INBUCKET_IMAGE = 'inbucket/inbucket:3.1.1';
 export const OPENLDAP_IMAGE = 'osixia/openldap:1.4.0';

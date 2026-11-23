@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import {app} from 'electron';
@@ -14,7 +14,7 @@ import {getLocalPreload} from 'main/utils';
 
 import type {MessageModalInfo, MessageModalOpts, MessageModalResult} from 'types/modals';
 
-const messageModalHtml = 'mattermost-desktop://renderer/message.html';
+const messageModalHtml = 'orlu-desktop://renderer/message.html';
 const closeConfirmKey = `${ModalConstants.MESSAGE_MODAL}-closeApp`;
 
 export class MessageModal {

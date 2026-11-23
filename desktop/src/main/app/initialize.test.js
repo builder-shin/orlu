@@ -1,4 +1,4 @@
-// Copyright (c) 2016-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 import path from 'path';
@@ -110,7 +110,7 @@ jest.mock('common/constants', () => {
     const original = jest.requireActual('common/constants');
     return {
         ...original,
-        MATTERMOST_PROTOCOL: 'mattermost',
+        ORLU_PROTOCOL: 'orlu',
     };
 });
 
@@ -346,10 +346,10 @@ describe('main/app/initialize', () => {
         });
 
         it('should perform deeplink on win32', async () => {
-            getDeeplinkingURL.mockReturnValue('mattermost://server-1.com');
+            getDeeplinkingURL.mockReturnValue('orlu://server-1.com');
             const originalPlatform = process.platform;
             Object.defineProperty(process, 'argv', {
-                value: ['mattermost', 'mattermost://server-1.com'],
+                value: ['orlu', 'orlu://server-1.com'],
             });
             Object.defineProperty(process, 'platform', {
                 value: 'win32',
@@ -360,7 +360,7 @@ describe('main/app/initialize', () => {
                 value: originalPlatform,
             });
 
-            expect(NavigationManager.openLinkInPrimaryTab).toHaveBeenCalledWith('mattermost://server-1.com');
+            expect(NavigationManager.openLinkInPrimaryTab).toHaveBeenCalledWith('orlu://server-1.com');
         });
 
         describe('local network request filter (onBeforeRequest)', () => {

@@ -2,16 +2,16 @@ extends: substitution
 message: "Use '%s' instead of '%s'."
 level: warning
 ignorecase: true
-# Mattermost product terminology. Codifies handbook style guide.
-# See: https://handbook.mattermost.com/operations/research-and-development/product/technical-writing-team-handbook/documentation-style-guide
+# Orlu product terminology. Codifies handbook style guide.
+# See: https://handbook.orlu.com/operations/research-and-development/product/technical-writing-team-handbook/documentation-style-guide
 swap:
   # Product names
-  matter most: Mattermost
-  matter-most: Mattermost
-  mattermost cloud: Mattermost Cloud
-  mattermost server: Mattermost Server
-  mattermost team edition: Mattermost Team Edition
-  mattermost enterprise edition: Mattermost Enterprise Edition
+  matter most: Orlu
+  matter-most: Orlu
+  orlu cloud: Orlu Cloud
+  orlu server: Orlu Server
+  orlu team edition: Orlu Team Edition
+  orlu enterprise edition: Orlu Enterprise Edition
 
   # Feature names — proper-cased per brand
   channels: Channels
@@ -47,4 +47,4 @@ swap:
   yaml: YAML
   ssh: SSH
   tls: TLS
-  ssl: TLS                            # Mattermost docs prefer TLS over SSL
+  ssl: TLS                            # Orlu docs prefer TLS over SSL

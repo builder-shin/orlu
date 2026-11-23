@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 // Wraps Detox globalSetup: shuts down zombie iOS simulator clones from aborted runs.
@@ -97,18 +97,18 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Sys@dmin-sample1';
 // Prepackaged plugins to keep enabled.
 const PREPACKAGED_PLUGINS = new Set([
     'antivirus',
-    'mattermost-autolink',
-    'com.mattermost.aws-sns',
-    'com.mattermost.plugin-channel-export',
-    'com.mattermost.custom-attributes',
+    'orlu-autolink',
+    'com.orlu.aws-sns',
+    'com.orlu.plugin-channel-export',
+    'com.orlu.custom-attributes',
     'github',
-    'com.github.manland.mattermost-plugin-gitlab',
-    'com.mattermost.plugin-incident-management',
+    'com.github.manland.orlu-plugin-gitlab',
+    'com.orlu.plugin-incident-management',
     'jenkins',
     'jira',
-    'com.mattermost.calls',
-    'com.mattermost.nps',
-    'com.mattermost.welcomebot',
+    'com.orlu.calls',
+    'com.orlu.nps',
+    'com.orlu.welcomebot',
     'zoom',
 ]);
 
@@ -302,7 +302,7 @@ async function serverSetup() {
         const plugins = await axios.get(`${SITE_URL}/api/v4/plugins`, {headers});
         const active = plugins.data?.active || [];
         const toDisable = active.filter(
-            (plugin) => !PREPACKAGED_PLUGINS.has(plugin.id) && plugin.id !== 'com.mattermost.demo-plugin',
+            (plugin) => !PREPACKAGED_PLUGINS.has(plugin.id) && plugin.id !== 'com.orlu.demo-plugin',
         );
         await Promise.all(toDisable.map((plugin) => {
             process.stdout.write(`[globalSetup] Disabling plugin: ${plugin.id}\n`);
