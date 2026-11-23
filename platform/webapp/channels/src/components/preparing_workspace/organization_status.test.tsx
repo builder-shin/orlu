@@ -31,7 +31,7 @@ describe('components/preparing-workspace/organization_status', () => {
     it('should render an error message for an empty organization name', () => {
         const component = withIntl(<OrganizationStatus error={BadUrlReasons.Empty}/>);
         const {getByText} = render(component);
-        expect(getByText(/You must enter an organization name/i)).toBeInTheDocument();
+        expect(getByText(/must include at least one English letter or number/i)).toBeInTheDocument();
     });
 
     it('should render an error message for a team API error', () => {

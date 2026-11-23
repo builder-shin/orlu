@@ -72,6 +72,31 @@ describe('actions/global_actions', () => {
             expect(getHistory().push).toHaveBeenCalledWith('/select_team');
         });
 
+        it.each([
+            [false, '/preparing-workspace'],
+            [true, '/select_team'],
+        ])('first admin without teams, setup complete=%s, should redirect to %s', async (firstAdminCompleteSetup, expected) => {
+            const store = mockStore({
+                entities: {
+                    general: {
+                        config: {DefaultClientLocale: 'en', EnableOnboardingFlow: 'true'},
+                        firstAdminCompleteSetup,
+                    },
+                    teams: {teams: {}, myMembers: {}},
+                    channels: {myMembers: {}, channels: {}, channelsInTeam: {}},
+                    users: {
+                        currentUserId: 'user1',
+                        profiles: {user1: {id: 'user1', roles: 'system_admin system_user', create_at: 1}},
+                    },
+                },
+            });
+
+            getState.mockImplementation(store.getState);
+
+            await redirectUserToDefaultTeam();
+            expect(getHistory().push).toHaveBeenLastCalledWith(expected);
+        });
+
         it('should redirect to last viewed channel in the last viewed team when the user have access to that team', async () => {
             const userId = 'user1';
             LocalStorageStore.setPreviousTeamId(userId, 'team2');
