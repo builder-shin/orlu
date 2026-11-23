@@ -118,22 +118,10 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
         reactNativeDelegate = delegate
         reactNativeFactory = factory
 
-        #if os(iOS) || os(tvOS)
-        window = UIWindow(frame: UIScreen.main.bounds)
-        factory.startReactNative(
-            withModuleName: "Mattermost",
-            in: window,
-            launchOptions: launchOptions
-        )
-        #endif
-
+        // The window and React Native are started by SceneDelegate (the iOS 27 SDK requires the scene life cycle).
         let result = super.application(application, didFinishLaunchingWithOptions: launchOptions)
 
         os_log("Mattermost started!!")
-
-        if let factory = reactNativeFactory {
-            PasteInputModule.setup(factory.rootViewFactory)
-        }
 
         #if canImport(mattermost_intune)
         // Restore enrollments if needed (silent, non-blocking)
@@ -330,6 +318,81 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
 
     @objc private func sendFindChannels(_ sender: UIKeyCommand) {
         MattermostHardwareKeyboardWrapper.findChannels()
+    }
+}
+
+// MARK: - SceneDelegate
+
+// Apps built with the iOS 27 SDK must adopt the scene life cycle. This mirrors Expo SDK 58's
+// ExpoAppSceneDelegate: create the window here and hand scene events back to AppDelegate.
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+
+    private var appDelegate: AppDelegate? {
+        return UIApplication.shared.delegate as? AppDelegate
+    }
+
+    func scene(
+        _ scene: UIScene,
+        willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions
+    ) {
+        guard let windowScene = scene as? UIWindowScene,
+              let appDelegate = appDelegate,
+              let factory = appDelegate.reactNativeFactory else {
+            return
+        }
+
+        let window = UIWindow(windowScene: windowScene)
+        self.window = window
+        // Native code (e.g. RNUtilsWrapper) reads UIApplication.shared.delegate?.window
+        appDelegate.window = window
+
+        // Linking.getInitialURL() reads the cold-start URL from launch options, which scenes don't get
+        var launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+        if let url = connectionOptions.urlContexts.first?.url {
+            launchOptions = [UIApplication.LaunchOptionsKey(rawValue: "UIApplicationLaunchOptionsURLKey"): url]
+        }
+
+        factory.startReactNative(
+            withModuleName: "Mattermost",
+            in: window,
+            launchOptions: launchOptions
+        )
+        PasteInputModule.setup(factory.rootViewFactory)
+
+        self.scene(scene, openURLContexts: connectionOptions.urlContexts)
+        connectionOptions.userActivities.forEach { self.scene(scene, continue: $0) }
+    }
+
+    func sceneDidDisconnect(_ scene: UIScene) {
+        window = nil
+    }
+
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        appDelegate?.applicationDidBecomeActive(UIApplication.shared)
+    }
+
+    func sceneWillResignActive(_ scene: UIScene) {
+        appDelegate?.applicationWillResignActive(UIApplication.shared)
+    }
+
+    func sceneWillEnterForeground(_ scene: UIScene) {
+        appDelegate?.applicationWillEnterForeground(UIApplication.shared)
+    }
+
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        appDelegate?.applicationDidEnterBackground(UIApplication.shared)
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        URLContexts.forEach {
+            _ = appDelegate?.application(UIApplication.shared, open: $0.url, options: [:])
+        }
+    }
+
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        _ = appDelegate?.application(UIApplication.shared, continue: userActivity) { _ in }
     }
 }
 
