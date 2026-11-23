@@ -46,7 +46,7 @@ describe('ManagedApp', () => {
         jest.clearAllMocks();
         ManagedApp.enabled = false;
         ManagedApp.inAppPinCode = false;
-        ManagedApp.vendor = 'Mattermost';
+        ManagedApp.vendor = 'orlu';
         ManagedApp.performingAuthentication = false;
         ManagedApp.backgroundSince = 0;
         ManagedApp.previousAppState = undefined;
@@ -120,7 +120,7 @@ describe('ManagedApp', () => {
 
             await expect(ManagedApp.handleDeviceAuthentication()).resolves.toBe(false);
 
-            expect(alerts.showNotSecuredAlert).toHaveBeenCalledWith('', 'Mattermost', 'en', true);
+            expect(alerts.showNotSecuredAlert).toHaveBeenCalledWith('', 'orlu', 'en', true);
             expect(Emm.exitApp).toHaveBeenCalled();
         });
 

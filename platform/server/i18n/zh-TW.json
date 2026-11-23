@@ -85,7 +85,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "看起來您的 Mattermost 電子郵件設定正確！"
+    "translation": "看起來您的 orlu 電子郵件設定正確！"
   },
   {
     "id": "api.admin.test_email.missing_server",
@@ -97,7 +97,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - 測試電子郵件設定"
+    "translation": "orlu - 測試電子郵件設定"
   },
   {
     "id": "api.admin.test_s3.missing_s3_bucket",
@@ -341,7 +341,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "寄送邀請函給您的 Mattermost 團隊"
+    "translation": "寄送邀請函給您的 orlu 團隊"
   },
   {
     "id": "api.command.invite_people.email_invitations_off",
@@ -615,7 +615,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "顯示 Mattermost 說明頁面"
+    "translation": "顯示 orlu 說明頁面"
   },
   {
     "id": "api.command_help.name",
@@ -721,7 +721,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "登出 Mattermost"
+    "translation": "登出 orlu"
   },
   {
     "id": "api.command_logout.name",
@@ -1715,7 +1715,7 @@
   },
   {
     "id": "api.templates.post_body.button",
-    "translation": "在 Mattermost 中回覆"
+    "translation": "在 orlu 中回覆"
   },
   {
     "id": "api.templates.reset_body.button",
@@ -1775,7 +1775,7 @@
   },
   {
     "id": "api.templates.verify_body.info",
-    "translation": "此電子郵件地址被用來建立了一個 Mattermost 帳號。"
+    "translation": "此電子郵件地址被用來建立了一個 orlu 帳號。"
   },
   {
     "id": "api.templates.verify_body.title",
@@ -1795,7 +1795,7 @@
   },
   {
     "id": "api.templates.welcome_body.info",
-    "translation": "此電子郵件地址被用來建立了一個 Mattermost 帳號。"
+    "translation": "此電子郵件地址被用來建立了一個 orlu 帳號。"
   },
   {
     "id": "api.templates.welcome_body.title",
@@ -2927,7 +2927,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "您的 AD/LDAP 帳號沒有使用此 Mattermost 伺服器的權限。請向系統管理員詢問確認 AD/LDAP 使用者過濾條件。"
+    "translation": "您的 AD/LDAP 帳號沒有使用此 orlu 伺服器的權限。請向系統管理員詢問確認 AD/LDAP 使用者過濾條件。"
   },
   {
     "id": "ent.ldap.do_login.user_not_registered.app_error",
@@ -2947,7 +2947,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "無法用 AD/LDAP 搜尋使用者。請測試 Mattermost 是否能連線至 AD/LDAP 伺服器並重新嘗試。"
+    "translation": "無法用 AD/LDAP 搜尋使用者。請測試 orlu 是否能連線至 AD/LDAP 伺服器並重新嘗試。"
   },
   {
     "id": "ent.ldap.validate_filter.app_error",
@@ -2991,7 +2991,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "使用者名稱已被其他 Mattermost 使用者使用。"
+    "translation": "使用者名稱已被其他 orlu 使用者使用。"
   },
   {
     "id": "ent.saml.attribute.app_error",
@@ -3075,7 +3075,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "Mattermost 安全性公告"
+    "translation": "orlu 安全性公告"
   },
   {
     "id": "mfa.activate.bad_token.app_error",
@@ -4195,7 +4195,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab 的服務使用條款有更新。請前往 {{.URL}} 接受新條款後重新嘗試登入 Mattermost。"
+    "translation": "GitLab 的服務使用條款有更新。請前往 {{.URL}} 接受新條款後重新嘗試登入 orlu。"
   },
   {
     "id": "plugin.api.update_user_status.bad_status",
@@ -4339,11 +4339,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Mattermost 不再支援您瀏覽器的這個版本"
+    "translation": "orlu 不再支援您瀏覽器的這個版本"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Mattermost 不再支援此瀏覽器"
+    "translation": "orlu 不再支援此瀏覽器"
   },
   {
     "id": "web.error.unsupported_browser.min_os_version.windows",
@@ -4387,7 +4387,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "下載 Mattermost 應用程式或只用支援的瀏覽器以獲得更好的體驗。"
+    "translation": "下載 orlu 應用程式或只用支援的瀏覽器以獲得更好的體驗。"
   },
   {
     "id": "web.error.unsupported_browser.download",
@@ -5379,7 +5379,7 @@
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
-    "translation": "要求授權前必須接受 Mattermost Software Evaluation Agreement 跟隱私權政策。"
+    "translation": "要求授權前必須接受 orlu Software Evaluation Agreement 跟隱私權政策。"
   },
   {
     "id": "api.license.request-trial.bad-request",
@@ -6295,15 +6295,15 @@
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "無法升級至企業版。Mattermost 系統使用者 {{.MattermostUsername}} 沒有必要執行檔的寫入權限。系統管理員可以在 Mattermost 伺服器上執行下列命令以更新檔案權限：\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\n變更檔案權限後，請重新嘗試升級。當完成升級並重新啟動後，記得還原執行檔權限：\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "無法升級至企業版。orlu 系統使用者 {{.MattermostUsername}} 沒有必要執行檔的寫入權限。系統管理員可以在 orlu 伺服器上執行下列命令以更新檔案權限：\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\n變更檔案權限後，請重新嘗試升級。當完成升級並重新啟動後，記得還原執行檔權限：\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "無法升級至企業版。Mattermost 系統使用者 {{.MattermostUsername}} 沒有必要執行檔的寫入權限。系統管理員可以在 Mattermost 伺服器上執行下列命令以更新檔案權限：\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\n變更檔案權限後，請重新嘗試升級。當完成升級並重新啟動後，記得還原執行檔權限：\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "無法升級至企業版。orlu 系統使用者 {{.MattermostUsername}} 沒有必要執行檔的寫入權限。系統管理員可以在 orlu 伺服器上執行下列命令以更新檔案權限：\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\n變更檔案權限後，請重新嘗試升級。當完成升級並重新啟動後，記得還原執行檔權限：\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "無法升級至企業版。Mattermost 系統使用者 {{.MattermostUsername}} 沒有必要執行檔的寫入權限。系統管理員可以在 Mattermost 伺服器上執行下列命令以更新檔案權限：\n\n```\nchmod +w \"{{.Path}}\"\n```\n\n變更檔案權限後，請重新嘗試升級。當完成升級並重新啟動後，記得還原執行檔權限：\n\n```\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "無法升級至企業版。orlu 系統使用者 {{.MattermostUsername}} 沒有必要執行檔的寫入權限。系統管理員可以在 orlu 伺服器上執行下列命令以更新檔案權限：\n\n```\nchmod +w \"{{.Path}}\"\n```\n\n變更檔案權限後，請重新嘗試升級。當完成升級並重新啟動後，記得還原執行檔權限：\n\n```\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
@@ -6311,15 +6311,15 @@
   },
   {
     "id": "api.upgrade_to_enterprise.app_error",
-    "translation": "正在升級至 Mattermost 企業版。"
+    "translation": "正在升級至 orlu 企業版。"
   },
   {
     "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "因為目前執行的已是 Mattermost 企業版，所以無法升級。"
+    "translation": "因為目前執行的已是 orlu 企業版，所以無法升級。"
   },
   {
     "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "已升級至 Mattermost 企業版。請重新啟動伺服器以完成升級。"
+    "translation": "已升級至 orlu 企業版。請重新啟動伺服器以完成升級。"
   },
   {
     "id": "api.migrate_to_saml.error",
@@ -6603,7 +6603,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost 是一款開放源碼的平台，提供跨工具及團隊的安全通訊、協作及工作規劃。\nMattermost 包含兩大核心工具：\n\n**頻道**- 透過一對一及群組訊息，隨時與您的團隊保持聯繫。\n**[Playbooks](/playbooks)** - 建立並設定可重複使用的流程，以達成特定、可預測的結果。\n\n[檢視文件及指引]({{.HelpLink}})"
+    "translation": "orlu 是一款開放源碼的平台，提供跨工具及團隊的安全通訊、協作及工作規劃。\norlu 包含兩大核心工具：\n\n**頻道**- 透過一對一及群組訊息，隨時與您的團隊保持聯繫。\n**[Playbooks](/playbooks)** - 建立並設定可重複使用的流程，以達成特定、可預測的結果。\n\n[檢視文件及指引]({{.HelpLink}})"
   },
   {
     "id": "api.command_invite.user_not_in_team.messageOverflow",
@@ -6635,11 +6635,11 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "與外部的 Mattermost 個體共享目前頻道。"
+    "translation": "與外部的 orlu 個體共享目前頻道。"
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "邀請外部的 Mattermost 個體至目前的共享頻道"
+    "translation": "邀請外部的 orlu 個體至目前的共享頻道"
   },
   {
     "id": "api.command_share.missing_action",
@@ -7443,7 +7443,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "從外部的 Mattermost 個體接受邀請"
+    "translation": "從外部的 orlu 個體接受邀請"
   },
   {
     "id": "api.command_remote.accept_invitation",
@@ -7451,7 +7451,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "邀請不同 Mattermost 個體間通訊的安全連線。"
+    "translation": "邀請不同 orlu 個體間通訊的安全連線。"
   },
   {
     "id": "api.command_remote.invitation.hint",
@@ -7579,7 +7579,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "開啟 Mattermost"
+    "translation": "開啟 orlu"
   },
   {
     "id": "api.error_no_organization_name_provided_for_self_hosted_onboarding",
@@ -7667,7 +7667,7 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "無法套用新的試用授權。您先前已在此 Mattermost 個體套用過試用授權…若您想延長試用期，請[洽我們的銷售團隊](https://mattermost.com/contact-us/)。"
+    "translation": "無法套用新的試用授權。您先前已在此 orlu 個體套用過試用授權…若您想延長試用期，請[洽我們的銷售團隊](https://mattermost.com/contact-us/)。"
   },
   {
     "id": "api.license_error",
@@ -7695,7 +7695,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "將以下透過 AES 256 位元加密的邀請函連同密碼傳送給外部的 Mattermost 系統管理員。他們可使用 `{{.Command}}` 斜線命令來接受邀請。\n\n```\n{{.Invitation}}\n```\n\n**請確認安全連線能透過 ** {{.SiteURL}} ** 存取您的 Mattermost 主機**"
+    "translation": "將以下透過 AES 256 位元加密的邀請函連同密碼傳送給外部的 orlu 系統管理員。他們可使用 `{{.Command}}` 斜線命令來接受邀請。\n\n```\n{{.Invitation}}\n```\n\n**請確認安全連線能透過 ** {{.SiteURL}} ** 存取您的 orlu 主機**"
   },
   {
     "id": "api.command_remote.missing_empty",
@@ -7807,11 +7807,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "開啟 Mattermost"
+    "translation": "開啟 orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "下載 Mattermost 應用程式"
+    "translation": "下載 orlu 應用程式"
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -7847,7 +7847,7 @@
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "開始在 Mattermost 上與您的團隊協作"
+    "translation": "開始在 orlu 上與您的團隊協作"
   },
   {
     "id": "api.templates.invite_team_and_channel_body.title",
@@ -8011,7 +8011,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "登入 Mattermost"
+    "translation": "登入 orlu"
   },
   {
     "id": "app.notification.footer.title",
@@ -8575,7 +8575,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost 是一款彈性、開放源碼的傳訊平台，使安全的團隊協作成真。"
+    "translation": "orlu 是一款彈性、開放源碼的傳訊平台，使安全的團隊協作成真。"
   },
   {
     "id": "api.templates.ip_filters_changed_footer.send_an_email_to",
@@ -8583,7 +8583,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "您的 Mattermost 訂閱即將續訂"
+    "translation": "您的 orlu 訂閱即將續訂"
   },
   {
     "id": "api.templates.welcome_body.serverURL",
@@ -8731,7 +8731,7 @@
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "服務僅在 Mattermost 企業版中可供使用"
+    "translation": "服務僅在 orlu 企業版中可供使用"
   },
   {
     "id": "api.system.logs.invalidFilter",
@@ -8763,7 +8763,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Mattermost 是什麼？"
+    "translation": "orlu 是什麼？"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -9319,11 +9319,11 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "頻道索引結構已經過期，頻道自動完成無法啟用。建議重新產生您的頻道引。詳細資訊請見 Mattermost 更新日誌"
+    "translation": "頻道索引結構已經過期，頻道自動完成無法啟用。建議重新產生您的頻道引。詳細資訊請見 orlu 更新日誌"
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "與 Mattermost 客戶入口網站的互動功能已被系統管理員停用。"
+    "translation": "與 orlu 客戶入口網站的互動功能已被系統管理員停用。"
   },
   {
     "id": "app.channel.bookmark.save.app_error",
@@ -10367,11 +10367,11 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "您收到這封電子郵件是因為有人為 Mattermost 要求了登入連結。若這不是您提出的要求，可以放心忽略這封電子郵件。"
+    "translation": "您收到這封電子郵件是因為有人為 orlu 要求了登入連結。若這不是您提出的要求，可以放心忽略這封電子郵件。"
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -10383,7 +10383,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "登入 Mattermost"
+    "translation": "登入 orlu"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -10391,7 +10391,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">請洽 Mattermost 專家</a>，取得方案與續約選項的協助。"
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">請洽 orlu 專家</a>，取得方案與續約選項的協助。"
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -10403,7 +10403,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "您的 <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> 的 {{.SkuName}} 授權將於 {{.Days}} 天後到期。希望您正享受著 Mattermost 帶來的安全、關鍵任務等級的協作體驗。"
+    "translation": "您的 <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> 的 {{.SkuName}} 授權將於 {{.Days}} 天後到期。希望您正享受著 orlu 帶來的安全、關鍵任務等級的協作體驗。"
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -10411,7 +10411,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "您的 Mattermost 授權已過期"
+    "translation": "您的 orlu 授權已過期"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -10419,7 +10419,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "請立即續約您的授權，以繼續使用 Mattermost 的完整功能。"
+    "translation": "請立即續約您的授權，以繼續使用 orlu 的完整功能。"
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -11395,7 +11395,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "匯出檔案的直接下載功能僅適用於 Mattermost Cloud。"
+    "translation": "匯出檔案的直接下載功能僅適用於 orlu Cloud。"
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -12955,7 +12955,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "您的帳號尚未完成設定。請先透過網頁或桌面應用程式登入 Mattermost。"
+    "translation": "您的帳號尚未完成設定。請先透過網頁或桌面應用程式登入 orlu。"
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -13395,7 +13395,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "「atmos/camo」圖片 Proxy 類型已在 Mattermost v12.0 中移除。請將 ImageProxySettings.ImageProxyType 設為「local」，或將 ImageProxySettings.Enable 設為 false 以停用圖片 Proxy。"
+    "translation": "「atmos/camo」圖片 Proxy 類型已在 orlu v12.0 中移除。請將 ImageProxySettings.ImageProxyType 設為「local」，或將 ImageProxySettings.Enable 設為 false 以停用圖片 Proxy。"
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -14691,7 +14691,7 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com 是 Mattermost 的測試用推播代理伺服器。它沒有 SLA、傳輸量有限，且不適用於正式環境。除了小規模測試之外，行動推播的傳遞都將不可靠。"
+    "translation": "push-test.mattermost.com 是 orlu 的測試用推播代理伺服器。它沒有 SLA、傳輸量有限，且不適用於正式環境。除了小規模測試之外，行動推播的傳遞都將不可靠。"
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
@@ -14719,7 +14719,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "請透過 HTTPS 提供 Mattermost 服務，並將 SiteURL 更新為 https:// 位址。"
+    "translation": "請透過 HTTPS 提供 orlu 服務，並將 SiteURL 更新為 https:// 位址。"
   },
   {
     "id": "health.rule.site_url_http.title",

@@ -719,7 +719,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "Thông tin email tài khoản Mattermost của bạn đã được cấu hình chính xác!"
+    "translation": "Thông tin email tài khoản orlu của bạn đã được cấu hình chính xác!"
   },
   {
     "id": "api.channel.post_update_channel_displayname_message_and_forget.create_post.error",
@@ -821,7 +821,7 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Trình duyệt này không còn được Mattermost hỗ trợ"
+    "translation": "Trình duyệt này không còn được orlu hỗ trợ"
   },
   {
     "id": "api.user.update_active.not_enable.app_error",
@@ -1045,7 +1045,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "Tài khoản AD / LDAP của bạn không có quyền sử dụng máy chủ Mattermost sever này. Vui lòng yêu cầu Quản trị viên hệ thống của bạn kiểm tra bộ lọc người dùng AD / LDAP."
+    "translation": "Tài khoản AD / LDAP của bạn không có quyền sử dụng máy chủ orlu sever này. Vui lòng yêu cầu Quản trị viên hệ thống của bạn kiểm tra bộ lọc người dùng AD / LDAP."
   },
   {
     "id": "api.status.user_not_found.app_error",
@@ -2599,7 +2599,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - Kiểm tra Cài đặt Email"
+    "translation": "orlu - Kiểm tra Cài đặt Email"
   },
   {
     "id": "api.channel.join_channel.post_and_forget",
@@ -3051,7 +3051,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Mở trang trợ giúp Mattermost"
+    "translation": "Mở trang trợ giúp orlu"
   },
   {
     "id": "api.team.set_team_icon.write_file.app_error",
@@ -3747,7 +3747,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Tải xuống Mattermost app hoặc dùng trình duyệt được hỗ trợ để có trải nghiệm tốt nhất."
+    "translation": "Tải xuống orlu app hoặc dùng trình duyệt được hỗ trợ để có trải nghiệm tốt nhất."
   },
   {
     "id": "model.cluster.is_valid.last_ping_at.app_error",
@@ -4175,7 +4175,7 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Phiên bản hiện tại của trình duyệt không còn được Mattermost hỗ trợ"
+    "translation": "Phiên bản hiện tại của trình duyệt không còn được orlu hỗ trợ"
   },
   {
     "id": "api.command_join.desc",
@@ -4293,7 +4293,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Không thể tìm kiếm người dùng trong AD / LDAP. Kiểm tra xem máy chủ Mattermost có thể kết nối với máy chủ AD / LDAP của bạn không và thử lại."
+    "translation": "Không thể tìm kiếm người dùng trong AD / LDAP. Kiểm tra xem máy chủ orlu có thể kết nối với máy chủ AD / LDAP của bạn không và thử lại."
   },
   {
     "id": "model.authorize.is_valid.expires.app_error",
@@ -4783,7 +4783,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Gửi một email mời nhóm Mattermost của bạn"
+    "translation": "Gửi một email mời nhóm orlu của bạn"
   },
   {
     "id": "api.admin.ldap.not_available.app_error",
@@ -4955,7 +4955,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Tên người dùng đã được sử dụng bởi một người dùng Mattermost khác."
+    "translation": "Tên người dùng đã được sử dụng bởi một người dùng orlu khác."
   },
   {
     "id": "app.channel.create_direct_channel.internal_error",
@@ -5291,7 +5291,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Matter Extreme là một nền tảng nguồn mở để liên lạc, cộng tác và điều phối công việc một cách an toàn giữa các công cụ và nhóm.\nMattermost chứa ba công cụ chính:\n\n**Kênh** - Luôn kết nối với nhóm của bạn thông qua nhắn tin 1:1 và nhóm.\n**[Playbooks](/playbooks)** - Xây dựng và định cấu hình các quy trình có thể lặp lại để đạt được kết quả cụ thể và có thể dự đoán được.\n**[Boards](/boards)** - Quản lý các dự án và nhiệm vụ theo cấu trúc bảng Kanban để giúp nhóm của bạn đạt được các cột mốc quan trọng.\n\n[Xem tài liệu và hướng dẫn]({{.HelpLink}})"
+    "translation": "Matter Extreme là một nền tảng nguồn mở để liên lạc, cộng tác và điều phối công việc một cách an toàn giữa các công cụ và nhóm.\norlu chứa ba công cụ chính:\n\n**Kênh** - Luôn kết nối với nhóm của bạn thông qua nhắn tin 1:1 và nhóm.\n**[Playbooks](/playbooks)** - Xây dựng và định cấu hình các quy trình có thể lặp lại để đạt được kết quả cụ thể và có thể dự đoán được.\n**[Boards](/boards)** - Quản lý các dự án và nhiệm vụ theo cấu trúc bảng Kanban để giúp nhóm của bạn đạt được các cột mốc quan trọng.\n\n[Xem tài liệu và hướng dẫn]({{.HelpLink}})"
   },
   {
     "id": "api.command_exportlink.driver.app_error",
@@ -5367,7 +5367,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "Đông ý lời mời từ máy của Mattermost bên ngoài"
+    "translation": "Đông ý lời mời từ máy của orlu bên ngoài"
   },
   {
     "id": "api.command_remote.invitation.help",
@@ -5603,11 +5603,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Mở Mattermost"
+    "translation": "Mở orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Tải ứng dụng Mattermost"
+    "translation": "Tải ứng dụng orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -5663,7 +5663,7 @@
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Bắt đầu cộng tác với nhóm của bạn trên Mattermost"
+    "translation": "Bắt đầu cộng tác với nhóm của bạn trên orlu"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -5675,11 +5675,11 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost là một nền tảng nhắn tin mã nguồn mở, linh hoạt cho phép cộng tác nhóm một cách an toàn."
+    "translation": "orlu là một nền tảng nhắn tin mã nguồn mở, linh hoạt cho phép cộng tác nhóm một cách an toàn."
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Mattermost là gì?"
+    "translation": "orlu là gì?"
   },
   {
     "id": "api.templates.invite_team_and_channel_body.title",
@@ -5695,7 +5695,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "Đăng ký Mattermost của bạn sắp được gia hạn"
+    "translation": "Đăng ký orlu của bạn sắp được gia hạn"
   },
   {
     "id": "api.templates.questions_footer.info",
@@ -5795,7 +5795,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Đăng nhập vào Mattermost"
+    "translation": "Đăng nhập vào orlu"
   },
   {
     "id": "app.notification.footer.title",
@@ -8883,7 +8883,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Không thể bật tự động hoàn thành kênh vì lược đồ chỉ mục kênh đã lỗi thời. Bạn nên tạo lại chỉ mục kênh của mình. Xem changelog của Mattermost để biết thêm thông tin"
+    "translation": "Không thể bật tự động hoàn thành kênh vì lược đồ chỉ mục kênh đã lỗi thời. Bạn nên tạo lại chỉ mục kênh của mình. Xem changelog của orlu để biết thêm thông tin"
   },
   {
     "id": "api.context.get_session.app_error",
@@ -9523,7 +9523,7 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Tương tác với Cổng thông tin khách hàng Mattermost đã bị vô hiệu hóa bởi quản trị viên hệ thống."
+    "translation": "Tương tác với Cổng thông tin khách hàng orlu đã bị vô hiệu hóa bởi quản trị viên hệ thống."
   },
   {
     "id": "api.shared_channel.attachment.creator_id_required.app_error",
@@ -9635,11 +9635,11 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Email này được gửi cho bạn vì có người đã yêu cầu liên kết đăng nhập cho Mattermost. Nếu bạn không yêu cầu điều này, bạn có thể yên tâm bỏ qua email này."
+    "translation": "Email này được gửi cho bạn vì có người đã yêu cầu liên kết đăng nhập cho orlu. Nếu bạn không yêu cầu điều này, bạn có thể yên tâm bỏ qua email này."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -9651,7 +9651,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Đăng nhập vào Mattermost"
+    "translation": "Đăng nhập vào orlu"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -9695,7 +9695,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Trao đổi với chuyên gia Mattermost</a> để được hỗ trợ về các gói và tùy chọn gia hạn."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Trao đổi với chuyên gia orlu</a> để được hỗ trợ về các gói và tùy chọn gia hạn."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -9707,7 +9707,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "Giấy phép {{.SkuName}} của bạn cho <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> sẽ hết hạn sau {{.Days}} ngày. Chúng tôi hy vọng bạn đang tận hưởng khả năng cộng tác an toàn, thiết yếu mà Mattermost mang lại."
+    "translation": "Giấy phép {{.SkuName}} của bạn cho <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> sẽ hết hạn sau {{.Days}} ngày. Chúng tôi hy vọng bạn đang tận hưởng khả năng cộng tác an toàn, thiết yếu mà orlu mang lại."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -9715,7 +9715,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Giấy phép Mattermost của bạn đã hết hạn"
+    "translation": "Giấy phép orlu của bạn đã hết hạn"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -9723,7 +9723,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Vui lòng gia hạn giấy phép ngay để tiếp tục sử dụng đầy đủ các tính năng của Mattermost."
+    "translation": "Vui lòng gia hạn giấy phép ngay để tiếp tục sử dụng đầy đủ các tính năng của orlu."
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -9751,7 +9751,7 @@
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "Mattermost không thể nâng cấp lên Enterprise Edition. Người dùng hệ thống Mattermost {{.MattermostUsername}} không có quyền ghi vào file nhị phân cần thiết. Quản trị viên hệ thống có thể cập nhật quyền của file bằng cách thực hiện lệnh sau trên máy chủ nơi Mattermost được cài đặt:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nSau khi thay đổi quyền của file, hãy thử nâng cấp Mattermost lại. Khi bạn đã nâng cấp và khởi động lại, hãy nhớ khôi phục quyền file nhị phân ban đầu:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu không thể nâng cấp lên Enterprise Edition. Người dùng hệ thống orlu {{.MattermostUsername}} không có quyền ghi vào file nhị phân cần thiết. Quản trị viên hệ thống có thể cập nhật quyền của file bằng cách thực hiện lệnh sau trên máy chủ nơi orlu được cài đặt:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nSau khi thay đổi quyền của file, hãy thử nâng cấp orlu lại. Khi bạn đã nâng cấp và khởi động lại, hãy nhớ khôi phục quyền file nhị phân ban đầu:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upload.create.check_directory.app_error",
@@ -10827,7 +10827,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Việc tải xuống trực tiếp các bản xuất chỉ khả dụng trong Mattermost Cloud."
+    "translation": "Việc tải xuống trực tiếp các bản xuất chỉ khả dụng trong orlu Cloud."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -12635,7 +12635,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Tài khoản của bạn chưa được thiết lập đầy đủ. Vui lòng đăng nhập vào Mattermost qua trình duyệt web hoặc ứng dụng máy tính trước."
+    "translation": "Tài khoản của bạn chưa được thiết lập đầy đủ. Vui lòng đăng nhập vào orlu qua trình duyệt web hoặc ứng dụng máy tính trước."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -13199,7 +13199,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "Loại proxy hình ảnh 'atmos/camo' đã bị loại bỏ trong Mattermost v12.0. Hãy đặt ImageProxySettings.ImageProxyType thành 'local', hoặc đặt ImageProxySettings.Enable thành false để tắt proxy hình ảnh."
+    "translation": "Loại proxy hình ảnh 'atmos/camo' đã bị loại bỏ trong orlu v12.0. Hãy đặt ImageProxySettings.ImageProxyType thành 'local', hoặc đặt ImageProxySettings.Enable thành false để tắt proxy hình ảnh."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -13979,7 +13979,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "Điều khoản dịch vụ của GitLab đã được cập nhật. Vui lòng truy cập {{.URL}} để chấp nhận, sau đó thử đăng nhập lại vào Mattermost."
+    "translation": "Điều khoản dịch vụ của GitLab đã được cập nhật. Vui lòng truy cập {{.URL}} để chấp nhận, sau đó thử đăng nhập lại vào orlu."
   },
   {
     "id": "plugin.api.update_post.mm_blocks_actions.app_error",
@@ -14691,7 +14691,7 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com là proxy đẩy dùng để thử nghiệm của Mattermost. Proxy này không có SLA, thông lượng hạn chế và không dành cho môi trường sản xuất. Việc gửi thông báo đẩy đến thiết bị di động sẽ không ổn định khi vượt quá quy mô thử nghiệm nhỏ."
+    "translation": "push-test.mattermost.com là proxy đẩy dùng để thử nghiệm của orlu. Proxy này không có SLA, thông lượng hạn chế và không dành cho môi trường sản xuất. Việc gửi thông báo đẩy đến thiết bị di động sẽ không ổn định khi vượt quá quy mô thử nghiệm nhỏ."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
@@ -14719,7 +14719,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Phục vụ Mattermost qua HTTPS và cập nhật SiteURL thành địa chỉ https://."
+    "translation": "Phục vụ orlu qua HTTPS và cập nhật SiteURL thành địa chỉ https://."
   },
   {
     "id": "health.rule.site_url_http.title",

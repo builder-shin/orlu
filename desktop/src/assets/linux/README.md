@@ -1,4 +1,4 @@
-# Mattermost Desktop for Linux
+# orlu Desktop for Linux
 
 ## Table of Contents
 

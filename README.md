@@ -33,6 +33,21 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
 - 반영 후 위 표의 기준 버전을 갱신한다.
 - upstream 반영 PR은 **squash 말고 merge commit으로** 머지한다. squash하면 subtree 메타데이터가 끊겨 다음 업데이트가 깨진다.
 - 서버, 웹, 모바일, 데스크톱은 서로 호환되는 버전 조합으로 맞춰 올린다.
+- 반영 후 `python3 scripts/rebrand.py`를 다시 실행한다(아래 "브랜딩" 참고). 번역 JSON에서 충돌이 나면 upstream 쪽을 받고 스크립트를 다시 돌리면 된다.
+
+## 브랜딩 (Mattermost → orlu)
+
+화면에 보이는 이름은 모두 `orlu`다.
+
+- 번역 문구와 소스의 기본 문구(`defaultMessage`, `localizeMessage`)는 [`scripts/rebrand.py`](scripts/rebrand.py)가 바꾼다. 다시 실행해도 안전하고, 새로 들어온 문구만 바뀐다.
+- 그 밖의 화면 문구는 손으로 고쳤다: 하드코딩된 사이트 이름 기본값, 저작권 줄, 로그인/로딩 화면 로고, 파비콘·앱 아이콘·메일 로고 이미지(임시로 글자 'orlu'), 서버 기본 사이트 이름(`TeamSettingsDefaultSiteName`), 데스크톱·모바일 앱 표시 이름. upstream 반영 때 이 줄들이 충돌하면 orlu 쪽을 유지한다.
+- 그대로 둔 것
+  - 코드 식별자, 패키지·모듈 경로, URL, 헤더 이름, 번들 ID·appId, URL 스킴(`mattermost://`).
+  - User-Agent 토큰 `Mattermost/<버전>`(데스크톱)과 `Mattermost Mobile/<버전>`(모바일). 서버와 웹앱은 이 토큰으로 앱을 구분한다.
+  - 소스 파일의 저작권 헤더와 `LICENSE`/`NOTICE` 파일(라이선스 조건), EE 라이선스 본문과 라이선스 이름("Mattermost MIT Compiled License").
+  - 운영용 CLI(`mattermost`, `mmctl`) 도움말과 로그 문구.
+  - 데스크톱·모바일의 네이티브 앱 아이콘과 스플래시 이미지. 로고 파일이 생기면 교체한다.
+- 운영 DB에 이미 저장된 사이트 이름은 코드 기본값과 별개다. 바꾸려면 System Console의 Site Name이나 `mmctl --local config set TeamSettings.SiteName orlu`를 쓴다.
 
 ## 배포 (Railway)
 
@@ -50,4 +65,4 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
 - `mobile/libraries/@mattermost/intune`(Microsoft Intune, 비공개 레포)과 `platform/docs/vendor/mattermost-plugin-agents` 서브모듈 링크는 제거했다. 메신저 빌드에는 필요 없다.
 - `platform/server/enterprise/`는 Mattermost Source Available License다. 유료 라이선스 없이 프로덕션에서 쓰거나 수정하지 않는다.
 - 서버를 수정해 사내에서 운영하면 AGPLv3에 따라 사용자(직원)에게 수정한 소스를 제공할 수 있어야 한다.
-- "Mattermost" 이름과 로고는 상표다. 수정 빌드를 배포하기 전에 앱 이름, 아이콘, 번들 ID를 바꾼다.
+- "Mattermost" 이름과 로고는 상표다. 화면 이름과 웹 아이콘은 orlu로 바꿨다(위 "브랜딩"). 앱 스토어에 배포하기 전에 네이티브 앱 아이콘과 번들 ID도 바꾼다.

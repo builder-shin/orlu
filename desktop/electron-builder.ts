@@ -20,6 +20,7 @@ function getMacVersions() {
 
 const config = {
     appId: 'Mattermost.Desktop',
+    copyright: `Copyright ${new Date().getFullYear()} orlu.`,
     artifactName: '${version}/${name}-${version}-${os}-${arch}.${ext}',
     directories: {
         buildResources: 'src/assets',
@@ -59,7 +60,7 @@ const config = {
     ],
     protocols: [
         {
-            name: 'Mattermost',
+            name: 'orlu',
             schemes: [
                 'mattermost',
             ],
@@ -69,7 +70,7 @@ const config = {
     afterPack: 'scripts/afterpack.js',
     deb: {
         artifactName: '${version}/${name}_${version}-1_${arch}.${ext}',
-        synopsis: 'Mattermost Desktop App',
+        synopsis: 'orlu Desktop App',
         depends: [
             'libnotify4',
             'libxtst6',
@@ -142,7 +143,7 @@ const config = {
         extendInfo: {
             NSMicrophoneUsageDescription: 'Microphone access is used to capture audio for voice communication and recordings.',
             NSCameraUsageDescription: 'Camera access is used to capture video for video conferencing and recordings.',
-            NSFocusStatusUsageDescription: 'Focus status is used by Mattermost to determine whether to send notifications or not.',
+            NSFocusStatusUsageDescription: 'Focus status is used by orlu to determine whether to send notifications or not.',
             LSFileQuarantineEnabled: true,
         },
         x64ArchFiles: '**/node_modules/@koromix/koffi-darwin-*/darwin_*/koffi.node',

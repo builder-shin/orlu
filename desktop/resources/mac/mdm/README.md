@@ -1,6 +1,6 @@
 # Testing MDM managed preferences on macOS
 
-This folder contains an example plist you can install so the Mattermost desktop app reads managed preferences (same keys as Windows GPO).
+This folder contains an example plist you can install so the orlu desktop app reads managed preferences (same keys as Windows GPO).
 
 ## Install
 
@@ -16,7 +16,7 @@ This folder contains an example plist you can install so the Mattermost desktop 
    sudo chmod 644 "/Library/Managed Preferences/Mattermost.Desktop.plist"
    ```
 
-3. Launch (or relaunch) the Mattermost desktop app. It will read `DefaultServerList`, `EnableServerManagement`, `EnableAutoUpdater`, and `TrustedEmbeddedMediaOrigins` from this plist via CFPreferences.
+3. Launch (or relaunch) the orlu desktop app. It will read `DefaultServerList`, `EnableServerManagement`, `EnableAutoUpdater`, and `TrustedEmbeddedMediaOrigins` from this plist via CFPreferences.
 
 ## Uninstall
 

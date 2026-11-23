@@ -85,7 +85,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "Se pare că e-mailul tau Mattermost este setat corect!"
+    "translation": "Se pare că e-mailul tau orlu este setat corect!"
   },
   {
     "id": "api.admin.test_email.missing_server",
@@ -97,7 +97,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - Testarea setărilor de e-mail"
+    "translation": "orlu - Testarea setărilor de e-mail"
   },
   {
     "id": "api.admin.test_s3.missing_s3_bucket",
@@ -341,7 +341,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Trimite un e-mail de a invita în echipa ta de Mattermost"
+    "translation": "Trimite un e-mail de a invita în echipa ta de orlu"
   },
   {
     "id": "api.command.invite_people.email_invitations_off",
@@ -617,7 +617,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Deschideți pagina de ajutor Mattermost"
+    "translation": "Deschideți pagina de ajutor orlu"
   },
   {
     "id": "api.command_help.name",
@@ -713,7 +713,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "Radierea Mattermost"
+    "translation": "Radierea orlu"
   },
   {
     "id": "api.command_logout.name",
@@ -1773,7 +1773,7 @@
   },
   {
     "id": "api.templates.verify_body.info",
-    "translation": "Această adresă de e-mail a fost utilizată pentru a crea un cont cu Mattermost."
+    "translation": "Această adresă de e-mail a fost utilizată pentru a crea un cont cu orlu."
   },
   {
     "id": "api.templates.verify_body.title",
@@ -1793,7 +1793,7 @@
   },
   {
     "id": "api.templates.welcome_body.info",
-    "translation": "Această adresă de e-mail a fost utilizată pentru a crea un cont cu Mattermost."
+    "translation": "Această adresă de e-mail a fost utilizată pentru a crea un cont cu orlu."
   },
   {
     "id": "api.templates.welcome_body.title",
@@ -2921,7 +2921,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "Contul AD/LDAP nu are permisiunea de a utiliza acest server Mattermost. Vă rugăm să cereţi administratorului de sistem pentru a verifica filtrul de utilizator AD/LDAP."
+    "translation": "Contul AD/LDAP nu are permisiunea de a utiliza acest server orlu. Vă rugăm să cereţi administratorului de sistem pentru a verifica filtrul de utilizator AD/LDAP."
   },
   {
     "id": "ent.ldap.do_login.user_not_registered.app_error",
@@ -2941,7 +2941,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Căutarea utilizatorilor în AD/LDAP nu a reușit. Testaţi dacă serverul Mattermost poate conecta la serverul de anunţuri/LDAP și încercați din nou."
+    "translation": "Căutarea utilizatorilor în AD/LDAP nu a reușit. Testaţi dacă serverul orlu poate conecta la serverul de anunţuri/LDAP și încercați din nou."
   },
   {
     "id": "ent.ldap.validate_filter.app_error",
@@ -2985,7 +2985,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Numele de utilizator deja folosit de alt utilizator de Mattermost."
+    "translation": "Numele de utilizator deja folosit de alt utilizator de orlu."
   },
   {
     "id": "ent.saml.attribute.app_error",
@@ -3065,7 +3065,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "Buletin de securitate Mattermost"
+    "translation": "Buletin de securitate orlu"
   },
   {
     "id": "mfa.activate.bad_token.app_error",
@@ -4325,11 +4325,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Această versiune a browserului nu mai este suportată de Mattermost"
+    "translation": "Această versiune a browserului nu mai este suportată de orlu"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Acest browser nu mai este suportat de Mattermost"
+    "translation": "Acest browser nu mai este suportat de orlu"
   },
   {
     "id": "web.error.unsupported_browser.min_os_version.windows",
@@ -4373,7 +4373,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Descărcați aplicația Mattermost sau utilizați un browser acceptat pentru o experiență mai bună."
+    "translation": "Descărcați aplicația orlu sau utilizați un browser acceptat pentru o experiență mai bună."
   },
   {
     "id": "web.error.unsupported_browser.download",
@@ -5165,7 +5165,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Adăugați-mă la echipele și canalele pe care doriți să interacționați. Pentru a face acest lucru, utilizați browserul sau aplicația Mattermost Desktop."
+    "translation": "Adăugați-mă la echipele și canalele pe care doriți să interacționați. Pentru a face acest lucru, utilizați browserul sau aplicația orlu Desktop."
   },
   {
     "id": "api.bot.create_disabled",
@@ -6153,39 +6153,39 @@
   },
   {
     "id": "api.upgrade_to_enterprise_status.signature.app_error",
-    "translation": "Mattermost nu a reușit să facă upgrade la Enterprise Edition. Semnătura digitală a fișierului binar descărcat nu a putut fi verificată."
+    "translation": "orlu nu a reușit să facă upgrade la Enterprise Edition. Semnătura digitală a fișierului binar descărcat nu a putut fi verificată."
   },
   {
     "id": "api.upgrade_to_enterprise_status.app_error",
-    "translation": "Mattermost nu a reușit să facă upgrade la Enterprise Edition."
+    "translation": "orlu nu a reușit să facă upgrade la Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
-    "translation": "Mattermost nu a reușit să facă upgrade la Enterprise Edition. Această caracteristică va funcționa numai pe sistemele Linux cu arhitectură x86-64."
+    "translation": "orlu nu a reușit să facă upgrade la Enterprise Edition. Această caracteristică va funcționa numai pe sistemele Linux cu arhitectură x86-64."
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "Mattermost nu a reușit să facă upgrade la Enterprise Edition. Utilizatorul sistemului Mattermost {{.MattermostUsername}} nu are acces la scriere la fișierul binar necesar. Un administrator de sistem poate actualiza permisiunile fișierului executând următoarea comandă pe serverul pe care este instalat Mattermost:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nDupă modificarea permisiunilor fișierului, încercați să faceți upgrade Mattermost din nou. După ce ați făcut upgrade și reporniți, nu uitați să restaurați permisiunile originale ale fișierului binar:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "orlu nu a reușit să facă upgrade la Enterprise Edition. Utilizatorul sistemului orlu {{.MattermostUsername}} nu are acces la scriere la fișierul binar necesar. Un administrator de sistem poate actualiza permisiunile fișierului executând următoarea comandă pe serverul pe care este instalat orlu:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nDupă modificarea permisiunilor fișierului, încercați să faceți upgrade orlu din nou. După ce ați făcut upgrade și reporniți, nu uitați să restaurați permisiunile originale ale fișierului binar:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "Mattermost nu a reușit să facă upgrade la Enterprise Edition. Utilizatorul sistemului Mattermost {{.MattermostUsername}} nu are acces la scriere la fișierul binar necesar. Un administrator de sistem poate actualiza permisiunile fișierului executând următoarea comandă pe serverul pe care este instalat Mattermost:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nDupă modificarea permisiunilor fișierului, încercați să faceți upgrade Mattermost din nou. După ce ați făcut upgrade și reporniți, nu uitați să restaurați permisiunile originale ale fișierului binar:\n\n```\nchmod +w \"{{.Path}}\"\n```"
+    "translation": "orlu nu a reușit să facă upgrade la Enterprise Edition. Utilizatorul sistemului orlu {{.MattermostUsername}} nu are acces la scriere la fișierul binar necesar. Un administrator de sistem poate actualiza permisiunile fișierului executând următoarea comandă pe serverul pe care este instalat orlu:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nDupă modificarea permisiunilor fișierului, încercați să faceți upgrade orlu din nou. După ce ați făcut upgrade și reporniți, nu uitați să restaurați permisiunile originale ale fișierului binar:\n\n```\nchmod +w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
-    "translation": "Mattermost nu a reușit să facă upgrade la Enterprise Edition."
+    "translation": "orlu nu a reușit să facă upgrade la Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.app_error",
-    "translation": "Un upgrade la Mattermost Enterprise Edition rulează deja."
+    "translation": "Un upgrade la orlu Enterprise Edition rulează deja."
   },
   {
     "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "Nu puteți face upgrade deoarece rulați deja Mattermost Enterprise Edition."
+    "translation": "Nu puteți face upgrade deoarece rulați deja orlu Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "Ați trecut deja la Mattermost Enterprise Edition. Reporniți serverul pentru a finaliza actualizarea."
+    "translation": "Ați trecut deja la orlu Enterprise Edition. Reporniți serverul pentru a finaliza actualizarea."
   },
   {
     "id": "ent.elasticsearch.index_channels_batch.error",
@@ -7061,7 +7061,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "Invitați clustere Mattermost la distanță pentru comunicarea inter-cluster."
+    "translation": "Invitați clustere orlu la distanță pentru comunicarea inter-cluster."
   },
   {
     "id": "api.command_remote.decode_invitation.error",
@@ -7137,7 +7137,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Ce este Mattermost?"
+    "translation": "Ce este orlu?"
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -7145,11 +7145,11 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost este o platformă de mesagerie flexibilă, open source, care permite colaborarea securizată în echipă."
+    "translation": "orlu este o platformă de mesagerie flexibilă, open source, care permite colaborarea securizată în echipă."
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Începeți să colaborați cu echipa dvs. pe Mattermost"
+    "translation": "Începeți să colaborați cu echipa dvs. pe orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.subtitle_info",
@@ -7197,11 +7197,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Descărcați aplicația Mattermost"
+    "translation": "Descărcați aplicația orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Deschideți Mattermost"
+    "translation": "Deschideți orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.app_market_place",
@@ -7405,7 +7405,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "Partajează canalul curent cu o instanță Mattermost de la distanță."
+    "translation": "Partajează canalul curent cu o instanță orlu de la distanță."
   },
   {
     "id": "api.command_share.could_not_uninvite.error",
@@ -7929,7 +7929,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost este o platformă open source pentru comunicare securizată, colaborare și orchestrarea muncii între instrumente și echipe.\r\nMattermost conține două instrumente cheie:\r\n\r\n**Channels** - Rămâneți conectat cu echipa dvs. prin mesaje 1:1 și de grup.\r\n**[Playbooks](/playbooks)** - Construiți și configurați procese repetabile pentru a obține rezultate specifice și previzibile.\r\n\r\n[Vizualizați documentația și ghidurile]({{.HelpLink}})"
+    "translation": "orlu este o platformă open source pentru comunicare securizată, colaborare și orchestrarea muncii între instrumente și echipe.\r\norlu conține două instrumente cheie:\r\n\r\n**Channels** - Rămâneți conectat cu echipa dvs. prin mesaje 1:1 și de grup.\r\n**[Playbooks](/playbooks)** - Construiți și configurați procese repetabile pentru a obține rezultate specifice și previzibile.\r\n\r\n[Vizualizați documentația și ghidurile]({{.HelpLink}})"
   },
   {
     "id": "api.command_invite.channel_constrained_user_denied",
@@ -8029,7 +8029,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "Trimiteți următoarea invitație criptată AES pe 256 de biți administratorului de sistem al instanței Mattermost externe, împreună cu parola. Acesta va folosi comanda slash `{{.Command}}` pentru a accepta invitația.\n\n```\n{{.Invitation}}\n```\n\n**Asigurați-vă că conexiunea securizată poate accesa instanța dvs. Mattermost prin** {{.SiteURL}}"
+    "translation": "Trimiteți următoarea invitație criptată AES pe 256 de biți administratorului de sistem al instanței orlu externe, împreună cu parola. Acesta va folosi comanda slash `{{.Command}}` pentru a accepta invitația.\n\n```\n{{.Invitation}}\n```\n\n**Asigurați-vă că conexiunea securizată poate accesa instanța dvs. orlu prin** {{.SiteURL}}"
   },
   {
     "id": "api.command_share.channel_not_shared.error",
@@ -8057,7 +8057,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Completarea automată a canalelor nu poate fi activată, deoarece schema indexului de canale este învechită. Se recomandă regenerarea indexului de canale. Consultați changelog-ul Mattermost pentru mai multe informații"
+    "translation": "Completarea automată a canalelor nu poate fi activată, deoarece schema indexului de canale este învechită. Se recomandă regenerarea indexului de canale. Consultați changelog-ul orlu pentru mai multe informații"
   },
   {
     "id": "api.config.update_config.diff.app_error",
@@ -8245,7 +8245,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Deschideți Mattermost"
+    "translation": "Deschideți orlu"
   },
   {
     "id": "api.email_batching.send_batched_email_notification.messageButton",
@@ -8861,11 +8861,11 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Interacțiunile cu Portalul pentru clienți Mattermost au fost dezactivate de administratorul de sistem."
+    "translation": "Interacțiunile cu Portalul pentru clienți orlu au fost dezactivate de administratorul de sistem."
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Serviciu disponibil doar în ediția Mattermost Enterprise"
+    "translation": "Serviciu disponibil doar în ediția orlu Enterprise"
   },
   {
     "id": "api.server.hosted_signup_unavailable.error",
@@ -9017,11 +9017,11 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Acest e-mail v-a fost trimis deoarece cineva a solicitat un link de conectare pentru Mattermost. Dacă nu ați solicitat acest lucru, puteți ignora acest e-mail în siguranță."
+    "translation": "Acest e-mail v-a fost trimis deoarece cineva a solicitat un link de conectare pentru orlu. Dacă nu ați solicitat acest lucru, puteți ignora acest e-mail în siguranță."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -9033,7 +9033,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Conectați-vă la Mattermost"
+    "translation": "Conectați-vă la orlu"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -9093,7 +9093,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Discutați cu un expert Mattermost</a> pentru ajutor privind planurile și opțiunile de reînnoire."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Discutați cu un expert orlu</a> pentru ajutor privind planurile și opțiunile de reînnoire."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -9109,7 +9109,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "Licența dvs. {{.SkuName}} pentru <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> urmează să expire în {{.Days}} zile. Sperăm că vă bucurați de colaborarea securizată și esențială pe care o oferă Mattermost."
+    "translation": "Licența dvs. {{.SkuName}} pentru <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> urmează să expire în {{.Days}} zile. Sperăm că vă bucurați de colaborarea securizată și esențială pe care o oferă orlu."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -9117,11 +9117,11 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "Licența dvs. Mattermost urmează să fie reînnoită"
+    "translation": "Licența dvs. orlu urmează să fie reînnoită"
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Licența dvs. Mattermost a expirat"
+    "translation": "Licența dvs. orlu a expirat"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -9129,7 +9129,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Vă rugăm să vă reînnoiți licența acum pentru a continua să utilizați capacitățile complete ale Mattermost."
+    "translation": "Vă rugăm să vă reînnoiți licența acum pentru a continua să utilizați capacitățile complete ale orlu."
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -9153,7 +9153,7 @@
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "Mattermost nu a reușit să facă upgrade la Enterprise Edition. Utilizatorul de sistem Mattermost {{.MattermostUsername}} nu are acces de scriere la fișierul binar necesar. Un administrator de sistem poate actualiza permisiunile fișierului executând următoarea comandă pe serverul pe care este instalat Mattermost:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nDupă modificarea permisiunilor fișierului, încercați să faceți din nou upgrade la Mattermost. După ce ați făcut upgrade și ați repornit, nu uitați să restaurați permisiunile originale ale fișierului binar:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu nu a reușit să facă upgrade la Enterprise Edition. Utilizatorul de sistem orlu {{.MattermostUsername}} nu are acces de scriere la fișierul binar necesar. Un administrator de sistem poate actualiza permisiunile fișierului executând următoarea comandă pe serverul pe care este instalat orlu:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nDupă modificarea permisiunilor fișierului, încercați să faceți din nou upgrade la orlu. După ce ați făcut upgrade și ați repornit, nu uitați să restaurați permisiunile originale ale fișierului binar:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upload.create.check_directory.app_error",
@@ -10417,7 +10417,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Descărcarea directă a exporturilor este disponibilă numai în Mattermost Cloud."
+    "translation": "Descărcarea directă a exporturilor este disponibilă numai în orlu Cloud."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -10761,7 +10761,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Conectați-vă la Mattermost"
+    "translation": "Conectați-vă la orlu"
   },
   {
     "id": "app.notification.footer.title",
@@ -12489,7 +12489,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Contul dvs. nu este încă configurat complet. Conectați-vă mai întâi la Mattermost prin intermediul aplicației web sau desktop."
+    "translation": "Contul dvs. nu este încă configurat complet. Conectați-vă mai întâi la orlu prin intermediul aplicației web sau desktop."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -13089,7 +13089,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "Tipul de proxy de imagini 'atmos/camo' a fost eliminat în Mattermost v12.0. Setați ImageProxySettings.ImageProxyType la 'local' sau setați ImageProxySettings.Enable la false pentru a dezactiva proxy-ul de imagini."
+    "translation": "Tipul de proxy de imagini 'atmos/camo' a fost eliminat în orlu v12.0. Setați ImageProxySettings.ImageProxyType la 'local' sau setați ImageProxySettings.Enable la false pentru a dezactiva proxy-ul de imagini."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -13997,7 +13997,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "Termenii și condițiile GitLab au fost actualizați. Vă rugăm să accesați {{.URL}} pentru a-i accepta și apoi încercați să vă conectați din nou la Mattermost."
+    "translation": "Termenii și condițiile GitLab au fost actualizați. Vă rugăm să accesați {{.URL}} pentru a-i accepta și apoi încercați să vă conectați din nou la orlu."
   },
   {
     "id": "plugin.api.update_post.mm_blocks_actions.app_error",
@@ -14709,7 +14709,7 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com este proxy-ul push de test al Mattermost. Nu are SLA, are un debit limitat și nu este destinat utilizării în producție. Livrarea notificărilor push pe mobil nu va fi fiabilă pentru nimic dincolo de testarea la scară mică."
+    "translation": "push-test.mattermost.com este proxy-ul push de test al orlu. Nu are SLA, are un debit limitat și nu este destinat utilizării în producție. Livrarea notificărilor push pe mobil nu va fi fiabilă pentru nimic dincolo de testarea la scară mică."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
@@ -14737,7 +14737,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Serviți Mattermost prin HTTPS și actualizați SiteURL la adresa https://."
+    "translation": "Serviți orlu prin HTTPS și actualizați SiteURL la adresa https://."
   },
   {
     "id": "health.rule.site_url_http.title",

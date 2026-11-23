@@ -122,10 +122,10 @@ exports[`components/admin_console/license_settings/LicenseSettings load screen a
                   class="TeamEditionLeftPanel__LicenseNotices"
                 >
                   <p>
-                    When using Mattermost Team Edition, the software is offered under a Mattermost MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.
+                    When using orlu Team Edition, the software is offered under a Mattermost MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.
                   </p>
                   <p>
-                    When using Mattermost Enterprise Edition, the software is offered under a commercial license. See 
+                    When using orlu Enterprise Edition, the software is offered under a commercial license. See 
                     <a
                       class="openEELicenseModal"
                       role="button"
@@ -459,7 +459,7 @@ exports[`components/admin_console/license_settings/LicenseSettings load screen a
                 </div>
                 <div>
                   <p>
-                    You have upgraded your binary to Mattermost Enterprise. Please restart the server to start using the new binary. You can do it right here:
+                    You have upgraded your binary to orlu Enterprise. Please restart the server to start using the new binary. You can do it right here:
                   </p>
                   <p>
                     <button
@@ -602,10 +602,10 @@ exports[`components/admin_console/license_settings/LicenseSettings load screen w
                   class="TeamEditionLeftPanel__LicenseNotices"
                 >
                   <p>
-                    When using Mattermost Team Edition, the software is offered under a Mattermost MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.
+                    When using orlu Team Edition, the software is offered under a Mattermost MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.
                   </p>
                   <p>
-                    When using Mattermost Enterprise Edition, the software is offered under a commercial license. See 
+                    When using orlu Enterprise Edition, the software is offered under a commercial license. See 
                     <a
                       class="openEELicenseModal"
                       role="button"
@@ -963,7 +963,7 @@ exports[`components/admin_console/license_settings/LicenseSettings load screen w
                     <b>
                       Upgrade
                     </b>
-                    , I agree to the terms of the Mattermost 
+                    , I agree to the terms of the orlu 
                     <a
                       role="button"
                     >
@@ -1099,7 +1099,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <div
                       class="EnterpriseEditionLeftPanel__Title"
                     >
-                      Mattermost Enterprise E10
+                      orlu Enterprise E10
                     </div>
                   </div>
                   <button
@@ -1201,7 +1201,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       <span
                         class="value"
                       >
-                        Mattermost Enterprise E10
+                        orlu Enterprise E10
                       </span>
                     </div>
                     <div
@@ -1268,7 +1268,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                         id="remove-button"
                         type="button"
                       >
-                        Remove license and downgrade to Mattermost Free
+                        Remove license and downgrade to orlu Free
                       </button>
                     </div>
                   </div>
@@ -1762,7 +1762,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <div
                       class="EnterpriseEditionLeftPanel__Title"
                     >
-                      Mattermost Enterprise E20
+                      orlu Enterprise E20
                     </div>
                   </div>
                   <button
@@ -1864,7 +1864,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       <span
                         class="value"
                       >
-                        Mattermost Enterprise E20
+                        orlu Enterprise E20
                       </span>
                     </div>
                     <div
@@ -1931,7 +1931,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                         id="remove-button"
                         type="button"
                       >
-                        Remove license and downgrade to Mattermost Free
+                        Remove license and downgrade to orlu Free
                       </button>
                     </div>
                   </div>
@@ -2411,7 +2411,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <div
                       class="EnterpriseEditionLeftPanel__Title"
                     >
-                      Mattermost Enterprise
+                      orlu Enterprise
                     </div>
                   </div>
                   <button
@@ -2513,7 +2513,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       <span
                         class="value"
                       >
-                        Mattermost Enterprise
+                        orlu Enterprise
                       </span>
                     </div>
                     <div
@@ -2580,7 +2580,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                         id="remove-button"
                         type="button"
                       >
-                        Remove license and downgrade to Mattermost Free
+                        Remove license and downgrade to orlu Free
                       </button>
                     </div>
                   </div>
@@ -3076,7 +3076,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <div
                       class="EnterpriseEditionLeftPanel__Title"
                     >
-                      Mattermost Enterprise E20
+                      orlu Enterprise E20
                     </div>
                   </div>
                   <button
@@ -3178,7 +3178,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       <span
                         class="value"
                       >
-                        Mattermost Enterprise E20
+                        orlu Enterprise E20
                       </span>
                     </div>
                     <div
@@ -3245,7 +3245,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                         id="remove-button"
                         type="button"
                       >
-                        Remove license and downgrade to Mattermost Free
+                        Remove license and downgrade to orlu Free
                       </button>
                     </div>
                   </div>
@@ -3725,7 +3725,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <div
                       class="EnterpriseEditionLeftPanel__Title"
                     >
-                      Mattermost Enterprise E20
+                      orlu Enterprise E20
                     </div>
                   </div>
                   <button
@@ -3827,7 +3827,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       <span
                         class="value"
                       >
-                        Mattermost Enterprise E20
+                        orlu Enterprise E20
                       </span>
                     </div>
                     <div
@@ -3895,7 +3895,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                         id="remove-button"
                         type="button"
                       >
-                        Remove license and downgrade to Mattermost Free
+                        Remove license and downgrade to orlu Free
                       </button>
                     </div>
                   </div>
@@ -4375,7 +4375,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <div
                       class="EnterpriseEditionLeftPanel__Title"
                     >
-                      Mattermost Enterprise E20
+                      orlu Enterprise E20
                     </div>
                   </div>
                   <button
@@ -4477,7 +4477,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       <span
                         class="value"
                       >
-                        Mattermost Enterprise E20
+                        orlu Enterprise E20
                       </span>
                     </div>
                     <div
@@ -4544,7 +4544,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                         id="remove-button"
                         type="button"
                       >
-                        Remove license and downgrade to Mattermost Free
+                        Remove license and downgrade to orlu Free
                       </button>
                     </div>
                   </div>
@@ -4553,7 +4553,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                   class="license-notices"
                 >
                   <p>
-                    When using Mattermost Enterprise Edition, the software is offered under a commercial license. See 
+                    When using orlu Enterprise Edition, the software is offered under a commercial license. See 
                     <a
                       class="openEELicenseModal"
                       role="button"
@@ -4958,7 +4958,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
               <div
                 class="AlertBanner__title"
               >
-                You’re currently on a free trial of our Mattermost Enterprise Advanced.
+                You’re currently on a free trial of our orlu Enterprise Advanced.
               </div>
               <div
                 class="AlertBanner__message"
@@ -5013,7 +5013,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <div
                       class="EnterpriseEditionLeftPanel__Title"
                     >
-                      Mattermost Enterprise Advanced
+                      orlu Enterprise Advanced
                       <div
                         class="TagWrapper-kezsCu cA-dXXM Tag Tag--success Tag--sm"
                       >
@@ -5185,7 +5185,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                         id="remove-button"
                         type="button"
                       >
-                        Remove license and downgrade to Mattermost Free
+                        Remove license and downgrade to orlu Free
                       </button>
                     </div>
                   </div>
@@ -5540,7 +5540,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
               <div
                 class="AlertBanner__title"
               >
-                Start a free 30-day trial of Mattermost Enterprise Advanced
+                Start a free 30-day trial of orlu Enterprise Advanced
               </div>
               <div
                 class="AlertBanner__message"
@@ -5551,7 +5551,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                   <p
                     class="license-trial-legal-terms"
                   >
-                    Experience all that Mattermost Enterprise Advanced has to offer with a free trial for the next 30 days. No obligation to buy and no credit card required. 
+                    Experience all that orlu Enterprise Advanced has to offer with a free trial for the next 30 days. No obligation to buy and no credit card required. 
                     By clicking 
                     <strong>
                       Start trial
@@ -5563,7 +5563,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       rel="noopener noreferrer"
                       target="_blank"
                     >
-                      Mattermost Software and Services License Agreement
+                      orlu Software and Services License Agreement
                     </a>
                     , 
                     <a
@@ -6081,7 +6081,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
               <div
                 class="AlertBanner__title"
               >
-                Start a free 30-day trial of Mattermost Enterprise Advanced
+                Start a free 30-day trial of orlu Enterprise Advanced
               </div>
               <div
                 class="AlertBanner__message"
@@ -6092,7 +6092,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                   <p
                     class="license-trial-legal-terms"
                   >
-                    Experience all that Mattermost Enterprise Advanced has to offer with a free trial for the next 30 days. No obligation to buy and no credit card required. 
+                    Experience all that orlu Enterprise Advanced has to offer with a free trial for the next 30 days. No obligation to buy and no credit card required. 
                     By clicking 
                     <strong>
                       Start trial
@@ -6104,7 +6104,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       rel="noopener noreferrer"
                       target="_blank"
                     >
-                      Mattermost Software and Services License Agreement
+                      orlu Software and Services License Agreement
                     </a>
                     , 
                     <a
@@ -6177,7 +6177,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                   class="content"
                 >
                   <p>
-                    When using Mattermost Enterprise Edition, the software is offered under a commercial license. See 
+                    When using orlu Enterprise Edition, the software is offered under a commercial license. See 
                     <a
                       class="openEELicenseModal"
                       role="button"
@@ -6705,10 +6705,10 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                   class="TeamEditionLeftPanel__LicenseNotices"
                 >
                   <p>
-                    When using Mattermost Team Edition, the software is offered under a Mattermost MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.
+                    When using orlu Team Edition, the software is offered under a Mattermost MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.
                   </p>
                   <p>
-                    When using Mattermost Enterprise Edition, the software is offered under a commercial license. See 
+                    When using orlu Enterprise Edition, the software is offered under a commercial license. See 
                     <a
                       class="openEELicenseModal"
                       role="button"
@@ -7056,7 +7056,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <b>
                       Upgrade
                     </b>
-                    , I agree to the terms of the Mattermost 
+                    , I agree to the terms of the orlu 
                     <a
                       role="button"
                     >
@@ -7120,7 +7120,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
               <div
                 class="AlertBanner__title"
               >
-                Start a free 30-day trial of Mattermost Enterprise Advanced
+                Start a free 30-day trial of orlu Enterprise Advanced
               </div>
               <div
                 class="AlertBanner__message"
@@ -7131,7 +7131,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                   <p
                     class="license-trial-legal-terms"
                   >
-                    Upgrade to the Enterprise Edition to unlock a free 30-day trial of Mattermost Enterprise Advanced—our most powerful plan. No credit card required, no obligation to buy. 
+                    Upgrade to the Enterprise Edition to unlock a free 30-day trial of orlu Enterprise Advanced—our most powerful plan. No credit card required, no obligation to buy. 
                   </p>
                   <div
                     class="trial"
@@ -7157,7 +7157,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       rel="noopener noreferrer"
                       target="_blank"
                     >
-                      Mattermost Software Evaluation Agreement
+                      orlu Software Evaluation Agreement
                     </a>
                     , 
                     <a
@@ -7169,7 +7169,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       Privacy Policy
                     </a>
                     , and receiving product emails. 
-                    Also, I agree to the terms of the Mattermost 
+                    Also, I agree to the terms of the orlu 
                     <a
                       role="button"
                     >
@@ -7207,10 +7207,10 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                   class="TeamEditionLeftPanel__LicenseNotices"
                 >
                   <p>
-                    When using Mattermost Team Edition, the software is offered under a Mattermost MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.
+                    When using orlu Team Edition, the software is offered under a Mattermost MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.
                   </p>
                   <p>
-                    When using Mattermost Enterprise Edition, the software is offered under a commercial license. See 
+                    When using orlu Enterprise Edition, the software is offered under a commercial license. See 
                     <a
                       class="openEELicenseModal"
                       role="button"
@@ -7558,7 +7558,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <b>
                       Upgrade
                     </b>
-                    , I agree to the terms of the Mattermost 
+                    , I agree to the terms of the orlu 
                     <a
                       role="button"
                     >
@@ -8096,7 +8096,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <div
                       class="EnterpriseEditionLeftPanel__Title"
                     >
-                      Mattermost Enterprise E20
+                      orlu Enterprise E20
                     </div>
                   </div>
                   <button
@@ -8198,7 +8198,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       <span
                         class="value"
                       >
-                        Mattermost Enterprise E20
+                        orlu Enterprise E20
                       </span>
                     </div>
                     <div
@@ -8265,7 +8265,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                         id="remove-button"
                         type="button"
                       >
-                        Remove license and downgrade to Mattermost Free
+                        Remove license and downgrade to orlu Free
                       </button>
                     </div>
                   </div>
@@ -8745,7 +8745,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                     <div
                       class="EnterpriseEditionLeftPanel__Title"
                     >
-                      Mattermost Enterprise E20
+                      orlu Enterprise E20
                     </div>
                   </div>
                   <button
@@ -8847,7 +8847,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                       <span
                         class="value"
                       >
-                        Mattermost Enterprise E20
+                        orlu Enterprise E20
                       </span>
                     </div>
                     <div
@@ -8914,7 +8914,7 @@ exports[`components/admin_console/license_settings/LicenseSettings should match 
                         id="remove-button"
                         type="button"
                       >
-                        Remove license and downgrade to Mattermost Free
+                        Remove license and downgrade to orlu Free
                       </button>
                     </div>
                   </div>

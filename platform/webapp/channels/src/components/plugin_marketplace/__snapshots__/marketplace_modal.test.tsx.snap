@@ -411,7 +411,7 @@ exports[`components/marketplace/ hides search and shows web marketplace banner 1
               <p
                 class="Description-dTdaMR jbWmtW"
               >
-                Connect the tools you use most to Mattermost
+                Connect the tools you use most to orlu
               </p>
               <div
                 class="IconsContainer-cRyaKQ kUEHJS"
@@ -563,7 +563,7 @@ exports[`components/marketplace/ should render default 1`] = `
               <p
                 class="Description-dTdaMR jbWmtW"
               >
-                Connect the tools you use most to Mattermost
+                Connect the tools you use most to orlu
               </p>
               <div
                 class="IconsContainer-cRyaKQ kUEHJS"
@@ -757,7 +757,7 @@ exports[`components/marketplace/ should render with error banner 1`] = `
               <p
                 class="Description-dTdaMR jbWmtW"
               >
-                Connect the tools you use most to Mattermost
+                Connect the tools you use most to orlu
               </p>
               <div
                 class="IconsContainer-cRyaKQ kUEHJS"
@@ -935,7 +935,7 @@ exports[`components/marketplace/ should render with no plugins available 1`] = `
               <p
                 class="Description-dTdaMR jbWmtW"
               >
-                Connect the tools you use most to Mattermost
+                Connect the tools you use most to orlu
               </p>
               <div
                 class="IconsContainer-cRyaKQ kUEHJS"
@@ -1155,7 +1155,7 @@ exports[`components/marketplace/ should render with plugins available 1`] = `
               <p
                 class="Description-dTdaMR jbWmtW"
               >
-                Connect the tools you use most to Mattermost
+                Connect the tools you use most to orlu
               </p>
               <div
                 class="IconsContainer-cRyaKQ kUEHJS"
@@ -1465,7 +1465,7 @@ exports[`components/marketplace/ should render with plugins installed 1`] = `
               <p
                 class="Description-dTdaMR jbWmtW"
               >
-                Connect the tools you use most to Mattermost
+                Connect the tools you use most to orlu
               </p>
               <div
                 class="IconsContainer-cRyaKQ kUEHJS"

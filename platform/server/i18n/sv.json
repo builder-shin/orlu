@@ -53,11 +53,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Den här versionen av webbläsaren stöds inte längre av Mattermost"
+    "translation": "Den här versionen av webbläsaren stöds inte längre av orlu"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Den här webbläsaren stöds inte längre av Mattermost"
+    "translation": "Den här webbläsaren stöds inte längre av orlu"
   },
   {
     "id": "web.error.unsupported_browser.min_os_version.windows",
@@ -237,7 +237,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab's användningsvillkor har uppdaterats. Gå till {{.URL}} för att acceptera dem och logga sedan in i Mattermost igen."
+    "translation": "GitLab's användningsvillkor har uppdaterats. Gå till {{.URL}} för att acceptera dem och logga sedan in i orlu igen."
   },
   {
     "id": "model.group_syncable.syncable_id.app_error",
@@ -977,7 +977,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "Mattermost Tavlan för säkerheten"
+    "translation": "orlu Tavlan för säkerheten"
   },
   {
     "id": "manualtesting.test_autolink.unable.app_error",
@@ -4469,7 +4469,7 @@
   },
   {
     "id": "api.templates.post_body.button",
-    "translation": "Svara i Mattermost"
+    "translation": "Svara i orlu"
   },
   {
     "id": "api.templates.password_change_subject",
@@ -5053,7 +5053,7 @@
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
-    "translation": "Du måste acceptera Mattermost Software Evaluation Agreement och Privacy Policy för att efterfråga en licens."
+    "translation": "Du måste acceptera orlu Software Evaluation Agreement och Privacy Policy för att efterfråga en licens."
   },
   {
     "id": "api.license.request-trial.bad-request",
@@ -5253,43 +5253,43 @@
   },
   {
     "id": "api.upgrade_to_enterprise_status.signature.app_error",
-    "translation": "Mattermost kunde inte uppgradera till Enterprise Edition. Signaturen på den nedladdade filen kunde inte verifieras rätt."
+    "translation": "orlu kunde inte uppgradera till Enterprise Edition. Signaturen på den nedladdade filen kunde inte verifieras rätt."
   },
   {
     "id": "api.upgrade_to_enterprise_status.app_error",
-    "translation": "Mattermost kunde inte uppgradera till Enterprise Edition."
+    "translation": "orlu kunde inte uppgradera till Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
-    "translation": "Mattermost kunde inte uppgradera till Enterprise Edition. Denna funktion fungerar bara på Linux-system med x86-64-arkitektur."
+    "translation": "orlu kunde inte uppgradera till Enterprise Edition. Denna funktion fungerar bara på Linux-system med x86-64-arkitektur."
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "Mattermost kunde inte uppgradera till Enterprise Edition. Mattermost system-användare {{.MattermostUsername}} har inte skrivrättigheter till nödvändiga programfiler. En systemadministratör kan uppdatera filrättigheterna genom att köra kommandot nedan på den server där Mattermost är installerat:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nEfter att filrättigheterna är ändrade, försök uppgradera Mattermost igen. När Mattermost är uppgraderad och omstartad, kom ihåg att återställa filrättigheterna med:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "orlu kunde inte uppgradera till Enterprise Edition. orlu system-användare {{.MattermostUsername}} har inte skrivrättigheter till nödvändiga programfiler. En systemadministratör kan uppdatera filrättigheterna genom att köra kommandot nedan på den server där orlu är installerat:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nEfter att filrättigheterna är ändrade, försök uppgradera orlu igen. När orlu är uppgraderad och omstartad, kom ihåg att återställa filrättigheterna med:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "Mattermost kunde inte uppgradera till Enterprise Edition. Mattermost system-användare {{.MattermostUsername}} har inte skrivrättigheter till nödvändiga programfiler. En systemadministratör kan uppdatera filrättigheterna genom att köra kommandot nedan på den server där Mattermost är installerat:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nEfter att filrättigheterna är ändrade, försök uppgradera Mattermost igen. När Mattermost är uppgraderad och omstartad, kom ihåg att återställa filrättigheterna med:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu kunde inte uppgradera till Enterprise Edition. orlu system-användare {{.MattermostUsername}} har inte skrivrättigheter till nödvändiga programfiler. En systemadministratör kan uppdatera filrättigheterna genom att köra kommandot nedan på den server där orlu är installerat:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nEfter att filrättigheterna är ändrade, försök uppgradera orlu igen. När orlu är uppgraderad och omstartad, kom ihåg att återställa filrättigheterna med:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "Mattermost kunde inte uppgradera till Enterprise Edition. Mattermost system-användare {{.MattermostUsername}} har inte skrivrättigheter till nödvändiga programfiler. En systemadministratör kan uppdatera filrättigheterna genom att köra kommandot nedan på den server där Mattermost är installerat:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nEfter att filrättigheterna är ändrade, försök uppgradera Mattermost igen. När Mattermost är uppgraderad och omstartad, kom ihåg att återställa filrättigheterna med:\n\n```\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu kunde inte uppgradera till Enterprise Edition. orlu system-användare {{.MattermostUsername}} har inte skrivrättigheter till nödvändiga programfiler. En systemadministratör kan uppdatera filrättigheterna genom att köra kommandot nedan på den server där orlu är installerat:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nEfter att filrättigheterna är ändrade, försök uppgradera orlu igen. När orlu är uppgraderad och omstartad, kom ihåg att återställa filrättigheterna med:\n\n```\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
-    "translation": "Mattermost kunde inte uppgradera till Mattermost Enterprise Edition."
+    "translation": "orlu kunde inte uppgradera till orlu Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.app_error",
-    "translation": "En uppgradering till Mattermost Enterprise Edition är redan startad."
+    "translation": "En uppgradering till orlu Enterprise Edition är redan startad."
   },
   {
     "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "Du kan inte uppgradera då du redan kör Mattermost Enterprise Edition."
+    "translation": "Du kan inte uppgradera då du redan kör orlu Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "Du har redan uppgraderat till Mattermost Enterprise Edition. Starta om servern för att slutföra uppgraderingen."
+    "translation": "Du har redan uppgraderat till orlu Enterprise Edition. Starta om servern för att slutföra uppgraderingen."
   },
   {
     "id": "api.templates.welcome_subject",
@@ -5301,7 +5301,7 @@
   },
   {
     "id": "api.templates.welcome_body.info",
-    "translation": "Din mejladress användes för att skapa ett konto hos Mattermost."
+    "translation": "Din mejladress användes för att skapa ett konto hos orlu."
   },
   {
     "id": "api.templates.welcome_body.button",
@@ -5321,7 +5321,7 @@
   },
   {
     "id": "api.templates.verify_body.info",
-    "translation": "Denna mejladress användes för att skapa ett konto hos Mattermost."
+    "translation": "Denna mejladress användes för att skapa ett konto hos orlu."
   },
   {
     "id": "api.templates.verify_body.button",
@@ -5816,7 +5816,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "Logga ut från Mattermost"
+    "translation": "Logga ut från orlu"
   },
   {
     "id": "api.command_leave.name",
@@ -5927,7 +5927,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Visa Mattermost hjälpmeddelande"
+    "translation": "Visa orlu hjälpmeddelande"
   },
   {
     "id": "api.command_groupmsg.permission.app_error",
@@ -6420,7 +6420,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Skicka en e-postinbjudan till din Mattermost grupp"
+    "translation": "Skicka en e-postinbjudan till din orlu grupp"
   },
   {
     "id": "api.command.execute_command.start.app_error",
@@ -6728,7 +6728,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Lägg till mig i grupper och kanaler som du vill att jag ska interagera i. För att göra detta, använd webbläsare eller Mattermost skrivbordsapp."
+    "translation": "Lägg till mig i grupper och kanaler som du vill att jag ska interagera i. För att göra detta, använd webbläsare eller orlu skrivbordsapp."
   },
   {
     "id": "api.bot.create_disabled",
@@ -6760,7 +6760,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - Testar epostinställningar"
+    "translation": "orlu - Testar epostinställningar"
   },
   {
     "id": "api.admin.test_email.reenter_password",
@@ -6772,7 +6772,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "Det verkar som om Mattermost e-postinställningar är korrekta!"
+    "translation": "Det verkar som om orlu e-postinställningar är korrekta!"
   },
   {
     "id": "api.admin.saml.set_certificate_from_metadata.missing_content_type.app_error",
@@ -7092,7 +7092,7 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.welcome_body.serverURL",
@@ -7180,7 +7180,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Vad är Mattermost?"
+    "translation": "Vad är orlu?"
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -7188,11 +7188,11 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost är en flexibel meddelandeplattform byggd med öppen källkod som möjliggör säkert samarbete i temaet."
+    "translation": "orlu är en flexibel meddelandeplattform byggd med öppen källkod som möjliggör säkert samarbete i temaet."
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Börja samarbeta med ditt team med Mattermost"
+    "translation": "Börja samarbeta med ditt team med orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.title",
@@ -7244,11 +7244,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Ladda ner Mattermost App"
+    "translation": "Ladda ner orlu App"
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Öppna Mattermost"
+    "translation": "Öppna orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.app_market_place",
@@ -7707,7 +7707,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Logga in på Mattermost"
+    "translation": "Logga in på orlu"
   },
   {
     "id": "app.notification.footer.info",
@@ -7743,7 +7743,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Öppna Mattermost"
+    "translation": "Öppna orlu"
   },
   {
     "id": "api.oauth.click_redirect",
@@ -8171,7 +8171,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost är en plattform med öppen källkod för säker kommunikation, samarbete och orkestrering av arbete över verktyg och team.\nMattermost innehåller tre viktiga verktyg:\n\n**Channels** - Håll kontakten med ditt team via 1:1 och gruppmeddelanden.\n**[Playbooks](/playbooks)** - Bygg och konfigurera repeterbara processer för att uppnå specifika och förutsägbara resultat.\n\n[Visa dokumentation och guider]({{.HelpLink}})"
+    "translation": "orlu är en plattform med öppen källkod för säker kommunikation, samarbete och orkestrering av arbete över verktyg och team.\norlu innehåller tre viktiga verktyg:\n\n**Channels** - Håll kontakten med ditt team via 1:1 och gruppmeddelanden.\n**[Playbooks](/playbooks)** - Bygg och konfigurera repeterbara processer för att uppnå specifika och förutsägbara resultat.\n\n[Visa dokumentation och guider]({{.HelpLink}})"
   },
   {
     "id": "ent.saml.configure.certificate_parse_error.app_error",
@@ -8391,7 +8391,7 @@
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Tjänsten är endast tillgänglig i Mattermost Enterprise-edition"
+    "translation": "Tjänsten är endast tillgänglig i orlu Enterprise-edition"
   },
   {
     "id": "api.system.logs.invalidFilter",
@@ -9071,7 +9071,7 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Systemadministratören har stängt av samverkan med Mattermost Customer Portal."
+    "translation": "Systemadministratören har stängt av samverkan med orlu Customer Portal."
   },
   {
     "id": "app.channel.add_member.deleted_user.app_error",
@@ -9279,7 +9279,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Autokomplettering av kanaler kan inte aktiveras eftersom indexschemat för kanaler är föråldrat. Vi rekommenderar att du omindexerar ditt kanalindex. Se Mattermost changelog för mer information"
+    "translation": "Autokomplettering av kanaler kan inte aktiveras eftersom indexschemat för kanaler är föråldrat. Vi rekommenderar att du omindexerar ditt kanalindex. Se orlu changelog för mer information"
   },
   {
     "id": "ent.elasticsearch.purge_index.delete_failed",
@@ -10561,7 +10561,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Logga in till Mattermost"
+    "translation": "Logga in till orlu"
   },
   {
     "id": "app.agents.get_services.app_error",
@@ -11425,7 +11425,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Det här e-postmeddelandet skickades till dig eftersom någon begärde en inloggningslänk för Mattermost. Om du inte begärde detta kan du bortse från det här e-postmeddelandet."
+    "translation": "Det här e-postmeddelandet skickades till dig eftersom någon begärde en inloggningslänk för orlu. Om du inte begärde detta kan du bortse från det här e-postmeddelandet."
   },
   {
     "id": "api.templates.guest_magic_link_body.subtitle",
@@ -11441,7 +11441,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "Din {{.SkuName}}-licens för <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> löper ut om {{.Days}} dagar. Vi hoppas att du uppskattar det säkra, verksamhetskritiska samarbete som Mattermost möjliggör."
+    "translation": "Din {{.SkuName}}-licens för <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> löper ut om {{.Days}} dagar. Vi hoppas att du uppskattar det säkra, verksamhetskritiska samarbete som orlu möjliggör."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -12307,7 +12307,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Direkt nedladdning av exporter är endast tillgängligt i Mattermost Cloud."
+    "translation": "Direkt nedladdning av exporter är endast tillgängligt i orlu Cloud."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -13347,7 +13347,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Ditt konto är inte helt uppsatt ännu. Logga in på Mattermost via webben eller skrivbordsappen först."
+    "translation": "Ditt konto är inte helt uppsatt ännu. Logga in på orlu via webben eller skrivbordsappen först."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -13651,7 +13651,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "Bildproxytypen 'atmos/camo' togs bort i Mattermost v12.0. Sätt ImageProxySettings.ImageProxyType till 'local', eller sätt ImageProxySettings.Enable till false för att avaktivera bildproxyn."
+    "translation": "Bildproxytypen 'atmos/camo' togs bort i orlu v12.0. Sätt ImageProxySettings.ImageProxyType till 'local', eller sätt ImageProxySettings.Enable till false för att avaktivera bildproxyn."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -14731,7 +14731,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Leverera Mattermost via HTTPS och uppdatera SiteURL till https://-adressen."
+    "translation": "Leverera orlu via HTTPS och uppdatera SiteURL till https://-adressen."
   },
   {
     "id": "health.rule.site_url_http.title",

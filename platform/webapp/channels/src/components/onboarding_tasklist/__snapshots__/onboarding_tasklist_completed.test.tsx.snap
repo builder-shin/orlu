@@ -15,7 +15,7 @@ exports[`components/onboarding_tasklist/onboarding_tasklist_completed.tsx should
     <span
       class="completed-subtitle"
     >
-      We hope Mattermost is more familiar now.
+      We hope orlu is more familiar now.
     </span>
     <span
       class="start-trial-text"
@@ -62,7 +62,7 @@ exports[`components/onboarding_tasklist/onboarding_tasklist_completed.tsx should
           rel="noopener noreferrer"
           target="_blank"
         >
-          Mattermost Software Evaluation Agreement
+          orlu Software Evaluation Agreement
         </a>
         , 
         <a

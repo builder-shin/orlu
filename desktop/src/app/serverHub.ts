@@ -385,7 +385,7 @@ export class ServerHub {
             };
         }
 
-        const remoteServerName = remoteInfo.siteName === 'Mattermost' ? remoteURL.host.split('.')[0] : remoteInfo.siteName;
+        const remoteServerName = remoteInfo.siteName === 'Mattermost' || remoteInfo.siteName === 'orlu' ? remoteURL.host.split('.')[0] : remoteInfo.siteName;
 
         // If we were only able to connect via HTTP, warn the user that the connection is not secure
         if (remoteURL.protocol === 'http:') {

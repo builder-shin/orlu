@@ -1057,11 +1057,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "این نسخه از مرورگر شما دیگر توسط Mattermost پشتیبانی نمی شود"
+    "translation": "این نسخه از مرورگر شما دیگر توسط orlu پشتیبانی نمی شود"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "این مرورگر دیگر توسط Mattermost پشتیبانی نمی شود"
+    "translation": "این مرورگر دیگر توسط orlu پشتیبانی نمی شود"
   },
   {
     "id": "web.error.unsupported_browser.min_os_version.windows",
@@ -1105,7 +1105,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "برای داشتن تجربه بهتر ، برنامه Mattermost را بارگیری کنید یا از یک مرورگر پشتیبانی شده استفاده کنید."
+    "translation": "برای داشتن تجربه بهتر ، برنامه orlu را بارگیری کنید یا از یک مرورگر پشتیبانی شده استفاده کنید."
   },
   {
     "id": "web.error.unsupported_browser.download",
@@ -1493,7 +1493,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "بولتن امنیتی Mattermost"
+    "translation": "بولتن امنیتی orlu"
   },
   {
     "id": "manualtesting.test_autolink.unable.app_error",
@@ -1625,7 +1625,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "نام کاربری که قبلاً توسط کاربر Mattermost دیگری استفاده شده است."
+    "translation": "نام کاربری که قبلاً توسط کاربر orlu دیگری استفاده شده است."
   },
   {
     "id": "ent.migration.migratetosaml.user_not_found_in_users_mapping_file",
@@ -1689,7 +1689,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "جستجوی کاربران در AD/LDAP انجام نشد. اگر سرور Mattermost می تواند به سرور AD/LDAP شما متصل شود تست کنید و دوباره امتحان کنید."
+    "translation": "جستجوی کاربران در AD/LDAP انجام نشد. اگر سرور orlu می تواند به سرور AD/LDAP شما متصل شود تست کنید و دوباره امتحان کنید."
   },
   {
     "id": "ent.ldap.syncronize.populate_syncables",
@@ -1725,7 +1725,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "حساب AD/LDAP شما اجازه استفاده از این سرور Mattermost را ندارد. لطفاً از مدیر سیستم خود بخواهید فیلتر کاربر AD/LDAP را بررسی کند."
+    "translation": "حساب AD/LDAP شما اجازه استفاده از این سرور orlu را ندارد. لطفاً از مدیر سیستم خود بخواهید فیلتر کاربر AD/LDAP را بررسی کند."
   },
   {
     "id": "ent.ldap.do_login.unable_to_connect.app_error",
@@ -3809,7 +3809,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "وارد Mattermost شوید"
+    "translation": "وارد orlu شوید"
   },
   {
     "id": "app.notification.footer.info",
@@ -4029,31 +4029,31 @@
   },
   {
     "id": "api.upgrade_to_enterprise_status.signature.app_error",
-    "translation": "Mattermost قادر به ارتقا به نسخه تجاری نبود. امضای دیجیتالی پرونده باینری بارگیری شده تأیید نمی شود."
+    "translation": "orlu قادر به ارتقا به نسخه تجاری نبود. امضای دیجیتالی پرونده باینری بارگیری شده تأیید نمی شود."
   },
   {
     "id": "api.upgrade_to_enterprise_status.app_error",
-    "translation": "Mattermost قادر به ارتقا به نسخه تجاری نبود."
+    "translation": "orlu قادر به ارتقا به نسخه تجاری نبود."
   },
   {
     "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
-    "translation": "Mattermost قادر به ارتقا به نسخه تجاری نبود. این ویژگی فقط در سیستم های لینوکس با معماری x86-64 کار خواهد کرد."
+    "translation": "orlu قادر به ارتقا به نسخه تجاری نبود. این ویژگی فقط در سیستم های لینوکس با معماری x86-64 کار خواهد کرد."
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "Mattermost قادر به ارتقا به نسخه تجاری نبود. کاربر سیستم Mattermost {{.MattermostUsername}} دسترسی نوشتاری به پرونده باینری لازم را ندارد. یک مدیر سیستم می تواند مجوزهای پرونده را با اجرای دستور زیر در سروری که Mattermost در آن نصب شده است به روز کند: \n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\n بعد از تغییر مجوزهای فایل ، دوباره سعی کنید Mattermost را به روز کنید. هنگام به روزرسانی و راه اندازی مجدد ، به یاد داشته باشید که مجوزهای اصلی فایل باینری را بازیابی کنید:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "orlu قادر به ارتقا به نسخه تجاری نبود. کاربر سیستم orlu {{.MattermostUsername}} دسترسی نوشتاری به پرونده باینری لازم را ندارد. یک مدیر سیستم می تواند مجوزهای پرونده را با اجرای دستور زیر در سروری که orlu در آن نصب شده است به روز کند: \n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\n بعد از تغییر مجوزهای فایل ، دوباره سعی کنید orlu را به روز کنید. هنگام به روزرسانی و راه اندازی مجدد ، به یاد داشته باشید که مجوزهای اصلی فایل باینری را بازیابی کنید:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "Mattermost قادر به ارتقا به نسخه تجاری نبود. کاربر سیستم Mattermost {{.MattermostUsername}} دسترسی نوشتاری به پرونده باینری لازم را ندارد. یک مدیر سیستم می تواند مجوزهای پرونده را با اجرای دستور زیر در سروری که Mattermost در آن نصب شده است ، به روز کند: \n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\n پس از تغییر مجوزهای فایل ، دوباره سعی کنید Mattermost را ارتقا دهید. هنگام به روزرسانی و راه اندازی مجدد ، به خاطر داشته باشید که مجوزهای اصلی فایل باینری را بازیابی کنید: \n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu قادر به ارتقا به نسخه تجاری نبود. کاربر سیستم orlu {{.MattermostUsername}} دسترسی نوشتاری به پرونده باینری لازم را ندارد. یک مدیر سیستم می تواند مجوزهای پرونده را با اجرای دستور زیر در سروری که orlu در آن نصب شده است ، به روز کند: \n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\n پس از تغییر مجوزهای فایل ، دوباره سعی کنید orlu را ارتقا دهید. هنگام به روزرسانی و راه اندازی مجدد ، به خاطر داشته باشید که مجوزهای اصلی فایل باینری را بازیابی کنید: \n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "Mattermost قادر به ارتقا به نسخه تجاری نبود. کاربر سیستم Mattermost {{.MattermostUsername}} دسترسی نوشتاری به پرونده باینری لازم را ندارد. یک مدیر سیستم می تواند مجوزهای پرونده را با اجرای دستور زیر در سرور محل نصب Mattermost به روز کند: \n\n```\nchmod +w \"{{.Path}}\"\n```\n\nپس از تغییر مجوزهای فایل ، دوباره سعی کنید Mattermost را ارتقا دهید. هنگام به روزرسانی و راه اندازی مجدد ، به یاد داشته باشید که مجوزهای اصلی فایل باینری را بازیابی کنید:\n\n```\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu قادر به ارتقا به نسخه تجاری نبود. کاربر سیستم orlu {{.MattermostUsername}} دسترسی نوشتاری به پرونده باینری لازم را ندارد. یک مدیر سیستم می تواند مجوزهای پرونده را با اجرای دستور زیر در سرور محل نصب orlu به روز کند: \n\n```\nchmod +w \"{{.Path}}\"\n```\n\nپس از تغییر مجوزهای فایل ، دوباره سعی کنید orlu را ارتقا دهید. هنگام به روزرسانی و راه اندازی مجدد ، به یاد داشته باشید که مجوزهای اصلی فایل باینری را بازیابی کنید:\n\n```\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
-    "translation": "Mattermost قادر به ارتقا به نسخه تجاری نبود."
+    "translation": "orlu قادر به ارتقا به نسخه تجاری نبود."
   },
   {
     "id": "api.upgrade_to_enterprise.app_error",
@@ -4061,11 +4061,11 @@
   },
   {
     "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "نمی توانید ارتقا دهید زیرا در حال حاضر Mattermostنسخه تجاری را اجرا می کنید."
+    "translation": "نمی توانید ارتقا دهید زیرا در حال حاضر orluنسخه تجاری را اجرا می کنید."
   },
   {
     "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "شما قبلاً به Mattermost نسخه تجاری ارتقا داده اید. لطفاً سرور را مجدداً راه اندازی کنید تا به روزرسانی پایان یابد."
+    "translation": "شما قبلاً به orlu نسخه تجاری ارتقا داده اید. لطفاً سرور را مجدداً راه اندازی کنید تا به روزرسانی پایان یابد."
   },
   {
     "id": "api.unmarshal_error",
@@ -4101,7 +4101,7 @@
   },
   {
     "id": "api.templates.welcome_body.info",
-    "translation": "این آدرس ایمیل برای ایجاد یک حساب کاربری با Mattermost استفاده شده است."
+    "translation": "این آدرس ایمیل برای ایجاد یک حساب کاربری با orlu استفاده شده است."
   },
   {
     "id": "api.templates.welcome_body.button",
@@ -4145,7 +4145,7 @@
   },
   {
     "id": "api.templates.verify_body.info",
-    "translation": "این آدرس ایمیل برای ایجاد یک حساب کاربری با Mattermost استفاده شده است."
+    "translation": "این آدرس ایمیل برای ایجاد یک حساب کاربری با orlu استفاده شده است."
   },
   {
     "id": "api.templates.verify_body.button",
@@ -4257,7 +4257,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "اشتراک Mattermost شما آماده تمدید است"
+    "translation": "اشتراک orlu شما آماده تمدید است"
   },
   {
     "id": "api.templates.invite_subject",
@@ -4273,7 +4273,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Mattermost چیست؟"
+    "translation": "orlu چیست؟"
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -4281,7 +4281,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost یک پلت فرم پیام رسان متن باز و منعطف است که همکاری تیمی ایمن را امکان پذیر می کند."
+    "translation": "orlu یک پلت فرم پیام رسان متن باز و منعطف است که همکاری تیمی ایمن را امکان پذیر می کند."
   },
   {
     "id": "api.templates.invite_body.title.reminder",
@@ -4293,7 +4293,7 @@
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "شروع به همکاری با تیم خود در Mattermost کنید"
+    "translation": "شروع به همکاری با تیم خود در orlu کنید"
   },
   {
     "id": "api.templates.invite_body.button",
@@ -5679,7 +5679,7 @@
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
-    "translation": "برای درخواست مجوز باید توافق نامه ارزیابی نرم افزار و سیاست حفظ حریم خصوصی Mattermost را بپذیرید."
+    "translation": "برای درخواست مجوز باید توافق نامه ارزیابی نرم افزار و سیاست حفظ حریم خصوصی orlu را بپذیرید."
   },
   {
     "id": "api.license.request-trial.bad-request",
@@ -5851,11 +5851,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "برنامه Mattermost را دانلود کنید"
+    "translation": "برنامه orlu را دانلود کنید"
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Mattermost را باز کنید"
+    "translation": "orlu را باز کنید"
   },
   {
     "id": "api.templates.cloud_welcome_email.app_market_place",
@@ -6186,7 +6186,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Mattermost را باز کنید"
+    "translation": "orlu را باز کنید"
   },
   {
     "id": "api.email_batching.add_notification_email_to_batch.disabled.app_error",
@@ -6434,7 +6434,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "یک نمونه خارجی Mattermost را به کانال مشترک فعلی دعوت می کند"
+    "translation": "یک نمونه خارجی orlu را به کانال مشترک فعلی دعوت می کند"
   },
   {
     "id": "api.command_share.invitation_sent",
@@ -6458,7 +6458,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "کانال فعلی را با یک نمونه خارجی Mattermost به اشتراک می گذارد."
+    "translation": "کانال فعلی را با یک نمونه خارجی orlu به اشتراک می گذارد."
   },
   {
     "id": "api.command_share.could_not_uninvite.error",
@@ -6678,7 +6678,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "خروج از Mattermost"
+    "translation": "خروج از orlu"
   },
   {
     "id": "api.command_leave.name",
@@ -7157,7 +7157,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "برای تیم Mattermost خود از طریق ایمیل دعوت کنید"
+    "translation": "برای تیم orlu خود از طریق ایمیل دعوت کنید"
   },
   {
     "id": "api.command.execute_command.start.app_error",
@@ -7477,7 +7477,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "لطفاً مرا به تیم ها و کانال هایی اضافه کنید که می خواهید در آنها تعامل داشته باشم. برای این کار از مرورگر یا نرم افزار دستکاپ Mattermost استفاده کنید."
+    "translation": "لطفاً مرا به تیم ها و کانال هایی اضافه کنید که می خواهید در آنها تعامل داشته باشم. برای این کار از مرورگر یا نرم افزار دستکاپ orlu استفاده کنید."
   },
   {
     "id": "api.bot.create_disabled",
@@ -7513,7 +7513,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - آزمایش تنظیمات ایمیل"
+    "translation": "orlu - آزمایش تنظیمات ایمیل"
   },
   {
     "id": "api.admin.test_email.reenter_password",
@@ -7525,7 +7525,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "به نظر می رسد ایمیل Mattermost شما به درستی تنظیم شده است!"
+    "translation": "به نظر می رسد ایمیل orlu شما به درستی تنظیم شده است!"
   },
   {
     "id": "api.admin.saml.set_certificate_from_metadata.missing_content_type.app_error",
@@ -7673,7 +7673,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "دعوتنامه رمزگذاری شده AES 256 بیتی زیر را به همراه رمز عبور به مدیر سیستم خارجی Mattermost ارسال کنید. آنها از دستور اسلش `{{.Command}}` برای پذیرش دعوت استفاده خواهند کرد.\n\n```\n{{.Invitation}}\n```\n\n**مطمئن شوید که اتصال ایمن می تواند به نمونه Mattermost شما از طریق ** {{.SiteURL}} دسترسی داشته باشد."
+    "translation": "دعوتنامه رمزگذاری شده AES 256 بیتی زیر را به همراه رمز عبور به مدیر سیستم خارجی orlu ارسال کنید. آنها از دستور اسلش `{{.Command}}` برای پذیرش دعوت استفاده خواهند کرد.\n\n```\n{{.Invitation}}\n```\n\n**مطمئن شوید که اتصال ایمن می تواند به نمونه orlu شما از طریق ** {{.SiteURL}} دسترسی داشته باشد."
   },
   {
     "id": "api.command_remote.invite_password.hint",
@@ -7721,7 +7721,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "از اتصالات امن برای ارتباط در سراسر موارد Mattermost دعوت کنید."
+    "translation": "از اتصالات امن برای ارتباط در سراسر موارد orlu دعوت کنید."
   },
   {
     "id": "api.command_remote.decode_invitation.error",
@@ -7745,7 +7745,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "دعوت از یک نمونه خارجی Mattermost را بپذیرید"
+    "translation": "دعوت از یک نمونه خارجی orlu را بپذیرید"
   },
   {
     "id": "api.command_open.name",
@@ -8197,7 +8197,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost یک پلتفرم متن‌باز برای ارتباط امن، همکاری و هماهنگی کار در میان ابزارها و تیم‌ها است.\r\nMattermost شامل دو ابزار کلیدی است:\r\n\r\n**Channels** - از طریق پیام‌رسانی 1:1 و گروهی با تیم خود در ارتباط بمانید.\r\n**[Playbooks](/playbooks)** - فرایندهای تکرارپذیر را برای دستیابی به نتایج مشخص و قابل پیش‌بینی بسازید و پیکربندی کنید.\r\n\r\n[مشاهده مستندات و راهنماها]({{.HelpLink}})"
+    "translation": "orlu یک پلتفرم متن‌باز برای ارتباط امن، همکاری و هماهنگی کار در میان ابزارها و تیم‌ها است.\r\norlu شامل دو ابزار کلیدی است:\r\n\r\n**Channels** - از طریق پیام‌رسانی 1:1 و گروهی با تیم خود در ارتباط بمانید.\r\n**[Playbooks](/playbooks)** - فرایندهای تکرارپذیر را برای دستیابی به نتایج مشخص و قابل پیش‌بینی بسازید و پیکربندی کنید.\r\n\r\n[مشاهده مستندات و راهنماها]({{.HelpLink}})"
   },
   {
     "id": "api.command_invite.channel_constrained_user_denied",
@@ -8312,7 +8312,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "تکمیل خودکار کانال را نمی‌توان فعال کرد زیرا طرح ایندکس کانال قدیمی است. توصیه می‌شود ایندکس کانال خود را دوباره ایجاد کنید. برای اطلاعات بیشتر به changelog محصول Mattermost مراجعه کنید"
+    "translation": "تکمیل خودکار کانال را نمی‌توان فعال کرد زیرا طرح ایندکس کانال قدیمی است. توصیه می‌شود ایندکس کانال خود را دوباره ایجاد کنید. برای اطلاعات بیشتر به changelog محصول orlu مراجعه کنید"
   },
   {
     "id": "api.config.update_config.translations.app_error",
@@ -9052,11 +9052,11 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "تعامل با پورتال مشتریان Mattermost توسط مدیر سیستم غیرفعال شده است."
+    "translation": "تعامل با پورتال مشتریان orlu توسط مدیر سیستم غیرفعال شده است."
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "این سرویس فقط در نسخه Mattermost Enterprise در دسترس است"
+    "translation": "این سرویس فقط در نسخه orlu Enterprise در دسترس است"
   },
   {
     "id": "api.server.hosted_signup_unavailable.error",
@@ -9200,11 +9200,11 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "این ایمیل برای شما ارسال شد زیرا شخصی یک پیوند ورود برای Mattermost درخواست کرده است. اگر شما این را درخواست نکرده‌اید، می‌توانید با خیال راحت این ایمیل را نادیده بگیرید."
+    "translation": "این ایمیل برای شما ارسال شد زیرا شخصی یک پیوند ورود برای orlu درخواست کرده است. اگر شما این را درخواست نکرده‌اید، می‌توانید با خیال راحت این ایمیل را نادیده بگیرید."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -9216,7 +9216,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "ورود به Mattermost"
+    "translation": "ورود به orlu"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -9272,7 +9272,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">با یک کارشناس Mattermost صحبت کنید</a> تا درباره طرح‌ها و گزینه‌های تمدید راهنمایی بگیرید."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">با یک کارشناس orlu صحبت کنید</a> تا درباره طرح‌ها و گزینه‌های تمدید راهنمایی بگیرید."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -9288,7 +9288,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "مجوز {{.SkuName}} شما برای <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> تا {{.Days}} روز دیگر منقضی می‌شود. امیدواریم از همکاری امن و حیاتی که Mattermost فراهم می‌کند لذت ببرید."
+    "translation": "مجوز {{.SkuName}} شما برای <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> تا {{.Days}} روز دیگر منقضی می‌شود. امیدواریم از همکاری امن و حیاتی که orlu فراهم می‌کند لذت ببرید."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -9296,7 +9296,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "مجوز Mattermost شما منقضی شده است"
+    "translation": "مجوز orlu شما منقضی شده است"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -9304,7 +9304,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "لطفاً هم‌اکنون مجوز خود را تمدید کنید تا بتوانید همچنان از تمام قابلیت‌های Mattermost استفاده کنید."
+    "translation": "لطفاً هم‌اکنون مجوز خود را تمدید کنید تا بتوانید همچنان از تمام قابلیت‌های orlu استفاده کنید."
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -10558,7 +10558,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "بارگیری مستقیم خروجی‌ها فقط در Mattermost Cloud در دسترس است."
+    "translation": "بارگیری مستقیم خروجی‌ها فقط در orlu Cloud در دسترس است."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -12512,7 +12512,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "حساب شما هنوز به‌طور کامل راه‌اندازی نشده است. لطفاً ابتدا از طریق وب یا برنامه دسکتاپ وارد Mattermost شوید."
+    "translation": "حساب شما هنوز به‌طور کامل راه‌اندازی نشده است. لطفاً ابتدا از طریق وب یا برنامه دسکتاپ وارد orlu شوید."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -13108,7 +13108,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "نوع پروکسی تصویر 'atmos/camo' در Mattermost v12.0 حذف شد. ImageProxySettings.ImageProxyType را روی 'local' تنظیم کنید، یا برای غیرفعال کردن پروکسی تصویر، ImageProxySettings.Enable را روی false بگذارید."
+    "translation": "نوع پروکسی تصویر 'atmos/camo' در orlu v12.0 حذف شد. ImageProxySettings.ImageProxyType را روی 'local' تنظیم کنید، یا برای غیرفعال کردن پروکسی تصویر، ImageProxySettings.Enable را روی false بگذارید."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -13988,7 +13988,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "شرایط خدمات GitLab به‌روز شده است. لطفاً برای پذیرش آنها به {{.URL}} بروید و سپس دوباره سعی کنید وارد Mattermost شوید."
+    "translation": "شرایط خدمات GitLab به‌روز شده است. لطفاً برای پذیرش آنها به {{.URL}} بروید و سپس دوباره سعی کنید وارد orlu شوید."
   },
   {
     "id": "plugin.api.update_post.mm_blocks_actions.app_error",
@@ -14700,7 +14700,7 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com پروکسی آزمایشی اعلان پوش Mattermost است. این سرویس هیچ SLA (توافق‌نامهٔ سطح خدمات) ندارد، توان عملیاتی آن محدود است و برای استفاده در محیط عملیاتی در نظر گرفته نشده است. تحویل اعلان‌های پوش موبایل برای هر کاربردی فراتر از آزمایش در مقیاس کوچک غیرقابل اعتماد خواهد بود."
+    "translation": "push-test.mattermost.com پروکسی آزمایشی اعلان پوش orlu است. این سرویس هیچ SLA (توافق‌نامهٔ سطح خدمات) ندارد، توان عملیاتی آن محدود است و برای استفاده در محیط عملیاتی در نظر گرفته نشده است. تحویل اعلان‌های پوش موبایل برای هر کاربردی فراتر از آزمایش در مقیاس کوچک غیرقابل اعتماد خواهد بود."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
@@ -14728,7 +14728,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Mattermost را از طریق HTTPS ارائه دهید و SiteURL را به نشانی https:// به‌روزرسانی کنید."
+    "translation": "orlu را از طریق HTTPS ارائه دهید و SiteURL را به نشانی https:// به‌روزرسانی کنید."
   },
   {
     "id": "health.rule.site_url_http.title",

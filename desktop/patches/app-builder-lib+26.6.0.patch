@@ -64,8 +64,8 @@ index 2d5cd3c..ef2d419 100644
  
 +    <util:CloseApplication
 +      Id="closeApplication"
-+      Description="Mattermost is still running. Please ensure to manually close before continuing installation."
-+      Target="Mattermost.exe"
++      Description="orlu is still running. Please ensure to manually close before continuing installation."
++      Target="orlu.exe"
 +      RebootPrompt="no"
 +      PromptToContinue="yes"
 +    />

@@ -85,7 +85,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "La configurazione email di Mattermost è corretta!"
+    "translation": "La configurazione email di orlu è corretta!"
   },
   {
     "id": "api.admin.test_email.missing_server",
@@ -97,7 +97,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - Test delle impostazioni Email"
+    "translation": "orlu - Test delle impostazioni Email"
   },
   {
     "id": "api.admin.test_s3.missing_s3_bucket",
@@ -341,7 +341,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Manda un email di invito al tuo gruppo Mattermost"
+    "translation": "Manda un email di invito al tuo gruppo orlu"
   },
   {
     "id": "api.command.invite_people.email_invitations_off",
@@ -609,7 +609,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Vai alla pagina di aiuto di Mattermost"
+    "translation": "Vai alla pagina di aiuto di orlu"
   },
   {
     "id": "api.command_help.name",
@@ -705,7 +705,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "Logout da Mattermost"
+    "translation": "Logout da orlu"
   },
   {
     "id": "api.command_logout.name",
@@ -2909,7 +2909,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Impossibile trovare gli utenti AD/LDAP. Controllare se il server Mattermost riesce a collegarsi al server AD/LDAP e riprovare."
+    "translation": "Impossibile trovare gli utenti AD/LDAP. Controllare se il server orlu riesce a collegarsi al server AD/LDAP e riprovare."
   },
   {
     "id": "ent.ldap.validate_filter.app_error",
@@ -2953,7 +2953,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Nome utente in uso da un altro utente Mattermost."
+    "translation": "Nome utente in uso da un altro utente orlu."
   },
   {
     "id": "ent.saml.attribute.app_error",
@@ -3033,7 +3033,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "Bollettino di Sicurezza di Mattermost"
+    "translation": "Bollettino di Sicurezza di orlu"
   },
   {
     "id": "mfa.activate.bad_token.app_error",
@@ -4561,7 +4561,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Per favore aggiungimi alle squadre e ai canali con cui vuoi che interagisca. Per farlo utilizza il browser oppure l'app desktop di Mattermost."
+    "translation": "Per favore aggiungimi alle squadre e ai canali con cui vuoi che interagisca. Per farlo utilizza il browser oppure l'app desktop di orlu."
   },
   {
     "id": "api.channel.get_channel_moderations.license.error",
@@ -4853,7 +4853,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Scarica l'app Mattermost oppure utilizza un browser supportato per un'esperienza migliore."
+    "translation": "Scarica l'app orlu oppure utilizza un browser supportato per un'esperienza migliore."
   },
   {
     "id": "api.license.request-trial.bad-request",
@@ -5201,11 +5201,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Questo browser non è più supportato da Mattermost"
+    "translation": "Questo browser non è più supportato da orlu"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "La versione del tuo browser non è più supportata da Mattermost"
+    "translation": "La versione del tuo browser non è più supportata da orlu"
   },
   {
     "id": "web.error.unsupported_browser.open_system_browser.edge",
@@ -5345,7 +5345,7 @@
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
-    "translation": "Devi accettare l'Accordo di Valutazione Software Mattermost e la Politica sulla Privacy per richiedere una licenza."
+    "translation": "Devi accettare l'Accordo di Valutazione Software orlu e la Politica sulla Privacy per richiedere una licenza."
   },
   {
     "id": "api.invalid_channel",
@@ -6684,7 +6684,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost è una piattaforma open source per la comunicazione sicura, la collaborazione e l'orchestrazione del lavoro tra strumenti e squadre.\r\nMattermost contiene due strumenti chiave:\r\n\r\n**Channels** - Rimani in contatto con la tua squadra tramite messaggi 1:1 e di gruppo.\r\n**[Playbooks](/playbooks)** - Crea e configura processi ripetibili per ottenere risultati specifici e prevedibili.\r\n\r\n[Consulta documentazione e guide]({{.HelpLink}})"
+    "translation": "orlu è una piattaforma open source per la comunicazione sicura, la collaborazione e l'orchestrazione del lavoro tra strumenti e squadre.\r\norlu contiene due strumenti chiave:\r\n\r\n**Channels** - Rimani in contatto con la tua squadra tramite messaggi 1:1 e di gruppo.\r\n**[Playbooks](/playbooks)** - Crea e configura processi ripetibili per ottenere risultati specifici e prevedibili.\r\n\r\n[Consulta documentazione e guide]({{.HelpLink}})"
   },
   {
     "id": "api.command_invite.channel_constrained_user_denied",
@@ -6811,7 +6811,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "Invia il seguente invito cifrato con AES a 256 bit all'amministratore di sistema del Mattermost esterno insieme alla password. Userà il comando slash `{{.Command}}` per accettare l'invito.\n\n```\n{{.Invitation}}\n```\n\n**Assicurati che la connessione sicura possa accedere alla tua istanza Mattermost tramite** {{.SiteURL}}"
+    "translation": "Invia il seguente invito cifrato con AES a 256 bit all'amministratore di sistema del orlu esterno insieme alla password. Userà il comando slash `{{.Command}}` per accettare l'invito.\n\n```\n{{.Invitation}}\n```\n\n**Assicurati che la connessione sicura possa accedere alla tua istanza orlu tramite** {{.SiteURL}}"
   },
   {
     "id": "api.command_remote.missing_command",
@@ -6919,7 +6919,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Il completamento automatico dei canali non può essere abilitato perché lo schema dell'indice dei canali non è aggiornato. Si consiglia di rigenerare l'indice dei canali. Consulta il changelog di Mattermost per maggiori informazioni"
+    "translation": "Il completamento automatico dei canali non può essere abilitato perché lo schema dell'indice dei canali non è aggiornato. Si consiglia di rigenerare l'indice dei canali. Consulta il changelog di orlu per maggiori informazioni"
   },
   {
     "id": "api.config.update_config.not_allowed_security.app_error",
@@ -7648,11 +7648,11 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Le interazioni con il Customer Portal di Mattermost sono state disabilitate dall'amministratore di sistema."
+    "translation": "Le interazioni con il Customer Portal di orlu sono state disabilitate dall'amministratore di sistema."
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Servizio disponibile solo nell'edizione Mattermost Enterprise"
+    "translation": "Servizio disponibile solo nell'edizione orlu Enterprise"
   },
   {
     "id": "api.server.hosted_signup_unavailable.error",
@@ -7784,11 +7784,11 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Hai ricevuto questa email perché qualcuno ha richiesto un link di accesso per Mattermost. Se non l'hai richiesto tu, puoi tranquillamente ignorare questa email."
+    "translation": "Hai ricevuto questa email perché qualcuno ha richiesto un link di accesso per orlu. Se non l'hai richiesto tu, puoi tranquillamente ignorare questa email."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -7800,7 +7800,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Accedi a Mattermost"
+    "translation": "Accedi a orlu"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -7860,7 +7860,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Parla con un esperto Mattermost</a> per assistenza su piani e opzioni di rinnovo."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Parla con un esperto orlu</a> per assistenza su piani e opzioni di rinnovo."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -7876,7 +7876,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "La tua licenza {{.SkuName}} per <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> scadrà tra {{.Days}} giorni. Ci auguriamo che tu stia apprezzando la collaborazione sicura e mission-critical resa possibile da Mattermost."
+    "translation": "La tua licenza {{.SkuName}} per <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> scadrà tra {{.Days}} giorni. Ci auguriamo che tu stia apprezzando la collaborazione sicura e mission-critical resa possibile da orlu."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -7884,7 +7884,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "La tua licenza Mattermost è scaduta"
+    "translation": "La tua licenza orlu è scaduta"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -7892,7 +7892,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Rinnova la tua licenza ora per continuare a usare tutte le funzionalità di Mattermost."
+    "translation": "Rinnova la tua licenza ora per continuare a usare tutte le funzionalità di orlu."
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -7928,15 +7928,15 @@
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "Mattermost non è riuscito ad aggiornarsi a Enterprise Edition. L'utente di sistema Mattermost {{.MattermostUsername}} non ha accesso in scrittura al file binario necessario. Un amministratore di sistema può aggiornare i permessi del file eseguendo il seguente comando sul server in cui è installato Mattermost:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nDopo aver modificato i permessi del file, prova di nuovo ad aggiornare Mattermost. Una volta aggiornato e riavviato, ricorda di ripristinare i permessi originali del file binario:\n\n```\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu non è riuscito ad aggiornarsi a Enterprise Edition. L'utente di sistema orlu {{.MattermostUsername}} non ha accesso in scrittura al file binario necessario. Un amministratore di sistema può aggiornare i permessi del file eseguendo il seguente comando sul server in cui è installato orlu:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nDopo aver modificato i permessi del file, prova di nuovo ad aggiornare orlu. Una volta aggiornato e riavviato, ricorda di ripristinare i permessi originali del file binario:\n\n```\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "Mattermost non è riuscito ad aggiornarsi a Enterprise Edition. L'utente di sistema Mattermost {{.MattermostUsername}} non ha accesso in scrittura al file binario necessario. Un amministratore di sistema può aggiornare i permessi del file eseguendo il seguente comando sul server in cui è installato Mattermost:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nDopo aver modificato i permessi del file, prova di nuovo ad aggiornare Mattermost. Una volta aggiornato e riavviato, ricorda di ripristinare i permessi originali del file binario:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu non è riuscito ad aggiornarsi a Enterprise Edition. L'utente di sistema orlu {{.MattermostUsername}} non ha accesso in scrittura al file binario necessario. Un amministratore di sistema può aggiornare i permessi del file eseguendo il seguente comando sul server in cui è installato orlu:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nDopo aver modificato i permessi del file, prova di nuovo ad aggiornare orlu. Una volta aggiornato e riavviato, ricorda di ripristinare i permessi originali del file binario:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "Mattermost non è riuscito ad aggiornarsi a Enterprise Edition. L'utente di sistema Mattermost {{.MattermostUsername}} non ha accesso in scrittura al file binario necessario. Un amministratore di sistema può aggiornare i permessi del file eseguendo il seguente comando sul server in cui è installato Mattermost:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nDopo aver modificato i permessi del file, prova di nuovo ad aggiornare Mattermost. Una volta aggiornato e riavviato, ricorda di ripristinare i permessi originali del file binario:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "orlu non è riuscito ad aggiornarsi a Enterprise Edition. L'utente di sistema orlu {{.MattermostUsername}} non ha accesso in scrittura al file binario necessario. Un amministratore di sistema può aggiornare i permessi del file eseguendo il seguente comando sul server in cui è installato orlu:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nDopo aver modificato i permessi del file, prova di nuovo ad aggiornare orlu. Una volta aggiornato e riavviato, ricorda di ripristinare i permessi originali del file binario:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upload.create.check_directory.app_error",
@@ -9174,7 +9174,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Il download diretto delle esportazioni è disponibile solo in Mattermost Cloud."
+    "translation": "Il download diretto delle esportazioni è disponibile solo in orlu Cloud."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -11108,7 +11108,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Il tuo account non è ancora completamente configurato. Accedi prima a Mattermost tramite web o app desktop."
+    "translation": "Il tuo account non è ancora completamente configurato. Accedi prima a orlu tramite web o app desktop."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -11704,7 +11704,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "Il tipo di proxy immagini 'atmos/camo' è stato rimosso in Mattermost v12.0. Imposta ImageProxySettings.ImageProxyType su 'local' oppure imposta ImageProxySettings.Enable su false per disattivare il proxy immagini."
+    "translation": "Il tipo di proxy immagini 'atmos/camo' è stato rimosso in orlu v12.0. Imposta ImageProxySettings.ImageProxyType su 'local' oppure imposta ImageProxySettings.Enable su false per disattivare il proxy immagini."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -12592,7 +12592,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "I Termini di Servizio di GitLab sono stati aggiornati. Vai su {{.URL}} per accettarli e poi prova di nuovo ad accedere a Mattermost."
+    "translation": "I Termini di Servizio di GitLab sono stati aggiornati. Vai su {{.URL}} per accettarli e poi prova di nuovo ad accedere a orlu."
   },
   {
     "id": "plugin.api.update_post.mm_blocks_actions.app_error",
@@ -12760,11 +12760,11 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "Accetta un invito da un'istanza Mattermost esterna"
+    "translation": "Accetta un invito da un'istanza orlu esterna"
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "Invita connessioni sicure per comunicare tra istanze Mattermost."
+    "translation": "Invita connessioni sicure per comunicare tra istanze orlu."
   },
   {
     "id": "api.command_remote.displayname.help",
@@ -12860,7 +12860,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "Condivide il canale corrente con un'istanza Mattermost esterna."
+    "translation": "Condivide il canale corrente con un'istanza orlu esterna."
   },
   {
     "id": "api.command_share.hint",
@@ -12868,7 +12868,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "Invita un'istanza Mattermost esterna nel canale condiviso corrente"
+    "translation": "Invita un'istanza orlu esterna nel canale condiviso corrente"
   },
   {
     "id": "api.command_share.must_specify_valid_remote",
@@ -13016,7 +13016,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Apri Mattermost"
+    "translation": "Apri orlu"
   },
   {
     "id": "api.email_batching.send_batched_email_notification.messageButton",
@@ -13336,11 +13336,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Apri Mattermost"
+    "translation": "Apri orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Scarica l'app Mattermost"
+    "translation": "Scarica l'app orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -13384,7 +13384,7 @@
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Inizia a collaborare con la tua squadra su Mattermost"
+    "translation": "Inizia a collaborare con la tua squadra su orlu"
   },
   {
     "id": "api.templates.invite_body.title.reminder",
@@ -13392,7 +13392,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost è una piattaforma di messaggistica flessibile e open source che consente una collaborazione di squadra sicura."
+    "translation": "orlu è una piattaforma di messaggistica flessibile e open source che consente una collaborazione di squadra sicura."
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -13400,7 +13400,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Che cos'è Mattermost?"
+    "translation": "Che cos'è orlu?"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -13408,7 +13408,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "La tua licenza Mattermost è in scadenza e va rinnovata"
+    "translation": "La tua licenza orlu è in scadenza e va rinnovata"
   },
   {
     "id": "api.templates.questions_footer.info",
@@ -13468,31 +13468,31 @@
   },
   {
     "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "Hai già eseguito l'aggiornamento a Mattermost Enterprise Edition. Riavvia il server per completare l'aggiornamento."
+    "translation": "Hai già eseguito l'aggiornamento a orlu Enterprise Edition. Riavvia il server per completare l'aggiornamento."
   },
   {
     "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "Non puoi eseguire l'aggiornamento perché stai già usando Mattermost Enterprise Edition."
+    "translation": "Non puoi eseguire l'aggiornamento perché stai già usando orlu Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.app_error",
-    "translation": "È già in corso un aggiornamento a Mattermost Enterprise Edition."
+    "translation": "È già in corso un aggiornamento a orlu Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
-    "translation": "Mattermost non è riuscito ad aggiornarsi a Enterprise Edition."
+    "translation": "orlu non è riuscito ad aggiornarsi a Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
-    "translation": "Mattermost non è riuscito ad aggiornarsi a Enterprise Edition. Questa funzionalità funziona solo su sistemi Linux con architettura x86-64."
+    "translation": "orlu non è riuscito ad aggiornarsi a Enterprise Edition. Questa funzionalità funziona solo su sistemi Linux con architettura x86-64."
   },
   {
     "id": "api.upgrade_to_enterprise_status.app_error",
-    "translation": "Mattermost non è riuscito ad aggiornarsi a Enterprise Edition."
+    "translation": "orlu non è riuscito ad aggiornarsi a Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise_status.signature.app_error",
-    "translation": "Mattermost non è riuscito ad aggiornarsi a Enterprise Edition. Non è stato possibile verificare la firma digitale del file binario scaricato."
+    "translation": "orlu non è riuscito ad aggiornarsi a Enterprise Edition. Non è stato possibile verificare la firma digitale del file binario scaricato."
   },
   {
     "id": "api.upload.get_upload.forbidden.app_error",
@@ -13792,7 +13792,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Accedi a Mattermost"
+    "translation": "Accedi a orlu"
   },
   {
     "id": "app.notification.footer.title",
@@ -14700,7 +14700,7 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com è il proxy push di test di Mattermost. Non ha SLA, ha una capacità limitata e non è destinato all'uso in produzione. Il recapito delle notifiche push sui dispositivi mobili sarà inaffidabile per qualsiasi uso che vada oltre i test su piccola scala."
+    "translation": "push-test.mattermost.com è il proxy push di test di orlu. Non ha SLA, ha una capacità limitata e non è destinato all'uso in produzione. Il recapito delle notifiche push sui dispositivi mobili sarà inaffidabile per qualsiasi uso che vada oltre i test su piccola scala."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
@@ -14728,7 +14728,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Pubblica Mattermost tramite HTTPS e aggiorna SiteURL all'indirizzo https://."
+    "translation": "Pubblica orlu tramite HTTPS e aggiorna SiteURL all'indirizzo https://."
   },
   {
     "id": "health.rule.site_url_http.title",

@@ -641,7 +641,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "Mattermost Turvallisuusilmoitus"
+    "translation": "orlu Turvallisuusilmoitus"
   },
   {
     "id": "manualtesting.test_autolink.unable.app_error",
@@ -781,7 +781,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Ei voitu etsiä käyttäjiä AD/LDAPista. Tarkista että Mattermost palvelu voi yhdistää AD/LDAP palveluun ja yritä uudestaan."
+    "translation": "Ei voitu etsiä käyttäjiä AD/LDAPista. Tarkista että orlu palvelu voi yhdistää AD/LDAP palveluun ja yritä uudestaan."
   },
   {
     "id": "ent.ldap.syncronize.populate_syncables",
@@ -801,7 +801,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "AD/LDAP tililläsi ei ole lupaa käyttää tätä Mattermost palvelua. Pyydä järjestelmänvalvojaa tarkistamaan AD/LDAP käyttäjäsuodatuksen."
+    "translation": "AD/LDAP tililläsi ei ole lupaa käyttää tätä orlu palvelua. Pyydä järjestelmänvalvojaa tarkistamaan AD/LDAP käyttäjäsuodatuksen."
   },
   {
     "id": "ent.ldap.do_login.unable_to_connect.app_error",
@@ -4584,7 +4584,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - Sähköpostiasetusten testaaminen"
+    "translation": "orlu - Sähköpostiasetusten testaaminen"
   },
   {
     "id": "api.admin.test_email.reenter_password",
@@ -4772,7 +4772,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Lisää minut joukkueeseen ja kanaviin, joiden kanssa haluat minun olevan vuorovaikutuksessa. Käytä selainta tai Mattermost Desktop -sovellusta."
+    "translation": "Lisää minut joukkueeseen ja kanaviin, joiden kanssa haluat minun olevan vuorovaikutuksessa. Käytä selainta tai orlu Desktop -sovellusta."
   },
   {
     "id": "api.back_to_app",
@@ -5380,7 +5380,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost on avoimen lähdekoodin alusta turvalliseen viestintään, yhteistyöhön ja työn koordinointiin eri työkalujen ja tiimien välillä.\r\nMattermost sisältää kaksi keskeistä työkalua:\r\n\r\n**Channels** - Pidä yhteyttä tiimiisi kahdenkeskisillä ja ryhmäviesteillä.\r\n**[Playbooks](/playbooks)** - Rakenna ja määritä toistettavia prosesseja, joilla saavutat tarkat ja ennakoitavat lopputulokset.\r\n\r\n[Tutustu dokumentaatioon ja oppaisiin]({{.HelpLink}})"
+    "translation": "orlu on avoimen lähdekoodin alusta turvalliseen viestintään, yhteistyöhön ja työn koordinointiin eri työkalujen ja tiimien välillä.\r\norlu sisältää kaksi keskeistä työkalua:\r\n\r\n**Channels** - Pidä yhteyttä tiimiisi kahdenkeskisillä ja ryhmäviesteillä.\r\n**[Playbooks](/playbooks)** - Rakenna ja määritä toistettavia prosesseja, joilla saavutat tarkat ja ennakoitavat lopputulokset.\r\n\r\n[Tutustu dokumentaatioon ja oppaisiin]({{.HelpLink}})"
   },
   {
     "id": "api.command_invite.channel_constrained_user_denied",
@@ -6028,7 +6028,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Avaa Mattermost"
+    "translation": "Avaa orlu"
   },
   {
     "id": "api.email_batching.send_batched_email_notification.messageButton",
@@ -6900,7 +6900,7 @@
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Palvelu on saatavilla vain Mattermost Enterprise -versiossa"
+    "translation": "Palvelu on saatavilla vain orlu Enterprise -versiossa"
   },
   {
     "id": "api.server.hosted_signup_unavailable.error",
@@ -7108,7 +7108,7 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Avaa Mattermost"
+    "translation": "Avaa orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
@@ -7164,7 +7164,7 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.email_us_anytime_at",
@@ -7200,7 +7200,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost on joustava, avoimen lähdekoodin viestintäalusta, joka mahdollistaa turvallisen tiimityön."
+    "translation": "orlu on joustava, avoimen lähdekoodin viestintäalusta, joka mahdollistaa turvallisen tiimityön."
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -7208,7 +7208,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Mikä Mattermost on?"
+    "translation": "Mikä orlu on?"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -7384,43 +7384,43 @@
   },
   {
     "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "Olet jo päivittänyt Mattermost Enterprise Edition -versioon. Viimeistele päivitys käynnistämällä palvelin uudelleen."
+    "translation": "Olet jo päivittänyt orlu Enterprise Edition -versioon. Viimeistele päivitys käynnistämällä palvelin uudelleen."
   },
   {
     "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "Et voi päivittää, koska käytössäsi on jo Mattermost Enterprise Edition."
+    "translation": "Et voi päivittää, koska käytössäsi on jo orlu Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.app_error",
-    "translation": "Päivitys Mattermost Enterprise Edition -versioon on jo käynnissä."
+    "translation": "Päivitys orlu Enterprise Edition -versioon on jo käynnissä."
   },
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
-    "translation": "Mattermost ei voinut päivittää Enterprise Edition -versioon."
+    "translation": "orlu ei voinut päivittää Enterprise Edition -versioon."
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "Mattermost ei voinut päivittää Enterprise Edition -versioon. Mattermostin järjestelmäkäyttäjällä {{.MattermostUsername}} ei ole kirjoitusoikeutta tarvittavaan binääritiedostoon. Järjestelmänvalvoja voi päivittää tiedoston oikeudet suorittamalla seuraavan komennon palvelimella, jolle Mattermost on asennettu:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nKun tiedoston oikeudet on muutettu, yritä päivittää Mattermost uudelleen. Kun päivitys on tehty ja palvelin käynnistetty uudelleen, muista palauttaa binääritiedoston alkuperäiset oikeudet:\n\n```\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu ei voinut päivittää Enterprise Edition -versioon. Mattermostin järjestelmäkäyttäjällä {{.MattermostUsername}} ei ole kirjoitusoikeutta tarvittavaan binääritiedostoon. Järjestelmänvalvoja voi päivittää tiedoston oikeudet suorittamalla seuraavan komennon palvelimella, jolle orlu on asennettu:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nKun tiedoston oikeudet on muutettu, yritä päivittää orlu uudelleen. Kun päivitys on tehty ja palvelin käynnistetty uudelleen, muista palauttaa binääritiedoston alkuperäiset oikeudet:\n\n```\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "Mattermost ei voinut päivittää Enterprise Edition -versioon. Mattermostin järjestelmäkäyttäjällä {{.MattermostUsername}} ei ole kirjoitusoikeutta tarvittavaan binääritiedostoon. Järjestelmänvalvoja voi päivittää tiedoston oikeudet suorittamalla seuraavan komennon palvelimella, jolle Mattermost on asennettu:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nKun tiedoston oikeudet on muutettu, yritä päivittää Mattermost uudelleen. Kun päivitys on tehty ja palvelin käynnistetty uudelleen, muista palauttaa binääritiedoston alkuperäiset oikeudet:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu ei voinut päivittää Enterprise Edition -versioon. Mattermostin järjestelmäkäyttäjällä {{.MattermostUsername}} ei ole kirjoitusoikeutta tarvittavaan binääritiedostoon. Järjestelmänvalvoja voi päivittää tiedoston oikeudet suorittamalla seuraavan komennon palvelimella, jolle orlu on asennettu:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nKun tiedoston oikeudet on muutettu, yritä päivittää orlu uudelleen. Kun päivitys on tehty ja palvelin käynnistetty uudelleen, muista palauttaa binääritiedoston alkuperäiset oikeudet:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "Mattermost ei voinut päivittää Enterprise Edition -versioon. Mattermostin järjestelmäkäyttäjällä {{.MattermostUsername}} ei ole kirjoitusoikeutta tarvittavaan binääritiedostoon. Järjestelmänvalvoja voi päivittää tiedoston oikeudet suorittamalla seuraavan komennon palvelimella, jolle Mattermost on asennettu:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nKun tiedoston oikeudet on muutettu, yritä päivittää Mattermost uudelleen. Kun päivitys on tehty ja palvelin käynnistetty uudelleen, muista palauttaa binääritiedoston alkuperäiset oikeudet:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "orlu ei voinut päivittää Enterprise Edition -versioon. Mattermostin järjestelmäkäyttäjällä {{.MattermostUsername}} ei ole kirjoitusoikeutta tarvittavaan binääritiedostoon. Järjestelmänvalvoja voi päivittää tiedoston oikeudet suorittamalla seuraavan komennon palvelimella, jolle orlu on asennettu:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nKun tiedoston oikeudet on muutettu, yritä päivittää orlu uudelleen. Kun päivitys on tehty ja palvelin käynnistetty uudelleen, muista palauttaa binääritiedoston alkuperäiset oikeudet:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
-    "translation": "Mattermost ei voinut päivittää Enterprise Edition -versioon. Tämä ominaisuus toimii vain Linux-järjestelmissä, joissa on x86-64-arkkitehtuuri."
+    "translation": "orlu ei voinut päivittää Enterprise Edition -versioon. Tämä ominaisuus toimii vain Linux-järjestelmissä, joissa on x86-64-arkkitehtuuri."
   },
   {
     "id": "api.upgrade_to_enterprise_status.app_error",
-    "translation": "Mattermost ei voinut päivittää Enterprise Edition -versioon."
+    "translation": "orlu ei voinut päivittää Enterprise Edition -versioon."
   },
   {
     "id": "api.upgrade_to_enterprise_status.signature.app_error",
-    "translation": "Mattermost ei voinut päivittää Enterprise Edition -versioon. Ladatun binääritiedoston digitaalista allekirjoitusta ei voitu vahvistaa."
+    "translation": "orlu ei voinut päivittää Enterprise Edition -versioon. Ladatun binääritiedoston digitaalista allekirjoitusta ei voitu vahvistaa."
   },
   {
     "id": "api.upload.create.check_directory.app_error",
@@ -9222,7 +9222,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Vientien suora lataus on saatavilla vain Mattermost Cloudissa."
+    "translation": "Vientien suora lataus on saatavilla vain orlu Cloudissa."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -14512,11 +14512,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Mattermost ei enää tue tätä selainta"
+    "translation": "orlu ei enää tue tätä selainta"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Mattermost ei enää tue tätä selaimesi versiota"
+    "translation": "orlu ei enää tue tätä selaimesi versiota"
   },
   {
     "id": "web.error.unsupported_browser.open_system_browser.edge",
@@ -14732,7 +14732,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Tarjoa Mattermost HTTPS:n kautta ja päivitä SiteURL käyttämään https://-osoitetta."
+    "translation": "Tarjoa orlu HTTPS:n kautta ja päivitä SiteURL käyttämään https://-osoitetta."
   },
   {
     "id": "health.rule.site_url_http.title",

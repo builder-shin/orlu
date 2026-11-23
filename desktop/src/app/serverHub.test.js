@@ -336,6 +336,20 @@ describe('app/serverViewState', () => {
             expect(result.status).toBe(URLValidationStatus.Invalid);
         });
 
+        it.each(['Mattermost', 'orlu'])('should use the host as the server name when the site name is the default "%s"', async (siteName) => {
+            ServerInfo.mockImplementation(({url}) => ({
+                pingServer: jest.fn().mockImplementation(() => ({status: 'OK'})),
+                fetchConfigData: jest.fn().mockImplementation(() => ({
+                    serverVersion: '7.8.0',
+                    siteName,
+                    siteURL: url,
+                })),
+            }));
+
+            const result = await serverViewState.handleServerURLValidation({}, 'chat.server.com');
+            expect(result.serverName).toBe('chat');
+        });
+
         it('should include HTTPS when missing', async () => {
             const result = await serverViewState.handleServerURLValidation({}, 'server.com');
             expect(result.status).toBe(URLValidationStatus.OK);
