@@ -89,7 +89,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Pridėkite mane prie komandų ir kanalų, kuriuose norite, kad dalyvaučiau. Tam naudokite naršyklę arba \"Mattermost Desktop\" programėlę."
+    "translation": "Pridėkite mane prie komandų ir kanalų, kuriuose norite, kad dalyvaučiau. Tam naudokite naršyklę arba \"orlu Desktop\" programėlę."
   },
   {
     "id": "api.channel.add_members.user_denied",
@@ -193,7 +193,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "Atrodo, kad jūsų \"Mattermost\" el. paštas nustatytas teisingai!"
+    "translation": "Atrodo, kad jūsų \"orlu\" el. paštas nustatytas teisingai!"
   },
   {
     "id": "api.admin.test_email.missing_server",
@@ -201,7 +201,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "\"Mattermost\" - El. pašto nustatymų testavimas"
+    "translation": "\"orlu\" - El. pašto nustatymų testavimas"
   },
   {
     "id": "api.admin.test_s3.missing_s3_bucket",
@@ -553,7 +553,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Siųskite kvietimą el. paštu savo \"Mattermost\" komandai"
+    "translation": "Siųskite kvietimą el. paštu savo \"orlu\" komandai"
   },
   {
     "id": "api.command.invite_people.email_invitations_off",
@@ -1250,7 +1250,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Rodyti Mattermost pagalbos pranešimą"
+    "translation": "Rodyti orlu pagalbos pranešimą"
   },
   {
     "id": "api.command_help.name",
@@ -1258,7 +1258,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost – tai atvirojo kodo platforma saugiam bendravimui, bendradarbiavimui ir darbo organizavimui tarp įrankių ir komandų.\r\nMattermost sudaro du pagrindiniai įrankiai:\r\n\r\n**Channels** – palaikykite ryšį su savo komanda per asmeninius ir grupės pranešimus.\r\n**[Playbooks](/playbooks)** – kurkite ir konfigūruokite pakartojamus procesus, kad pasiektumėte konkrečių ir nuspėjamų rezultatų.\r\n\r\n[Peržiūrėti dokumentaciją ir vadovus]({{.HelpLink}})"
+    "translation": "orlu – tai atvirojo kodo platforma saugiam bendravimui, bendradarbiavimui ir darbo organizavimui tarp įrankių ir komandų.\r\norlu sudaro du pagrindiniai įrankiai:\r\n\r\n**Channels** – palaikykite ryšį su savo komanda per asmeninius ir grupės pranešimus.\r\n**[Playbooks](/playbooks)** – kurkite ir konfigūruokite pakartojamus procesus, kad pasiektumėte konkrečių ir nuspėjamų rezultatų.\r\n\r\n[Peržiūrėti dokumentaciją ir vadovus]({{.HelpLink}})"
   },
   {
     "id": "api.command_invite.channel.app_error",
@@ -1375,7 +1375,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "Atsijungti nuo Mattermost"
+    "translation": "Atsijungti nuo orlu"
   },
   {
     "id": "api.command_logout.name",
@@ -1547,7 +1547,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "Priimti kvietimą iš išorinio Mattermost egzemplioriaus"
+    "translation": "Priimti kvietimą iš išorinio orlu egzemplioriaus"
   },
   {
     "id": "api.command_remote.accept_invitation",
@@ -1575,7 +1575,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "Kviesti saugius ryšius bendravimui tarp Mattermost egzempliorių."
+    "translation": "Kviesti saugius ryšius bendravimui tarp orlu egzempliorių."
   },
   {
     "id": "api.command_remote.displayname.help",
@@ -1623,7 +1623,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "Išsiųskite toliau pateiktą AES 256 bitų šifruotą kvietimą kartu su slaptažodžiu išorinio Mattermost sistemos administratoriui. Kvietimui priimti jis naudos pasvirojo brūkšnio komandą `{{.Command}}`.\n\n```\n{{.Invitation}}\n```\n\n**Įsitikinkite, kad saugus ryšys gali pasiekti jūsų Mattermost egzempliorių adresu** {{.SiteURL}}"
+    "translation": "Išsiųskite toliau pateiktą AES 256 bitų šifruotą kvietimą kartu su slaptažodžiu išorinio orlu sistemos administratoriui. Kvietimui priimti jis naudos pasvirojo brūkšnio komandą `{{.Command}}`.\n\n```\n{{.Invitation}}\n```\n\n**Įsitikinkite, kad saugus ryšys gali pasiekti jūsų orlu egzempliorių adresu** {{.SiteURL}}"
   },
   {
     "id": "api.command_remote.missing_command",
@@ -1799,7 +1799,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "Bendrina dabartinį kanalą su išoriniu Mattermost egzemplioriumi."
+    "translation": "Bendrina dabartinį kanalą su išoriniu orlu egzemplioriumi."
   },
   {
     "id": "api.command_share.fetch_remote.error",
@@ -1823,7 +1823,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "Pakviečia išorinį Mattermost egzempliorių į dabartinį bendrinamą kanalą"
+    "translation": "Pakviečia išorinį orlu egzempliorių į dabartinį bendrinamą kanalą"
   },
   {
     "id": "api.command_share.invite_remote_to_channel.error",
@@ -1967,7 +1967,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Kanalų automatinio užbaigimo įjungti negalima, nes kanalų indekso schema pasenusi. Rekomenduojama iš naujo sugeneruoti kanalų indeksą. Daugiau informacijos rasite Mattermost pakeitimų žurnale"
+    "translation": "Kanalų automatinio užbaigimo įjungti negalima, nes kanalų indekso schema pasenusi. Rekomenduojama iš naujo sugeneruoti kanalų indeksą. Daugiau informacijos rasite orlu pakeitimų žurnale"
   },
   {
     "id": "api.config.update_config.clear_siteurl.app_error",
@@ -2271,7 +2271,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Atverti Mattermost"
+    "translation": "Atverti orlu"
   },
   {
     "id": "api.email_batching.send_batched_email_notification.messageButton",
@@ -2772,7 +2772,7 @@
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
-    "translation": "Norėdami užsisakyti licenciją, turite sutikti su Mattermost programinės įrangos įvertinimo sutartimi ir privatumo politika."
+    "translation": "Norėdami užsisakyti licenciją, turite sutikti su orlu programinės įrangos įvertinimo sutartimi ir privatumo politika."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -3678,11 +3678,11 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Sistemos administratorius išjungė sąveiką su Mattermost klientų portalu."
+    "translation": "Sistemos administratorius išjungė sąveiką su orlu klientų portalu."
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Paslauga pasiekiama tik Mattermost Enterprise laidoje"
+    "translation": "Paslauga pasiekiama tik orlu Enterprise laidoje"
   },
   {
     "id": "api.server.hosted_signup_unavailable.error",
@@ -4078,11 +4078,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Atidaryti Mattermost"
+    "translation": "Atidaryti orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Atsisiųskite Mattermost programėlę"
+    "translation": "Atsisiųskite orlu programėlę"
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -4182,7 +4182,7 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.email_info1",
@@ -4210,7 +4210,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Šis el. laiškas Jums išsiųstas, nes kažkas paprašė prisijungimo prie Mattermost nuorodos. Jei to neprašėte, galite drąsiai nepaisyti šio laiško."
+    "translation": "Šis el. laiškas Jums išsiųstas, nes kažkas paprašė prisijungimo prie orlu nuorodos. Jei to neprašėte, galite drąsiai nepaisyti šio laiško."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -4222,7 +4222,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Prisijunkite prie Mattermost"
+    "translation": "Prisijunkite prie orlu"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -4234,7 +4234,7 @@
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Pradėkite bendradarbiauti su savo komanda Mattermost platformoje"
+    "translation": "Pradėkite bendradarbiauti su savo komanda orlu platformoje"
   },
   {
     "id": "api.templates.invite_body.title",
@@ -4246,7 +4246,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost yra lanksti atvirojo kodo susirašinėjimo platforma, užtikrinanti saugų komandinį bendradarbiavimą."
+    "translation": "orlu yra lanksti atvirojo kodo susirašinėjimo platforma, užtikrinanti saugų komandinį bendradarbiavimą."
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -4254,7 +4254,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Kas yra Mattermost?"
+    "translation": "Kas yra orlu?"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -4318,7 +4318,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Pasitarkite su Mattermost ekspertu</a> dėl planų ir atnaujinimo galimybių."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Pasitarkite su orlu ekspertu</a> dėl planų ir atnaujinimo galimybių."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -4334,7 +4334,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "Jūsų {{.SkuName}} licencija, skirta <a href=\"{{.SiteURL}}\">{{.SiteName}}</a>, nustos galioti po {{.Days}} d. Tikimės, kad Jums patinka saugus, ypatingos svarbos bendradarbiavimas, kurį suteikia Mattermost."
+    "translation": "Jūsų {{.SkuName}} licencija, skirta <a href=\"{{.SiteURL}}\">{{.SiteName}}</a>, nustos galioti po {{.Days}} d. Tikimės, kad Jums patinka saugus, ypatingos svarbos bendradarbiavimas, kurį suteikia orlu."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -4342,7 +4342,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "Jūsų Mattermost licenciją laikas atnaujinti"
+    "translation": "Jūsų orlu licenciją laikas atnaujinti"
   },
   {
     "id": "api.templates.mfa_activated_body.info",
@@ -4378,7 +4378,7 @@
   },
   {
     "id": "api.templates.post_body.button",
-    "translation": "Atsakyti Mattermost platformoje"
+    "translation": "Atsakyti orlu platformoje"
   },
   {
     "id": "api.templates.questions_footer.info",
@@ -4390,7 +4390,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Jūsų Mattermost licencija nustojo galioti"
+    "translation": "Jūsų orlu licencija nustojo galioti"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -4398,7 +4398,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Atnaujinkite licenciją dabar, kad galėtumėte toliau naudotis visomis Mattermost galimybėmis."
+    "translation": "Atnaujinkite licenciją dabar, kad galėtumėte toliau naudotis visomis orlu galimybėmis."
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -4482,7 +4482,7 @@
   },
   {
     "id": "api.templates.verify_body.info",
-    "translation": "Šis el. pašto adresas buvo panaudotas Mattermost paskyrai sukurti."
+    "translation": "Šis el. pašto adresas buvo panaudotas orlu paskyrai sukurti."
   },
   {
     "id": "api.templates.verify_body.info1",
@@ -4526,7 +4526,7 @@
   },
   {
     "id": "api.templates.welcome_body.info",
-    "translation": "Šis el. pašto adresas buvo panaudotas Mattermost paskyrai sukurti."
+    "translation": "Šis el. pašto adresas buvo panaudotas orlu paskyrai sukurti."
   },
   {
     "id": "api.templates.welcome_body.info1",
@@ -4562,43 +4562,43 @@
   },
   {
     "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "Jau atnaujinote į Mattermost Enterprise Edition. Paleiskite serverį iš naujo, kad užbaigtumėte atnaujinimą."
+    "translation": "Jau atnaujinote į orlu Enterprise Edition. Paleiskite serverį iš naujo, kad užbaigtumėte atnaujinimą."
   },
   {
     "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "Negalite atnaujinti, nes jau naudojate Mattermost Enterprise Edition."
+    "translation": "Negalite atnaujinti, nes jau naudojate orlu Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.app_error",
-    "translation": "Atnaujinimas į Mattermost Enterprise Edition jau vykdomas."
+    "translation": "Atnaujinimas į orlu Enterprise Edition jau vykdomas."
   },
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
-    "translation": "Mattermost nepavyko atnaujinti į Enterprise Edition."
+    "translation": "orlu nepavyko atnaujinti į Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "Mattermost nepavyko atnaujinti į Enterprise Edition. Mattermost sistemos naudotojas {{.MattermostUsername}} neturi rašymo prieigos prie reikiamo dvejetainio failo. Sistemos administratorius gali pakeisti failo leidimus serveryje, kuriame įdiegtas Mattermost, įvykdydamas šią komandą:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nPakeitę failo leidimus, pabandykite atnaujinti Mattermost dar kartą. Atnaujinę ir paleidę iš naujo, nepamirškite atkurti pradinių dvejetainio failo leidimų:\n\n```\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu nepavyko atnaujinti į Enterprise Edition. orlu sistemos naudotojas {{.MattermostUsername}} neturi rašymo prieigos prie reikiamo dvejetainio failo. Sistemos administratorius gali pakeisti failo leidimus serveryje, kuriame įdiegtas orlu, įvykdydamas šią komandą:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nPakeitę failo leidimus, pabandykite atnaujinti orlu dar kartą. Atnaujinę ir paleidę iš naujo, nepamirškite atkurti pradinių dvejetainio failo leidimų:\n\n```\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "Mattermost nepavyko atnaujinti į Enterprise Edition. Mattermost sistemos naudotojas {{.MattermostUsername}} neturi rašymo prieigos prie reikiamo dvejetainio failo. Sistemos administratorius gali pakeisti failo leidimus serveryje, kuriame įdiegtas Mattermost, įvykdydamas šias komandas:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nPakeitę failo leidimus, pabandykite atnaujinti Mattermost dar kartą. Atnaujinę ir paleidę iš naujo, nepamirškite atkurti pradinių dvejetainio failo leidimų:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu nepavyko atnaujinti į Enterprise Edition. orlu sistemos naudotojas {{.MattermostUsername}} neturi rašymo prieigos prie reikiamo dvejetainio failo. Sistemos administratorius gali pakeisti failo leidimus serveryje, kuriame įdiegtas orlu, įvykdydamas šias komandas:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nPakeitę failo leidimus, pabandykite atnaujinti orlu dar kartą. Atnaujinę ir paleidę iš naujo, nepamirškite atkurti pradinių dvejetainio failo leidimų:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "Mattermost nepavyko atnaujinti į Enterprise Edition. Mattermost sistemos naudotojas {{.MattermostUsername}} neturi rašymo prieigos prie reikiamo dvejetainio failo. Sistemos administratorius gali pakeisti failo leidimus serveryje, kuriame įdiegtas Mattermost, įvykdydamas šią komandą:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nPakeitę failo leidimus, pabandykite atnaujinti Mattermost dar kartą. Atnaujinę ir paleidę iš naujo, nepamirškite atkurti pradinių dvejetainio failo leidimų:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "orlu nepavyko atnaujinti į Enterprise Edition. orlu sistemos naudotojas {{.MattermostUsername}} neturi rašymo prieigos prie reikiamo dvejetainio failo. Sistemos administratorius gali pakeisti failo leidimus serveryje, kuriame įdiegtas orlu, įvykdydamas šią komandą:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nPakeitę failo leidimus, pabandykite atnaujinti orlu dar kartą. Atnaujinę ir paleidę iš naujo, nepamirškite atkurti pradinių dvejetainio failo leidimų:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
-    "translation": "Mattermost nepavyko atnaujinti į Enterprise Edition. Ši funkcija veikia tik Linux sistemose su x86-64 architektūra."
+    "translation": "orlu nepavyko atnaujinti į Enterprise Edition. Ši funkcija veikia tik Linux sistemose su x86-64 architektūra."
   },
   {
     "id": "api.upgrade_to_enterprise_status.app_error",
-    "translation": "Mattermost nepavyko atnaujinti į Enterprise Edition."
+    "translation": "orlu nepavyko atnaujinti į Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise_status.signature.app_error",
-    "translation": "Mattermost nepavyko atnaujinti į Enterprise Edition. Nepavyko patikrinti atsisiųsto dvejetainio failo skaitmeninio parašo."
+    "translation": "orlu nepavyko atnaujinti į Enterprise Edition. Nepavyko patikrinti atsisiųsto dvejetainio failo skaitmeninio parašo."
   },
   {
     "id": "api.upload.create.check_directory.app_error",
@@ -6896,7 +6896,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Tiesioginis eksportų atsisiuntimas galimas tik Mattermost Cloud."
+    "translation": "Tiesioginis eksportų atsisiuntimas galimas tik orlu Cloud."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -7928,7 +7928,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Prisijungti prie Mattermost"
+    "translation": "Prisijungti prie orlu"
   },
   {
     "id": "app.notification.footer.title",
@@ -10966,7 +10966,7 @@
   },
   {
     "id": "ent.elasticsearch.test_config.license.error",
-    "translation": "Jūsų Mattermost licencija nepalaiko indeksuotos paieškos."
+    "translation": "Jūsų orlu licencija nepalaiko indeksuotos paieškos."
   },
   {
     "id": "ent.elasticsearch.test_config.reenter_password",
@@ -10982,7 +10982,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Jūsų paskyra dar ne iki galo sukonfigūruota. Pirmiausia prisijunkite prie Mattermost per naršyklę arba darbalaukio programą."
+    "translation": "Jūsų paskyra dar ne iki galo sukonfigūruota. Pirmiausia prisijunkite prie orlu per naršyklę arba darbalaukio programą."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -11070,7 +11070,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "Jūsų AD/LDAP paskyra neturi leidimo naudotis šiuo Mattermost serveriu. Paprašykite sistemos administratoriaus patikrinti AD/LDAP naudotojų filtrą."
+    "translation": "Jūsų AD/LDAP paskyra neturi leidimo naudotis šiuo orlu serveriu. Paprašykite sistemos administratoriaus patikrinti AD/LDAP naudotojų filtrą."
   },
   {
     "id": "ent.ldap.do_login.user_not_registered.app_error",
@@ -11110,7 +11110,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Nepavyko atlikti naudotojų paieškos AD/LDAP. Patikrinkite, ar Mattermost serveris gali prisijungti prie jūsų AD/LDAP serverio, ir bandykite dar kartą."
+    "translation": "Nepavyko atlikti naudotojų paieškos AD/LDAP. Patikrinkite, ar orlu serveris gali prisijungti prie jūsų AD/LDAP serverio, ir bandykite dar kartą."
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
@@ -11198,7 +11198,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Naudotojo vardą jau naudoja kitas Mattermost naudotojas."
+    "translation": "Naudotojo vardą jau naudoja kitas orlu naudotojas."
   },
   {
     "id": "ent.outgoing_oauth_connections.authenticate.app_error",
@@ -11474,7 +11474,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "Mattermost saugumo biuletenis"
+    "translation": "orlu saugumo biuletenis"
   },
   {
     "id": "mfa.activate.app_error",
@@ -12222,7 +12222,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "Paveikslėlių tarpinio serverio tipas 'atmos/camo' pašalintas Mattermost v12.0 versijoje. Nustatykite ImageProxySettings.ImageProxyType į 'local' arba nustatykite ImageProxySettings.Enable į false, kad išjungtumėte paveikslėlių tarpinį serverį."
+    "translation": "Paveikslėlių tarpinio serverio tipas 'atmos/camo' pašalintas orlu v12.0 versijoje. Nustatykite ImageProxySettings.ImageProxyType į 'local' arba nustatykite ImageProxySettings.Enable į false, kad išjungtumėte paveikslėlių tarpinį serverį."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -14258,7 +14258,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab paslaugų teikimo sąlygos atnaujintos. Apsilankykite {{.URL}}, sutikite su jomis ir tada dar kartą bandykite prisijungti prie Mattermost."
+    "translation": "GitLab paslaugų teikimo sąlygos atnaujintos. Apsilankykite {{.URL}}, sutikite su jomis ir tada dar kartą bandykite prisijungti prie orlu."
   },
   {
     "id": "plugin.api.get_users_in_channel",
@@ -14442,7 +14442,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Geresnei patirčiai atsisiųskite Mattermost programą arba naudokite palaikomą naršyklę."
+    "translation": "Geresnei patirčiai atsisiųskite orlu programą arba naudokite palaikomą naršyklę."
   },
   {
     "id": "web.error.unsupported_browser.download_the_app",
@@ -14486,11 +14486,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Mattermost šios naršyklės nebepalaiko"
+    "translation": "orlu šios naršyklės nebepalaiko"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Mattermost šios jūsų naršyklės versijos nebepalaiko"
+    "translation": "orlu šios jūsų naršyklės versijos nebepalaiko"
   },
   {
     "id": "web.error.unsupported_browser.open_system_browser.edge",
@@ -14722,7 +14722,7 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com yra Mattermost bandomasis tiesioginių pranešimų tarpinis serveris. Jam netaikomas SLA, jo pralaidumas ribotas ir jis neskirtas gamybinei aplinkai. Tiesioginių pranešimų pristatymas į mobiliuosius įrenginius bus nepatikimas visais atvejais, išskyrus nedidelio masto bandymus."
+    "translation": "push-test.mattermost.com yra orlu bandomasis tiesioginių pranešimų tarpinis serveris. Jam netaikomas SLA, jo pralaidumas ribotas ir jis neskirtas gamybinei aplinkai. Tiesioginių pranešimų pristatymas į mobiliuosius įrenginius bus nepatikimas visais atvejais, išskyrus nedidelio masto bandymus."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
@@ -14750,7 +14750,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Teikite Mattermost per HTTPS ir atnaujinkite SiteURL į https:// adresą."
+    "translation": "Teikite orlu per HTTPS ir atnaujinkite SiteURL į https:// adresą."
   },
   {
     "id": "health.rule.site_url_http.title",

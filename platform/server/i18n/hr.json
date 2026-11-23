@@ -93,7 +93,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost – Testiranje postavki e-pošte"
+    "translation": "orlu – Testiranje postavki e-pošte"
   },
   {
     "id": "api.admin.test_email.reenter_password",
@@ -105,7 +105,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "Čini se da je tvoja Mattermost e-pošta pravilno postavljena!"
+    "translation": "Čini se da je tvoja orlu e-pošta pravilno postavljena!"
   },
   {
     "id": "api.admin.saml.not_available.app_error",
@@ -189,7 +189,7 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Otvori Mattermost"
+    "translation": "Otvori orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.app_market_place",
@@ -445,7 +445,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Pošalji e-mail pozivnicu tvom Mattermost timu"
+    "translation": "Pošalji e-mail pozivnicu tvom orlu timu"
   },
   {
     "id": "api.channel.remove_member.removed",
@@ -589,7 +589,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Dodaj me timovima i kanalima u kojima želiš da interagiram. Za to koristi preglednik ili aplikaciju Mattermost Desktop."
+    "translation": "Dodaj me timovima i kanalima u kojima želiš da interagiram. Za to koristi preglednik ili aplikaciju orlu Desktop."
   },
   {
     "id": "api.channel.create_channel.direct_channel.app_error",
@@ -805,7 +805,7 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Mattermost više ne podržava ovaj preglednik"
+    "translation": "orlu više ne podržava ovaj preglednik"
   },
   {
     "id": "system.message.name",
@@ -1813,11 +1813,11 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Prikaži Mattermost poruku pomoći"
+    "translation": "Prikaži orlu poruku pomoći"
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost je platforma otvorenog koda za sigurnu komunikaciju, suradnju i organizaciju rada između alata i timova.\r\nMattermost sadrži dva ključna alata:\r\n\r\n**Channels** – ostani povezan/a sa svojim timom putem izravnih i grupnih poruka.\r\n**[Playbooks](/playbooks)** – izgradi i konfiguriraj ponovljive procese za postizanje određenih i predvidljivih rezultata.\r\n\r\n[Pogledaj dokumentaciju i vodiče]({{.HelpLink}})"
+    "translation": "orlu je platforma otvorenog koda za sigurnu komunikaciju, suradnju i organizaciju rada između alata i timova.\r\norlu sadrži dva ključna alata:\r\n\r\n**Channels** – ostani povezan/a sa svojim timom putem izravnih i grupnih poruka.\r\n**[Playbooks](/playbooks)** – izgradi i konfiguriraj ponovljive procese za postizanje određenih i predvidljivih rezultata.\r\n\r\n[Pogledaj dokumentaciju i vodiče]({{.HelpLink}})"
   },
   {
     "id": "api.command_invite.channel.app_error",
@@ -2021,7 +2021,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "Prihvati pozivnicu vanjske Mattermost instance"
+    "translation": "Prihvati pozivnicu vanjske orlu instance"
   },
   {
     "id": "api.command_remote.accept_invitation",
@@ -2049,7 +2049,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "Pozovi sigurne veze za komunikaciju između Mattermost instanci."
+    "translation": "Pozovi sigurne veze za komunikaciju između orlu instanci."
   },
   {
     "id": "api.command_remote.displayname.help",
@@ -2097,7 +2097,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "Pošalji sljedeću pozivnicu šifriranu 256-bitnim AES-om administratoru sustava vanjske Mattermost instance zajedno s lozinkom. Za prihvaćanje pozivnice koristit će naredbu s kosom crtom `{{.Command}}`.\n\n```\n{{.Invitation}}\n```\n\n**Provjeri može li sigurna veza pristupiti tvojoj Mattermost instanci putem** {{.SiteURL}}"
+    "translation": "Pošalji sljedeću pozivnicu šifriranu 256-bitnim AES-om administratoru sustava vanjske orlu instance zajedno s lozinkom. Za prihvaćanje pozivnice koristit će naredbu s kosom crtom `{{.Command}}`.\n\n```\n{{.Invitation}}\n```\n\n**Provjeri može li sigurna veza pristupiti tvojoj orlu instanci putem** {{.SiteURL}}"
   },
   {
     "id": "api.command_remote.missing_command",
@@ -2253,7 +2253,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "Dijeli trenutačni kanal s vanjskom Mattermost instancom."
+    "translation": "Dijeli trenutačni kanal s vanjskom orlu instancom."
   },
   {
     "id": "api.command_share.fetch_remote.error",
@@ -2277,7 +2277,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "Poziva vanjsku Mattermost instancu u trenutačni dijeljeni kanal"
+    "translation": "Poziva vanjsku orlu instancu u trenutačni dijeljeni kanal"
   },
   {
     "id": "api.command_share.invite_remote_to_channel.error",
@@ -2397,7 +2397,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Automatsko dovršavanje kanala ne može se uključiti jer je shema indeksa kanala zastarjela. Preporučuje se ponovno generiranje indeksa kanala. Za više informacija pogledaj Mattermost popis promjena"
+    "translation": "Automatsko dovršavanje kanala ne može se uključiti jer je shema indeksa kanala zastarjela. Preporučuje se ponovno generiranje indeksa kanala. Za više informacija pogledaj orlu popis promjena"
   },
   {
     "id": "api.config.update_config.clear_siteurl.app_error",
@@ -2697,7 +2697,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Otvori Mattermost"
+    "translation": "Otvori orlu"
   },
   {
     "id": "api.email_batching.send_batched_email_notification.messageButton",
@@ -2841,7 +2841,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Prijenos putem mmctl-a na Mattermost Cloud instancu nije podržan. Pogledaj dokumentaciju ovdje: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Prijenos putem mmctl-a na orlu Cloud instancu nije podržan. Pogledaj dokumentaciju ovdje: https://docs.mattermost.com/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -3177,7 +3177,7 @@
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
-    "translation": "Za zahtjev licence moraš prihvatiti Mattermost Software Evaluation Agreement i Pravila o privatnosti."
+    "translation": "Za zahtjev licence moraš prihvatiti orlu Software Evaluation Agreement i Pravila o privatnosti."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -4049,11 +4049,11 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Administrator sustava je isključio interakciju s Mattermost korisničkim portalom."
+    "translation": "Administrator sustava je isključio interakciju s orlu korisničkim portalom."
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Usluga je dostupna samo u izdanju Mattermost Enterprise"
+    "translation": "Usluga je dostupna samo u izdanju orlu Enterprise"
   },
   {
     "id": "api.server.hosted_signup_unavailable.error",
@@ -4397,7 +4397,7 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Preuzmi aplikaciju Mattermost"
+    "translation": "Preuzmi aplikaciju orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -4497,7 +4497,7 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.email_info1",
@@ -4525,7 +4525,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Ovaj e-mail ti je poslan jer je netko zatražio poveznicu za prijavu u Mattermost. Ako to nisi zatražio/la ti, slobodno zanemari ovaj e-mail."
+    "translation": "Ovaj e-mail ti je poslan jer je netko zatražio poveznicu za prijavu u orlu. Ako to nisi zatražio/la ti, slobodno zanemari ovaj e-mail."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -4537,7 +4537,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Prijavi se u Mattermost"
+    "translation": "Prijavi se u orlu"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -4561,11 +4561,11 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost je fleksibilna platforma za razmjenu poruka otvorenog koda koja omogućuje sigurnu timsku suradnju."
+    "translation": "orlu je fleksibilna platforma za razmjenu poruka otvorenog koda koja omogućuje sigurnu timsku suradnju."
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Što je Mattermost?"
+    "translation": "Što je orlu?"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -4629,7 +4629,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Razgovaraj s Mattermost stručnjakom</a> za pomoć oko planova i mogućnosti obnove."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Razgovaraj s orlu stručnjakom</a> za pomoć oko planova i mogućnosti obnove."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -4645,7 +4645,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "Tvoja {{.SkuName}} licenca za <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> istječe za {{.Days}} dana. Nadamo se da uživaš u sigurnoj suradnji za kritične operacije koju omogućuje Mattermost."
+    "translation": "Tvoja {{.SkuName}} licenca za <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> istječe za {{.Days}} dana. Nadamo se da uživaš u sigurnoj suradnji za kritične operacije koju omogućuje orlu."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -4653,7 +4653,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "Tvoja Mattermost licenca uskoro istječe"
+    "translation": "Tvoja orlu licenca uskoro istječe"
   },
   {
     "id": "api.templates.mfa_change_subject",
@@ -4685,7 +4685,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Tvoja Mattermost licenca je istekla"
+    "translation": "Tvoja orlu licenca je istekla"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -4793,43 +4793,43 @@
   },
   {
     "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "Već si nadogradio/la na Mattermost Enterprise Edition. Ponovno pokreni server da dovršiš nadogradnju."
+    "translation": "Već si nadogradio/la na orlu Enterprise Edition. Ponovno pokreni server da dovršiš nadogradnju."
   },
   {
     "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "Ne možeš nadograditi jer već koristiš Mattermost Enterprise Edition."
+    "translation": "Ne možeš nadograditi jer već koristiš orlu Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.app_error",
-    "translation": "Nadogradnja na Mattermost Enterprise Edition već je u tijeku."
+    "translation": "Nadogradnja na orlu Enterprise Edition već je u tijeku."
   },
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
-    "translation": "Mattermost nije uspio nadograditi na Enterprise Edition."
+    "translation": "orlu nije uspio nadograditi na Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "Mattermost nije uspio nadograditi na Enterprise Edition. Korisnik sustava {{.MattermostUsername}} pod kojim radi Mattermost nema pravo pisanja u potrebnu binarnu datoteku. Administrator sustava može ažurirati dozvole datoteke izvršavanjem sljedeće naredbe na serveru na kojem je Mattermost instaliran:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nNakon promjene dozvola datoteke ponovno pokušaj nadograditi Mattermost. Kad nadogradnja i ponovno pokretanje budu gotovi, ne zaboravi vratiti izvorne dozvole binarne datoteke:\n\n```\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu nije uspio nadograditi na Enterprise Edition. Korisnik sustava {{.MattermostUsername}} pod kojim radi orlu nema pravo pisanja u potrebnu binarnu datoteku. Administrator sustava može ažurirati dozvole datoteke izvršavanjem sljedeće naredbe na serveru na kojem je orlu instaliran:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nNakon promjene dozvola datoteke ponovno pokušaj nadograditi orlu. Kad nadogradnja i ponovno pokretanje budu gotovi, ne zaboravi vratiti izvorne dozvole binarne datoteke:\n\n```\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "Mattermost nije uspio nadograditi na Enterprise Edition. Korisnik sustava {{.MattermostUsername}} pod kojim radi Mattermost nema pravo pisanja u potrebnu binarnu datoteku. Administrator sustava može ažurirati dozvole datoteke izvršavanjem sljedeće naredbe na serveru na kojem je Mattermost instaliran:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nNakon promjene dozvola datoteke ponovno pokušaj nadograditi Mattermost. Kad nadogradnja i ponovno pokretanje budu gotovi, ne zaboravi vratiti izvorne dozvole binarne datoteke:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu nije uspio nadograditi na Enterprise Edition. Korisnik sustava {{.MattermostUsername}} pod kojim radi orlu nema pravo pisanja u potrebnu binarnu datoteku. Administrator sustava može ažurirati dozvole datoteke izvršavanjem sljedeće naredbe na serveru na kojem je orlu instaliran:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nNakon promjene dozvola datoteke ponovno pokušaj nadograditi orlu. Kad nadogradnja i ponovno pokretanje budu gotovi, ne zaboravi vratiti izvorne dozvole binarne datoteke:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "Mattermost nije uspio nadograditi na Enterprise Edition. Korisnik sustava {{.MattermostUsername}} pod kojim radi Mattermost nema pravo pisanja u potrebnu binarnu datoteku. Administrator sustava može ažurirati dozvole datoteke izvršavanjem sljedeće naredbe na serveru na kojem je Mattermost instaliran:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nNakon promjene dozvola datoteke ponovno pokušaj nadograditi Mattermost. Kad nadogradnja i ponovno pokretanje budu gotovi, ne zaboravi vratiti izvorne dozvole binarne datoteke:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "orlu nije uspio nadograditi na Enterprise Edition. Korisnik sustava {{.MattermostUsername}} pod kojim radi orlu nema pravo pisanja u potrebnu binarnu datoteku. Administrator sustava može ažurirati dozvole datoteke izvršavanjem sljedeće naredbe na serveru na kojem je orlu instaliran:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nNakon promjene dozvola datoteke ponovno pokušaj nadograditi orlu. Kad nadogradnja i ponovno pokretanje budu gotovi, ne zaboravi vratiti izvorne dozvole binarne datoteke:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
-    "translation": "Mattermost nije uspio nadograditi na Enterprise Edition. Ova značajka radi samo na Linux sustavima s arhitekturom x86-64."
+    "translation": "orlu nije uspio nadograditi na Enterprise Edition. Ova značajka radi samo na Linux sustavima s arhitekturom x86-64."
   },
   {
     "id": "api.upgrade_to_enterprise_status.app_error",
-    "translation": "Mattermost nije uspio nadograditi na Enterprise Edition."
+    "translation": "orlu nije uspio nadograditi na Enterprise Edition."
   },
   {
     "id": "api.upgrade_to_enterprise_status.signature.app_error",
-    "translation": "Mattermost nije uspio nadograditi na Enterprise Edition. Nije bilo moguće provjeriti digitalni potpis preuzete binarne datoteke."
+    "translation": "orlu nije uspio nadograditi na Enterprise Edition. Nije bilo moguće provjeriti digitalni potpis preuzete binarne datoteke."
   },
   {
     "id": "api.upload.create.check_directory.app_error",
@@ -7061,7 +7061,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Izravno preuzimanje izvoza dostupno je samo u usluzi Mattermost Cloud."
+    "translation": "Izravno preuzimanje izvoza dostupno je samo u usluzi orlu Cloud."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -8001,7 +8001,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Prijavi se u Mattermost"
+    "translation": "Prijavi se u orlu"
   },
   {
     "id": "app.notification.footer.title",
@@ -11033,7 +11033,7 @@
   },
   {
     "id": "ent.elasticsearch.test_config.license.error",
-    "translation": "Tvoja Mattermost licenca ne podržava indeksiranu pretragu."
+    "translation": "Tvoja orlu licenca ne podržava indeksiranu pretragu."
   },
   {
     "id": "ent.elasticsearch.test_config.reenter_password",
@@ -11049,7 +11049,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Tvoj račun još nije potpuno postavljen. Najprije se prijavi u Mattermost putem web ili desktop aplikacije."
+    "translation": "Tvoj račun još nije potpuno postavljen. Najprije se prijavi u orlu putem web ili desktop aplikacije."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -11137,7 +11137,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "Tvoj AD/LDAP račun nema dozvolu za korištenje ovog Mattermost servera. Zamoli administratora sustava da provjeri AD/LDAP filtar korisnika."
+    "translation": "Tvoj AD/LDAP račun nema dozvolu za korištenje ovog orlu servera. Zamoli administratora sustava da provjeri AD/LDAP filtar korisnika."
   },
   {
     "id": "ent.ldap.do_login.user_not_registered.app_error",
@@ -11177,7 +11177,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Pretraživanje korisnika u AD/LDAP-u nije uspjelo. Provjeri može li se Mattermost server povezati s tvojim AD/LDAP serverom i pokušaj ponovno."
+    "translation": "Pretraživanje korisnika u AD/LDAP-u nije uspjelo. Provjeri može li se orlu server povezati s tvojim AD/LDAP serverom i pokušaj ponovno."
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
@@ -11265,7 +11265,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Korisničko ime već koristi drugi Mattermost korisnik."
+    "translation": "Korisničko ime već koristi drugi orlu korisnik."
   },
   {
     "id": "ent.outgoing_oauth_connections.authenticate.app_error",
@@ -11529,7 +11529,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "Mattermost sigurnosni bilten"
+    "translation": "orlu sigurnosni bilten"
   },
   {
     "id": "mfa.activate.app_error",
@@ -14313,7 +14313,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "GitLabovi uvjeti korištenja su ažurirani. Otvori {{.URL}} da ih prihvatiš, a zatim se ponovno pokušaj prijaviti u Mattermost."
+    "translation": "GitLabovi uvjeti korištenja su ažurirani. Otvori {{.URL}} da ih prihvatiš, a zatim se ponovno pokušaj prijaviti u orlu."
   },
   {
     "id": "plugin.api.get_users_in_channel",
@@ -14465,7 +14465,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Za bolje iskustvo preuzmi Mattermost aplikaciju ili koristi podržani preglednik."
+    "translation": "Za bolje iskustvo preuzmi orlu aplikaciju ili koristi podržani preglednik."
   },
   {
     "id": "web.error.unsupported_browser.download_the_app",
@@ -14485,7 +14485,7 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Mattermost više ne podržava ovu verziju tvog preglednika"
+    "translation": "orlu više ne podržava ovu verziju tvog preglednika"
   },
   {
     "id": "web.error.unsupported_browser.open_system_browser.edge",
@@ -14713,7 +14713,7 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com je testni Mattermost push proxy. Nema SLA, ima ograničenu propusnost i nije namijenjen produkcijskoj upotrebi. Isporuka mobilnih push obavijesti bit će nepouzdana za sve osim testiranja malog opsega."
+    "translation": "push-test.mattermost.com je testni orlu push proxy. Nema SLA, ima ograničenu propusnost i nije namijenjen produkcijskoj upotrebi. Isporuka mobilnih push obavijesti bit će nepouzdana za sve osim testiranja malog opsega."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
@@ -14741,7 +14741,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Poslužuj Mattermost putem HTTPS-a i ažuriraj SiteURL na adresu s https://."
+    "translation": "Poslužuj orlu putem HTTPS-a i ažuriraj SiteURL na adresu s https://."
   },
   {
     "id": "health.rule.site_url_http.title",

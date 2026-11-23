@@ -2329,7 +2329,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Uživatelské jméno již použivá jiný uživatel Mattermost."
+    "translation": "Uživatelské jméno již použivá jiný uživatel orlu."
   },
   {
     "id": "ent.migration.migratetosaml.user_not_found_in_users_mapping_file",
@@ -2385,7 +2385,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Nepodařilo se vyhletat uživatele na AD/LDAP serveru. Otestujte zda se Mattermost dokáže připojit k AD/LDAP serveru a zkuste to znova."
+    "translation": "Nepodařilo se vyhletat uživatele na AD/LDAP serveru. Otestujte zda se orlu dokáže připojit k AD/LDAP serveru a zkuste to znova."
   },
   {
     "id": "ent.ldap.syncronize.populate_syncables",
@@ -2405,7 +2405,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "Váš účet AD / LDAP nemá oprávnění používat tento Mattermost server. Požádejte správce systému, aby zkontroloval uživatelský filtr AD/LDAP."
+    "translation": "Váš účet AD / LDAP nemá oprávnění používat tento orlu server. Požádejte správce systému, aby zkontroloval uživatelský filtr AD/LDAP."
   },
   {
     "id": "ent.ldap.do_login.unable_to_connect.app_error",
@@ -2453,7 +2453,7 @@
   },
   {
     "id": "ent.elasticsearch.test_config.license.error",
-    "translation": "Vaše licence Mattermost nepodporuje indexované vyhledávání."
+    "translation": "Vaše licence orlu nepodporuje indexované vyhledávání."
   },
   {
     "id": "ent.elasticsearch.test_config.indexing_disabled.error",
@@ -3912,7 +3912,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "Odhlásit se z Mattermost"
+    "translation": "Odhlásit se z orlu"
   },
   {
     "id": "api.command_leave.name",
@@ -4738,7 +4738,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Přidejte mě prosím do týmů a kanálů, ve kterých chcete abych interagoval. Pro tuto akci využijte prohlížeč nebo aplikaci Mattermost Desktop."
+    "translation": "Přidejte mě prosím do týmů a kanálů, ve kterých chcete abych interagoval. Pro tuto akci využijte prohlížeč nebo aplikaci orlu Desktop."
   },
   {
     "id": "api.bot.create_disabled",
@@ -4770,7 +4770,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - Testování Nastavení E-Mailu"
+    "translation": "orlu - Testování Nastavení E-Mailu"
   },
   {
     "id": "api.admin.test_email.reenter_password",
@@ -4782,7 +4782,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "Zdá se, že váš e-mail pro Mattermost je nastaven správně!"
+    "translation": "Zdá se, že váš e-mail pro orlu je nastaven správně!"
   },
   {
     "id": "api.admin.saml.set_certificate_from_metadata.missing_content_type.app_error",
@@ -4946,7 +4946,7 @@
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
-    "translation": "Chcete-li požádat o licenci, musíte odsouhlasit Dohodu o vyhodnocování softwaru Mattermost a Zásady ochrany osobních údajů."
+    "translation": "Chcete-li požádat o licenci, musíte odsouhlasit Dohodu o vyhodnocování softwaru orlu a Zásady ochrany osobních údajů."
   },
   {
     "id": "api.license.request-trial.bad-request",
@@ -5662,43 +5662,43 @@
   },
   {
     "id": "api.upgrade_to_enterprise_status.signature.app_error",
-    "translation": "Mattermost nemohl být aktualizován na Enterprise edici. Digitální podpis staženého souboru nemohl být ověřen."
+    "translation": "orlu nemohl být aktualizován na Enterprise edici. Digitální podpis staženého souboru nemohl být ověřen."
   },
   {
     "id": "api.upgrade_to_enterprise_status.app_error",
-    "translation": "Mattermost nemohl být aktualizován na Enterprise edici."
+    "translation": "orlu nemohl být aktualizován na Enterprise edici."
   },
   {
     "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
-    "translation": "Nepodařilo se aktualizovat Mattermost na Enterprise edici. Toto vylepšení funguje pouze na Linuxových systémech s architekturou x86-64."
+    "translation": "Nepodařilo se aktualizovat orlu na Enterprise edici. Toto vylepšení funguje pouze na Linuxových systémech s architekturou x86-64."
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "Nepodařilo se aktualizovat Mattermost na Enterprise edici. Systémový uživatel {{.MattermostUsername}} nemá oprávnění zápisu do patřičného binárního souboru. Systémový administrátor může upravit oprávnění k souboru spuštěním následujícího příkazu na serveru, kde je Mattermost instalován:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nPo změně oprávnění se pokuste provést aktualizaci Mattermostu ještě jednou. Poté, co bude aktualizace dokončena a server restartován, nezapomeňte vrátit oprávnění k souboru na původní hodnotu:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "Nepodařilo se aktualizovat orlu na Enterprise edici. Systémový uživatel {{.MattermostUsername}} nemá oprávnění zápisu do patřičného binárního souboru. Systémový administrátor může upravit oprávnění k souboru spuštěním následujícího příkazu na serveru, kde je orlu instalován:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nPo změně oprávnění se pokuste provést aktualizaci Mattermostu ještě jednou. Poté, co bude aktualizace dokončena a server restartován, nezapomeňte vrátit oprávnění k souboru na původní hodnotu:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "Nepodařilo se aktualizovat Mattermost na Enterprise edici. Systémový uživatel {{.MattermostUsername}} nemá oprávnění zápisu do patřičného binárního souboru. Systémový administrátor může upravit oprávnění k souboru spuštěním následujícího příkazu na serveru, kde je Mattermost instalován:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nPo změně oprávnění se pokuste provést aktualizaci Mattermostu ještě jednou. Poté, co bude aktualizace dokončena a server restartován, nezapomeňte vrátit oprávnění k souboru na původní hodnotu:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "Nepodařilo se aktualizovat orlu na Enterprise edici. Systémový uživatel {{.MattermostUsername}} nemá oprávnění zápisu do patřičného binárního souboru. Systémový administrátor může upravit oprávnění k souboru spuštěním následujícího příkazu na serveru, kde je orlu instalován:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nPo změně oprávnění se pokuste provést aktualizaci Mattermostu ještě jednou. Poté, co bude aktualizace dokončena a server restartován, nezapomeňte vrátit oprávnění k souboru na původní hodnotu:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "Nepodařilo se aktualizovat Mattermost na Enterprise edici. Systémový uživatel {{.MattermostUsername}} nemá oprávnění zápisu do patřičného binárního souboru. Systémový administrátor může upravit oprávnění k souboru spuštěním následujícího příkazu na serveru, kde je Mattermost instalován:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nPo změně oprávnění se pokuste provést aktualizaci Mattermostu ještě jednou. Poté, co bude aktualizace dokončena a server restartován, nezapomeňte vrátit oprávnění k souboru na původní hodnotu:\n\n```\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "Nepodařilo se aktualizovat orlu na Enterprise edici. Systémový uživatel {{.MattermostUsername}} nemá oprávnění zápisu do patřičného binárního souboru. Systémový administrátor může upravit oprávnění k souboru spuštěním následujícího příkazu na serveru, kde je orlu instalován:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nPo změně oprávnění se pokuste provést aktualizaci Mattermostu ještě jednou. Poté, co bude aktualizace dokončena a server restartován, nezapomeňte vrátit oprávnění k souboru na původní hodnotu:\n\n```\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
-    "translation": "Mattermost nemohl být aktualizován na Enterprise edici."
+    "translation": "orlu nemohl být aktualizován na Enterprise edici."
   },
   {
     "id": "api.upgrade_to_enterprise.app_error",
-    "translation": "Aktualizace na Mattermost Enterprise edici již běží."
+    "translation": "Aktualizace na orlu Enterprise edici již běží."
   },
   {
     "id": "api.upgrade_to_enterprise.already-enterprise.app_error",
-    "translation": "Nelze provést aktualizaci, protože již využíváte Mattermost Enterprise edici."
+    "translation": "Nelze provést aktualizaci, protože již využíváte orlu Enterprise edici."
   },
   {
     "id": "api.upgrade_to_enterprise.already-done.app_error",
-    "translation": "Již jste upgradovali na Mattermost Enterprise Edition. Prosím, restartujte server, aby byl upgrade dokončen."
+    "translation": "Již jste upgradovali na orlu Enterprise Edition. Prosím, restartujte server, aby byl upgrade dokončen."
   },
   {
     "id": "api.team.add_team_member.invalid_body.app_error",
@@ -6470,7 +6470,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "Přijmout pozvánku z externí instance Mattermost"
+    "translation": "Přijmout pozvánku z externí instance orlu"
   },
   {
     "id": "api.command_remote.accept_invitation",
@@ -6526,7 +6526,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "Pozvěte zabezpečená připojení pro komunikaci mezi instancemi Mattermost."
+    "translation": "Pozvěte zabezpečená připojení pro komunikaci mezi instancemi orlu."
   },
   {
     "id": "api.command_marketplace.unsupported.app_error",
@@ -6550,7 +6550,7 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Tento prohlížeč již Mattermost nepodporuje"
+    "translation": "Tento prohlížeč již orlu nepodporuje"
   },
   {
     "id": "web.incoming_webhook.channel_locked.app_error",
@@ -6606,7 +6606,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "Externímu správci systému Mattermost odešlete následující pozvánku zašifrovanou 256bitovým algoritmem AES spolu s heslem. K přijetí pozvánky použije příkaz `{{.Command}}` s lomítkem.\n\n```\n{{.Invitation}}\n```\n\n**Zajistěte, aby zabezpečené připojení mohlo přistupovat k vaší instanci Mattermostu prostřednictvím** {{.SiteURL}}"
+    "translation": "Externímu správci systému orlu odešlete následující pozvánku zašifrovanou 256bitovým algoritmem AES spolu s heslem. K přijetí pozvánky použije příkaz `{{.Command}}` s lomítkem.\n\n```\n{{.Invitation}}\n```\n\n**Zajistěte, aby zabezpečené připojení mohlo přistupovat k vaší instanci Mattermostu prostřednictvím** {{.SiteURL}}"
   },
   {
     "id": "api.command_remote.invite_password.hint",
@@ -6638,7 +6638,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost je open source platforma pro bezpečnou komunikaci, spolupráci a orchestraci práce napříč nástroji a týmy.\nMattermost obsahuje dva klíčové nástroje:\n\n**Kanály** - Zůstaňte ve spojení se svým týmem prostřednictvím zpráv 1:1 a skupinových zpráv.\n**[Playbooks](/playbooks)** - Vytvářejte a konfigurujte opakovatelné procesy k dosažení konkrétních a předvídatelných výsledků.\n\n[Zobrazit dokumentaci a průvodce]({{.HelpLink}})"
+    "translation": "orlu je open source platforma pro bezpečnou komunikaci, spolupráci a orchestraci práce napříč nástroji a týmy.\norlu obsahuje dva klíčové nástroje:\n\n**Kanály** - Zůstaňte ve spojení se svým týmem prostřednictvím zpráv 1:1 a skupinových zpráv.\n**[Playbooks](/playbooks)** - Vytvářejte a konfigurujte opakovatelné procesy k dosažení konkrétních a předvídatelných výsledků.\n\n[Zobrazit dokumentaci a průvodce]({{.HelpLink}})"
   },
   {
     "id": "api.command_custom_status.clear.app_error",
@@ -6898,7 +6898,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "Pozve externí instanci Mattermost do aktuálního sdíleného kanálu"
+    "translation": "Pozve externí instanci orlu do aktuálního sdíleného kanálu"
   },
   {
     "id": "api.command_share.missing_action",
@@ -7198,7 +7198,7 @@
   },
   {
     "id": "api.templates.email_footer_v2",
-    "translation": "© 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
+    "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
   },
   {
     "id": "api.templates.invite_body.title.reminder",
@@ -7206,7 +7206,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost je flexibilní, open source platforma pro zasílání zpráv, která umožňuje bezpečnou týmovou spolupráci."
+    "translation": "orlu je flexibilní, open source platforma pro zasílání zpráv, která umožňuje bezpečnou týmovou spolupráci."
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -7214,7 +7214,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Co je Mattermost?"
+    "translation": "Co je orlu?"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -7374,7 +7374,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "Platnost vaší licence {{.SkuName}} pro <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> vyprší za {{.Days}} dní. Doufáme, že si užíváte bezpečnou spolupráci pro kritické úkoly, kterou Mattermost umožňuje."
+    "translation": "Platnost vaší licence {{.SkuName}} pro <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> vyprší za {{.Days}} dní. Doufáme, že si užíváte bezpečnou spolupráci pro kritické úkoly, kterou orlu umožňuje."
   },
   {
     "id": "api.templates.welcome_body.subTitle2",
@@ -7386,7 +7386,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "Vaše předplatné služby Mattermost čeká na obnovení"
+    "translation": "Vaše předplatné služby orlu čeká na obnovení"
   },
   {
     "id": "api.templates.questions_footer.title",
@@ -7554,7 +7554,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Otevřít Mattermost"
+    "translation": "Otevřít orlu"
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -7662,7 +7662,7 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Otevřít Mattermost"
+    "translation": "Otevřít orlu"
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -7670,7 +7670,7 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Stáhněte si aplikaci Mattermost"
+    "translation": "Stáhněte si aplikaci orlu"
   },
   {
     "id": "api.templates.ip_filters_changed_footer.send_an_email_to",
@@ -8054,7 +8054,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Přihlášení do Mattermost"
+    "translation": "Přihlášení do orlu"
   },
   {
     "id": "app.channel.gm_conversion_set_categories.delete_all.error",
@@ -9604,7 +9604,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Stáhněte si aplikaci Mattermost nebo použijte podporovaný prohlížeč pro lepší zážitek."
+    "translation": "Stáhněte si aplikaci orlu nebo použijte podporovaný prohlížeč pro lepší zážitek."
   },
   {
     "id": "model.config.is_valid.storage_class.app_error",
@@ -11288,7 +11288,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Tento e-mail vám byl zaslán, protože někdo požádal o přihlašovací odkaz do Mattermost. Pokud jste o něj nežádali, můžete tento e-mail bez obav ignorovat."
+    "translation": "Tento e-mail vám byl zaslán, protože někdo požádal o přihlašovací odkaz do orlu. Pokud jste o něj nežádali, můžete tento e-mail bez obav ignorovat."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -11300,7 +11300,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Přihlášení do Mattermost"
+    "translation": "Přihlášení do orlu"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -11308,7 +11308,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Obraťte se na odborníka Mattermost</a>, který vám pomůže s plány a možnostmi obnovení."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Obraťte se na odborníka orlu</a>, který vám pomůže s plány a možnostmi obnovení."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -11320,7 +11320,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Platnost vaší licence Mattermost vypršela"
+    "translation": "Platnost vaší licence orlu vypršela"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -11328,7 +11328,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Obnovte prosím svou licenci nyní, abyste mohli nadále využívat všechny možnosti Mattermost."
+    "translation": "Obnovte prosím svou licenci nyní, abyste mohli nadále využívat všechny možnosti orlu."
   },
   {
     "id": "api.templates.user_access_token_rotated_body.info",
@@ -12290,7 +12290,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Přímé stahování exportů je k dispozici pouze v Mattermost Cloud."
+    "translation": "Přímé stahování exportů je k dispozici pouze v orlu Cloud."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -13570,7 +13570,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Váš účet ještě není plně nastaven. Přihlaste se prosím nejprve do Mattermost přes web nebo desktopovou aplikaci."
+    "translation": "Váš účet ještě není plně nastaven. Přihlaste se prosím nejprve do orlu přes web nebo desktopovou aplikaci."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -13942,7 +13942,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "Typ obrázkové proxy 'atmos/camo' byl v Mattermost v12.0 odstraněn. Nastavte ImageProxySettings.ImageProxyType na 'local', nebo nastavte ImageProxySettings.Enable na false a obrázkovou proxy tím zakažte."
+    "translation": "Typ obrázkové proxy 'atmos/camo' byl v orlu v12.0 odstraněn. Nastavte ImageProxySettings.ImageProxyType na 'local', nebo nastavte ImageProxySettings.Enable na false a obrázkovou proxy tím zakažte."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -14722,7 +14722,7 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com je testovací push proxy Mattermost. Nemá žádnou smlouvu o úrovni služeb (SLA), má omezenou propustnost a není určena pro produkční provoz. Doručování oznámení push do mobilních zařízení bude nespolehlivé pro cokoli nad rámec testování v malém měřítku."
+    "translation": "push-test.mattermost.com je testovací push proxy orlu. Nemá žádnou smlouvu o úrovni služeb (SLA), má omezenou propustnost a není určena pro produkční provoz. Doručování oznámení push do mobilních zařízení bude nespolehlivé pro cokoli nad rámec testování v malém měřítku."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
@@ -14750,7 +14750,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Provozujte Mattermost přes HTTPS a aktualizujte SiteURL na adresu https://."
+    "translation": "Provozujte orlu přes HTTPS a aktualizujte SiteURL na adresu https://."
   },
   {
     "id": "health.rule.site_url_http.title",
