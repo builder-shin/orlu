@@ -3,19 +3,9 @@
 
 import {StyleSheet, type TextStyle} from 'react-native';
 
-// type FontFamilies = 'OpenSans' | 'Metropolis';
 export type FontTypes = 'Heading' | 'Body';
 export type FontStyles = 'SemiBold' | 'Regular' | 'Light';
 export type FontSizes = 25 | 50 | 75 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 1000 | 1200;
-
-const fontFamily = StyleSheet.create({
-    OpenSans: {
-        fontFamily: 'OpenSans',
-    },
-    Metropolis: {
-        fontFamily: 'Metropolis',
-    },
-});
 
 const fontStyle = StyleSheet.create({
     SemiBold: {
@@ -105,29 +95,12 @@ export const typography = (
         style = type === 'Heading' ? 'SemiBold' : 'Regular';
     }
 
-    const font = type === 'Heading' && size > 100 ? fontFamily.Metropolis : fontFamily.OpenSans;
-
-    const typeStyle = {
-        ...font,
+    // The font file (e.g. Pretendard-SemiBold) is picked by name because
+    // Android does not support font-weight strings for custom fonts and
+    // iOS resolves the same name through the font's PostScript name
+    return {
+        fontFamily: `Pretendard-${style}`,
         ...fontSize[size],
         ...fontStyle[style],
     };
-
-    /*
-     * Use the appropriate font-file (i.e. OpenSans-SemiBold)
-     * This switch statement can be removed when Android supports font-weight strings
-     */
-    switch (typeStyle.fontWeight) {
-        case '300':
-            typeStyle.fontFamily = `${typeStyle.fontFamily}-${style}`;
-            break;
-        case '400':
-            typeStyle.fontFamily = `${typeStyle.fontFamily}`;
-            break;
-        case '600':
-            typeStyle.fontFamily = `${typeStyle.fontFamily}-${style}`;
-            break;
-    }
-
-    return typeStyle;
 };

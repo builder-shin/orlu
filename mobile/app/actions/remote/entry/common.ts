@@ -173,7 +173,7 @@ const entryRest = async (serverUrl: string, teamId?: string, channelId?: string,
             chData = await fetchMyChannelsForTeam(serverUrl, initialTeamId, false, lastDisconnectedAt, true, false, isCRTEnabled, groupLabel);
         }
 
-        initialChannelId = await entryInitialChannelId(database, initialChannelId, teamId, initialTeamId, meData?.user?.locale || '', chData?.channels, chData?.memberships);
+        initialChannelId = await entryInitialChannelId(database, initialChannelId, teamId, initialTeamId, meData?.user?.locale || DEFAULT_LOCALE, chData?.channels, chData?.memberships);
 
         const initialTeamData = initialTeamId ? {
             teams: teamData.teams?.filter((t) => t.id === initialTeamId),

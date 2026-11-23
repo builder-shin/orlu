@@ -8,7 +8,7 @@ import {createIntl} from 'react-intl';
 import {addMembersToChannel} from '@actions/remote/channel';
 import {addUsersToTeam, getTeamMembersByIds, sendEmailInvitesToTeam, sendGuestEmailInvitesToTeam} from '@actions/remote/team';
 import {ServerErrors} from '@constants';
-import {DEFAULT_LOCALE, getTranslations} from '@i18n';
+import {getTranslations} from '@i18n';
 import TestHelper from '@test/test_helper';
 
 import {sendGuestInvites, sendMembersInvites} from './actions';
@@ -22,8 +22,8 @@ const mockGetTeamMembersByIds = jest.mocked(getTeamMembersByIds);
 const mockSendEmailInvitesToTeam = jest.mocked(sendEmailInvitesToTeam);
 const mockSendGuestEmailInvitesToTeam = jest.mocked(sendGuestEmailInvitesToTeam);
 
-const translations = getTranslations(DEFAULT_LOCALE);
-const intl = createIntl({locale: DEFAULT_LOCALE, messages: translations});
+const translations = getTranslations('en');
+const intl = createIntl({locale: 'en', messages: translations});
 
 describe('actions', () => {
     const serverUrl = 'https://test.server.com';

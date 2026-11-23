@@ -72,7 +72,7 @@ struct FloatingTextField: View {
       }
       ZStack(alignment: .topLeading) {
         Text(text)
-          .font(Font.custom("OpenSans", size: 16))
+          .font(Font.custom("Pretendard-Regular", size: 16))
           .foregroundColor(.clear)
           .background(GeometryReader {
             Color.clear.preference(key: ViewHeightKey.self, value: $0.frame(in: .local).size.height + 32)
@@ -86,7 +86,7 @@ struct FloatingTextField: View {
           })
           .accentColor(.accentColor)
           .padding(.horizontal, 10)
-          .font(Font.custom("OpenSans", size: 16))
+          .font(Font.custom("Pretendard-Regular", size: 16))
           .foregroundColor(Color.theme.centerChannelColor)
           .multilineTextAlignment(.leading)
           .frame(minHeight: 104)
@@ -98,7 +98,7 @@ struct FloatingTextField: View {
         Text(placeholderText)
           .foregroundColor(focusedColor)
           .font(
-            Font.custom("OpenSans", size: shouldPlaceholderMove ? 10 : 16))
+            Font.custom("Pretendard-Regular", size: shouldPlaceholderMove ? 10 : 16))
           .padding(
             shouldPlaceholderMove ?
             EdgeInsets(top: 0, leading: 5, bottom: 0, trailing: 5) :

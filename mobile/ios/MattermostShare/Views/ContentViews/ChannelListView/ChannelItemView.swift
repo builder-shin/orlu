@@ -29,12 +29,12 @@ struct ChannelItemView: View {
           Text(channel.displayName)
             .lineLimit(1)
             .foregroundColor(Color.theme.centerChannelColor)
-            .font(Font.custom("OpenSans", size: 16))
+            .font(Font.custom("Pretendard-Regular", size: 16))
           if (!(channel.teamName?.isEmpty ?? true)) {
             Text(channel.teamName!)
               .lineLimit(1)
               .foregroundColor(Color.theme.centerChannelColor.opacity(0.64))
-              .font(Font.custom("OpenSans", size: 12))
+              .font(Font.custom("Pretendard-Regular", size: 12))
           }
         }
         Spacer()

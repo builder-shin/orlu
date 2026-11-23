@@ -25,13 +25,13 @@ struct AttachmentInfoView: View {
         Text(attachment.fileName)
           .foregroundColor(Color.theme.centerChannelColor)
           .lineLimit(1)
-          .font(Font.custom("OpenSans-SemiBold", size: 16))
+          .font(Font.custom("Pretendard-SemiBold", size: 16))
           .frame(maxWidth: .infinity, alignment: .leading)
         
         Text("\(attachment.fileUrl.pathExtension.uppercased()) \(attachment.formattedFileSize)")
           .foregroundColor(Color.theme.centerChannelColor.opacity(0.64))
           .lineLimit(1)
-          .font(Font.custom("OpenSans", size: 12))
+          .font(Font.custom("Pretendard-Regular", size: 12))
           .frame(maxWidth: .infinity, alignment: .leading)
       }
       .frame(maxWidth: .infinity, alignment: .leading)

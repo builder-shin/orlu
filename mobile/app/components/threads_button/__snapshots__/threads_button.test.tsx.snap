@@ -90,7 +90,7 @@ exports[`Thread item in the channel list Threads Component should match snapshot
             "flex": 1,
           },
           {
-            "fontFamily": "OpenSans",
+            "fontFamily": "Pretendard-Regular",
             "fontSize": 16,
             "fontWeight": "400",
             "lineHeight": 24,
@@ -202,7 +202,7 @@ exports[`Thread item in the channel list Threads Component should match snapshot
             "flex": 1,
           },
           {
-            "fontFamily": "OpenSans",
+            "fontFamily": "Pretendard-Regular",
             "fontSize": 16,
             "fontWeight": "400",
             "lineHeight": 24,

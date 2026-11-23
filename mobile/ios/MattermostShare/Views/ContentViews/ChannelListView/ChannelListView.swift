@@ -20,7 +20,7 @@ struct ChannelListView: View {
             NSLocalizedString("mobile.channel_list.recent", value: "Recent", comment: "")
               .uppercased()
           )
-          .font(Font.custom("OpenSans-SemiBold", size: 12))
+          .font(Font.custom("Pretendard-SemiBold", size: 12))
           .foregroundColor(Color.theme.centerChannelColor.opacity(0.64))
           Spacer()
         }

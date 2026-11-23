@@ -522,7 +522,7 @@ exports[`components/channel_list_row should show no results 1`] = `
           style={
             {
               "color": "#3f4350",
-              "fontFamily": "Metropolis-SemiBold",
+              "fontFamily": "Pretendard-SemiBold",
               "fontSize": 20,
               "fontWeight": "600",
               "lineHeight": 28,
@@ -537,7 +537,7 @@ exports[`components/channel_list_row should show no results 1`] = `
           style={
             {
               "color": "rgba(63,67,80,0.72)",
-              "fontFamily": "OpenSans",
+              "fontFamily": "Pretendard-Regular",
               "fontSize": 16,
               "fontWeight": "400",
               "lineHeight": 24,
@@ -677,7 +677,7 @@ exports[`components/channel_list_row should show results and tutorial 1`] = `
             style={
               {
                 "color": "#3f4350",
-                "fontFamily": "OpenSans-SemiBold",
+                "fontFamily": "Pretendard-SemiBold",
                 "fontSize": 12,
                 "fontWeight": "600",
                 "lineHeight": 16,
@@ -850,7 +850,7 @@ exports[`components/channel_list_row should show results and tutorial 1`] = `
                     "color": "#3f4350",
                     "flex": 0,
                     "flexShrink": 1,
-                    "fontFamily": "OpenSans",
+                    "fontFamily": "Pretendard-Regular",
                     "fontSize": 16,
                     "fontWeight": "400",
                     "lineHeight": 24,
@@ -1036,7 +1036,7 @@ exports[`components/channel_list_row should show results no tutorial 1`] = `
             style={
               {
                 "color": "#3f4350",
-                "fontFamily": "OpenSans-SemiBold",
+                "fontFamily": "Pretendard-SemiBold",
                 "fontSize": 12,
                 "fontWeight": "600",
                 "lineHeight": 16,
@@ -1209,7 +1209,7 @@ exports[`components/channel_list_row should show results no tutorial 1`] = `
                     "color": "#3f4350",
                     "flex": 0,
                     "flexShrink": 1,
-                    "fontFamily": "OpenSans",
+                    "fontFamily": "Pretendard-Regular",
                     "fontSize": 16,
                     "fontWeight": "400",
                     "lineHeight": 24,
@@ -1433,7 +1433,7 @@ exports[`components/channel_list_row should show results no tutorial 2 users 1`]
             style={
               {
                 "color": "#3f4350",
-                "fontFamily": "OpenSans-SemiBold",
+                "fontFamily": "Pretendard-SemiBold",
                 "fontSize": 12,
                 "fontWeight": "600",
                 "lineHeight": 16,
@@ -1606,7 +1606,7 @@ exports[`components/channel_list_row should show results no tutorial 2 users 1`]
                     "color": "#3f4350",
                     "flex": 0,
                     "flexShrink": 1,
-                    "fontFamily": "OpenSans",
+                    "fontFamily": "Pretendard-Regular",
                     "fontSize": 16,
                     "fontWeight": "400",
                     "lineHeight": 24,
@@ -1690,7 +1690,7 @@ exports[`components/channel_list_row should show results no tutorial 2 users 1`]
             style={
               {
                 "color": "#3f4350",
-                "fontFamily": "OpenSans-SemiBold",
+                "fontFamily": "Pretendard-SemiBold",
                 "fontSize": 12,
                 "fontWeight": "600",
                 "lineHeight": 16,
@@ -1863,7 +1863,7 @@ exports[`components/channel_list_row should show results no tutorial 2 users 1`]
                     "color": "#3f4350",
                     "flex": 0,
                     "flexShrink": 1,
-                    "fontFamily": "OpenSans",
+                    "fontFamily": "Pretendard-Regular",
                     "fontSize": 16,
                     "fontWeight": "400",
                     "lineHeight": 24,

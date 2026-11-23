@@ -37,7 +37,7 @@ struct InitialView: View {
     let appearance = UINavigationBarAppearance()
     appearance.configureWithTransparentBackground()
 
-    appearance.titleTextAttributes = [.foregroundColor: UIColor(.white), .font: UIFont(name: "Metropolis-SemiBold", size: 18) as Any]
+    appearance.titleTextAttributes = [.foregroundColor: UIColor(.white), .font: UIFont(name: "Pretendard-SemiBold", size: 18) as Any]
     appearance.backgroundColor = UIColor(Color.theme.sidebarBg)
     UINavigationBar.appearance().standardAppearance = appearance
     UINavigationBar.appearance().scrollEdgeAppearance = appearance
@@ -60,13 +60,13 @@ struct InitialView: View {
             value: "Sharing unavailable",
             comment: ""
           ))
-          .font(Font.custom("Metropolis-SemiBold", size: 20))
+          .font(Font.custom("Pretendard-SemiBold", size: 20))
           .foregroundColor(Color.theme.centerChannelColor)
           Text(NSLocalizedString("extension.zero_persistence_servers.description",
             value: "Sharing is unavailable because this server is configured in zero persistence mode.",
             comment: ""
           ))
-          .font(Font.custom("OpenSans", size: 16))
+          .font(Font.custom("Pretendard-Regular", size: 16))
           .foregroundColor(Color.theme.centerChannelColor.opacity(0.72))
           .multilineTextAlignment(.center)
         }

@@ -90,7 +90,7 @@ exports[`components/integration_selector/channel_list_row should match snapshot 
                 },
                 {
                   "color": "#3f4350",
-                  "fontFamily": "OpenSans",
+                  "fontFamily": "Pretendard-Regular",
                   "fontSize": 16,
                   "fontWeight": "400",
                   "lineHeight": 24,
@@ -110,7 +110,7 @@ exports[`components/integration_selector/channel_list_row should match snapshot 
             style={
               {
                 "color": "#3f4350",
-                "fontFamily": "OpenSans",
+                "fontFamily": "Pretendard-Regular",
                 "fontSize": 16,
                 "fontWeight": "400",
                 "lineHeight": 24,
@@ -218,7 +218,7 @@ exports[`components/integration_selector/channel_list_row should match snapshot 
                 },
                 {
                   "color": "#3f4350",
-                  "fontFamily": "OpenSans",
+                  "fontFamily": "Pretendard-Regular",
                   "fontSize": 16,
                   "fontWeight": "400",
                   "lineHeight": 24,
@@ -238,7 +238,7 @@ exports[`components/integration_selector/channel_list_row should match snapshot 
             style={
               {
                 "color": "#3f4350",
-                "fontFamily": "OpenSans",
+                "fontFamily": "Pretendard-Regular",
                 "fontSize": 16,
                 "fontWeight": "400",
                 "lineHeight": 24,
@@ -346,7 +346,7 @@ exports[`components/integration_selector/channel_list_row should match snapshot 
                 },
                 {
                   "color": "#3f4350",
-                  "fontFamily": "OpenSans",
+                  "fontFamily": "Pretendard-Regular",
                   "fontSize": 16,
                   "fontWeight": "400",
                   "lineHeight": 24,
@@ -366,7 +366,7 @@ exports[`components/integration_selector/channel_list_row should match snapshot 
             style={
               {
                 "color": "#3f4350",
-                "fontFamily": "OpenSans",
+                "fontFamily": "Pretendard-Regular",
                 "fontSize": 16,
                 "fontWeight": "400",
                 "lineHeight": 24,
@@ -474,7 +474,7 @@ exports[`components/integration_selector/channel_list_row should match snapshot 
                 },
                 {
                   "color": "#3f4350",
-                  "fontFamily": "OpenSans",
+                  "fontFamily": "Pretendard-Regular",
                   "fontSize": 16,
                   "fontWeight": "400",
                   "lineHeight": 24,
@@ -494,7 +494,7 @@ exports[`components/integration_selector/channel_list_row should match snapshot 
             style={
               {
                 "color": "#3f4350",
-                "fontFamily": "OpenSans",
+                "fontFamily": "Pretendard-Regular",
                 "fontSize": 16,
                 "fontWeight": "400",
                 "lineHeight": 24,
@@ -602,7 +602,7 @@ exports[`components/integration_selector/channel_list_row should match snapshot 
                 },
                 {
                   "color": "#3f4350",
-                  "fontFamily": "OpenSans",
+                  "fontFamily": "Pretendard-Regular",
                   "fontSize": 16,
                   "fontWeight": "400",
                   "lineHeight": 24,
@@ -622,7 +622,7 @@ exports[`components/integration_selector/channel_list_row should match snapshot 
             style={
               {
                 "color": "#3f4350",
-                "fontFamily": "OpenSans",
+                "fontFamily": "Pretendard-Regular",
                 "fontSize": 16,
                 "fontWeight": "400",
                 "lineHeight": 24,

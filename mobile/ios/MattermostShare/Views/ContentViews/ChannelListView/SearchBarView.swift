@@ -65,13 +65,13 @@ struct SearchBarView: View {
             NSLocalizedString("mobile.post.cancel", value: "Cancel", comment: "")
           )
           .foregroundColor(Color.theme.centerChannelColor)
-          .font(Font.custom("OpenSans", size: 14))
+          .font(Font.custom("Pretendard-Regular", size: 14))
         }
         .transition(.move(edge: .trailing))
         .animation(.linear(duration: 0.15))
       }
     }
-    .font(Font.custom("OpenSans", size: 16))
+    .font(Font.custom("Pretendard-Regular", size: 16))
   }
   
   func dismissKeyboard() {

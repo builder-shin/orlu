@@ -87,7 +87,7 @@ jest.mock('@utils/mattermost_managed', () => ({
 jest.mock('@utils/security', () => ({urlSafeBase64Encode: (url: string) => btoa(url)}));
 
 describe('Image utils', () => {
-    const intl = getIntlShape();
+    const intl = getIntlShape('en');
     beforeEach(() => {
         jest.clearAllMocks();
     });

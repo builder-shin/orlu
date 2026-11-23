@@ -370,7 +370,7 @@ exports[`Loading Error should match snapshot 1`] = `
     style={
       [
         {
-          "fontFamily": "Metropolis-SemiBold",
+          "fontFamily": "Pretendard-SemiBold",
           "fontSize": 20,
           "fontWeight": "600",
           "lineHeight": 28,
@@ -389,7 +389,7 @@ exports[`Loading Error should match snapshot 1`] = `
     style={
       [
         {
-          "fontFamily": "OpenSans",
+          "fontFamily": "Pretendard-Regular",
           "fontSize": 16,
           "fontWeight": "400",
           "lineHeight": 24,
@@ -497,7 +497,7 @@ exports[`Loading Error should match snapshot 1`] = `
               style={
                 {
                   "color": "#ffffff",
-                  "fontFamily": "OpenSans-SemiBold",
+                  "fontFamily": "Pretendard-SemiBold",
                   "fontSize": 16,
                   "fontWeight": "600",
                   "lineHeight": 24,

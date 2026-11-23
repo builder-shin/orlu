@@ -90,7 +90,7 @@ exports[`components/channel_list_row should be selected 1`] = `
           style={
             {
               "color": "#3f4350",
-              "fontFamily": "OpenSans",
+              "fontFamily": "Pretendard-Regular",
               "fontSize": 16,
               "fontWeight": "400",
               "lineHeight": 24,
@@ -107,7 +107,7 @@ exports[`components/channel_list_row should be selected 1`] = `
             {
               "color": "rgba(63,67,80,0.64)",
               "flexShrink": 1,
-              "fontFamily": "OpenSans",
+              "fontFamily": "Pretendard-Regular",
               "fontSize": 12,
               "fontWeight": "400",
               "lineHeight": 16,
@@ -235,7 +235,7 @@ exports[`components/channel_list_row should match snapshot with delete_at filled
           style={
             {
               "color": "#3f4350",
-              "fontFamily": "OpenSans",
+              "fontFamily": "Pretendard-Regular",
               "fontSize": 16,
               "fontWeight": "400",
               "lineHeight": 24,
@@ -341,7 +341,7 @@ exports[`components/channel_list_row should match snapshot with open channel ico
           style={
             {
               "color": "#3f4350",
-              "fontFamily": "OpenSans",
+              "fontFamily": "Pretendard-Regular",
               "fontSize": 16,
               "fontWeight": "400",
               "lineHeight": 24,
@@ -447,7 +447,7 @@ exports[`components/channel_list_row should match snapshot with private channel 
           style={
             {
               "color": "#3f4350",
-              "fontFamily": "OpenSans",
+              "fontFamily": "Pretendard-Regular",
               "fontSize": 16,
               "fontWeight": "400",
               "lineHeight": 24,
@@ -553,7 +553,7 @@ exports[`components/channel_list_row should match snapshot with purpose filled i
           style={
             {
               "color": "#3f4350",
-              "fontFamily": "OpenSans",
+              "fontFamily": "Pretendard-Regular",
               "fontSize": 16,
               "fontWeight": "400",
               "lineHeight": 24,
@@ -570,7 +570,7 @@ exports[`components/channel_list_row should match snapshot with purpose filled i
             {
               "color": "rgba(63,67,80,0.64)",
               "flexShrink": 1,
-              "fontFamily": "OpenSans",
+              "fontFamily": "Pretendard-Regular",
               "fontSize": 12,
               "fontWeight": "400",
               "lineHeight": 16,
@@ -675,7 +675,7 @@ exports[`components/channel_list_row should match snapshot with shared filled in
           style={
             {
               "color": "#3f4350",
-              "fontFamily": "OpenSans",
+              "fontFamily": "Pretendard-Regular",
               "fontSize": 16,
               "fontWeight": "400",
               "lineHeight": 24,

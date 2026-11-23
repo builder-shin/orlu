@@ -50,7 +50,7 @@ jest.mock('@mattermost/rnutils', () => ({
 
 describe('FilePickerUtil', () => {
     const mockUploadFiles = jest.fn();
-    const intl = getIntlShape();
+    const intl = getIntlShape('en');
     const originalSelect = Platform.select;
 
     let filePickerUtil: FilePickerUtil;

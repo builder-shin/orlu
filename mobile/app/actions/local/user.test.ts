@@ -150,17 +150,17 @@ describe('getCurrentUserLocale', () => {
         await operator.handleSystem({systems: [{id: SYSTEM_IDENTIFIERS.CURRENT_USER_ID, value: userWithoutLocale.id}], prepareRecordsOnly: false});
 
         const locale = await getCurrentUserLocale(serverUrl);
-        expect(locale).toBe('en');
+        expect(locale).toBe('ko');
     });
 
     it('should return DEFAULT_LOCALE when no user exists', async () => {
         const locale = await getCurrentUserLocale(serverUrl);
-        expect(locale).toBe('en');
+        expect(locale).toBe('ko');
     });
 
     it('should return DEFAULT_LOCALE when database not found', async () => {
         const locale = await getCurrentUserLocale('foo');
-        expect(locale).toBe('en');
+        expect(locale).toBe('ko');
     });
 });
 

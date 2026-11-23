@@ -116,7 +116,7 @@ describe('RemoveMarkdown', () => {
                 );
 
                 const style = getFlatStyle(screen.getByTestId('at_mention.testuser'));
-                expect(style.fontFamily).not.toBe('Metropolis-SemiBold');
+                expect(style.fontFamily).not.toBe('Pretendard-SemiBold');
                 expect(style.fontSize).toBe(baseStyle.fontSize);
 
                 unmount();

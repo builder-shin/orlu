@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     message: {
         color: '#FFFFFF',
         fontSize: 13,
-        fontFamily: 'OpenSans',
+        fontFamily: 'Pretendard-Regular',
     },
     titleContainer: {
         flex: 1,

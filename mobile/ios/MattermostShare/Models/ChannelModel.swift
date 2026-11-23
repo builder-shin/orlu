@@ -86,7 +86,7 @@ struct ChannelModel: Hashable, Codable, Identifiable {
           .fill(Color.theme.centerChannelColor.opacity(0.16))
           .frame(width: 20, height: 20)
         Text("\(memberCount ?? 0)")
-          .font(Font.custom("OpenSans-SemiBold", size: 12))
+          .font(Font.custom("Pretendard-SemiBold", size: 12))
           .foregroundColor(Color.theme.centerChannelColor)
       }
     }

@@ -37,10 +37,10 @@ export const getMarkdownTextStyles = makeStyleSheetFromTheme((theme: Theme) => {
 
     return {
         emph: {
-            fontFamily: 'OpenSans-Italic',
+            fontFamily: 'Pretendard-Regular',
         },
         strong: {
-            fontFamily: 'OpenSans-SemiBold',
+            fontFamily: 'Pretendard-SemiBold',
             fontWeight: '600',
         },
         del: {
@@ -48,7 +48,7 @@ export const getMarkdownTextStyles = makeStyleSheetFromTheme((theme: Theme) => {
         },
         link: {
             color: theme.linkColor,
-            fontFamily: 'OpenSans',
+            fontFamily: 'Pretendard-Regular',
         },
         heading1: {
             ...typography('Heading', 700),
@@ -101,15 +101,15 @@ export const getMarkdownTextStyles = makeStyleSheetFromTheme((theme: Theme) => {
             fontFamily: codeFont,
         },
         mention: {
-            fontFamily: 'OpenSans',
+            fontFamily: 'Pretendard-Regular',
             color: theme.linkColor,
         },
         error: {
-            fontFamily: 'OpenSans',
+            fontFamily: 'Pretendard-Regular',
             color: theme.errorTextColor,
         },
         table_header_row: {
-            fontFamily: 'OpenSans-Bold',
+            fontFamily: 'Pretendard-Bold',
         },
         mention_highlight: {
             color: theme.mentionHighlightLink,

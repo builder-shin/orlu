@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     },
     text: {
         color: '#FFF',
-        fontFamily: 'Open Sans',
+        fontFamily: 'Pretendard-Regular',
         fontSize: 16,
         fontStyle: 'normal',
         fontWeight: '400',

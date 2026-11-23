@@ -5,22 +5,22 @@ import {typography, type FontSizes, type FontStyles, type FontTypes} from './typ
 
 describe('Typography', () => {
     const testCases: Array<[FontTypes, FontSizes, FontStyles | undefined, string]> = [
-        ['Heading', 1200, 'SemiBold', 'Metropolis-SemiBold'],
-        ['Heading', 1000, 'Regular', 'Metropolis'],
-        ['Heading', 900, 'Regular', 'Metropolis'],
-        ['Heading', 800, 'Light', 'Metropolis-Light'],
-        ['Heading', 700, 'Regular', 'Metropolis'],
-        ['Heading', 600, 'Regular', 'Metropolis'],
-        ['Heading', 600, undefined, 'Metropolis-SemiBold'],
-        ['Body', 500, 'Regular', 'OpenSans'],
-        ['Body', 400, 'Regular', 'OpenSans'],
-        ['Body', 300, 'Light', 'OpenSans-Light'],
-        ['Body', 200, 'SemiBold', 'OpenSans-SemiBold'],
-        ['Body', 100, 'Light', 'OpenSans-Light'],
-        ['Body', 75, 'Regular', 'OpenSans'],
-        ['Body', 50, 'Regular', 'OpenSans'],
-        ['Body', 25, 'Light', 'OpenSans-Light'],
-        ['Body', 25, undefined, 'OpenSans'],
+        ['Heading', 1200, 'SemiBold', 'Pretendard-SemiBold'],
+        ['Heading', 1000, 'Regular', 'Pretendard-Regular'],
+        ['Heading', 900, 'Regular', 'Pretendard-Regular'],
+        ['Heading', 800, 'Light', 'Pretendard-Light'],
+        ['Heading', 700, 'Regular', 'Pretendard-Regular'],
+        ['Heading', 600, 'Regular', 'Pretendard-Regular'],
+        ['Heading', 600, undefined, 'Pretendard-SemiBold'],
+        ['Body', 500, 'Regular', 'Pretendard-Regular'],
+        ['Body', 400, 'Regular', 'Pretendard-Regular'],
+        ['Body', 300, 'Light', 'Pretendard-Light'],
+        ['Body', 200, 'SemiBold', 'Pretendard-SemiBold'],
+        ['Body', 100, 'Light', 'Pretendard-Light'],
+        ['Body', 75, 'Regular', 'Pretendard-Regular'],
+        ['Body', 50, 'Regular', 'Pretendard-Regular'],
+        ['Body', 25, 'Light', 'Pretendard-Light'],
+        ['Body', 25, undefined, 'Pretendard-Regular'],
     ];
 
     testCases.forEach(([type, size, style, expectedFontFamily]) => {
