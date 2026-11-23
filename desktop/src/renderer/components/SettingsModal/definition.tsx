@@ -347,7 +347,7 @@ const definition: (intl: IntlShape) => Promise<SettingsDefinition> = async (intl
                         placeholder: (
                             <FormattedMessage
                                 id='renderer.components.settingsPage.appLanguage.placeholder'
-                                defaultMessage='Use system default'
+                                defaultMessage='Korean (default)'
                             />
                         ),
                         options: await getLanguages(window.desktop.getAvailableLanguages),

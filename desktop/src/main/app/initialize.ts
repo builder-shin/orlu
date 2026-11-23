@@ -493,10 +493,9 @@ async function initializeAfterAppReady() {
 
     // needs to be done after app ready
     // must be done before update menu
-    if (Config.appLanguage) {
-        i18nManager.setLocale(Config.appLanguage);
-    } else if (!i18nManager.setLocale(app.getLocale())) {
-        i18nManager.setLocale(app.getLocaleCountryCode());
+    // Korean unless the user picked English; unsupported stored values keep the Korean default
+    if (!i18nManager.setLocale(Config.appLanguage || 'ko')) {
+        i18nManager.setLocale('ko');
     }
 
     MenuManager.refreshMenu();

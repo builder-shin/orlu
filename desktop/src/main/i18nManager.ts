@@ -19,11 +19,15 @@ export function localizeMessage(s: string, defaultString = '', values: any = {})
 
 const log = new Logger('i18nManager');
 
+// Only these languages are offered; Korean is the default.
+const SUPPORTED_LANGUAGES = ['ko', 'en'];
+const DEFAULT_LANGUAGE = 'ko';
+
 export class I18nManager {
     currentLanguage: Language;
 
     constructor() {
-        this.currentLanguage = this.getLanguages().en;
+        this.currentLanguage = this.getLanguages()[DEFAULT_LANGUAGE];
 
         ipcMain.handle(GET_LANGUAGE_INFORMATION, this.getCurrentLanguage);
         ipcMain.handle(GET_AVAILABLE_LANGUAGES, this.getAvailableLanguages);
@@ -47,11 +51,11 @@ export class I18nManager {
     };
 
     getAvailableLanguages = () => {
-        return Object.keys(languages);
+        return SUPPORTED_LANGUAGES.filter((locale) => locale in languages);
     };
 
     isLanguageAvailable = (locale: string) => {
-        return Boolean(this.getLanguages()[locale]);
+        return SUPPORTED_LANGUAGES.includes(locale) && Boolean(this.getLanguages()[locale]);
     };
 
     getCurrentLanguage = () => {

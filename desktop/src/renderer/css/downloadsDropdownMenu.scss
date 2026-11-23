@@ -23,7 +23,7 @@
 body {
     margin: 0;
     background-color: transparent;
-    font-family: Open Sans;
+    font-family: var(--font-family);
     overflow: hidden;
     min-height: fit-content;
     width: 224px; // 200 + 12 + 12

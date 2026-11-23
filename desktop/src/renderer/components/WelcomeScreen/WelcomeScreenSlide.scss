@@ -14,7 +14,7 @@
 
     .WelcomeScreenSlide__title {
         color: var(--center-channel-color);
-        font-family: 'Metropolis';
+        font-family: var(--font-family);
         font-size: 64px;
         font-weight: 600;
         letter-spacing: -1.6px;
@@ -25,7 +25,7 @@
 
     .WelcomeScreenSlide__subtitle {
         color: rgba(var(--center-channel-color-rgb), 0.72);
-        font-family: Open Sans;
+        font-family: var(--font-family);
         font-size: 16px;
         font-weight: 400;
         line-height: 24px;

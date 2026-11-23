@@ -39,7 +39,7 @@
       display: block;
       cursor: pointer;
       color: rgba(var(--center-channel-color-rgb), 0.7);
-      font-family: "Open Sans", sans-serif;
+      font-family: var(--font-family);
       font-weight: 600;
       font-size: 12px;
       letter-spacing: -0.2px;
@@ -185,7 +185,7 @@
     color: white;
     font-size: 9px;
     padding: 0px 5px;
-    font-family: "Open Sans", sans-serif;
+    font-family: var(--font-family);
     font-weight: bold;
     letter-spacing: normal;
     -webkit-font-smoothing: auto;

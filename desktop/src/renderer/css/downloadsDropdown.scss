@@ -36,7 +36,7 @@
 body {
     margin: 0;
     background: transparent;
-    font-family: Open Sans;
+    font-family: var(--font-family);
     overflow: hidden;
 
     #app {
@@ -344,7 +344,7 @@ body {
 
                         .DownloadsDropdown__Update__Details__Title {
                             color: var(--center-channel-color);
-                            font-family: 'Open Sans';
+                            font-family: var(--font-family);
                             font-size: 12px;
                             font-style: normal;
                             font-weight: 600;

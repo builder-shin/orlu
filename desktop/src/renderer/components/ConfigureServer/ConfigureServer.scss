@@ -5,7 +5,7 @@
 .alternate-link {
     margin-left: auto;
     margin-bottom: 18px;
-    font-family: 'Open Sans';
+    font-family: var(--font-family);
 
     .alternate-link__message {
         color: var(--center-channel-color);
@@ -44,7 +44,7 @@
         display: flex;
         flex-direction: column;
         margin: auto;
-        font-family: 'Open Sans';
+        font-family: var(--font-family);
         width: 100%;
 
         .ConfigureServer__content {
@@ -70,7 +70,7 @@
                     margin-top: 24px;
                     margin-bottom: 20px;
                     color: var(--center-channel-color);
-                    font-family: 'Metropolis';
+                    font-family: var(--font-family);
                     font-size: 64px;
                     font-weight: 600;
                     letter-spacing: -0.05em;
@@ -141,7 +141,7 @@
 
                     .ConfigureServer__card-title {
                         color: var(--center-channel-color);
-                        font-family: 'Metropolis';
+                        font-family: var(--font-family);
                         font-size: 22px;
                         font-style: normal;
                         font-weight: 600;

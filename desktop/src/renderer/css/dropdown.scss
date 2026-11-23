@@ -6,7 +6,7 @@
 body {
     margin: 0;
     background-color: transparent;
-    font-family: Open Sans;
+    font-family: var(--font-family);
     overflow: hidden;
 }
 
@@ -81,7 +81,7 @@ body {
     display: flex;
     width: 100%;
     align-items: center;
-    font-family: Open Sans;
+    font-family: var(--font-family);
     cursor: pointer;
 
     &:not(.anyDragging):hover {
@@ -219,7 +219,7 @@ body {
     > span {
         letter-spacing: 0.02em;
         -webkit-font-smoothing: antialiased;
-        font-family: "Open Sans", sans-serif;
+        font-family: var(--font-family);
         line-height: 16px;
         padding: 0 2.5px;
         color: white;
