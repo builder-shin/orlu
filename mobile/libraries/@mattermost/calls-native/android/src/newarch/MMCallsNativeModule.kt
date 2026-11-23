@@ -1,4 +1,4 @@
-package com.orlu.callsnative
+package com.mattermost.callsnative
 
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext

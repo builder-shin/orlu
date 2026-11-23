@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import OrluShare, {type ShareExtensionDataToSend, type SharedItem} from '@orlu/rnshare';
+import OrluShare, {type ShareExtensionDataToSend, type SharedItem} from '@mattermost/rnshare';
 import {useEffect, useState} from 'react';
 import {BehaviorSubject} from 'rxjs';
 

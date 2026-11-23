@@ -32,7 +32,7 @@ module.exports = {
         'react-intl|@formatjs/[^/]+|intl-messageformat|@messageformat/[^/]+|' +
         'validator|' +
         'hast-util-from-selector|hastscript|property-information|hast-util-parse-selector|space-separated-tokens|comma-separated-tokens|zwitch|' +
-        '@orlu/calls|@orlu/rnutils|@orlu/hardware-keyboard|@orlu/rnshare|@orlu/secure-pdf-viewer|@orlu/compass-icons|' +
+        '@mattermost/calls|@mattermost/rnutils|@mattermost/hardware-keyboard|@mattermost/rnshare|@mattermost/secure-pdf-viewer|@mattermost/compass-icons|' +
         '@rneui/base|' +
         '@shopify/flash-list|' +
         'ratex-react-native)',

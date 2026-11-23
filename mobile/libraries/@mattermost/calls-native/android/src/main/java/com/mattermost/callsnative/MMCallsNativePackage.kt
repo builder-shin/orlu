@@ -1,4 +1,4 @@
-package com.orlu.callsnative
+package com.mattermost.callsnative
 
 import com.facebook.react.TurboReactPackage
 import com.facebook.react.bridge.NativeModule

@@ -20,7 +20,7 @@ import DatabaseManager from '@database/manager';
 import {PLAYBOOK_RUN_TYPES} from '@playbooks/constants/playbook_run';
 import {prepareCommonSystemValues} from '@queries/servers/system';
 
-import type {APIClientInterface} from '@orlu/react-native-network-client';
+import type {APIClientInterface} from '@mattermost/react-native-network-client';
 import type {Model, Query, Relation} from '@nozbe/watermelondb';
 import type PlaybookChecklistModel from '@playbooks/types/database/models/playbook_checklist';
 import type PlaybookChecklistItemModel from '@playbooks/types/database/models/playbook_checklist_item';
@@ -86,7 +86,7 @@ class TestHelperSingleton {
     }
 
     setupServerDatabase = async (url?: string) => {
-        const serverUrl = url || 'https://appv1.orlu.com';
+        const serverUrl = url || 'https://appv1.mattermost.com';
         await DatabaseManager.init([serverUrl]);
         const {database, operator} = DatabaseManager.serverDatabases[serverUrl]!;
 
@@ -198,7 +198,7 @@ class TestHelperSingleton {
 
     createClient = () => {
         const mockApiClient: APIClientInterface = {
-            baseUrl: 'https://community.orlu.com',
+            baseUrl: 'https://community.mattermost.com',
             delete: jest.fn(),
             head: jest.fn(),
             get: jest.fn(),

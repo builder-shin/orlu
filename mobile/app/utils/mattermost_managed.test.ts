@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import RNUtils from '@orlu/rnutils';
+import RNUtils from '@mattermost/rnutils';
 import {Platform} from 'react-native';
 
 import {
@@ -9,9 +9,9 @@ import {
     deleteIOSDatabase,
     renameIOSDatabase,
     deleteEntitiesFile,
-} from './orlu_managed';
+} from './mattermost_managed';
 
-jest.mock('@orlu/rnutils', () => ({
+jest.mock('@mattermost/rnutils', () => ({
     getConstants: jest.fn(),
     deleteDatabaseDirectory: jest.fn(),
     renameDatabase: jest.fn(),

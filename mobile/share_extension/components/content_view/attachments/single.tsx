@@ -12,7 +12,7 @@ import {isImage, isVideo} from '@utils/file';
 
 import SharedUploadItem from './shared_upload_item';
 
-import type {SharedItem} from '@orlu/rnshare';
+import type {SharedItem} from '@mattermost/rnshare';
 
 type Props = {
     file: SharedItem;

@@ -2,8 +2,8 @@
 // See LICENSE.txt for license information.
 
 import {PortalHost, PortalProvider} from '@gorhom/portal';
-import {Provider as EMMProvider} from '@orlu/react-native-emm';
-import RNUtils from '@orlu/rnutils';
+import {Provider as EMMProvider} from '@mattermost/react-native-emm';
+import RNUtils from '@mattermost/rnutils';
 import {Stack, useNavigationContainerRef} from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import {useCallback, useEffect, useMemo, useState} from 'react';

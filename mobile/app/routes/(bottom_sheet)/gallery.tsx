@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import RNUtils from '@orlu/rnutils';
+import RNUtils from '@mattermost/rnutils';
 import {useNavigation} from 'expo-router';
 import {useEffect} from 'react';
 

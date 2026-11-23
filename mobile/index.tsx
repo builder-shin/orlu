@@ -67,4 +67,4 @@ export function App() {
 }
 
 // Register with the name that iOS AppDelegate expects
-AppRegistry.registerComponent('Mattermost', () => App);
+AppRegistry.registerComponent('Orlu', () => App);

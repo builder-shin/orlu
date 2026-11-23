@@ -44,8 +44,8 @@ if git diff --cached --name-only | grep -q "^libraries/@mattermost/intune/"; the
 fi
 
 # Intune protection: prevent committing Info.plist with Intune configuration
-if git diff --cached --name-only | grep -q "^ios/Mattermost/Info.plist$"; then
-    if grep -q "IntuneMAMSettings\|msauth\.com\.microsoft\.intunemam\|mattermost-intunemam\|mmauthbeta-intunemam\|intunemam-mtd\|msauthv2\|msauthv3" ios/Mattermost/Info.plist; then
+if git diff --cached --name-only | grep -q "^ios/Orlu/Info.plist$"; then
+    if grep -q "IntuneMAMSettings\|msauth\.com\.microsoft\.intunemam\|mattermost-intunemam\|mmauthbeta-intunemam\|intunemam-mtd\|msauthv2\|msauthv3" ios/Orlu/Info.plist; then
         echo ""
         echo "❌ COMMIT BLOCKED"
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -55,7 +55,7 @@ if git diff --cached --name-only | grep -q "^ios/Mattermost/Info.plist$"; then
         echo ""
         echo "To fix this:"
         echo "  1. Restore OSS Info.plist:"
-        echo "     git checkout -- ios/Mattermost/Info.plist"
+        echo "     git checkout -- ios/Orlu/Info.plist"
         echo ""
         echo "  2. OR disable Intune completely:"
         echo "     npm run intune:disable"
@@ -69,18 +69,18 @@ if git diff --cached --name-only | grep -q "^ios/Mattermost/Info.plist$"; then
 fi
 
 # Intune protection: prevent committing entitlements with Intune keychain groups
-if git diff --cached --name-only | grep -q "^ios/Mattermost/Mattermost.entitlements$"; then
-    if grep -q "com\.microsoft\.adalcache\|com\.microsoft\.intune\.mam\|\.intunemam" ios/Mattermost/Mattermost.entitlements; then
+if git diff --cached --name-only | grep -q "^ios/Orlu/Orlu.entitlements$"; then
+    if grep -q "com\.microsoft\.adalcache\|com\.microsoft\.intune\.mam\|\.intunemam" ios/Orlu/Orlu.entitlements; then
         echo ""
         echo "❌ COMMIT BLOCKED"
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
         echo ""
-        echo "Your Mattermost.entitlements contains Intune keychain groups."
+        echo "Your Orlu.entitlements contains Intune keychain groups."
         echo "Intune keychain groups are added by Fastlane during internal builds only."
         echo ""
         echo "To fix this:"
         echo "  1. Restore OSS entitlements:"
-        echo "     git checkout -- ios/Mattermost/Mattermost.entitlements"
+        echo "     git checkout -- ios/Orlu/Orlu.entitlements"
         echo ""
         echo "  2. OR disable Intune completely:"
         echo "     npm run intune:disable"
@@ -94,8 +94,8 @@ if git diff --cached --name-only | grep -q "^ios/Mattermost/Mattermost.entitleme
 fi
 
 # Intune protection: prevent committing project.pbxproj with Intune frameworks
-if git diff --cached --name-only | grep -q "^ios/Mattermost.xcodeproj/project.pbxproj$"; then
-    if grep -q "MSAL\|IntuneMAM\|IntuneMAMSwift" ios/Mattermost.xcodeproj/project.pbxproj; then
+if git diff --cached --name-only | grep -q "^ios/Orlu.xcodeproj/project.pbxproj$"; then
+    if grep -q "MSAL\|IntuneMAM\|IntuneMAMSwift" ios/Orlu.xcodeproj/project.pbxproj; then
         echo ""
         echo "❌ COMMIT BLOCKED"
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -105,7 +105,7 @@ if git diff --cached --name-only | grep -q "^ios/Mattermost.xcodeproj/project.pb
         echo ""
         echo "To fix this:"
         echo "  1. Restore OSS project.pbxproj:"
-        echo "     git checkout -- ios/Mattermost.xcodeproj/project.pbxproj"
+        echo "     git checkout -- ios/Orlu.xcodeproj/project.pbxproj"
         echo ""
         echo "  2. OR disable Intune completely:"
         echo "     npm run intune:disable"

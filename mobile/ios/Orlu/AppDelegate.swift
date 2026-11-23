@@ -6,9 +6,9 @@ import RNKeychain
 import RNNotifications
 import RNSentry
 import react_native_paste_input
-import orlu_calls_native
-import orlu_rnutils
-import orlu_hardware_keyboard
+import mattermost_calls_native
+import mattermost_rnutils
+import mattermost_hardware_keyboard
 import TurboLogIOSNative
 import UIKit
 import UserNotifications
@@ -18,8 +18,8 @@ import os.log
 import MSAL
 #endif
 
-#if canImport(orlu_intune)
-import orlu_intune
+#if canImport(mattermost_intune)
+import mattermost_intune
 #endif
 
 private let notificationClearAction = "clear"
@@ -81,12 +81,12 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
         GekidouWrapper.default.configureTurboLogForGekidou()
         GekidouWrapper.default.registerSessionAttributesOutboundHeader()
 
-        // Bootstrap @orlu/calls-native: allocates the singleton
+        // Bootstrap @mattermost/calls-native: allocates the singleton
         // PKPushRegistry + CXProvider on the main queue, synchronously,
         // before any VoIP push delegate can fire.
         CallsBridge.shared.bootstrap()
 
-        #if canImport(orlu_intune)
+        #if canImport(mattermost_intune)
         // Initialize Intune MAM delegates BEFORE React Native
         IntuneAccess.initializeIntuneDelegates()
         #endif
@@ -123,7 +123,7 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
 
         os_log("Orlu started!!")
 
-        #if canImport(orlu_intune)
+        #if canImport(mattermost_intune)
         // Restore enrollments if needed (silent, non-blocking)
         IntuneAccess.checkAndRestoreEnrollmentOnLaunch()
         #endif
@@ -301,7 +301,7 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
     // MARK: - Hardware Keyboard
 
     override var keyCommands: [UIKeyCommand]? {
-        return OrluHardwareKeyboardWrapper.registerKeyCommands(
+        return MattermostHardwareKeyboardWrapper.registerKeyCommands(
             enterPressed: #selector(sendEnter(_:)),
             shiftEnterPressed: #selector(sendShiftEnter(_:)),
             findChannels: #selector(sendFindChannels(_:))
@@ -309,15 +309,15 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
     }
 
     @objc private func sendEnter(_ sender: UIKeyCommand) {
-        OrluHardwareKeyboardWrapper.enterKeyPressed()
+        MattermostHardwareKeyboardWrapper.enterKeyPressed()
     }
 
     @objc private func sendShiftEnter(_ sender: UIKeyCommand) {
-        OrluHardwareKeyboardWrapper.shiftEnterKeyPressed()
+        MattermostHardwareKeyboardWrapper.shiftEnterKeyPressed()
     }
 
     @objc private func sendFindChannels(_ sender: UIKeyCommand) {
-        OrluHardwareKeyboardWrapper.findChannels()
+        MattermostHardwareKeyboardWrapper.findChannels()
     }
 }
 

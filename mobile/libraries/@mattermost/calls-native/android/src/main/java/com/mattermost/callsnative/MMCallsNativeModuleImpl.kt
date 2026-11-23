@@ -1,4 +1,4 @@
-package com.orlu.callsnative
+package com.mattermost.callsnative
 
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothHeadset

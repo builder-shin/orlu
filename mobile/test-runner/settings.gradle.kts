@@ -1,1 +1,1 @@
-rootProject.name = "orlu-mobile-test-runner"
+rootProject.name = "mattermost-mobile-test-runner"

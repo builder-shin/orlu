@@ -1482,7 +1482,7 @@
 				"${PODS_CONFIGURATION_BUILD_DIR}/SwiftyJSON/SwiftyJSON.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/boost/boost_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/glog/glog_privacy.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/orlu-calls-native/MMCallsNativeResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/mattermost-calls-native/MMCallsNativeResources.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/ratex-react-native/RaTeXFonts.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/react-native-cameraroll/RNCameraRollPrivacyInfo.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/react-native-image-picker/RNImagePickerPrivacyInfo.bundle",

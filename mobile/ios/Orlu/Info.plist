@@ -31,7 +31,7 @@
 			<string>com.orlu</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>orlu</string>
+				<string>mattermost</string>
 				<string>mmauthbeta</string>
 			</array>
 		</dict>

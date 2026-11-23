@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="com.orlu.callsnative">
+          package="com.mattermost.callsnative">
 
-    <!-- Required by the Orlu Calls foreground service. Declared here
+    <!-- Required by the Mattermost Calls foreground service. Declared here
          so anyone consuming this library inherits them via manifest merge;
          duplicates in the host app's manifest are deduped by android:name. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -9,10 +9,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application>
-        <!-- Keeps the microphone alive while a Orlu call is in
+        <!-- Keeps the microphone alive while a Mattermost call is in
              progress and the app is backgrounded. -->
         <service
-            android:name="com.orlu.callsnative.MMCallsForegroundService"
+            android:name="com.mattermost.callsnative.MMCallsForegroundService"
             android:foregroundServiceType="microphone"
             android:exported="false" />
     </application>

@@ -8,5 +8,5 @@
 import Foundation
 
 public struct GekidouConstants {
-    public static let HEADER_X_ORLU_PREAUTH_SECRET = "X-Orlu-Preauth-Secret"
+    public static let HEADER_X_ORLU_PREAUTH_SECRET = "X-Mattermost-Preauth-Secret"
 }

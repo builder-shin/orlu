@@ -31,11 +31,11 @@ else
 fi
 
 # Restore OSS project.pbxproj from git
-if git diff --quiet ios/Mattermost.xcodeproj/project.pbxproj 2>/dev/null; then
+if git diff --quiet ios/Orlu.xcodeproj/project.pbxproj 2>/dev/null; then
     echo "✅ project.pbxproj is already clean"
 else
     echo "🔄 Restoring OSS project.pbxproj from git..."
-    git checkout -- ios/Mattermost.xcodeproj/project.pbxproj
+    git checkout -- ios/Orlu.xcodeproj/project.pbxproj
 fi
 
 # Reinstall pods without Intune
