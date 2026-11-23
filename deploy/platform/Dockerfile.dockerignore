@@ -1,0 +1,6 @@
+*
+!platform/server
+!platform/webapp
+**/node_modules
+**/.git
+platform/webapp/channels/dist

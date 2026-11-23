@@ -34,6 +34,16 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
 - upstream 반영 PR은 **squash 말고 merge commit으로** 머지한다. squash하면 subtree 메타데이터가 끊겨 다음 업데이트가 깨진다.
 - 서버, 웹, 모바일, 데스크톱은 서로 호환되는 버전 조합으로 맞춰 올린다.
 
+## 배포 (Railway)
+
+`platform/`은 Railway 프로젝트 `orlu`(워크스페이스 "개인")에 GitHub 연결로 배포된다. `main`에 push하면 자동으로 다시 배포된다.
+
+- 빌드: [`deploy/platform/Dockerfile`](deploy/platform/Dockerfile)로 소스에서 빌드한다(Team Edition). 컨텍스트는 레포 루트다.
+- 자동 배포 범위: `platform/server/**`, `platform/webapp/**`, `deploy/platform/**`가 바뀔 때만 다시 배포한다.
+- DB: 같은 프로젝트의 `Postgres`를 쓴다. 설정(config)도 `MM_CONFIG`로 DB에 저장해서 재배포해도 유지된다.
+- 파일: 볼륨 `platform-data`를 `/mattermost/data`에 마운트한다.
+- `MM_*` 환경변수로 지정한 값(DB 접속, SiteURL 등)은 System Console에서 바꿀 수 없다. Railway 변수에서 바꾼다.
+
 ## 주의
 
 - 하위 디렉터리의 `.github/workflows`는 동작하지 않는다. GitHub Actions는 루트 `.github/`만 읽는다. CI가 필요하면 루트에 새로 만든다.
