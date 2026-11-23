@@ -9,8 +9,8 @@ cd "$WORKING_DIR"
 
 cat <<EOS > com.Mattermost.Desktop.desktop
 [Desktop Entry]
-Name=Mattermost
-Comment=Mattermost Desktop application for Linux
+Name=orlu
+Comment=orlu Desktop application for Linux
 Exec="${FULL_PATH}/com.Mattermost.Desktop" %U
 Terminal=false
 Type=Application
