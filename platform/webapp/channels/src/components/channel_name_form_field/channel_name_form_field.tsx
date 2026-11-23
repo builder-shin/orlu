@@ -67,6 +67,7 @@ const ChannelNameFormField = (props: Props): JSX.Element => {
     const [hasInteracted, setHasInteracted] = useState(false);
     const [displayNameError, setDisplayNameError] = useState<string>('');
     const urlModified = useRef<boolean>(false);
+    const fallbackURL = useRef<string>('');
     const [url, setURL] = useState<string>(props.currentUrl || '');
     const [urlError, setURLError] = useState<string>('');
     const [inputCustomMessage, setInputCustomMessage] = useState<CustomMessageInputType | null>(null);
@@ -103,7 +104,16 @@ const ChannelNameFormField = (props: Props): JSX.Element => {
 
         if (!urlModified.current && !props.isEditingExistingChannel) {
             // Only auto-generate URL for new channels, not when editing existing ones
-            const cleanURL = cleanUpUrlable(updatedDisplayName);
+            let cleanURL = cleanUpUrlable(updatedDisplayName);
+
+            // orlu: 한글만 있는 이름처럼 URL로 바꿀 글자가 없으면 무작위 URL을 쓴다(모바일과 같은 방식).
+            // blur에서만 만들면 이름 칸에서 Enter로 제출할 때 빈 URL로 서버가 거절한다.
+            if (!cleanURL && updatedDisplayName.trim()) {
+                if (!fallbackURL.current) {
+                    fallbackURL.current = generateSlug();
+                }
+                cleanURL = fallbackURL.current;
+            }
             setURL(cleanURL);
             setURLError('');
             props.onURLChange(cleanURL);

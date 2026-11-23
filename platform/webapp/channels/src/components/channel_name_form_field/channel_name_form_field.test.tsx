@@ -244,3 +244,29 @@ describe('ChannelNameFormField - display name validation', () => {
         expect(screen.queryByText(emptyErrorMessage)).not.toBeInTheDocument();
     });
 });
+
+describe('ChannelNameFormField - URL for names without latin characters', () => {
+    // A name with nothing urlable (e.g. Korean only) must still get a URL before focus leaves the
+    // field, because pressing Enter submits the modal without a blur.
+    test('should generate a stable URL while typing a Korean-only name', async () => {
+        const onURLChange = jest.fn();
+        const NewChannelField = () => {
+            const [value, setValue] = React.useState('');
+            return (
+                <ChannelNameFormField
+                    {...baseProps}
+                    value={value}
+                    onDisplayNameChange={setValue}
+                    onURLChange={onURLChange}
+                />
+            );
+        };
+        renderWithContext(<NewChannelField/>, makeState('false'));
+
+        await userEvent.type(screen.getByRole('textbox', {name: 'Channel name'}), '개발팀 공지');
+
+        const urls = onURLChange.mock.calls.map(([url]) => url);
+        expect(urls[urls.length - 1]).toMatch(/^[a-z0-9]+$/);
+        expect(new Set(urls).size).toBe(1);
+    });
+});
