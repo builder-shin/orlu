@@ -4,7 +4,7 @@
 import React, {useCallback, useMemo} from 'react';
 import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
-import {matchPath, useLocation} from 'react-router-dom';
+import {matchPath, useHistory, useLocation} from 'react-router-dom';
 
 import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
 
@@ -17,7 +17,6 @@ import {openModal} from 'actions/views/modals';
 import {
     openInvitationsModal,
     setShowOnboardingCompleteProfileTour,
-    setShowOnboardingVisitConsoleTour,
     switchToChannels,
 } from 'actions/views/onboarding_tasks';
 import {getOnboardingTaskPreferences} from 'selectors/onboarding';
@@ -28,7 +27,6 @@ import Handshake from 'components/common/svg_images_components/handshake_svg';
 import Phone from 'components/common/svg_images_components/phone_svg';
 import Security from 'components/common/svg_images_components/security_svg';
 import Sunglasses from 'components/common/svg_images_components/sunglasses_svg';
-import {ELEMENT_ID_FOR_SWITCH_PRODUCT_MENU_BUTTON} from 'components/global_header/left_controls/switch_product_menu';
 import LearnMoreTrialModal from 'components/learn_more_trial_modal/learn_more_trial_modal';
 import {openMenu} from 'components/menu';
 import {
@@ -200,6 +198,7 @@ export const useHandleOnBoardingTaskData = () => {
 
 export const useHandleOnBoardingTaskTrigger = () => {
     const dispatch = useDispatch();
+    const history = useHistory();
     const {pathname} = useLocation();
 
     const handleSaveData = useHandleOnBoardingTaskData();
@@ -245,9 +244,10 @@ export const useHandleOnBoardingTaskTrigger = () => {
             break;
         }
         case OnboardingTasksName.VISIT_SYSTEM_CONSOLE: {
-            openMenu(ELEMENT_ID_FOR_SWITCH_PRODUCT_MENU_BUTTON);
-            dispatch(setShowOnboardingVisitConsoleTour(true));
-            handleSaveData(taskName, TaskNameMapToSteps[taskName].STARTED);
+            // orlu: 제품 메뉴를 없앴으므로 메뉴 안내 없이 시스템 콘솔로 바로 이동한다
+            history.push('/admin_console');
+            handleSaveData(taskName, TaskNameMapToSteps[taskName].FINISHED);
+            localStorage.setItem(OnboardingTaskCategory, 'true');
             break;
         }
         case OnboardingTasksName.INVITE_PEOPLE: {
