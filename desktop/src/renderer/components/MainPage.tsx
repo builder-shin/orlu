@@ -518,7 +518,8 @@ class MainPage extends React.PureComponent<Props, State> {
                 errorMessage={tabStatus?.extra?.error}
                 errorUrl={tabStatus?.extra?.url}
             >
-                {activeServer && (
+                {/* orlu: 서버가 하나뿐이면 고를 것이 없으므로 서버 선택 버튼을 보이지 않는다 */}
+                {activeServer && this.state.servers.length > 1 && (
                     <>
                         <ServerDropdownButton
                             isDisabled={this.state.modalOpen && !this.state.isServerModalOpen}
