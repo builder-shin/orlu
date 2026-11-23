@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A secure in-app PDF viewer for React Native with password protection support.",
   "main": "src/index.ts",
-  "author": "Mattermost, Inc.",
+  "author": "Orlu, Inc.",
   "license": "MIT",
   "private": false,
   "homepage": "#readme",

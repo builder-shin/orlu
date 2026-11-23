@@ -1,4 +1,4 @@
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
 // *******************************************************************
@@ -193,7 +193,7 @@ describe('Account - Settings - About', () => {
         // Nested Text may flatten the URL into the parent node (CI 30250131265:
         // exact by.text('https://…') was null while the link was on screen).
         await expect(element(by.text(learnMorePrefixMatcher))).toExist();
-        await expect(AboutScreen.copyright).toHaveText(`Copyright 2015-${new Date().getFullYear()} Mattermost, Inc. All rights reserved`);
+        await expect(AboutScreen.copyright).toHaveText(`Copyright ${new Date().getFullYear()} orlu. All rights reserved`);
         await expect(AboutScreen.termsOfService).toHaveText('Terms of Service');
         await expect(AboutScreen.privacyPolicy).toHaveText('Privacy Policy');
         await expect(AboutScreen.noticeText).toHaveText('Mattermost is made possible by the open source software used in our server and mobile apps.');
