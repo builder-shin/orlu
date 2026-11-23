@@ -26,7 +26,9 @@ export default function createWindowMenu(): MenuItemConstructorOptions {
             label: localizeMessage('main.menus.app.window.zoom', 'Zoom'),
         }, {type: 'separator'});
     }
-    if (ServerManager.hasServers()) {
+
+    // orlu: 서버 선택 버튼을 숨기는 조건(서버 2개 이상)과 맞춘다
+    if (ServerManager.getOrderedServers().length > 1) {
         windowSubMenu.push({
             label: localizeMessage('main.menus.app.window.showServers', 'Show Servers'),
             accelerator: `${process.platform === 'darwin' ? 'Cmd+Ctrl' : 'Ctrl+Shift'}+S`,

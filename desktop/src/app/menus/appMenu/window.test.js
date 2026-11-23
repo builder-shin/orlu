@@ -335,14 +335,17 @@ describe('app/menus/appMenu/window', () => {
             });
         });
 
-        it('should not show servers option when no servers are available', () => {
+        it.each([
+            ['no servers are available', []],
+            ['only one server is available', [servers[0]]],
+        ])('should not show servers option when %s', (_, orderedServers) => {
             localizeMessage.mockImplementation((id) => {
                 if (id === 'main.menus.app.window.showServers') {
                     return 'Show Servers';
                 }
                 return id;
             });
-            ServerManager.hasServers.mockReturnValue(false);
+            ServerManager.getOrderedServers.mockReturnValue(orderedServers);
             const menu = createWindowMenu();
             const showServersItem = menu.submenu.find((item) => item.label === 'Show Servers');
             expect(showServersItem).toBe(undefined);
