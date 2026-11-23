@@ -8,7 +8,6 @@ import type {ProductIdentifier} from '@mattermost/types/products';
 
 import HistoryButtons from './history_buttons';
 import {ProductHeading} from './product_branding';
-import ProductSwitcherMenu from './switch_product_menu';
 
 import './left_controls.scss';
 
@@ -16,10 +15,10 @@ type Props = {
     productId: ProductIdentifier;
 };
 
-const LeftControls = (props: Props): JSX.Element => (
+// orlu: 제품 메뉴(격자 아이콘·제품 이름·에디션 배지)는 보이지 않는다. 관리자는 /admin_console로 바로 들어간다.
+const LeftControls: (props: Props) => JSX.Element = () => (
     <div className='globalHeader-leftControls'>
         <ProductHeading/>
-        <ProductSwitcherMenu productId={props.productId}/>
         {isDesktopApp() && <HistoryButtons/>}
     </div>
 );
