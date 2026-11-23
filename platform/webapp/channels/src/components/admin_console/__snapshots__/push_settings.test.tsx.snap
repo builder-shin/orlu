@@ -126,7 +126,7 @@ exports[`components/PushSettings should match snapshot, licensed 1`] = `
                 checked=""
                 type="checkbox"
               />
-               I understand and accept the Mattermost Hosted Push Notification Service 
+               I understand and accept the orlu Hosted Push Notification Service 
               <a
                 href="https://mattermost.com/hpns-terms/?utm_source=mattermost&utm_medium=in-product&utm_content=push_settings&uid=&sid=&edition=team&server_version="
                 location="push_settings"
@@ -182,7 +182,7 @@ exports[`components/PushSettings should match snapshot, licensed 1`] = `
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  Mattermost iOS app
+                  orlu iOS app
                 </a>
                  from iTunes. Download 
                 <a
@@ -191,7 +191,7 @@ exports[`components/PushSettings should match snapshot, licensed 1`] = `
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  Mattermost Android app
+                  orlu Android app
                 </a>
                  from Google Play. Learn more about the 
                 <a
@@ -200,7 +200,7 @@ exports[`components/PushSettings should match snapshot, licensed 1`] = `
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  Mattermost Hosted Push Notification Service
+                  orlu Hosted Push Notification Service
                 </a>
                 .
               </div>
