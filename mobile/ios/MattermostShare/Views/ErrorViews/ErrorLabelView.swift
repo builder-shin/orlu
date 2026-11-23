@@ -18,7 +18,7 @@ struct ErrorLabelView: View {
         color: Color.theme.errorTextColor
       )
       Text(error)
-        .font(Font.custom("OpenSans", size: 12))
+        .font(Font.custom("Pretendard-Regular", size: 12))
         .foregroundColor(Color.theme.errorTextColor)
       Spacer()
     }

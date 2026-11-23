@@ -2,7 +2,6 @@
 // See LICENSE.txt for license information.
 
 import moment from 'moment';
-import {getLocales} from 'react-native-localize';
 import 'moment/min/locales';
 
 import en from '@assets/i18n/en.json';
@@ -10,9 +9,9 @@ import {logError} from '@utils/log';
 
 import availableLanguages from './languages';
 
-const PRIMARY_LOCALE = 'en';
-const deviceLocale = getLocales()[0]?.languageTag || PRIMARY_LOCALE;
-export const DEFAULT_LOCALE = getLocaleFromLanguage(deviceLocale);
+// Used before login and whenever a user's locale is empty or unsupported.
+// English (en.json) stays the source for strings missing from a translation.
+export const DEFAULT_LOCALE = 'ko';
 
 function loadTranslation(locale?: string): {[x: string]: string} {
     try {
@@ -247,7 +246,7 @@ function loadChinesePolyfills() {
 
 export function getLocaleFromLanguage(lang: string) {
     const languageCode = lang.split('-')[0];
-    const locale = availableLanguages[lang] || availableLanguages[languageCode] || PRIMARY_LOCALE;
+    const locale = availableLanguages[lang] || availableLanguages[languageCode] || DEFAULT_LOCALE;
     return locale;
 }
 
@@ -264,5 +263,5 @@ export function getLocalizedMessage(lang: string, id: string, defaultMessage?: s
     const locale = getLocaleFromLanguage(lang);
     const translations = getTranslations(locale);
 
-    return translations[id] || defaultMessage || '';
+    return translations[id] || defaultMessage || (en as Record<string, string>)[id] || '';
 }

@@ -9,6 +9,7 @@ import {SafeAreaProvider} from 'react-native-safe-area-context';
 
 import ServerUrlProvider from '@context/server';
 import {ThemeContext, getDefaultThemeByAppearance} from '@context/theme';
+import {UserLocaleContext} from '@context/user_locale';
 import {getTranslations} from '@i18n';
 
 import type Database from '@nozbe/watermelondb/Database';
@@ -16,14 +17,16 @@ import type Database from '@nozbe/watermelondb/Database';
 export function renderWithIntl(ui: ReactElement, {locale = 'en', ...renderOptions} = {}) {
     function Wrapper({children}: {children: ReactElement}) {
         return (
-            <IntlProvider
-                locale={locale}
-                messages={getTranslations(locale)}
-            >
-                <SafeAreaProvider>
-                    {children}
-                </SafeAreaProvider>
-            </IntlProvider>
+            <UserLocaleContext.Provider value={locale}>
+                <IntlProvider
+                    locale={locale}
+                    messages={getTranslations(locale)}
+                >
+                    <SafeAreaProvider>
+                        {children}
+                    </SafeAreaProvider>
+                </IntlProvider>
+            </UserLocaleContext.Provider>
         );
     }
 
@@ -33,16 +36,20 @@ export function renderWithIntl(ui: ReactElement, {locale = 'en', ...renderOption
 export function renderWithIntlAndTheme(ui: ReactElement, {locale = 'en', ...renderOptions} = {}) {
     function Wrapper({children}: {children: ReactElement}) {
         return (
-            <IntlProvider
-                locale={locale}
-                messages={getTranslations(locale)}
-            >
-                <ThemeContext.Provider value={getDefaultThemeByAppearance()}>
-                    <SafeAreaProvider>
-                        {children}
-                    </SafeAreaProvider>
-                </ThemeContext.Provider>
-            </IntlProvider>
+            <UserLocaleContext.Provider value={locale}>
+                <UserLocaleContext.Provider value={locale}>
+                    <IntlProvider
+                        locale={locale}
+                        messages={getTranslations(locale)}
+                    >
+                        <ThemeContext.Provider value={getDefaultThemeByAppearance()}>
+                            <SafeAreaProvider>
+                                {children}
+                            </SafeAreaProvider>
+                        </ThemeContext.Provider>
+                    </IntlProvider>
+                </UserLocaleContext.Provider>
+            </UserLocaleContext.Provider>
         );
     }
 
@@ -57,16 +64,18 @@ export function renderWithEverything(ui: ReactElement, {locale = 'en', database,
 
         const wrapper = (
             <DatabaseProvider database={database}>
-                <IntlProvider
-                    locale={locale}
-                    messages={getTranslations(locale)}
-                >
-                    <ThemeContext.Provider value={getDefaultThemeByAppearance()}>
-                        <SafeAreaProvider>
-                            {children}
-                        </SafeAreaProvider>
-                    </ThemeContext.Provider>
-                </IntlProvider>
+                <UserLocaleContext.Provider value={locale}>
+                    <IntlProvider
+                        locale={locale}
+                        messages={getTranslations(locale)}
+                    >
+                        <ThemeContext.Provider value={getDefaultThemeByAppearance()}>
+                            <SafeAreaProvider>
+                                {children}
+                            </SafeAreaProvider>
+                        </ThemeContext.Provider>
+                    </IntlProvider>
+                </UserLocaleContext.Provider>
             </DatabaseProvider>
         );
 

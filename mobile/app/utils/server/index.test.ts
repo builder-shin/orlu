@@ -48,7 +48,7 @@ describe('Server Utils', () => {
         jest.resetAllMocks();
     });
     describe('unsupportedServer', () => {
-        const intl = getIntlShape();
+        const intl = getIntlShape('en');
 
         it('should show the alert for sysadmin', () => {
             const alert = jest.spyOn(Alert, 'alert');
@@ -244,7 +244,7 @@ describe('Server Utils', () => {
     });
 
     describe('alertServerLogout', () => {
-        const intl = getIntlShape();
+        const intl = getIntlShape('en');
         const displayName = 'Server';
         const onPress = jest.fn();
 
@@ -262,7 +262,7 @@ describe('Server Utils', () => {
     });
 
     describe('alertServerRemove', () => {
-        const intl = getIntlShape();
+        const intl = getIntlShape('en');
         const displayName = 'Server';
         const onPress = jest.fn();
 
@@ -279,7 +279,7 @@ describe('Server Utils', () => {
     });
 
     describe('alertServerError', () => {
-        const intl = getIntlShape();
+        const intl = getIntlShape('en');
         const error = new Error('Test error');
 
         it('should show an alert with the correct title and message', () => {
@@ -294,7 +294,7 @@ describe('Server Utils', () => {
     });
 
     describe('alertServerAlreadyConnected', () => {
-        const intl = getIntlShape();
+        const intl = getIntlShape('en');
 
         it('should show an alert with the correct message', () => {
             const alert = jest.spyOn(Alert, 'alert');
@@ -308,7 +308,7 @@ describe('Server Utils', () => {
     });
 
     describe('sortServersByDisplayName', () => {
-        const intl = getIntlShape();
+        const intl = getIntlShape('en');
         const servers = [
         {url: 'https://server1.com', displayName: 'Server 1'} as ServersModel,
         {url: 'https://server2.com', displayName: 'Server 2'} as ServersModel,

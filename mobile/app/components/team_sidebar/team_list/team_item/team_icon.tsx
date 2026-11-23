@@ -104,7 +104,7 @@ export default function TeamIcon({
     }, [styles, backgroundColor, selected, nameOnly]);
 
     const textTypography = typography('Heading', smallText ? 200 : 400, 'SemiBold');
-    textTypography.fontFamily = 'Metropolis-SemiBold';
+    textTypography.fontFamily = 'Pretendard-SemiBold';
 
     let teamIconContent;
     if (nameOnly) {

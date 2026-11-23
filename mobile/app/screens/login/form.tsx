@@ -71,7 +71,7 @@ const getStyleSheet = makeStyleSheetFromTheme((theme: Theme) => ({
     forgotPasswordTxt: {
         color: theme.buttonBg,
         fontSize: 14,
-        fontFamily: 'OpenSans-SemiBold',
+        fontFamily: 'Pretendard-SemiBold',
     },
     loginButtonContainer: {
         marginTop: 20,

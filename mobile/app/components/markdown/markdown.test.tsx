@@ -244,7 +244,7 @@ describe('Markdown', () => {
             const baseTextStyle = {
                 color: '#000000',
                 ...typography('Body', 200),
-                fontFamily: 'OpenSans',
+                fontFamily: 'Pretendard-Regular',
             };
             const textStyles = getMarkdownTextStyles(baseProps.theme);
             const context: string[] = [];
@@ -258,7 +258,7 @@ describe('Markdown', () => {
 
             expect(flattenedStyle).toMatchObject({
                 fontSize: 16,
-                fontFamily: 'OpenSans',
+                fontFamily: 'Pretendard-Regular',
                 color: baseProps.theme.linkColor,
             });
         });

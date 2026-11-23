@@ -1,22 +1,7 @@
-# Google Fonts Open Sans
-The OpenSans fonts used in this project are sourced from Google Fonts. The specific file formats are generated using the [google-webfonts-helper](https://google-webfonts-helper.herokuapp.com/fonts/open-sans?subsets=cyrillic,cyrillic-ext,greek,greek-ext,latin,latin-ext,vietnamese), with the following settings.
+# Pretendard
 
-## Charsets
-* Cyrillic
-* Cyrillic-ext
-* Greek
-* Greek-ext
-* Latin
-* Latin-ext
-* Vietnamese
+`PretendardVariable.woff2` is [Pretendard](https://github.com/orioncactus/pretendard) 1.3.9 (variable font, weights 45–920), taken from the `pretendard` npm package (`dist/web/variable/woff2/`). It covers Hangul and Latin, so Korean and English text use the same typeface.
 
-## Styles
-* 300 (Light Bold)
-* 300italic (Light Bold, Italic)
-* regular (Regular)
-* italic (Italic)
-* 600italic (Semibold)
-* 600 (Semibold, Italic)
+License: SIL Open Font License 1.1, see `Pretendard-LICENSE.txt`.
 
-## Support
-Selected `Modern Browsers` to include only `.woff` and `.woff2` assets.
+`src/sass/base/_typography.scss` registers it as `Pretendard` and also under the names `Open Sans` and `Metropolis`, which upstream components still reference directly.

@@ -17,7 +17,7 @@ struct NoMembershipView: View {
           comment: ""
         )
       )
-      .font(Font.custom("Metropolis-SemiBold", size: 20))
+      .font(Font.custom("Pretendard-SemiBold", size: 20))
       .foregroundColor(Color.theme.centerChannelColor)
       Text(
         NSLocalizedString("extension.no_memberships.description",
@@ -25,7 +25,7 @@ struct NoMembershipView: View {
           comment: ""
         )
       )
-      .font(Font.custom("OpenSans", size: 16))
+      .font(Font.custom("Pretendard-Regular", size: 16))
       .foregroundColor(Color.theme.centerChannelColor.opacity(0.72))
     }
     .padding(.horizontal, 12)

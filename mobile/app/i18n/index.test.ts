@@ -2,9 +2,7 @@
 // See LICENSE.txt for license information.
 
 import moment from 'moment';
-import {getLocales} from 'react-native-localize';
 
-import en from '@assets/i18n/en.json';
 import * as logUtils from '@utils/log';
 
 import {
@@ -15,15 +13,11 @@ import {
     DEFAULT_LOCALE,
 } from './index';
 
-jest.mock('react-native-localize', () => ({
-    getLocales: jest.fn().mockReturnValue([{languageTag: 'en'}]),
-}));
-
 jest.mock('@utils/log', () => ({
     logError: jest.fn(),
 }));
 
-jest.mock('@assets/i18n/en.json', () => ({test: 'Test', hello: 'Hello'}));
+jest.mock('@assets/i18n/en.json', () => ({test: 'Test', hello: 'Hello', englishOnly: 'English only'}));
 jest.mock('@assets/i18n/bg.json', () => ({test: 'Тест', hello: 'Здравейте'}));
 jest.mock('@assets/i18n/de.json', () => ({test: 'Test', hello: 'Hallo'}));
 jest.mock('@assets/i18n/en_AU.json', () => ({test: 'Test', hello: 'G\'day'}));
@@ -49,12 +43,12 @@ jest.mock('@assets/i18n/zh-TW.json', () => ({test: '測試', hello: '你好'}));
 describe('i18n', () => {
     beforeEach(() => {
         jest.clearAllMocks();
-        jest.mocked(getLocales).mockReturnValue([{
-            languageTag: 'en',
-            languageCode: '',
-            countryCode: '',
-            isRTL: false,
-        }]);
+    });
+
+    describe('DEFAULT_LOCALE', () => {
+        it('is Korean regardless of the device locale', () => {
+            expect(DEFAULT_LOCALE).toBe('ko');
+        });
     });
 
     describe('getLocaleFromLanguage', () => {
@@ -75,9 +69,9 @@ describe('i18n', () => {
         });
 
         it('returns default locale for unsupported language', () => {
-            expect(getLocaleFromLanguage('xx')).toBe('en');
-            expect(getLocaleFromLanguage('')).toBe('en');
-            expect(getLocaleFromLanguage('not-valid')).toBe('en');
+            expect(getLocaleFromLanguage('xx')).toBe('ko');
+            expect(getLocaleFromLanguage('')).toBe('ko');
+            expect(getLocaleFromLanguage('not-valid')).toBe('ko');
         });
     });
 
@@ -158,9 +152,9 @@ describe('i18n', () => {
             });
         });
 
-        it('returns english translations for unsupported locale', () => {
+        it('returns korean translations for unsupported locale', () => {
             const translations = getTranslations('xx');
-            expect(translations).toEqual(en);
+            expect(translations.hello).toBe('안녕하세요');
             expect(logUtils.logError).not.toHaveBeenCalled();
         });
 
@@ -193,9 +187,13 @@ describe('i18n', () => {
             expect(getLocalizedMessage('es', 'nonexistent')).toBe('');
         });
 
+        it('falls back to the english message when the locale lacks the key', () => {
+            expect(getLocalizedMessage('ko', 'englishOnly')).toBe('English only');
+        });
+
         it('handles invalid inputs gracefully', () => {
-            expect(getLocalizedMessage('', 'test')).toBe('Test');
-            expect(getLocalizedMessage('invalid-locale', 'test')).toBe('Test');
+            expect(getLocalizedMessage('', 'test')).toBe('테스트');
+            expect(getLocalizedMessage('invalid-locale', 'test')).toBe('테스트');
             expect(getLocalizedMessage('en', '')).toBe('');
             expect(getLocalizedMessage('en', undefined as unknown as string)).toBe('');
             expect(getLocalizedMessage('en', null as unknown as string)).toBe('');

@@ -7,7 +7,7 @@ import {Alert} from 'react-native';
 import {getUsersCountFromMentions} from '@actions/local/post';
 import {General, Post} from '@constants';
 import {mockedPosts} from '@database/operator/utils/mock';
-import {DEFAULT_LOCALE, getTranslations} from '@i18n';
+import {getTranslations} from '@i18n';
 import {getUserById} from '@queries/servers/user';
 import TestHelper from '@test/test_helper';
 import {toMilliseconds} from '@utils/datetime';
@@ -414,7 +414,7 @@ describe('post utils', () => {
         const persistentNotificationInterval = 5;
         const currentUserId = 'current_user_id';
         const channelName = 'channel_id__teammate_id';
-        const intl = createIntl({locale: DEFAULT_LOCALE, messages: getTranslations(DEFAULT_LOCALE)});
+        const intl = createIntl({locale: 'en', messages: getTranslations('en')});
 
         it('should show alert with DM channel description when channelType is DM_CHANNEL', async () => {
             const mockUser = TestHelper.fakeUserModel({username: 'teammate'});

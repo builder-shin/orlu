@@ -35,13 +35,13 @@ struct LinkPreview: View {
                 .foregroundColor(Color.theme.linkColor)
                 .multilineTextAlignment(.leading)
                 .lineLimit(2)
-                .font(Font.custom("OpenSans-SemiBold", size: 16))
+                .font(Font.custom("Pretendard-SemiBold", size: 16))
               
               Text(verbatim: data.link)
                 .foregroundColor(Color.theme.centerChannelColor.opacity(0.64))
                 .multilineTextAlignment(.leading)
                 .lineLimit(2)
-                .font(Font.custom("OpenSans", size: 12))
+                .font(Font.custom("Pretendard-Regular", size: 12))
             }
             Spacer()
             if (data.imageURL != nil) {

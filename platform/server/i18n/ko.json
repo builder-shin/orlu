@@ -317,7 +317,7 @@
   },
   {
     "id": "api.command.execute_command.create_post_failed.app_error",
-    "translation": "Command '{{.Trigger}}' failed to post response. Please contact your System Administrator."
+    "translation": "'{{.Trigger}}' 명령의 응답을 게시하지 못했습니다. 시스템 관리자에게 문의하세요."
   },
   {
     "id": "api.command.execute_command.failed.app_error",
@@ -603,7 +603,7 @@
   },
   {
     "id": "api.command_groupmsg.min_users.app_error",
-    "translation": "Group messages are limited to a minimum of {{.MinUsers}} users."
+    "translation": "그룹 메시지는 최소 {{.MinUsers}}명 이상이어야 합니다."
   },
   {
     "id": "api.command_groupmsg.name",
@@ -957,7 +957,7 @@
   },
   {
     "id": "api.create_terms_of_service.empty_text.app_error",
-    "translation": "Please enter text for your Custom Terms of Service."
+    "translation": "사용자 지정 서비스 이용약관 내용을 입력하세요."
   },
   {
     "id": "api.email_batching.add_notification_email_to_batch.channel_full.app_error",
@@ -1027,7 +1027,7 @@
   },
   {
     "id": "api.emoji.upload.large_image.too_large.app_error",
-    "translation": "Unable to create emoji. Image must be smaller than {{.MaxWidth}} by {{.MaxHeight}}."
+    "translation": "이모지를 만들 수 없습니다. 이미지는 {{.MaxWidth}} x {{.MaxHeight}}보다 작아야 합니다."
   },
   {
     "id": "api.emoji.upload.open.app_error",
@@ -1079,7 +1079,7 @@
   },
   {
     "id": "api.file.upload_file.multiple_channel_ids.app_error",
-    "translation": "Unable to upload file(s). Multiple conflicting channel_ids."
+    "translation": "파일을 업로드할 수 없습니다. 서로 충돌하는 channel_id가 여러 개 있습니다."
   },
   {
     "id": "api.file.upload_file.read_form_value.app_error",
@@ -1107,15 +1107,15 @@
   },
   {
     "id": "api.io_error",
-    "translation": "input/output error"
+    "translation": "입출력 오류"
   },
   {
     "id": "api.ldap_group.not_found",
-    "translation": "ldap group not found"
+    "translation": "LDAP 그룹을 찾을 수 없습니다"
   },
   {
     "id": "api.ldap_groups.license_error",
-    "translation": "your license does not support ldap groups"
+    "translation": "현재 라이선스는 LDAP 그룹을 지원하지 않습니다"
   },
   {
     "id": "api.license.add_license.array.app_error",
@@ -1295,11 +1295,11 @@
   },
   {
     "id": "api.post.deduplicate_create_post.failed_to_get",
-    "translation": "Failed to fetch original post after deduplicating a client repeating the same request."
+    "translation": "동일한 요청을 반복한 클라이언트의 중복을 제거한 후 원본 메시지를 가져오지 못했습니다."
   },
   {
     "id": "api.post.deduplicate_create_post.pending",
-    "translation": "Rejected post since another client is making the same request."
+    "translation": "다른 클라이언트가 동일한 요청을 처리 중이어서 메시지를 거부했습니다."
   },
   {
     "id": "api.post.delete_post.can_not_delete_post_in_deleted.error",
@@ -1419,7 +1419,7 @@
   },
   {
     "id": "api.restricted_system_admin",
-    "translation": "This action is forbidden to a restricted system admin."
+    "translation": "제한된 시스템 관리자는 이 작업을 수행할 수 없습니다."
   },
   {
     "id": "api.roles.patch_roles.license.error",
@@ -1479,7 +1479,7 @@
   },
   {
     "id": "api.team.get_invite_info.not_open_team",
-    "translation": "Invite is invalid because this is not an open team."
+    "translation": "공개 팀이 아니므로 초대가 유효하지 않습니다."
   },
   {
     "id": "api.team.get_team_icon.filesettings_no_driver.app_error",
@@ -1607,7 +1607,7 @@
   },
   {
     "id": "api.templates.deactivate_body.title",
-    "translation": "Your account has been deactivated at {{ .ServerURL }}"
+    "translation": "{{ .ServerURL }}에서 계정이 비활성화되었습니다"
   },
   {
     "id": "api.templates.deactivate_body.warning",
@@ -1739,7 +1739,7 @@
   },
   {
     "id": "api.templates.signin_change_email.body.title",
-    "translation": "You updated your sign-in method"
+    "translation": "로그인 방식을 변경했습니다"
   },
   {
     "id": "api.templates.signin_change_email.subject",
@@ -1835,7 +1835,7 @@
   },
   {
     "id": "api.user.authorize_oauth_user.service.app_error",
-    "translation": "Token request to {{.Service}} failed."
+    "translation": "{{.Service}}에 대한 토큰 요청에 실패했습니다."
   },
   {
     "id": "api.user.authorize_oauth_user.token_failed.app_error",
@@ -1867,7 +1867,7 @@
   },
   {
     "id": "api.user.create_email_token.error",
-    "translation": "Failed to create token data for email verification"
+    "translation": "이메일 인증용 토큰 데이터를 생성하지 못했습니다"
   },
   {
     "id": "api.user.create_oauth_user.already_attached.app_error",
@@ -1891,7 +1891,7 @@
   },
   {
     "id": "api.user.create_user.accepted_domain.app_error",
-    "translation": "The email you provided does not belong to an accepted domain. Please contact your administrator or sign up with a different email."
+    "translation": "입력한 이메일이 허용된 도메인에 속하지 않습니다. 관리자에게 문의하거나 다른 이메일로 가입하세요."
   },
   {
     "id": "api.user.create_user.disabled.app_error",
@@ -1919,11 +1919,11 @@
   },
   {
     "id": "api.user.email_to_oauth.not_available.app_error",
-    "translation": "Authentication Transfer not configured or available on this server."
+    "translation": "이 서버에는 인증 방식 전환이 구성되어 있지 않거나 사용할 수 없습니다."
   },
   {
     "id": "api.user.get_user_by_email.permissions.app_error",
-    "translation": "Unable to get user by email."
+    "translation": "이메일로 사용자를 조회할 수 없습니다."
   },
   {
     "id": "api.user.ldap_to_email.not_available.app_error",
@@ -1975,7 +1975,7 @@
   },
   {
     "id": "api.user.oauth_to_email.not_available.app_error",
-    "translation": "Authentication Transfer not configured or available on this server."
+    "translation": "이 서버에는 인증 방식 전환이 구성되어 있지 않거나 사용할 수 없습니다."
   },
   {
     "id": "api.user.reset_password.broken_token.app_error",
@@ -2003,7 +2003,7 @@
   },
   {
     "id": "api.user.send_deactivate_email_and_forget.failed.error",
-    "translation": "Failed to send the deactivate account email successfully"
+    "translation": "계정 비활성화 이메일을 보내지 못했습니다"
   },
   {
     "id": "api.user.send_email_change_verify_email_and_forget.error",
@@ -2027,7 +2027,7 @@
   },
   {
     "id": "api.user.update_active.not_enable.app_error",
-    "translation": "You cannot deactivate yourself because this feature is not enabled. Please contact your System Administrator."
+    "translation": "이 기능이 활성화되어 있지 않아 스스로 계정을 비활성화할 수 없습니다. 시스템 관리자에게 문의하세요."
   },
   {
     "id": "api.user.update_active.permissions.app_error",
@@ -2047,7 +2047,7 @@
   },
   {
     "id": "api.user.update_password.incorrect.app_error",
-    "translation": "The \"Current Password\" you entered is incorrect. Please check that Caps Lock is off and try again."
+    "translation": "입력한 \"현재 비밀번호\"가 올바르지 않습니다. Caps Lock이 꺼져 있는지 확인한 후 다시 시도하세요."
   },
   {
     "id": "api.user.update_password.menu",
@@ -2103,35 +2103,35 @@
   },
   {
     "id": "api.user.verify_email.broken_token.app_error",
-    "translation": "Bad verify email token type."
+    "translation": "이메일 인증 토큰 유형이 올바르지 않습니다."
   },
   {
     "id": "api.user.verify_email.link_expired.app_error",
-    "translation": "The email verification link has expired."
+    "translation": "이메일 인증 링크가 만료되었습니다."
   },
   {
     "id": "api.user.verify_email.token_parse.error",
-    "translation": "Failed to parse token data from email verification"
+    "translation": "이메일 인증용 토큰 데이터를 해석하지 못했습니다"
   },
   {
     "id": "api.web_socket.connect.upgrade.app_error",
-    "translation": "URL Blocked because of CORS. Url: {{.BlockedOrigin}}"
+    "translation": "CORS 정책으로 인해 URL이 차단되었습니다. URL: {{.BlockedOrigin}}"
   },
   {
     "id": "api.web_socket_router.bad_action.app_error",
-    "translation": "Unknown WebSocket action."
+    "translation": "알 수 없는 WebSocket 작업입니다."
   },
   {
     "id": "api.web_socket_router.bad_seq.app_error",
-    "translation": "Invalid sequence for WebSocket message."
+    "translation": "WebSocket 메시지의 시퀀스가 올바르지 않습니다."
   },
   {
     "id": "api.web_socket_router.no_action.app_error",
-    "translation": "No websocket action."
+    "translation": "WebSocket 작업이 지정되지 않았습니다."
   },
   {
     "id": "api.web_socket_router.not_authenticated.app_error",
-    "translation": "WebSocket connection is not authenticated. Please log in and try again."
+    "translation": "WebSocket 연결이 인증되지 않았습니다. 로그인한 후 다시 시도하세요."
   },
   {
     "id": "api.webhook.create_outgoing.intersect.app_error",
@@ -2171,7 +2171,7 @@
   },
   {
     "id": "app.channel.move_channel.members_do_not_match.error",
-    "translation": "Unable to move a channel unless all its members are already members of the destination team."
+    "translation": "채널의 모든 멤버가 대상 팀의 멤버여야 채널을 이동할 수 있습니다."
   },
   {
     "id": "app.channel.post_update_channel_purpose_message.post.error",
@@ -2219,7 +2219,7 @@
   },
   {
     "id": "app.import.bulk_import.unsupported_version.error",
-    "translation": "Incorrect or missing version in the data import file. Make sure version is the first object in your import file and try again."
+    "translation": "데이터 가져오기 파일의 버전이 올바르지 않거나 없습니다. 버전이 가져오기 파일의 첫 번째 객체인지 확인한 후 다시 시도하세요."
   },
   {
     "id": "app.import.emoji.bad_file.error",
@@ -2703,19 +2703,19 @@
   },
   {
     "id": "app.notification.subject.group_message.full",
-    "translation": "[{{ .SiteName }}] New Group Message in {{ .ChannelName}} on {{.Month}} {{.Day}}, {{.Year}}"
+    "translation": "[{{ .SiteName }}] {{.Year}}년 {{.Month}} {{.Day}}일 {{ .ChannelName}}의 새 그룹 메시지"
   },
   {
     "id": "app.notification.subject.group_message.generic",
-    "translation": "[{{ .SiteName }}] New Group Message on {{.Month}} {{.Day}}, {{.Year}}"
+    "translation": "[{{ .SiteName }}] {{.Year}}년 {{.Month}} {{.Day}}일 새 그룹 메시지"
   },
   {
     "id": "app.notification.subject.notification.full",
-    "translation": "[{{ .SiteName }}] Notification in {{ .TeamName}} on {{.Month}} {{.Day}}, {{.Year}}"
+    "translation": "[{{ .SiteName }}] {{.Year}}년 {{.Month}} {{.Day}}일 {{ .TeamName}}의 알림"
   },
   {
     "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "The plugin configuration in your config.json file must be updated manually when using ReadOnlyConfig with clustering enabled."
+    "translation": "클러스터링이 활성화된 상태에서 ReadOnlyConfig를 사용하는 경우 config.json 파일의 플러그인 구성을 수동으로 업데이트해야 합니다."
   },
   {
     "id": "app.plugin.config.app_error",
@@ -2727,7 +2727,7 @@
   },
   {
     "id": "app.plugin.disabled.app_error",
-    "translation": "Plugins have been disabled. Please check your logs for details."
+    "translation": "플러그인이 비활성화되었습니다. 자세한 내용은 로그를 확인하세요."
   },
   {
     "id": "app.plugin.extract.app_error",
@@ -2739,7 +2739,7 @@
   },
   {
     "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Unable to get plugin statuses from the cluster."
+    "translation": "클러스터에서 플러그인 상태를 가져올 수 없습니다."
   },
   {
     "id": "app.plugin.get_plugins.app_error",
@@ -2751,15 +2751,15 @@
   },
   {
     "id": "app.plugin.install.app_error",
-    "translation": "Unable to install plugin."
+    "translation": "플러그인을 설치할 수 없습니다."
   },
   {
     "id": "app.plugin.install_id.app_error",
-    "translation": "Unable to install plugin. A plugin with the same ID is already installed."
+    "translation": "플러그인을 설치할 수 없습니다. 동일한 ID의 플러그인이 이미 설치되어 있습니다."
   },
   {
     "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Unable to install plugin. A plugin with the same ID is already installed and failed to be removed."
+    "translation": "플러그인을 설치할 수 없습니다. 동일한 ID의 플러그인이 이미 설치되어 있으며 제거에 실패했습니다."
   },
   {
     "id": "app.plugin.invalid_id.app_error",
@@ -2771,7 +2771,7 @@
   },
   {
     "id": "app.plugin.mvdir.app_error",
-    "translation": "Unable to move plugin from temporary directory to final destination. Another plugin may be using the same directory name."
+    "translation": "플러그인을 임시 디렉터리에서 최종 위치로 이동할 수 없습니다. 다른 플러그인이 같은 디렉터리 이름을 사용 중일 수 있습니다."
   },
   {
     "id": "app.plugin.not_installed.app_error",
@@ -2783,11 +2783,11 @@
   },
   {
     "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Plugins and/or plugin uploads have been disabled."
+    "translation": "플러그인 또는 플러그인 업로드가 비활성화되었습니다."
   },
   {
     "id": "app.role.check_roles_exist.role_not_found",
-    "translation": "The provided role does not exist"
+    "translation": "지정한 역할이 존재하지 않습니다"
   },
   {
     "id": "app.save_config.app_error",
@@ -2795,7 +2795,7 @@
   },
   {
     "id": "app.schemes.is_phase_2_migration_completed.not_completed.app_error",
-    "translation": "This API endpoint is not accessible as required migrations have not yet completed."
+    "translation": "필요한 마이그레이션이 아직 완료되지 않아 이 API 엔드포인트에 접근할 수 없습니다."
   },
   {
     "id": "app.submit_interactive_dialog.json_error",
@@ -2819,19 +2819,19 @@
   },
   {
     "id": "brand.save_brand_image.decode.app_error",
-    "translation": "Unable to decode the image data."
+    "translation": "이미지 데이터를 디코딩할 수 없습니다."
   },
   {
     "id": "brand.save_brand_image.encode.app_error",
-    "translation": "Unable to convert the image data to PNG format. Please try again."
+    "translation": "이미지 데이터를 PNG 형식으로 변환할 수 없습니다. 다시 시도하세요."
   },
   {
     "id": "brand.save_brand_image.open.app_error",
-    "translation": "Unable to upload the custom brand image. Make sure the image size is less than 2 MB and try again."
+    "translation": "사용자 지정 브랜드 이미지를 업로드할 수 없습니다. 이미지 크기가 2MB 미만인지 확인한 후 다시 시도하세요."
   },
   {
     "id": "brand.save_brand_image.save_image.app_error",
-    "translation": "Unable to write the image file to your file storage. Please check your connection and try again."
+    "translation": "이미지 파일을 파일 저장소에 쓸 수 없습니다. 연결 상태를 확인한 후 다시 시도하세요."
   },
   {
     "id": "ent.account_migration.get_all_failed",
@@ -2847,7 +2847,7 @@
   },
   {
     "id": "ent.cluster.save_config.error",
-    "translation": "System Console is set to read-only when High Availability is enabled unless ReadOnlyConfig is disabled in the configuration file."
+    "translation": "고가용성이 활성화된 경우 구성 파일에서 ReadOnlyConfig를 비활성화하지 않으면 시스템 콘솔이 읽기 전용으로 설정됩니다."
   },
   {
     "id": "ent.compliance.licence_disable.app_error",
@@ -2855,7 +2855,7 @@
   },
   {
     "id": "ent.compliance.run_failed.error",
-    "translation": "Compliance export failed for job '{{.JobName}}' at '{{.FilePath}}'"
+    "translation": "작업 '{{.JobName}}'의 규정 준수 내보내기가 '{{.FilePath}}'에서 실패했습니다"
   },
   {
     "id": "ent.data_retention.generic.license.error",
@@ -2895,7 +2895,7 @@
   },
   {
     "id": "ent.elasticsearch.generic.disabled",
-    "translation": "{{.Backend}} search is not enabled on this server"
+    "translation": "이 서버에서는 {{.Backend}} 검색이 활성화되어 있지 않습니다"
   },
   {
     "id": "ent.elasticsearch.index_post.error",
@@ -2927,7 +2927,7 @@
   },
   {
     "id": "ent.elasticsearch.test_config.indexing_disabled.error",
-    "translation": "{{.Backend}} is disabled."
+    "translation": "{{.Backend}}이(가) 비활성화되어 있습니다."
   },
   {
     "id": "ent.elasticsearch.test_config.license.error",
@@ -2943,7 +2943,7 @@
   },
   {
     "id": "ent.ldap.create_fail",
-    "translation": "Unable to create LDAP user."
+    "translation": "LDAP 사용자를 생성할 수 없습니다."
   },
   {
     "id": "ent.ldap.disabled.app_error",
@@ -2995,7 +2995,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Failed to search users in AD/LDAP. Test if the orlu server can connect to your AD/LDAP server and try again."
+    "translation": "AD/LDAP에서 사용자를 검색하지 못했습니다. orlu 서버가 AD/LDAP 서버에 연결할 수 있는지 확인한 후 다시 시도하세요."
   },
   {
     "id": "ent.ldap.validate_filter.app_error",
@@ -3031,15 +3031,15 @@
   },
   {
     "id": "ent.migration.migratetosaml.email_already_used_by_other_user",
-    "translation": "Email already used by another SAML user."
+    "translation": "이미 다른 SAML 사용자가 사용 중인 이메일입니다."
   },
   {
     "id": "ent.migration.migratetosaml.user_not_found_in_users_mapping_file",
-    "translation": "User not found in the users file."
+    "translation": "사용자 파일에서 사용자를 찾을 수 없습니다."
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Username already used by another orlu user."
+    "translation": "이미 다른 orlu 사용자가 사용 중인 사용자 이름입니다."
   },
   {
     "id": "ent.saml.attribute.app_error",
@@ -3047,19 +3047,19 @@
   },
   {
     "id": "ent.saml.build_request.app_error",
-    "translation": "An error occurred while initiating the request to the Identity Provider. Please contact your System Administrator."
+    "translation": "ID 공급자(Identity Provider)에 요청을 시작하는 중 오류가 발생했습니다. 시스템 관리자에게 문의하세요."
   },
   {
     "id": "ent.saml.configure.encryption_not_enabled.app_error",
-    "translation": "SAML login was unsuccessful because encryption is not enabled. Please contact your System Administrator."
+    "translation": "암호화가 활성화되어 있지 않아 SAML 로그인에 실패했습니다. 시스템 관리자에게 문의하세요."
   },
   {
     "id": "ent.saml.configure.load_private_key.app_error",
-    "translation": "SAML login was unsuccessful because the Service Provider Private Key was not found. Please contact your System Administrator."
+    "translation": "서비스 공급자(Service Provider) 개인 키를 찾을 수 없어 SAML 로그인에 실패했습니다. 시스템 관리자에게 문의하세요."
   },
   {
     "id": "ent.saml.configure.not_encrypted_response.app_error",
-    "translation": "SAML login was unsuccessful as the Identity Provider response is not encrypted. Please contact your System Administrator."
+    "translation": "ID 공급자(Identity Provider)의 응답이 암호화되어 있지 않아 SAML 로그인에 실패했습니다. 시스템 관리자에게 문의하세요."
   },
   {
     "id": "ent.saml.do_login.empty_response.app_error",
@@ -3067,15 +3067,15 @@
   },
   {
     "id": "ent.saml.do_login.parse.app_error",
-    "translation": "An error occurred while parsing the response from the Identity Provider. Please contact your System Administrator."
+    "translation": "ID 공급자(Identity Provider)의 응답을 해석하는 중 오류가 발생했습니다. 시스템 관리자에게 문의하세요."
   },
   {
     "id": "ent.saml.license_disable.app_error",
-    "translation": "Your license does not support SAML authentication."
+    "translation": "현재 라이선스는 SAML 인증을 지원하지 않습니다."
   },
   {
     "id": "ent.saml.metadata.app_error",
-    "translation": "An error occurred while building Service Provider Metadata."
+    "translation": "서비스 공급자(Service Provider) 메타데이터를 생성하는 중 오류가 발생했습니다."
   },
   {
     "id": "ent.saml.service_disable.app_error",
@@ -3107,11 +3107,11 @@
   },
   {
     "id": "jobs.request_cancellation.status.error",
-    "translation": "Could not request cancellation for job that is not in a cancelable state."
+    "translation": "취소할 수 없는 상태의 작업은 취소를 요청할 수 없습니다."
   },
   {
     "id": "jobs.set_job_error.update.error",
-    "translation": "Failed to set job status to error"
+    "translation": "작업 상태를 오류로 설정하지 못했습니다"
   },
   {
     "id": "manualtesting.manual_test.parse.app_error",
@@ -3123,7 +3123,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "orlu Security Bulletin"
+    "translation": "orlu 보안 공지"
   },
   {
     "id": "mfa.activate.bad_token.app_error",
@@ -3143,11 +3143,11 @@
   },
   {
     "id": "migrations.worker.run_advanced_permissions_phase_2_migration.invalid_progress",
-    "translation": "Migration failed due to invalid progress data."
+    "translation": "진행 데이터가 올바르지 않아 마이그레이션에 실패했습니다."
   },
   {
     "id": "migrations.worker.run_migration.unknown_key",
-    "translation": "Unable to run migration job due to unknown migration key."
+    "translation": "알 수 없는 마이그레이션 키여서 마이그레이션 작업을 실행할 수 없습니다."
   },
   {
     "id": "model.access.is_valid.access_token.app_error",
@@ -3411,7 +3411,7 @@
   },
   {
     "id": "model.config.is_valid.allow_cookies_for_subdomains.app_error",
-    "translation": "Allowing cookies for subdomains requires SiteURL to be set."
+    "translation": "하위 도메인에 쿠키를 허용하려면 SiteURL을 설정해야 합니다."
   },
   {
     "id": "model.config.is_valid.cluster_email_batching.app_error",
@@ -3419,7 +3419,7 @@
   },
   {
     "id": "model.config.is_valid.data_retention.deletion_job_start_time.app_error",
-    "translation": "Data retention job start time must be a 24-hour time stamp in the form HH:MM."
+    "translation": "데이터 보존 작업 시작 시간은 HH:MM 형식의 24시간제 시각이어야 합니다."
   },
   {
     "id": "model.config.is_valid.data_retention.file_retention_days_too_low.app_error",
@@ -3443,7 +3443,7 @@
   },
   {
     "id": "model.config.is_valid.elastic_search.enable_searching.app_error",
-    "translation": "{{.EnableIndexing}} setting must be set to true when {{.Searching}} is set to true"
+    "translation": "{{.Searching}}을(를) true로 설정하려면 {{.EnableIndexing}} 설정이 true여야 합니다"
   },
   {
     "id": "model.config.is_valid.elastic_search.live_indexing_batch_size.app_error",
@@ -3467,7 +3467,7 @@
   },
   {
     "id": "model.config.is_valid.email_notification_contents_type.app_error",
-    "translation": "Invalid email notification contents type for email settings. Must be one of either 'full' or 'generic'."
+    "translation": "이메일 설정의 알림 내용 유형이 올바르지 않습니다. 'full' 또는 'generic' 중 하나여야 합니다."
   },
   {
     "id": "model.config.is_valid.email_security.app_error",
@@ -3483,7 +3483,7 @@
   },
   {
     "id": "model.config.is_valid.group_unread_channels.app_error",
-    "translation": "Invalid group unread channels for service settings. Must be 'disabled', 'default_on', or 'default_off'."
+    "translation": "서비스 설정의 그룹 읽지 않은 채널 값이 올바르지 않습니다. 'disabled', 'default_on', 'default_off' 중 하나여야 합니다."
   },
   {
     "id": "model.config.is_valid.image_proxy_type.app_error",
@@ -3507,7 +3507,7 @@
   },
   {
     "id": "model.config.is_valid.ldap_max_page_size.app_error",
-    "translation": "Invalid max page size value."
+    "translation": "최대 페이지 크기 값이 올바르지 않습니다."
   },
   {
     "id": "model.config.is_valid.ldap_security.app_error",
@@ -3519,7 +3519,7 @@
   },
   {
     "id": "model.config.is_valid.ldap_sync_interval.app_error",
-    "translation": "Invalid sync interval time. Must be at least one minute."
+    "translation": "동기화 간격이 올바르지 않습니다. 최소 1분 이상이어야 합니다."
   },
   {
     "id": "model.config.is_valid.ldap_username",
@@ -3547,7 +3547,7 @@
   },
   {
     "id": "model.config.is_valid.max_file_size.app_error",
-    "translation": "Invalid max file size for file settings. Must be a whole number greater than zero."
+    "translation": "파일 설정의 최대 파일 크기가 올바르지 않습니다. 0보다 큰 정수여야 합니다."
   },
   {
     "id": "model.config.is_valid.max_notify_per_channel.app_error",
@@ -3563,7 +3563,7 @@
   },
   {
     "id": "model.config.is_valid.message_export.daily_runtime.app_error",
-    "translation": "Message export job DailyRuntime must be a 24-hour time stamp in the form HH:MM."
+    "translation": "메시지 내보내기 작업의 DailyRuntime은 HH:MM 형식의 24시간제 시각이어야 합니다."
   },
   {
     "id": "model.config.is_valid.message_export.enable.app_error",
@@ -3571,7 +3571,7 @@
   },
   {
     "id": "model.config.is_valid.message_export.export_from.app_error",
-    "translation": "Message export job ExportFromTimestamp must be a timestamp (expressed in seconds since unix epoch). Only messages sent after this timestamp will be exported."
+    "translation": "메시지 내보내기 작업의 ExportFromTimestamp는 유닉스 에포크 이후의 초 단위 타임스탬프여야 합니다. 이 타임스탬프 이후에 전송된 메시지만 내보냅니다."
   },
   {
     "id": "model.config.is_valid.message_export.export_type.app_error",
@@ -3619,15 +3619,15 @@
   },
   {
     "id": "model.config.is_valid.saml_assertion_consumer_service_url.app_error",
-    "translation": "Service Provider Login URL must be a valid URL and start with http:// or https://."
+    "translation": "서비스 공급자 로그인 URL은 http:// 또는 https://로 시작하는 올바른 URL이어야 합니다."
   },
   {
     "id": "model.config.is_valid.saml_email_attribute.app_error",
-    "translation": "Invalid Email attribute. Must be set."
+    "translation": "이메일 속성이 올바르지 않습니다. 반드시 설정해야 합니다."
   },
   {
     "id": "model.config.is_valid.saml_idp_cert.app_error",
-    "translation": "Identity Provider Public Certificate missing. Did you forget to upload it?"
+    "translation": "ID 공급자 공개 인증서가 없습니다. 업로드하는 것을 잊지 않으셨나요?"
   },
   {
     "id": "model.config.is_valid.saml_idp_descriptor_url.app_error",
@@ -3635,19 +3635,19 @@
   },
   {
     "id": "model.config.is_valid.saml_idp_url.app_error",
-    "translation": "SAML SSO URL must be a valid URL and start with http:// or https://."
+    "translation": "SAML SSO URL은 http:// 또는 https://로 시작하는 올바른 URL이어야 합니다."
   },
   {
     "id": "model.config.is_valid.saml_private_key.app_error",
-    "translation": "Service Provider Private Key missing. Did you forget to upload it?"
+    "translation": "서비스 공급자 개인 키가 없습니다. 업로드하는 것을 잊지 않으셨나요?"
   },
   {
     "id": "model.config.is_valid.saml_public_cert.app_error",
-    "translation": "Service Provider Public Certificate missing. Did you forget to upload it?"
+    "translation": "서비스 공급자 공개 인증서가 없습니다. 업로드하는 것을 잊지 않으셨나요?"
   },
   {
     "id": "model.config.is_valid.saml_username_attribute.app_error",
-    "translation": "Invalid Username attribute. Must be set."
+    "translation": "사용자 이름 속성이 올바르지 않습니다. 반드시 설정해야 합니다."
   },
   {
     "id": "model.config.is_valid.site_url.app_error",
@@ -3655,7 +3655,7 @@
   },
   {
     "id": "model.config.is_valid.site_url_email_batching.app_error",
-    "translation": "Unable to enable email batching when SiteURL isn't set."
+    "translation": "SiteURL이 설정되지 않아 이메일 일괄 발송을 활성화할 수 없습니다."
   },
   {
     "id": "model.config.is_valid.sitename_length.app_error",
@@ -3663,7 +3663,7 @@
   },
   {
     "id": "model.config.is_valid.sql_conn_max_lifetime_milliseconds.app_error",
-    "translation": "Invalid connection maximum lifetime for SQL settings. Must be a non-negative number."
+    "translation": "SQL 설정의 연결 최대 수명이 올바르지 않습니다. 0 이상의 숫자여야 합니다."
   },
   {
     "id": "model.config.is_valid.sql_data_src.app_error",
@@ -3691,7 +3691,7 @@
   },
   {
     "id": "model.config.is_valid.time_between_user_typing.app_error",
-    "translation": "Time between user typing updates should not be set to less than 1000 milliseconds."
+    "translation": "사용자 입력 중 업데이트 간격은 1000밀리초 미만으로 설정할 수 없습니다."
   },
   {
     "id": "model.config.is_valid.tls_cert_file_missing.app_error",
@@ -3827,7 +3827,7 @@
   },
   {
     "id": "model.incoming_hook.id.app_error",
-    "translation": "Invalid Id: {{.Id}}."
+    "translation": "잘못된 ID: {{.Id}}."
   },
   {
     "id": "model.incoming_hook.parse_data.app_error",
@@ -3867,11 +3867,11 @@
   },
   {
     "id": "model.license_record.is_valid.create_at.app_error",
-    "translation": "Invalid value for create_at when uploading a license."
+    "translation": "라이선스를 업로드할 때 create_at 값이 올바르지 않습니다."
   },
   {
     "id": "model.license_record.is_valid.id.app_error",
-    "translation": "Invalid value for id when uploading a license."
+    "translation": "라이선스를 업로드할 때 id 값이 올바르지 않습니다."
   },
   {
     "id": "model.link_metadata.is_valid.data.app_error",
@@ -3999,7 +3999,7 @@
   },
   {
     "id": "model.plugin_command.error.app_error",
-    "translation": "An error occurred while trying to execute this command."
+    "translation": "이 명령을 실행하는 중 오류가 발생했습니다."
   },
   {
     "id": "model.plugin_key_value.is_valid.key.app_error",
@@ -4151,7 +4151,7 @@
   },
   {
     "id": "model.token.is_valid.expiry",
-    "translation": "Invalid token expiry"
+    "translation": "토큰 만료 시각이 올바르지 않습니다"
   },
   {
     "id": "model.token.is_valid.size",
@@ -4247,7 +4247,7 @@
   },
   {
     "id": "model.websocket_client.connect_fail.app_error",
-    "translation": "Unable to connect to the WebSocket server."
+    "translation": "WebSocket 서버에 연결할 수 없습니다."
   },
   {
     "id": "oauth.gitlab.tos.error",
@@ -4255,7 +4255,7 @@
   },
   {
     "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Unable to set the user status. Unknown user status."
+    "translation": "사용자 상태를 설정할 수 없습니다. 알 수 없는 사용자 상태입니다."
   },
   {
     "id": "plugin_api.get_file_link.disabled.app_error",
@@ -4267,15 +4267,15 @@
   },
   {
     "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Missing HTML Body."
+    "translation": "HTML 본문이 없습니다."
   },
   {
     "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Missing email subject."
+    "translation": "이메일 제목이 없습니다."
   },
   {
     "id": "plugin_api.send_mail.missing_to",
-    "translation": "Missing TO address."
+    "translation": "받는 사람 주소가 없습니다."
   },
   {
     "id": "store.sql_bot.get.missing.app_error",
@@ -4303,7 +4303,7 @@
   },
   {
     "id": "store.sql_channel.save_channel.limit.app_error",
-    "translation": "You've reached the limit of the number of allowed channels."
+    "translation": "허용된 채널 수 한도에 도달했습니다."
   },
   {
     "id": "store.sql_channel.save_direct_channel.not_direct.app_error",
@@ -4315,7 +4315,7 @@
   },
   {
     "id": "store.sql_post.search.disabled",
-    "translation": "Searching has been disabled on this server. Please contact your System Administrator."
+    "translation": "이 서버에서는 검색이 비활성화되어 있습니다. 시스템 관리자에게 문의하세요."
   },
   {
     "id": "store.sql_team.save_member.exists.app_error",
@@ -4351,7 +4351,7 @@
   },
   {
     "id": "web.incoming_webhook.permissions.app_error",
-    "translation": "User {{.user}} does not have appropriate permissions to channel {{.channel}}"
+    "translation": "사용자 {{.user}}에게 {{.channel}} 채널에 대한 적절한 권한이 없습니다"
   },
   {
     "id": "web.incoming_webhook.split_props_length.app_error",
@@ -4363,7 +4363,7 @@
   },
   {
     "id": "web.incoming_webhook.user.app_error",
-    "translation": "Couldn't find the user {{.user}}"
+    "translation": "사용자 {{.user}}을(를) 찾을 수 없습니다"
   },
   {
     "id": "model.group.name.invalid_length.app_error",
@@ -4399,7 +4399,7 @@
   },
   {
     "id": "web.error.unsupported_browser.open_system_browser.edge",
-    "translation": "Open Edge"
+    "translation": "Edge 열기"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
@@ -4571,7 +4571,7 @@
   },
   {
     "id": "model.group.name.invalid_chars.app_error",
-    "translation": "invalid characters in the name property for group"
+    "translation": "그룹 이름에 사용할 수 없는 문자가 포함되어 있습니다"
   },
   {
     "id": "model.config.is_valid.saml_signature_algorithm.app_error",
@@ -4579,19 +4579,19 @@
   },
   {
     "id": "model.config.is_valid.saml_guest_attribute.app_error",
-    "translation": "Invalid Guest attribute. Must be in the form 'field=value'."
+    "translation": "게스트 속성이 올바르지 않습니다. '필드=값' 형식이어야 합니다."
   },
   {
     "id": "model.config.is_valid.saml_canonical_algorithm.app_error",
-    "translation": "Invalid Canonical Algorithm."
+    "translation": "정규화(Canonical) 알고리즘이 올바르지 않습니다."
   },
   {
     "id": "model.config.is_valid.saml_admin_attribute.app_error",
-    "translation": "Invalid Admin attribute. Must be in the form 'field=value'."
+    "translation": "관리자 속성이 올바르지 않습니다. '필드=값' 형식이어야 합니다."
   },
   {
     "id": "model.config.is_valid.elastic_search.enable_autocomplete.app_error",
-    "translation": "{{.EnableIndexing}} setting must be set to true when {{.Autocomplete}} is set to true"
+    "translation": "{{.Autocomplete}}을(를) true로 설정하려면 {{.EnableIndexing}} 설정이 true여야 합니다"
   },
   {
     "id": "model.command.is_valid.autocomplete_data.app_error",
@@ -4611,7 +4611,7 @@
   },
   {
     "id": "group_not_associated_to_synced_team",
-    "translation": "Group cannot be associated to the channel until it is first associated to the parent group-synced team."
+    "translation": "상위 그룹 동기화 팀에 먼저 연결해야 그룹을 채널에 연결할 수 있습니다."
   },
   {
     "id": "ent.ldap.validate_guest_filter.app_error",
@@ -4655,7 +4655,7 @@
   },
   {
     "id": "ent.elasticsearch.search_channels.disabled",
-    "translation": "{{.Backend}} searching is disabled on this server"
+    "translation": "이 서버에서는 {{.Backend}} 검색이 비활성화되어 있습니다"
   },
   {
     "id": "ent.elasticsearch.refresh_indexes.refresh_failed",
@@ -4955,7 +4955,7 @@
   },
   {
     "id": "app.bot.permanent_delete.internal_error",
-    "translation": "Unable to delete the bot permanently."
+    "translation": "봇을 영구적으로 삭제할 수 없습니다."
   },
   {
     "id": "app.bot.patchbot.internal_error",
@@ -5003,7 +5003,7 @@
   },
   {
     "id": "api.user.update_user.accepted_domain.app_error",
-    "translation": "The email you provided does not belong to an accepted domain. Please contact your administrator or sign up with a different email."
+    "translation": "입력한 이메일이 허용된 도메인에 속하지 않습니다. 관리자에게 문의하거나 다른 이메일로 가입하세요."
   },
   {
     "id": "api.user.update_active.cannot_enable_guest_when_guest_feature_is_disabled.app_error",
@@ -5167,11 +5167,11 @@
   },
   {
     "id": "api.ldap_groups.existing_user_name_error",
-    "translation": "group name already exists as a user name"
+    "translation": "이미 사용자 이름으로 사용 중인 그룹 이름입니다"
   },
   {
     "id": "api.ldap_groups.existing_reserved_name_error",
-    "translation": "group name already exists as a reserved name"
+    "translation": "이미 예약된 이름으로 사용 중인 그룹 이름입니다"
   },
   {
     "id": "api.ldap_groups.existing_group_name_error",
@@ -5179,7 +5179,7 @@
   },
   {
     "id": "api.image.get.app_error",
-    "translation": "Requested image url cannot be parsed."
+    "translation": "요청한 이미지 URL을 해석할 수 없습니다."
   },
   {
     "id": "api.context.server_busy.app_error",
@@ -5187,7 +5187,7 @@
   },
   {
     "id": "api.context.local_origin_required.app_error",
-    "translation": "This endpoint requires a local request origin."
+    "translation": "이 엔드포인트는 로컬 요청 출처가 필요합니다."
   },
   {
     "id": "api.config.update_config.restricted_merge.app_error",
@@ -5883,23 +5883,23 @@
   },
   {
     "id": "app.system.get_by_name.app_error",
-    "translation": "Unable to find the system variable."
+    "translation": "시스템 변수를 찾을 수 없습니다."
   },
   {
     "id": "ent.user.complete_switch_with_oauth.blank_email.app_error",
-    "translation": "Unable to complete SAML login with an empty email address."
+    "translation": "이메일 주소가 비어 있어 SAML 로그인을 완료할 수 없습니다."
   },
   {
     "id": "ent.saml.save_user.username_exists.saml_app_error",
-    "translation": "An account with that username already exists. Please contact your Administrator."
+    "translation": "해당 사용자 이름의 계정이 이미 존재합니다. 관리자에게 문의하세요."
   },
   {
     "id": "ent.saml.save_user.email_exists.saml_app_error",
-    "translation": "This account does not use SAML authentication. Please sign in using email and password."
+    "translation": "이 계정은 SAML 인증을 사용하지 않습니다. 이메일과 비밀번호로 로그인하세요."
   },
   {
     "id": "ent.ldap.save_user.username_exists.ldap_app_error",
-    "translation": "An account with that username already exists. Please contact your Administrator."
+    "translation": "해당 사용자 이름의 계정이 이미 존재합니다. 관리자에게 문의하세요."
   },
   {
     "id": "ent.ldap.save_user.email_exists.ldap_app_error",
@@ -5907,7 +5907,7 @@
   },
   {
     "id": "ent.jobs.start_synchronize_job.timeout",
-    "translation": "Reached AD/LDAP synchronization job timeout."
+    "translation": "AD/LDAP 동기화 작업이 시간 제한에 도달했습니다."
   },
   {
     "id": "ent.api.post.send_notifications_and_forget.push_image_only",
@@ -6383,7 +6383,7 @@
   },
   {
     "id": "ent.elasticsearch.search_files.disabled",
-    "translation": "{{.Backend}} files searching is disabled on this server"
+    "translation": "이 서버에서는 {{.Backend}} 파일 검색이 비활성화되어 있습니다"
   },
   {
     "id": "ent.elasticsearch.index_file.error",
@@ -7447,7 +7447,7 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "매터모스트 열기"
+    "translation": "orlu 열기"
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -7851,7 +7851,7 @@
   },
   {
     "id": "api.post.check_for_out_of_team_mentions.message.multiple",
-    "translation": "@{{.Usernames}} and @{{.LastUsername}} didn't get notified by this mention because they aren't members of this team."
+    "translation": "@{{.Usernames}}님과 @{{.LastUsername}}님은 이 팀의 멤버가 아니기 때문에 이 멘션에 대한 알림을 받지 못했습니다."
   },
   {
     "id": "api.post.check_for_out_of_team_mentions.message.one",
@@ -7955,7 +7955,7 @@
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "매터모스트 엔터프라이즈 에디션에서만 사용 가능한 서비스"
+    "translation": "orlu 엔터프라이즈 에디션에서만 사용 가능한 서비스"
   },
   {
     "id": "api.server.hosted_signup_unavailable.error",
@@ -8083,19 +8083,19 @@
   },
   {
     "id": "api.templates.invite_team_and_channel_body.title",
-    "translation": "{{ .SenderName }} invited you to join the {{ .ChannelName }} Channel on the {{ .TeamDisplayName }} Team"
+    "translation": "{{ .SenderName }}님이 {{ .TeamDisplayName }} 팀의 {{ .ChannelName }} 채널에 참여하도록 초대했습니다"
   },
   {
     "id": "api.templates.invite_team_and_channel_subject",
-    "translation": "[{{ .SiteName }}] {{ .SenderName }} invited you to join the {{ .ChannelName }} Channel on the {{ .TeamDisplayName }} Team"
+    "translation": "[{{ .SiteName }}] {{ .SenderName }}님이 {{ .TeamDisplayName }} 팀의 {{ .ChannelName }} 채널에 참여하도록 초대했습니다"
   },
   {
     "id": "api.templates.invite_team_and_channels_body.title",
-    "translation": "{{ .SenderName }} invited you to join {{ .ChannelsLen }} channels on the {{ .TeamDisplayName }} Team"
+    "translation": "{{ .SenderName }}님이 {{ .TeamDisplayName }} 팀의 채널 {{ .ChannelsLen }}개에 참여하도록 초대했습니다"
   },
   {
     "id": "api.templates.invite_team_and_channels_subject",
-    "translation": "[{{ .SiteName }}] {{ .SenderName }} invited you to join {{ .ChannelsLen }} channels on the {{ .TeamDisplayName }} Team"
+    "translation": "[{{ .SiteName }}] {{ .SenderName }}님이 {{ .TeamDisplayName }} 팀의 채널 {{ .ChannelsLen }}개에 참여하도록 초대했습니다"
   },
   {
     "id": "api.templates.ip_filters_changed.button",
@@ -8663,11 +8663,11 @@
   },
   {
     "id": "app.group.user_not_found",
-    "translation": "Error updating group. User with username \"{{.Username}}\" could not be found."
+    "translation": "그룹을 업데이트하는 중 오류가 발생했습니다. 사용자 이름이 \"{{.Username}}\"인 사용자를 찾을 수 없습니다."
   },
   {
     "id": "app.group.username_conflict",
-    "translation": "user with username \"{{.Username}}\" already exists."
+    "translation": "사용자 이름이 \"{{.Username}}\"인 사용자가 이미 존재합니다."
   },
   {
     "id": "app.import.attachment.file_stat.error",
@@ -10171,7 +10171,7 @@
   },
   {
     "id": "model.group.name.reserved_name.app_error",
-    "translation": "group name already exists as a reserved name"
+    "translation": "이미 예약된 이름으로 사용 중인 그룹 이름입니다"
   },
   {
     "id": "model.license_record.is_valid.bytes.app_error",
@@ -10179,7 +10179,7 @@
   },
   {
     "id": "model.link_metadata.is_valid.url_length.app_error",
-    "translation": "Length of link metadata URL is {{ .Length }} characters long, which exceeds the maximum limit of {{ .MaxLength }} characters."
+    "translation": "링크 메타데이터 URL의 길이가 {{ .Length }}자로, 최대 {{ .MaxLength }}자를 초과합니다."
   },
   {
     "id": "model.member.is_valid.channel.app_error",
@@ -10251,7 +10251,7 @@
   },
   {
     "id": "model.post.is_valid.message_length.app_error",
-    "translation": "Post Message property is longer than the maximum permitted length."
+    "translation": "메시지 길이가 허용된 최대 길이를 초과했습니다."
   },
   {
     "id": "model.preference.is_valid.limit_visible_dms_gms.app_error",
@@ -12526,12 +12526,20 @@
     "translation": "지정한 속성 필드가 존재하지 않습니다."
   },
   {
+    "id": "app.property_field.openid_sync_disabled.app_error",
+    "translation": "OpenID Connect 속성 동기화가 꺼져 있는 동안에는 속성을 OpenID Connect 클레임에 연결할 수 없습니다."
+  },
+  {
     "id": "app.property_field.rank_disabled.app_error",
     "translation": "순위 속성 필드가 활성화되어 있지 않습니다."
   },
   {
     "id": "app.property_field.search.app_error",
     "translation": "속성 필드를 검색할 수 없습니다."
+  },
+  {
+    "id": "app.property_field.sync_source_exclusive.app_error",
+    "translation": "OpenID Connect에서 동기화되는 속성은 AD/LDAP 또는 SAML에서 함께 동기화할 수 없습니다."
   },
   {
     "id": "app.property_field.update.app_error",
@@ -14030,6 +14038,10 @@
     "translation": "플러그인 게시물 업데이트에 잘못된 mm_blocks_actions가 있습니다."
   },
   {
+    "id": "plugin.api.update_post_with_options.invalid_file_creator.app_error",
+    "translation": "잘못된 파일 작성자입니다."
+  },
+  {
     "id": "plugin_api.channel.space_notify_props.app_error",
     "translation": "스페이스 채널에는 Notify props를 설정할 수 없습니다."
   },
@@ -14528,6 +14540,10 @@
   {
     "id": "model.config.is_valid.sql_replica_monitor_interval_seconds.app_error",
     "translation": "SQL 설정의 복제본 모니터링 간격이 잘못되었습니다. 양수여야 합니다."
+  },
+  {
+    "id": "model.config.is_valid.sso_additional_scopes.app_error",
+    "translation": "추가 범위(scope)는 공백으로 구분된 OAuth 범위 이름이어야 하며, 전체 길이는 최대 {{.MaxLength}}자입니다."
   },
   {
     "id": "model.config.is_valid.tls_min_ver.app_error",

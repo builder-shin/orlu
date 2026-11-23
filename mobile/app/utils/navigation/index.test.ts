@@ -6,7 +6,7 @@ import {createIntl} from 'react-intl';
 import {Alert, DeviceEventEmitter} from 'react-native';
 
 import {Events, Screens, ServerErrors} from '@constants';
-import {DEFAULT_LOCALE, getTranslations} from '@i18n';
+import {getTranslations} from '@i18n';
 import * as Navigation from '@screens/navigation';
 import CallbackStore from '@store/callback_store';
 
@@ -38,7 +38,7 @@ describe('Navigation utils', () => {
     const displayName = 'Test Display Name';
     const serverError = {server_error_id: ServerErrors.TEAM_MEMBERSHIP_DENIAL_ERROR_ID};
     const genericServerError = {server_error_id: 'api.some_server_error.id', message: 'Generic error message'};
-    const intl = createIntl({locale: DEFAULT_LOCALE, messages: getTranslations(DEFAULT_LOCALE)});
+    const intl = createIntl({locale: 'en', messages: getTranslations('en')});
 
     describe('Alert functions', () => {
         afterEach(() => {

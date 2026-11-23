@@ -120,7 +120,7 @@ describe('ManagedApp', () => {
 
             await expect(ManagedApp.handleDeviceAuthentication()).resolves.toBe(false);
 
-            expect(alerts.showNotSecuredAlert).toHaveBeenCalledWith('', 'orlu', 'en', true);
+            expect(alerts.showNotSecuredAlert).toHaveBeenCalledWith('', 'orlu', 'ko', true);
             expect(Emm.exitApp).toHaveBeenCalled();
         });
 

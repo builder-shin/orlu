@@ -71,7 +71,7 @@ exports[`components/channel_list/header Channel List Header Component should mat
             style={
               {
                 "color": "#ffffff",
-                "fontFamily": "Metropolis-SemiBold",
+                "fontFamily": "Pretendard-SemiBold",
                 "fontSize": 28,
                 "fontWeight": "600",
                 "lineHeight": 36,
@@ -98,7 +98,7 @@ exports[`components/channel_list/header Channel List Header Component should mat
           style={
             {
               "color": "rgba(255,255,255,0.64)",
-              "fontFamily": "OpenSans-SemiBold",
+              "fontFamily": "Pretendard-SemiBold",
               "fontSize": 11,
               "fontWeight": "600",
               "lineHeight": 16,

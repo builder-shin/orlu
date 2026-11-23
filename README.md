@@ -49,6 +49,26 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
   - 데스크톱·모바일의 네이티브 앱 아이콘과 스플래시 이미지. 로고 파일이 생기면 교체한다.
 - 운영 DB에 이미 저장된 사이트 이름은 코드 기본값과 별개다. 바꾸려면 System Console의 Site Name이나 `mmctl --local config set TeamSettings.SiteName orlu`를 쓴다.
 
+## 언어와 폰트
+
+- 기본 언어는 한국어이고, 고를 수 있는 언어는 한국어와 영어뿐이다.
+  - 웹·모바일: 서버 설정 `LocalizationSettings`를 따른다. 사용자는 웹 설정(표시 → 언어)에서 영어로 바꿀 수 있고, 모바일도 같은 사용자 설정을 따른다.
+  - 데스크톱: 앱 자체 메뉴와 설정 창은 `desktop/src/main/i18nManager.ts`의 목록(`ko`, `en`)을 쓰고, 고르지 않으면 한국어다.
+- 서버 코드의 기본값은 upstream 그대로(`en`)다. 바꾸면 서버 테스트 다수가 영어 문구를 기대해서 깨진다. 새 환경을 만들면 아래 명령으로 DB 설정을 바꾼다.
+
+  ```bash
+  mmctl --local config set LocalizationSettings.DefaultServerLocale ko
+  mmctl --local config set LocalizationSettings.DefaultClientLocale ko
+  mmctl --local config set LocalizationSettings.AvailableLocales ko,en
+  ```
+
+  `DefaultClientLocale`은 새로 만드는 계정에만 적용된다. 이미 있는 계정은 각자 설정에서 바꾼다.
+- 번역이 빠진 문구는 영어로 나온다. upstream을 반영한 뒤에는 각 `ko.json`에 빠진 키가 없는지 확인한다.
+- 폰트는 모두 [Pretendard](https://github.com/orioncactus/pretendard) 1.3.9(OFL-1.1)다. 코드 블록 같은 고정폭 글꼴과 아이콘 폰트는 그대로다.
+  - 웹: `platform/webapp/channels/src/fonts/PretendardVariable.woff2`. upstream 컴포넌트가 직접 쓰는 `Open Sans`, `Metropolis`도 같은 파일을 가리킨다(`_typography.scss`).
+  - 데스크톱: `desktop/src/assets/fonts/PretendardVariable.woff2`.
+  - 모바일: `Pretendard-*.otf`를 iOS·Android에 등록했다.
+
 ## 배포 (Railway)
 
 `platform/`은 Railway 프로젝트 `orlu`(워크스페이스 "개인")에 GitHub 연결로 배포된다. `main`에 push하면 자동으로 다시 배포된다.

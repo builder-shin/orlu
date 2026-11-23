@@ -25,7 +25,7 @@ const getStyleSheet = makeStyleSheetFromTheme((theme: Theme) => {
         },
         title: {
             color: theme.centerChannelColor,
-            fontFamily: 'OpenSans-SemiBold',
+            fontFamily: 'Pretendard-SemiBold',
             marginBottom: 5,
             fontSize: 14,
             lineHeight: 20,

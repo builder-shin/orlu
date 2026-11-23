@@ -7,7 +7,7 @@ import {Alert, DeviceEventEmitter} from 'react-native';
 import {Notifications} from 'react-native-notifications';
 
 import {Events} from '@constants';
-import {DEFAULT_LOCALE, getTranslations} from '@i18n';
+import {getTranslations} from '@i18n';
 import {navigateToRoot} from '@screens/navigation';
 
 import {
@@ -22,7 +22,7 @@ jest.mock('@screens/navigation', () => ({
 }));
 
 describe('Notification Utils', () => {
-    const intl = createIntl({locale: DEFAULT_LOCALE, messages: getTranslations(DEFAULT_LOCALE)});
+    const intl = createIntl({locale: 'en', messages: getTranslations('en')});
     const notification = {
         identifier: 'id',
         payload: {

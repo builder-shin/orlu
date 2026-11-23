@@ -30,11 +30,11 @@ struct ServerItemView: View {
           Text(server.displayName)
             .foregroundColor(Color.theme.centerChannelColor)
             .lineLimit(1)
-            .font(Font.custom("OpenSans-SemiBold", size: 16))
+            .font(Font.custom("Pretendard-SemiBold", size: 16))
           Text(server.url)
             .foregroundColor(Color.theme.centerChannelColor.opacity(0.72))
             .lineLimit(1)
-            .font(Font.custom("OpenSans", size: 12))
+            .font(Font.custom("Pretendard-Regular", size: 12))
           if server.isZeroPersistence {
             Text(NSLocalizedString(
               "share_extension.server_item.zero_persistence_unavailable",
@@ -43,7 +43,7 @@ struct ServerItemView: View {
             ))
             .foregroundColor(Color.theme.centerChannelColor.opacity(0.56))
             .lineLimit(1)
-            .font(Font.custom("OpenSans", size: 12))
+            .font(Font.custom("Pretendard-Regular", size: 12))
           }
         }
       }

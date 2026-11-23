@@ -85,7 +85,7 @@ exports[`components/categories_list should render channels error 1`] = `
               style={
                 {
                   "color": "#ffffff",
-                  "fontFamily": "Metropolis-SemiBold",
+                  "fontFamily": "Pretendard-SemiBold",
                   "fontSize": 28,
                   "fontWeight": "600",
                   "lineHeight": 36,
@@ -112,7 +112,7 @@ exports[`components/categories_list should render channels error 1`] = `
             style={
               {
                 "color": "rgba(255,255,255,0.64)",
-                "fontFamily": "OpenSans-SemiBold",
+                "fontFamily": "Pretendard-SemiBold",
                 "fontSize": 11,
                 "fontWeight": "600",
                 "lineHeight": 16,
@@ -553,7 +553,7 @@ exports[`components/categories_list should render channels error 1`] = `
       style={
         [
           {
-            "fontFamily": "Metropolis-SemiBold",
+            "fontFamily": "Pretendard-SemiBold",
             "fontSize": 20,
             "fontWeight": "600",
             "lineHeight": 28,
@@ -572,7 +572,7 @@ exports[`components/categories_list should render channels error 1`] = `
       style={
         [
           {
-            "fontFamily": "OpenSans",
+            "fontFamily": "Pretendard-Regular",
             "fontSize": 16,
             "fontWeight": "400",
             "lineHeight": 24,
@@ -675,7 +675,7 @@ exports[`components/categories_list should render channels error 1`] = `
                 style={
                   {
                     "color": "#ffffff",
-                    "fontFamily": "OpenSans-SemiBold",
+                    "fontFamily": "Pretendard-SemiBold",
                     "fontSize": 16,
                     "fontWeight": "600",
                     "lineHeight": 24,
@@ -752,7 +752,7 @@ exports[`components/categories_list should render team error 1`] = `
           style={
             {
               "color": "rgba(255,255,255,0.64)",
-              "fontFamily": "OpenSans-SemiBold",
+              "fontFamily": "Pretendard-SemiBold",
               "fontSize": 14,
               "fontWeight": "600",
               "lineHeight": 20,
@@ -800,7 +800,7 @@ exports[`components/categories_list should render team error 1`] = `
           style={
             {
               "color": "rgba(255,255,255,0.64)",
-              "fontFamily": "OpenSans-SemiBold",
+              "fontFamily": "Pretendard-SemiBold",
               "fontSize": 14,
               "fontWeight": "600",
               "lineHeight": 20,
@@ -935,7 +935,7 @@ exports[`components/categories_list should render team error 1`] = `
         style={
           {
             "color": "rgba(255,255,255,0.72)",
-            "fontFamily": "OpenSans",
+            "fontFamily": "Pretendard-Regular",
             "fontSize": 16,
             "fontWeight": "400",
             "lineHeight": 24,
@@ -1317,7 +1317,7 @@ exports[`components/categories_list should render team error 1`] = `
       style={
         [
           {
-            "fontFamily": "Metropolis-SemiBold",
+            "fontFamily": "Pretendard-SemiBold",
             "fontSize": 20,
             "fontWeight": "600",
             "lineHeight": 28,
@@ -1336,7 +1336,7 @@ exports[`components/categories_list should render team error 1`] = `
       style={
         [
           {
-            "fontFamily": "OpenSans",
+            "fontFamily": "Pretendard-Regular",
             "fontSize": 16,
             "fontWeight": "400",
             "lineHeight": 24,
@@ -1439,7 +1439,7 @@ exports[`components/categories_list should render team error 1`] = `
                 style={
                   {
                     "color": "#ffffff",
-                    "fontFamily": "OpenSans-SemiBold",
+                    "fontFamily": "Pretendard-SemiBold",
                     "fontSize": 16,
                     "fontWeight": "600",
                     "lineHeight": 24,

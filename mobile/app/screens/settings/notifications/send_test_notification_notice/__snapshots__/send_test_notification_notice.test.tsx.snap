@@ -75,7 +75,7 @@ exports[`SendTestNotificationNotice should match snapshot 1`] = `
           style={
             {
               "color": "#3f4350",
-              "fontFamily": "OpenSans-SemiBold",
+              "fontFamily": "Pretendard-SemiBold",
               "fontSize": 14,
               "fontWeight": "600",
               "lineHeight": 20,
@@ -103,7 +103,7 @@ exports[`SendTestNotificationNotice should match snapshot 1`] = `
               style={
                 {
                   "color": "#3f4350",
-                  "fontFamily": "OpenSans",
+                  "fontFamily": "Pretendard-Regular",
                   "fontSize": 14,
                   "fontWeight": "400",
                   "lineHeight": 20,
@@ -209,7 +209,7 @@ exports[`SendTestNotificationNotice should match snapshot 1`] = `
                     style={
                       {
                         "color": "#ffffff",
-                        "fontFamily": "OpenSans-SemiBold",
+                        "fontFamily": "Pretendard-SemiBold",
                         "fontSize": 14,
                         "fontWeight": "600",
                         "lineHeight": 20,
@@ -332,7 +332,7 @@ exports[`SendTestNotificationNotice should match snapshot 1`] = `
                     style={
                       {
                         "color": "#1c58d9",
-                        "fontFamily": "OpenSans-SemiBold",
+                        "fontFamily": "Pretendard-SemiBold",
                         "fontSize": 14,
                         "fontWeight": "600",
                         "lineHeight": 20,

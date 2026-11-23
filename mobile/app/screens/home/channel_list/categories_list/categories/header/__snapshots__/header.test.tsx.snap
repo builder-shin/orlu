@@ -77,7 +77,7 @@ exports[`components/channel_list/categories/header should match snapshot 1`] = `
       style={
         {
           "color": "rgba(255,255,255,0.64)",
-          "fontFamily": "OpenSans-SemiBold",
+          "fontFamily": "Pretendard-SemiBold",
           "fontSize": 12,
           "fontWeight": "600",
           "lineHeight": 16,

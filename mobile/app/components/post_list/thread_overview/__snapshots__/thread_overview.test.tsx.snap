@@ -29,7 +29,7 @@ exports[`ThreadOverview should match snapshot when post is saved and has replies
       style={
         {
           "color": "rgba(63,67,80,0.64)",
-          "fontFamily": "OpenSans",
+          "fontFamily": "Pretendard-Regular",
           "fontSize": 16,
           "fontWeight": "400",
           "lineHeight": 24,

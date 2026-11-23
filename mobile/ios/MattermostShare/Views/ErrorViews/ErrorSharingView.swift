@@ -25,7 +25,7 @@ struct ErrorSharingView: View {
               Text(
                 NSLocalizedString("share_extension.error_screen.label", value: "An error ocurred", comment: "")
               )
-              .font(Font.custom("Metropolis-SemiBold", size: 20))
+              .font(Font.custom("Pretendard-SemiBold", size: 20))
               .foregroundColor(Color.theme.centerChannelColor)
               Text(
                 NSLocalizedString("share_extension.error_screen.description",
@@ -37,7 +37,7 @@ struct ErrorSharingView: View {
                   with: Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "Mattermost Beta"
                 )
               )
-              .font(Font.custom("OpenSans", size: 16))
+              .font(Font.custom("Pretendard-Regular", size: 16))
                   .foregroundColor(Color.theme.centerChannelColor.opacity(0.72))
               Text(
                 NSLocalizedString("share_extension.error_screen.reason",
@@ -46,7 +46,7 @@ struct ErrorSharingView: View {
                 )
                 .replacingOccurrences(of: "{reason}", with: error)
               )
-              .font(Font.custom("OpenSans", size: 12))
+              .font(Font.custom("Pretendard-Regular", size: 12))
               .foregroundColor(Color.theme.centerChannelColor.opacity(0.60))
               Button {
                   retrying = true
@@ -54,7 +54,7 @@ struct ErrorSharingView: View {
                   Text(
                     NSLocalizedString("mobile.post.failed_retry", value: "Try again", comment: "")
                   )
-                  .font(Font.custom("OpenSans", size: 16))
+                  .font(Font.custom("Pretendard-Regular", size: 16))
                   .foregroundColor(Color.theme.buttonColor)
               }
               .buttonStyle(.borderedProminent)

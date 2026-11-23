@@ -1,4 +1,7 @@
 :root {
+    /* Single UI font stack (Pretendard is loaded in typography) */
+    --font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
     /* colors used but not themed */
     --indigo-400: #28427B;
     --indigo-300: #32539A;
