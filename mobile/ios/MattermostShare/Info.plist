@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Mattermost</string>
+	<string>orlu</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -74,7 +74,7 @@
 		<string>com.apple.share-services</string>
 	</dict>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.</string>
+	<string>Copyright (c) 2026 orlu. All Rights Reserved.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Your location can be used to report the Wi-Fi network name to your administrator when required by your organization's security policy.</string>
 	<key>RCTNewArchEnabled</key>

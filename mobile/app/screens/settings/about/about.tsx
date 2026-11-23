@@ -328,7 +328,7 @@ const About = ({config, license}: AboutProps) => {
                     />
                     {!MATTERMOST_BUNDLE_IDS.includes(applicationId || '') &&
                     <FormattedText
-                        defaultMessage='{site} is powered by Mattermost'
+                        defaultMessage='{site} is powered by orlu'
                         id={'settings.about.powered_by'}
                         style={styles.footerText}
                         testID='about.powered_by'
@@ -339,7 +339,7 @@ const About = ({config, license}: AboutProps) => {
                         style={styles.thinLine}
                     />
                     <FormattedText
-                        defaultMessage='Copyright 2015-{currentYear} Mattermost, Inc. All rights reserved'
+                        defaultMessage='Copyright {currentYear} orlu. All rights reserved'
                         id={'settings.about.copyright'}
                         style={[styles.footerText, styles.copyrightText]}
                         testID='about.copyright'
@@ -355,7 +355,7 @@ const About = ({config, license}: AboutProps) => {
                     <View style={styles.noticeContainer}>
                         <FormattedText
                             id={'settings.notice_text'}
-                            defaultMessage='Mattermost is made possible by the open source software used in our {platform} and {mobile}.'
+                            defaultMessage='orlu is made possible by the open source software used in our {platform} and {mobile}.'
                             style={styles.footerText}
                             values={{
                                 platform: (
