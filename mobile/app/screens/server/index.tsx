@@ -14,6 +14,7 @@ import {doPing} from '@actions/remote/general';
 import {fetchConfigAndLicense} from '@actions/remote/systems';
 import LocalConfig from '@assets/config.json';
 import AppVersion from '@components/app_version';
+import Loading from '@components/loading';
 import {Launch, DeepLink} from '@constants';
 import useDidMount from '@hooks/did_mount';
 import {useScreenTransitionAnimation} from '@hooks/screen_transition_animation';
@@ -61,6 +62,11 @@ const getStyleSheet = makeStyleSheetFromTheme((theme: Theme) => ({
     flex: {
         flex: 1,
     },
+    loading: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
     scrollContainer: {
         alignItems: 'center',
         flexGrow: 1,
@@ -95,12 +101,15 @@ const Server = ({
     const disableServerUrl = Boolean(managedConfig?.allowOtherServers === 'false' && managedConfig?.serverUrl);
     const additionalServer = launchType === Launch.AddServerFromDeepLink || launchType === Launch.AddServer;
 
+    // orlu: 사내 서버 하나만 쓴다. 입력 화면 없이 DefaultServerUrl에 연결해 로그인 화면으로 바꾼다
+    const lockedServer = LocalConfig.LockServerUrl && !additionalServer;
+
     const animatedStyles = useScreenTransitionAnimation(animated);
 
     useEffect(() => {
         let serverName: string | undefined = defaultDisplayName || managedConfig?.serverName || LocalConfig.DefaultServerName;
         let serverUrl: string | undefined = defaultServerUrl || managedConfig?.serverUrl || LocalConfig.DefaultServerUrl;
-        let autoconnect = managedConfig?.allowOtherServers === 'false' || LocalConfig.AutoSelectServerUrl;
+        let autoconnect = managedConfig?.allowOtherServers === 'false' || LocalConfig.AutoSelectServerUrl || lockedServer;
 
         if (launchType === Launch.DeepLink || launchType === Launch.AddServerFromDeepLink) {
             const deepLinkServerUrl = (extra as DeepLinkWithData).data?.serverUrl;
@@ -140,12 +149,13 @@ const Server = ({
     }, [managedConfig?.allowOtherServers, managedConfig?.serverUrl, managedConfig?.serverName, defaultServerUrl]);
 
     useEffect(() => {
-        if (url && displayName && !urlError && !preauthSecretError) {
+        // 서버가 고정이면 주소를 고칠 수 없으니, 오류가 나도 '연결'로 다시 시도할 수 있게 둔다
+        if (url && displayName && (lockedServer || (!urlError && !preauthSecretError))) {
             setButtonDisabled(false);
         } else {
             setButtonDisabled(true);
         }
-    }, [url, displayName, urlError, preauthSecretError]);
+    }, [url, displayName, urlError, preauthSecretError, lockedServer]);
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('beforeRemove', (e) => {
@@ -217,7 +227,8 @@ const Server = ({
             passProps.launchType = Launch.Normal;
         }
 
-        navigateToScreen(screen, passProps);
+        // 서버가 고정이면 로그인 화면이 서버 화면을 대신해, 뒤로 가도 서버 화면이 나오지 않는다
+        navigateToScreen(screen, passProps, lockedServer);
         setConnecting(false);
         setButtonDisabled(false);
         setUrl(serverUrl);
@@ -443,6 +454,23 @@ const Server = ({
         }, 1000);
     };
 
+    // shortcut: 탈옥 차단·생체 인증 실패는 오류 문구 없이 끝나 로딩이 계속된다. 서버에서 그 기능을 켜면 처리해야 한다
+    if (lockedServer && !urlError && !preauthSecretError && !displayNameError) {
+        return (
+            <View
+                style={styles.flex}
+                testID='server.screen'
+            >
+                <Background theme={theme}/>
+                <Loading
+                    containerStyle={styles.loading}
+                    size='large'
+                    themeColor='buttonBg'
+                />
+            </View>
+        );
+    }
+
     return (
         <View
             style={styles.flex}
@@ -473,7 +501,7 @@ const Server = ({
                         connecting={connecting}
                         displayName={displayName}
                         displayNameError={displayNameError}
-                        disableServerUrl={disableServerUrl}
+                        disableServerUrl={disableServerUrl || lockedServer}
                         handleConnect={handleConnect}
                         handleDisplayNameTextChanged={handleDisplayNameTextChanged}
                         handlePreauthSecretTextChanged={handlePreauthSecretTextChanged}
