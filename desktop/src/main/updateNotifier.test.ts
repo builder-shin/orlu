@@ -282,6 +282,36 @@ describe('main/updateNotifier', () => {
 
             expect(updateNotifier.performUpdateCheck).toHaveBeenCalledWith(true);
             expect(updateNotifier.onUpdateAvailable).not.toHaveBeenCalled();
+        });
+
+        it('should tell the user the update is downloading after a manual check', async () => {
+            const updateNotifier = new UpdateNotifier();
+            jest.spyOn(updateNotifier, 'performUpdateCheck').mockResolvedValue({version: '6.4.20'});
+
+            updateNotifier.checkForUpdates(true);
+            await flushPromises();
+
+            expect(MessageModal.showMessageModal).toHaveBeenCalledWith(expect.objectContaining({message: 'Downloading version {version}'}));
+        });
+
+        it('should not show the downloading dialog after an automatic check', async () => {
+            const updateNotifier = new UpdateNotifier();
+            jest.spyOn(updateNotifier, 'performUpdateCheck').mockResolvedValue({version: '6.4.20'});
+
+            updateNotifier.checkForUpdates(false);
+            await flushPromises();
+
+            expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
+        });
+
+        it('should not show the downloading dialog when that version is already downloaded', async () => {
+            const updateNotifier = new UpdateNotifier();
+            updaterHandler('update-downloaded')({version: '6.4.20'});
+            jest.spyOn(updateNotifier, 'performUpdateCheck').mockResolvedValue({version: '6.4.20'});
+
+            updateNotifier.checkForUpdates(true);
+            await flushPromises();
+
             expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
         });
 
@@ -297,14 +327,15 @@ describe('main/updateNotifier', () => {
             expect(updateNotifier.displayNoUpgrade).toHaveBeenCalled();
         });
 
-        it('should not show up-to-date dialog when a manual check fails', async () => {
+        it('should tell the user a manual check failed instead of saying it is up to date', async () => {
             autoUpdater.checkForUpdates.mockRejectedValue(new Error('offline'));
             const updateNotifier = new UpdateNotifier();
 
             updateNotifier.checkForUpdates(true);
             await flushPromises();
 
-            expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
+            expect(MessageModal.showMessageModal).toHaveBeenCalledTimes(1);
+            expect(MessageModal.showMessageModal).toHaveBeenCalledWith(expect.objectContaining({message: 'Couldn\'t check for updates'}));
             expect(ipcMain.emit).toHaveBeenCalledWith(NO_UPDATE_AVAILABLE);
         });
 

@@ -124,6 +124,26 @@ export class UpdateNotifier {
         });
     };
 
+    displayDownloading = (version: string): void => {
+        MessageModal.showMessageModal({
+            title: app.name,
+            message: localizeMessage('main.autoUpdater.downloading.message', 'Downloading version {version}', {version}),
+            type: 'info',
+            buttons: [localizeMessage('label.ok', 'OK')],
+            detail: localizeMessage('main.autoUpdater.downloading.detail', 'You\'ll be notified when it\'s ready to install.'),
+        });
+    };
+
+    displayCheckFailed = (): void => {
+        MessageModal.showMessageModal({
+            title: app.name,
+            message: localizeMessage('main.autoUpdater.checkFailed.message', 'Couldn\'t check for updates'),
+            type: 'warning',
+            buttons: [localizeMessage('label.ok', 'OK')],
+            detail: localizeMessage('main.autoUpdater.checkFailed.detail', 'Check your network connection and try again.'),
+        });
+    };
+
     checkForUpdates = (manually: boolean): void => {
         if (!Config.canUpgrade) {
             log.info('update checks are disabled');
@@ -137,6 +157,9 @@ export class UpdateNotifier {
                 if (updateInfo) {
                     // 알림은 받기가 끝난 뒤 update-downloaded에서 띄운다
                     log.info('New version found, downloading', {version: updateInfo.version});
+                    if (manually && updateInfo.version !== this.downloadedVersion) {
+                        this.displayDownloading(updateInfo.version);
+                    }
                 } else {
                     ipcMain.emit(NO_UPDATE_AVAILABLE);
                     if (manually) {
@@ -146,6 +169,9 @@ export class UpdateNotifier {
             }).catch((reason) => {
                 ipcMain.emit(NO_UPDATE_AVAILABLE);
                 log.error('Failed to check for updates:', {reason});
+                if (manually) {
+                    this.displayCheckFailed();
+                }
             });
             this.lastCheck = setTimeout(() => this.checkForUpdates(false), NEXT_CHECK);
         }
