@@ -1,0 +1,166 @@
+package tools
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/base64"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"net/http"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/mattermost/mattermost/server/public/model"
+
+	"github.com/orlu/orlu-mcp/internal/orlu"
+)
+
+// untrusted는 사용자가 쓴 내용을 무작위 접미사 태그로 감싸, AI가 지시로 착각하지 않게 표시한다.
+func untrusted(s string) string {
+	b := make([]byte, 4)
+	_, _ = rand.Read(b)
+	tag := "orlu_content_" + hex.EncodeToString(b)
+	return "<" + tag + ">\n" + s + "\n</" + tag + ">"
+}
+
+// toolError는 orlu 오류를 AI에게 보여 줄 짧은 문구로 바꾼다. 서버 내부 메시지는 넣지 않는다.
+func toolError(err error) string {
+	var appErr *model.AppError
+	if !errors.As(err, &appErr) {
+		return err.Error()
+	}
+	switch appErr.StatusCode {
+	case http.StatusUnauthorized:
+		return "orlu session expired; reconnect the orlu connector"
+	case http.StatusForbidden:
+		return "permission denied"
+	case http.StatusNotFound:
+		return "not found"
+	}
+	return "orlu error: " + appErr.Id
+}
+
+func location(sess *orlu.Session) *time.Location {
+	if loc, err := time.LoadLocation(sess.Me.GetPreferredTimezone()); err == nil && sess.Me.GetPreferredTimezone() != "" {
+		return loc
+	}
+	return time.UTC
+}
+
+func formatTime(sess *orlu.Session, ms int64) string {
+	return time.UnixMilli(ms).In(location(sess)).Format("2006-01-02 15:04 MST")
+}
+
+func userLabel(u *model.User) string {
+	return fmt.Sprintf("%s (@%s, user_id=%s)", u.GetDisplayName(model.ShowFullName), u.Username, u.Id)
+}
+
+// channelLabel은 사람이 읽을 채널 이름을 만든다. DM의 내부 이름(uid__uid)은 보여 주지 않는다.
+func channelLabel(ctx context.Context, sess *orlu.Session, ch *model.Channel) string {
+	switch ch.Type {
+	case model.ChannelTypeDirect:
+		other := ch.GetOtherUserIdForDM(sess.Me.Id)
+		if other == "" {
+			other = sess.Me.Id // 나에게 보내는 DM
+		}
+		if u, err := sess.User(ctx, other); err == nil {
+			return "DM with " + u.GetDisplayName(model.ShowFullName)
+		}
+		return "DM"
+	case model.ChannelTypeGroup:
+		// orlu는 그룹 DM의 표시 이름을 참가자 username 목록으로 저장한다
+		return "Group DM: " + ch.DisplayName
+	}
+	return "#" + ch.DisplayName
+}
+
+func permalink(ctx context.Context, sess *orlu.Session, p *model.Post, ch *model.Channel) string {
+	teams, err := sess.Teams(ctx)
+	if err != nil || len(teams) == 0 {
+		return sess.SiteURL + "/_redirect/pl/" + p.Id
+	}
+	name := teams[0].Name // DM·그룹 DM은 팀이 없어 첫 팀 주소를 쓴다
+	if ch != nil {
+		for _, t := range teams {
+			if t.Id == ch.TeamId {
+				name = t.Name
+			}
+		}
+	}
+	return sess.SiteURL + "/" + name + "/pl/" + p.Id
+}
+
+func formatPost(ctx context.Context, sess *orlu.Session, p *model.Post, detailed bool) string {
+	author := "unknown user (user_id=" + p.UserId + ")"
+	if u, err := sess.User(ctx, p.UserId); err == nil {
+		author = userLabel(u)
+	}
+	where := "unknown channel (channel_id=" + p.ChannelId + ")"
+	ch, err := sess.Channel(ctx, p.ChannelId)
+	if err == nil {
+		where = channelLabel(ctx, sess, ch) + " (channel_id=" + ch.Id + ")"
+	}
+
+	var b strings.Builder
+	fmt.Fprintf(&b, "[%s] %s in %s\npost_id=%s link=%s\n", formatTime(sess, p.CreateAt), author, where, p.Id, permalink(ctx, sess, p, ch))
+	if detailed {
+		var meta []string
+		if p.RootId != "" {
+			meta = append(meta, "thread_root_post_id="+p.RootId)
+		}
+		if p.ReplyCount > 0 {
+			meta = append(meta, "replies="+strconv.FormatInt(p.ReplyCount, 10))
+		}
+		if p.Metadata != nil && len(p.Metadata.Reactions) > 0 {
+			meta = append(meta, "reactions="+reactionSummary(p.Metadata.Reactions))
+		}
+		if len(p.FileIds) > 0 {
+			meta = append(meta, "file_ids="+strings.Join(p.FileIds, ","))
+		}
+		if len(meta) > 0 {
+			b.WriteString(strings.Join(meta, " ") + "\n")
+		}
+	}
+	b.WriteString(untrusted(p.Message))
+	return b.String()
+}
+
+// reactionSummary는 "thumbsup×2, eyes×1"처럼 많은 순으로 요약한다.
+func reactionSummary(rs []*model.Reaction) string {
+	counts := map[string]int{}
+	var order []string
+	for _, r := range rs {
+		if counts[r.EmojiName] == 0 {
+			order = append(order, r.EmojiName)
+		}
+		counts[r.EmojiName]++
+	}
+	sort.SliceStable(order, func(i, j int) bool { return counts[order[i]] > counts[order[j]] })
+	parts := make([]string, len(order))
+	for i, e := range order {
+		parts[i] = fmt.Sprintf("%s×%d", e, counts[e])
+	}
+	return strings.Join(parts, ", ")
+}
+
+func encodeCursor(page int) string {
+	return base64.RawURLEncoding.EncodeToString([]byte("p:" + strconv.Itoa(page)))
+}
+
+func decodeCursor(s string) (int, error) {
+	if s == "" {
+		return 0, nil
+	}
+	raw, err := base64.RawURLEncoding.DecodeString(s)
+	if err != nil || !strings.HasPrefix(string(raw), "p:") {
+		return 0, errors.New("invalid cursor")
+	}
+	n, err := strconv.Atoi(strings.TrimPrefix(string(raw), "p:"))
+	if err != nil || n < 0 {
+		return 0, errors.New("invalid cursor")
+	}
+	return n, nil
+}
