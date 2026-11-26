@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -82,6 +83,20 @@ func errorInfo(err error) (msg string, status int, id string) {
 func toolError(err error) string {
 	msg, _, _ := errorInfo(err)
 	return msg
+}
+
+// orlu ID는 영소문자·숫자 26자다. 테스트용 짧은 ID도 받도록 길이는 26자 이하로만 본다.
+var idRe = regexp.MustCompile(`^[a-z0-9]{1,26}$`)
+
+// checkIDs는 이름·값 쌍으로 받은 ID가 orlu ID 모양인지 본다. 빈 값은 건너뛴다.
+// 채널 이름이나 경로를 ID 자리에 넣으면 orlu에 보내기 전에 막고 이유를 알려 준다.
+func checkIDs(kv ...string) error {
+	for i := 0; i+1 < len(kv); i += 2 {
+		if v := kv[i+1]; v != "" && !idRe.MatchString(v) {
+			return fmt.Errorf("%s %q is not an orlu ID (26 lowercase letters and digits); use a search tool to find the ID", kv[0], v)
+		}
+	}
+	return nil
 }
 
 func location(sess *orlu.Session) *time.Location {

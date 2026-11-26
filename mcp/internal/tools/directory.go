@@ -108,6 +108,9 @@ func registerDirectory(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 		Description: "Retrieves profile information for an orlu user: name, username, nickname, position, email (when visible), timezone and status. Defaults to the current user. Use orlu_search_users to find a user ID." + rawDataNotice,
 		Annotations: readOnly,
 	}, func(ctx context.Context, in userProfileInput) (string, error) {
+		if err := checkIDs("user_id", in.UserID); err != nil {
+			return "", err
+		}
 		id := in.UserID
 		if id == "" {
 			id = sess.Me.Id
@@ -251,6 +254,9 @@ func searchChannels(ctx context.Context, sess *orlu.Session, in searchChannelsIn
 }
 
 func listMembers(ctx context.Context, sess *orlu.Session, in listMembersInput) (string, error) {
+	if err := checkIDs("channel_id", in.ChannelID); err != nil {
+		return "", err
+	}
 	ch, err := sess.Channel(ctx, in.ChannelID)
 	if err != nil {
 		return "", err

@@ -115,6 +115,9 @@ func readChannel(ctx context.Context, sess *orlu.Session, in readChannelInput) (
 	if in.ChannelID == "" {
 		return "", errors.New("channel_id is required")
 	}
+	if err := checkIDs("channel_id", in.ChannelID); err != nil {
+		return "", err
+	}
 	page, err := decodeCursor(in.Cursor)
 	if err != nil {
 		return "", err
@@ -166,6 +169,9 @@ func readThread(ctx context.Context, sess *orlu.Session, in readThreadInput) (st
 	if in.PostID == "" {
 		return "", errors.New("post_id is required")
 	}
+	if err := checkIDs("post_id", in.PostID); err != nil {
+		return "", err
+	}
 	page, err := decodeCursor(in.Cursor)
 	if err != nil {
 		return "", err
@@ -216,6 +222,9 @@ func readFile(ctx context.Context, sess *orlu.Session, in fileInput) (*mcp.CallT
 	if in.FileID == "" {
 		return nil, errors.New("file_id is required")
 	}
+	if err := checkIDs("file_id", in.FileID); err != nil {
+		return nil, err
+	}
 	fi, _, err := sess.Client.GetFileInfo(ctx, in.FileID)
 	if err != nil {
 		return nil, err
@@ -246,6 +255,9 @@ func readFile(ctx context.Context, sess *orlu.Session, in fileInput) (*mcp.CallT
 func getReactions(ctx context.Context, sess *orlu.Session, in postIDInput) (string, error) {
 	if in.PostID == "" {
 		return "", errors.New("post_id is required")
+	}
+	if err := checkIDs("post_id", in.PostID); err != nil {
+		return "", err
 	}
 	reactions, _, err := sess.Client.GetReactions(ctx, in.PostID)
 	if err != nil {

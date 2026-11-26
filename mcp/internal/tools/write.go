@@ -64,6 +64,14 @@ func registerWrite(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 		Description: "Creates an orlu channel (give channel_name; public unless is_private) and optionally adds user_ids to it, or opens a DM (1 user) or group DM (2-7 users) when channel_name is omitted.",
 		Annotations: writeAnnotations(false),
 	}, func(ctx context.Context, in createConversationInput) (string, error) {
+		if err := checkIDs("team_id", in.TeamID); err != nil {
+			return "", err
+		}
+		for _, id := range in.UserIDs {
+			if err := checkIDs("user_ids", strings.TrimSpace(id)); err != nil {
+				return "", err
+			}
+		}
 		if strings.TrimSpace(in.ChannelName) != "" {
 			return createChannel(ctx, sess, in)
 		}
@@ -79,6 +87,9 @@ func registerWrite(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 		if in.PostID == "" || emoji == "" {
 			return "", errors.New("post_id and emoji are required")
 		}
+		if err := checkIDs("post_id", in.PostID); err != nil {
+			return "", err
+		}
 		if _, _, err := sess.Client.SaveReaction(ctx, &model.Reaction{UserId: sess.Me.Id, PostId: in.PostID, EmojiName: emoji}); err != nil {
 			return "", err
 		}
@@ -90,6 +101,9 @@ func registerWrite(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 func sendTarget(ctx context.Context, sess *orlu.Session, in sendInput) (*model.Channel, string, error) {
 	if in.ChannelID == "" || strings.TrimSpace(in.Message) == "" {
 		return nil, "", errors.New("channel_id and message are required")
+	}
+	if err := checkIDs("channel_id", in.ChannelID, "thread_post_id", in.ThreadPostID); err != nil {
+		return nil, "", err
 	}
 	ch, err := sess.ResolveChannel(ctx, in.ChannelID)
 	if err != nil {
