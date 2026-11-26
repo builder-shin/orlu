@@ -1,10 +1,8 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 // 자동 업데이트 빌더용: 게시된 버전 확인(published)과 오래된 버전 삭제(prune).
+// published는 npm ci 전에도 돌아야 해서 외부 패키지를 쓰지 않고, S3 SDK는 prune에서만 불러온다.
 import {pathToFileURL} from 'node:url';
-
-import {DeleteObjectsCommand, ListObjectsV2Command, S3Client} from '@aws-sdk/client-s3';
-import semver from 'semver';
 
 export function parseLatestVersion(text) {
     return text.match(/^version:\s*['"]?([^'"\s]+)/m)?.[1] ?? null;
@@ -12,7 +10,12 @@ export function parseLatestVersion(text) {
 
 export function selectKeysToDelete(keys, keep) {
     const versionOf = (key) => key.match(/\d+\.\d+\.\d+/)?.[0];
-    const versions = [...new Set(keys.map(versionOf).filter(Boolean))].sort(semver.rcompare);
+    const parts = (v) => v.split('.').map(Number);
+    const newestFirst = (a, b) => {
+        const [x, y] = [parts(a), parts(b)];
+        return (y[0] - x[0]) || (y[1] - x[1]) || (y[2] - x[2]);
+    };
+    const versions = [...new Set(keys.map(versionOf).filter(Boolean))].sort(newestFirst);
     const kept = new Set(versions.slice(0, keep));
     return keys.filter((key) => versionOf(key) && !kept.has(versionOf(key)));
 }
@@ -30,6 +33,7 @@ async function published(os) {
 }
 
 async function prune(os, keep) {
+    const {DeleteObjectsCommand, ListObjectsV2Command, S3Client} = await import('@aws-sdk/client-s3');
     const s3 = new S3Client({region: 'auto', endpoint: process.env.ORLU_R2_ENDPOINT});
     const Bucket = process.env.ORLU_R2_BUCKET;
     const keys = [];
