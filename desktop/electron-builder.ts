@@ -201,7 +201,9 @@ const config = {
                 to: 'gpo',
             },
         ],
-        signExts: ['.dll', '.node'],
+
+        // 인증서가 없으면 서명하지 않는다(맥에서는 서명하려고 wine을 띄우다 실패한다)
+        signExts: process.env.AZURE_CLIENT_ID ? ['.dll', '.node'] : [],
         azureSignOptions: process.env.AZURE_CLIENT_ID ? {
             certificateProfileName: 'orlu-desktop-app',
             codeSigningAccountName: 'DesktopAppCodeSigning',

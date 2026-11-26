@@ -59,7 +59,8 @@ export default class BaseWindow {
         }, options);
         log.debug('main window options', {windowOptions});
 
-        if (process.platform === 'linux') {
+        // orlu: 맥에서 만든 윈도우 빌드는 exe 아이콘이 Electron 기본값이라 윈도우도 창 아이콘을 지정한다
+        if (process.platform === 'linux' || process.platform === 'win32') {
             windowOptions.icon = path.join(path.resolve(app.getAppPath(), 'assets'), 'linux', 'app_icon.png');
         }
 

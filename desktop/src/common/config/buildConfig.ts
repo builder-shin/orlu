@@ -35,7 +35,8 @@ const buildConfig: BuildConfig = {
     academyLink: DEFAULT_ACADEMY_LINK,
     upgradeLink: DEFAULT_UPGRADE_LINK,
     enableServerManagement: false,
-    enableUpdateNotifications: true,
+    // orlu: 업데이트 주소가 Mattermost 배포 서버라 켜 두면 Mattermost 설치 파일을 받으라고 안내한다
+    enableUpdateNotifications: false,
     updateNotificationURL: 'https://releases.mattermost.com/desktop',
     macAppStoreUpdateURL: 'macappstore://apps.apple.com/us/app/mattermost-desktop/id1614666244',
     windowsStoreUpdateURL: 'ms-windows-store://pdp/?productid=XP8BR8MH3LPKLT',
