@@ -3,7 +3,8 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
-BASE="${ORLU_BUILDER_BASE:-$HOME/Library/Application Support/orlu-desktop-builder}"
+# 경로에 공백이 있으면 node-gyp 네이티브 모듈 빌드가 깨지므로 공백 없는 곳에 둔다
+BASE="${ORLU_BUILDER_BASE:-$HOME/.orlu-desktop-builder}"
 LOGDIR="$HOME/Library/Logs/orlu-desktop-builder"
 label=com.beginbuddy.orlu-desktop-builder
 plist="$HOME/Library/LaunchAgents/$label.plist"
@@ -26,8 +27,9 @@ fi
 
 # 실행 중인 스크립트를 git checkout이 덮어쓰지 않게 run.sh는 복사본을 쓴다
 cp "$here/run.sh" "$BASE/run.sh"
+# fnm·nvm 셸이 주는 node 경로는 셸이 끝나면 사라지므로 실제 설치 경로를 쓴다
 sed -e "s#__RUN__#$BASE/run.sh#" \
-    -e "s#__PATH__#$(dirname "$(command -v node)"):/usr/bin:/bin:/usr/sbin:/sbin#" \
+    -e "s#__PATH__#$(dirname "$(node -p process.execPath)"):/usr/bin:/bin:/usr/sbin:/sbin#" \
     -e "s#__LOG__#$LOGDIR/launchd.log#" \
     "$here/$label.plist" >"$plist"
 
