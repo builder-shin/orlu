@@ -14,6 +14,7 @@ import (
 
 	"github.com/orlu/orlu-mcp/internal/config"
 	"github.com/orlu/orlu-mcp/internal/orlu"
+	"github.com/orlu/orlu-mcp/internal/tools"
 )
 
 const metadataPath = "/.well-known/oauth-protected-resource"
@@ -45,9 +46,9 @@ func NewHandler(cfg config.Config, verifier auth.TokenVerifier, logger *slog.Log
 			return nil
 		}
 		token := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
-		sess := orlu.NewSession(cfg.APIURL, cfg.SiteURL, token, me)
-		_ = sess // Task 3에서 도구 등록에 넘긴다
-		return mcp.NewServer(&mcp.Implementation{Name: "orlu", Version: "1.0.0"}, nil)
+		s := mcp.NewServer(&mcp.Implementation{Name: "orlu", Version: "1.0.0"}, nil)
+		tools.Register(s, orlu.NewSession(cfg.APIURL, cfg.SiteURL, token, me), logger)
+		return s
 	}
 	mcpHandler := mcp.NewStreamableHTTPHandler(newMCPServer, &mcp.StreamableHTTPOptions{Stateless: true})
 	mux.Handle("/mcp", auth.RequireBearerToken(verifier, &auth.RequireBearerTokenOptions{
