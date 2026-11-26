@@ -1,6 +1,7 @@
 package tools
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -8,9 +9,11 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"golang.org/x/text/encoding/korean"
 
 	"github.com/orlu/orlu-mcp/internal/orlu"
 )
@@ -198,6 +201,17 @@ func isTextMIME(m string) bool {
 	return strings.HasPrefix(m, "text/")
 }
 
+// decodeText는 파일 내용을 UTF-8 글로 바꾼다. UTF-8이 아니면 EUC-KR(CP949)로 읽어 보고, 그것도 아니면 깨진 바이트만 바꾼다.
+func decodeText(data []byte) string {
+	if utf8.Valid(data) {
+		return string(data)
+	}
+	if s, err := korean.EUCKR.NewDecoder().Bytes(data); err == nil && !bytes.ContainsRune(s, utf8.RuneError) {
+		return string(s)
+	}
+	return strings.ToValidUTF8(string(data), "\uFFFD")
+}
+
 func readFile(ctx context.Context, sess *orlu.Session, in fileInput) (*mcp.CallToolResult, error) {
 	if in.FileID == "" {
 		return nil, errors.New("file_id is required")
@@ -220,7 +234,7 @@ func readFile(ctx context.Context, sess *orlu.Session, in fileInput) (*mcp.CallT
 	var body mcp.Content
 	switch {
 	case isTextMIME(mime):
-		body = &mcp.TextContent{Text: untrusted(string(data))}
+		body = &mcp.TextContent{Text: untrusted(decodeText(data))}
 	case claudeImageTypes[mime] && len(data) <= maxImageBytes:
 		body = &mcp.ImageContent{Data: data, MIMEType: mime}
 	default:

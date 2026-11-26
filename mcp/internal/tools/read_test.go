@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -190,5 +191,26 @@ func TestReadFileOnlySendsSupportedImages(t *testing.T) {
 				t.Fatalf("%s must not be sent as an image", id)
 			}
 		}
+	}
+}
+
+// 한국 윈도우에서 만든 텍스트 파일은 EUC-KR(CP949)인 경우가 많다.
+func TestReadFileDecodesEUCKR(t *testing.T) {
+	f := fixture(t)
+	cp949 := []byte{190, 200, 179, 231, 199, 207, 188, 188, 191, 228, 32, 140, 99, 185, 230} // "안녕하세요 똠방"
+	f.AddFile(&model.FileInfo{Id: "f8", Name: "memo.txt", MimeType: "text/plain", Size: int64(len(cp949))}, cp949)
+	out := text(callTool(t, f, "tok1", "orlu_read_file", map[string]any{"file_id": "f8"}))
+	if !strings.Contains(out, "안녕하세요 똠방") {
+		t.Fatalf("not decoded:\n%s", out)
+	}
+}
+
+func TestReadFileInvalidTextStaysValidUTF8(t *testing.T) {
+	f := fixture(t)
+	latin1 := []byte("caf\xe9 au lait")
+	f.AddFile(&model.FileInfo{Id: "f9", Name: "menu.txt", MimeType: "text/plain", Size: int64(len(latin1))}, latin1)
+	out := text(callTool(t, f, "tok1", "orlu_read_file", map[string]any{"file_id": "f9"}))
+	if !utf8.ValidString(out) || !strings.Contains(out, "au lait") {
+		t.Fatalf("got %q", out)
 	}
 }
