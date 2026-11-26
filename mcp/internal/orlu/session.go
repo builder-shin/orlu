@@ -15,6 +15,7 @@ type Session struct {
 	Client  *model.Client4
 	Me      *model.User
 	SiteURL string
+	Loc     *time.Location // 사용자 시간대. 읽지 못하면 UTC
 
 	mu       sync.Mutex
 	channels map[string]*model.Channel
@@ -34,9 +35,16 @@ func NewClient(apiURL, token string) *model.Client4 {
 }
 
 func NewSession(apiURL, siteURL, token string, me *model.User) *Session {
+	loc := time.UTC
+	if tz := me.GetPreferredTimezone(); tz != "" {
+		if l, err := time.LoadLocation(tz); err == nil {
+			loc = l
+		}
+	}
 	return &Session{
 		Client:   NewClient(apiURL, token),
 		Me:       me,
+		Loc:      loc,
 		SiteURL:  siteURL,
 		channels: map[string]*model.Channel{},
 		users:    map[string]*model.User{me.Id: me},

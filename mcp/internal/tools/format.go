@@ -85,8 +85,8 @@ func toolError(err error) string {
 }
 
 func location(sess *orlu.Session) *time.Location {
-	if loc, err := time.LoadLocation(sess.Me.GetPreferredTimezone()); err == nil && sess.Me.GetPreferredTimezone() != "" {
-		return loc
+	if sess.Loc != nil {
+		return sess.Loc
 	}
 	return time.UTC
 }

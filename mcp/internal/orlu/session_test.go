@@ -3,6 +3,7 @@ package orlu
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/mattermost/mattermost/server/public/model"
 
@@ -84,6 +85,20 @@ func TestSessionUsesCallerToken(t *testing.T) {
 	for _, r := range reqs {
 		if r.Token != "tok1" {
 			t.Fatalf("%s %s used token %q", r.Method, r.Path, r.Token)
+		}
+	}
+}
+
+// 시간대는 세션을 만들 때 한 번만 읽는다(글마다 time.LoadLocation을 부르지 않는다).
+func TestSessionLocation(t *testing.T) {
+	seoul := &model.User{Id: "u1", Timezone: model.StringMap{"useAutomaticTimezone": "true", "automaticTimezone": "Asia/Seoul"}}
+	if got := NewSession("http://x", "http://x", "t", seoul).Loc.String(); got != "Asia/Seoul" {
+		t.Fatalf("Loc = %q", got)
+	}
+	for _, tz := range []string{"", "Not/AZone"} {
+		u := &model.User{Id: "u1", Timezone: model.StringMap{"useAutomaticTimezone": "true", "automaticTimezone": tz}}
+		if got := NewSession("http://x", "http://x", "t", u).Loc; got != time.UTC {
+			t.Fatalf("tz %q: Loc = %v", tz, got)
 		}
 	}
 }
