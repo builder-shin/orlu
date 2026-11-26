@@ -14,6 +14,7 @@ import (
 // Register는 요청한 사용자의 세션으로 모든 도구를 등록한다.
 func Register(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 	registerSearch(s, sess, logger)
+	registerDirectory(s, sess, logger)
 }
 
 var (

@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -37,6 +38,7 @@ type Server struct {
 	reactions map[string][]*model.Reaction
 	drafts    []*model.Draft
 	emojis    []*model.Emoji
+	members   map[string][]string // channel id -> user ids
 	// Fail은 "METHOD /api/v4/..." 경로에 대해 지정한 상태 코드로 실패시킨다.
 	Fail map[string]int
 
@@ -53,6 +55,7 @@ func New(t *testing.T) *Server {
 		files:     map[string]*model.FileInfo{},
 		fileData:  map[string][]byte{},
 		reactions: map[string][]*model.Reaction{},
+		members:   map[string][]string{},
 		Fail:      map[string]int{},
 		mux:       http.NewServeMux(),
 	}
@@ -114,6 +117,16 @@ func (s *Server) AddEmoji(e *model.Emoji) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.emojis = append(s.emojis, e)
+}
+
+func (s *Server) AddMember(channelID, userID string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.members[channelID] = append(s.members[channelID], userID)
+}
+
+func containsFold(hay, needle string) bool {
+	return strings.Contains(strings.ToLower(hay), strings.ToLower(needle))
 }
 
 // Requests는 받은 요청을 순서대로 돌려준다.
@@ -231,6 +244,76 @@ func postList(posts []*model.Post) *model.PostList {
 
 func (s *Server) routes() {
 	m := s.mux
+	m.HandleFunc("POST /api/v4/teams/{id}/channels/search", func(w http.ResponseWriter, r *http.Request) {
+		var cs model.ChannelSearch
+		_ = json.NewDecoder(r.Body).Decode(&cs)
+		s.mu.Lock()
+		out := model.ChannelList{}
+		for _, c := range s.channels {
+			if c.TeamId == r.PathValue("id") && c.Type == model.ChannelTypeOpen && (c.DeleteAt == 0 || cs.IncludeDeleted) &&
+				(containsFold(c.Name, cs.Term) || containsFold(c.DisplayName, cs.Term)) {
+				out = append(out, c)
+			}
+		}
+		s.mu.Unlock()
+		sort.Slice(out, func(i, j int) bool { return out[i].Id < out[j].Id })
+		writeJSON(w, 200, out)
+	})
+	m.HandleFunc("GET /api/v4/teams/{id}/channels/search_autocomplete", func(w http.ResponseWriter, r *http.Request) {
+		term := r.URL.Query().Get("name")
+		s.mu.Lock()
+		out := model.ChannelList{}
+		for _, c := range s.channels {
+			if c.TeamId == r.PathValue("id") && (containsFold(c.Name, term) || containsFold(c.DisplayName, term)) {
+				out = append(out, c)
+			}
+		}
+		s.mu.Unlock()
+		sort.Slice(out, func(i, j int) bool { return out[i].Id < out[j].Id })
+		writeJSON(w, 200, out)
+	})
+	m.HandleFunc("POST /api/v4/users/search", func(w http.ResponseWriter, r *http.Request) {
+		var us model.UserSearch
+		_ = json.NewDecoder(r.Body).Decode(&us)
+		s.mu.Lock()
+		out := []*model.User{}
+		for _, u := range s.users {
+			if containsFold(u.Username, us.Term) || containsFold(u.FirstName+" "+u.LastName, us.Term) {
+				out = append(out, u)
+			}
+		}
+		s.mu.Unlock()
+		sort.Slice(out, func(i, j int) bool { return out[i].Id < out[j].Id })
+		writeJSON(w, 200, out)
+	})
+	m.HandleFunc("POST /api/v4/emoji/search", func(w http.ResponseWriter, r *http.Request) {
+		var es model.EmojiSearch
+		_ = json.NewDecoder(r.Body).Decode(&es)
+		s.mu.Lock()
+		out := []*model.Emoji{}
+		for _, e := range s.emojis {
+			if containsFold(e.Name, es.Term) {
+				out = append(out, e)
+			}
+		}
+		s.mu.Unlock()
+		writeJSON(w, 200, out)
+	})
+	m.HandleFunc("GET /api/v4/users/{id}/status", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, &model.Status{UserId: r.PathValue("id"), Status: model.StatusOnline})
+	})
+	m.HandleFunc("GET /api/v4/channels/{id}/members", func(w http.ResponseWriter, r *http.Request) {
+		page, _ := strconv.Atoi(r.URL.Query().Get("page"))
+		perPage, _ := strconv.Atoi(r.URL.Query().Get("per_page"))
+		s.mu.Lock()
+		ids := append([]string(nil), s.members[r.PathValue("id")]...)
+		s.mu.Unlock()
+		out := model.ChannelMembers{}
+		for _, id := range pageOf(ids, page, perPage) {
+			out = append(out, model.ChannelMember{ChannelId: r.PathValue("id"), UserId: id})
+		}
+		writeJSON(w, 200, out)
+	})
 	m.HandleFunc("POST /api/v4/posts/search", func(w http.ResponseWriter, r *http.Request) {
 		var params model.SearchParameter
 		_ = json.NewDecoder(r.Body).Decode(&params)
