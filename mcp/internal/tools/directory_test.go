@@ -35,6 +35,21 @@ func TestSearchChannelsDedupAcrossTeams(t *testing.T) {
 	}
 }
 
+// orlu의 비공개 채널 자동완성은 보관된 채널도 돌려준다(app.AutocompleteChannelsForSearch가 includeDeleted=true).
+// 그래서 include_archived는 우리 쪽 거르기만으로 동작한다.
+func TestSearchChannelsArchivedPrivate(t *testing.T) {
+	f := fixture(t)
+	f.AddChannel(&model.Channel{Id: "c6", TeamId: "t1", Type: model.ChannelTypePrivate, Name: "old-secret", DisplayName: "Old Secret", DeleteAt: 1})
+	args := map[string]any{"keywords": []string{"secret"}, "channel_types": "private_channel"}
+	if out := text(callTool(t, f, "tok1", "orlu_search_channels", args)); strings.Contains(out, "channel_id=c6") || !strings.Contains(out, "channel_id=c2") {
+		t.Fatalf("default should hide archived private channel:\n%s", out)
+	}
+	args["include_archived"] = true
+	if out := text(callTool(t, f, "tok1", "orlu_search_channels", args)); !strings.Contains(out, "(channel_id=c6) name=old-secret type=private team=Main archived") {
+		t.Fatalf("include_archived did not include it:\n%s", out)
+	}
+}
+
 func TestSearchChannelsHidesArchivedByDefault(t *testing.T) {
 	f := fixture(t)
 	f.AddChannel(&model.Channel{Id: "c8", TeamId: "t1", Type: model.ChannelTypeOpen, Name: "old-general", DisplayName: "Old General", DeleteAt: 1})
