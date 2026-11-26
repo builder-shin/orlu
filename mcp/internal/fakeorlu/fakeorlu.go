@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"sort"
 	"strings"
 	"sync"
 	"testing"
@@ -189,8 +190,74 @@ func writeErr(w http.ResponseWriter, status int, id string) {
 	writeJSON(w, status, model.NewAppError("fakeorlu", id, nil, "internal detail that must not leak", status))
 }
 
+// sortedPosts는 글을 최신순으로 돌려준다. keep이 nil이 아니면 그 조건에 맞는 글만 남긴다.
+func (s *Server) sortedPosts(keep func(*model.Post) bool) []*model.Post {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	var out []*model.Post
+	for _, p := range s.posts {
+		if keep == nil || keep(p) {
+			out = append(out, p)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool {
+		if out[i].CreateAt != out[j].CreateAt {
+			return out[i].CreateAt > out[j].CreateAt
+		}
+		return out[i].Id < out[j].Id
+	})
+	return out
+}
+
+func pageOf[T any](items []T, page, perPage int) []T {
+	if perPage <= 0 {
+		perPage = 60
+	}
+	start := page * perPage
+	if start >= len(items) {
+		return nil
+	}
+	return items[start:min(start+perPage, len(items))]
+}
+
+func postList(posts []*model.Post) *model.PostList {
+	l := model.NewPostList()
+	for _, p := range posts {
+		l.AddPost(p)
+		l.AddOrder(p.Id)
+	}
+	return l
+}
+
 func (s *Server) routes() {
 	m := s.mux
+	m.HandleFunc("POST /api/v4/posts/search", func(w http.ResponseWriter, r *http.Request) {
+		var params model.SearchParameter
+		_ = json.NewDecoder(r.Body).Decode(&params)
+		page, perPage := 0, 60
+		if params.Page != nil {
+			page = *params.Page
+		}
+		if params.PerPage != nil {
+			perPage = *params.PerPage
+		}
+		writeJSON(w, 200, postList(pageOf(s.sortedPosts(nil), page, perPage)))
+	})
+	m.HandleFunc("POST /api/v4/files/search", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		l := &model.FileInfoList{Order: []string{}, FileInfos: map[string]*model.FileInfo{}}
+		ids := make([]string, 0, len(s.files))
+		for id := range s.files {
+			ids = append(ids, id)
+		}
+		sort.Strings(ids)
+		for _, id := range ids {
+			l.Order = append(l.Order, id)
+			l.FileInfos[id] = s.files[id]
+		}
+		s.mu.Unlock()
+		writeJSON(w, 200, l)
+	})
 	m.HandleFunc("GET /api/v4/users/me", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 200, s.me(r))
 	})
