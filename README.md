@@ -79,7 +79,8 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
 - 빌드: [`deploy/platform/Dockerfile`](deploy/platform/Dockerfile)로 소스에서 빌드한다(Team Edition). 컨텍스트는 레포 루트다.
 - 자동 배포 범위: `platform/server/**`, `platform/webapp/**`, `deploy/platform/**`가 바뀔 때만 다시 배포한다.
 - DB: 같은 프로젝트의 `Postgres`를 쓴다. 설정(config)도 `MM_CONFIG`로 DB에 저장해서 재배포해도 유지된다.
-- 파일: 볼륨 `platform-data`를 `/orlu/data`에 마운트한다.
+- 파일: Railway 버킷 `platform-files`(싱가포르)에 저장한다. `MM_FILESETTINGS_*` 변수가 버킷의 키와 이름을 `${{platform-files.*}}`로 참조하므로, 키를 재발급해도 변수는 고칠 필요가 없다.
+  - 예전 볼륨 `platform-data`(`/mattermost/data`)에는 버킷으로 옮기기 전(2026-11-26) 파일이 그대로 남아 있다. 서버는 더 이상 읽지 않는다.
 - `MM_*` 환경변수로 지정한 값(DB 접속, SiteURL 등)은 System Console에서 바꿀 수 없다. Railway 변수에서 바꾼다.
 
 ## 주의
