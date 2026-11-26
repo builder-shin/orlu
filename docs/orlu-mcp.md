@@ -18,8 +18,10 @@ claude.ai에서 추가한 커넥터는 같은 계정의 Claude Desktop에도 나
 ### Claude Code
 
 ```bash
-claude mcp add --transport http orlu https://orlu-mcp.beginbuddy.com/mcp
+claude mcp add --transport http --scope user orlu https://orlu-mcp.beginbuddy.com/mcp
 ```
+
+`--scope user`를 빼면 명령을 실행한 폴더에서만 orlu가 보입니다. 윈도우는 PowerShell에서 같은 명령을 실행합니다.
 
 Claude Code에서 `/mcp`를 열고 `orlu`를 골라 인증합니다. 브라우저가 열리면 orlu에 로그인하고 허용을 누릅니다.
 
