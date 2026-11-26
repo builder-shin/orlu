@@ -48,6 +48,7 @@
     "package:windows": "run-s package:windows-*",
     "package:windows-zip": "npm run build-prod && electron-builder --win zip --x64 --arm64 --publish=never",
     "package:windows-msi": "npm run build-prod && electron-builder --win msi --x64 --arm64 --publish=never",
+    "package:windows:from-mac": "bash scripts/package-windows-from-mac.sh",
     "package:mac": "npm run build-prod && electron-builder --config.mac.provisioningProfile=./mac.provisionProfile --mac --x64 --arm64 --publish=never",
     "package:mac-with-universal": "npm run package:mac -- --universal",
     "package:mas": "npm run build-prod-mas && electron-builder --mac mas --universal --publish=never",
