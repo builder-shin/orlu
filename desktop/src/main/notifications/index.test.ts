@@ -279,6 +279,34 @@ describe('main/notifications', () => {
             });
         });
 
+        // 맥에서 만든 윈도우 빌드에는 windows-focus-assist 바이너리가 없다
+        it('should still show notification when the focus assist check throws on windows', async () => {
+            const originalPlatform = process.platform;
+            Object.defineProperty(process, 'platform', {
+                value: 'win32',
+            });
+
+            getFocusAssist.mockImplementation(() => {
+                throw new Error('Could not locate the bindings file');
+            });
+            await NotificationManager.displayMention(
+                'test',
+                'test body',
+                'channel_id',
+                'team_id',
+                'http://server-1.com/team_id/channel_id',
+                false,
+                {id: 1} as WebContents,
+                '',
+            );
+            expect(mentions.length).toBe(1);
+            expect(mentions[0].value.show).toHaveBeenCalled();
+
+            Object.defineProperty(process, 'platform', {
+                value: originalPlatform,
+            });
+        });
+
         it('should do nothing when the permission check fails', async () => {
             PermissionsManager.doPermissionRequest.mockReturnValue(Promise.resolve(false));
             await NotificationManager.displayMention(

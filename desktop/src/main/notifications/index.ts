@@ -292,7 +292,12 @@ class NotificationManager {
 
 export async function getDoNotDisturb() {
     if (process.platform === 'win32') {
-        return getWindowsDoNotDisturb();
+        try {
+            return getWindowsDoNotDisturb();
+        } catch (e) {
+            log.warn('Windows DND check threw an error', {e});
+            return false;
+        }
     }
 
     // We have to turn this off for dev mode because the Electron binary doesn't have the focus center API entitlement
