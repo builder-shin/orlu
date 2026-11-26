@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"sort"
 	"strconv"
 	"strings"
@@ -47,21 +48,40 @@ func oneLine(s string) string {
 	}, s)
 }
 
-// toolError는 orlu 오류를 AI에게 보여 줄 짧은 문구로 바꾼다. 서버 내부 메시지는 넣지 않는다.
-func toolError(err error) string {
+// errorInfo는 오류를 AI에게 보여 줄 짧은 문구와 로그용 상태 코드·오류 ID로 나눈다.
+// 문구에는 서버 내부 메시지, orlu 주소, 응답 본문을 넣지 않는다.
+func errorInfo(err error) (msg string, status int, id string) {
 	var appErr *model.AppError
-	if !errors.As(err, &appErr) {
-		return err.Error()
+	if errors.As(err, &appErr) {
+		switch appErr.StatusCode {
+		case http.StatusUnauthorized:
+			msg = "orlu session expired; reconnect the orlu connector"
+		case http.StatusForbidden:
+			msg = "permission denied"
+		case http.StatusNotFound:
+			msg = "not found"
+		default:
+			msg = "orlu error: " + appErr.Id
+		}
+		return msg, appErr.StatusCode, appErr.Id
 	}
-	switch appErr.StatusCode {
-	case http.StatusUnauthorized:
-		return "orlu session expired; reconnect the orlu connector"
-	case http.StatusForbidden:
-		return "permission denied"
-	case http.StatusNotFound:
-		return "not found"
+	var urlErr *url.Error
+	if errors.As(err, &urlErr) {
+		if urlErr.Timeout() {
+			return "orlu did not respond in time; try again", 0, "timeout"
+		}
+		return "could not reach orlu; try again later", 0, "unreachable"
 	}
-	return "orlu error: " + appErr.Id
+	// Client4가 JSON이 아닌 응답(프록시 오류 화면 등)을 만나면 본문을 담은 이 오류를 낸다
+	if strings.Contains(err.Error(), "failed to decode JSON") {
+		return "orlu returned an unexpected response", 0, "bad_response"
+	}
+	return err.Error(), 0, ""
+}
+
+func toolError(err error) string {
+	msg, _, _ := errorInfo(err)
+	return msg
 }
 
 func location(sess *orlu.Session) *time.Location {
