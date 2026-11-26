@@ -3,6 +3,7 @@ package authn
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -73,5 +74,13 @@ func TestVerifyServerErrorIsNotInvalidToken(t *testing.T) {
 	_, err := NewVerifier(f.URL, time.Minute).Verify(context.Background(), "tok1", nil)
 	if err == nil || errors.Is(err, auth.ErrInvalidToken) {
 		t.Fatalf("err = %v, want a non-ErrInvalidToken error", err)
+	}
+}
+
+// 검증 오류는 HTTP 응답 본문으로 나간다. orlu 내부 주소를 담지 않는다.
+func TestVerifyUnreachableHidesURL(t *testing.T) {
+	_, err := NewVerifier("http://127.0.0.1:1", time.Minute).Verify(context.Background(), "tok1", nil)
+	if err == nil || strings.Contains(err.Error(), "127.0.0.1") {
+		t.Fatalf("err = %v", err)
 	}
 }

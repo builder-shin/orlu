@@ -110,3 +110,17 @@ func TestSearchNextCursor(t *testing.T) {
 		t.Fatalf("page = %d", got)
 	}
 }
+
+// 검색 결과의 작성자는 한 번에 불러온다(글마다 GET /users/{id}를 부르지 않는다).
+func TestSearchFetchesAuthorsInOneCall(t *testing.T) {
+	f := fixture(t)
+	f.AddPost(&model.Post{Id: "pa", ChannelId: "c1", UserId: "u2", Message: "예산 a", CreateAt: 2})
+	f.AddPost(&model.Post{Id: "pb", ChannelId: "c1", UserId: "u3", Message: "예산 b", CreateAt: 1})
+	res := callTool(t, f, "tok1", "orlu_search_public", map[string]any{"keywords": []string{"예산"}})
+	if res.IsError || !strings.Contains(text(res), "post_id=pb") {
+		t.Fatalf("search failed:\n%s", text(res))
+	}
+	if n := f.Count("GET /api/v4/users/u2") + f.Count("GET /api/v4/users/u3"); n != 0 {
+		t.Fatalf("fetched authors one by one %d times", n)
+	}
+}

@@ -46,10 +46,13 @@ func addRawTool[In any](s *mcp.Server, logger *slog.Logger, sess *orlu.Session, 
 		start := time.Now()
 		res, err := h(ctx, in)
 		// 본문, 검색어, 파일 내용, 토큰은 남기지 않는다
-		logger.Info("tool", "tool", t.Name, "user_id", sess.Me.Id, "ms", time.Since(start).Milliseconds(), "ok", err == nil)
+		attrs := []any{"tool", t.Name, "user_id", sess.Me.Id, "ms", time.Since(start).Milliseconds(), "ok", err == nil}
 		if err != nil {
-			return &mcp.CallToolResult{IsError: true, Content: []mcp.Content{&mcp.TextContent{Text: toolError(err)}}}, nil, nil
+			msg, status, id := errorInfo(err)
+			logger.Info("tool", append(attrs, "status", status, "err_id", id)...)
+			return &mcp.CallToolResult{IsError: true, Content: []mcp.Content{&mcp.TextContent{Text: msg}}}, nil, nil
 		}
+		logger.Info("tool", attrs...)
 		return res, nil, nil
 	})
 }

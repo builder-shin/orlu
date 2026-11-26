@@ -260,6 +260,7 @@ func (s *Server) routes() {
 		sort.Slice(out, func(i, j int) bool { return out[i].Id < out[j].Id })
 		writeJSON(w, 200, out)
 	})
+	// 실제 orlu처럼 보관된 채널도 돌려준다(app.AutocompleteChannelsForSearch는 includeDeleted=true)
 	m.HandleFunc("GET /api/v4/teams/{id}/channels/search_autocomplete", func(w http.ResponseWriter, r *http.Request) {
 		term := r.URL.Query().Get("name")
 		s.mu.Lock()

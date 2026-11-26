@@ -6,12 +6,15 @@ import (
 	"crypto/sha256"
 	"errors"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"sync"
 	"time"
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/modelcontextprotocol/go-sdk/auth"
+
+	"github.com/orlu/orlu-mcp/internal/orlu"
 )
 
 type entry struct {
@@ -42,15 +45,15 @@ func (v *Verifier) Verify(ctx context.Context, token string, _ *http.Request) (*
 	}
 	v.mu.Unlock()
 
-	client := model.NewAPIv4Client(v.apiURL)
-	client.SetToken(token)
-	me, resp, err := client.GetMe(ctx, "")
+	me, resp, err := orlu.NewClient(v.apiURL, token).GetMe(ctx, "")
 	if err != nil {
 		var appErr *model.AppError
 		if (resp != nil && resp.StatusCode == http.StatusUnauthorized) || (errors.As(err, &appErr) && appErr.StatusCode == http.StatusUnauthorized) {
 			return nil, fmt.Errorf("%w: orlu rejected the token", auth.ErrInvalidToken)
 		}
-		return nil, fmt.Errorf("verify token with orlu: %w", err)
+		// 이 오류는 HTTP 응답 본문으로 나가므로 orlu 주소가 든 원래 오류는 로그에만 남긴다
+		slog.Warn("verify token with orlu", "err", err)
+		return nil, errors.New("could not verify the token with orlu; try again later")
 	}
 
 	info := &auth.TokenInfo{UserID: me.Id, Extra: map[string]any{"user": me}}

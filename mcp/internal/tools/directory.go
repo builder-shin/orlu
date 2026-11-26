@@ -48,7 +48,7 @@ type listMembersInput struct {
 func registerDirectory(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 	addTool(s, logger, sess, &mcp.Tool{
 		Name:        "orlu_search_channels",
-		Description: "Search for orlu channels by name or display name. Returns names, IDs, purposes and archive status. Searches public channels by default; private channels are limited to ones the current user is a member of. Use orlu_read_channel to read messages from a known channel.",
+		Description: "Search for orlu channels by name or display name. Returns names, IDs, purposes and archive status. Searches public channels by default; private channels are limited to ones the current user is a member of. Use orlu_read_channel to read messages from a known channel." + rawDataNotice,
 		Annotations: readOnly,
 	}, func(ctx context.Context, in searchChannelsInput) (string, error) {
 		return searchChannels(ctx, sess, in)
@@ -56,7 +56,7 @@ func registerDirectory(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 
 	addTool(s, logger, sess, &mcp.Tool{
 		Name:        "orlu_search_users",
-		Description: "Search for orlu users by name, username, email, nickname or position. Use orlu_read_user_profile for details on a known user ID.",
+		Description: "Search for orlu users by name, username, email, nickname or position. Use orlu_read_user_profile for details on a known user ID." + rawDataNotice,
 		Annotations: readOnly,
 	}, func(ctx context.Context, in searchUsersInput) (string, error) {
 		term := strings.TrimSpace(strings.Join(in.Keywords, " "))
@@ -105,9 +105,12 @@ func registerDirectory(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 
 	addTool(s, logger, sess, &mcp.Tool{
 		Name:        "orlu_read_user_profile",
-		Description: "Retrieves profile information for an orlu user: name, username, nickname, position, email (when visible), timezone and status. Defaults to the current user. Use orlu_search_users to find a user ID.",
+		Description: "Retrieves profile information for an orlu user: name, username, nickname, position, email (when visible), timezone and status. Defaults to the current user. Use orlu_search_users to find a user ID." + rawDataNotice,
 		Annotations: readOnly,
 	}, func(ctx context.Context, in userProfileInput) (string, error) {
+		if err := checkIDs("user_id", in.UserID); err != nil {
+			return "", err
+		}
 		id := in.UserID
 		if id == "" {
 			id = sess.Me.Id
@@ -125,7 +128,7 @@ func registerDirectory(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 
 	addTool(s, logger, sess, &mcp.Tool{
 		Name:        "orlu_list_channel_members",
-		Description: "Lists members of an orlu channel or group DM, 30 per page. Does not support DMs. Filters out bots and deactivated users unless asked (ids_only returns all member IDs without filtering). Use the cursor from next_cursor for the next page.",
+		Description: "Lists members of an orlu channel or group DM, 30 per page. Does not support DMs. Filters out bots and deactivated users unless asked (ids_only returns all member IDs without filtering). Use the cursor from next_cursor for the next page." + rawDataNotice,
 		Annotations: readOnly,
 	}, func(ctx context.Context, in listMembersInput) (string, error) {
 		return listMembers(ctx, sess, in)
@@ -148,9 +151,14 @@ func formatUser(u *model.User, status *model.Status, detailed bool) string {
 		return line
 	}
 	var extra []string
-	for _, kv := range [][2]string{{"nickname", u.Nickname}, {"position", u.Position}, {"email", u.Email}, {"timezone", u.GetPreferredTimezone()}} {
+	for _, kv := range [][2]string{{"nickname", u.Nickname}, {"position", u.Position}} {
 		if kv[1] != "" {
-			extra = append(extra, kv[0]+"="+kv[1])
+			extra = append(extra, kv[0]+"="+untrustedInline(kv[1]))
+		}
+	}
+	for _, kv := range [][2]string{{"email", u.Email}, {"timezone", u.GetPreferredTimezone()}} {
+		if kv[1] != "" {
+			extra = append(extra, kv[0]+"="+oneLine(kv[1]))
 		}
 	}
 	if u.IsBot {
@@ -226,7 +234,7 @@ func searchChannels(ctx context.Context, sess *orlu.Session, in searchChannelsIn
 	}
 	var lines []string
 	for _, c := range found[:min(len(found), limit)] {
-		line := fmt.Sprintf("#%s (channel_id=%s)", c.DisplayName, c.Id)
+		line := fmt.Sprintf("#%s (channel_id=%s)", oneLine(c.DisplayName), c.Id)
 		if in.ResponseFormat != "concise" {
 			kind := "public"
 			if c.Type == model.ChannelTypePrivate {
@@ -237,7 +245,7 @@ func searchChannels(ctx context.Context, sess *orlu.Session, in searchChannelsIn
 				line += " archived"
 			}
 			if c.Purpose != "" {
-				line += " purpose=" + c.Purpose
+				line += " purpose=" + untrustedInline(c.Purpose)
 			}
 		}
 		lines = append(lines, line)
@@ -246,6 +254,9 @@ func searchChannels(ctx context.Context, sess *orlu.Session, in searchChannelsIn
 }
 
 func listMembers(ctx context.Context, sess *orlu.Session, in listMembersInput) (string, error) {
+	if err := checkIDs("channel_id", in.ChannelID); err != nil {
+		return "", err
+	}
 	ch, err := sess.Channel(ctx, in.ChannelID)
 	if err != nil {
 		return "", err

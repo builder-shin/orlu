@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"sync"
+	"time"
 
 	"github.com/mattermost/mattermost/server/public/model"
 )
@@ -14,6 +15,7 @@ type Session struct {
 	Client  *model.Client4
 	Me      *model.User
 	SiteURL string
+	Loc     *time.Location // 사용자 시간대. 읽지 못하면 UTC
 
 	mu       sync.Mutex
 	channels map[string]*model.Channel
@@ -21,12 +23,28 @@ type Session struct {
 	teams    []*model.Team
 }
 
-func NewSession(apiURL, siteURL, token string, me *model.User) *Session {
+// requestTimeout은 orlu 호출 한 번의 최대 시간이다. 10MB 파일 내려받기도 이 안에 끝난다.
+var requestTimeout = 30 * time.Second
+
+// NewClient는 시간 제한이 있는 orlu API 클라이언트를 만든다.
+func NewClient(apiURL, token string) *model.Client4 {
 	c := model.NewAPIv4Client(apiURL)
+	c.HTTPClient = &http.Client{Timeout: requestTimeout}
 	c.SetToken(token)
+	return c
+}
+
+func NewSession(apiURL, siteURL, token string, me *model.User) *Session {
+	loc := time.UTC
+	if tz := me.GetPreferredTimezone(); tz != "" {
+		if l, err := time.LoadLocation(tz); err == nil {
+			loc = l
+		}
+	}
 	return &Session{
-		Client:   c,
+		Client:   NewClient(apiURL, token),
 		Me:       me,
+		Loc:      loc,
 		SiteURL:  siteURL,
 		channels: map[string]*model.Channel{},
 		users:    map[string]*model.User{me.Id: me},

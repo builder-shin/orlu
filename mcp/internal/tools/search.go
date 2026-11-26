@@ -147,10 +147,14 @@ func search(ctx context.Context, sess *orlu.Session, in searchInput, allowed map
 			return "", err
 		}
 		more = more || len(list.Order) >= limit
-		for _, id := range list.Order {
-			if p := list.Posts[id]; p != nil && visible(p.ChannelId) != nil {
-				blocks = append(blocks, formatPost(ctx, sess, p, detailed))
+		var posts []*model.Post
+		for _, p := range ordered(list) {
+			if visible(p.ChannelId) != nil {
+				posts = append(posts, p)
 			}
+		}
+		if len(posts) > 0 {
+			blocks = append(blocks, formatPosts(ctx, sess, posts, detailed))
 		}
 	}
 	if wantFiles {
@@ -159,6 +163,13 @@ func search(ctx context.Context, sess *orlu.Session, in searchInput, allowed map
 			return "", err
 		}
 		more = more || len(list.Order) >= limit
+		creators := make([]string, 0, len(list.Order))
+		for _, id := range list.Order {
+			if fi := list.FileInfos[id]; fi != nil {
+				creators = append(creators, fi.CreatorId)
+			}
+		}
+		_, _ = sess.Users(ctx, creators) // 캐시만 채운다. 실패하면 formatFile이 하나씩 다시 시도한다
 		for _, id := range list.Order {
 			if fi := list.FileInfos[id]; fi != nil {
 				if ch := visible(fi.ChannelId); ch != nil {
@@ -184,5 +195,5 @@ func formatFile(ctx context.Context, sess *orlu.Session, fi *model.FileInfo, ch 
 		by = userLabel(u)
 	}
 	return fmt.Sprintf("[%s] file %s (file_id=%s, %d bytes, %s) by %s in %s (channel_id=%s) post_id=%s",
-		formatTime(sess, fi.CreateAt), fi.Name, fi.Id, fi.Size, fi.MimeType, by, channelLabel(ctx, sess, ch), ch.Id, fi.PostId)
+		formatTime(sess, fi.CreateAt), untrustedInline(fi.Name), fi.Id, fi.Size, fi.MimeType, by, channelLabel(ctx, sess, ch), ch.Id, fi.PostId)
 }
