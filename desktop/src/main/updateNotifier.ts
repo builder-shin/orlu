@@ -1,11 +1,8 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import os from 'os';
-
-import {app, ipcMain, net} from 'electron';
-import electronIsDev from 'electron-is-dev';
-import semver from 'semver';
+import {app, ipcMain} from 'electron';
+import {autoUpdater} from 'electron-updater';
 
 import MessageModal from 'app/mainWindow/modals/messageModal';
 import {
@@ -30,7 +27,7 @@ import NotificationManager from 'main/notifications';
 import {openExternalSafely} from 'main/utils';
 
 const NEXT_NOTIFY = 86400000; // 24 hours
-const NEXT_CHECK = 3600000; // 1 hour
+const NEXT_CHECK = 21600000; // 6 hours
 
 const log = new Logger('UpdateNotifier');
 
@@ -42,17 +39,56 @@ export class UpdateNotifier {
     lastNotification?: NodeJS.Timeout;
     lastCheck?: NodeJS.Timeout;
     versionAvailable?: string;
+    downloadedVersion?: string;
 
     constructor() {
         ipcMain.on(CHECK_FOR_UPDATES, () => this.checkForUpdates(true));
         ipcMain.on(OPEN_WINDOWS_STORE, this.openWindowsStore);
-        ipcMain.on(DOWNLOAD_UPDATE_MANUALLY, this.downloadUpdateManually);
+        ipcMain.on(DOWNLOAD_UPDATE_MANUALLY, this.installUpdate);
         ipcMain.on(OPEN_UPDATE_GUIDE, this.openUpdateGuide);
         ipcMain.on(OPEN_LINUX_GITHUB_RELEASE, this.openLinuxGitHubRelease);
         ipcMain.handle(GET_IS_MAC_APP_STORE, () => this.isMacAppStore());
         ipcMain.on(OPEN_MAC_APP_STORE, this.openMacAppStore);
         ipcMain.on(SKIP_VERSION, this.skipVersion);
+
+        if (this.isSupported()) {
+            autoUpdater.autoDownload = true;
+            autoUpdater.autoInstallOnAppQuit = true;
+            autoUpdater.on('update-downloaded', this.onUpdateDownloaded);
+            autoUpdater.on('error', this.onUpdaterError);
+        }
     }
+
+    private isSupported = (): boolean => {
+        return app.isPackaged && !this.isMacAppStore() && (process.platform === 'win32' || process.platform === 'darwin');
+    };
+
+    private onUpdateDownloaded = (info: UpdateInfo): void => {
+        this.downloadedVersion = info.version;
+        if ((Config.data?.skippedVersions || []).includes(info.version)) {
+            autoUpdater.autoInstallOnAppQuit = false;
+            log.info('Version is skipped, not installing', {version: info.version});
+            return;
+        }
+        autoUpdater.autoInstallOnAppQuit = true;
+        this.onUpdateAvailable(info);
+    };
+
+    private onUpdaterError = (error: Error): void => {
+        log.warn('Auto updater error', {error});
+    };
+
+    private installUpdate = (): void => {
+        if (!this.downloadedVersion) {
+            log.warn('Update is not downloaded yet');
+            return;
+        }
+        downloadsManager.removeUpdateBeforeRestart();
+
+        // 맥은 before-quit보다 창 닫기가 먼저라, 종료 중으로 표시해야 메인 창이 닫기를 막지 않는다
+        global.willAppQuit = true;
+        autoUpdater.quitAndInstall();
+    };
 
     onUpdateAvailable = (info: UpdateInfo): void => {
         this.versionAvailable = info.version;
@@ -73,11 +109,7 @@ export class UpdateNotifier {
 
     notifyUpgrade = (): void => {
         ipcMain.emit(UPDATE_AVAILABLE, null, this.versionAvailable);
-        NotificationManager.displayUpgrade(this.versionAvailable || 'unknown', this.handleDownloadLink);
-    };
-
-    handleDownloadLink = (): void => {
-        log.info('User clicked update notification');
+        NotificationManager.displayRestartToUpgrade(this.versionAvailable || 'unknown', this.installUpdate);
     };
 
     displayNoUpgrade = (): void => {
@@ -103,12 +135,8 @@ export class UpdateNotifier {
         if (!this.lastNotification || manually) {
             this.performUpdateCheck(manually).then((updateInfo) => {
                 if (updateInfo) {
-                    const skippedVersions = Config.data?.skippedVersions || [];
-                    if (!manually && skippedVersions.includes(updateInfo.version)) {
-                        log.info('Version is skipped, not notifying', {version: updateInfo.version});
-                        return;
-                    }
-                    this.onUpdateAvailable(updateInfo);
+                    // 알림은 받기가 끝난 뒤 update-downloaded에서 띄운다
+                    log.info('New version found, downloading', {version: updateInfo.version});
                 } else {
                     ipcMain.emit(NO_UPDATE_AVAILABLE);
                     if (manually) {
@@ -126,50 +154,16 @@ export class UpdateNotifier {
     performUpdateCheck = async (manually: boolean): Promise<UpdateInfo | null> => {
         log.info('Checking for updates', {manually});
 
-        if (electronIsDev) {
-            log.info('In development mode, skipping update check');
+        if (!this.isSupported()) {
+            log.info('Auto update is not supported here, skipping update check');
             return null;
         }
 
-        const currentVersion = app.getVersion();
-        const baseURL = buildConfig.updateNotificationURL;
+        const result = await autoUpdater.checkForUpdates();
 
-        let filename = 'latest.txt';
-        const versionMatch = currentVersion.match(/^[0-9]+\.[0-9]+\.[0-9]+-([^.]+)/);
-        if (versionMatch) {
-            filename = `${versionMatch[1]}.txt`;
-        }
-
-        const url = `${baseURL}/${filename}`;
-        log.info('Fetching update info from', {url});
-
-        try {
-            const response = await net.fetch(url);
-
-            if (!response.ok) {
-                log.warn('Update check returned non-200 status', {statusCode: response.status});
-                return null;
-            }
-
-            const remoteVersion = (await response.text()).trim();
-            if (!remoteVersion) {
-                log.warn('Empty version response');
-                return null;
-            }
-
-            log.info('Remote version found', {remoteVersion, currentVersion});
-
-            if (semver.gt(remoteVersion, currentVersion)) {
-                log.info('New version available', {remoteVersion, currentVersion});
-                return {version: remoteVersion};
-            }
-
-            log.info('No update available', {remoteVersion, currentVersion});
-            return null;
-        } catch (error) {
-            log.error('Request error during update check', {error, url});
-            return null;
-        }
+        // 받기 실패는 'error' 이벤트로 남는다. 여기서 받지 않으면 미처리 rejection이라 오류 창이 뜬다
+        result?.downloadPromise?.catch((error) => log.warn('Update download failed', {error}));
+        return result?.isUpdateAvailable ? {version: result.updateInfo.version} : null;
     };
 
     private openWindowsStore = (): void => {
@@ -181,29 +175,6 @@ export class UpdateNotifier {
     private openMacAppStore = (): void => {
         if (process.platform === 'darwin' && buildConfig.macAppStoreUpdateURL) {
             openExternalSafely(buildConfig.macAppStoreUpdateURL);
-        }
-    };
-
-    private downloadUpdateManually = (): void => {
-        if (!this.versionAvailable) {
-            log.warn('No version available for download');
-            return;
-        }
-
-        const version = this.versionAvailable;
-        const baseURL = buildConfig.updateNotificationURL;
-        const platform = process.platform;
-        const arch = os.arch();
-
-        switch (platform) {
-        case 'win32':
-            openExternalSafely(`${baseURL}/${version}/${this.getDownloadURL(version, 'win', 'msi', arch)}`);
-            break;
-        case 'darwin':
-            openExternalSafely(`${baseURL}/${version}/${this.getDownloadURL(version, 'mac', 'dmg', arch)}`);
-            break;
-        default:
-            log.error('Unsupported platform for manual download', {platform});
         }
     };
 
@@ -232,10 +203,6 @@ export class UpdateNotifier {
         return Boolean(__IS_MAC_APP_STORE__);
     };
 
-    private getDownloadURL = (version: string, platformName: string, fileExt: string, archName: string): string => {
-        return `mattermost-desktop-${version}-${platformName}-${archName}.${fileExt}`;
-    };
-
     private skipVersion = (): void => {
         if (!this.versionAvailable) {
             log.warn('No version available to skip');
@@ -253,6 +220,7 @@ export class UpdateNotifier {
         }
 
         this.versionAvailable = undefined;
+        autoUpdater.autoInstallOnAppQuit = false;
         if (this.lastNotification) {
             clearTimeout(this.lastNotification);
             this.lastNotification = undefined;

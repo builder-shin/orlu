@@ -30,8 +30,9 @@ const UpdateAvailable = ({item, appName, activeItem}: OwnProps) => {
     const handleMainButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
         e?.preventDefault?.();
 
+        // win32와 앱스토어가 아닌 darwin은 이미 받아 둔 업데이트를 재시작해서 설치한다
         if (platform === 'win32') {
-            window.desktop.openWindowsStore();
+            window.desktop.downloadUpdateManually();
         } else if (platform === 'darwin') {
             if (isMacAppStore) {
                 window.desktop.openMacAppStore();
@@ -43,38 +44,25 @@ const UpdateAvailable = ({item, appName, activeItem}: OwnProps) => {
         }
     };
 
-    const handleDownloadManually = (e: React.MouseEvent<HTMLAnchorElement>) => {
-        e?.preventDefault?.();
-        window.desktop.downloadUpdateManually();
-    };
-
     const handleViewInstallGuide = (e: React.MouseEvent<HTMLAnchorElement>) => {
         e?.preventDefault?.();
         window.desktop.openUpdateGuide();
     };
 
     const getMainButtonText = () => {
-        if (platform === 'win32') {
+        if (platform === 'darwin' && isMacAppStore) {
             return (
                 <FormattedMessage
-                    id='renderer.downloadsDropdown.Update.OpenWindowsStore'
-                    defaultMessage='Open Windows Store'
+                    id='renderer.downloadsDropdown.Update.OpenMacAppStore'
+                    defaultMessage='Open Mac App Store'
                 />
             );
         }
-        if (platform === 'darwin') {
-            if (isMacAppStore) {
-                return (
-                    <FormattedMessage
-                        id='renderer.downloadsDropdown.Update.OpenMacAppStore'
-                        defaultMessage='Open Mac App Store'
-                    />
-                );
-            }
+        if (platform === 'win32' || platform === 'darwin') {
             return (
                 <FormattedMessage
-                    id='renderer.downloadsDropdown.Update.DownloadUpdate'
-                    defaultMessage='Download update'
+                    id='renderer.downloadsDropdown.Update.RestartToUpdate'
+                    defaultMessage='Restart to update'
                 />
             );
         }
@@ -137,19 +125,6 @@ const UpdateAvailable = ({item, appName, activeItem}: OwnProps) => {
                     {getMainButtonText()}
                 </button>
                 <div className='DownloadsDropdown__Update__Details__SubButtons'>
-                    {platform === 'win32' && (
-                        <a
-                            className='DownloadsDropdown__Update__Details__SubButton'
-                            onClick={handleDownloadManually}
-                            href='#'
-                            aria-label={formatMessage({id: 'renderer.downloadsDropdown.Update.DownloadManually', defaultMessage: 'Download installer'})}
-                        >
-                            <FormattedMessage
-                                id='renderer.downloadsDropdown.Update.DownloadManually'
-                                defaultMessage='Download installer'
-                            />
-                        </a>
-                    )}
                     {platform === 'linux' && (
                         <a
                             className='DownloadsDropdown__Update__Details__SubButton'

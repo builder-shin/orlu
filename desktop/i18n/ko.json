@@ -413,6 +413,7 @@
   "renderer.downloadsDropdown.Update.OpenMacAppStore": "Mac App Store 열기",
   "renderer.downloadsDropdown.Update.OpenWindowsStore": "Windows Store 열기",
   "renderer.downloadsDropdown.Update.RestartAndUpdate": "다시 시작 & 업데이트",
+  "renderer.downloadsDropdown.Update.RestartToUpdate": "재시작해서 업데이트",
   "renderer.downloadsDropdown.Update.SkipThisVersion": "이 버전 건너뛰기",
   "renderer.downloadsDropdown.Update.ViewChangelog": "변경 사항 보기",
   "renderer.downloadsDropdown.Update.ViewDownloadOptions": "다운로드 옵션 보기",

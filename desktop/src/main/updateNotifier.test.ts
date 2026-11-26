@@ -1,27 +1,32 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {ipcMain as notMockedIpcMain, app as notMockedApp, net as notMockedNet} from 'electron';
+import {ipcMain as notMockedIpcMain, app as notMockedApp} from 'electron';
+import {autoUpdater as notMockedAutoUpdater} from 'electron-updater';
 
+import MessageModal from 'app/mainWindow/modals/messageModal';
 import {
     CHECK_FOR_UPDATES,
+    DOWNLOAD_UPDATE_MANUALLY,
     UPDATE_AVAILABLE,
     NO_UPDATE_AVAILABLE,
     UPDATE_SHORTCUT_MENU,
 } from 'common/communication';
+import Config from 'common/config';
 import NotificationManager from 'main/notifications';
 
 import {UpdateNotifier} from './updateNotifier';
 
 const ipcMain = jest.mocked(notMockedIpcMain);
-const app = jest.mocked(notMockedApp);
-jest.mocked(notMockedNet);
+const app = jest.mocked(notMockedApp) as jest.Mocked<typeof notMockedApp> & {isPackaged: boolean};
+const autoUpdater = jest.mocked(notMockedAutoUpdater);
 
 jest.mock('electron', () => ({
     app: {
         getAppPath: jest.fn(() => '/path/to/app'),
         getVersion: jest.fn(() => '5.0.0'),
         name: 'Orlu',
+        isPackaged: true,
     },
     ipcMain: {
         on: jest.fn(),
@@ -31,8 +36,15 @@ jest.mock('electron', () => ({
     shell: {
         openExternal: jest.fn(),
     },
-    net: {
-        fetch: jest.fn(),
+}));
+
+jest.mock('electron-updater', () => ({
+    autoUpdater: {
+        checkForUpdates: jest.fn(),
+        quitAndInstall: jest.fn(),
+        on: jest.fn(),
+        autoDownload: false,
+        autoInstallOnAppQuit: false,
     },
 }));
 
@@ -41,13 +53,11 @@ jest.mock('common/config', () => ({
 }));
 
 jest.mock('common/config/buildConfig', () => ({
-    default: {
-        updateNotificationURL: 'https://releases.mattermost.com/desktop',
-    },
+    default: {},
 }));
 
 jest.mock('main/notifications', () => ({
-    displayUpgrade: jest.fn(),
+    displayRestartToUpgrade: jest.fn(),
 }));
 
 jest.mock('main/i18nManager', () => ({
@@ -62,11 +72,6 @@ jest.mock('common/log', () => ({
     })),
 }));
 
-jest.mock('electron-is-dev', () => ({
-    __esModule: true,
-    default: false,
-}));
-
 jest.mock('main/downloadsManager', () => ({
     removeUpdateBeforeRestart: jest.fn(),
 }));
@@ -78,14 +83,46 @@ jest.mock('app/mainWindow/modals/messageModal', () => ({
     },
 }));
 
-const net = jest.mocked(notMockedNet);
+const originalPlatform = process.platform;
+const setPlatform = (platform: string) => Object.defineProperty(process, 'platform', {value: platform});
+
+const updaterHandler = (event: string) => {
+    const call = autoUpdater.on.mock.calls.filter(([name]) => name === event).pop();
+    return call?.[1] as (...args: unknown[]) => void;
+};
+
+const ipcHandler = (channel: string) => {
+    const call = ipcMain.on.mock.calls.filter(([name]) => name === channel).pop();
+    return call?.[1] as () => void;
+};
+
+// 생성자가 autoUpdater와 ipcMain에 핸들러를 등록한다
+const createNotifier = () => new UpdateNotifier();
+
+const flushPromises = async () => {
+    for (let i = 0; i < 5; i++) {
+        // eslint-disable-next-line no-await-in-loop
+        await Promise.resolve();
+    }
+};
 
 describe('main/updateNotifier', () => {
-    describe('constructor', () => {
-        afterEach(() => {
-            jest.resetAllMocks();
-        });
+    beforeEach(() => {
+        jest.useFakeTimers();
+        setPlatform('win32');
+        app.isPackaged = true;
+        (Config as {data?: unknown}).data = undefined;
+        global.willAppQuit = false;
+    });
 
+    afterEach(() => {
+        jest.clearAllTimers();
+        jest.useRealTimers();
+        jest.clearAllMocks();
+        setPlatform(originalPlatform);
+    });
+
+    describe('constructor', () => {
         it('should register IPC listeners', () => {
             const updateNotifier = new UpdateNotifier();
             expect(updateNotifier).toBeDefined();
@@ -93,17 +130,9 @@ describe('main/updateNotifier', () => {
         });
 
         it('should check for updates when CHECK_FOR_UPDATES is emitted', () => {
-            let checkCallback: (() => void) | undefined;
-            ipcMain.on.mockImplementation((event, callback) => {
-                if (event === CHECK_FOR_UPDATES) {
-                    checkCallback = callback as () => void;
-                }
-                return ipcMain;
-            });
-
             const updateNotifier = new UpdateNotifier();
             updateNotifier.checkForUpdates = jest.fn();
-            checkCallback?.();
+            ipcHandler(CHECK_FOR_UPDATES)();
 
             expect(updateNotifier.checkForUpdates).toHaveBeenCalledWith(true);
         });
@@ -123,70 +152,137 @@ describe('main/updateNotifier', () => {
     });
 
     describe('notify', () => {
-        beforeEach(() => {
-            jest.useFakeTimers();
-        });
-
-        afterEach(() => {
-            jest.clearAllTimers();
-            jest.useRealTimers();
-        });
-
         it('should schedule next notification', () => {
             const updateNotifier = new UpdateNotifier();
             updateNotifier.notifyUpgrade = jest.fn();
             updateNotifier.notify();
             expect(updateNotifier.lastNotification).toBeDefined();
-            if (updateNotifier.lastNotification) {
-                clearTimeout(updateNotifier.lastNotification);
-            }
         });
 
-        it('should display upgrade notification when version is available', () => {
+        it('should display restart notification when version is available', () => {
             const updateNotifier = new UpdateNotifier();
             updateNotifier.versionAvailable = '5.1.0';
             updateNotifier.notify();
 
             expect(ipcMain.emit).toHaveBeenCalledWith(UPDATE_AVAILABLE, null, '5.1.0');
-            expect(NotificationManager.displayUpgrade).toHaveBeenCalledWith('5.1.0', expect.any(Function));
+            expect(NotificationManager.displayRestartToUpgrade).toHaveBeenCalledWith('5.1.0', expect.any(Function));
+        });
+    });
+
+    describe('performUpdateCheck', () => {
+        it('should check with electron-updater on packaged windows', async () => {
+            autoUpdater.checkForUpdates.mockResolvedValue({isUpdateAvailable: false, updateInfo: {version: '5.0.0'}} as never);
+            const updateNotifier = new UpdateNotifier();
+
+            await expect(updateNotifier.performUpdateCheck(true)).resolves.toBeNull();
+            expect(autoUpdater.checkForUpdates).toHaveBeenCalled();
+        });
+
+        it('should return the new version when an update is available', async () => {
+            autoUpdater.checkForUpdates.mockResolvedValue({isUpdateAvailable: true, updateInfo: {version: '6.4.20'}, downloadPromise: Promise.resolve([])} as never);
+            const updateNotifier = new UpdateNotifier();
+
+            await expect(updateNotifier.performUpdateCheck(false)).resolves.toEqual({version: '6.4.20'});
+        });
+
+        it('should handle a failed download so it does not reach the crash dialog', async () => {
+            const downloadPromise = {catch: jest.fn()};
+            autoUpdater.checkForUpdates.mockResolvedValue({isUpdateAvailable: true, updateInfo: {version: '6.4.20'}, downloadPromise} as never);
+            const updateNotifier = new UpdateNotifier();
+
+            await updateNotifier.performUpdateCheck(false);
+            expect(downloadPromise.catch).toHaveBeenCalledWith(expect.any(Function));
+        });
+
+        it('should not check on linux', async () => {
+            setPlatform('linux');
+            const updateNotifier = new UpdateNotifier();
+
+            await expect(updateNotifier.performUpdateCheck(true)).resolves.toBeNull();
+            expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled();
+        });
+
+        it('should not check when the app is not packaged', async () => {
+            app.isPackaged = false;
+            const updateNotifier = new UpdateNotifier();
+
+            await expect(updateNotifier.performUpdateCheck(true)).resolves.toBeNull();
+            expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('downloaded update', () => {
+        it('should show restart notification when the update is downloaded', () => {
+            createNotifier();
+            updaterHandler('update-downloaded')({version: '6.4.20'});
+
+            expect(ipcMain.emit).toHaveBeenCalledWith(UPDATE_AVAILABLE, null, '6.4.20');
+            expect(NotificationManager.displayRestartToUpgrade).toHaveBeenCalledWith('6.4.20', expect.any(Function));
+        });
+
+        it('should install when DOWNLOAD_UPDATE_MANUALLY is sent after download', () => {
+            createNotifier();
+            const install = ipcHandler(DOWNLOAD_UPDATE_MANUALLY);
+
+            install();
+            expect(autoUpdater.quitAndInstall).not.toHaveBeenCalled();
+
+            updaterHandler('update-downloaded')({version: '6.4.20'});
+            install();
+            expect(autoUpdater.quitAndInstall).toHaveBeenCalled();
+        });
+
+        it('should mark the app as quitting before installing so the main window can close', () => {
+            createNotifier();
+            updaterHandler('update-downloaded')({version: '6.4.20'});
+            autoUpdater.quitAndInstall.mockImplementation(() => {
+                expect(global.willAppQuit).toBe(true);
+            });
+
+            ipcHandler(DOWNLOAD_UPDATE_MANUALLY)();
+            expect(autoUpdater.quitAndInstall).toHaveBeenCalled();
+        });
+
+        it('should not install a skipped version on quit', () => {
+            (Config as {data?: unknown}).data = {skippedVersions: ['6.4.20']};
+            createNotifier();
+            updaterHandler('update-downloaded')({version: '6.4.20'});
+
+            expect(autoUpdater.autoInstallOnAppQuit).toBe(false);
+            expect(NotificationManager.displayRestartToUpgrade).not.toHaveBeenCalled();
+        });
+
+        it('should only log updater errors', () => {
+            createNotifier();
+
+            expect(() => updaterHandler('error')(new Error('offline'))).not.toThrow();
+            expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
         });
     });
 
     describe('checkForUpdates', () => {
-        beforeEach(() => {
-            jest.useFakeTimers();
-        });
-
-        afterEach(() => {
-            jest.resetAllMocks();
-            jest.clearAllTimers();
-            jest.useRealTimers();
-        });
-
         it('should return early if updates are disabled', () => {
-            const Config = require('common/config');
-            Config.canUpgrade = false;
+            (Config as {canUpgrade: boolean}).canUpgrade = false;
 
             const updateNotifier = new UpdateNotifier();
             const performUpdateCheckSpy = jest.spyOn(updateNotifier, 'performUpdateCheck');
             updateNotifier.checkForUpdates(true);
 
             expect(performUpdateCheckSpy).not.toHaveBeenCalled();
-
-            Config.canUpgrade = true;
-            performUpdateCheckSpy.mockRestore();
+            (Config as {canUpgrade: boolean}).canUpgrade = true;
         });
 
-        it('should call performUpdateCheck and handle update available', async () => {
+        it('should wait for the download before notifying', async () => {
             const updateNotifier = new UpdateNotifier();
             updateNotifier.onUpdateAvailable = jest.fn();
             jest.spyOn(updateNotifier, 'performUpdateCheck').mockResolvedValue({version: '5.1.0'});
 
             updateNotifier.checkForUpdates(true);
-            await Promise.resolve();
+            await flushPromises();
 
             expect(updateNotifier.performUpdateCheck).toHaveBeenCalledWith(true);
-            expect(updateNotifier.onUpdateAvailable).toHaveBeenCalledWith({version: '5.1.0'});
+            expect(updateNotifier.onUpdateAvailable).not.toHaveBeenCalled();
+            expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
         });
 
         it('should emit NO_UPDATE_AVAILABLE when no update is found', async () => {
@@ -195,37 +291,36 @@ describe('main/updateNotifier', () => {
             jest.spyOn(updateNotifier, 'performUpdateCheck').mockResolvedValue(null);
 
             updateNotifier.checkForUpdates(true);
-            await Promise.resolve();
+            await flushPromises();
 
             expect(ipcMain.emit).toHaveBeenCalledWith(NO_UPDATE_AVAILABLE);
             expect(updateNotifier.displayNoUpgrade).toHaveBeenCalled();
         });
 
-        it('should schedule next check', () => {
+        it('should not show up-to-date dialog when a manual check fails', async () => {
+            autoUpdater.checkForUpdates.mockRejectedValue(new Error('offline'));
             const updateNotifier = new UpdateNotifier();
-            jest.spyOn(updateNotifier, 'performUpdateCheck').mockResolvedValue(null);
+
+            updateNotifier.checkForUpdates(true);
+            await flushPromises();
+
+            expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
+            expect(ipcMain.emit).toHaveBeenCalledWith(NO_UPDATE_AVAILABLE);
+        });
+
+        it('should only log when an automatic check fails', async () => {
+            autoUpdater.checkForUpdates.mockRejectedValue(new Error('offline'));
+            const updateNotifier = new UpdateNotifier();
             const checkForUpdatesSpy = jest.spyOn(updateNotifier, 'checkForUpdates');
+
             updateNotifier.checkForUpdates(false);
-            jest.advanceTimersByTime(3600000);
+            await flushPromises();
+            expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
+
+            jest.advanceTimersByTime(21600000 - 1);
+            expect(checkForUpdatesSpy).toHaveBeenCalledTimes(1);
+            jest.advanceTimersByTime(1);
             expect(checkForUpdatesSpy).toHaveBeenCalledTimes(2);
-        });
-    });
-
-    describe('performUpdateCheck', () => {
-        beforeEach(() => {
-            jest.resetAllMocks();
-        });
-
-        it('should return update info', async () => {
-            app.getVersion.mockReturnValue('5.0.0');
-            const mockResponse = {
-                ok: true,
-                text: jest.fn().mockResolvedValue('6.1.0-develop.2\n'),
-            } as unknown as Response;
-            net.fetch.mockResolvedValue(mockResponse);
-            const updateNotifier = new UpdateNotifier();
-            const result = await updateNotifier.performUpdateCheck(false);
-            expect(result).toEqual({version: '6.1.0-develop.2'});
         });
     });
 });
