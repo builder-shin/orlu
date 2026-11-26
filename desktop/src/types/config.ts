@@ -136,7 +136,6 @@ export type BuildConfig = {
     upgradeLink: string;
     enableServerManagement: boolean;
     enableUpdateNotifications: boolean;
-    updateNotificationURL: string;
     macAppStoreUpdateURL: string;
     windowsStoreUpdateURL?: string;
     linuxUpdateURL: string;

@@ -4,7 +4,13 @@ const semver = require('semver');
 
 const pkg = require('./package.json');
 
+// orlu: 자동 업데이트 빌더가 6.4.N을 넣는다. 없으면 업데이트 설정 없이 지금처럼 빌드한다
+const releaseVersion = process.env.ORLU_RELEASE_VERSION;
+
 function getMacVersions() {
+    if (releaseVersion) {
+        return {bundleShortVersion: releaseVersion, bundleVersion: String(semver.patch(releaseVersion))};
+    }
     const stableVersion = semver.coerce(pkg.version)?.version || pkg.version;
     let buildVersion = stableVersion;
     if (process.env.GITHUB_RUN_ID) {
@@ -28,7 +34,21 @@ const config = {
     },
     extraMetadata: {
         main: 'index.js',
+        ...(releaseVersion ? {version: releaseVersion} : {}),
     },
+
+    // null이어야 package.json의 저장소를 보고 GitHub 업로드를 추측하지 않는다
+    publish: releaseVersion ? [
+        {provider: 'generic', url: 'https://updates.beginbuddy.com/${os}'},
+        ...(process.env.ORLU_R2_BUCKET ? [{
+            provider: 's3',
+            bucket: process.env.ORLU_R2_BUCKET,
+            endpoint: process.env.ORLU_R2_ENDPOINT,
+            region: 'auto',
+            path: '${os}',
+            acl: null,
+        }] : []),
+    ] : null,
     files: [
         '!node_modules/**/*',
         'node_modules/bindings/**/*',
@@ -186,8 +206,7 @@ const config = {
     },
     win: {
         target: [
-            'zip',
-            'msi',
+            'nsis',
         ],
         extraFiles: [
             {
@@ -210,6 +229,14 @@ const config = {
             endpoint: 'https://eus.codesigning.azure.net',
             publisherName: 'CN="Orlu, Inc.", O="Orlu, Inc.", L=Palo Alto, S=California, C=US',
         } : null,
+    },
+    nsis: {
+        oneClick: true,
+        perMachine: false,
+        allowElevation: false,
+        createDesktopShortcut: true,
+        createStartMenuShortcut: true,
+        artifactName: '${name}-Setup-${version}.${ext}',
     },
     msi: {
         additionalWixArgs: ['-ext', 'WixUtilExtension'],
