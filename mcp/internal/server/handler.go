@@ -45,7 +45,12 @@ func NewHandler(cfg config.Config, verifier auth.TokenVerifier, logger *slog.Log
 		if !ok || me == nil {
 			return nil
 		}
-		token := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+		// RequireBearerToken과 같은 방식으로 읽는다: 스킴 대소문자와 공백 개수를 가리지 않는다
+		fields := strings.Fields(r.Header.Get("Authorization"))
+		if len(fields) != 2 {
+			return nil
+		}
+		token := fields[1]
 		s := mcp.NewServer(&mcp.Implementation{Name: "orlu", Version: "1.0.0"}, nil)
 		tools.Register(s, orlu.NewSession(cfg.APIURL, cfg.SiteURL, token, me), logger)
 		return s

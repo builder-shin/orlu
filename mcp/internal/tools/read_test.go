@@ -1,6 +1,7 @@
 package tools
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -57,11 +58,25 @@ func TestReadChannelLimitCapped(t *testing.T) {
 	}
 }
 
-func TestReadChannelOldestUsesSince(t *testing.T) {
+func TestReadChannelOldestStopsAtOldest(t *testing.T) {
 	f := readFixture(t)
-	callTool(t, f, "tok1", "orlu_read_channel", map[string]any{"channel_id": "c1", "oldest": "1764115200"})
-	if q := requestQuery(f, "/api/v4/channels/c1/posts"); !strings.Contains(q, "since=1764115200000") {
-		t.Fatalf("query = %q", q)
+	// oldest=1.5초 → 첫 페이지 [p2, p1] 중 p2(2000ms)만 남고, 더 오래된 글이 나왔으니 다음 페이지는 없다
+	out := text(callTool(t, f, "tok1", "orlu_read_channel", map[string]any{"channel_id": "c1", "oldest": "1.5", "limit": 2}))
+	if !strings.Contains(out, "second") || strings.Contains(out, "first") || strings.Contains(out, "next_cursor") {
+		t.Fatalf("got:\n%s", out)
+	}
+}
+
+// 실제 orlu의 since 조회는 1000개에서 잘리고 최신 글을 보장하지 않는다. 바쁜 채널에서도 최신 글이 먼저 나와야 한다.
+func TestReadChannelOldestKeepsNewestInBusyChannel(t *testing.T) {
+	f := readFixture(t)
+	for i := range 1005 {
+		ms := int64(10_000 + i)
+		f.AddPost(&model.Post{Id: fmt.Sprintf("m%d", i), ChannelId: "c1", UserId: "u2", Message: "busy", CreateAt: ms, UpdateAt: ms})
+	}
+	out := text(callTool(t, f, "tok1", "orlu_read_channel", map[string]any{"channel_id": "c1", "oldest": "5"}))
+	if !strings.Contains(out, "post_id=m1004 ") || !strings.Contains(out, "next_cursor") {
+		t.Fatalf("want newest post and a cursor, got %d bytes", len(out))
 	}
 }
 
@@ -100,6 +115,8 @@ func fileFixture(t *testing.T) *fakeorlu.Server {
 	f.AddFile(&model.FileInfo{Id: "ft", Name: "a.txt", MimeType: "text/plain", Size: 10, ChannelId: "c1"}, []byte("hello file"))
 	f.AddFile(&model.FileInfo{Id: "fi", Name: "a.png", MimeType: "image/png", Size: 4, ChannelId: "c1"}, []byte{0x89, 'P', 'N', 'G'})
 	f.AddFile(&model.FileInfo{Id: "fb", Name: "a.bin", MimeType: "application/octet-stream", Size: 3, ChannelId: "c1"}, []byte{1, 2, 3})
+	f.AddFile(&model.FileInfo{Id: "fsvg", Name: "a.svg", MimeType: "image/svg+xml", Size: 5, ChannelId: "c1"}, []byte("<svg>"))
+	f.AddFile(&model.FileInfo{Id: "fhuge", Name: "huge.png", MimeType: "image/png", Size: 4 << 20, ChannelId: "c1"}, make([]byte, 4<<20))
 	f.AddFile(&model.FileInfo{Id: "big", Name: "big.zip", MimeType: "application/zip", Size: 10485761, ChannelId: "c1"}, []byte{0})
 	return f
 }
@@ -157,5 +174,21 @@ func TestGetReactionsNone(t *testing.T) {
 	out := text(callTool(t, readFixture(t), "tok1", "orlu_get_reactions", map[string]any{"post_id": "p2"}))
 	if !strings.Contains(out, "no reactions") {
 		t.Fatalf("got:\n%s", out)
+	}
+}
+
+// Claude가 받지 않는 이미지 형식이나 너무 큰 이미지를 이미지로 보내면 대화가 깨진다.
+func TestReadFileOnlySendsSupportedImages(t *testing.T) {
+	f := fileFixture(t)
+	for _, id := range []string{"fsvg", "fhuge"} {
+		res := callTool(t, f, "tok1", "orlu_read_file", map[string]any{"file_id": id})
+		if res.IsError {
+			t.Fatalf("%s: %s", id, text(res))
+		}
+		for _, c := range res.Content {
+			if _, ok := c.(*mcp.ImageContent); ok {
+				t.Fatalf("%s must not be sent as an image", id)
+			}
+		}
 	}
 }

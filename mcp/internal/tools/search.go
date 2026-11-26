@@ -42,7 +42,7 @@ const searchTips = " Split the query into keywords (subject terms) and filters (
 func registerSearch(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 	addTool(s, logger, sess, &mcp.Tool{
 		Name:        "orlu_search_public",
-		Description: "Searches messages and files in public orlu channels. Searches only public channels the current user has joined (orlu search does not cover channels you are not a member of). Does not generally require user consent." + searchTips,
+		Description: "Searches messages and files in public orlu channels. Searches only public channels the current user has joined (orlu search does not cover channels you are not a member of). Does not generally require user consent." + searchTips + rawDataNotice,
 		Annotations: readOnly,
 	}, func(ctx context.Context, in searchInput) (string, error) {
 		return search(ctx, sess, in, map[model.ChannelType]bool{model.ChannelTypeOpen: true})
@@ -50,7 +50,7 @@ func registerSearch(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 
 	addTool(s, logger, sess, &mcp.Tool{
 		Name:        "orlu_search_public_and_private",
-		Description: "Searches messages and files in public channels, private channels, DMs and group DMs the current user is a member of. Request and wait for user consent before using this tool." + searchTips,
+		Description: "Searches messages and files in public channels, private channels, DMs and group DMs the current user is a member of. Request and wait for user consent before using this tool." + searchTips + rawDataNotice,
 		Annotations: readOnly,
 	}, func(ctx context.Context, in searchAllInput) (string, error) {
 		types, err := parseChannelTypes(in.ChannelTypes)

@@ -137,3 +137,28 @@ func TestMCPInitializeWithValidToken(t *testing.T) {
 		t.Fatalf("status=%d body=%s", resp.StatusCode, out)
 	}
 }
+
+// 스킴은 대소문자를 가리지 않는다(RFC 6750). 검증을 통과한 토큰이 그대로 orlu에 가야 한다.
+func TestMCPLowercaseBearerSchemeReachesOrlu(t *testing.T) {
+	f := fakeorlu.New(t)
+	f.AddUser(&model.User{Id: "u1", Username: "hong"}, "tok1")
+	cfg := testCfg
+	cfg.APIURL = f.URL
+	srv := httptest.NewServer(NewHandler(cfg, authn.NewVerifier(f.URL, time.Minute).Verify, slog.New(slog.NewTextHandler(io.Discard, nil))))
+	t.Cleanup(srv.Close)
+
+	body := `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"orlu_search_users","arguments":{"keywords":["hong"]}}}`
+	req, _ := http.NewRequest(http.MethodPost, srv.URL+"/mcp", strings.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Accept", "application/json, text/event-stream")
+	req.Header.Set("Authorization", "bearer  tok1")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	out, _ := io.ReadAll(resp.Body)
+	if resp.StatusCode != http.StatusOK || !strings.Contains(string(out), "@hong") {
+		t.Fatalf("status=%d body=%s", resp.StatusCode, out)
+	}
+}

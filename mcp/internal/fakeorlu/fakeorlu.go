@@ -409,11 +409,6 @@ func (s *Server) routes() {
 	m.HandleFunc("GET /api/v4/channels/{id}/posts", func(w http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query()
 		id := r.PathValue("id")
-		if since := q.Get("since"); since != "" {
-			ms, _ := strconv.ParseInt(since, 10, 64)
-			writeJSON(w, 200, postList(s.sortedPosts(func(p *model.Post) bool { return p.ChannelId == id && p.UpdateAt >= ms })))
-			return
-		}
 		page, _ := strconv.Atoi(q.Get("page"))
 		perPage, _ := strconv.Atoi(q.Get("per_page"))
 		writeJSON(w, 200, postList(pageOf(s.sortedPosts(func(p *model.Post) bool { return p.ChannelId == id && p.DeleteAt == 0 }), page, perPage)))
