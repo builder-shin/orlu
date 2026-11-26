@@ -4,12 +4,16 @@ package server
 import (
 	"log/slog"
 	"net/http"
+	"strings"
+
+	"github.com/mattermost/mattermost/server/public/model"
 
 	"github.com/modelcontextprotocol/go-sdk/auth"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/modelcontextprotocol/go-sdk/oauthex"
 
 	"github.com/orlu/orlu-mcp/internal/config"
+	"github.com/orlu/orlu-mcp/internal/orlu"
 )
 
 const metadataPath = "/.well-known/oauth-protected-resource"
@@ -31,6 +35,20 @@ func NewHandler(cfg config.Config, verifier auth.TokenVerifier, logger *slog.Log
 	mux.Handle(metadataPath, meta)
 	mux.Handle(metadataPath+"/mcp", meta)
 
+	newMCPServer := func(r *http.Request) *mcp.Server {
+		info := auth.TokenInfoFromContext(r.Context())
+		if info == nil {
+			return nil
+		}
+		me, ok := info.Extra["user"].(*model.User)
+		if !ok || me == nil {
+			return nil
+		}
+		token := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+		sess := orlu.NewSession(cfg.APIURL, cfg.SiteURL, token, me)
+		_ = sess // Task 3에서 도구 등록에 넘긴다
+		return mcp.NewServer(&mcp.Implementation{Name: "orlu", Version: "1.0.0"}, nil)
+	}
 	mcpHandler := mcp.NewStreamableHTTPHandler(newMCPServer, &mcp.StreamableHTTPOptions{Stateless: true})
 	mux.Handle("/mcp", auth.RequireBearerToken(verifier, &auth.RequireBearerTokenOptions{
 		ResourceMetadataURL:    cfg.PublicURL + metadataPath,
@@ -38,8 +56,4 @@ func NewHandler(cfg config.Config, verifier auth.TokenVerifier, logger *slog.Log
 	})(mcpHandler))
 
 	return mux
-}
-
-func newMCPServer(_ *http.Request) *mcp.Server {
-	return mcp.NewServer(&mcp.Implementation{Name: "orlu", Version: "1.0.0"}, nil)
 }

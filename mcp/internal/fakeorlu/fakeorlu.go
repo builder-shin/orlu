@@ -1,0 +1,247 @@
+// Package fakeorlu는 테스트용 가짜 orlu REST API다. 미리 넣은 데이터로 응답하고 받은 요청을 기록한다.
+package fakeorlu
+
+import (
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"sync"
+	"testing"
+
+	"github.com/mattermost/mattermost/server/public/model"
+)
+
+type Request struct {
+	Method string
+	Path   string
+	Query  string
+	Token  string // Authorization의 Bearer 토큰(스킴 대소문자 무시)
+	Body   []byte
+}
+
+type Server struct {
+	URL string
+
+	mu        sync.Mutex
+	requests  []Request
+	tokens    map[string]string // token -> user id
+	users     map[string]*model.User
+	teams     []*model.Team
+	channels  map[string]*model.Channel
+	posts     map[string]*model.Post
+	files     map[string]*model.FileInfo
+	fileData  map[string][]byte
+	reactions map[string][]*model.Reaction
+	drafts    []*model.Draft
+	emojis    []*model.Emoji
+	// Fail은 "METHOD /api/v4/..." 경로에 대해 지정한 상태 코드로 실패시킨다.
+	Fail map[string]int
+
+	mux *http.ServeMux
+}
+
+func New(t *testing.T) *Server {
+	t.Helper()
+	s := &Server{
+		tokens:    map[string]string{},
+		users:     map[string]*model.User{},
+		channels:  map[string]*model.Channel{},
+		posts:     map[string]*model.Post{},
+		files:     map[string]*model.FileInfo{},
+		fileData:  map[string][]byte{},
+		reactions: map[string][]*model.Reaction{},
+		Fail:      map[string]int{},
+		mux:       http.NewServeMux(),
+	}
+	s.routes()
+	ts := httptest.NewServer(http.HandlerFunc(s.serve))
+	t.Cleanup(ts.Close)
+	s.URL = ts.URL
+	return s
+}
+
+func (s *Server) AddUser(u *model.User, token string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.users[u.Id] = u
+	if token != "" {
+		s.tokens[token] = u.Id
+	}
+}
+
+// AddTeam은 모든 사용자가 속한 팀을 추가한다.
+func (s *Server) AddTeam(t *model.Team) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.teams = append(s.teams, t)
+}
+
+func (s *Server) AddChannel(c *model.Channel) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.channels[c.Id] = c
+}
+
+func (s *Server) AddPost(p *model.Post) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.posts[p.Id] = p
+}
+
+func (s *Server) AddFile(f *model.FileInfo, data []byte) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.files[f.Id] = f
+	s.fileData[f.Id] = data
+}
+
+func (s *Server) AddReaction(r *model.Reaction) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.reactions[r.PostId] = append(s.reactions[r.PostId], r)
+}
+
+func (s *Server) AddDraft(d *model.Draft) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.drafts = append(s.drafts, d)
+}
+
+func (s *Server) AddEmoji(e *model.Emoji) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.emojis = append(s.emojis, e)
+}
+
+// Requests는 받은 요청을 순서대로 돌려준다.
+func (s *Server) Requests() []Request {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return append([]Request(nil), s.requests...)
+}
+
+// Count는 "METHOD /api/v4/path" 요청 수를 센다.
+func (s *Server) Count(methodPath string) int {
+	n := 0
+	for _, r := range s.Requests() {
+		if r.Method+" "+r.Path == methodPath {
+			n++
+		}
+	}
+	return n
+}
+
+// LastBody는 "METHOD /api/v4/path" 마지막 요청 본문이다.
+func (s *Server) LastBody(methodPath string) []byte {
+	var body []byte
+	for _, r := range s.Requests() {
+		if r.Method+" "+r.Path == methodPath {
+			body = r.Body
+		}
+	}
+	return body
+}
+
+func (s *Server) serve(w http.ResponseWriter, r *http.Request) {
+	body, _ := io.ReadAll(r.Body)
+	r.Body = io.NopCloser(strings.NewReader(string(body)))
+	s.mu.Lock()
+	s.requests = append(s.requests, Request{r.Method, r.URL.Path, r.URL.RawQuery, bearer(r), body})
+	code, failing := s.Fail[r.Method+" "+r.URL.Path]
+	s.mu.Unlock()
+
+	if failing {
+		writeErr(w, code, "fake.forced_failure")
+		return
+	}
+	if s.me(r) == nil {
+		writeErr(w, http.StatusUnauthorized, "api.context.session_expired.app_error")
+		return
+	}
+	s.mux.ServeHTTP(w, r)
+}
+
+// bearer는 실제 orlu처럼 스킴의 대소문자를 가리지 않는다(Client4는 "BEARER"를 보낸다).
+func bearer(r *http.Request) string {
+	scheme, token, ok := strings.Cut(r.Header.Get("Authorization"), " ")
+	if !ok || !strings.EqualFold(scheme, "bearer") {
+		return ""
+	}
+	return token
+}
+
+func (s *Server) me(r *http.Request) *model.User {
+	token := bearer(r)
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.users[s.tokens[token]]
+}
+
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(v)
+}
+
+func writeErr(w http.ResponseWriter, status int, id string) {
+	writeJSON(w, status, model.NewAppError("fakeorlu", id, nil, "internal detail that must not leak", status))
+}
+
+func (s *Server) routes() {
+	m := s.mux
+	m.HandleFunc("GET /api/v4/users/me", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, s.me(r))
+	})
+	m.HandleFunc("GET /api/v4/users/{id}", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		u := s.users[r.PathValue("id")]
+		s.mu.Unlock()
+		if u == nil {
+			writeErr(w, 404, "app.user.missing_account.const")
+			return
+		}
+		writeJSON(w, 200, u)
+	})
+	m.HandleFunc("POST /api/v4/users/ids", func(w http.ResponseWriter, r *http.Request) {
+		var ids []string
+		_ = json.NewDecoder(r.Body).Decode(&ids)
+		s.mu.Lock()
+		out := []*model.User{}
+		for _, id := range ids {
+			if u := s.users[id]; u != nil {
+				out = append(out, u)
+			}
+		}
+		s.mu.Unlock()
+		writeJSON(w, 200, out)
+	})
+	m.HandleFunc("GET /api/v4/users/{id}/teams", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		out := append([]*model.Team{}, s.teams...)
+		s.mu.Unlock()
+		writeJSON(w, 200, out)
+	})
+	m.HandleFunc("GET /api/v4/channels/{id}", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		c := s.channels[r.PathValue("id")]
+		s.mu.Unlock()
+		if c == nil {
+			writeErr(w, 404, "app.channel.get.existing.app_error")
+			return
+		}
+		writeJSON(w, 200, c)
+	})
+	m.HandleFunc("POST /api/v4/channels/direct", func(w http.ResponseWriter, r *http.Request) {
+		var ids []string
+		_ = json.NewDecoder(r.Body).Decode(&ids)
+		if len(ids) != 2 {
+			writeErr(w, 400, "api.channel.create_direct_channel.invalid_user.app_error")
+			return
+		}
+		c := &model.Channel{Id: model.NewId(), Type: model.ChannelTypeDirect, Name: model.GetDMNameFromIds(ids[0], ids[1])}
+		s.AddChannel(c)
+		writeJSON(w, 201, c)
+	})
+}
