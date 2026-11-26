@@ -13,6 +13,8 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/modelcontextprotocol/go-sdk/auth"
+
+	"github.com/orlu/orlu-mcp/internal/orlu"
 )
 
 type entry struct {
@@ -43,9 +45,7 @@ func (v *Verifier) Verify(ctx context.Context, token string, _ *http.Request) (*
 	}
 	v.mu.Unlock()
 
-	client := model.NewAPIv4Client(v.apiURL)
-	client.SetToken(token)
-	me, resp, err := client.GetMe(ctx, "")
+	me, resp, err := orlu.NewClient(v.apiURL, token).GetMe(ctx, "")
 	if err != nil {
 		var appErr *model.AppError
 		if (resp != nil && resp.StatusCode == http.StatusUnauthorized) || (errors.As(err, &appErr) && appErr.StatusCode == http.StatusUnauthorized) {
