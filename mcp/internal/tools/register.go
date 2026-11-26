@@ -16,6 +16,7 @@ func Register(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 	registerSearch(s, sess, logger)
 	registerDirectory(s, sess, logger)
 	registerRead(s, sess, logger)
+	registerWrite(s, sess, logger)
 }
 
 var (

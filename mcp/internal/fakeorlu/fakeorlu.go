@@ -11,6 +11,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/mattermost/mattermost/server/public/model"
 )
@@ -450,6 +451,87 @@ func (s *Server) routes() {
 			return
 		}
 		_, _ = w.Write(data)
+	})
+	m.HandleFunc("POST /api/v4/posts", func(w http.ResponseWriter, r *http.Request) {
+		var p model.Post
+		_ = json.NewDecoder(r.Body).Decode(&p)
+		p.Id, p.UserId, p.CreateAt = model.NewId(), s.me(r).Id, time.Now().UnixMilli()
+		p.UpdateAt = p.CreateAt
+		s.AddPost(&p)
+		writeJSON(w, 201, &p)
+	})
+	m.HandleFunc("GET /api/v4/posts/{id}", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		p := s.posts[r.PathValue("id")]
+		s.mu.Unlock()
+		if p == nil {
+			writeErr(w, 404, "app.post.get.app_error")
+			return
+		}
+		writeJSON(w, 200, p)
+	})
+	m.HandleFunc("POST /api/v4/drafts", func(w http.ResponseWriter, r *http.Request) {
+		var d model.Draft
+		_ = json.NewDecoder(r.Body).Decode(&d)
+		s.AddDraft(&d)
+		writeJSON(w, 201, &d)
+	})
+	m.HandleFunc("GET /api/v4/users/{id}/teams/{tid}/drafts", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		out := []*model.Draft{}
+		for _, d := range s.drafts {
+			if d.UserId == r.PathValue("id") {
+				out = append(out, d)
+			}
+		}
+		s.mu.Unlock()
+		writeJSON(w, 200, out)
+	})
+	m.HandleFunc("POST /api/v4/channels", func(w http.ResponseWriter, r *http.Request) {
+		var c model.Channel
+		_ = json.NewDecoder(r.Body).Decode(&c)
+		s.mu.Lock()
+		for _, existing := range s.channels {
+			if existing.TeamId == c.TeamId && existing.Name == c.Name {
+				s.mu.Unlock()
+				writeErr(w, 400, "store.sql_channel.save_channel.exists.app_error")
+				return
+			}
+		}
+		s.mu.Unlock()
+		if !model.IsValidChannelIdentifier(c.Name) {
+			writeErr(w, 400, "model.channel.is_valid.name.app_error")
+			return
+		}
+		c.Id = model.NewId()
+		s.AddChannel(&c)
+		s.AddMember(c.Id, s.me(r).Id)
+		writeJSON(w, 201, &c)
+	})
+	m.HandleFunc("POST /api/v4/channels/{id}/members", func(w http.ResponseWriter, r *http.Request) {
+		var body struct {
+			UserIDs []string `json:"user_ids"`
+		}
+		_ = json.NewDecoder(r.Body).Decode(&body)
+		out := []*model.ChannelMember{}
+		for _, id := range body.UserIDs {
+			s.AddMember(r.PathValue("id"), id)
+			out = append(out, &model.ChannelMember{ChannelId: r.PathValue("id"), UserId: id})
+		}
+		writeJSON(w, 201, out)
+	})
+	m.HandleFunc("POST /api/v4/channels/group", func(w http.ResponseWriter, r *http.Request) {
+		var ids []string
+		_ = json.NewDecoder(r.Body).Decode(&ids)
+		c := &model.Channel{Id: model.NewId(), Type: model.ChannelTypeGroup, Name: model.NewId(), DisplayName: strings.Join(ids, ", ")}
+		s.AddChannel(c)
+		writeJSON(w, 201, c)
+	})
+	m.HandleFunc("POST /api/v4/reactions", func(w http.ResponseWriter, r *http.Request) {
+		var re model.Reaction
+		_ = json.NewDecoder(r.Body).Decode(&re)
+		s.AddReaction(&re)
+		writeJSON(w, 200, &re)
 	})
 	m.HandleFunc("GET /api/v4/posts/{id}/reactions", func(w http.ResponseWriter, r *http.Request) {
 		s.mu.Lock()
