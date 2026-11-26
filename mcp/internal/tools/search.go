@@ -184,5 +184,5 @@ func formatFile(ctx context.Context, sess *orlu.Session, fi *model.FileInfo, ch 
 		by = userLabel(u)
 	}
 	return fmt.Sprintf("[%s] file %s (file_id=%s, %d bytes, %s) by %s in %s (channel_id=%s) post_id=%s",
-		formatTime(sess, fi.CreateAt), fi.Name, fi.Id, fi.Size, fi.MimeType, by, channelLabel(ctx, sess, ch), ch.Id, fi.PostId)
+		formatTime(sess, fi.CreateAt), untrustedInline(fi.Name), fi.Id, fi.Size, fi.MimeType, by, channelLabel(ctx, sess, ch), ch.Id, fi.PostId)
 }

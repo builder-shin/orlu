@@ -215,7 +215,7 @@ func readFile(ctx context.Context, sess *orlu.Session, in fileInput) (*mcp.CallT
 	}
 	mime, _, _ := strings.Cut(strings.ToLower(fi.MimeType), ";")
 	mime = strings.TrimSpace(mime)
-	header := &mcp.TextContent{Text: fmt.Sprintf("file %s (file_id=%s, %d bytes, %s)", fi.Name, fi.Id, fi.Size, fi.MimeType)}
+	header := &mcp.TextContent{Text: fmt.Sprintf("file %s (file_id=%s, %d bytes, %s)", untrustedInline(fi.Name), fi.Id, fi.Size, fi.MimeType)}
 
 	var body mcp.Content
 	switch {
@@ -258,7 +258,7 @@ func getReactions(ctx context.Context, sess *orlu.Session, in postIDInput) (stri
 		names := make([]string, 0, min(len(who), maxReactorsEach))
 		for _, id := range who[:min(len(who), maxReactorsEach)] {
 			if u := users[id]; u != nil {
-				names = append(names, u.GetDisplayName(model.ShowFullName)+" (user_id="+id+")")
+				names = append(names, oneLine(u.GetDisplayName(model.ShowFullName))+" (user_id="+id+")")
 			} else {
 				names = append(names, "user_id="+id)
 			}

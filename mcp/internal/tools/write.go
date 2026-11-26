@@ -178,7 +178,7 @@ func pickTeam(ctx context.Context, sess *orlu.Session, teamID string) (*model.Te
 	}
 	names := make([]string, len(teams))
 	for i, t := range teams {
-		names[i] = fmt.Sprintf("%s (team_id=%s)", t.DisplayName, t.Id)
+		names[i] = fmt.Sprintf("%s (team_id=%s)", oneLine(t.DisplayName), t.Id)
 	}
 	return nil, errors.New("you belong to several teams; pass team_id, one of: " + strings.Join(names, ", "))
 }
@@ -212,7 +212,7 @@ func createChannel(ctx context.Context, sess *orlu.Session, in createConversatio
 	if typ == model.ChannelTypePrivate {
 		kind = "private"
 	}
-	out := fmt.Sprintf("created %s channel #%s (channel_id=%s) name=%s link=%s/%s/channels/%s", kind, ch.DisplayName, ch.Id, ch.Name, sess.SiteURL, team.Name, ch.Name)
+	out := fmt.Sprintf("created %s channel #%s (channel_id=%s) name=%s link=%s/%s/channels/%s", kind, oneLine(ch.DisplayName), ch.Id, ch.Name, sess.SiteURL, team.Name, ch.Name)
 	if others := otherUsers(sess, in.UserIDs); len(others) > 0 {
 		if _, _, err := sess.Client.AddChannelMembers(ctx, ch.Id, "", others); err != nil {
 			return "", fmt.Errorf("created channel_id=%s but adding members failed: %s", ch.Id, toolError(err))

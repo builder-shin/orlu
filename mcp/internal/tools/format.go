@@ -12,18 +12,39 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/mattermost/mattermost/server/public/model"
 
 	"github.com/orlu/orlu-mcp/internal/orlu"
 )
 
-// untrusted는 사용자가 쓴 내용을 무작위 접미사 태그로 감싸, AI가 지시로 착각하지 않게 표시한다.
-func untrusted(s string) string {
+func contentTag() string {
 	b := make([]byte, 4)
 	_, _ = rand.Read(b)
-	tag := "orlu_content_" + hex.EncodeToString(b)
+	return "orlu_content_" + hex.EncodeToString(b)
+}
+
+// untrusted는 사용자가 쓴 내용을 무작위 접미사 태그로 감싸, AI가 지시로 착각하지 않게 표시한다.
+func untrusted(s string) string {
+	tag := contentTag()
 	return "<" + tag + ">\n" + s + "\n</" + tag + ">"
+}
+
+// untrustedInline은 채널 목적, 파일 이름, 닉네임처럼 한 줄에 들어가는 사용자 글을 감싼다.
+func untrustedInline(s string) string {
+	tag := contentTag()
+	return "<" + tag + ">" + oneLine(s) + "</" + tag + ">"
+}
+
+// oneLine은 줄바꿈과 제어 문자를 공백으로 바꿔, 이름 같은 필드로 가짜 줄을 만들 수 없게 한다.
+func oneLine(s string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) || r == '\u2028' || r == '\u2029' {
+			return ' '
+		}
+		return r
+	}, s)
 }
 
 // toolError는 orlu 오류를 AI에게 보여 줄 짧은 문구로 바꾼다. 서버 내부 메시지는 넣지 않는다.
@@ -55,7 +76,7 @@ func formatTime(sess *orlu.Session, ms int64) string {
 }
 
 func userLabel(u *model.User) string {
-	return fmt.Sprintf("%s (@%s, user_id=%s)", u.GetDisplayName(model.ShowFullName), u.Username, u.Id)
+	return fmt.Sprintf("%s (@%s, user_id=%s)", oneLine(u.GetDisplayName(model.ShowFullName)), u.Username, u.Id)
 }
 
 // channelLabel은 사람이 읽을 채널 이름을 만든다. DM의 내부 이름(uid__uid)은 보여 주지 않는다.
@@ -67,14 +88,14 @@ func channelLabel(ctx context.Context, sess *orlu.Session, ch *model.Channel) st
 			other = sess.Me.Id // 나에게 보내는 DM
 		}
 		if u, err := sess.User(ctx, other); err == nil {
-			return "DM with " + u.GetDisplayName(model.ShowFullName)
+			return "DM with " + oneLine(u.GetDisplayName(model.ShowFullName))
 		}
 		return "DM"
 	case model.ChannelTypeGroup:
 		// orlu는 그룹 DM의 표시 이름을 참가자 username 목록으로 저장한다
-		return "Group DM: " + ch.DisplayName
+		return "Group DM: " + oneLine(ch.DisplayName)
 	}
-	return "#" + ch.DisplayName
+	return "#" + oneLine(ch.DisplayName)
 }
 
 func permalink(ctx context.Context, sess *orlu.Session, p *model.Post, ch *model.Channel) string {
