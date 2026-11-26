@@ -31,7 +31,7 @@ COPY --from=server /src/server/fonts ./fonts
 COPY --from=server /src/server/i18n ./i18n
 COPY --from=server /src/server/templates ./templates
 COPY --from=webapp /src/webapp/channels/dist ./client
-# 업로드 파일은 Railway 볼륨(/mattermost/data)에 있다. 볼륨 경로를 옮기지 않도록 data를 그쪽으로 잇는다.
+# 업로드 파일은 Railway 버킷에 있다(README "배포"). data는 버킷으로 옮기기 전 파일이 남은 볼륨(/mattermost/data)을 가리킨다.
 RUN mkdir -p logs config plugins client/plugins /mattermost/data \
   && ln -s /mattermost/data data
 ENV PATH="/orlu/bin:${PATH}" \
