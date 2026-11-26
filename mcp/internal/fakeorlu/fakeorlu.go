@@ -390,8 +390,71 @@ func (s *Server) routes() {
 			writeErr(w, 400, "api.channel.create_direct_channel.invalid_user.app_error")
 			return
 		}
-		c := &model.Channel{Id: model.NewId(), Type: model.ChannelTypeDirect, Name: model.GetDMNameFromIds(ids[0], ids[1])}
-		s.AddChannel(c)
+		name := model.GetDMNameFromIds(ids[0], ids[1])
+		s.mu.Lock()
+		var c *model.Channel
+		for _, existing := range s.channels {
+			if existing.Type == model.ChannelTypeDirect && existing.Name == name {
+				c = existing // 실제 orlu처럼 이미 있는 DM을 돌려준다
+			}
+		}
+		s.mu.Unlock()
+		if c == nil {
+			c = &model.Channel{Id: model.NewId(), Type: model.ChannelTypeDirect, Name: name}
+			s.AddChannel(c)
+		}
 		writeJSON(w, 201, c)
+	})
+	m.HandleFunc("GET /api/v4/channels/{id}/posts", func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		id := r.PathValue("id")
+		if since := q.Get("since"); since != "" {
+			ms, _ := strconv.ParseInt(since, 10, 64)
+			writeJSON(w, 200, postList(s.sortedPosts(func(p *model.Post) bool { return p.ChannelId == id && p.UpdateAt >= ms })))
+			return
+		}
+		page, _ := strconv.Atoi(q.Get("page"))
+		perPage, _ := strconv.Atoi(q.Get("per_page"))
+		writeJSON(w, 200, postList(pageOf(s.sortedPosts(func(p *model.Post) bool { return p.ChannelId == id && p.DeleteAt == 0 }), page, perPage)))
+	})
+	m.HandleFunc("GET /api/v4/posts/{id}/thread", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		p := s.posts[r.PathValue("id")]
+		s.mu.Unlock()
+		if p == nil {
+			writeErr(w, 404, "app.post.get.app_error")
+			return
+		}
+		root := p.Id
+		if p.RootId != "" {
+			root = p.RootId // 실제 orlu처럼 답글 ID로도 스레드 전체를 준다
+		}
+		writeJSON(w, 200, postList(s.sortedPosts(func(p *model.Post) bool { return p.Id == root || p.RootId == root })))
+	})
+	m.HandleFunc("GET /api/v4/files/{id}/info", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		fi := s.files[r.PathValue("id")]
+		s.mu.Unlock()
+		if fi == nil {
+			writeErr(w, 404, "app.file_info.get.app_error")
+			return
+		}
+		writeJSON(w, 200, fi)
+	})
+	m.HandleFunc("GET /api/v4/files/{id}", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		data, ok := s.fileData[r.PathValue("id")]
+		s.mu.Unlock()
+		if !ok {
+			writeErr(w, 404, "app.file_info.get.app_error")
+			return
+		}
+		_, _ = w.Write(data)
+	})
+	m.HandleFunc("GET /api/v4/posts/{id}/reactions", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		out := append([]*model.Reaction{}, s.reactions[r.PathValue("id")]...)
+		s.mu.Unlock()
+		writeJSON(w, 200, out)
 	})
 }
