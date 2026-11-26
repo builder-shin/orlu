@@ -13,17 +13,22 @@
 
 비밀값(암호, 토큰, 키)은 모두 본인이 직접 입력한다. 이 문서와 저장소에는 넣지 않는다.
 
-### 1.1 Apple(팀 `UQ8HT4Q2XM`)
+### 1.1 Apple(개인 팀 `34R3YQTSH8`)
 
-1. [Certificates](https://developer.apple.com/account/resources/certificates/list)에서 **Developer ID Application** 인증서를 만들어 이 맥 키체인에 설치한다(계정 소유자만 만들 수 있다).
-   - 확인: `security find-identity -v -p codesigning`에 `Developer ID Application: ... (UQ8HT4Q2XM)`이 보인다.
+`desktop/resources/mac/entitlements.mas.plist`의 `UQ8HT4Q2XM`은 원본 Mattermost 팀이다. 쓰지 않는다.
+
+1. [Certificates](https://developer.apple.com/account/resources/certificates/list)에서 **Developer ID Application** 인증서를 만들어 이 맥 키체인에 설치한다. Xcode의 Manage Certificates는 "Account Holder만 가능"이라며 거부할 수 있으니 웹에서 만든다.
+   - 키체인 접근 → 인증서 지원 → "인증 기관에서 인증서 요청"으로 CSR을 디스크에 저장해 올리고, 받은 `.cer`을 더블 클릭한다.
+   - 확인: `security find-identity -v -p codesigning`에 `Developer ID Application: JUNWON SHIN (34R3YQTSH8)`이 보인다.
+   - 처음 `codesign`으로 서명할 때 키 접근 창이 뜨면 로그인 암호를 넣고 **항상 허용**을 누른다. 허용하지 않으면 launchd 빌더가 서명하다 멈춘다.
+   - 인증서는 2027-12-26에 만료된다. 그 전에 새로 만들고 프로파일(3번)도 다시 만든다.
 2. [Identifiers](https://developer.apple.com/account/resources/identifiers/list)에 macOS App ID `Orlu.Desktop`을 등록하고 **Communication Notifications**를 켠다.
 3. [Profiles](https://developer.apple.com/account/resources/profiles/list)에서 그 App ID로 **Developer ID** 프로비저닝 프로파일을 만들어 받는다.
-   - 저장 위치: `~/Library/Application Support/orlu-desktop-builder/orlu-developer-id.provisionprofile`
+   - 저장 위치: `~/.orlu-desktop-builder/orlu-developer-id.provisionprofile`
 4. [appleid.apple.com](https://appleid.apple.com)에서 공증용 앱 암호를 만들고 키체인에 저장한다. 암호는 명령이 물을 때 입력한다.
 
    ```bash
-   xcrun notarytool store-credentials orlu-notary --apple-id <Apple ID 이메일> --team-id UQ8HT4Q2XM
+   xcrun notarytool store-credentials orlu-notary --apple-id <Apple ID 이메일> --team-id 34R3YQTSH8
    ```
 
 ### 1.2 Cloudflare R2
@@ -74,14 +79,14 @@ security add-generic-password -U -s orlu-desktop-builder -a r2-secret-access-key
 bash desktop/scripts/mac-builder/install.sh
 ```
 
-- 전용 복제본: `~/Library/Application Support/orlu-desktop-builder/orlu`
-- 처음 실행하면 `~/Library/Application Support/orlu-desktop-builder/config.env`(권한 600)를 만든다. 비밀값이 아닌 다음 네 값을 채운다.
+- 전용 복제본: `~/.orlu-desktop-builder/orlu`
+- 처음 실행하면 `~/.orlu-desktop-builder/config.env`(권한 600)를 만든다. 비밀값이 아닌 다음 네 값을 채운다.
 
   ```
   ORLU_R2_ENDPOINT=https://<계정 ID>.r2.cloudflarestorage.com
   ORLU_R2_BUCKET=orlu-desktop-updates
   APPLE_KEYCHAIN_PROFILE=orlu-notary
-  ORLU_MAC_PROVISIONING_PROFILE=/Users/<사용자>/Library/Application Support/orlu-desktop-builder/orlu-developer-id.provisionprofile
+  ORLU_MAC_PROVISIONING_PROFILE=/Users/<사용자>/.orlu-desktop-builder/orlu-developer-id.provisionprofile
   ```
 
 - `run.sh`를 고친 커밋이 들어오면 `install.sh`를 한 번 더 돌린다(launchd는 복사본을 실행한다).

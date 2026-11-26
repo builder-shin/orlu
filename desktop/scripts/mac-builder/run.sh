@@ -5,7 +5,8 @@
 # 시험용 환경 변수: ORLU_BUILDER_BASE, ORLU_BUILDER_LOG_DIR, ORLU_BUILDER_DRY_RUN, ORLU_UPDATES_URL
 set -euo pipefail
 
-BASE="${ORLU_BUILDER_BASE:-$HOME/Library/Application Support/orlu-desktop-builder}"
+# 경로에 공백이 있으면 node-gyp 네이티브 모듈 빌드가 깨지므로 공백 없는 곳에 둔다
+BASE="${ORLU_BUILDER_BASE:-$HOME/.orlu-desktop-builder}"
 LOGDIR="${ORLU_BUILDER_LOG_DIR:-$HOME/Library/Logs/orlu-desktop-builder}"
 SRC="$BASE/orlu"
 mkdir -p "$LOGDIR"
