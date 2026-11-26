@@ -31,8 +31,9 @@ cd "$src/desktop"
 version=$(bash scripts/autoupdate/version.sh "$commit")
 published=$(node scripts/autoupdate/r2.mjs published win)
 echo "commit=$commit version=$version published=${published:-none}"
-if [ "$version" = "$published" ]; then
-    echo "already published $version"
+# 예전 배포를 다시 돌려도(Redeploy, Rollback) 낮은 버전이 최신을 덮지 않게 한다
+if ! node scripts/autoupdate/r2.mjs is-newer "$version" "$published"; then
+    echo "already published $version (server=${published:-none})"
     exit 0
 fi
 

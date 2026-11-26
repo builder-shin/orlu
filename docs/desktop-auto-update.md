@@ -5,8 +5,9 @@
 - 윈도우: Railway 서비스 `orlu-desktop-win`이 한 번 돌며 NSIS 설치 파일을 만들어 R2에 올린다.
 - 맥: 이 맥의 launchd 빌더가 5분 안에 알아채고, 서명·공증한 zip/dmg(arm64, x64)를 만들어 R2에 올린다.
 - 동료 앱: 켤 때와 6시간마다 `https://updates.beginbuddy.com/<win|mac>/`를 확인해 새 버전을 받아 둔다. 받기가 끝나면 "재시작해서 업데이트" 알림을 띄운다. 누르면 바로 설치하고, 누르지 않으면 앱을 끝낼 때 설치한다.
+  - 윈도우는 창을 닫으면 트레이로 숨을 뿐이고, 트레이에 둔 채 PC를 끄면 Electron이 종료 이벤트를 받지 못해 설치되지 않는다. 트레이 메뉴에서 종료하거나 알림·다운로드 목록의 "재시작해서 업데이트"를 눌러야 설치된다. 알림은 앱을 켤 때마다 다시 뜬다.
 
-버전은 `6.4.N`이다. N은 그 커밋까지 `desktop/`을 바꾼 커밋 수다(`desktop/scripts/autoupdate/version.sh`).
+버전은 `6.4.N`이다. N은 그 커밋까지 `desktop/`을 바꾼 커밋 수다(`desktop/scripts/autoupdate/version.sh`, 머지 커밋도 센다). 두 빌더는 서버에 올라간 버전보다 새 버전일 때만 빌드한다.
 
 ## 1. 처음 한 번 설정
 
@@ -96,7 +97,9 @@ bash desktop/scripts/mac-builder/install.sh
   ```
 
 - 빌드가 실패하면 macOS 알림이 한 번 뜬다(같은 커밋은 다시 알리지 않는다). 고쳐서 `main`에 푸시하면 새 커밋으로 다시 시도한다.
-- 2시간 넘게 남아 있는 잠금(`lock`)은 다음 실행이 지운다.
+- 잠금(`lock`)은 실행 중인 `run.sh`의 PID를 가리킨다. 그 프로세스가 없으면 다음 실행이 지운다.
+- 이 맥이 마지막으로 올린 버전은 `last-published`에 남는다. 그 버전 이하는 다시 빌드하지 않는다.
+- 빌드할 때마다 복제본의 `desktop/release`를 비운다.
 
 ### 제거
 
@@ -126,3 +129,6 @@ bash desktop/scripts/mac-builder/uninstall.sh
 
 - 고친 커밋이나 revert를 `main`에 푸시한다. N이 커지므로 다음 확인 때 모두 그 버전으로 바뀐다.
 - 급하면 R2의 `win/latest.yml`, `mac/latest-mac.yml`을 직전 버전 내용으로 되돌려 새로 받는 사람을 멈춘다. 이미 받은 사람은 그대로다. R2에는 플랫폼마다 최근 3개 버전만 남는다.
+  - 맥 빌더는 `last-published`보다 높은 버전만 빌드하므로, 되돌린 버전을 다시 올리지 않는다.
+  - 되돌린 뒤 Railway에서 잘못된 배포를 Redeploy하지 않는다. 서버 버전이 낮아져 있어 다시 올라간다.
+  - 고친 커밋을 푸시하면 두 빌더 모두 새 번호로 올린다.

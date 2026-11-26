@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# launchd가 5분마다 부르는 맥 빌더. origin/main의 마지막 desktop 커밋이 아직 게시되지 않았으면
-# Developer ID로 서명·공증한 zip/dmg(x64, arm64)를 만들어 R2에 올린다.
+# launchd가 5분마다 부르는 맥 빌더. origin/main 끝 커밋의 버전이 게시된 버전과 이 맥이 마지막으로 올린 버전보다
+# 새것이면 Developer ID로 서명·공증한 zip/dmg(x64, arm64)를 만들어 R2에 올린다.
 # 비밀값(R2 키)은 키체인에서 읽고 출력하지 않는다. 그래서 set -x를 쓰지 않는다.
 # 시험용 환경 변수: ORLU_BUILDER_BASE, ORLU_BUILDER_LOG_DIR, ORLU_BUILDER_DRY_RUN, ORLU_UPDATES_URL
 set -euo pipefail
@@ -14,14 +14,20 @@ if [ -z "${ORLU_BUILDER_DRY_RUN:-}" ]; then
     find "$LOGDIR" -name 'run-*.log' -mtime +14 -delete
 fi
 
-# 잠자기나 강제 종료로 남은 잠금이 빌더를 영영 멈추지 않게, 2시간 넘은 잠금은 지운다
-if [ -d "$BASE/lock" ] && [ -n "$(find "$BASE/lock" -maxdepth 0 -mmin +120)" ]; then
-    echo "$(date '+%F %T') removing stale lock"
-    rmdir "$BASE/lock"
-fi
-if ! mkdir "$BASE/lock" 2>/dev/null; then
-    echo "$(date '+%F %T') already running"
-    exit 0
+# 잠금은 PID를 가리키는 심볼릭 링크다(ln -s는 원자적). 그 PID의 run.sh가 없으면 남은 잠금으로 보고 지운다
+LOCK="$BASE/lock"
+if ! ln -s "$$" "$LOCK" 2>/dev/null; then
+    holder=$(readlink "$LOCK" || true)
+    if [ -n "$holder" ] && ps -p "$holder" -o command= 2>/dev/null | grep -q run.sh; then
+        echo "$(date '+%F %T') already running"
+        exit 0
+    fi
+    echo "$(date '+%F %T') removing stale lock ($holder)"
+    rm -f "$LOCK"
+    if ! ln -s "$$" "$LOCK" 2>/dev/null; then
+        echo "$(date '+%F %T') already running"
+        exit 0
+    fi
 fi
 
 COMMIT=
@@ -32,12 +38,16 @@ on_exit() {
         osascript -e "display notification \"$VERSION 빌드 실패. 로그: $LOGDIR\" with title \"orlu 데스크톱 빌더\"" || true
         echo "$COMMIT" >"$BASE/last-failed-commit"
     fi
-    rmdir "$BASE/lock"
+    if [ "$(readlink "$LOCK")" = "$$" ]; then
+        rm -f "$LOCK"
+    fi
 }
 trap on_exit EXIT
 
 git -C "$SRC" fetch --quiet origin main
-COMMIT=$(git -C "$SRC" log -1 --format=%H origin/main -- desktop)
+
+# 끝 커밋을 쓴다. version.sh가 같은 번호를 주고, 윈도우 빌더(Railway)도 푸시된 끝 커밋을 빌드한다
+COMMIT=$(git -C "$SRC" rev-parse origin/main)
 git -C "$SRC" checkout --quiet --force --detach "$COMMIT"
 cd "$SRC/desktop"
 VERSION=$(bash scripts/autoupdate/version.sh "$COMMIT")
@@ -47,8 +57,10 @@ if [ -n "${ORLU_BUILDER_DRY_RUN:-}" ]; then
     echo "commit=$COMMIT version=$VERSION published=$PUBLISHED"
     exit 0
 fi
-if [ "$VERSION" = "$PUBLISHED" ]; then
-    echo "$(date '+%F %T') already published $VERSION"
+# 서버의 latest-mac.yml을 급히 되돌려도 다시 올리지 않게, 이 맥이 마지막으로 올린 버전과도 비교한다
+LAST=$(cat "$BASE/last-published" 2>/dev/null || true)
+if ! node scripts/autoupdate/r2.mjs is-newer "$VERSION" "$PUBLISHED" "$LAST"; then
+    echo "$(date '+%F %T') already published $VERSION (server=${PUBLISHED:-none}, local=${LAST:-none})"
     exit 0
 fi
 
@@ -76,10 +88,13 @@ if [ ! -d node_modules ] || [ "$hash" != "$(cat "$BASE/lock-hash" 2>/dev/null)" 
 fi
 npm run build-prod
 
+# 릴리스마다 0.5GB쯤이라, 지난 결과물을 지워 디스크가 차지 않게 한다
+rm -rf release
 args=(--mac zip dmg --x64 --arm64 --publish always)
 if [ -n "${ORLU_MAC_PROVISIONING_PROFILE:-}" ]; then
     args+=("-c.mac.provisioningProfile=$ORLU_MAC_PROVISIONING_PROFILE")
 fi
 ORLU_RELEASE_VERSION="$VERSION" npx electron-builder "${args[@]}"
+echo "$VERSION" >"$BASE/last-published"
 node scripts/autoupdate/r2.mjs prune mac 3
 echo "$(date '+%F %T') published $VERSION"
