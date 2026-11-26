@@ -183,7 +183,23 @@ describe('BaseWindow', () => {
             Object.defineProperty(process, 'platform', {value: originalPlatform});
         });
 
-        it('should not set icon for non-Linux platforms', () => {
+        // 맥에서 만든 윈도우 빌드는 exe에 아이콘을 넣지 못해 창 아이콘으로 대신한다
+        it('should set the app icon when platform is win32', () => {
+            const originalPlatform = process.platform;
+            Object.defineProperty(process, 'platform', {value: 'win32'});
+
+            const baseWindow = new BaseWindow({});
+
+            expect(baseWindow).toBeDefined();
+            expect(path.join).toHaveBeenCalledWith('assets', 'linux', 'app_icon.png');
+            expect(BrowserWindow).toHaveBeenCalledWith(expect.objectContaining({
+                icon: 'icon.png',
+            }));
+
+            Object.defineProperty(process, 'platform', {value: originalPlatform});
+        });
+
+        it('should not set icon on macOS', () => {
             const originalPlatform = process.platform;
             Object.defineProperty(process, 'platform', {value: 'darwin'});
 
