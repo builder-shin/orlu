@@ -32,6 +32,7 @@
     "test:unit": "jest",
     "test:unit-coverage": "jest --coverage",
     "test:ci-utils": "node --test \"e2e/utils/*.test.js\" \"e2e/helpers/*.test.js\"",
+    "test:release": "node --test \"scripts/autoupdate/*.test.mjs\"",
     "e2e": "npm run build-test && npm --prefix e2e test",
     "build": "run-p build:*",
     "build:main": "webpack-cli --config webpack.config.main.js",
@@ -115,6 +116,7 @@
     ]
   },
   "devDependencies": {
+    "@aws-sdk/client-s3": "3.1162.0",
     "@babel/preset-env": "7.24.0",
     "@babel/preset-react": "7.23.3",
     "@babel/preset-typescript": "7.23.3",
