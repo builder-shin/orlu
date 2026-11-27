@@ -1,25 +1,29 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import {Q} from '@nozbe/watermelondb';
 import {of as of$, combineLatest, type Observable} from 'rxjs';
 import {switchMap, map, distinctUntilChanged} from 'rxjs/operators';
 
-import {Preferences} from '@constants';
-import {DMS_CATEGORY, MANAGED_LOCAL_CATEGORY_PREFIX, UNREADS_CATEGORY} from '@constants/categories';
+import {General, Preferences} from '@constants';
+import {DMS_CATEGORY, FAVORITES_CATEGORY, MANAGED_LOCAL_CATEGORY_PREFIX, UNREADS_CATEGORY} from '@constants/categories';
+import {MM_TABLES} from '@constants/database';
 import {getSidebarPreferenceAsBool} from '@helpers/api/preference';
 import {filterAndSortMyChannels, makeChannelsMap} from '@helpers/database';
 import {queryCategoriesByTeamIds} from '@queries/servers/categories';
 import {getChannelById, observeChannelsByLastPostAt, observeNotifyPropsByChannels, queryMyChannelUnreads} from '@queries/servers/channel';
 import {queryPreferencesByCategoryAndName, querySidebarPreferences} from '@queries/servers/preference';
-import {observeCurrentChannelId, observeLastUnreadChannelId} from '@queries/servers/system';
+import {observeConfigValue, observeCurrentChannelId, observeLastUnreadChannelId} from '@queries/servers/system';
 import {observeDeactivatedUsers} from '@queries/servers/user';
 import {
     type ChannelWithMyChannel,
     filterArchivedChannels,
     filterAutoclosedDMs,
+    filterDMsOutsideTeam,
     filterManuallyClosedDms,
     getUnreadIds,
     sortChannels,
+    type TeamDMVisibility,
 } from '@utils/categories';
 
 import {flattenCategories, type CategoryData, type FlattenedItem} from './flatten_categories';
@@ -27,8 +31,11 @@ import {flattenCategories, type CategoryData, type FlattenedItem} from './flatte
 import type Database from '@nozbe/watermelondb/Database';
 import type CategoryModel from '@typings/database/models/servers/category';
 import type ChannelModel from '@typings/database/models/servers/channel';
+import type ChannelMembershipModel from '@typings/database/models/servers/channel_membership';
 import type MyChannelModel from '@typings/database/models/servers/my_channel';
 import type PreferenceModel from '@typings/database/models/servers/preference';
+import type TeamMembershipModel from '@typings/database/models/servers/team_membership';
+import type UserModel from '@typings/database/models/servers/user';
 
 const observeCategoryChannels = (category: CategoryModel, myChannels: Observable<MyChannelModel[]>) => {
     // observe delete_at to react to channel archive/unarchive
@@ -51,6 +58,37 @@ const observeCategoryChannels = (category: CategoryModel, myChannels: Observable
                 }
                 return result;
             }, []);
+        }),
+    );
+};
+
+const toTeamDMVisibility = (currentUserId: string, teamMembers: TeamMembershipModel[], bots: UserModel[], gmMembers: ChannelMembershipModel[]): TeamDMVisibility => {
+    const visibleUserIds = new Set([currentUserId, ...teamMembers.map((m) => m.userId), ...bots.map((b) => b.id)]);
+    const gmMap = new Map<string, string[]>();
+    for (const m of gmMembers) {
+        gmMap.set(m.channelId, [...(gmMap.get(m.channelId) ?? []), m.userId]);
+    }
+    return {visibleUserIds, gmMembers: gmMap};
+};
+
+// orlu: "팀 멤버에게만 개인 메시지" 모드일 때 현재 팀에서 보일 DM/GM 상대를 계산한다(filterDMsOutsideTeam).
+// 팀 멤버십은 fetchTeamMembersOfDirectChannels가 채운다.
+const observeTeamDMVisibility = (database: Database, teamId: string, currentUserId: string): Observable<TeamDMVisibility | undefined> => {
+    return observeConfigValue(database, 'RestrictDirectMessage').pipe(
+        switchMap((restrict) => {
+            if (restrict !== General.RESTRICT_DIRECT_MESSAGE_TEAM) {
+                return of$(undefined);
+            }
+
+            const members = database.get<TeamMembershipModel>(MM_TABLES.SERVER.TEAM_MEMBERSHIP).query(Q.where('team_id', teamId)).observe();
+            const bots = database.get<UserModel>(MM_TABLES.SERVER.USER).query(Q.where('is_bot', true)).observe();
+            const gmMembers = database.get<ChannelMembershipModel>(MM_TABLES.SERVER.CHANNEL_MEMBERSHIP).query(
+                Q.on(MM_TABLES.SERVER.CHANNEL, Q.where('type', General.GM_CHANNEL)),
+            ).observe();
+
+            return combineLatest([members, bots, gmMembers]).pipe(
+                map(([ms, bs, gms]) => toTeamDMVisibility(currentUserId, ms, bs, gms)),
+            );
         }),
     );
 };
@@ -106,6 +144,7 @@ const observeCategoryData = (
     );
 
     const deactivated = (category.type === DMS_CATEGORY) ? observeDeactivatedUsers(database) : of$(undefined);
+    const teamDMVisibility = (category.type === DMS_CATEGORY || category.type === FAVORITES_CATEGORY) ? observeTeamDMVisibility(database, category.teamId, currentUserId) : of$(undefined);
 
     return combineLatest([
         channelsWithMyChannel,
@@ -117,11 +156,13 @@ const observeCategoryData = (
         autoclosePrefs,
         deactivated,
         limit,
+        teamDMVisibility,
     ]).pipe(
-        map(([cwms, catData, channelId, unreadId, notifyProps, manuallyClosedDms, autoclose, deactivatedUsers, maxDms]) => {
+        map(([cwms, catData, channelId, unreadId, notifyProps, manuallyClosedDms, autoclose, deactivatedUsers, maxDms, dmVisibility]) => {
             let channelsW = cwms;
             channelsW = filterArchivedChannels(channelsW, channelId);
             channelsW = filterManuallyClosedDms(channelsW, notifyProps, manuallyClosedDms, currentUserId, unreadId);
+            channelsW = filterDMsOutsideTeam(catData.type, channelsW, dmVisibility, currentUserId, channelId, notifyProps, unreadId);
             channelsW = filterAutoclosedDMs(catData.type, maxDms, currentUserId, channelId, channelsW, autoclose, notifyProps, deactivatedUsers, unreadId);
 
             const sortedChannels = sortChannels(catData.sorting, channelsW, notifyProps, locale);
