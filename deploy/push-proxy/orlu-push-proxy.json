@@ -6,7 +6,16 @@
     "EnableMetrics": false,
     "SendTimeoutSec": 30,
     "RetryTimeoutSec": 8,
-    "ApplePushSettings": [],
+    "ApplePushSettings": [
+        {
+            "Type": "apple_rn",
+            "ApplePushUseDevelopment": false,
+            "ApplePushTopic": "com.orlu.rnbeta",
+            "AppleAuthKeyFile": "/tmp/apns.p8",
+            "AppleAuthKeyID": "__APNS_KEY_ID__",
+            "AppleTeamID": "34R3YQTSH8"
+        }
+    ],
     "AndroidPushSettings": [
         {
             "Type": "android_rn",
