@@ -1,7 +1,7 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {ipcMain as notMockedIpcMain, app as notMockedApp} from 'electron';
+import {ipcMain as notMockedIpcMain, app as notMockedApp, autoUpdater as notMockedNativeAutoUpdater} from 'electron';
 import {autoUpdater as notMockedAutoUpdater} from 'electron-updater';
 
 import MessageModal from 'app/mainWindow/modals/messageModal';
@@ -20,6 +20,7 @@ import {UpdateNotifier} from './updateNotifier';
 const ipcMain = jest.mocked(notMockedIpcMain);
 const app = jest.mocked(notMockedApp) as jest.Mocked<typeof notMockedApp> & {isPackaged: boolean};
 const autoUpdater = jest.mocked(notMockedAutoUpdater);
+const nativeAutoUpdater = jest.mocked(notMockedNativeAutoUpdater);
 
 jest.mock('electron', () => ({
     app: {
@@ -35,6 +36,9 @@ jest.mock('electron', () => ({
     },
     shell: {
         openExternal: jest.fn(),
+    },
+    autoUpdater: {
+        on: jest.fn(),
     },
 }));
 
@@ -89,6 +93,11 @@ const setPlatform = (platform: string) => Object.defineProperty(process, 'platfo
 const updaterHandler = (event: string) => {
     const call = autoUpdater.on.mock.calls.filter(([name]) => name === event).pop();
     return call?.[1] as (...args: unknown[]) => void;
+};
+
+const nativeHandler = (event: string) => {
+    const call = nativeAutoUpdater.on.mock.calls.filter(([name]) => name === event).pop();
+    return call?.[1] as () => void;
 };
 
 const ipcHandler = (channel: string) => {
@@ -232,15 +241,19 @@ describe('main/updateNotifier', () => {
             expect(autoUpdater.quitAndInstall).toHaveBeenCalled();
         });
 
-        it('should mark the app as quitting before installing so the main window can close', () => {
+        it('should mark the app as quitting only once the updater starts quitting', () => {
             createNotifier();
             updaterHandler('update-downloaded')({version: '6.4.20'});
-            autoUpdater.quitAndInstall.mockImplementation(() => {
-                expect(global.willAppQuit).toBe(true);
-            });
 
             ipcHandler(DOWNLOAD_UPDATE_MANUALLY)();
             expect(autoUpdater.quitAndInstall).toHaveBeenCalled();
+
+            // 맥에서 Squirrel이 아직 업데이트를 못 받았으면 quitAndInstall은 아무것도 하지 않는다.
+            // 그때 종료 중으로 두면 사용자가 창을 닫는 순간 메인 창이 파괴되고, 다시 열 때 앱이 죽는다
+            expect(global.willAppQuit).toBe(false);
+
+            nativeHandler('before-quit-for-update')();
+            expect(global.willAppQuit).toBe(true);
         });
 
         it('should not install a skipped version on quit', () => {
