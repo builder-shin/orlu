@@ -8,7 +8,7 @@ import {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';
 import {ServerInfo} from 'main/server/serverInfo';
 
-import {getDeeplinkingURL, resizeScreen, updateServerInfos} from './utils';
+import {clearAppCache, getDeeplinkingURL, resizeScreen, updateServerInfos} from './utils';
 
 jest.mock('fs', () => ({
     readFileSync: jest.fn(),
@@ -97,6 +97,30 @@ jest.mock('main/server/serverInfo', () => ({
 }));
 
 describe('main/app/utils', () => {
+    describe('clearAppCache', () => {
+        it('should reload the main window after clearing its cache', async () => {
+            let reloaded = false;
+            const webContents = {
+                session: {clearCache: jest.fn(() => Promise.resolve())},
+
+                // Electron의 webContents 메서드는 this 없이 부르면 "Object has been destroyed"를 던진다
+                reload: jest.fn(function reload() {
+                    if (this !== webContents) {
+                        throw new TypeError('Object has been destroyed');
+                    }
+                    reloaded = true;
+                }),
+            };
+            MainWindow.get.mockReturnValueOnce({webContents});
+
+            clearAppCache();
+            await new Promise(process.nextTick);
+
+            expect(webContents.session.clearCache).toHaveBeenCalled();
+            expect(reloaded).toBe(true);
+        });
+    });
+
     describe('getDeeplinkingURL', () => {
         it('should return undefined if deeplinking URL is not last argument', () => {
             expect(getDeeplinkingURL(['orlu', 'orlu://server-1.com', '--oops'])).toBeUndefined();
