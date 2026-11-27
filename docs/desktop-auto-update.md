@@ -130,6 +130,17 @@ bash desktop/scripts/mac-builder/uninstall.sh
 2. dmg를 열어 `orlu`를 `응용 프로그램`으로 끌어 기존 앱을 덮어쓴다.
 3. 처음 켤 때 "orlu Safe Storage" 키체인 접근을 묻는 창이 뜨면 **항상 허용**을 누른다. 거부했으면 한 번 다시 로그인하면 된다. 이 질문은 처음 재설치 때만 나온다.
 
+### 맥에서 업데이트가 계속 실패할 때
+
+로그(`~/Library/Logs/orlu/main.log`)에 `Cannot update while running on a read-only volume`이 있으면, 앱에 quarantine 표시가 남아 macOS가 읽기 전용 임시 경로(App Translocation)에서 실행하고 있는 것이다.
+
+- 앱이 스스로 표시를 지우고 원래 경로로 다시 켠다(`desktop/src/main/appTranslocation.ts`).
+- 이 처리가 들어가기 전 버전(6.4.42 이하)으로 자동 업데이트된 앱은 스스로 풀지 못한다. orlu를 완전히 끈 뒤 한 번만 실행하고 다시 켠다.
+
+  ```bash
+  xattr -dr com.apple.quarantine /Applications/orlu.app
+  ```
+
 ## 4. 잘못된 빌드가 나갔을 때
 
 - 고친 커밋이나 revert를 `main`에 푸시한다. N이 커지므로 다음 확인 때 모두 그 버전으로 바뀐다.

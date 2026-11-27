@@ -7,6 +7,7 @@ import {app, session} from 'electron';
 
 import NavigationManager from 'app/navigationManager';
 import Config from 'common/config';
+import {leaveAppTranslocation} from 'main/appTranslocation';
 import parseArgs from 'main/ParseArgs';
 import LocalNetworkAccessManager from 'main/security/localNetworkAccess';
 
@@ -176,6 +177,9 @@ jest.mock('main/notifications', () => ({
     displayDownloadCompleted: jest.fn(),
     getDoNotDisturb: jest.fn(),
 }));
+jest.mock('main/appTranslocation', () => ({
+    leaveAppTranslocation: jest.fn(),
+}));
 jest.mock('main/ParseArgs', () => jest.fn());
 jest.mock('app/system/tray/tray', () => ({
     refreshImages: jest.fn(),
@@ -303,6 +307,12 @@ describe('main/app/initialize', () => {
 
     it('should initialize without errors', async () => {
         await initialize();
+    });
+
+    it('should stop initializing when it relaunches out of App Translocation', async () => {
+        leaveAppTranslocation.mockReturnValue(true);
+        await initialize();
+        expect(parseArgs).not.toHaveBeenCalled();
     });
 
     describe('initializeArgs', () => {

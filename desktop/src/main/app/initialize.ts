@@ -43,6 +43,7 @@ import {Logger} from 'common/log';
 import ServerManager from 'common/servers/serverManager';
 import {parseURL} from 'common/utils/url';
 import {ipcValidate} from 'common/Validator';
+import {leaveAppTranslocation} from 'main/appTranslocation';
 import AppVersionManager from 'main/AppVersionManager';
 import AutoLauncher from 'main/AutoLauncher';
 import {configPath, updatePaths} from 'main/constants';
@@ -113,6 +114,9 @@ const log = new Logger('App.Initialize');
  */
 export async function initialize() {
     CriticalErrorHandler.init();
+    if (leaveAppTranslocation()) {
+        return;
+    }
     global.willAppQuit = false;
 
     // initialization that can run before the app is ready

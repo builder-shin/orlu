@@ -1,7 +1,7 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {app, ipcMain} from 'electron';
+import {app, autoUpdater as nativeAutoUpdater, ipcMain} from 'electron';
 import {autoUpdater} from 'electron-updater';
 
 import MessageModal from 'app/mainWindow/modals/messageModal';
@@ -56,6 +56,12 @@ export class UpdateNotifier {
             autoUpdater.autoInstallOnAppQuit = true;
             autoUpdater.on('update-downloaded', this.onUpdateDownloaded);
             autoUpdater.on('error', this.onUpdaterError);
+
+            // 맥은 before-quit보다 창 닫기가 먼저라, 종료 중으로 표시해야 메인 창이 닫기를 막지 않는다.
+            // 실제로 종료할 때만 표시한다. 미리 표시하면 설치가 안 될 때 메인 창만 파괴되고 앱은 남는다
+            nativeAutoUpdater.on('before-quit-for-update', () => {
+                global.willAppQuit = true;
+            });
         }
     }
 
@@ -84,9 +90,6 @@ export class UpdateNotifier {
             return;
         }
         downloadsManager.removeUpdateBeforeRestart();
-
-        // 맥은 before-quit보다 창 닫기가 먼저라, 종료 중으로 표시해야 메인 창이 닫기를 막지 않는다
-        global.willAppQuit = true;
         autoUpdater.quitAndInstall();
     };
 
