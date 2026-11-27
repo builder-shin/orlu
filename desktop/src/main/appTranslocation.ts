@@ -2,8 +2,8 @@
 // See LICENSE.txt for license information.
 
 // 맥은 quarantine 표시가 남은 앱을 읽기 전용 임시 경로(App Translocation)로 옮겨 실행한다.
-// 그러면 Squirrel이 "read-only volume"이라며 업데이트를 거부한다. 자동 업데이트로 설치된 앱에도
-// 표시가 남으므로(앱이 받은 파일은 LSFileQuarantineEnabled로 표시된다), 원래 앱의 표시를 지우고 그 경로로 다시 띄운다.
+// 그러면 Squirrel이 "read-only volume"이라며 업데이트를 거부한다. dmg로 처음 설치한 앱의 표시가
+// 첫 자동 업데이트 뒤에도 남아 이렇게 되는 것으로 보인다. 원래 앱의 표시를 지우고 그 경로로 다시 띄운다.
 
 import {execFileSync} from 'child_process';
 import path from 'path';
