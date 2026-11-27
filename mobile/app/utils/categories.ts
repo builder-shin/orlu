@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {General, Preferences} from '@constants';
-import {DMS_CATEGORY} from '@constants/categories';
+import {DMS_CATEGORY, FAVORITES_CATEGORY} from '@constants/categories';
 import {getPreferenceAsBool} from '@helpers/api/preference';
 import {isDMorGM} from '@utils/channel';
 import {getUserIdFromChannelName} from '@utils/user';
@@ -29,6 +29,44 @@ export const isUnreadChannel = (myChannel: MyChannelModel, notifyProps?: Partial
 
 export const filterArchivedChannels = (channelsWithMyChannel: ChannelWithMyChannel[], currentChannelId: string) => {
     return channelsWithMyChannel.filter((cwm) => cwm.channel.deleteAt === 0 || cwm.channel.id === currentChannelId);
+};
+
+export type TeamDMVisibility = {
+
+    /** 현재 팀 멤버, 봇, 나 */
+    visibleUserIds: Set<string>;
+
+    /** GM 채널 id → 멤버 id */
+    gmMembers: Map<string, string[]>;
+};
+
+// orlu: DM/GM은 서버 전체 기준이라 어느 팀에서나 같은 목록이 보인다. "팀 멤버에게만 개인 메시지" 모드에서는
+// 현재 팀 멤버와의 DM/GM만 남긴다. 읽지 않은 대화와 지금 보고 있는 대화는 항상 보이고, 직접 만든 카테고리는 건드리지 않는다.
+export const filterDMsOutsideTeam = (
+    categoryType: CategoryType, channelsWithMyChannel: ChannelWithMyChannel[], visibility: TeamDMVisibility | undefined,
+    currentUserId: string, currentChannelId: string,
+    notifyPropsPerChannel: Record<string, Partial<ChannelNotifyProps>>,
+    lastUnreadChannelId?: string,
+) => {
+    if (!visibility || (categoryType !== DMS_CATEGORY && categoryType !== FAVORITES_CATEGORY)) {
+        return channelsWithMyChannel;
+    }
+
+    const filtered = channelsWithMyChannel.filter(({channel, myChannel}) => {
+        if (!isDMorGM(channel) || channel.id === currentChannelId || isUnreadChannel(myChannel, notifyPropsPerChannel[channel.id], lastUnreadChannelId)) {
+            return true;
+        }
+
+        if (channel.type === General.DM_CHANNEL) {
+            return visibility.visibleUserIds.has(getUserIdFromChannelName(currentUserId, channel.name));
+        }
+
+        // GM 멤버를 모르면 그대로 둔다.
+        const members = visibility.gmMembers.get(channel.id);
+        return !members?.length || members.some((id) => id !== currentUserId && visibility.visibleUserIds.has(id));
+    });
+
+    return filtered.length === channelsWithMyChannel.length ? channelsWithMyChannel : filtered;
 };
 
 export const filterAutoclosedDMs = (

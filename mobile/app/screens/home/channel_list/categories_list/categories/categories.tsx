@@ -7,6 +7,7 @@ import {DeviceEventEmitter, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {fetchDirectChannelsInfo, switchToChannelById} from '@actions/remote/channel';
+import {fetchTeamMembersOfDirectChannels} from '@actions/remote/team';
 import ChannelItem from '@components/channel_item';
 import FormattedText from '@components/formatted_text';
 import Loading from '@components/loading';
@@ -33,6 +34,7 @@ type Props = {
     flattenedItems: FlattenedItem[];
     unreadChannelIds: Set<string>;
     onlyUnreads: boolean;
+    currentTeamId?: string;
     isTablet: boolean;
     listHeight: number;
 };
@@ -62,7 +64,7 @@ const getStyleSheet = makeStyleSheetFromTheme((theme: Theme) => ({
     },
 }));
 
-const Categories = ({flattenedItems, unreadChannelIds, onlyUnreads, isTablet, listHeight}: Props) => {
+const Categories = ({flattenedItems, unreadChannelIds, onlyUnreads, currentTeamId, isTablet, listHeight}: Props) => {
     const theme = useTheme();
     const styles = getStyleSheet(theme);
     const insets = useSafeAreaInsets();
@@ -105,6 +107,15 @@ const Categories = ({flattenedItems, unreadChannelIds, onlyUnreads, isTablet, li
             fetchDirectChannelsInfo(serverUrl, channelsWithoutDisplayName);
         }
     }, [directChannels, serverUrl]);
+
+    // orlu: 개인 메시지를 팀별로 거르는 데 필요한 상대들의 팀 멤버십을 받는다. 팀이 바뀌거나 첫 동기화가 끝나거나
+    // 새 DM이 목록에 생기면(새 DM은 읽지 않은 상태라 항상 보인다) 다시 받아서, 읽은 뒤에도 같은 팀 상대면 남게 한다.
+    const directChannelIds = useMemo(() => directChannels.map((c) => c.id).sort().join(','), [directChannels]);
+    useEffect(() => {
+        if (currentTeamId && !isInitialSync) {
+            fetchTeamMembersOfDirectChannels(serverUrl, currentTeamId);
+        }
+    }, [currentTeamId, isInitialSync, serverUrl, directChannelIds]);
 
     const onChannelSwitch = useCallback(async (c: Channel | ChannelModel) => {
         DeviceEventEmitter.emit(Events.ACTIVE_SCREEN, Screens.CHANNEL);

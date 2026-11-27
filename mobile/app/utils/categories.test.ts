@@ -12,6 +12,7 @@ import {
     isUnreadChannel,
     filterArchivedChannels,
     filterAutoclosedDMs,
+    filterDMsOutsideTeam,
     filterManuallyClosedDms,
     sortChannels,
     getUnreadIds,
@@ -665,5 +666,47 @@ describe('Categories utils', () => {
         result = getUnreadIds(data, notifyProps, 'dm1');
         ids = Array.from(result);
         expect(ids).toEqual(['dm1', 'dm2', 'open-channel']);
+    });
+});
+
+describe('filterDMsOutsideTeam', () => {
+    const me = 'me';
+    const cwm = (id: string, type: string, name = '', isUnread = false) => ({
+        channel: {id, type, name},
+        myChannel: {id, isUnread, mentionsCount: 0},
+        sortOrder: 0,
+    }) as unknown as ChannelWithMyChannel;
+
+    const dmTeammate = cwm('dmTeammate', 'D', `${me}__teammate`);
+    const dmOutsider = cwm('dmOutsider', 'D', `${me}__outsider`);
+    const dmBot = cwm('dmBot', 'D', `${me}__bot`);
+    const gmMixed = cwm('gmMixed', 'G');
+    const gmOutside = cwm('gmOutside', 'G');
+    const gmUnknown = cwm('gmUnknown', 'G');
+    const open = cwm('open', 'O', 'town-square');
+    const all = [dmTeammate, dmOutsider, dmBot, gmMixed, gmOutside, gmUnknown, open];
+
+    const visibility = {
+        visibleUserIds: new Set([me, 'teammate', 'bot']),
+        gmMembers: new Map([
+            ['gmMixed', [me, 'teammate', 'outsider']],
+            ['gmOutside', [me, 'outsider', 'outsider2']],
+        ]),
+    };
+
+    it('should hide DMs and GMs with no member of the current team', () => {
+        const result = filterDMsOutsideTeam('direct_messages', all, visibility, me, '', {});
+        expect(result.map((c) => c.channel.id)).toEqual(['dmTeammate', 'dmBot', 'gmMixed', 'gmUnknown', 'open']);
+    });
+
+    it('should keep unread and current channels outside the team', () => {
+        const unread = cwm('dmOutsider', 'D', `${me}__outsider`, true);
+        const result = filterDMsOutsideTeam('favorites', [unread, gmOutside], visibility, me, 'gmOutside', {});
+        expect(result.map((c) => c.channel.id)).toEqual(['dmOutsider', 'gmOutside']);
+    });
+
+    it('should not filter custom categories or when DMs are not restricted', () => {
+        expect(filterDMsOutsideTeam('custom', all, visibility, me, '', {})).toBe(all);
+        expect(filterDMsOutsideTeam('direct_messages', all, undefined, me, '', {})).toBe(all);
     });
 });
