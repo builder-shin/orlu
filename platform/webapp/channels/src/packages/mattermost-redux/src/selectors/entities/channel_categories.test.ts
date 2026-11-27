@@ -1929,3 +1929,67 @@ describe('makeGetSidebarCategoryNamesForTeam', () => {
         expect(getSidebarCategoryNamesForTeam(state, 'team1')).toEqual(['Item 2', 'Item 10']);
     });
 });
+
+describe('makeFilterDMsOutsideCurrentTeam', () => {
+    const me = 'currentUser';
+    const teammate = 'teammate';
+    const outsider = 'outsider';
+    const bot = 'bot';
+
+    const dm = (userId: string) => ch({id: `dm_${userId}`, type: General.DM_CHANNEL, name: `${me}__${userId}`});
+    const ids = (channels: Array<{id: string}>) => channels.map((c) => c.id);
+    const gmMixed = ch({id: 'gmMixed', type: General.GM_CHANNEL});
+    const gmOutside = ch({id: 'gmOutside', type: General.GM_CHANNEL});
+    const open = ch({id: 'open', type: General.OPEN_CHANNEL});
+
+    const baseState = {
+        entities: {
+            general: {config: {RestrictDirectMessage: General.RESTRICT_DIRECT_MESSAGE_TEAM}},
+            teams: {currentTeamId: 'team1'},
+            channels: {currentChannelId: '', messageCounts: {}, myMembers: {}},
+            preferences: {myPreferences: {}},
+            users: {
+                currentUserId: me,
+                profiles: {[bot]: {id: bot, is_bot: true}},
+                profilesInTeam: {team1: new Set([me, teammate])},
+                profilesInChannel: {
+                    gmMixed: new Set([me, teammate, outsider]),
+                    gmOutside: new Set([me, outsider, 'outsider2']),
+                },
+            },
+        },
+    } as unknown as GlobalState;
+
+    const all = [dm(me), dm(teammate), dm(outsider), dm(bot), gmMixed, gmOutside, open];
+
+    test('should hide DMs and GMs with no member of the current team', () => {
+        const filter = Selectors.makeFilterDMsOutsideCurrentTeam();
+
+        expect(ids(filter(baseState, all, CategoryTypes.DIRECT_MESSAGES))).toEqual([`dm_${me}`, `dm_${teammate}`, `dm_${bot}`, 'gmMixed', 'open']);
+    });
+
+    test('should keep unread and current DMs outside the team', () => {
+        const filter = Selectors.makeFilterDMsOutsideCurrentTeam();
+        const state = mergeObjects(baseState, {
+            entities: {
+                channels: {
+                    currentChannelId: 'gmOutside',
+                    messageCounts: {[`dm_${outsider}`]: {total: 2}},
+                    myMembers: {[`dm_${outsider}`]: {msg_count: 1, mention_count: 0}},
+                },
+            },
+        });
+
+        expect(ids(filter(state, [dm(outsider), gmOutside], CategoryTypes.DIRECT_MESSAGES))).toEqual([`dm_${outsider}`, 'gmOutside']);
+    });
+
+    test('should not filter when DMs are not restricted, in custom categories, or before team members load', () => {
+        const filter = Selectors.makeFilterDMsOutsideCurrentTeam();
+        const anyState = mergeObjects(baseState, {entities: {general: {config: {RestrictDirectMessage: General.RESTRICT_DIRECT_MESSAGE_ANY}}}});
+        const notLoaded = mergeObjects(baseState, {entities: {teams: {currentTeamId: 'team2'}}});
+
+        expect(filter(anyState, all, CategoryTypes.DIRECT_MESSAGES)).toBe(all);
+        expect(filter(baseState, all, CategoryTypes.CUSTOM)).toBe(all);
+        expect(filter(notLoaded, all, CategoryTypes.DIRECT_MESSAGES)).toBe(all);
+    });
+});
