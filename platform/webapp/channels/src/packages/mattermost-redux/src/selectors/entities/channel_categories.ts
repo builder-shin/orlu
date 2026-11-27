@@ -17,7 +17,8 @@ import {getChannel, getChannelMessageCounts, getCurrentChannelId, getMyChannelMe
 import {getConfig} from 'mattermost-redux/selectors/entities/general';
 import {getCurrentUserLocale} from 'mattermost-redux/selectors/entities/i18n';
 import {getMyPreferences, getTeammateNameDisplaySetting, getVisibleDmGmLimit, isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
+import {getCurrentUserId, getUserIdsInChannels} from 'mattermost-redux/selectors/entities/users';
 import {
     calculateUnreadCount,
     getUserIdFromChannelName,
@@ -369,6 +370,57 @@ export function makeSortChannels() {
     };
 }
 
+// orlu: DM/GM은 서버 전체 기준이라 어느 팀에서나 같은 목록이 보인다. "팀 멤버에게만 개인 메시지"
+// (RestrictDirectMessage = team) 모드에서는 현재 팀 멤버와의 DM/GM만 사이드바에 남긴다.
+// 읽지 않은 대화와 지금 보고 있는 대화는 놓치지 않게 항상 보인다. 사용자가 직접 만든 카테고리는 건드리지 않는다.
+export function makeFilterDMsOutsideCurrentTeam(): (state: GlobalState, channels: Channel[], categoryType: string) => Channel[] {
+    return createSelector(
+        'makeFilterDMsOutsideCurrentTeam',
+        (state: GlobalState, channels: Channel[]) => channels,
+        (state: GlobalState, channels: Channel[], categoryType: string) => categoryType,
+        (state: GlobalState) => getConfig(state).RestrictDirectMessage,
+        (state: GlobalState) => (state.entities.teams ? state.entities.users.profilesInTeam?.[getCurrentTeamId(state)] : undefined),
+        getUserIdsInChannels,
+        (state: GlobalState) => state.entities.users.profiles,
+        getCurrentUserId,
+        getCurrentChannelId,
+        getMyChannelMemberships,
+        getChannelMessageCounts,
+        isCollapsedThreadsEnabled,
+        (channels, categoryType, restrictDirectMessage, teamUserIds, userIdsInChannels, profiles, currentUserId, currentChannelId, myMembers, messageCounts, collapsedThreads) => {
+            // 팀 멤버 목록을 아직 못 받았으면 숨기지 않는다.
+            if (restrictDirectMessage !== General.RESTRICT_DIRECT_MESSAGE_TEAM || categoryType === CategoryTypes.CUSTOM || !teamUserIds) {
+                return channels;
+            }
+
+            const isVisible = (userId: string) => userId === currentUserId || teamUserIds.has(userId) || Boolean(profiles[userId]?.is_bot);
+
+            const filtered = channels.filter((channel) => {
+                if (channel.type !== General.DM_CHANNEL && channel.type !== General.GM_CHANNEL) {
+                    return true;
+                }
+
+                if (channel.id === currentChannelId || isUnreadChannel(channel.id, messageCounts, myMembers, collapsedThreads)) {
+                    return true;
+                }
+
+                if (channel.type === General.DM_CHANNEL) {
+                    return isVisible(getUserIdFromChannelName(currentUserId, channel.name));
+                }
+
+                // GM은 멤버를 모르면 그대로 두고, 나 말고 현재 팀 멤버가 한 명이라도 있으면 보인다.
+                const memberIds = userIdsInChannels[channel.id];
+                if (!memberIds) {
+                    return true;
+                }
+                return Array.from(memberIds).some((userId) => userId !== currentUserId && isVisible(userId));
+            });
+
+            return filtered.length === channels.length ? channels : filtered;
+        },
+    );
+}
+
 export function makeGetChannelIdsForCategory() {
     const getChannels = makeGetChannelsForIds();
     const filterAndSortChannelsForCategory = makeFilterAndSortChannelsForCategory();
@@ -396,6 +448,7 @@ export function makeFilterAndSortChannelsForCategory() {
     const filterAutoclosedDMs = makeFilterAutoclosedDMs();
 
     const filterManuallyClosedDMs = makeFilterManuallyClosedDMs();
+    const filterDMsOutsideCurrentTeam = makeFilterDMsOutsideCurrentTeam();
 
     const sortChannels = makeSortChannels();
 
@@ -404,6 +457,7 @@ export function makeFilterAndSortChannelsForCategory() {
 
         channels = filterArchivedChannels(state, channels);
         channels = filterManuallyClosedDMs(state, channels);
+        channels = filterDMsOutsideCurrentTeam(state, channels, category.type);
 
         channels = filterAutoclosedDMs(state, channels, category.type);
 

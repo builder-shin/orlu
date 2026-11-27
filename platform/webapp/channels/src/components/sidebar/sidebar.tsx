@@ -39,6 +39,7 @@ type Props = {
     isOpen: boolean;
     actions: {
         fetchMyCategories: (teamId: string) => void;
+        getProfilesInTeam: (teamId: string, page: number, perPage: number) => void;
         openModal: <P>(modalData: ModalData<P>) => void;
         closeModal: (modalId: string) => void;
         clearChannelSelection: () => void;
@@ -68,7 +69,7 @@ export default class Sidebar extends React.PureComponent<Props, State> {
 
     componentDidMount() {
         if (this.props.teamId) {
-            this.props.actions.fetchMyCategories(this.props.teamId);
+            this.loadTeam(this.props.teamId);
         }
 
         window.addEventListener('click', this.handleClickClearChannelSelection);
@@ -77,9 +78,17 @@ export default class Sidebar extends React.PureComponent<Props, State> {
 
     componentDidUpdate(prevProps: Props) {
         if (this.props.teamId && prevProps.teamId !== this.props.teamId) {
-            this.props.actions.fetchMyCategories(this.props.teamId);
+            this.loadTeam(this.props.teamId);
         }
     }
+
+    loadTeam = (teamId: string) => {
+        this.props.actions.fetchMyCategories(teamId);
+
+        // orlu: 개인 메시지 목록을 현재 팀 멤버로 거르려면 팀 멤버 목록이 필요하다(makeFilterDMsOutsideCurrentTeam).
+        // shortcut: 첫 200명만 받는다. 팀이 그보다 커지면 페이지를 끝까지 받게 바꾼다.
+        this.props.actions.getProfilesInTeam(teamId, 0, 200);
+    };
 
     componentWillUnmount() {
         window.removeEventListener('click', this.handleClickClearChannelSelection);
