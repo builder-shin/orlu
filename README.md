@@ -83,6 +83,11 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
   - 예전 볼륨 `platform-data`(`/mattermost/data`)에는 버킷으로 옮기기 전(2026-11-26) 파일이 그대로 남아 있다. 서버는 더 이상 읽지 않는다.
 - `MM_*` 환경변수로 지정한 값(DB 접속, SiteURL 등)은 System Console에서 바꿀 수 없다. Railway 변수에서 바꾼다.
 
+앱 배포는 따로 문서가 있다.
+
+- 데스크톱(맥·윈도우) 자동 업데이트: [`docs/desktop-auto-update.md`](docs/desktop-auto-update.md)
+- iOS(TestFlight)와 iOS 푸시: [`docs/mobile-ios-testflight.md`](docs/mobile-ios-testflight.md)
+
 ## 주의
 
 - 하위 디렉터리의 `.github/workflows`는 동작하지 않는다. GitHub Actions는 루트 `.github/`만 읽는다. CI가 필요하면 루트에 새로 만든다.
