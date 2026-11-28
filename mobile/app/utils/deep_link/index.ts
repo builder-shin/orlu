@@ -21,6 +21,7 @@ import {getPlaybookRunById} from '@playbooks/database/queries/run';
 import {fetchIsPlaybooksEnabled} from '@playbooks/database/queries/version';
 import {goToPlaybookRun} from '@playbooks/screens/navigation';
 import {getActiveServerUrl} from '@queries/app/servers';
+import {getTeamByName} from '@queries/servers/team';
 import {getCurrentUser, queryUsersByUsername} from '@queries/servers/user';
 import {navigateToRoot, updateParams} from '@screens/navigation';
 import EphemeralStore from '@store/ephemeral_store';
@@ -103,7 +104,8 @@ export async function handleDeepLink(deepLink: DeepLinkWithData, intlShape?: Int
                 }
 
                 if (userId) {
-                    makeDirectChannel(existingServerUrl, userId, '', true);
+                    const team = deepLinkData.teamName ? await getTeamByName(database, deepLinkData.teamName) : undefined;
+                    makeDirectChannel(existingServerUrl, userId, '', true, team?.id);
                 } else {
                     errorUnkownUser(intl);
                 }

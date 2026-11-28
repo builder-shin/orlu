@@ -325,6 +325,16 @@ export const observeChannel = (database: Database, channelId: string) => {
     );
 };
 
+// D/G channels: exact team first, else teamless (bot DMs). Reads the channel table directly.
+export const getDirectOrGroupChannelByName = async (database: Database, teamId: string, name: string) => {
+    const channels = await database.get<ChannelModel>(CHANNEL).query(
+        Q.where('name', name),
+        Q.where('type', Q.oneOf([General.DM_CHANNEL, General.GM_CHANNEL])),
+        Q.where('team_id', Q.oneOf(teamId ? [teamId, ''] : [''])),
+    ).fetch();
+    return channels.find((c) => teamId && c.teamId === teamId) || channels.find((c) => c.teamId === '');
+};
+
 export const getChannelByName = async (database: Database, teamId: string, channelName: string) => {
     const clauses: Clause[] = [];
     if (teamId) {

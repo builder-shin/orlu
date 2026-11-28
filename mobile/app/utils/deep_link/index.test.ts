@@ -15,6 +15,7 @@ import {getPlaybookRunById} from '@playbooks/database/queries/run';
 import {fetchIsPlaybooksEnabled} from '@playbooks/database/queries/version';
 import {goToPlaybookRun} from '@playbooks/screens/navigation';
 import {getActiveServerUrl} from '@queries/app/servers';
+import {getTeamByName} from '@queries/servers/team';
 import {queryUsersByUsername} from '@queries/servers/user';
 import {navigateToRoot} from '@screens/navigation';
 import {NavigationStore} from '@store/navigation_store';
@@ -36,6 +37,10 @@ jest.mock('@actions/remote/permalink', () => ({
 
 jest.mock('@queries/app/servers', () => ({
     getActiveServerUrl: jest.fn(),
+}));
+
+jest.mock('@queries/servers/team', () => ({
+    getTeamByName: jest.fn(),
 }));
 
 jest.mock('@queries/servers/user', () => ({
@@ -177,8 +182,9 @@ describe('parseAndHandleDeepLink', () => {
         jest.mocked(DatabaseManager.searchUrl).mockReturnValueOnce('https://existingserver.com');
         jest.mocked(getActiveServerUrl).mockResolvedValueOnce('https://existingserver.com');
         (queryUsersByUsername as jest.Mock).mockReturnValueOnce(TestHelper.fakeQuery([TestHelper.fakeUserModel({id: 'user-id'})]));
+        jest.mocked(getTeamByName).mockResolvedValueOnce({id: 'team-id'} as any);
         const result = await parseAndHandleDeepLink('https://existingserver.com/team/messages/@user-id', intl);
-        expect(makeDirectChannel).toHaveBeenCalledWith('https://existingserver.com', 'user-id', '', true);
+        expect(makeDirectChannel).toHaveBeenCalledWith('https://existingserver.com', 'user-id', '', true, 'team-id');
         expect(result).toEqual({error: false});
     });
 
@@ -188,7 +194,7 @@ describe('parseAndHandleDeepLink', () => {
         jest.mocked(fetchUsersByUsernames).mockResolvedValueOnce({users: [TestHelper.fakeUser({id: 'user-id'})]});
         jest.mocked(queryUsersByUsername).mockReturnValueOnce(TestHelper.fakeQuery([]));
         const result = await parseAndHandleDeepLink('https://existingserver.com/team/messages/@user-id', intl);
-        expect(makeDirectChannel).toHaveBeenCalledWith('https://existingserver.com', 'user-id', '', true);
+        expect(makeDirectChannel).toHaveBeenCalledWith('https://existingserver.com', 'user-id', '', true, undefined);
         expect(result).toEqual({error: false});
     });
 

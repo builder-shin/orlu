@@ -38,6 +38,7 @@ import {prepareChannels,
     getChannelById,
     observeChannel,
     getChannelByName,
+    getDirectOrGroupChannelByName,
     getDefaultChannelForTeam,
     getCurrentChannel,
     getCurrentChannelInfo,
@@ -919,6 +920,33 @@ describe('Channel Functions', () => {
 
             expect(database.get).toHaveBeenCalledWith(MM_TABLES.SERVER.CHANNEL);
             expect(result).toBeUndefined();
+        });
+    });
+
+    describe('getDirectOrGroupChannelByName', () => {
+        const mockFetch = (channels: unknown[]) => {
+            jest.mocked(database.get).mockReturnValue({
+                query: jest.fn().mockReturnValue({fetch: jest.fn().mockResolvedValue(channels)}),
+            } as any);
+        };
+
+        it('prefers exact team then teamless', async () => {
+            const teamless = TestHelper.fakeChannelModel({id: 'bot', name: 'dm', teamId: ''});
+            const exact = TestHelper.fakeChannelModel({id: 'exact', name: 'dm', teamId: 'team1'});
+            mockFetch([teamless, exact]);
+            expect(await getDirectOrGroupChannelByName(database, 'team1', 'dm')).toBe(exact);
+
+            mockFetch([teamless]);
+            expect(await getDirectOrGroupChannelByName(database, 'team1', 'dm')).toBe(teamless);
+
+            mockFetch([]);
+            expect(await getDirectOrGroupChannelByName(database, 'team1', 'dm')).toBeUndefined();
+        });
+
+        it('matches only teamless when teamId is empty', async () => {
+            const other = TestHelper.fakeChannelModel({id: 'other', name: 'dm', teamId: 'team1'});
+            mockFetch([other]);
+            expect(await getDirectOrGroupChannelByName(database, '', 'dm')).toBeUndefined();
         });
     });
 

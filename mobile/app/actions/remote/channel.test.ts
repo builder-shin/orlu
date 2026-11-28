@@ -759,6 +759,18 @@ describe('app/actions/remote/channel', () => {
             expect(data).toBeDefined();
         });
 
+        it('makeDirectChannel creates new channel when only other team\'s DM exists', async () => {
+            await operator.handleSystem({systems: [{id: SYSTEM_IDENTIFIERS.CURRENT_USER_ID, value: user.id}, {id: SYSTEM_IDENTIFIERS.CURRENT_TEAM_ID, value: 'team2'}], prepareRecordsOnly: false});
+            await operator.handleUsers({users: [user], prepareRecordsOnly: false});
+            const name = user.id < 'userid2' ? `${user.id}__userid2` : `userid2__${user.id}`;
+            await operator.handleChannel({channels: [TestHelper.fakeChannel({id: 'other_team_dm', name, team_id: 'team1', type: 'D'})], prepareRecordsOnly: false});
+            mockClient.createDirectChannel.mockClear();
+
+            const {error} = await makeDirectChannel(serverUrl, 'userid2', '', false);
+            expect(error).toBeUndefined();
+            expect(mockClient.createDirectChannel).toHaveBeenCalledWith(expect.any(Array), 'team2');
+        });
+
         it('makeDirectChannel - handle not found database', async () => {
             const {data, error} = await makeDirectChannel('foo', '');
             expect(data).toBeUndefined();
