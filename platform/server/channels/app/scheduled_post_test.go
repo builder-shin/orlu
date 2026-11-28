@@ -371,7 +371,7 @@ func TestGetUserTeamScheduledPosts(t *testing.T) {
 		require.Equal(t, 0, len(retrievedScheduledPosts))
 	})
 
-	t.Run("should not return scheduled posts from DMs and GMs when teamId is specified", func(t *testing.T) {
+	t.Run("should return scheduled posts from the team's DMs and GMs when teamId is specified", func(t *testing.T) {
 		// start a DM between BasicUser1 and BasicUser2
 		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, th.BasicUser2.Id)
 		require.Nil(t, appErr)
@@ -416,21 +416,23 @@ func TestGetUserTeamScheduledPosts(t *testing.T) {
 
 		retrievedScheduledPosts, appErr := th.App.GetUserTeamScheduledPosts(th.Context, th.BasicUser.Id, th.BasicChannel.TeamId)
 		require.Nil(t, appErr)
-		require.Equal(t, 0, len(retrievedScheduledPosts))
+		// team DMs and GMs belong to their team, so they are listed with that team's scheduled posts
+		require.Equal(t, 2, len(retrievedScheduledPosts))
+		require.Equal(t, createdScheduledPost1.Id, retrievedScheduledPosts[0].Id)
+		require.Equal(t, createdScheduledPost2.Id, retrievedScheduledPosts[1].Id)
 	})
 
-	t.Run("should return scheduled posts from DMs and GMs when teamId is empty", func(t *testing.T) {
-		// start a DM between BasicUser1 and BasicUser2
-		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, th.BasicUser2.Id)
+	t.Run("should return only teamless DM scheduled posts when teamId is empty", func(t *testing.T) {
+		// a DM with a bot has no team
+		bot := th.CreateBot(t)
+		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, bot.UserId)
 		require.Nil(t, appErr)
+		require.Empty(t, dm.TeamId)
 
-		// create a GM. Since a GM needs at least 3 users, we'll create a third user first
-		thirdUser := th.CreateUser(t)
-		_, appErr = th.App.JoinUserToTeam(th.Context, th.BasicTeam, thirdUser, thirdUser.Id)
+		// a team DM must not show up under the empty team
+		teamDM, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, th.BasicUser2.Id)
 		require.Nil(t, appErr)
-
-		gm, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, thirdUser.Id}, th.BasicUser.Id)
-		require.Nil(t, appErr)
+		require.NotEmpty(t, teamDM.TeamId)
 
 		scheduledPost1 := &model.ScheduledPost{
 			Draft: model.Draft{
@@ -449,7 +451,7 @@ func TestGetUserTeamScheduledPosts(t *testing.T) {
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis() + 100,
 				UserId:    th.BasicUser.Id,
-				ChannelId: gm.Id,
+				ChannelId: teamDM.Id,
 				Message:   "this is a second scheduled post",
 			},
 			ScheduledAt: model.GetMillis() + 100000, // 100 seconds in the future
@@ -464,11 +466,8 @@ func TestGetUserTeamScheduledPosts(t *testing.T) {
 
 		retrievedScheduledPosts, appErr := th.App.GetUserTeamScheduledPosts(th.Context, th.BasicUser.Id, "")
 		require.Nil(t, appErr)
-		require.Equal(t, 2, len(retrievedScheduledPosts))
-
-		// more recently created scheduled post appears first in the list
+		require.Equal(t, 1, len(retrievedScheduledPosts))
 		require.Equal(t, createdScheduledPost1.Id, retrievedScheduledPosts[0].Id)
-		require.Equal(t, createdScheduledPost2.Id, retrievedScheduledPosts[1].Id)
 	})
 
 	t.Run("should not be able to fetch scheduled posts for team user doesn't belong to", func(t *testing.T) {

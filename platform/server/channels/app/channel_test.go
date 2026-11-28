@@ -4411,6 +4411,8 @@ func TestPatchChannel(t *testing.T) {
 
 	t.Run("cannot configure channel banner on GMs", func(t *testing.T) {
 		user3 := th.CreateUser(t)
+		// a team GM with a member outside its team is read-only, which would mask the banner check
+		th.LinkUserToTeam(t, user3, th.BasicTeam)
 		gmChannel := th.CreateGroupChannel(t, th.BasicUser2, user3)
 
 		// enabling banner without data is invalid

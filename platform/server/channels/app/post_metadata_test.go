@@ -3956,7 +3956,71 @@ func TestSanitizeChannelMentionsForUser(t *testing.T) {
 func TestFillInPostPropsWithCurrentTeamId(t *testing.T) {
 	mainHelper.Parallel(t)
 
-	t.Run("uses current_team_id for DM channel mention resolution", func(t *testing.T) {
+	t.Run("uses current_team_id for teamless DM channel mention resolution", func(t *testing.T) {
+		th := Setup(t).InitBasic(t)
+
+		// Create a second team with a channel named "engineering"
+		team2, err := th.App.CreateTeam(th.Context, &model.Team{
+			DisplayName: "Team 2",
+			Name:        "team2",
+			Type:        model.TeamOpen,
+		})
+		require.Nil(t, err)
+
+		th.LinkUserToTeam(t, th.BasicUser, team2)
+
+		channel2, err := th.App.CreateChannel(th.Context, &model.Channel{
+			TeamId:      team2.Id,
+			Name:        "engineering",
+			DisplayName: "Engineering Team 2",
+			Type:        model.ChannelTypeOpen,
+		}, false)
+		require.Nil(t, err)
+
+		// Also create channel with same name on BasicTeam
+		channel1, err := th.App.CreateChannel(th.Context, &model.Channel{
+			TeamId:      th.BasicTeam.Id,
+			Name:        "engineering",
+			DisplayName: "Engineering Team 1",
+			Type:        model.ChannelTypeOpen,
+		}, false)
+		require.Nil(t, err)
+
+		// Create a teamless DM channel (DMs with a bot do not belong to a team)
+		bot := th.CreateBot(t)
+		dmChannel, err := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, bot.UserId)
+		require.Nil(t, err)
+		require.Empty(t, dmChannel.TeamId)
+
+		// Create post in DM with channel mention and current_team_id
+		post := &model.Post{
+			ChannelId: dmChannel.Id,
+			UserId:    th.BasicUser.Id,
+			Message:   "Check ~engineering",
+		}
+		post.AddProp(model.PostPropsCurrentTeamId, team2.Id)
+
+		// Fill in post props
+		appErr := th.App.FillInPostProps(th.Context, post, dmChannel)
+		require.Nil(t, appErr)
+
+		// Verify current_team_id was removed
+		require.Nil(t, post.GetProp(model.PostPropsCurrentTeamId))
+
+		// Verify channel mentions were populated from team2, not BasicTeam
+		mentions := post.GetProp(model.PostPropsChannelMentions)
+		require.NotNil(t, mentions)
+		mentionsMap, ok := mentions.(map[string]any)
+		require.True(t, ok)
+
+		channelData, ok := mentionsMap["engineering"].(map[string]any)
+		require.True(t, ok)
+		require.Equal(t, channel2.DisplayName, channelData["display_name"])
+		require.Equal(t, team2.Name, channelData["team_name"])
+		require.NotEqual(t, channel1.DisplayName, channelData["display_name"]) // Should NOT be from team1
+	})
+
+	t.Run("uses the DM channel team over current_team_id for team DM mention resolution", func(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
 		// Create a second team with a channel named "engineering"
@@ -3989,6 +4053,7 @@ func TestFillInPostPropsWithCurrentTeamId(t *testing.T) {
 		// Create a DM channel
 		dmChannel, err := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, th.BasicUser2.Id)
 		require.Nil(t, err)
+		require.Equal(t, th.BasicTeam.Id, dmChannel.TeamId)
 
 		// Create post in DM with channel mention and current_team_id
 		post := &model.Post{
@@ -4005,7 +4070,7 @@ func TestFillInPostPropsWithCurrentTeamId(t *testing.T) {
 		// Verify current_team_id was removed
 		require.Nil(t, post.GetProp(model.PostPropsCurrentTeamId))
 
-		// Verify channel mentions were populated from team2, not BasicTeam
+		// Verify channel mentions were populated from the DM's own team (BasicTeam), not the client's current team
 		mentions := post.GetProp(model.PostPropsChannelMentions)
 		require.NotNil(t, mentions)
 		mentionsMap, ok := mentions.(map[string]any)
@@ -4013,9 +4078,9 @@ func TestFillInPostPropsWithCurrentTeamId(t *testing.T) {
 
 		channelData, ok := mentionsMap["engineering"].(map[string]any)
 		require.True(t, ok)
-		require.Equal(t, channel2.DisplayName, channelData["display_name"])
-		require.Equal(t, team2.Name, channelData["team_name"])
-		require.NotEqual(t, channel1.DisplayName, channelData["display_name"]) // Should NOT be from team1
+		require.Equal(t, channel1.DisplayName, channelData["display_name"])
+		require.Equal(t, th.BasicTeam.Name, channelData["team_name"])
+		require.NotEqual(t, channel2.DisplayName, channelData["display_name"]) // Should NOT be from the client's current team
 	})
 
 	t.Run("omits channel mentions from interactive blocks when mmBlocksEnabled is false", func(t *testing.T) {
