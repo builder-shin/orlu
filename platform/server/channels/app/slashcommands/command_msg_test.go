@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
@@ -17,6 +18,7 @@ func TestMsgProvider(t *testing.T) {
 
 	team := th.createTeam(t)
 	th.linkUserToTeam(t, th.BasicUser, team)
+	th.linkUserToTeam(t, th.BasicUser2, team)
 	cmd := &msgProvider{}
 
 	th.removePermissionFromRole(t, model.PermissionCreateDirectChannel.Id, model.SystemUserRoleId)
@@ -90,4 +92,25 @@ func TestMsgProvider(t *testing.T) {
 
 	assert.Equal(t, "", resp.Text)
 	assert.Equal(t, "http://test.url/"+th.BasicTeam.Name+"/channels/"+channelName, resp.GotoLocation)
+}
+
+func TestMsgCommandUsesCurrentTeam(t *testing.T) {
+	th := setup(t).initBasic(t)
+
+	team2 := th.createTeam(t)
+	th.linkUserToTeam(t, th.BasicUser, team2)
+	th.linkUserToTeam(t, th.BasicUser2, team2)
+
+	resp := (&msgProvider{}).DoCommand(th.App, th.Context, &model.CommandArgs{
+		T:       i18n.IdentityTfunc(),
+		SiteURL: "http://test.url",
+		TeamId:  team2.Id,
+		UserId:  th.BasicUser.Id,
+	}, "@"+th.BasicUser2.Username+" hello")
+	assert.Equal(t, "", resp.Text)
+
+	name := model.GetDMNameFromIds(th.BasicUser.Id, th.BasicUser2.Id)
+	ch, err := th.App.Srv().Store().Channel().GetDirectOrGroupByName(team2.Id, name)
+	require.NoError(t, err)
+	assert.Equal(t, team2.Id, ch.TeamId)
 }

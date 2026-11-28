@@ -7,7 +7,8 @@ import {useSelector} from 'react-redux';
 
 import {WithTooltip} from '@mattermost/shared/components/tooltip';
 
-import {getChannelByName} from 'mattermost-redux/selectors/entities/channels';
+import {getDirectOrGroupChannelByName} from 'mattermost-redux/selectors/entities/channels';
+import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
 
 import {
     isCallsEnabled as getIsCallsEnabled,
@@ -53,7 +54,7 @@ const CallButton = ({
     const {formatMessage} = useIntl();
 
     const isCallsEnabled = useSelector((state: GlobalState) => getIsCallsEnabled(state));
-    const dmChannel = useSelector((state: GlobalState) => getChannelByName(state, getDirectChannelName(currentUserId, userId)));
+    const dmChannel = useSelector((state: GlobalState) => getDirectOrGroupChannelByName(state, getDirectChannelName(currentUserId, userId), getCurrentTeamId(state)));
     const shouldRenderButton = useCanStartCall(dmChannel?.id ?? '', currentUserId);
 
     const hasDMCall = useSelector((state: GlobalState) => {

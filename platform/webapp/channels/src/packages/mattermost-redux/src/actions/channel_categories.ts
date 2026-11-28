@@ -174,7 +174,8 @@ export function addChannelToInitialCategory(channel: Channel, setOnServer = fals
         const categories = Object.values(getAllCategoriesByIds(state));
 
         if (channel.type === General.DM_CHANNEL || channel.type === General.GM_CHANNEL) {
-            const allDmCategories = categories.filter((category) => category.type === CategoryTypes.DIRECT_MESSAGES);
+            // 팀이 있는 DM/GM은 그 팀의 카테고리에만, 팀 없는 것(봇 DM)은 모든 팀에 넣는다.
+            const allDmCategories = categories.filter((category) => category.type === CategoryTypes.DIRECT_MESSAGES && (!channel.team_id || category.team_id === channel.team_id));
 
             // Get all the categories in which channel exists
             const channelInCategories = categories.filter((category) => {

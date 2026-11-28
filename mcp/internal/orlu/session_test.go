@@ -22,7 +22,7 @@ func setup(t *testing.T) (*fakeorlu.Server, *Session) {
 
 func TestResolveChannelByChannelID(t *testing.T) {
 	_, s := setup(t)
-	ch, err := s.ResolveChannel(context.Background(), "c1")
+	ch, err := s.ResolveChannel(context.Background(), "c1", "")
 	if err != nil || ch.Id != "c1" {
 		t.Fatalf("ch=%v err=%v", ch, err)
 	}
@@ -30,7 +30,7 @@ func TestResolveChannelByChannelID(t *testing.T) {
 
 func TestResolveChannelByUserIDOpensDM(t *testing.T) {
 	f, s := setup(t)
-	ch, err := s.ResolveChannel(context.Background(), "u2")
+	ch, err := s.ResolveChannel(context.Background(), "u2", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,7 +44,7 @@ func TestResolveChannelByUserIDOpensDM(t *testing.T) {
 
 func TestResolveChannelUnknownID(t *testing.T) {
 	_, s := setup(t)
-	if _, err := s.ResolveChannel(context.Background(), "zzz"); err == nil {
+	if _, err := s.ResolveChannel(context.Background(), "zzz", ""); err == nil {
 		t.Fatal("expected error for unknown id")
 	}
 }
@@ -76,7 +76,7 @@ func TestSessionCachesChannelAndUser(t *testing.T) {
 func TestSessionUsesCallerToken(t *testing.T) {
 	f, s := setup(t)
 	ctx := context.Background()
-	_, _ = s.ResolveChannel(ctx, "u2")
+	_, _ = s.ResolveChannel(ctx, "u2", "")
 	_, _ = s.Teams(ctx)
 	reqs := f.Requests()
 	if len(reqs) == 0 {
@@ -99,6 +99,18 @@ func TestSessionLocation(t *testing.T) {
 		u := &model.User{Id: "u1", Timezone: model.StringMap{"useAutomaticTimezone": "true", "automaticTimezone": tz}}
 		if got := NewSession("http://x", "http://x", "t", u).Loc; got != time.UTC {
 			t.Fatalf("tz %q: Loc = %v", tz, got)
+		}
+	}
+}
+
+func TestResolveChannelByUserIDInTeam(t *testing.T) {
+	f, s := setup(t)
+	if _, err := s.ResolveChannel(context.Background(), "u2", "t1"); err != nil {
+		t.Fatal(err)
+	}
+	for _, r := range f.Requests() {
+		if r.Path == "/api/v4/channels/direct" && r.Query != "team_id=t1" {
+			t.Fatalf("query = %q", r.Query)
 		}
 	}
 }

@@ -145,10 +145,12 @@ func TestHydratePropertyValues(t *testing.T) {
 		assert.NotContains(t, valueFieldIDs(hydrated), otherField.ID)
 	})
 
-	t.Run("a DM has no team scope", func(t *testing.T) {
+	t.Run("a teamless DM has no team scope", func(t *testing.T) {
 		th := setupPropertyValuesTest(t)
-		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, th.BasicUser2.Id)
+		bot := th.CreateBot(t)
+		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, bot.UserId)
 		require.Nil(t, appErr)
+		require.Empty(t, dm.TeamId)
 
 		systemField := th.createField(t, string(model.PropertyFieldTargetLevelSystem), "", "system-attr")
 		teamField := th.createField(t, string(model.PropertyFieldTargetLevelTeam), th.BasicTeam.Id, "team-attr")
@@ -162,6 +164,23 @@ func TestHydratePropertyValues(t *testing.T) {
 
 		hydrated := th.prepare(t, post, th.groupID)
 		assert.ElementsMatch(t, []string{systemField.ID, dmField.ID}, valueFieldIDs(hydrated))
+	})
+
+	t.Run("a team DM takes its team's scope", func(t *testing.T) {
+		th := setupPropertyValuesTest(t)
+		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, th.BasicUser2.Id)
+		require.Nil(t, appErr)
+		require.Equal(t, th.BasicTeam.Id, dm.TeamId)
+
+		teamField := th.createField(t, string(model.PropertyFieldTargetLevelTeam), th.BasicTeam.Id, "team-attr")
+		dmField := th.createField(t, string(model.PropertyFieldTargetLevelChannel), dm.Id, "dm-attr")
+
+		post := th.post(t, dm)
+		th.setValue(t, post, teamField, `"t"`)
+		th.setValue(t, post, dmField, `"c"`)
+
+		hydrated := th.prepare(t, post, th.groupID)
+		assert.ElementsMatch(t, []string{teamField.ID, dmField.ID}, valueFieldIDs(hydrated))
 	})
 
 	t.Run("drops values whose field is deleted or is not a post field", func(t *testing.T) {

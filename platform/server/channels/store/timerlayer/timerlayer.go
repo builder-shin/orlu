@@ -1408,6 +1408,22 @@ func (s *TimerLayerChannelStore) AnalyticsTypeCount(teamID string, channelType m
 	return result, err
 }
 
+func (s *TimerLayerChannelStore) AssignTeamToDirectOrGroupChannel(channelID string, teamID string) error {
+	start := time.Now()
+
+	err := s.ChannelStore.AssignTeamToDirectOrGroupChannel(channelID, teamID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.AssignTeamToDirectOrGroupChannel", success, elapsed)
+	}
+	return err
+}
+
 func (s *TimerLayerChannelStore) Autocomplete(rctx request.CTX, userID string, term string, includeDeleted bool, isGuest bool) (model.ChannelListWithTeamData, error) {
 	start := time.Now()
 
@@ -2126,10 +2142,10 @@ func (s *TimerLayerChannelStore) GetDeletedByName(teamID string, name string) (*
 	return result, err
 }
 
-func (s *TimerLayerChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error) {
+func (s *TimerLayerChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, teamID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error) {
 	start := time.Now()
 
-	result, resultVar1, resultVar2, err := s.ChannelStore.GetDirectMessagesWithUnreadAndMentions(rctx, userID, userNotifyProps)
+	result, resultVar1, resultVar2, err := s.ChannelStore.GetDirectMessagesWithUnreadAndMentions(rctx, userID, teamID, userNotifyProps)
 
 	elapsed := float64(time.Since(start)) / float64(time.Second)
 	if s.Root.Metrics != nil {
@@ -2140,6 +2156,22 @@ func (s *TimerLayerChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx req
 		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.GetDirectMessagesWithUnreadAndMentions", success, elapsed)
 	}
 	return result, resultVar1, resultVar2, err
+}
+
+func (s *TimerLayerChannelStore) GetDirectOrGroupByName(teamID string, name string) (*model.Channel, error) {
+	start := time.Now()
+
+	result, err := s.ChannelStore.GetDirectOrGroupByName(teamID, name)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.GetDirectOrGroupByName", success, elapsed)
+	}
+	return result, err
 }
 
 func (s *TimerLayerChannelStore) GetFileCount(channelID string) (int64, error) {
@@ -2682,6 +2714,22 @@ func (s *TimerLayerChannelStore) GetTeamSpaceChannelsForUser(teamID string, user
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.GetTeamSpaceChannelsForUser", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerChannelStore) GetTeamlessDirectAndGroupChannels(afterID string, limit int) ([]*model.Channel, error) {
+	start := time.Now()
+
+	result, err := s.ChannelStore.GetTeamlessDirectAndGroupChannels(afterID, limit)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.GetTeamlessDirectAndGroupChannels", success, elapsed)
 	}
 	return result, err
 }

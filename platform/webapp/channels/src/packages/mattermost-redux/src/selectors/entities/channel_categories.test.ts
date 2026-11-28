@@ -809,6 +809,7 @@ describe('makeGetChannelIdsForCategory', () => {
                     [gmChannel1.id]: {},
                 },
             },
+            teams: {currentTeamId: 'team1'},
             general: {
                 config: {},
             },
@@ -834,6 +835,26 @@ describe('makeGetChannelIdsForCategory', () => {
             },
         },
     } as unknown as GlobalState;
+
+    test('filters custom category too', () => {
+        const getChannelIdsForCategory = Selectors.makeGetChannelIdsForCategory();
+        const team2Dm = {...dmChannel1, id: 'team2Dm', team_id: 'team2'};
+        const state = mergeObjects(baseState, {entities: {channels: {channels: {team2Dm}, myMembers: {team2Dm: {}}}}});
+
+        const customCategory = {
+            id: 'customCategory',
+            team_id: 'team1',
+            display_name: 'Custom',
+            type: CategoryTypes.CUSTOM,
+            sorting: CategorySorting.Manual,
+            channel_ids: [team2Dm.id, dmChannel1.id, channel1.id],
+            user_id: '',
+            muted: false,
+            collapsed: false,
+        };
+
+        expect(getChannelIdsForCategory(state, customCategory)).toEqual([dmChannel1.id, channel1.id]);
+    });
 
     test('should return sorted and filtered channels for favorites category', () => {
         const getChannelIdsForCategory = Selectors.makeGetChannelIdsForCategory();
@@ -1287,6 +1308,7 @@ describe('makeGetChannelsByCategory', () => {
 
     const baseState = {
         entities: {
+            teams: {currentTeamId: 'team1'},
             channelCategories: {
                 byId: {
                     favoritesCategory,
@@ -1930,66 +1952,35 @@ describe('makeGetSidebarCategoryNamesForTeam', () => {
     });
 });
 
-describe('makeFilterDMsOutsideCurrentTeam', () => {
-    const me = 'currentUser';
-    const teammate = 'teammate';
-    const outsider = 'outsider';
-    const bot = 'bot';
-
-    const dm = (userId: string) => ch({id: `dm_${userId}`, type: General.DM_CHANNEL, name: `${me}__${userId}`});
+describe('makeFilterDMsInOtherTeams', () => {
+    const dm = (id: string, teamId: string) => ch({id, type: General.DM_CHANNEL, team_id: teamId});
     const ids = (channels: Array<{id: string}>) => channels.map((c) => c.id);
-    const gmMixed = ch({id: 'gmMixed', type: General.GM_CHANNEL});
-    const gmOutside = ch({id: 'gmOutside', type: General.GM_CHANNEL});
-    const open = ch({id: 'open', type: General.OPEN_CHANNEL});
+    const state = {entities: {teams: {currentTeamId: 'team1'}}} as unknown as GlobalState;
 
-    const baseState = {
-        entities: {
-            general: {config: {RestrictDirectMessage: General.RESTRICT_DIRECT_MESSAGE_TEAM}},
-            teams: {currentTeamId: 'team1'},
-            channels: {currentChannelId: '', messageCounts: {}, myMembers: {}},
-            preferences: {myPreferences: {}},
-            users: {
-                currentUserId: me,
-                profiles: {[bot]: {id: bot, is_bot: true}},
-                profilesInTeam: {team1: new Set([me, teammate])},
-                profilesInChannel: {
-                    gmMixed: new Set([me, teammate, outsider]),
-                    gmOutside: new Set([me, outsider, 'outsider2']),
-                },
-            },
-        },
-    } as unknown as GlobalState;
+    const team1Dm = dm('team1Dm', 'team1');
+    const team2Dm = dm('team2Dm', 'team2');
+    const botDm = dm('botDm', '');
+    const team2Gm = ch({id: 'team2Gm', type: General.GM_CHANNEL, team_id: 'team2'});
+    const open = ch({id: 'open', type: General.OPEN_CHANNEL, team_id: 'team2'});
+    const all = [team1Dm, team2Dm, botDm, team2Gm, open];
 
-    const all = [dm(me), dm(teammate), dm(outsider), dm(bot), gmMixed, gmOutside, open];
+    test('hides DMs of other teams', () => {
+        const filter = Selectors.makeFilterDMsInOtherTeams();
 
-    test('should hide DMs and GMs with no member of the current team', () => {
-        const filter = Selectors.makeFilterDMsOutsideCurrentTeam();
-
-        expect(ids(filter(baseState, all, CategoryTypes.DIRECT_MESSAGES))).toEqual([`dm_${me}`, `dm_${teammate}`, `dm_${bot}`, 'gmMixed', 'open']);
+        expect(ids(filter(state, all))).toEqual(['team1Dm', 'botDm', 'open']);
     });
 
-    test('should keep unread and current DMs outside the team', () => {
-        const filter = Selectors.makeFilterDMsOutsideCurrentTeam();
-        const state = mergeObjects(baseState, {
-            entities: {
-                channels: {
-                    currentChannelId: 'gmOutside',
-                    messageCounts: {[`dm_${outsider}`]: {total: 2}},
-                    myMembers: {[`dm_${outsider}`]: {msg_count: 1, mention_count: 0}},
-                },
-            },
-        });
+    test('keeps teamless bot DM in every team', () => {
+        const filter = Selectors.makeFilterDMsInOtherTeams();
+        const team2State = {entities: {teams: {currentTeamId: 'team2'}}} as unknown as GlobalState;
 
-        expect(ids(filter(state, [dm(outsider), gmOutside], CategoryTypes.DIRECT_MESSAGES))).toEqual([`dm_${outsider}`, 'gmOutside']);
+        expect(ids(filter(team2State, all))).toEqual(['team2Dm', 'botDm', 'team2Gm', 'open']);
     });
 
-    test('should not filter when DMs are not restricted, in custom categories, or before team members load', () => {
-        const filter = Selectors.makeFilterDMsOutsideCurrentTeam();
-        const anyState = mergeObjects(baseState, {entities: {general: {config: {RestrictDirectMessage: General.RESTRICT_DIRECT_MESSAGE_ANY}}}});
-        const notLoaded = mergeObjects(baseState, {entities: {teams: {currentTeamId: 'team2'}}});
+    test('returns the same array when nothing is hidden', () => {
+        const filter = Selectors.makeFilterDMsInOtherTeams();
+        const visible = [team1Dm, botDm];
 
-        expect(filter(anyState, all, CategoryTypes.DIRECT_MESSAGES)).toBe(all);
-        expect(filter(baseState, all, CategoryTypes.CUSTOM)).toBe(all);
-        expect(filter(notLoaded, all, CategoryTypes.DIRECT_MESSAGES)).toBe(all);
+        expect(filter(state, visible)).toBe(visible);
     });
 });

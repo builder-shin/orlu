@@ -2335,9 +2335,15 @@ func (a *App) parseAndFetchChannelIdByNameFromInFilter(rctx request.CTX, channel
 			userIDs = append(userIDs, user.Id)
 		}
 
-		channel, err := a.GetGroupChannel(rctx, userIDs)
-		if err != nil {
-			return nil, err
+		var channel *model.Channel
+		var gErr *model.AppError
+		if teamID == "" {
+			channel, gErr = a.GetGroupChannel(rctx, userIDs)
+		} else {
+			channel, gErr = a.GetGroupChannelInTeam(rctx, teamID, userIDs)
+		}
+		if gErr != nil {
+			return nil, gErr
 		}
 		return channel, nil
 	}
@@ -2347,9 +2353,15 @@ func (a *App) parseAndFetchChannelIdByNameFromInFilter(rctx request.CTX, channel
 		if err != nil {
 			return nil, err
 		}
-		channel, err := a.GetOrCreateDirectChannel(rctx, userID, user.Id)
-		if err != nil {
-			return nil, err
+		var channel *model.Channel
+		var appErr *model.AppError
+		if teamID == "" {
+			channel, appErr = a.GetOrCreateDirectChannel(rctx, userID, user.Id)
+		} else {
+			channel, appErr = a.GetOrCreateDirectChannelInTeam(rctx, teamID, userID, user.Id)
+		}
+		if appErr != nil {
+			return nil, appErr
 		}
 		return channel, nil
 	}

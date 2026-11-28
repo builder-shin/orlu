@@ -500,6 +500,11 @@
     "description": "API error when creating a direct message channel with a remote user (from another Mattermost server via shared channels) is not allowed."
   },
   {
+    "id": "api.channel.create_channel.direct_channel.team_member.app_error",
+    "translation": "All participants must be members of this team.",
+    "description": "API error when a direct or group message is requested for a team that not all participants belong to."
+  },
+  {
     "id": "api.channel.create_channel.direct_channel.team_restricted_error",
     "translation": "A direct channel cannot be created between these users because they do not share a team in common.",
     "description": "API error when a direct message channel cannot be created because the two users do not share any team."

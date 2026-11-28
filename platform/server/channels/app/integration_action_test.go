@@ -345,12 +345,16 @@ func TestPostAction(t *testing.T) {
 		}},
 		{"direct channel", func(th *TestHelper) *model.Channel {
 			user1 := th.CreateUser(t)
+			// team DMs are read-only unless every member is in the channel's team
+			th.LinkUserToTeam(t, user1, th.BasicTeam)
 
 			return th.CreateDmChannel(t, user1)
 		}},
 		{"group channel", func(th *TestHelper) *model.Channel {
 			user1 := th.CreateUser(t)
 			user2 := th.CreateUser(t)
+			th.LinkUserToTeam(t, user1, th.BasicTeam)
+			th.LinkUserToTeam(t, user2, th.BasicTeam)
 
 			return th.CreateGroupChannel(t, user1, user2)
 		}},
@@ -375,13 +379,9 @@ func TestPostAction(t *testing.T) {
 				assert.Equal(t, th.BasicUser.Username, request.UserName)
 				assert.Equal(t, channel.Id, request.ChannelId)
 				assert.Equal(t, channel.Name, request.ChannelName)
-				if channel.Type == model.ChannelTypeDirect || channel.Type == model.ChannelTypeGroup {
-					assert.Empty(t, request.TeamId)
-					assert.Empty(t, request.TeamName)
-				} else {
-					assert.Equal(t, th.BasicTeam.Id, request.TeamId)
-					assert.Equal(t, th.BasicTeam.Name, request.TeamName)
-				}
+				// DMs and GMs are scoped to a team, so the request carries it like any other channel
+				assert.Equal(t, th.BasicTeam.Id, request.TeamId)
+				assert.Equal(t, th.BasicTeam.Name, request.TeamName)
 				assert.True(t, request.TriggerId != "")
 				if request.Type == model.PostActionTypeSelect {
 					if selectedOption, ok := request.Context["selected_option"]; ok {

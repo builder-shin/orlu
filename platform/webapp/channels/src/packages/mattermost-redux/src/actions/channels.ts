@@ -114,7 +114,7 @@ export function createDirectChannel(userId: string, otherUserId: string): Action
 
         let created;
         try {
-            created = await Client4.createDirectChannel([userId, otherUserId]);
+            created = await Client4.createDirectChannel([userId, otherUserId], getCurrentTeamId(getState()));
         } catch (error) {
             forceLogoutIfNecessary(error, dispatch, getState);
             dispatch({type: ChannelTypes.CREATE_CHANNEL_FAILURE, error});
@@ -192,7 +192,7 @@ export function createGroupChannel(userIds: string[]): ActionFuncAsync<Channel> 
 
         let created;
         try {
-            created = await Client4.createGroupChannel(userIds);
+            created = await Client4.createGroupChannel(userIds, getCurrentTeamId(getState()));
         } catch (error) {
             forceLogoutIfNecessary(error, dispatch, getState);
             dispatch({type: ChannelTypes.CREATE_CHANNEL_FAILURE, error});
@@ -758,7 +758,7 @@ export function readAllMessages(userId: string): ActionFuncAsync {
     return async (dispatch, getState) => {
         let response;
         try {
-            response = await Client4.markAllMessagesAsRead(userId);
+            response = await Client4.markAllMessagesAsRead(userId, getCurrentTeamId(getState()));
         } catch (error) {
             forceLogoutIfNecessary(error, dispatch, getState);
             dispatch(logError(error));
@@ -1508,11 +1508,11 @@ export function fetchMissingChannels(channelIDs: string[], asContentReviewer = f
     };
 }
 
-export function fetchIsRestrictedDM(channelId: string) {
+export function fetchIsRestrictedDM(channelId: string, teamId?: string) {
     return bindClientFunc({
         clientFunc: async () => {
             const teams = (await Client4.getGroupMessageMembersCommonTeams(channelId)).data;
-            return {channelId, isRestricted: teams.length === 0};
+            return {channelId, isRestricted: teamId ? !teams.some((t) => t.id === teamId) : teams.length === 0};
         },
         onSuccess: ChannelTypes.RECEIVED_IS_DM_RESTRICTED,
     });

@@ -144,7 +144,8 @@ func (s *Session) Teams(ctx context.Context) ([]*model.Team, error) {
 }
 
 // ResolveChannel은 채널 ID를 채널로 바꾼다. 채널이 아니라 사용자 ID이면 그 사람과의 DM 채널을 돌려준다.
-func (s *Session) ResolveChannel(ctx context.Context, id string) (*model.Channel, error) {
+// teamID가 있으면 그 팀의 DM을, 없으면 서버가 고른 기본 팀의 DM을 연다.
+func (s *Session) ResolveChannel(ctx context.Context, id, teamID string) (*model.Channel, error) {
 	ch, chErr := s.Channel(ctx, id)
 	if chErr == nil {
 		return ch, nil
@@ -155,7 +156,12 @@ func (s *Session) ResolveChannel(ctx context.Context, id string) (*model.Channel
 	if _, err := s.User(ctx, id); err != nil {
 		return nil, chErr
 	}
-	ch, _, err := s.Client.CreateDirectChannel(ctx, s.Me.Id, id)
+	var err error
+	if teamID != "" {
+		ch, _, err = s.Client.CreateDirectChannelInTeam(ctx, teamID, s.Me.Id, id)
+	} else {
+		ch, _, err = s.Client.CreateDirectChannel(ctx, s.Me.Id, id)
+	}
 	if err != nil {
 		return nil, err
 	}

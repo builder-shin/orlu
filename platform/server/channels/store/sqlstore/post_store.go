@@ -633,7 +633,7 @@ func (s *SqlPostStore) buildFlaggedPostTeamFilterClause(teamId string, queryPara
 		return "", queryParams
 	}
 
-	return "AND B.TeamId = ? OR B.TeamId = ''", append(queryParams, teamId)
+	return "AND (B.TeamId = ? OR B.TeamId = '')", append(queryParams, teamId)
 }
 
 func (s *SqlPostStore) buildFlaggedPostChannelFilterClause(channelId string, queryParams []any) (string, []any) {
@@ -2842,7 +2842,8 @@ func (s *SqlPostStore) GetParentsForExportAfter(limit int, afterId string, inclu
 	// index scan it has always used.
 	needsScopeJoin := teamNameFilter != "" || channelNameFilter != ""
 
-	excludeDeletedCond := sq.And{sq.Eq{"Teams.DeleteAt": 0}}
+	// DMs/GMs carry a team id but are exported as direct posts, not team posts.
+	excludeDeletedCond := sq.And{sq.Eq{"Teams.DeleteAt": 0}, sq.NotEq{"Channels.Type": []model.ChannelType{model.ChannelTypeDirect, model.ChannelTypeGroup}}}
 	if !includeArchivedChannel {
 		excludeDeletedCond = append(excludeDeletedCond, sq.Eq{"Channels.DeleteAt": 0})
 	}

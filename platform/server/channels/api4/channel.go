@@ -770,8 +770,9 @@ func restoreChannel(c *Context, w http.ResponseWriter, r *http.Request) {
 	defer c.LogAuditRec(auditRec)
 	auditRec.AddEventPriorState(channel)
 
-	if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), teamId, model.PermissionManageTeam) &&
-		!c.App.SessionHasPermissionTo(*c.AppContext.Session(), model.PermissionSysconsoleWriteUserManagementChannels) {
+	// DMs/GMs carry a team id but team admins get no rights over them.
+	teamAdminOk := !channel.IsGroupOrDirect() && c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), teamId, model.PermissionManageTeam)
+	if !teamAdminOk && !c.App.SessionHasPermissionTo(*c.AppContext.Session(), model.PermissionSysconsoleWriteUserManagementChannels) {
 		c.SetPermissionError(model.PermissionManageTeam)
 		return
 	}
@@ -790,6 +791,24 @@ func restoreChannel(c *Context, w http.ResponseWriter, r *http.Request) {
 	if err := json.NewEncoder(w).Encode(channel); err != nil {
 		c.Logger.Warn("Error while writing response", mlog.Err(err))
 	}
+}
+
+// getDMTeamID reads the optional team_id query parameter of the DM/GM creation endpoints.
+// It returns "" when absent, otherwise checks the id format and that the session can view the team.
+func getDMTeamID(c *Context, r *http.Request) (string, bool) {
+	teamID := r.URL.Query().Get("team_id")
+	if teamID == "" {
+		return "", true
+	}
+	if !model.IsValidId(teamID) {
+		c.SetInvalidURLParam("team_id")
+		return "", false
+	}
+	if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), teamID, model.PermissionViewTeam) {
+		c.SetPermissionError(model.PermissionViewTeam)
+		return "", false
+	}
+	return teamID, true
 }
 
 func createDirectChannel(c *Context, w http.ResponseWriter, r *http.Request) {
@@ -852,7 +871,17 @@ func createDirectChannel(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	sc, appErr := c.App.GetOrCreateDirectChannel(c.AppContext, userIds[0], userIds[1])
+	teamID, ok := getDMTeamID(c, r)
+	if !ok {
+		return
+	}
+
+	var sc *model.Channel
+	if teamID == "" {
+		sc, appErr = c.App.GetOrCreateDirectChannel(c.AppContext, userIds[0], userIds[1])
+	} else {
+		sc, appErr = c.App.GetOrCreateDirectChannelInTeam(c.AppContext, teamID, userIds[0], userIds[1])
+	}
 	if appErr != nil {
 		c.Err = appErr
 		return
@@ -888,7 +917,13 @@ func readAllMessages(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	times, err := c.App.MarkAllDirectAndGroupMessagesViewed(c.AppContext, c.Params.UserId, c.AppContext.Session().Id, c.App.IsCRTEnabledForUser(c.AppContext, c.Params.UserId))
+	teamID := r.URL.Query().Get("team_id")
+	if teamID != "" && !model.IsValidId(teamID) {
+		c.SetInvalidURLParam("team_id")
+		return
+	}
+
+	times, err := c.App.MarkAllDirectAndGroupMessagesViewed(c.AppContext, c.Params.UserId, teamID, c.AppContext.Session().Id, c.App.IsCRTEnabledForUser(c.AppContext, c.Params.UserId))
 	if err != nil {
 		c.Err = err
 		return
@@ -978,7 +1013,18 @@ func createGroupChannel(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	groupChannel, appErr := c.App.CreateGroupChannel(c.AppContext, userIds, c.AppContext.Session().UserId)
+	teamID, ok := getDMTeamID(c, r)
+	if !ok {
+		return
+	}
+
+	var groupChannel *model.Channel
+	var appErr *model.AppError
+	if teamID == "" {
+		groupChannel, appErr = c.App.CreateGroupChannel(c.AppContext, userIds, c.AppContext.Session().UserId)
+	} else {
+		groupChannel, appErr = c.App.CreateGroupChannelInTeam(c.AppContext, teamID, userIds, c.AppContext.Session().UserId)
+	}
 	if appErr != nil {
 		c.Err = appErr
 		return
@@ -1970,8 +2016,8 @@ func getChannelByName(c *Context, w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	} else {
-		// allows team admins to access private channel
-		if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), channel.TeamId, model.PermissionManageTeam) {
+		// allows team admins to access private channel, but not DMs/GMs, which carry a team id too
+		if channel.IsGroupOrDirect() || !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), channel.TeamId, model.PermissionManageTeam) {
 			if ok, _ := c.App.SessionHasPermissionToChannel(c.AppContext, *c.AppContext.Session(), channel.Id, model.PermissionReadChannel); !ok {
 				if served := serveDiscoverableNonMember(c, w, channel); served {
 					return
@@ -2014,8 +2060,8 @@ func getChannelByNameForTeamName(c *Context, w http.ResponseWriter, r *http.Requ
 			return
 		}
 	} else if !channelOk {
-		// allows team admins to access private channel
-		if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), channel.TeamId, model.PermissionManageTeam) {
+		// allows team admins to access private channel, but not DMs/GMs, which carry a team id too
+		if channel.IsGroupOrDirect() || !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), channel.TeamId, model.PermissionManageTeam) {
 			if served := serveDiscoverableNonMember(c, w, channel); served {
 				return
 			}

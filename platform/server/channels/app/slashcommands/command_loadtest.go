@@ -440,7 +440,16 @@ func (*LoadTestProvider) DMsCommand(a *app.App, rctx request.CTX, args *model.Co
 		}
 	}
 
-	channel, err := a.GetOrCreateDirectChannel(rctx, args.UserId, user.Id)
+	var channel *model.Channel
+	var dmErr *model.AppError
+	if args.TeamId == "" {
+		channel, dmErr = a.GetOrCreateDirectChannel(rctx, args.UserId, user.Id)
+	} else {
+		channel, dmErr = a.GetOrCreateDirectChannelInTeam(rctx, args.TeamId, args.UserId, user.Id)
+	}
+	if dmErr != nil {
+		return &model.CommandResponse{Text: "Failed to add DMs: " + dmErr.Error(), ResponseType: model.CommandResponseTypeEphemeral}, dmErr
+	}
 
 	postCreator := NewAutoPostCreator(a, channel.Id, args.UserId)
 	postCreator.CreateTime = time

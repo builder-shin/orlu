@@ -17,6 +17,36 @@ describe('Client4', () => {
         nock.restore();
     });
 
+    describe('markAllMessagesAsRead', () => {
+        let client: Client4;
+
+        beforeEach(() => {
+            client = new Client4();
+            client.setUrl('http://mattermost.example.com');
+        });
+
+        test('should send team_id when given', async () => {
+            const scope = nock('http://mattermost.example.com').
+                put('/api/v4/channels/members/user1/direct/read').
+                query({team_id: 'team1'}).
+                reply(200, {status: 'OK', last_viewed_at_times: {}});
+
+            await client.markAllMessagesAsRead('user1', 'team1');
+
+            expect(scope.isDone()).toBe(true);
+        });
+
+        test('should not send a query without team_id', async () => {
+            const scope = nock('http://mattermost.example.com').
+                put('/api/v4/channels/members/user1/direct/read').
+                reply(200, {status: 'OK', last_viewed_at_times: {}});
+
+            await client.markAllMessagesAsRead('user1');
+
+            expect(scope.isDone()).toBe(true);
+        });
+    });
+
     describe('property field routes', () => {
         let client: Client4;
 

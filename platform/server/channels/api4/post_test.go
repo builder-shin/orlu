@@ -2587,11 +2587,14 @@ func TestUpdateOthersPostInDirectMessageChannel(t *testing.T) {
 	mainHelper.Parallel(t)
 
 	// This test checks that a sysadmin with the "EDIT_OTHERS_POSTS" permission can edit someone else's post in a
-	// channel without a team (DM/GM). This indirectly checks for the proper cascading all the way to system-wide roles
-	// on the user object of permissions based on a post in a channel with no team ID.
+	// DM/GM. DMs/GMs carry a team id but skip team roles, so this indirectly checks for the proper cascading all the
+	// way to system-wide roles on the user object.
 	th := Setup(t).InitBasic(t)
 
+	// Both members must be on the DM's team, or the DM is read-only.
+	th.LinkUserToTeam(t, th.SystemAdminUser, th.BasicTeam)
 	dmChannel := th.CreateDmChannel(t, th.SystemAdminUser)
+	require.Equal(t, th.BasicTeam.Id, dmChannel.TeamId)
 
 	post := &model.Post{
 		Message:       "asd",
@@ -6791,6 +6794,7 @@ func TestPostGetInfo(t *testing.T) {
 	require.NoError(t, err)
 
 	user3 := th.CreateUser(t)
+	th.LinkUserToTeam(t, user3, th.BasicTeam) // keep the team GM writable
 	gmChannel, _, err := client.CreateGroupChannel(context.Background(), []string{th.BasicUser.Id, th.BasicUser2.Id, user3.Id})
 	require.NoError(t, err)
 	gmPost, _, err := client.CreatePost(context.Background(), &model.Post{ChannelId: gmChannel.Id})

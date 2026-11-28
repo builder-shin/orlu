@@ -32,6 +32,7 @@ type readChannelInput struct {
 	ChannelID      string `json:"channel_id" jsonschema:"Channel ID, or a user ID to read your DM with that user."`
 	Limit          int    `json:"limit,omitempty" jsonschema:"Messages per page, 1-100. Default 100."`
 	Cursor         string `json:"cursor,omitempty" jsonschema:"next_cursor from a previous response."`
+	TeamID         string `json:"team_id,omitempty" jsonschema:"Team for the direct message. Defaults to the earliest team you share. Only used when channel_id is a user ID."`
 	Oldest         string `json:"oldest,omitempty" jsonschema:"Only messages created at or after this Unix timestamp in seconds."`
 	ResponseFormat string `json:"response_format,omitempty" jsonschema:"'detailed' (default) or 'concise'."`
 }
@@ -115,7 +116,11 @@ func readChannel(ctx context.Context, sess *orlu.Session, in readChannelInput) (
 	if in.ChannelID == "" {
 		return "", errors.New("channel_id is required")
 	}
-	if err := checkIDs("channel_id", in.ChannelID); err != nil {
+	if err := checkIDs("channel_id", in.ChannelID, "team_id", in.TeamID); err != nil {
+		return "", err
+	}
+	teamID, err := dmTeamID(ctx, sess, in.TeamID)
+	if err != nil {
 		return "", err
 	}
 	page, err := decodeCursor(in.Cursor)
@@ -124,7 +129,7 @@ func readChannel(ctx context.Context, sess *orlu.Session, in readChannelInput) (
 	}
 	limit := clamp(in.Limit, 100, 100)
 	detailed := in.ResponseFormat != "concise"
-	ch, err := sess.ResolveChannel(ctx, in.ChannelID)
+	ch, err := sess.ResolveChannel(ctx, in.ChannelID, teamID)
 	if err != nil {
 		return "", err
 	}

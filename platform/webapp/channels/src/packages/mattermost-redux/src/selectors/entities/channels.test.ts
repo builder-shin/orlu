@@ -239,6 +239,100 @@ describe('Selectors.Channels.getMyChannels', () => {
     });
 });
 
+describe('team scoped direct channels', () => {
+    const me = TestHelper.fakeUserWithId();
+    const other = TestHelper.fakeUserWithId();
+    const botUser = TestHelper.fakeUserWithId();
+
+    // 같은 사용자 쌍의 DM이 팀마다 같은 이름으로 존재한다.
+    const name = getDirectChannelName(me.id, other.id);
+    const dm = (id: string, teamId: string, channelName = name) => ({
+        ...TestHelper.fakeChannelWithId(teamId),
+        id,
+        type: General.DM_CHANNEL as 'D',
+        name: channelName,
+        display_name: '',
+    });
+    const team1Dm = dm('team1Dm', 'team1');
+    const team2Dm = dm('team2Dm', 'team2');
+    const botDm = dm('botDm', '', getDirectChannelName(me.id, botUser.id));
+    const team1Gm = {...dm('team1Gm', 'team1', 'gm'), type: General.GM_CHANNEL as 'G', display_name: 'a, b'};
+    const open1 = {...TestHelper.fakeChannelWithId('team1'), id: 'open1', type: General.OPEN_CHANNEL as 'O'};
+
+    const state = deepFreezeAndThrowOnMutation({
+        entities: {
+            users: {
+                currentUserId: me.id,
+                profiles: {[me.id]: me, [other.id]: other, [botUser.id]: botUser},
+                statuses: {},
+                profilesInChannel: {
+                    team1Dm: new Set([me.id, other.id]),
+                    team2Dm: new Set([me.id, other.id]),
+                    botDm: new Set([me.id, botUser.id]),
+                    team1Gm: new Set([me.id, other.id, botUser.id]),
+                },
+            },
+            teams: {currentTeamId: 'team1'},
+            channels: {
+                channels: {team1Dm, team2Dm, botDm, team1Gm, open1},
+                channelsInTeam: {
+                    team1: new Set(['open1', 'team1Dm', 'team1Gm']),
+                    team2: new Set(['team2Dm']),
+                    '': new Set(['botDm']),
+                },
+                myMembers: {open1: {}, team1Dm: {}, team2Dm: {}, botDm: {}, team1Gm: {}},
+            },
+            preferences: {myPreferences: {}},
+            general: {config: {}},
+        },
+    });
+
+    it('getDirectChannelsSet returns current team and teamless DMs only', () => {
+        expect(Array.from(Selectors.getDirectChannelsSet(state)).sort()).toEqual(['botDm', 'team1Dm', 'team1Gm']);
+    });
+
+    it('keeps O/P only in the team channel set', () => {
+        expect(Array.from(Selectors.getChannelSetInCurrentTeam(state))).toEqual(['open1']);
+        expect(Object.keys(Selectors.getChannelsNameMapInCurrentTeam(state))).toEqual([open1.name]);
+    });
+
+    it('getMyChannels has no duplicates and DM display names', () => {
+        const mine = Selectors.getMyChannels(state);
+
+        expect(mine.map((c) => c.id).sort()).toEqual(['botDm', 'open1', 'team1Dm', 'team1Gm']);
+        expect(mine.find((c) => c.id === 'team1Dm')?.display_name).toBe(other.username);
+        expect(mine.find((c) => c.id === 'botDm')?.display_name).toBe(botUser.username);
+    });
+
+    it('getAllDmChannels keeps same-name DMs of different teams apart', () => {
+        const all = Selectors.getAllDmChannels(state);
+
+        expect(all.team1Dm).toBeDefined();
+        expect(all.team2Dm).toBeDefined();
+    });
+
+    it('getTeamsUnreadStatuses counts team DM toward its team', () => {
+        const unreadMember = {mention_count: 2, msg_count: 1, notify_props: {mark_unread: 'all'}};
+        const unreadState = mergeObjects(state, {
+            entities: {
+                threads: {counts: {}},
+                teams: {myMembers: {}, teams: {team1: {id: 'team1', delete_at: 0}, team2: {id: 'team2', delete_at: 0}}},
+                channels: {
+                    messageCounts: {team2Dm: {total: 5}, botDm: {total: 5}},
+                    myMembers: {team2Dm: unreadMember, botDm: unreadMember},
+                },
+            },
+        });
+
+        const [unreadTeams, mentions] = Selectors.getTeamsUnreadStatuses(unreadState);
+
+        expect(unreadTeams.has('team2')).toBe(true);
+        expect(mentions.get('team2')).toBe(2);
+        expect(unreadTeams.has('team1')).toBe(false);
+        expect(unreadTeams.has('')).toBe(false);
+    });
+});
+
 describe('Selectors.Channels.getMembersInCurrentChannel', () => {
     const channel1 = TestHelper.fakeChannelWithId('');
 
@@ -542,6 +636,44 @@ describe('Selectors.Channels.getChannelByName', () => {
 
     it('return undefined if no channel matches by name', () => {
         expect(Selectors.getChannelByName(testState, 'noChannel')).toEqual(undefined);
+    });
+});
+
+describe('Selectors.Channels.getDirectOrGroupChannelByName', () => {
+    const dmName = 'u1__u2';
+    const make = (id: string, teamId: string, type: Channel['type'] = 'D') => ({
+        ...TestHelper.fakeChannelWithId(teamId),
+        id,
+        name: dmName,
+        type,
+    });
+    const stateWith = (...chs: Channel[]) => ({
+        entities: {channels: {channels: Object.fromEntries(chs.map((c) => [c.id, c]))}},
+    } as unknown as GlobalState);
+
+    it('returns the channel of the requested team', () => {
+        const state = stateWith(make('a', 'team1'), make('b', 'team2'));
+        expect(Selectors.getDirectOrGroupChannelByName(state, dmName, 'team2')?.id).toBe('b');
+    });
+
+    it('returns a teamless (bot) DM when there is no team channel', () => {
+        const state = stateWith(make('a', 'team1'), make('c', ''));
+        expect(Selectors.getDirectOrGroupChannelByName(state, dmName, 'team2')?.id).toBe('c');
+    });
+
+    it('prefers the team channel over the teamless one', () => {
+        const state = stateWith(make('c', ''), make('b', 'team2'));
+        expect(Selectors.getDirectOrGroupChannelByName(state, dmName, 'team2')?.id).toBe('b');
+    });
+
+    it('returns undefined when only another team has it, and ignores non DM/GM types', () => {
+        expect(Selectors.getDirectOrGroupChannelByName(stateWith(make('a', 'team1')), dmName, 'team2')).toBeUndefined();
+        expect(Selectors.getDirectOrGroupChannelByName(stateWith(make('o', 'team2', 'O')), dmName, 'team2')).toBeUndefined();
+    });
+
+    it('matches only teamless channels when teamId is empty', () => {
+        const state = stateWith(make('a', 'team1'), make('c', ''), make('g', '', 'G'));
+        expect(Selectors.getDirectOrGroupChannelByName(state, dmName, '')?.id).toBe('c');
     });
 });
 
@@ -997,6 +1129,7 @@ describe('Selectors.Channels.getGroupChannels', () => {
                     [channel5.id]: new Set([user.id, user2.id, user3.id]),
                 },
             },
+            teams: {currentTeamId: team1.id},
             channels: {
                 channels,
                 channelsInTeam,
@@ -1026,7 +1159,9 @@ describe('Selectors.Channels.getChannelIdsInCurrentTeam', () => {
     const channel2 = TestHelper.fakeChannelWithId(team1.id);
     const channel3 = TestHelper.fakeChannelWithId(team2.id);
     const channel4 = TestHelper.fakeChannelWithId(team2.id);
-    const channel5 = TestHelper.fakeChannelWithId('');
+    const channel5 = {...TestHelper.fakeChannelWithId(''), type: General.DM_CHANNEL};
+
+    const channels = Object.fromEntries([channel1, channel2, channel3, channel4, channel5].map((c) => [c.id, c]));
 
     const channelsInTeam = {
         [team1.id]: new Set([channel1.id, channel2.id]),
@@ -1040,6 +1175,7 @@ describe('Selectors.Channels.getChannelIdsInCurrentTeam', () => {
                 currentTeamId: team1.id,
             },
             channels: {
+                channels,
                 channelsInTeam,
             },
         },
@@ -1082,7 +1218,9 @@ describe('Selectors.Channels.getChannelIdsForCurrentTeam', () => {
     const channel2 = TestHelper.fakeChannelWithId(team1.id);
     const channel3 = TestHelper.fakeChannelWithId(team2.id);
     const channel4 = TestHelper.fakeChannelWithId(team2.id);
-    const channel5 = TestHelper.fakeChannelWithId('');
+    const channel5 = {...TestHelper.fakeChannelWithId(''), type: General.DM_CHANNEL};
+
+    const channels = Object.fromEntries([channel1, channel2, channel3, channel4, channel5].map((c) => [c.id, c]));
 
     const channelsInTeam = {
         [team1.id]: new Set([channel1.id, channel2.id]),
@@ -1096,6 +1234,7 @@ describe('Selectors.Channels.getChannelIdsForCurrentTeam', () => {
                 currentTeamId: team1.id,
             },
             channels: {
+                channels,
                 channelsInTeam,
             },
         },
@@ -1293,6 +1432,7 @@ describe('Selectors.Channels.getChannelsWithUserProfiles', () => {
 
     const baseState = deepFreezeAndThrowOnMutation({
         entities: {
+            teams: {currentTeamId: team1.id},
             channels: {
                 channels,
                 channelsInTeam,
@@ -1629,6 +1769,7 @@ describe('Selectors.Channels.getDirectAndGroupChannels', () => {
 
     const testState = deepFreezeAndThrowOnMutation({
         entities: {
+            teams: {currentTeamId: 'team1'},
             users: {
                 currentUserId: user1.id,
                 profiles,
@@ -1677,6 +1818,21 @@ describe('Selectors.Channels.getDirectAndGroupChannels', () => {
             {...channel2, display_name: user2.username},
             {...channel3, display_name: user3.username},
         ]);
+    });
+
+    it('skips direct and group channels of other teams', () => {
+        const teamDm = {...channel2, id: 'teamDm', team_id: 'team1'};
+        const otherTeamDm = {...channel2, id: 'otherTeamDm', team_id: 'team2'};
+        const state = mergeObjects(testState, {
+            entities: {
+                channels: {channels: {teamDm, otherTeamDm}},
+                users: {profilesInChannel: {teamDm: new Set([user1.id, user2.id]), otherTeamDm: new Set([user1.id, user2.id])}},
+            },
+        });
+
+        const ids = Selectors.getDirectAndGroupChannels(state).map((c) => c.id);
+        expect(ids).toContain('teamDm');
+        expect(ids).not.toContain('otherTeamDm');
     });
 
     it('will not error out on undefined channels', () => {
@@ -2294,7 +2450,7 @@ describe('Selectors.Channels.getUnreadStatus', () => {
     const channelB = {id: 'channelB', name: 'channelB', team_id: 'team1', delete_at: 0};
 
     const dmChannel = {id: 'dmChannel', name: 'user1__user2', team_id: '', delete_at: 0, type: General.DM_CHANNEL};
-    const gmChannel = {id: 'gmChannel', name: 'gmChannel', team_id: 'team1', delete_at: 0, type: General.GM_CHANNEL};
+    const gmChannel = {id: 'gmChannel', name: 'gmChannel', team_id: '', delete_at: 0, type: General.GM_CHANNEL};
 
     test('should return the correct number of messages and mentions from channels on the current team', () => {
         const myMemberA = {mention_count: 2, msg_count: 3, notify_props: {mark_unread: 'all'}};
@@ -2536,7 +2692,7 @@ describe('Selectors.Channels.getUnreadStatus', () => {
     const channelC = {id: 'channelC', name: 'channelC', team_id: 'team2', delete_at: 0};
 
     const dmChannel = {id: 'dmChannel', name: 'user1__user2', team_id: '', delete_at: 0, type: General.DM_CHANNEL};
-    const gmChannel = {id: 'gmChannel', name: 'gmChannel', team_id: 'team1', delete_at: 0, type: General.GM_CHANNEL};
+    const gmChannel = {id: 'gmChannel', name: 'gmChannel', team_id: '', delete_at: 0, type: General.GM_CHANNEL};
 
     test('should unread and mentions correctly for channels across teams', () => {
         const myMemberA = {mention_count: 2, msg_count: 3, notify_props: {mark_unread: 'all'}};

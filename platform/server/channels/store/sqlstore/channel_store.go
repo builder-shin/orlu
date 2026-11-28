@@ -730,7 +730,6 @@ func (s SqlChannelStore) SaveDirectChannel(rctx request.CTX, directChannel *mode
 	}
 	defer finalizeTransactionX(transaction, &err)
 
-	directChannel.TeamId = ""
 	newChannel, err := s.saveChannelT(transaction, directChannel, 0)
 	if err != nil {
 		return newChannel, err
@@ -1719,6 +1718,80 @@ func (s SqlChannelStore) getByName(teamId string, name string, includeDeleted bo
 	return &channel, nil
 }
 
+// GetDirectOrGroupByName finds a DM/GM by name in exactly the given team (no fallback to the empty team).
+func (s SqlChannelStore) GetDirectOrGroupByName(teamID, name string) (*model.Channel, error) {
+	channel := model.Channel{}
+	query := s.tableSelectQuery.Where(sq.Eq{
+		"Name":     name,
+		"TeamId":   teamID,
+		"Type":     []model.ChannelType{model.ChannelTypeDirect, model.ChannelTypeGroup},
+		"DeleteAt": 0,
+	})
+	if err := s.GetReplica().GetBuilder(&channel, query); err != nil {
+		if err == sql.ErrNoRows {
+			return nil, store.NewErrNotFound("Channel", fmt.Sprintf("TeamId=%s&Name=%s", teamID, name))
+		}
+		return nil, errors.Wrapf(err, "failed to find direct or group channel with TeamId=%s and Name=%s", teamID, name)
+	}
+	return &channel, nil
+}
+
+func (s SqlChannelStore) GetTeamlessDirectAndGroupChannels(afterID string, limit int) ([]*model.Channel, error) {
+	channels := []*model.Channel{}
+	query := s.tableSelectQuery.
+		Where(sq.Eq{"TeamId": "", "Type": []model.ChannelType{model.ChannelTypeDirect, model.ChannelTypeGroup}}).
+		Where(sq.Gt{"Id": afterID}).
+		OrderBy("Id").
+		Limit(uint64(limit))
+	if err := s.GetReplica().SelectBuilder(&channels, query); err != nil {
+		return nil, errors.Wrapf(err, "failed to get teamless direct and group channels after id=%s", afterID)
+	}
+	return channels, nil
+}
+
+// AssignTeamToDirectOrGroupChannel is a no-op when the channel is not a teamless DM/GM.
+func (s SqlChannelStore) AssignTeamToDirectOrGroupChannel(channelID, teamID string) (err error) {
+	transaction, err := s.GetMaster().Begin()
+	if err != nil {
+		return errors.Wrap(err, "begin_transaction")
+	}
+	defer finalizeTransactionX(transaction, &err)
+
+	res, err := transaction.Exec(`UPDATE Channels SET TeamId = ?, UpdateAt = ?
+		WHERE Id = ? AND TeamId = '' AND Type IN (?, ?)`,
+		teamID, model.GetMillis(), channelID, model.ChannelTypeDirect, model.ChannelTypeGroup)
+	if err != nil {
+		if IsUniqueConstraintError(err, []string{"Name", "channels_name_teamid_key"}) {
+			return store.NewErrConflict("Channel", err, "id="+channelID+", teamId="+teamID)
+		}
+		return errors.Wrapf(err, "failed to set team of channel id=%s", channelID)
+	}
+	count, err := res.RowsAffected()
+	if err != nil {
+		return errors.Wrap(err, "failed to get rows affected")
+	}
+	if count == 0 {
+		return nil
+	}
+
+	if _, err = transaction.Exec(`UPDATE Threads SET ThreadTeamId = ? WHERE ChannelId = ?`, teamID, channelID); err != nil {
+		return errors.Wrapf(err, "failed to set thread team of channel id=%s", channelID)
+	}
+
+	if _, err = transaction.Exec(`DELETE FROM SidebarChannels
+		USING SidebarCategories
+		WHERE SidebarChannels.CategoryId = SidebarCategories.Id
+			AND SidebarChannels.ChannelId = ?
+			AND SidebarCategories.TeamId != ?`, channelID, teamID); err != nil {
+		return errors.Wrapf(err, "failed to delete other-team sidebar channels of channel id=%s", channelID)
+	}
+
+	if err = transaction.Commit(); err != nil {
+		return errors.Wrap(err, "commit_transaction")
+	}
+	return nil
+}
+
 func (s SqlChannelStore) GetDeletedByName(teamId string, name string) (*model.Channel, error) {
 	channel := model.Channel{}
 	query := s.tableSelectQuery.Where(
@@ -2378,7 +2451,7 @@ func (s SqlChannelStore) GetTeamChannelsWithUnreadAndMentions(rctx request.CTX, 
 	return channelsWithUnreads, channelsWithMentions, readTimes, nil
 }
 
-func (s SqlChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error) {
+func (s SqlChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, teamID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error) {
 	query := s.getQueryBuilder().
 		Select(
 			"Channels.Id",
@@ -2396,6 +2469,9 @@ func (s SqlChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX
 			"ChannelMembers.UserId": userID,
 			"Type":                  []model.ChannelType{model.ChannelTypeDirect, model.ChannelTypeGroup},
 		})
+	if teamID != "" {
+		query = query.Where(sq.Eq{"Channels.TeamId": []string{teamID, ""}})
+	}
 
 	var channels []struct {
 		Id            string
@@ -4367,7 +4443,8 @@ func (s SqlChannelStore) GetChannelMembersForExport(userId string, teamId string
 		Channels ON ChannelMembers.ChannelId = Channels.Id
 	WHERE
 		ChannelMembers.UserId = ?
-		AND Channels.TeamId = ?`
+		AND Channels.TeamId = ?
+		AND Channels.Type NOT IN ('D', 'G')`
 	if !includeArchivedChannel {
 		q += " AND Channels.DeleteAt = 0"
 	}

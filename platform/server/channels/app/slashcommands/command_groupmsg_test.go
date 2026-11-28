@@ -93,6 +93,10 @@ func TestGroupMsgProvider(t *testing.T) {
 		assert.Equal(t, "", resp.GotoLocation)
 	})
 
+	// GMs are team scoped, so every participant has to belong to the team.
+	th.linkUserToTeam(t, th.BasicUser2, team)
+	th.linkUserToTeam(t, user3, team)
+
 	t.Run("Check with permission to create a GM channel.", func(t *testing.T) {
 		resp := cmd.DoCommand(th.App, th.Context, &model.CommandArgs{
 			T:       i18n.IdentityTfunc(),

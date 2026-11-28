@@ -20,7 +20,7 @@ import {fetchTeamScheduledPosts} from 'mattermost-redux/actions/scheduled_posts'
 import {logout, loadMe} from 'mattermost-redux/actions/users';
 import {Preferences} from 'mattermost-redux/constants';
 import {appsEnabled} from 'mattermost-redux/selectors/entities/apps';
-import {getCurrentChannelStats, getCurrentChannelId, getMyChannelMember, getRedirectChannelNameForTeam, getChannelsNameMapInTeam, getAllDirectChannels, getChannelMessageCount} from 'mattermost-redux/selectors/entities/channels';
+import {getCurrentChannelStats, getCurrentChannelId, getMyChannelMember, getRedirectChannelNameForTeam, getChannelsNameMapInTeam, getDirectOrGroupChannelByName, getChannelMessageCount} from 'mattermost-redux/selectors/entities/channels';
 import {getConfig, getFirstAdminSetupComplete, isPerformanceDebuggingEnabled} from 'mattermost-redux/selectors/entities/general';
 import {getBool, getIsOnboardingFlowEnabled, isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
 import {isScheduledPostsEnabled} from 'mattermost-redux/selectors/entities/scheduled_posts';
@@ -328,8 +328,7 @@ export async function getTeamRedirectChannelIfIsAccesible(user: UserProfile, tea
     channel = teamChannels[channelName];
 
     if (typeof channel === 'undefined') {
-        const dmList = getAllDirectChannels(state);
-        channel = dmList.find((directChannel) => directChannel.name === channelName);
+        channel = getDirectOrGroupChannelByName(state, channelName, team.id);
     }
 
     let channelMember: ChannelMembership | undefined;

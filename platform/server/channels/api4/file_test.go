@@ -1202,7 +1202,10 @@ func TestGetFileAsContentReviewer(t *testing.T) {
 		require.NoError(t, err)
 
 		dmChannel := th.CreateDmChannel(t, th.BasicUser2)
-		gmChannel, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, th.SystemAdminUser.Id}, th.BasicUser.Id)
+		// A GM member outside the GM's team would make it read-only.
+		gmUser := th.CreateUser(t)
+		th.LinkUserToTeam(t, gmUser, th.BasicTeam)
+		gmChannel, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, gmUser.Id}, th.BasicUser.Id)
 		require.Nil(t, appErr)
 
 		for _, channel := range []*model.Channel{dmChannel, gmChannel} {
@@ -1287,6 +1290,7 @@ func TestGetFileAsSystemAdmin(t *testing.T) {
 
 	t.Run("group message without membership", func(t *testing.T) {
 		user3 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user3, th.BasicTeam) // keep the team GM writable
 		gmChannel, _, err := th.Client.CreateGroupChannel(context.Background(), []string{th.BasicUser.Id, th.BasicUser2.Id, user3.Id})
 		require.NoError(t, err)
 		gmFileResp, _, err := th.Client.UploadFile(context.Background(), sent, gmChannel.Id, "test.png")
@@ -1297,6 +1301,7 @@ func TestGetFileAsSystemAdmin(t *testing.T) {
 
 	t.Run("group message with membership", func(t *testing.T) {
 		user3 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user3, th.BasicTeam) // keep the team GM writable
 		gmChannel, _, err := th.SystemAdminClient.CreateGroupChannel(context.Background(), []string{th.SystemAdminUser.Id, th.BasicUser.Id, user3.Id})
 		require.NoError(t, err)
 		fileResp, _, err := th.Client.UploadFile(context.Background(), sent, gmChannel.Id, "test.png")
@@ -1492,6 +1497,7 @@ func TestGetFileThumbnailAsSystemAdmin(t *testing.T) {
 
 	t.Run("group message without membership", func(t *testing.T) {
 		user3 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user3, th.BasicTeam) // keep the team GM writable
 		gmChannel, _, err := th.Client.CreateGroupChannel(context.Background(), []string{th.BasicUser.Id, th.BasicUser2.Id, user3.Id})
 		require.NoError(t, err)
 		gmFileResp, _, err := th.Client.UploadFile(context.Background(), sent, gmChannel.Id, "test.png")
@@ -1502,6 +1508,7 @@ func TestGetFileThumbnailAsSystemAdmin(t *testing.T) {
 
 	t.Run("group message with membership", func(t *testing.T) {
 		user3 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user3, th.BasicTeam) // keep the team GM writable
 		gmChannel, _, err := th.SystemAdminClient.CreateGroupChannel(context.Background(), []string{th.SystemAdminUser.Id, th.BasicUser.Id, user3.Id})
 		require.NoError(t, err)
 		gmFileResp, _, err := th.Client.UploadFile(context.Background(), sent, gmChannel.Id, "test.png")

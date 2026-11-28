@@ -132,7 +132,8 @@ func (a *App) SessionHasPermissionToChannel(rctx request.CTX, session model.Sess
 		return true, isMember
 	}
 
-	if channel.TeamId != "" {
+	// DMs/GMs carry a team id but must not inherit team-level permissions.
+	if channel.TeamId != "" && !channel.IsGroupOrDirect() {
 		return a.SessionHasPermissionToTeam(session, channel.TeamId, permission), isMember
 	}
 
@@ -216,7 +217,7 @@ func (a *App) SessionHasPermissionToChannelByPost(session model.Session, postID 
 	}
 
 	if channel, err := a.Srv().Store().Channel().GetForPost(postID); err == nil {
-		if channel.TeamId != "" {
+		if channel.TeamId != "" && !channel.IsGroupOrDirect() {
 			return a.SessionHasPermissionToTeam(session, channel.TeamId, permission)
 		}
 	}
@@ -347,7 +348,7 @@ func (a *App) HasPermissionToChannel(rctx request.CTX, askingUserId string, chan
 	}
 
 	channel, appErr := a.GetChannel(rctx, channelID)
-	if appErr == nil && channel.TeamId != "" {
+	if appErr == nil && channel.TeamId != "" && !channel.IsGroupOrDirect() {
 		return a.HasPermissionToTeam(rctx, askingUserId, channel.TeamId, permission), isMember
 	}
 
@@ -361,7 +362,7 @@ func (a *App) HasPermissionToChannelByPost(rctx request.CTX, askingUserId string
 		}
 	}
 
-	if channel, err := a.Srv().Store().Channel().GetForPost(postID); err == nil {
+	if channel, err := a.Srv().Store().Channel().GetForPost(postID); err == nil && !channel.IsGroupOrDirect() {
 		return a.HasPermissionToTeam(rctx, askingUserId, channel.TeamId, permission)
 	}
 

@@ -109,13 +109,21 @@ func (*groupmsgProvider) DoCommand(a *app.App, rctx request.CTX, args *model.Com
 	var channelErr *model.AppError
 
 	if a.HasPermissionTo(rctx, args.UserId, model.PermissionCreateGroupChannel) {
-		groupChannel, channelErr = a.CreateGroupChannel(rctx, targetUsersSlice, args.UserId)
+		if args.TeamId == "" {
+			groupChannel, channelErr = a.CreateGroupChannel(rctx, targetUsersSlice, args.UserId)
+		} else {
+			groupChannel, channelErr = a.CreateGroupChannelInTeam(rctx, args.TeamId, targetUsersSlice, args.UserId)
+		}
 		if channelErr != nil {
 			rctx.Logger().Error(channelErr.Error())
 			return &model.CommandResponse{Text: args.T("api.command_groupmsg.group_fail.app_error"), ResponseType: model.CommandResponseTypeEphemeral}
 		}
 	} else {
-		groupChannel, channelErr = a.GetGroupChannel(rctx, targetUsersSlice)
+		if args.TeamId == "" {
+			groupChannel, channelErr = a.GetGroupChannel(rctx, targetUsersSlice)
+		} else {
+			groupChannel, channelErr = a.GetGroupChannelInTeam(rctx, args.TeamId, targetUsersSlice)
+		}
 		if channelErr != nil {
 			return &model.CommandResponse{Text: args.T("api.command_groupmsg.permission.app_error"), ResponseType: model.CommandResponseTypeEphemeral}
 		}

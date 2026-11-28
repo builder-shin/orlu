@@ -9,7 +9,7 @@ import type {GlobalState} from '@mattermost/types/store';
 import {joinChannel, getChannelByNameAndTeamName, getChannelMember, markGroupChannelOpen, fetchChannelsAndMembers} from 'mattermost-redux/actions/channels';
 import {getUser, getUserByUsername, getUserByEmail} from 'mattermost-redux/actions/users';
 import {Client4} from 'mattermost-redux/client';
-import {getChannelByName, getOtherChannels, getChannel, getChannelsNameMapInTeam, getRedirectChannelNameForTeam} from 'mattermost-redux/selectors/entities/channels';
+import {getChannelByName, getDirectOrGroupChannelByName, getOtherChannels, getChannel, getChannelsNameMapInTeam, getRedirectChannelNameForTeam} from 'mattermost-redux/selectors/entities/channels';
 import {isDiscoverableChannelsEnabled} from 'mattermost-redux/selectors/entities/general';
 import {getTeamByName} from 'mattermost-redux/selectors/entities/teams';
 import {getCurrentUserId, getUserByUsername as selectUserByUsername, getUser as selectUser, getUserByEmail as selectUserByEmail} from 'mattermost-redux/selectors/entities/users';
@@ -347,8 +347,8 @@ function goToGroupChannelByGroupId(match: Match, history: History): ActionFuncAs
 
         history.replace(match.url.replace('/channels/', '/messages/'));
 
-        let channel = getChannelByName(state, groupId);
         const teamObj = getTeamByName(state, team);
+        let channel = getDirectOrGroupChannelByName(state, groupId, teamObj!.id);
         if (!channel) {
             const dispatchResult = await dispatch(joinChannel(getCurrentUserId(state), teamObj!.id, '', groupId));
             if ('error' in dispatchResult) {

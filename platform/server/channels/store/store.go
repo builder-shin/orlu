@@ -227,6 +227,13 @@ type ChannelStore interface {
 	PermanentDelete(rctx request.CTX, channelID string) error
 	PermanentDeleteByTeam(teamID string) error
 	GetByName(teamID string, name string, allowFromCache bool) (*model.Channel, error)
+	// GetDirectOrGroupByName finds a DM/GM by name in exactly teamID.
+	GetDirectOrGroupByName(teamID, name string) (*model.Channel, error)
+	// GetTeamlessDirectAndGroupChannels pages teamless DMs/GMs by Id, starting after afterID.
+	GetTeamlessDirectAndGroupChannels(afterID string, limit int) ([]*model.Channel, error)
+	// AssignTeamToDirectOrGroupChannel moves a teamless DM/GM into teamID, with its threads, and drops
+	// the sidebar rows that sit in another team's category. A name taken in teamID is a *ErrConflict.
+	AssignTeamToDirectOrGroupChannel(channelID, teamID string) error
 	GetByNames(teamID string, names []string, allowFromCache bool) ([]*model.Channel, error)
 	GetByNameIncludeDeleted(teamID string, name string, allowFromCache bool) (*model.Channel, error)
 	GetByNamesIncludeDeleted(teamID string, names []string, allowFromCache bool) ([]*model.Channel, error)
@@ -308,7 +315,7 @@ type ChannelStore interface {
 	GetChannelUnread(channelID, userID string) (*model.ChannelUnread, error)
 	GetChannelsWithUnreadsAndWithMentions(rctx request.CTX, channelIDs []string, userID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error)
 	GetTeamChannelsWithUnreadAndMentions(rctx request.CTX, teamID string, userID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error)
-	GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error)
+	GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, teamID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error)
 	ClearCaches()
 	ClearMembersForUserCache()
 	GetChannelsByScheme(schemeID string, offset int, limit int) (model.ChannelList, error)

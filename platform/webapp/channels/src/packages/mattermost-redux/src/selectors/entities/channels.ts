@@ -93,7 +93,7 @@ export const getAllDmChannels = createSelector(
 
         Object.values(allChannels).forEach((channel: Channel) => {
             if (channel.type === General.DM_CHANNEL) {
-                allDmChannels = {...allDmChannels, [channel.name]: channel};
+                allDmChannels = {...allDmChannels, [channel.id]: channel};
             }
         });
 
@@ -138,15 +138,38 @@ export function getChannelsInPolicy() {
     }) => Channel[]);
 }
 
+function withoutDirectChannels(ids: Set<string> | undefined, channels: IDMappedObjects<Channel>): Set<string> {
+    const set = new Set<string>();
+    ids?.forEach((id) => {
+        if (!isDirectOrGroup(channels[id])) {
+            set.add(id);
+        }
+    });
+    return set;
+}
+
+function isDirectOrGroup(channel?: Channel) {
+    return channel?.type === General.DM_CHANNEL || channel?.type === General.GM_CHANNEL;
+}
+
+// 현재 팀의 개인/그룹 메시지와 팀 없는 개인 메시지(봇 DM)만 담는다.
 export const getDirectChannelsSet: (state: GlobalState) => Set<string> = createSelector(
     'getDirectChannelsSet',
     getChannelsInTeam,
-    (channelsInTeam: RelationOneToManyUnique<Team, Channel>): Set<string> => {
+    getCurrentTeamId,
+    getAllChannels,
+    (channelsInTeam: RelationOneToManyUnique<Team, Channel>, currentTeamId: string, channels: IDMappedObjects<Channel>): Set<string> => {
+        const set = new Set<string>();
         if (!channelsInTeam) {
-            return new Set();
+            return set;
         }
 
-        return new Set(channelsInTeam['']);
+        for (const id of [...(channelsInTeam[''] || []), ...(currentTeamId ? channelsInTeam[currentTeamId] || [] : [])]) {
+            if (isDirectOrGroup(channels[id])) {
+                set.add(id);
+            }
+        }
+        return set;
     },
 );
 
@@ -402,18 +425,26 @@ export function getChannelByName(state: GlobalState, channelName: string): Chann
     return getChannelByNameHelper(getAllChannels(state), channelName);
 }
 
+// DM/GM names repeat across teams, so prefer the given team's channel and fall back to a teamless (bot) one.
+export function getDirectOrGroupChannelByName(state: GlobalState, name: string, teamId: string): Channel | undefined {
+    const candidates = Object.values(getAllChannels(state)).filter((c) => c.name === name && (c.type === General.DM_CHANNEL || c.type === General.GM_CHANNEL));
+    return candidates.find((c) => c.team_id === teamId) ?? candidates.find((c) => c.team_id === '');
+}
+
 export function getChannelByTeamIdAndChannelName(state: GlobalState, teamId: string, channelName: string): Channel | undefined | null {
     return Object.values(getAllChannels(state)).find((channel) =>
         channel.team_id === teamId && channel.name === channelName,
     );
 }
 
+// 팀 채널(O/P)만 담는다. 팀에 속한 개인/그룹 메시지는 getDirectChannelsSet이 맡는다.
 export const getChannelSetInCurrentTeam: (state: GlobalState) => Set<string> = createSelector(
     'getChannelSetInCurrentTeam',
     getCurrentTeamId,
     getChannelsInTeam,
-    (currentTeamId: string, channelsInTeam: RelationOneToManyUnique<Team, Channel>) => {
-        return (channelsInTeam && channelsInTeam[currentTeamId]) || new Set();
+    getAllChannels,
+    (currentTeamId: string, channelsInTeam: RelationOneToManyUnique<Team, Channel>, channels: IDMappedObjects<Channel>) => {
+        return withoutDirectChannels(channelsInTeam && channelsInTeam[currentTeamId], channels);
     },
 );
 
@@ -478,7 +509,7 @@ export const getChannelsNameMapInTeam: (state: GlobalState, teamId: string) => R
     getChannelsInTeam,
     (state: GlobalState, teamId: string): string => teamId,
     (channels: IDMappedObjects<Channel>, channelsInTeams: RelationOneToManyUnique<Team, Channel>, teamId: string): Record<string, Channel> => {
-        const channelsInTeam = channelsInTeams[teamId] || new Set();
+        const channelsInTeam = withoutDirectChannels(channelsInTeams[teamId], channels);
         const channelMap: Record<string, Channel> = {};
         channelsInTeam.forEach((id) => {
             const channel = channels[id];
@@ -727,8 +758,8 @@ export const getTeamsUnreadStatuses: (state: GlobalState) => [Set<Team['id']>, M
                 continue;
             }
 
-            // We skip DMs and GMs in counting since they are accesible through Direct messages across teams
-            if (channel.type === General.DM_CHANNEL || channel.type === General.GM_CHANNEL) {
+            // 팀 없는 DM/GM(봇 DM)은 어느 팀 배지에도 세지 않는다. team_id가 있는 것은 그 팀으로 센다.
+            if ((channel.type === General.DM_CHANNEL || channel.type === General.GM_CHANNEL) && !channel.team_id) {
                 continue;
             }
 
@@ -1020,10 +1051,9 @@ export const getAllDirectChannelIds: (state: GlobalState) => string[] = createId
 
 export const getChannelIdsInCurrentTeam: (state: GlobalState) => string[] = createIdsSelector(
     'getChannelIdsInCurrentTeam',
-    getCurrentTeamId,
-    getChannelsInTeam,
-    (currentTeamId: string, channelsInTeam: RelationOneToManyUnique<Team, Channel>): string[] => {
-        return Array.from(channelsInTeam[currentTeamId] || []);
+    getChannelSetInCurrentTeam,
+    (channelSet: Set<string>): string[] => {
+        return Array.from(channelSet);
     },
 );
 
@@ -1218,7 +1248,8 @@ export const getDirectAndGroupChannels: (a: GlobalState) => Channel[] = createSe
     getUserIdsInChannels,
     getAllChannels,
     getTeammateNameDisplaySetting,
-    (currentUser: UserProfile, profiles: IDMappedObjects<UserProfile>, userIdsInChannels: any, channels: IDMappedObjects<Channel>, settings): Channel[] => {
+    getCurrentTeamId,
+    (currentUser: UserProfile, profiles: IDMappedObjects<UserProfile>, userIdsInChannels: any, channels: IDMappedObjects<Channel>, settings, currentTeamId: string): Channel[] => {
         if (!currentUser) {
             return [];
         }
@@ -1227,6 +1258,7 @@ export const getDirectAndGroupChannels: (a: GlobalState) => Channel[] = createSe
             map((key) => channels[key]).
             filter((channel: Channel): boolean => Boolean(channel)).
             filter((channel: Channel): boolean => channel.type === General.DM_CHANNEL || channel.type === General.GM_CHANNEL).
+            filter((channel: Channel): boolean => !channel.team_id || channel.team_id === currentTeamId).
             map((channel: Channel): Channel => completeDirectChannelDisplayName(currentUser.id, profiles, userIdsInChannels[channel.id], settings!, channel));
     },
 );

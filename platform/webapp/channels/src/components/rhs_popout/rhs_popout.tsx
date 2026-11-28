@@ -7,7 +7,8 @@ import {Route, Switch, useLocation, useParams, useRouteMatch} from 'react-router
 
 import {fetchChannelsAndMembers, getChannelMembers, selectChannel} from 'mattermost-redux/actions/channels';
 import {selectTeam} from 'mattermost-redux/actions/teams';
-import {getChannelByName} from 'mattermost-redux/selectors/entities/channels';
+import {General} from 'mattermost-redux/constants';
+import {getChannelByName, getDirectOrGroupChannelByName} from 'mattermost-redux/selectors/entities/channels';
 
 import {useTeamByName} from 'components/common/hooks/use_team';
 import RhsPluginPopout from 'components/rhs_plugin_popout';
@@ -28,8 +29,14 @@ export default function RhsPopout() {
 
     const team = useTeamByName(teamName);
     const channelIdentifier = new URLSearchParams(location.search).get('channel') ?? '';
-    const channel = useSelector((state: GlobalState) => (channelIdentifier ? getChannelByName(state, channelIdentifier) : undefined));
     const teamId = team?.id;
+    const channel = useSelector((state: GlobalState) => {
+        const byName = channelIdentifier ? getChannelByName(state, channelIdentifier) : undefined;
+
+        // DM/GM names repeat across teams, so take the popout team's copy.
+        const isDmOrGm = byName?.type === General.DM_CHANNEL || byName?.type === General.GM_CHANNEL;
+        return isDmOrGm ? getDirectOrGroupChannelByName(state, channelIdentifier, teamId ?? '') : byName;
+    });
 
     const channelId = channel?.id;
 

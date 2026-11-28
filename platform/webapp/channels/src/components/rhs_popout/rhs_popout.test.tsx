@@ -98,6 +98,28 @@ describe('RhsPopout', () => {
         });
     });
 
+    it('should select the DM of the popout team when the same DM exists in several teams', async () => {
+        const otherTeamDm = TestHelper.getChannelMock({id: 'dm_team2', name: 'u1__u2', type: 'D', team_id: 'team2'});
+        const teamDm = TestHelper.getChannelMock({id: 'dm_team1', name: 'u1__u2', type: 'D', team_id: team1.id});
+        const state = {
+            ...baseState,
+            entities: {
+                ...baseState.entities,
+                channels: {
+                    channels: {[otherTeamDm.id]: otherTeamDm, [teamDm.id]: teamDm},
+                    myMembers: {},
+                },
+            },
+        };
+
+        renderPopout('/_popout/rhs/team1/search?channel=u1__u2', state);
+
+        await waitFor(() => {
+            expect(jest.mocked(selectChannel)).toHaveBeenCalledWith(teamDm.id);
+        });
+        expect(jest.mocked(selectChannel)).not.toHaveBeenCalledWith(otherTeamDm.id);
+    });
+
     it('should render the correct structure', () => {
         const {container} = renderPopout('/_popout/rhs/team1/search?q=test');
 

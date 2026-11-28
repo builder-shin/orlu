@@ -80,6 +80,7 @@ describe('CallButton', () => {
                 enabled: false,
             },
             entities: {
+                teams: {currentTeamId: 'team_id'},
                 channels: {
                     channels: {
                         currentChannelId: dmChannelId,
@@ -131,6 +132,7 @@ describe('CallButton', () => {
                 },
             },
             entities: {
+                teams: {currentTeamId: 'team_id'},
                 channels: {
                     currentChannelId: dmChannelId,
                     channels: {
@@ -198,6 +200,7 @@ describe('CallButton', () => {
                 sessions: {},
             },
             entities: {
+                teams: {currentTeamId: 'team_id'},
                 channels: {
                     currentChannelId: dmChannelId,
                     channels: {
@@ -267,6 +270,7 @@ describe('CallButton', () => {
                 sessions: {},
             },
             entities: {
+                teams: {currentTeamId: 'team_id'},
                 channels: {
                     currentChannelId: dmChannelId,
                     channels: {
@@ -336,6 +340,7 @@ describe('CallButton', () => {
                 sessions: {},
             },
             entities: {
+                teams: {currentTeamId: 'team_id'},
                 channels: {
                     currentChannelId: dmChannelId,
                     channels: {
@@ -395,6 +400,7 @@ describe('CallButton', () => {
                 },
             },
             entities: {
+                teams: {currentTeamId: 'team_id'},
                 channels: {
                     currentChannelId: dmChannelId,
                     channels: {

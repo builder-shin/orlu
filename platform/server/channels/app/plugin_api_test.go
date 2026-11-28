@@ -4273,7 +4273,11 @@ func TestPluginGetChannelsForTeamForUser(t *testing.T) {
 	channel2 := th.CreateChannel(t, team2)
 	th.AddUserToChannel(t, user, channel2)
 
-	dmChannel := th.CreateDmChannel(t, user)
+	// DMs belong to one team, so this one is listed for team1 only.
+	otherUser := th.CreateUser(t)
+	th.LinkUserToTeam(t, otherUser, team1)
+	dmChannel, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team1.Id, user.Id, otherUser.Id)
+	require.Nil(t, appErr)
 
 	pluginCode := `
 	package main
@@ -4338,7 +4342,7 @@ func TestPluginGetChannelsForTeamForUser(t *testing.T) {
 
 		if channels, appErr := p.API.GetChannelsForTeamForUser(teamID2, userID, true); appErr != nil {
 			return appErr
-		} else if msg := checkForChannels(channels, 4, false, true, true); msg != "" {
+		} else if msg := checkForChannels(channels, 3, false, true, false); msg != "" {
 			return errors.New(msg + " when called with team ID 2")
 		}
 

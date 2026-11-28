@@ -99,11 +99,15 @@ describe('Actions.Channels', () => {
 
         await store.dispatch(getProfilesByIds([user.id]));
 
+        const spy = jest.spyOn(Client4, 'createDirectChannel');
         nock(Client4.getBaseRoute()).
             post('/channels/direct').
+            query(true).
             reply(201, {...TestHelper.fakeChannelWithId(''), type: 'D'});
 
         const created = (await store.dispatch(Actions.createDirectChannel(TestHelper.basicUser!.id, user.id))).data!;
+        expect(spy).toHaveBeenCalledWith([TestHelper.basicUser!.id, user.id], store.getState().entities.teams.currentTeamId);
+        spy.mockRestore();
 
         const createRequest = store.getState().requests.channels.createChannel;
         if (createRequest.status === RequestStatus.FAILURE) {
@@ -195,6 +199,7 @@ describe('Actions.Channels', () => {
 
         nock(Client4.getBaseRoute()).
             post('/channels/group').
+            query(true).
             reply(201, {...TestHelper.fakeChannelWithId(''), type: 'G'});
 
         const result = await store.dispatch(Actions.createGroupChannel([TestHelper.basicUser!.id, user.id, user2.id]));
@@ -338,6 +343,7 @@ describe('Actions.Channels', () => {
 
         nock(Client4.getBaseRoute()).
             post('/channels/direct').
+            query(true).
             reply(201, {...TestHelper.fakeChannelWithId(''), team_id: '', type: 'D'});
 
         const directChannel = (await store.dispatch(Actions.createDirectChannel(TestHelper.basicUser!.id, user.id))).data!;
@@ -609,6 +615,18 @@ describe('Actions.Channels', () => {
         if (outgoingHooks[outgoingHook.id]) {
             throw new Error('unexpected outgoingHooks[outgoingHook.id]');
         }
+    });
+
+    describe('readAllMessages', () => {
+        it('marks only the current team\'s DMs as read', async () => {
+            const spy = jest.spyOn(Client4, 'markAllMessagesAsRead').mockResolvedValue({status: 'OK', last_viewed_at_times: {}});
+            store = configureStore({entities: {teams: {currentTeamId: 'team1'}}});
+
+            await store.dispatch(Actions.readAllMessages('user1'));
+
+            expect(spy).toHaveBeenCalledWith('user1', 'team1');
+            spy.mockRestore();
+        });
     });
 
     describe('markChannelAsRead', () => {
@@ -2073,5 +2091,16 @@ describe('Actions.Channels', () => {
 
         await store.dispatch(Actions.fetchAllMyChannelMembers());
         expect(Object.keys(store.getState().entities.channels.myMembers).length).toBe(500);
+    });
+
+    it('fetchIsRestrictedDM with team id is restricted when team not common', async () => {
+        const store = configureStore();
+        nock(Client4.getBaseRoute()).get('/channels/dm1/common_teams').times(2).reply(200, [{id: 'team1'}]);
+
+        await store.dispatch(Actions.fetchIsRestrictedDM('dm1', 'team2'));
+        expect(store.getState().entities.channels.restrictedDMs.dm1).toBe(true);
+
+        await store.dispatch(Actions.fetchIsRestrictedDM('dm1', 'team1'));
+        expect(store.getState().entities.channels.restrictedDMs.dm1).toBe(false);
     });
 });

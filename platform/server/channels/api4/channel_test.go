@@ -2025,6 +2025,7 @@ func TestPatchChannel(t *testing.T) {
 		th.LoginBasic(t)
 
 		user3 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user3, th.BasicTeam) // keep the team GM writable
 
 		gmChannel, resp, err := client.CreateGroupChannel(context.Background(), []string{th.BasicUser.Id, th.BasicUser2.Id, user3.Id})
 		require.NoError(t, err)
@@ -2447,6 +2448,75 @@ func TestCreateDirectChannel(t *testing.T) {
 	_, _, err = th.SystemAdminClient.CreateDirectChannel(context.Background(), user3.Id, user2.Id)
 	require.NoError(t, err)
 
+	t.Run("with team_id creates team scoped channel", func(t *testing.T) {
+		team2 := th.CreateTeam(t)
+		th.LinkUserToTeam(t, user1, team2)
+		th.LinkUserToTeam(t, user2, team2)
+		dm1, _, err := client.CreateDirectChannelInTeam(context.Background(), th.BasicTeam.Id, user1.Id, user2.Id)
+		require.NoError(t, err)
+		dm2, _, err := client.CreateDirectChannelInTeam(context.Background(), team2.Id, user1.Id, user2.Id)
+		require.NoError(t, err)
+		require.NotEqual(t, dm1.Id, dm2.Id)
+		require.Equal(t, th.BasicTeam.Id, dm1.TeamId)
+		require.Equal(t, team2.Id, dm2.TeamId)
+	})
+
+	t.Run("with team_id not member forbidden", func(t *testing.T) {
+		otherTeam := th.CreateTeam(t)
+		_, resp, err := client.CreateDirectChannelInTeam(context.Background(), otherTeam.Id, user1.Id, user2.Id)
+		require.Error(t, err)
+		CheckForbiddenStatus(t, resp)
+	})
+
+	t.Run("with team_id returns existing dm after other user left team", func(t *testing.T) {
+		team := th.CreateTeam(t)
+		other := th.CreateUser(t)
+		th.LinkUserToTeam(t, user1, team)
+		th.LinkUserToTeam(t, other, team)
+		dm, _, err := client.CreateDirectChannelInTeam(context.Background(), team.Id, user1.Id, other.Id)
+		require.NoError(t, err)
+		th.UnlinkUserFromTeam(t, other, team)
+
+		got, _, err := client.CreateDirectChannelInTeam(context.Background(), team.Id, user1.Id, other.Id)
+		require.NoError(t, err)
+		require.Equal(t, dm.Id, got.Id)
+	})
+
+	t.Run("with team_id non participant cannot get others dm", func(t *testing.T) {
+		team := th.CreateTeam(t)
+		p := th.CreateUser(t)
+		q := th.CreateUser(t)
+		for _, u := range []*model.User{user1, p, q} {
+			th.LinkUserToTeam(t, u, team)
+		}
+		_, _, err := th.SystemAdminClient.CreateDirectChannelInTeam(context.Background(), team.Id, p.Id, q.Id)
+		require.NoError(t, err)
+
+		_, resp, err := client.CreateDirectChannelInTeam(context.Background(), team.Id, p.Id, q.Id)
+		require.Error(t, err)
+		CheckForbiddenStatus(t, resp)
+
+		th.UnlinkUserFromTeam(t, q, team)
+		_, resp, err = client.CreateDirectChannelInTeam(context.Background(), team.Id, p.Id, q.Id)
+		require.Error(t, err)
+		CheckForbiddenStatus(t, resp)
+	})
+
+	t.Run("with invalid team_id bad request", func(t *testing.T) {
+		_, resp, err := client.CreateDirectChannelInTeam(context.Background(), "junk", user1.Id, user2.Id)
+		require.Error(t, err)
+		CheckBadRequestStatus(t, resp)
+	})
+
+	t.Run("without team_id uses earliest common team", func(t *testing.T) {
+		x, _, err := client.CreateDirectChannel(context.Background(), user1.Id, user2.Id)
+		require.NoError(t, err)
+		y, _, err := client.CreateDirectChannel(context.Background(), user1.Id, user2.Id)
+		require.NoError(t, err)
+		require.Equal(t, x.Id, y.Id)
+		require.Equal(t, th.BasicTeam.Id, x.TeamId)
+	})
+
 	// Normal client should not be allowed to create a direct channel if users are
 	// restricted to messaging members of their own team
 	th.App.UpdateConfig(func(cfg *model.Config) {
@@ -2586,6 +2656,54 @@ func TestCreateGroupChannel(t *testing.T) {
 	_, resp, err = client.CreateGroupChannel(context.Background(), []string{user.Id, user2.Id, user3.Id, "junk"})
 	require.Error(t, err)
 	CheckBadRequestStatus(t, resp)
+
+	t.Run("with team_id", func(t *testing.T) {
+		th.LinkUserToTeam(t, user3, th.BasicTeam)
+		gm, _, err := client.CreateGroupChannelInTeam(context.Background(), th.BasicTeam.Id, userIds)
+		require.NoError(t, err)
+		require.Equal(t, th.BasicTeam.Id, gm.TeamId)
+	})
+
+	t.Run("with team_id returns existing gm after member left team", func(t *testing.T) {
+		team := th.CreateTeam(t)
+		a := th.CreateUser(t)
+		b := th.CreateUser(t)
+		for _, u := range []*model.User{user, a, b} {
+			th.LinkUserToTeam(t, u, team)
+		}
+		gm, _, err := client.CreateGroupChannelInTeam(context.Background(), team.Id, []string{user.Id, a.Id, b.Id})
+		require.NoError(t, err)
+		th.UnlinkUserFromTeam(t, b, team)
+
+		got, _, err := client.CreateGroupChannelInTeam(context.Background(), team.Id, []string{user.Id, a.Id, b.Id})
+		require.NoError(t, err)
+		require.Equal(t, gm.Id, got.Id)
+	})
+
+	t.Run("with team_id non participant cannot get others gm", func(t *testing.T) {
+		team := th.CreateTeam(t)
+		members := []*model.User{th.CreateUser(t), th.CreateUser(t), th.CreateUser(t)}
+		ids := []string{}
+		for _, u := range append([]*model.User{user, th.SystemAdminUser}, members...) {
+			th.LinkUserToTeam(t, u, team)
+		}
+		for _, u := range members {
+			ids = append(ids, u.Id)
+		}
+		others, _, err := th.SystemAdminClient.CreateGroupChannelInTeam(context.Background(), team.Id, ids)
+		require.NoError(t, err)
+		th.UnlinkUserFromTeam(t, members[2], team)
+
+		// the requester is always added to the participants, so this names a different GM
+		_, resp, err := client.CreateGroupChannelInTeam(context.Background(), team.Id, ids)
+		require.Error(t, err)
+		CheckForbiddenStatus(t, resp)
+
+		th.LinkUserToTeam(t, members[2], team)
+		mine, _, err := client.CreateGroupChannelInTeam(context.Background(), team.Id, ids)
+		require.NoError(t, err)
+		require.NotEqual(t, others.Id, mine.Id)
+	})
 
 	_, err = client.Logout(context.Background())
 	require.NoError(t, err)
@@ -4611,6 +4729,23 @@ func TestGetChannelByName(t *testing.T) {
 	channel, _, err = TeamAdminClient.GetChannelByName(context.Background(), th.BasicPrivateChannel.Name, th.BasicTeam.Id, "")
 	require.NoError(t, err)
 	require.Equal(t, th.BasicPrivateChannel.Name, channel.Name, "names did not match")
+
+	t.Run("team admin cannot get a team DM or GM they are not in", func(t *testing.T) {
+		dm := th.CreateDmChannel(t, th.BasicUser2)
+		require.Equal(t, th.BasicTeam.Id, dm.TeamId)
+		_, resp, err := TeamAdminClient.GetChannelByName(context.Background(), dm.Name, th.BasicTeam.Id, "")
+		require.Error(t, err)
+		CheckNotFoundStatus(t, resp)
+
+		gmUser := th.CreateUser(t)
+		th.LinkUserToTeam(t, gmUser, th.BasicTeam)
+		gm, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, gmUser.Id}, th.BasicUser.Id)
+		require.Nil(t, appErr)
+		require.Equal(t, th.BasicTeam.Id, gm.TeamId)
+		_, resp, err = TeamAdminClient.GetChannelByName(context.Background(), gm.Name, th.BasicTeam.Id, "")
+		require.Error(t, err)
+		CheckNotFoundStatus(t, resp)
+	})
 }
 
 func TestGetChannelByNameForTeamName(t *testing.T) {
@@ -4630,6 +4765,12 @@ func TestGetChannelByNameForTeamName(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, th.BasicPrivateChannel.Name, channel.Name, "names did not match")
 
+	dm := th.CreateDmChannel(t, th.BasicUser2)
+	require.Equal(t, th.BasicTeam.Id, dm.TeamId)
+	_, resp, err := TeamAdminClient.GetChannelByNameForTeamName(context.Background(), dm.Name, th.BasicTeam.Name, "")
+	require.Error(t, err, "team admin must not get a team DM they are not in")
+	CheckNotFoundStatus(t, resp)
+
 	channel, _, err = client.GetChannelByNameForTeamName(context.Background(), th.BasicChannel.Name, th.BasicTeam.Name, "")
 	require.NoError(t, err)
 	require.Equal(t, th.BasicChannel.Name, channel.Name, "names did not match")
@@ -4638,7 +4779,7 @@ func TestGetChannelByNameForTeamName(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, th.BasicPrivateChannel.Name, channel.Name, "names did not match")
 
-	_, resp, err := client.GetChannelByNameForTeamName(context.Background(), th.BasicDeletedChannel.Name, th.BasicTeam.Name, "")
+	_, resp, err = client.GetChannelByNameForTeamName(context.Background(), th.BasicDeletedChannel.Name, th.BasicTeam.Name, "")
 	require.Error(t, err)
 	CheckNotFoundStatus(t, resp)
 

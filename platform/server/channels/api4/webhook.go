@@ -150,7 +150,8 @@ func updateIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 	auditRec.AddMeta("channel_id", channel.Id)
 	auditRec.AddMeta("channel_name", channel.Name)
 
-	if channel.TeamId != updatedHook.TeamId {
+	// DMs/GMs now carry a team id, but incoming webhooks are still not allowed on them.
+	if channel.IsGroupOrDirect() || channel.TeamId != updatedHook.TeamId {
 		c.SetInvalidParam("channel_id")
 		return
 	}

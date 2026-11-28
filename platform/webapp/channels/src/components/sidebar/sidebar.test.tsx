@@ -83,7 +83,6 @@ describe('components/sidebar', () => {
         actions: {
             createCategory: jest.fn(),
             fetchMyCategories: jest.fn(),
-            getProfilesInTeam: jest.fn(),
             openModal: jest.fn(),
             closeModal: jest.fn(),
             clearChannelSelection: jest.fn(),

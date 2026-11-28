@@ -20,13 +20,14 @@ type sendInput struct {
 	ChannelID    string `json:"channel_id" jsonschema:"Channel ID, or a user ID to message that user in a DM."`
 	Message      string `json:"message" jsonschema:"Message text. Markdown is supported."`
 	ThreadPostID string `json:"thread_post_id,omitempty" jsonschema:"Reply in the thread of this post (the root or any reply in it)."`
+	TeamID       string `json:"team_id,omitempty" jsonschema:"Team for the direct message. Defaults to the earliest team you share. Only used when channel_id is a user ID."`
 }
 
 type createConversationInput struct {
 	ChannelName string   `json:"channel_name,omitempty" jsonschema:"Create a channel with this display name. Omit to open a DM or group DM with user_ids."`
 	IsPrivate   bool     `json:"is_private,omitempty" jsonschema:"Create a private channel instead of a public one."`
 	UserIDs     []string `json:"user_ids,omitempty" jsonschema:"Users to add to the new channel, or the 1-7 other people in the DM or group DM."`
-	TeamID      string   `json:"team_id,omitempty" jsonschema:"Team for the new channel. Required only when you belong to several teams."`
+	TeamID      string   `json:"team_id,omitempty" jsonschema:"Team for the new channel (required only when you belong to several teams), or for the DM or group DM. DMs default to the earliest team you share."`
 }
 
 type reactionInput struct {
@@ -75,7 +76,7 @@ func registerWrite(s *mcp.Server, sess *orlu.Session, logger *slog.Logger) {
 		if strings.TrimSpace(in.ChannelName) != "" {
 			return createChannel(ctx, sess, in)
 		}
-		return openDM(ctx, sess, in.UserIDs)
+		return openDM(ctx, sess, in.UserIDs, in.TeamID)
 	})
 
 	addTool(s, logger, sess, &mcp.Tool{
@@ -102,10 +103,14 @@ func sendTarget(ctx context.Context, sess *orlu.Session, in sendInput) (*model.C
 	if in.ChannelID == "" || strings.TrimSpace(in.Message) == "" {
 		return nil, "", errors.New("channel_id and message are required")
 	}
-	if err := checkIDs("channel_id", in.ChannelID, "thread_post_id", in.ThreadPostID); err != nil {
+	if err := checkIDs("channel_id", in.ChannelID, "thread_post_id", in.ThreadPostID, "team_id", in.TeamID); err != nil {
 		return nil, "", err
 	}
-	ch, err := sess.ResolveChannel(ctx, in.ChannelID)
+	teamID, err := dmTeamID(ctx, sess, in.TeamID)
+	if err != nil {
+		return nil, "", err
+	}
+	ch, err := sess.ResolveChannel(ctx, in.ChannelID, teamID)
 	if err != nil {
 		return nil, "", err
 	}
@@ -249,13 +254,32 @@ func otherUsers(sess *orlu.Session, ids []string) []string {
 	return out
 }
 
-func openDM(ctx context.Context, sess *orlu.Session, ids []string) (string, error) {
+// dmTeamID는 team_id를 내가 속한 팀으로 확인한다. 비면 ""로 두어 서버가 기본 팀을 고르게 한다.
+func dmTeamID(ctx context.Context, sess *orlu.Session, teamID string) (string, error) {
+	if teamID == "" {
+		return "", nil
+	}
+	team, err := pickTeam(ctx, sess, teamID)
+	if err != nil {
+		return "", err
+	}
+	return team.Id, nil
+}
+
+func openDM(ctx context.Context, sess *orlu.Session, ids []string, teamID string) (string, error) {
+	teamID, err := dmTeamID(ctx, sess, teamID)
+	if err != nil {
+		return "", err
+	}
 	others := otherUsers(sess, ids)
 	var ch *model.Channel
-	var err error
 	switch {
+	case len(others) == 1 && teamID != "":
+		ch, _, err = sess.Client.CreateDirectChannelInTeam(ctx, teamID, sess.Me.Id, others[0])
 	case len(others) == 1:
 		ch, _, err = sess.Client.CreateDirectChannel(ctx, sess.Me.Id, others[0])
+	case len(others) >= 2 && len(others) <= 7 && teamID != "":
+		ch, _, err = sess.Client.CreateGroupChannelInTeam(ctx, teamID, append(others, sess.Me.Id))
 	case len(others) >= 2 && len(others) <= 7:
 		ch, _, err = sess.Client.CreateGroupChannel(ctx, append(others, sess.Me.Id))
 	default:

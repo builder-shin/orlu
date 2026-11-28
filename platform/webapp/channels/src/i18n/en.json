@@ -20831,6 +20831,10 @@
     "defaultMessage": "When enabled, messages in this channel will be translated to members' own languages. Members can opt-out of this from the channel menu to view the original message instead.",
     "description": "Help text under the auto-translation toggle explaining messages will be translated into each member's language."
   },
+  "channel_view.restrictedDM.leftTeam": {
+    "defaultMessage": "A member of this conversation has left this team. New messages cannot be posted.",
+    "description": "Notice replacing the message input in a team direct message or group message when a participant is no longer a member of that team."
+  },
   "channelHeader.addToFavorites": {
     "defaultMessage": "Add to Favorites",
     "description": "Tooltip and aria-label of the star button in the channel header when the channel is not yet favorited."

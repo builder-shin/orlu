@@ -102,6 +102,24 @@ func (_m *ChannelStore) AnalyticsTypeCount(teamID string, channelType model.Chan
 	return r0, r1
 }
 
+// AssignTeamToDirectOrGroupChannel provides a mock function with given fields: channelID, teamID
+func (_m *ChannelStore) AssignTeamToDirectOrGroupChannel(channelID string, teamID string) error {
+	ret := _m.Called(channelID, teamID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for AssignTeamToDirectOrGroupChannel")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(string, string) error); ok {
+		r0 = rf(channelID, teamID)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
 // Autocomplete provides a mock function with given fields: rctx, userID, term, includeDeleted, isGuest
 func (_m *ChannelStore) Autocomplete(rctx request.CTX, userID string, term string, includeDeleted bool, isGuest bool) (model.ChannelListWithTeamData, error) {
 	ret := _m.Called(rctx, userID, term, includeDeleted, isGuest)
@@ -1356,9 +1374,9 @@ func (_m *ChannelStore) GetDeletedByName(teamID string, name string) (*model.Cha
 	return r0, r1
 }
 
-// GetDirectMessagesWithUnreadAndMentions provides a mock function with given fields: rctx, userID, userNotifyProps
-func (_m *ChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error) {
-	ret := _m.Called(rctx, userID, userNotifyProps)
+// GetDirectMessagesWithUnreadAndMentions provides a mock function with given fields: rctx, userID, teamID, userNotifyProps
+func (_m *ChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, teamID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error) {
+	ret := _m.Called(rctx, userID, teamID, userNotifyProps)
 
 	if len(ret) == 0 {
 		panic("no return value specified for GetDirectMessagesWithUnreadAndMentions")
@@ -1368,40 +1386,70 @@ func (_m *ChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX,
 	var r1 []string
 	var r2 map[string]int64
 	var r3 error
-	if rf, ok := ret.Get(0).(func(request.CTX, string, model.StringMap) ([]string, []string, map[string]int64, error)); ok {
-		return rf(rctx, userID, userNotifyProps)
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string, model.StringMap) ([]string, []string, map[string]int64, error)); ok {
+		return rf(rctx, userID, teamID, userNotifyProps)
 	}
-	if rf, ok := ret.Get(0).(func(request.CTX, string, model.StringMap) []string); ok {
-		r0 = rf(rctx, userID, userNotifyProps)
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string, model.StringMap) []string); ok {
+		r0 = rf(rctx, userID, teamID, userNotifyProps)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).([]string)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(request.CTX, string, model.StringMap) []string); ok {
-		r1 = rf(rctx, userID, userNotifyProps)
+	if rf, ok := ret.Get(1).(func(request.CTX, string, string, model.StringMap) []string); ok {
+		r1 = rf(rctx, userID, teamID, userNotifyProps)
 	} else {
 		if ret.Get(1) != nil {
 			r1 = ret.Get(1).([]string)
 		}
 	}
 
-	if rf, ok := ret.Get(2).(func(request.CTX, string, model.StringMap) map[string]int64); ok {
-		r2 = rf(rctx, userID, userNotifyProps)
+	if rf, ok := ret.Get(2).(func(request.CTX, string, string, model.StringMap) map[string]int64); ok {
+		r2 = rf(rctx, userID, teamID, userNotifyProps)
 	} else {
 		if ret.Get(2) != nil {
 			r2 = ret.Get(2).(map[string]int64)
 		}
 	}
 
-	if rf, ok := ret.Get(3).(func(request.CTX, string, model.StringMap) error); ok {
-		r3 = rf(rctx, userID, userNotifyProps)
+	if rf, ok := ret.Get(3).(func(request.CTX, string, string, model.StringMap) error); ok {
+		r3 = rf(rctx, userID, teamID, userNotifyProps)
 	} else {
 		r3 = ret.Error(3)
 	}
 
 	return r0, r1, r2, r3
+}
+
+// GetDirectOrGroupByName provides a mock function with given fields: teamID, name
+func (_m *ChannelStore) GetDirectOrGroupByName(teamID string, name string) (*model.Channel, error) {
+	ret := _m.Called(teamID, name)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetDirectOrGroupByName")
+	}
+
+	var r0 *model.Channel
+	var r1 error
+	if rf, ok := ret.Get(0).(func(string, string) (*model.Channel, error)); ok {
+		return rf(teamID, name)
+	}
+	if rf, ok := ret.Get(0).(func(string, string) *model.Channel); ok {
+		r0 = rf(teamID, name)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.Channel)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(string, string) error); ok {
+		r1 = rf(teamID, name)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
 }
 
 // GetFileCount provides a mock function with given fields: channelID
@@ -2413,6 +2461,36 @@ func (_m *ChannelStore) GetTeamSpaceChannelsForUser(teamID string, userID string
 
 	if rf, ok := ret.Get(1).(func(string, string) error); ok {
 		r1 = rf(teamID, userID)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// GetTeamlessDirectAndGroupChannels provides a mock function with given fields: afterID, limit
+func (_m *ChannelStore) GetTeamlessDirectAndGroupChannels(afterID string, limit int) ([]*model.Channel, error) {
+	ret := _m.Called(afterID, limit)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetTeamlessDirectAndGroupChannels")
+	}
+
+	var r0 []*model.Channel
+	var r1 error
+	if rf, ok := ret.Get(0).(func(string, int) ([]*model.Channel, error)); ok {
+		return rf(afterID, limit)
+	}
+	if rf, ok := ret.Get(0).(func(string, int) []*model.Channel); ok {
+		r0 = rf(afterID, limit)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]*model.Channel)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(string, int) error); ok {
+		r1 = rf(afterID, limit)
 	} else {
 		r1 = ret.Error(1)
 	}

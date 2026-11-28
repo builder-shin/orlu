@@ -2460,6 +2460,12 @@ func (a *App) updateFileInfoWithPostId(rctx request.CTX, post *model.Post) {
 	}
 }
 
+// importedDirectChannelTeamOption puts an imported DM/GM in the team GetOrCreateDirectChannel would pick.
+func (a *App) importedDirectChannelTeamOption(rctx request.CTX, userIDs []string) (model.ChannelOption, *model.AppError) {
+	teamID, _, err := a.resolveDirectChannelTeam(rctx, userIDs[0], userIDs)
+	return model.WithTeamID(teamID), err
+}
+
 func (a *App) importDirectChannel(rctx request.CTX, data *imports.DirectChannelImportData, dryRun, deactivateMissingUsers bool, report *imports.ImportReport) *model.AppError {
 	var err *model.AppError
 	if err = imports.ValidateDirectChannelImportData(data); err != nil {
@@ -2500,15 +2506,23 @@ func (a *App) importDirectChannel(rctx request.CTX, data *imports.DirectChannelI
 
 	var channel *model.Channel
 
+	var teamOpt model.ChannelOption
+	if len(userIDs) >= 2 {
+		var err2 *model.AppError
+		if teamOpt, err2 = a.importedDirectChannelTeamOption(rctx, userIDs); err2 != nil {
+			return err2
+		}
+	}
+
 	switch {
 	case len(userIDs) == 2:
-		ch, err2 := a.createDirectChannel(rctx, userIDs[0], userIDs[1])
+		ch, err2 := a.createDirectChannel(rctx, userIDs[0], userIDs[1], teamOpt)
 		if err2 != nil && err2.Id != store.ChannelExistsError {
 			return model.NewAppError("BulkImport", "app.import.import_direct_channel.create_direct_channel.error", nil, "", http.StatusBadRequest).Wrap(err2)
 		}
 		channel = ch
 	case len(userIDs) > 2:
-		ch, err2 := a.createGroupChannel(rctx, userIDs, "")
+		ch, err2 := a.createGroupChannel(rctx, userIDs, "", teamOpt)
 		if err2 != nil && err2.Id != store.ChannelExistsError {
 			return model.NewAppError("BulkImport", "app.import.import_direct_channel.create_group_channel.error", nil, "", http.StatusBadRequest).Wrap(err2)
 		}
@@ -2848,7 +2862,11 @@ func (a *App) importMultipleDirectPostLines(rctx request.CTX, lines []imports.Li
 			}
 			channel = ch
 		} else if len(userIDs) > 2 {
-			ch, err = a.createGroupChannel(rctx, userIDs, "")
+			teamOpt, teamErr := a.importedDirectChannelTeamOption(rctx, userIDs)
+			if teamErr != nil {
+				return line.LineNumber, teamErr
+			}
+			ch, err = a.createGroupChannel(rctx, userIDs, "", teamOpt)
 			if err != nil && err.Id != store.ChannelExistsError {
 				return line.LineNumber, model.NewAppError("BulkImport", "app.import.import_direct_post.create_group_channel.error", nil, "", http.StatusBadRequest).Wrap(err)
 			}

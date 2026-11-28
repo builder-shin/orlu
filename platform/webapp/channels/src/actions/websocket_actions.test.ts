@@ -212,9 +212,19 @@ let mockState = {
                     id: 'otherChannel',
                     team_id: 'otherTeam',
                 },
+                teamDm: {
+                    id: 'teamDm',
+                    team_id: 'team',
+                    type: 'D',
+                },
+                teamGm: {
+                    id: 'teamGm',
+                    team_id: 'team',
+                    type: 'G',
+                },
             },
             channelsInTeam: {
-                team: new Set(['channel1', 'channel2']),
+                team: new Set(['channel1', 'channel2', 'teamDm', 'teamGm']),
             },
             membersInChannel: {
                 otherChannel: {},
@@ -1594,6 +1604,7 @@ describe('handleAppsPluginDisabled', () => {
 });
 
 describe('handleLeaveTeam', () => {
+    // team DM/GM membership outlives team membership (the conversation turns read-only instead)
     test('when a user leave a team', () => {
         const msg = wsMessage<WebSocketMessages.UserRemovedFromTeam>({data: {team_id: 'team', user_id: 'member1'}});
 
@@ -1620,6 +1631,7 @@ describe('handleLeaveTeam', () => {
                     data: {id: 'channel2', user_id: 'member1'},
                     type: 'REMOVE_MEMBER_FROM_CHANNEL',
                 },
+                {type: 'RESTRICTED_DMS_TEAMS_CHANGED'},
             ],
             type: 'BATCHING_REDUCER.BATCH',
         };

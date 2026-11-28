@@ -39,8 +39,16 @@ const initialState = {
                     name: 'current_user_id__existingId',
                     display_name: 'Default',
                     delete_at: 0,
-                    type: 'O',
-                    team_id: 'team_id',
+                    type: 'D',
+                    team_id: 'team-id',
+                }),
+                team2_user_id__otherTeamId: TestHelper.getChannelMock({
+                    id: 'team2_user_id__otherTeamId',
+                    name: 'current_user_id__otherTeamId',
+                    display_name: 'Default',
+                    delete_at: 0,
+                    type: 'D',
+                    team_id: 'team-2',
                 }),
             },
             channelsInTeam: {
@@ -173,6 +181,16 @@ describe('Actions.Channel', () => {
 
         await testStore.dispatch(openDirectChannelToUserId(fakeData.userId));
         expect(testStore.getActions()).toEqual(expectedActions);
+    });
+
+    test('openDirectChannelToUserId does not reuse a DM that belongs to another team', async () => {
+        const testStore = await mockStore(initialState);
+
+        await testStore.dispatch(openDirectChannelToUserId('otherTeamId'));
+        expect(testStore.getActions()).toEqual([{
+            type: 'MOCK_CREATE_DIRECT_CHANNEL',
+            args: ['current_user_id', 'otherTeamId'],
+        }]);
     });
 
     test('openDirectChannelToUserId Existing', async () => {

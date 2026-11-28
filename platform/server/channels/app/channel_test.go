@@ -759,12 +759,381 @@ func TestGetOrCreateDirectChannel(t *testing.T) {
 		require.NotNil(t, appErr)
 	})
 
+	t.Run("legacy_signature_uses_earliest_common_team", func(t *testing.T) {
+		th.App.UpdateConfig(func(cfg *model.Config) {
+			setting := model.DirectMessageAny
+			cfg.TeamSettings.RestrictDirectMessage = &setting
+		})
+		teams := createTeamsInOrder(t, th, 2)
+		a := th.CreateUser(t)
+		b := th.CreateUser(t)
+		for _, team := range teams {
+			th.LinkUserToTeam(t, a, team)
+			th.LinkUserToTeam(t, b, team)
+		}
+
+		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, a.Id, b.Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, teams[0].Id, dm.TeamId)
+	})
+
+	t.Run("existing DM is returned after the users stop sharing a team", func(t *testing.T) {
+		th.App.UpdateConfig(func(cfg *model.Config) {
+			setting := model.DirectMessageTeam
+			cfg.TeamSettings.RestrictDirectMessage = &setting
+		})
+		teamA := th.CreateTeam(t)
+		teamB := th.CreateTeam(t)
+		a := th.CreateUser(t)
+		b := th.CreateUser(t)
+		th.LinkUserToTeam(t, a, teamA)
+		th.LinkUserToTeam(t, b, teamA)
+		th.LinkUserToTeam(t, b, teamB)
+
+		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, a.Id, b.Id)
+		require.Nil(t, appErr)
+		require.Equal(t, teamA.Id, dm.TeamId)
+
+		th.RemoveUserFromTeam(t, b, teamA)
+
+		again, appErr := th.App.GetOrCreateDirectChannel(th.Context, a.Id, b.Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, dm.Id, again.Id)
+
+		// a legacy teamless DM is returned as well
+		c := th.CreateUser(t)
+		d := th.CreateUser(t)
+		legacy, appErr := th.App.createDirectChannel(th.Context, c.Id, d.Id)
+		require.Nil(t, appErr)
+		found, appErr := th.App.GetOrCreateDirectChannel(th.Context, c.Id, d.Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, legacy.Id, found.Id)
+
+		// ...but a new DM without a shared team is still rejected
+		e := th.CreateUser(t)
+		_, appErr = th.App.GetOrCreateDirectChannel(th.Context, a.Id, e.Id)
+		require.NotNil(t, appErr)
+		assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+		assert.Equal(t, "api.channel.create_channel.direct_channel.team_restricted_error", appErr.Id)
+	})
+
+	t.Run("existing GM is returned after the users stop sharing a team", func(t *testing.T) {
+		th.App.UpdateConfig(func(cfg *model.Config) {
+			setting := model.DirectMessageTeam
+			cfg.TeamSettings.RestrictDirectMessage = &setting
+		})
+		teamA := th.CreateTeam(t)
+		members := []*model.User{th.CreateUser(t), th.CreateUser(t), th.CreateUser(t)}
+		ids := []string{}
+		for _, u := range members {
+			th.LinkUserToTeam(t, u, teamA)
+			ids = append(ids, u.Id)
+		}
+		gm, appErr := th.App.CreateGroupChannel(th.Context, ids, ids[0])
+		require.Nil(t, appErr)
+		require.Equal(t, teamA.Id, gm.TeamId)
+
+		th.RemoveUserFromTeam(t, members[2], teamA)
+
+		again, appErr := th.App.CreateGroupChannel(th.Context, ids, ids[0])
+		require.Nil(t, appErr)
+		assert.Equal(t, gm.Id, again.Id)
+	})
+
 	t.Run("Cannot create with a remote user", func(t *testing.T) {
 		th.SetUserRemoteID(t, user2.Id, model.NewId())
 
 		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, user1.Id, user2.Id)
 		require.Nil(t, dm)
 		require.NotNil(t, appErr)
+	})
+}
+
+// createTeamsInOrder creates teams with strictly increasing CreateAt so that
+// "earliest team" assertions do not depend on the clock resolution.
+func createTeamsInOrder(t *testing.T, th *TestHelper, n int) []*model.Team {
+	t.Helper()
+	teams := make([]*model.Team, n)
+	for i := range teams {
+		time.Sleep(2 * time.Millisecond)
+		teams[i] = th.CreateTeam(t)
+	}
+	return teams
+}
+
+func TestGetOrCreateDirectChannelInTeam(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+
+	teams := createTeamsInOrder(t, th, 2)
+	team1, team2 := teams[0], teams[1]
+	user1 := th.CreateUser(t)
+	user2 := th.CreateUser(t)
+	user3 := th.CreateUser(t)
+	for _, team := range teams {
+		th.LinkUserToTeam(t, user1, team)
+		th.LinkUserToTeam(t, user2, team)
+	}
+	th.LinkUserToTeam(t, user3, team1)
+
+	t.Run("separate_channel_per_team", func(t *testing.T) {
+		ch1, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team1.Id, user1.Id, user2.Id)
+		require.Nil(t, appErr)
+		ch2, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team2.Id, user1.Id, user2.Id)
+		require.Nil(t, appErr)
+
+		assert.Equal(t, team1.Id, ch1.TeamId)
+		assert.Equal(t, team2.Id, ch2.TeamId)
+		assert.NotEqual(t, ch1.Id, ch2.Id)
+
+		again, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team1.Id, user2.Id, user1.Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, ch1.Id, again.Id)
+	})
+
+	t.Run("bot_dm_is_teamless", func(t *testing.T) {
+		bot := th.CreateBot(t)
+		ch, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team1.Id, user1.Id, bot.UserId)
+		require.Nil(t, appErr)
+		assert.Equal(t, "", ch.TeamId)
+	})
+
+	t.Run("rejects_non_member", func(t *testing.T) {
+		ch, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team2.Id, user1.Id, user3.Id)
+		require.Nil(t, ch)
+		require.NotNil(t, appErr)
+		assert.Equal(t, "api.channel.create_channel.direct_channel.team_member.app_error", appErr.Id)
+		assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+	})
+
+	t.Run("returns_existing_dm_after_member_left_team", func(t *testing.T) {
+		a := th.CreateUser(t)
+		b := th.CreateUser(t)
+		th.LinkUserToTeam(t, a, team1)
+		th.LinkUserToTeam(t, b, team1)
+		ch, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team1.Id, a.Id, b.Id)
+		require.Nil(t, appErr)
+		th.RemoveUserFromTeam(t, b, team1)
+
+		got, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team1.Id, a.Id, b.Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, ch.Id, got.Id)
+	})
+
+	t.Run("self_dm_per_team", func(t *testing.T) {
+		ch1, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team1.Id, user1.Id, user1.Id)
+		require.Nil(t, appErr)
+		ch2, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team2.Id, user1.Id, user1.Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, team1.Id, ch1.TeamId)
+		assert.Equal(t, team2.Id, ch2.TeamId)
+		assert.NotEqual(t, ch1.Id, ch2.Id)
+	})
+
+	t.Run("direct_added_event_has_team_id", func(t *testing.T) {
+		wsMessages, closeWS := connectFakeWebSocket(t, th, user2.Id, "", []model.WebsocketEventType{model.WebsocketEventDirectAdded})
+		defer closeWS()
+
+		u4 := th.CreateUser(t)
+		th.LinkUserToTeam(t, u4, team2)
+		th.LinkUserToTeam(t, user2, team2)
+		_, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team2.Id, user2.Id, u4.Id)
+		require.Nil(t, appErr)
+
+		select {
+		case received := <-wsMessages:
+			assert.Equal(t, team2.Id, received.GetData()["team_id"])
+		case <-time.After(10 * time.Second):
+			require.Fail(t, "Did not receive direct_added websocket event")
+		}
+	})
+}
+
+func TestGetDirectOrGroupChannelInAnyTeam(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+
+	t.Run("does_not_cache_team_dm_as_teamless", func(t *testing.T) {
+		user1 := th.CreateUser(t)
+		user2 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user1, th.BasicTeam)
+		th.LinkUserToTeam(t, user2, th.BasicTeam)
+		dm, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, th.BasicTeam.Id, user1.Id, user2.Id)
+		require.Nil(t, appErr)
+
+		found, appErr := th.App.getDirectOrGroupChannelInAnyTeam(dm.Name)
+		require.Nil(t, appErr)
+		require.Equal(t, dm.Id, found.Id)
+
+		teamless, appErr := th.App.getDirectChannel(th.Context, "", user1.Id, user2.Id)
+		require.Nil(t, appErr)
+		assert.Nil(t, teamless)
+	})
+}
+
+func TestResolveDirectChannelTeamID(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+
+	teams := createTeamsInOrder(t, th, 2)
+	team1, team2 := teams[0], teams[1]
+	user1 := th.CreateUser(t)
+	user2 := th.CreateUser(t)
+	for _, team := range []*model.Team{team1, team2} {
+		th.LinkUserToTeam(t, user1, team)
+		th.LinkUserToTeam(t, user2, team)
+	}
+
+	setRestriction := func(value string) {
+		th.App.UpdateConfig(func(cfg *model.Config) { cfg.TeamSettings.RestrictDirectMessage = &value })
+	}
+
+	t.Run("earliest_common_team", func(t *testing.T) {
+		setRestriction(model.DirectMessageAny)
+		teamID, appErr := th.App.ResolveDirectChannelTeamID(th.Context, user1.Id, []string{user1.Id, user2.Id})
+		require.Nil(t, appErr)
+		assert.Equal(t, team1.Id, teamID)
+	})
+
+	t.Run("deleted_team_is_skipped", func(t *testing.T) {
+		setRestriction(model.DirectMessageAny)
+		pair := createTeamsInOrder(t, th, 2)
+		a := th.CreateUser(t)
+		b := th.CreateUser(t)
+		for _, team := range pair {
+			th.LinkUserToTeam(t, a, team)
+			th.LinkUserToTeam(t, b, team)
+		}
+		require.Nil(t, th.App.SoftDeleteTeam(pair[0].Id))
+
+		teamID, appErr := th.App.ResolveDirectChannelTeamID(th.Context, a.Id, []string{a.Id, b.Id})
+		require.Nil(t, appErr)
+		assert.Equal(t, pair[1].Id, teamID)
+	})
+
+	t.Run("bot_participant_is_teamless", func(t *testing.T) {
+		setRestriction(model.DirectMessageAny)
+		bot := th.CreateBot(t)
+		teamID, appErr := th.App.ResolveDirectChannelTeamID(th.Context, user1.Id, []string{user1.Id, bot.UserId})
+		require.Nil(t, appErr)
+		assert.Equal(t, "", teamID)
+	})
+
+	t.Run("no_common_team_restricted", func(t *testing.T) {
+		setRestriction(model.DirectMessageTeam)
+		stranger := th.CreateUser(t)
+		_, appErr := th.App.ResolveDirectChannelTeamID(th.Context, user1.Id, []string{user1.Id, stranger.Id})
+		require.NotNil(t, appErr)
+		assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+		assert.Equal(t, "api.channel.create_channel.direct_channel.team_restricted_error", appErr.Id)
+	})
+
+	t.Run("no_common_team_any_uses_creator_earliest_team", func(t *testing.T) {
+		setRestriction(model.DirectMessageAny)
+		loner := th.CreateUser(t)
+		th.LinkUserToTeam(t, loner, th.CreateTeam(t))
+		teamID, appErr := th.App.ResolveDirectChannelTeamID(th.Context, user1.Id, []string{user1.Id, loner.Id})
+		require.Nil(t, appErr)
+		assert.Equal(t, team1.Id, teamID)
+
+		// teamless users still resolve (to no team) instead of failing
+		nobody1 := th.CreateUser(t)
+		nobody2 := th.CreateUser(t)
+		teamID, appErr = th.App.ResolveDirectChannelTeamID(th.Context, nobody1.Id, []string{nobody1.Id, nobody2.Id})
+		require.Nil(t, appErr)
+		assert.Equal(t, "", teamID)
+	})
+
+	t.Run("self_dm_uses_own_earliest_team", func(t *testing.T) {
+		setRestriction(model.DirectMessageTeam)
+		teamID, appErr := th.App.ResolveDirectChannelTeamID(th.Context, user1.Id, []string{user1.Id, user1.Id})
+		require.Nil(t, appErr)
+		assert.Equal(t, team1.Id, teamID)
+	})
+}
+
+func TestCreateGroupChannelInTeam(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+
+	teams := createTeamsInOrder(t, th, 2)
+	team1, team2 := teams[0], teams[1]
+	users := []*model.User{th.CreateUser(t), th.CreateUser(t), th.CreateUser(t)}
+	ids := []string{}
+	for _, u := range users {
+		ids = append(ids, u.Id)
+		th.LinkUserToTeam(t, u, team1)
+		th.LinkUserToTeam(t, u, team2)
+	}
+
+	t.Run("separate_channel_per_team", func(t *testing.T) {
+		gm1, appErr := th.App.CreateGroupChannelInTeam(th.Context, team1.Id, ids, users[0].Id)
+		require.Nil(t, appErr)
+		gm2, appErr := th.App.CreateGroupChannelInTeam(th.Context, team2.Id, ids, users[0].Id)
+		require.Nil(t, appErr)
+
+		assert.Equal(t, team1.Id, gm1.TeamId)
+		assert.Equal(t, team2.Id, gm2.TeamId)
+		assert.NotEqual(t, gm1.Id, gm2.Id)
+
+		got, appErr := th.App.GetGroupChannelInTeam(th.Context, team2.Id, ids)
+		require.Nil(t, appErr)
+		assert.Equal(t, gm2.Id, got.Id)
+
+		again, appErr := th.App.CreateGroupChannelInTeam(th.Context, team1.Id, ids, users[0].Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, gm1.Id, again.Id)
+	})
+
+	t.Run("rejects_non_member", func(t *testing.T) {
+		outsider := th.CreateUser(t)
+		th.LinkUserToTeam(t, outsider, team1)
+		_, appErr := th.App.CreateGroupChannelInTeam(th.Context, team2.Id, append([]string{outsider.Id}, ids[:2]...), users[0].Id)
+		require.NotNil(t, appErr)
+		assert.Equal(t, "api.channel.create_channel.direct_channel.team_member.app_error", appErr.Id)
+	})
+
+	t.Run("returns_existing_gm_after_member_left_team", func(t *testing.T) {
+		members := []*model.User{th.CreateUser(t), th.CreateUser(t), th.CreateUser(t)}
+		memberIDs := []string{}
+		for _, u := range members {
+			memberIDs = append(memberIDs, u.Id)
+			th.LinkUserToTeam(t, u, team1)
+		}
+		gm, appErr := th.App.CreateGroupChannelInTeam(th.Context, team1.Id, memberIDs, members[0].Id)
+		require.Nil(t, appErr)
+		th.RemoveUserFromTeam(t, members[2], team1)
+
+		got, appErr := th.App.CreateGroupChannelInTeam(th.Context, team1.Id, memberIDs, members[0].Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, gm.Id, got.Id)
+	})
+
+	t.Run("group_channels_do_not_count_toward_team_channel_limit", func(t *testing.T) {
+		limited := th.CreateTeam(t)
+		for _, u := range users {
+			th.LinkUserToTeam(t, u, limited)
+		}
+		th.App.UpdateConfig(func(cfg *model.Config) { cfg.TeamSettings.MaxChannelsPerTeam = model.NewPointer(int64(0)) })
+		_, appErr := th.App.CreateGroupChannelInTeam(th.Context, limited.Id, ids, users[0].Id)
+		require.Nil(t, appErr)
+	})
+
+	t.Run("group_added_event_has_team_id", func(t *testing.T) {
+		wsMessages, closeWS := connectFakeWebSocket(t, th, users[0].Id, "", []model.WebsocketEventType{model.WebsocketEventGroupAdded})
+		defer closeWS()
+
+		u4 := th.CreateUser(t)
+		th.LinkUserToTeam(t, u4, team1)
+		_, appErr := th.App.CreateGroupChannelInTeam(th.Context, team1.Id, append(slices.Clone(ids), u4.Id), users[0].Id)
+		require.Nil(t, appErr)
+
+		select {
+		case received := <-wsMessages:
+			assert.Equal(t, team1.Id, received.GetData()["team_id"])
+		case <-time.After(10 * time.Second):
+			require.Fail(t, "Did not receive group_added websocket event")
+		}
 	})
 }
 
@@ -3857,7 +4226,10 @@ func TestCheckIfChannelIsRestrictedDM(t *testing.T) {
 			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageAny
 		})
 
-		restricted, err := th.App.CheckIfChannelIsRestrictedDM(th.Context, channel)
+		// teamless legacy DM: the setting still decides
+		teamless := channel.DeepCopy()
+		teamless.TeamId = ""
+		restricted, err := th.App.CheckIfChannelIsRestrictedDM(th.Context, teamless)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageTeam
@@ -3886,6 +4258,78 @@ func TestCheckIfChannelIsRestrictedDM(t *testing.T) {
 
 		restricted, err := th.App.CheckIfChannelIsRestrictedDM(th.Context, groupChannel)
 		require.Nil(t, err)
+		require.False(t, restricted)
+	})
+
+	t.Run("team dm member left then rejoined", func(t *testing.T) {
+		team := th.CreateTeam(t)
+		user1 := th.CreateUser(t)
+		user2 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user1, team)
+		th.LinkUserToTeam(t, user2, team)
+
+		dm, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team.Id, user1.Id, user2.Id)
+		require.Nil(t, appErr)
+		require.Equal(t, team.Id, dm.TeamId)
+
+		restricted, appErr := th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		require.Nil(t, appErr)
+		require.False(t, restricted)
+
+		require.Nil(t, th.App.RemoveUserFromTeam(th.Context, team.Id, user2.Id, th.SystemAdminUser.Id))
+
+		restricted, appErr = th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		require.Nil(t, appErr)
+		require.True(t, restricted)
+
+		_, _, appErr = th.App.CreatePostAsUser(th.Context, &model.Post{UserId: user1.Id, ChannelId: dm.Id, Message: "hi"}, "", true)
+		require.NotNil(t, appErr)
+		require.Equal(t, "api.post.create_post.can_not_post_in_restricted_dm.error", appErr.Id)
+
+		th.LinkUserToTeam(t, user2, team)
+
+		restricted, appErr = th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		require.Nil(t, appErr)
+		require.False(t, restricted)
+	})
+
+	t.Run("team dm restricted even when setting any", func(t *testing.T) {
+		team := th.CreateTeam(t)
+		user1 := th.CreateUser(t)
+		user2 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user1, team)
+		th.LinkUserToTeam(t, user2, team)
+		dm, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team.Id, user1.Id, user2.Id)
+		require.Nil(t, appErr)
+		require.Nil(t, th.App.RemoveUserFromTeam(th.Context, team.Id, user2.Id, th.SystemAdminUser.Id))
+
+		th.App.UpdateConfig(func(cfg *model.Config) {
+			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageAny
+		})
+		defer th.App.UpdateConfig(func(cfg *model.Config) {
+			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageTeam
+		})
+
+		restricted, appErr := th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		require.Nil(t, appErr)
+		require.True(t, restricted)
+	})
+
+	t.Run("teamless bot dm unchanged", func(t *testing.T) {
+		th.App.UpdateConfig(func(cfg *model.Config) {
+			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageAny
+		})
+		defer th.App.UpdateConfig(func(cfg *model.Config) {
+			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageTeam
+		})
+
+		bot := th.CreateBot(t)
+		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, bot.UserId)
+		require.Nil(t, appErr)
+		require.Equal(t, "", dm.TeamId)
+
+		restricted, appErr := th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		require.Nil(t, appErr)
 		require.False(t, restricted)
 	})
 }
@@ -4019,6 +4463,8 @@ func TestPatchChannel(t *testing.T) {
 
 	t.Run("cannot configure channel banner on GMs", func(t *testing.T) {
 		user3 := th.CreateUser(t)
+		// a team GM with a member outside its team is read-only, which would mask the banner check
+		th.LinkUserToTeam(t, user3, th.BasicTeam)
 		gmChannel := th.CreateGroupChannel(t, th.BasicUser2, user3)
 
 		// enabling banner without data is invalid

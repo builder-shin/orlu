@@ -3220,6 +3220,25 @@ func TestSearchPostsForUser(t *testing.T) {
 		}
 	})
 
+	t.Run("should find posts in a team DM after the other user left the team", func(t *testing.T) {
+		mainHelper.Parallel(t)
+		th, _ := setup(t, false)
+
+		other := th.CreateUser(t)
+		th.LinkUserToTeam(t, other, th.BasicTeam)
+		dm, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, th.BasicTeam.Id, th.BasicUser.Id, other.Id)
+		require.Nil(t, appErr)
+		dmPost, _, appErr := th.App.CreatePost(th.Context, &model.Post{UserId: th.BasicUser.Id, ChannelId: dm.Id, Message: "leftbehind"}, dm, model.CreatePostFlags{})
+		require.Nil(t, appErr)
+		_, _, appErr = th.App.CreatePost(th.Context, &model.Post{UserId: th.BasicUser.Id, ChannelId: th.BasicChannel.Id, Message: "leftbehind"}, th.BasicChannel, model.CreatePostFlags{})
+		require.Nil(t, appErr)
+		th.RemoveUserFromTeam(t, other, th.BasicTeam)
+
+		results, _, appErr := th.App.SearchPostsForUser(th.Context, fmt.Sprintf("in:@%s leftbehind", other.Username), th.BasicUser.Id, th.BasicTeam.Id, false, false, 0, 0, perPage)
+		require.Nil(t, appErr)
+		assert.Equal(t, []string{dmPost.Id}, results.Order)
+	})
+
 	t.Run("should return the same results if there is an 'at' in the user", func(t *testing.T) {
 		mainHelper.Parallel(t)
 		th, _ := setup(t, false)

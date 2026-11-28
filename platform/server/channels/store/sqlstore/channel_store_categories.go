@@ -404,7 +404,11 @@ func (s SqlChannelStore) getOrphanedSidebarChannels(db sqlxExecutor, userId stri
 	channelTypeFilter := sq.Or{}
 	if selectDMs {
 		// any DM/GM channels that aren't in any category should be returned as part of the Direct Messages category
-		channelTypeFilter = append(channelTypeFilter, sq.Eq{"Channels.Type": []model.ChannelType{model.ChannelTypeDirect, model.ChannelTypeGroup}})
+		// only DMs of this team (or team-less, e.g. bot DMs)
+		channelTypeFilter = append(channelTypeFilter, sq.And{
+			sq.Eq{"Channels.Type": []model.ChannelType{model.ChannelTypeDirect, model.ChannelTypeGroup}},
+			sq.Eq{"Channels.TeamId": []string{teamId, ""}},
+		})
 	}
 	if selectChannels {
 		// any public/private channels that are on the current team and aren't in any category should be returned as part of the Channels category
