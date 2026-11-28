@@ -244,6 +244,20 @@ func TestIncomingWebhookValidateUser(t *testing.T) {
 		CheckForbiddenStatus(t, resp)
 	})
 
+	t.Run("update cannot move a hook into a team DM", func(t *testing.T) {
+		created, _, err := th.Client.CreateIncomingWebhook(context.Background(), &model.IncomingWebhook{ChannelId: th.BasicChannel.Id})
+		require.NoError(t, err)
+
+		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.TeamAdminUser.Id, th.BasicUser.Id)
+		require.Nil(t, appErr)
+		require.Equal(t, created.TeamId, dm.TeamId)
+		created.ChannelId = dm.Id
+
+		_, resp, err := th.Client.UpdateIncomingWebhook(context.Background(), created)
+		require.Error(t, err)
+		CheckBadRequestStatus(t, resp)
+	})
+
 	t.Run("update validates the retained owner even when the payload also changes the owner", func(t *testing.T) {
 		hook := &model.IncomingWebhook{ChannelId: th.BasicChannel.Id, UserId: th.BasicUser2.Id}
 		created, _, err := th.Client.CreateIncomingWebhook(context.Background(), hook)
