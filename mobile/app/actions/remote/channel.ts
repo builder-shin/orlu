@@ -867,6 +867,8 @@ export async function createDirectChannel(serverUrl: string, userId: string, dis
         const client = NetworkManager.getClient(serverUrl);
         const currentUser = await getCurrentUser(database);
         if (!currentUser) {
+            EphemeralStore.creatingDMorGMTeammates = [];
+            EphemeralStore.creatingDMorGMTeamId = '';
             return {error: 'Cannot get the current user'};
         }
 
@@ -876,6 +878,8 @@ export async function createDirectChannel(serverUrl: string, userId: string, dis
         const channel = await getDirectOrGroupChannelByName(database, targetTeamId, channelName);
         if (channel) {
             openChannelIfNeeded(serverUrl, channel.id);
+            EphemeralStore.creatingDMorGMTeammates = [];
+            EphemeralStore.creatingDMorGMTeamId = '';
             return {data: channel.toApi()};
         }
 
@@ -1012,6 +1016,8 @@ export async function createGroupChannel(serverUrl: string, userIds: string[], t
         const {operator, database} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const currentUser = await getCurrentUser(database);
         if (!currentUser) {
+            EphemeralStore.creatingDMorGMTeammates = [];
+            EphemeralStore.creatingDMorGMTeamId = '';
             return {error: 'Cannot get the current user'};
         }
 
@@ -1024,6 +1030,8 @@ export async function createGroupChannel(serverUrl: string, userIds: string[], t
         if (created.total_msg_count > 0) {
             openChannelIfNeeded(serverUrl, created.id);
             EphemeralStore.creatingChannel = false;
+            EphemeralStore.creatingDMorGMTeammates = [];
+            EphemeralStore.creatingDMorGMTeamId = '';
             return {data: created};
         }
 

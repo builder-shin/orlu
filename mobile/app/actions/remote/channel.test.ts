@@ -10,6 +10,7 @@ import {ActionType, DeepLink, Events} from '@constants';
 import {SYSTEM_IDENTIFIERS} from '@constants/database';
 import DatabaseManager from '@database/manager';
 import NetworkManager from '@managers/network_manager';
+import EphemeralStore from '@store/ephemeral_store';
 import TestHelper from '@test/test_helper';
 
 import {
@@ -816,6 +817,18 @@ describe('app/actions/remote/channel', () => {
             const {data, error} = await createGroupChannel(serverUrl, ['userid2']);
             expect(error).toBeUndefined();
             expect(data).toBeDefined();
+        });
+
+        it('createGroupChannel - existing channel clears the creating state', async () => {
+            await operator.handleSystem({systems: [{id: SYSTEM_IDENTIFIERS.CURRENT_USER_ID, value: user.id}], prepareRecordsOnly: false});
+            await operator.handleUsers({users: [user], prepareRecordsOnly: false});
+            mockClient.createGroupChannel.mockReturnValueOnce({id: 'groupid', team_id: teamId, type: 'G', display_name: 'displayname', total_msg_count: 3});
+
+            const {data, error} = await createGroupChannel(serverUrl, ['userid2']);
+            expect(error).toBeUndefined();
+            expect(data).toBeDefined();
+            expect(EphemeralStore.creatingDMorGMTeammates).toEqual([]);
+            expect(EphemeralStore.creatingDMorGMTeamId).toBe('');
         });
 
         it('makeGroupChannel - handle not found database', async () => {
