@@ -435,6 +435,26 @@ describe('addChannelToInitialCategory', () => {
         expect(categoriesById.channelsCategory1.channel_ids).not.toContain('newDmChannel');
     });
 
+    test('addChannelToInitialCategory adds team DM only to its team', () => {
+        const store = configureStore({
+            entities: {
+                channelCategories: {
+                    byId: {
+                        dmCategory1: {id: 'dmCategory1', team_id: 'team1', type: CategoryTypes.DIRECT_MESSAGES, channel_ids: ['dmChannel1']},
+                        dmCategory2: {id: 'dmCategory2', team_id: 'team2', type: CategoryTypes.DIRECT_MESSAGES, channel_ids: ['dmChannel1']},
+                    },
+                },
+            },
+        });
+
+        store.dispatch(Actions.addChannelToInitialCategory({id: 'teamDm', type: General.DM_CHANNEL, team_id: 'team2'} as Channel));
+        store.dispatch(Actions.addChannelToInitialCategory({id: 'botDm', type: General.DM_CHANNEL, team_id: ''} as Channel));
+
+        const categoriesById = getAllCategoriesByIds(store.getState());
+        expect(categoriesById.dmCategory1.channel_ids).toEqual(['botDm', 'dmChannel1']);
+        expect(categoriesById.dmCategory2.channel_ids).toEqual(['botDm', 'teamDm', 'dmChannel1']);
+    });
+
     test('should do nothing if categories have not been loaded yet for the given team', () => {
         const store = configureStore({
             entities: {
