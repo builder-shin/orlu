@@ -13,7 +13,6 @@ import type {Check, ConsoleAccess} from './types';
 const enterpriseLicense = {IsLicensed: 'true', SkuShortName: LicenseSkus.Enterprise} as ClientLicense;
 const enterpriseAdvancedLicense = {IsLicensed: 'true', SkuShortName: LicenseSkus.EnterpriseAdvanced} as ClientLicense;
 const professionalLicense = {IsLicensed: 'true', SkuShortName: LicenseSkus.Professional} as ClientLicense;
-const cloudEnterpriseLicense = {IsLicensed: 'true', SkuShortName: LicenseSkus.Enterprise, Cloud: 'true'} as ClientLicense;
 const noLicense = {IsLicensed: 'false'} as ClientLicense;
 const reportingAccess = {
     read: {[RESOURCE_KEYS.REPORTING.SITE_STATISTICS]: true},
@@ -55,43 +54,8 @@ describe('AdminDefinition - Site health', () => {
     });
 });
 
-describe('AdminDefinition - Site health or Workspace Optimization, never both', () => {
-    test('flag on with an Enterprise license shows Site health and hides Workspace Optimization', () => {
-        expect(isHidden('site_health', enterpriseLicense)).toBe(false);
-        expect(isHidden('workspace_optimization', enterpriseLicense)).toBe(true);
-    });
-
-    test('flag off shows Workspace Optimization and hides Site health', () => {
-        expect(isHidden('workspace_optimization', enterpriseLicense, true, false)).toBe(false);
-        expect(isHidden('site_health', enterpriseLicense, true, false)).toBe(true);
-    });
-
-    test('flag on below Enterprise shows only Workspace Optimization', () => {
-        for (const license of [professionalLicense, noLicense]) {
-            expect(isHidden('workspace_optimization', license)).toBe(false);
-            expect(isHidden('site_health', license)).toBe(true);
-        }
-    });
-
-    test('flag on with an Enterprise license keeps Workspace Optimization for delegated admins who cannot see Site health', () => {
-        expect(isHidden('site_health', enterpriseLicense, false)).toBe(true);
-        expect(isHidden('workspace_optimization', enterpriseLicense, false)).toBe(false);
-    });
-
-    test('flag on with a Cloud Enterprise license shows Site health only', () => {
-        expect(isHidden('site_health', cloudEnterpriseLicense)).toBe(false);
-        expect(isHidden('workspace_optimization', cloudEnterpriseLicense)).toBe(true);
-    });
-
-    test('never shows both dashboards', () => {
-        const licenses = [enterpriseLicense, enterpriseAdvancedLicense, professionalLicense, cloudEnterpriseLicense, noLicense];
-        for (const license of licenses) {
-            for (const flag of [true, false]) {
-                for (const isSystemAdmin of [true, false]) {
-                    const visible = (Object.keys(reporting) as ReportingKey[]).filter((key) => !isHidden(key, license, isSystemAdmin, flag));
-                    expect(visible.includes('site_health') && visible.includes('workspace_optimization')).toBe(false);
-                }
-            }
-        }
+describe('AdminDefinition - Workspace Optimization', () => {
+    test('is not registered under Reporting', () => {
+        expect(Object.keys(reporting)).not.toContain('workspace_optimization');
     });
 });

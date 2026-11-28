@@ -161,15 +161,15 @@ describe('components/AdminSidebar', () => {
             expect(screen.queryByText('Workspace Optimization')).not.toBeInTheDocument();
         });
 
-        test('shows Workspace Optimization and not Site health with the flag off', () => {
+        test('shows neither with the flag off', () => {
             renderSidebar('enterprise', false);
-            expect(screen.getByText('Workspace Optimization')).toBeInTheDocument();
+            expect(screen.queryByText('Workspace Optimization')).not.toBeInTheDocument();
             expect(screen.queryByText('Site health')).not.toBeInTheDocument();
         });
 
-        test('shows Workspace Optimization and not Site health with the flag on below Enterprise', () => {
+        test('shows neither with the flag on below Enterprise', () => {
             renderSidebar('professional', true);
-            expect(screen.getByText('Workspace Optimization')).toBeInTheDocument();
+            expect(screen.queryByText('Workspace Optimization')).not.toBeInTheDocument();
             expect(screen.queryByText('Site health')).not.toBeInTheDocument();
         });
     });

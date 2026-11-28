@@ -9,7 +9,6 @@ import type {ClientLicense} from '@mattermost/types/config';
 
 import {getLicense} from 'mattermost-redux/selectors/entities/general';
 
-import InlineSectionFeatureDiscovery from 'components/admin_console/inline_section_feature_discovery';
 import AdminSectionPanel from 'components/widgets/admin_console/admin_section_panel';
 
 import {LicenseSkus} from 'utils/constants';
@@ -22,13 +21,6 @@ type OwnProps = {
     requiredSku: LicenseSkus;
     sectionTitle?: string | MessageDescriptor;
     sectionDescription?: string | MessageDescriptor;
-    featureDiscoveryConfig: {
-        featureName: string;
-        title: MessageDescriptor;
-        description: MessageDescriptor;
-        learnMoreURL: string;
-        svgImage?: React.ComponentType<{width?: number; height?: number}>;
-    };
 };
 
 type StateProps = {
@@ -42,7 +34,6 @@ const LicensedSectionContainer: React.FC<Props> = ({
     requiredSku,
     sectionTitle,
     sectionDescription,
-    featureDiscoveryConfig,
     license,
 }) => {
     // Determine if user has sufficient licensing to access the feature
@@ -63,16 +54,8 @@ const LicensedSectionContainer: React.FC<Props> = ({
         );
     }
 
-    // Render feature discovery for users without sufficient licensing
-    return (
-        <InlineSectionFeatureDiscovery
-            featureName={featureDiscoveryConfig.featureName}
-            title={featureDiscoveryConfig.title}
-            description={featureDiscoveryConfig.description}
-            learnMoreURL={featureDiscoveryConfig.learnMoreURL}
-            svgImage={featureDiscoveryConfig.svgImage}
-        />
-    );
+    // orlu shows no upsell: without the license the section is simply absent.
+    return null;
 };
 
 function mapStateToProps(state: GlobalState): StateProps {
