@@ -770,8 +770,9 @@ func restoreChannel(c *Context, w http.ResponseWriter, r *http.Request) {
 	defer c.LogAuditRec(auditRec)
 	auditRec.AddEventPriorState(channel)
 
-	if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), teamId, model.PermissionManageTeam) &&
-		!c.App.SessionHasPermissionTo(*c.AppContext.Session(), model.PermissionSysconsoleWriteUserManagementChannels) {
+	// DMs/GMs carry a team id but team admins get no rights over them.
+	teamAdminOk := !channel.IsGroupOrDirect() && c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), teamId, model.PermissionManageTeam)
+	if !teamAdminOk && !c.App.SessionHasPermissionTo(*c.AppContext.Session(), model.PermissionSysconsoleWriteUserManagementChannels) {
 		c.SetPermissionError(model.PermissionManageTeam)
 		return
 	}
@@ -2015,8 +2016,8 @@ func getChannelByName(c *Context, w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	} else {
-		// allows team admins to access private channel
-		if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), channel.TeamId, model.PermissionManageTeam) {
+		// allows team admins to access private channel, but not DMs/GMs, which carry a team id too
+		if channel.IsGroupOrDirect() || !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), channel.TeamId, model.PermissionManageTeam) {
 			if ok, _ := c.App.SessionHasPermissionToChannel(c.AppContext, *c.AppContext.Session(), channel.Id, model.PermissionReadChannel); !ok {
 				if served := serveDiscoverableNonMember(c, w, channel); served {
 					return
@@ -2059,8 +2060,8 @@ func getChannelByNameForTeamName(c *Context, w http.ResponseWriter, r *http.Requ
 			return
 		}
 	} else if !channelOk {
-		// allows team admins to access private channel
-		if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), channel.TeamId, model.PermissionManageTeam) {
+		// allows team admins to access private channel, but not DMs/GMs, which carry a team id too
+		if channel.IsGroupOrDirect() || !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), channel.TeamId, model.PermissionManageTeam) {
 			if served := serveDiscoverableNonMember(c, w, channel); served {
 				return
 			}

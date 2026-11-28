@@ -579,7 +579,8 @@ func teamAdminCELContextOK(c *Context, channelID, teamID string) bool {
 	if appErr != nil {
 		return false
 	}
-	return channel.TeamId == teamID
+	// DMs/GMs carry a team id but are not team channels.
+	return channel.TeamId == teamID && !channel.IsGroupOrDirect()
 }
 
 // authorizeSimulatePolicy checks the caller's permission to simulate a

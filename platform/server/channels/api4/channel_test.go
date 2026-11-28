@@ -4654,6 +4654,23 @@ func TestGetChannelByName(t *testing.T) {
 	channel, _, err = TeamAdminClient.GetChannelByName(context.Background(), th.BasicPrivateChannel.Name, th.BasicTeam.Id, "")
 	require.NoError(t, err)
 	require.Equal(t, th.BasicPrivateChannel.Name, channel.Name, "names did not match")
+
+	t.Run("team admin cannot get a team DM or GM they are not in", func(t *testing.T) {
+		dm := th.CreateDmChannel(t, th.BasicUser2)
+		require.Equal(t, th.BasicTeam.Id, dm.TeamId)
+		_, resp, err := TeamAdminClient.GetChannelByName(context.Background(), dm.Name, th.BasicTeam.Id, "")
+		require.Error(t, err)
+		CheckNotFoundStatus(t, resp)
+
+		gmUser := th.CreateUser(t)
+		th.LinkUserToTeam(t, gmUser, th.BasicTeam)
+		gm, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, gmUser.Id}, th.BasicUser.Id)
+		require.Nil(t, appErr)
+		require.Equal(t, th.BasicTeam.Id, gm.TeamId)
+		_, resp, err = TeamAdminClient.GetChannelByName(context.Background(), gm.Name, th.BasicTeam.Id, "")
+		require.Error(t, err)
+		CheckNotFoundStatus(t, resp)
+	})
 }
 
 func TestGetChannelByNameForTeamName(t *testing.T) {
@@ -4673,6 +4690,12 @@ func TestGetChannelByNameForTeamName(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, th.BasicPrivateChannel.Name, channel.Name, "names did not match")
 
+	dm := th.CreateDmChannel(t, th.BasicUser2)
+	require.Equal(t, th.BasicTeam.Id, dm.TeamId)
+	_, resp, err := TeamAdminClient.GetChannelByNameForTeamName(context.Background(), dm.Name, th.BasicTeam.Name, "")
+	require.Error(t, err, "team admin must not get a team DM they are not in")
+	CheckNotFoundStatus(t, resp)
+
 	channel, _, err = client.GetChannelByNameForTeamName(context.Background(), th.BasicChannel.Name, th.BasicTeam.Name, "")
 	require.NoError(t, err)
 	require.Equal(t, th.BasicChannel.Name, channel.Name, "names did not match")
@@ -4681,7 +4704,7 @@ func TestGetChannelByNameForTeamName(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, th.BasicPrivateChannel.Name, channel.Name, "names did not match")
 
-	_, resp, err := client.GetChannelByNameForTeamName(context.Background(), th.BasicDeletedChannel.Name, th.BasicTeam.Name, "")
+	_, resp, err = client.GetChannelByNameForTeamName(context.Background(), th.BasicDeletedChannel.Name, th.BasicTeam.Name, "")
 	require.Error(t, err)
 	CheckNotFoundStatus(t, resp)
 
