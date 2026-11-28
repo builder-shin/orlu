@@ -103,16 +103,24 @@ func (*msgProvider) DoCommand(a *app.App, rctx request.CTX, args *model.CommandA
 				rctx.Logger().Error(err.Error())
 				return &model.CommandResponse{Text: args.T(err.Id), ResponseType: model.CommandResponseTypeEphemeral}
 			}
-			targetChannelID = directChannel.Id
+			channel = directChannel
 		} else {
 			rctx.Logger().Error(channelErr.Error())
 			return &model.CommandResponse{Text: args.T("api.command_msg.dm_fail.app_error"), ResponseType: model.CommandResponseTypeEphemeral}
 		}
-	} else {
-		targetChannelID = channel.Id
 	}
+	targetChannelID = channel.Id
 
 	if parsedMessage != "" {
+		// CreatePostMissingChannel skips the read-only check CreatePostAsUser does.
+		restrictDM, restrictErr := a.CheckIfChannelIsRestrictedDM(rctx, channel)
+		if restrictErr != nil {
+			return &model.CommandResponse{Text: args.T("api.command_msg.fail.app_error"), ResponseType: model.CommandResponseTypeEphemeral}
+		}
+		if restrictDM {
+			return &model.CommandResponse{Text: args.T("api.post.create_post.can_not_post_in_restricted_dm.error"), ResponseType: model.CommandResponseTypeEphemeral}
+		}
+
 		post := &model.Post{}
 		post.Message = parsedMessage
 		post.ChannelId = targetChannelID

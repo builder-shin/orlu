@@ -75,6 +75,10 @@ func TestHeaderProviderDoCommand(t *testing.T) {
 	user1 := th.createUser(t)
 	user2 := th.createUser(t)
 	user3 := th.createUser(t)
+	// DMs and GMs are team scoped and read-only when a member is outside their team.
+	for _, u := range []*model.User{user1, user2, user3} {
+		th.linkUserToTeam(t, u, th.BasicTeam)
+	}
 
 	groupChannel := th.createGroupChannel(t, user1, user2)
 

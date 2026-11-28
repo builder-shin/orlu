@@ -490,9 +490,11 @@ func TestHandleIncomingWebhookDirectMessageTeamScope(t *testing.T) {
 		assert.Contains(t, channelMessages(t, groupChannel.Id), message)
 	})
 
-	t.Run("allows a group channel with a member outside the webhook team when direct messages are unrestricted", func(t *testing.T) {
+	t.Run("refuses a group channel whose members share no team even when direct messages are unrestricted", func(t *testing.T) {
 		setRestrictDirectMessage(model.DirectMessageAny)
 
+		// With no team common to all members the GM lands in a team one of them is not in,
+		// so it is read-only for members too; the webhook must not bypass that.
 		groupChannel := th.CreateGroupChannel(t, teamAUser, outsideUser)
 
 		message := "unrestricted group channel " + model.NewId()
@@ -500,8 +502,9 @@ func TestHandleIncomingWebhookDirectMessageTeamScope(t *testing.T) {
 			Text:        message,
 			ChannelName: groupChannel.Name,
 		})
-		require.Nil(t, err)
-		assert.Contains(t, channelMessages(t, groupChannel.Id), message)
+		require.NotNil(t, err)
+		assert.Equal(t, http.StatusForbidden, err.StatusCode)
+		assert.NotContains(t, channelMessages(t, groupChannel.Id), message)
 	})
 }
 
@@ -2060,4 +2063,35 @@ func TestDoOutgoingWebhookRequest(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, `Bearer test`, *resp.Text)
 	})
+}
+
+func TestHandleIncomingWebhookRefusesReadOnlyTeamSelfDM(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(cfg *model.Config) {
+		*cfg.ServiceSettings.EnableIncomingWebhooks = true
+		*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageAny
+	})
+
+	hookOwner := th.BasicUser
+	hook, appErr := th.App.CreateIncomingWebhookForChannel(hookOwner.Id, th.BasicChannel, &model.IncomingWebhook{ChannelId: th.BasicChannel.Id})
+	require.Nil(t, appErr)
+
+	// The first post creates the owner's self-DM in the webhook team.
+	require.Nil(t, th.App.HandleIncomingWebhook(th.Context, hook.Id, &model.IncomingWebhookRequest{Text: "before", ChannelName: "@" + hookOwner.Username}))
+	ch, nErr := th.App.Srv().Store().Channel().GetDirectOrGroupByName(th.BasicTeam.Id, model.GetDMNameFromIds(hookOwner.Id, hookOwner.Id))
+	require.NoError(t, nErr)
+
+	// Once the owner leaves the team, that team DM is read-only.
+	th.RemoveUserFromTeam(t, hookOwner, th.BasicTeam)
+
+	err := th.App.HandleIncomingWebhook(th.Context, hook.Id, &model.IncomingWebhookRequest{Text: "after", ChannelName: "@" + hookOwner.Username})
+	require.NotNil(t, err)
+	assert.Equal(t, http.StatusForbidden, err.StatusCode)
+
+	posts, appErr := th.App.GetPosts(th.Context, ch.Id, 0, 60)
+	require.Nil(t, appErr)
+	for _, p := range posts.Posts {
+		assert.NotEqual(t, "after", p.Message)
+	}
 }
