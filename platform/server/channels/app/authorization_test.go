@@ -3773,3 +3773,44 @@ func TestPropertyFieldCreatorLevel_FieldAndOptions(t *testing.T) {
 		})
 	}
 }
+
+func TestTeamDirectChannelPermissions(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+
+	a := th.CreateUser(t)
+	b := th.CreateUser(t)
+	th.LinkUserToTeam(t, a, th.BasicTeam)
+	th.LinkUserToTeam(t, b, th.BasicTeam)
+	dm, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, th.BasicTeam.Id, a.Id, b.Id)
+	require.Nil(t, appErr)
+	require.Equal(t, th.BasicTeam.Id, dm.TeamId)
+
+	teamAdmin := th.CreateUser(t)
+	th.LinkUserToTeam(t, teamAdmin, th.BasicTeam)
+	_, appErr = th.App.UpdateTeamMemberRoles(th.Context, th.BasicTeam.Id, teamAdmin.Id, model.TeamUserRoleId+" "+model.TeamAdminRoleId)
+	require.Nil(t, appErr)
+
+	post := th.CreatePost(t, dm)
+	adminSession := model.Session{UserId: teamAdmin.Id, Roles: model.SystemUserRoleId, TeamMembers: []*model.TeamMember{{
+		TeamId: th.BasicTeam.Id, UserId: teamAdmin.Id, Roles: model.TeamUserRoleId + " " + model.TeamAdminRoleId, SchemeUser: true, SchemeAdmin: true,
+	}}}
+
+	t.Run("team admin who is not a participant gets no permission on a team DM", func(t *testing.T) {
+		for _, perm := range []*model.Permission{model.PermissionReadChannelContent, model.PermissionManageChannelRoles, model.PermissionCreatePost} {
+			ok, _ := th.App.SessionHasPermissionToChannel(th.Context, adminSession, dm.Id, perm)
+			assert.False(t, ok, perm.Id)
+			ok, _ = th.App.HasPermissionToChannel(th.Context, teamAdmin.Id, dm.Id, perm)
+			assert.False(t, ok, perm.Id)
+			assert.False(t, th.App.SessionHasPermissionToChannelByPost(adminSession, post.Id, perm), perm.Id)
+			assert.False(t, th.App.HasPermissionToChannelByPost(th.Context, teamAdmin.Id, post.Id, perm), perm.Id)
+		}
+	})
+
+	t.Run("participant keeps read access after leaving the team", func(t *testing.T) {
+		th.RemoveUserFromTeam(t, b, th.BasicTeam)
+		ok, isMember := th.App.HasPermissionToChannel(th.Context, b.Id, dm.Id, model.PermissionReadChannelContent)
+		assert.True(t, ok)
+		assert.True(t, isMember)
+	})
+}

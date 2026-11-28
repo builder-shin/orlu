@@ -231,9 +231,10 @@ func TestHandleIncomingWebhookDirectMessageTeamScope(t *testing.T) {
 	directMessages := func(t *testing.T, userID1, userID2 string) []string {
 		t.Helper()
 
-		channel, err := th.App.GetChannelByName(th.Context, model.GetDMNameFromIds(userID1, userID2), "", true)
-		if err != nil {
-			require.Equal(t, http.StatusNotFound, err.StatusCode)
+		// DMs carry a team id, so look the channel up in any team.
+		channel, err := th.App.getDirectOrGroupChannelInAnyTeam(model.GetDMNameFromIds(userID1, userID2))
+		require.Nil(t, err)
+		if channel == nil {
 			return nil
 		}
 
@@ -253,10 +254,9 @@ func TestHandleIncomingWebhookDirectMessageTeamScope(t *testing.T) {
 	requireNoDirectChannel := func(t *testing.T, userID1, userID2 string) {
 		t.Helper()
 
-		channel, err := th.App.GetChannelByName(th.Context, model.GetDMNameFromIds(userID1, userID2), "", true)
+		channel, err := th.App.getDirectOrGroupChannelInAnyTeam(model.GetDMNameFromIds(userID1, userID2))
+		require.Nil(t, err)
 		assert.Nil(t, channel)
-		require.NotNil(t, err)
-		assert.Equal(t, http.StatusNotFound, err.StatusCode)
 	}
 
 	t.Run("refuses a DM to a user outside the webhook team when direct messages are team restricted", func(t *testing.T) {
@@ -417,7 +417,9 @@ func TestHandleIncomingWebhookDirectMessageTeamScope(t *testing.T) {
 		})
 		assert.NotContains(t, directMessages(t, hookOwner.Id, outsideUser.Id), message)
 		require.NotNil(t, err)
-		assert.Equal(t, http.StatusForbidden, err.StatusCode)
+		// The DM lives in another team than the webhook's, so a by-name lookup in the webhook's
+		// team no longer finds it at all (404); the message must still not be delivered.
+		assert.Equal(t, http.StatusNotFound, err.StatusCode)
 	})
 
 	// channelMessages returns the messages of any channel, including the direct and group

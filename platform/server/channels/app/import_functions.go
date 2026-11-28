@@ -2462,7 +2462,7 @@ func (a *App) updateFileInfoWithPostId(rctx request.CTX, post *model.Post) {
 
 // importedDirectChannelTeamOption puts an imported DM/GM in the team GetOrCreateDirectChannel would pick.
 func (a *App) importedDirectChannelTeamOption(rctx request.CTX, userIDs []string) (model.ChannelOption, *model.AppError) {
-	teamID, err := a.resolveDirectChannelTeamID(rctx, userIDs[0], userIDs, false)
+	teamID, _, err := a.resolveDirectChannelTeam(rctx, userIDs[0], userIDs)
 	return model.WithTeamID(teamID), err
 }
 

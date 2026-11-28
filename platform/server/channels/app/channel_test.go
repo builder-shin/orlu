@@ -777,6 +777,69 @@ func TestGetOrCreateDirectChannel(t *testing.T) {
 		assert.Equal(t, teams[0].Id, dm.TeamId)
 	})
 
+	t.Run("existing DM is returned after the users stop sharing a team", func(t *testing.T) {
+		th.App.UpdateConfig(func(cfg *model.Config) {
+			setting := model.DirectMessageTeam
+			cfg.TeamSettings.RestrictDirectMessage = &setting
+		})
+		teamA := th.CreateTeam(t)
+		teamB := th.CreateTeam(t)
+		a := th.CreateUser(t)
+		b := th.CreateUser(t)
+		th.LinkUserToTeam(t, a, teamA)
+		th.LinkUserToTeam(t, b, teamA)
+		th.LinkUserToTeam(t, b, teamB)
+
+		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, a.Id, b.Id)
+		require.Nil(t, appErr)
+		require.Equal(t, teamA.Id, dm.TeamId)
+
+		th.RemoveUserFromTeam(t, b, teamA)
+
+		again, appErr := th.App.GetOrCreateDirectChannel(th.Context, a.Id, b.Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, dm.Id, again.Id)
+
+		// a legacy teamless DM is returned as well
+		c := th.CreateUser(t)
+		d := th.CreateUser(t)
+		legacy, appErr := th.App.createDirectChannel(th.Context, c.Id, d.Id)
+		require.Nil(t, appErr)
+		found, appErr := th.App.GetOrCreateDirectChannel(th.Context, c.Id, d.Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, legacy.Id, found.Id)
+
+		// ...but a new DM without a shared team is still rejected
+		e := th.CreateUser(t)
+		_, appErr = th.App.GetOrCreateDirectChannel(th.Context, a.Id, e.Id)
+		require.NotNil(t, appErr)
+		assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+		assert.Equal(t, "api.channel.create_channel.direct_channel.team_restricted_error", appErr.Id)
+	})
+
+	t.Run("existing GM is returned after the users stop sharing a team", func(t *testing.T) {
+		th.App.UpdateConfig(func(cfg *model.Config) {
+			setting := model.DirectMessageTeam
+			cfg.TeamSettings.RestrictDirectMessage = &setting
+		})
+		teamA := th.CreateTeam(t)
+		members := []*model.User{th.CreateUser(t), th.CreateUser(t), th.CreateUser(t)}
+		ids := []string{}
+		for _, u := range members {
+			th.LinkUserToTeam(t, u, teamA)
+			ids = append(ids, u.Id)
+		}
+		gm, appErr := th.App.CreateGroupChannel(th.Context, ids, ids[0])
+		require.Nil(t, appErr)
+		require.Equal(t, teamA.Id, gm.TeamId)
+
+		th.RemoveUserFromTeam(t, members[2], teamA)
+
+		again, appErr := th.App.CreateGroupChannel(th.Context, ids, ids[0])
+		require.Nil(t, appErr)
+		assert.Equal(t, gm.Id, again.Id)
+	})
+
 	t.Run("Cannot create with a remote user", func(t *testing.T) {
 		th.SetUserRemoteID(t, user2.Id, model.NewId())
 
