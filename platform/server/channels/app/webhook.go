@@ -1035,8 +1035,10 @@ func (a *App) HandleIncomingWebhook(rctx request.CTX, hookID string, req *model.
 			// be the webhook's own team, which is the team a #channel target resolves
 			// against below.
 			restrictedToTeam := *a.Config().TeamSettings.RestrictDirectMessage == model.DirectMessageTeam
+			var commonTeamIDs []string
 			if hook.UserId != result.Id || restrictedToTeam {
-				commonTeamIDs, teamErr := a.GetCommonTeamIDsForTwoUsers(hook.UserId, result.Id)
+				var teamErr *model.AppError
+				commonTeamIDs, teamErr = a.GetCommonTeamIDsForTwoUsers(hook.UserId, result.Id)
 				if teamErr != nil {
 					return teamErr
 				}
@@ -1049,7 +1051,15 @@ func (a *App) HandleIncomingWebhook(rctx request.CTX, hookID string, req *model.
 					return model.NewAppError("HandleIncomingWebhook", "web.incoming_webhook.permissions.app_error", map[string]any{"user": hook.UserId, "channel": channelName}, "", http.StatusForbidden)
 				}
 			}
-			ch, err := a.GetOrCreateDirectChannel(rctx, hook.UserId, result.Id)
+			var ch *model.Channel
+			var err *model.AppError
+			// Use the webhook's team when both users belong to it; otherwise let the
+			// legacy lookup pick a team the two share.
+			if hook.TeamId != "" && (slices.Contains(commonTeamIDs, hook.TeamId) || hook.UserId == result.Id) {
+				ch, err = a.GetOrCreateDirectChannelInTeam(rctx, hook.TeamId, hook.UserId, result.Id)
+			} else {
+				ch, err = a.GetOrCreateDirectChannel(rctx, hook.UserId, result.Id)
+			}
 			if err != nil {
 				return err
 			}

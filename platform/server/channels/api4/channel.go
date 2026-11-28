@@ -792,6 +792,24 @@ func restoreChannel(c *Context, w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// getDMTeamID reads the optional team_id query parameter of the DM/GM creation endpoints.
+// It returns "" when absent, otherwise checks the id format and that the session can view the team.
+func getDMTeamID(c *Context, r *http.Request) (string, bool) {
+	teamID := r.URL.Query().Get("team_id")
+	if teamID == "" {
+		return "", true
+	}
+	if !model.IsValidId(teamID) {
+		c.SetInvalidURLParam("team_id")
+		return "", false
+	}
+	if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), teamID, model.PermissionViewTeam) {
+		c.SetPermissionError(model.PermissionViewTeam)
+		return "", false
+	}
+	return teamID, true
+}
+
 func createDirectChannel(c *Context, w http.ResponseWriter, r *http.Request) {
 	userIds, err := model.NonSortedArrayFromJSON(r.Body)
 	if err != nil {
@@ -852,7 +870,17 @@ func createDirectChannel(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	sc, appErr := c.App.GetOrCreateDirectChannel(c.AppContext, userIds[0], userIds[1])
+	teamID, ok := getDMTeamID(c, r)
+	if !ok {
+		return
+	}
+
+	var sc *model.Channel
+	if teamID == "" {
+		sc, appErr = c.App.GetOrCreateDirectChannel(c.AppContext, userIds[0], userIds[1])
+	} else {
+		sc, appErr = c.App.GetOrCreateDirectChannelInTeam(c.AppContext, teamID, userIds[0], userIds[1])
+	}
 	if appErr != nil {
 		c.Err = appErr
 		return
@@ -978,7 +1006,18 @@ func createGroupChannel(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	groupChannel, appErr := c.App.CreateGroupChannel(c.AppContext, userIds, c.AppContext.Session().UserId)
+	teamID, ok := getDMTeamID(c, r)
+	if !ok {
+		return
+	}
+
+	var groupChannel *model.Channel
+	var appErr *model.AppError
+	if teamID == "" {
+		groupChannel, appErr = c.App.CreateGroupChannel(c.AppContext, userIds, c.AppContext.Session().UserId)
+	} else {
+		groupChannel, appErr = c.App.CreateGroupChannelInTeam(c.AppContext, teamID, userIds, c.AppContext.Session().UserId)
+	}
 	if appErr != nil {
 		c.Err = appErr
 		return

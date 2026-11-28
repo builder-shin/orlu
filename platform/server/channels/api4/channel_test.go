@@ -2447,6 +2447,41 @@ func TestCreateDirectChannel(t *testing.T) {
 	_, _, err = th.SystemAdminClient.CreateDirectChannel(context.Background(), user3.Id, user2.Id)
 	require.NoError(t, err)
 
+	t.Run("with team_id creates team scoped channel", func(t *testing.T) {
+		team2 := th.CreateTeam(t)
+		th.LinkUserToTeam(t, user1, team2)
+		th.LinkUserToTeam(t, user2, team2)
+		dm1, _, err := client.CreateDirectChannelInTeam(context.Background(), th.BasicTeam.Id, user1.Id, user2.Id)
+		require.NoError(t, err)
+		dm2, _, err := client.CreateDirectChannelInTeam(context.Background(), team2.Id, user1.Id, user2.Id)
+		require.NoError(t, err)
+		require.NotEqual(t, dm1.Id, dm2.Id)
+		require.Equal(t, th.BasicTeam.Id, dm1.TeamId)
+		require.Equal(t, team2.Id, dm2.TeamId)
+	})
+
+	t.Run("with team_id not member forbidden", func(t *testing.T) {
+		otherTeam := th.CreateTeam(t)
+		_, resp, err := client.CreateDirectChannelInTeam(context.Background(), otherTeam.Id, user1.Id, user2.Id)
+		require.Error(t, err)
+		CheckForbiddenStatus(t, resp)
+	})
+
+	t.Run("with invalid team_id bad request", func(t *testing.T) {
+		_, resp, err := client.CreateDirectChannelInTeam(context.Background(), "junk", user1.Id, user2.Id)
+		require.Error(t, err)
+		CheckBadRequestStatus(t, resp)
+	})
+
+	t.Run("without team_id uses earliest common team", func(t *testing.T) {
+		x, _, err := client.CreateDirectChannel(context.Background(), user1.Id, user2.Id)
+		require.NoError(t, err)
+		y, _, err := client.CreateDirectChannel(context.Background(), user1.Id, user2.Id)
+		require.NoError(t, err)
+		require.Equal(t, x.Id, y.Id)
+		require.Equal(t, th.BasicTeam.Id, x.TeamId)
+	})
+
 	// Normal client should not be allowed to create a direct channel if users are
 	// restricted to messaging members of their own team
 	th.App.UpdateConfig(func(cfg *model.Config) {
@@ -2586,6 +2621,13 @@ func TestCreateGroupChannel(t *testing.T) {
 	_, resp, err = client.CreateGroupChannel(context.Background(), []string{user.Id, user2.Id, user3.Id, "junk"})
 	require.Error(t, err)
 	CheckBadRequestStatus(t, resp)
+
+	t.Run("with team_id", func(t *testing.T) {
+		th.LinkUserToTeam(t, user3, th.BasicTeam)
+		gm, _, err := client.CreateGroupChannelInTeam(context.Background(), th.BasicTeam.Id, userIds)
+		require.NoError(t, err)
+		require.Equal(t, th.BasicTeam.Id, gm.TeamId)
+	})
 
 	_, err = client.Logout(context.Background())
 	require.NoError(t, err)

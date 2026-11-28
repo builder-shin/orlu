@@ -74,7 +74,19 @@ func (*msgProvider) DoCommand(a *app.App, rctx request.CTX, args *model.CommandA
 	channelName := model.GetDMNameFromIds(args.UserId, userProfile.Id)
 
 	targetChannelID := ""
-	if channel, channelErr := a.Srv().Store().Channel().GetByName(args.TeamId, channelName, true); channelErr != nil {
+	var channel *model.Channel
+	var channelErr error
+	if args.TeamId == "" {
+		channel, channelErr = a.Srv().Store().Channel().GetByName(args.TeamId, channelName, true)
+	} else {
+		channel, channelErr = a.Srv().Store().Channel().GetDirectOrGroupByName(args.TeamId, channelName)
+		var nfErr *store.ErrNotFound
+		if errors.As(channelErr, &nfErr) {
+			// Direct messages with a bot are not tied to a team.
+			channel, channelErr = a.Srv().Store().Channel().GetDirectOrGroupByName("", channelName)
+		}
+	}
+	if channelErr != nil {
 		var nfErr *store.ErrNotFound
 		if errors.As(channelErr, &nfErr) {
 			if !a.HasPermissionTo(rctx, args.UserId, model.PermissionCreateDirectChannel) {
@@ -82,7 +94,12 @@ func (*msgProvider) DoCommand(a *app.App, rctx request.CTX, args *model.CommandA
 			}
 
 			var directChannel *model.Channel
-			if directChannel, err = a.GetOrCreateDirectChannel(rctx, args.UserId, userProfile.Id); err != nil {
+			if args.TeamId == "" {
+				directChannel, err = a.GetOrCreateDirectChannel(rctx, args.UserId, userProfile.Id)
+			} else {
+				directChannel, err = a.GetOrCreateDirectChannelInTeam(rctx, args.TeamId, args.UserId, userProfile.Id)
+			}
+			if err != nil {
 				rctx.Logger().Error(err.Error())
 				return &model.CommandResponse{Text: args.T(err.Id), ResponseType: model.CommandResponseTypeEphemeral}
 			}
