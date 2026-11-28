@@ -1282,6 +1282,11 @@ export function handleLeaveTeamEvent(msg: WebSocketMessages.UserRemovedFromTeam)
     const channels = (channelsPerTeam && channelsPerTeam[msg.data.team_id]) || [];
 
     for (const channel of channels) {
+        // Leaving a team keeps its DMs/GMs (they become read-only), so keep their members too.
+        const type = getChannel(state, channel)?.type;
+        if (type === General.DM_CHANNEL || type === General.GM_CHANNEL) {
+            continue;
+        }
         actions.push({
             type: ChannelTypes.REMOVE_MEMBER_FROM_CHANNEL,
             data: {id: channel, user_id: msg.data.user_id},
