@@ -822,7 +822,7 @@ describe('app/actions/remote/channel', () => {
         it('createGroupChannel - existing channel clears the creating state', async () => {
             await operator.handleSystem({systems: [{id: SYSTEM_IDENTIFIERS.CURRENT_USER_ID, value: user.id}], prepareRecordsOnly: false});
             await operator.handleUsers({users: [user], prepareRecordsOnly: false});
-            mockClient.createGroupChannel.mockReturnValueOnce({id: 'groupid', team_id: teamId, type: 'G', display_name: 'displayname', total_msg_count: 3});
+            mockClient.createGroupChannel.mockReturnValueOnce({id: 'groupid', team_id: teamId, type: 'G', display_name: 'displayname', total_msg_count: 3} as never);
 
             const {data, error} = await createGroupChannel(serverUrl, ['userid2']);
             expect(error).toBeUndefined();
