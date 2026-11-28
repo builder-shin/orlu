@@ -4139,7 +4139,10 @@ func TestCheckIfChannelIsRestrictedDM(t *testing.T) {
 			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageAny
 		})
 
-		restricted, err := th.App.CheckIfChannelIsRestrictedDM(th.Context, channel)
+		// teamless legacy DM: the setting still decides
+		teamless := channel.DeepCopy()
+		teamless.TeamId = ""
+		restricted, err := th.App.CheckIfChannelIsRestrictedDM(th.Context, teamless)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageTeam
@@ -4168,6 +4171,78 @@ func TestCheckIfChannelIsRestrictedDM(t *testing.T) {
 
 		restricted, err := th.App.CheckIfChannelIsRestrictedDM(th.Context, groupChannel)
 		require.Nil(t, err)
+		require.False(t, restricted)
+	})
+
+	t.Run("team dm member left then rejoined", func(t *testing.T) {
+		team := th.CreateTeam(t)
+		user1 := th.CreateUser(t)
+		user2 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user1, team)
+		th.LinkUserToTeam(t, user2, team)
+
+		dm, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team.Id, user1.Id, user2.Id)
+		require.Nil(t, appErr)
+		require.Equal(t, team.Id, dm.TeamId)
+
+		restricted, appErr := th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		require.Nil(t, appErr)
+		require.False(t, restricted)
+
+		require.Nil(t, th.App.RemoveUserFromTeam(th.Context, team.Id, user2.Id, th.SystemAdminUser.Id))
+
+		restricted, appErr = th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		require.Nil(t, appErr)
+		require.True(t, restricted)
+
+		_, _, appErr = th.App.CreatePostAsUser(th.Context, &model.Post{UserId: user1.Id, ChannelId: dm.Id, Message: "hi"}, "", true)
+		require.NotNil(t, appErr)
+		require.Equal(t, "api.post.create_post.can_not_post_in_restricted_dm.error", appErr.Id)
+
+		th.LinkUserToTeam(t, user2, team)
+
+		restricted, appErr = th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		require.Nil(t, appErr)
+		require.False(t, restricted)
+	})
+
+	t.Run("team dm restricted even when setting any", func(t *testing.T) {
+		team := th.CreateTeam(t)
+		user1 := th.CreateUser(t)
+		user2 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user1, team)
+		th.LinkUserToTeam(t, user2, team)
+		dm, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team.Id, user1.Id, user2.Id)
+		require.Nil(t, appErr)
+		require.Nil(t, th.App.RemoveUserFromTeam(th.Context, team.Id, user2.Id, th.SystemAdminUser.Id))
+
+		th.App.UpdateConfig(func(cfg *model.Config) {
+			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageAny
+		})
+		defer th.App.UpdateConfig(func(cfg *model.Config) {
+			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageTeam
+		})
+
+		restricted, appErr := th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		require.Nil(t, appErr)
+		require.True(t, restricted)
+	})
+
+	t.Run("teamless bot dm unchanged", func(t *testing.T) {
+		th.App.UpdateConfig(func(cfg *model.Config) {
+			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageAny
+		})
+		defer th.App.UpdateConfig(func(cfg *model.Config) {
+			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageTeam
+		})
+
+		bot := th.CreateBot(t)
+		dm, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, bot.UserId)
+		require.Nil(t, appErr)
+		require.Equal(t, "", dm.TeamId)
+
+		restricted, appErr := th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		require.Nil(t, appErr)
 		require.False(t, restricted)
 	})
 }

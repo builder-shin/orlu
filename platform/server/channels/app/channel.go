@@ -4783,11 +4783,21 @@ func (s *Server) getDirectChannel(rctx request.CTX, teamID, userID, otherUserID 
 }
 
 func (a *App) CheckIfChannelIsRestrictedDM(rctx request.CTX, channel *model.Channel) (bool, *model.AppError) {
-	if *a.Config().TeamSettings.RestrictDirectMessage != model.DirectMessageTeam {
+	if channel.Type != model.ChannelTypeDirect && channel.Type != model.ChannelTypeGroup {
 		return false, nil
 	}
 
-	if channel.Type != model.ChannelTypeDirect && channel.Type != model.ChannelTypeGroup {
+	// A team DM/GM is read-only once any non-bot member is no longer an active
+	// member of its team, regardless of the RestrictDirectMessage setting.
+	if channel.TeamId != "" {
+		teams, err := a.GetDirectOrGroupMessageMembersCommonTeams(rctx, channel.Id)
+		if err != nil {
+			return false, model.NewAppError("CheckIfChannelIsRestrictedDM", "app.channel.get_common_teams.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+		}
+		return !slices.ContainsFunc(teams, func(t *model.Team) bool { return t.Id == channel.TeamId }), nil
+	}
+
+	if *a.Config().TeamSettings.RestrictDirectMessage != model.DirectMessageTeam {
 		return false, nil
 	}
 
