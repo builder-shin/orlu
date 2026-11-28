@@ -103,7 +103,7 @@ export default class ChannelView extends React.PureComponent<Props, State> {
 
         // If we're restricting direct messages and the value is not yet set, fetch it
         if (this.props.canRestrictDirectMessage && this.props.restrictDirectMessage === undefined) {
-            this.props.fetchIsRestrictedDM(this.props.channelId);
+            this.props.fetchIsRestrictedDM(this.props.channelId, this.props.channelTeamId || undefined);
         }
     }
 
@@ -178,10 +178,17 @@ export default class ChannelView extends React.PureComponent<Props, State> {
                         id='noSharedTeamMessage'
                         className='channel-archived__message'
                     >
-                        <FormattedMessage
-                            id='channelView.noSharedTeam'
-                            defaultMessage='You no longer have any teams in common with this user. New messages cannot be posted.'
-                        />
+                        {this.props.channelTeamId ? (
+                            <FormattedMessage
+                                id='channel_view.restrictedDM.leftTeam'
+                                defaultMessage='A member of this conversation has left this team. New messages cannot be posted.'
+                            />
+                        ) : (
+                            <FormattedMessage
+                                id='channelView.noSharedTeam'
+                                defaultMessage='You no longer have any teams in common with this user. New messages cannot be posted.'
+                            />
+                        )}
                         <Button
                             emphasis='primary'
                             className='channel-archived__close-btn'

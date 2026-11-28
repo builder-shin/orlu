@@ -2092,4 +2092,15 @@ describe('Actions.Channels', () => {
         await store.dispatch(Actions.fetchAllMyChannelMembers());
         expect(Object.keys(store.getState().entities.channels.myMembers).length).toBe(500);
     });
+
+    it('fetchIsRestrictedDM with team id is restricted when team not common', async () => {
+        const store = configureStore();
+        nock(Client4.getBaseRoute()).get('/channels/dm1/common_teams').times(2).reply(200, [{id: 'team1'}]);
+
+        await store.dispatch(Actions.fetchIsRestrictedDM('dm1', 'team2'));
+        expect(store.getState().entities.channels.restrictedDMs.dm1).toBe(true);
+
+        await store.dispatch(Actions.fetchIsRestrictedDM('dm1', 'team1'));
+        expect(store.getState().entities.channels.restrictedDMs.dm1).toBe(false);
+    });
 });

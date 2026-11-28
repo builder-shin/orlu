@@ -5232,6 +5232,7 @@
   "channel_toggle_button.public": "공개",
   "channel_translation.label.name": "자동 번역",
   "channel_translation.label.subtext": "켜면 이 채널의 메시지가 멤버 각자의 언어로 번역됩니다. 멤버는 채널 메뉴에서 이 기능을 끄고 원문 메시지를 볼 수 있습니다.",
+  "channel_view.restrictedDM.leftTeam": "이 대화의 참여자가 팀을 떠나 새 메시지를 보낼 수 없습니다.",
   "claim.email_to_ldap.enterLdapPwd": "AD/LDAP 계정의 ID와 비밀번호를 입력하세요",
   "claim.email_to_ldap.enterPwd": "{site} 이메일 계정의 비밀번호를 입력하세요",
   "claim.email_to_ldap.ldapId": "AD/LDAP ID",

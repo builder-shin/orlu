@@ -60,6 +60,7 @@ describe('components/channel_view', () => {
         fetchIsRestrictedDM: jest.fn(),
         canRestrictDirectMessage: false,
         restrictDirectMessage: false,
+        channelTeamId: '',
     };
 
     it('Should match snapshot with base props', () => {
@@ -131,5 +132,28 @@ describe('components/channel_view', () => {
             />,
         );
         expect(baseProps.fetchIsRestrictedDM).toHaveBeenCalledTimes(1);
+    });
+
+    it('shows left-team message for team DM', () => {
+        renderWithContext(
+            <ChannelView
+                {...baseProps}
+                canRestrictDirectMessage={true}
+                restrictDirectMessage={true}
+                channelTeamId='team1'
+            />,
+        );
+        expect(screen.getByText('A member of this conversation has left this team. New messages cannot be posted.')).toBeInTheDocument();
+    });
+
+    it('shows no-shared-team message for teamless DM', () => {
+        renderWithContext(
+            <ChannelView
+                {...baseProps}
+                canRestrictDirectMessage={true}
+                restrictDirectMessage={true}
+            />,
+        );
+        expect(screen.getByText('You no longer have any teams in common with this user. New messages cannot be posted.')).toBeInTheDocument();
     });
 });

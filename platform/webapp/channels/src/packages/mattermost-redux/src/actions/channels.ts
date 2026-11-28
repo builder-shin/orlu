@@ -1508,11 +1508,11 @@ export function fetchMissingChannels(channelIDs: string[], asContentReviewer = f
     };
 }
 
-export function fetchIsRestrictedDM(channelId: string) {
+export function fetchIsRestrictedDM(channelId: string, teamId?: string) {
     return bindClientFunc({
         clientFunc: async () => {
             const teams = (await Client4.getGroupMessageMembersCommonTeams(channelId)).data;
-            return {channelId, isRestricted: teams.length === 0};
+            return {channelId, isRestricted: teamId ? !teams.some((t) => t.id === teamId) : teams.length === 0};
         },
         onSuccess: ChannelTypes.RECEIVED_IS_DM_RESTRICTED,
     });

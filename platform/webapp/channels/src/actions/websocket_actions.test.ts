@@ -1620,6 +1620,7 @@ describe('handleLeaveTeam', () => {
                     data: {id: 'channel2', user_id: 'member1'},
                     type: 'REMOVE_MEMBER_FROM_CHANNEL',
                 },
+                {type: 'RESTRICTED_DMS_TEAMS_CHANGED'},
             ],
             type: 'BATCHING_REDUCER.BATCH',
         };

@@ -1252,6 +1252,7 @@ export function handlePostUnreadEvent(msg: WebSocketMessages.PostUnread) {
 }
 
 async function handleTeamAddedEvent(msg: WebSocketMessages.UserAddedToTeam) {
+    dispatch({type: ChannelTypes.RESTRICTED_DMS_TEAMS_CHANGED});
     await dispatch(TeamActions.getTeam(msg.data.team_id));
     await dispatch(TeamActions.getMyTeamMembers());
     const state = getState();
@@ -1287,10 +1288,8 @@ export function handleLeaveTeamEvent(msg: WebSocketMessages.UserRemovedFromTeam)
         });
     }
 
-    const config = getConfig(state);
-    if (config.RestrictDirectMessage === 'team') {
-        actions.push({type: ChannelTypes.RESTRICTED_DMS_TEAMS_CHANGED});
-    }
+    // Team DMs become read-only based on membership, whatever RestrictDirectMessage is
+    actions.push({type: ChannelTypes.RESTRICTED_DMS_TEAMS_CHANGED});
 
     dispatch(batchActions(actions));
     const currentUser = getCurrentUser(state);
