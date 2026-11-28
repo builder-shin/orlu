@@ -167,6 +167,7 @@ func TestChannelStore(t *testing.T, rctx request.CTX, ss store.Store, s SqlStore
 	t.Run("SetShared", func(t *testing.T) { testSetShared(t, rctx, ss) })
 	t.Run("GetTeamForChannel", func(t *testing.T) { testGetTeamForChannel(t, rctx, ss) })
 	t.Run("GetChannelsWithUnreadsAndWithMentions", func(t *testing.T) { testGetChannelsWithUnreadsAndWithMentions(t, rctx, ss) })
+	t.Run("GetDirectMessagesWithUnreadAndMentionsByTeam", func(t *testing.T) { testGetDirectMessagesWithUnreadAndMentionsByTeam(t, rctx, ss) })
 	t.Run("GetDirectMessagesWithUnreadAndMentions", func(t *testing.T) { testGetDirectMessagesWithUnreadAndMentions(t, rctx, ss) })
 	t.Run("GetTeamChannelsWithUnreadAndMentions", func(t *testing.T) { testGetTeamChannelsWithUnreadAndMentions(t, rctx, ss) })
 	t.Run("SaveBoardChannel", func(t *testing.T) { testChannelStoreSaveBoardChannel(t, rctx, ss) })
@@ -9433,6 +9434,29 @@ func testChannelStoreSaveBoardChannel(t *testing.T, rctx request.CTX, ss store.S
 	})
 }
 
+func testGetDirectMessagesWithUnreadAndMentionsByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
+	userID := model.NewId()
+	team1, team2 := model.NewId(), model.NewId()
+	mk := func(teamID string) *model.Channel {
+		ch, err := ss.Channel().CreateDirectChannel(rctx, &model.User{Id: userID}, &model.User{Id: model.NewId()}, func(c *model.Channel) {
+			c.TeamId = teamID
+			c.TotalMsgCount = 5
+			c.LastPostAt = 100
+		})
+		require.NoError(t, err)
+		return ch
+	}
+	dm1, dm2, botDM := mk(team1), mk(team2), mk("")
+
+	unreads, _, _, err := ss.Channel().GetDirectMessagesWithUnreadAndMentions(rctx, userID, team1, model.StringMap{})
+	require.NoError(t, err)
+	assert.ElementsMatch(t, []string{dm1.Id, botDM.Id}, unreads)
+
+	unreads, _, _, err = ss.Channel().GetDirectMessagesWithUnreadAndMentions(rctx, userID, "", model.StringMap{})
+	require.NoError(t, err)
+	assert.ElementsMatch(t, []string{dm1.Id, dm2.Id, botDM.Id}, unreads)
+}
+
 func testGetDirectMessagesWithUnreadAndMentions(t *testing.T, rctx request.CTX, ss store.Store) {
 	setupMembership := func(
 		pushProp string,
@@ -9551,7 +9575,7 @@ func testGetDirectMessagesWithUnreadAndMentions(t *testing.T, rctx request.CTX, 
 			userNotifyProps := model.GetDefaultChannelNotifyProps()
 			userNotifyProps[model.PushNotifyProp] = tc.userNotifyProp
 
-			unreads, mentions, times, err := ss.Channel().GetDirectMessagesWithUnreadAndMentions(rctx, m1.UserId, userNotifyProps)
+			unreads, mentions, times, err := ss.Channel().GetDirectMessagesWithUnreadAndMentions(rctx, m1.UserId, "", userNotifyProps)
 			require.NoError(t, err)
 
 			expectedUnreadsLength := 0
@@ -9593,7 +9617,7 @@ func testGetDirectMessagesWithUnreadAndMentions(t *testing.T, rctx request.CTX, 
 		userNotifyProps := model.GetDefaultChannelNotifyProps()
 		userNotifyProps[model.PushNotifyProp] = model.UserNotifyMention
 
-		unreads, mentions, times, err := ss.Channel().GetDirectMessagesWithUnreadAndMentions(rctx, userID, userNotifyProps)
+		unreads, mentions, times, err := ss.Channel().GetDirectMessagesWithUnreadAndMentions(rctx, userID, "", userNotifyProps)
 		require.NoError(t, err)
 
 		require.Len(t, unreads, 4)
@@ -9643,7 +9667,7 @@ func testGetDirectMessagesWithUnreadAndMentions(t *testing.T, rctx request.CTX, 
 		userNotifyProps := model.GetDefaultChannelNotifyProps()
 		userNotifyProps[model.PushNotifyProp] = model.UserNotifyMention
 
-		unreads, mentions, times, err := ss.Channel().GetDirectMessagesWithUnreadAndMentions(rctx, userID, userNotifyProps)
+		unreads, mentions, times, err := ss.Channel().GetDirectMessagesWithUnreadAndMentions(rctx, userID, "", userNotifyProps)
 		require.NoError(t, err)
 
 		// Should only find the DMs and GMs
@@ -9663,7 +9687,7 @@ func testGetDirectMessagesWithUnreadAndMentions(t *testing.T, rctx request.CTX, 
 		userNotifyProps := model.GetDefaultChannelNotifyProps()
 		userNotifyProps[model.PushNotifyProp] = model.UserNotifyMention
 
-		unreads, mentions, times, err := ss.Channel().GetDirectMessagesWithUnreadAndMentions(rctx, userID, userNotifyProps)
+		unreads, mentions, times, err := ss.Channel().GetDirectMessagesWithUnreadAndMentions(rctx, userID, "", userNotifyProps)
 		require.NoError(t, err)
 
 		require.Len(t, unreads, 0)

@@ -3807,6 +3807,13 @@ func TestTeamDirectChannelPermissions(t *testing.T) {
 		}
 	})
 
+	t.Run("team DM member role stays channel_user", func(t *testing.T) {
+		member, err := th.App.Srv().Store().Channel().GetMember(th.Context, dm.Id, a.Id)
+		require.NoError(t, err)
+		assert.Equal(t, model.ChannelUserRoleId, member.Roles)
+		assert.True(t, member.SchemeUser)
+	})
+
 	t.Run("participant keeps read access after leaving the team", func(t *testing.T) {
 		th.RemoveUserFromTeam(t, b, th.BasicTeam)
 		ok, isMember := th.App.HasPermissionToChannel(th.Context, b.Id, dm.Id, model.PermissionReadChannelContent)

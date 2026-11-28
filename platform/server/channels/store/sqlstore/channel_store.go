@@ -2395,7 +2395,7 @@ func (s SqlChannelStore) GetTeamChannelsWithUnreadAndMentions(rctx request.CTX, 
 	return channelsWithUnreads, channelsWithMentions, readTimes, nil
 }
 
-func (s SqlChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error) {
+func (s SqlChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, teamID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error) {
 	query := s.getQueryBuilder().
 		Select(
 			"Channels.Id",
@@ -2413,6 +2413,9 @@ func (s SqlChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX
 			"ChannelMembers.UserId": userID,
 			"Type":                  []model.ChannelType{model.ChannelTypeDirect, model.ChannelTypeGroup},
 		})
+	if teamID != "" {
+		query = query.Where(sq.Eq{"Channels.TeamId": []string{teamID, ""}})
+	}
 
 	var channels []struct {
 		Id            string

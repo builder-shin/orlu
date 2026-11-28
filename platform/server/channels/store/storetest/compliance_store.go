@@ -49,6 +49,7 @@ func cleanupStoreState(t *testing.T, rctx request.CTX, ss store.Store) {
 func TestComplianceStore(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("", func(t *testing.T) { testComplianceStore(t, rctx, ss) })
 	t.Run("ComplianceExport", func(t *testing.T) { testComplianceExport(t, rctx, ss) })
+	t.Run("ComplianceExportIncludesTeamDMs", func(t *testing.T) { testComplianceExportIncludesTeamDMs(t, rctx, ss) })
 	t.Run("ComplianceExportDirectMessages", func(t *testing.T) { testComplianceExportDirectMessages(t, rctx, ss) })
 	t.Run("MessageExportPublicChannel", func(t *testing.T) { testMessageExportPublicChannel(t, rctx, ss) })
 	t.Run("MessageExportPrivateChannel", func(t *testing.T) { testMessageExportPrivateChannel(t, rctx, ss) })
@@ -236,6 +237,34 @@ func testComplianceExport(t *testing.T, rctx request.CTX, ss store.Store) {
 		assert.Equal(t, cposts[0].PostId, o2.Id)
 		assert.Equal(t, cposts[1].PostId, o2a.Id)
 	})
+}
+
+func testComplianceExportIncludesTeamDMs(t *testing.T, rctx request.CTX, ss store.Store) {
+	defer cleanupStoreState(t, rctx, ss)
+
+	team, err := ss.Team().Save(&model.Team{DisplayName: "DisplayName", Name: NewTestID(), Email: MakeEmail(), Type: model.TeamOpen})
+	require.NoError(t, err)
+
+	newUser := func() *model.User {
+		u, uErr := ss.User().Save(rctx, &model.User{Email: MakeEmail(), Username: model.NewUsername()})
+		require.NoError(t, uErr)
+		return u
+	}
+	u1, u2 := newUser(), newUser()
+
+	dm, nErr := ss.Channel().CreateDirectChannel(rctx, u1, u2, func(c *model.Channel) { c.TeamId = team.Id })
+	require.NoError(t, nErr)
+	require.Equal(t, team.Id, dm.TeamId)
+
+	post, nErr := ss.Post().Save(rctx, &model.Post{ChannelId: dm.Id, UserId: u1.Id, CreateAt: model.GetMillis(), Message: NewTestID()})
+	require.NoError(t, nErr)
+
+	cr := &model.Compliance{Desc: "test" + model.NewId(), StartAt: post.CreateAt - 1, EndAt: post.CreateAt + 1, Emails: u1.Email}
+	cposts, _, nErr := ss.Compliance().ComplianceExport(cr, model.ComplianceExportCursor{}, 30000)
+	require.NoError(t, nErr)
+	require.Len(t, cposts, 1)
+	assert.Equal(t, post.Id, cposts[0].PostId)
+	assert.Equal(t, "direct-messages", cposts[0].TeamName)
 }
 
 func testComplianceExportDirectMessages(t *testing.T, rctx request.CTX, ss store.Store) {

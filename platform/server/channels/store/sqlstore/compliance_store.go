@@ -211,6 +211,7 @@ func (s SqlComplianceStore) ComplianceExport(job *model.Compliance, cursor model
 			Bots ON Bots.UserId = Posts.UserId
 		WHERE
 			Teams.Id = Channels.TeamId
+				AND Channels.Type NOT IN ('D', 'G')
 				AND Posts.ChannelId = Channels.Id
 				AND Posts.UserId = Users.Id
 				AND (
@@ -274,7 +275,7 @@ func (s SqlComplianceStore) ComplianceExport(job *model.Compliance, cursor model
 		LEFT JOIN
 			Bots ON Bots.UserId = Posts.UserId
 		WHERE
-			Channels.TeamId = ''
+			Channels.Type IN ('D', 'G')
 				AND Posts.ChannelId = Channels.Id
 				AND Posts.UserId = Users.Id
 				AND (

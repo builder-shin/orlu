@@ -1356,9 +1356,9 @@ func (_m *ChannelStore) GetDeletedByName(teamID string, name string) (*model.Cha
 	return r0, r1
 }
 
-// GetDirectMessagesWithUnreadAndMentions provides a mock function with given fields: rctx, userID, userNotifyProps
-func (_m *ChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error) {
-	ret := _m.Called(rctx, userID, userNotifyProps)
+// GetDirectMessagesWithUnreadAndMentions provides a mock function with given fields: rctx, userID, teamID, userNotifyProps
+func (_m *ChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX, userID string, teamID string, userNotifyProps model.StringMap) ([]string, []string, map[string]int64, error) {
+	ret := _m.Called(rctx, userID, teamID, userNotifyProps)
 
 	if len(ret) == 0 {
 		panic("no return value specified for GetDirectMessagesWithUnreadAndMentions")
@@ -1368,35 +1368,35 @@ func (_m *ChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX,
 	var r1 []string
 	var r2 map[string]int64
 	var r3 error
-	if rf, ok := ret.Get(0).(func(request.CTX, string, model.StringMap) ([]string, []string, map[string]int64, error)); ok {
-		return rf(rctx, userID, userNotifyProps)
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string, model.StringMap) ([]string, []string, map[string]int64, error)); ok {
+		return rf(rctx, userID, teamID, userNotifyProps)
 	}
-	if rf, ok := ret.Get(0).(func(request.CTX, string, model.StringMap) []string); ok {
-		r0 = rf(rctx, userID, userNotifyProps)
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string, model.StringMap) []string); ok {
+		r0 = rf(rctx, userID, teamID, userNotifyProps)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).([]string)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(request.CTX, string, model.StringMap) []string); ok {
-		r1 = rf(rctx, userID, userNotifyProps)
+	if rf, ok := ret.Get(1).(func(request.CTX, string, string, model.StringMap) []string); ok {
+		r1 = rf(rctx, userID, teamID, userNotifyProps)
 	} else {
 		if ret.Get(1) != nil {
 			r1 = ret.Get(1).([]string)
 		}
 	}
 
-	if rf, ok := ret.Get(2).(func(request.CTX, string, model.StringMap) map[string]int64); ok {
-		r2 = rf(rctx, userID, userNotifyProps)
+	if rf, ok := ret.Get(2).(func(request.CTX, string, string, model.StringMap) map[string]int64); ok {
+		r2 = rf(rctx, userID, teamID, userNotifyProps)
 	} else {
 		if ret.Get(2) != nil {
 			r2 = ret.Get(2).(map[string]int64)
 		}
 	}
 
-	if rf, ok := ret.Get(3).(func(request.CTX, string, model.StringMap) error); ok {
-		r3 = rf(rctx, userID, userNotifyProps)
+	if rf, ok := ret.Get(3).(func(request.CTX, string, string, model.StringMap) error); ok {
+		r3 = rf(rctx, userID, teamID, userNotifyProps)
 	} else {
 		r3 = ret.Error(3)
 	}

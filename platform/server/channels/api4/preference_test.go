@@ -454,7 +454,7 @@ func TestUpdateSidebarPreferences(t *testing.T) {
 		assert.Contains(t, categories.Categories[1].Channels, channel.Id)
 	})
 
-	t.Run("when favoriting a DM channel, should add it to the Favorites sidebar category for all teams", func(t *testing.T) {
+	t.Run("when favoriting a DM channel, should add it to the Favorites sidebar category of the DM team only", func(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
 		user := th.BasicUser
@@ -478,8 +478,8 @@ func TestUpdateSidebarPreferences(t *testing.T) {
 		})
 		require.NoError(t, err)
 
-		// Confirm that the channel was added to the Favorites on all teams
-		categories, _, err := th.Client.GetSidebarCategoriesForTeamForUser(context.Background(), user.Id, team1.Id, "")
+		// The DM belongs to the default team, so it is favorited there only
+		categories, _, err := th.Client.GetSidebarCategoriesForTeamForUser(context.Background(), user.Id, th.BasicTeam.Id, "")
 		require.NoError(t, err)
 		require.Equal(t, model.SidebarCategoryFavorites, categories.Categories[0].Type)
 		assert.Contains(t, categories.Categories[0].Channels, dmChannel.Id)
@@ -489,7 +489,7 @@ func TestUpdateSidebarPreferences(t *testing.T) {
 		categories, _, err = th.Client.GetSidebarCategoriesForTeamForUser(context.Background(), user.Id, team2.Id, "")
 		require.NoError(t, err)
 		require.Equal(t, model.SidebarCategoryFavorites, categories.Categories[0].Type)
-		assert.Contains(t, categories.Categories[0].Channels, dmChannel.Id)
+		assert.NotContains(t, categories.Categories[0].Channels, dmChannel.Id)
 		require.Equal(t, model.SidebarCategoryDirectMessages, categories.Categories[2].Type)
 		assert.NotContains(t, categories.Categories[2].Channels, dmChannel.Id)
 
@@ -504,8 +504,8 @@ func TestUpdateSidebarPreferences(t *testing.T) {
 		})
 		require.NoError(t, err)
 
-		// The channel should've been removed from the Favorites on all teams
-		categories, _, err = th.Client.GetSidebarCategoriesForTeamForUser(context.Background(), user.Id, team1.Id, "")
+		// The channel should've been removed from the Favorites of the DM team
+		categories, _, err = th.Client.GetSidebarCategoriesForTeamForUser(context.Background(), user.Id, th.BasicTeam.Id, "")
 		require.NoError(t, err)
 		require.Equal(t, model.SidebarCategoryFavorites, categories.Categories[0].Type)
 		require.NotContains(t, categories.Categories[0].Channels, dmChannel.Id)
@@ -517,7 +517,7 @@ func TestUpdateSidebarPreferences(t *testing.T) {
 		require.Equal(t, model.SidebarCategoryFavorites, categories.Categories[0].Type)
 		require.NotContains(t, categories.Categories[0].Channels, dmChannel.Id)
 		require.Equal(t, model.SidebarCategoryDirectMessages, categories.Categories[2].Type)
-		assert.Contains(t, categories.Categories[2].Channels, dmChannel.Id)
+		assert.NotContains(t, categories.Categories[2].Channels, dmChannel.Id)
 	})
 
 	t.Run("when favoriting a channel, should not affect other users' favorites categories", func(t *testing.T) {
@@ -860,8 +860,8 @@ func TestDeleteSidebarPreferences(t *testing.T) {
 		})
 		require.NoError(t, err)
 
-		// Confirm that the channel was added to the Favorites on all teams
-		categories, _, err := th.Client.GetSidebarCategoriesForTeamForUser(context.Background(), user.Id, team1.Id, "")
+		// The DM belongs to the default team, so it is favorited there only
+		categories, _, err := th.Client.GetSidebarCategoriesForTeamForUser(context.Background(), user.Id, th.BasicTeam.Id, "")
 		require.NoError(t, err)
 		require.Equal(t, model.SidebarCategoryFavorites, categories.Categories[0].Type)
 		assert.Contains(t, categories.Categories[0].Channels, dmChannel.Id)
@@ -871,7 +871,7 @@ func TestDeleteSidebarPreferences(t *testing.T) {
 		categories, _, err = th.Client.GetSidebarCategoriesForTeamForUser(context.Background(), user.Id, team2.Id, "")
 		require.NoError(t, err)
 		require.Equal(t, model.SidebarCategoryFavorites, categories.Categories[0].Type)
-		assert.Contains(t, categories.Categories[0].Channels, dmChannel.Id)
+		assert.NotContains(t, categories.Categories[0].Channels, dmChannel.Id)
 		require.Equal(t, model.SidebarCategoryDirectMessages, categories.Categories[2].Type)
 		assert.NotContains(t, categories.Categories[2].Channels, dmChannel.Id)
 
@@ -885,8 +885,8 @@ func TestDeleteSidebarPreferences(t *testing.T) {
 		})
 		require.NoError(t, err)
 
-		// The channel should've been removed from the Favorites on all teams
-		categories, _, err = th.Client.GetSidebarCategoriesForTeamForUser(context.Background(), user.Id, team1.Id, "")
+		// The channel should've been removed from the Favorites of the DM team
+		categories, _, err = th.Client.GetSidebarCategoriesForTeamForUser(context.Background(), user.Id, th.BasicTeam.Id, "")
 		require.NoError(t, err)
 		require.Equal(t, model.SidebarCategoryFavorites, categories.Categories[0].Type)
 		require.NotContains(t, categories.Categories[0].Channels, dmChannel.Id)
@@ -898,7 +898,7 @@ func TestDeleteSidebarPreferences(t *testing.T) {
 		require.Equal(t, model.SidebarCategoryFavorites, categories.Categories[0].Type)
 		require.NotContains(t, categories.Categories[0].Channels, dmChannel.Id)
 		require.Equal(t, model.SidebarCategoryDirectMessages, categories.Categories[2].Type)
-		assert.Contains(t, categories.Categories[2].Channels, dmChannel.Id)
+		assert.NotContains(t, categories.Categories[2].Channels, dmChannel.Id)
 	})
 
 	t.Run("when removing a favorited channel preference, should not affect other users' favorites categories", func(t *testing.T) {

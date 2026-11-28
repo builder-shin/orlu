@@ -850,6 +850,38 @@ func testGetSidebarCategory(t *testing.T, rctx request.CTX, ss store.Store, s Sq
 		assert.Equal(t, []string{dmChannel.Id}, res2.Channels)
 	})
 
+	t.Run("should return only DMs of the team and team-less DMs in the Direct Messages category", func(t *testing.T) {
+		userID := model.NewId()
+		team1 := setupTeam(t, rctx, ss, userID)
+		team2 := setupTeam(t, rctx, ss, userID)
+
+		for _, team := range []*model.Team{team1, team2} {
+			_, nErr := ss.Channel().CreateInitialSidebarCategories(rctx, userID, team.Id)
+			require.NoError(t, nErr)
+		}
+
+		createDM := func(teamID string) *model.Channel {
+			otherUserID := model.NewId()
+			ch, nErr := ss.Channel().SaveDirectChannel(rctx,
+				&model.Channel{Name: model.GetDMNameFromIds(userID, otherUserID), Type: model.ChannelTypeDirect, TeamId: teamID},
+				&model.ChannelMember{UserId: userID, NotifyProps: model.GetDefaultChannelNotifyProps()},
+				&model.ChannelMember{UserId: otherUserID, NotifyProps: model.GetDefaultChannelNotifyProps()},
+			)
+			require.NoError(t, nErr)
+			return ch
+		}
+		dm1 := createDM(team1.Id)
+		dm2 := createDM(team2.Id)
+		botDM := createDM("")
+
+		for team, expected := range map[*model.Team][]string{team1: {dm1.Id, botDM.Id}, team2: {dm2.Id, botDM.Id}} {
+			categories, err := ss.Channel().GetSidebarCategoriesForTeamForUser(userID, team.Id)
+			require.NoError(t, err)
+			require.Equal(t, model.SidebarCategoryDirectMessages, categories.Categories[2].Type)
+			assert.ElementsMatch(t, expected, categories.Categories[2].Channels)
+		}
+	})
+
 	t.Run("should return any orphaned GM channels with the Direct Messages category", func(t *testing.T) {
 		userID := model.NewId()
 		team := setupTeam(t, rctx, ss, userID)
