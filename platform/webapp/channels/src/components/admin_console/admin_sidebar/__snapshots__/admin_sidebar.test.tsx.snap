@@ -447,61 +447,6 @@ exports[`components/AdminSidebar should match snapshot 1`] = `
                     >
                       <li
                         class="sidebar-category"
-                        data-testid="about"
-                      >
-                        <div
-                          class="category-title category-title--active"
-                          data-testid="sidebar-category-title"
-                        >
-                          <span
-                            class="category-icon"
-                          >
-                            <svg
-                              fill="currentColor"
-                              height="14"
-                              version="1.1"
-                              viewBox="0 0 24 24"
-                              width="14"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"
-                              />
-                            </svg>
-                          </span>
-                          <span
-                            class="category-title__text"
-                          >
-                            About
-                          </span>
-                        </div>
-                        <ul
-                          class="sections"
-                          data-testid="sidebar-category-sections"
-                        >
-                          <li
-                            class="sidebar-section"
-                            data-testid="about.license"
-                          >
-                            <a
-                              class="sidebar-section-title"
-                              href="/admin_console/about/license"
-                              id="about/license"
-                            >
-                              <span
-                                class="sidebar-section-title__text"
-                              >
-                                Edition and License
-                              </span>
-                            </a>
-                            <ul
-                              class="nav nav__sub-menu subsections"
-                            />
-                          </li>
-                        </ul>
-                      </li>
-                      <li
-                        class="sidebar-category"
                         data-testid="reporting"
                       >
                         <div
@@ -2239,61 +2184,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                     <ul
                       class="nav nav-pills nav-stacked"
                     >
-                      <li
-                        class="sidebar-category"
-                        data-testid="about"
-                      >
-                        <div
-                          class="category-title category-title--active"
-                          data-testid="sidebar-category-title"
-                        >
-                          <span
-                            class="category-icon"
-                          >
-                            <svg
-                              fill="currentColor"
-                              height="14"
-                              version="1.1"
-                              viewBox="0 0 24 24"
-                              width="14"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"
-                              />
-                            </svg>
-                          </span>
-                          <span
-                            class="category-title__text"
-                          >
-                            About
-                          </span>
-                        </div>
-                        <ul
-                          class="sections"
-                          data-testid="sidebar-category-sections"
-                        >
-                          <li
-                            class="sidebar-section"
-                            data-testid="about.license"
-                          >
-                            <a
-                              class="sidebar-section-title"
-                              href="/admin_console/about/license"
-                              id="about/license"
-                            >
-                              <span
-                                class="sidebar-section-title__text"
-                              >
-                                Edition and License
-                              </span>
-                            </a>
-                            <ul
-                              class="nav nav__sub-menu subsections"
-                            />
-                          </li>
-                        </ul>
-                      </li>
                       <li
                         class="sidebar-category"
                         data-testid="billing"
@@ -4102,61 +3992,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                     >
                       <li
                         class="sidebar-category"
-                        data-testid="about"
-                      >
-                        <div
-                          class="category-title category-title--active"
-                          data-testid="sidebar-category-title"
-                        >
-                          <span
-                            class="category-icon"
-                          >
-                            <svg
-                              fill="currentColor"
-                              height="14"
-                              version="1.1"
-                              viewBox="0 0 24 24"
-                              width="14"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"
-                              />
-                            </svg>
-                          </span>
-                          <span
-                            class="category-title__text"
-                          >
-                            About
-                          </span>
-                        </div>
-                        <ul
-                          class="sections"
-                          data-testid="sidebar-category-sections"
-                        >
-                          <li
-                            class="sidebar-section"
-                            data-testid="about.license"
-                          >
-                            <a
-                              class="sidebar-section-title"
-                              href="/admin_console/about/license"
-                              id="about/license"
-                            >
-                              <span
-                                class="sidebar-section-title__text"
-                              >
-                                Edition and License
-                              </span>
-                            </a>
-                            <ul
-                              class="nav nav__sub-menu subsections"
-                            />
-                          </li>
-                        </ul>
-                      </li>
-                      <li
-                        class="sidebar-category"
                         data-testid="billing"
                       >
                         <div
@@ -5948,61 +5783,6 @@ exports[`components/AdminSidebar should match snapshot with license with profess
                     >
                       <li
                         class="sidebar-category"
-                        data-testid="about"
-                      >
-                        <div
-                          class="category-title category-title--active"
-                          data-testid="sidebar-category-title"
-                        >
-                          <span
-                            class="category-icon"
-                          >
-                            <svg
-                              fill="currentColor"
-                              height="14"
-                              version="1.1"
-                              viewBox="0 0 24 24"
-                              width="14"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"
-                              />
-                            </svg>
-                          </span>
-                          <span
-                            class="category-title__text"
-                          >
-                            About
-                          </span>
-                        </div>
-                        <ul
-                          class="sections"
-                          data-testid="sidebar-category-sections"
-                        >
-                          <li
-                            class="sidebar-section"
-                            data-testid="about.license"
-                          >
-                            <a
-                              class="sidebar-section-title"
-                              href="/admin_console/about/license"
-                              id="about/license"
-                            >
-                              <span
-                                class="sidebar-section-title__text"
-                              >
-                                Edition and License
-                              </span>
-                            </a>
-                            <ul
-                              class="nav nav__sub-menu subsections"
-                            />
-                          </li>
-                        </ul>
-                      </li>
-                      <li
-                        class="sidebar-category"
                         data-testid="reporting"
                       >
                         <div
@@ -7759,61 +7539,6 @@ exports[`components/AdminSidebar should match snapshot with workspace optimizati
                     <ul
                       class="nav nav-pills nav-stacked"
                     >
-                      <li
-                        class="sidebar-category"
-                        data-testid="about"
-                      >
-                        <div
-                          class="category-title category-title--active"
-                          data-testid="sidebar-category-title"
-                        >
-                          <span
-                            class="category-icon"
-                          >
-                            <svg
-                              fill="currentColor"
-                              height="14"
-                              version="1.1"
-                              viewBox="0 0 24 24"
-                              width="14"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"
-                              />
-                            </svg>
-                          </span>
-                          <span
-                            class="category-title__text"
-                          >
-                            About
-                          </span>
-                        </div>
-                        <ul
-                          class="sections"
-                          data-testid="sidebar-category-sections"
-                        >
-                          <li
-                            class="sidebar-section"
-                            data-testid="about.license"
-                          >
-                            <a
-                              class="sidebar-section-title"
-                              href="/admin_console/about/license"
-                              id="about/license"
-                            >
-                              <span
-                                class="sidebar-section-title__text"
-                              >
-                                Edition and License
-                              </span>
-                            </a>
-                            <ul
-                              class="nav nav__sub-menu subsections"
-                            />
-                          </li>
-                        </ul>
-                      </li>
                       <li
                         class="sidebar-category"
                         data-testid="reporting"
@@ -9664,61 +9389,6 @@ exports[`components/AdminSidebar should match snapshot, not prevent the console 
                     >
                       <li
                         class="sidebar-category"
-                        data-testid="about"
-                      >
-                        <div
-                          class="category-title category-title--active"
-                          data-testid="sidebar-category-title"
-                        >
-                          <span
-                            class="category-icon"
-                          >
-                            <svg
-                              fill="currentColor"
-                              height="14"
-                              version="1.1"
-                              viewBox="0 0 24 24"
-                              width="14"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"
-                              />
-                            </svg>
-                          </span>
-                          <span
-                            class="category-title__text"
-                          >
-                            About
-                          </span>
-                        </div>
-                        <ul
-                          class="sections"
-                          data-testid="sidebar-category-sections"
-                        >
-                          <li
-                            class="sidebar-section"
-                            data-testid="about.license"
-                          >
-                            <a
-                              class="sidebar-section-title"
-                              href="/admin_console/about/license"
-                              id="about/license"
-                            >
-                              <span
-                                class="sidebar-section-title__text"
-                              >
-                                Edition and License
-                              </span>
-                            </a>
-                            <ul
-                              class="nav nav__sub-menu subsections"
-                            />
-                          </li>
-                        </ul>
-                      </li>
-                      <li
-                        class="sidebar-category"
                         data-testid="reporting"
                       >
                         <div
@@ -11456,61 +11126,6 @@ exports[`components/AdminSidebar should match snapshot, render plugins without a
                     <ul
                       class="nav nav-pills nav-stacked"
                     >
-                      <li
-                        class="sidebar-category"
-                        data-testid="about"
-                      >
-                        <div
-                          class="category-title category-title--active"
-                          data-testid="sidebar-category-title"
-                        >
-                          <span
-                            class="category-icon"
-                          >
-                            <svg
-                              fill="currentColor"
-                              height="14"
-                              version="1.1"
-                              viewBox="0 0 24 24"
-                              width="14"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"
-                              />
-                            </svg>
-                          </span>
-                          <span
-                            class="category-title__text"
-                          >
-                            About
-                          </span>
-                        </div>
-                        <ul
-                          class="sections"
-                          data-testid="sidebar-category-sections"
-                        >
-                          <li
-                            class="sidebar-section"
-                            data-testid="about.license"
-                          >
-                            <a
-                              class="sidebar-section-title"
-                              href="/admin_console/about/license"
-                              id="about/license"
-                            >
-                              <span
-                                class="sidebar-section-title__text"
-                              >
-                                Edition and License
-                              </span>
-                            </a>
-                            <ul
-                              class="nav nav__sub-menu subsections"
-                            />
-                          </li>
-                        </ul>
-                      </li>
                       <li
                         class="sidebar-category"
                         data-testid="reporting"
@@ -13252,61 +12867,6 @@ exports[`components/AdminSidebar should match snapshot, with license (with all f
                     >
                       <li
                         class="sidebar-category"
-                        data-testid="about"
-                      >
-                        <div
-                          class="category-title category-title--active"
-                          data-testid="sidebar-category-title"
-                        >
-                          <span
-                            class="category-icon"
-                          >
-                            <svg
-                              fill="currentColor"
-                              height="14"
-                              version="1.1"
-                              viewBox="0 0 24 24"
-                              width="14"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"
-                              />
-                            </svg>
-                          </span>
-                          <span
-                            class="category-title__text"
-                          >
-                            About
-                          </span>
-                        </div>
-                        <ul
-                          class="sections"
-                          data-testid="sidebar-category-sections"
-                        >
-                          <li
-                            class="sidebar-section"
-                            data-testid="about.license"
-                          >
-                            <a
-                              class="sidebar-section-title"
-                              href="/admin_console/about/license"
-                              id="about/license"
-                            >
-                              <span
-                                class="sidebar-section-title__text"
-                              >
-                                Edition and License
-                              </span>
-                            </a>
-                            <ul
-                              class="nav nav__sub-menu subsections"
-                            />
-                          </li>
-                        </ul>
-                      </li>
-                      <li
-                        class="sidebar-category"
                         data-testid="reporting"
                       >
                         <div
@@ -14955,61 +14515,6 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
                     <ul
                       class="nav nav-pills nav-stacked"
                     >
-                      <li
-                        class="sidebar-category"
-                        data-testid="about"
-                      >
-                        <div
-                          class="category-title category-title--active"
-                          data-testid="sidebar-category-title"
-                        >
-                          <span
-                            class="category-icon"
-                          >
-                            <svg
-                              fill="currentColor"
-                              height="14"
-                              version="1.1"
-                              viewBox="0 0 24 24"
-                              width="14"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"
-                              />
-                            </svg>
-                          </span>
-                          <span
-                            class="category-title__text"
-                          >
-                            About
-                          </span>
-                        </div>
-                        <ul
-                          class="sections"
-                          data-testid="sidebar-category-sections"
-                        >
-                          <li
-                            class="sidebar-section"
-                            data-testid="about.license"
-                          >
-                            <a
-                              class="sidebar-section-title"
-                              href="/admin_console/about/license"
-                              id="about/license"
-                            >
-                              <span
-                                class="sidebar-section-title__text"
-                              >
-                                Edition and License
-                              </span>
-                            </a>
-                            <ul
-                              class="nav nav__sub-menu subsections"
-                            />
-                          </li>
-                        </ul>
-                      </li>
                       <li
                         class="sidebar-category"
                         data-testid="reporting"

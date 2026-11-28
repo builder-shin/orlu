@@ -302,10 +302,9 @@ const AdminDefinition: AdminDefinitionType = {
             />
         ),
         sectionTitle: defineMessage({id: 'admin.sidebar.about', defaultMessage: 'About'}),
-        isHidden: it.any(
-            it.configIsTrue('ExperimentalSettings', 'RestrictSystemAdmin'),
-            it.not(it.userHasReadPermissionOnSomeResources(RESOURCE_KEYS.ABOUT)),
-        ),
+
+        // orlu has no Mattermost edition or license to manage, so the whole About section stays hidden.
+        isHidden: true,
         subsections: {
             license: {
                 url: 'about/license',
