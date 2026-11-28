@@ -329,7 +329,7 @@ export async function getTeamRedirectChannelIfIsAccesible(user: UserProfile, tea
 
     if (typeof channel === 'undefined') {
         const dmList = getAllDirectChannels(state);
-        channel = dmList.find((directChannel) => directChannel.name === channelName);
+        channel = dmList.find((directChannel) => directChannel.name === channelName && directChannel.team_id === team.id);
     }
 
     let channelMember: ChannelMembership | undefined;

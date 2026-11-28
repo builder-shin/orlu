@@ -114,7 +114,7 @@ export function createDirectChannel(userId: string, otherUserId: string): Action
 
         let created;
         try {
-            created = await Client4.createDirectChannel([userId, otherUserId]);
+            created = await Client4.createDirectChannel([userId, otherUserId], getCurrentTeamId(getState()));
         } catch (error) {
             forceLogoutIfNecessary(error, dispatch, getState);
             dispatch({type: ChannelTypes.CREATE_CHANNEL_FAILURE, error});
@@ -192,7 +192,7 @@ export function createGroupChannel(userIds: string[]): ActionFuncAsync<Channel> 
 
         let created;
         try {
-            created = await Client4.createGroupChannel(userIds);
+            created = await Client4.createGroupChannel(userIds, getCurrentTeamId(getState()));
         } catch (error) {
             forceLogoutIfNecessary(error, dispatch, getState);
             dispatch({type: ChannelTypes.CREATE_CHANNEL_FAILURE, error});

@@ -545,6 +545,44 @@ describe('Selectors.Channels.getChannelByName', () => {
     });
 });
 
+describe('Selectors.Channels.getDirectOrGroupChannelByName', () => {
+    const dmName = 'u1__u2';
+    const make = (id: string, teamId: string, type: Channel['type'] = 'D') => ({
+        ...TestHelper.fakeChannelWithId(teamId),
+        id,
+        name: dmName,
+        type,
+    });
+    const stateWith = (...chs: Channel[]) => ({
+        entities: {channels: {channels: Object.fromEntries(chs.map((c) => [c.id, c]))}},
+    } as unknown as GlobalState);
+
+    it('returns the channel of the requested team', () => {
+        const state = stateWith(make('a', 'team1'), make('b', 'team2'));
+        expect(Selectors.getDirectOrGroupChannelByName(state, dmName, 'team2')?.id).toBe('b');
+    });
+
+    it('returns a teamless (bot) DM when there is no team channel', () => {
+        const state = stateWith(make('a', 'team1'), make('c', ''));
+        expect(Selectors.getDirectOrGroupChannelByName(state, dmName, 'team2')?.id).toBe('c');
+    });
+
+    it('prefers the team channel over the teamless one', () => {
+        const state = stateWith(make('c', ''), make('b', 'team2'));
+        expect(Selectors.getDirectOrGroupChannelByName(state, dmName, 'team2')?.id).toBe('b');
+    });
+
+    it('returns undefined when only another team has it, and ignores non DM/GM types', () => {
+        expect(Selectors.getDirectOrGroupChannelByName(stateWith(make('a', 'team1')), dmName, 'team2')).toBeUndefined();
+        expect(Selectors.getDirectOrGroupChannelByName(stateWith(make('o', 'team2', 'O')), dmName, 'team2')).toBeUndefined();
+    });
+
+    it('matches only teamless channels when teamId is empty', () => {
+        const state = stateWith(make('a', 'team1'), make('c', ''), make('g', '', 'G'));
+        expect(Selectors.getDirectOrGroupChannelByName(state, dmName, '')?.id).toBe('c');
+    });
+});
+
 describe('Selectors.Channels.getChannelByTeamIdAndChannelName', () => {
     const team1 = TestHelper.fakeTeamWithId();
     const team2 = TestHelper.fakeTeamWithId();

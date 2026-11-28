@@ -99,11 +99,15 @@ describe('Actions.Channels', () => {
 
         await store.dispatch(getProfilesByIds([user.id]));
 
+        const spy = jest.spyOn(Client4, 'createDirectChannel');
         nock(Client4.getBaseRoute()).
             post('/channels/direct').
+            query(true).
             reply(201, {...TestHelper.fakeChannelWithId(''), type: 'D'});
 
         const created = (await store.dispatch(Actions.createDirectChannel(TestHelper.basicUser!.id, user.id))).data!;
+        expect(spy).toHaveBeenCalledWith([TestHelper.basicUser!.id, user.id], store.getState().entities.teams.currentTeamId);
+        spy.mockRestore();
 
         const createRequest = store.getState().requests.channels.createChannel;
         if (createRequest.status === RequestStatus.FAILURE) {
@@ -195,6 +199,7 @@ describe('Actions.Channels', () => {
 
         nock(Client4.getBaseRoute()).
             post('/channels/group').
+            query(true).
             reply(201, {...TestHelper.fakeChannelWithId(''), type: 'G'});
 
         const result = await store.dispatch(Actions.createGroupChannel([TestHelper.basicUser!.id, user.id, user2.id]));
@@ -338,6 +343,7 @@ describe('Actions.Channels', () => {
 
         nock(Client4.getBaseRoute()).
             post('/channels/direct').
+            query(true).
             reply(201, {...TestHelper.fakeChannelWithId(''), team_id: '', type: 'D'});
 
         const directChannel = (await store.dispatch(Actions.createDirectChannel(TestHelper.basicUser!.id, user.id))).data!;

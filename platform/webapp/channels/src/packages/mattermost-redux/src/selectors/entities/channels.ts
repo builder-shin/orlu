@@ -402,6 +402,12 @@ export function getChannelByName(state: GlobalState, channelName: string): Chann
     return getChannelByNameHelper(getAllChannels(state), channelName);
 }
 
+// DM/GM names repeat across teams, so prefer the given team's channel and fall back to a teamless (bot) one.
+export function getDirectOrGroupChannelByName(state: GlobalState, name: string, teamId: string): Channel | undefined {
+    const candidates = Object.values(getAllChannels(state)).filter((c) => c.name === name && (c.type === General.DM_CHANNEL || c.type === General.GM_CHANNEL));
+    return candidates.find((c) => c.team_id === teamId) ?? candidates.find((c) => c.team_id === '');
+}
+
 export function getChannelByTeamIdAndChannelName(state: GlobalState, teamId: string, channelName: string): Channel | undefined | null {
     return Object.values(getAllChannels(state)).find((channel) =>
         channel.team_id === teamId && channel.name === channelName,

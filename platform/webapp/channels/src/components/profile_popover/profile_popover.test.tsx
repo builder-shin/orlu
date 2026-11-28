@@ -153,6 +153,8 @@ function getBasePropsAndState(): [Props, DeepPartial<GlobalState>] {
     const dmChannel = {
         id: 'dmChannelId',
         name: getDirectChannelName(user.id, currentUser.id),
+        type: General.DM_CHANNEL,
+        team_id: currentTeam.id,
     };
 
     const state: DeepPartial<GlobalState> = {

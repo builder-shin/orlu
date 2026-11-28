@@ -81,6 +81,8 @@ describe('components/SwitchChannelProvider', () => {
                     direct_other_user: TestHelper.getChannelMock({
                         id: 'direct_other_user',
                         name: 'current_user_id__other_user',
+                        type: 'D',
+                        team_id: 'currentTeamId',
                     }),
                 },
                 messageCounts: {
@@ -447,6 +449,7 @@ describe('components/SwitchChannelProvider', () => {
             TestHelper.getChannelMock({
                 id: 'direct_other_user1',
                 type: 'D',
+                team_id: 'currentTeamId',
                 name: 'current_user_id__other_user1',
                 display_name: 'other_user1',
                 delete_at: 0,
@@ -454,6 +457,7 @@ describe('components/SwitchChannelProvider', () => {
             TestHelper.getChannelMock({
                 id: 'direct_other_user2',
                 type: 'D',
+                team_id: 'currentTeamId',
                 name: 'current_user_id__other_user2',
                 display_name: 'other_user2',
                 delete_at: 0,
@@ -556,6 +560,7 @@ describe('components/SwitchChannelProvider', () => {
             TestHelper.getChannelMock({
                 id: 'direct_other_user1',
                 type: 'D',
+                team_id: 'currentTeamId',
                 name: 'current_user_id__other_user1',
                 display_name: 'other_user1',
                 delete_at: 0,
@@ -563,6 +568,7 @@ describe('components/SwitchChannelProvider', () => {
             TestHelper.getChannelMock({
                 id: 'direct_other_user2',
                 type: 'D',
+                team_id: 'currentTeamId',
                 name: 'current_user_id__other_user2',
                 display_name: 'other_user2',
                 delete_at: 0,
@@ -570,6 +576,7 @@ describe('components/SwitchChannelProvider', () => {
             TestHelper.getChannelMock({
                 id: 'direct_other_user4',
                 type: 'D',
+                team_id: 'currentTeamId',
                 name: 'current_user_id__other_user4',
                 display_name: 'other_user4',
                 delete_at: 0,
@@ -683,6 +690,7 @@ describe('components/SwitchChannelProvider', () => {
                         other_user1: {
                             id: 'other_user1',
                             type: 'D' as const,
+                            team_id: 'currentTeamId',
                             name: 'current_user_id__other_user1',
                             display_name: 'current_user_id__other_user1',
                         },
@@ -762,6 +770,7 @@ describe('components/SwitchChannelProvider', () => {
                         other_user1: {
                             id: 'other_user1',
                             type: 'D' as const,
+                            team_id: 'currentTeamId',
                             name: 'current_user_id__other_user1',
                             display_name: 'other user1',
                         },
@@ -868,6 +877,7 @@ describe('components/SwitchChannelProvider', () => {
                         other_user1: {
                             id: 'other_user1',
                             type: 'D' as const,
+                            team_id: 'currentTeamId',
                             name: 'current_user_id__other_user1',
                             display_name: 'current_user_id__other_user1',
                         },
@@ -943,6 +953,7 @@ describe('components/SwitchChannelProvider', () => {
                         other_user1: TestHelper.getChannelMock({
                             id: 'other_user1',
                             type: 'D',
+                            team_id: 'currentTeamId',
                             name: 'current_user_id__other_user1',
                             display_name: 'current_user_id__other_user1',
                         }),
@@ -1047,6 +1058,7 @@ describe('components/SwitchChannelProvider', () => {
                         dm_with_ac_in_name: TestHelper.getChannelMock({
                             id: 'dm_with_ac_in_name',
                             type: 'D',
+                            team_id: 'currentTeamId',
                             name: dmNameContainingAc,
                             display_name: '',
                             delete_at: 0,
@@ -1301,12 +1313,14 @@ describe('components/SwitchChannelProvider', () => {
                             dm_channel_1: TestHelper.getChannelMock({
                                 id: 'dm_channel_1',
                                 type: 'D',
+                                team_id: 'currentTeamId',
                                 name: `current_user_id__${userWithEmail.id}`,
                                 display_name: userWithEmail.username,
                             }),
                             dm_channel_2: TestHelper.getChannelMock({
                                 id: 'dm_channel_2',
                                 type: 'D',
+                                team_id: 'currentTeamId',
                                 name: `current_user_id__${userWithCommonDomain.id}`,
                                 display_name: userWithCommonDomain.username,
                             }),

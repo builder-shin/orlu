@@ -1827,16 +1827,16 @@ export default class Client4 {
         );
     };
 
-    createDirectChannel = (userIds: string[]) => {
+    createDirectChannel = (userIds: string[], teamId?: string) => {
         return this.doFetch<ServerChannel>(
-            `${this.getChannelsRoute()}/direct`,
+            `${this.getChannelsRoute()}/direct${buildQueryString({team_id: teamId})}`,
             {method: 'post', body: JSON.stringify(userIds)},
         );
     };
 
-    createGroupChannel = (userIds: string[]) => {
+    createGroupChannel = (userIds: string[], teamId?: string) => {
         return this.doFetch<ServerChannel>(
-            `${this.getChannelsRoute()}/group`,
+            `${this.getChannelsRoute()}/group${buildQueryString({team_id: teamId})}`,
             {method: 'post', body: JSON.stringify(userIds)},
         );
     };

@@ -23,7 +23,7 @@ import {
     getDirectAndGroupChannels,
     getGroupChannels,
     getMyChannelMemberships,
-    getChannelByName,
+    getDirectOrGroupChannelByName,
     getCurrentChannel,
     getDirectTeammate,
     getChannelsInAllTeams,
@@ -946,7 +946,7 @@ export default class SwitchChannelProvider extends Provider {
             }
 
             const channelName = Utils.getDirectChannelName(currentUserId, user.id);
-            const channel = getChannelByName(state, channelName);
+            const channel = getDirectOrGroupChannelByName(state, channelName, getCurrentTeamId(state));
 
             const wrappedChannel = this.userWrappedChannel(user, channel);
 

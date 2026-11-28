@@ -10,7 +10,7 @@ import type {UserProfile} from '@mattermost/types/users';
 import {PreferenceTypes} from 'mattermost-redux/action_types';
 import * as ChannelActions from 'mattermost-redux/actions/channels';
 import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {getChannelByName, getUnreadChannelIds, getChannel} from 'mattermost-redux/selectors/entities/channels';
+import {getDirectOrGroupChannelByName, getUnreadChannelIds, getChannel} from 'mattermost-redux/selectors/entities/channels';
 import {getCurrentTeamUrl, getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
 import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
 
@@ -27,7 +27,7 @@ export function openDirectChannelToUserId(userId: UserProfile['id']): ActionFunc
         const state = getState();
         const currentUserId = getCurrentUserId(state);
         const channelName = getDirectChannelName(currentUserId, userId);
-        const channel = getChannelByName(state, channelName);
+        const channel = getDirectOrGroupChannelByName(state, channelName, getCurrentTeamId(state));
 
         if (!channel) {
             return dispatch(ChannelActions.createDirectChannel(currentUserId, userId));
