@@ -906,6 +906,20 @@ func TestGetOrCreateDirectChannelInTeam(t *testing.T) {
 		assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
 	})
 
+	t.Run("returns_existing_dm_after_member_left_team", func(t *testing.T) {
+		a := th.CreateUser(t)
+		b := th.CreateUser(t)
+		th.LinkUserToTeam(t, a, team1)
+		th.LinkUserToTeam(t, b, team1)
+		ch, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team1.Id, a.Id, b.Id)
+		require.Nil(t, appErr)
+		th.RemoveUserFromTeam(t, b, team1)
+
+		got, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team1.Id, a.Id, b.Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, ch.Id, got.Id)
+	})
+
 	t.Run("self_dm_per_team", func(t *testing.T) {
 		ch1, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team1.Id, user1.Id, user1.Id)
 		require.Nil(t, appErr)
@@ -1055,6 +1069,22 @@ func TestCreateGroupChannelInTeam(t *testing.T) {
 		_, appErr := th.App.CreateGroupChannelInTeam(th.Context, team2.Id, append([]string{outsider.Id}, ids[:2]...), users[0].Id)
 		require.NotNil(t, appErr)
 		assert.Equal(t, "api.channel.create_channel.direct_channel.team_member.app_error", appErr.Id)
+	})
+
+	t.Run("returns_existing_gm_after_member_left_team", func(t *testing.T) {
+		members := []*model.User{th.CreateUser(t), th.CreateUser(t), th.CreateUser(t)}
+		memberIDs := []string{}
+		for _, u := range members {
+			memberIDs = append(memberIDs, u.Id)
+			th.LinkUserToTeam(t, u, team1)
+		}
+		gm, appErr := th.App.CreateGroupChannelInTeam(th.Context, team1.Id, memberIDs, members[0].Id)
+		require.Nil(t, appErr)
+		th.RemoveUserFromTeam(t, members[2], team1)
+
+		got, appErr := th.App.CreateGroupChannelInTeam(th.Context, team1.Id, memberIDs, members[0].Id)
+		require.Nil(t, appErr)
+		assert.Equal(t, gm.Id, got.Id)
 	})
 
 	t.Run("group_channels_do_not_count_toward_team_channel_limit", func(t *testing.T) {

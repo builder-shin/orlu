@@ -433,8 +433,10 @@ func (a *App) GetOrCreateDirectChannel(rctx request.CTX, userID, otherUserID str
 }
 
 // GetOrCreateDirectChannelInTeam gets or creates the DM scoped to teamID. A DM with a bot is always teamless.
+// An existing DM is returned even after a participant left teamID (it is read-only then); only creating
+// a new one requires both to be members.
 func (a *App) GetOrCreateDirectChannelInTeam(rctx request.CTX, teamID, userID, otherUserID string, channelOptions ...model.ChannelOption) (*model.Channel, *model.AppError) {
-	teamID, err := a.validateDirectChannelTeamID(rctx, teamID, []string{userID, otherUserID})
+	teamID, humanIDs, err := a.directChannelTeamID(rctx, teamID, []string{userID, otherUserID})
 	if err != nil {
 		return nil, err
 	}
@@ -442,6 +444,9 @@ func (a *App) GetOrCreateDirectChannelInTeam(rctx request.CTX, teamID, userID, o
 	channel, err := a.getDirectChannel(rctx, teamID, userID, otherUserID)
 	if err != nil || channel != nil {
 		return channel, err
+	}
+	if err := a.checkDirectChannelTeamMembers(teamID, humanIDs); err != nil {
+		return nil, err
 	}
 	return a.createDirectChannelInTeam(rctx, teamID, userID, otherUserID, channelOptions...)
 }
@@ -593,36 +598,39 @@ func earliestTeamID(teams []*model.Team) string {
 	return earliest.Id
 }
 
-// validateDirectChannelTeamID returns "" when a bot takes part (bot DMs are teamless), else teamID
-// after checking every participant is an active member of it.
-func (a *App) validateDirectChannelTeamID(rctx request.CTX, teamID string, userIDs []string) (string, *model.AppError) {
+// directChannelTeamID returns "" when a bot takes part (bot DMs are teamless), else teamID and the
+// non-bot participants that checkDirectChannelTeamMembers must find in it before creating a DM/GM.
+func (a *App) directChannelTeamID(rctx request.CTX, teamID string, userIDs []string) (string, []string, *model.AppError) {
 	if teamID == "" {
-		return "", nil
+		return "", nil, nil
 	}
-	userIDs = uniqueIDs(userIDs)
-	users, err := a.Srv().Store().User().GetMany(rctx, userIDs)
+	users, err := a.Srv().Store().User().GetMany(rctx, uniqueIDs(userIDs))
 	if err != nil {
-		return "", model.NewAppError("validateDirectChannelTeamID", "app.user.get_profiles.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+		return "", nil, model.NewAppError("directChannelTeamID", "app.user.get_profiles.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
 	humanIDs := make([]string, 0, len(users))
 	for _, user := range users {
 		if user.IsBot {
-			return "", nil
+			return "", nil, nil
 		}
 		humanIDs = append(humanIDs, user.Id)
 	}
-	if len(humanIDs) == 0 {
-		return teamID, nil
-	}
+	return teamID, humanIDs, nil
+}
 
+// checkDirectChannelTeamMembers returns 403 unless every humanID is an active member of teamID.
+func (a *App) checkDirectChannelTeamMembers(teamID string, humanIDs []string) *model.AppError {
+	if teamID == "" || len(humanIDs) == 0 {
+		return nil
+	}
 	commonTeamIDs, err := a.Srv().Store().Team().GetCommonTeamIDsForMultipleUsers(humanIDs)
 	if err != nil {
-		return "", model.NewAppError("validateDirectChannelTeamID", "app.team.get_common_team_ids_for_users.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+		return model.NewAppError("checkDirectChannelTeamMembers", "app.team.get_common_team_ids_for_users.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
 	if !slices.Contains(commonTeamIDs, teamID) {
-		return "", model.NewAppError("validateDirectChannelTeamID", "api.channel.create_channel.direct_channel.team_member.app_error", nil, "", http.StatusForbidden)
+		return model.NewAppError("checkDirectChannelTeamMembers", "api.channel.create_channel.direct_channel.team_member.app_error", nil, "", http.StatusForbidden)
 	}
-	return teamID, nil
+	return nil
 }
 
 func uniqueIDs(ids []string) []string {
@@ -794,9 +802,21 @@ func (a *App) CreateGroupChannel(rctx request.CTX, userIDs []string, creatorId s
 }
 
 // CreateGroupChannelInTeam gets or creates the GM scoped to teamID. A GM with a bot is always teamless.
+// Like GetOrCreateDirectChannelInTeam, an existing GM is returned even after a participant left teamID.
 func (a *App) CreateGroupChannelInTeam(rctx request.CTX, teamID string, userIDs []string, creatorID string, channelOptions ...model.ChannelOption) (*model.Channel, *model.AppError) {
-	teamID, err := a.validateDirectChannelTeamID(rctx, teamID, userIDs)
+	teamID, humanIDs, err := a.directChannelTeamID(rctx, teamID, userIDs)
 	if err != nil {
+		return nil, err
+	}
+	existing, nErr := a.Srv().Store().Channel().GetDirectOrGroupByName(teamID, model.GetGroupNameFromUserIds(userIDs))
+	if nErr == nil {
+		return existing, nil
+	}
+	var nfErr *store.ErrNotFound
+	if !errors.As(nErr, &nfErr) {
+		return nil, model.NewAppError("CreateGroupChannelInTeam", "app.channel.get_by_name.existing.app_error", nil, "", http.StatusInternalServerError).Wrap(nErr)
+	}
+	if err := a.checkDirectChannelTeamMembers(teamID, humanIDs); err != nil {
 		return nil, err
 	}
 	return a.createGroupChannelInTeam(rctx, teamID, userIDs, creatorID, channelOptions...)
