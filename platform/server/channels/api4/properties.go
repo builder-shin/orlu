@@ -488,6 +488,10 @@ func resolveScopeAndCheckPermissions(c *Context, opts *model.PropertyFieldSearch
 		}
 		opts.ChannelID = channel.Id
 		opts.TeamID = channel.TeamId
+		// A DM/GM member need not be on the DM's team: only expose that team's fields to those who can view it.
+		if channel.IsGroupOrDirect() && !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), channel.TeamId, model.PermissionViewTeam) {
+			opts.TeamID = ""
+		}
 	case opts.TeamID != "":
 		if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), opts.TeamID, model.PermissionViewTeam) {
 			c.SetPermissionError(model.PermissionViewTeam)

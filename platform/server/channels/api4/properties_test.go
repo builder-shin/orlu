@@ -1601,11 +1601,11 @@ func TestGetPropertyFields(t *testing.T) {
 		require.ElementsMatch(t, []string{sysField.ID, teamAField.ID, chanX1Field.ID, chanX2Field.ID}, fieldIDs(fields))
 	})
 
-	t.Run("DM channel returns system + channel rows (no team in the hierarchy)", func(t *testing.T) {
-		// DM channels have no parent team, so the hierarchy collapses
-		// to system → channel. teamAField must not leak in even though
-		// the BasicUser shares team-A with other channels.
+	t.Run("team DM channel returns system + team + channel rows", func(t *testing.T) {
+		// Human DMs belong to a team now, so the hierarchy is system → team → channel,
+		// matching how post values are hydrated in a team DM.
 		dmChannel := th.CreateDmChannel(t, th.BasicUser2)
+		require.Equal(t, th.BasicTeam.Id, dmChannel.TeamId)
 		dmField := mkField(t, model.PropertyFieldTargetLevelChannel, dmChannel.Id)
 
 		th.LoginBasic(t)
@@ -1616,17 +1616,38 @@ func TestGetPropertyFields(t *testing.T) {
 		})
 		require.NoError(t, err)
 		CheckOKStatus(t, resp)
-		require.ElementsMatch(t, []string{sysField.ID, dmField.ID}, fieldIDs(fields))
+		require.ElementsMatch(t, []string{sysField.ID, teamAField.ID, dmField.ID}, fieldIDs(fields))
 	})
 
-	t.Run("GM channel returns system + channel rows (no team in the hierarchy)", func(t *testing.T) {
+	t.Run("team GM channel returns system + team + channel rows", func(t *testing.T) {
 		gmChannel, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, th.SystemAdminUser.Id}, th.BasicUser.Id)
 		require.Nil(t, appErr)
+		require.Equal(t, th.BasicTeam.Id, gmChannel.TeamId)
 		gmField := mkField(t, model.PropertyFieldTargetLevelChannel, gmChannel.Id)
 
 		th.LoginBasic(t)
 
 		fields, resp, err := th.Client.GetPropertyFields(context.Background(), hierGroup.Name, "post", model.PropertyFieldSearch{
+			ChannelID: gmChannel.Id,
+			PerPage:   200,
+		})
+		require.NoError(t, err)
+		CheckOKStatus(t, resp)
+		require.ElementsMatch(t, []string{sysField.ID, teamAField.ID, gmField.ID}, fieldIDs(fields))
+	})
+
+	t.Run("GM member outside the GM's team gets no team rows", func(t *testing.T) {
+		outsider := th.CreateUser(t)
+		gmChannel, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, outsider.Id}, th.BasicUser.Id)
+		require.Nil(t, appErr)
+		require.Equal(t, th.BasicTeam.Id, gmChannel.TeamId)
+		gmField := mkField(t, model.PropertyFieldTargetLevelChannel, gmChannel.Id)
+
+		outsiderClient := th.CreateClient()
+		_, _, err := outsiderClient.Login(context.Background(), outsider.Email, outsider.Password)
+		require.NoError(t, err)
+
+		fields, resp, err := outsiderClient.GetPropertyFields(context.Background(), hierGroup.Name, "post", model.PropertyFieldSearch{
 			ChannelID: gmChannel.Id,
 			PerPage:   200,
 		})
@@ -2234,10 +2255,11 @@ func TestSearchPropertyFields(t *testing.T) {
 		require.ElementsMatch(t, expected, fieldIDs(fields))
 	})
 
-	t.Run("DM channel returns multi-OT system + channel rows (no team in the hierarchy)", func(t *testing.T) {
-		// DM channels have no parent team — the hierarchy collapses to
-		// system → channel across every requested object_type.
+	t.Run("team DM channel returns multi-OT system + team + channel rows", func(t *testing.T) {
+		// Human DMs belong to a team now: system → team → channel across
+		// every requested object_type.
 		dmChannel := th.CreateDmChannel(t, th.BasicUser2)
+		require.Equal(t, th.BasicTeam.Id, dmChannel.TeamId)
 		dmPostField := mkField(t, model.PropertyFieldObjectTypePost, model.PropertyFieldTargetLevelChannel, dmChannel.Id)
 		dmChannelField := mkField(t, model.PropertyFieldObjectTypeChannel, model.PropertyFieldTargetLevelChannel, dmChannel.Id)
 
@@ -2255,18 +2277,18 @@ func TestSearchPropertyFields(t *testing.T) {
 		require.NoError(t, err)
 		CheckOKStatus(t, resp)
 
-		// system rows for every requested OT + the DM-scoped fields. No
-		// team rows (postTeamAField / chanTeamAField) since the DM has
-		// no parent team.
+		// system rows for every requested OT, the DM's team rows and the DM-scoped fields.
 		require.ElementsMatch(t, []string{
 			postSysField.ID, chanSysField.ID, userSysField.ID,
+			postTeamAField.ID, chanTeamAField.ID,
 			dmPostField.ID, dmChannelField.ID,
 		}, fieldIDs(fields))
 	})
 
-	t.Run("GM channel returns multi-OT system + channel rows (no team in the hierarchy)", func(t *testing.T) {
+	t.Run("team GM channel returns multi-OT system + team + channel rows", func(t *testing.T) {
 		gmChannel, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, th.SystemAdminUser.Id}, th.BasicUser.Id)
 		require.Nil(t, appErr)
+		require.Equal(t, th.BasicTeam.Id, gmChannel.TeamId)
 		gmChannelField := mkField(t, model.PropertyFieldObjectTypeChannel, model.PropertyFieldTargetLevelChannel, gmChannel.Id)
 
 		th.LoginBasic(t)
@@ -2280,7 +2302,7 @@ func TestSearchPropertyFields(t *testing.T) {
 		CheckOKStatus(t, resp)
 
 		require.ElementsMatch(t, []string{
-			chanSysField.ID, userSysField.ID, gmChannelField.ID,
+			chanSysField.ID, userSysField.ID, chanTeamAField.ID, gmChannelField.ID,
 		}, fieldIDs(fields))
 	})
 
