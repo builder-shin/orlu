@@ -285,8 +285,8 @@ export async function handleDirectAddedEvent(serverUrl: string, msg: WebSocketMe
 
         const models: Model[] = [];
 
-        // orlu: 이벤트의 team_id(없으면 채널의 team_id)가 이 DM/GM의 팀이다. 빈 값이면 팀 없는 봇 DM.
-        const dmTeamId = msg.data.team_id || channels[0].team_id || '';
+        // orlu: 서버가 준 채널의 team_id(없으면 이벤트의 team_id)가 이 DM/GM의 팀이다. 빈 값이면 팀 없는 봇 DM.
+        const dmTeamId = channels[0].team_id || msg.data.team_id || '';
         const channelModels = await storeMyChannelsForTeam(serverUrl, dmTeamId, directChannels, memberships, true);
         if (channelModels.models?.length) {
             models.push(...channelModels.models);

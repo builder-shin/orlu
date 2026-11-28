@@ -433,6 +433,24 @@ describe('WebSocket Channel Actions', () => {
             expect(addChannelToDefaultCategory).toHaveBeenCalledWith(serverUrl, expect.objectContaining({id: channelId, team_id: 'teamA'}), true);
         });
 
+        it('handleDirectAddedEvent prefers the fetched channel team over the event team', async () => {
+            const dmChannel = {id: channelId, type: General.DM_CHANNEL, team_id: 'teamA'} as Channel;
+            msg.data = {teammate_id: userId, team_id: 'teamB'};
+            (EphemeralStore.creatingDMorGMTeammates as string[]) = [];
+            mockedGetChannelById.mockResolvedValue(undefined);
+            mockedFetchMyChannel.mockResolvedValue({channels: [dmChannel], memberships: [{} as any]});
+            (getCurrentUser as jest.Mock).mockResolvedValue({id: userId, locale: 'en'});
+            (getTeammateNameDisplay as jest.Mock).mockResolvedValue('username');
+            (fetchMissingDirectChannelsInfo as jest.Mock).mockResolvedValue({directChannels: [dmChannel], users: []});
+            (storeMyChannelsForTeam as jest.Mock).mockResolvedValue({models: []});
+            (addChannelToDefaultCategory as jest.Mock).mockResolvedValue({models: []});
+
+            await handleDirectAddedEvent(serverUrl, msg);
+
+            expect(storeMyChannelsForTeam).toHaveBeenCalledWith(serverUrl, 'teamA', [dmChannel], [{}], true);
+            expect(addChannelToDefaultCategory).toHaveBeenCalledWith(serverUrl, expect.objectContaining({team_id: 'teamA'}), true);
+        });
+
         it('handleDirectAddedEvent keeps a teamless bot DM teamless', async () => {
             const dmChannel = {id: channelId, type: General.DM_CHANNEL, team_id: ''} as Channel;
             msg.data = {teammate_id: userId, team_id: ''};
