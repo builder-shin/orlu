@@ -468,7 +468,8 @@ func (a *App) createDirectChannelInTeam(rctx request.CTX, teamID, userID, otherU
 // the teamless one, then the oldest. Used when the participants share no team, so no team can be
 // resolved but an existing (read-only) conversation must stay reachable.
 func (a *App) getDirectOrGroupChannelInAnyTeam(name string) (*model.Channel, *model.AppError) {
-	channels, err := a.Srv().Store().Channel().GetByNames("", []string{name}, true)
+	// No cache: the cache layer would store every team's match under the teamless ""+name key.
+	channels, err := a.Srv().Store().Channel().GetByNames("", []string{name}, false)
 	if err != nil {
 		return nil, model.NewAppError("getDirectOrGroupChannelInAnyTeam", "app.channel.get_by_name.existing.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}

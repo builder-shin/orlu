@@ -949,6 +949,28 @@ func TestGetOrCreateDirectChannelInTeam(t *testing.T) {
 	})
 }
 
+func TestGetDirectOrGroupChannelInAnyTeam(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+
+	t.Run("does_not_cache_team_dm_as_teamless", func(t *testing.T) {
+		user1 := th.CreateUser(t)
+		user2 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user1, th.BasicTeam)
+		th.LinkUserToTeam(t, user2, th.BasicTeam)
+		dm, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, th.BasicTeam.Id, user1.Id, user2.Id)
+		require.Nil(t, appErr)
+
+		found, appErr := th.App.getDirectOrGroupChannelInAnyTeam(dm.Name)
+		require.Nil(t, appErr)
+		require.Equal(t, dm.Id, found.Id)
+
+		teamless, appErr := th.App.getDirectChannel(th.Context, "", user1.Id, user2.Id)
+		require.Nil(t, appErr)
+		assert.Nil(t, teamless)
+	})
+}
+
 func TestResolveDirectChannelTeamID(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t).InitBasic(t)
