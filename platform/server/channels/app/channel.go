@@ -667,6 +667,7 @@ func (a *App) handleCreationEvent(rctx request.CTX, userID, otherUserID string, 
 	message := model.NewWebSocketEvent(model.WebsocketEventDirectAdded, "", channel.Id, "", nil, "")
 	message.Add("creator_id", userID)
 	message.Add("teammate_id", otherUserID)
+	message.Add("team_id", channel.TeamId)
 	a.Publish(message)
 }
 
@@ -816,6 +817,7 @@ func (a *App) createGroupChannelInTeam(rctx request.CTX, teamID string, userIDs 
 
 		message := model.NewWebSocketEvent(model.WebsocketEventGroupAdded, "", channel.Id, userID, nil, "")
 		message.Add("teammate_ids", jsonIDs)
+		message.Add("team_id", channel.TeamId)
 		a.Publish(message)
 	}
 

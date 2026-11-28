@@ -915,6 +915,24 @@ func TestGetOrCreateDirectChannelInTeam(t *testing.T) {
 		assert.Equal(t, team2.Id, ch2.TeamId)
 		assert.NotEqual(t, ch1.Id, ch2.Id)
 	})
+
+	t.Run("direct_added_event_has_team_id", func(t *testing.T) {
+		wsMessages, closeWS := connectFakeWebSocket(t, th, user2.Id, "", []model.WebsocketEventType{model.WebsocketEventDirectAdded})
+		defer closeWS()
+
+		u4 := th.CreateUser(t)
+		th.LinkUserToTeam(t, u4, team2)
+		th.LinkUserToTeam(t, user2, team2)
+		_, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, team2.Id, user2.Id, u4.Id)
+		require.Nil(t, appErr)
+
+		select {
+		case received := <-wsMessages:
+			assert.Equal(t, team2.Id, received.GetData()["team_id"])
+		case <-time.After(10 * time.Second):
+			require.Fail(t, "Did not receive direct_added websocket event")
+		}
+	})
 }
 
 func TestResolveDirectChannelTeamID(t *testing.T) {
@@ -1047,6 +1065,23 @@ func TestCreateGroupChannelInTeam(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) { cfg.TeamSettings.MaxChannelsPerTeam = model.NewPointer(int64(0)) })
 		_, appErr := th.App.CreateGroupChannelInTeam(th.Context, limited.Id, ids, users[0].Id)
 		require.Nil(t, appErr)
+	})
+
+	t.Run("group_added_event_has_team_id", func(t *testing.T) {
+		wsMessages, closeWS := connectFakeWebSocket(t, th, users[0].Id, "", []model.WebsocketEventType{model.WebsocketEventGroupAdded})
+		defer closeWS()
+
+		u4 := th.CreateUser(t)
+		th.LinkUserToTeam(t, u4, team1)
+		_, appErr := th.App.CreateGroupChannelInTeam(th.Context, team1.Id, append(slices.Clone(ids), u4.Id), users[0].Id)
+		require.Nil(t, appErr)
+
+		select {
+		case received := <-wsMessages:
+			assert.Equal(t, team1.Id, received.GetData()["team_id"])
+		case <-time.After(10 * time.Second):
+			require.Fail(t, "Did not receive group_added websocket event")
+		}
 	})
 }
 
