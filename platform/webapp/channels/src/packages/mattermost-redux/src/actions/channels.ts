@@ -758,7 +758,7 @@ export function readAllMessages(userId: string): ActionFuncAsync {
     return async (dispatch, getState) => {
         let response;
         try {
-            response = await Client4.markAllMessagesAsRead(userId);
+            response = await Client4.markAllMessagesAsRead(userId, getCurrentTeamId(getState()));
         } catch (error) {
             forceLogoutIfNecessary(error, dispatch, getState);
             dispatch(logError(error));

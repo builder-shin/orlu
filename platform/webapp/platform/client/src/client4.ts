@@ -2181,9 +2181,9 @@ export default class Client4 {
         );
     };
 
-    markAllMessagesAsRead = (userId: string) => {
+    markAllMessagesAsRead = (userId: string, teamId?: string) => {
         return this.doFetch<ChannelViewResponse>(
-            `${this.getChannelsRoute()}/members/${userId}/direct/read`,
+            `${this.getChannelsRoute()}/members/${userId}/direct/read${buildQueryString({team_id: teamId})}`,
             {method: 'put'},
         );
     };

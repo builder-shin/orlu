@@ -617,6 +617,18 @@ describe('Actions.Channels', () => {
         }
     });
 
+    describe('readAllMessages', () => {
+        it('marks only the current team\'s DMs as read', async () => {
+            const spy = jest.spyOn(Client4, 'markAllMessagesAsRead').mockResolvedValue({status: 'OK', last_viewed_at_times: {}});
+            store = configureStore({entities: {teams: {currentTeamId: 'team1'}}});
+
+            await store.dispatch(Actions.readAllMessages('user1'));
+
+            expect(spy).toHaveBeenCalledWith('user1', 'team1');
+            spy.mockRestore();
+        });
+    });
+
     describe('markChannelAsRead', () => {
         it('one read channel', async () => {
             const channelId = TestHelper.generateId();
