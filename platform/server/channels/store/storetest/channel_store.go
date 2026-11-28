@@ -102,6 +102,8 @@ func TestChannelStore(t *testing.T, rctx request.CTX, ss store.Store, s SqlStore
 	t.Run("GetByName", func(t *testing.T) { testChannelStoreGetByName(t, rctx, ss) })
 	t.Run("GetByNames", func(t *testing.T) { testChannelStoreGetByNames(t, rctx, ss) })
 	t.Run("GetDirectOrGroupByName", func(t *testing.T) { testGetDirectOrGroupByName(t, rctx, ss) })
+	t.Run("GetTeamlessDirectAndGroupChannels", func(t *testing.T) { testGetTeamlessDirectAndGroupChannels(t, rctx, ss) })
+	t.Run("AssignTeamToDirectOrGroupChannel", func(t *testing.T) { testAssignTeamToDirectOrGroupChannel(t, rctx, ss) })
 	t.Run("GetByNamesIncludeDeleted", func(t *testing.T) { testChannelStoreGetByNamesIncludeDeleted(t, rctx, ss) })
 	t.Run("GetDeletedByName", func(t *testing.T) { testChannelStoreGetDeletedByName(t, rctx, ss) })
 	t.Run("GetDeleted", func(t *testing.T) { testChannelStoreGetDeleted(t, rctx, ss) })
@@ -1160,6 +1162,123 @@ func testGetDirectOrGroupByName(t *testing.T, rctx request.CTX, ss store.Store) 
 	got, err = ss.Channel().GetDirectOrGroupByName("", name)
 	require.NoError(t, err)
 	require.Equal(t, chNone.Id, got.Id)
+}
+
+func testGetTeamlessDirectAndGroupChannels(t *testing.T, rctx request.CTX, ss store.Store) {
+	u1 := &model.User{Id: model.NewId()}
+	u2 := &model.User{Id: model.NewId()}
+	u3 := &model.User{Id: model.NewId()}
+
+	dm, err := ss.Channel().CreateDirectChannel(rctx, u1, u2)
+	require.NoError(t, err)
+	selfDM, err := ss.Channel().CreateDirectChannel(rctx, u3, u3)
+	require.NoError(t, err)
+	gm, err := ss.Channel().Save(rctx, &model.Channel{
+		DisplayName: "gm",
+		Name:        model.GetGroupNameFromUserIds([]string{u1.Id, u2.Id, u3.Id}),
+		Type:        model.ChannelTypeGroup,
+	}, -1)
+	require.NoError(t, err)
+	teamDM, err := ss.Channel().CreateDirectChannel(rctx, u1, u2, model.WithTeamID(model.NewId()))
+	require.NoError(t, err)
+	open, err := ss.Channel().Save(rctx, &model.Channel{TeamId: model.NewId(), DisplayName: "open", Name: NewTestID(), Type: model.ChannelTypeOpen}, -1)
+	require.NoError(t, err)
+
+	// Page with a small limit so the Id cursor is exercised.
+	var ids []string
+	for afterID := ""; ; {
+		page, err := ss.Channel().GetTeamlessDirectAndGroupChannels(afterID, 2)
+		require.NoError(t, err)
+		for _, ch := range page {
+			require.Empty(t, ch.TeamId)
+			require.Contains(t, []model.ChannelType{model.ChannelTypeDirect, model.ChannelTypeGroup}, ch.Type)
+			require.Greater(t, ch.Id, afterID)
+			afterID = ch.Id
+			ids = append(ids, ch.Id)
+		}
+		if len(page) < 2 {
+			break
+		}
+	}
+	require.Subset(t, ids, []string{dm.Id, selfDM.Id, gm.Id})
+	require.NotContains(t, ids, teamDM.Id)
+	require.NotContains(t, ids, open.Id)
+}
+
+func testAssignTeamToDirectOrGroupChannel(t *testing.T, rctx request.CTX, ss store.Store) {
+	u1 := &model.User{Id: model.NewId()}
+	u2 := &model.User{Id: model.NewId()}
+	teamA, teamB := model.NewId(), model.NewId()
+
+	dm, err := ss.Channel().CreateDirectChannel(rctx, u1, u2)
+	require.NoError(t, err)
+	require.Empty(t, dm.TeamId)
+
+	root, err := ss.Post().Save(rctx, &model.Post{ChannelId: dm.Id, UserId: u1.Id, Message: "root"})
+	require.NoError(t, err)
+	_, err = ss.Post().Save(rctx, &model.Post{ChannelId: dm.Id, UserId: u2.Id, RootId: root.Id, Message: "reply"})
+	require.NoError(t, err)
+	thread, err := ss.Thread().Get(root.Id)
+	require.NoError(t, err)
+	require.NotNil(t, thread)
+	require.Empty(t, thread.TeamId)
+
+	categoryIn := func(teamID string) *model.SidebarCategoryWithChannels {
+		_, err := ss.Channel().CreateInitialSidebarCategories(rctx, u1.Id, teamID)
+		require.NoError(t, err)
+		category, err := ss.Channel().CreateSidebarCategory(u1.Id, teamID, &model.SidebarCategoryWithChannels{
+			SidebarCategory: model.SidebarCategory{DisplayName: "custom"},
+			Channels:        []string{dm.Id},
+		})
+		require.NoError(t, err)
+		return category
+	}
+	categoryA := categoryIn(teamA)
+	categoryB := categoryIn(teamB)
+
+	require.NoError(t, ss.Channel().AssignTeamToDirectOrGroupChannel(dm.Id, teamA))
+
+	got, err := ss.Channel().Get(dm.Id, false)
+	require.NoError(t, err)
+	assert.Equal(t, teamA, got.TeamId)
+	thread, err = ss.Thread().Get(root.Id)
+	require.NoError(t, err)
+	assert.Equal(t, teamA, thread.TeamId)
+	gotA, err := ss.Channel().GetSidebarCategory(categoryA.Id)
+	require.NoError(t, err)
+	assert.Equal(t, []string{dm.Id}, gotA.Channels)
+	gotB, err := ss.Channel().GetSidebarCategory(categoryB.Id)
+	require.NoError(t, err)
+	assert.Empty(t, gotB.Channels)
+
+	t.Run("already scoped channel is left alone", func(t *testing.T) {
+		require.NoError(t, ss.Channel().AssignTeamToDirectOrGroupChannel(dm.Id, teamB))
+		got, err := ss.Channel().Get(dm.Id, false)
+		require.NoError(t, err)
+		assert.Equal(t, teamA, got.TeamId)
+		thread, err := ss.Thread().Get(root.Id)
+		require.NoError(t, err)
+		assert.Equal(t, teamA, thread.TeamId)
+		gotA, err := ss.Channel().GetSidebarCategory(categoryA.Id)
+		require.NoError(t, err)
+		assert.Equal(t, []string{dm.Id}, gotA.Channels)
+	})
+
+	t.Run("name taken in the team is a conflict", func(t *testing.T) {
+		u3 := &model.User{Id: model.NewId()}
+		u4 := &model.User{Id: model.NewId()}
+		_, err := ss.Channel().CreateDirectChannel(rctx, u3, u4, model.WithTeamID(teamA))
+		require.NoError(t, err)
+		teamless, err := ss.Channel().CreateDirectChannel(rctx, u3, u4)
+		require.NoError(t, err)
+
+		err = ss.Channel().AssignTeamToDirectOrGroupChannel(teamless.Id, teamA)
+		var cErr *store.ErrConflict
+		require.ErrorAs(t, err, &cErr)
+		got, err := ss.Channel().Get(teamless.Id, false)
+		require.NoError(t, err)
+		assert.Empty(t, got.TeamId)
+	})
 }
 
 func testChannelStoreGetByNames(t *testing.T, rctx request.CTX, ss store.Store) {

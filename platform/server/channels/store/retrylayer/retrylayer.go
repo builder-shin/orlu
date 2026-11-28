@@ -1520,6 +1520,27 @@ func (s *RetryLayerChannelStore) AnalyticsTypeCount(teamID string, channelType m
 
 }
 
+func (s *RetryLayerChannelStore) AssignTeamToDirectOrGroupChannel(channelID string, teamID string) error {
+
+	tries := 0
+	for {
+		err := s.ChannelStore.AssignTeamToDirectOrGroupChannel(channelID, teamID)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerChannelStore) Autocomplete(rctx request.CTX, userID string, term string, includeDeleted bool, isGuest bool) (model.ChannelListWithTeamData, error) {
 
 	tries := 0
@@ -3160,6 +3181,27 @@ func (s *RetryLayerChannelStore) GetTeamSpaceChannelsForUser(teamID string, user
 	tries := 0
 	for {
 		result, err := s.ChannelStore.GetTeamSpaceChannelsForUser(teamID, userID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerChannelStore) GetTeamlessDirectAndGroupChannels(afterID string, limit int) ([]*model.Channel, error) {
+
+	tries := 0
+	for {
+		result, err := s.ChannelStore.GetTeamlessDirectAndGroupChannels(afterID, limit)
 		if err == nil {
 			return result, nil
 		}

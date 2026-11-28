@@ -10,6 +10,7 @@ import (
 	"maps"
 	"os"
 	"reflect"
+	"slices"
 
 	"github.com/hashicorp/go-multierror"
 	"github.com/mattermost/mattermost/server/public/model"
@@ -1390,6 +1391,101 @@ func (s *Server) doAccessControlPolicyV0_3Migration(rctx request.CTX) error {
 	return nil
 }
 
+// doTeamScopedDMsMigration moves existing teamless human DMs/GMs into a team. Channels it cannot move
+// (bot member, nobody has a team, name already taken in the team) stay teamless.
+func (s *Server) doTeamScopedDMsMigration(rctx request.CTX) error {
+	var nfErr *store.ErrNotFound
+	if _, err := s.Store().System().GetByName(model.MigrationKeyTeamScopedDMs); err == nil {
+		return nil
+	} else if !errors.As(err, &nfErr) {
+		return fmt.Errorf("could not query team scoped DMs migration: %w", err)
+	}
+
+	a := New(ServerConnector(s.Channels()))
+	moved := 0
+	defer func() {
+		if moved > 0 {
+			s.Store().Channel().ClearCaches()
+		}
+	}()
+
+	const batchSize = 100
+	afterID := ""
+	for {
+		channels, err := s.Store().Channel().GetTeamlessDirectAndGroupChannels(afterID, batchSize)
+		if err != nil {
+			return fmt.Errorf("failed to get teamless direct and group channels: %w", err)
+		}
+		for _, channel := range channels {
+			// Skipped channels stay teamless, so the cursor must move past every channel.
+			afterID = channel.Id
+			teamID, err := a.teamForTeamlessDirectChannel(rctx, channel)
+			if err != nil {
+				return fmt.Errorf("failed to pick a team for channel id=%s: %w", channel.Id, err)
+			}
+			if teamID == "" {
+				continue
+			}
+			if err := s.Store().Channel().AssignTeamToDirectOrGroupChannel(channel.Id, teamID); err != nil {
+				var cErr *store.ErrConflict
+				if errors.As(err, &cErr) {
+					rctx.Logger().Warn("Team scoped DMs migration: channel name already taken in team, leaving channel teamless",
+						mlog.String("channel_id", channel.Id), mlog.String("team_id", teamID), mlog.Err(err))
+					continue
+				}
+				return fmt.Errorf("failed to assign team id=%s to channel id=%s: %w", teamID, channel.Id, err)
+			}
+			moved++
+		}
+		if len(channels) < batchSize {
+			break
+		}
+	}
+
+	rctx.Logger().Info("Team scoped DMs migration completed", mlog.Int("moved", moved))
+	if err := s.Store().System().SaveOrUpdate(&model.System{Name: model.MigrationKeyTeamScopedDMs, Value: "true"}); err != nil {
+		return fmt.Errorf("failed to mark team scoped DMs migration as completed: %w", err)
+	}
+	return nil
+}
+
+// teamForTeamlessDirectChannel returns "" when a bot takes part, else the earliest common team of the
+// members, else the earliest team of the creator (the first member when the creator is not a member).
+// Unlike resolveDirectChannelTeam it never fails on RestrictDirectMessage.
+func (a *App) teamForTeamlessDirectChannel(rctx request.CTX, channel *model.Channel) (string, error) {
+	memberIDs, err := a.Srv().Store().Channel().GetAllChannelMemberIdsByChannelId(channel.Id)
+	if err != nil || len(memberIDs) == 0 {
+		return "", err
+	}
+	users, err := a.Srv().Store().User().GetMany(rctx, memberIDs)
+	if err != nil {
+		return "", err
+	}
+	for _, user := range users {
+		if user.IsBot {
+			return "", nil
+		}
+	}
+
+	teamID, appErr := a.earliestCommonTeamID(memberIDs)
+	if appErr != nil {
+		return "", appErr
+	}
+	if teamID != "" {
+		return teamID, nil
+	}
+
+	fallbackID := slices.Min(memberIDs)
+	if slices.Contains(memberIDs, channel.CreatorId) {
+		fallbackID = channel.CreatorId
+	}
+	teams, appErr := a.GetTeamsForUser(fallbackID)
+	if appErr != nil {
+		return "", appErr
+	}
+	return earliestTeamID(teams), nil
+}
+
 func (a *App) DoAppMigrations() {
 	a.Srv().doAppMigrations()
 }
@@ -1449,6 +1545,7 @@ func (s *Server) doAppMigrations() {
 		{"Access Control Policy V0.3 Migration", s.doAccessControlPolicyV0_3Migration},
 		{"CPA DisplayName Backfill", s.doSetupCPADisplayNameBackfill},
 		{"CPA To Global Attributes Migration", s.doSetupCPAToGlobalAttributesMigration},
+		{"Team Scoped DMs Migration", s.doTeamScopedDMsMigration},
 	}
 
 	for i := range m2 {

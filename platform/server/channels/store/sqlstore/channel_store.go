@@ -1736,6 +1736,62 @@ func (s SqlChannelStore) GetDirectOrGroupByName(teamID, name string) (*model.Cha
 	return &channel, nil
 }
 
+func (s SqlChannelStore) GetTeamlessDirectAndGroupChannels(afterID string, limit int) ([]*model.Channel, error) {
+	channels := []*model.Channel{}
+	query := s.tableSelectQuery.
+		Where(sq.Eq{"TeamId": "", "Type": []model.ChannelType{model.ChannelTypeDirect, model.ChannelTypeGroup}}).
+		Where(sq.Gt{"Id": afterID}).
+		OrderBy("Id").
+		Limit(uint64(limit))
+	if err := s.GetReplica().SelectBuilder(&channels, query); err != nil {
+		return nil, errors.Wrapf(err, "failed to get teamless direct and group channels after id=%s", afterID)
+	}
+	return channels, nil
+}
+
+// AssignTeamToDirectOrGroupChannel is a no-op when the channel is not a teamless DM/GM.
+func (s SqlChannelStore) AssignTeamToDirectOrGroupChannel(channelID, teamID string) (err error) {
+	transaction, err := s.GetMaster().Begin()
+	if err != nil {
+		return errors.Wrap(err, "begin_transaction")
+	}
+	defer finalizeTransactionX(transaction, &err)
+
+	res, err := transaction.Exec(`UPDATE Channels SET TeamId = ?, UpdateAt = ?
+		WHERE Id = ? AND TeamId = '' AND Type IN (?, ?)`,
+		teamID, model.GetMillis(), channelID, model.ChannelTypeDirect, model.ChannelTypeGroup)
+	if err != nil {
+		if IsUniqueConstraintError(err, []string{"Name", "channels_name_teamid_key"}) {
+			return store.NewErrConflict("Channel", err, "id="+channelID+", teamId="+teamID)
+		}
+		return errors.Wrapf(err, "failed to set team of channel id=%s", channelID)
+	}
+	count, err := res.RowsAffected()
+	if err != nil {
+		return errors.Wrap(err, "failed to get rows affected")
+	}
+	if count == 0 {
+		return nil
+	}
+
+	if _, err = transaction.Exec(`UPDATE Threads SET ThreadTeamId = ? WHERE ChannelId = ?`, teamID, channelID); err != nil {
+		return errors.Wrapf(err, "failed to set thread team of channel id=%s", channelID)
+	}
+
+	if _, err = transaction.Exec(`DELETE FROM SidebarChannels
+		USING SidebarCategories
+		WHERE SidebarChannels.CategoryId = SidebarCategories.Id
+			AND SidebarChannels.ChannelId = ?
+			AND SidebarCategories.TeamId != ?`, channelID, teamID); err != nil {
+		return errors.Wrapf(err, "failed to delete other-team sidebar channels of channel id=%s", channelID)
+	}
+
+	if err = transaction.Commit(); err != nil {
+		return errors.Wrap(err, "commit_transaction")
+	}
+	return nil
+}
+
 func (s SqlChannelStore) GetDeletedByName(teamId string, name string) (*model.Channel, error) {
 	channel := model.Channel{}
 	query := s.tableSelectQuery.Where(

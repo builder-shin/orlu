@@ -1408,6 +1408,22 @@ func (s *TimerLayerChannelStore) AnalyticsTypeCount(teamID string, channelType m
 	return result, err
 }
 
+func (s *TimerLayerChannelStore) AssignTeamToDirectOrGroupChannel(channelID string, teamID string) error {
+	start := time.Now()
+
+	err := s.ChannelStore.AssignTeamToDirectOrGroupChannel(channelID, teamID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.AssignTeamToDirectOrGroupChannel", success, elapsed)
+	}
+	return err
+}
+
 func (s *TimerLayerChannelStore) Autocomplete(rctx request.CTX, userID string, term string, includeDeleted bool, isGuest bool) (model.ChannelListWithTeamData, error) {
 	start := time.Now()
 
@@ -2698,6 +2714,22 @@ func (s *TimerLayerChannelStore) GetTeamSpaceChannelsForUser(teamID string, user
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.GetTeamSpaceChannelsForUser", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerChannelStore) GetTeamlessDirectAndGroupChannels(afterID string, limit int) ([]*model.Channel, error) {
+	start := time.Now()
+
+	result, err := s.ChannelStore.GetTeamlessDirectAndGroupChannels(afterID, limit)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.GetTeamlessDirectAndGroupChannels", success, elapsed)
 	}
 	return result, err
 }

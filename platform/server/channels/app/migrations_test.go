@@ -1042,3 +1042,155 @@ func TestDoAppMigrationsRunsLockedToMaster(t *testing.T) {
 	require.Equal(t, "unlock", events[len(events)-1], "migrations must release the lock once finished")
 	require.Contains(t, events[1:len(events)-1], "system", "migration store access must happen while locked to master")
 }
+
+func TestTeamScopedDMsMigration(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	ss := th.App.Srv().Store()
+
+	runMigration := func(t *testing.T) {
+		t.Helper()
+		_, err := ss.System().PermanentDeleteByName(model.MigrationKeyTeamScopedDMs)
+		require.NoError(t, err)
+		require.NoError(t, th.Server.doTeamScopedDMsMigration(th.Context))
+	}
+	teamlessDM := func(t *testing.T, creator, other *model.User) *model.Channel {
+		t.Helper()
+		dm, err := ss.Channel().CreateDirectChannel(th.Context, creator, other)
+		require.NoError(t, err)
+		require.Empty(t, dm.TeamId)
+		return dm
+	}
+	teamOf := func(t *testing.T, channelID string) string {
+		t.Helper()
+		ch, err := ss.Channel().Get(channelID, false)
+		require.NoError(t, err)
+		return ch.TeamId
+	}
+
+	t.Run("assigns_earliest_common_team", func(t *testing.T) {
+		teams := createTeamsInOrder(t, th, 3)
+		u1, u2 := th.CreateUser(t), th.CreateUser(t)
+		th.LinkUserToTeam(t, u1, teams[0])
+		for _, team := range teams[1:] {
+			th.LinkUserToTeam(t, u1, team)
+			th.LinkUserToTeam(t, u2, team)
+		}
+		dm := teamlessDM(t, u1, u2)
+
+		runMigration(t)
+
+		assert.Equal(t, teams[1].Id, teamOf(t, dm.Id))
+	})
+
+	t.Run("bot_dm_stays_teamless", func(t *testing.T) {
+		bot := th.CreateBot(t)
+		botUser, appErr := th.App.GetUser(th.Context, bot.UserId)
+		require.Nil(t, appErr)
+		human := th.CreateUser(t)
+		th.LinkUserToTeam(t, human, th.BasicTeam)
+		th.LinkUserToTeam(t, botUser, th.BasicTeam)
+		dm := teamlessDM(t, human, botUser)
+
+		runMigration(t)
+
+		assert.Empty(t, teamOf(t, dm.Id))
+	})
+
+	t.Run("no_common_team_uses_creator_team", func(t *testing.T) {
+		teams := createTeamsInOrder(t, th, 2)
+		creator, other := th.CreateUser(t), th.CreateUser(t)
+		th.LinkUserToTeam(t, other, teams[0])
+		th.LinkUserToTeam(t, creator, teams[1])
+		dm := teamlessDM(t, creator, other)
+
+		runMigration(t)
+
+		assert.Equal(t, teams[1].Id, teamOf(t, dm.Id))
+	})
+
+	t.Run("moves_thread_team_id", func(t *testing.T) {
+		other := th.CreateUser(t)
+		th.LinkUserToTeam(t, other, th.BasicTeam)
+		dm := teamlessDM(t, th.BasicUser, other)
+		root := th.CreatePost(t, dm)
+		th.CreatePostReply(t, root)
+		thread, err := ss.Thread().Get(root.Id)
+		require.NoError(t, err)
+		require.NotNil(t, thread)
+		require.Empty(t, thread.TeamId)
+
+		runMigration(t)
+
+		teamID := teamOf(t, dm.Id)
+		require.NotEmpty(t, teamID)
+		thread, err = ss.Thread().Get(root.Id)
+		require.NoError(t, err)
+		assert.Equal(t, teamID, thread.TeamId)
+	})
+
+	t.Run("removes_sidebar_rows_of_other_teams", func(t *testing.T) {
+		teams := createTeamsInOrder(t, th, 2)
+		u1, u2 := th.CreateUser(t), th.CreateUser(t)
+		for _, team := range teams {
+			th.LinkUserToTeam(t, u1, team)
+			th.LinkUserToTeam(t, u2, team)
+		}
+		dm := teamlessDM(t, u1, u2)
+		categories := make([]*model.SidebarCategoryWithChannels, len(teams))
+		for i, team := range teams {
+			category, err := ss.Channel().CreateSidebarCategory(u1.Id, team.Id, &model.SidebarCategoryWithChannels{
+				SidebarCategory: model.SidebarCategory{DisplayName: "custom"},
+				Channels:        []string{dm.Id},
+			})
+			require.NoError(t, err)
+			categories[i] = category
+		}
+
+		runMigration(t)
+
+		require.Equal(t, teams[0].Id, teamOf(t, dm.Id))
+		kept, err := ss.Channel().GetSidebarCategory(categories[0].Id)
+		require.NoError(t, err)
+		assert.Equal(t, []string{dm.Id}, kept.Channels)
+		removed, err := ss.Channel().GetSidebarCategory(categories[1].Id)
+		require.NoError(t, err)
+		assert.Empty(t, removed.Channels)
+	})
+
+	t.Run("skips_on_conflict", func(t *testing.T) {
+		team := th.CreateTeam(t)
+		u1, u2 := th.CreateUser(t), th.CreateUser(t)
+		th.LinkUserToTeam(t, u1, team)
+		th.LinkUserToTeam(t, u2, team)
+		scoped, err := ss.Channel().CreateDirectChannel(th.Context, u1, u2, model.WithTeamID(team.Id))
+		require.NoError(t, err)
+		teamless := teamlessDM(t, u1, u2)
+		// A later teamless DM must still be migrated after the conflict.
+		u3 := th.CreateUser(t)
+		th.LinkUserToTeam(t, u3, team)
+		next := teamlessDM(t, u1, u3)
+
+		runMigration(t)
+
+		assert.Empty(t, teamOf(t, teamless.Id))
+		assert.Equal(t, team.Id, teamOf(t, scoped.Id))
+		assert.Equal(t, team.Id, teamOf(t, next.Id))
+		_, err = ss.System().GetByName(model.MigrationKeyTeamScopedDMs)
+		require.NoError(t, err)
+	})
+
+	t.Run("runs_once", func(t *testing.T) {
+		runMigration(t)
+		_, err := ss.System().GetByName(model.MigrationKeyTeamScopedDMs)
+		require.NoError(t, err)
+
+		u1, u2 := th.CreateUser(t), th.CreateUser(t)
+		th.LinkUserToTeam(t, u1, th.BasicTeam)
+		th.LinkUserToTeam(t, u2, th.BasicTeam)
+		dm := teamlessDM(t, u1, u2)
+
+		require.NoError(t, th.Server.doTeamScopedDMsMigration(th.Context))
+
+		assert.Empty(t, teamOf(t, dm.Id))
+	})
+}

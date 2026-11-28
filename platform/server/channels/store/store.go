@@ -229,6 +229,11 @@ type ChannelStore interface {
 	GetByName(teamID string, name string, allowFromCache bool) (*model.Channel, error)
 	// GetDirectOrGroupByName finds a DM/GM by name in exactly teamID.
 	GetDirectOrGroupByName(teamID, name string) (*model.Channel, error)
+	// GetTeamlessDirectAndGroupChannels pages teamless DMs/GMs by Id, starting after afterID.
+	GetTeamlessDirectAndGroupChannels(afterID string, limit int) ([]*model.Channel, error)
+	// AssignTeamToDirectOrGroupChannel moves a teamless DM/GM into teamID, with its threads, and drops
+	// the sidebar rows that sit in another team's category. A name taken in teamID is a *ErrConflict.
+	AssignTeamToDirectOrGroupChannel(channelID, teamID string) error
 	GetByNames(teamID string, names []string, allowFromCache bool) ([]*model.Channel, error)
 	GetByNameIncludeDeleted(teamID string, name string, allowFromCache bool) (*model.Channel, error)
 	GetByNamesIncludeDeleted(teamID string, names []string, allowFromCache bool) ([]*model.Channel, error)

@@ -102,6 +102,24 @@ func (_m *ChannelStore) AnalyticsTypeCount(teamID string, channelType model.Chan
 	return r0, r1
 }
 
+// AssignTeamToDirectOrGroupChannel provides a mock function with given fields: channelID, teamID
+func (_m *ChannelStore) AssignTeamToDirectOrGroupChannel(channelID string, teamID string) error {
+	ret := _m.Called(channelID, teamID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for AssignTeamToDirectOrGroupChannel")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(string, string) error); ok {
+		r0 = rf(channelID, teamID)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
 // Autocomplete provides a mock function with given fields: rctx, userID, term, includeDeleted, isGuest
 func (_m *ChannelStore) Autocomplete(rctx request.CTX, userID string, term string, includeDeleted bool, isGuest bool) (model.ChannelListWithTeamData, error) {
 	ret := _m.Called(rctx, userID, term, includeDeleted, isGuest)
@@ -2443,6 +2461,36 @@ func (_m *ChannelStore) GetTeamSpaceChannelsForUser(teamID string, userID string
 
 	if rf, ok := ret.Get(1).(func(string, string) error); ok {
 		r1 = rf(teamID, userID)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// GetTeamlessDirectAndGroupChannels provides a mock function with given fields: afterID, limit
+func (_m *ChannelStore) GetTeamlessDirectAndGroupChannels(afterID string, limit int) ([]*model.Channel, error) {
+	ret := _m.Called(afterID, limit)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetTeamlessDirectAndGroupChannels")
+	}
+
+	var r0 []*model.Channel
+	var r1 error
+	if rf, ok := ret.Get(0).(func(string, int) ([]*model.Channel, error)); ok {
+		return rf(afterID, limit)
+	}
+	if rf, ok := ret.Get(0).(func(string, int) []*model.Channel); ok {
+		r0 = rf(afterID, limit)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]*model.Channel)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(string, int) error); ok {
+		r1 = rf(afterID, limit)
 	} else {
 		r1 = ret.Error(1)
 	}
