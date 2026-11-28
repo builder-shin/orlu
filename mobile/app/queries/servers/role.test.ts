@@ -139,6 +139,29 @@ describe('Role Queries', () => {
             expect(hasPermission).toBe(true);
         });
 
+        it('should not use team roles for DM and GM channels', async () => {
+            const user = TestHelper.fakeUserModel({id: 'user1', roles: 'system_user'});
+            await operator.handleRole({
+                roles: [
+                    {id: 'system_user', name: 'system_user', permissions: []},
+                    {id: 'team_user', name: 'team_user', permissions: [Permissions.CREATE_POST]},
+                ],
+                prepareRecordsOnly: false,
+            });
+            await operator.handleMyTeam({myTeams: [{id: 'team1', roles: 'team_user'}], prepareRecordsOnly: false});
+
+            const check = (type: ChannelType) => firstValueFrom(observePermissionForChannel(
+                database,
+                TestHelper.fakeChannelModel({id: 'channel1', type, teamId: 'team1'}),
+                user,
+                Permissions.CREATE_POST,
+                false,
+            ));
+            expect(await check(General.OPEN_CHANNEL)).toBe(true);
+            expect(await check(General.DM_CHANNEL)).toBe(false);
+            expect(await check(General.GM_CHANNEL)).toBe(false);
+        });
+
         it('should return default value when no user', async () => {
             const hasPermission = await firstValueFrom(observePermissionForChannel(
                 database,

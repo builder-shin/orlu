@@ -108,15 +108,18 @@ export const getTotalMentionsForServer = async (serverUrl: string) => {
 
         const isCRTEnabled = await getIsCRTEnabled(database);
         if (isCRTEnabled) {
-            let includeDmGm = true;
+            // orlu: 팀 DM/GM 스레드는 각 팀에 속하고 팀 없는 봇 DM 스레드는 모든 팀에 걸리므로 한 번만 센다.
+            const counted = new Set<string>();
             const myTeamIds = await queryMyTeams(database).fetchIds();
             for await (const teamId of myTeamIds) {
-                const threads = await queryThreads(database, {teamId, includeDmGm}).extend(
+                const threads = await queryThreads(database, {teamId, includeDmGm: true}).extend(
                     Q.where('unread_mentions', Q.gt(0)),
                 ).fetch();
-                includeDmGm = false;
                 for (const t of threads) {
-                    count += t.unreadMentions;
+                    if (!counted.has(t.id)) {
+                        counted.add(t.id);
+                        count += t.unreadMentions;
+                    }
                 }
             }
         }

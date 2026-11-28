@@ -194,6 +194,18 @@ describe('actions/remote/entry/common', () => {
             expect(result).toBe('dm1');
         });
 
+        it("should not return another team's DM as the initial channel", async () => {
+            const channels = [
+                {id: 'dmB', type: 'D', name: 'dm-b', team_id: 'teamB'},
+                {id: 'town-square', name: 'town-square', team_id: 'teamA', type: 'O'},
+            ] as Channel[];
+            const memberships = [{channel_id: 'dmB'}, {channel_id: 'town-square'}] as ChannelMembership[];
+
+            const result = await entryInitialChannelId(mockDatabase as any, 'dmB', 'teamB', 'teamA', 'en', channels, memberships);
+
+            expect(result).toBe('town-square');
+        });
+
         it('should return default channel when available', async () => {
             const channels = [
                 {id: 'town-square', name: 'town-square', team_id: 'team1', type: 'O'},

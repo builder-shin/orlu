@@ -79,6 +79,39 @@ describe('Scheduled Post Queries', () => {
         });
     });
 
+    describe('queryScheduledPostsForTeam with team DMs', () => {
+        const setup = async () => {
+            const channels = [
+                TestHelper.fakeChannel({id: 'dm_team1', team_id: 'team1', type: 'D'}),
+                TestHelper.fakeChannel({id: 'dm_team2', team_id: 'team2', type: 'D'}),
+                TestHelper.fakeChannel({id: 'dm_bot', team_id: '', type: 'D'}),
+                TestHelper.fakeChannel({id: 'open1', team_id: 'team1', type: 'O'}),
+            ];
+            const posts = channels.map((c) => TestHelper.fakeScheduledPost({id: `post_${c.id}`, channel_id: c.id, message: 'x'}));
+            const models = (await Promise.all([
+                operator.handleChannel({channels, prepareRecordsOnly: true}),
+                operator.handleScheduledPosts({
+                    actionType: ActionType.SCHEDULED_POSTS.CREATE_OR_UPDATED_SCHEDULED_POST,
+                    scheduledPosts: posts,
+                    prepareRecordsOnly: true,
+                }),
+            ])).flat();
+            await operator.batchRecords(models, 'test');
+        };
+
+        it('includes only current team and teamless DMs when direct posts are included', async () => {
+            await setup();
+            const result = await queryScheduledPostsForTeam(database, 'team1', true).fetch();
+            expect(result.map((p) => p.id).sort()).toEqual(['post_dm_bot', 'post_dm_team1', 'post_open1']);
+        });
+
+        it('excludes DMs when direct posts are not included', async () => {
+            await setup();
+            const result = await queryScheduledPostsForTeam(database, 'team1').fetch();
+            expect(result.map((p) => p.id)).toEqual(['post_open1']);
+        });
+    });
+
     describe('queryScheduledPost', () => {
         it('should return posts for specific channel and root', async () => {
             const channel = TestHelper.fakeChannel({id: 'ch1', team_id: 'team1'});

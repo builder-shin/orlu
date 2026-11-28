@@ -202,6 +202,39 @@ describe('Entry Queries', () => {
         });
     });
 
+    describe('prepareEntryModelsForDeletion with team DMs', () => {
+        const storedChannels = [
+            {id: 'townA', name: 'town-a', display_name: 'town-a', type: 'O', team_id: 'teamA'},
+            {id: 'dmA', name: 'dm-a', display_name: 'dm-a', type: 'D', team_id: 'teamA'},
+            {id: 'dmB', name: 'dm-b', display_name: 'dm-b', type: 'D', team_id: 'teamB'},
+            {id: 'gmB', name: 'gm-b', display_name: 'gm-b', type: 'G', team_id: 'teamB'},
+            {id: 'botDm', name: 'bot-dm', display_name: 'bot-dm', type: 'D', team_id: ''},
+            {id: 'oldBotDm', name: 'old-bot-dm', display_name: 'old-bot-dm', type: 'D', team_id: ''},
+        ] as Channel[];
+
+        it("entry deletion keeps other teams' DMs", async () => {
+            await operator.handleChannel({channels: storedChannels, prepareRecordsOnly: false});
+
+            // entry only fetched team A (plus the teamless bot DM)
+            const chData: MyChannelsRequest = {
+                channels: [
+                    {id: 'newA', name: 'new-a', type: 'O', team_id: 'teamA'},
+                    {id: 'botDm', name: 'bot-dm', type: 'D', team_id: ''},
+                ] as Channel[],
+                memberships: [{channel_id: 'newA', user_id: 'user1', roles: ''}] as ChannelMembership[],
+            };
+
+            const promises = await prepareEntryModelsForDeletion({serverUrl, operator, chData});
+            const deletedIds = (await Promise.all(promises)).flat().map((m) => m.id).sort();
+
+            // teamA channels that were not fetched go away, teamB DM/GM stay, teamless DM follows the old rule
+            expect(deletedIds).toEqual(expect.arrayContaining(['townA', 'dmA', 'oldBotDm']));
+            expect(deletedIds).not.toContain('dmB');
+            expect(deletedIds).not.toContain('gmB');
+            expect(deletedIds).not.toContain('botDm');
+        });
+    });
+
     describe('truncateCrtRelatedTables', () => {
         it('should handle errors in development mode', async () => {
             // Mock __DEV__ to true

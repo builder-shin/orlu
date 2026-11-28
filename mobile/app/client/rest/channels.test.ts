@@ -65,6 +65,16 @@ describe('ClientChannels', () => {
         expect(client.doFetch).toHaveBeenCalledWith(expectedUrl, expectedOptions);
     });
 
+    test('createDirectChannel sends team_id', async () => {
+        await client.createDirectChannel(['user1', 'user2'], 'team1');
+        expect(client.doFetch).toHaveBeenCalledWith(`${client.getChannelsRoute()}/direct?team_id=team1`, {method: 'post', body: ['user1', 'user2']});
+    });
+
+    test('createGroupChannel sends team_id', async () => {
+        await client.createGroupChannel(['user1', 'user2', 'user3'], 'team1');
+        expect(client.doFetch).toHaveBeenCalledWith(`${client.getChannelsRoute()}/group?team_id=team1`, {method: 'post', body: ['user1', 'user2', 'user3']});
+    });
+
     test('deleteChannel', async () => {
         const channelId = 'channel1';
         const expectedUrl = client.getChannelRoute(channelId);

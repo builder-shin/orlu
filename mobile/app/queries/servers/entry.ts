@@ -4,6 +4,7 @@
 import {handleAutotranslationChanges} from '@actions/remote/entry/common';
 import {MM_TABLES} from '@constants/database';
 import DatabaseManager from '@database/manager';
+import {isDMorGM} from '@utils/channel';
 
 import {prepareCategoriesAndCategoriesChannels} from './categories';
 import {prepareAllMyChannels, prepareDeleteChannel, queryAllChannels, queryChannelsById} from './channel';
@@ -76,7 +77,11 @@ export async function prepareEntryModelsForDeletion({serverUrl, operator, teamDa
             return map;
         }, {});
 
-        const removeChannelIds: string[] = Object.keys(storedChannelsMap).filter((id) => !fetchedChannelIds.has(id) && !teamIdsToDelete?.has(storedChannelsMap[id]?.teamId));
+        // orlu: 팀 개인 메시지는 그 팀의 채널을 이번에 받아온 경우에만 지운다. 한 팀만 받아온 진입에서 다른 팀 DM이 사라지지 않게 한다.
+        const fetchedTeamIds = new Set(channels.map((c) => c.team_id).filter(Boolean));
+        const isUnfetchedOtherTeamDM = (c: ChannelModel) => isDMorGM(c) && Boolean(c.teamId) && !fetchedTeamIds.has(c.teamId);
+
+        const removeChannelIds: string[] = Object.keys(storedChannelsMap).filter((id) => !fetchedChannelIds.has(id) && !teamIdsToDelete?.has(storedChannelsMap[id]?.teamId) && !isUnfetchedOtherTeamDM(storedChannelsMap[id]));
         let removeChannels: ChannelModel[]|undefined;
         if (removeChannelIds?.length) {
             removeChannels = await queryChannelsById(database, removeChannelIds).fetch();

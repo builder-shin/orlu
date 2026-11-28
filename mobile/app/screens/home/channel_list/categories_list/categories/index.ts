@@ -43,7 +43,6 @@ const enhanced = withObservables(['isTablet'], ({database, isTablet}: Props) => 
         flattenedItems,
         unreadChannelIds,
         onlyUnreads,
-        currentTeamId,
     };
 });
 

@@ -6,6 +6,7 @@ import {Observable, of as of$} from 'rxjs';
 import {combineLatestWith, switchMap} from 'rxjs/operators';
 
 import {queryMyRecentChannels} from '@queries/servers/channel';
+import {observeCurrentTeamId} from '@queries/servers/system';
 import {queryJoinedTeams} from '@queries/servers/team';
 import {removeChannelsFromArchivedTeams, retrieveChannels} from '@screens/find_channels/utils';
 
@@ -25,8 +26,8 @@ const enhanced = withObservables([], ({database}: WithDatabaseArgs) => {
     const recentChannels = queryMyRecentChannels(database, MAX_CHANNELS).
         observeWithColumns(['last_viewed_at']).pipe(
             switchMap((myChannels) => retrieveChannels(database, myChannels, true)),
-            combineLatestWith(teamIds),
-            switchMap(([myChannels, tmIds]) => of$(removeChannelsFromArchivedTeams(myChannels, tmIds))),
+            combineLatestWith(teamIds, observeCurrentTeamId(database)),
+            switchMap(([myChannels, tmIds, currentTeamId]) => of$(removeChannelsFromArchivedTeams(myChannels, tmIds, currentTeamId))),
         );
 
     return {

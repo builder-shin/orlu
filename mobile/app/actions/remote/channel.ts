@@ -16,7 +16,7 @@ import {getTeammateNameDisplaySetting} from '@helpers/api/preference';
 import AppsManager from '@managers/apps_manager';
 import NetworkManager from '@managers/network_manager';
 import {getActiveServer} from '@queries/app/servers';
-import {prepareMyChannelsForTeam, getChannelById, getChannelByName, getMyChannel, getChannelInfo, queryMyChannelSettingsByIds, getMembersCountByChannelsId, deleteChannelMembership, queryChannelsById} from '@queries/servers/channel';
+import {prepareMyChannelsForTeam, getChannelById, getChannelByName, getDirectOrGroupChannelByName, getMyChannel, getChannelInfo, queryMyChannelSettingsByIds, getMembersCountByChannelsId, deleteChannelMembership, queryChannelsById} from '@queries/servers/channel';
 import {queryDisplayNamePreferences} from '@queries/servers/preference';
 import {canViewArchivedChannels, getCommonSystemValues, getConfig, getCurrentChannelId, getCurrentTeamId, getCurrentUserId, getLicense, setCurrentChannelId, setCurrentTeamAndChannelId} from '@queries/servers/system';
 import {getNthLastChannelFromTeam, getMyTeamById, getTeamByName, queryMyTeams, removeChannelFromTeamHistory, getTeamById} from '@queries/servers/team';
@@ -859,24 +859,31 @@ export async function joinIfNeededAndSwitchToChannel(
     }
 }
 
-export async function createDirectChannel(serverUrl: string, userId: string, displayName = '') {
+export async function createDirectChannel(serverUrl: string, userId: string, displayName = '', teamId?: string) {
     try {
         EphemeralStore.creatingDMorGMTeammates = [userId];
+        EphemeralStore.creatingDMorGMTeamId = teamId ?? '';
         const {database, operator} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const client = NetworkManager.getClient(serverUrl);
         const currentUser = await getCurrentUser(database);
         if (!currentUser) {
+            EphemeralStore.creatingDMorGMTeammates = [];
+            EphemeralStore.creatingDMorGMTeamId = '';
             return {error: 'Cannot get the current user'};
         }
 
         const channelName = getDirectChannelName(currentUser.id, userId);
-        const channel = await getChannelByName(database, '', channelName);
+        const targetTeamId = teamId ?? await getCurrentTeamId(database) ?? '';
+        EphemeralStore.creatingDMorGMTeamId = targetTeamId;
+        const channel = await getDirectOrGroupChannelByName(database, targetTeamId, channelName);
         if (channel) {
             openChannelIfNeeded(serverUrl, channel.id);
+            EphemeralStore.creatingDMorGMTeammates = [];
+            EphemeralStore.creatingDMorGMTeamId = '';
             return {data: channel.toApi()};
         }
 
-        const created = await client.createDirectChannel([userId, currentUser.id]);
+        const created = await client.createDirectChannel([userId, currentUser.id], targetTeamId || undefined);
         const profiles: UserProfile[] = [];
 
         if (displayName) {
@@ -937,11 +944,13 @@ export async function createDirectChannel(serverUrl: string, userId: string, dis
 
         await operator.batchRecords(models, 'createDirectChannel');
         EphemeralStore.creatingDMorGMTeammates = [];
+        EphemeralStore.creatingDMorGMTeamId = '';
         fetchRolesIfNeeded(serverUrl, member.roles.split(' '));
         return {data: created};
     } catch (error) {
         logDebug('error on createDirectChannel', getFullErrorMessage(error));
         EphemeralStore.creatingDMorGMTeammates = [];
+        EphemeralStore.creatingDMorGMTeamId = '';
         forceLogoutIfNecessary(serverUrl, error);
         return {error};
     }
@@ -960,22 +969,24 @@ export async function fetchChannels(serverUrl: string, teamId: string, page = 0,
     }
 }
 
-export async function makeDirectChannel(serverUrl: string, userId: string, displayName = '', shouldSwitchToChannel = true) {
+export async function makeDirectChannel(serverUrl: string, userId: string, displayName = '', shouldSwitchToChannel = true, teamId?: string) {
     try {
         const {database} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const currentUserId = await getCurrentUserId(database);
         const channelName = getDirectChannelName(userId, currentUserId);
-        let channel: Channel|ChannelModel|undefined = await getChannelByName(database, '', channelName);
+        const targetTeamId = teamId ?? await getCurrentTeamId(database) ?? '';
+        let channel: Channel|ChannelModel|undefined = await getDirectOrGroupChannelByName(database, targetTeamId, channelName);
         let result: {data?: Channel|ChannelModel; error?: any};
         if (channel) {
             result = {data: channel};
         } else {
-            result = await createDirectChannel(serverUrl, userId, displayName);
+            result = await createDirectChannel(serverUrl, userId, displayName, targetTeamId);
             channel = result.data;
         }
 
         if (channel && shouldSwitchToChannel) {
-            switchToChannelById(serverUrl, channel.id);
+            const channelTeamId = 'team_id' in channel ? channel.team_id : channel.teamId;
+            switchToChannelById(serverUrl, channel.id, channelTeamId || targetTeamId);
         }
 
         return result;
@@ -997,23 +1008,30 @@ export async function fetchArchivedChannels(serverUrl: string, teamId: string, p
     }
 }
 
-export async function createGroupChannel(serverUrl: string, userIds: string[]) {
+export async function createGroupChannel(serverUrl: string, userIds: string[], teamId?: string) {
     try {
         EphemeralStore.creatingDMorGMTeammates = userIds;
+        EphemeralStore.creatingDMorGMTeamId = teamId ?? '';
         const client = NetworkManager.getClient(serverUrl);
         const {operator, database} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const currentUser = await getCurrentUser(database);
         if (!currentUser) {
+            EphemeralStore.creatingDMorGMTeammates = [];
+            EphemeralStore.creatingDMorGMTeamId = '';
             return {error: 'Cannot get the current user'};
         }
 
-        const created = await client.createGroupChannel(userIds);
+        const targetTeamId = teamId ?? await getCurrentTeamId(database) ?? '';
+        EphemeralStore.creatingDMorGMTeamId = targetTeamId;
+        const created = await client.createGroupChannel(userIds, targetTeamId || undefined);
 
         // Check the channel previous existency: if the channel already have
         // posts is because it existed before.
         if (created.total_msg_count > 0) {
             openChannelIfNeeded(serverUrl, created.id);
             EphemeralStore.creatingChannel = false;
+            EphemeralStore.creatingDMorGMTeammates = [];
+            EphemeralStore.creatingDMorGMTeamId = '';
             return {data: created};
         }
 
@@ -1065,11 +1083,13 @@ export async function createGroupChannel(serverUrl: string, userIds: string[]) {
             }
         }
         EphemeralStore.creatingDMorGMTeammates = [];
+        EphemeralStore.creatingDMorGMTeamId = '';
         fetchRolesIfNeeded(serverUrl, member.roles.split(' '));
         return {data: created};
     } catch (error) {
         logDebug('error on createGroupChannel', getFullErrorMessage(error));
         EphemeralStore.creatingDMorGMTeammates = [];
+        EphemeralStore.creatingDMorGMTeamId = '';
         forceLogoutIfNecessary(serverUrl, error);
         return {error};
     }
@@ -1139,15 +1159,16 @@ export async function unshareChannelFromRemote(serverUrl: string, channelId: str
     }
 }
 
-export async function makeGroupChannel(serverUrl: string, userIds: string[], shouldSwitchToChannel = true) {
+export async function makeGroupChannel(serverUrl: string, userIds: string[], shouldSwitchToChannel = true, teamId?: string) {
     try {
         const {database} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const currentUserId = await getCurrentUserId(database);
-        const result = await createGroupChannel(serverUrl, [currentUserId, ...userIds]);
+        const targetTeamId = teamId ?? await getCurrentTeamId(database) ?? '';
+        const result = await createGroupChannel(serverUrl, [currentUserId, ...userIds], targetTeamId);
         const channel = result.data;
 
         if (channel && shouldSwitchToChannel) {
-            switchToChannelById(serverUrl, channel.id);
+            switchToChannelById(serverUrl, channel.id, channel.team_id || targetTeamId);
         }
 
         return result;

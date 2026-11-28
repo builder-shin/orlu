@@ -17,6 +17,9 @@ class EphemeralStoreSingleton {
     creatingChannel = false;
     creatingDMorGMTeammates: string[] = [];
 
+    // orlu: 같은 참여자라도 팀마다 별개의 DM/GM이라, 만드는 중인 팀('' 이면 팀을 가리지 않음)을 함께 비교한다.
+    creatingDMorGMTeamId = '';
+
     noticeShown = new Set<string>();
 
     private pushProxyVerification: {[serverUrl: string]: string | undefined} = {};

@@ -5,6 +5,7 @@ import {Database, Q} from '@nozbe/watermelondb';
 import {of as of$} from 'rxjs';
 
 import {MM_TABLES} from '@constants/database';
+import {filterDMsInOtherTeams} from '@utils/categories';
 
 import type ChannelModel from '@typings/database/models/servers/channel';
 import type MyChannelModel from '@typings/database/models/servers/my_channel';
@@ -26,8 +27,9 @@ export const retrieveChannels = (database: Database, myChannels: MyChannelModel[
     return of$([]);
 };
 
-export const removeChannelsFromArchivedTeams = (recentChannels: ChannelModel[], teamIds: Set<string>) => {
-    return recentChannels.filter((channel) => {
+// orlu: 다른 팀의 DM/GM도 team_id가 있으므로, 보관된 팀 채널과 함께 현재 팀이 아닌 개인 메시지를 뺀다.
+export const removeChannelsFromArchivedTeams = (recentChannels: ChannelModel[], teamIds: Set<string>, currentTeamId: string) => {
+    return filterDMsInOtherTeams(recentChannels, currentTeamId).filter((channel) => {
         if (!channel.teamId) {
             return true;
         }

@@ -9,6 +9,7 @@ import DatabaseManager from '@database/manager';
 import WebsocketManager from '@managers/websocket_manager';
 import {getChannelById} from '@queries/servers/channel';
 import {getTeamById} from '@queries/servers/team';
+import {isDMorGM} from '@utils/channel';
 import {logDebug} from '@utils/log';
 
 import {
@@ -62,7 +63,7 @@ const buildDisplayName = async (database: Database, channelId: string): Promise<
         return '';
     }
     const channelName = truncateForDisplay(channel.displayName || '', 40);
-    if (!channel.teamId) {
+    if (!channel.teamId || isDMorGM(channel)) {
         return channelName;
     }
     const team = await getTeamById(database, channel.teamId);

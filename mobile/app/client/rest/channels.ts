@@ -10,8 +10,8 @@ import type ClientBase from './base';
 export interface ClientChannelsMix {
     getAllChannels: (page?: number, perPage?: number, notAssociatedToGroup?: string, excludeDefaultChannels?: boolean, includeTotalCount?: boolean) => Promise<any>;
     createChannel: (channel: Channel) => Promise<Channel>;
-    createDirectChannel: (userIds: string[]) => Promise<Channel>;
-    createGroupChannel: (userIds: string[]) => Promise<Channel>;
+    createDirectChannel: (userIds: string[], teamId?: string) => Promise<Channel>;
+    createGroupChannel: (userIds: string[], teamId?: string) => Promise<Channel>;
     deleteChannel: (channelId: string) => Promise<any>;
     unarchiveChannel: (channelId: string) => Promise<Channel>;
     updateChannel: (channel: Channel) => Promise<Channel>;
@@ -115,16 +115,16 @@ const ClientChannels = <TBase extends Constructor<ClientBase>>(superclass: TBase
         );
     };
 
-    createDirectChannel = async (userIds: string[]) => {
+    createDirectChannel = async (userIds: string[], teamId?: string) => {
         return this.doFetch(
-            `${this.getChannelsRoute()}/direct`,
+            `${this.getChannelsRoute()}/direct${teamId ? `?team_id=${encodeURIComponent(teamId)}` : ''}`,
             {method: 'post', body: userIds},
         );
     };
 
-    createGroupChannel = async (userIds: string[]) => {
+    createGroupChannel = async (userIds: string[], teamId?: string) => {
         return this.doFetch(
-            `${this.getChannelsRoute()}/group`,
+            `${this.getChannelsRoute()}/group${teamId ? `?team_id=${encodeURIComponent(teamId)}` : ''}`,
             {method: 'post', body: userIds},
         );
     };

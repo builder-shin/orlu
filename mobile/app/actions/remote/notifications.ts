@@ -19,11 +19,21 @@ import {getCurrentTeamId} from '@queries/servers/system';
 import {getMyTeamById, prepareMyTeams} from '@queries/servers/team';
 import {getIsCRTEnabled} from '@queries/servers/thread';
 import EphemeralStore from '@store/ephemeral_store';
+import {isDMorGM} from '@utils/channel';
 import {logWarning} from '@utils/log';
 import {emitNotificationError} from '@utils/notification';
 import {processPostsFetched} from '@utils/post';
 
-import type {Model} from '@nozbe/watermelondb';
+import type {Database, Model} from '@nozbe/watermelondb';
+
+// orlu: 푸시 payload의 team_id가 있으면 그 팀(팀 DM 포함)을, 없으면 이미 저장된 채널의 팀을,
+// 그것도 없으면(팀 없는 봇 DM) 현재 팀을 쓴다. DM 여부는 team_id 유무가 아니라 채널 종류로 판단한다.
+const getNotificationTeamId = async (database: Database, payload: NotificationData | undefined, channelId: string) => {
+    return payload?.team_id ||
+        payload?.data?.channel?.team_id ||
+        (await getChannelById(database, channelId))?.teamId ||
+        getCurrentTeamId(database);
+};
 
 export const fetchNotificationData = async (serverUrl: string, notification: NotificationWithData, skipEvents = false) => {
     const channelId = notification.payload?.channel_id;
@@ -35,15 +45,7 @@ export const fetchNotificationData = async (serverUrl: string, notification: Not
     try {
         const {database} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
 
-        const currentTeamId = await getCurrentTeamId(database);
-        let teamId = notification.payload?.team_id;
-        let isDirectChannel = false;
-
-        if (!teamId) {
-            // If the notification payload does not have a teamId we assume is a DM/GM
-            isDirectChannel = true;
-            teamId = currentTeamId;
-        }
+        const teamId = await getNotificationTeamId(database, notification.payload, channelId);
 
         // To make the switch faster we determine if we already have the team & channel
         const myChannel = await getMyChannel(database, channelId);
@@ -62,8 +64,9 @@ export const fetchNotificationData = async (serverUrl: string, notification: Not
         if (!myChannel) {
             // We only fetch the channel that the notification belongs to
             const channelReq = await fetchMyChannel(serverUrl, teamId, channelId);
+            const fetchedChannel = channelReq.channels?.find((c) => c.id === channelId && c.delete_at === 0);
             if (channelReq.error ||
-                !channelReq.channels?.find((c) => c.id === channelId && c.delete_at === 0) ||
+                !fetchedChannel ||
                 !channelReq.memberships?.find((m) => m.channel_id === channelId)) {
                 if (!skipEvents) {
                     emitNotificationError('Channel');
@@ -71,7 +74,7 @@ export const fetchNotificationData = async (serverUrl: string, notification: Not
                 return {error: channelReq.error || 'Channel'};
             }
 
-            if (isDirectChannel) {
+            if (isDMorGM(fetchedChannel)) {
                 const channel = await getChannelById(database, channelId);
                 if (channel) {
                     fetchDirectChannelsInfo(serverUrl, [channel]);
@@ -102,16 +105,11 @@ export const backgroundNotification = async (serverUrl: string, notification: No
     try {
         const {database, operator} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const channelId = notification.payload?.channel_id;
-        let teamId = notification.payload?.team_id;
         if (!channelId) {
             throw new Error('No channel Id was specified');
         }
 
-        if (!teamId) {
-            // If the notification payload does not have a teamId we assume is a DM/GM
-            const currentTeamId = await getCurrentTeamId(database);
-            teamId = currentTeamId;
-        }
+        const teamId = await getNotificationTeamId(database, notification.payload, channelId);
         if (notification.payload?.data) {
             const {data, isCRTEnabled} = notification.payload;
             const {channel, myChannel, team, myTeam, posts, users, threads} = data;
@@ -232,14 +230,8 @@ export const openNotification = async (serverUrl: string, notification: Notifica
         const isCRTEnabled = await getIsCRTEnabled(database);
         const isThreadNotification = isCRTEnabled && Boolean(rootId);
 
-        const currentTeamId = await getCurrentTeamId(database);
         const currentServerUrl = await DatabaseManager.getActiveServerUrl();
-        let teamId = notification.payload?.team_id;
-
-        if (!teamId) {
-            // If the notification payload does not have a teamId we assume is a DM/GM
-            teamId = currentTeamId;
-        }
+        const teamId = await getNotificationTeamId(database, notification.payload, channelId);
 
         if (currentServerUrl !== serverUrl) {
             await DatabaseManager.setActiveServerDatabase(serverUrl);

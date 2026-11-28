@@ -458,6 +458,27 @@ describe('Team Queries', () => {
             const secondChannel = await getNthLastChannelFromTeam(database, teamId, 1);
             expect(secondChannel).toBe('channel2');
         });
+
+        it('should skip history DMs that now belong to another team', async () => {
+            await operator.handleChannel({
+                channels: [
+                    {...createTestChannel('dm_team1', 'team1'), type: 'D'},
+                    {...createTestChannel('dm_bot', ''), type: 'D'},
+                    createTestChannel('open2', 'team2'),
+                ],
+                prepareRecordsOnly: false,
+            });
+            await operator.handleTeamChannelHistory({
+                teamChannelHistories: [{
+                    id: 'team2',
+                    channel_ids: ['dm_team1', 'dm_bot', 'open2', 'channel4'],
+                }],
+                prepareRecordsOnly: false,
+            });
+
+            expect(await getNthLastChannelFromTeam(database, 'team2', 0)).toBe('dm_bot');
+            expect(await getNthLastChannelFromTeam(database, 'team2', 1)).toBe('open2');
+        });
     });
 
     describe('team search history', () => {

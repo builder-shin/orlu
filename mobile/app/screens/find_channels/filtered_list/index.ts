@@ -26,6 +26,7 @@ const enhanced = withObservables(['term'], ({database, term}: EnhanceProps) => {
         // eslint-disable-next-line max-nested-callbacks
         switchMap((teams) => of$(new Set(teams.map((t) => t.id)))),
     );
+    const currentTeamId = observeCurrentTeamId(database);
     const joinedChannelsMatchStart = observeJoinedChannelsByTerm(database, term, MAX_RESULTS, true);
     const joinedChannelsMatch = observeJoinedChannelsByTerm(database, term, MAX_RESULTS);
     const directChannelsMatchStart = observeDirectChannelsByTerm(database, term, MAX_RESULTS, true);
@@ -36,15 +37,15 @@ const enhanced = withObservables(['term'], ({database, term}: EnhanceProps) => {
         switchMap((matchStart) => {
             return retrieveChannels(database, matchStart.flat(), true);
         }),
-        combineLatestWith(teamIds),
-        switchMap(([myChannels, tmIds]) => of$(removeChannelsFromArchivedTeams(myChannels, tmIds))),
+        combineLatestWith(teamIds, currentTeamId),
+        switchMap(([myChannels, tmIds, teamId]) => of$(removeChannelsFromArchivedTeams(myChannels, tmIds, teamId))),
     );
 
     const channelsMatch = joinedChannelsMatch.pipe(
         combineLatestWith(directChannelsMatch),
         switchMap((matched) => retrieveChannels(database, matched.flat(), true)),
-        combineLatestWith(teamIds),
-        switchMap(([myChannels, tmIds]) => of$(removeChannelsFromArchivedTeams(myChannels, tmIds))),
+        combineLatestWith(teamIds, currentTeamId),
+        switchMap(([myChannels, tmIds, teamId]) => of$(removeChannelsFromArchivedTeams(myChannels, tmIds, teamId))),
     );
 
     const archivedChannels = observeArchiveChannelsByTerm(database, term, MAX_RESULTS).pipe(
@@ -64,7 +65,7 @@ const enhanced = withObservables(['term'], ({database, term}: EnhanceProps) => {
         archivedChannels,
         channelsMatch,
         channelsMatchStart,
-        currentTeamId: observeCurrentTeamId(database),
+        currentTeamId,
         isCRTEnabled: observeIsCRTEnabled(database),
         restrictDirectMessage,
         showTeamName: teamIds.pipe(switchMap((ids) => of$(ids.size > 1))),

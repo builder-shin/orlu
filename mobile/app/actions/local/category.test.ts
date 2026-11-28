@@ -258,6 +258,25 @@ describe('category local actions', () => {
             expect(channelModels!.length).toBe(1); // one for the channel
         });
 
+        it('adds team DM only to its team', async () => {
+            await DatabaseManager.init([serverUrl]);
+            operator = DatabaseManager.serverDatabases[serverUrl]!.operator;
+            await operator.handleTeam({teams: [team, {id: 'team_id_2'} as Team], prepareRecordsOnly: false});
+            setCurrentUserId(operator, 'userid');
+            await operator.handleMyTeam({myTeams: [{id: teamId1, roles: 'team_user'}, {id: 'team_id_2', roles: 'team_user'}], prepareRecordsOnly: false});
+            await operator.handleCategories({categories: [
+                {id: 'dm_category_1', team_id: teamId1, type: DMS_CATEGORY} as Category,
+                {id: 'dm_category_2', team_id: 'team_id_2', type: DMS_CATEGORY} as Category,
+            ], prepareRecordsOnly: false});
+
+            const teamDm = await addChannelToDefaultCategory(serverUrl, {...dmChannel, team_id: 'team_id_2'});
+            expect(teamDm.error).toBeUndefined();
+            expect(teamDm.models!.map((m) => (m as unknown as {categoryId: string}).categoryId)).toEqual(['dm_category_2']);
+
+            const botDm = await addChannelToDefaultCategory(serverUrl, dmChannel);
+            expect(botDm.models!.map((m) => (m as unknown as {categoryId: string}).categoryId).sort()).toEqual(['dm_category_1', 'dm_category_2']);
+        });
+
         it('error - no current user', async () => {
             await DatabaseManager.init([serverUrl]);
             operator = DatabaseManager.serverDatabases[serverUrl]!.operator;

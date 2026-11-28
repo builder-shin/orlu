@@ -25,6 +25,7 @@ import {useIsTablet} from '@hooks/device';
 import {usePreventDoubleTap} from '@hooks/utils';
 import {getChannelById, getMyChannel} from '@queries/servers/channel';
 import {navigateBack} from '@screens/navigation';
+import {isDMorGM} from '@utils/channel';
 import {closePermalink} from '@utils/permalink';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
@@ -248,7 +249,7 @@ function Permalink({
                 const localChannel = await getChannelById(database, myChannel.id);
 
                 // Wrong team passed or DM/GM
-                if (joinedTeam && localChannel?.teamId !== '' && localChannel?.teamId !== joinedTeam.id) {
+                if (joinedTeam && !(localChannel && isDMorGM(localChannel)) && localChannel?.teamId !== '' && localChannel?.teamId !== joinedTeam.id) {
                     removeCurrentUserFromTeam(serverUrl, joinedTeam.id);
                     joinedTeam = undefined;
                 }
@@ -280,7 +281,7 @@ function Permalink({
             }
 
             // Wrong team passed or DM/GM
-            if (joinedTeam && fetchedChannel.team_id !== '' && fetchedChannel.team_id !== joinedTeam.id) {
+            if (joinedTeam && !isDMorGM(fetchedChannel) && fetchedChannel.team_id !== '' && fetchedChannel.team_id !== joinedTeam.id) {
                 removeCurrentUserFromTeam(serverUrl, joinedTeam.id);
                 joinedTeam = undefined;
             }

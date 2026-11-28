@@ -4,6 +4,7 @@
 import React, {useEffect, useState} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
+import {fetchGroupMessageMembersCommonTeams} from '@actions/remote/channel';
 import Autocomplete from '@components/autocomplete';
 import {useServerUrl} from '@context/server';
 import {useAutocompleteDefaultAnimatedValues} from '@hooks/autocomplete';
@@ -12,6 +13,7 @@ import {useDefaultHeaderHeight} from '@hooks/header';
 import Archived from './archived';
 import DraftHandler from './draft_handler';
 import ReadOnly from './read_only';
+import RestrictedDM from './restricted_dm';
 
 import type {AvailableScreens} from '@typings/screens/navigation';
 
@@ -22,6 +24,7 @@ type Props = {
     channelId: string;
     channelIsArchived?: boolean;
     channelIsReadOnly: boolean;
+    channelTeamId?: string; // team of a D/G channel; '' for bot DMs and other channel types
     deactivatedChannel: boolean;
     files?: FileInfo[];
     isSearch?: boolean;
@@ -41,6 +44,7 @@ function PostDraft({
     channelId,
     channelIsArchived,
     channelIsReadOnly,
+    channelTeamId,
     deactivatedChannel,
     files,
     isSearch,
@@ -60,6 +64,24 @@ function PostDraft({
     const headerHeight = useDefaultHeaderHeight();
     const serverUrl = useServerUrl();
     const {bottom} = useSafeAreaInsets();
+
+    // A team DM is read-only once any member has left its team. While pending or on error, keep the input (the server enforces).
+    const [leftTeam, setLeftTeam] = useState(false);
+    useEffect(() => {
+        setLeftTeam(false);
+        if (!channelTeamId || !channelId) {
+            return undefined;
+        }
+        let cancelled = false;
+        fetchGroupMessageMembersCommonTeams(serverUrl, channelId).then((res) => {
+            if (!cancelled && res.teams) {
+                setLeftTeam(!res.teams.map((t) => t.id).includes(channelTeamId)); // eslint-disable-line max-nested-callbacks
+            }
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [serverUrl, channelId, channelTeamId]);
 
     // Update draft in case we switch channels or threads
     useEffect(() => {
@@ -85,6 +107,10 @@ function PostDraft({
                 location={location}
             />
         );
+    }
+
+    if (leftTeam) {
+        return <RestrictedDM testID={`${testID}.restricted_dm`}/>;
     }
 
     if (channelIsReadOnly || !canPost) {

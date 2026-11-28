@@ -38,6 +38,7 @@ import {prepareChannels,
     getChannelById,
     observeChannel,
     getChannelByName,
+    getDirectOrGroupChannelByName,
     getDefaultChannelForTeam,
     getCurrentChannel,
     getCurrentChannelInfo,
@@ -70,7 +71,7 @@ import {prepareChannels,
     observeIsChannelAutotranslated,
 } from './channel';
 import {queryRoles} from './role';
-import {getCurrentChannelId, observeCurrentChannelId, observeCurrentUserId} from './system';
+import {getCurrentChannelId, observeCurrentChannelId, observeCurrentTeamId, observeCurrentUserId} from './system';
 import {observeTeammateNameDisplay} from './user';
 
 import type ChannelModel from '@typings/database/models/servers/channel';
@@ -86,6 +87,7 @@ jest.mock('./system', () => {
         getCurrentChannelId: jest.fn(),
         observeCurrentChannelId: jest.fn(),
         observeCurrentUserId: jest.fn(),
+        observeCurrentTeamId: jest.fn(),
     };
 });
 jest.mock('./user');
@@ -922,6 +924,33 @@ describe('Channel Functions', () => {
         });
     });
 
+    describe('getDirectOrGroupChannelByName', () => {
+        const mockFetch = (channels: unknown[]) => {
+            jest.mocked(database.get).mockReturnValue({
+                query: jest.fn().mockReturnValue({fetch: jest.fn().mockResolvedValue(channels)}),
+            } as any);
+        };
+
+        it('prefers exact team then teamless', async () => {
+            const teamless = TestHelper.fakeChannelModel({id: 'bot', name: 'dm', teamId: ''});
+            const exact = TestHelper.fakeChannelModel({id: 'exact', name: 'dm', teamId: 'team1'});
+            mockFetch([teamless, exact]);
+            expect(await getDirectOrGroupChannelByName(database, 'team1', 'dm')).toBe(exact);
+
+            mockFetch([teamless]);
+            expect(await getDirectOrGroupChannelByName(database, 'team1', 'dm')).toBe(teamless);
+
+            mockFetch([]);
+            expect(await getDirectOrGroupChannelByName(database, 'team1', 'dm')).toBeUndefined();
+        });
+
+        it('matches only teamless when teamId is empty', async () => {
+            const other = TestHelper.fakeChannelModel({id: 'other', name: 'dm', teamId: 'team1'});
+            mockFetch([other]);
+            expect(await getDirectOrGroupChannelByName(database, '', 'dm')).toBeUndefined();
+        });
+    });
+
     describe('getChannelInfo', () => {
         it('should return the channel info if found', async () => {
             const channelId = 'channel_id';
@@ -1449,6 +1478,7 @@ describe('Channel Observations', () => {
         const mockCurrentUserId = 'user_id';
         const mockChannels = [TestHelper.fakeMyChannelModel({id: 'channel1'})];
         jest.mocked(observeCurrentUserId).mockReturnValue(of$(mockCurrentUserId));
+        jest.mocked(observeCurrentTeamId).mockReturnValue(of$('team_id'));
         mockQuery.mockReturnValue({
             observe: jest.fn().mockReturnValue(of$(mockChannels)),
         });
@@ -1458,6 +1488,18 @@ describe('Channel Observations', () => {
         result.subscribe((value) => {
             expect(value).toEqual(mockChannels);
         });
+    });
+
+    it('observeDirectChannelsByTerm returns current team DMs', () => {
+        jest.mocked(observeCurrentUserId).mockReturnValue(of$('user_id'));
+        jest.mocked(observeCurrentTeamId).mockReturnValue(of$('team1'));
+        mockQuery.mockReturnValue({observe: jest.fn().mockReturnValue(of$([]))});
+
+        observeDirectChannelsByTerm(database, 'alice').subscribe();
+
+        const sql = (mockQuery.mock.calls[0][0] as {sql: string}).sql;
+        expect(sql).toContain("c.team_id IN ('team1','')");
+        expect(sql).not.toContain("c.team_id=''");
     });
 
     it('should observe not direct channels by term', () => {
@@ -1474,6 +1516,21 @@ describe('Channel Observations', () => {
         result.subscribe((value) => {
             expect(value).toEqual(mockUsers);
         });
+    });
+
+    it('observeNotDirectChannelsByTerm only excludes users with a DM in the current team or without team', () => {
+        jest.mocked(observeTeammateNameDisplay).mockReturnValue(of$(General.TEAMMATE_NAME_DISPLAY.SHOW_USERNAME));
+        jest.mocked(observeCurrentUserId).mockReturnValue(of$('user_id'));
+        jest.mocked(observeCurrentTeamId).mockReturnValue(of$('team1'));
+        mockQuery.mockReturnValue({observe: jest.fn().mockReturnValue(of$([]))});
+
+        observeNotDirectChannelsByTerm(database, 'alice').subscribe();
+
+        const sql = (mockQuery.mock.calls[0][0] as {sql: string}).sql;
+        expect(sql).toContain("u.id != 'user_id'");
+        expect(sql).toContain('NOT EXISTS');
+        expect(sql).toContain("c.type='D' AND c.team_id IN ('team1','')");
+        expect(sql).not.toContain('cm.user_id IS NULL');
     });
 
     it('should observe joined channels by term', () => {

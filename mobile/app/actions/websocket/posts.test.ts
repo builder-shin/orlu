@@ -3,6 +3,7 @@
 
 import {DeviceEventEmitter} from 'react-native';
 
+import {addChannelToDefaultCategory} from '@actions/local/category';
 import {markChannelAsViewed, markChannelAsUnread, storeMyChannelsForTeam, updateLastPostAt} from '@actions/local/channel';
 import {addPostAcknowledgement, markPostAsDeleted, removePostAcknowledgement} from '@actions/local/post';
 import * as Redaction from '@actions/local/redaction';
@@ -37,6 +38,7 @@ jest.mock('@queries/servers/channel');
 jest.mock('@queries/servers/system');
 jest.mock('@queries/servers/thread');
 jest.mock('@actions/local/channel');
+jest.mock('@actions/local/category');
 jest.mock('@actions/local/post');
 jest.mock('@actions/local/thread');
 jest.mock('@actions/remote/channel');
@@ -200,6 +202,24 @@ describe('WebSocket Post Actions', () => {
             });
 
             expect(batchRecordsSpy).toHaveBeenCalledWith(postModels, 'handleNewPostEvent');
+        });
+
+        it('should store a first-seen team DM in its team category', async () => {
+            jest.spyOn(operator, 'batchRecords').mockImplementation(jest.fn());
+            jest.spyOn(operator, 'handlePosts').mockResolvedValue(postModels);
+            const dm = {id: 'channel1', type: 'D', team_id: 'teamA'} as Channel;
+
+            mockedGetMyChannel.mockResolvedValueOnce(undefined);
+            mockedFetchMyChannel.mockResolvedValue({channels: [dm], memberships: [TestHelper.fakeChannelMember({user_id: 'user1', channel_id: 'channel1'})]});
+            mockedStoreMyChannelsForTeam.mockResolvedValue({models: [myChannelModel], error: undefined});
+            mockedGetMyChannel.mockResolvedValueOnce(myChannelModel);
+            mockedGetIsCRTEnabled.mockResolvedValue(false);
+            mockedShouldIgnorePost.mockReturnValue(true);
+
+            await handleNewPostEvent(serverUrl, msg);
+
+            expect(mockedStoreMyChannelsForTeam).toHaveBeenCalledWith(serverUrl, 'teamA', [dm], expect.any(Array), false);
+            expect(addChannelToDefaultCategory).toHaveBeenCalledWith(serverUrl, dm);
         });
 
         it('should handle new post event - CRT enabled, manually unread', async () => {

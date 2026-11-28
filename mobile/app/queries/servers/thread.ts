@@ -5,7 +5,7 @@ import {Database, Q, Query} from '@nozbe/watermelondb';
 import {combineLatest, of as of$, Observable} from 'rxjs';
 import {map, switchMap, distinctUntilChanged} from 'rxjs/operators';
 
-import {Config} from '@constants';
+import {Config, General} from '@constants';
 import {MM_TABLES} from '@constants/database';
 import {PostTypes} from '@constants/post';
 import {processIsCRTAllowed, processIsCRTEnabled} from '@utils/thread';
@@ -182,7 +182,15 @@ export const queryThreadsInTeam = (database: Database, teamId: string, {
 }: QueryThreadsInTeamOptions): Query<ThreadModel> => {
     const query: Q.Clause[] = [
         Q.experimentalNestedJoin(POST, CHANNEL),
-        Q.on(POST, Q.on(CHANNEL, Q.where('delete_at', 0))),
+        Q.on(POST, Q.on(CHANNEL, Q.and(
+            Q.where('delete_at', 0),
+
+            // orlu: 업그레이드 전에는 DM 스레드가 모든 팀의 THREADS_IN_TEAM에 저장됐으므로 다른 팀 DM은 거른다.
+            Q.or(
+                Q.where('type', Q.notIn([General.DM_CHANNEL, General.GM_CHANNEL])),
+                Q.where('team_id', Q.oneOf([teamId, ''])),
+            ),
+        ))),
     ];
 
     if (isFollowing) {
@@ -266,10 +274,11 @@ export const queryThreads = (database: Database, {
         } else {
             channelCondition.push(Q.where('team_id', teamId));
         }
-    } else if (!includeDmGm) {
-        // fetching all threads from all teams
-        // excluding DM/GM channels
-        channelCondition.push(Q.where('team_id', Q.notEq('')));
+    }
+
+    // orlu: 팀을 지정하면 team_id만으로 팀 DM/GM은 포함하고 봇 DM은 빠진다. 팀이 없을 때만 종류로 거른다.
+    if (!teamId && !includeDmGm) {
+        channelCondition.push(Q.where('type', Q.notIn([General.DM_CHANNEL, General.GM_CHANNEL])));
     }
 
     query.push(
