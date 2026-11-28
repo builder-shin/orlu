@@ -5,7 +5,7 @@ import {Database, Model, Q, Query, Relation} from '@nozbe/watermelondb';
 import {combineLatest, of as of$, map as map$, Observable} from 'rxjs';
 import {switchMap, distinctUntilChanged, combineLatestWith} from 'rxjs/operators';
 
-import {Database as DatabaseConstants, Preferences, Screens} from '@constants';
+import {Database as DatabaseConstants, General, Preferences, Screens} from '@constants';
 import {getPreferenceValue} from '@helpers/api/preference';
 import {selectDefaultTeam} from '@helpers/api/team';
 import {DEFAULT_LOCALE} from '@i18n';
@@ -17,7 +17,7 @@ import {patchTeamHistory, getConfig, getTeamHistory, observeCurrentTeamId, getCu
 import {observeThreadMentionCount, observeUnreadsAndMentions} from './thread';
 import {getCurrentUser} from './user';
 
-import type {MyChannelModel} from '@database/models/server';
+import type {ChannelModel, MyChannelModel} from '@database/models/server';
 import type ServerDataOperator from '@database/operator/server_data_operator';
 import type MyTeamModel from '@typings/database/models/servers/my_team';
 import type TeamModel from '@typings/database/models/servers/team';
@@ -25,6 +25,7 @@ import type TeamChannelHistoryModel from '@typings/database/models/servers/team_
 import type TeamSearchHistoryModel from '@typings/database/models/servers/team_search_history';
 
 const {
+    CHANNEL,
     MY_CHANNEL,
     MY_TEAM,
     TEAM,
@@ -97,7 +98,18 @@ export const getNthLastChannelFromTeam = async (database: Database, teamId: stri
     let channelId = '';
 
     try {
-        const teamChannelHistory = await getTeamChannelHistory(database, teamId);
+        let teamChannelHistory = await getTeamChannelHistory(database, teamId);
+
+        // orlu: 업그레이드 전에는 DM이 현재 팀 히스토리에 쌓였으므로, 이제 다른 팀 소속인 DM/GM은 건너뛴다.
+        const others = await database.get<ChannelModel>(CHANNEL).query(
+            Q.where('id', Q.oneOf(teamChannelHistory)),
+            Q.where('type', Q.oneOf([General.DM_CHANNEL, General.GM_CHANNEL])),
+            Q.where('team_id', Q.notIn([teamId, ''])),
+        ).fetchIds();
+        if (others.length) {
+            const skip = new Set(others);
+            teamChannelHistory = teamChannelHistory.filter((id) => !skip.has(id));
+        }
         if (teamChannelHistory.length > n + 1) {
             channelId = teamChannelHistory[n];
         }
