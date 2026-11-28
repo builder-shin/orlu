@@ -182,7 +182,15 @@ export const queryThreadsInTeam = (database: Database, teamId: string, {
 }: QueryThreadsInTeamOptions): Query<ThreadModel> => {
     const query: Q.Clause[] = [
         Q.experimentalNestedJoin(POST, CHANNEL),
-        Q.on(POST, Q.on(CHANNEL, Q.where('delete_at', 0))),
+        Q.on(POST, Q.on(CHANNEL, Q.and(
+            Q.where('delete_at', 0),
+
+            // orlu: 업그레이드 전에는 DM 스레드가 모든 팀의 THREADS_IN_TEAM에 저장됐으므로 다른 팀 DM은 거른다.
+            Q.or(
+                Q.where('type', Q.notIn([General.DM_CHANNEL, General.GM_CHANNEL])),
+                Q.where('team_id', Q.oneOf([teamId, ''])),
+            ),
+        ))),
     ];
 
     if (isFollowing) {
