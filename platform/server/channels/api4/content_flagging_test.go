@@ -123,7 +123,10 @@ func createDmPost(t *testing.T, th *TestHelper, client *model.Client4) *model.Po
 
 func createGmPost(t *testing.T, th *TestHelper, client *model.Client4) *model.Post {
 	t.Helper()
-	gmChannel, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, th.SystemAdminUser.Id}, th.BasicUser.Id)
+	// A GM member outside the GM's team would make it read-only.
+	gmUser := th.CreateUser(t)
+	th.LinkUserToTeam(t, gmUser, th.BasicTeam)
+	gmChannel, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, gmUser.Id}, th.BasicUser.Id)
 	require.Nil(t, appErr)
 	return th.CreatePostWithClient(t, client, gmChannel)
 }
@@ -758,7 +761,10 @@ func TestFlagPost(t *testing.T) {
 		appErr := setBasicCommonReviewerConfig(th)
 		require.Nil(t, appErr)
 
-		gmChannel, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, th.SystemAdminUser.Id}, th.BasicUser.Id)
+		// A GM member outside the GM's team would make it read-only.
+		gmUser := th.CreateUser(t)
+		th.LinkUserToTeam(t, gmUser, th.BasicTeam)
+		gmChannel, appErr := th.App.CreateGroupChannel(th.Context, []string{th.BasicUser.Id, th.BasicUser2.Id, gmUser.Id}, th.BasicUser.Id)
 		require.Nil(t, appErr)
 		post := th.CreatePostWithClient(t, client, gmChannel)
 

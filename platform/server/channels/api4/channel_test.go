@@ -2025,6 +2025,7 @@ func TestPatchChannel(t *testing.T) {
 		th.LoginBasic(t)
 
 		user3 := th.CreateUser(t)
+		th.LinkUserToTeam(t, user3, th.BasicTeam) // keep the team GM writable
 
 		gmChannel, resp, err := client.CreateGroupChannel(context.Background(), []string{th.BasicUser.Id, th.BasicUser2.Id, user3.Id})
 		require.NoError(t, err)
