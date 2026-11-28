@@ -16,6 +16,7 @@ import {
     filterManuallyClosedDms,
     sortChannels,
     getUnreadIds,
+    isDMInOtherTeam,
     type ChannelWithMyChannel,
 } from './categories';
 
@@ -625,6 +626,25 @@ describe('Categories utils', () => {
         expect(result.length).toEqual(3);
     });
 
+    test('an unread DM of another team stays hidden from the unread ids even as the last unread channel', async () => {
+        const db = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
+
+        // dm2 has mentions (unread) but now belongs to another team than the current one ('123').
+        const {channels, myChannels} = buildChannelsData();
+        const data = await createChannelsDbRecords(db, channels.map((c) => (c.id === 'dm2' ? {...c, team_id: 'other-team'} : c)), myChannels);
+        const notifyProps = myChannels.reduce<Record<string, Partial<ChannelNotifyProps>>>((obj, m) => {
+            obj[m.channel_id] = m.notify_props;
+            return obj;
+        }, {});
+
+        // Same filtering as observeCategoryData.
+        const teamData = data.filter(({channel}) => !isDMInOtherTeam(channel, '123'));
+
+        expect(Array.from(getUnreadIds(data, notifyProps, 'dm2'))).toContain('dm2');
+        expect(Array.from(getUnreadIds(teamData, notifyProps, 'dm2'))).not.toContain('dm2');
+        expect(teamData.map((d) => d.channel.id)).not.toContain('dm2');
+    });
+
     test('sortChannels', async () => {
         const db = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
 
@@ -683,11 +703,6 @@ describe('filterDMsInOtherTeams', () => {
     it('hides DMs and GMs of other teams, keeping current team and teamless bot DMs', () => {
         const result = filterDMsInOtherTeams([dmCurrent, dmOther, gmOther, gmCurrent, botDm, open], 'team1');
         expect(result.map((c) => c.id)).toEqual(['dmCurrent', 'gmCurrent', 'botDm', 'open']);
-    });
-
-    it('hides other team DM even if unread', () => {
-        const unread = {...dmOther, id: 'dmOtherUnread', unread: true} as unknown as ChannelModel;
-        expect(filterDMsInOtherTeams([unread], 'team1')).toEqual([]);
     });
 
     it('keeps teamless bot DM', () => {
