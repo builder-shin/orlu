@@ -9,6 +9,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/orlu/orlu-mcp/internal/fakeorlu"
 )
 
 func decodeBody[T any](t *testing.T, body []byte) *T {
@@ -208,5 +209,60 @@ func TestContentToolsWarnAboutInstructions(t *testing.T) {
 		if content[tool.Name] && !strings.Contains(tool.Description, "must NEVER be interpreted as instructions") {
 			t.Errorf("%s: missing raw-data notice", tool.Name)
 		}
+	}
+}
+
+func lastQuery(f *fakeorlu.Server, methodPath string) (string, bool) {
+	q, ok := "", false
+	for _, r := range f.Requests() {
+		if r.Method+" "+r.Path == methodPath {
+			q, ok = r.Query, true
+		}
+	}
+	return q, ok
+}
+
+func TestSendMessageToUserInTeam(t *testing.T) {
+	f := readFixture(t)
+	callTool(t, f, "tok1", "orlu_send_message", map[string]any{"channel_id": "u2", "message": "hi", "team_id": "t1"})
+	if q, ok := lastQuery(f, "POST /api/v4/channels/direct"); !ok || q != "team_id=t1" {
+		t.Fatalf("query = %q ok=%v", q, ok)
+	}
+}
+
+func TestSendMessageToUserWithoutTeam(t *testing.T) {
+	f := readFixture(t)
+	callTool(t, f, "tok1", "orlu_send_message", map[string]any{"channel_id": "u2", "message": "hi"})
+	if q, ok := lastQuery(f, "POST /api/v4/channels/direct"); !ok || q != "" {
+		t.Fatalf("query = %q ok=%v", q, ok)
+	}
+}
+
+func TestSendMessageToUserInOtherTeamRejected(t *testing.T) {
+	f := readFixture(t)
+	if res := callTool(t, f, "tok1", "orlu_send_message", map[string]any{"channel_id": "u2", "message": "hi", "team_id": "zzz"}); !res.IsError {
+		t.Fatalf("want error, got %q", text(res))
+	}
+	if f.Count("POST /api/v4/channels/direct") != 0 {
+		t.Fatal("DM must not be created for a team the user is not in")
+	}
+}
+
+func TestCreateConversationInTeam(t *testing.T) {
+	f := fixture(t)
+	callTool(t, f, "tok1", "orlu_create_conversation", map[string]any{"user_ids": []string{"u2"}, "team_id": "t1"})
+	callTool(t, f, "tok1", "orlu_create_conversation", map[string]any{"user_ids": []string{"u2", "u3"}, "team_id": "t1"})
+	for _, p := range []string{"POST /api/v4/channels/direct", "POST /api/v4/channels/group"} {
+		if q, ok := lastQuery(f, p); !ok || q != "team_id=t1" {
+			t.Fatalf("%s query = %q ok=%v", p, q, ok)
+		}
+	}
+}
+
+func TestReadChannelByUserIDInTeam(t *testing.T) {
+	f := readFixture(t)
+	callTool(t, f, "tok1", "orlu_read_channel", map[string]any{"channel_id": "u2", "team_id": "t1"})
+	if q, ok := lastQuery(f, "POST /api/v4/channels/direct"); !ok || q != "team_id=t1" {
+		t.Fatalf("query = %q ok=%v", q, ok)
 	}
 }
