@@ -443,6 +443,53 @@ describe('actions/global_actions', () => {
             expect(result?.id).toBe(directChannelId);
         });
 
+        describe('last visited DM lookup by team', () => {
+            const userId = 'user1';
+            const dmName = `${userId}__user2`;
+
+            const run = async (dms: Record<string, {team_id: string}>) => {
+                const channels: Record<string, any> = {
+                    'channel-in-team-1': {id: 'channel-in-team-1', team_id: 'team1', name: 'channel-in-team-1', type: 'O'},
+                };
+                Object.entries(dms).forEach(([id, dm]) => {
+                    channels[id] = {id, team_id: dm.team_id, name: dmName, type: 'D'};
+                });
+                const store = mockStore({
+                    entities: {
+                        general: {config: {DefaultClientLocale: 'en', TeammateNameDisplay: 'username'}, serverVersion: '5.16.0'},
+                        preferences: {myPreferences: {}},
+                        teams: {
+                            teams: {team1: {id: 'team1', name: 'team1', delete_at: 0}},
+                            myMembers: {team1: {team_id: 'team1'}},
+                        },
+                        channels: {
+                            myMembers: Object.fromEntries(['channel-in-team-1', ...Object.keys(dms)].map((id) => [id, {}])),
+                            channels,
+                            channelsInTeam: {team1: new Set(['channel-in-team-1'])},
+                        },
+                        users: {
+                            currentUserId: userId,
+                            profiles: {[userId]: {id: userId, username: userId, roles: 'system_guest'}},
+                        },
+                        roles: {roles: {system_guest: {permissions: []}, team_guest: {permissions: []}, channel_guest: {permissions: []}}},
+                    },
+                });
+                getState.mockImplementation(store.getState);
+                LocalStorageStore.setPreviousChannelName(userId, 'team1', dmName);
+                return getTeamRedirectChannelIfIsAccesible({id: userId} as UserProfile, {id: 'team1'} as Team);
+            };
+
+            it('finds a last visited bot DM (no team)', async () => {
+                const result = await run({botdm: {team_id: ''}});
+                expect(result?.id).toBe('botdm');
+            });
+
+            it('does not return the same-name DM of another team', async () => {
+                const result = await run({otherdm: {team_id: 'team2'}});
+                expect(result?.id).not.toBe('otherdm');
+            });
+        });
+
         it('should redirect to group message if that\'s the most recently used', async () => {
             const userId = 'user1';
             const teamId = 'team1';
