@@ -633,6 +633,7 @@ export const observeDirectChannelsByTerm = (database: Database, term: string, ta
         username = `u.username LIKE '%${value}%' AND u.username NOT LIKE '${value}%'`;
         displayname = `(c.display_name LIKE '%${value}%' AND c.display_name NOT LIKE '${value}%')`;
     }
+
     // orlu: DM/GM은 팀에 속한다. 현재 팀의 개인 메시지와 팀 없는 봇 DM만 찾는다.
     return combineLatest([observeCurrentUserId(database), observeCurrentTeamId(database)]).pipe(
         switchMap(([uId, teamId]) => {
@@ -662,8 +663,9 @@ export const observeNotDirectChannelsByTerm = (database: Database, term: string,
         displayname = `((u.first_name || ' ' || u.last_name) LIKE '%${value}%' AND (u.first_name || ' ' || u.last_name) NOT LIKE '${value}%')`;
     }
 
-    return teammateNameSetting.pipe(
-        switchMap((setting) => {
+    // orlu: 현재 팀(또는 팀 없는 봇)에 이미 DM 행이 있는 사용자만 제외한다. 다른 팀에서만 대화한 사용자는 사용자 행으로 나온다.
+    return combineLatest([teammateNameSetting, observeCurrentUserId(database), observeCurrentTeamId(database)]).pipe(
+        switchMap(([setting, uId, teamId]) => {
             let sortBy = '';
             switch (setting) {
                 case General.TEAMMATE_NAME_DISPLAY.SHOW_NICKNAME_FULLNAME:
@@ -678,10 +680,13 @@ export const observeNotDirectChannelsByTerm = (database: Database, term: string,
             }
 
             return database.get<UserModel>(USER).query(
-                Q.unsafeSqlQuery(`SELECT DISTINCT u.* FROM User u
-                LEFT JOIN ChannelMembership cm ON cm.user_id=u.id
-                LEFT JOIN Channel c ON c.id=cm.id AND c.type='${General.DM_CHANNEL}'
-                WHERE cm.user_id IS NULL AND (${displayname} OR ${username} OR ${nickname}) AND u.delete_at=0
+                Q.unsafeSqlQuery(`SELECT DISTINCT u.* FROM ${USER} u
+                WHERE u.id != '${uId}' AND (${displayname} OR ${username} OR ${nickname}) AND u.delete_at=0
+                AND NOT EXISTS (
+                    SELECT 1 FROM ${CHANNEL_MEMBERSHIP} cm
+                    INNER JOIN ${CHANNEL} c ON c.id=cm.channel_id AND c.type='${General.DM_CHANNEL}' AND c.team_id IN ('${teamId}','') AND c.delete_at=0
+                    WHERE cm.user_id=u.id
+                )
                 ${sortBy} LIMIT ${take}`),
             ).observe();
         }),

@@ -1518,6 +1518,21 @@ describe('Channel Observations', () => {
         });
     });
 
+    it('observeNotDirectChannelsByTerm only excludes users with a DM in the current team or without team', () => {
+        jest.mocked(observeTeammateNameDisplay).mockReturnValue(of$(General.TEAMMATE_NAME_DISPLAY.SHOW_USERNAME));
+        jest.mocked(observeCurrentUserId).mockReturnValue(of$('user_id'));
+        jest.mocked(observeCurrentTeamId).mockReturnValue(of$('team1'));
+        mockQuery.mockReturnValue({observe: jest.fn().mockReturnValue(of$([]))});
+
+        observeNotDirectChannelsByTerm(database, 'alice').subscribe();
+
+        const sql = (mockQuery.mock.calls[0][0] as {sql: string}).sql;
+        expect(sql).toContain("u.id != 'user_id'");
+        expect(sql).toContain('NOT EXISTS');
+        expect(sql).toContain("c.type='D' AND c.team_id IN ('team1','')");
+        expect(sql).not.toContain('cm.user_id IS NULL');
+    });
+
     it('should observe joined channels by term', () => {
         const term = 'test';
         const mockChannels = [TestHelper.fakeMyChannelModel({id: 'channel1'})];
