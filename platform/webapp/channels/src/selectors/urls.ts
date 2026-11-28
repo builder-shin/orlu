@@ -33,10 +33,12 @@ export function getPermalinkURL(state: GlobalState, teamId: Team['id'], postId: 
     return `${getTeamRelativeUrl(team)}/pl/${postId}`;
 }
 
-export function getChannelURL(state: GlobalState, channel: Pick<Channel, 'type' | 'name'>, teamId: string): string {
+export function getChannelURL(state: GlobalState, channel: Pick<Channel, 'type' | 'name' | 'team_id'>, teamId: string): string {
     let notificationURL;
     if (channel && (channel.type === Constants.DM_CHANNEL || channel.type === Constants.GM_CHANNEL)) {
-        notificationURL = getCurrentRelativeTeamUrl(state) + '/channels/' + channel.name;
+        // A team DM/GM only resolves in its own team; a teamless (bot) one opens in the current team.
+        const team = channel.team_id ? getTeam(state, channel.team_id) : undefined;
+        notificationURL = (team ? getTeamRelativeUrl(team) : getCurrentRelativeTeamUrl(state)) + '/channels/' + channel.name;
     } else if (channel) {
         const team = getTeam(state, teamId);
         notificationURL = getTeamRelativeUrl(team) + '/channels/' + channel.name;
