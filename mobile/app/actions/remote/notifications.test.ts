@@ -165,6 +165,21 @@ describe('notifications', () => {
         expect(result.error).toBeUndefined();
     });
 
+    it('fetchNotificationData - team DM with team_id still loads the direct channel info', async () => {
+        await operator.handleSystem({systems: [{id: SYSTEM_IDENTIFIERS.CURRENT_USER_ID, value: user1.id}, {id: SYSTEM_IDENTIFIERS.CURRENT_TEAM_ID, value: 'teamB'}], prepareRecordsOnly: false});
+        await operator.handleMyTeam({myTeams: [{id: teamId, roles: ''}], prepareRecordsOnly: false});
+        await operator.handleTeam({teams: [team], prepareRecordsOnly: false});
+        const dm = {...channel, type: 'D', team_id: teamId} as Channel;
+        mockClient.getChannel.mockImplementationOnce(jest.fn(() => dm));
+        const infoSpy = jest.spyOn(ChannelActions, 'fetchDirectChannelsInfo').mockResolvedValue({} as any);
+
+        const result = await fetchNotificationData(serverUrl, {payload: notificationData} as NotificationWithData);
+        expect(result.error).toBeUndefined();
+        expect(infoSpy).toHaveBeenCalled();
+
+        infoSpy.mockRestore();
+    });
+
     it('backgroundNotification - handle not found database', async () => {
         const result = await backgroundNotification('foo', {payload: {channel_id: channelId}} as NotificationWithData);
         expect(result).toBeDefined();
@@ -229,6 +244,30 @@ describe('notifications', () => {
         expect(result).toBeDefined();
         expect(result.error).toBeUndefined();
         expect(switchToChannelByIdSpy).toHaveBeenCalled();
+
+        switchToChannelByIdSpy.mockRestore();
+    });
+
+    it("openNotification switches to DM's team", async () => {
+        await operator.handleSystem({systems: [{id: SYSTEM_IDENTIFIERS.CURRENT_USER_ID, value: user1.id}, {id: SYSTEM_IDENTIFIERS.CURRENT_TEAM_ID, value: 'teamB'}], prepareRecordsOnly: false});
+        const switchToChannelByIdSpy = jest.spyOn(ChannelActions, 'switchToChannelById').mockResolvedValue({});
+        const dm = {...channel, type: 'D', team_id: teamId} as Channel;
+        await operator.handleChannel({channels: [dm], prepareRecordsOnly: false});
+        await operator.handleMyChannel({
+            channels: [dm],
+            myChannels: [{id: channelId, user_id: user1.id, channel_id: channelId, roles: '', last_viewed_at: 0, msg_count: 0, mention_count: 0, notify_props: {}, last_update_at: 0} as ChannelMembership],
+            prepareRecordsOnly: false,
+        });
+        await operator.handleMyTeam({myTeams: [{id: teamId, team_id: teamId, roles: ''} as MyTeam], prepareRecordsOnly: false});
+        await operator.handleTeam({teams: [team], prepareRecordsOnly: false});
+
+        // payload without team_id: the stored DM decides the team
+        await openNotification(serverUrl, {payload: {...notificationData, team_id: ''}} as NotificationWithData);
+        expect(switchToChannelByIdSpy).toHaveBeenLastCalledWith(serverUrl, channelId, teamId);
+
+        // payload with the DM's team_id
+        await openNotification(serverUrl, {payload: notificationData} as NotificationWithData);
+        expect(switchToChannelByIdSpy).toHaveBeenLastCalledWith(serverUrl, channelId, teamId);
 
         switchToChannelByIdSpy.mockRestore();
     });

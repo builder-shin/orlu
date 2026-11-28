@@ -3,6 +3,7 @@
 
 import {DeviceEventEmitter} from 'react-native';
 
+import {addChannelToDefaultCategory} from '@actions/local/category';
 import {storeMyChannelsForTeam, markChannelAsUnread, markChannelAsViewed, updateLastPostAt} from '@actions/local/channel';
 import {addPostAcknowledgement, markPostAsDeleted, removePostAcknowledgement, updatePostTranslation} from '@actions/local/post';
 import {captureRedactionEpoch} from '@actions/local/redaction';
@@ -25,6 +26,7 @@ import {getCurrentChannelId, getCurrentTeamId, getCurrentUserId} from '@queries/
 import {getIsCRTEnabled} from '@queries/servers/thread';
 import EphemeralStore from '@store/ephemeral_store';
 import {NavigationStore} from '@store/navigation_store';
+import {isDMorGM} from '@utils/channel';
 import {hasArrayChanged, isTablet} from '@utils/helpers';
 import {logDebug, logWarning} from '@utils/log';
 import {isFromWebhook, isPostEphemeral, isSystemMessage, restoreEphemeralIdentityFieldsForEdit, shouldIgnorePost} from '@utils/post';
@@ -104,9 +106,15 @@ export async function handleNewPostEvent(serverUrl: string, msg: WebSocketMessag
         }
 
         // We want to have this on the database so we can make any needed update later
-        const myChannelModels = await storeMyChannelsForTeam(serverUrl, '', myChannelRequest.channels!, myChannelRequest.memberships!, false);
+        const fetchedChannel = myChannelRequest.channels?.[0];
+        const myChannelModels = await storeMyChannelsForTeam(serverUrl, fetchedChannel?.team_id || '', myChannelRequest.channels!, myChannelRequest.memberships!, false);
         if (myChannelModels.error) {
             return;
+        }
+
+        // orlu: 처음 보는 DM/GM은 자기 팀의 개인 메시지 카테고리에 넣는다(팀 없는 봇 DM은 모든 팀).
+        if (fetchedChannel && isDMorGM(fetchedChannel)) {
+            await addChannelToDefaultCategory(serverUrl, fetchedChannel);
         }
 
         myChannel = await getMyChannel(database, post.channel_id);

@@ -251,7 +251,9 @@ export async function handleDirectAddedEvent(serverUrl: string, msg: WebSocketMe
         }
         if (userList?.length === EphemeralStore.creatingDMorGMTeammates.length) {
             const usersSet = new Set(userList);
-            if (EphemeralStore.creatingDMorGMTeammates.every((v) => usersSet.has(v))) {
+            const creatingTeamId = EphemeralStore.creatingDMorGMTeamId;
+            const eventTeamId = msg.data.team_id || '';
+            if (EphemeralStore.creatingDMorGMTeammates.every((v) => usersSet.has(v)) && (!creatingTeamId || creatingTeamId === eventTeamId)) {
                 return; // We are adding this channel
             }
         }
@@ -282,11 +284,14 @@ export async function handleDirectAddedEvent(serverUrl: string, msg: WebSocketMe
         }
 
         const models: Model[] = [];
-        const channelModels = await storeMyChannelsForTeam(serverUrl, '', directChannels, memberships, true);
+
+        // orlu: 이벤트의 team_id(없으면 채널의 team_id)가 이 DM/GM의 팀이다. 빈 값이면 팀 없는 봇 DM.
+        const dmTeamId = msg.data.team_id || channels[0].team_id || '';
+        const channelModels = await storeMyChannelsForTeam(serverUrl, dmTeamId, directChannels, memberships, true);
         if (channelModels.models?.length) {
             models.push(...channelModels.models);
         }
-        const categoryModels = await addChannelToDefaultCategory(serverUrl, channels[0], true);
+        const categoryModels = await addChannelToDefaultCategory(serverUrl, {...channels[0], team_id: dmTeamId}, true);
         if (categoryModels.models?.length) {
             models.push(...categoryModels.models);
         }

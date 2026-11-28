@@ -411,13 +411,62 @@ describe('WebSocket Channel Actions', () => {
             expect(getCurrentUser).toHaveBeenCalled();
             expect(getTeammateNameDisplay).toHaveBeenCalled();
             expect(fetchMissingDirectChannelsInfo).toHaveBeenCalledWith(serverUrl, [channel], 'en', 'username', userId, true);
-            expect(storeMyChannelsForTeam).toHaveBeenCalledWith(serverUrl, '', [{}], [{}], true);
+            expect(storeMyChannelsForTeam).toHaveBeenCalledWith(serverUrl, teamId, [{}], [{}], true);
             expect(addChannelToDefaultCategory).toHaveBeenCalledWith(serverUrl, channel, true);
+        });
+
+        it('handleDirectAddedEvent stores team DM in its team category', async () => {
+            const dmChannel = {id: channelId, type: General.DM_CHANNEL, team_id: ''} as Channel;
+            msg.data = {teammate_id: userId, team_id: 'teamA'};
+            (EphemeralStore.creatingDMorGMTeammates as string[]) = [];
+            mockedGetChannelById.mockResolvedValue(undefined);
+            mockedFetchMyChannel.mockResolvedValue({channels: [dmChannel], memberships: [{} as any]});
+            (getCurrentUser as jest.Mock).mockResolvedValue({id: userId, locale: 'en'});
+            (getTeammateNameDisplay as jest.Mock).mockResolvedValue('username');
+            (fetchMissingDirectChannelsInfo as jest.Mock).mockResolvedValue({directChannels: [dmChannel], users: [{}]});
+            (storeMyChannelsForTeam as jest.Mock).mockResolvedValue({models: []});
+            (addChannelToDefaultCategory as jest.Mock).mockResolvedValue({models: []});
+
+            await handleDirectAddedEvent(serverUrl, msg);
+
+            expect(storeMyChannelsForTeam).toHaveBeenCalledWith(serverUrl, 'teamA', [dmChannel], [{}], true);
+            expect(addChannelToDefaultCategory).toHaveBeenCalledWith(serverUrl, expect.objectContaining({id: channelId, team_id: 'teamA'}), true);
+        });
+
+        it('handleDirectAddedEvent keeps a teamless bot DM teamless', async () => {
+            const dmChannel = {id: channelId, type: General.DM_CHANNEL, team_id: ''} as Channel;
+            msg.data = {teammate_id: userId, team_id: ''};
+            (EphemeralStore.creatingDMorGMTeammates as string[]) = [];
+            mockedGetChannelById.mockResolvedValue(undefined);
+            mockedFetchMyChannel.mockResolvedValue({channels: [dmChannel], memberships: [{} as any]});
+            (getCurrentUser as jest.Mock).mockResolvedValue({id: userId, locale: 'en'});
+            (getTeammateNameDisplay as jest.Mock).mockResolvedValue('username');
+            (fetchMissingDirectChannelsInfo as jest.Mock).mockResolvedValue({directChannels: [dmChannel], users: []});
+            (storeMyChannelsForTeam as jest.Mock).mockResolvedValue({models: []});
+            (addChannelToDefaultCategory as jest.Mock).mockResolvedValue({models: []});
+
+            await handleDirectAddedEvent(serverUrl, msg);
+
+            expect(storeMyChannelsForTeam).toHaveBeenCalledWith(serverUrl, '', [dmChannel], [{}], true);
+            expect(addChannelToDefaultCategory).toHaveBeenCalledWith(serverUrl, expect.objectContaining({team_id: ''}), true);
+        });
+
+        it('should handle direct added event - same teammates but another team than the one being created', async () => {
+            msg.data = {teammate_id: userId, team_id: 'teamB'};
+            (EphemeralStore.creatingDMorGMTeammates as string[]) = [userId];
+            (EphemeralStore as any).creatingDMorGMTeamId = 'teamA';
+            mockedGetChannelById.mockResolvedValue(channelModel);
+
+            await handleDirectAddedEvent(serverUrl, msg);
+
+            expect(getChannelById).toHaveBeenCalled();
+            (EphemeralStore as any).creatingDMorGMTeamId = '';
         });
 
         it('should handle direct added event - already adding DM', async () => {
             msg.data = {teammate_id: userId};
             (EphemeralStore.creatingDMorGMTeammates as string[]) = [userId];
+            (EphemeralStore as any).creatingDMorGMTeamId = '';
 
             await handleDirectAddedEvent(serverUrl, msg);
 

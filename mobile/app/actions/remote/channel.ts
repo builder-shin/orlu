@@ -871,6 +871,7 @@ export async function createDirectChannel(serverUrl: string, userId: string, dis
 
         const channelName = getDirectChannelName(currentUser.id, userId);
         const targetTeamId = teamId ?? await getCurrentTeamId(database) ?? '';
+        EphemeralStore.creatingDMorGMTeamId = targetTeamId;
         const channel = await getDirectOrGroupChannelByName(database, targetTeamId, channelName);
         if (channel) {
             openChannelIfNeeded(serverUrl, channel.id);
@@ -1011,6 +1012,7 @@ export async function createGroupChannel(serverUrl: string, userIds: string[], t
         }
 
         const targetTeamId = teamId ?? await getCurrentTeamId(database) ?? '';
+        EphemeralStore.creatingDMorGMTeamId = targetTeamId;
         const created = await client.createGroupChannel(userIds, targetTeamId || undefined);
 
         // Check the channel previous existency: if the channel already have

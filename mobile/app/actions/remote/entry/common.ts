@@ -270,8 +270,8 @@ export async function entryInitialChannelId(database: Database, requestedChannel
         return requestedChannelId;
     }
 
-    // DM or GMs don't care about changes in teams, so return directly
-    if (requestedChannel && isDMorGM(requestedChannel)) {
+    // orlu: teamless (bot) DMs don't care about changes in teams, so return directly. Team DMs/GMs belong to their own team.
+    if (requestedChannel && isDMorGM(requestedChannel) && (!requestedChannel.team_id || requestedChannel.team_id === initialTeamId)) {
         return requestedChannelId;
     }
 
