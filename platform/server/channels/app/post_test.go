@@ -7489,3 +7489,24 @@ func TestPostMutationsReadFromMaster(t *testing.T) {
 		require.Nil(t, appErr, "DeletePost must not depend on its caller having pinned the context")
 	})
 }
+
+func TestCreatePostMissingChannelRefusesReadOnlyTeamDM(t *testing.T) {
+	mainHelper.Parallel(t)
+	th := Setup(t).InitBasic(t)
+
+	dm, appErr := th.App.GetOrCreateDirectChannelInTeam(th.Context, th.BasicTeam.Id, th.BasicUser.Id, th.BasicUser2.Id)
+	require.Nil(t, appErr)
+	require.Equal(t, th.BasicTeam.Id, dm.TeamId)
+
+	_, _, appErr = th.App.CreatePostMissingChannel(th.Context, &model.Post{UserId: th.BasicUser.Id, ChannelId: dm.Id, Message: "before"}, true, true)
+	require.Nil(t, appErr)
+
+	// Slash command posts (/me, /echo, /groupmsg, command responses) go through here and
+	// must respect the read-only rule once BasicUser2 leaves the DM's team.
+	th.RemoveUserFromTeam(t, th.BasicUser2, th.BasicTeam)
+
+	_, _, appErr = th.App.CreatePostMissingChannel(th.Context, &model.Post{UserId: th.BasicUser.Id, ChannelId: dm.Id, Message: "after"}, true, true)
+	require.NotNil(t, appErr)
+	assert.Equal(t, "api.post.create_post.can_not_post_in_restricted_dm.error", appErr.Id)
+	assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
+}

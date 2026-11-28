@@ -119,6 +119,16 @@ func (a *App) CreatePostMissingChannelWithFlags(rctx request.CTX, post *model.Po
 		}
 	}
 
+	// Every caller is a user-typed slash command (/me, /echo, /groupmsg, command responses),
+	// so apply the read-only DM rule CreatePostAsUser enforces; plain CreatePost stays unrestricted.
+	restrictDM, appErr := a.CheckIfChannelIsRestrictedDM(rctx, channel)
+	if appErr != nil {
+		return nil, false, appErr
+	}
+	if restrictDM {
+		return nil, false, model.NewAppError("CreatePostMissingChannel", "api.post.create_post.can_not_post_in_restricted_dm.error", nil, "", http.StatusForbidden)
+	}
+
 	return a.CreatePost(rctx, post, channel, flags)
 }
 
