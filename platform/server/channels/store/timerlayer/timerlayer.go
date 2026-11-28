@@ -2142,6 +2142,22 @@ func (s *TimerLayerChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx req
 	return result, resultVar1, resultVar2, err
 }
 
+func (s *TimerLayerChannelStore) GetDirectOrGroupByName(teamID string, name string) (*model.Channel, error) {
+	start := time.Now()
+
+	result, err := s.ChannelStore.GetDirectOrGroupByName(teamID, name)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.GetDirectOrGroupByName", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerChannelStore) GetFileCount(channelID string) (int64, error) {
 	start := time.Now()
 

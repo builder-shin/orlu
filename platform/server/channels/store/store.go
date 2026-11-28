@@ -227,6 +227,8 @@ type ChannelStore interface {
 	PermanentDelete(rctx request.CTX, channelID string) error
 	PermanentDeleteByTeam(teamID string) error
 	GetByName(teamID string, name string, allowFromCache bool) (*model.Channel, error)
+	// GetDirectOrGroupByName finds a DM/GM by name in exactly teamID.
+	GetDirectOrGroupByName(teamID, name string) (*model.Channel, error)
 	GetByNames(teamID string, names []string, allowFromCache bool) ([]*model.Channel, error)
 	GetByNameIncludeDeleted(teamID string, name string, allowFromCache bool) (*model.Channel, error)
 	GetByNamesIncludeDeleted(teamID string, names []string, allowFromCache bool) ([]*model.Channel, error)

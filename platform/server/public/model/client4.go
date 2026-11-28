@@ -2939,6 +2939,27 @@ func (c *Client4) CreateGroupChannel(ctx context.Context, userIds []string) (*Ch
 	return DecodeJSONFromResponse[*Channel](r)
 }
 
+// CreateDirectChannelInTeam creates a direct message channel scoped to the given team.
+func (c *Client4) CreateDirectChannelInTeam(ctx context.Context, teamID, userId1, userId2 string) (*Channel, *Response, error) {
+	requestBody := []string{userId1, userId2}
+	r, err := c.doAPIPostJSONWithQuery(ctx, c.channelsRoute().Join("direct"), url.Values{"team_id": {teamID}}, requestBody)
+	if err != nil {
+		return nil, BuildResponse(r), err
+	}
+	defer closeBody(r)
+	return DecodeJSONFromResponse[*Channel](r)
+}
+
+// CreateGroupChannelInTeam creates a group message channel scoped to the given team.
+func (c *Client4) CreateGroupChannelInTeam(ctx context.Context, teamID string, userIds []string) (*Channel, *Response, error) {
+	r, err := c.doAPIPostJSONWithQuery(ctx, c.channelsRoute().Join("group"), url.Values{"team_id": {teamID}}, userIds)
+	if err != nil {
+		return nil, BuildResponse(r), err
+	}
+	defer closeBody(r)
+	return DecodeJSONFromResponse[*Channel](r)
+}
+
 // GetChannel returns a channel based on the provided channel id string.
 func (c *Client4) GetChannel(ctx context.Context, channelId string) (*Channel, *Response, error) {
 	r, err := c.doAPIGet(ctx, c.channelRoute(channelId), "")

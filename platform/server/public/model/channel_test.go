@@ -465,3 +465,9 @@ func TestChannelPatchAuditableIncludesDisableJoinLeaveMessages(t *testing.T) {
 	_, ok := m["disable_join_leave_messages"]
 	require.True(t, ok)
 }
+
+func TestWithTeamID(t *testing.T) {
+	c := &Channel{}
+	WithTeamID("teamid")(c)
+	require.Equal(t, "teamid", c.TeamId)
+}

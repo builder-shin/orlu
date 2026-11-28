@@ -101,6 +101,7 @@ func TestChannelStore(t *testing.T, rctx request.CTX, ss store.Store, s SqlStore
 	t.Run("Delete", func(t *testing.T) { testChannelStoreDelete(t, rctx, ss) })
 	t.Run("GetByName", func(t *testing.T) { testChannelStoreGetByName(t, rctx, ss) })
 	t.Run("GetByNames", func(t *testing.T) { testChannelStoreGetByNames(t, rctx, ss) })
+	t.Run("GetDirectOrGroupByName", func(t *testing.T) { testGetDirectOrGroupByName(t, rctx, ss) })
 	t.Run("GetByNamesIncludeDeleted", func(t *testing.T) { testChannelStoreGetByNamesIncludeDeleted(t, rctx, ss) })
 	t.Run("GetDeletedByName", func(t *testing.T) { testChannelStoreGetDeletedByName(t, rctx, ss) })
 	t.Run("GetDeleted", func(t *testing.T) { testChannelStoreGetDeleted(t, rctx, ss) })
@@ -916,7 +917,6 @@ func testGetChannelsWithTeamDataByIds(t *testing.T, rctx request.CTX, ss store.S
 	require.NoError(t, nErr)
 
 	c2 := model.Channel{}
-	c2.TeamId = t1.Id
 	c2.DisplayName = "Direct Name"
 	c2.Name = model.GetDMNameFromIds(NewTestID(), NewTestID())
 	c2.Type = model.ChannelTypeDirect
@@ -1124,6 +1124,41 @@ func testChannelStoreGetByName(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	_, err = ss.Channel().GetByName(o1.TeamId, o1.Name, false)
 	require.Error(t, err, "Deleted channel should not be returned by GetByName()")
+}
+
+func testGetDirectOrGroupByName(t *testing.T, rctx request.CTX, ss store.Store) {
+	u1 := &model.User{Id: model.NewId()}
+	u2 := &model.User{Id: model.NewId()}
+	teamA, teamB := model.NewId(), model.NewId()
+
+	chA, err := ss.Channel().CreateDirectChannel(rctx, u1, u2, model.WithTeamID(teamA))
+	require.NoError(t, err)
+	chB, err := ss.Channel().CreateDirectChannel(rctx, u1, u2, model.WithTeamID(teamB))
+	require.NoError(t, err)
+	require.NotEqual(t, chA.Id, chB.Id)
+	require.Equal(t, teamA, chA.TeamId)
+
+	name := model.GetDMNameFromIds(u1.Id, u2.Id)
+	got, err := ss.Channel().GetDirectOrGroupByName(teamA, name)
+	require.NoError(t, err)
+	require.Equal(t, chA.Id, got.Id)
+	got, err = ss.Channel().GetDirectOrGroupByName(teamB, name)
+	require.NoError(t, err)
+	require.Equal(t, chB.Id, got.Id)
+
+	_, err = ss.Channel().GetDirectOrGroupByName("", name)
+	var nfErr *store.ErrNotFound
+	require.ErrorAs(t, err, &nfErr)
+
+	chNone, err := ss.Channel().CreateDirectChannel(rctx, u1, u2)
+	require.NoError(t, err)
+	require.Equal(t, "", chNone.TeamId)
+	got, err = ss.Channel().GetDirectOrGroupByName(teamA, name)
+	require.NoError(t, err)
+	require.Equal(t, chA.Id, got.Id)
+	got, err = ss.Channel().GetDirectOrGroupByName("", name)
+	require.NoError(t, err)
+	require.Equal(t, chNone.Id, got.Id)
 }
 
 func testChannelStoreGetByNames(t *testing.T, rctx request.CTX, ss store.Store) {

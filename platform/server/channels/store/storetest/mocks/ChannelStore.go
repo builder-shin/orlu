@@ -1404,6 +1404,36 @@ func (_m *ChannelStore) GetDirectMessagesWithUnreadAndMentions(rctx request.CTX,
 	return r0, r1, r2, r3
 }
 
+// GetDirectOrGroupByName provides a mock function with given fields: teamID, name
+func (_m *ChannelStore) GetDirectOrGroupByName(teamID string, name string) (*model.Channel, error) {
+	ret := _m.Called(teamID, name)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetDirectOrGroupByName")
+	}
+
+	var r0 *model.Channel
+	var r1 error
+	if rf, ok := ret.Get(0).(func(string, string) (*model.Channel, error)); ok {
+		return rf(teamID, name)
+	}
+	if rf, ok := ret.Get(0).(func(string, string) *model.Channel); ok {
+		r0 = rf(teamID, name)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.Channel)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(string, string) error); ok {
+		r1 = rf(teamID, name)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // GetFileCount provides a mock function with given fields: channelID
 func (_m *ChannelStore) GetFileCount(channelID string) (int64, error) {
 	ret := _m.Called(channelID)

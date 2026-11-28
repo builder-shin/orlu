@@ -730,7 +730,6 @@ func (s SqlChannelStore) SaveDirectChannel(rctx request.CTX, directChannel *mode
 	}
 	defer finalizeTransactionX(transaction, &err)
 
-	directChannel.TeamId = ""
 	newChannel, err := s.saveChannelT(transaction, directChannel, 0)
 	if err != nil {
 		return newChannel, err
@@ -1716,6 +1715,24 @@ func (s SqlChannelStore) getByName(teamId string, name string, includeDeleted bo
 		return nil, errors.Wrapf(err, "failed to find channel with TeamId=%s and Name=%s", teamId, name)
 	}
 
+	return &channel, nil
+}
+
+// GetDirectOrGroupByName finds a DM/GM by name in exactly the given team (no fallback to the empty team).
+func (s SqlChannelStore) GetDirectOrGroupByName(teamID, name string) (*model.Channel, error) {
+	channel := model.Channel{}
+	query := s.tableSelectQuery.Where(sq.Eq{
+		"Name":     name,
+		"TeamId":   teamID,
+		"Type":     []model.ChannelType{model.ChannelTypeDirect, model.ChannelTypeGroup},
+		"DeleteAt": 0,
+	})
+	if err := s.GetReplica().GetBuilder(&channel, query); err != nil {
+		if err == sql.ErrNoRows {
+			return nil, store.NewErrNotFound("Channel", fmt.Sprintf("TeamId=%s&Name=%s", teamID, name))
+		}
+		return nil, errors.Wrapf(err, "failed to find direct or group channel with TeamId=%s and Name=%s", teamID, name)
+	}
 	return &channel, nil
 }
 

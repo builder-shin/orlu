@@ -322,6 +322,13 @@ func WithID(ID string) ChannelOption {
 	}
 }
 
+// WithTeamID sets the team a direct or group channel belongs to.
+func WithTeamID(teamID string) ChannelOption {
+	return func(channel *Channel) {
+		channel.TeamId = teamID
+	}
+}
+
 func (o *Channel) DeepCopy() *Channel {
 	cCopy := *o
 	if cCopy.SchemeId != nil {
