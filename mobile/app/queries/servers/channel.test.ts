@@ -71,7 +71,7 @@ import {prepareChannels,
     observeIsChannelAutotranslated,
 } from './channel';
 import {queryRoles} from './role';
-import {getCurrentChannelId, observeCurrentChannelId, observeCurrentUserId} from './system';
+import {getCurrentChannelId, observeCurrentChannelId, observeCurrentTeamId, observeCurrentUserId} from './system';
 import {observeTeammateNameDisplay} from './user';
 
 import type ChannelModel from '@typings/database/models/servers/channel';
@@ -87,6 +87,7 @@ jest.mock('./system', () => {
         getCurrentChannelId: jest.fn(),
         observeCurrentChannelId: jest.fn(),
         observeCurrentUserId: jest.fn(),
+        observeCurrentTeamId: jest.fn(),
     };
 });
 jest.mock('./user');
@@ -1477,6 +1478,7 @@ describe('Channel Observations', () => {
         const mockCurrentUserId = 'user_id';
         const mockChannels = [TestHelper.fakeMyChannelModel({id: 'channel1'})];
         jest.mocked(observeCurrentUserId).mockReturnValue(of$(mockCurrentUserId));
+        jest.mocked(observeCurrentTeamId).mockReturnValue(of$('team_id'));
         mockQuery.mockReturnValue({
             observe: jest.fn().mockReturnValue(of$(mockChannels)),
         });
@@ -1486,6 +1488,18 @@ describe('Channel Observations', () => {
         result.subscribe((value) => {
             expect(value).toEqual(mockChannels);
         });
+    });
+
+    it('observeDirectChannelsByTerm returns current team DMs', () => {
+        jest.mocked(observeCurrentUserId).mockReturnValue(of$('user_id'));
+        jest.mocked(observeCurrentTeamId).mockReturnValue(of$('team1'));
+        mockQuery.mockReturnValue({observe: jest.fn().mockReturnValue(of$([]))});
+
+        observeDirectChannelsByTerm(database, 'alice').subscribe();
+
+        const sql = (mockQuery.mock.calls[0][0] as {sql: string}).sql;
+        expect(sql).toContain("c.team_id IN ('team1','')");
+        expect(sql).not.toContain("c.team_id=''");
     });
 
     it('should observe not direct channels by term', () => {

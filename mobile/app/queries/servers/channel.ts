@@ -17,7 +17,7 @@ import {isSystemAdmin} from '@utils/user';
 
 import {prepareDeletePost} from './post';
 import {queryRoles} from './role';
-import {observeCurrentChannelId, getCurrentChannelId, observeCurrentUserId, observeConfigBooleanValue} from './system';
+import {observeCurrentChannelId, getCurrentChannelId, observeCurrentTeamId, observeCurrentUserId, observeConfigBooleanValue} from './system';
 import {observeCurrentUser, observeTeammateNameDisplay} from './user';
 
 import type ServerDataOperator from '@database/operator/server_data_operator';
@@ -633,12 +633,12 @@ export const observeDirectChannelsByTerm = (database: Database, term: string, ta
         username = `u.username LIKE '%${value}%' AND u.username NOT LIKE '${value}%'`;
         displayname = `(c.display_name LIKE '%${value}%' AND c.display_name NOT LIKE '${value}%')`;
     }
-    const currentUserId = observeCurrentUserId(database);
-    return currentUserId.pipe(
-        switchMap((uId) => {
+    // orlu: DM/GM은 팀에 속한다. 현재 팀의 개인 메시지와 팀 없는 봇 DM만 찾는다.
+    return combineLatest([observeCurrentUserId(database), observeCurrentTeamId(database)]).pipe(
+        switchMap(([uId, teamId]) => {
             return database.get<MyChannelModel>(MY_CHANNEL).query(
                 Q.unsafeSqlQuery(`SELECT DISTINCT my.* FROM ${MY_CHANNEL} my
-                INNER JOIN ${CHANNEL} c ON c.id=my.id AND c.team_id='' AND c.delete_at=0 ${onlyDMs}
+                INNER JOIN ${CHANNEL} c ON c.id=my.id AND c.team_id IN ('${teamId}','') AND c.type IN ('D','G') AND c.delete_at=0 ${onlyDMs}
                 INNER JOIN ${CHANNEL_MEMBERSHIP} cm ON cm.channel_id=my.id
                 LEFT JOIN ${USER} u ON u.id=cm.user_id AND (CASE WHEN c.type = 'D' THEN cm.user_id != '${uId}' ELSE 1 END)
                 WHERE ${displayname} OR CASE WHEN c.type = 'G' THEN 0 ELSE ${username} END
@@ -700,7 +700,7 @@ export const observeJoinedChannelsByTerm = (database: Database, term: string, ta
     }
     return database.get<MyChannelModel>(MY_CHANNEL).query(
         Q.unsafeSqlQuery(`SELECT DISTINCT my.* FROM ${MY_CHANNEL} my
-        INNER JOIN ${CHANNEL} c ON c.id=my.id AND c.delete_at=0 AND c.team_id !='' AND ${displayname}
+        INNER JOIN ${CHANNEL} c ON c.id=my.id AND c.delete_at=0 AND c.type NOT IN ('D','G') AND ${displayname}
         ORDER BY my.last_viewed_at DESC
         LIMIT ${take}`),
     ).observe();
@@ -716,7 +716,7 @@ export const observeArchiveChannelsByTerm = (database: Database, term: string, t
     return database.get<MyChannelModel>(MY_CHANNEL).query(
         Q.on(CHANNEL, Q.and(
             Q.where('delete_at', Q.gt(0)),
-            Q.where('team_id', Q.notEq('')),
+            Q.where('type', Q.notIn([General.DM_CHANNEL, General.GM_CHANNEL])),
             Q.where('display_name', Q.like(displayname)),
         )),
         Q.sortBy('last_viewed_at'),

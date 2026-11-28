@@ -84,8 +84,9 @@ export async function addChannelToDefaultCategory(serverUrl: string, channel: Ch
         const categoriesWithChannels: CategoryWithChannels[] = [];
 
         if (isDMorGM(channel)) {
-            const allTeamIds = await queryMyTeams(database).fetchIds();
-            const categories = await queryCategoriesByTeamIds(database, allTeamIds).fetch();
+            // orlu: 팀 DM/GM은 그 팀의 개인 메시지 카테고리에만, 팀 없는 봇 DM은 모든 팀에 넣는다.
+            const teamIds = teamId ? [teamId] : await queryMyTeams(database).fetchIds();
+            const categories = await queryCategoriesByTeamIds(database, teamIds).fetch();
             const channelCategories = categories.filter((c) => c.type === DMS_CATEGORY);
             for await (const cc of channelCategories) {
                 const cwc = await cc.toCategoryWithChannels();

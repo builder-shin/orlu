@@ -1,21 +1,19 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {Q, type Model} from '@nozbe/watermelondb';
 import {chunk} from 'lodash';
 import {DeviceEventEmitter} from 'react-native';
 
 import {removeUserFromTeam as localRemoveUserFromTeam} from '@actions/local/team';
 import {fetchScheduledPosts} from '@actions/remote/scheduled_post';
 import {PER_PAGE_DEFAULT} from '@client/rest/constants';
-import {Events, General} from '@constants';
-import {MM_TABLES} from '@constants/database';
+import {Events} from '@constants';
 import DatabaseManager from '@database/manager';
 import {removeDuplicatesModels} from '@helpers/database';
 import NetworkManager from '@managers/network_manager';
 import {getActiveServerUrl} from '@queries/app/servers';
 import {prepareCategoriesAndCategoriesChannels} from '@queries/servers/categories';
-import {prepareMyChannelsForTeam, getDefaultChannelForTeam, queryChannelsByTypes} from '@queries/servers/channel';
+import {prepareMyChannelsForTeam, getDefaultChannelForTeam} from '@queries/servers/channel';
 import {prepareCommonSystemValues, getCurrentTeamId, getCurrentUserId} from '@queries/servers/system';
 import {addTeamToTeamHistory, prepareDeleteTeam, prepareMyTeams, getNthLastChannelFromTeam, queryTeamsById, getLastTeam, getTeamById, removeTeamFromTeamHistory} from '@queries/servers/team';
 import {navigateToRoot} from '@screens/navigation';
@@ -24,7 +22,6 @@ import {setTeamLoading} from '@store/team_load_store';
 import {getFullErrorMessage} from '@utils/errors';
 import {isTablet} from '@utils/helpers';
 import {logDebug} from '@utils/log';
-import {getUserIdFromChannelName} from '@utils/user';
 
 import {fetchMyChannelsForTeam, switchToChannelById} from './channel';
 import {fetchGroupsForTeamIfConstrained} from './groups';
@@ -34,8 +31,7 @@ import {forceLogoutIfNecessary} from './session';
 import {syncThreadsIfNeeded} from './thread';
 
 import type {Client} from '@client/rest';
-import type ChannelMembershipModel from '@typings/database/models/servers/channel_membership';
-import type TeamMembershipModel from '@typings/database/models/servers/team_membership';
+import type {Model} from '@nozbe/watermelondb';
 
 export type MyTeamsRequest = {
     teams?: Team[];
@@ -536,55 +532,3 @@ export const buildTeamIconUrl = (serverUrl: string, teamId: string, timestamp = 
         return '';
     }
 };
-
-// orlu: 개인 메시지 목록을 팀별로 거르려면(utils/categories의 filterDMsOutsideTeam) DM/GM 상대가 이 팀 멤버인지 알아야 한다.
-// 상대들의 팀 멤버십만 받아 저장하고, 팀을 떠난 사람의 기록은 지운다.
-export async function fetchTeamMembersOfDirectChannels(serverUrl: string, teamId: string) {
-    try {
-        const client = NetworkManager.getClient(serverUrl);
-        const {database, operator} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
-        const currentUserId = await getCurrentUserId(database);
-        const channels = await queryChannelsByTypes(database, [General.DM_CHANNEL, General.GM_CHANNEL]).fetch();
-
-        const userIds = new Set<string>();
-        const gmIds: string[] = [];
-        for (const channel of channels) {
-            if (channel.type === General.DM_CHANNEL) {
-                userIds.add(getUserIdFromChannelName(currentUserId, channel.name));
-            } else {
-                gmIds.push(channel.id);
-            }
-        }
-        if (gmIds.length) {
-            const gmMembers = await database.get<ChannelMembershipModel>(MM_TABLES.SERVER.CHANNEL_MEMBERSHIP).query(Q.where('channel_id', Q.oneOf(gmIds))).fetch();
-            gmMembers.forEach((m) => userIds.add(m.userId));
-        }
-        userIds.delete(currentUserId);
-        if (!userIds.size) {
-            logDebug('fetchTeamMembersOfDirectChannels: no direct channel members');
-            return {};
-        }
-
-        const ids = Array.from(userIds);
-        const members = (await client.getTeamMembersByIds(teamId, ids)).filter((m) => !m.delete_at);
-        const activeIds = new Set(members.map((m) => m.user_id));
-
-        const existing = await database.get<TeamMembershipModel>(MM_TABLES.SERVER.TEAM_MEMBERSHIP).query(
-            Q.where('team_id', teamId),
-            Q.where('user_id', Q.oneOf(ids)),
-        ).fetch();
-        const models: Model[] = existing.filter((m) => !activeIds.has(m.userId)).map((m) => m.prepareDestroyPermanently());
-        if (members.length) {
-            models.push(...await operator.handleTeamMemberships({teamMemberships: members, prepareRecordsOnly: true}));
-        }
-        if (models.length) {
-            await operator.batchRecords(models, 'fetchTeamMembersOfDirectChannels');
-        }
-
-        return {};
-    } catch (error) {
-        logDebug('error on fetchTeamMembersOfDirectChannels', getFullErrorMessage(error));
-        forceLogoutIfNecessary(serverUrl, error);
-        return {error};
-    }
-}

@@ -5,7 +5,7 @@ import {Database, Q, Query} from '@nozbe/watermelondb';
 import {combineLatest, of as of$, Observable} from 'rxjs';
 import {map, switchMap, distinctUntilChanged} from 'rxjs/operators';
 
-import {Config} from '@constants';
+import {Config, General} from '@constants';
 import {MM_TABLES} from '@constants/database';
 import {PostTypes} from '@constants/post';
 import {processIsCRTAllowed, processIsCRTEnabled} from '@utils/thread';
@@ -266,10 +266,11 @@ export const queryThreads = (database: Database, {
         } else {
             channelCondition.push(Q.where('team_id', teamId));
         }
-    } else if (!includeDmGm) {
-        // fetching all threads from all teams
-        // excluding DM/GM channels
-        channelCondition.push(Q.where('team_id', Q.notEq('')));
+    }
+
+    // orlu: 팀 DM/GM도 team_id가 있으므로 팀 없음 여부가 아니라 채널 종류로 거른다.
+    if (!includeDmGm) {
+        channelCondition.push(Q.where('type', Q.notIn([General.DM_CHANNEL, General.GM_CHANNEL])));
     }
 
     query.push(

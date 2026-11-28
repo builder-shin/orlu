@@ -12,7 +12,7 @@ import {
     isUnreadChannel,
     filterArchivedChannels,
     filterAutoclosedDMs,
-    filterDMsOutsideTeam,
+    filterDMsInOtherTeams,
     filterManuallyClosedDms,
     sortChannels,
     getUnreadIds,
@@ -20,6 +20,7 @@ import {
 } from './categories';
 
 import type {ServerDatabase} from '@typings/database/database';
+import type ChannelModel from '@typings/database/models/servers/channel';
 import type UserModel from '@typings/database/models/servers/user';
 
 describe('Categories utils', () => {
@@ -669,44 +670,31 @@ describe('Categories utils', () => {
     });
 });
 
-describe('filterDMsOutsideTeam', () => {
-    const me = 'me';
-    const cwm = (id: string, type: string, name = '', isUnread = false) => ({
-        channel: {id, type, name},
-        myChannel: {id, isUnread, mentionsCount: 0},
-        sortOrder: 0,
-    }) as unknown as ChannelWithMyChannel;
+describe('filterDMsInOtherTeams', () => {
+    const ch = (id: string, type: string, teamId: string) => ({id, type, teamId}) as unknown as ChannelModel;
+    const dmCurrent = ch('dmCurrent', 'D', 'team1');
+    const dmOther = ch('dmOther', 'D', 'team2');
+    const gmOther = ch('gmOther', 'G', 'team2');
+    const gmCurrent = ch('gmCurrent', 'G', 'team1');
+    const botDm = ch('botDm', 'D', '');
+    const open = ch('open', 'O', 'team1');
+    const openOther = ch('openOther', 'O', 'team2');
 
-    const dmTeammate = cwm('dmTeammate', 'D', `${me}__teammate`);
-    const dmOutsider = cwm('dmOutsider', 'D', `${me}__outsider`);
-    const dmBot = cwm('dmBot', 'D', `${me}__bot`);
-    const gmMixed = cwm('gmMixed', 'G');
-    const gmOutside = cwm('gmOutside', 'G');
-    const gmUnknown = cwm('gmUnknown', 'G');
-    const open = cwm('open', 'O', 'town-square');
-    const all = [dmTeammate, dmOutsider, dmBot, gmMixed, gmOutside, gmUnknown, open];
-
-    const visibility = {
-        visibleUserIds: new Set([me, 'teammate', 'bot']),
-        gmMembers: new Map([
-            ['gmMixed', [me, 'teammate', 'outsider']],
-            ['gmOutside', [me, 'outsider', 'outsider2']],
-        ]),
-    };
-
-    it('should hide DMs and GMs with no member of the current team', () => {
-        const result = filterDMsOutsideTeam('direct_messages', all, visibility, me, '', {});
-        expect(result.map((c) => c.channel.id)).toEqual(['dmTeammate', 'dmBot', 'gmMixed', 'gmUnknown', 'open']);
+    it('hides DMs and GMs of other teams, keeping current team and teamless bot DMs', () => {
+        const result = filterDMsInOtherTeams([dmCurrent, dmOther, gmOther, gmCurrent, botDm, open], 'team1');
+        expect(result.map((c) => c.id)).toEqual(['dmCurrent', 'gmCurrent', 'botDm', 'open']);
     });
 
-    it('should keep unread and current channels outside the team', () => {
-        const unread = cwm('dmOutsider', 'D', `${me}__outsider`, true);
-        const result = filterDMsOutsideTeam('favorites', [unread, gmOutside], visibility, me, 'gmOutside', {});
-        expect(result.map((c) => c.channel.id)).toEqual(['dmOutsider', 'gmOutside']);
+    it('hides other team DM even if unread', () => {
+        const unread = {...dmOther, id: 'dmOtherUnread', unread: true} as unknown as ChannelModel;
+        expect(filterDMsInOtherTeams([unread], 'team1')).toEqual([]);
     });
 
-    it('should not filter custom categories or when DMs are not restricted', () => {
-        expect(filterDMsOutsideTeam('custom', all, visibility, me, '', {})).toBe(all);
-        expect(filterDMsOutsideTeam('direct_messages', all, undefined, me, '', {})).toBe(all);
+    it('keeps teamless bot DM', () => {
+        expect(filterDMsInOtherTeams([botDm], 'team1')).toEqual([botDm]);
+    });
+
+    it('does not touch non DM channels of other teams', () => {
+        expect(filterDMsInOtherTeams([openOther], 'team1')).toEqual([openOther]);
     });
 });

@@ -43,7 +43,8 @@ export function observePermissionForChannel(database: Database, channel: Channel
         return of$(defaultValue);
     }
     const myChannelRoles = observeMyChannelRoles(database, channel.id);
-    const myTeamRoles = channel.teamId ? observeMyTeamRoles(database, channel.teamId) : of$(undefined);
+    // orlu: DM/GM은 team_id가 있어도 팀 역할을 쓰지 않는다.
+    const myTeamRoles = channel.teamId && !isDMorGM(channel) ? observeMyTeamRoles(database, channel.teamId) : of$(undefined);
 
     return combineLatest([myChannelRoles, myTeamRoles]).pipe(switchMap(([mc, mt]) => {
         const rolesArray = [...user.roles.split(' ')];

@@ -5,6 +5,7 @@ import {Database, Q} from '@nozbe/watermelondb';
 import {combineLatest, of as of$} from 'rxjs';
 import {switchMap, distinctUntilChanged} from 'rxjs/operators';
 
+import {General} from '@constants';
 import {MM_TABLES} from '@constants/database';
 
 import {getConfigValue, getLicense, observeConfigBooleanValue, observeLicense} from './system';
@@ -14,14 +15,14 @@ const {SERVER: {CHANNEL, SCHEDULED_POST}} = MM_TABLES;
 
 export const queryScheduledPostsForTeam = (database: Database, teamId: string, includeDirectChannelPosts?: boolean) => {
     return database.get<ScheduledPostModel>(SCHEDULED_POST).query(
-        Q.on(CHANNEL,
-            Q.or(
-                Q.where('team_id', teamId),
-                ...(includeDirectChannelPosts ? [
-                    Q.where('team_id', ''), // Direct messages
-                ] : []),
-            ),
-        ),
+        // 팀 DM/GM은 team_id가 팀이고, 팀 없는 봇 DM은 team_id가 ''이다.
+        Q.on(CHANNEL, includeDirectChannelPosts ? Q.or(
+            Q.where('team_id', teamId),
+            Q.where('team_id', ''),
+        ) : Q.and(
+            Q.where('team_id', teamId),
+            Q.where('type', Q.notIn([General.DM_CHANNEL, General.GM_CHANNEL])),
+        )),
         Q.sortBy('scheduled_at', Q.asc),
     );
 };

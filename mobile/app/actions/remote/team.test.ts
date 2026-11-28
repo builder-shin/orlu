@@ -4,7 +4,7 @@
 /* eslint-disable max-lines */
 
 import {PER_PAGE_DEFAULT} from '@client/rest/constants';
-import {MM_TABLES, SYSTEM_IDENTIFIERS} from '@constants/database';
+import {SYSTEM_IDENTIFIERS} from '@constants/database';
 import DatabaseManager from '@database/manager';
 import NetworkManager from '@managers/network_manager';
 import {getActiveServerUrl} from '@queries/app/servers';
@@ -31,7 +31,6 @@ import {
     getTeamMembersByIds,
     buildTeamIconUrl,
     fetchTeamsThreads,
-    fetchTeamMembersOfDirectChannels,
 } from './team';
 
 jest.mock('./scheduled_post', () => ({
@@ -39,7 +38,6 @@ jest.mock('./scheduled_post', () => ({
 }));
 
 import type ServerDataOperator from '@database/operator/server_data_operator';
-import type TeamMembershipModel from '@typings/database/models/servers/team_membership';
 
 const serverUrl = 'baseHandler.test.com';
 let operator: ServerDataOperator;
@@ -496,26 +494,5 @@ describe('teams', () => {
     it('buildTeamIconUrl - base case', async () => {
         const url = await buildTeamIconUrl(serverUrl, teamId);
         expect(url).toBeDefined();
-    });
-});
-
-describe('fetchTeamMembersOfDirectChannels', () => {
-    it('should store team memberships of DM partners and remove stale ones', async () => {
-        const {database} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
-        await operator.handleSystem({systems: [{id: SYSTEM_IDENTIFIERS.CURRENT_USER_ID, value: user.id}], prepareRecordsOnly: false});
-        await operator.handleChannel({channels: [
-            {id: 'dm1', name: `${user.id}__inteam`, type: 'D', team_id: '', display_name: '', delete_at: 0} as Channel,
-            {id: 'dm2', name: `${user.id}__left`, type: 'D', team_id: '', display_name: '', delete_at: 0} as Channel,
-        ],
-        prepareRecordsOnly: false});
-        await operator.handleTeamMemberships({teamMemberships: [{team_id: teamId, user_id: 'left', roles: ''} as TeamMembership], prepareRecordsOnly: false});
-        mockClient.getTeamMembersByIds.mockImplementationOnce((id: string) => [{id: `inteam-${id}`, user_id: 'inteam', team_id: id, roles: ''}]);
-
-        const result = await fetchTeamMembersOfDirectChannels(serverUrl, teamId);
-
-        expect(result.error).toBeUndefined();
-        expect(mockClient.getTeamMembersByIds).toHaveBeenLastCalledWith(teamId, expect.arrayContaining(['inteam', 'left']));
-        const members = await database.get<TeamMembershipModel>(MM_TABLES.SERVER.TEAM_MEMBERSHIP).query().fetch();
-        expect(members.map((m) => m.userId)).toEqual(['inteam']);
     });
 });
