@@ -451,6 +451,17 @@ describe('WebSocket Channel Actions', () => {
             expect(addChannelToDefaultCategory).toHaveBeenCalledWith(serverUrl, expect.objectContaining({team_id: ''}), true);
         });
 
+        it('should ignore the teamless direct added event of a bot DM being created', async () => {
+            msg.data = {teammate_id: userId, team_id: ''};
+            (EphemeralStore.creatingDMorGMTeammates as string[]) = [userId];
+            (EphemeralStore as any).creatingDMorGMTeamId = 'team1';
+
+            await handleDirectAddedEvent(serverUrl, msg);
+
+            expect(getChannelById).not.toHaveBeenCalled();
+            (EphemeralStore as any).creatingDMorGMTeamId = '';
+        });
+
         it('should handle direct added event - same teammates but another team than the one being created', async () => {
             msg.data = {teammate_id: userId, team_id: 'teamB'};
             (EphemeralStore.creatingDMorGMTeammates as string[]) = [userId];

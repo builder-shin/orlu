@@ -253,7 +253,7 @@ export async function handleDirectAddedEvent(serverUrl: string, msg: WebSocketMe
             const usersSet = new Set(userList);
             const creatingTeamId = EphemeralStore.creatingDMorGMTeamId;
             const eventTeamId = msg.data.team_id || '';
-            if (EphemeralStore.creatingDMorGMTeammates.every((v) => usersSet.has(v)) && (!creatingTeamId || creatingTeamId === eventTeamId)) {
+            if (EphemeralStore.creatingDMorGMTeammates.every((v) => usersSet.has(v)) && (!creatingTeamId || !eventTeamId || creatingTeamId === eventTeamId)) {
                 return; // We are adding this channel
             }
         }

@@ -862,6 +862,7 @@ export async function joinIfNeededAndSwitchToChannel(
 export async function createDirectChannel(serverUrl: string, userId: string, displayName = '', teamId?: string) {
     try {
         EphemeralStore.creatingDMorGMTeammates = [userId];
+        EphemeralStore.creatingDMorGMTeamId = teamId ?? '';
         const {database, operator} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const client = NetworkManager.getClient(serverUrl);
         const currentUser = await getCurrentUser(database);
@@ -939,11 +940,13 @@ export async function createDirectChannel(serverUrl: string, userId: string, dis
 
         await operator.batchRecords(models, 'createDirectChannel');
         EphemeralStore.creatingDMorGMTeammates = [];
+        EphemeralStore.creatingDMorGMTeamId = '';
         fetchRolesIfNeeded(serverUrl, member.roles.split(' '));
         return {data: created};
     } catch (error) {
         logDebug('error on createDirectChannel', getFullErrorMessage(error));
         EphemeralStore.creatingDMorGMTeammates = [];
+        EphemeralStore.creatingDMorGMTeamId = '';
         forceLogoutIfNecessary(serverUrl, error);
         return {error};
     }
@@ -1004,6 +1007,7 @@ export async function fetchArchivedChannels(serverUrl: string, teamId: string, p
 export async function createGroupChannel(serverUrl: string, userIds: string[], teamId?: string) {
     try {
         EphemeralStore.creatingDMorGMTeammates = userIds;
+        EphemeralStore.creatingDMorGMTeamId = teamId ?? '';
         const client = NetworkManager.getClient(serverUrl);
         const {operator, database} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const currentUser = await getCurrentUser(database);
@@ -1071,11 +1075,13 @@ export async function createGroupChannel(serverUrl: string, userIds: string[], t
             }
         }
         EphemeralStore.creatingDMorGMTeammates = [];
+        EphemeralStore.creatingDMorGMTeamId = '';
         fetchRolesIfNeeded(serverUrl, member.roles.split(' '));
         return {data: created};
     } catch (error) {
         logDebug('error on createGroupChannel', getFullErrorMessage(error));
         EphemeralStore.creatingDMorGMTeammates = [];
+        EphemeralStore.creatingDMorGMTeamId = '';
         forceLogoutIfNecessary(serverUrl, error);
         return {error};
     }
