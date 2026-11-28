@@ -4,7 +4,7 @@
 import {withDatabase, withObservables} from '@nozbe/watermelondb/react';
 import React from 'react';
 import {combineLatest, of as of$} from 'rxjs';
-import {filter, switchMap} from 'rxjs/operators';
+import {distinctUntilChanged, filter, switchMap} from 'rxjs/operators';
 
 import {General, Permissions} from '@constants';
 import {observeChannel, observeIsReadOnlyChannel} from '@queries/servers/channel';
@@ -57,6 +57,11 @@ const enhanced = withObservables(['channelId', 'rootId', 'channelIsArchived'], (
 
     const channelIsReadOnly = observeIsReadOnlyChannel(database, ownProps.channelId);
 
+    const channelTeamId = channel.pipe(
+        switchMap((c) => of$(c && (c.type === General.DM_CHANNEL || c.type === General.GM_CHANNEL) ? c.teamId : '')),
+        distinctUntilChanged(),
+    );
+
     const deactivatedChannel = combineLatest([currentUser, channel]).pipe(
         switchMap(([u, c]) => {
             if (!u || !c) {
@@ -79,6 +84,7 @@ const enhanced = withObservables(['channelId', 'rootId', 'channelIsArchived'], (
         canPost,
         channelIsArchived,
         channelIsReadOnly,
+        channelTeamId,
         deactivatedChannel,
         files,
         message,

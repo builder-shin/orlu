@@ -1012,6 +1012,7 @@
   "mobile.post.delete_title": "메시지 삭제",
   "mobile.post.failed_delete": "메시지 삭제",
   "mobile.post.failed_retry": "다시 시도",
+  "mobile.post_draft.restricted_dm.left_team": "이 대화의 참여자가 팀을 떠나 새 메시지를 보낼 수 없습니다.",
   "mobile.post_info.copy_text": "텍스트 복사",
   "mobile.post_info.mark_unread": "읽지 않음으로 표시",
   "mobile.post_info.pin": "채널에 고정",

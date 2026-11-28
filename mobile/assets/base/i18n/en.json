@@ -1006,6 +1006,7 @@
   "mobile.permission_denied_dismiss": "Don't Allow",
   "mobile.permission_denied_retry": "Settings",
   "mobile.playbook.create_checklist": "Create Checklist",
+  "mobile.post_draft.restricted_dm.left_team": "A member of this conversation has left this team. New messages cannot be posted.",
   "mobile.post_info.copy_text": "Copy Text",
   "mobile.post_info.mark_unread": "Mark as Unread",
   "mobile.post_info.pin": "Pin to Channel",
