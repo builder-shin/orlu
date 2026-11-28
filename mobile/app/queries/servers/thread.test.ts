@@ -156,7 +156,7 @@ describe('queryThreads with team DMs', () => {
     });
 
     it('excludes DMs when they are not included', async () => {
-        expect(await ids({teamId: 'team1'})).toEqual(['root_open1']);
+        expect(await ids({teamId: 'team1'})).toEqual(['root_dm_team1', 'root_open1']);
         expect(await ids({})).toEqual(['root_open1']);
     });
 });

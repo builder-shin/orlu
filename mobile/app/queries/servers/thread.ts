@@ -268,8 +268,8 @@ export const queryThreads = (database: Database, {
         }
     }
 
-    // orlu: 팀 DM/GM도 team_id가 있으므로 팀 없음 여부가 아니라 채널 종류로 거른다.
-    if (!includeDmGm) {
+    // orlu: 팀을 지정하면 team_id만으로 팀 DM/GM은 포함하고 봇 DM은 빠진다. 팀이 없을 때만 종류로 거른다.
+    if (!teamId && !includeDmGm) {
         channelCondition.push(Q.where('type', Q.notIn([General.DM_CHANNEL, General.GM_CHANNEL])));
     }
 
