@@ -598,6 +598,10 @@ func (a *App) CreateIncomingWebhookForChannel(creatorId string, channel *model.C
 
 	hook.UserId = creatorId
 	hook.TeamId = channel.TeamId
+	if channel.IsGroupOrDirect() {
+		// DMs/GMs now carry a team id, but incoming webhooks are still not allowed on them.
+		hook.TeamId = ""
+	}
 
 	if !*a.Config().ServiceSettings.EnablePostUsernameOverride {
 		hook.Username = ""

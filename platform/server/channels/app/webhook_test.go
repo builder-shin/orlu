@@ -639,7 +639,7 @@ func TestCreateIncomingWebhookForChannel(t *testing.T) {
 
 		directChannel, appErr := th.App.GetOrCreateDirectChannel(th.Context, th.BasicUser.Id, th.BasicUser2.Id)
 		require.Nil(t, appErr)
-		require.Empty(t, directChannel.TeamId)
+		require.NotEmpty(t, directChannel.TeamId, "DMs carry a team id now; webhooks must still be rejected")
 
 		createdHook, appErr := th.App.CreateIncomingWebhookForChannel(th.BasicUser.Id, directChannel, &model.IncomingWebhook{ChannelId: directChannel.Id})
 		assert.Nil(t, createdHook)

@@ -4384,7 +4384,8 @@ func (s SqlChannelStore) GetChannelMembersForExport(userId string, teamId string
 		Channels ON ChannelMembers.ChannelId = Channels.Id
 	WHERE
 		ChannelMembers.UserId = ?
-		AND Channels.TeamId = ?`
+		AND Channels.TeamId = ?
+		AND Channels.Type NOT IN ('D', 'G')`
 	if !includeArchivedChannel {
 		q += " AND Channels.DeleteAt = 0"
 	}

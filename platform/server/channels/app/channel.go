@@ -402,8 +402,26 @@ func (a *App) setChannelPropertyValuesOnCreate(rctx request.CTX, channel *model.
 	return appErr
 }
 
+// GetOrCreateDirectChannel gets or creates the DM in the team resolved by ResolveDirectChannelTeamID.
 func (a *App) GetOrCreateDirectChannel(rctx request.CTX, userID, otherUserID string, channelOptions ...model.ChannelOption) (*model.Channel, *model.AppError) {
-	channel, nErr := a.getDirectChannel(rctx, userID, otherUserID)
+	teamID, err := a.ResolveDirectChannelTeamID(rctx, userID, []string{userID, otherUserID})
+	if err != nil {
+		return nil, err
+	}
+	return a.getOrCreateDirectChannelInTeam(rctx, teamID, userID, otherUserID, channelOptions...)
+}
+
+// GetOrCreateDirectChannelInTeam gets or creates the DM scoped to teamID. A DM with a bot is always teamless.
+func (a *App) GetOrCreateDirectChannelInTeam(rctx request.CTX, teamID, userID, otherUserID string, channelOptions ...model.ChannelOption) (*model.Channel, *model.AppError) {
+	teamID, err := a.validateDirectChannelTeamID(rctx, teamID, []string{userID, otherUserID})
+	if err != nil {
+		return nil, err
+	}
+	return a.getOrCreateDirectChannelInTeam(rctx, teamID, userID, otherUserID, channelOptions...)
+}
+
+func (a *App) getOrCreateDirectChannelInTeam(rctx request.CTX, teamID, userID, otherUserID string, channelOptions ...model.ChannelOption) (*model.Channel, *model.AppError) {
+	channel, nErr := a.getDirectChannel(rctx, teamID, userID, otherUserID)
 	if nErr != nil {
 		return nil, nErr
 	}
@@ -412,38 +430,7 @@ func (a *App) GetOrCreateDirectChannel(rctx request.CTX, userID, otherUserID str
 		return channel, nil
 	}
 
-	if *a.Config().TeamSettings.RestrictDirectMessage == model.DirectMessageTeam &&
-		!a.SessionHasPermissionTo(*rctx.Session(), model.PermissionManageSystem) {
-		users, err := a.GetUsersByIds(rctx, []string{userID, otherUserID}, &store.UserGetByIdsOpts{})
-		if err != nil {
-			return nil, err
-		}
-		var isBotExempt bool
-		for _, user := range users {
-			if user.IsBot {
-				exempt, err := a.IsBotExemptFromDMRestrictions(rctx, user.Id)
-				if err != nil {
-					return nil, err
-				}
-				if exempt {
-					isBotExempt = true
-					break
-				}
-			}
-		}
-		// if one of the users is an exempt bot, don't restrict to team members
-		if !isBotExempt {
-			commonTeamIDs, err := a.GetCommonTeamIDsForTwoUsers(userID, otherUserID)
-			if err != nil {
-				return nil, err
-			}
-			if len(commonTeamIDs) == 0 {
-				return nil, model.NewAppError("createDirectChannel", "api.channel.create_channel.direct_channel.team_restricted_error", nil, "", http.StatusForbidden)
-			}
-		}
-	}
-
-	channel, err := a.createDirectChannel(rctx, userID, otherUserID, channelOptions...)
+	channel, err := a.createDirectChannel(rctx, userID, otherUserID, append(slices.Clone(channelOptions), model.WithTeamID(teamID))...)
 	if err != nil {
 		if err.Id == store.ChannelExistsError {
 			return channel, nil
@@ -455,8 +442,152 @@ func (a *App) GetOrCreateDirectChannel(rctx request.CTX, userID, otherUserID str
 	return channel, nil
 }
 
+// ResolveDirectChannelTeamID picks the team a DM/GM belongs to when the caller did not name one:
+// the earliest-created active team that all non-bot participants belong to, else the creator's
+// earliest team, else "". A bot participant makes the channel teamless. When
+// RestrictDirectMessage=team a non-admin gets 403 if the participants share no team.
+func (a *App) ResolveDirectChannelTeamID(rctx request.CTX, creatorID string, userIDs []string) (string, *model.AppError) {
+	return a.resolveDirectChannelTeamID(rctx, creatorID, userIDs, true)
+}
+
+func (a *App) resolveDirectChannelTeamID(rctx request.CTX, creatorID string, userIDs []string, enforceRestriction bool) (string, *model.AppError) {
+	userIDs = uniqueIDs(userIDs)
+	users, err := a.Srv().Store().User().GetMany(rctx, userIDs)
+	if err != nil {
+		return "", model.NewAppError("ResolveDirectChannelTeamID", "app.user.get_profiles.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	}
+
+	humanIDs := make([]string, 0, len(users))
+	hasBot := false
+	for _, user := range users {
+		if user.IsBot {
+			hasBot = true
+		} else {
+			humanIDs = append(humanIDs, user.Id)
+		}
+	}
+
+	if enforceRestriction && *a.Config().TeamSettings.RestrictDirectMessage == model.DirectMessageTeam &&
+		!a.SessionHasPermissionTo(*rctx.Session(), model.PermissionManageSystem) {
+		if appErr := a.checkDirectMessageTeamRestriction(rctx, users, userIDs); appErr != nil {
+			return "", appErr
+		}
+	}
+
+	if hasBot {
+		return "", nil
+	}
+
+	teamID, appErr := a.earliestCommonTeamID(humanIDs)
+	if appErr != nil || teamID != "" || creatorID == "" {
+		return teamID, appErr
+	}
+
+	teams, appErr := a.GetTeamsForUser(creatorID)
+	if appErr != nil {
+		return "", appErr
+	}
+	return earliestTeamID(teams), nil
+}
+
+// checkDirectMessageTeamRestriction implements RestrictDirectMessage=team: unless one participant
+// is an exempt bot, the participants must share at least one team.
+func (a *App) checkDirectMessageTeamRestriction(rctx request.CTX, users []*model.User, userIDs []string) *model.AppError {
+	for _, user := range users {
+		if !user.IsBot {
+			continue
+		}
+		exempt, err := a.IsBotExemptFromDMRestrictions(rctx, user.Id)
+		if err != nil {
+			return err
+		}
+		if exempt {
+			return nil
+		}
+	}
+
+	commonTeamIDs, err := a.Srv().Store().Team().GetCommonTeamIDsForMultipleUsers(userIDs)
+	if err != nil {
+		return model.NewAppError("createDirectChannel", "app.team.get_common_team_ids_for_users.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	}
+	if len(commonTeamIDs) == 0 {
+		return model.NewAppError("createDirectChannel", "api.channel.create_channel.direct_channel.team_restricted_error", nil, "", http.StatusForbidden)
+	}
+	return nil
+}
+
+// earliestCommonTeamID returns the earliest-created active team all the given users are active
+// members of, or "" when there is none.
+func (a *App) earliestCommonTeamID(userIDs []string) (string, *model.AppError) {
+	if len(userIDs) == 0 {
+		return "", nil
+	}
+	teamIDs, err := a.Srv().Store().Team().GetCommonTeamIDsForMultipleUsers(uniqueIDs(userIDs))
+	if err != nil {
+		return "", model.NewAppError("earliestCommonTeamID", "app.channel.get_common_teams.store_get_common_teams_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	}
+	if len(teamIDs) == 0 {
+		return "", nil
+	}
+	teams, appErr := a.GetTeams(teamIDs)
+	if appErr != nil {
+		return "", appErr
+	}
+	return earliestTeamID(teams), nil
+}
+
+func earliestTeamID(teams []*model.Team) string {
+	var earliest *model.Team
+	for _, team := range teams {
+		if team.DeleteAt == 0 && (earliest == nil || team.CreateAt < earliest.CreateAt || (team.CreateAt == earliest.CreateAt && team.Id < earliest.Id)) {
+			earliest = team
+		}
+	}
+	if earliest == nil {
+		return ""
+	}
+	return earliest.Id
+}
+
+// validateDirectChannelTeamID returns "" when a bot takes part (bot DMs are teamless), else teamID
+// after checking every participant is an active member of it.
+func (a *App) validateDirectChannelTeamID(rctx request.CTX, teamID string, userIDs []string) (string, *model.AppError) {
+	if teamID == "" {
+		return "", nil
+	}
+	userIDs = uniqueIDs(userIDs)
+	users, err := a.Srv().Store().User().GetMany(rctx, userIDs)
+	if err != nil {
+		return "", model.NewAppError("validateDirectChannelTeamID", "app.user.get_profiles.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	}
+	humanIDs := make([]string, 0, len(users))
+	for _, user := range users {
+		if user.IsBot {
+			return "", nil
+		}
+		humanIDs = append(humanIDs, user.Id)
+	}
+	if len(humanIDs) == 0 {
+		return teamID, nil
+	}
+
+	commonTeamIDs, err := a.Srv().Store().Team().GetCommonTeamIDsForMultipleUsers(humanIDs)
+	if err != nil {
+		return "", model.NewAppError("validateDirectChannelTeamID", "app.team.get_common_team_ids_for_users.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	}
+	if !slices.Contains(commonTeamIDs, teamID) {
+		return "", model.NewAppError("validateDirectChannelTeamID", "api.channel.create_channel.direct_channel.team_member.app_error", nil, "", http.StatusForbidden)
+	}
+	return teamID, nil
+}
+
+func uniqueIDs(ids []string) []string {
+	return slices.Compact(slices.Sorted(slices.Values(ids)))
+}
+
+// getOrCreateDirectChannelWithUser is only used for bot DMs, which are teamless.
 func (a *App) getOrCreateDirectChannelWithUser(rctx request.CTX, user, otherUser *model.User) (*model.Channel, *model.AppError) {
-	channel, nErr := a.getDirectChannel(rctx, user.Id, otherUser.Id)
+	channel, nErr := a.getDirectChannel(rctx, "", user.Id, otherUser.Id)
 	if nErr != nil {
 		return nil, nErr
 	}
@@ -598,8 +729,26 @@ func (a *App) createDirectChannelWithUser(rctx request.CTX, user, otherUser *mod
 	return channel, nil
 }
 
+// CreateGroupChannel gets or creates the GM in the team resolved by ResolveDirectChannelTeamID.
 func (a *App) CreateGroupChannel(rctx request.CTX, userIDs []string, creatorId string, channelOptions ...model.ChannelOption) (*model.Channel, *model.AppError) {
-	channel, err := a.createGroupChannel(rctx, userIDs, creatorId, channelOptions...)
+	teamID, err := a.ResolveDirectChannelTeamID(rctx, creatorId, userIDs)
+	if err != nil {
+		return nil, err
+	}
+	return a.createGroupChannelInTeam(rctx, teamID, userIDs, creatorId, channelOptions...)
+}
+
+// CreateGroupChannelInTeam gets or creates the GM scoped to teamID. A GM with a bot is always teamless.
+func (a *App) CreateGroupChannelInTeam(rctx request.CTX, teamID string, userIDs []string, creatorID string, channelOptions ...model.ChannelOption) (*model.Channel, *model.AppError) {
+	teamID, err := a.validateDirectChannelTeamID(rctx, teamID, userIDs)
+	if err != nil {
+		return nil, err
+	}
+	return a.createGroupChannelInTeam(rctx, teamID, userIDs, creatorID, channelOptions...)
+}
+
+func (a *App) createGroupChannelInTeam(rctx request.CTX, teamID string, userIDs []string, creatorID string, channelOptions ...model.ChannelOption) (*model.Channel, *model.AppError) {
+	channel, err := a.createGroupChannel(rctx, userIDs, creatorID, append(slices.Clone(channelOptions), model.WithTeamID(teamID))...)
 	if err != nil {
 		if err.Id == store.ChannelExistsError {
 			return channel, nil
@@ -778,7 +927,21 @@ func (a *App) createGroupChannel(rctx request.CTX, userIDs []string, creatorID s
 	return channel, nil
 }
 
+// GetGroupChannel finds the GM in the team resolved by ResolveDirectChannelTeamID (without the DM restriction check).
 func (a *App) GetGroupChannel(rctx request.CTX, userIDs []string) (*model.Channel, *model.AppError) {
+	creatorID := rctx.Session().UserId
+	if creatorID == "" && len(userIDs) > 0 {
+		creatorID = userIDs[0]
+	}
+	teamID, err := a.resolveDirectChannelTeamID(rctx, creatorID, userIDs, false)
+	if err != nil {
+		return nil, err
+	}
+	return a.GetGroupChannelInTeam(rctx, teamID, userIDs)
+}
+
+// GetGroupChannelInTeam finds the GM for userIDs in exactly teamID.
+func (a *App) GetGroupChannelInTeam(rctx request.CTX, teamID string, userIDs []string) (*model.Channel, *model.AppError) {
 	if len(userIDs) > model.ChannelGroupMaxUsers || len(userIDs) < model.ChannelGroupMinUsers {
 		return nil, model.NewAppError("GetGroupChannel", "api.channel.create_group.bad_size.app_error", nil, "", http.StatusBadRequest)
 	}
@@ -792,9 +955,13 @@ func (a *App) GetGroupChannel(rctx request.CTX, userIDs []string) (*model.Channe
 		return nil, model.NewAppError("GetGroupChannel", "api.channel.create_group.bad_user.app_error", nil, "user_ids="+model.ArrayToJSON(userIDs), http.StatusBadRequest)
 	}
 
-	channel, appErr := a.GetChannelByName(rctx, model.GetGroupNameFromUserIds(userIDs), "", true)
-	if appErr != nil {
-		return nil, appErr
+	channel, err := a.Srv().Store().Channel().GetDirectOrGroupByName(teamID, model.GetGroupNameFromUserIds(userIDs))
+	if err != nil {
+		var nfErr *store.ErrNotFound
+		if errors.As(err, &nfErr) {
+			return nil, model.NewAppError("GetGroupChannel", "app.channel.get_by_name.missing.app_error", nil, "", http.StatusNotFound).Wrap(err)
+		}
+		return nil, model.NewAppError("GetGroupChannel", "app.channel.get_by_name.existing.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
 
 	return channel, nil
@@ -4268,8 +4435,8 @@ func (a *App) GetMemberCountsByGroup(rctx request.CTX, channelID string, include
 	return channelMemberCounts, nil
 }
 
-func (a *App) getDirectChannel(rctx request.CTX, userID, otherUserID string) (*model.Channel, *model.AppError) {
-	return a.Srv().getDirectChannel(rctx, userID, otherUserID)
+func (a *App) getDirectChannel(rctx request.CTX, teamID, userID, otherUserID string) (*model.Channel, *model.AppError) {
+	return a.Srv().getDirectChannel(rctx, teamID, userID, otherUserID)
 }
 
 // GetDirectOrGroupMessageMembersCommonTeamsAsUser is a variant of GetDirectOrGroupMessageMembersCommonTeams
@@ -4538,8 +4705,17 @@ func (a *App) postMessageForConvertGroupMessageToChannel(rctx request.CTX, chann
 	return nil
 }
 
-func (s *Server) getDirectChannel(rctx request.CTX, userID, otherUserID string) (*model.Channel, *model.AppError) {
-	channel, nErr := s.Store().Channel().GetByName("", model.GetDMNameFromIds(userID, otherUserID), true)
+// getDirectChannel finds the DM in exactly teamID ("" = the teamless/bot DM).
+func (s *Server) getDirectChannel(rctx request.CTX, teamID, userID, otherUserID string) (*model.Channel, *model.AppError) {
+	name := model.GetDMNameFromIds(userID, otherUserID)
+
+	var channel *model.Channel
+	var nErr error
+	if teamID == "" {
+		channel, nErr = s.Store().Channel().GetByName("", name, true)
+	} else {
+		channel, nErr = s.Store().Channel().GetDirectOrGroupByName(teamID, name)
+	}
 	if nErr != nil {
 		var nfErr *store.ErrNotFound
 		if errors.As(nErr, &nfErr) {

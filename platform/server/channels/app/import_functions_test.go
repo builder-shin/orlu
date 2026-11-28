@@ -4854,7 +4854,9 @@ func TestImportImportDirectChannel(t *testing.T) {
 					th.BasicUser2.Id,
 					user3.Id,
 				}
-				channel, appErr := th.App.createGroupChannel(th.Context, userIDs, th.BasicUser.Id)
+				teamID, appErr := th.App.ResolveDirectChannelTeamID(th.Context, th.BasicUser.Id, userIDs)
+				require.Nil(t, appErr)
+				channel, appErr := th.App.createGroupChannel(th.Context, userIDs, th.BasicUser.Id, model.WithTeamID(teamID))
 				require.Equal(t, appErr.Id, store.ChannelExistsError)
 				require.Equal(t, channel.Header, *data.Header)
 			})
@@ -5243,7 +5245,9 @@ func TestImportImportDirectChannel(t *testing.T) {
 				AssertChannelCount(t, th.App, model.ChannelTypeGroup, curGroupCount+1)
 
 				userIDs := []string{th.BasicUser.Id, th.BasicUser2.Id, scopedUser.Id}
-				_, appErr = th.App.createGroupChannel(th.Context, userIDs, th.BasicUser.Id)
+				teamID, appErr := th.App.ResolveDirectChannelTeamID(th.Context, th.BasicUser.Id, userIDs)
+				require.Nil(t, appErr)
+				_, appErr = th.App.createGroupChannel(th.Context, userIDs, th.BasicUser.Id, model.WithTeamID(teamID))
 				require.Equal(t, store.ChannelExistsError, appErr.Id, "the created group should contain exactly the valid members")
 			})
 		}
@@ -5816,7 +5820,9 @@ func TestImportImportDirectPost(t *testing.T) {
 		th.BasicUser2.Id,
 		user3.Id,
 	}
-	channel, appErr = th.App.createGroupChannel(th.Context, userIDs, th.BasicUser.Id)
+	teamID, appErr := th.App.ResolveDirectChannelTeamID(th.Context, th.BasicUser.Id, userIDs)
+	require.Nil(t, appErr)
+	channel, appErr = th.App.createGroupChannel(th.Context, userIDs, th.BasicUser.Id, model.WithTeamID(teamID))
 	require.Equal(t, appErr.Id, store.ChannelExistsError)
 	groupChannel = channel
 
