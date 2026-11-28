@@ -114,3 +114,35 @@ func TestMsgCommandUsesCurrentTeam(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, team2.Id, ch.TeamId)
 }
+
+func TestMsgCommandRefusesReadOnlyTeamDM(t *testing.T) {
+	th := setup(t).initBasic(t)
+
+	team2 := th.createTeam(t)
+	th.linkUserToTeam(t, th.BasicUser, team2)
+	th.linkUserToTeam(t, th.BasicUser2, team2)
+
+	args := &model.CommandArgs{
+		T:       i18n.IdentityTfunc(),
+		SiteURL: "http://test.url",
+		TeamId:  team2.Id,
+		UserId:  th.BasicUser.Id,
+	}
+	resp := (&msgProvider{}).DoCommand(th.App, th.Context, args, "@"+th.BasicUser2.Username+" before")
+	require.Equal(t, "", resp.Text)
+
+	ch, err := th.App.Srv().Store().Channel().GetDirectOrGroupByName(team2.Id, model.GetDMNameFromIds(th.BasicUser.Id, th.BasicUser2.Id))
+	require.NoError(t, err)
+
+	// BasicUser2 leaves team2, so the team2 DM becomes read-only.
+	require.Nil(t, th.App.RemoveUserFromTeam(th.Context, team2.Id, th.BasicUser2.Id, ""))
+
+	resp = (&msgProvider{}).DoCommand(th.App, th.Context, args, "@"+th.BasicUser2.Username+" after")
+	assert.Equal(t, "api.post.create_post.can_not_post_in_restricted_dm.error", resp.Text)
+
+	posts, appErr := th.App.GetPosts(th.Context, ch.Id, 0, 60)
+	require.Nil(t, appErr)
+	for _, p := range posts.Posts {
+		assert.NotEqual(t, "after", p.Message)
+	}
+}

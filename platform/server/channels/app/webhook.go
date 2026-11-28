@@ -950,10 +950,20 @@ func (a *App) RegenOutgoingWebhookToken(hook *model.OutgoingWebhook) (*model.Out
 // persist a valid TeamId (IncomingWebhook.IsValid), including through local create,
 // so an empty id cannot match a common team and is denied.
 func (a *App) checkIncomingWebhookDirectChannelTeamScope(rctx request.CTX, hook *model.IncomingWebhook, channel *model.Channel) *model.AppError {
-	if *a.Config().TeamSettings.RestrictDirectMessage != model.DirectMessageTeam {
+	if channel.Type != model.ChannelTypeDirect && channel.Type != model.ChannelTypeGroup {
 		return nil
 	}
-	if channel.Type != model.ChannelTypeDirect && channel.Type != model.ChannelTypeGroup {
+	// A team DM/GM whose member left its team is read-only whatever RestrictDirectMessage says.
+	if channel.TeamId != "" {
+		restrictDM, err := a.CheckIfChannelIsRestrictedDM(rctx, channel)
+		if err != nil {
+			return err
+		}
+		if restrictDM {
+			return model.NewAppError("HandleIncomingWebhook", "api.post.create_post.can_not_post_in_restricted_dm.error", nil, "", http.StatusForbidden)
+		}
+	}
+	if *a.Config().TeamSettings.RestrictDirectMessage != model.DirectMessageTeam {
 		return nil
 	}
 
