@@ -100,7 +100,7 @@ func TestIncomingWebhookRequestHasInteractiveMessageProps(t *testing.T) {
 		require.False(t, req.HasInteractiveMessageProps(true))
 	})
 
-	t.Run("mm_blocks when feature flag enabled", func(t *testing.T) {
+	t.Run("orlu_blocks when feature flag enabled", func(t *testing.T) {
 		req := &IncomingWebhookRequest{
 			Props: StringInterface{
 				PostPropsMmBlocks: []any{map[string]any{"type": "text", "text": "hello"}},
@@ -109,7 +109,7 @@ func TestIncomingWebhookRequestHasInteractiveMessageProps(t *testing.T) {
 		require.True(t, req.HasInteractiveMessageProps(true))
 	})
 
-	t.Run("mm_blocks ignored when feature flag disabled", func(t *testing.T) {
+	t.Run("orlu_blocks ignored when feature flag disabled", func(t *testing.T) {
 		req := &IncomingWebhookRequest{
 			Props: StringInterface{
 				PostPropsMmBlocks: []any{map[string]any{"type": "text", "text": "hello"}},

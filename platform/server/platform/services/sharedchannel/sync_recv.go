@@ -507,7 +507,7 @@ func (scs *Service) upsertSyncPost(post *model.Post, targetChannel *model.Channe
 		scs.transformMentionsOnReceive(rctx, post, targetChannel, rc, mentionTransforms)
 
 		// The post is federated (RemoteId set) and its author is verified above
-		// to belong to the remote, which already enforced mm_blocks_actions
+		// to belong to the remote, which already enforced orlu_blocks_actions
 		// authority. Preserve the prop through the create-time strip, mirroring
 		// how SanitizeProps preserves integration/notification props for
 		// federated posts.
@@ -558,7 +558,7 @@ func (scs *Service) upsertSyncPost(post *model.Post, targetChannel *model.Channe
 
 		// First update the basic post. The post is federated and remote-owned
 		// (verified above); the origin cluster already enforced both
-		// mm_blocks_actions and integration-prop authority, so allow the synced
+		// orlu_blocks_actions and integration-prop authority, so allow the synced
 		// values through the UpdatePost freeze — button edits made upstream
 		// propagate, and the remote's display-identity values are honored
 		// instead of restoring stale local ones from the prior post.

@@ -378,9 +378,9 @@ func appendAttachmentsImageURLs(out []string, attachments []*MessageAttachment) 
 	return out
 }
 
-const mmactionScheme = "mmaction://"
+const orluactionScheme = "orluaction://"
 
-// appendMmactionIDsFromText appends action ids from mmaction:// markdown links only.
+// appendMmactionIDsFromText appends action ids from orluaction:// markdown links only.
 // Inline code, fenced code blocks, and other non-link text are ignored (same approach as mentions).
 func appendMmactionIDsFromText(ids map[string]struct{}, text string) map[string]struct{} {
 	if ids == nil {
@@ -403,13 +403,13 @@ func appendMmactionIDsFromText(ids map[string]struct{}, text string) map[string]
 }
 
 func appendMmactionIDFromURL(ids map[string]struct{}, url string) map[string]struct{} {
-	if !strings.HasPrefix(url, mmactionScheme) {
+	if !strings.HasPrefix(url, orluactionScheme) {
 		return ids
 	}
 	if ids == nil {
 		ids = make(map[string]struct{})
 	}
-	withoutScheme := url[len(mmactionScheme):]
+	withoutScheme := url[len(orluactionScheme):]
 	actionID := withoutScheme
 	if i := strings.IndexAny(withoutScheme, "/?#"); i >= 0 {
 		actionID = withoutScheme[:i]
@@ -484,7 +484,7 @@ func appendMmBlockActionIDsFromArray(ids map[string]struct{}, raw any) map[strin
 	return ids
 }
 
-// CollectMmBlockActionIDs returns action_id values referenced by interactive mm_blocks controls.
+// CollectMmBlockActionIDs returns action_id values referenced by interactive orlu_blocks controls.
 func CollectMmBlockActionIDs(blocks []any) map[string]struct{} {
 	var ids map[string]struct{}
 	for _, b := range blocks {
@@ -694,7 +694,7 @@ func CollectInteractiveActionIDs(props map[string]any) map[string]struct{} {
 	return ids
 }
 
-// CollectInteractiveActionIDsFromPost includes mmaction:// links in the post message.
+// CollectInteractiveActionIDsFromPost includes orluaction:// links in the post message.
 func CollectInteractiveActionIDsFromPost(o *Post) map[string]struct{} {
 	ids := CollectInteractiveActionIDs(o.GetProps())
 	if o.Message != "" {
@@ -703,7 +703,7 @@ func CollectInteractiveActionIDsFromPost(o *Post) map[string]struct{} {
 	return ids
 }
 
-// CollectMmactionIDsFromText returns action ids from mmaction:// links in a string.
+// CollectMmactionIDsFromText returns action ids from orluaction:// links in a string.
 func CollectMmactionIDsFromText(text string) map[string]struct{} {
 	return appendMmactionIDsFromText(nil, text)
 }
@@ -729,7 +729,7 @@ func SubsetMmBlocksActions(allActions any, actionIDs map[string]struct{}) map[st
 	return out
 }
 
-// RefreshInteractiveActionsOnPost sets mm_blocks_actions to the subset needed by this post's interactive content.
+// RefreshInteractiveActionsOnPost sets orlu_blocks_actions to the subset needed by this post's interactive content.
 func RefreshInteractiveActionsOnPost(o *Post, allActions any) {
 	ids := CollectInteractiveActionIDsFromPost(o)
 	props := o.GetProps()
@@ -746,7 +746,7 @@ func RefreshInteractiveActionsOnPost(o *Post, allActions any) {
 	o.SetProps(props)
 }
 
-// ApplyMmBlocksWithActionsToProps sets mm_blocks and refreshes mm_blocks_actions for the props payload.
+// ApplyMmBlocksWithActionsToProps sets orlu_blocks and refreshes orlu_blocks_actions for the props payload.
 // When props is nil, a new map is allocated and returned.
 func ApplyMmBlocksWithActionsToProps(props map[string]any, blocks []any, allActions any) StringInterface {
 	if props == nil {
@@ -757,35 +757,35 @@ func ApplyMmBlocksWithActionsToProps(props map[string]any, blocks []any, allActi
 	return props
 }
 
-// validateMmBlocksActionsPairing requires mm_blocks_actions to define exactly the actions
-// referenced by mm_blocks, blocks, cards, and mmaction:// links in the post message.
+// validateMmBlocksActionsPairing requires orlu_blocks_actions to define exactly the actions
+// referenced by orlu_blocks, blocks, cards, and orluaction:// links in the post message.
 func validateMmBlocksActionsPairing(o *Post, actions map[string]any) error {
 	referenced := CollectInteractiveActionIDsFromPost(o)
 	if len(referenced) == 0 {
 		if len(actions) > 0 {
-			return fmt.Errorf("mm_blocks_actions must only define actions referenced by interactive content")
+			return fmt.Errorf("orlu_blocks_actions must only define actions referenced by interactive content")
 		}
 		return nil
 	}
 	for id := range referenced {
 		if _, ok := actions[id]; !ok {
-			return fmt.Errorf("mm_blocks_actions missing entry for action_id %q", id)
+			return fmt.Errorf("orlu_blocks_actions missing entry for action_id %q", id)
 		}
 	}
 	for key := range actions {
 		if _, ok := referenced[key]; !ok {
-			return fmt.Errorf("mm_blocks_actions entry %q is not referenced by interactive content", key)
+			return fmt.Errorf("orlu_blocks_actions entry %q is not referenced by interactive content", key)
 		}
 	}
 	return nil
 }
 
-// ValidateInteractiveActionsForWebhook checks interactive payloads and mm_blocks_actions are paired.
+// ValidateInteractiveActionsForWebhook checks interactive payloads and orlu_blocks_actions are paired.
 func ValidateInteractiveActionsForWebhook(o *Post) error {
 	return ValidateMmBlocksActions(o)
 }
 
-// ValidateMmBlocksActionsForWebhook validates mm_blocks-only webhook payloads (legacy helper).
+// ValidateMmBlocksActionsForWebhook validates orlu_blocks-only webhook payloads (legacy helper).
 func ValidateMmBlocksActionsForWebhook(blocks []any, actions any) error {
 	return ValidateInteractiveActionsForWebhook(&Post{
 		Props: map[string]any{

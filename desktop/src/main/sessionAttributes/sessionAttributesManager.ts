@@ -133,7 +133,7 @@ export class SessionAttributesManager {
             return {};
         }
         return {
-            'X-MM-Session-Attributes': value,
+            'X-Orlu-Session-Attributes': value,
         };
     };
 

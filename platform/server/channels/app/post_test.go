@@ -5472,7 +5472,7 @@ func TestCleanUpAfterPostDeletion(t *testing.T) {
 		assert.Nil(t, memberAttachments[0].Actions[0].Integration)
 	})
 
-	t.Run("post_deleted broadcast to channel members strips mm_blocks_actions secrets", func(t *testing.T) {
+	t.Run("post_deleted broadcast to channel members strips orlu_blocks_actions secrets", func(t *testing.T) {
 		post, _, appErr := th.App.CreatePost(th.Context, &model.Post{
 			UserId:    th.BasicUser.Id,
 			ChannelId: th.BasicChannel.Id,
@@ -5481,7 +5481,7 @@ func TestCleanUpAfterPostDeletion(t *testing.T) {
 		require.Nil(t, appErr)
 
 		post.AddProp(model.PostPropsMmBlocksActions, map[string]any{
-			"mm_blocks_act": map[string]any{
+			"orlu_blocks_act": map[string]any{
 				"type":    model.MmBlocksActionTypeExternal,
 				"url":     "http://localhost:8065/secret-endpoint",
 				"context": map[string]any{"secret_marker": "s3cr3t"},

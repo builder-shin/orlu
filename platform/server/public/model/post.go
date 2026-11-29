@@ -121,10 +121,10 @@ const (
 
 	// Interactive Messages
 	PostPropsAttachments     = "attachments"
-	PostPropsMmBlocks        = "mm_blocks"
+	PostPropsMmBlocks        = "orlu_blocks"
 	PostPropsBlockKitBlocks  = "blocks"
 	PostPropsAdaptiveCards   = "cards"
-	PostPropsMmBlocksActions = "mm_blocks_actions"
+	PostPropsMmBlocksActions = "orlu_blocks_actions"
 
 	PostPriorityUrgent = "urgent"
 
@@ -423,7 +423,7 @@ type CreatePostFlags struct {
 	ForceNotification   bool
 	SilentNotification  bool
 	FromIncomingWebhook bool
-	// AllowMmBlocksActions permits props.mm_blocks_actions on create. Set only
+	// AllowMmBlocksActions permits props.orlu_blocks_actions on create. Set only
 	// by CreateWebhookPost — from_webhook is user-forgeable on the REST API.
 	AllowMmBlocksActions bool
 
@@ -899,7 +899,7 @@ type AllStringsOptions struct {
 // whitespace-only (same bytes as Message so markdown structure is preserved), then message attachment
 // author name, title, text, pretext, footer, each attachment field title, each attachment field
 // value (strings trimmed; non-strings rendered like fmt.Sprint for indexing), plus
-// strings from interactive blocks (mm_blocks, Block Kit blocks, Adaptive cards).
+// strings from interactive blocks (orlu_blocks, Block Kit blocks, Adaptive cards).
 // It is intended for mention checks, search indexing, and similar uses alongside integration metadata.
 func (o *Post) AllStrings(opts AllStringsOptions) []string {
 	out := appendNonWhitespaceOnlyMessage(nil, o.Message)
@@ -936,9 +936,9 @@ func (o *Post) AllStrings(opts AllStringsOptions) []string {
 	return out
 }
 
-// InteractiveBlocksImageURLs collects non-markdown image URLs from props.mm_blocks, props.blocks
+// InteractiveBlocksImageURLs collects non-markdown image URLs from props.orlu_blocks, props.blocks
 // (Block Kit), props.cards (Adaptive Cards), and message attachments (image_url, thumb_url, author_icon, footer_icon).
-// Direct mm_blocks image URLs, Block Kit image blocks, and Adaptive Card Image elements are included.
+// Direct orlu_blocks image URLs, Block Kit image blocks, and Adaptive Card Image elements are included.
 // Markdown ![alt](url) in interactive text is not included; merge with URLs from Post.AllStrings separately.
 // Link preview restrictions (e.g. RestrictLinkPreviews) are not applied here; callers enforce policy when fetching metadata.
 func (o *Post) InteractiveBlocksImageURLs(mmBlocksEnabled bool) []string {
@@ -968,7 +968,7 @@ func appendNonWhitespaceOnlyMessage(out []string, s string) []string {
 	return append(out, s)
 }
 
-// nonEmptyInteractivePayloadPropKeys lists non-empty interactive payload props (mm_blocks,
+// nonEmptyInteractivePayloadPropKeys lists non-empty interactive payload props (orlu_blocks,
 // Block Kit blocks, Adaptive cards, message attachments). The client uses a single priority; more than one is invalid.
 func (o *Post) nonEmptyInteractivePayloadPropKeys() []string {
 	props := o.GetProps()
@@ -1134,7 +1134,7 @@ func (o *Post) propsIsValid() error {
 	}
 
 	if err := ValidateMmBlocksActions(o); err != nil {
-		multiErr = multierror.Append(multiErr, fmt.Errorf("invalid mm_blocks_actions: %w", err))
+		multiErr = multierror.Append(multiErr, fmt.Errorf("invalid orlu_blocks_actions: %w", err))
 	}
 
 	for i, a := range o.Attachments() {
@@ -1145,7 +1145,7 @@ func (o *Post) propsIsValid() error {
 
 	if keys := o.nonEmptyInteractivePayloadPropKeys(); len(keys) > 1 {
 		multiErr = multierror.Append(multiErr, fmt.Errorf(
-			"at most one interactive payload may be set among mm_blocks, blocks, cards, and attachments; found: %s",
+			"at most one interactive payload may be set among orlu_blocks, blocks, cards, and attachments; found: %s",
 			strings.Join(keys, ", ")))
 	}
 
@@ -1297,7 +1297,7 @@ func (o *Post) ChannelMentionsAll() []string {
 }
 
 // ChannelMentionsAllWithOptions returns all ~channel mentions from the same human-readable strings as
-// model.Post.AllStrings (message, attachments, mm_blocks, blocks, cards). This is used by
+// model.Post.AllStrings (message, attachments, orlu_blocks, blocks, cards). This is used by
 // FillInPostProps to populate channel_mentions for rendering.
 func (o *Post) ChannelMentionsAllWithOptions(opts AllStringsOptions) []string {
 	return ChannelMentionsFromStrings(o.AllStrings(opts))
@@ -1397,7 +1397,7 @@ var markdownDestinationEscaper = strings.NewReplacer(
 )
 
 // WithRewrittenImageURLs returns a new shallow copy of the post where the message has been
-// rewritten via RewriteImageURLs. Interactive payloads (mm_blocks, Block Kit, Adaptive Cards) are
+// rewritten via RewriteImageURLs. Interactive payloads (orlu_blocks, Block Kit, Adaptive Cards) are
 // not rewritten here; the client applies the image proxy via ExternalImage and related components.
 func (o *Post) WithRewrittenImageURLs(f func(string) string) *Post {
 	pCopy := o.Clone()
@@ -1563,8 +1563,8 @@ type UpdatePostOptions struct {
 	IsRestorePost bool
 
 	// AllowMmBlocksActionsUpdate grants the caller permission to add,
-	// remove, or modify the mm_blocks_actions prop. Without it,
-	// non-integration sessions cannot change mm_blocks_actions and the
+	// remove, or modify the orlu_blocks_actions prop. Without it,
+	// non-integration sessions cannot change orlu_blocks_actions and the
 	// prop is reset to its prior value. Set from trusted paths: the
 	// post-action integration response handler, which has already validated
 	// the incoming value, and PluginAPI.UpdatePostWithOptions.

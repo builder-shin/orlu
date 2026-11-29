@@ -527,6 +527,16 @@ func TestFixUpstreamServices(t *testing.T) {
 	require.Nil(t, cfg.IsValid())
 }
 
+func TestFixLegacyAppCustomURLSchemes(t *testing.T) {
+	cfg := &model.Config{}
+	cfg.SetDefaults()
+	cfg.NativeAppSettings.AppCustomURLSchemes = []string{"mmauth://", "MMAUTHBETA://", "custom://", "orluauth://"}
+
+	fixLegacyAppCustomURLSchemes(cfg)
+
+	assert.Equal(t, []string{"orluauth://", "orluauthbeta://", "custom://"}, cfg.NativeAppSettings.AppCustomURLSchemes)
+}
+
 func TestIsDatabaseDSN(t *testing.T) {
 	testCases := []struct {
 		Name     string

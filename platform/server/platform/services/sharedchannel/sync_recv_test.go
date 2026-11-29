@@ -355,7 +355,7 @@ func TestUpsertSyncPost(t *testing.T) {
 
 		scs, mockApp := setup(t, existing)
 		updated := &model.Post{Id: postID, ChannelId: channelID, Message: "updated"}
-		// A federated, remote-owned edit must be allowed to carry mm_blocks_actions
+		// A federated, remote-owned edit must be allowed to carry orlu_blocks_actions
 		// changes through the UpdatePost freeze — the origin cluster is the trust
 		// boundary. Assert the option is set so a revert to nil options is caught.
 		allowsMmBlocks := mock.MatchedBy(func(opts *model.UpdatePostOptions) bool {

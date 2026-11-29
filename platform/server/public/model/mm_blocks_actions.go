@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-// Server-side definitions for the post.props.mm_blocks_actions registry that
+// Server-side definitions for the post.props.orlu_blocks_actions registry that
 // underpins the markdown-actions feature.
 package model
 
@@ -14,11 +14,11 @@ import (
 )
 
 var (
-	// ErrMmBlocksActionNotFound is returned when the action id is missing or not an executable mm_blocks action.
-	ErrMmBlocksActionNotFound = errors.New("mm_blocks action not found")
+	// ErrMmBlocksActionNotFound is returned when the action id is missing or not an executable orlu_blocks action.
+	ErrMmBlocksActionNotFound = errors.New("orlu_blocks action not found")
 )
 
-// MmBlocksActionResolved is the outcome of resolving an mm_blocks action for execution.
+// MmBlocksActionResolved is the outcome of resolving an orlu_blocks action for execution.
 type MmBlocksActionResolved struct {
 	OpenURLGoto string
 	ExternalURL string
@@ -30,7 +30,7 @@ const (
 	MmBlocksActionTypeOpenURL  = "openURL"
 )
 
-// MmBlocksActionSpec is the server-side definition for one entry in props.mm_blocks_actions.
+// MmBlocksActionSpec is the server-side definition for one entry in props.orlu_blocks_actions.
 type MmBlocksActionSpec struct {
 	Type    string
 	URL     string
@@ -38,7 +38,7 @@ type MmBlocksActionSpec struct {
 	Context map[string]any
 }
 
-// GetMmBlocksActionSpec returns the action definition for actionID from props.mm_blocks_actions, if present.
+// GetMmBlocksActionSpec returns the action definition for actionID from props.orlu_blocks_actions, if present.
 func (o *Post) GetMmBlocksActionSpec(actionID string) *MmBlocksActionSpec {
 	raw := o.GetProp(PostPropsMmBlocksActions)
 	if raw == nil || actionID == "" {
@@ -59,7 +59,7 @@ func (o *Post) GetMmBlocksActionSpec(actionID string) *MmBlocksActionSpec {
 	return mmBlocksEntryMapToSpec(entryMap)
 }
 
-// mmBlocksEntryMapToSpec maps one props.mm_blocks_actions[actionID] object to MmBlocksActionSpec.
+// mmBlocksEntryMapToSpec maps one props.orlu_blocks_actions[actionID] object to MmBlocksActionSpec.
 func mmBlocksEntryMapToSpec(entryMap map[string]any) *MmBlocksActionSpec {
 	typ, _ := entryMap["type"].(string)
 	if typ == "" {
@@ -100,12 +100,12 @@ func (m *MmBlocksActionCookie) ActionSpec(actionID string) *MmBlocksActionSpec {
 // ResolveMmBlocksAction resolves spec for execution: openURL returns OpenURLGoto; external returns ExternalURL and Context.
 func ResolveMmBlocksAction(spec *MmBlocksActionSpec, actionID string, clientQuery map[string]string) (*MmBlocksActionResolved, error) {
 	if spec == nil {
-		return nil, fmt.Errorf("mm_blocks action_id=%s: %w", actionID, ErrMmBlocksActionNotFound)
+		return nil, fmt.Errorf("orlu_blocks action_id=%s: %w", actionID, ErrMmBlocksActionNotFound)
 	}
 	switch spec.Type {
 	case MmBlocksActionTypeOpenURL:
 		if spec.URL == "" {
-			return nil, fmt.Errorf("mm_blocks action_id=%s: %w", actionID, ErrMmBlocksActionNotFound)
+			return nil, fmt.Errorf("orlu_blocks action_id=%s: %w", actionID, ErrMmBlocksActionNotFound)
 		}
 		gotoURL, err := MergeQueryIntoURL(spec.URL, spec.Query)
 		if err != nil {
@@ -115,7 +115,7 @@ func ResolveMmBlocksAction(spec *MmBlocksActionSpec, actionID string, clientQuer
 
 	case MmBlocksActionTypeExternal:
 		if spec.URL == "" {
-			return nil, fmt.Errorf("mm_blocks action_id=%s: %w", actionID, ErrMmBlocksActionNotFound)
+			return nil, fmt.Errorf("orlu_blocks action_id=%s: %w", actionID, ErrMmBlocksActionNotFound)
 		}
 		upstreamURL, err := MergeQueryIntoURL(spec.URL, spec.Query)
 		if err != nil {
@@ -128,7 +128,7 @@ func ResolveMmBlocksAction(spec *MmBlocksActionSpec, actionID string, clientQuer
 		return &MmBlocksActionResolved{ExternalURL: upstreamURL, Context: spec.Context}, nil
 
 	default:
-		return nil, fmt.Errorf("mm_blocks action_id=%s: %w", actionID, ErrMmBlocksActionNotFound)
+		return nil, fmt.Errorf("orlu_blocks action_id=%s: %w", actionID, ErrMmBlocksActionNotFound)
 	}
 }
 
@@ -162,7 +162,7 @@ func MergeQueryIntoURL(rawURL string, q map[string]string) (string, error) {
 }
 
 // ParseDecryptedActionCookiePayload unmarshals decrypted cookie JSON from the client.
-// Exactly one of legacy or mmBlocks is non-nil when err is nil (legacy attachment cookie vs mm_blocks cookie).
+// Exactly one of legacy or mmBlocks is non-nil when err is nil (legacy attachment cookie vs orlu_blocks cookie).
 func ParseDecryptedActionCookiePayload(decrypted string) (legacy *PostActionCookie, mmBlocks *MmBlocksActionCookie, err error) {
 	var probe struct {
 		Kind string `json:"kind"`
@@ -184,7 +184,7 @@ func ParseDecryptedActionCookiePayload(decrypted string) (legacy *PostActionCook
 	return &c, nil, nil
 }
 
-// AddMmBlocksActionCookies encrypts the full mm_blocks_actions map into one cookie string stored in PostPropsMmBlocksActions.
+// AddMmBlocksActionCookies encrypts the full orlu_blocks_actions map into one cookie string stored in PostPropsMmBlocksActions.
 func AddMmBlocksActionCookies(p *Post, secret []byte) {
 	raw := p.GetProp(PostPropsMmBlocksActions)
 	if raw == nil {
@@ -239,7 +239,7 @@ func AddMmBlocksActionCookies(p *Post, secret []byte) {
 	p.AddProp(PostPropsMmBlocksActions, enc)
 }
 
-// StripMmBlocksActionSecrets removes server-only fields from props.mm_blocks_actions for wire serialization.
+// StripMmBlocksActionSecrets removes server-only fields from props.orlu_blocks_actions for wire serialization.
 func (o *Post) StripMmBlocksActionSecrets() {
 	raw := o.GetProp(PostPropsMmBlocksActions)
 	if raw == nil {
@@ -252,7 +252,7 @@ func (o *Post) StripMmBlocksActionSecrets() {
 	o.DelProp(PostPropsMmBlocksActions)
 }
 
-// contextMapFromProp normalizes props.mm_blocks_actions[*].context to map[string]any (JSON object or string).
+// contextMapFromProp normalizes props.orlu_blocks_actions[*].context to map[string]any (JSON object or string).
 func contextMapFromProp(v any) map[string]any {
 	if v == nil {
 		return nil

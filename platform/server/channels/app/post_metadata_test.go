@@ -1895,7 +1895,7 @@ func TestGetEmojiNamesForPost(t *testing.T) {
 			Expected: []string{"emoji1", "emoji2", "emoji3"},
 		},
 		{
-			Description: "in interactive mm_blocks, blocks, and cards",
+			Description: "in interactive orlu_blocks, blocks, and cards",
 			Post: &model.Post{
 				Message: "body :smile:",
 				Props: map[string]any{

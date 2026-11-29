@@ -2582,7 +2582,7 @@ func TestGetThreadsForUserSanitizesRootPost(t *testing.T) {
 				},
 			},
 			model.PostPropsMmBlocksActions: map[string]any{
-				"mm_blocks_act": map[string]any{
+				"orlu_blocks_act": map[string]any{
 					"type":    model.MmBlocksActionTypeExternal,
 					"url":     "http://localhost:8065/secret-endpoint",
 					"context": map[string]any{"secret_marker": "s3cr3t"},

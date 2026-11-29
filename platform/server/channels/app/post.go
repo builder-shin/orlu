@@ -340,7 +340,7 @@ func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Chan
 		}
 	}
 
-	// Strip mm_blocks_actions from posts that are neither bot-authored nor
+	// Strip orlu_blocks_actions from posts that are neither bot-authored nor
 	// created via an integration session. CreateWebhookPost passes
 	// AllowMmBlocksActions instead of relying on from_webhook, which clients
 	// can forge on the public create-post API when hardened mode is off.
@@ -1018,7 +1018,7 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 			}
 		}
 
-		// mm_blocks_actions is a trusted, click-resolved prop. It may only be
+		// orlu_blocks_actions is a trusted, click-resolved prop. It may only be
 		// *changed* by a caller that is both permitted and actually supplying a
 		// new value. Permission comes either from an explicit flag
 		// (AllowMmBlocksActionsUpdate — the plugin API and post-action
@@ -1026,7 +1026,7 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 		// requires plus an ownership check: an integration session (bot / user
 		// access token / OAuth) editing its OWN post. The ownership check is
 		// what makes session type safe here — a user access token cannot inject
-		// mm_blocks_actions onto someone else's post, and from_bot on the
+		// orlu_blocks_actions onto someone else's post, and from_bot on the
 		// original post is never consulted (it is user-forgeable). An update
 		// that does not carry the prop (e.g. a message-only edit) keeps whatever
 		// the original post had, so buttons are never silently wiped.
@@ -1041,7 +1041,7 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 			}
 		}
 
-		// Prune mm_blocks_actions to only the actions still referenced by the
+		// Prune orlu_blocks_actions to only the actions still referenced by the
 		// post's content. Dispatch authorizes clicks from this registry, not
 		// from whether a button renders, so a preserved entry whose button was
 		// removed would stay callable by any reader. Update-only by design:
@@ -1154,7 +1154,7 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 }
 
 // sessionMayUpdateMmBlocksActions reports whether the current session is
-// allowed to add, remove, or modify the mm_blocks_actions prop on oldPost via a
+// allowed to add, remove, or modify the orlu_blocks_actions prop on oldPost via a
 // REST update/patch. It mirrors the create-time authority — an integration
 // session (bot user, user access token, or OAuth) — and adds an ownership
 // check so a caller can only change buttons on its OWN post. The ownership

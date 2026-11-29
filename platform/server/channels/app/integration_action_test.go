@@ -1918,7 +1918,7 @@ func TestDoPostActionWithCookie(t *testing.T) {
 			*cfg.ServiceSettings.AllowedUntrustedInternalConnections = "localhost,127.0.0.1"
 		})
 
-		const missingPostID = "nonexistent_post_for_mm_blocks_update"
+		const missingPostID = "nonexistent_post_for_orlu_blocks_update"
 
 		ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(http.StatusOK)
@@ -1994,14 +1994,14 @@ func TestDoPostActionWithCookie(t *testing.T) {
 		defer ts.Close()
 
 		root := model.Post{
-			Message:   "mm_blocks disabled host post",
+			Message:   "orlu_blocks disabled host post",
 			ChannelId: th.BasicChannel.Id,
 			UserId:    botUser.Id,
 			Props: model.StringInterface{
 				model.PostPropsMmBlocks: []any{
-					map[string]any{"type": "button", "text": "Go", "action_id": "mm_blocks_act"},
+					map[string]any{"type": "button", "text": "Go", "action_id": "orlu_blocks_act"},
 				},
-				model.PostPropsMmBlocksActions: buildMmBlocksActionsProp("mm_blocks_act", ts.URL, nil),
+				model.PostPropsMmBlocksActions: buildMmBlocksActionsProp("orlu_blocks_act", ts.URL, nil),
 			},
 		}
 
@@ -2011,7 +2011,7 @@ func TestDoPostActionWithCookie(t *testing.T) {
 		_, _, err := th.App.DoPostActionWithCookie(
 			th.Context,
 			post.Id,
-			"mm_blocks_act",
+			"orlu_blocks_act",
 			th.BasicUser.Id,
 			"",
 			nil,
@@ -2021,7 +2021,7 @@ func TestDoPostActionWithCookie(t *testing.T) {
 		)
 		require.NotNil(t, err)
 		assert.Equal(t, "api.post.do_action.action_integration.app_error", err.Id)
-		assert.Contains(t, err.Error(), "mm_blocks are not enabled")
+		assert.Contains(t, err.Error(), "orlu_blocks are not enabled")
 	})
 
 	t.Run("mm blocks external forwards selected option", func(t *testing.T) {
@@ -2045,14 +2045,14 @@ func TestDoPostActionWithCookie(t *testing.T) {
 		defer ts.Close()
 
 		root := model.Post{
-			Message:   "mm_blocks static_select host post",
+			Message:   "orlu_blocks static_select host post",
 			ChannelId: th.BasicChannel.Id,
 			UserId:    botUser.Id,
 			Props: model.StringInterface{
-				"mm_blocks": []any{
+				"orlu_blocks": []any{
 					map[string]any{
 						"type":        "static_select",
-						"action_id":   "mm_blocks_sel_act",
+						"action_id":   "orlu_blocks_sel_act",
 						"placeholder": "Choose",
 						"options": []any{
 							map[string]any{"text": "Alpha", "value": "opt_alpha"},
@@ -2061,10 +2061,10 @@ func TestDoPostActionWithCookie(t *testing.T) {
 					},
 				},
 				model.PostPropsMmBlocksActions: map[string]any{
-					"mm_blocks_sel_act": map[string]any{
+					"orlu_blocks_sel_act": map[string]any{
 						"type":    model.MmBlocksActionTypeExternal,
 						"url":     ts.URL,
-						"context": map[string]any{"track": "mm_blocks_select"},
+						"context": map[string]any{"track": "orlu_blocks_select"},
 					},
 				},
 			},
@@ -2077,7 +2077,7 @@ func TestDoPostActionWithCookie(t *testing.T) {
 		_, _, err := th.App.DoPostActionWithCookie(
 			th.Context,
 			post.Id,
-			"mm_blocks_sel_act",
+			"orlu_blocks_sel_act",
 			th.BasicUser.Id,
 			"opt_beta",
 			nil,
@@ -2173,7 +2173,7 @@ func TestDoPostActionIntegrationFormatCollision(t *testing.T) {
 	assert.True(t, sawMmBlock)
 }
 
-// buildMmBlocksActionsProp returns a mm_blocks_actions map (an "external"-type
+// buildMmBlocksActionsProp returns a orlu_blocks_actions map (an "external"-type
 // action) suitable for use as a post prop in tests.
 func buildMmBlocksActionsProp(id, url string, context map[string]any) map[string]any {
 	entry := map[string]any{
@@ -2224,11 +2224,11 @@ func TestMmBlocksActionsStrippedOnCreate(t *testing.T) {
 
 	created, _, err := th.App.CreatePostAsUser(th.Context, post, "", true)
 	require.Nil(t, err)
-	assert.Nil(t, created.GetProp(model.PostPropsMmBlocksActions), "non-bot, non-integration user should have mm_blocks_actions stripped")
+	assert.Nil(t, created.GetProp(model.PostPropsMmBlocksActions), "non-bot, non-integration user should have orlu_blocks_actions stripped")
 
 	stored, nErr := th.App.Srv().Store().Post().GetSingle(th.Context, created.Id, false)
 	require.NoError(t, nErr)
-	assert.Nil(t, stored.GetProp(model.PostPropsMmBlocksActions), "stored post should not carry mm_blocks_actions")
+	assert.Nil(t, stored.GetProp(model.PostPropsMmBlocksActions), "stored post should not carry orlu_blocks_actions")
 }
 
 func TestMmBlocksActionsKeptForBotIntegration(t *testing.T) {
@@ -2262,11 +2262,11 @@ func TestMmBlocksActionsKeptForBotIntegration(t *testing.T) {
 
 	created, _, err := th.App.CreatePostAsUser(intCtx, post, "", true)
 	require.Nil(t, err)
-	require.NotNil(t, created.GetProp(model.PostPropsMmBlocksActions), "bot post via integration session should preserve mm_blocks_actions")
+	require.NotNil(t, created.GetProp(model.PostPropsMmBlocksActions), "bot post via integration session should preserve orlu_blocks_actions")
 
 	stored, nErr := th.App.Srv().Store().Post().GetSingle(th.Context, created.Id, false)
 	require.NoError(t, nErr)
-	require.NotNil(t, stored.GetProp(model.PostPropsMmBlocksActions), "stored bot post should carry mm_blocks_actions")
+	require.NotNil(t, stored.GetProp(model.PostPropsMmBlocksActions), "stored bot post should carry orlu_blocks_actions")
 
 	spec := stored.GetMmBlocksActionSpec("actiontwo")
 	require.NotNil(t, spec)
@@ -2307,7 +2307,7 @@ func TestMmBlocksActionsKeptForWebhookImpersonation(t *testing.T) {
 	created, _, err := th.App.CreatePostAsUser(intCtx, post, "", true)
 	require.Nil(t, err)
 	require.NotNil(t, created.GetProp(model.PostPropsMmBlocksActions),
-		"non-bot author via integration session must preserve mm_blocks_actions (webhook flow)")
+		"non-bot author via integration session must preserve orlu_blocks_actions (webhook flow)")
 
 	stored, nErr := th.App.Srv().Store().Post().GetSingle(th.Context, created.Id, false)
 	require.NoError(t, nErr)
@@ -2351,7 +2351,7 @@ func TestMmBlocksActionsStripGate(t *testing.T) {
 		created, _, err := th.App.CreatePostAsUser(th.Context, post, "", true)
 		require.Nil(t, err)
 		assert.NotNil(t, created.GetProp(model.PostPropsMmBlocksActions),
-			"bot-authored post must keep mm_blocks_actions even without an integration session")
+			"bot-authored post must keep orlu_blocks_actions even without an integration session")
 	})
 
 	t.Run("regular user via non-integration session is stripped", func(t *testing.T) {
@@ -2367,7 +2367,7 @@ func TestMmBlocksActionsStripGate(t *testing.T) {
 		created, _, err := th.App.CreatePostAsUser(th.Context, post, "", true)
 		require.Nil(t, err)
 		assert.Nil(t, created.GetProp(model.PostPropsMmBlocksActions),
-			"regular-user post via non-integration session must strip mm_blocks_actions")
+			"regular-user post via non-integration session must strip orlu_blocks_actions")
 	})
 }
 
@@ -2381,12 +2381,12 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 
 	botUser := setupBotInChannel(t, th)
 
-	// Bot posts with mm_blocks_actions must be CREATED via an integration
+	// Bot posts with orlu_blocks_actions must be CREATED via an integration
 	// session — see the matching create-time strip in CreatePostAsUser.
 	intSeedSession := &model.Session{UserId: botUser.Id, IsOAuth: true}
 	intSeedCtx := th.Context.WithSession(intSeedSession)
 
-	// originalInline is the mm_blocks_actions value we expect the bot post to
+	// originalInline is the orlu_blocks_actions value we expect the bot post to
 	// keep after non-integration edits.
 	originalInline := buildMmBlocksActionsProp(
 		"keep",
@@ -2394,9 +2394,9 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 		map[string]any{"k": "orig"},
 	)
 
-	t.Run("non-integration edit of bot post reverts mm_blocks_actions", func(t *testing.T) {
+	t.Run("non-integration edit of bot post reverts orlu_blocks_actions", func(t *testing.T) {
 		botPost := &model.Post{
-			Message:       "bot post with inline actions [keep](mmaction://keep)",
+			Message:       "bot post with inline actions [keep](orluaction://keep)",
 			ChannelId:     th.BasicChannel.Id,
 			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 			UserId:        botUser.Id,
@@ -2408,7 +2408,7 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 		require.Nil(t, cErr)
 		require.NotNil(t, created.GetProp(model.PostPropsMmBlocksActions))
 
-		// A non-integration session tries to swap mm_blocks_actions wholesale.
+		// A non-integration session tries to swap orlu_blocks_actions wholesale.
 		// The message keeps referencing "keep" so reconciliation retains the
 		// (reverted) original action; only the guard is under test here.
 		newInline := buildMmBlocksActionsProp(
@@ -2417,14 +2417,14 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 			map[string]any{"k": "attacker"},
 		)
 		edit := created.Clone()
-		edit.Message = "edited message [keep](mmaction://keep)"
+		edit.Message = "edited message [keep](orluaction://keep)"
 		edit.AddProp(model.PostPropsMmBlocksActions, newInline)
 
 		// th.Context has an empty/zero session — not an integration.
 		updated, _, uErr := th.App.UpdatePost(th.Context, edit, &model.UpdatePostOptions{SafeUpdate: false})
 		require.Nil(t, uErr)
 
-		// mm_blocks_actions should revert to the original value.
+		// orlu_blocks_actions should revert to the original value.
 		got := updated.GetMmBlocksActionSpec("keep")
 		require.NotNil(t, got, "original inline action should still be reachable")
 		assert.Equal(t, "http://127.0.0.1/plugins/myplugin/original", got.URL)
@@ -2433,10 +2433,10 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 		assert.Nil(t, updated.GetMmBlocksActionSpec("swap"))
 
 		// Message change should still be applied.
-		assert.Equal(t, "edited message [keep](mmaction://keep)", updated.Message)
+		assert.Equal(t, "edited message [keep](orluaction://keep)", updated.Message)
 	})
 
-	t.Run("non-integration edit cannot add mm_blocks_actions when original had none", func(t *testing.T) {
+	t.Run("non-integration edit cannot add orlu_blocks_actions when original had none", func(t *testing.T) {
 		plainBotPost := &model.Post{
 			Message:       "bot post without inline actions",
 			ChannelId:     th.BasicChannel.Id,
@@ -2457,16 +2457,16 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 
 		updated, _, uErr := th.App.UpdatePost(th.Context, edit, &model.UpdatePostOptions{SafeUpdate: false})
 		require.Nil(t, uErr)
-		assert.Nil(t, updated.GetProp(model.PostPropsMmBlocksActions), "non-integration update must not introduce mm_blocks_actions")
+		assert.Nil(t, updated.GetProp(model.PostPropsMmBlocksActions), "non-integration update must not introduce orlu_blocks_actions")
 	})
 
-	t.Run("integration session alone cannot modify mm_blocks_actions", func(t *testing.T) {
+	t.Run("integration session alone cannot modify orlu_blocks_actions", func(t *testing.T) {
 		// Even with an integration session (PAT / OAuth / bot-token), the
 		// UpdatePost path requires AllowMmBlocksActionsUpdate to modify
-		// mm_blocks_actions. A PAT-holding user could otherwise inject
-		// mm_blocks_actions on any post they can edit.
+		// orlu_blocks_actions. A PAT-holding user could otherwise inject
+		// orlu_blocks_actions on any post they can edit.
 		botPost := &model.Post{
-			Message:       "bot post for integration edit [keep](mmaction://keep)",
+			Message:       "bot post for integration edit [keep](orluaction://keep)",
 			ChannelId:     th.BasicChannel.Id,
 			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 			UserId:        botUser.Id,
@@ -2493,15 +2493,15 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 		require.Nil(t, uErr)
 
 		// The attacker's "replaced" entry must not land; the original stays.
-		assert.Nil(t, updated.GetMmBlocksActionSpec("replaced"), "integration session alone must not overwrite mm_blocks_actions")
+		assert.Nil(t, updated.GetMmBlocksActionSpec("replaced"), "integration session alone must not overwrite orlu_blocks_actions")
 		keep := updated.GetMmBlocksActionSpec("keep")
 		require.NotNil(t, keep, "original inline action must be preserved")
 		assert.Equal(t, "http://127.0.0.1/plugins/myplugin/original", keep.URL)
 	})
 
-	t.Run("AllowMmBlocksActionsUpdate option accepts new mm_blocks_actions", func(t *testing.T) {
+	t.Run("AllowMmBlocksActionsUpdate option accepts new orlu_blocks_actions", func(t *testing.T) {
 		botPost := &model.Post{
-			Message:       "bot post for plugin-path edit [keep](mmaction://keep)",
+			Message:       "bot post for plugin-path edit [keep](orluaction://keep)",
 			ChannelId:     th.BasicChannel.Id,
 			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 			UserId:        botUser.Id,
@@ -2519,7 +2519,7 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 		)
 		edit := created.Clone()
 		// Point the content at the new action so reconciliation keeps it.
-		edit.Message = "plugin-path edit [plugin](mmaction://plugin)"
+		edit.Message = "plugin-path edit [plugin](orluaction://plugin)"
 		edit.AddProp(model.PostPropsMmBlocksActions, newInline)
 
 		// Non-integration session, but AllowMmBlocksActionsUpdate grants write.
@@ -2532,11 +2532,11 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 		assert.Equal(t, "http://127.0.0.1/plugins/myplugin/plugin", integration.URL)
 	})
 
-	t.Run("integration session can modify mm_blocks_actions on its own post", func(t *testing.T) {
+	t.Run("integration session can modify orlu_blocks_actions on its own post", func(t *testing.T) {
 		// A bot editing its OWN post over REST may change its buttons — this is
 		// the case the freeze previously blocked with no available flag.
 		botPost := &model.Post{
-			Message:       "bot post for own-post edit [keep](mmaction://keep)",
+			Message:       "bot post for own-post edit [keep](orluaction://keep)",
 			ChannelId:     th.BasicChannel.Id,
 			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 			UserId:        botUser.Id,
@@ -2560,7 +2560,7 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 		edit := created.Clone()
 		// New content references the new action; reconciliation keeps it and
 		// drops the now-unreferenced "keep".
-		edit.Message = "refreshed message [refreshed](mmaction://refreshed)"
+		edit.Message = "refreshed message [refreshed](orluaction://refreshed)"
 		edit.AddProp(model.PostPropsMmBlocksActions, newInline)
 
 		updated, _, uErr := th.App.UpdatePost(ownCtx, edit, &model.UpdatePostOptions{SafeUpdate: false})
@@ -2568,19 +2568,19 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 
 		// The new value lands; the old one is gone.
 		refreshed := updated.GetMmBlocksActionSpec("refreshed")
-		require.NotNil(t, refreshed, "bot editing its own post should be able to change mm_blocks_actions")
+		require.NotNil(t, refreshed, "bot editing its own post should be able to change orlu_blocks_actions")
 		assert.Equal(t, "http://127.0.0.1/plugins/myplugin/refreshed", refreshed.URL)
 		assert.Nil(t, updated.GetMmBlocksActionSpec("keep"))
-		assert.Equal(t, "refreshed message [refreshed](mmaction://refreshed)", updated.Message)
+		assert.Equal(t, "refreshed message [refreshed](orluaction://refreshed)", updated.Message)
 	})
 
-	t.Run("message-only edit that keeps the button preserves mm_blocks_actions", func(t *testing.T) {
+	t.Run("message-only edit that keeps the button preserves orlu_blocks_actions", func(t *testing.T) {
 		// A message-only edit that still references the action must not wipe
-		// its button — the update carries no mm_blocks_actions, so the original
+		// its button — the update carries no orlu_blocks_actions, so the original
 		// is preserved, and the content still references it, so reconciliation
 		// keeps it.
 		botPost := &model.Post{
-			Message:       "bot post for message-only edit [keep](mmaction://keep)",
+			Message:       "bot post for message-only edit [keep](orluaction://keep)",
 			ChannelId:     th.BasicChannel.Id,
 			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 			UserId:        botUser.Id,
@@ -2595,26 +2595,26 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 		ownCtx := th.Context.WithSession(ownSession)
 
 		edit := created.Clone()
-		edit.Message = "message only change [keep](mmaction://keep)"
+		edit.Message = "message only change [keep](orluaction://keep)"
 		edit.DelProp(model.PostPropsMmBlocksActions)
 
 		updated, _, uErr := th.App.UpdatePost(ownCtx, edit, &model.UpdatePostOptions{SafeUpdate: false})
 		require.Nil(t, uErr)
 
 		keep := updated.GetMmBlocksActionSpec("keep")
-		require.NotNil(t, keep, "message-only edit that keeps the button must not wipe mm_blocks_actions")
+		require.NotNil(t, keep, "message-only edit that keeps the button must not wipe orlu_blocks_actions")
 		assert.Equal(t, "http://127.0.0.1/plugins/myplugin/original", keep.URL)
-		assert.Equal(t, "message only change [keep](mmaction://keep)", updated.Message)
+		assert.Equal(t, "message only change [keep](orluaction://keep)", updated.Message)
 	})
 
 	t.Run("dropping the button from content revokes the lingering action", func(t *testing.T) {
 		// The reviewer's scenario: a post with an action is edited to remove
-		// the button from its content while the update omits mm_blocks_actions.
+		// the button from its content while the update omits orlu_blocks_actions.
 		// The guard preserves the old registry value, but reconciliation prunes
 		// it against the new content — since nothing references the action any
 		// more, it is genuinely revoked rather than left callable-but-invisible.
 		botPost := &model.Post{
-			Message:       "bot post that will lose its button [keep](mmaction://keep)",
+			Message:       "bot post that will lose its button [keep](orluaction://keep)",
 			ChannelId:     th.BasicChannel.Id,
 			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 			UserId:        botUser.Id,
@@ -2644,7 +2644,7 @@ func TestUpdatePostMmBlocksActionsGuard(t *testing.T) {
 }
 
 // TestCreateWebhookPostKeepsMmBlocksActions locks the contract that an
-// incoming webhook can persist mm_blocks_actions from its props map.
+// incoming webhook can persist orlu_blocks_actions from its props map.
 // CreateWebhookPost passes AllowMmBlocksActions into CreatePost so the
 // create-time strip does not remove the prop (the webhook URL is the
 // trust boundary, same as legacy attachment actions).
@@ -2677,19 +2677,19 @@ func TestCreateWebhookPostKeepsMmBlocksActions(t *testing.T) {
 	require.Nil(t, appErr)
 
 	require.NotNil(t, post.GetProp(model.PostPropsMmBlocksActions),
-		"incoming webhook payload must persist mm_blocks_actions for client action dispatch")
+		"incoming webhook payload must persist orlu_blocks_actions for client action dispatch")
 
 	stored, nErr := th.App.Srv().Store().Post().GetSingle(th.Context, post.Id, false)
 	require.NoError(t, nErr)
 	require.NotNil(t, stored.GetProp(model.PostPropsMmBlocksActions),
-		"stored webhook post must carry mm_blocks_actions")
+		"stored webhook post must carry orlu_blocks_actions")
 	spec := stored.GetMmBlocksActionSpec("actx")
 	require.NotNil(t, spec)
 	assert.Equal(t, "http://127.0.0.1/plugins/myplugin/x", spec.URL)
 }
 
 // TestCreateWebhookPostKeepsMmBlocksActionsOnInteractiveSplit verifies split
-// webhook posts persist mm_blocks_actions on the chunk that carries mm_blocks.
+// webhook posts persist orlu_blocks_actions on the chunk that carries orlu_blocks.
 // CreateWebhookPost returns the first split (typically the leading message chunk).
 func TestCreateWebhookPostKeepsMmBlocksActionsOnInteractiveSplit(t *testing.T) {
 	mainHelper.Parallel(t)
@@ -2746,11 +2746,11 @@ func TestCreateWebhookPostKeepsMmBlocksActionsOnInteractiveSplit(t *testing.T) {
 	stored, err := th.App.Srv().Store().Post().GetSingle(th.Context, mmBlocksPost.Id, false)
 	require.NoError(t, err)
 	require.NotNil(t, stored.GetProp(model.PostPropsMmBlocksActions),
-		"mm_blocks_actions must be on the post that carries mm_blocks")
+		"orlu_blocks_actions must be on the post that carries orlu_blocks")
 
 	for _, p := range list.Posts {
 		if p.GetProp(model.PostPropsMmBlocksActions) != nil {
-			assert.Equal(t, mmBlocksPost.Id, p.Id, "only the mm_blocks post should keep mm_blocks_actions")
+			assert.Equal(t, mmBlocksPost.Id, p.Id, "only the orlu_blocks post should keep orlu_blocks_actions")
 		}
 	}
 }
@@ -2777,7 +2777,7 @@ func TestSendEphemeralPostEncryptsMmBlocksActionsCookie(t *testing.T) {
 	require.NotNil(t, result)
 	raw := result.GetProp(model.PostPropsMmBlocksActions)
 	enc, ok := raw.(string)
-	require.True(t, ok, "SendEphemeralPost must encrypt mm_blocks_actions into a cookie string for client clicks")
+	require.True(t, ok, "SendEphemeralPost must encrypt orlu_blocks_actions into a cookie string for client clicks")
 	require.NotEmpty(t, enc)
 
 	plain, err := model.DecryptPostActionCookie(enc, secret)
@@ -2822,7 +2822,7 @@ func TestDoPostActionQueryMergedIntoURL(t *testing.T) {
 
 	// Capture both the upstream integration request body and the URL the
 	// server saw, so we can assert that per-click query lands in the URL
-	// (mm_blocks transport) and not in the upstream Context map.
+	// (orlu_blocks transport) and not in the upstream Context map.
 	var (
 		capturedReq      model.PostActionIntegrationRequest
 		capturedRawQuery string
@@ -2843,7 +2843,7 @@ func TestDoPostActionQueryMergedIntoURL(t *testing.T) {
 		map[string]any{"operation": "STORM"},
 	)
 	botPost := &model.Post{
-		Message:       "mm_blocks action post",
+		Message:       "orlu_blocks action post",
 		ChannelId:     th.BasicChannel.Id,
 		PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 		UserId:        botUser.Id,
@@ -2893,7 +2893,7 @@ func TestDoPostActionStaticQueryMergedWithPerClickQuery(t *testing.T) {
 	// Spec carries a static query (source=fleet) AND a key (tail=999) that
 	// the per-click query will override. Per-click should win.
 	botPost := &model.Post{
-		Message:       "mm_blocks action post with static query",
+		Message:       "orlu_blocks action post with static query",
 		ChannelId:     th.BasicChannel.Id,
 		PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 		UserId:        botUser.Id,
@@ -2939,7 +2939,7 @@ func TestDoPostActionContextMapNotMutated(t *testing.T) {
 	originalContext := map[string]any{"operation": "STORM"}
 	inlineActions := buildMmBlocksActionsProp("inline1", ts.URL, originalContext)
 	botPost := &model.Post{
-		Message:       "mm_blocks action post",
+		Message:       "orlu_blocks action post",
 		ChannelId:     th.BasicChannel.Id,
 		PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 		UserId:        botUser.Id,
@@ -2954,7 +2954,7 @@ func TestDoPostActionContextMapNotMutated(t *testing.T) {
 	_, _, err = th.App.DoPostActionWithCookie(th.Context, created.Id, "inline1", th.BasicUser.Id, "", nil, nil, map[string]string{"tail": "214"}, model.PostActionIntegrationFormatMmBlock)
 	require.Nil(t, err)
 
-	// Post's stored mm_blocks_actions Context must not be mutated by the click.
+	// Post's stored orlu_blocks_actions Context must not be mutated by the click.
 	stored, nErr := th.App.Srv().Store().Post().GetSingle(th.Context, created.Id, false)
 	require.NoError(t, nErr)
 	spec := stored.GetMmBlocksActionSpec("inline1")
@@ -2984,7 +2984,7 @@ func TestDoPostActionPluginResponseMmBlocksActionsDropped(t *testing.T) {
 
 	botUser := setupBotInChannel(t, th)
 
-	// Plugin returns an update that tries to add mm_blocks_actions, even
+	// Plugin returns an update that tries to add orlu_blocks_actions, even
 	// though the original post had none.
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
@@ -2992,7 +2992,7 @@ func TestDoPostActionPluginResponseMmBlocksActionsDropped(t *testing.T) {
 			"update": {
 				"message": "updated message",
 				"props": {
-					"mm_blocks_actions": {
+					"orlu_blocks_actions": {
 						"sneaky": {"type": "external", "url": "http://127.0.0.1/plugins/myplugin/sneak"}
 					}
 				}
@@ -3002,9 +3002,9 @@ func TestDoPostActionPluginResponseMmBlocksActionsDropped(t *testing.T) {
 	}))
 	defer ts.Close()
 
-	// Bot post has an ATTACHMENT action (not an mm_blocks action), and no
-	// mm_blocks_actions prop. The plugin's response to clicking the
-	// attachment should not be able to introduce mm_blocks_actions.
+	// Bot post has an ATTACHMENT action (not an orlu_blocks action), and no
+	// orlu_blocks_actions prop. The plugin's response to clicking the
+	// attachment should not be able to introduce orlu_blocks_actions.
 	botPost := &model.Post{
 		Message:       "attachment-only bot post",
 		ChannelId:     th.BasicChannel.Id,
@@ -3040,7 +3040,7 @@ func TestDoPostActionPluginResponseMmBlocksActionsDropped(t *testing.T) {
 
 	stored, nErr := th.App.Srv().Store().Post().GetSingle(th.Context, created.Id, false)
 	require.NoError(t, nErr)
-	assert.Nil(t, stored.GetProp(model.PostPropsMmBlocksActions), "plugin response must not be able to add mm_blocks_actions where none existed")
+	assert.Nil(t, stored.GetProp(model.PostPropsMmBlocksActions), "plugin response must not be able to add orlu_blocks_actions where none existed")
 	assert.Equal(t, "updated message", stored.Message)
 }
 
@@ -3072,7 +3072,7 @@ func TestDoPostActionMmBlocksActions(t *testing.T) {
 
 		actionID := model.NewId()
 		interactivePost := &model.Post{
-			Message:       "mm_blocks action",
+			Message:       "orlu_blocks action",
 			ChannelId:     th.BasicChannel.Id,
 			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 			UserId:        botUser.Id,
@@ -3103,7 +3103,7 @@ func TestDoPostActionMmBlocksActions(t *testing.T) {
 	t.Run("openURL returns goto_location as defined url", func(t *testing.T) {
 		actionID := model.NewId()
 		interactivePost := &model.Post{
-			Message:       "mm_blocks open",
+			Message:       "orlu_blocks open",
 			ChannelId:     th.BasicChannel.Id,
 			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 			UserId:        botUser.Id,
@@ -3142,16 +3142,16 @@ func TestDoPostActionPluginResponseInvalidMmBlocksActionsRestored(t *testing.T) 
 	botUser := setupBotInChannel(t, th)
 	intSeedCtx := th.Context.WithSession(&model.Session{UserId: botUser.Id, IsOAuth: true})
 
-	// Plugin returns an update where mm_blocks_actions contains an entry
+	// Plugin returns an update where orlu_blocks_actions contains an entry
 	// with an empty URL — invalid; the original prop should be restored
 	// with a warning, while the message update still succeeds.
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		resp := `{
 			"update": {
-				"message": "updated via plugin [orig](mmaction://orig)",
+				"message": "updated via plugin [orig](orluaction://orig)",
 				"props": {
-					"mm_blocks_actions": {
+					"orlu_blocks_actions": {
 						"broken": {"type": "external", "url": ""}
 					}
 				}
@@ -3161,7 +3161,7 @@ func TestDoPostActionPluginResponseInvalidMmBlocksActionsRestored(t *testing.T) 
 	}))
 	defer ts.Close()
 
-	// The original post has VALID mm_blocks_actions, so the "drop because
+	// The original post has VALID orlu_blocks_actions, so the "drop because
 	// original had none" branch is bypassed and we exercise the validation
 	// branch.
 	originalInline := buildMmBlocksActionsProp(
@@ -3170,7 +3170,7 @@ func TestDoPostActionPluginResponseInvalidMmBlocksActionsRestored(t *testing.T) 
 		nil,
 	)
 	botPost := &model.Post{
-		Message:       "bot post with valid inline actions [orig](mmaction://orig)",
+		Message:       "bot post with valid inline actions [orig](orluaction://orig)",
 		ChannelId:     th.BasicChannel.Id,
 		PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
 		UserId:        botUser.Id,
@@ -3204,15 +3204,15 @@ func TestDoPostActionPluginResponseInvalidMmBlocksActionsRestored(t *testing.T) 
 
 	stored, nErr := th.App.Srv().Store().Post().GetSingle(th.Context, created.Id, false)
 	require.NoError(t, nErr)
-	// Message update still applied — the invalid mm_blocks_actions were
+	// Message update still applied — the invalid orlu_blocks_actions were
 	// restored to the original value with a warning, so the rest of the
 	// response.Update is persisted.
-	assert.Equal(t, "updated via plugin [orig](mmaction://orig)", stored.Message)
+	assert.Equal(t, "updated via plugin [orig](orluaction://orig)", stored.Message)
 	// The broken action from the plugin response must never be stored.
-	assert.Nil(t, stored.GetMmBlocksActionSpec("broken"), "invalid mm_blocks action from plugin response must not be persisted")
-	// The original valid mm_blocks_actions must survive — an invalid plugin
+	assert.Nil(t, stored.GetMmBlocksActionSpec("broken"), "invalid orlu_blocks action from plugin response must not be persisted")
+	// The original valid orlu_blocks_actions must survive — an invalid plugin
 	// response must never wipe a post's existing buttons.
-	require.NotNil(t, stored.GetMmBlocksActionSpec("orig"), "original valid mm_blocks action must be preserved when plugin response is invalid")
+	require.NotNil(t, stored.GetMmBlocksActionSpec("orig"), "original valid orlu_blocks action must be preserved when plugin response is invalid")
 	assert.Equal(t, "http://127.0.0.1/plugins/myplugin/orig", stored.GetMmBlocksActionSpec("orig").URL)
 }
 

@@ -127,7 +127,7 @@ type DoPostActionRequest struct {
 	SelectedOption string            `json:"selected_option,omitempty"`
 	Cookie         string            `json:"cookie,omitempty"`
 	Query          map[string]string `json:"query,omitempty"`
-	// IntegrationFormat identifies which format originally had the action (attachment, mm_block, ...).
+	// IntegrationFormat identifies which format originally had the action (attachment, orlu_block, ...).
 	// Empty means a legacy client and is treated as attachment.
 	IntegrationFormat string `json:"integration_format,omitempty"`
 }
@@ -138,7 +138,7 @@ const (
 	PostActionIntegrationFormatAppsBinding = "apps_binding"
 	PostActionIntegrationFormatBlock       = "block"
 	PostActionIntegrationFormatCard        = "card"
-	PostActionIntegrationFormatMmBlock     = "mm_block"
+	PostActionIntegrationFormatMmBlock     = "orlu_block"
 )
 
 // NormalizePostActionIntegrationFormat returns a canonical integration format, defaulting to attachment when empty or unknown.
@@ -368,7 +368,7 @@ func (p *PostAction) Equals(input *PostAction) bool {
 // action metadata even when it's not available in the database, for ephemeral
 // posts. Used for attachment-based interactive messages (legacy PostAction shape).
 //
-// mm_blocks uses [MmBlocksActionCookie] instead; see mm_blocks_actions.go.
+// orlu_blocks uses [MmBlocksActionCookie] instead; see orlu_blocks_actions.go.
 type PostActionCookie struct {
 	Type        string                 `json:"type,omitempty"`
 	PostId      string                 `json:"post_id,omitempty"`
@@ -381,11 +381,11 @@ type PostActionCookie struct {
 }
 
 // MmBlocksActionCookieKind is the JSON "kind" discriminator for [MmBlocksActionCookie] payloads.
-const MmBlocksActionCookieKind = "mm_blocks_actions"
+const MmBlocksActionCookieKind = "orlu_blocks_actions"
 
-// MmBlocksActionCookie is the decrypted cookie payload for mm_blocks interactive messages
-// (encrypted into props.mm_blocks_actions for clients). It mirrors the shared post/channel
-// metadata of [PostActionCookie] but carries props.mm_blocks_actions as an actions map instead
+// MmBlocksActionCookie is the decrypted cookie payload for orlu_blocks interactive messages
+// (encrypted into props.orlu_blocks_actions for clients). It mirrors the shared post/channel
+// metadata of [PostActionCookie] but carries props.orlu_blocks_actions as an actions map instead
 // of a single PostAction integration.
 type MmBlocksActionCookie struct {
 	Kind        string                    `json:"kind,omitempty"`
@@ -1362,7 +1362,7 @@ func (o *Post) GetAction(id string) *PostAction {
 
 var mmBlocksActionIDRegex = regexp.MustCompile(`^[A-Za-z0-9_-]+$`)
 
-// ValidateMmBlocksActions verifies the post's mm_blocks_actions prop has the
+// ValidateMmBlocksActions verifies the post's orlu_blocks_actions prop has the
 // expected shape and bounds. Each entry must coerce to a valid spec via
 // mmBlocksEntryMapToSpec.
 func ValidateMmBlocksActions(o *Post) error {
@@ -1370,61 +1370,61 @@ func ValidateMmBlocksActions(o *Post) error {
 	raw := o.GetProp(PostPropsMmBlocksActions)
 	if raw == nil {
 		if len(referenced) > 0 {
-			return fmt.Errorf("interactive content requires mm_blocks_actions")
+			return fmt.Errorf("interactive content requires orlu_blocks_actions")
 		}
 		return nil
 	}
 	actions, ok := coerceToStringAnyMap(raw)
 	if !ok {
-		return fmt.Errorf("mm_blocks_actions must be a map")
+		return fmt.Errorf("orlu_blocks_actions must be a map")
 	}
 	if len(actions) > MaxMmBlocksActionsPerPost {
-		return fmt.Errorf("mm_blocks_actions exceeds maximum of %d entries", MaxMmBlocksActionsPerPost)
+		return fmt.Errorf("orlu_blocks_actions exceeds maximum of %d entries", MaxMmBlocksActionsPerPost)
 	}
 	for key, entry := range actions {
 		if len(key) > MaxMmBlocksActionKeyLength {
-			return fmt.Errorf("mm_blocks_actions key exceeds %d chars", MaxMmBlocksActionKeyLength)
+			return fmt.Errorf("orlu_blocks_actions key exceeds %d chars", MaxMmBlocksActionKeyLength)
 		}
 		if !mmBlocksActionIDRegex.MatchString(key) {
-			return fmt.Errorf("mm_blocks_actions key %q must contain only letters, numbers, underscores, or hyphens", key)
+			return fmt.Errorf("orlu_blocks_actions key %q must contain only letters, numbers, underscores, or hyphens", key)
 		}
 		entryMap, ok := coerceToStringAnyMap(entry)
 		if !ok {
-			return fmt.Errorf("mm_blocks_actions entry %q must be an object", key)
+			return fmt.Errorf("orlu_blocks_actions entry %q must be an object", key)
 		}
 		spec := mmBlocksEntryMapToSpec(entryMap)
 		if spec == nil {
-			return fmt.Errorf("mm_blocks_actions entry %q has invalid type or shape", key)
+			return fmt.Errorf("orlu_blocks_actions entry %q has invalid type or shape", key)
 		}
 		switch spec.Type {
 		case MmBlocksActionTypeExternal:
 			if err := validateIntegrationURL(spec.URL); err != nil {
-				return fmt.Errorf("mm_blocks_actions entry %q: %w", key, err)
+				return fmt.Errorf("orlu_blocks_actions entry %q: %w", key, err)
 			}
 			// Bound the per-spec static query so a bot cannot stash
 			// unbounded data in the post that gets merged into the
 			// outgoing URL on every click.
 			if err := ValidateActionQuery(spec.Query); err != nil {
-				return fmt.Errorf("mm_blocks_actions entry %q static query: %w", key, err)
+				return fmt.Errorf("orlu_blocks_actions entry %q static query: %w", key, err)
 			}
 			// Bound entry count and key length on the static context.
 			// Values are arbitrary JSON, so size is constrained by the
 			// outer post-size limit; we cap entries to prevent crafted
 			// posts from inflating GetAction's clone cost.
 			if len(spec.Context) > MaxActionQueryEntries {
-				return fmt.Errorf("mm_blocks_actions entry %q context exceeds maximum of %d entries", key, MaxActionQueryEntries)
+				return fmt.Errorf("orlu_blocks_actions entry %q context exceeds maximum of %d entries", key, MaxActionQueryEntries)
 			}
 			for k := range spec.Context {
 				if len(k) > MaxActionQueryKeyLength {
-					return fmt.Errorf("mm_blocks_actions entry %q context key exceeds %d chars", key, MaxActionQueryKeyLength)
+					return fmt.Errorf("orlu_blocks_actions entry %q context key exceeds %d chars", key, MaxActionQueryKeyLength)
 				}
 			}
 		case MmBlocksActionTypeOpenURL:
 			if err := validateOpenURL(spec.URL); err != nil {
-				return fmt.Errorf("mm_blocks_actions entry %q: %w", key, err)
+				return fmt.Errorf("orlu_blocks_actions entry %q: %w", key, err)
 			}
 			if err := ValidateActionQuery(spec.Query); err != nil {
-				return fmt.Errorf("mm_blocks_actions entry %q static query: %w", key, err)
+				return fmt.Errorf("orlu_blocks_actions entry %q static query: %w", key, err)
 			}
 		}
 	}

@@ -1684,7 +1684,7 @@ func TestNormalizePostActionIntegrationFormat(t *testing.T) {
 	assert.Equal(t, PostActionIntegrationFormatAttachment, NormalizePostActionIntegrationFormat(""))
 	assert.Equal(t, PostActionIntegrationFormatAttachment, NormalizePostActionIntegrationFormat("  "))
 	assert.Equal(t, PostActionIntegrationFormatAttachment, NormalizePostActionIntegrationFormat("ATTACHMENT"))
-	assert.Equal(t, PostActionIntegrationFormatMmBlock, NormalizePostActionIntegrationFormat("mm_block"))
+	assert.Equal(t, PostActionIntegrationFormatMmBlock, NormalizePostActionIntegrationFormat("orlu_block"))
 	assert.Equal(t, PostActionIntegrationFormatBlock, NormalizePostActionIntegrationFormat("block"))
 	assert.Equal(t, PostActionIntegrationFormatCard, NormalizePostActionIntegrationFormat("card"))
 	assert.Equal(t, PostActionIntegrationFormatAppsBinding, NormalizePostActionIntegrationFormat("apps_binding"))
@@ -1784,7 +1784,7 @@ func mmBlocksOpenURLEntry(url string, query map[string]any) map[string]any {
 	return entry
 }
 
-// ensureMmBlocksReferenceActions adds mm_blocks buttons so each mm_blocks_actions key is referenced.
+// ensureMmBlocksReferenceActions adds orlu_blocks buttons so each orlu_blocks_actions key is referenced.
 func ensureMmBlocksReferenceActions(p *Post) {
 	actions, ok := coerceToStringAnyMap(p.GetProp(PostPropsMmBlocksActions))
 	if !ok {
@@ -2100,7 +2100,7 @@ func TestValidateMmBlocksActions(t *testing.T) {
 		assert.Contains(t, err.Error(), "context key exceeds")
 	})
 
-	t.Run("orphan mm_blocks_actions entry is rejected", func(t *testing.T) {
+	t.Run("orphan orlu_blocks_actions entry is rejected", func(t *testing.T) {
 		p := &Post{}
 		p.AddProp(PostPropsMmBlocks, []any{
 			map[string]any{"type": "button", "text": "Go", "action_id": "needed"},
@@ -2114,7 +2114,7 @@ func TestValidateMmBlocksActions(t *testing.T) {
 		assert.Contains(t, err.Error(), "not referenced")
 	})
 
-	t.Run("missing mm_blocks_actions entry is rejected", func(t *testing.T) {
+	t.Run("missing orlu_blocks_actions entry is rejected", func(t *testing.T) {
 		p := &Post{}
 		p.AddProp(PostPropsMmBlocks, []any{
 			map[string]any{"type": "button", "text": "Go", "action_id": "needed"},
@@ -2127,7 +2127,7 @@ func TestValidateMmBlocksActions(t *testing.T) {
 		assert.Contains(t, err.Error(), "missing entry")
 	})
 
-	t.Run("mm_blocks_actions without interactive references is rejected", func(t *testing.T) {
+	t.Run("orlu_blocks_actions without interactive references is rejected", func(t *testing.T) {
 		p := &Post{}
 		p.AddProp(PostPropsMmBlocksActions, map[string]any{
 			"btn1": mmBlocksExternalEntry("http://example.com/hook", nil),
@@ -2137,14 +2137,14 @@ func TestValidateMmBlocksActions(t *testing.T) {
 		assert.Contains(t, err.Error(), "must only define actions referenced")
 	})
 
-	t.Run("interactive control without mm_blocks_actions is rejected", func(t *testing.T) {
+	t.Run("interactive control without orlu_blocks_actions is rejected", func(t *testing.T) {
 		p := &Post{}
 		p.AddProp(PostPropsMmBlocks, []any{
 			map[string]any{"type": "button", "text": "Go", "action_id": "act"},
 		})
 		err := ValidateMmBlocksActions(p)
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "requires mm_blocks_actions")
+		assert.Contains(t, err.Error(), "requires orlu_blocks_actions")
 	})
 
 	t.Run("valid openURL entries return no error", func(t *testing.T) {
@@ -2229,7 +2229,7 @@ func TestValidateMmBlocksActions(t *testing.T) {
 }
 
 func TestStripActionIntegrations_MmBlocksActions(t *testing.T) {
-	t.Run("strips mm_blocks_actions prop", func(t *testing.T) {
+	t.Run("strips orlu_blocks_actions prop", func(t *testing.T) {
 		p := &Post{}
 		p.AddProp(PostPropsMmBlocksActions, map[string]any{
 			"btn1": mmBlocksExternalEntry("http://example.com/hook", nil),
@@ -2238,7 +2238,7 @@ func TestStripActionIntegrations_MmBlocksActions(t *testing.T) {
 		assert.Nil(t, p.GetProp(PostPropsMmBlocksActions))
 	})
 
-	t.Run("post without mm_blocks_actions prop does not panic", func(t *testing.T) {
+	t.Run("post without orlu_blocks_actions prop does not panic", func(t *testing.T) {
 		p := &Post{}
 		assert.NotPanics(t, func() {
 			p.StripActionIntegrations()
@@ -2246,7 +2246,7 @@ func TestStripActionIntegrations_MmBlocksActions(t *testing.T) {
 		assert.Nil(t, p.GetProp(PostPropsMmBlocksActions))
 	})
 
-	t.Run("post with both attachments and mm_blocks_actions cleans both", func(t *testing.T) {
+	t.Run("post with both attachments and orlu_blocks_actions cleans both", func(t *testing.T) {
 		p := &Post{}
 		p.AddProp(PostPropsAttachments, []*MessageAttachment{
 			{
@@ -2266,7 +2266,7 @@ func TestStripActionIntegrations_MmBlocksActions(t *testing.T) {
 
 		p.StripActionIntegrations()
 
-		// mm_blocks_actions prop should be removed entirely.
+		// orlu_blocks_actions prop should be removed entirely.
 		assert.Nil(t, p.GetProp(PostPropsMmBlocksActions))
 
 		// Attachment actions should remain but with nil Integration.
@@ -2295,7 +2295,7 @@ func TestGetAction_MmBlocksFallback(t *testing.T) {
 		assert.Same(t, attachmentAction, got)
 	})
 
-	t.Run("synthesizes PostAction from mm_blocks_actions when no attachment match", func(t *testing.T) {
+	t.Run("synthesizes PostAction from orlu_blocks_actions when no attachment match", func(t *testing.T) {
 		p := &Post{}
 		p.AddProp(PostPropsMmBlocksActions, map[string]any{
 			"btn1": mmBlocksExternalEntry("http://example.com/hook", map[string]any{"k": "v"}),
@@ -2344,7 +2344,7 @@ func TestGetAction_MmBlocksFallback(t *testing.T) {
 		assert.Contains(t, got.Integration.URL, "team=alpha")
 	})
 
-	t.Run("attachment wins when id matches both attachment and mm_blocks action", func(t *testing.T) {
+	t.Run("attachment wins when id matches both attachment and orlu_blocks action", func(t *testing.T) {
 		attachmentAction := &PostAction{
 			Id:          "btn1",
 			Name:        "Attach Button",
