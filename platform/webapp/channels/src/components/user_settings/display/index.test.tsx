@@ -12,7 +12,7 @@ import type {GlobalState} from 'types/store';
 import {makeMapStateToProps} from './index';
 
 describe('components/user_settings/display/index', () => {
-    const user = TestHelper.getUserMock({id: 'user_id', locale: 'de'});
+    const user = TestHelper.getUserMock({id: 'user_id', locale: 'ko'});
 
     const baseState = {
         entities: {
@@ -40,7 +40,7 @@ describe('components/user_settings/display/index', () => {
     }
 
     test('keeps a supported user locale', () => {
-        expect(userLocaleFor(baseState, 'de')).toBe('de');
+        expect(userLocaleFor(baseState, 'ko')).toBe('ko');
     });
 
     test('falls back to DefaultClientLocale when the user locale is not supported', () => {
@@ -62,10 +62,10 @@ describe('components/user_settings/display/index', () => {
 
     test('falls back to English when AvailableLocales excludes DefaultClientLocale', () => {
         const state = mergeObjects(baseState, {
-            entities: {general: {config: {AvailableLocales: 'fr', DefaultClientLocale: 'xx'}}},
+            entities: {general: {config: {AvailableLocales: 'ko', DefaultClientLocale: 'xx'}}},
         });
 
-        const userLocale = userLocaleFor(state, 'de');
+        const userLocale = userLocaleFor(state, 'ja');
         expect(userLocale).toBe('en');
         expect(getLanguageInfo(userLocale)).toBeDefined();
     });

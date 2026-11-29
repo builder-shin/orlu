@@ -21,6 +21,11 @@ export function getCurrentLocale(state: GlobalState): string {
     if (I18n.isLanguageAvailable(state, currentLocale)) {
         return currentLocale;
     }
+
+    // A stored locale that is no longer shipped (e.g. 'ja') falls back to the server default first.
+    if (defaultLocale && I18n.isLanguageAvailable(state, defaultLocale)) {
+        return defaultLocale;
+    }
     return General.DEFAULT_LOCALE;
 }
 

@@ -1,55 +1,55 @@
 {
   "about.buildnumber": {
     "defaultMessage": "Build Number:",
-    "description": "Field label in the About Mattermost dialog; the build number value follows the colon."
+    "description": "Field label in the About orlu dialog; the build number value follows the colon."
   },
   "about.cloudEdition": {
     "defaultMessage": "Cloud",
-    "description": "Edition name displayed in the About Mattermost dialog for Mattermost Cloud instances."
+    "description": "Edition name displayed in the About orlu dialog for orlu Cloud instances."
   },
   "about.copyright": {
     "defaultMessage": "Copyright {currentYear} orlu. All rights reserved",
-    "description": "Copyright line in the About Mattermost dialog; {currentYear} is the current year."
+    "description": "Copyright line in the About orlu dialog; {currentYear} is the current year."
   },
   "about.database": {
     "defaultMessage": "Database:",
-    "description": "Field label in the About Mattermost dialog; the database type (e.g. PostgreSQL) follows the colon."
+    "description": "Field label in the About orlu dialog; the database type (e.g. PostgreSQL) follows the colon."
   },
   "about.date": {
     "defaultMessage": "Build Date:",
-    "description": "Field label in the About Mattermost dialog; the build date follows the colon."
+    "description": "Field label in the About orlu dialog; the build date follows the colon."
   },
   "about.dbversion": {
     "defaultMessage": "Database Schema Version:",
-    "description": "Field label in the About Mattermost dialog; the database schema version follows the colon."
+    "description": "Field label in the About orlu dialog; the database schema version follows the colon."
   },
   "about.desktopVersion": {
     "defaultMessage": "Desktop Version:",
-    "description": "Field label in the About Mattermost dialog when running in the desktop app; the desktop app version follows the colon."
+    "description": "Field label in the About orlu dialog when running in the desktop app; the desktop app version follows the colon."
   },
   "about.enterpriseEditionSst": {
     "defaultMessage": "High-trust messaging for the enterprise",
-    "description": "Subtitle shown under the edition name in the About Mattermost dialog for enterprise deployments."
+    "description": "Subtitle shown under the edition name in the About orlu dialog for enterprise deployments."
   },
   "about.enterpriseEditionSt": {
     "defaultMessage": "Modern communication from behind your firewall.",
-    "description": "Tagline shown under the Enterprise Edition name in the About Mattermost dialog."
+    "description": "Tagline shown under the Enterprise Edition name in the About orlu dialog."
   },
   "about.hash": {
     "defaultMessage": "Build Hash:",
-    "description": "Field label in the About Mattermost dialog; the build hash follows the colon."
+    "description": "Field label in the About orlu dialog; the build hash follows the colon."
   },
   "about.hashee": {
     "defaultMessage": "EE Build Hash:",
-    "description": "Label in the About Mattermost modal shown before the Enterprise Edition build hash value; 'EE' means Enterprise Edition; the hash is concatenated after the colon."
+    "description": "Label in the About orlu modal shown before the Enterprise Edition build hash value; 'EE' means Enterprise Edition; the hash is concatenated after the colon."
   },
   "about.licensed": {
     "defaultMessage": "Licensed to:",
-    "description": "Field label in the About Mattermost dialog; the license holder's name follows the colon."
+    "description": "Field label in the About orlu dialog; the license holder's name follows the colon."
   },
   "about.loadmetric": {
     "defaultMessage": "Load Metric:",
-    "description": "Field label in the About Mattermost dialog; the license load metric value follows the colon."
+    "description": "Field label in the About orlu dialog; the license load metric value follows the colon."
   },
   "about.notice": {
     "defaultMessage": "orlu is made possible by the open source software used in our <linkServer>server</linkServer>, <linkDesktop>desktop</linkDesktop> and <linkMobile>mobile</linkMobile> apps.",
@@ -57,35 +57,35 @@
   },
   "about.privacy": {
     "defaultMessage": "Privacy Policy",
-    "description": "Link text in the About Mattermost dialog footer pointing to the privacy policy."
+    "description": "Link text in the About orlu dialog footer pointing to the privacy policy."
   },
   "about.serverDisconnected": {
     "defaultMessage": "disconnected",
-    "description": "Status word shown in the About Mattermost dialog in place of the hostname when the server connection is lost; lowercase in English."
+    "description": "Status word shown in the About orlu dialog in place of the hostname when the server connection is lost; lowercase in English."
   },
   "about.serverHostname": {
     "defaultMessage": "Hostname:",
-    "description": "Field label in the About Mattermost dialog; the server hostname follows the colon."
+    "description": "Field label in the About orlu dialog; the server hostname follows the colon."
   },
   "about.serverUnknown": {
     "defaultMessage": "server did not provide hostname",
-    "description": "Fallback text in the About Mattermost dialog when the server does not report a hostname."
+    "description": "Fallback text in the About orlu dialog when the server does not report a hostname."
   },
   "about.serverVersion": {
     "defaultMessage": "Server Version:",
-    "description": "Field label in the About Mattermost dialog; the server version follows the colon."
+    "description": "Field label in the About orlu dialog; the server version follows the colon."
   },
   "about.teamEditionSt": {
     "defaultMessage": "All your team communication in one place, instantly searchable and accessible anywhere.",
-    "description": "Tagline shown under the Team Edition name in the About Mattermost dialog."
+    "description": "Tagline shown under the Team Edition name in the About orlu dialog."
   },
   "about.teamEditiont0": {
     "defaultMessage": "Team Edition",
-    "description": "Edition name displayed in the About Mattermost dialog for the free Team Edition."
+    "description": "Edition name displayed in the About orlu dialog for the free Team Edition."
   },
   "about.teamEditiont1": {
     "defaultMessage": "Enterprise Edition",
-    "description": "Edition name displayed in the About Mattermost dialog for licensed Enterprise Edition servers."
+    "description": "Edition name displayed in the About orlu dialog for licensed Enterprise Edition servers."
   },
   "about.title": {
     "defaultMessage": "About {appTitle}",
@@ -93,11 +93,11 @@
   },
   "about.tos": {
     "defaultMessage": "Terms of Use",
-    "description": "Link text in the About Mattermost dialog footer pointing to the terms of use ('Terms of Use')."
+    "description": "Link text in the About orlu dialog footer pointing to the terms of use ('Terms of Use')."
   },
   "about.version": {
     "defaultMessage": "orlu Version:",
-    "description": "Field label in the About Mattermost dialog; the Mattermost version number follows the colon."
+    "description": "Field label in the About orlu dialog; the orlu version number follows the colon."
   },
   "access_history.title": {
     "defaultMessage": "Access History",
@@ -1013,7 +1013,7 @@
   },
   "add_workspace_modal.empty": {
     "defaultMessage": "No other connected workspaces available",
-    "description": "Disabled menu item shown in the 'Add workspace' dropdown of channel settings when no more connected (shared-channels) workspaces can be added; 'workspaces' are remote Mattermost servers."
+    "description": "Disabled menu item shown in the 'Add workspace' dropdown of channel settings when no more connected (shared-channels) workspaces can be added; 'workspaces' are remote orlu servers."
   },
   "add_workspace_modal.loading": {
     "defaultMessage": "Loading workspaces...",
@@ -2513,19 +2513,19 @@
   },
   "admin.billing.subscription.planDetails.productName.cloudAdvanced": {
     "defaultMessage": "Cloud Enterprise Advanced",
-    "description": "Product/plan name displayed on the plan details card; Mattermost plan tier name."
+    "description": "Product/plan name displayed on the plan details card; orlu plan tier name."
   },
   "admin.billing.subscription.planDetails.productName.cloudEnterprise": {
     "defaultMessage": "Cloud Enterprise",
-    "description": "Product/plan name displayed on the plan details card; Mattermost plan tier name."
+    "description": "Product/plan name displayed on the plan details card; orlu plan tier name."
   },
   "admin.billing.subscription.planDetails.productName.cloudFree": {
     "defaultMessage": "Cloud Free",
-    "description": "Product/plan name displayed on the plan details card; Mattermost plan tier name."
+    "description": "Product/plan name displayed on the plan details card; orlu plan tier name."
   },
   "admin.billing.subscription.planDetails.productName.cloudProfessional": {
     "defaultMessage": "Cloud Professional",
-    "description": "Product/plan name displayed on the plan details card; Mattermost plan tier name."
+    "description": "Product/plan name displayed on the plan details card; orlu plan tier name."
   },
   "admin.billing.subscription.planDetails.productName.unknown": {
     "defaultMessage": "Unknown product",
@@ -3553,7 +3553,7 @@
   },
   "admin.cluster.status_table.version": {
     "defaultMessage": "Version",
-    "description": "Column header in the cluster status table showing each node's Mattermost version."
+    "description": "Column header in the cluster status table showing each node's orlu version."
   },
   "admin.cluster.unknown": {
     "defaultMessage": "unknown",
@@ -3569,7 +3569,7 @@
   },
   "admin.cluster.version_mismatch_warning": {
     "defaultMessage": "WARNING: Multiple orlu versions have been detected in your HA cluster, or the running versions cannot be properly identified. Unless upgrading, ensure all nodes are on the same version and can communicate via Gossip to prevent platform issues.",
-    "description": "Warning banner on the High Availability admin page when cluster nodes report different Mattermost versions."
+    "description": "Warning banner on the High Availability admin page when cluster nodes report different orlu versions."
   },
   "admin.compliance_reports.desc": {
     "defaultMessage": "Job Name:",
@@ -3993,11 +3993,11 @@
   },
   "admin.customization.appDownloadLinkDesc": {
     "defaultMessage": "Add a link to a download page for the orlu apps. When a link is present, an option to \"Download orlu Apps\" will be added in the Product Menu so users can find the download page. Leave this field blank to hide the option from the Product Menu.",
-    "description": "Admin console help text under the apps download page link field on the Customization page; 'Download Mattermost Apps' is a menu item name shown to users."
+    "description": "Admin console help text under the apps download page link field on the Customization page; 'Download orlu Apps' is a menu item name shown to users."
   },
   "admin.customization.appDownloadLinkTitle": {
     "defaultMessage": "orlu Apps Download Page Link:",
-    "description": "Admin console field label on the Customization page for the Mattermost apps download page URL."
+    "description": "Admin console field label on the Customization page for the orlu apps download page URL."
   },
   "admin.customization.clientSideUserIds": {
     "defaultMessage": "Client side user ids:",
@@ -4025,23 +4025,23 @@
   },
   "admin.customization.defaultTheme.options.denim": {
     "defaultMessage": "Denim",
-    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Mattermost theme brand name — keep it in English."
+    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A orlu theme brand name — keep it in English."
   },
   "admin.customization.defaultTheme.options.indigo": {
     "defaultMessage": "Indigo",
-    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Mattermost theme brand name — keep it in English."
+    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A orlu theme brand name — keep it in English."
   },
   "admin.customization.defaultTheme.options.onyx": {
     "defaultMessage": "Onyx",
-    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Mattermost theme brand name — keep it in English."
+    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A orlu theme brand name — keep it in English."
   },
   "admin.customization.defaultTheme.options.quartz": {
     "defaultMessage": "Quartz",
-    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Mattermost theme brand name — keep it in English."
+    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A orlu theme brand name — keep it in English."
   },
   "admin.customization.defaultTheme.options.sapphire": {
     "defaultMessage": "Sapphire",
-    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Mattermost theme brand name — keep it in English."
+    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A orlu theme brand name — keep it in English."
   },
   "admin.customization.defaultThemeDesc": {
     "defaultMessage": "Set a default theme that applies to all new users on the system.",
@@ -4121,7 +4121,7 @@
   },
   "admin.customization.enablePermalinkPreviewsTitle": {
     "defaultMessage": "Enable message link previews:",
-    "description": "Admin console setting label (toggle) on the Posts page for previews of linked Mattermost messages (permalinks)."
+    "description": "Admin console setting label (toggle) on the Posts page for previews of linked orlu messages (permalinks)."
   },
   "admin.customization.enableSVGsDesc": {
     "defaultMessage": "Enable previews for SVG file attachments and allow them to appear in messages.\n\nEnabling SVGs is not recommended in environments where not all users are trusted.",
@@ -4249,7 +4249,7 @@
   },
   "admin.customProfileAttributes.title": {
     "defaultMessage": "User attributes sync",
-    "description": "Title of the settings group in LDAP/SAML admin settings for mapping identity-provider attributes to Mattermost user attributes."
+    "description": "Title of the settings group in LDAP/SAML admin settings for mapping identity-provider attributes to orlu user attributes."
   },
   "admin.customProfileAttribWarning": {
     "defaultMessage": "(Warning) This attribute will be converted to a TEXT attribute, if the field is set to synchronize.",
@@ -5064,7 +5064,7 @@
     "description": "Setting label (ends with a colon) for the email 'From' address used in notification emails."
   },
   "admin.environment.notifications.feedbackEmail.placeholder": {
-    "defaultMessage": "Ex: \"mattermost@yourcompany.com\", \"admin@yourcompany.com\"",
+    "defaultMessage": "Ex: \"orlu@yourcompany.com\", \"admin@yourcompany.com\"",
     "description": "Placeholder example email addresses for the Notification From Address input."
   },
   "admin.environment.notifications.feedbackEmail.required": {
@@ -5136,7 +5136,7 @@
     "description": "Setting label (ends with a colon) for the Reply-To email address used in notification emails."
   },
   "admin.environment.notifications.replyToAddress.placeholder": {
-    "defaultMessage": "Ex: \"mattermost@yourcompany.com\", \"admin@yourcompany.com\"",
+    "defaultMessage": "Ex: \"orlu@yourcompany.com\", \"admin@yourcompany.com\"",
     "description": "Placeholder example email addresses for the Notification Reply-To Address input."
   },
   "admin.environment.notifications.supportAddress.placeholder": {
@@ -5581,7 +5581,7 @@
   },
   "admin.general.localization.availableLocalesDescription": {
     "defaultMessage": "Set which languages are available for users in <strong>Settings > Display > Language</strong> (leave this field blank to have all supported languages available). If you're manually adding new languages, the <strong>Default Client Language</strong> must be added before saving this setting.",
-    "description": "Help text for the Available Languages setting in System Console > Localization; <strong> highlights UI paths and setting names, and <link> wraps the Mattermost Translation Server link text."
+    "description": "Help text for the Available Languages setting in System Console > Localization; <strong> highlights UI paths and setting names, and <link> wraps the orlu Translation Server link text."
   },
   "admin.general.localization.availableLocalesNoResults": {
     "defaultMessage": "No results found",
@@ -5644,8 +5644,8 @@
     "description": "Admin console help text under the Discovery Endpoint field in the GitLab OpenID Connect settings."
   },
   "admin.gitlab.EnableMarkdownDesc": {
-    "defaultMessage": "1. Log in to your GitLab account and go to Profile Settings -> Applications.\n2. Enter Redirect URIs \"<loginUrlChunk>your-mattermost-url</loginUrlChunk>\" (example: http://localhost:8065/login/gitlab/complete) and \"<signupUrlChunk>your-mattermost-url</signupUrlChunk>\".\n3. Then use \"Application Secret Key\" and \"Application ID\" fields from GitLab to complete the options below.\n4. Complete the Endpoint URLs below.",
-    "description": "Numbered step-by-step setup instructions shown under the GitLab option on the OAuth/OpenID admin page; loginUrlChunk and signupUrlChunk tags are replaced with URL templates at runtime, so keep the your-mattermost-url text inside them."
+    "defaultMessage": "1. Log in to your GitLab account and go to Profile Settings -> Applications.\n2. Enter Redirect URIs \"<loginUrlChunk>your-orlu-url</loginUrlChunk>\" (example: http://localhost:8065/login/gitlab/complete) and \"<signupUrlChunk>your-orlu-url</signupUrlChunk>\".\n3. Then use \"Application Secret Key\" and \"Application ID\" fields from GitLab to complete the options below.\n4. Complete the Endpoint URLs below.",
+    "description": "Numbered step-by-step setup instructions shown under the GitLab option on the OAuth/OpenID admin page; loginUrlChunk and signupUrlChunk tags are replaced with URL templates at runtime, so keep the your-orlu-url text inside them."
   },
   "admin.gitlab.siteUrl": {
     "defaultMessage": "GitLab Site URL:",
@@ -5841,7 +5841,7 @@
   },
   "admin.global_attributes.attribute_details.applies_to.item.user.managed_by.help": {
     "defaultMessage": "Not editable in orlu.",
-    "description": "Help text under the locked 'Managed by' field in the Users row of an attribute's 'Applies to' section, shown when user values are synced from AD/LDAP or SAML. 'Mattermost' is the product name and is not translated."
+    "description": "Help text under the locked 'Managed by' field in the Users row of an attribute's 'Applies to' section, shown when user values are synced from AD/LDAP or SAML. 'orlu' is the product name and is not translated."
   },
   "admin.global_attributes.attribute_details.applies_to.item.user.managed_by.label": {
     "defaultMessage": "Managed by",
@@ -6737,7 +6737,7 @@
   },
   "admin.global_attributes.table.source.managed": {
     "defaultMessage": "Managed here",
-    "description": "Value in the Source column of the attributes table meaning the attribute's values are maintained inside Mattermost rather than synced from an external directory. \"here\" refers to this admin console screen."
+    "description": "Value in the Source column of the attributes table meaning the attribute's values are maintained inside orlu rather than synced from an external directory. \"here\" refers to this admin console screen."
   },
   "admin.global_attributes.table.source.owned_by": {
     "defaultMessage": "Managed by {owners}",
@@ -6820,7 +6820,7 @@
     "description": "Admin console help text under the Discovery Endpoint field in the Google OpenID Connect settings."
   },
   "admin.google.EnableMarkdownDesc": {
-    "defaultMessage": "1. <linkLogin>Log in</linkLogin> to your Google account.\n2. Go to <linkConsole>https://console.developers.google.com</linkConsole>, click <strong>Credentials</strong> in the left hand side.\n 3. Under the <strong>Credentials</strong> header, click <strong>Create credentials</strong>, choose <strong>OAuth client ID</strong> and select <strong>Web Application</strong>.\n 4. Enter \"orlu - your-company-name\" as the <strong>Name</strong>.\n 5. Under <strong>Authorized redirect URIs</strong> enter <strong>\"your-mattermost-url/signup/google/complete\"</strong> (example: http://localhost:8065/signup/google/complete). Click <strong>Create</strong>.\n 6. Paste the <strong>Client ID</strong> and <strong>Client Secret</strong> to the fields below, then click <strong>Save</strong>.\n 7. Go to the <linkAPI>Google People API</linkAPI> and click <strong>Enable</strong>.",
+    "defaultMessage": "1. <linkLogin>Log in</linkLogin> to your Google account.\n2. Go to <linkConsole>https://console.developers.google.com</linkConsole>, click <strong>Credentials</strong> in the left hand side.\n 3. Under the <strong>Credentials</strong> header, click <strong>Create credentials</strong>, choose <strong>OAuth client ID</strong> and select <strong>Web Application</strong>.\n 4. Enter \"orlu - your-company-name\" as the <strong>Name</strong>.\n 5. Under <strong>Authorized redirect URIs</strong> enter <strong>\"your-orlu-url/signup/google/complete\"</strong> (example: http://localhost:8065/signup/google/complete). Click <strong>Create</strong>.\n 6. Paste the <strong>Client ID</strong> and <strong>Client Secret</strong> to the fields below, then click <strong>Save</strong>.\n 7. Go to the <linkAPI>Google People API</linkAPI> and click <strong>Enable</strong>.",
     "description": "Numbered step-by-step setup instructions shown under the Google option on the OAuth/OpenID admin page; <strong> wraps UI element names in the Google console and link tags wrap clickable links."
   },
   "admin.google.tokenTitle": {
@@ -6837,7 +6837,7 @@
   },
   "admin.group_settings.filters.isLinked": {
     "defaultMessage": "Is Linked",
-    "description": "Filter checkbox in the AD/LDAP groups list; matches groups linked to Mattermost."
+    "description": "Filter checkbox in the AD/LDAP groups list; matches groups linked to orlu."
   },
   "admin.group_settings.filters.isUnconfigured": {
     "defaultMessage": "Is Not Configured",
@@ -6845,7 +6845,7 @@
   },
   "admin.group_settings.filters.isUnlinked": {
     "defaultMessage": "Is Not Linked",
-    "description": "Filter checkbox in the AD/LDAP groups list; matches groups not linked to Mattermost."
+    "description": "Filter checkbox in the AD/LDAP groups list; matches groups not linked to orlu."
   },
   "admin.group_settings.group_detail.duplicateMentionNameError": {
     "defaultMessage": "Group mention is already taken.",
@@ -6989,11 +6989,11 @@
   },
   "admin.group_settings.group_row.link_failed": {
     "defaultMessage": "Link failed",
-    "description": "Error state text on an AD/LDAP group row when linking the group to Mattermost failed; clicking retries."
+    "description": "Error state text on an AD/LDAP group row when linking the group to orlu failed; clicking retries."
   },
   "admin.group_settings.group_row.linked": {
     "defaultMessage": "Linked",
-    "description": "Status text on an AD/LDAP group row indicating the group is linked to Mattermost; clicking unlinks it."
+    "description": "Status text on an AD/LDAP group row indicating the group is linked to orlu; clicking unlinks it."
   },
   "admin.group_settings.group_row.linking": {
     "defaultMessage": "Linking",
@@ -7017,7 +7017,7 @@
   },
   "admin.group_settings.groups_list.link_selected": {
     "defaultMessage": "Link Selected Groups",
-    "description": "Bulk-action button above the AD/LDAP groups list; links all checked groups to Mattermost."
+    "description": "Bulk-action button above the AD/LDAP groups list; links all checked groups to orlu."
   },
   "admin.group_settings.groups_list.mappingHeader": {
     "defaultMessage": "orlu Linking",
@@ -7037,7 +7037,7 @@
   },
   "admin.group_settings.groups_list.unlink_selected": {
     "defaultMessage": "Unlink Selected Groups",
-    "description": "Bulk-action button above the AD/LDAP groups list; unlinks all checked groups from Mattermost."
+    "description": "Bulk-action button above the AD/LDAP groups list; unlinks all checked groups from orlu."
   },
   "admin.group_settings.groupsPageTitle": {
     "defaultMessage": "Groups",
@@ -7452,7 +7452,7 @@
     "description": "Admin console help text under the Amazon S3 Bucket field on the Environment > File Storage page."
   },
   "admin.image.amazonS3BucketExample": {
-    "defaultMessage": "E.g.: \"mattermost-media\"",
+    "defaultMessage": "E.g.: \"orlu-media\"",
     "description": "Placeholder text inside the Amazon S3 Bucket field showing an example bucket name."
   },
   "admin.image.amazonS3BucketTitle": {
@@ -7616,7 +7616,7 @@
     "description": "Admin console help text under the Azure Container field on the File Storage page; container is an Azure Blob Storage concept."
   },
   "admin.image.azureContainerExample": {
-    "defaultMessage": "E.g.: \"mattermost-media\"",
+    "defaultMessage": "E.g.: \"orlu-media\"",
     "description": "Placeholder text inside the Azure Container field showing an example container name."
   },
   "admin.image.azureContainerTitle": {
@@ -7624,7 +7624,7 @@
     "description": "Setting label for a text field on the File Storage admin page; the Azure Blob Storage container name. Ends with a colon."
   },
   "admin.image.azureEndpointDescription": {
-    "defaultMessage": "Full Blob service URL, including scheme and storage account. orlu does not modify this URL, so the storage account must already be embedded in the hostname (vhost-style, e.g. \"https://acmemattermost.blob.core.chinacloudapi.cn/\") or in the path (path-style, e.g. \"http://localhost:10000/devstoreaccount1/\"). Shared-key auth signs against the host this URL points at, so make sure it actually serves the storage account named above.",
+    "defaultMessage": "Full Blob service URL, including scheme and storage account. orlu does not modify this URL, so the storage account must already be embedded in the hostname (vhost-style, e.g. \"https://acmeorlu.blob.core.chinacloudapi.cn/\") or in the path (path-style, e.g. \"http://localhost:10000/devstoreaccount1/\"). Shared-key auth signs against the host this URL points at, so make sure it actually serves the storage account named above.",
     "description": "Admin console help text under the Custom Azure Endpoint field; vhost-style and path-style are URL addressing styles and the quoted URLs are literal examples."
   },
   "admin.image.azureEndpointExample": {
@@ -7672,7 +7672,7 @@
     "description": "Admin console help text under the Azure Storage Account field on the File Storage page."
   },
   "admin.image.azureStorageAccountExample": {
-    "defaultMessage": "E.g.: \"mattermoststorage\"",
+    "defaultMessage": "E.g.: \"orlustorage\"",
     "description": "Placeholder text inside the Azure Storage Account field showing an example account name."
   },
   "admin.image.azureStorageAccountTitle": {
@@ -7797,7 +7797,7 @@
   },
   "admin.integrations.embedding": {
     "defaultMessage": "Embedding",
-    "description": "Page title of the System Console > Integrations > Embedding page; refers to embedding Mattermost in other sites via iframes."
+    "description": "Page title of the System Console > Integrations > Embedding page; refers to embedding orlu in other sites via iframes."
   },
   "admin.integrations.gif": {
     "defaultMessage": "GIF",
@@ -8237,7 +8237,7 @@
   },
   "admin.ldap.emailAttrDesc": {
     "defaultMessage": "The attribute in the AD/LDAP server used to populate the email address field in orlu.",
-    "description": "Admin console help text for the Email Attribute field mapping an LDAP attribute to Mattermost email addresses."
+    "description": "Admin console help text for the Email Attribute field mapping an LDAP attribute to orlu email addresses."
   },
   "admin.ldap.emailAttrEx": {
     "defaultMessage": "E.g.: \"mail\" or \"userPrincipalName\"",
@@ -8368,8 +8368,8 @@
     "description": "Field label on the AD/LDAP settings page for the filter identifying guest accounts; ends with a colon."
   },
   "admin.ldap.idAttrDesc": {
-    "defaultMessage": "The attribute in the AD/LDAP server used as a unique identifier in orlu. If you need to change this field after users have already logged in, use the mattermost ldap idmigrate CLI tool.",
-    "description": "Admin console help text for the ID Attribute field; <link></link> wraps the CLI command name 'mattermost ldap idmigrate', which should not be translated."
+    "defaultMessage": "The attribute in the AD/LDAP server used as a unique identifier in orlu. If you need to change this field after users have already logged in, use the orluctl ldap idmigrate CLI tool.",
+    "description": "Admin console help text for the ID Attribute field; <link></link> wraps the CLI command name 'orlu ldap idmigrate', which should not be translated."
   },
   "admin.ldap.idAttrDescHover": {
     "defaultMessage": "It should be an AD/LDAP attribute with a value that does not change such as uid for LDAP or objectGUID for Active Directory. If a user's ID Attribute changes, it will create a new orlu account unassociated with their old one.",
@@ -8517,7 +8517,7 @@
   },
   "admin.ldap.positionAttrDesc": {
     "defaultMessage": "(Optional) The attribute in the AD/LDAP server used to populate the position field in orlu.",
-    "description": "Admin console help text for the optional Position Attribute field; 'position' is the user's job title/role field in Mattermost."
+    "description": "Admin console help text for the optional Position Attribute field; 'position' is the user's job title/role field in orlu."
   },
   "admin.ldap.positionAttrDescHover": {
     "defaultMessage": "When set, users cannot edit their position, since it is synchronized with the LDAP server. When left blank, users can set their position in Account Menu > Account Settings > Profile.",
@@ -8821,7 +8821,7 @@
   },
   "admin.log.enableDiagnostics": {
     "defaultMessage": "Enable Diagnostics and Error Reporting:",
-    "description": "Setting label (toggle) in the System Console enabling telemetry/error reporting to Mattermost; ends with a colon."
+    "description": "Setting label (toggle) in the System Console enabling telemetry/error reporting to orlu; ends with a colon."
   },
   "admin.log.enableDiagnosticsDescription": {
     "defaultMessage": "Enable this feature to improve the quality and performance of orlu by sending error reporting and diagnostic information to orlu.",
@@ -8836,8 +8836,8 @@
     "description": "Help text for the Enable Webhook Debugging setting; {boldedLogLevel} is the bolded name of the log level setting, and \"DEBUG\" is a literal log level value."
   },
   "admin.log.fileDescription": {
-    "defaultMessage": "Typically set to true in production. When true, logged events are written to the mattermost.log file in the directory specified in the File Log Directory field. The logs are rotated at 100 MB and archived to a file in the same directory, and given a name with a datestamp and serial number. For example, mattermost.2017-03-31.001. Changing this setting requires a server restart before taking effect.",
-    "description": "Admin console help text under the Output logs to file toggle; mattermost.log and the datestamped filename are literal examples."
+    "defaultMessage": "Typically set to true in production. When true, logged events are written to the orlu.log file in the directory specified in the File Log Directory field. The logs are rotated at 100 MB and archived to a file in the same directory, and given a name with a datestamp and serial number. For example, orlu.2017-03-31.001. Changing this setting requires a server restart before taking effect.",
+    "description": "Admin console help text under the Output logs to file toggle; orlu.log and the datestamped filename are literal examples."
   },
   "admin.log.fileJsonTitle": {
     "defaultMessage": "Output file logs as JSON:",
@@ -9349,7 +9349,7 @@
   },
   "admin.oauth.providerTitle": {
     "defaultMessage": "Enable OAuth 2.0 Service Provider: ",
-    "description": "Setting label (toggle) on the Integrations admin page letting Mattermost act as an OAuth 2.0 provider for other apps; ends with a colon and trailing space."
+    "description": "Setting label (toggle) on the Integrations admin page letting orlu act as an OAuth 2.0 provider for other apps; ends with a colon and trailing space."
   },
   "admin.office365.authTitle": {
     "defaultMessage": "Auth Endpoint:",
@@ -9396,7 +9396,7 @@
     "description": "Admin console help text under the Discovery Endpoint field in the Entra ID OpenID Connect settings; Entra ID is a Microsoft product name."
   },
   "admin.office365.EnableMarkdownDesc": {
-    "defaultMessage": "1. <linkLogin>Log in</linkLogin> to your Microsoft account. \n2. In Microsoft, go to <strong>Applications</strong> and <strong>App Registrations</strong> in the left pane.\n3. Select <strong>New registration</strong>, then enter \"orlu - your-company-name\" as the <strong>Application Name</strong>. \n4. Under <strong>Redirect URI</strong>, select <strong>Web</strong>, and enter \"your-mattermost-url/signup/office365/complete\" as the <strong>Redirect URI</strong>. Select <strong>Register</strong>.\n5. Copy the Microsoft <strong>Application (client) ID</strong> value, and paste it below as the <strong>Client ID</strong> value. \n6. Copy the Microsoft <strong>Directory (tenant) ID</strong> value, and paste it below as the <strong>Directory (tenant) ID</strong> value. \n7. In Microsoft, create a new client secret. Copy the resulting client secret value, and paste it below as the <strong>Client Secret</strong> value. Select <strong>Save</strong>.",
+    "defaultMessage": "1. <linkLogin>Log in</linkLogin> to your Microsoft account. \n2. In Microsoft, go to <strong>Applications</strong> and <strong>App Registrations</strong> in the left pane.\n3. Select <strong>New registration</strong>, then enter \"orlu - your-company-name\" as the <strong>Application Name</strong>. \n4. Under <strong>Redirect URI</strong>, select <strong>Web</strong>, and enter \"your-orlu-url/signup/office365/complete\" as the <strong>Redirect URI</strong>. Select <strong>Register</strong>.\n5. Copy the Microsoft <strong>Application (client) ID</strong> value, and paste it below as the <strong>Client ID</strong> value. \n6. Copy the Microsoft <strong>Directory (tenant) ID</strong> value, and paste it below as the <strong>Directory (tenant) ID</strong> value. \n7. In Microsoft, create a new client secret. Copy the resulting client secret value, and paste it below as the <strong>Client Secret</strong> value. Select <strong>Save</strong>.",
     "description": "Numbered step-by-step setup instructions shown under the Entra ID option on the OAuth/OpenID admin page; <strong> wraps UI element names in the Microsoft portal and linkLogin wraps a sign-in link."
   },
   "admin.office365.tokenTitle": {
@@ -9476,7 +9476,7 @@
     "description": "Setting label for a text field in the OpenID Connect admin settings; the discovery document URL. Ends with a colon."
   },
   "admin.openid.EnableMarkdownDesc": {
-    "defaultMessage": "Follow provider directions for creating an OpenID Application. Most OpenID Connect providers require authorization of all redirect URIs. In the appropriate field, enter \"your-mattermost-url/signup/openid/complete\" (example: http://domain.com/signup/openid/complete)",
+    "defaultMessage": "Follow provider directions for creating an OpenID Application. Most OpenID Connect providers require authorization of all redirect URIs. In the appropriate field, enter \"your-orlu-url/signup/openid/complete\" (example: http://domain.com/signup/openid/complete)",
     "description": "Setup instructions shown under the generic OpenID Connect provider option on the Authentication admin page; the quoted URL path is a literal template the admin must enter."
   },
   "admin.openid.gitlab": {
@@ -9997,7 +9997,7 @@
   },
   "admin.permissions.group.manage_shared_channels.description": {
     "defaultMessage": "Manage Shared Channels",
-    "description": "Description of the Shared Channels permission group in the scheme editor; shared channels are channels shared with other Mattermost servers."
+    "description": "Description of the Shared Channels permission group in the scheme editor; shared channels are channels shared with other orlu servers."
   },
   "admin.permissions.group.manage_shared_channels.name": {
     "defaultMessage": "Shared Channels",
@@ -10477,7 +10477,7 @@
   },
   "admin.permissions.permission.manage_secure_connections.description": {
     "defaultMessage": "Create, remove and view secure connections for shared channels",
-    "description": "Description text for the permission to manage secure connections (federated links to other Mattermost servers for shared channels), in the System Console permission scheme editor."
+    "description": "Description text for the permission to manage secure connections (federated links to other orlu servers for shared channels), in the System Console permission scheme editor."
   },
   "admin.permissions.permission.manage_secure_connections.name": {
     "defaultMessage": "Manage Secure Connections",
@@ -10485,11 +10485,11 @@
   },
   "admin.permissions.permission.manage_shared_channels.description": {
     "defaultMessage": "Share, unshare and invite another instance to sync with a shared channel",
-    "description": "Description text for the permission to share/unshare channels with other Mattermost instances, in the System Console permission scheme editor; 'instance' means another Mattermost server."
+    "description": "Description text for the permission to share/unshare channels with other orlu instances, in the System Console permission scheme editor; 'instance' means another orlu server."
   },
   "admin.permissions.permission.manage_shared_channels.name": {
     "defaultMessage": "Manage Shared Channels",
-    "description": "Row label for the permission to manage shared channels (channels synchronized with other Mattermost servers), in the System Console permission scheme editor."
+    "description": "Row label for the permission to manage shared channels (channels synchronized with other orlu servers), in the System Console permission scheme editor."
   },
   "admin.permissions.permission.manage_slash_commands.description": {
     "defaultMessage": "Create, edit and delete slash commands owned by other users.",
@@ -10525,7 +10525,7 @@
   },
   "admin.permissions.permission.manage_team.description": {
     "defaultMessage": "Manage team",
-    "description": "Description text for the permission to manage a team's settings, in the System Console permission scheme editor; 'team' is a Mattermost workspace grouping of channels."
+    "description": "Description text for the permission to manage a team's settings, in the System Console permission scheme editor; 'team' is a orlu workspace grouping of channels."
   },
   "admin.permissions.permission.manage_team.name": {
     "defaultMessage": "Manage team",
@@ -10973,7 +10973,7 @@
   },
   "admin.permissions.sysconsole_section_reporting_team_statistics.name": {
     "defaultMessage": "Team Statistics",
-    "description": "Name of the 'Team Statistics' reporting subsection in the admin role privileges list; 'Team' refers to Mattermost teams."
+    "description": "Name of the 'Team Statistics' reporting subsection in the admin role privileges list; 'Team' refers to orlu teams."
   },
   "admin.permissions.sysconsole_section_reporting.description": {
     "defaultMessage": "Review site statistics, team statistics and server logs.",
@@ -11053,7 +11053,7 @@
   },
   "admin.permissions.sysconsole_section_user_management_teams.name": {
     "defaultMessage": "Teams",
-    "description": "Name of the 'Teams' user management subsection in the admin role privileges list; 'Teams' refers to Mattermost teams."
+    "description": "Name of the 'Teams' user management subsection in the admin role privileges list; 'Teams' refers to orlu teams."
   },
   "admin.permissions.sysconsole_section_user_management_users.description": {
     "defaultMessage": "Cannot reset admin passwords",
@@ -11752,8 +11752,8 @@
     "description": "Admin console label for the SAML setting naming the assertion attribute that designates System Admins; ends with a colon."
   },
   "admin.saml.assertionConsumerServiceURLEx": {
-    "defaultMessage": "E.g.: \"<urlChunk>your-mattermost-url</urlChunk>\"",
-    "description": "Placeholder text for the SAML Service Provider Login URL input; <urlChunk> wraps text inserted into an example URL like https://<your-mattermost-url>/login/sso/saml."
+    "defaultMessage": "E.g.: \"<urlChunk>your-orlu-url</urlChunk>\"",
+    "description": "Placeholder text for the SAML Service Provider Login URL input; <urlChunk> wraps text inserted into an example URL like https://<your-orlu-url>/login/sso/saml."
   },
   "admin.saml.assertionConsumerServiceURLPopulatedDesc": {
     "defaultMessage": "This field is also known as the Assertion Consumer Service URL.",
@@ -11813,7 +11813,7 @@
   },
   "admin.saml.enableSyncWithLdapIncludeAuthTitle": {
     "defaultMessage": "Override SAML bind data with AD/LDAP information:",
-    "description": "Admin console label for a true/false SAML setting; 'bind data' refers to the identifier linking SAML accounts to Mattermost users; ends with a colon before the radio buttons."
+    "description": "Admin console label for a true/false SAML setting; 'bind data' refers to the identifier linking SAML accounts to orlu users; ends with a colon before the radio buttons."
   },
   "admin.saml.enableSyncWithLdapTitle": {
     "defaultMessage": "Enable Synchronizing SAML Accounts With AD/LDAP:",
@@ -11881,7 +11881,7 @@
   },
   "admin.saml.idAttrDesc": {
     "defaultMessage": "(Optional) The attribute in the SAML Assertion that will be used to bind users from SAML to users in orlu.",
-    "description": "Admin console help text for the SAML 'Id Attribute' setting; 'bind' means linking SAML identities to Mattermost accounts."
+    "description": "Admin console help text for the SAML 'Id Attribute' setting; 'bind' means linking SAML identities to orlu accounts."
   },
   "admin.saml.idAttrEx": {
     "defaultMessage": "E.g.: \"Id\"",
@@ -11925,7 +11925,7 @@
   },
   "admin.saml.idpMetadataUrlTitle": {
     "defaultMessage": "Identity Provider Metadata URL:",
-    "description": "Admin console label for the text input holding the URL Mattermost queries for SAML metadata; ends with a colon."
+    "description": "Admin console label for the text input holding the URL orlu queries for SAML metadata; ends with a colon."
   },
   "admin.saml.idpUrlDesc": {
     "defaultMessage": "The URL where orlu sends a SAML request to start login sequence.",
@@ -12056,8 +12056,8 @@
     "description": "Admin console help text for the SAML Service Provider Identifier setting; 'ADFS' and 'Relying Party Identifier' are Microsoft federation terms."
   },
   "admin.saml.serviceProviderIdentifierEx": {
-    "defaultMessage": "E.g.: \"<urlChunk>your-mattermost-url</urlChunk>\"",
-    "description": "Placeholder text for the SAML Service Provider Identifier input; <urlChunk> wraps text inserted into an example URL like https://<your-mattermost-url>/login/sso/saml."
+    "defaultMessage": "E.g.: \"<urlChunk>your-orlu-url</urlChunk>\"",
+    "description": "Placeholder text for the SAML Service Provider Identifier input; <urlChunk> wraps text inserted into an example URL like https://<your-orlu-url>/login/sso/saml."
   },
   "admin.saml.serviceProviderIdentifierTitle": {
     "defaultMessage": "Service Provider Identifier:",
@@ -12097,7 +12097,7 @@
   },
   "admin.saml.signRequestTitle": {
     "defaultMessage": "Sign Request:",
-    "description": "Admin console label for a true/false setting controlling whether Mattermost cryptographically signs SAML requests; 'Sign' is a verb; ends with a colon before the radio buttons."
+    "description": "Admin console label for a true/false setting controlling whether orlu cryptographically signs SAML requests; 'Sign' is a verb; ends with a colon before the radio buttons."
   },
   "admin.saml.uploading.certificate": {
     "defaultMessage": "Uploading Certificate...",
@@ -12405,11 +12405,11 @@
   },
   "admin.secure_connections.status_connected": {
     "defaultMessage": "Connected",
-    "description": "Status badge for a secure connection (connected Mattermost workspace) that is online; shown in the admin Connected Workspaces page and the channel sharing workspace list."
+    "description": "Status badge for a secure connection (connected orlu workspace) that is online; shown in the admin Connected Workspaces page and the channel sharing workspace list."
   },
   "admin.secure_connections.status_offline": {
     "defaultMessage": "Offline",
-    "description": "Status badge for a secure connection (connected Mattermost workspace) that is unreachable; shown in the admin Connected Workspaces page and the channel sharing workspace list."
+    "description": "Status badge for a secure connection (connected orlu workspace) that is unreachable; shown in the admin Connected Workspaces page and the channel sharing workspace list."
   },
   "admin.secure_connections.status_pending": {
     "defaultMessage": "Connection Pending",
@@ -12601,7 +12601,7 @@
   },
   "admin.service.hardenedModeDesc": {
     "defaultMessage": "Enables a hardened mode for orlu that makes user experience trade-offs in the interest of security.",
-    "description": "Admin console help text under the Enable Hardened Mode toggle on the System Console > Environment > Web Server page; <link> wraps the word documentation and points to Mattermost docs. Markdown is disabled for this string, so ** has no effect. Moved here from the Experimental Features page."
+    "description": "Admin console help text under the Enable Hardened Mode toggle on the System Console > Environment > Web Server page; <link> wraps the word documentation and points to orlu docs. Markdown is disabled for this string, so ** has no effect. Moved here from the Experimental Features page."
   },
   "admin.service.hardenedModeTitle": {
     "defaultMessage": "Enable Hardened Mode:",
@@ -12664,7 +12664,7 @@
     "description": "Admin console label for the web server bind address text input; ends with a colon."
   },
   "admin.service.listenDescription": {
-    "defaultMessage": "The address and port to which to bind and listen. Specifying \":8065\" will bind to all network interfaces. Specifying \"127.0.0.1:8065\" will only bind to the network interface having that IP address. If you choose a port of a lower level (called \"system ports\" or \"well-known ports\", in the range of 0-1023), you must have permissions to bind to that port. On Linux you can use: \"sudo setcap cap_net_bind_service=+ep ./bin/mattermost\" to allow orlu to bind to well-known ports.",
+    "defaultMessage": "The address and port to which to bind and listen. Specifying \":8065\" will bind to all network interfaces. Specifying \"127.0.0.1:8065\" will only bind to the network interface having that IP address. If you choose a port of a lower level (called \"system ports\" or \"well-known ports\", in the range of 0-1023), you must have permissions to bind to that port. On Linux you can use: \"sudo setcap cap_net_bind_service=+ep ./bin/orlu\" to allow orlu to bind to well-known ports.",
     "description": "Admin console help text for the Listen Address setting; quoted values like \":8065\" and the sudo command are literal and should not be translated."
   },
   "admin.service.listenExample": {
@@ -12840,7 +12840,7 @@
     "description": "Admin console label for the text input holding the server's base URL; ends with a colon."
   },
   "admin.service.siteURLDescription": {
-    "defaultMessage": "The URL that users will use to access orlu. Standard ports, such as 80 and 443, can be omitted, but non-standard ports are required. For example: http://example.com:8065. This setting is required.\n \norlu may be hosted at a subpath. For example: http://example.com:8065/company/mattermost. A restart is required before the server will work correctly.",
+    "defaultMessage": "The URL that users will use to access orlu. Standard ports, such as 80 and 443, can be omitted, but non-standard ports are required. For example: http://example.com:8065. This setting is required.\n \norlu may be hosted at a subpath. For example: http://example.com:8065/company/orlu. A restart is required before the server will work correctly.",
     "description": "Help text for the Site URL setting on the System Console Web Server page; multi-paragraph, URLs are examples."
   },
   "admin.service.siteURLExample": {
@@ -13353,7 +13353,7 @@
   },
   "admin.sidebar.secureConnections": {
     "defaultMessage": "Connected Workspaces",
-    "description": "Navigation item in the System Console sidebar and title of the corresponding page; 'Connected Workspaces' refers to secure federation between Mattermost servers; compact space."
+    "description": "Navigation item in the System Console sidebar and title of the corresponding page; 'Connected Workspaces' refers to secure federation between orlu servers; compact space."
   },
   "admin.sidebar.sessionAttributes": {
     "defaultMessage": "Session Attributes",
@@ -13397,7 +13397,7 @@
   },
   "admin.sidebar.teams": {
     "defaultMessage": "Teams",
-    "description": "Navigation item in the System Console sidebar under User Management; opens the team management page; 'Teams' are Mattermost workspaces (noun); compact space."
+    "description": "Navigation item in the System Console sidebar under User Management; opens the team management page; 'Teams' are orlu workspaces (noun); compact space."
   },
   "admin.sidebar.teamStatistics": {
     "defaultMessage": "Team Statistics",
@@ -13765,7 +13765,7 @@
   },
   "admin.support.reportAProblemTypeDescriptionUnlicensed": {
     "defaultMessage": "You may provide a custom URL or email address for end user support by choosing \"Custom link\" or \"Email address\". \"Hide link\" removes the \"Report a Problem\" option from the app.",
-    "description": "Admin console help text for the Report a Problem type dropdown, shown on unlicensed servers; supports Markdown (link to the Mattermost forums); the quoted phrases are dropdown option labels."
+    "description": "Admin console help text for the Report a Problem type dropdown, shown on unlicensed servers; supports Markdown (link to the orlu forums); the quoted phrases are dropdown option labels."
   },
   "admin.support.reportAProblemTypeTitle": {
     "defaultMessage": "Report a Problem:",
@@ -13773,7 +13773,7 @@
   },
   "admin.support.termsDesc": {
     "defaultMessage": "Link to the terms under which users may use your online service. By default, this includes the \"orlu Acceptable Use Policy\" explaining the terms under which orlu software is provided to end users. If you change the default link to add your own terms for using the service you provide, your new terms must include a link to the default terms so end users are aware of the orlu Acceptable Use Policy for orlu software.",
-    "description": "Admin console help text for the Terms of Use Link customization setting; 'Mattermost Acceptable Use Policy' is the name of the default terms document."
+    "description": "Admin console help text for the Terms of Use Link customization setting; 'orlu Acceptable Use Policy' is the name of the default terms document."
   },
   "admin.support.termsOfServiceReAcceptanceHelp": {
     "defaultMessage": "The number of days before Terms of Service acceptance expires, and the terms must be re-accepted.",
@@ -14177,7 +14177,7 @@
   },
   "admin.system_users.exportButton.notLicensed.title": {
     "defaultMessage": "Professional feature",
-    "description": "Tooltip title on the disabled export-user-data button in the System Console Users list; 'Professional' is a Mattermost plan name."
+    "description": "Tooltip title on the disabled export-user-data button in the System Console Users list; 'Professional' is a orlu plan name."
   },
   "admin.system_users.filters.role.any": {
     "defaultMessage": "Any",
@@ -14661,7 +14661,7 @@
   },
   "admin.team_settings.groupsPageTitle": {
     "defaultMessage": "{siteName} Teams",
-    "description": "Page header of the admin console Teams management page; {siteName} is the configured site name (e.g. 'Mattermost')."
+    "description": "Page header of the admin console Teams management page; {siteName} is the configured site name (e.g. 'orlu')."
   },
   "admin.team_settings.team_detail.access_control_policy_actions": {
     "defaultMessage": "Actions",
@@ -15145,7 +15145,7 @@
   },
   "admin.team.restrictDirectMessage": {
     "defaultMessage": "Enable users to open Direct Message channels with:",
-    "description": "Admin console dropdown setting name under Site Configuration > Users and Teams; the options complete the sentence ('Any user on the Mattermost server' / 'Any member of the team')."
+    "description": "Admin console dropdown setting name under Site Configuration > Users and Teams; the options complete the sentence ('Any user on the orlu server' / 'Any member of the team')."
   },
   "admin.team.restrictDirectMessageDesc": {
     "defaultMessage": "'Any user on the orlu server' enables users to open a Direct Message channel with any user on the server, even if they are not on any teams together. 'Any member of the team' limits the ability in the Direct Messages 'More' menu to only open Direct Message channels with users who are in the same team.",
@@ -15333,7 +15333,7 @@
   },
   "admin.user_item.manageSettings.disabled_tooltip": {
     "defaultMessage": "Please upgrade to Enterprise to manage user settings",
-    "description": "Tooltip on the disabled 'Manage user settings' menu item when the server lacks an Enterprise license; 'Enterprise' is a Mattermost plan name."
+    "description": "Tooltip on the disabled 'Manage user settings' menu item when the server lacks an Enterprise license; 'Enterprise' is a orlu plan name."
   },
   "admin.user_item.manageTeams": {
     "defaultMessage": "Manage Teams",
@@ -15961,7 +15961,7 @@
   },
   "announcement_bar.cloud_preview.contact_sales": {
     "defaultMessage": "Contact sales",
-    "description": "Button in the announcement banner shown in Mattermost Cloud preview environments; opens a contact-sales page."
+    "description": "Button in the announcement banner shown in orlu Cloud preview environments; opens a contact-sales page."
   },
   "announcement_bar.cloud_preview.message": {
     "defaultMessage": "This is your orlu preview environment. Time left: {timeLeft}",
@@ -16507,9 +16507,9 @@
     "defaultMessage": "Back",
     "description": "Label of the back link in the backstage (integrations/emoji) top navigation bar, shown when the team no longer exists."
   },
-  "backstage_navbar.backToMattermost": {
+  "backstage_navbar.backToOrlu": {
     "defaultMessage": "Back to {siteName}",
-    "description": "Back-navigation link in the integrations/emoji backstage top bar; {siteName} is the configured site name (e.g. 'Mattermost')."
+    "description": "Back-navigation link in the integrations/emoji backstage top bar; {siteName} is the configured site name (e.g. 'orlu')."
   },
   "backstage_sidebar.bots": {
     "defaultMessage": "Bot Accounts",
@@ -16529,7 +16529,7 @@
   },
   "backstage_sidebar.integrations.incoming_webhooks": {
     "defaultMessage": "Incoming Webhooks",
-    "description": "Sidebar navigation item in the integrations backstage for incoming webhooks (a Mattermost integration type)."
+    "description": "Sidebar navigation item in the integrations backstage for incoming webhooks (a orlu integration type)."
   },
   "backstage_sidebar.integrations.oauthApps": {
     "defaultMessage": "OAuth 2.0 Applications",
@@ -16537,7 +16537,7 @@
   },
   "backstage_sidebar.integrations.outgoing_webhooks": {
     "defaultMessage": "Outgoing Webhooks",
-    "description": "Sidebar navigation item in the integrations backstage for outgoing webhooks (a Mattermost integration type)."
+    "description": "Sidebar navigation item in the integrations backstage for outgoing webhooks (a orlu integration type)."
   },
   "backstage_sidebar.integrations.outgoingOauthConnections": {
     "defaultMessage": "Outgoing OAuth 2.0 Connections",
@@ -16821,7 +16821,7 @@
   },
   "bots.managed_by.system": {
     "defaultMessage": "Managed by orlu",
-    "description": "Value shown in the \"Managed by\" line of a bot account entry under Integrations > Bot Accounts, for built-in bots owned by the product itself. \"Mattermost\" is the product name and stays untranslated."
+    "description": "Value shown in the \"Managed by\" line of a bot account entry under Integrations > Bot Accounts, for built-in bots owned by the product itself. \"orlu\" is the product name and stays untranslated."
   },
   "bots.managed_by.unknown_plugin": {
     "defaultMessage": "Managed by a plugin",
@@ -18593,7 +18593,7 @@
   },
   "channel_settings.share_channel_with_workspaces.add_aria": {
     "defaultMessage": "Add workspace",
-    "description": "Accessibility label for the dropdown that adds a connected workspace (remote Mattermost server) to share the channel with, in the Channel Settings modal."
+    "description": "Accessibility label for the dropdown that adds a connected workspace (remote orlu server) to share the channel with, in the Channel Settings modal."
   },
   "channel_settings.share_channel_with_workspaces.description": {
     "defaultMessage": "Collaborate with trusted organizations in this channel.",
@@ -18609,7 +18609,7 @@
   },
   "channel_settings.share_channel_with_workspaces.no_workspaces_available": {
     "defaultMessage": "No connected workspaces are available. Contact your system admin to add one.",
-    "description": "Informational note in the Channel Settings sharing section telling end users to ask an admin to connect a workspace; 'workspace' means a remote Mattermost server."
+    "description": "Informational note in the Channel Settings sharing section telling end users to ask an admin to connect a workspace; 'workspace' means a remote orlu server."
   },
   "channel_settings.share_channel_with_workspaces.pending_save": {
     "defaultMessage": "Pending save",
@@ -18629,7 +18629,7 @@
   },
   "channel_settings.share_channel_with_workspaces.workspaces_label_empty": {
     "defaultMessage": "This channel is not shared with any connected workspaces yet.",
-    "description": "Label in the Channel Settings sharing section when the channel is not shared with any connected workspaces; 'workspaces' are other Mattermost servers connected via shared channels."
+    "description": "Label in the Channel Settings sharing section when the channel is not shared with any connected workspaces; 'workspaces' are other orlu servers connected via shared channels."
   },
   "channel_settings.sharing_errors": {
     "defaultMessage": "There have been errors while sharing the channel with some workspaces. Please try again.",
@@ -18765,7 +18765,7 @@
   },
   "claim.email_to_ldap.enterPwd": {
     "defaultMessage": "Enter the password for your {site} email account",
-    "description": "Instruction paragraph on the account-claim page; {site} is the Mattermost site name and the user must enter their current email-account password."
+    "description": "Instruction paragraph on the account-claim page; {site} is the orlu site name and the user must enter their current email-account password."
   },
   "claim.email_to_ldap.ldapId": {
     "defaultMessage": "AD/LDAP ID",
@@ -18809,7 +18809,7 @@
   },
   "claim.email_to_oauth.enterPwd": {
     "defaultMessage": "Enter the password for your {site} account",
-    "description": "Instruction paragraph on the account-claim page asking for the user's current password; {site} is the Mattermost site name."
+    "description": "Instruction paragraph on the account-claim page asking for the user's current password; {site} is the orlu site name."
   },
   "claim.email_to_oauth.pwd": {
     "defaultMessage": "Password",
@@ -18889,7 +18889,7 @@
   },
   "claim.oauth_to_email.enterNewPwd": {
     "defaultMessage": "Enter a new password for your {site} email account",
-    "description": "Instruction paragraph asking the user to set a new password; {site} is the Mattermost site name."
+    "description": "Instruction paragraph asking the user to set a new password; {site} is the orlu site name."
   },
   "claim.oauth_to_email.enterPwd": {
     "defaultMessage": "Please enter a password.",
@@ -19105,7 +19105,7 @@
   },
   "commercial_support.title": {
     "defaultMessage": "Commercial Support",
-    "description": "Title of the modal where system admins download a Support Packet and contact Mattermost support."
+    "description": "Title of the modal where system admins download a Support Packet and contact orlu support."
   },
   "confirm_modal.cancel": {
     "defaultMessage": "Cancel",
@@ -19377,7 +19377,7 @@
   },
   "create_team.pageTitle": {
     "defaultMessage": "Create a team - {siteName}",
-    "description": "Browser tab/document title of the team creation page; {siteName} is the Mattermost site name."
+    "description": "Browser tab/document title of the team creation page; {siteName} is the orlu site name."
   },
   "create_team.team_url.back": {
     "defaultMessage": "Back to previous step",
@@ -19761,9 +19761,9 @@
   },
   "desktop_auth_token.complete.havingTrouble": {
     "defaultMessage": "Having trouble logging in? <a>Open orlu in your browser</a>",
-    "description": "Help line on the desktop-app login handoff screen; <a> wraps a link that opens Mattermost in the web browser instead."
+    "description": "Help line on the desktop-app login handoff screen; <a> wraps a link that opens orlu in the web browser instead."
   },
-  "desktop_auth_token.complete.openMattermost": {
+  "desktop_auth_token.complete.openOrlu": {
     "defaultMessage": "Click on <b>Open orlu</b> in the browser prompt to <a>launch the desktop app</a>",
     "description": "Instruction shown during the desktop-app login flow; <b> highlights the button name in the browser's prompt and <a> wraps a link that launches the desktop app."
   },
@@ -20329,7 +20329,7 @@
   },
   "error.generic.link": {
     "defaultMessage": "Back to orlu",
-    "description": "Back navigation link on error pages that returns the user to the previous location in Mattermost."
+    "description": "Back navigation link on error pages that returns the user to the previous location in orlu."
   },
   "error.generic.link_login": {
     "defaultMessage": "Back to Login Page",
@@ -20341,7 +20341,7 @@
   },
   "error.generic.siteLink": {
     "defaultMessage": "Back to {siteName}",
-    "description": "Back navigation link on error pages; {siteName} is the configured site name of this Mattermost server."
+    "description": "Back navigation link on error pages; {siteName} is the configured site name of this orlu server."
   },
   "error.generic.title": {
     "defaultMessage": "Error",
@@ -20489,7 +20489,7 @@
   },
   "feedback.downgradeWorkspace.noLongerNeeded": {
     "defaultMessage": "No longer need Cloud Professional features",
-    "description": "Radio option in the downgrade feedback survey; 'Cloud Professional' is a Mattermost plan name and should not be translated."
+    "description": "Radio option in the downgrade feedback survey; 'Cloud Professional' is a orlu plan name and should not be translated."
   },
   "feedback.downgradeWorkspace.technicalIssues": {
     "defaultMessage": "Experienced technical issues",
@@ -21047,10 +21047,6 @@
     "defaultMessage": "Mail Icon",
     "description": "Accessibility title for an envelope/mail icon."
   },
-  "generic_icons.mattermost": {
-    "defaultMessage": "orlu Logo",
-    "description": "Accessibility title for the Mattermost logo; Mattermost is the product name."
-  },
   "generic_icons.member": {
     "defaultMessage": "Member Icon",
     "description": "Accessible title of the member/person icon on the Access tab in the team settings sidebar."
@@ -21066,6 +21062,10 @@
   "generic_icons.next": {
     "defaultMessage": "Next Icon",
     "description": "Accessibility title for a 'next' arrow icon."
+  },
+  "generic_icons.orlu": {
+    "defaultMessage": "orlu Logo",
+    "description": "Accessibility title for the orlu logo; orlu is the product name."
   },
   "generic_icons.permissions_policy": {
     "defaultMessage": "Permissions Policy Icon",
@@ -21165,7 +21165,7 @@
   },
   "get_app.continueToBrowser": {
     "defaultMessage": "View in Browser",
-    "description": "Button label on the landing page shown when opening a Mattermost link; continues to the web browser instead of the desktop app."
+    "description": "Button label on the landing page shown when opening a orlu link; continues to the web browser instead of the desktop app."
   },
   "get_app.dontHaveTheDesktopApp": {
     "defaultMessage": "Don't have the Desktop App?",
@@ -21193,7 +21193,7 @@
   },
   "get_app.openingLink": {
     "defaultMessage": "Opening link in orlu...",
-    "description": "Heading shown on the landing page while a link is being handed off to the Mattermost desktop app; 'Mattermost' is the product name."
+    "description": "Heading shown on the landing page while a link is being handed off to the orlu desktop app; 'orlu' is the product name."
   },
   "get_app.openingLinkWhiteLabel": {
     "defaultMessage": "Opening link in {appName}...",
@@ -21209,7 +21209,7 @@
   },
   "get_app.systemDialogMessage": {
     "defaultMessage": "View in Desktop App",
-    "description": "Button label on the landing page (desktop variant) that opens the link in the Mattermost desktop application."
+    "description": "Button label on the landing page (desktop variant) that opens the link in the orlu desktop application."
   },
   "get_app.systemDialogMessageMobile": {
     "defaultMessage": "View in App",
@@ -21257,7 +21257,7 @@
   },
   "globalHeader.productSwitcherMenu.aboutMenuItem.label": {
     "defaultMessage": "About {appTitle}",
-    "description": "Menu item in the product menu (grid icon at the top left of the global header). It opens the About dialog. {appTitle} is the configured site name, or 'Mattermost' if none is set."
+    "description": "Menu item in the product menu (grid icon at the top left of the global header). It opens the About dialog. {appTitle} is the configured site name, or 'orlu' if none is set."
   },
   "globalHeader.productSwitcherMenu.ariaLabel": {
     "defaultMessage": "Product menu",
@@ -21497,7 +21497,7 @@
   },
   "help.commands.builtin.title": {
     "defaultMessage": "Built-In Commands",
-    "description": "Section heading in the slash commands help page about the commands shipped with Mattermost."
+    "description": "Section heading in the slash commands help page about the commands shipped with orlu."
   },
   "help.commands.custom.description": {
     "defaultMessage": "Custom slash commands can integrate with external applications. For example, a team might configure a custom slash command to check internal health records with <code>/patient joe smith</code> or check the weekly weather forecast in a city with <code>/weather toronto week</code>. Check with your System Admin, or open the autocomplete list by typing <code>/</code>, to determine whether custom slash commands are available for your organization.",
@@ -22841,7 +22841,7 @@
   },
   "invite.members.user-is-not-guest-no-permission": {
     "defaultMessage": "This person is already a member of the workspace and cannot be invited as a guest. Please contact your system administrator to invite them as a member.",
-    "description": "Reason shown in the invitation results when someone tries to invite an existing team member as a guest and lacks permission to add members. 'Workspace' means this Mattermost server."
+    "description": "Reason shown in the invitation results when someone tries to invite an existing team member as a guest and lacks permission to add members. 'Workspace' means this orlu server."
   },
   "invite.rate-limit-exceeded": {
     "defaultMessage": "Invite emails rate limit exceeded.",
@@ -23885,7 +23885,7 @@
   },
   "move_thread_modal.preview.footer_message": {
     "defaultMessage": "Originally posted in ~{channelName}",
-    "description": "Footer line under the message preview in the 'Move thread' dialog; {channelName} is the source channel's name and the ~ prefix is Mattermost channel-link syntax."
+    "description": "Footer line under the message preview in the 'Move thread' dialog; {channelName} is the source channel's name and the ~ prefix is orlu channel-link syntax."
   },
   "move_thread_modal.preview.title": {
     "defaultMessage": "Message preview",
@@ -24025,7 +24025,7 @@
   },
   "navbar_dropdown.about": {
     "defaultMessage": "About {appTitle}",
-    "description": "Menu item that opens the About dialog; {appTitle} is the configured site name (defaults to Mattermost)."
+    "description": "Menu item that opens the About dialog; {appTitle} is the configured site name (defaults to orlu)."
   },
   "navbar_dropdown.accountSettings": {
     "defaultMessage": "Settings",
@@ -24109,7 +24109,7 @@
   },
   "navbar_dropdown.nativeApps": {
     "defaultMessage": "Download Apps",
-    "description": "Menu item linking to downloads of the Mattermost desktop and mobile applications."
+    "description": "Menu item linking to downloads of the orlu desktop and mobile applications."
   },
   "navbar_dropdown.profileSettings": {
     "defaultMessage": "Profile",
@@ -24183,9 +24183,9 @@
     "defaultMessage": "Open in new window",
     "description": "Tooltip and accessibility label of the button that opens the current panel in a separate popped-out window."
   },
-  "next_steps_view.welcomeToMattermost": {
+  "next_steps_view.welcomeToOrlu": {
     "defaultMessage": "Welcome to orlu",
-    "description": "Title of the onboarding task list panel greeting new users; 'Mattermost' is the product name."
+    "description": "Title of the onboarding task list panel greeting new users; 'orlu' is the product name."
   },
   "no_results.channel_files_filtered.subtitle": {
     "defaultMessage": "This channel doesn't contain any files with the selected file format.",
@@ -24449,7 +24449,7 @@
   },
   "onboardingTask.checklist.completed_subtitle": {
     "defaultMessage": "We hope orlu is more familiar now.",
-    "description": "Subtitle on the onboarding task list completion screen after all tasks are done; 'Mattermost' is the product name."
+    "description": "Subtitle on the onboarding task list completion screen after all tasks are done; 'orlu' is the product name."
   },
   "onboardingTask.checklist.completed_title": {
     "defaultMessage": "Well done. You’ve completed all of the tasks!",
@@ -24521,7 +24521,7 @@
   },
   "onboardingTour.ChannelsAndDirectMessagesTour.channels": {
     "defaultMessage": "Channels are where you can communicate with your team about a topic or project.",
-    "description": "First paragraph of the onboarding tour tooltip explaining the channel sidebar; 'Channels' here is the Mattermost concept of conversation spaces."
+    "description": "First paragraph of the onboarding tour tooltip explaining the channel sidebar; 'Channels' here is the orlu concept of conversation spaces."
   },
   "onboardingTour.ChannelsAndDirectMessagesTour.directMessages": {
     "defaultMessage": "<b>Direct messages</b> are for private conversations between individuals or small groups.",
@@ -24561,7 +24561,7 @@
   },
   "onboardingTour.invitePeople.title": {
     "defaultMessage": "Invite people to the team",
-    "description": "Title of the onboarding tour tooltip about inviting members to the team; 'team' is the Mattermost workspace concept."
+    "description": "Title of the onboarding tour tooltip about inviting members to the team; 'team' is the orlu workspace concept."
   },
   "onboardingTour.sendMessage.Description": {
     "defaultMessage": "Start collaborating with others by typing or selecting one of the messages below. You can also drag and drop attachments into the text field or upload them using the paperclip icon.",
@@ -26337,7 +26337,7 @@
   },
   "shared_channel_indicator.tooltip": {
     "defaultMessage": "Shared with trusted organizations",
-    "description": "Tooltip on the icon marking a shared channel, i.e. a channel connected with other Mattermost organizations."
+    "description": "Tooltip on the icon marking a shared channel, i.e. a channel connected with other orlu organizations."
   },
   "shared_channel_indicator.tooltip_with_names": {
     "defaultMessage": "Shared with: {remoteNames}",
@@ -26357,7 +26357,7 @@
   },
   "shared_channel.system_message.no_longer_shared_unknown": {
     "defaultMessage": "This channel is no longer shared with another workspace.",
-    "description": "System message posted in a channel when it stops being shared with a remote workspace whose name is unknown; 'workspace' is another connected Mattermost server."
+    "description": "System message posted in a channel when it stops being shared with a remote workspace whose name is unknown; 'workspace' is another connected orlu server."
   },
   "shared_channel.system_message.now_shared": {
     "defaultMessage": "This channel is now shared with {workspaceName}.",
@@ -28157,7 +28157,7 @@
   },
   "thread_popout.title.dm": {
     "defaultMessage": "Thread - {channelName} - {serverName}",
-    "description": "Browser window title for a thread popped out into its own window from a direct or group message; {channelName} is the DM/GM name and {serverName} is the Mattermost site name. Hyphens are separators."
+    "description": "Browser window title for a thread popped out into its own window from a direct or group message; {channelName} is the DM/GM name and {serverName} is the orlu site name. Hyphens are separators."
   },
   "threading.filters.unreads": {
     "defaultMessage": "Unreads",
@@ -29365,7 +29365,7 @@
   },
   "user.settings.general.field_handled_externally": {
     "defaultMessage": "This field is handled through your login provider. If you want to change it, you need to do so through your login provider.",
-    "description": "Help text under a profile field that is managed by the user's SSO/login provider and cannot be edited in Mattermost."
+    "description": "Help text under a profile field that is managed by the user's SSO/login provider and cannot be edited in orlu."
   },
   "user.settings.general.field_locked_by_admin": {
     "defaultMessage": "This field is managed by your System Admin. Contact them to request a change.",
@@ -29433,7 +29433,7 @@
   },
   "user.settings.general.loginOpenId": {
     "defaultMessage": "Login done through OpenID Connect ({email})",
-    "description": "Profile settings, collapsed Email row for a user who signs in through OpenID Connect; {email} is the address Mattermost sends notifications to. 'OpenID Connect' is a product name and should stay as-is."
+    "description": "Profile settings, collapsed Email row for a user who signs in through OpenID Connect; {email} is the address orlu sends notifications to. 'OpenID Connect' is a product name and should stay as-is."
   },
   "user.settings.general.loginSaml": {
     "defaultMessage": "Login done through SAML ({email})",
@@ -29753,7 +29753,7 @@
   },
   "user.settings.notifications.desktopAndMobile.notificationSection.permissionDenied.message": {
     "defaultMessage": "You're missing important message and call notifications from orlu. To start receiving notifications, please enable notifications for orlu in your browser settings.",
-    "description": "Body text of a danger notice in notification settings shown when the browser has denied notification permission for Mattermost."
+    "description": "Body text of a danger notice in notification settings shown when the browser has denied notification permission for orlu."
   },
   "user.settings.notifications.desktopAndMobile.notificationSection.permissionDenied.title": {
     "defaultMessage": "Browser notification permission was denied",
@@ -29769,7 +29769,7 @@
   },
   "user.settings.notifications.desktopAndMobile.notificationSection.permissionDeniedDesktop.messageDenied": {
     "defaultMessage": "Notifications for this orlu server are blocked. To receive notifications, please enable them manually.",
-    "description": "Body text of a notice in notification settings when the browser/OS has blocked notification permission for this Mattermost server; instructs the user to re-enable it manually."
+    "description": "Body text of a notice in notification settings when the browser/OS has blocked notification permission for this orlu server; instructs the user to re-enable it manually."
   },
   "user.settings.notifications.desktopAndMobile.notificationSection.permissionDeniedDesktop.title": {
     "defaultMessage": "Desktop notifications permission required",
@@ -29997,15 +29997,15 @@
   },
   "user.settings.notifications.keywordsWithHighlight.userModal.titleAdminPostTrial": {
     "defaultMessage": "Highlight keywords without notifications with orlu Professional",
-    "description": "Title of the upgrade prompt modal for the highlight keywords feature shown to admins after a trial; 'Mattermost Professional' is a plan name."
+    "description": "Title of the upgrade prompt modal for the highlight keywords feature shown to admins after a trial; 'orlu Professional' is a plan name."
   },
   "user.settings.notifications.keywordsWithHighlight.userModal.titleAdminPreTrial": {
     "defaultMessage": "Highlight keywords without notifications with orlu Professional",
-    "description": "Title of the upgrade prompt modal for the highlight keywords feature shown to admins before a trial; 'Mattermost Professional' is a plan name."
+    "description": "Title of the upgrade prompt modal for the highlight keywords feature shown to admins before a trial; 'orlu Professional' is a plan name."
   },
   "user.settings.notifications.keywordsWithHighlight.userModal.titleEndUser": {
     "defaultMessage": "Highlight keywords without notifications with orlu Professional",
-    "description": "Title of the upgrade prompt modal for the highlight keywords feature shown to end users; 'Mattermost Professional' is a plan name."
+    "description": "Title of the upgrade prompt modal for the highlight keywords feature shown to end users; 'orlu Professional' is a plan name."
   },
   "user.settings.notifications.keywordsWithNotification.extraInfo": {
     "defaultMessage": "Notifications are triggered when someone sends a message that includes your username (\"@{username}\") or any of the options selected above.",
@@ -30093,11 +30093,11 @@
   },
   "user.settings.security.loginGitlab": {
     "defaultMessage": "Login done through GitLab",
-    "description": "Collapsed description of the Password section when the account authenticates via GitLab, so no password is managed in Mattermost."
+    "description": "Collapsed description of the Password section when the account authenticates via GitLab, so no password is managed in orlu."
   },
   "user.settings.security.loginGoogle": {
     "defaultMessage": "Login done through Google Apps",
-    "description": "Collapsed description of the Password section when the account authenticates via Google (Google Apps), so no password is managed in Mattermost."
+    "description": "Collapsed description of the Password section when the account authenticates via Google (Google Apps), so no password is managed in orlu."
   },
   "user.settings.security.loginLdap": {
     "defaultMessage": "Login done through AD/LDAP",
@@ -30723,9 +30723,9 @@
     "defaultMessage": "Keyboard shortcuts",
     "description": "Menu item in the help menu that opens the keyboard shortcuts reference."
   },
-  "userGuideHelp.mattermostUserGuide": {
+  "userGuideHelp.orluUserGuide": {
     "defaultMessage": "orlu documentation",
-    "description": "Menu item in the help menu linking to the Mattermost documentation."
+    "description": "Menu item in the help menu linking to the orlu documentation."
   },
   "userGuideHelp.reportAProblem": {
     "defaultMessage": "Report a problem",

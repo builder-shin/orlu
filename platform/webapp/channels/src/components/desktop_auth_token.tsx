@@ -154,7 +154,7 @@ const DesktopAuthToken: React.FC<Props> = ({href, onLogin}: Props) => {
         );
         subMessage = (
             <FormattedMessage
-                id='desktop_auth_token.complete.openMattermost'
+                id='desktop_auth_token.complete.openOrlu'
                 defaultMessage='Click on <b>Open orlu</b> in the browser prompt to <a>launch the desktop app</a>'
                 values={{
                     a: (chunks: React.ReactNode) => {

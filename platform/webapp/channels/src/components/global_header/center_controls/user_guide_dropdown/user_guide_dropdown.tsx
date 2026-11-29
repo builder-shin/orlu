@@ -54,7 +54,7 @@ class UserGuideDropdown extends React.PureComponent<Props, State> {
                         id='helpLink'
                         iconClassName='icon-file-text-outline'
                         url={this.props.helpLink}
-                        text={intl.formatMessage({id: 'userGuideHelp.mattermostUserGuide', defaultMessage: 'orlu documentation'})}
+                        text={intl.formatMessage({id: 'userGuideHelp.orluUserGuide', defaultMessage: 'orlu documentation'})}
                     />
                 )}
                 {this.props.reportAProblemLink && (

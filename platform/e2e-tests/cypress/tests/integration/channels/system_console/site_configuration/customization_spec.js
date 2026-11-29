@@ -337,7 +337,7 @@ describe('Customization', () => {
         cy.visit('/admin_console/site_config/customization');
 
         // * Ensure that the 'about' link and modal render the default Site Name
-        verifySiteNameInAboutModal('Mattermost');
+        verifySiteNameInAboutModal('orlu');
     });
 });
 

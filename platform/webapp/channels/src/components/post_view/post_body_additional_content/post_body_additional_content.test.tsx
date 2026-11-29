@@ -281,7 +281,7 @@ describe('PostBodyAdditionalContent', () => {
 
     test.each([
         ['en', 'Toggle Embed Visibility'],
-        ['pt-BR', 'Alternar visibilidade do conteúdo incorporado'],
+        ['ko', '미리 보기 펼치기/접기'],
     ])('should expose a localized embed toggle and toggle the post in %s', async (locale, label) => {
         const imageUrl = 'https://example.com/image.png';
         const props = {

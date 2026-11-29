@@ -4,7 +4,7 @@
 import React from 'react';
 import * as reactIntl from 'react-intl';
 
-import esMessages from 'i18n/es.json';
+import koMessages from 'i18n/ko.json';
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
 
@@ -64,16 +64,16 @@ describe('PostAriaLabelDiv', () => {
         expect(div.getAttribute('aria-label')).toContain(author.username);
         expect(div.getAttribute('aria-label')).toContain('January');
 
-        (reactIntl.useIntl as jest.Mock).mockImplementation(() => reactIntl.createIntl({locale: 'es', messages: esMessages, defaultLocale: 'es'}));
+        (reactIntl.useIntl as jest.Mock).mockImplementation(() => reactIntl.createIntl({locale: 'ko', messages: koMessages, defaultLocale: 'ko'}));
 
         renderResult = renderWithContext(<PostAriaLabelDiv {...baseProps}/>, baseState, {
-            locale: 'es',
-            intlMessages: esMessages,
+            locale: 'ko',
+            intlMessages: koMessages,
         });
         div = renderResult.container.firstChild as HTMLElement;
 
         expect(div.getAttribute('aria-label')).toContain(author.username);
-        expect(div.getAttribute('aria-label')).toContain('enero');
+        expect(div.getAttribute('aria-label')).toContain('1월');
     });
 
     test('should pass other props through to the rendered div', () => {

@@ -46,7 +46,7 @@ describe('Team members test', () => {
         cy.visit('/admin_console/user_management/teams/invalid');
 
         // * Verify that the user is seeing the listing (subroute not matched)
-        cy.findByText('Mattermost Teams').should('be.visible');
+        cy.findByText('orlu Teams').should('be.visible');
     });
 
     it('MM-23938 - Team members block is only visible when team is not group synced', () => {

@@ -70,7 +70,7 @@ describe('System console - License preview/diff view', () => {
 
         // * The page initially shows the current (Professional) license
         cy.get('.EnterpriseEditionLeftPanel__Title', {timeout: TIMEOUTS.TEN_SEC}).
-            should('contain.text', 'Mattermost Professional');
+            should('contain.text', 'orlu Professional');
 
         // # Select a license file to open the upload modal
         selectLicenseFile();
@@ -116,7 +116,7 @@ describe('System console - License preview/diff view', () => {
         // * The System Console license page refreshes to show the new license
         //   without requiring a manual page reload.
         cy.get('.EnterpriseEditionLeftPanel__Title', {timeout: TIMEOUTS.TEN_SEC}).
-            should('contain.text', 'Mattermost Enterprise');
+            should('contain.text', 'orlu Enterprise');
     });
 
     it('MM-67113 - Warns when re-uploading the currently applied license and leaves it unchanged', () => {
@@ -140,7 +140,7 @@ describe('System console - License preview/diff view', () => {
         cy.visit('/admin_console/about/license');
         cy.wait('@getClientLicense');
         cy.get('.EnterpriseEditionLeftPanel__Title', {timeout: TIMEOUTS.TEN_SEC}).
-            should('contain.text', 'Mattermost Professional');
+            should('contain.text', 'orlu Professional');
 
         // # Select the same license file to open the upload modal
         selectLicenseFile();
@@ -164,7 +164,7 @@ describe('System console - License preview/diff view', () => {
 
         // * The applied license is unchanged and the page remains functional
         cy.get('.EnterpriseEditionLeftPanel__Title', {timeout: TIMEOUTS.TEN_SEC}).
-            should('contain.text', 'Mattermost Professional');
+            should('contain.text', 'orlu Professional');
     });
 });
 

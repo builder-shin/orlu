@@ -1799,7 +1799,7 @@ test.describe('System Console - Global Attributes form', {tag: '@system_console'
                 const managedBy = page.getByTestId('attributeAppliesToUserManagedBy');
                 await expect(managedBy).toContainText('AD/LDAP');
                 await expect(
-                    page.getByTestId('attributeAppliesToRow-user-body').getByText('Not editable in Mattermost.'),
+                    page.getByTestId('attributeAppliesToRow-user-body').getByText('Not editable in orlu.'),
                 ).toBeVisible();
 
                 // * It carries the same glyph as the Definition block's synced chip, compared by
@@ -1851,7 +1851,7 @@ test.describe('System Console - Global Attributes form', {tag: '@system_console'
             // * An attribute managed in Mattermost has no Managed by row at all
             await expect(page.getByTestId('attributeAppliesToRow-user-body')).toBeVisible();
             await expect(page.getByTestId('attributeAppliesToUserManagedBy')).toHaveCount(0);
-            await expect(page.getByText('Not editable in Mattermost.')).toHaveCount(0);
+            await expect(page.getByText('Not editable in orlu.')).toHaveCount(0);
 
             // # Link SAML
             await page.getByTestId('attributeExternalSourceTrigger').click();
@@ -1878,7 +1878,7 @@ test.describe('System Console - Global Attributes form', {tag: '@system_console'
 
             // * The indicator and its helper text go away with the link
             await expect(page.getByTestId('attributeAppliesToUserManagedBy')).toHaveCount(0);
-            await expect(page.getByText('Not editable in Mattermost.')).toHaveCount(0);
+            await expect(page.getByText('Not editable in orlu.')).toHaveCount(0);
         });
     });
 

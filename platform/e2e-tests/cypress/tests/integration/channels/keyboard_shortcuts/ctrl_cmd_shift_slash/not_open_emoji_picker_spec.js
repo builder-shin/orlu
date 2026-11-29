@@ -98,7 +98,7 @@ describe('Keyboard shortcut CTRL/CMD+Shift+\\ for adding reaction to last messag
     });
 
     it('MM-T4059_3 Do not open emoji picker if any modal is open', () => {
-        cy.uiOpenSwitchProductMenu('About Mattermost');
+        cy.uiOpenSwitchProductMenu('About orlu');
         verifyEmojiPickerNotOpen();
 
         cy.uiOpenTeamMenu('View members');

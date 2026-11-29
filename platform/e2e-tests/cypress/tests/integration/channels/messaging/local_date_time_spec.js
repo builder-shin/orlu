@@ -53,15 +53,15 @@ describe('Messaging', () => {
                 ],
             },
             {
-                name: 'in Spanish',
-                publicChannel: 'CANALES',
-                locale: 'es',
+                name: 'in Korean',
+                publicChannel: '채널',
+                locale: 'ko',
                 manualTimezone: 'UTC',
                 localTimes: [
-                    {postIndex: 0, standard: '4:30 a. m.', military: '4:30'},
-                    {postIndex: 1, standard: '12:30 p. m.', military: '12:30'},
-                    {postIndex: 2, standard: '8:30 p. m.', military: '20:30'},
-                    {postIndex: 3, standard: '12:30 a. m.', military: '0:30'},
+                    {postIndex: 0, standard: '오전 4:30', military: '04:30'},
+                    {postIndex: 1, standard: '오후 12:30', military: '12:30'},
+                    {postIndex: 2, standard: '오후 8:30', military: '20:30'},
+                    {postIndex: 3, standard: '오전 12:30', military: '00:30'},
                 ],
             },
             {

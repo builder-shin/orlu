@@ -111,7 +111,7 @@
         "MaximumURLLength": 2048
     },
     "TeamSettings": {
-        "SiteName": "Mattermost",
+        "SiteName": "orlu",
         "MaxUsersPerTeam": 2000,
         "EnableJoinLeaveMessageByDefault": true,
         "EnableUserCreation": true,

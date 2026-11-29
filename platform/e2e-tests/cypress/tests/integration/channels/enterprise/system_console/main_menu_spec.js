@@ -24,7 +24,7 @@ describe('Main menu', () => {
 
     it('MM-T913 About opens About modal', () => {
         // # click to open about modal
-        cy.findByText('About Mattermost').click();
+        cy.findByText('About orlu').click();
 
         // * Verify server link text has correct link destination and opens in a new tab
         verifyLink('server', 'https://github.com/mattermost/mattermost-server/blob/master/NOTICE.txt');
