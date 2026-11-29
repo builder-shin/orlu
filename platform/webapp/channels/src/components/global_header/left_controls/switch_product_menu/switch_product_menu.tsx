@@ -18,7 +18,6 @@ import ProductSwitcherChannelsMenuItem from './switch_product_channels_menuitem'
 import ProductSwitcherCloudLimitsFooter from './switch_product_cloud_limits_footer';
 import ProductSwitcherCloudTrialMenuItem from './switch_product_cloud_trial_menuitem';
 import ProductSwitcherDownloadMenuItem from './switch_product_download_menuitem';
-import ProductSwitcherEditionMenuItem from './switch_product_edition_menuitem';
 import ProductSwitcherIntegrationsMenuItem from './switch_product_integrations_menuitem';
 import ProductSwitcherSystemConsoleMenuItem from './switch_product_system_console_menuitem';
 import ProductSwitcherUserGroupsMenuItem from './switch_product_user_groups_menuitem';
@@ -116,7 +115,6 @@ export function SwitchProductMenu() {
             />
             <ProductSwitcherDownloadMenuItem appDownloadLink={appDownloadLink}/>
             <ProductSwitcherAboutMenuItem siteName={siteName}/>
-            <ProductSwitcherEditionMenuItem/>
         </Menu.Container>
     );
 }
