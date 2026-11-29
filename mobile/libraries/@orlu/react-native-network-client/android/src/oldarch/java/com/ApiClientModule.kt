@@ -1,4 +1,4 @@
-package com.mattermost.networkclient
+package com.orlu.networkclient
 
 import com.facebook.react.bridge.*
 

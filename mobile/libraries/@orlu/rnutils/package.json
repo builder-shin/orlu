@@ -8,7 +8,7 @@
     "type": "modules",
     "jsSrcsDir": "src",
     "android": {
-      "javaPackageName": "com.mattermost.rnutils"
+      "javaPackageName": "com.orlu.rnutils"
     }
   },
   "author": "Orlu, Inc.",

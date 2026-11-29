@@ -6,8 +6,8 @@ import RNKeychain
 import RNNotifications
 import RNSentry
 import react_native_paste_input
-import mattermost_rnutils
-import mattermost_hardware_keyboard
+import orlu_rnutils
+import orlu_hardware_keyboard
 import TurboLogIOSNative
 import UIKit
 import UserNotifications
@@ -295,7 +295,7 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
     // MARK: - Hardware Keyboard
 
     override var keyCommands: [UIKeyCommand]? {
-        return MattermostHardwareKeyboardWrapper.registerKeyCommands(
+        return OrluHardwareKeyboardWrapper.registerKeyCommands(
             enterPressed: #selector(sendEnter(_:)),
             shiftEnterPressed: #selector(sendShiftEnter(_:)),
             findChannels: #selector(sendFindChannels(_:))
@@ -303,15 +303,15 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
     }
 
     @objc private func sendEnter(_ sender: UIKeyCommand) {
-        MattermostHardwareKeyboardWrapper.enterKeyPressed()
+        OrluHardwareKeyboardWrapper.enterKeyPressed()
     }
 
     @objc private func sendShiftEnter(_ sender: UIKeyCommand) {
-        MattermostHardwareKeyboardWrapper.shiftEnterKeyPressed()
+        OrluHardwareKeyboardWrapper.shiftEnterKeyPressed()
     }
 
     @objc private func sendFindChannels(_ sender: UIKeyCommand) {
-        MattermostHardwareKeyboardWrapper.findChannels()
+        OrluHardwareKeyboardWrapper.findChannels()
     }
 }
 

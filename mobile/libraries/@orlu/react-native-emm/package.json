@@ -48,7 +48,7 @@
     "type": "modules",
     "jsSrcsDir": "./src",
     "android": {
-      "javaPackageName": "com.mattermost.emm"
+      "javaPackageName": "com.orlu.emm"
     }
   }
 }

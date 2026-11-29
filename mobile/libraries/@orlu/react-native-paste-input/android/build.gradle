@@ -26,7 +26,7 @@ apply plugin: 'org.jetbrains.kotlin.android'
 
 android {
   compileSdkVersion safeExtGet('compileSdkVersion', 36)
-  namespace "com.mattermost.pasteinputtext"
+  namespace "com.orlu.pasteinputtext"
   
   defaultConfig {
     minSdkVersion safeExtGet('minSdkVersion', 24)

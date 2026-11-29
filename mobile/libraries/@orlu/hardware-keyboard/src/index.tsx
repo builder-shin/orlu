@@ -5,7 +5,7 @@ import {useCallback, useEffect} from 'react';
 import {NativeEventEmitter, NativeModules, Platform} from 'react-native';
 
 const LINKING_ERROR =
-  'The package \'mattermost-hardware-keyboard\' doesn\'t seem to be linked. Make sure: \n\n' +
+  'The package \'orlu-hardware-keyboard\' doesn\'t seem to be linked. Make sure: \n\n' +
   Platform.select({ios: "- You have run 'pod install'\n", default: ''}) +
   '- You rebuilt the app after installing the package\n' +
   '- You are not using Expo Go\n';
@@ -13,9 +13,9 @@ const LINKING_ERROR =
 // @ts-expect-error global
 const isTurboModuleEnabled = global.__turboModuleProxy != null;
 
-const MattermostHardwareKeyboardModule = isTurboModuleEnabled ? require('./NativeMattermostHardwareKeyboard').default : NativeModules.MattermostHardwareKeyboard;
+const OrluHardwareKeyboardModule = isTurboModuleEnabled ? require('./NativeOrluHardwareKeyboard').default : NativeModules.OrluHardwareKeyboard;
 
-const MattermostHardwareKeyboard = MattermostHardwareKeyboardModule || new Proxy(
+const OrluHardwareKeyboard = OrluHardwareKeyboardModule || new Proxy(
     {},
     {
         get() {
@@ -24,7 +24,7 @@ const MattermostHardwareKeyboard = MattermostHardwareKeyboardModule || new Proxy
     },
 );
 
-const emitter = new NativeEventEmitter(MattermostHardwareKeyboard);
+const emitter = new NativeEventEmitter(OrluHardwareKeyboard);
 
 type Event = {
   action: string;

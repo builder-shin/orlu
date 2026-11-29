@@ -4,12 +4,12 @@
   "description": "Mattermost Share extension for android",
   "main": "src/index",
   "codegenConfig": {
-    "name": "MattermostShareSpec",
+    "name": "OrluShareSpec",
     "type": "modules",
     "jsSrcsDir": "src",
     "platforms": ["android"],
     "android": {
-      "javaPackageName": "com.mattermost.rnshare"
+      "javaPackageName": "com.orlu.rnshare"
     }
   },
   "author": "Orlu, Inc.",

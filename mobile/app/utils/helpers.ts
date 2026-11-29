@@ -210,8 +210,8 @@ export function hasTrailingSpaces(term: string) {
  */
 export function isMainActivity() {
     if (Platform.OS === 'android') {
-        const MattermostShare = require('@orlu/rnshare').default;
-        return MattermostShare?.getCurrentActivityName().includes('MainActivity');
+        const OrluShare = require('@orlu/rnshare').default;
+        return OrluShare?.getCurrentActivityName().includes('MainActivity');
     }
 
     return true;

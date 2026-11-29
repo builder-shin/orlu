@@ -23,7 +23,7 @@ const getStyleSheet = makeStyleSheetFromTheme((theme) => {
 });
 
 const messages = defineMessages({
-    mattermost: {
+    orlu: {
         id: 'about.orlu',
         defaultMessage: 'orlu',
     },
@@ -61,7 +61,7 @@ const Title = ({config, license}: TitleProps) => {
         }
     }
 
-    const product = intl.formatMessage(messages.mattermost);
+    const product = intl.formatMessage(messages.orlu);
 
     return (
         <Text

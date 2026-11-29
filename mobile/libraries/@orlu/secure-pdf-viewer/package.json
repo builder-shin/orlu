@@ -12,7 +12,7 @@
     "type": "components",
     "jsSrcsDir": "src",
     "android": {
-      "javaPackageName": "com.mattermost.securepdfviewer"
+      "javaPackageName": "com.orlu.securepdfviewer"
     },
     "ios": {
       "componentProvider": {

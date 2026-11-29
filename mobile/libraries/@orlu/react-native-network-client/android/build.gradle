@@ -30,7 +30,7 @@ if (isNewArchitectureEnabled()) {
 
 android {
   compileSdkVersion safeExtGet('compileSdkVersion', 34)
-  namespace "com.mattermost.networkclient"
+  namespace "com.orlu.networkclient"
 
   defaultConfig {
       minSdkVersion safeExtGet('minSdkVersion', 24)

@@ -4,11 +4,11 @@
   "description": "Hardware keyboard event capture replacing the project from react-native-hw-keyboard-event",
   "main": "src/index",
   "codegenConfig": {
-    "name": "MattermostHardwareKeyboardSpec",
+    "name": "OrluHardwareKeyboardSpec",
     "type": "modules",
     "jsSrcsDir": "src",
     "android": {
-      "javaPackageName": "com.mattermost.hardwarekeyboard"
+      "javaPackageName": "com.orlu.hardwarekeyboard"
     }
   },
   "author": "Orlu, Inc.",

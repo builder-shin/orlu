@@ -1,4 +1,4 @@
-package com.mattermost.emm
+package com.orlu.emm
 
 import android.app.Activity
 import android.content.BroadcastReceiver

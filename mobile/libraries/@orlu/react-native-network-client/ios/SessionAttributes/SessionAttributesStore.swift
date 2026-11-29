@@ -21,7 +21,7 @@ public class SessionAttributesStore {
     public static let shared = SessionAttributesStore()
 
     private let userDefaults: UserDefaults?
-    private let queue = DispatchQueue(label: "com.mattermost.networkclient.sessionattributes.store")
+    private let queue = DispatchQueue(label: "com.orlu.networkclient.sessionattributes.store")
 
     private init() {
         let appGroupId = Bundle.main.object(forInfoDictionaryKey: "AppGroupIdentifier") as? String
