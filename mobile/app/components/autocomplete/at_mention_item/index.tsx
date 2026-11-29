@@ -9,7 +9,6 @@ import type UserModel from '@typings/database/models/servers/user';
 
 type AtMentionItemProps = {
     user: UserProfile | UserModel;
-    isAgent?: boolean;
     showBadges?: boolean;
     onPress?: (username: string) => void;
     testID?: string;
@@ -17,7 +16,6 @@ type AtMentionItemProps = {
 
 const AtMentionItem = ({
     user,
-    isAgent,
     showBadges,
     onPress,
     testID,
@@ -29,7 +27,6 @@ const AtMentionItem = ({
     return (
         <UserItem
             user={user}
-            isAgent={isAgent}
             showBadges={showBadges}
             testID={testID}
             onUserPress={completeMention}

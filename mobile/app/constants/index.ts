@@ -3,7 +3,6 @@
 
 import ActionType from './action_type';
 import Apps from './apps';
-import Calls from './calls';
 import Categories from './categories';
 import Channel from './channel';
 import Config from './config';
@@ -43,7 +42,6 @@ import WebsocketEvents from './websocket';
 export {
     ActionType,
     Apps,
-    Calls,
     Categories,
     Channel,
     Config,

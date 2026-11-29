@@ -7,7 +7,6 @@ import Animated, {useAnimatedStyle, useSharedValue, withTiming} from 'react-nati
 import {SafeAreaView, type Edge} from 'react-native-safe-area-context';
 
 import {handleTeamChange} from '@actions/remote/team';
-import AgentsButton from '@agents/components/agents_button';
 import {ROW_HEIGHT} from '@components/channel_item/channel_item';
 import DraftsButton from '@components/drafts_buttton';
 import Loading from '@components/loading';
@@ -20,7 +19,6 @@ import DatabaseManager from '@database/manager';
 import {useIsTablet} from '@hooks/device';
 import {useIsInitialSync} from '@hooks/is_initial_sync';
 import {useTeamsLoading} from '@hooks/teams_loading';
-import PlaybooksButton from '@playbooks/components/playbooks_button';
 import {getDefaultTeamId} from '@queries/servers/team';
 import {logDebug} from '@utils/log';
 import {makeStyleSheetFromTheme} from '@utils/theme';
@@ -41,7 +39,7 @@ const getStyleSheet = makeStyleSheetFromTheme((theme: Theme) => ({
     },
 }));
 
-type ScreenType = typeof Screens.GLOBAL_DRAFTS | typeof Screens.GLOBAL_THREADS | typeof Screens.CHANNEL | typeof Screens.PARTICIPANT_PLAYBOOKS | typeof Screens.AGENT_CHAT;
+type ScreenType = typeof Screens.GLOBAL_DRAFTS | typeof Screens.GLOBAL_THREADS | typeof Screens.CHANNEL;
 
 type ChannelListProps = {
     hasChannels: boolean;
@@ -53,8 +51,6 @@ type ChannelListProps = {
     scheduledPostHasError: boolean;
     lastChannelId?: ScreenType;
     scheduledPostsEnabled?: boolean;
-    agentsEnabled?: boolean;
-    showPlaybooksButton?: boolean;
 };
 
 const getTabletWidth = (moreThanOneTeam: boolean) => {
@@ -73,8 +69,6 @@ const CategoriesList = ({
     scheduledPostHasError,
     lastChannelId,
     scheduledPostsEnabled,
-    agentsEnabled,
-    showPlaybooksButton,
 }: ChannelListProps) => {
     const theme = useTheme();
     const serverUrl = useServerUrl();
@@ -123,7 +117,7 @@ const CategoriesList = ({
 
     useEffect(() => {
         const listener = DeviceEventEmitter.addListener(Events.ACTIVE_SCREEN, (screen: string) => {
-            if (screen === Screens.GLOBAL_DRAFTS || screen === Screens.GLOBAL_THREADS || screen === Screens.PARTICIPANT_PLAYBOOKS || screen === Screens.AGENT_CHAT) {
+            if (screen === Screens.GLOBAL_DRAFTS || screen === Screens.GLOBAL_THREADS) {
                 setActiveScreen(screen);
             } else {
                 setActiveScreen(Screens.CHANNEL);
@@ -173,38 +167,13 @@ const CategoriesList = ({
         return null;
     }, [activeScreen, draftsCount, isTablet, scheduledPostCount, scheduledPostHasError, scheduledPostsEnabled]);
 
-    const agentsButtonComponent = useMemo(() => {
-        if (!agentsEnabled) {
-            return null;
-        }
-
-        return (
-            <AgentsButton
-                shouldHighlightActive={activeScreen === Screens.AGENT_CHAT}
-            />
-        );
-    }, [agentsEnabled, activeScreen]);
-
-    const playbooksButtonComponent = useMemo(() => {
-        if (!showPlaybooksButton) {
-            return null;
-        }
-
-        const shouldHighlightActive = activeScreen === Screens.PARTICIPANT_PLAYBOOKS && activeScreen === lastChannelId && isTablet;
-        return (
-            <PlaybooksButton
-                shouldHighlightActive={shouldHighlightActive}
-            />
-        );
-    }, [activeScreen, isTablet, lastChannelId, showPlaybooksButton]);
-
     const onListLayout = useCallback((event: LayoutChangeEvent) => {
         const {height} = event.nativeEvent.layout;
-        const items = [threadButtonComponent, draftsButtonComponent, agentsButtonComponent, playbooksButtonComponent].reduce((result, item) => {
+        const items = [threadButtonComponent, draftsButtonComponent].reduce((result, item) => {
             return result + (Boolean(item) ? 1 : 0);
         }, 0);
         setListHeight(height - (items * ROW_HEIGHT));
-    }, [threadButtonComponent, draftsButtonComponent, agentsButtonComponent, playbooksButtonComponent]);
+    }, [threadButtonComponent, draftsButtonComponent]);
 
     const content = useMemo(() => {
         if (!hasChannels && !isInitialSync) {
@@ -219,7 +188,7 @@ const CategoriesList = ({
             return (<LoadChannelsError/>);
         }
 
-        const components = [threadButtonComponent, draftsButtonComponent, agentsButtonComponent, playbooksButtonComponent,
+        const components = [threadButtonComponent, draftsButtonComponent,
             <Categories
                 key='categories'
                 isTablet={isTablet}
@@ -242,7 +211,7 @@ const CategoriesList = ({
                 />
             </SafeAreaView>
         );
-    }, [agentsButtonComponent, draftsButtonComponent, hasChannels, isInitialSync, isTablet, isTeamLoading, listHeight, onListLayout, playbooksButtonComponent, styles.flex, threadButtonComponent]);
+    }, [draftsButtonComponent, hasChannels, isInitialSync, isTablet, isTeamLoading, listHeight, onListLayout, styles.flex, threadButtonComponent]);
 
     return (
         <Animated.View style={[styles.container, tabletStyle]}>

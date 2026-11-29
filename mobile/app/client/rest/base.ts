@@ -1,8 +1,6 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {Calls} from '@constants';
-
 import * as ClientConstants from './constants';
 import ClientTracking from './tracking';
 
@@ -197,22 +195,6 @@ export default class ClientBase extends ClientTracking {
 
     getThreadRoute(userId: string, teamId: string, threadId: string): string {
         return `${this.getThreadsRoute(userId, teamId)}/${threadId}`;
-    }
-
-    getPluginsRoute() {
-        return `${this.urlVersion}/plugins`;
-    }
-
-    getPluginRoute(id: string) {
-        return `/plugins/${id}`;
-    }
-
-    getAppsProxyRoute() {
-        return this.getPluginRoute('com.mattermost.apps');
-    }
-
-    getCallsRoute() {
-        return this.getPluginRoute(Calls.PluginId);
     }
 
     getPerformanceRoute() {

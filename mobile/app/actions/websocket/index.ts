@@ -20,15 +20,9 @@ import {fetchPostsForChannel, fetchPostThread} from '@actions/remote/post';
 import {openAllUnreadChannels} from '@actions/remote/preference';
 import {autoUpdateTimezone} from '@actions/remote/user';
 import {invalidateRedactionOnResync} from '@actions/websocket/access_control';
-import {checkIsAgentsPluginEnabled} from '@agents/actions/remote/agents_status';
-import {handleAgentsReconnect} from '@agents/actions/websocket/reconnect';
-import {loadConfigAndCalls} from '@calls/actions/calls';
-import {isSupportedServerCalls} from '@calls/utils';
 import {Screens} from '@constants';
 import DatabaseManager from '@database/manager';
-import AppsManager from '@managers/apps_manager';
 import SessionAttributesManager from '@managers/session_attributes_manager';
-import {handlePlaybookReconnect} from '@playbooks/actions/websocket/reconnect';
 import {getActiveServerUrl} from '@queries/app/servers';
 import {getLastPostInThread} from '@queries/servers/post';
 import {
@@ -110,14 +104,6 @@ async function doReconnect(serverUrl: string, groupLabel?: BaseRequestGroupLabel
         const license = await getLicense(database);
         const config = await getConfig(database);
 
-        handlePlaybookReconnect(serverUrl);
-        handleAgentsReconnect(serverUrl);
-
-        if (isSupportedServerCalls(config?.Version)) {
-            loadConfigAndCalls(serverUrl, currentUserId, groupLabel);
-        }
-
-        checkIsAgentsPluginEnabled(serverUrl);
         fetchAccessControlAttributeFields(serverUrl, true);
 
         // Values may have changed while the socket was down, and the events that
@@ -140,7 +126,6 @@ async function doReconnect(serverUrl: string, groupLabel?: BaseRequestGroupLabel
 
         flushAuditQueue(serverUrl);
 
-        AppsManager.refreshAppBindings(serverUrl, groupLabel);
         return undefined;
     } finally {
         setTeamLoading(serverUrl, false);

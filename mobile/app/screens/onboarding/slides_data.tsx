@@ -7,7 +7,6 @@ import {StyleSheet} from 'react-native';
 
 import {useTheme} from '@context/theme';
 
-import CallsSvg from './illustrations/calls';
 import ChatSvg from './illustrations/chat';
 import IntegrationsSvg from './illustrations/integrations';
 import TeamCommunicationSvg from './illustrations/team_communication';
@@ -28,12 +27,6 @@ const styles = StyleSheet.create({
 const useSlidesData = () => {
     const intl = useIntl();
     const theme = useTheme();
-    const callsSvg = (
-        <CallsSvg
-            styles={styles.image}
-            theme={theme}
-        />
-    );
     const chatSvg = (
         <ChatSvg
             styles={styles.image}
@@ -63,11 +56,6 @@ const useSlidesData = () => {
             title: intl.formatMessage({id: 'onboarding.realtime_collaboration', defaultMessage: 'Collaborate in real‑time'}),
             description: intl.formatMessage({id: 'onboarding.realtime_collaboration_description', defaultMessage: 'Coordinate across teams with persistent mission channels, secure file sharing, and automated workflows.'}),
             image: teamCommunicationSvg,
-        },
-        {
-            title: intl.formatMessage({id: 'onboarding.calls', defaultMessage: 'Start secure calls instantly'}),
-            description: intl.formatMessage({id: 'onboarding.calls_description', defaultMessage: 'Seamlessly move from chat to audio calls and screen sharing without switching tools or losing context.'}),
-            image: callsSvg,
         },
         {
             title: intl.formatMessage({id: 'onboarding.integrations', defaultMessage: 'Integrate with your systems'}),

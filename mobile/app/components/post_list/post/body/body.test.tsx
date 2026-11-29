@@ -56,7 +56,6 @@ describe('Body attachment render state', () => {
 
         return renderWithIntlAndTheme(
             <Body
-                appsEnabled={false}
                 mmBlocksEnabled={false}
                 filesInfo={filesInfo}
                 hasReactions={false}

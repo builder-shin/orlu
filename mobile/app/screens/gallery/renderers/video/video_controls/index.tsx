@@ -21,8 +21,6 @@ interface VideoControlsWithSeekProps {
     currentTime: SharedValue<number>;
     duration: number;
     speed: number;
-    captionsEnabled?: boolean;
-    hasCaptions?: boolean;
     isFullscreen: boolean;
     seekSeconds: 0 | 10 | 30;
     onPlay: () => void;
@@ -32,11 +30,10 @@ interface VideoControlsWithSeekProps {
     onForward: () => void;
     onSpeedChange: (rate: number) => void;
     onFullscreen: () => void;
-    onCaptionsToggle?: () => void;
     setShowCustomControls: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-type Control = 'play' | 'pause' | 'seek' | 'rewind' | 'forward' | 'selectSpeed' | 'closeSpeedMenu' | 'speed' | 'fullscreen' | 'captions';
+type Control = 'play' | 'pause' | 'seek' | 'rewind' | 'forward' | 'selectSpeed' | 'closeSpeedMenu' | 'speed' | 'fullscreen';
 
 const persistentControls = new Set<Control>(['pause', 'selectSpeed']);
 
@@ -82,9 +79,6 @@ const VideoControls: React.FC<VideoControlsWithSeekProps> = ({
     onForward,
     onSpeedChange,
     onFullscreen,
-    onCaptionsToggle,
-    captionsEnabled,
-    hasCaptions = false,
     isFullscreen,
     seekSeconds,
     visible,
@@ -187,12 +181,9 @@ const VideoControls: React.FC<VideoControlsWithSeekProps> = ({
                     >
 
                         <TopControls
-                            captionsEnabled={captionsEnabled}
                             handleControlAction={handleControlAction}
-                            hasCaptions={hasCaptions}
                             isFullscreen={isFullscreen}
                             onFullscreen={onFullscreen}
-                            onCaptionsToggle={onCaptionsToggle}
                             onShowSpeedMenu={onShowSpeedMenu}
                         />
 

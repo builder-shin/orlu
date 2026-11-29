@@ -8,7 +8,7 @@ import {StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle
 import CompassIcon from '@components/compass_icon';
 import CustomStatusEmoji from '@components/custom_status/custom_status_emoji';
 import ProfilePicture from '@components/profile_picture';
-import {AgentTag, BotTag, GuestTag} from '@components/tag';
+import {BotTag, GuestTag} from '@components/tag';
 import {useTheme} from '@context/theme';
 import {nonBreakingString} from '@utils/strings';
 import {makeStyleSheetFromTheme, changeOpacity} from '@utils/theme';
@@ -22,7 +22,6 @@ export type UserItemProps = {
     user?: UserProfile | UserModel;
     containerStyle?: StyleProp<ViewStyle>;
     currentUserId: string;
-    isAgent?: boolean;
     size?: number;
     testID?: string;
     isCustomStatusEnabled: boolean;
@@ -89,7 +88,6 @@ const UserItem = ({
     user,
     containerStyle,
     currentUserId,
-    isAgent = false,
     size = 24,
     testID,
     isCustomStatusEnabled,
@@ -190,10 +188,7 @@ const UserItem = ({
                                 </Text>
                             )}
                         </Text>
-                        {showBadges && isAgent && (
-                            <AgentTag testID={`${userItemTestId}.agent.tag`}/>
-                        )}
-                        {showBadges && bot && !isAgent && (
+                        {showBadges && bot && (
                             <BotTag testID={`${userItemTestId}.bot.tag`}/>
                         )}
                         {showBadges && guest && !hideGuestTags && (

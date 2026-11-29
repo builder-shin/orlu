@@ -40,7 +40,6 @@ import type PostModel from '@typings/database/models/servers/post';
 import type UserModel from '@typings/database/models/servers/user';
 
 type Props = {
-    appsEnabled?: boolean;
     currentUser: UserModel;
     customEmojiNames: string[];
     database: Database;
@@ -72,7 +71,7 @@ function observeSavedPosts(database: Database) {
     );
 }
 
-function SavedMessages({appsEnabled, currentUser, customEmojiNames, database}: Props) {
+function SavedMessages({currentUser, customEmojiNames, database}: Props) {
     const intl = useIntl();
     const [posts, setPosts] = useState<PostModel[]>([]);
     const [loading, setLoading] = useState(true);
@@ -189,7 +188,6 @@ function SavedMessages({appsEnabled, currentUser, customEmojiNames, database}: P
             case 'post':
                 return (
                     <PostWithChannelInfo
-                        appsEnabled={appsEnabled ?? false}
                         currentUser={currentUser}
                         customEmojiNames={customEmojiNames}
                         key={item.value.currentPost.id}
@@ -202,7 +200,7 @@ function SavedMessages({appsEnabled, currentUser, customEmojiNames, database}: P
             default:
                 return null;
         }
-    }, [appsEnabled, currentUser, currentTimezone, customEmojiNames]);
+    }, [currentUser, currentTimezone, customEmojiNames]);
 
     return (
         <SafeAreaView

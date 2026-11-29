@@ -6,7 +6,6 @@ import {defineMessages, type IntlShape} from 'react-intl';
 import {Alert} from 'react-native';
 
 import {General, Permissions, Preferences} from '@constants';
-import {Ringtone} from '@constants/calls';
 import {CustomStatusDurationEnum} from '@constants/custom_status';
 import {DEFAULT_LOCALE, getLocalizedMessage} from '@i18n';
 import {safeParseJSON, toTitleCase} from '@utils/helpers';
@@ -361,10 +360,6 @@ export function getNotificationProps(user?: UserModel) {
         push_status: 'online',
         push_threads: 'all',
         email_threads: 'all',
-        calls_desktop_sound: 'true',
-        calls_notification_sound: Ringtone.Calm,
-        calls_mobile_sound: '',
-        calls_mobile_notification_sound: '',
     };
 
     return props;

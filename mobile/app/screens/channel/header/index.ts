@@ -8,8 +8,6 @@ import {combineLatestWith, distinctUntilChanged, map, switchMap} from 'rxjs/oper
 
 import {General} from '@constants';
 import {DISPLAY_LABEL_HEADER} from '@constants/channel_attributes';
-import {queryPlaybookRunsPerChannel} from '@playbooks/database/queries/run';
-import {observeIsPlaybooksEnabled} from '@playbooks/database/queries/version';
 import {observeChannel, observeChannelInfo, observeIsChannelAutotranslated} from '@queries/servers/channel';
 import {observeCanAddBookmarks, queryBookmarks} from '@queries/servers/channel_bookmark';
 import {observeChannelBookmarksEnabled} from '@queries/servers/features';
@@ -20,9 +18,7 @@ import {selectAttributesForAction, type ResolvedChannelAttribute} from '@utils/c
 import {
     getUserCustomStatus,
     getUserIdFromChannelName,
-    isBot,
     isCustomStatusExpired as checkCustomStatusIsExpired,
-    isDeactivated,
 } from '@utils/user';
 
 import ChannelHeader from './header';
@@ -61,12 +57,6 @@ const enhanced = withObservables(['channelId'], ({channelId, database}: OwnProps
         switchMap(([userId, dm]) => of$(userId === dm?.id)),
     );
 
-    const canCallDMUser = currentUserId.pipe(
-        combineLatestWith(dmUser),
-        switchMap(([userId, dm]) => of$(Boolean(dm && dm.id !== userId && !isBot(dm) && !isDeactivated(dm)))),
-        distinctUntilChanged(),
-    );
-
     const customStatus = dmUser.pipe(
         switchMap((dm) => of$(getUserCustomStatus(dm))),
     );
@@ -76,7 +66,6 @@ const enhanced = withObservables(['channelId'], ({channelId, database}: OwnProps
     );
 
     const isCustomStatusEnabled = observeConfigBooleanValue(database, 'EnableCustomUserStatuses');
-    const isPlaybooksEnabled = observeIsPlaybooksEnabled(database);
     const isChannelAutotranslatedBase = observeIsChannelAutotranslated(database, channelId);
     const isUserLanguageSupported = observeIsUserLanguageSupportedByAutotranslation(database);
 
@@ -111,25 +100,6 @@ const enhanced = withObservables(['channelId'], ({channelId, database}: OwnProps
     const isBookmarksEnabled = observeChannelBookmarksEnabled(database);
     const canAddBookmarks = observeCanAddBookmarks(database, channelId);
 
-    const activeRuns = isPlaybooksEnabled.pipe(
-        switchMap((enabled) => {
-            if (!enabled) {
-                return of$([]);
-            }
-            return queryPlaybookRunsPerChannel(database, channelId, false).observe();
-        }),
-    );
-    const activeRunId = activeRuns.pipe(
-        switchMap((runs) => {
-            if (runs.length !== 1) {
-                // if there is more than one active run, we directly go to the playbook list
-                // so we don't need the id (since it is more than one)
-                return of$(undefined);
-            }
-            return of$(runs[0].id);
-        }),
-    );
-
     // The header owns this rather than the chip component so it can tell an empty
     // set from a populated one: chips displace the member count, so an empty row
     // must not be mounted at all.
@@ -141,9 +111,7 @@ const enhanced = withObservables(['channelId'], ({channelId, database}: OwnProps
     return {
         canAddBookmarks,
         channelAttributes,
-        canCallDMUser,
         channelType,
-        currentUserId,
         customStatus,
         displayName,
         hasBookmarks,
@@ -154,21 +122,6 @@ const enhanced = withObservables(['channelId'], ({channelId, database}: OwnProps
         isOwnDirectMessage,
         memberCount,
         teamId,
-        playbooksActiveRuns: activeRuns.pipe(switchMap((r) => of$(r.length))),
-        hasPlaybookRuns: isPlaybooksEnabled.pipe(
-            switchMap((enabled) => {
-                if (!enabled) {
-                    return of$(false);
-                }
-                return queryPlaybookRunsPerChannel(database, channelId).observeCount(false).pipe(
-                    // eslint-disable-next-line max-nested-callbacks
-                    switchMap((v) => of$(v > 0)),
-                    distinctUntilChanged(),
-                );
-            }),
-        ),
-        isPlaybooksEnabled,
-        activeRunId,
 
         // searchTerm,
     };

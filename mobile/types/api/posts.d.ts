@@ -29,13 +29,7 @@ type PostType = PostTypesUserCreatable
     | 'system_combined_user_activity'
     | 'system_shared_chan_state'
     | 'add_bot_teams_channels'
-    | 'system_auto_responder'
-    | 'custom_calls'
-    | 'custom_calls_recording'
-    | 'custom_run_update'
-    | 'custom_llmbot'
-    | 'custom_llm_postback'
-    | 'custom_agent_mention_reminder';
+    | 'system_auto_responder';
 
 type PostEmbedType = 'image' | 'message_attachment' | 'opengraph' | 'permalink';
 

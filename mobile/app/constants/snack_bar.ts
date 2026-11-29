@@ -9,11 +9,6 @@ import type {CompassIconName} from '@components/compass_icon';
 
 export const SNACK_BAR_TYPE = keyMirror({
     ADD_CHANNEL_MEMBERS: null,
-    AGENT_STOP_ERROR: null,
-    AGENT_REGENERATE_ERROR: null,
-    AGENT_TOOL_APPROVAL_ERROR: null,
-    AGENT_TOOL_RESULT_ERROR: null,
-    AGENT_FETCH_PRIVATE_ERROR: null,
     CODE_COPIED: null,
     FAVORITE_CHANNEL: null,
     FILE_DOWNLOAD_REJECTED: null,
@@ -34,7 +29,6 @@ export const SNACK_BAR_TYPE = keyMirror({
     SCHEDULED_POST_CREATION_ERROR: null,
     RESCHEDULED_POST: null,
     DELETE_SCHEDULED_POST_ERROR: null,
-    PLAYBOOK_ERROR: null,
     ENABLE_TRANSLATION: null,
     BOR_POST_EXPIRED: null,
     EPHEMERAL_MODE_ZERO_PERSISTENCE_ACTIVE: null,
@@ -65,26 +59,6 @@ const messages = defineMessages({
     ADD_CHANNEL_MEMBERS: {
         id: 'snack.bar.channel.members.added',
         defaultMessage: '{numMembers, number} {numMembers, plural, one {member} other {members}} added',
-    },
-    AGENT_STOP_ERROR: {
-        id: 'snack.bar.agent.stop.error',
-        defaultMessage: 'Failed to stop generation',
-    },
-    AGENT_REGENERATE_ERROR: {
-        id: 'snack.bar.agent.regenerate.error',
-        defaultMessage: 'Failed to regenerate response',
-    },
-    AGENT_TOOL_APPROVAL_ERROR: {
-        id: 'snack.bar.agent.tool.approval.error',
-        defaultMessage: 'Failed to submit tool approval',
-    },
-    AGENT_TOOL_RESULT_ERROR: {
-        id: 'snack.bar.agent.tool.result.error',
-        defaultMessage: 'Failed to submit tool result',
-    },
-    AGENT_FETCH_PRIVATE_ERROR: {
-        id: 'snack.bar.agent.fetch.private.error',
-        defaultMessage: 'Failed to fetch private data',
     },
     CODE_COPIED: {
         id: 'snack.bar.code.copied',
@@ -146,10 +120,6 @@ const messages = defineMessages({
         id: 'snack.bar.plugin.toast',
         defaultMessage: 'Notification',
     },
-    PLAYBOOK_ERROR: {
-        id: 'snack.bar.playbook.error',
-        defaultMessage: 'Unable to perform action. Please try again later.',
-    },
     ENABLE_TRANSLATION: {
         id: 'snack.bar.enable.translation',
         defaultMessage: 'Enable auto-translation?',
@@ -205,36 +175,6 @@ export const SNACK_BAR_CONFIG: Record<string, SnackBarConfig> = {
         message: messages.ADD_CHANNEL_MEMBERS,
         iconName: 'check',
         hasAction: false,
-    },
-    AGENT_STOP_ERROR: {
-        message: messages.AGENT_STOP_ERROR,
-        iconName: 'alert-outline',
-        hasAction: false,
-        type: MESSAGE_TYPE.ERROR,
-    },
-    AGENT_REGENERATE_ERROR: {
-        message: messages.AGENT_REGENERATE_ERROR,
-        iconName: 'alert-outline',
-        hasAction: false,
-        type: MESSAGE_TYPE.ERROR,
-    },
-    AGENT_TOOL_APPROVAL_ERROR: {
-        message: messages.AGENT_TOOL_APPROVAL_ERROR,
-        iconName: 'alert-outline',
-        hasAction: false,
-        type: MESSAGE_TYPE.ERROR,
-    },
-    AGENT_TOOL_RESULT_ERROR: {
-        message: messages.AGENT_TOOL_RESULT_ERROR,
-        iconName: 'alert-outline',
-        hasAction: false,
-        type: MESSAGE_TYPE.ERROR,
-    },
-    AGENT_FETCH_PRIVATE_ERROR: {
-        message: messages.AGENT_FETCH_PRIVATE_ERROR,
-        iconName: 'alert-outline',
-        hasAction: false,
-        type: MESSAGE_TYPE.ERROR,
     },
     CODE_COPIED: {
         message: messages.CODE_COPIED,
@@ -315,12 +255,6 @@ export const SNACK_BAR_CONFIG: Record<string, SnackBarConfig> = {
         iconName: 'information-outline',
         hasAction: false,
         type: MESSAGE_TYPE.DEFAULT,
-    },
-    PLAYBOOK_ERROR: {
-        message: messages.PLAYBOOK_ERROR,
-        iconName: 'alert-outline',
-        hasAction: false,
-        type: MESSAGE_TYPE.ERROR,
     },
     ENABLE_TRANSLATION: {
         message: messages.ENABLE_TRANSLATION,

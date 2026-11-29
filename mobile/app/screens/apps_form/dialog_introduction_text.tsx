@@ -37,7 +37,7 @@ function DialogIntroductionText({value}: Props) {
                 disableHashtags={true}
                 disableAtMentions={true}
                 disableChannelLink={true}
-                location={Screens.APPS_FORM}
+                location={Screens.DIALOG_ROUTER}
                 theme={theme}
             />
         </View>

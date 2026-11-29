@@ -1,11 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {BoardViewSchema} from '@boards/database/schema';
 import {type AppSchema, appSchema} from '@nozbe/watermelondb';
-
-import {AiBotSchema, AiThreadSchema} from '@agents/database/schema';
-import {PlaybookRunSchema, PlaybookChecklistSchema, PlaybookChecklistItemSchema, PlaybookRunAttributeSchema, PlaybookRunAttributeValueSchema} from '@playbooks/database/schema';
 
 import {
     CategorySchema,
@@ -49,10 +45,8 @@ import {
 } from './table_schemas';
 
 export const serverSchema: AppSchema = appSchema({
-    version: 23,
+    version: 24,
     tables: [
-        AiBotSchema,
-        AiThreadSchema,
         CategorySchema,
         CategoryChannelSchema,
         ChannelSchema,
@@ -72,11 +66,6 @@ export const serverSchema: AppSchema = appSchema({
         MyChannelSchema,
         MyChannelSettingsSchema,
         MyTeamSchema,
-        PlaybookRunSchema,
-        PlaybookChecklistSchema,
-        PlaybookChecklistItemSchema,
-        PlaybookRunAttributeSchema,
-        PlaybookRunAttributeValueSchema,
         PostInThreadSchema,
         PostSchema,
         PostsInChannelSchema,
@@ -96,6 +85,5 @@ export const serverSchema: AppSchema = appSchema({
         ThreadInTeamSchema,
         ThreadParticipantSchema,
         UserSchema,
-        BoardViewSchema,
     ],
 });

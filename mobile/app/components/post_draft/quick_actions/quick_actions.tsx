@@ -4,7 +4,6 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
 
-import AIRewriteAction from '@agents/components/ai_rewrite_action';
 import BoRQuickAction from '@components/post_draft/quick_actions/bor_quick_action';
 import {Screens} from '@constants';
 
@@ -19,7 +18,6 @@ type Props = {
     testID?: string;
     canUploadFiles: boolean;
     fileCount: number;
-    isAgentsEnabled: boolean;
     isPostPriorityEnabled: boolean;
     isBoREnabled: boolean;
     canShowPostPriority?: boolean;
@@ -56,7 +54,6 @@ export default function QuickActions({
     canUploadFiles,
     value,
     fileCount,
-    isAgentsEnabled,
     isPostPriorityEnabled,
     isBoREnabled,
     canShowSlashCommands = true,
@@ -81,7 +78,6 @@ export default function QuickActions({
     const slashInputActionTestID = `${testID}.slash_input_action`;
     const emojiActionTestID = `${testID}.emoji_action`;
     const attachmentActionTestID = `${testID}.attachment_action`;
-    const aiRewriteActionTestID = `${testID}.ai_rewrite_action`;
     const postPriorityActionTestID = `${testID}.post_priority_action`;
     const borPriorityActionTestID = `${testID}.bor_action`;
 
@@ -122,13 +118,6 @@ export default function QuickActions({
             {canShowEmojiPicker && (
                 <EmojiAction
                     testID={emojiActionTestID}
-                />
-            )}
-            {isAgentsEnabled && (
-                <AIRewriteAction
-                    testID={aiRewriteActionTestID}
-                    value={value}
-                    updateValue={updateValue}
                 />
             )}
             {isPostPriorityEnabled && canShowPostPriority && (
