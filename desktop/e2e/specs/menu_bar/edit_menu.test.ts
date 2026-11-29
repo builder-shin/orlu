@@ -6,10 +6,10 @@ import * as os from 'os';
 import * as path from 'path';
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {launchDirectTestApp} from '../../helpers/directLaunch';
 import {waitForWindow, closeElectronAppFast} from '../../helpers/electronApp';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 import {buildServerMap} from '../../helpers/serverMap';
 import type {ServerView} from '../../helpers/serverView';
 
@@ -86,13 +86,13 @@ test.describe('edit_menu', () => {
 
     test.beforeAll(async () => {
         userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'mm-edit-menu-e2e-'));
-        electronApp = await launchDirectTestApp(userDataDir, demoMattermostConfig);
+        electronApp = await launchDirectTestApp(userDataDir, demoOrluConfig);
 
         mainWindow = await waitForWindow(electronApp, 'index');
         const serverMap = await buildServerMap(electronApp);
-        firstServer = serverMap[demoMattermostConfig.servers[0].name][0].win;
-        firstServerId = serverMap[demoMattermostConfig.servers[0].name][0].webContentsId;
-        await loginToMattermost(firstServer);
+        firstServer = serverMap[demoOrluConfig.servers[0].name][0].win;
+        firstServerId = serverMap[demoOrluConfig.servers[0].name][0].webContentsId;
+        await loginToOrlu(firstServer);
         await mainWindow.waitForSelector('.ServerDropdownButton', {timeout: 30_000});
     });
 

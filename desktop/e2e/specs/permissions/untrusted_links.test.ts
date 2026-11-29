@@ -2,14 +2,14 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 import {
     pressPostTextboxKey,
     typeIntoPostTextbox,
     waitForChannelPostListLoaded,
-    waitForMattermostShellReady,
-} from '../../helpers/mattermostShell';
+    waitForOrluShellReady,
+} from '../../helpers/orluShell';
 import {getShellOpenExternalCalls, restoreShellOpenExternal, stubShellOpenExternal} from '../../helpers/shell';
 import {
     activateServerEntry,
@@ -61,7 +61,7 @@ async function openUntrustedLinkInNewWindow(serverWin: ServerView, resolvedUrl: 
 }
 
 test.describe('permissions/untrusted_links', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
 
     test(
         'MM-T4055 Opening untrusted links in the browser',
@@ -69,12 +69,12 @@ test.describe('permissions/untrusted_links', () => {
         async ({electronApp, serverMap}) => {
             test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
 
-            const entry = getServerEntry(serverMap, demoMattermostConfig.servers[0].name);
+            const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
             await activateServerEntry(electronApp, entry);
             await expectServerViewUrl(electronApp, entry.webContentsId, /mattermost|8065/i);
             const serverWin = entry.win;
-            await loginToMattermost(serverWin);
-            await waitForMattermostShellReady(serverWin, {channelItem: '#sidebarItem_off-topic'});
+            await loginToOrlu(serverWin);
+            await waitForOrluShellReady(serverWin, {channelItem: '#sidebarItem_off-topic'});
             await serverWin.click('#sidebarItem_off-topic');
             await waitForChannelPostListLoaded(serverWin);
 

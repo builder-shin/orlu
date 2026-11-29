@@ -4,9 +4,9 @@
 import type {ElectronApplication} from 'playwright';
 
 import {test, expect} from '../../fixtures/index';
-import {waitForMattermostShellReady} from '../../helpers/mattermostShell';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {waitForOrluShellReady} from '../../helpers/orluShell';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 import {
     activateServerEntry,
     expectServerViewUrl,
@@ -65,20 +65,20 @@ async function prepareServer(
     serverMap?: ServerMap,
 ): Promise<{entry: ServerEntry; win: ServerView}> {
     const map = serverMap ?? await buildServerMap(electronApp);
-    const entry = getServerEntry(map, demoMattermostConfig.servers[0].name);
+    const entry = getServerEntry(map, demoOrluConfig.servers[0].name);
     await expectServerViewUrl(electronApp, entry.webContentsId, /mattermost|8065/i, {
         message: 'Example server view must load the Mattermost URL',
     });
     await activateServerEntry(electronApp, entry);
-    await loginToMattermost(entry.win);
-    await waitForMattermostShellReady(entry.win);
+    await loginToOrlu(entry.win);
+    await waitForOrluShellReady(entry.win);
     await dismissBlockingOverlays(entry.win);
     return {entry, win: entry.win};
 }
 
 test.describe('user_attributes/user_attributes', () => {
     test.describe.configure({mode: 'serial'});
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 
     test.beforeAll(async () => {

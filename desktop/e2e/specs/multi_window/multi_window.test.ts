@@ -8,14 +8,14 @@ import * as path from 'path';
 import {test, expect} from '../../fixtures/index';
 import {channelPathname, modifierClickSidebarChannel, navigateViewToChannel} from '../../helpers/channelNavigation';
 import {openChannelHeaderMenu, openSidebarChannelMenu} from '../../helpers/channelMenu';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {closeDownloadsDropdownIfOpen} from '../../helpers/downloadsDropdown';
 import {launchDirectTestApp} from '../../helpers/directLaunch';
 import {closeElectronAppFast, waitForWindow} from '../../helpers/electronApp';
 import {NOTIFICATION_CLICKED} from '../../helpers/ipcChannels';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 import {waitForMainWindowFocused} from '../../helpers/mainWindowFocus';
-import {waitForChannelPostListLoaded, waitForMattermostShellReady} from '../../helpers/mattermostShell';
+import {waitForChannelPostListLoaded, waitForOrluShellReady} from '../../helpers/orluShell';
 import {
     closeAllPopouts,
     closePopoutWindow,
@@ -29,7 +29,7 @@ import {
     waitForPopoutWindow,
     waitForPopoutWindowEvent,
 } from '../../helpers/popoutWindow';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {resolvedChannelPath, resolveChannelByName} from '../../helpers/server_api/channel';
 import {seedThreadInChannel} from '../../helpers/server_api/post';
 import {buildServerMap} from '../../helpers/serverMap';
@@ -41,7 +41,7 @@ import {
 } from '../../helpers/webappMenu';
 
 const config = {
-    ...demoMattermostConfig,
+    ...demoOrluConfig,
     alwaysMinimize: false,
     minimizeToTray: false,
 };
@@ -53,7 +53,7 @@ let electronApp: ElectronApplication;
 let mainWindow: ElectronPage;
 let userDataDir: string;
 
-async function getMattermostServer() {
+async function getOrluServer() {
     const serverMap = await buildServerMap(electronApp);
     const mmServer = serverMap[config.servers[0].name]?.[0]?.win;
     expect(mmServer).toBeDefined();
@@ -68,17 +68,17 @@ test.describe('multi_window/multi_window', () => {
         userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'mm-multi-window-e2e-'));
         electronApp = await launchDirectTestApp(userDataDir, config);
         mainWindow = await waitForWindow(electronApp, 'index');
-        const mmServer = await getMattermostServer();
-        await loginToMattermost(mmServer);
+        const mmServer = await getOrluServer();
+        await loginToOrlu(mmServer);
         await mainWindow.waitForSelector('#newTabButton', {timeout: 30_000});
     });
 
     test.beforeEach(async () => {
         mainWindow = await resetTabsAndPopouts(electronApp);
         await closeDownloadsDropdownIfOpen(electronApp);
-        const mmServer = await getMattermostServer();
-        await prepareMattermostServerView(electronApp, mmServer.webContentsId);
-        await waitForMattermostShellReady(mmServer, {channelItem: '#sidebarItem_town-square'});
+        const mmServer = await getOrluServer();
+        await prepareOrluServerView(electronApp, mmServer.webContentsId);
+        await waitForOrluShellReady(mmServer, {channelItem: '#sidebarItem_town-square'});
         await mmServer.click('#sidebarItem_town-square').catch(() => {});
         await mainWindow.bringToFront().catch(() => {});
     });
@@ -94,8 +94,8 @@ test.describe('multi_window/multi_window', () => {
         await openChannelInNewWindow(electronApp, channelPath);
 
         const popoutView = await getPopoutServerView(electronApp);
-        await prepareMattermostServerView(electronApp, popoutView.webContentsId);
-        await waitForMattermostShellReady(popoutView, {channelItem: '#sidebarItem_off-topic'});
+        await prepareOrluServerView(electronApp, popoutView.webContentsId);
+        await waitForOrluShellReady(popoutView, {channelItem: '#sidebarItem_off-topic'});
         await expect.poll(
             async () => popoutView.evaluate(() => window.location.pathname),
             {timeout: 60_000, message: 'Popout must navigate to the requested channel'},
@@ -137,7 +137,7 @@ test.describe('multi_window/multi_window', () => {
         await openPopoutViaFileMenu(electronApp, mainWindow);
         await waitForMainWindowFocused(electronApp, mainWindow, 15_000, 'Main window must be focused after clicking it');
 
-        const mmServer = await getMattermostServer();
+        const mmServer = await getOrluServer();
         const offTopic = await resolveChannelByName('off-topic');
         const channelPath = resolvedChannelPath(offTopic);
         await closeAllPopouts(electronApp);
@@ -171,7 +171,7 @@ test.describe('multi_window/multi_window', () => {
     });
 
     test('MM-T5890 Opening channels in new windows', {tag: ['@P2', '@all']}, async () => {
-        const mmServer = await getMattermostServer();
+        const mmServer = await getOrluServer();
 
         await openSidebarChannelMenu(mmServer, '#sidebarItem_off-topic');
         const openedFromSidebar = await clickOpenInNewWindowMenuItem(mmServer);
@@ -195,9 +195,9 @@ test.describe('multi_window/multi_window', () => {
             await mmServer.keyboard.press('Escape').catch(() => undefined);
         }
 
-        await prepareMattermostServerView(electronApp, mmServer.webContentsId);
+        await prepareOrluServerView(electronApp, mmServer.webContentsId);
         await mmServer.click('#sidebarItem_town-square');
-        await waitForMattermostShellReady(mmServer, {channelItem: '#sidebarItem_town-square'});
+        await waitForOrluShellReady(mmServer, {channelItem: '#sidebarItem_town-square'});
 
         const baseline = popoutWindowCount(electronApp);
         await modifierClickSidebarChannel(electronApp, mmServer, '#sidebarItem_off-topic');
@@ -213,10 +213,10 @@ test.describe('multi_window/multi_window', () => {
         ).toContain('off-topic');
 
         await closeAllPopouts(electronApp);
-        await prepareMattermostServerView(electronApp, mmServer.webContentsId);
+        await prepareOrluServerView(electronApp, mmServer.webContentsId);
         await new Promise((resolve) => setTimeout(resolve, 1_100));
         await mmServer.click('#sidebarItem_off-topic');
-        await waitForMattermostShellReady(mmServer, {channelItem: '#sidebarItem_off-topic'});
+        await waitForOrluShellReady(mmServer, {channelItem: '#sidebarItem_off-topic'});
 
         await openChannelHeaderMenu(mmServer);
         const openedFromHeader = await clickOpenInNewWindowMenuItem(mmServer);
@@ -239,11 +239,11 @@ test.describe('multi_window/multi_window', () => {
     });
 
     test('MM-T5891 Opening RHS plugin content in new windows', {tag: ['@P2', '@all']}, async () => {
-        const mmServer = await getMattermostServer();
+        const mmServer = await getOrluServer();
         const offTopic = await resolveChannelByName('off-topic');
         const channelPath = resolvedChannelPath(offTopic);
 
-        await waitForMattermostShellReady(mmServer, {channelItem: '#sidebarItem_off-topic'});
+        await waitForOrluShellReady(mmServer, {channelItem: '#sidebarItem_off-topic'});
         await mmServer.click('#sidebarItem_off-topic');
 
         const openedPluginRhs = await mmServer.runInRenderer<boolean>(`
@@ -268,13 +268,13 @@ test.describe('multi_window/multi_window', () => {
             ).toBe(true);
             await waitForPopoutWindow(electronApp);
             await closeAllPopouts(electronApp);
-            await prepareMattermostServerView(electronApp, mmServer.webContentsId);
+            await prepareOrluServerView(electronApp, mmServer.webContentsId);
             return;
         }
 
         await openRhsPopoutViaDesktopApi(mmServer, electronApp, channelPath);
         const popoutView = await getPopoutServerView(electronApp);
-        await prepareMattermostServerView(electronApp, popoutView.webContentsId);
+        await prepareOrluServerView(electronApp, popoutView.webContentsId);
         await expect.poll(
             () => channelPathname(popoutView),
             {timeout: 30_000, message: 'RHS popout must load the requested channel path'},
@@ -282,7 +282,7 @@ test.describe('multi_window/multi_window', () => {
     });
 
     test('MM-T5892 Opening threads in new windows', {tag: ['@P2', '@all']}, async () => {
-        const mmServer = await getMattermostServer();
+        const mmServer = await getOrluServer();
         const channel = await resolveChannelByName('town-square');
         const threadSeed = await seedThreadInChannel('town-square');
         const teamPath = resolvedChannelPath(channel).replace(/\/channels\/[^/]+$/, '');
@@ -309,7 +309,7 @@ test.describe('multi_window/multi_window', () => {
         ).toContain(threadSeed.rootId);
 
         await closeAllPopouts(electronApp);
-        await prepareMattermostServerView(electronApp, mmServer.webContentsId);
+        await prepareOrluServerView(electronApp, mmServer.webContentsId);
         await new Promise((resolve) => setTimeout(resolve, 1_100));
 
         await mmServer.runInRenderer<boolean>(`
@@ -373,11 +373,11 @@ test.describe('multi_window/multi_window', () => {
     test('MM-T5893 State synchronization between windows', {tag: ['@P2', '@all']}, async () => {
         // Steps 1–2 (mark-as-read sync, thread reply sync) require fixtures not available in shared E2E helpers.
 
-        const mmServer = await getMattermostServer();
+        const mmServer = await getOrluServer();
         const townSquarePath = resolvedChannelPath(await resolveChannelByName('town-square'));
         await openChannelInNewWindow(electronApp, townSquarePath);
         const popoutView = await getPopoutServerView(electronApp);
-        await prepareMattermostServerView(electronApp, popoutView.webContentsId);
+        await prepareOrluServerView(electronApp, popoutView.webContentsId);
         await expect.poll(
             () => channelPathname(popoutView),
             {timeout: 60_000, message: 'Popout must navigate to Town Square'},
@@ -424,7 +424,7 @@ test.describe('multi_window/multi_window', () => {
         const newTab = serverMap[serverName]?.[previousTabCount];
         const secondView = newTab?.win;
         expect(secondView).toBeDefined();
-        await prepareMattermostServerView(electronApp, newTab!.webContentsId);
+        await prepareOrluServerView(electronApp, newTab!.webContentsId);
         await navigateViewToChannel(secondView!, 'off-topic');
 
         const tabViewId = await electronApp.evaluate((_, webContentsId) => {

@@ -3,14 +3,14 @@
 
 import {test, expect} from '../../fixtures/index';
 import {readBadgeCount} from '../../helpers/badge';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {acquireExclusiveLock} from '../../helpers/exclusiveLock';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 
 import {triggerTestNotification, verifyNotificationReceivedInDM} from './helpers';
 
 test.describe('notification_trigger/desktop_notification_delivery', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 
     test('MM-T1661 Desktop notifications',
@@ -23,10 +23,10 @@ test.describe('notification_trigger/desktop_notification_delivery', () => {
 
             const releaseLock = await acquireExclusiveLock('notification-state');
             try {
-                const firstServer = serverMap[demoMattermostConfig.servers[0].name]?.[0]?.win;
+                const firstServer = serverMap[demoOrluConfig.servers[0].name]?.[0]?.win;
                 expect(firstServer, 'Server view must exist').toBeTruthy();
 
-                await loginToMattermost(firstServer!);
+                await loginToOrlu(firstServer!);
 
                 try {
                     await firstServer!.waitForSelector('div#CustomizeYourExperienceTour > button', {timeout: 15_000});

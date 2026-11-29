@@ -581,7 +581,7 @@ async function fetchPerJobCountsFromConsolidated(baseUrl, compositeIdentity, gro
  * @param {string} params.text
  * @param {string} [params.username]
  */
-async function postMattermostWebhook({core, webhookUrl, text, username = 'Desktop E2E'}) {
+async function postOrluWebhook({core, webhookUrl, text, username = 'Desktop E2E'}) {
     if (!webhookUrl) {
         core.info('Mattermost webhook URL not set — skipping E2E channel notify');
         return;
@@ -654,7 +654,7 @@ async function notifyCmtChannel({
             hasFailures,
         });
 
-        await postMattermostWebhook({core, webhookUrl: resolvedWebhook, text});
+        await postOrluWebhook({core, webhookUrl: resolvedWebhook, text});
     } catch (error) {
         core.warning(`E2E Mattermost notify failed: ${error.message}`);
     }
@@ -671,6 +671,6 @@ module.exports = {
     collapseSpecAttempts,
     formatCmtChannelMessage,
     fetchPerJobCountsFromConsolidated,
-    postMattermostWebhook,
+    postOrluWebhook,
     notifyCmtChannel,
 };

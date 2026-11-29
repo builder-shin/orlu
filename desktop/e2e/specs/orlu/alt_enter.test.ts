@@ -2,15 +2,15 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 import {
     getPostTextboxValue,
     pressPostTextboxKey,
     typeIntoPostTextbox,
     waitForChannelPostListLoaded,
-    waitForMattermostShellReady,
-} from '../../helpers/mattermostShell';
+    waitForOrluShellReady,
+} from '../../helpers/orluShell';
 import type {ServerView} from '../../helpers/serverView';
 
 // ── MM-T2023: ALT+ENTER ───────────────────────────────────────────────
@@ -36,7 +36,7 @@ async function countPostsContaining(win: ServerView, text: string): Promise<numb
 }
 
 test.describe('mattermost/alt_enter', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 
     test('MM-T2023 ALT+ENTER inserts a newline without sending the message',
@@ -47,11 +47,11 @@ test.describe('mattermost/alt_enter', () => {
                 return;
             }
 
-            const firstServer = serverMap[demoMattermostConfig.servers[0].name]?.[0]?.win;
+            const firstServer = serverMap[demoOrluConfig.servers[0].name]?.[0]?.win;
             expect(firstServer, 'Server view must exist').toBeTruthy();
 
-            await loginToMattermost(firstServer!);
-            await waitForMattermostShellReady(firstServer!, {channelItem: '#sidebarItem_off-topic'});
+            await loginToOrlu(firstServer!);
+            await waitForOrluShellReady(firstServer!, {channelItem: '#sidebarItem_off-topic'});
             await firstServer!.click('#sidebarItem_off-topic');
             await waitForChannelPostListLoaded(firstServer!);
 

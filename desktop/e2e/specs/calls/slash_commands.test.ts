@@ -7,9 +7,9 @@ import {test, expect} from '../../fixtures/index';
 import {assertCallsSpecsOnShard1} from '../../helpers/assertCallsShard';
 import {CALLS_LOG_SEED_MARKER, CALLS_LOG_UPLOAD_MARKER, callsLogsBranch} from '../../helpers/callsLogs';
 import {closeCallsWidget, enterCallsTestChannel, findCallsWidgetWindow, leaveCallIfActive, startCall} from '../../helpers/callsWidget';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost, logoutFromMattermost} from '../../helpers/login';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu, logoutFromOrlu} from '../../helpers/login';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {apiLogin, apiRequest} from '../../helpers/server_api/client';
 import {resolveCallsPluginVersion} from '../../helpers/server_api/plugin';
 import {apiGetAdminTeamId, archiveCallsTestChannels, createCallsTestChannel, createCallsTestUser, deactivateCallsTestUsers, type TestChannel, type TestUser} from '../../helpers/server_api/user';
@@ -22,7 +22,7 @@ async function sendSlashCommand(serverWin: ServerView, command: string): Promise
 }
 
 test.describe('calls/slash_commands', () => {
-    test.use({appConfig: demoMattermostConfig, grantMediaPermissions: true});
+    test.use({appConfig: demoOrluConfig, grantMediaPermissions: true});
     test.describe.configure({mode: 'serial'});
     test.setTimeout(120_000);
 
@@ -80,16 +80,16 @@ test.describe('calls/slash_commands', () => {
             return;
         }
 
-        const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+        const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
         expect(serverEntry, 'Mattermost server view should exist').toBeTruthy();
         serverWin = serverEntry!.win;
 
-        await logoutFromMattermost(serverWin);
+        await logoutFromOrlu(serverWin);
         const testUser: TestUser = await createCallsTestUser(testServerUrl, adminToken, teamId);
         testChannel = await createCallsTestChannel(testServerUrl, teamId, testUser);
-        await loginToMattermost(serverWin, testUser);
+        await loginToOrlu(serverWin, testUser);
         await enterCallsTestChannel(serverWin, testChannel.name);
-        await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
+        await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
         await leaveCallIfActive(electronApp, serverWin);
     });
 

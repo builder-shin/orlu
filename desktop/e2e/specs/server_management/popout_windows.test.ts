@@ -6,10 +6,10 @@ import * as os from 'os';
 import * as path from 'path';
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {launchDirectTestApp} from '../../helpers/directLaunch';
 import {closeElectronAppFast, waitForWindow} from '../../helpers/electronApp';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 import {
     closeAllPopouts,
     closePopoutWindow,
@@ -19,7 +19,7 @@ import {buildServerMap} from '../../helpers/serverMap';
 import {evaluateInMainProcessWithArg} from '../../helpers/testRefs';
 
 const config = {
-    ...demoMattermostConfig,
+    ...demoOrluConfig,
     alwaysMinimize: false,
     minimizeToTray: false,
 };
@@ -31,7 +31,7 @@ let electronApp: ElectronApplication;
 let mainWindow: ElectronPage;
 let userDataDir: string;
 
-async function getMattermostServer() {
+async function getOrluServer() {
     const serverMap = await buildServerMap(electronApp);
     const mmServer = serverMap[config.servers[0].name]?.[0]?.win;
     expect(mmServer).toBeDefined();
@@ -46,14 +46,14 @@ test.describe('server_management/popout_windows', () => {
         userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'mm-popout-e2e-'));
         electronApp = await launchDirectTestApp(userDataDir, config);
         mainWindow = await waitForWindow(electronApp, 'index');
-        const mmServer = await getMattermostServer();
-        await loginToMattermost(mmServer);
+        const mmServer = await getOrluServer();
+        await loginToOrlu(mmServer);
         await mainWindow.waitForSelector('#newTabButton', {timeout: 30_000});
     });
 
     test.beforeEach(async () => {
         await closeAllPopouts(electronApp);
-        const mmServer = await getMattermostServer();
+        const mmServer = await getOrluServer();
         await mmServer.waitForSelector('#sidebarItem_town-square', {timeout: 15_000});
         await mmServer.click('#sidebarItem_town-square').catch(() => {});
         await mainWindow.bringToFront().catch(() => {});
@@ -147,7 +147,7 @@ test.describe('server_management/popout_windows', () => {
         });
 
         test('MM-T4411_2 should maintain separate navigation state in popout window', {tag: ['@P2', '@all']}, async () => {
-            const mainView = await getMattermostServer();
+            const mainView = await getOrluServer();
             await mainView.waitForSelector('#sidebarItem_off-topic');
             await mainView.click('#sidebarItem_off-topic');
 

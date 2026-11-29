@@ -2,10 +2,10 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {closeDownloadsDropdownIfOpen} from '../../helpers/downloadsDropdown';
-import {loginToMattermost} from '../../helpers/login';
-import {waitForMattermostShell} from '../../helpers/mattermostShell';
+import {loginToOrlu} from '../../helpers/login';
+import {waitForOrluShell} from '../../helpers/orluShell';
 import {
     activateServerEntry,
     expectServerViewUrl,
@@ -16,7 +16,7 @@ import {
 } from '../../helpers/serverContext';
 
 test.describe('search_box/search_box', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
 
     test(
         'MM-T1309 Type some text in the search box',
@@ -24,12 +24,12 @@ test.describe('search_box/search_box', () => {
         async ({electronApp, serverMap}) => {
             test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
 
-            const entry = getServerEntry(serverMap, demoMattermostConfig.servers[0].name);
+            const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
             await activateServerEntry(electronApp, entry);
             await expectServerViewUrl(electronApp, entry.webContentsId, /mattermost|8065/i);
             const serverWin = entry.win;
-            await loginToMattermost(serverWin);
-            await waitForMattermostShell(serverWin);
+            await loginToOrlu(serverWin);
+            await waitForOrluShell(serverWin);
             await closeDownloadsDropdownIfOpen(electronApp);
             await activateServerEntry(electronApp, entry);
 

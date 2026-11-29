@@ -2,9 +2,9 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
-import {waitForMattermostShellReady} from '../../helpers/mattermostShell';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
+import {waitForOrluShellReady} from '../../helpers/orluShell';
 
 // ── MM-T5584: Viewing Custom Groups ───────────────────────────────────
 // Custom Groups (User Groups) are an Enterprise feature. The desktop app
@@ -32,7 +32,7 @@ const USER_GROUPS_SURFACE = [
 
 test.describe('mattermost/custom_groups', () => {
     test.describe.configure({mode: 'serial'});
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 
     // NOTE: `serverMap` is a test-scoped fixture and Playwright forbids accessing
@@ -50,17 +50,17 @@ test.describe('mattermost/custom_groups', () => {
             return;
         }
 
-        const firstServer = serverMap[demoMattermostConfig.servers[0].name]?.[0]?.win;
+        const firstServer = serverMap[demoOrluConfig.servers[0].name]?.[0]?.win;
         expect(firstServer, 'Mattermost server view should exist').toBeTruthy();
 
-        await loginToMattermost(firstServer!);
-        await waitForMattermostShellReady(firstServer!, {channelItem: '#sidebarItem_town-square'});
+        await loginToOrlu(firstServer!);
+        await waitForOrluShellReady(firstServer!, {channelItem: '#sidebarItem_town-square'});
     });
 
     test('MM-T5584 Viewing Custom Groups',
         {tag: ['@P2', '@all']},
         async ({serverMap}) => {
-            const firstServer = serverMap[demoMattermostConfig.servers[0].name]?.[0]?.win;
+            const firstServer = serverMap[demoOrluConfig.servers[0].name]?.[0]?.win;
             expect(firstServer, 'Server view must exist').toBeTruthy();
 
             try {

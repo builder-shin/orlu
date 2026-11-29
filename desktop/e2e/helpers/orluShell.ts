@@ -15,8 +15,8 @@ import {
     recoverServerViewIfNeeded,
     waitForChannelPostListLoaded,
     waitForInteractiveChannel,
-    waitForMattermostShell,
-    waitForMattermostShellReady,
+    waitForOrluShell,
+    waitForOrluShellReady,
 } from './channelReadiness';
 import {
     POST_TEXTBOX_CANDIDATES,
@@ -36,8 +36,8 @@ export {
     recoverServerViewIfNeeded,
     waitForChannelPostListLoaded,
     waitForInteractiveChannel,
-    waitForMattermostShell,
-    waitForMattermostShellReady,
+    waitForOrluShell,
+    waitForOrluShellReady,
 };
 
 export {POST_TEXTBOX_CANDIDATES, POST_TEXTBOX_SELECTOR};

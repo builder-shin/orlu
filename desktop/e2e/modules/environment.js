@@ -70,7 +70,7 @@ const demoConfig = {
     viewLimit: 15,
 };
 
-const demoMattermostConfig = {
+const demoOrluConfig = {
     ...demoConfig,
     servers: [{
         ...exampleServer,
@@ -120,7 +120,7 @@ module.exports = {
     exampleURL,
     mattermostURL,
     demoConfig,
-    demoMattermostConfig,
+    demoOrluConfig,
     cmdOrCtrl,
 
     /**
@@ -632,7 +632,7 @@ module.exports = {
         return lastMap;
     },
 
-    async loginToMattermost(window) {
+    async loginToOrlu(window) {
         // Windows needs more time for page navigation and rendering
         const initialDelay = process.platform === 'win32' ? 3000 : 1000;
         await asyncSleep(initialDelay);
@@ -654,7 +654,7 @@ module.exports = {
         } catch (error) {
             // Log detailed error for debugging
             // eslint-disable-next-line no-console
-            console.error('loginToMattermost failed:', error.message);
+            console.error('loginToOrlu failed:', error.message);
             // eslint-disable-next-line no-console
             console.error('Window URL:', window.url());
             throw error;

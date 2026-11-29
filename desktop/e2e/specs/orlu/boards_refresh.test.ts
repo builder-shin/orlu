@@ -2,14 +2,14 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig, mattermostURL} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
-import {waitForMattermostShellReady} from '../../helpers/mattermostShell';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {demoOrluConfig, mattermostURL} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
+import {waitForOrluShellReady} from '../../helpers/orluShell';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {expectServerViewUrl, getServerViewUrl, loadServerViewUrl, reloadServerView} from '../../helpers/serverContext';
 
 test.describe('mattermost/boards_refresh', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(180_000);
 
     test(
@@ -21,14 +21,14 @@ test.describe('mattermost/boards_refresh', () => {
                 return;
             }
 
-            const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+            const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             expect(serverEntry?.win, 'Mattermost server view should exist').toBeTruthy();
             const serverWin = serverEntry!.win;
             const webContentsId = serverEntry!.webContentsId;
 
-            await prepareMattermostServerView(electronApp, webContentsId);
-            await loginToMattermost(serverWin);
-            await waitForMattermostShellReady(serverWin, {channelItem: '#sidebarItem_town-square'});
+            await prepareOrluServerView(electronApp, webContentsId);
+            await loginToOrlu(serverWin);
+            await waitForOrluShellReady(serverWin, {channelItem: '#sidebarItem_town-square'});
 
             const hasBoards = await electronApp.evaluate(() => {
                 const refs = (global as any).__e2eTestRefs;

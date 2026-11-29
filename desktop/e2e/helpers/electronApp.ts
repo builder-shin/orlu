@@ -22,8 +22,8 @@ type ElectronApplication = Awaited<ReturnType<typeof import('playwright')['_elec
  * final backstop.
  */
 const REGISTRY_DIR = os.tmpdir();
-const REGISTRY_PREFIX = 'mattermost-desktop-e2e-main-pids';
-const LEGACY_REGISTRY = path.join(REGISTRY_DIR, 'mattermost-desktop-e2e-main-pids.txt');
+const REGISTRY_PREFIX = 'orlu-desktop-e2e-main-pids';
+const LEGACY_REGISTRY = path.join(REGISTRY_DIR, 'orlu-desktop-e2e-main-pids.txt');
 
 export type CloseElectronAppOptions = {
     skipLockWaitUnlessCleanClose?: boolean;

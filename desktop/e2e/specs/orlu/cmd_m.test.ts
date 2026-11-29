@@ -4,16 +4,16 @@
 import type {ElectronApplication, Page} from 'playwright';
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 import {clickApplicationMenuItem} from '../../helpers/menu';
 import {
     getPostTextboxValue,
     pressPostTextboxKey,
     typeIntoPostTextbox,
     waitForChannelPostListLoaded,
-    waitForMattermostShellReady,
-} from '../../helpers/mattermostShell';
+    waitForOrluShellReady,
+} from '../../helpers/orluShell';
 import {getServerEntry} from '../../helpers/serverContext';
 import type {ServerView} from '../../helpers/serverView';
 import {evaluateInMainProcess} from '../../helpers/testRefs';
@@ -47,7 +47,7 @@ async function ensureMainWindowRestored(electronApp: ElectronApplication, mainWi
 }
 
 test.describe('mattermost/cmd_m', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 
     test.beforeEach(async ({electronApp, mainWindow}) => {
@@ -63,9 +63,9 @@ test.describe('mattermost/cmd_m', () => {
                 return;
             }
 
-            const entry = getServerEntry(serverMap, demoMattermostConfig.servers[0].name);
-            await loginToMattermost(entry.win);
-            await waitForMattermostShellReady(entry.win, {channelItem: '#sidebarItem_off-topic'});
+            const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
+            await loginToOrlu(entry.win);
+            await waitForOrluShellReady(entry.win, {channelItem: '#sidebarItem_off-topic'});
             await entry.win.click('#sidebarItem_off-topic');
             await waitForChannelPostListLoaded(entry.win);
 
@@ -92,9 +92,9 @@ test.describe('mattermost/cmd_m', () => {
                 return;
             }
 
-            const entry = getServerEntry(serverMap, demoMattermostConfig.servers[0].name);
-            await loginToMattermost(entry.win);
-            await waitForMattermostShellReady(entry.win, {channelItem: '#sidebarItem_off-topic'});
+            const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
+            await loginToOrlu(entry.win);
+            await waitForOrluShellReady(entry.win, {channelItem: '#sidebarItem_off-topic'});
             await entry.win.click('#sidebarItem_off-topic');
             await waitForChannelPostListLoaded(entry.win);
 
@@ -147,9 +147,9 @@ test.describe('mattermost/cmd_m', () => {
                 return;
             }
 
-            const entry = getServerEntry(serverMap, demoMattermostConfig.servers[0].name);
-            await loginToMattermost(entry.win);
-            await waitForMattermostShellReady(entry.win, {channelItem: '#sidebarItem_off-topic'});
+            const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
+            await loginToOrlu(entry.win);
+            await waitForOrluShellReady(entry.win, {channelItem: '#sidebarItem_off-topic'});
             await entry.win.click('#sidebarItem_off-topic');
             await waitForChannelPostListLoaded(entry.win);
 

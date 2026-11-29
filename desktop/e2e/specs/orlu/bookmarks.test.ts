@@ -5,11 +5,11 @@ import type {ElectronApplication} from 'playwright';
 
 import {test, expect, type ServerMap} from '../../fixtures/index';
 import {openChannelHeaderMenu, enableBookmarksBar, submitBookmarkModal, waitForBookmarkInBar, clickBookmarkInBar, deleteAllBookmarksInBar} from '../../helpers/channelMenu';
-import {demoMattermostConfig, type AppConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
-import {recoverServerViewIfNeeded, waitForMattermostShell} from '../../helpers/mattermostShell';
+import {demoOrluConfig, type AppConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
+import {recoverServerViewIfNeeded, waitForOrluShell} from '../../helpers/orluShell';
 import {closeOverlayWindowsIfOpen} from '../../helpers/overlayWindows';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 
 const EXTERNAL_BOOKMARK_URL = 'https://mattermost.com/';
 
@@ -24,8 +24,8 @@ function openExternalUrlMatchesBookmark(openedUrl: string, bookmarkUrl: string):
 }
 
 const bookmarksConfig: AppConfig = {
-    ...demoMattermostConfig,
-    servers: demoMattermostConfig.servers.filter((server) => !server.url.includes('github.com')),
+    ...demoOrluConfig,
+    servers: demoOrluConfig.servers.filter((server) => !server.url.includes('github.com')),
 };
 
 if (bookmarksConfig.servers.length === 0) {
@@ -36,9 +36,9 @@ async function loginToOffTopicChannel(serverMap: ServerMap, electronApp: Electro
     const serverEntry = serverMap[bookmarksConfig.servers[0].name]?.[0];
     const firstServer = serverEntry?.win;
     expect(firstServer, 'Mattermost server view should exist').toBeTruthy();
-    await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
-    await loginToMattermost(firstServer!);
-    await waitForMattermostShell(firstServer!, {channelItem: '#sidebarItem_off-topic'});
+    await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
+    await loginToOrlu(firstServer!);
+    await waitForOrluShell(firstServer!, {channelItem: '#sidebarItem_off-topic'});
     await firstServer!.click('#sidebarItem_off-topic');
     await firstServer!.waitForSelector('#channelHeaderTitle', {timeout: 15_000});
     await recoverServerViewIfNeeded(firstServer!, {channelItem: '#sidebarItem_off-topic'});
@@ -61,7 +61,7 @@ test.describe('mattermost/bookmarks', () => {
         }
 
         await closeOverlayWindowsIfOpen(electronApp);
-        await prepareMattermostServerView(electronApp, serverEntry.webContentsId);
+        await prepareOrluServerView(electronApp, serverEntry.webContentsId);
     });
 
     // ── MM-T5600: Bookmarks Bar option in channel dropdown ──────────────
@@ -151,7 +151,7 @@ test.describe('mattermost/bookmarks', () => {
                 await firstServer!.fill('[data-testid="titleInput"]', 'E2E External Bookmark');
 
                 await submitBookmarkModal(firstServer!);
-                await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
+                await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
                 await waitForBookmarkInBar(firstServer!, 'mattermost.com');
 
                 await clickBookmarkInBar(firstServer!, 'mattermost.com');

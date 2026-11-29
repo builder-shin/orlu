@@ -94,7 +94,7 @@ export async function activateServerView(
 }
 
 /** @deprecated Use activateServerView — kept for existing imports. */
-export const prepareMattermostServerView = activateServerView;
+export const prepareOrluServerView = activateServerView;
 
 export async function getServerViewUrl(app: ElectronApplication, webContentsId: number): Promise<string> {
     return evaluateInMainProcessWithArg(app, ({webContents}, id) => {
@@ -134,7 +134,7 @@ export async function expectServerViewUrl(
 
 const SEARCH_INPUT = 'input.search-bar.form-control';
 
-/** Reload the server view through MattermostWebContentsView.reload(), bypassing menu focus routing. */
+/** Reload the server view through OrluWebContentsView.reload(), bypassing menu focus routing. */
 export async function reloadServerView(app: ElectronApplication, webContentsId: number): Promise<void> {
     await activateServerView(app, webContentsId);
     await evaluateInMainProcessWithArg(app, (_electron, id) => {

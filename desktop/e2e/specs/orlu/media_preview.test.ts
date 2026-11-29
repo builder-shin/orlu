@@ -2,10 +2,10 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
-import {pressPostTextboxKey, recoverInteractiveChannel, waitForMattermostShellReady} from '../../helpers/mattermostShell';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
+import {pressPostTextboxKey, recoverInteractiveChannel, waitForOrluShellReady} from '../../helpers/orluShell';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {getFilePublicLink, isPublicLinkEnabled} from '../../helpers/server_api/publicLinks';
 import type {ServerView} from '../../helpers/serverView';
 
@@ -278,7 +278,7 @@ async function getPreviewFileId(serverWin: ServerView): Promise<string | null> {
 }
 
 test.describe('mattermost/media_preview', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(180_000);
 
     test(
@@ -299,13 +299,13 @@ test.describe('mattermost/media_preview', () => {
                 return;
             }
 
-            const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+            const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             expect(serverEntry?.win, 'Mattermost server view should exist').toBeTruthy();
             const serverWin = serverEntry!.win;
 
-            await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
-            await loginToMattermost(serverWin);
-            await waitForMattermostShellReady(serverWin, {channelItem: '#sidebarItem_town-square'});
+            await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
+            await loginToOrlu(serverWin);
+            await waitForOrluShellReady(serverWin, {channelItem: '#sidebarItem_town-square'});
             await serverWin.click('#sidebarItem_town-square');
 
             await uploadAndPostPng(serverWin);

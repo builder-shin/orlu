@@ -3,14 +3,14 @@
 
 import {test, expect} from '../../fixtures/index';
 import type {AppConfig} from '../../helpers/config';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 
 const EXTERNAL_URL = 'https://github.com/';
 
 const externalLinksConfig: AppConfig = {
-    ...demoMattermostConfig,
-    servers: demoMattermostConfig.servers.filter((server) => !server.url.includes('github.com')),
+    ...demoOrluConfig,
+    servers: demoOrluConfig.servers.filter((server) => !server.url.includes('github.com')),
 };
 
 test.describe('external_links', () => {
@@ -25,7 +25,7 @@ test.describe('external_links', () => {
         const firstServer = serverMap[externalLinksConfig.servers[0].name]?.[0]?.win;
         expect(firstServer, 'Mattermost server view should exist').toBeTruthy();
 
-        await loginToMattermost(firstServer!);
+        await loginToOrlu(firstServer!);
         await firstServer!.waitForSelector('#post_textbox', {timeout: 15_000});
 
         await electronApp.evaluate(({shell}) => {
@@ -86,7 +86,7 @@ test.describe('external_links', () => {
         const firstServer = serverMap[externalLinksConfig.servers[0].name]?.[0]?.win;
         expect(firstServer, 'Mattermost server view should exist').toBeTruthy();
 
-        await loginToMattermost(firstServer!);
+        await loginToOrlu(firstServer!);
         await firstServer!.waitForSelector('#post_textbox', {timeout: 15_000});
 
         await electronApp.evaluate(({shell}) => {

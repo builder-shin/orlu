@@ -5,10 +5,10 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import {test, expect} from '../../fixtures/index';
-import {demoConfig, demoMattermostConfig} from '../../helpers/config';
+import {demoConfig, demoOrluConfig} from '../../helpers/config';
 import {answerMessageModal} from '../../helpers/dialog';
-import {loginToMattermost} from '../../helpers/login';
-import {typeIntoPostTextbox} from '../../helpers/mattermostShell';
+import {loginToOrlu} from '../../helpers/login';
+import {typeIntoPostTextbox} from '../../helpers/orluShell';
 import {triggerCustomProtocol, waitForDefaultProtocolsAllowed} from '../../helpers/protocolLinks';
 import {
     getShellOpenExternalCalls,
@@ -107,7 +107,7 @@ test.describe('permissions/trust_protocols', () => {
     );
 
     test.describe('markdown auto-convert', () => {
-        test.use({appConfig: demoMattermostConfig});
+        test.use({appConfig: demoOrluConfig});
 
         test(
             'MM-T2925 posted markdown converts default protocols to links',
@@ -115,8 +115,8 @@ test.describe('permissions/trust_protocols', () => {
             async ({serverMap}) => {
                 test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
 
-                const serverWin = serverMap[demoMattermostConfig.servers[0].name][0].win;
-                await loginToMattermost(serverWin);
+                const serverWin = serverMap[demoOrluConfig.servers[0].name][0].win;
+                await loginToOrlu(serverWin);
                 await serverWin.waitForSelector('#post_textbox', {timeout: 30_000});
                 await typeIntoPostTextbox(
                     serverWin,

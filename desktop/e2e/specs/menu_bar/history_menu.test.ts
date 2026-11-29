@@ -2,9 +2,9 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {clickHistoryMenuItem} from '../../helpers/historyMenu';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 import {activateServerEntry, getServerEntry} from '../../helpers/serverContext';
 import {buildServerMap} from '../../helpers/serverMap';
 import type {ServerView} from '../../helpers/serverView';
@@ -17,14 +17,14 @@ async function expectChannelTitle(serverWin: ServerView, title: string): Promise
 }
 
 test.describe('history_menu', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
 
     test('Click back and forward from history', {tag: ['@P2', '@all']}, async ({electronApp}) => {
         const serverMap = await buildServerMap(electronApp);
-        const entry = getServerEntry(serverMap, demoMattermostConfig.servers[0].name);
+        const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
         await activateServerEntry(electronApp, entry);
-        await loginToMattermost(entry.win);
+        await loginToOrlu(entry.win);
         await entry.win.waitForSelector('#sidebarItem_off-topic');
 
         await entry.win.click('#sidebarItem_off-topic');
@@ -44,9 +44,9 @@ test.describe('history_menu', () => {
         {tag: ['@P2', '@all']},
         async ({electronApp}) => {
             const serverMap = await buildServerMap(electronApp);
-            const entry = getServerEntry(serverMap, demoMattermostConfig.servers[0].name);
+            const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
             await activateServerEntry(electronApp, entry);
-            await loginToMattermost(entry.win);
+            await loginToOrlu(entry.win);
             await entry.win.waitForSelector('#sidebarItem_off-topic');
 
             await entry.win.click('#sidebarItem_off-topic');
@@ -70,9 +70,9 @@ test.describe('history_menu', () => {
         {tag: ['@P2', '@all']},
         async ({electronApp}) => {
             const serverMap = await buildServerMap(electronApp);
-            const entry = getServerEntry(serverMap, demoMattermostConfig.servers[0].name);
+            const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
             await activateServerEntry(electronApp, entry);
-            await loginToMattermost(entry.win);
+            await loginToOrlu(entry.win);
             await entry.win.waitForSelector('#sidebarItem_off-topic');
 
             await entry.win.click('#sidebarItem_off-topic');

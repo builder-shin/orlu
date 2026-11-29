@@ -5,14 +5,14 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import {test, expect} from '../../fixtures/index';
-import {demoConfig, demoMattermostConfig} from '../../helpers/config';
+import {demoConfig, demoOrluConfig} from '../../helpers/config';
 import {answerMessageModal} from '../../helpers/dialog';
 import {launchDirectTestApp} from '../../helpers/directLaunch';
 import {closeElectronAppFast} from '../../helpers/electronApp';
 import {waitForErrorView} from '../../helpers/errorView';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 import {closeOverlayWindowsIfOpen} from '../../helpers/overlayWindows';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {buildServerMap} from '../../helpers/serverMap';
 
 const UNREACHABLE_SERVER_URL = 'https://jhsgefhjsaeiuofhseifuphoauifdhjauiowijdfcpohuawoiudfjpdhauwodjahwdpojaoiwdhawhdiuawd.com';
@@ -328,14 +328,14 @@ test.describe('Bad Server Configurations', () => {
                 return;
             }
             const badConfig = {
-                ...demoMattermostConfig,
+                ...demoOrluConfig,
                 servers: [
                     {
                         name: 'Pre-configured Unreachable',
                         url: `${UNREACHABLE_SERVER_URL}/`,
                         order: 0,
                     },
-                    ...demoMattermostConfig.servers.map((s, i) => ({...s, order: i + 1})),
+                    ...demoOrluConfig.servers.map((s, i) => ({...s, order: i + 1})),
                 ],
                 lastActiveServer: 0,
             };
@@ -358,7 +358,7 @@ test.describe('Bad Server Configurations', () => {
                 let mmEntry: Awaited<ReturnType<typeof buildServerMap>>[string][0] | undefined;
                 await expect.poll(async () => {
                     const serverMap = await buildServerMap(app);
-                    mmEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+                    mmEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
                     return Boolean(mmEntry);
                 }, {
                     timeout: 45_000,
@@ -372,8 +372,8 @@ test.describe('Bad Server Configurations', () => {
                     {timeout: 45_000, message: 'Working cloud server should load after switching away from unreachable server'},
                 ).toContain(cloudHost);
 
-                await prepareMattermostServerView(app, mmEntry!.webContentsId);
-                await loginToMattermost(mmServer);
+                await prepareOrluServerView(app, mmEntry!.webContentsId);
+                await loginToOrlu(mmServer);
 
                 const postTextbox = await mmServer.$('#post_textbox');
                 expect(postTextbox).toBeDefined();

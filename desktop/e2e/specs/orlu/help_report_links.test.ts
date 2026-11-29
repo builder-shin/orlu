@@ -2,18 +2,18 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig, mattermostURL} from '../../helpers/config';
+import {demoOrluConfig, mattermostURL} from '../../helpers/config';
 import {getHelpSubmenuLabels, patchHelpMenuRemoteInfo} from '../../helpers/helpMenuLinks';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 import {clickApplicationMenuItem} from '../../helpers/menu';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {getShellOpenExternalCalls, restoreShellOpenExternal, stubShellOpenExternal} from '../../helpers/shell';
 
 const EXTERNAL_HELP_URL = 'https://github.com/mattermost';
 const EXTERNAL_REPORT_URL = 'https://forum.mattermost.org/';
 
 test.describe('mattermost/help_report_links', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 
     test(
@@ -25,11 +25,11 @@ test.describe('mattermost/help_report_links', () => {
                 return;
             }
 
-            const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+            const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             expect(serverEntry?.win, 'Mattermost server view should exist').toBeTruthy();
 
-            await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
-            await loginToMattermost(serverEntry!.win);
+            await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
+            await loginToOrlu(serverEntry!.win);
             await serverEntry!.win.waitForSelector('#sidebarItem_town-square', {timeout: 30_000});
 
             // Native Help always uses shell.openExternal for http(s) URLs, including

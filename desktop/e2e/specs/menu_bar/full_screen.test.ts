@@ -2,12 +2,12 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 import {buildServerMap} from '../../helpers/serverMap';
 
 test.describe('menu/view', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
 
     test('MM-T816 Toggle Full Screen in the Menu Bar', {tag: ['@P2', '@win32']}, async ({electronApp}) => {
         if (!process.env.MM_TEST_SERVER_URL) {
@@ -16,14 +16,14 @@ test.describe('menu/view', () => {
         }
 
         const serverMap = await buildServerMap(electronApp);
-        const serverName = demoMattermostConfig.servers[0].name;
+        const serverName = demoOrluConfig.servers[0].name;
         const serverEntry = serverMap[serverName]?.[0];
         if (!serverEntry) {
             test.skip(true, `Server "${serverName}" not found in serverMap`);
             return;
         }
         const firstServer = serverEntry.win;
-        await loginToMattermost(firstServer);
+        await loginToOrlu(firstServer);
         await firstServer.waitForSelector('#post_textbox');
 
         // Assert on the main window's fullscreen STATE rather than the embedded server

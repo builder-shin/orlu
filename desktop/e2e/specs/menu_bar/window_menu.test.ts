@@ -7,18 +7,18 @@ import * as path from 'path';
 
 import {test, expect} from '../../fixtures/index';
 import {waitForAppReady} from '../../helpers/appReadiness';
-import {appDir, demoMattermostConfig, electronBinaryPath, writeConfigFile} from '../../helpers/config';
+import {appDir, demoOrluConfig, electronBinaryPath, writeConfigFile} from '../../helpers/config';
 import {closeDownloadsDropdownIfOpen} from '../../helpers/downloadsDropdown';
 import {closeElectronAppFast, registerElectronMainProcess, waitForWindow} from '../../helpers/electronApp';
-import {loginToMattermost} from '../../helpers/login';
-import {waitForMattermostShellReady} from '../../helpers/mattermostShell';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {loginToOrlu} from '../../helpers/login';
+import {waitForOrluShellReady} from '../../helpers/orluShell';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {buildServerMap, type ServerMap} from '../../helpers/serverMap';
 
 const windowMenuConfig = {
-    ...demoMattermostConfig,
+    ...demoOrluConfig,
     servers: [
-        ...demoMattermostConfig.servers,
+        ...demoOrluConfig.servers,
         {
             name: 'community',
             url: 'https://community.mattermost.com',
@@ -148,7 +148,7 @@ async function getActiveTabTitle(
     });
 }
 
-function getMattermostServer() {
+function getOrluServer() {
     const mmServer = serverMap[windowMenuConfig.servers[0].name]?.[0]?.win;
     expect(mmServer, 'Mattermost server view should exist').toBeTruthy();
     return mmServer!;
@@ -274,8 +274,8 @@ async function switchToTabAndOpenChannel(
     // Switch via TabManager (same path the Window menu uses). Avoid DOM tab click +
     // focusMainWindow here: that widened the race where a loading secondary tab's
     // transient onLogout destroyed siblings before the view was re-resolved.
-    await prepareMattermostServerView(electronApp, entry.webContentsId);
-    await waitForMattermostShellReady(entry.win, {channelItem});
+    await prepareOrluServerView(electronApp, entry.webContentsId);
+    await waitForOrluShellReady(entry.win, {channelItem});
     await entry.win.click(channelItem);
 
     localServerMap = await buildServerMap(electronApp);
@@ -349,7 +349,7 @@ test.describe('Menu/window_menu', () => {
         mainWindow = await waitForWindow(electronApp, 'index');
         serverMap = await buildServerMap(electronApp);
 
-        await loginToMattermost(getMattermostServer());
+        await loginToOrlu(getOrluServer());
         await focusMainWindow();
     });
 

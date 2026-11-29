@@ -6,10 +6,10 @@ import * as os from 'os';
 import * as path from 'path';
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {launchDirectTestApp} from '../../helpers/directLaunch';
 import {waitForWindow, closeElectronAppFast} from '../../helpers/electronApp';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 import {closeDownloadsDropdownIfOpen} from '../../helpers/downloadsDropdown';
 import {clickApplicationMenuItem} from '../../helpers/menu';
 import {
@@ -69,7 +69,7 @@ async function waitForServerReload(
     await closeDownloadsDropdownIfOpen(electronApp);
 
     const serverMap = await buildServerMap(electronApp);
-    const serverWin = serverMap[demoMattermostConfig.servers[0].name][0].win;
+    const serverWin = serverMap[demoOrluConfig.servers[0].name][0].win;
 
     await evaluateInMainProcessWithArg(
         electronApp,
@@ -126,7 +126,7 @@ async function waitForServerReload(
 async function getServerContext() {
     const browserWindow = await electronApp.browserWindow(mainWindow);
     const serverMap = await buildServerMap(electronApp);
-    const serverEntry = serverMap[demoMattermostConfig.servers[0].name][0];
+    const serverEntry = serverMap[demoOrluConfig.servers[0].name][0];
     const firstServer = serverEntry.win;
     const firstServerId = serverEntry.webContentsId;
 
@@ -144,12 +144,12 @@ test.describe('menu/view', () => {
 
     test.beforeAll(async () => {
         userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'mm-view-menu-e2e-'));
-        electronApp = await launchDirectTestApp(userDataDir, demoMattermostConfig);
+        electronApp = await launchDirectTestApp(userDataDir, demoOrluConfig);
 
         mainWindow = await waitForWindow(electronApp, 'index');
         const serverMap = await buildServerMap(electronApp);
-        const firstServer = serverMap[demoMattermostConfig.servers[0].name][0].win;
-        await loginToMattermost(firstServer);
+        const firstServer = serverMap[demoOrluConfig.servers[0].name][0].win;
+        await loginToOrlu(firstServer);
         await mainWindow.waitForSelector('.ServerDropdownButton', {timeout: 30_000});
     });
 

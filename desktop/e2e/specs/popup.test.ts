@@ -6,11 +6,11 @@ import * as os from 'os';
 import * as path from 'path';
 
 import {test, expect} from '../fixtures/index';
-import {cmdOrCtrl, demoMattermostConfig} from '../helpers/config';
+import {cmdOrCtrl, demoOrluConfig} from '../helpers/config';
 import {waitForAppReady} from '../helpers/appReadiness';
 import {appDir, electronBinaryPath, writeConfigFile} from '../helpers/config';
 import {waitForWindow, closeElectronAppFast} from '../helpers/electronApp';
-import {loginToMattermost} from '../helpers/login';
+import {loginToOrlu} from '../helpers/login';
 import {buildServerMap} from '../helpers/serverMap';
 import type {ServerView} from '../helpers/serverView';
 
@@ -69,7 +69,7 @@ test.describe('popup', () => {
         }
 
         userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'mm-popup-e2e-'));
-        writeConfigFile(userDataDir, demoMattermostConfig);
+        writeConfigFile(userDataDir, demoOrluConfig);
 
         const {_electron: electron} = await import('playwright');
         electronApp = await electron.launch({
@@ -104,12 +104,12 @@ test.describe('popup', () => {
         await waitForAppReady(electronApp);
         mainWindow = await waitForWindow(electronApp, 'index');
         const serverMap = await buildServerMap(electronApp);
-        firstServer = serverMap[demoMattermostConfig.servers[0].name]?.[0]?.win;
+        firstServer = serverMap[demoOrluConfig.servers[0].name]?.[0]?.win;
         if (!firstServer) {
             throw new Error('No server view available for popup tests');
         }
 
-        await loginToMattermost(firstServer);
+        await loginToOrlu(firstServer);
         await mainWindow.waitForSelector('.ServerDropdownButton', {timeout: 30_000});
     });
 

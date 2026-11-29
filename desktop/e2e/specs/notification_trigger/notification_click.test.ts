@@ -2,15 +2,15 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {acquireExclusiveLock} from '../../helpers/exclusiveLock';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 import {simulateNotificationClick} from '../../helpers/notificationClick';
 import {resolveChannelByName} from '../../helpers/server_api/channel';
 import {getActiveServerWebContentsId} from '../../helpers/testRefs';
 import {hideMainWindow, isMainWindowVisible, showMainWindowIfHidden} from '../../helpers/tray';
 
-test.use({appConfig: demoMattermostConfig});
+test.use({appConfig: demoOrluConfig});
 test.setTimeout(120_000);
 
 test(
@@ -24,11 +24,11 @@ test(
 
         const releaseLock = await acquireExclusiveLock('notification-state');
         try {
-            const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+            const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             const serverWin = serverEntry?.win;
             expect(serverWin, 'No server view available').toBeTruthy();
 
-            await loginToMattermost(serverWin!);
+            await loginToOrlu(serverWin!);
             await serverWin!.waitForSelector('#sidebarItem_town-square', {timeout: 30_000});
 
             const targetChannel = await resolveChannelByName('off-topic');
