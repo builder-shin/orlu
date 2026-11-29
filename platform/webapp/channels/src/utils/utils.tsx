@@ -1440,8 +1440,8 @@ export function setCSRFFromCookie() {
         const cookies = document.cookie.split(';');
         for (let i = 0; i < cookies.length; i++) {
             const cookie = cookies[i].trim();
-            if (cookie.startsWith('MMCSRF=')) {
-                Client4.setCSRF(cookie.replace('MMCSRF=', ''));
+            if (cookie.startsWith('ORLUCSRF=')) {
+                Client4.setCSRF(cookie.replace('ORLUCSRF=', ''));
                 break;
             }
         }
@@ -1635,5 +1635,5 @@ export function sortUsersAndGroups(a: UserProfile | Group, b: UserProfile | Grou
 }
 
 export function doesCookieContainsMMUserId() {
-    return document.cookie.includes('MMUSERID=');
+    return document.cookie.includes('ORLUUSERID=');
 }

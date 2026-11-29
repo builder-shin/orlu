@@ -30,18 +30,18 @@ type IntuneLoginRequest struct {
 }
 
 type OAuthApp struct {
-	Id              string      `json:"id"`
-	CreatorId       string      `json:"creator_id"`
-	CreateAt        int64       `json:"create_at"`
-	UpdateAt        int64       `json:"update_at"`
-	ClientSecret    string      `json:"client_secret"`
-	Name            string      `json:"name"`
-	Description     string      `json:"description"`
-	IconURL         string      `json:"icon_url"`
-	CallbackUrls    StringArray `json:"callback_urls"`
-	Homepage        string      `json:"homepage"`
-	IsTrusted       bool        `json:"is_trusted"`
-	MattermostAppID string      `json:"mattermost_app_id"`
+	Id           string      `json:"id"`
+	CreatorId    string      `json:"creator_id"`
+	CreateAt     int64       `json:"create_at"`
+	UpdateAt     int64       `json:"update_at"`
+	ClientSecret string      `json:"client_secret"`
+	Name         string      `json:"name"`
+	Description  string      `json:"description"`
+	IconURL      string      `json:"icon_url"`
+	CallbackUrls StringArray `json:"callback_urls"`
+	Homepage     string      `json:"homepage"`
+	IsTrusted    bool        `json:"is_trusted"`
+	OrluAppID    string      `json:"orlu_app_id"`
 
 	IsDynamicallyRegistered bool `json:"is_dynamically_registered,omitempty"`
 }
@@ -69,7 +69,7 @@ func (a *OAuthApp) Auditable() map[string]any {
 		"callback_urls:":             a.CallbackUrls,
 		"homepage":                   a.Homepage,
 		"is_trusted":                 a.IsTrusted,
-		"mattermost_app_id":          a.MattermostAppID,
+		"orlu_app_id":                a.OrluAppID,
 		"token_endpoint_auth_method": a.GetTokenEndpointAuthMethod(),
 		"is_dynamically_registered":  a.IsDynamicallyRegistered,
 	}
@@ -135,7 +135,7 @@ func (a *OAuthApp) IsValid() *AppError {
 		}
 	}
 
-	if len(a.MattermostAppID) > 32 {
+	if len(a.OrluAppID) > 32 {
 		return NewAppError("OAuthApp.IsValid", "model.oauth.is_valid.mattermost_app_id.app_error", nil, "app_id="+a.Id, http.StatusBadRequest)
 	}
 

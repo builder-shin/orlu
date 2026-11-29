@@ -51,7 +51,7 @@ func setupTestHelper(tb testing.TB, dbStore store.Store, sqlSettings *model.SqlS
 	*memoryConfig.LogSettings.EnableSentry = false // disable error reporting during tests
 
 	// Check for environment variable override for console log level (useful for debugging tests)
-	consoleLevel := os.Getenv("MM_LOGSETTINGS_CONSOLELEVEL")
+	consoleLevel := os.Getenv("ORLU_LOGSETTINGS_CONSOLELEVEL")
 	if consoleLevel == "" {
 		consoleLevel = mlog.LvlStdLog.Name
 	}

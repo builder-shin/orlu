@@ -14,22 +14,22 @@ import (
 func TestEnvironmentVariableHandling(t *testing.T) {
 	// TestEnvironmentVariableHandling should NEVER be run with t.Parallel()
 
-	originalConsoleLevel := os.Getenv("MM_LOGSETTINGS_CONSOLELEVEL")
+	originalConsoleLevel := os.Getenv("ORLU_LOGSETTINGS_CONSOLELEVEL")
 	defer func() {
 		// Restore original environment variables
 		if originalConsoleLevel != "" {
-			os.Setenv("MM_LOGSETTINGS_CONSOLELEVEL", originalConsoleLevel)
+			os.Setenv("ORLU_LOGSETTINGS_CONSOLELEVEL", originalConsoleLevel)
 		} else {
-			os.Unsetenv("MM_LOGSETTINGS_CONSOLELEVEL")
+			os.Unsetenv("ORLU_LOGSETTINGS_CONSOLELEVEL")
 		}
 	}()
 
-	t.Run("MM_LOGSETTINGS_CONSOLELEVEL should be respected when set", func(t *testing.T) {
+	t.Run("ORLU_LOGSETTINGS_CONSOLELEVEL should be respected when set", func(t *testing.T) {
 		// never run with t.Parallel()
 
 		// Set the console level environment variable
-		os.Setenv("MM_LOGSETTINGS_CONSOLELEVEL", "ERROR")
-		defer os.Unsetenv("MM_LOGSETTINGS_CONSOLELEVEL")
+		os.Setenv("ORLU_LOGSETTINGS_CONSOLELEVEL", "ERROR")
+		defer os.Unsetenv("ORLU_LOGSETTINGS_CONSOLELEVEL")
 
 		th := SetupEnterprise(t)
 
@@ -38,22 +38,22 @@ func TestEnvironmentVariableHandling(t *testing.T) {
 		assert.Equal(t, "ERROR", *config.LogSettings.ConsoleLevel)
 	})
 
-	t.Run("Only MM_LOGSETTINGS_CONSOLELEVEL is manually processed", func(t *testing.T) {
+	t.Run("Only ORLU_LOGSETTINGS_CONSOLELEVEL is manually processed", func(t *testing.T) {
 		// never run with t.Parallel()
 
 		// This test verifies that we haven't accidentally enabled general environment
-		// variable processing - we only manually handle MM_LOGSETTINGS_CONSOLELEVEL
+		// variable processing - we only manually handle ORLU_LOGSETTINGS_CONSOLELEVEL
 
-		// First, test without MM_LOGSETTINGS_CONSOLELEVEL set
-		os.Unsetenv("MM_LOGSETTINGS_CONSOLELEVEL")
+		// First, test without ORLU_LOGSETTINGS_CONSOLELEVEL set
+		os.Unsetenv("ORLU_LOGSETTINGS_CONSOLELEVEL")
 
 		th1 := SetupEnterprise(t)
 		config1 := th1.App.Config()
 		defaultConsoleLevel := *config1.LogSettings.ConsoleLevel
 
-		// Now test with MM_LOGSETTINGS_CONSOLELEVEL set
-		os.Setenv("MM_LOGSETTINGS_CONSOLELEVEL", "DEBUG")
-		defer os.Unsetenv("MM_LOGSETTINGS_CONSOLELEVEL")
+		// Now test with ORLU_LOGSETTINGS_CONSOLELEVEL set
+		os.Setenv("ORLU_LOGSETTINGS_CONSOLELEVEL", "DEBUG")
+		defer os.Unsetenv("ORLU_LOGSETTINGS_CONSOLELEVEL")
 
 		th2 := SetupEnterprise(t)
 		config2 := th2.App.Config()

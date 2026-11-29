@@ -6,7 +6,7 @@ import {expect, test} from '@orlu/playwright-lib';
 /**
  * @objective Verify a FeatureFlags entry can be switched via a server restart, since FeatureFlags
  * are never re-read from a running server's config store and only take effect through a boot-time
- * MM_FEATUREFLAGS_* env var.
+ * ORLU_FEATUREFLAGS_* env var.
  *
  * @precondition
  * Full (Testcontainers) mode, so the server can be restarted with a different feature flag env var.

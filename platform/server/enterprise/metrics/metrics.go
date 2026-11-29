@@ -24,7 +24,7 @@ import (
 )
 
 const (
-	MetricsNamespace                   = "mattermost"
+	MetricsNamespace                   = "orlu"
 	MetricsSubsystemPosts              = "post"
 	MetricsSubsystemDB                 = "db"
 	MetricsSubsystemAPI                = "api"
@@ -286,10 +286,10 @@ func New(ps *platform.PlatformService, driver, dataSource string) *MetricsInterf
 	m.Registry.MustRegister(collectors.NewGoCollector())
 
 	additionalLabels := map[string]string{}
-	if os.Getenv("MM_CLOUD_INSTALLATION_ID") != "" {
-		additionalLabels[MetricsCloudInstallationLabel] = os.Getenv("MM_CLOUD_INSTALLATION_ID")
-		if os.Getenv("MM_CLOUD_GROUP_ID") != "" {
-			additionalLabels[MetricsCloudInstallationGroupLabel] = os.Getenv("MM_CLOUD_GROUP_ID")
+	if os.Getenv("ORLU_CLOUD_INSTALLATION_ID") != "" {
+		additionalLabels[MetricsCloudInstallationLabel] = os.Getenv("ORLU_CLOUD_INSTALLATION_ID")
+		if os.Getenv("ORLU_CLOUD_GROUP_ID") != "" {
+			additionalLabels[MetricsCloudInstallationGroupLabel] = os.Getenv("ORLU_CLOUD_GROUP_ID")
 		}
 		cluster, err := extractDBCluster(driver, dataSource)
 		if err != nil {

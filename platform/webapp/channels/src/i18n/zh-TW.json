@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "強制裝置 ID 一致性",
   "admin.accesscontrol.session_attributes": "工作階段屬性",
   "admin.accesscontrol.title": "以屬性為基礎的存取",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "啟用時，**TLS device ID** 屬性會由 `X-Mattermost-Session-Attribute-Device-Id` 要求標頭填入，讓執行雙向 TLS 的反向 Proxy 得以宣告用戶端無法偽造的裝置識別。**注意：**由於裝置識別是從要求標頭接受的，所有用戶端都必須透過會設定此標頭、並從傳入要求中移除該標頭的 Proxy 連線至 orlu。",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "啟用時，**TLS device ID** 屬性會由 `X-Orlu-Session-Attribute-Device-Id` 要求標頭填入，讓執行雙向 TLS 的反向 Proxy 得以宣告用戶端無法偽造的裝置識別。**注意：**由於裝置識別是從要求標頭接受的，所有用戶端都必須透過會設定此標頭、並從傳入要求中移除該標頭的 Proxy 連線至 orlu。",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "信任 Proxy 裝置識別標頭",
   "admin.accesscontrol.user_properties.link.label": "屬性管理",
   "admin.accessibility.add_users_to_role": "新增使用者至角色",

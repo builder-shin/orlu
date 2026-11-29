@@ -102,7 +102,7 @@ export class TestConfig {
     /**
      * Name of the Docker network the stack runs on. getNetwork()'s in-process cache only helps
      * within the process that called startStack() (global setup) — worker processes need this to
-     * join a container (e.g. the mmctl runner) to that same network instead of creating their own.
+     * join a container (e.g. the orluctl runner) to that same network instead of creating their own.
      */
     testcontainersNetworkName: string;
     /**
@@ -259,7 +259,7 @@ export class TestConfig {
             this.serverImage =
                 process.env.PW_TESTCONTAINERS_SERVER_IMAGE || process.env.SERVER_IMAGE || ORLU_SERVER_IMAGE;
         }
-        this.serverEnv = parseKeyValueList(process.env.MM_ENV);
+        this.serverEnv = parseKeyValueList(process.env.ORLU_ENV);
         this.orluContainerId = process.env.PW_TESTCONTAINERS_ORLU_CONTAINER_ID || '';
         // Prefer a previously-persisted boot env, since it reflects the container's actual
         // current state; only compute the default when it's genuinely absent (first boot). A
@@ -337,7 +337,7 @@ function parseKeyValueList(actualValue: string | undefined): Record<string, stri
         .filter(Boolean)) {
         const separatorIndex = entry.indexOf('=');
         if (separatorIndex === -1) {
-            throw new Error(`Invalid MM_ENV entry "${entry}" — expected KEY=VALUE.`);
+            throw new Error(`Invalid ORLU_ENV entry "${entry}" — expected KEY=VALUE.`);
         }
         result[entry.slice(0, separatorIndex)] = entry.slice(separatorIndex + 1);
     }
@@ -345,7 +345,7 @@ function parseKeyValueList(actualValue: string | undefined): Record<string, stri
 }
 
 // Mirrors startOrluContainer()'s actual default boot env: baseline plus the subpath SiteURL
-// override (same as resolveOrluBootEnv() in orlu_container.ts) plus MM_ENV overrides
+// override (same as resolveOrluBootEnv() in orlu_container.ts) plus ORLU_ENV overrides
 // (same precedence), plus the two settings it never sets itself, so the server falls back to
 // its own defaults for those.
 function computeDefaultBootEnv(
@@ -355,9 +355,9 @@ function computeDefaultBootEnv(
 ): Record<string, string> {
     return {
         ...SERVER_ENV_BASELINE,
-        ...(subpathMode ? {MM_SERVICESETTINGS_SITEURL: subpathSiteURL} : {}),
-        MM_FILESETTINGS_DRIVERNAME: 'local',
-        MM_ELASTICSEARCHSETTINGS_BACKEND: 'elasticsearch',
+        ...(subpathMode ? {ORLU_SERVICESETTINGS_SITEURL: subpathSiteURL} : {}),
+        ORLU_FILESETTINGS_DRIVERNAME: 'local',
+        ORLU_ELASTICSEARCHSETTINGS_BACKEND: 'elasticsearch',
         ...serverEnv,
     };
 }

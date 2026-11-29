@@ -2919,10 +2919,10 @@ func TestConfigSanitize(t *testing.T) {
 	t.Run("partially sanitize DataSource", func(t *testing.T) {
 		c := Config{}
 		c.SetDefaults()
-		*c.SqlSettings.DataSource = "postgres://mmuser:mostest_password@localhost:5432/mattermost_test?sslmode=disable"
+		*c.SqlSettings.DataSource = "postgres://mmuser:mostest_password@localhost:5432/orlu_test?sslmode=disable"
 		c.Sanitize(&SanitizeOptions{PartiallyRedactDataSources: true})
 
-		expectedURL := "postgres://" + SanitizedPassword + ":" + SanitizedPassword + "@localhost:5432/mattermost_test?sslmode=disable"
+		expectedURL := "postgres://" + SanitizedPassword + ":" + SanitizedPassword + "@localhost:5432/orlu_test?sslmode=disable"
 		assert.Equal(t, expectedURL, *c.SqlSettings.DataSource)
 	})
 }
@@ -3736,7 +3736,7 @@ func TestConfigServiceSettingsIsValid(t *testing.T) {
 
 		// now we can check if the file exist or not
 		*cfg.ServiceSettings.EnableLocalMode = true
-		*cfg.ServiceSettings.LocalModeSocketLocation = "/invalid_directory/mattermost_local.socket"
+		*cfg.ServiceSettings.LocalModeSocketLocation = "/invalid_directory/orlu_local.socket"
 		appErr = cfg.ServiceSettings.isValid()
 		require.NotNil(t, appErr)
 		require.Equal(t, "model.config.is_valid.local_mode_socket.app_error", appErr.Id)

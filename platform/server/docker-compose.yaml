@@ -116,13 +116,13 @@ services:
       dockerfile: ./build/Dockerfile.buildenv
     working_dir: '/home/mattermost-server/server'
     environment:
-      - "MM_SQLSETTINGS_DRIVERNAME=postgres"
-      - "MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@postgres/mattermost_test?sslmode=disable&connect_timeout=10"
-      - "MM_NO_DOCKER=true"
+      - "ORLU_SQLSETTINGS_DRIVERNAME=postgres"
+      - "ORLU_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@postgres/orlu_test?sslmode=disable&connect_timeout=10"
+      - "ORLU_NO_DOCKER=true"
       - "RUN_SERVER_IN_BACKGROUND=false"
-      - "MM_CLUSTERSETTINGS_ENABLE=true"
-      - "MM_CLUSTERSETTINGS_CLUSTERNAME=mm_dev_cluster"
-      - "MM_LOGSETTINGS_FILELOCATION=./logs/leader"
+      - "ORLU_CLUSTERSETTINGS_ENABLE=true"
+      - "ORLU_CLUSTERSETTINGS_CLUSTERNAME=mm_dev_cluster"
+      - "ORLU_LOGSETTINGS_FILELOCATION=./logs/leader"
     networks:
       - mm-test
     depends_on:
@@ -150,13 +150,13 @@ services:
       dockerfile: ./build/Dockerfile.buildenv
     working_dir: '/home/mattermost-server/server'
     environment:
-      - "MM_SQLSETTINGS_DRIVERNAME=postgres"
-      - "MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@postgres/mattermost_test?sslmode=disable&connect_timeout=10"
-      - "MM_NO_DOCKER=true"
+      - "ORLU_SQLSETTINGS_DRIVERNAME=postgres"
+      - "ORLU_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@postgres/orlu_test?sslmode=disable&connect_timeout=10"
+      - "ORLU_NO_DOCKER=true"
       - "RUN_SERVER_IN_BACKGROUND=false"
-      - "MM_CLUSTERSETTINGS_ENABLE=true"
-      - "MM_CLUSTERSETTINGS_CLUSTERNAME=mm_dev_cluster"
-      - "MM_LOGSETTINGS_FILELOCATION=./logs/follower"
+      - "ORLU_CLUSTERSETTINGS_ENABLE=true"
+      - "ORLU_CLUSTERSETTINGS_CLUSTERNAME=mm_dev_cluster"
+      - "ORLU_LOGSETTINGS_FILELOCATION=./logs/follower"
     networks:
       - mm-test
     depends_on:
@@ -184,13 +184,13 @@ services:
       dockerfile: ./build/Dockerfile.buildenv
     working_dir: '/home/mattermost-server/server'
     environment:
-      - "MM_SQLSETTINGS_DRIVERNAME=postgres"
-      - "MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@postgres/mattermost_test?sslmode=disable&connect_timeout=10"
-      - "MM_NO_DOCKER=true"
+      - "ORLU_SQLSETTINGS_DRIVERNAME=postgres"
+      - "ORLU_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@postgres/orlu_test?sslmode=disable&connect_timeout=10"
+      - "ORLU_NO_DOCKER=true"
       - "RUN_SERVER_IN_BACKGROUND=false"
-      - "MM_CLUSTERSETTINGS_ENABLE=true"
-      - "MM_CLUSTERSETTINGS_CLUSTERNAME=mm_dev_cluster"
-      - "MM_LOGSETTINGS_FILELOCATION=./logs/follower2"
+      - "ORLU_CLUSTERSETTINGS_ENABLE=true"
+      - "ORLU_CLUSTERSETTINGS_CLUSTERNAME=mm_dev_cluster"
+      - "ORLU_LOGSETTINGS_FILELOCATION=./logs/follower2"
     networks:
       - mm-test
     depends_on:

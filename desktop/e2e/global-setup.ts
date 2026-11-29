@@ -33,9 +33,9 @@ const MACOS_DEFAULTS_SNAPSHOT = path.join(os.tmpdir(), 'orlu-desktop-e2e-macos-d
  * loudly instead of silently yielding a green run with the Calls specs erroring later.
  */
 async function setUpCallsPlugin(restartPlugin: boolean): Promise<void> {
-    const serverUrl = process.env.MM_TEST_SERVER_URL;
-    const username = process.env.MM_TEST_USER_NAME;
-    const password = process.env.MM_TEST_PASSWORD;
+    const serverUrl = process.env.ORLU_TEST_SERVER_URL;
+    const username = process.env.ORLU_TEST_USER_NAME;
+    const password = process.env.ORLU_TEST_PASSWORD;
 
     // Same guard the Calls specs use to skip themselves — nothing to set up.
     if (!serverUrl || !username || !password) {

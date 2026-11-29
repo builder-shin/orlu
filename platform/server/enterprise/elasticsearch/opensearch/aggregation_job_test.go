@@ -25,14 +25,14 @@ import (
 
 func TestElasticsearchAggregation(t *testing.T) {
 	if os.Getenv("IS_CI") == "true" {
-		os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://opensearch:9201")
-		os.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", "opensearch")
+		os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://opensearch:9201")
+		os.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", "opensearch")
 	}
 
 	defer func() {
 		if os.Getenv("IS_CI") == "true" {
-			os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-			os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+			os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+			os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 		}
 	}()
 

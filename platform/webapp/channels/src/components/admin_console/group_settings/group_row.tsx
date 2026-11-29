@@ -15,7 +15,7 @@ type Props = {
     primary_key: string;
     failed?: boolean;
     has_syncables?: boolean;
-    mattermost_group_id?: string;
+    orlu_group_id?: string;
     readOnly?: boolean;
     actions: {
         link: (group_id: string) => void;
@@ -57,13 +57,13 @@ const GroupRow = (props: Props) => {
     };
 
     const renderActions = () => {
-        if (!props.mattermost_group_id) {
+        if (!props.orlu_group_id) {
             return null;
         }
         if (props.has_syncables) {
             return (
                 <Link
-                    to={'/admin_console/user_management/groups/' + props.mattermost_group_id}
+                    to={'/admin_console/user_management/groups/' + props.orlu_group_id}
                     id={`${props.name}_edit`}
                 >
                     <FormattedMessage
@@ -75,7 +75,7 @@ const GroupRow = (props: Props) => {
         }
         return (
             <Link
-                to={'/admin_console/user_management/groups/' + props.mattermost_group_id}
+                to={'/admin_console/user_management/groups/' + props.orlu_group_id}
                 id={`${props.name}_configure`}
             >
                 <FormattedMessage
@@ -91,12 +91,12 @@ const GroupRow = (props: Props) => {
             return (
                 <a href='#'>
                     <LoadingSpinner
-                        text={props.mattermost_group_id ? formatMessage({id: 'admin.group_settings.group_row.unlinking', defaultMessage: 'Unlinking'}) : formatMessage({id: 'admin.group_settings.group_row.linking', defaultMessage: 'Linking'})}
+                        text={props.orlu_group_id ? formatMessage({id: 'admin.group_settings.group_row.unlinking', defaultMessage: 'Unlinking'}) : formatMessage({id: 'admin.group_settings.group_row.linking', defaultMessage: 'Linking'})}
                     />
                 </a>
             );
         }
-        if (props.mattermost_group_id) {
+        if (props.orlu_group_id) {
             if (props.failed) {
                 return (
                     <a

@@ -43,7 +43,7 @@ Cypress.Commands.add('apiSaveUserPreference', apiSaveUserPreference);
  *   cy.apiSaveClockDisplayModeTo24HourPreference(true);
  */
 function apiSaveClockDisplayModeTo24HourPreference(is24Hour = true): ChainableT<Cypress.Response<unknown>> {
-    return cy.getCookie('MMUSERID').then((cookie) => {
+    return cy.getCookie('ORLUUSERID').then((cookie) => {
         const preference = {
             user_id: cookie!.value,
             category: 'display_settings',
@@ -63,7 +63,7 @@ Cypress.Commands.add('apiSaveClockDisplayModeTo24HourPreference', apiSaveClockDi
  * @param {String} value - Either "full" (default) or "centered"
  */
 function apiSaveChannelDisplayModePreference(value = 'full') {
-    return cy.getCookie('MMUSERID').then((cookie) => {
+    return cy.getCookie('ORLUUSERID').then((cookie) => {
         const preference = {
             user_id: cookie!.value,
             category: 'display_settings',
@@ -82,7 +82,7 @@ Cypress.Commands.add('apiSaveChannelDisplayModePreference', apiSaveChannelDispla
  * @param {String} value - Either "clean" (default) or "compact"
  */
 function apiSaveMessageDisplayPreference(value = 'clean') {
-    return cy.getCookie('MMUSERID').then((cookie) => {
+    return cy.getCookie('ORLUUSERID').then((cookie) => {
         const preference = {
             user_id: cookie!.value,
             category: 'display_settings',
@@ -102,7 +102,7 @@ Cypress.Commands.add('apiSaveMessageDisplayPreference', apiSaveMessageDisplayPre
  * @param {String} value - Either "username" (default), "nickname_full_name" or "full_name"
  */
 function apiSaveTeammateNameDisplayPreference(value = 'username') {
-    return cy.getCookie('MMUSERID').then((cookie) => {
+    return cy.getCookie('ORLUUSERID').then((cookie) => {
         const preference = {
             user_id: cookie!.value,
             category: 'display_settings',
@@ -122,7 +122,7 @@ Cypress.Commands.add('apiSaveTeammateNameDisplayPreference', apiSaveTeammateName
  * @param {Object} value - theme object.  Will pass default value if none is provided.
  */
 function apiSaveThemePreference(value = JSON.stringify(theme.default)) {
-    return cy.getCookie('MMUSERID').then((cookie) => {
+    return cy.getCookie('ORLUUSERID').then((cookie) => {
         const preference = {
             user_id: cookie!.value,
             category: 'theme',
@@ -149,7 +149,7 @@ const defaultSidebarSettingPreference = {
  * @param {Object} value - sidebar settings object.  Will pass default value if none is provided.
  */
 function apiSaveSidebarSettingPreference(value = {}) {
-    return cy.getCookie('MMUSERID').then((cookie) => {
+    return cy.getCookie('ORLUUSERID').then((cookie) => {
         const newValue = {
             ...defaultSidebarSettingPreference,
             ...value,
@@ -174,7 +174,7 @@ Cypress.Commands.add('apiSaveSidebarSettingPreference', apiSaveSidebarSettingPre
  * @param {boolean} show - Either "true" to show link and images previews (default), or "false"
  */
 function apiSaveLinkPreviewsPreference(show = 'true') {
-    return cy.getCookie('MMUSERID').then((cookie) => {
+    return cy.getCookie('ORLUUSERID').then((cookie) => {
         const preference = {
             user_id: cookie!.value,
             category: 'display_settings',
@@ -194,7 +194,7 @@ Cypress.Commands.add('apiSaveLinkPreviewsPreference', apiSaveLinkPreviewsPrefere
  * @param {boolean} collapse - Either "true" to show previews collapsed (default), or "false"
  */
 function apiSaveCollapsePreviewsPreference(collapse = 'true') {
-    return cy.getCookie('MMUSERID').then((cookie) => {
+    return cy.getCookie('ORLUUSERID').then((cookie) => {
         const preference = {
             user_id: cookie!.value,
             category: 'display_settings',

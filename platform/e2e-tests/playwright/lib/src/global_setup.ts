@@ -16,7 +16,7 @@ import {
     getDefaultAdminUser,
     makeClient,
     resetConfig,
-    runMmctlLocal,
+    runOrluctlLocal,
     setDefaultOnboardingPreferences,
 } from './server';
 import {testConfig} from './test_config';
@@ -52,7 +52,7 @@ export async function baseGlobalSetup() {
 
 // SendEmailNotifications is off in the server's own defaults, so creating the very first sysadmin
 // logs "Failed to send welcome email on create user from signup". No admin exists yet to
-// authenticate patchConfig with, so this goes through mmctl's --local socket rather than boot env —
+// authenticate patchConfig with, so this goes through orluctl's --local socket rather than boot env —
 // the server's env surface stays the same as any other run.
 async function enableEmailNotifications(): Promise<void> {
     if (!testConfig.useTestContainers) {
@@ -60,14 +60,14 @@ async function enableEmailNotifications(): Promise<void> {
     }
 
     try {
-        const {exitCode, output} = await runMmctlLocal([
+        const {exitCode, output} = await runOrluctlLocal([
             'config',
             'set',
             'EmailSettings.SendEmailNotifications',
             'true',
         ]);
         if (exitCode !== 0) {
-            throw new Error(`mmctl exited with code ${exitCode}: ${output}`);
+            throw new Error(`orluctl exited with code ${exitCode}: ${output}`);
         }
     } catch (error) {
         // Costs only a warn-level log line during first-user creation — never worth failing setup over.

@@ -153,7 +153,7 @@ describe('main/server/serverAPI', () => {
         session.defaultSession.cookies.get.mockImplementation(() => ([
             {
                 domain: 'http://server-1.com',
-                name: 'MMUSERID',
+                name: 'ORLUUSERID',
             },
         ]));
         const successFn = jest.fn();
@@ -169,15 +169,15 @@ describe('main/server/serverAPI', () => {
         session.defaultSession.cookies.get.mockImplementation(() => ([
             {
                 domain: 'http://server-1.com',
-                name: 'MMUSERID',
+                name: 'ORLUUSERID',
             },
             {
                 domain: 'http://server-1.com',
-                name: 'MMCSRF',
+                name: 'ORLUCSRF',
             },
             {
                 domain: 'http://server-1.com',
-                name: 'MMAUTHTOKEN',
+                name: 'ORLUAUTHTOKEN',
             },
         ]));
         const successFn = jest.fn();

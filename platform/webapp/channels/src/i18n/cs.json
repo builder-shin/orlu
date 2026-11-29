@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Vynutit konzistenci ID zařízení",
   "admin.accesscontrol.session_attributes": "Atributy relace",
   "admin.accesscontrol.title": "Přístup založený na atributech",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Pokud je povoleno, atribut **TLS device ID** se naplní z hlavičky požadavku `X-Mattermost-Session-Attribute-Device-Id`, což umožňuje reverzní proxy provádějící vzájemné TLS deklarovat identitu zařízení, kterou klient nemůže zfalšovat. **Poznámka:** Identita zařízení se přijímá z hlavičky požadavku, takže všichni klienti se musí k orlu připojovat přes proxy, která ji nastavuje a z příchozích požadavků ji odstraňuje.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Pokud je povoleno, atribut **TLS device ID** se naplní z hlavičky požadavku `X-Orlu-Session-Attribute-Device-Id`, což umožňuje reverzní proxy provádějící vzájemné TLS deklarovat identitu zařízení, kterou klient nemůže zfalšovat. **Poznámka:** Identita zařízení se přijímá z hlavičky požadavku, takže všichni klienti se musí k orlu připojovat přes proxy, která ji nastavuje a z příchozích požadavků ji odstraňuje.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Důvěřovat hlavičce identity zařízení od proxy",
   "admin.accesscontrol.user_properties.link.label": "Správa atributů",
   "admin.accessibility.add_users_to_role": "Přidat uživatele do role",

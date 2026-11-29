@@ -11,8 +11,8 @@ test(
     'MM-T6152 app does not crash when server becomes unreachable and recovers',
     {tag: ['@P0', '@all']},
     async ({electronApp, serverMap}) => {
-        if (!process.env.MM_TEST_SERVER_URL) {
-            test.skip(true, 'MM_TEST_SERVER_URL required for network resilience test');
+        if (!process.env.ORLU_TEST_SERVER_URL) {
+            test.skip(true, 'ORLU_TEST_SERVER_URL required for network resilience test');
             return;
         }
 
@@ -26,7 +26,7 @@ test(
         await loginToOrlu(serverWin);
         await serverWin.waitForSelector('#post_textbox');
 
-        const baseUrl = new URL(process.env.MM_TEST_SERVER_URL!).origin;
+        const baseUrl = new URL(process.env.ORLU_TEST_SERVER_URL!).origin;
         const webContentsId = serverEntry.webContentsId;
 
         await electronApp.evaluate(({session}, payload) => {
@@ -67,6 +67,6 @@ test(
         await expect.poll(
             () => serverWin.url(),
             {timeout: 10_000, message: 'URL should contain server host after restore'},
-        ).toContain(new URL(process.env.MM_TEST_SERVER_URL!).host);
+        ).toContain(new URL(process.env.ORLU_TEST_SERVER_URL!).host);
     },
 );

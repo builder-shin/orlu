@@ -30,7 +30,7 @@ import (
 
 const (
 	OAuthCookieMaxAgeSeconds = 30 * 60 // 30 minutes
-	CookieOAuth              = "MMOAUTH"
+	CookieOAuth              = "ORLUOAUTH"
 	OpenIDScope              = "openid"
 )
 
@@ -535,7 +535,7 @@ func (a *App) newSession(rctx request.CTX, app *model.OAuthApp, user *model.User
 	a.ch.srv.platform.SetSessionExpireInHours(session, *a.Config().ServiceSettings.SessionLengthSSOInHours)
 	session.AddProp(model.SessionPropPlatform, app.Name)
 	session.AddProp(model.SessionPropOAuthAppID, app.Id)
-	session.AddProp(model.SessionPropMattermostAppID, app.MattermostAppID)
+	session.AddProp(model.SessionPropOrluAppID, app.OrluAppID)
 	session.AddProp(model.SessionPropOs, "OAuth2")
 	session.AddProp(model.SessionPropBrowser, "OAuth2")
 

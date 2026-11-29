@@ -5,7 +5,7 @@ import {expect, test} from '@orlu/playwright-lib';
 
 const MINIMUM_VERSION = '6.0.0';
 const OLD_DESKTOP_VERSION = '5.0.0';
-const DESKTOP_APP_USER_AGENT = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Mattermost/${OLD_DESKTOP_VERSION} Chrome/120.0.0.0 Electron/28.0.0`;
+const DESKTOP_APP_USER_AGENT = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Orlu/${OLD_DESKTOP_VERSION} Chrome/120.0.0.0 Electron/28.0.0`;
 
 test('Desktop App update required screen shows when connecting with older version', async ({pw}) => {
     const {adminClient} = await pw.initSetup();

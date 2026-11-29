@@ -709,8 +709,8 @@ describe('Actions.Admin', () => {
         const ldapGroups = {
             count: 2,
             groups: [
-                {primary_key: 'test1', name: 'test1', mattermost_group_id: null, has_syncables: false},
-                {primary_key: 'test2', name: 'test2', mattermost_group_id: 'mattermost-id', has_syncables: true},
+                {primary_key: 'test1', name: 'test1', orlu_group_id: null, has_syncables: false},
+                {primary_key: 'test2', name: 'test2', orlu_group_id: 'mattermost-id', has_syncables: true},
             ],
         };
 
@@ -786,8 +786,8 @@ describe('Actions.Admin', () => {
         const ldapGroups = {
             count: 2,
             groups: [
-                {primary_key: 'test1', name: 'test1', mattermost_group_id: null, has_syncables: false},
-                {primary_key: 'test2', name: 'test2', mattermost_group_id: 'mattermost-id', has_syncables: true},
+                {primary_key: 'test1', name: 'test1', orlu_group_id: null, has_syncables: false},
+                {primary_key: 'test2', name: 'test2', orlu_group_id: 'mattermost-id', has_syncables: true},
             ],
         };
 
@@ -808,7 +808,7 @@ describe('Actions.Admin', () => {
         const state = store.getState();
         const groups = state.entities.admin.ldapGroups;
         expect(groups[key]).toBeTruthy();
-        expect(groups[key].mattermost_group_id === 'new-mattermost-id').toBeTruthy();
+        expect(groups[key].orlu_group_id === 'new-mattermost-id').toBeTruthy();
         expect(groups[key].has_syncables === false).toBeTruthy();
     });
 
@@ -816,8 +816,8 @@ describe('Actions.Admin', () => {
         const ldapGroups = {
             count: 2,
             groups: [
-                {primary_key: 'test1', name: 'test1', mattermost_group_id: null, has_syncables: false},
-                {primary_key: 'test2', name: 'test2', mattermost_group_id: 'mattermost-id', has_syncables: true},
+                {primary_key: 'test1', name: 'test1', orlu_group_id: null, has_syncables: false},
+                {primary_key: 'test2', name: 'test2', orlu_group_id: 'mattermost-id', has_syncables: true},
             ],
         };
 
@@ -838,7 +838,7 @@ describe('Actions.Admin', () => {
         const state = store.getState();
         const groups = state.entities.admin.ldapGroups;
         expect(groups[key]).toBeTruthy();
-        expect(groups[key].mattermost_group_id === undefined).toBeTruthy();
+        expect(groups[key].orlu_group_id === undefined).toBeTruthy();
         expect(groups[key].has_syncables === undefined).toBeTruthy();
     });
 

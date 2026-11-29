@@ -67,7 +67,7 @@ test.describe('permissions/untrusted_links', () => {
         'MM-T4055 Opening untrusted links in the browser',
         {tag: ['@P2', '@darwin', '@win32']},
         async ({electronApp, serverMap}) => {
-            test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+            test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
             const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
             await activateServerEntry(electronApp, entry);
@@ -80,7 +80,7 @@ test.describe('permissions/untrusted_links', () => {
 
             await stubShellOpenExternal(electronApp);
 
-            const serverBaseUrl = process.env.MM_TEST_SERVER_URL!.replace(/\/$/, '');
+            const serverBaseUrl = process.env.ORLU_TEST_SERVER_URL!.replace(/\/$/, '');
 
             try {
                 await typeIntoPostTextbox(serverWin, UNTRUSTED_LINK_MARKDOWN);

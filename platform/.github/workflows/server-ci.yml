@@ -62,7 +62,7 @@ jobs:
             .github/workflows/server-ci.yml
             .github/workflows/server-test-template.yml
             .github/workflows/server-test-merge-template.yml
-            .github/workflows/mmctl-test-template.yml
+            .github/workflows/orluctl-test-template.yml
             .github/actions/setup-buildenv/**
             .github/actions/load-buildenv/**
             .github/actions/run-in-buildenv/**
@@ -138,8 +138,8 @@ jobs:
         with:
           run: |
             git fetch --no-tags --depth=1 origin master "${{ github.base_ref }}"
-            export MM_MIGRATION_CHECK_BASE_REF="origin/${{ github.base_ref }}"
-            export MM_MIGRATION_CHECK_CANONICAL_REF="origin/master"
+            export ORLU_MIGRATION_CHECK_BASE_REF="origin/${{ github.base_ref }}"
+            export ORLU_MIGRATION_CHECK_CANONICAL_REF="origin/master"
             make check-backport-migrations
   check-style:
     name: check-style
@@ -292,42 +292,42 @@ jobs:
       artifact-pattern: postgres-server-fips-test-logs-shard-*
       artifact-name: postgres-server-fips-test-logs
 
-  test-mmctl:
-    name: Run mmctl tests
+  test-orluctl:
+    name: Run orluctl tests
     needs: buildenv
     if: needs.buildenv.outputs.relevant-changed == 'true'
     permissions:
       contents: read
       actions: write
-    uses: ./.github/workflows/mmctl-test-template.yml
+    uses: ./.github/workflows/orluctl-test-template.yml
     secrets:
-      MM_E2E_ZEPHYR_API_KEY: ${{ secrets.MM_E2E_ZEPHYR_API_KEY }}
+      ORLU_E2E_ZEPHYR_API_KEY: ${{ secrets.ORLU_E2E_ZEPHYR_API_KEY }}
     with:
-      name: mmctl
+      name: orluctl
       datasource: postgres://mmuser:mostest_password@postgres:5432/orlu_test?sslmode=disable&connect_timeout=10
       drivername: postgres
-      logsartifact: mmctl-test-logs
+      logsartifact: orluctl-test-logs
       build-server-tag: ${{ needs.buildenv.outputs.build-server-tag }}
       fips-enabled: false
-  test-mmctl-fips:
+  test-orluctl-fips:
     if: >-
       needs.buildenv.outputs.relevant-changed == 'true' &&
       (contains(github.head_ref, 'fips') || needs.buildenv.outputs.gomod-changed == 'true')
-    name: Run mmctl tests (FIPS)
+    name: Run orluctl tests (FIPS)
     needs: buildenv
     permissions:
       contents: read
       actions: write
-    uses: ./.github/workflows/mmctl-test-template.yml
+    uses: ./.github/workflows/orluctl-test-template.yml
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-      MM_E2E_ZEPHYR_API_KEY: ${{ secrets.MM_E2E_ZEPHYR_API_KEY }}
+      ORLU_E2E_ZEPHYR_API_KEY: ${{ secrets.ORLU_E2E_ZEPHYR_API_KEY }}
     with:
-      name: mmctl
+      name: orluctl
       datasource: postgres://mmuser:mostest_password@postgres:5432/orlu_test?sslmode=disable&connect_timeout=10
       drivername: postgres
-      logsartifact: mmctl-fips-test-logs
+      logsartifact: orluctl-fips-test-logs
       build-server-tag: ${{ needs.buildenv.outputs.build-server-tag }}
       fips-enabled: true
 
@@ -380,7 +380,7 @@ jobs:
     name: Server CI Complete
     if: >-
       always() &&
-      (needs.test-mmctl-fips.result == 'success' || needs.test-mmctl-fips.result == 'skipped' || needs.test-mmctl-fips.result == 'failure') &&
+      (needs.test-orluctl-fips.result == 'success' || needs.test-orluctl-fips.result == 'skipped' || needs.test-orluctl-fips.result == 'failure') &&
       (needs.merge-postgres-fips-test-results.result == 'success' || needs.merge-postgres-fips-test-results.result == 'skipped' || needs.merge-postgres-fips-test-results.result == 'failure')
     permissions: {}
     runs-on: ubuntu-22.04
@@ -389,8 +389,8 @@ jobs:
       - merge-postgres-test-results
       - test-elasticsearch-v8
       - test-opensearch-v2
-      - test-mmctl
-      - test-mmctl-fips
+      - test-orluctl
+      - test-orluctl-fips
       - build-orlu-server
       - merge-postgres-fips-test-results
     steps:
@@ -474,6 +474,6 @@ jobs:
       - ci-complete
     uses: ./.github/workflows/sentry.yaml
     secrets:
-      SENTRY_AUTH_TOKEN: ${{ secrets.MM_SERVER_SENTRY_AUTH_TOKEN }}
-      SENTRY_ORG: ${{ secrets.MM_SERVER_SENTRY_ORG }}
-      SENTRY_PROJECT: ${{ secrets.MM_SERVER_SENTRY_PROJECT }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.ORLU_SERVER_SENTRY_AUTH_TOKEN }}
+      SENTRY_ORG: ${{ secrets.ORLU_SERVER_SENTRY_ORG }}
+      SENTRY_PROJECT: ${{ secrets.ORLU_SERVER_SENTRY_PROJECT }}

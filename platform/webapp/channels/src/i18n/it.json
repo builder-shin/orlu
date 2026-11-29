@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Imponi la coerenza dell'ID del dispositivo",
   "admin.accesscontrol.session_attributes": "Attributi di sessione",
   "admin.accesscontrol.title": "Accesso basato sugli attributi",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Quando è attiva, l'attributo **TLS device ID** viene popolato a partire dall'intestazione di richiesta `X-Mattermost-Session-Attribute-Device-Id`, consentendo a un reverse proxy che esegue il mutual TLS di dichiarare un'identità del dispositivo che il client non può falsificare. **Nota:** l'identità del dispositivo viene accettata dall'intestazione della richiesta, quindi tutti i client devono connettersi a orlu tramite un proxy che la imposti e la rimuova dalle richieste in ingresso.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Quando è attiva, l'attributo **TLS device ID** viene popolato a partire dall'intestazione di richiesta `X-Orlu-Session-Attribute-Device-Id`, consentendo a un reverse proxy che esegue il mutual TLS di dichiarare un'identità del dispositivo che il client non può falsificare. **Nota:** l'identità del dispositivo viene accettata dall'intestazione della richiesta, quindi tutti i client devono connettersi a orlu tramite un proxy che la imposti e la rimuova dalle richieste in ingresso.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Considera attendibile l'intestazione di identità del dispositivo del proxy",
   "admin.accesscontrol.user_properties.link.label": "Gestione attributi",
   "admin.accessibility.add_users_to_role": "Aggiungi utenti al ruolo",

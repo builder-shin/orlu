@@ -2044,8 +2044,8 @@
     "description": "Page name and title of System Console > System Attributes > Attribute-Based Access Control."
   },
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": {
-    "defaultMessage": "When enabled, the **TLS device ID** attribute is populated from the `X-Mattermost-Session-Attribute-Device-Id` request header, letting a reverse proxy that performs mutual TLS assert a device identity that the client cannot forge. **Note:** The device identity is accepted from the request header, so all clients must connect to orlu through a proxy that sets it and strips it from inbound requests.",
-    "description": "Help text under the 'Trust proxy device identity header' toggle in System Console > System Attributes > Attribute-Based Access > Session Attributes. Markdown; **TLS device ID** is a session attribute name, the backticked `X-Mattermost-Session-Attribute-Device-Id` is an HTTP header name and must stay verbatim, and **Note:** introduces a caveat."
+    "defaultMessage": "When enabled, the **TLS device ID** attribute is populated from the `X-Orlu-Session-Attribute-Device-Id` request header, letting a reverse proxy that performs mutual TLS assert a device identity that the client cannot forge. **Note:** The device identity is accepted from the request header, so all clients must connect to orlu through a proxy that sets it and strips it from inbound requests.",
+    "description": "Help text under the 'Trust proxy device identity header' toggle in System Console > System Attributes > Attribute-Based Access > Session Attributes. Markdown; **TLS device ID** is a session attribute name, the backticked `X-Orlu-Session-Attribute-Device-Id` is an HTTP header name and must stay verbatim, and **Note:** introduces a caveat."
   },
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": {
     "defaultMessage": "Trust proxy device identity header",

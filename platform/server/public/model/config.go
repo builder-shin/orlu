@@ -149,7 +149,7 @@ const (
 	TeamSettingsLockProfileFieldsNameAndUsername = "name_and_username"
 	TeamSettingsLockProfileFieldsAll             = "all"
 
-	SqlSettingsDefaultDataSource = "postgres://mmuser:mostest_password@localhost/mattermost_test?sslmode=disable&connect_timeout=10&binary_parameters=yes"
+	SqlSettingsDefaultDataSource = "postgres://mmuser:mostest_password@localhost/orlu_test?sslmode=disable&connect_timeout=10&binary_parameters=yes"
 
 	FileSettingsDefaultDirectory                   = "./data/"
 	FileSettingsDefaultS3UploadPartSizeBytes       = 5 * 1024 * 1024   // 5MB
@@ -278,9 +278,9 @@ const (
 	GlobalrelayCustomerTypeCustom = "CUSTOM"
 
 	GlobalRelayMsgTypeHeader     = "X-GlobalRelay-MsgType"
-	GlobalRelayChannelNameHeader = "X-Mattermost-ChannelName"
-	GlobalRelayChannelIDHeader   = "X-Mattermost-ChannelID"
-	GlobalRelayChannelTypeHeader = "X-Mattermost-ChannelType"
+	GlobalRelayChannelNameHeader = "X-Orlu-ChannelName"
+	GlobalRelayChannelIDHeader   = "X-Orlu-ChannelID"
+	GlobalRelayChannelTypeHeader = "X-Orlu-ChannelType"
 
 	ImageProxyTypeLocal           = "local"
 	ImageProxyTypeLegacyAtmosCamo = "atmos/camo"
@@ -297,7 +297,7 @@ const (
 
 	OpenidSettingsDefaultScope = "profile openid email"
 
-	LocalModeSocketPath = "/var/tmp/mattermost_local.socket"
+	LocalModeSocketPath = "/var/tmp/orlu_local.socket"
 
 	ConnectedWorkspacesSettingsDefaultMaxPostsPerSync     = 50 // a bit more than 4 typical screenfulls of posts
 	ConnectedWorkspacesSettingsDefaultMemberSyncBatchSize = 20 // optimal batch size for syncing channel members

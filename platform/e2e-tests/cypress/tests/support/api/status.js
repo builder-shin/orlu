@@ -7,7 +7,7 @@
 // *****************************************************************************
 
 Cypress.Commands.add('apiUpdateUserStatus', (status = 'online') => {
-    return cy.getCookie('MMUSERID').then((cookie) => {
+    return cy.getCookie('ORLUUSERID').then((cookie) => {
         const data = {user_id: cookie.value, status};
 
         return cy.request({

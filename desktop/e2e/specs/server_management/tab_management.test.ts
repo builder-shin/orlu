@@ -62,7 +62,7 @@ async function resetTabs() {
 
 test.describe('server_management/tab_management', () => {
     test.describe.configure({mode: 'serial'});
-    test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+    test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
     test.beforeAll(async () => {
         userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'mm-tab-management-e2e-'));

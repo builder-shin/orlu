@@ -35,7 +35,7 @@ const (
 	UppercaseLetters  = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 	NUMBERS           = "0123456789"
 	SYMBOLS           = " !\"\\#$%&'()*+,-./:;<=>?@[]^_`|~"
-	BinaryParamKey    = "MM_BINARY_PARAMETERS"
+	BinaryParamKey    = "ORLU_BINARY_PARAMETERS"
 	NoTranslation     = "<untranslated>"
 	maxPropSizeBytes  = 1024 * 1024
 	PayloadParseError = "api.payload.parse.error"
@@ -673,7 +673,7 @@ func IsValidEmail(input string) bool {
 		// to be valid before https://github.com/mattermost/mattermost/pull/29661, know how to deal with this
 		// error. We don't need to check for the case addr.Name != "", since that has always been rejected
 		if addr.Name == "" {
-			mlog.Warn("email seems to be enclosed in angle brackets, which is not valid; if this relates to an existing user, use the following mmctl command to modify their email: `mmctl user email \"<affecteduser@domain.com>\" affecteduser@domain.com`", mlog.String("email", input))
+			mlog.Warn("email seems to be enclosed in angle brackets, which is not valid; if this relates to an existing user, use the following orluctl command to modify their email: `orluctl user email \"<affecteduser@domain.com>\" affecteduser@domain.com`", mlog.String("email", input))
 		}
 		return false
 	}
@@ -906,7 +906,7 @@ func filterBlocklist(r rune) rune {
 }
 
 func IsCloud() bool {
-	return os.Getenv("MM_CLOUD_INSTALLATION_ID") != ""
+	return os.Getenv("ORLU_CLOUD_INSTALLATION_ID") != ""
 }
 
 func SliceToMapKey(s ...string) map[string]any {

@@ -42,7 +42,7 @@ export async function ensureLocalFile(): Promise<void> {
     }
 
     try {
-        const env = {MM_FILESETTINGS_DRIVERNAME: 'local'};
+        const env = {ORLU_FILESETTINGS_DRIVERNAME: 'local'};
         if (!bootEnvMatches(env)) {
             await restartOrluContainer(env);
         }

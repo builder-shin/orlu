@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Zahtijevaj dosljednost ID-a uređaja",
   "admin.accesscontrol.session_attributes": "Atributi sesije",
   "admin.accesscontrol.title": "Pristup temeljen na atributima",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Kad je uključeno, atribut **TLS ID uređaja** popunjava se iz zaglavlja zahtjeva `X-Mattermost-Session-Attribute-Device-Id`, čime obrnuti proxy koji provodi uzajamni TLS može potvrditi identitet uređaja koji klijent ne može krivotvoriti. **Napomena:** Identitet uređaja prihvaća se iz zaglavlja zahtjeva, pa se svi klijenti moraju povezivati s Mattermostom putem proxyja koji ga postavlja i uklanja iz dolaznih zahtjeva.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Kad je uključeno, atribut **TLS ID uređaja** popunjava se iz zaglavlja zahtjeva `X-Orlu-Session-Attribute-Device-Id`, čime obrnuti proxy koji provodi uzajamni TLS može potvrditi identitet uređaja koji klijent ne može krivotvoriti. **Napomena:** Identitet uređaja prihvaća se iz zaglavlja zahtjeva, pa se svi klijenti moraju povezivati s Mattermostom putem proxyja koji ga postavlja i uklanja iz dolaznih zahtjeva.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Vjeruj zaglavlju identiteta uređaja iz proxyja",
   "admin.accesscontrol.user_properties.link.label": "Upravljanje atributima",
   "admin.accessibility.add_users_to_role": "Dodaj korisnike ulozi",

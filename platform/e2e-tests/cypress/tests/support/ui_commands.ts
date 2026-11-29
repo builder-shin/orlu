@@ -18,7 +18,7 @@ Cypress.Commands.add('logout', logout);
 
 function getCurrentUserId(): ChainableT<string> {
     return cy.wrap(new Promise<string>((resolve) => {
-        cy.getCookie('MMUSERID').then((cookie) => {
+        cy.getCookie('ORLUUSERID').then((cookie) => {
             resolve(cookie!.value);
         });
     }));

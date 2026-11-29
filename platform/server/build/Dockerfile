@@ -6,9 +6,9 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Build Arguments
 ARG PUID=2000
 ARG PGID=2000
-# MM_PACKAGE build arguments controls which version of mattermost to install, defaults to latest stable enterprise
+# ORLU_PACKAGE build arguments controls which version of mattermost to install, defaults to latest stable enterprise
 # e.g. https://releases.mattermost.com/9.7.1/mattermost-9.7.1-linux-amd64.tar.gz
-ARG MM_PACKAGE="https://latest.mattermost.com/mattermost-enterprise-linux"
+ARG ORLU_PACKAGE="https://latest.mattermost.com/mattermost-enterprise-linux"
 
 # Install needed packages and indirect dependencies
 RUN apt-get update \
@@ -28,7 +28,7 @@ RUN apt-get update \
 RUN mkdir -p /mattermost/data /mattermost/plugins /mattermost/client/plugins \
   && groupadd --gid ${PGID} mattermost \
   && useradd --uid ${PUID} --gid ${PGID} --comment "" --home-dir /mattermost mattermost \
-  && curl -L $MM_PACKAGE | tar -xvz \
+  && curl -L $ORLU_PACKAGE | tar -xvz \
   && chown -R mattermost:mattermost /mattermost /mattermost/data /mattermost/plugins /mattermost/client/plugins
 
 # Create PostgreSQL client SSL directory structure for ssl_mode=require
@@ -40,8 +40,8 @@ FROM gcr.io/distroless/base-debian12
 
 # Some ENV variables
 ENV PATH="/mattermost/bin:${PATH}"
-ENV MM_SERVICESETTINGS_ENABLELOCALMODE="true"
-ENV MM_INSTALL_TYPE="docker"
+ENV ORLU_SERVICESETTINGS_ENABLELOCALMODE="true"
+ENV ORLU_INSTALL_TYPE="docker"
 
 # Copy over metadata files needed by runtime
 COPY --from=builder /etc/mime.types /etc
@@ -74,9 +74,9 @@ COPY  passwd /etc/passwd
 # We should refrain from running as privileged user
 USER mattermost
 
-# Healthcheck to make sure container is ready - using mmctl instead of curl for distroless compatibility
+# Healthcheck to make sure container is ready - using orluctl instead of curl for distroless compatibility
 HEALTHCHECK --interval=30s --timeout=10s \
-  CMD ["/mattermost/bin/mmctl", "system", "status", "--local"]
+  CMD ["/mattermost/bin/orluctl", "system", "status", "--local"]
 
 # Configure entrypoint and command with proper permissions
 WORKDIR /mattermost

@@ -505,8 +505,8 @@ func TestGetEnvironmentConfig(t *testing.T) {
 	// These MUST be t.Setenv (not UpdateConfig) because GetEnvironmentConfig
 	// returns only config values sourced from environment variables.
 	// t.Setenv prevents t.Parallel — intentionally serial.
-	t.Setenv("MM_SERVICESETTINGS_SITEURL", "http://example.mattermost.com")
-	t.Setenv("MM_SERVICESETTINGS_ENABLECUSTOMEMOJI", "true")
+	t.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://example.mattermost.com")
+	t.Setenv("ORLU_SERVICESETTINGS_ENABLECUSTOMEMOJI", "true")
 
 	th := Setup(t)
 

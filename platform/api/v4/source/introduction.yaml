@@ -110,10 +110,10 @@ info:
       ```bash
       curl -i -H 'Authorization: Bearer ckh3t4knu3fzujt76o57f5jo4w' http://localhost:8065/api/v4/users/me
       ```
-      Alternatively, include the `Token` as your `MMAUTHTOKEN` cookie value on your future API requests:
+      Alternatively, include the `Token` as your `ORLUAUTHTOKEN` cookie value on your future API requests:
 
       ```bash
-      curl -i -H 'Cookie: MMAUTHTOKEN=ckh3t4knu3fzujt76o57f5jo4w' http://localhost:8065/api/v4/users/me
+      curl -i -H 'Cookie: ORLUAUTHTOKEN=ckh3t4knu3fzujt76o57f5jo4w' http://localhost:8065/api/v4/users/me
       ```
 
 

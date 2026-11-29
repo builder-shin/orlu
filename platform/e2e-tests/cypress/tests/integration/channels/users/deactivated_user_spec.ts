@@ -68,13 +68,13 @@ describe('Deactivated user', () => {
                 personalAccessToken = token.token!;
 
                 // # Replace the auth cookie with the PAT
-                cy.setCookie('MMAUTHTOKEN', personalAccessToken);
+                cy.setCookie('ORLUAUTHTOKEN', personalAccessToken);
 
                 // # Reload the page to use the PAT for authentication
                 cy.visit('/');
 
                 // * Verify the auth cookie has been set with the PAT
-                cy.getCookie('MMAUTHTOKEN').
+                cy.getCookie('ORLUAUTHTOKEN').
                     should('have.property', 'value', personalAccessToken);
 
                 // * Verify we're still logged in using the PAT

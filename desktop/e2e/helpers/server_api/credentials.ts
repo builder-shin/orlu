@@ -10,12 +10,12 @@ export type TestServerCredentials = {
 };
 
 export function getTestServerCredentials(): TestServerCredentials {
-    const username = process.env.MM_TEST_USER_NAME;
-    const password = process.env.MM_TEST_PASSWORD;
-    const baseUrl = (process.env.MM_TEST_SERVER_URL ?? mattermostURL).replace(/\/$/, '');
+    const username = process.env.ORLU_TEST_USER_NAME;
+    const password = process.env.ORLU_TEST_PASSWORD;
+    const baseUrl = (process.env.ORLU_TEST_SERVER_URL ?? mattermostURL).replace(/\/$/, '');
 
     if (!username || !password) {
-        throw new Error('MM_TEST_USER_NAME and MM_TEST_PASSWORD must be set');
+        throw new Error('ORLU_TEST_USER_NAME and ORLU_TEST_PASSWORD must be set');
     }
 
     return {baseUrl, username, password};

@@ -90,7 +90,7 @@ export default class BaseWindow {
 
         // Should not allow the main window to generate a window of its own
         this.win.webContents.setWindowOpenHandler(() => ({action: 'deny'}));
-        if (process.env.MM_DEBUG_SETTINGS) {
+        if (process.env.ORLU_DEBUG_SETTINGS) {
             this.win.webContents.openDevTools({mode: 'detach'});
         }
 

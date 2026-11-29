@@ -23,7 +23,7 @@ import (
 func TestUpdateConfigRace(t *testing.T) {
 	logger := mlog.CreateTestLogger(t)
 
-	driverName := os.Getenv("MM_SQLSETTINGS_DRIVERNAME")
+	driverName := os.Getenv("ORLU_SQLSETTINGS_DRIVERNAME")
 	if driverName == "" {
 		driverName = model.DatabaseDriverPostgres
 	}

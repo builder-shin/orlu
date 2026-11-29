@@ -134,10 +134,10 @@ type PlatformService struct {
 
 	startTime time.Time
 
-	// installTypeOverride overrides MM_INSTALL_TYPE in support packet diagnostics.
+	// installTypeOverride overrides ORLU_INSTALL_TYPE in support packet diagnostics.
 	installTypeOverride string
 
-	// logRootPathOverride overrides MM_LOG_PATH for log root path validation.
+	// logRootPathOverride overrides ORLU_LOG_PATH for log root path validation.
 	logRootPathOverride string
 
 	// activeManagedDirs accumulates the managed directories of every config applied since startup.
@@ -438,7 +438,7 @@ func New(sc ServiceConfig, options ...Option) (*PlatformService, error) {
 
 	ps.Busy = NewBusy(ps.clusterIFace)
 
-	// Enable developer settings and mmctl local mode if this is a "dev" build
+	// Enable developer settings and orluctl local mode if this is a "dev" build
 	if model.BuildNumber == "dev" {
 		ps.UpdateConfig(func(cfg *model.Config) {
 			*cfg.ServiceSettings.EnableDeveloper = true

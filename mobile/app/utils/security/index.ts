@@ -8,7 +8,7 @@ import {Platform} from 'react-native';
 
 export async function getCSRFFromCookie(url: string) {
     const cookies = await CookieManager.get(url, false);
-    return cookies.MMCSRF?.value;
+    return cookies.ORLUCSRF?.value;
 }
 
 export async function clearCookies(serverUrl: string, webKit: boolean) {

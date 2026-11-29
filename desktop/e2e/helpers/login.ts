@@ -104,17 +104,17 @@ export async function logoutFromOrlu(win: ServerView): Promise<void> {
  * (switch server, prepareOrluServerView, waitForOrluShell).
  *
  * Pass `credentials` to log in as a specific user instead of the default
- * MM_TEST_USER_NAME / MM_TEST_PASSWORD env vars.
+ * ORLU_TEST_USER_NAME / ORLU_TEST_PASSWORD env vars.
  */
 export async function loginToOrlu(
     win: ServerView,
     credentials?: {username: string; password: string},
 ): Promise<void> {
-    const username = credentials?.username ?? process.env.MM_TEST_USER_NAME;
-    const password = credentials?.password ?? process.env.MM_TEST_PASSWORD;
+    const username = credentials?.username ?? process.env.ORLU_TEST_USER_NAME;
+    const password = credentials?.password ?? process.env.ORLU_TEST_PASSWORD;
 
     if (!username || !password) {
-        throw new Error('MM_TEST_USER_NAME and MM_TEST_PASSWORD must be set for tests requiring login');
+        throw new Error('ORLU_TEST_USER_NAME and ORLU_TEST_PASSWORD must be set for tests requiring login');
     }
 
     const timeout = process.platform === 'win32' ? 60_000 : 45_000;

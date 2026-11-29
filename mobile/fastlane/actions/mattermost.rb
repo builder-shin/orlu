@@ -152,7 +152,7 @@ module Fastlane
   
           # git_author
           if Actions.git_author_email && should_add_payload[:git_author]
-            if FastlaneCore::Env.truthy?('FASTLANE_MATTERMOST_HIDE_AUTHOR_ON_SUCCESS') && options[:success]
+            if FastlaneCore::Env.truthy?('FASTLANE_ORLU_HIDE_AUTHOR_ON_SUCCESS') && options[:success]
               # We only show the git author if the build failed
             else
               mattermost_attachment[:fields] << {
@@ -221,59 +221,59 @@ module Fastlane
       def self.available_options
         [
           FastlaneCore::ConfigItem.new(key: :pretext,
-                                       env_name: "MATTERMOST_PRETEXT",
+                                       env_name: "ORLU_PRETEXT",
                                        description: "An optional line of text that will be shown above the attachment. This supports the standard Mattermost markup language",
                                        optional: true),
           FastlaneCore::ConfigItem.new(key: :message,
-                                       env_name: "MATTERMOST_MESSAGE",
+                                       env_name: "ORLU_MESSAGE",
                                        description: "The message that should be displayed on Mattermost. This supports the standard Mattermost markup language",
                                        optional: true),
           FastlaneCore::ConfigItem.new(key: :channel,
-                                       env_name: "MATTERMOST_CHANNEL",
+                                       env_name: "ORLU_CHANNEL",
                                        description: "channel or @username",
                                        optional: true),
           FastlaneCore::ConfigItem.new(key: :overwrite_webhook_username_and_icon,
-                                       env_name: "MATTERMOST_USE_WEBHOOK_CONFIGURED_USERNAME_AND_ICON",
+                                       env_name: "ORLU_USE_WEBHOOK_CONFIGURED_USERNAME_AND_ICON",
                                        description: "Use webook's default username and icon settings? (true/false)",
                                        default_value: false,
                                        is_string: false,
                                        optional: true),
           FastlaneCore::ConfigItem.new(key: :mattermost_url,
-                                       env_name: "MATTERMOST_WEBHOOK_URL",
+                                       env_name: "ORLU_WEBHOOK_URL",
                                        sensitive: true,
                                        description: "Create an Incoming WebHook for your Mattermost channel",
                                        verify_block: proc do |value|
                                          UI.user_error!("Invalid URL, must start with https:// or http://") unless value.start_with? "https://" or value.start_with? "http://"
                                        end),
           FastlaneCore::ConfigItem.new(key: :username,
-                                       env_name: "MATTERMOST_USERNAME",
+                                       env_name: "ORLU_USERNAME",
                                        description: "Overrides the webook's username property if overwrite_webhook_username_and_icon is false",
                                        default_value: "Fastlane",
                                        is_string: true,
                                        optional: true),
           FastlaneCore::ConfigItem.new(key: :icon_url,
-                                       env_name: "MATTERMOST_ICON_URL",
+                                       env_name: "ORLU_ICON_URL",
                                        description: "Overrides the webook's image property if overwrite_webhook_username_and_icon is false",
                                        default_value: "https://s3-eu-west-1.amazonaws.com/fastlane.tools/fastlane.png",
                                        is_string: true,
                                        optional: true),
           FastlaneCore::ConfigItem.new(key: :payload,
-                                       env_name: "MATTERMOST_PAYLOAD",
+                                       env_name: "ORLU_PAYLOAD",
                                        description: "Add additional information to this post. payload must be a hash containg any key with any value",
                                        default_value: {},
                                        is_string: false),
           FastlaneCore::ConfigItem.new(key: :default_payloads,
-                                       env_name: "MATTERMOST_DEFAULT_PAYLOADS",
+                                       env_name: "ORLU_DEFAULT_PAYLOADS",
                                        description: "Remove some of the default payloads. More information about the available payloads on GitHub",
                                        optional: true,
                                        is_string: false),
           FastlaneCore::ConfigItem.new(key: :attachment_properties,
-                                       env_name: "MATTERMOST_ATTACHMENT_PROPERTIES",
+                                       env_name: "ORLU_ATTACHMENT_PROPERTIES",
                                        description: "Merge additional properties in the Mattermost attachment, see https://docs.mattermost.com/developer/message-attachments.html",
                                        default_value: {},
                                        is_string: false),
           FastlaneCore::ConfigItem.new(key: :success,
-                                       env_name: "MATTERMOST_SUCCESS",
+                                       env_name: "ORLU_SUCCESS",
                                        description: "Was this build successful? (true/false)",
                                        optional: true,
                                        default_value: true,
@@ -316,7 +316,7 @@ module Fastlane
       end
 
       def self.details
-        "Create an Incoming WebHook and export this as `MATTERMOST_WEBHOOK_URL`. Can send a message to **channel** (by default), a direct message to **@username** or a message to a private group **group** with success (green) or failure (red) status."
+        "Create an Incoming WebHook and export this as `ORLU_WEBHOOK_URL`. Can send a message to **channel** (by default), a direct message to **@username** or a message to a private group **group** with success (green) or failure (red) status."
       end
     end
   end

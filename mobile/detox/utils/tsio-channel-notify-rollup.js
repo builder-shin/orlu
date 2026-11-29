@@ -11,7 +11,7 @@
  *   UPSTREAM_SUCCEEDED — "true" | "false"
  *   USE_STAGING — "true" to hit staging TSIO
  *   GITHUB_TOKEN — unused here but kept for parity with other CI utils
- *   MATTERMOST_*_WEBHOOK_URL — routed via resolveWebhookUrl / webhookBucketForReportName
+ *   ORLU_*_WEBHOOK_URL — routed via resolveWebhookUrl / webhookBucketForReportName
  */
 
 const {webhookBucketForReportName} = require('./build-tsio-job-config');

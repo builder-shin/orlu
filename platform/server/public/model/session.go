@@ -13,10 +13,10 @@ import (
 )
 
 const (
-	SessionCookieToken                    = "MMAUTHTOKEN"
-	SessionCookieUser                     = "MMUSERID"
-	SessionCookieCsrf                     = "MMCSRF"
-	SessionCookieCloudUrl                 = "MMCLOUDURL"
+	SessionCookieToken                    = "ORLUAUTHTOKEN"
+	SessionCookieUser                     = "ORLUUSERID"
+	SessionCookieCsrf                     = "ORLUCSRF"
+	SessionCookieCloudUrl                 = "ORLUCLOUDURL"
 	SessionCacheSize                      = 35000
 	SessionPropPlatform                   = "platform"
 	SessionPropOs                         = "os"
@@ -26,7 +26,7 @@ const (
 	SessionPropIsBot                      = "is_bot"
 	SessionPropIsBotValue                 = "true"
 	SessionPropOAuthAppID                 = "oauth_app_id"
-	SessionPropMattermostAppID            = "mattermost_app_id"
+	SessionPropOrluAppID                  = "orlu_app_id"
 	SessionPropLastRemovedDeviceId        = "last_removed_device_id"
 	SessionPropLastRemovedVoIPDeviceId    = "last_removed_voip_device_id"
 	SessionPropDeviceNotificationDisabled = "device_notification_disabled"

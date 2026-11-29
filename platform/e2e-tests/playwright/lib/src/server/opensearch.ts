@@ -44,7 +44,7 @@ export async function ensureOpensearch(): Promise<void> {
     const {adminClient} = await getAdminClient();
     await adminClient.patchConfig({ElasticsearchSettings: opensearchServerConfig()});
 
-    const env = {MM_ELASTICSEARCHSETTINGS_BACKEND: 'opensearch'};
+    const env = {ORLU_ELASTICSEARCHSETTINGS_BACKEND: 'opensearch'};
     if (!bootEnvMatches(env)) {
         await restartOrluContainer(env);
     }

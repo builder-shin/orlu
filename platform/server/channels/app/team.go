@@ -1596,7 +1596,7 @@ func (a *App) InviteNewUsersToTeamGracefullyForLocal(rctx request.CTX, memberInv
 		Team:             team,
 		Channels:         channels,
 		SenderName:       "Administrator",
-		SenderUserID:     "mmctl " + model.NewId(),
+		SenderUserID:     "orluctl " + model.NewId(),
 		SiteURL:          a.GetSiteURL(),
 		Message:          memberInvite.Message,
 		ErrorWhenNotSent: len(channels) > 0,

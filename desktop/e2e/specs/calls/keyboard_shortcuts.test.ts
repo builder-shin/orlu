@@ -23,8 +23,8 @@ test.describe('calls/keyboard_shortcuts', () => {
     // fixtures are built, so an unconfigured run would launch Electron and fail on
     // the server view instead of reporting a clean skip.
     test.skip(
-        !process.env.MM_TEST_SERVER_URL || !process.env.MM_TEST_USER_NAME || !process.env.MM_TEST_PASSWORD,
-        'MM_TEST_SERVER_URL, MM_TEST_USER_NAME and MM_TEST_PASSWORD required',
+        !process.env.ORLU_TEST_SERVER_URL || !process.env.ORLU_TEST_USER_NAME || !process.env.ORLU_TEST_PASSWORD,
+        'ORLU_TEST_SERVER_URL, ORLU_TEST_USER_NAME and ORLU_TEST_PASSWORD required',
     );
 
     let serverWin: ServerView;
@@ -34,9 +34,9 @@ test.describe('calls/keyboard_shortcuts', () => {
 
     test.beforeAll(async ({}, testInfo: TestInfo) => {
         assertCallsSpecsOnShard1(testInfo.config.shard);
-        const serverUrl = process.env.MM_TEST_SERVER_URL;
-        const username = process.env.MM_TEST_USER_NAME;
-        const password = process.env.MM_TEST_PASSWORD;
+        const serverUrl = process.env.ORLU_TEST_SERVER_URL;
+        const username = process.env.ORLU_TEST_USER_NAME;
+        const password = process.env.ORLU_TEST_PASSWORD;
         if (!serverUrl || !username || !password) {
             return;
         }

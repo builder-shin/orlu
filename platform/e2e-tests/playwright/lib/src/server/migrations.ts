@@ -4,7 +4,7 @@
 import type {Client4} from '@orlu/client';
 
 import {getAdminClientHealing} from './admin_lockout';
-import {runMmctlLocal} from './mmctl';
+import {runOrluctlLocal} from './orluctl';
 
 import {testConfig} from '@/test_config';
 import {duration, wait} from '@/util';
@@ -38,7 +38,7 @@ async function startPhase2Migration(client: Client4): Promise<void> {
         return;
     }
 
-    const result = await runMmctlLocal([
+    const result = await runOrluctlLocal([
         'job',
         'create',
         'migrations',

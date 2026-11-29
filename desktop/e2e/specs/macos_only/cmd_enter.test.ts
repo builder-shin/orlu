@@ -42,7 +42,7 @@ test.describe('macos_only/cmd_enter', () => {
         'MM-T2949 CMD+Enter inserts newline on macOS post textbox',
         {tag: ['@P2', '@darwin']},
         async ({serverMap}) => {
-            test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+            test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
             const serverWin = serverMap[demoOrluConfig.servers[0].name][0].win;
             await pinCtrlEnterOff();

@@ -46,9 +46,9 @@ export const MAX_URL_LENGTH = 8192;
 
 // We use this URL inside the Diagnostics to check if the computer has internet connectivity
 
-export const COOKIE_NAME_USER_ID = 'MMUSERID';
-export const COOKIE_NAME_CSRF = 'MMCSRF';
-export const COOKIE_NAME_AUTH_TOKEN = 'MMAUTHTOKEN';
+export const COOKIE_NAME_USER_ID = 'ORLUUSERID';
+export const COOKIE_NAME_CSRF = 'ORLUCSRF';
+export const COOKIE_NAME_AUTH_TOKEN = 'ORLUAUTHTOKEN';
 
 export const ModalConstants = {
     SETTINGS_MODAL: 'settingsModal',

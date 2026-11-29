@@ -13,11 +13,11 @@ export const getCookiesFromConfig = (config: AxiosRequestConfig<any>) => {
     let mmUserId = '';
     let mmCsrf = '';
     config.jar?.toJSON()?.cookies.forEach((cookie: any) => {
-        if (cookie.key === 'MMAUTHTOKEN') {
+        if (cookie.key === 'ORLUAUTHTOKEN') {
             mmAuthToken = cookie.value;
-        } else if (cookie.key === 'MMUSERID') {
+        } else if (cookie.key === 'ORLUUSERID') {
             mmUserId = cookie.value;
-        } else if (cookie.key === 'MMCSRF') {
+        } else if (cookie.key === 'ORLUCSRF') {
             mmCsrf = cookie.value;
         }
     });

@@ -200,7 +200,7 @@ func TestDBPingShortRetryIntervalProducesMoreAttempts(t *testing.T) {
 }
 
 // TestDBPingCmdRegistered confirms the new subcommand is wired into the
-// existing DbCmd group, so users actually get `mattermost db ping`.
+// existing DbCmd group, so users actually get `orlu db ping`.
 func TestDBPingCmdRegistered(t *testing.T) {
 	require.Contains(t, DbCmd.Commands(), DBPingCmd,
 		"DBPingCmd should be registered as a subcommand of DbCmd")
@@ -275,15 +275,15 @@ func TestPingWithRetry_ContextCancelImmediately(t *testing.T) {
 }
 
 // In-process tests of resolvePingDataSource. We drive DSN selection via the
-// MM_CONFIG environment variable rather than the --config persistent flag
+// ORLU_CONFIG environment variable rather than the --config persistent flag
 // because the persistent flag is only merged into a subcommand's local
 // flagset during cobra's Execute() pipeline; calling resolvePingDataSource
 // directly outside Execute means the flag would not be visible.
-// MM_CONFIG is consumed by getConfigDSN as the second-precedence source.
+// ORLU_CONFIG is consumed by getConfigDSN as the second-precedence source.
 
 func TestResolvePingDataSource_DirectDSN(t *testing.T) {
 	wanted := "postgres://user:pw@example.invalid:5432/mm?sslmode=disable"
-	t.Setenv("MM_CONFIG", wanted)
+	t.Setenv("ORLU_CONFIG", wanted)
 
 	got, err := resolvePingDataSource(DBPingCmd)
 	require.NoError(t, err)
@@ -292,7 +292,7 @@ func TestResolvePingDataSource_DirectDSN(t *testing.T) {
 
 func TestResolvePingDataSource_DirectDSN_PostgresqlScheme(t *testing.T) {
 	wanted := "postgresql://user:pw@example.invalid:5432/mm?sslmode=disable"
-	t.Setenv("MM_CONFIG", wanted)
+	t.Setenv("ORLU_CONFIG", wanted)
 
 	got, err := resolvePingDataSource(DBPingCmd)
 	require.NoError(t, err)
@@ -301,7 +301,7 @@ func TestResolvePingDataSource_DirectDSN_PostgresqlScheme(t *testing.T) {
 
 func TestResolvePingDataSource_MissingFile(t *testing.T) {
 	missing := t.TempDir() + "/no-such-config.json"
-	t.Setenv("MM_CONFIG", missing)
+	t.Setenv("ORLU_CONFIG", missing)
 
 	_, err := resolvePingDataSource(DBPingCmd)
 	require.Error(t, err)
@@ -313,7 +313,7 @@ func TestResolvePingDataSource_MissingFile(t *testing.T) {
 // regressions where we silently fall through instead of returning the load error.
 func TestResolvePingDataSource_PointsAtDirectory(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("MM_CONFIG", dir)
+	t.Setenv("ORLU_CONFIG", dir)
 
 	_, err := resolvePingDataSource(DBPingCmd)
 	require.Error(t, err)

@@ -173,7 +173,7 @@ Cypress.Commands.add('apiUpdateConfig', (newConfig = {}) => {
         const config = merge.all([currentConfig, getDefaultConfig(), newConfig]);
 
         // # Set the modified config
-        return cy.getCookie('MMCSRF').then((csrfCookie) => {
+        return cy.getCookie('ORLUCSRF').then((csrfCookie) => {
             let headers;
             if (csrfCookie?.value) {
                 headers = {'X-CSRF-Token': csrfCookie.value};

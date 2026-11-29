@@ -138,7 +138,7 @@ Cypress.Commands.add('apiAdminLoginWithMFA', apiAdminLoginWithMFA);
 /**
  * Logout a user's active session from server via API.
  * See https://api.mattermost.com/#tag/users/paths/~1users~1logout/post
- * Clears all cookies especially `MMAUTHTOKEN`, `MMUSERID` and `MMCSRF`.
+ * Clears all cookies especially `ORLUAUTHTOKEN`, `ORLUUSERID` and `ORLUCSRF`.
  *
  * @example
  *   cy.apiLogout();
@@ -155,7 +155,7 @@ function apiLogout() {
     cy.visit('/login?extra=expired').url().should('include', '/login');
 
     // # Ensure we clear out these specific cookies
-    ['MMAUTHTOKEN', 'MMUSERID', 'MMCSRF'].forEach((cookie) => {
+    ['ORLUAUTHTOKEN', 'ORLUUSERID', 'ORLUCSRF'].forEach((cookie) => {
         cy.clearCookie(cookie);
     });
 

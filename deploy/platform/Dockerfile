@@ -18,7 +18,7 @@ RUN go build -trimpath -tags production -o /out/bin/ \
       -ldflags "-X github.com/builder-shin/orlu/platform/server/public/model.BuildNumber=orlu \
                 -X github.com/builder-shin/orlu/platform/server/public/model.BuildHash=${RAILWAY_GIT_COMMIT_SHA} \
                 -X github.com/builder-shin/orlu/platform/server/public/model.BuildEnterpriseReady=false" \
-      ./cmd/orlu ./cmd/mmctl
+      ./cmd/orlu ./cmd/orluctl
 
 FROM debian:bookworm-slim
 RUN apt-get update \
@@ -30,10 +30,9 @@ COPY --from=server /src/server/fonts ./fonts
 COPY --from=server /src/server/i18n ./i18n
 COPY --from=server /src/server/templates ./templates
 COPY --from=webapp /src/platform/webapp/channels/dist ./client
-# 업로드 파일은 Railway 버킷에 있다(README "배포"). data는 버킷으로 옮기기 전 파일이 남은 볼륨(/mattermost/data)을 가리킨다.
-RUN mkdir -p logs config plugins client/plugins /mattermost/data \
-  && ln -s /mattermost/data data
+# 업로드 파일은 Railway 버킷에 있다(README "배포"). data(/orlu/data)는 버킷으로 옮기기 전 파일이 남은 볼륨을 붙이는 자리다.
+RUN mkdir -p logs config plugins client/plugins data
 ENV PATH="/orlu/bin:${PATH}" \
-    MM_SERVICESETTINGS_ENABLELOCALMODE=true
+    ORLU_SERVICESETTINGS_ENABLELOCALMODE=true
 EXPOSE 8065
 CMD ["orlu"]

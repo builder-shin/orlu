@@ -53,30 +53,30 @@ services:
     env_file:
       - "./.env.server"
     environment:
-      MM_SERVICESETTINGS_ALLOWCORSFROM: "*"
-      MM_SERVICESETTINGS_ENABLELOCALMODE: "true"
-      MM_SERVICESETTINGS_ENABLESECURITYFIXALERT: "false"
-      MM_CONNECTEDWORKSPACESSETTINGS_ENABLEREMOTECLUSTERSERVICE: "true"
-      MM_CONNECTEDWORKSPACESSETTINGS_ENABLESHAREDWORKSPACES: "true"
-      MM_SQLSETTINGS_DATASOURCE: "postgres://mmuser:mostest_password@localhost:5432/mattermost_test?sslmode=disable&connect_timeout=10&binary_parameters=yes"
-      MM_SQLSETTINGS_DRIVERNAME: "postgres"
-      MM_EMAILSETTINGS_SMTPSERVER: "localhost"
-      MM_CLUSTERSETTINGS_READONLYCONFIG: "false"
-      MM_SERVICEENVIRONMENT: "test"
-      MM_FEATUREFLAGS_CUSTOMPROFILEATTRIBUTES: "true"
-      MM_FEATUREFLAGS_PERMISSIONPOLICIES: "true"
-      MM_FEATUREFLAGS_TEAMMEMBERSHIPACCESSCONTROL: "true"
-      MM_FEATUREFLAGS_CLASSIFICATIONMARKINGS: "true"
-      MM_FEATUREFLAGS_INTEGRATEDBOARDS: "true"
-      MM_FEATUREFLAGS_PROPERTYFIELDRANK: "true"
-      MM_FEATUREFLAGS_PROPERTYFIELDGRAPH: "true"
-      MM_FEATUREFLAGS_RESOURCEATTRIBUTESINPOLICIES: "true"
-      MM_FEATUREFLAGS_ATTRIBUTEVALUEMASKING: "true"
-      MM_FEATUREFLAGS_WYSIWYGEDITOR: "true"
-      MM_FEATUREFLAGS_RECURRINGSCHEDULEDPOSTS: "true"
-      MM_FEATUREFLAGS_ENABLECONCURRENTREACT: "true"
-      MM_LOGSETTINGS_ENABLEDIAGNOSTICS: "false"
-      MM_LOGSETTINGS_CONSOLELEVEL: "DEBUG"
+      ORLU_SERVICESETTINGS_ALLOWCORSFROM: "*"
+      ORLU_SERVICESETTINGS_ENABLELOCALMODE: "true"
+      ORLU_SERVICESETTINGS_ENABLESECURITYFIXALERT: "false"
+      ORLU_CONNECTEDWORKSPACESSETTINGS_ENABLEREMOTECLUSTERSERVICE: "true"
+      ORLU_CONNECTEDWORKSPACESSETTINGS_ENABLESHAREDWORKSPACES: "true"
+      ORLU_SQLSETTINGS_DATASOURCE: "postgres://mmuser:mostest_password@localhost:5432/orlu_test?sslmode=disable&connect_timeout=10&binary_parameters=yes"
+      ORLU_SQLSETTINGS_DRIVERNAME: "postgres"
+      ORLU_EMAILSETTINGS_SMTPSERVER: "localhost"
+      ORLU_CLUSTERSETTINGS_READONLYCONFIG: "false"
+      ORLU_SERVICEENVIRONMENT: "test"
+      ORLU_FEATUREFLAGS_CUSTOMPROFILEATTRIBUTES: "true"
+      ORLU_FEATUREFLAGS_PERMISSIONPOLICIES: "true"
+      ORLU_FEATUREFLAGS_TEAMMEMBERSHIPACCESSCONTROL: "true"
+      ORLU_FEATUREFLAGS_CLASSIFICATIONMARKINGS: "true"
+      ORLU_FEATUREFLAGS_INTEGRATEDBOARDS: "true"
+      ORLU_FEATUREFLAGS_PROPERTYFIELDRANK: "true"
+      ORLU_FEATUREFLAGS_PROPERTYFIELDGRAPH: "true"
+      ORLU_FEATUREFLAGS_RESOURCEATTRIBUTESINPOLICIES: "true"
+      ORLU_FEATUREFLAGS_ATTRIBUTEVALUEMASKING: "true"
+      ORLU_FEATUREFLAGS_WYSIWYGEDITOR: "true"
+      ORLU_FEATUREFLAGS_RECURRINGSCHEDULEDPOSTS: "true"
+      ORLU_FEATUREFLAGS_ENABLECONCURRENTREACT: "true"
+      ORLU_LOGSETTINGS_ENABLEDIAGNOSTICS: "false"
+      ORLU_LOGSETTINGS_CONSOLELEVEL: "DEBUG"
     network_mode: host
     ports:
       - "8065:8065"
@@ -242,7 +242,7 @@ $(if mme2e_is_token_in_list "cypress" "$ENABLED_DOCKER_SERVICES"; then
       - "../../e2e-tests/.ci/.env.cypress"
     environment:
       CYPRESS_baseUrl: "http://localhost:8065"
-      CYPRESS_dbConnection: "postgres://mmuser:mostest_password@localhost:5432/mattermost_test?sslmode=disable&connect_timeout=10"
+      CYPRESS_dbConnection: "postgres://mmuser:mostest_password@localhost:5432/orlu_test?sslmode=disable&connect_timeout=10"
       CYPRESS_smtpUrl: "http://localhost:9001"
       CYPRESS_webhookBaseUrl: "http://localhost:3000"
       CYPRESS_chromeWebSecurity: "false"
@@ -320,7 +320,7 @@ $(if mme2e_is_token_in_list "playwright" "$ENABLED_DOCKER_SERVICES"; then
       PW_ADMIN_PASSWORD: Sys@dmin-sample1
       PW_ADMIN_EMAIL: sysadmin@sample.mattermost.com
       PW_ENSURE_PLUGINS_INSTALLED: ""
-      MM_TEST_DB_URL: "postgres://mmuser:mostest_password@localhost:5432/mattermost_test?sslmode=disable&connect_timeout=10&binary_parameters=yes"
+      ORLU_TEST_DB_URL: "postgres://mmuser:mostest_password@localhost:5432/orlu_test?sslmode=disable&connect_timeout=10&binary_parameters=yes"
       PW_HA_CLUSTER_ENABLED: "false"
       PW_RESET_BEFORE_TEST: "false"
       PW_HEADLESS: "true"
@@ -351,17 +351,17 @@ generate_env_files() {
   # Setting SERVER-specific variables
   case "$SERVER" in
   cloud)
-    echo "MM_NOTIFY_ADMIN_COOL_OFF_DAYS=0.00000001" >>.env.server
-    echo 'MM_FEATUREFLAGS_ANNUALSUBSCRIPTION="true"' >>.env.server
+    echo "ORLU_NOTIFY_ADMIN_COOL_OFF_DAYS=0.00000001" >>.env.server
+    echo 'ORLU_FEATUREFLAGS_ANNUALSUBSCRIPTION="true"' >>.env.server
     # Load .env.cloud into .env.server
     # We assume the file exist at this point. The actual check for that should be done before calling this function
     cat >>.env.server <.env.cloud
     ;;
   esac
 
-  # Setting MM_ENV-injected variables
+  # Setting ORLU_ENV-injected variables
   # shellcheck disable=SC2086
-  envarr=$(echo ${MM_ENV:-} | tr "," "\n")
+  envarr=$(echo ${ORLU_ENV:-} | tr "," "\n")
   for env in $envarr; do
     echo "$env" >>.env.server
   done
@@ -370,7 +370,7 @@ generate_env_files() {
   for SERVICE in $ENABLED_DOCKER_SERVICES; do
     case $SERVICE in
     opensearch)
-      echo "MM_ELASTICSEARCHSETTINGS_BACKEND=opensearch" >>.env.server
+      echo "ORLU_ELASTICSEARCHSETTINGS_BACKEND=opensearch" >>.env.server
       ;;
     esac
   done

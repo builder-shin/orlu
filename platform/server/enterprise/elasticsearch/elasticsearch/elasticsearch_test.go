@@ -252,8 +252,8 @@ func TestStartPostsTemplateFailureDoesNotCreateProcessors(t *testing.T) {
 		}
 	}))
 	defer server.Close()
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsESBackend)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsESBackend)
 
 	th := api4.SetupEnterprise(t).InitBasic(t)
 	th.App.Srv().SetLicense(model.NewTestLicense())
@@ -293,8 +293,8 @@ func TestStartWithoutPluginInventoryUsesTemplateValidation(t *testing.T) {
 		}
 	}))
 	defer server.Close()
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsESBackend)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsESBackend)
 
 	th := api4.SetupEnterprise(t)
 	th.App.Srv().SetLicense(model.NewTestLicense())
@@ -334,8 +334,8 @@ func TestSearchPostsReturnsHitsWithUnparseableHighlights(t *testing.T) {
 		cluster(w, r)
 	}))
 	defer server.Close()
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsESBackend)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsESBackend)
 
 	th := api4.SetupEnterprise(t)
 	th.App.Srv().SetLicense(model.NewTestLicense())
@@ -412,8 +412,8 @@ func setupCJKCluster(t *testing.T, recorder *common.ClusterRecorder, nodePlugins
 	server := httptest.NewServer(pluginsHandler(t, recorder, nodePlugins...))
 	t.Cleanup(server.Close)
 
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsESBackend)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsESBackend)
 
 	th := api4.SetupEnterprise(t)
 	th.App.Srv().SetLicense(model.NewTestLicense())

@@ -3576,7 +3576,7 @@ func TestPropertyFieldCreatorLevel_FieldAndOptions(t *testing.T) {
 	teamField := fieldFor(model.PropertyFieldTargetLevelTeam, th.BasicTeam.Id, fieldCreator.Id)
 	systemField := fieldFor(model.PropertyFieldTargetLevelSystem, "", fieldCreator.Id)
 
-	// Plugin-created, migration-created and mmctl --local fields all carry an
+	// Plugin-created, migration-created and orluctl --local fields all carry an
 	// empty CreatedBy, so such a field must fall back to admin-only rather
 	// than matching anybody.
 	orphanField := fieldFor(model.PropertyFieldTargetLevelChannel, th.BasicChannel.Id, "")

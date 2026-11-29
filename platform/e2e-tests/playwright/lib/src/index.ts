@@ -58,15 +58,15 @@ export {
     ensurePostgresSearch,
     ensureFeatureFlag,
     requireSubpathServer,
-    runMmctl,
-    ensureMmctl,
+    runOrluctl,
+    ensureOrluctl,
     upgradeServerImage,
     saveUpgradePhaseLogs,
     installAndEnablePlugin,
     getPluginStatus,
     isPluginActive,
 } from './server';
-export type {InbucketEmail, LdapUser, KeycloakUser, MmctlResult, UpgradeLogPhase} from './server';
+export type {InbucketEmail, LdapUser, KeycloakUser, OrluctlResult, UpgradeLogPhase} from './server';
 
 export {startStack, stopStack, withStackLock} from './containers';
 

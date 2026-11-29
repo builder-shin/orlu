@@ -18,7 +18,7 @@ async function expectChannelTitle(serverWin: ServerView, title: string): Promise
 
 test.describe('history_menu', () => {
     test.use({appConfig: demoOrluConfig});
-    test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+    test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
     test('Click back and forward from history', {tag: ['@P2', '@all']}, async ({electronApp}) => {
         const serverMap = await buildServerMap(electronApp);

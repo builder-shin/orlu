@@ -10,14 +10,14 @@ import (
 
 const (
 	// ServiceEnvironmentProduction represents the production self-managed or cloud
-	// environments. This can be configured explicitly with MM_SERVICEENVIRONMENT explicitly
+	// environments. This can be configured explicitly with ORLU_SERVICEENVIRONMENT explicitly
 	// set to "production", but is also the default for any production builds.
 	ServiceEnvironmentProduction = "production"
-	// ServiceEnvironmentTest represents testing environments in which MM_SERVICEENVIRONMENT
+	// ServiceEnvironmentTest represents testing environments in which ORLU_SERVICEENVIRONMENT
 	// is set explicitly to "test".
 	ServiceEnvironmentTest = "test"
 	// ServiceEnvironmentDev represents development environments. This can be configured
-	// explicitly with MM_SERVICEENVIRONMENT set to "dev", but is also the default for any
+	// explicitly with ORLU_SERVICEENVIRONMENT set to "dev", but is also the default for any
 	// non-production builds.
 	ServiceEnvironmentDev = "dev"
 )
@@ -26,15 +26,15 @@ const (
 // deciding which public key is used to validate enterprise licenses, which telemetry keys are
 // active, and which Stripe keys are in use.
 //
-// To configure an environment other than default, set MM_SERVICEENVIRONMENT before
+// To configure an environment other than default, set ORLU_SERVICEENVIRONMENT before
 // starting the application. Production builds default to ServiceEnvironmentProduction, and
 // non-production builds default to ServiceEnvironmentDev.
 //
 // Note that this configuration is explicitly not part of the model.Config data structure, as it
 // should never be persisted to the config store nor accidentally configured in any other way than
-// the MM_SERVICEENVIRONMENT variable.
+// the ORLU_SERVICEENVIRONMENT variable.
 func GetServiceEnvironment() string {
-	externalServiceEnvironment := strings.TrimSpace(strings.ToLower(os.Getenv("MM_SERVICEENVIRONMENT")))
+	externalServiceEnvironment := strings.TrimSpace(strings.ToLower(os.Getenv("ORLU_SERVICEENVIRONMENT")))
 
 	switch externalServiceEnvironment {
 	case ServiceEnvironmentProduction, ServiceEnvironmentTest, ServiceEnvironmentDev:

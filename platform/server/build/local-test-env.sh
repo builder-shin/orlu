@@ -30,8 +30,8 @@ up()
         --net ${COMPOSE_PROJECT_NAME}_mm-test \
         --env-file=dotenv/test.env
         -e GOPATH="/go" \
-        -e MM_SQLSETTINGS_DATASOURCE="postgres://mmuser:mostest_password@postgres:5432/mattermost_test?sslmode=disable&connect_timeout=10" \
-        -e MM_SQLSETTINGS_DRIVERNAME=postgres
+        -e ORLU_SQLSETTINGS_DATASOURCE="postgres://mmuser:mostest_password@postgres:5432/orlu_test?sslmode=disable&connect_timeout=10" \
+        -e ORLU_SQLSETTINGS_DRIVERNAME=postgres
         mattermost/mattermost-build-server:20210810_golang-1.16.7 bash
 }
 

@@ -202,7 +202,7 @@ jobs:
 
           # ── List all test packages ──
           echo "::group::Listing test packages"
-          TE_PKGS=$(find ./public/ ./ -name '*_test.go' -not -path './enterprise/*' -not -path './cmd/mmctl/*' 2>/dev/null \
+          TE_PKGS=$(find ./public/ ./ -name '*_test.go' -not -path './enterprise/*' -not -path './cmd/orluctl/*' 2>/dev/null \
             | sed 's|/[^/]*$||' | sort -u \
             | sed 's|^\./|github.com/orlu/orlu/server/v8/|' \
             | sed 's|github.com/orlu/orlu/server/v8/public/|github.com/orlu/orlu/server/public/|')
@@ -260,8 +260,8 @@ jobs:
           docker run --net ghactions_mm-test \
             --ulimit nofile=8096:8096 \
             --env-file=server/build/dotenv/test.env \
-            --env MM_SQLSETTINGS_DRIVERNAME="$INPUT_DRIVERNAME" \
-            --env MM_SQLSETTINGS_DATASOURCE="$INPUT_DATASOURCE" \
+            --env ORLU_SQLSETTINGS_DRIVERNAME="$INPUT_DRIVERNAME" \
+            --env ORLU_SQLSETTINGS_DATASOURCE="$INPUT_DATASOURCE" \
             --env TEST_DATABASE_POSTGRESQL_DSN="$INPUT_DATASOURCE" \
             --env ENABLE_FULLY_PARALLEL_TESTS="$INPUT_FULLYPARALLEL" \
             --env ENABLE_COVERAGE="$INPUT_ENABLECOVERAGE" \

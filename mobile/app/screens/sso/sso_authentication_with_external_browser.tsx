@@ -145,8 +145,8 @@ const SSOAuthenticationWithExternalBrowser = ({doSSOLogin, doSSOCodeExchange, lo
                     doSSOCodeExchange(loginCode, {codeVerifier: samlChallenge.codeVerifier, state: samlChallenge.state});
                     return;
                 }
-                const bearerToken = parsedUrl.query?.MMAUTHTOKEN;
-                const csrfToken = parsedUrl.query?.MMCSRF;
+                const bearerToken = parsedUrl.query?.ORLUAUTHTOKEN;
+                const csrfToken = parsedUrl.query?.ORLUCSRF;
                 if (bearerToken && csrfToken) {
                     setLoginSuccess(true);
                     doSSOLogin(bearerToken, csrfToken);

@@ -77,7 +77,7 @@ jest.mock('main/contextMenu', () => jest.fn());
 jest.mock('main/utils', () => ({
     getWindowBoundaries: jest.fn(),
     getLocalPreload: (file) => file,
-    composeUserAgent: () => 'Mattermost/5.0.0',
+    composeUserAgent: () => 'Orlu/5.0.0',
     shouldHaveBackBar: jest.fn(),
 }));
 jest.mock('main/i18nManager', () => ({

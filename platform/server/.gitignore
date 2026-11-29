@@ -8,8 +8,8 @@ node_modules
 jobserver
 npm-debug.log
 webapp/yarn-error.log
-mattermost.mattermost-license
-config/mattermost.mattermost-license
+orlu.orlu-license
+config/orlu.orlu-license
 config/config*.json
 config/*.crt
 config/*.key
@@ -28,7 +28,7 @@ go.work.sum
 
 #license files
 *.license
-*.mattermost-license
+*.orlu-license
 
 # Build Targets
 .prebuild
@@ -104,7 +104,7 @@ app/data/*
 
 cover.out
 ecover.out
-mmctlcover.out
+orluctlcover.out
 cprofile.out
 *.test
 webapp/coverage
@@ -130,5 +130,5 @@ docker-compose.override.yaml
 *_export.zip
 *_export-report.json
 
-# mmctl binary
-/mmctl
+# orluctl binary
+/orluctl

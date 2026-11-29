@@ -50,7 +50,7 @@ type HelperOptions struct {
 func NewMainHelper() *MainHelper {
 	// Ignore any globally defined datasource if a test dsn defined
 	if os.Getenv("TEST_DATABASE_POSTGRESQL_DSN") != "" {
-		os.Unsetenv("MM_SQLSETTINGS_DATASOURCE")
+		os.Unsetenv("ORLU_SQLSETTINGS_DATASOURCE")
 	}
 
 	return NewMainHelperWithOptions(&HelperOptions{
@@ -85,14 +85,14 @@ func (h *MainHelper) Main(m *testing.M) {
 
 	// Ignore any globally defined datasource if a test dsn defined
 	if os.Getenv("TEST_DATABASE_POSTGRESQL_DSN") != "" {
-		os.Unsetenv("MM_SQLSETTINGS_DATASOURCE")
+		os.Unsetenv("ORLU_SQLSETTINGS_DATASOURCE")
 	}
 
 	// Unset environment variables commonly set for development that interfere with tests.
-	os.Unsetenv("MM_SERVICESETTINGS_SITEURL")
-	os.Unsetenv("MM_SERVICESETTINGS_LISTENADDRESS")
-	os.Unsetenv("MM_SERVICESETTINGS_CONNECTIONSECURITY")
-	os.Unsetenv("MM_SERVICESETTINGS_ENABLEDEVELOPER")
+	os.Unsetenv("ORLU_SERVICESETTINGS_SITEURL")
+	os.Unsetenv("ORLU_SERVICESETTINGS_LISTENADDRESS")
+	os.Unsetenv("ORLU_SERVICESETTINGS_CONNECTIONSECURITY")
+	os.Unsetenv("ORLU_SERVICESETTINGS_ENABLEDEVELOPER")
 
 	if _, err := mlog.NewLogger(); err != nil {
 		log.Fatal(err)
@@ -105,13 +105,13 @@ func (h *MainHelper) Main(m *testing.M) {
 	// Use a fast password hasher during tests to speed up user creation.
 	setupFastTestHasher()
 
-	// Create a logs directory and set MM_LOG_PATH for tests that validate log file paths.
+	// Create a logs directory and set ORLU_LOG_PATH for tests that validate log file paths.
 	// This is done unconditionally so tests don't need to enable full resources just for logging.
 	logsDir, err := os.MkdirTemp("", "testlogs")
 	if err != nil {
 		log.Fatal("Failed to create test logs directory: " + err.Error())
 	}
-	os.Setenv("MM_LOG_PATH", logsDir)
+	os.Setenv("ORLU_LOG_PATH", logsDir)
 	h.testLogsPath = logsDir
 
 	if h.Options.EnableStore && !testing.Short() {
@@ -123,7 +123,7 @@ func (h *MainHelper) Main(m *testing.M) {
 	}
 
 	if h.Options.RunParallel && h.Options.EnableStore {
-		driverName := os.Getenv("MM_SQLSETTINGS_DRIVERNAME")
+		driverName := os.Getenv("ORLU_SQLSETTINGS_DRIVERNAME")
 		if driverName == "" {
 			driverName = model.DatabaseDriverPostgres
 		}
@@ -159,7 +159,7 @@ func (h *MainHelper) Main(m *testing.M) {
 }
 
 func (h *MainHelper) GetNewStores(tb testing.TB) (store.Store, *sqlstore.SqlStore, *model.SqlSettings, *searchengine.Broker) {
-	driverName := os.Getenv("MM_SQLSETTINGS_DRIVERNAME")
+	driverName := os.Getenv("ORLU_SQLSETTINGS_DRIVERNAME")
 	if driverName == "" {
 		driverName = model.DatabaseDriverPostgres
 	}
@@ -189,7 +189,7 @@ func (h *MainHelper) GetNewStores(tb testing.TB) (store.Store, *sqlstore.SqlStor
 }
 
 func (h *MainHelper) setupStore() {
-	driverName := os.Getenv("MM_SQLSETTINGS_DRIVERNAME")
+	driverName := os.Getenv("ORLU_SQLSETTINGS_DRIVERNAME")
 	if driverName == "" {
 		driverName = model.DatabaseDriverPostgres
 	}
@@ -301,7 +301,7 @@ func (h *MainHelper) Close() error {
 	}
 	if h.testLogsPath != "" {
 		os.RemoveAll(h.testLogsPath)
-		os.Unsetenv("MM_LOG_PATH")
+		os.Unsetenv("ORLU_LOG_PATH")
 	}
 
 	if h.storePool != nil {

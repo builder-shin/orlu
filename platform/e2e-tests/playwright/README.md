@@ -43,7 +43,7 @@ PW_USE_TESTCONTAINERS=true PW_TESTCONTAINERS_SERVICES=minio,openldap npm run tes
 PW_USE_TESTCONTAINERS=true SERVER_IMAGE=mattermostdevelopment/mattermost-enterprise-edition:<tag> npm run test
 
 # Pass arbitrary MM_* config overrides as comma-separated KEY=VALUE pairs
-PW_USE_TESTCONTAINERS=true MM_ENV=MM_LICENSE='<your-license-key>' npm run test
+PW_USE_TESTCONTAINERS=true ORLU_ENV=ORLU_LICENSE='<your-license-key>' npm run test
 ```
 
 Containers are reused across invocations by default (`PW_TESTCONTAINERS_REUSE=true`) instead of being recreated every run — tear the stack down explicitly when you're done with `npm run testcontainers:down`. Set `PW_TESTCONTAINERS_REUSE=false` for a one-off run that tears itself down when it finishes. Use `npm run testcontainers:up` to just bring the stack up (or confirm an existing one's still reachable) without running any tests.
@@ -109,11 +109,11 @@ Three projects in `playwright.config.ts`, each selecting its specs by directory 
 | Project           | Does                                                                                                                    |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `upgrade-from`    | Boots fresh on `PW_UPGRADE_FROM_SERVER_IMAGE`, runs `setup`, seeds content via Client4, writes `.upgrade_baseline.json` |
-| `upgrade-swap-to` | Restarts the container on `SERVER_IMAGE` with the same boot env as from, including host `MM_LICENSE`                    |
+| `upgrade-swap-to` | Restarts the container on `SERVER_IMAGE` with the same boot env as from, including host `ORLU_LICENSE`                    |
 | `upgrade-to`      | Re-verifies every baseline slice against the upgraded server                                                            |
 
 - **The swap.** `pw.upgradeServerImage(image)` (`lib/src/server/version.ts`) repoints `testConfig.serverImage` and calls the same `restartOrluContainer()` used by `pw.ensureMinio()` — stop the Mattermost container, start a fresh one on the same network. Postgres is never touched.
-- **State that must survive lives outside the container.** Config is stored in Postgres (`MM_CONFIG` set to the SQL datasource in `lib/src/containers/orlu_container.ts`, a supported production mode) and `/orlu/data` is bind-mounted to `.orlu_data/` (`lib/src/containers/constants.ts`). Both are Docker volumes by default, so the swap would otherwise factory-reset the config and discard uploads.
+- **State that must survive lives outside the container.** Config is stored in Postgres (`ORLU_CONFIG` set to the SQL datasource in `lib/src/containers/orlu_container.ts`, a supported production mode) and `/orlu/data` is bind-mounted to `.orlu_data/` (`lib/src/containers/constants.ts`). Both are Docker volumes by default, so the swap would otherwise factory-reset the config and discard uploads.
 - **API-first harness.** `upgrade-specs/{from,to}/*.spec.ts` use Client4 / PlaywrightClient4 — no POMs. Authenticated binary downloads use Playwright's `request` fixture; browser login only via `loginByAPI` when a real session is needed. Helpers in `upgrade-specs/upgrade_fixtures.ts`.
 - **Continuity across phases.** Fixed (non-random) team/user/channel names are looked up idempotently, plus `.upgrade_baseline.json` for version identity, license, plugin state, and post/channel IDs. The from-phase container uses Testcontainers `withReuse()` so Ryuk does not reap it when that process exits.
 - **Plugins are driven by API, not env.** upgrade-from enables playbooks and installs the demo plugin, upgrade-to asserts both survived, and global setup's plugin reset is skipped for those phases. The first normal spec afterwards deactivates the demo plugin, which otherwise overrides the webapp's attachment button and breaks every UI file-upload spec.
@@ -128,13 +128,13 @@ npm run testcontainers:down
 
 # Phase 1 — boots fresh on the older from-image. Use a release-* tag; patch tags like 11.9.1 are
 # not published. `node script/resolve_upgrade_matrix.mjs` prints the tags CI uses.
-# MM_LICENSE is optional; when set, the baseline records license details.
-MM_LICENSE='<your-license-key>' \
+# ORLU_LICENSE is optional; when set, the baseline records license details.
+ORLU_LICENSE='<your-license-key>' \
   PW_UPGRADE_FROM_SERVER_IMAGE=mattermostdevelopment/mattermost-enterprise-edition:release-11.9 \
   npm run test:upgrade:from
 
 # Phase 2 — swaps to SERVER_IMAGE (defaults to :master) with the same env as from.
-MM_LICENSE='<your-license-key>' \
+ORLU_LICENSE='<your-license-key>' \
   SERVER_IMAGE=mattermostdevelopment/mattermost-enterprise-edition:master \
   npm run test:upgrade:to
 

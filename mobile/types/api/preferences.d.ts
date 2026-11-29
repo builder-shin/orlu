@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-type LegacyThemeKey = 'default' | 'organization' | 'mattermostDark' | 'windows10';
+type LegacyThemeKey = 'default' | 'organization' | 'orluDark' | 'windows10';
 
-type LegacyThemeType = 'Mattermost' | 'Organization' | 'Mattermost Dark' | 'Windows Dark';
+type LegacyThemeType = 'Orlu' | 'Organization' | 'Orlu Dark' | 'Windows Dark';
 
 type ThemeKey = 'denim' | 'sapphire' | 'quartz' | 'indigo' | 'onyx' | 'custom';
 

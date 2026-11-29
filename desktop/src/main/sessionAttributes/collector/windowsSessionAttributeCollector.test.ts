@@ -378,11 +378,11 @@ describe('main/sessionAttributes/collector/windowsSessionAttributeCollector', ()
             decodeMock.mockImplementation((...args: unknown[]) => {
                 const type = args.length >= 3 ? args[2] : args[1];
                 switch (type) {
-                case 'MM_WLAN_INTERFACE_INFO_LIST':
+                case 'ORLU_WLAN_INTERFACE_INFO_LIST':
                     return {numberOfItems: wlan.numberOfItems};
-                case 'MM_WLAN_INTERFACE_INFO':
+                case 'ORLU_WLAN_INTERFACE_INFO':
                     return {isState: wlan.isState, interfaceGuid: {}};
-                case 'MM_WLAN_CONNECTION_ATTRIBUTES':
+                case 'ORLU_WLAN_CONNECTION_ATTRIBUTES':
                     return {dot11Ssid: wlan.ssid};
                 default:
                     return {};

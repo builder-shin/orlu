@@ -11,15 +11,15 @@ on:
         type: string
         description: "JSON array of platform details"
         required: false
-      MM_TEST_USER_NAME:
+      ORLU_TEST_USER_NAME:
         description: "The admin username of the test instance"
         required: false
         type: string
-      MM_TEST_PASSWORD:
+      ORLU_TEST_PASSWORD:
         description: "The admin password of the test instance"
         required: false
         type: string
-      MM_SERVER_VERSION:
+      ORLU_SERVER_VERSION:
         type: string
         description: "The server version to test against"
         required: true
@@ -129,8 +129,8 @@ jobs:
       - id: tsio-identity
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
-          MM_SHA: ${{ steps.resolve-sha.outputs.sha }}
-          MM_BRANCH: ${{ inputs.version_name }}
+          ORLU_SHA: ${{ steps.resolve-sha.outputs.sha }}
+          ORLU_BRANCH: ${{ inputs.version_name }}
           PR_NUMBER: ${{ inputs.pr_number }}
           RUN_TYPE: ${{ inputs.run_type || 'PR' }}
           TOTAL_REPORTS_EXPECTED: ${{ steps.generate.outputs.total-reports-expected }}
@@ -139,13 +139,13 @@ jobs:
           NAME="desktop-$(echo "${RUN_TYPE}" | tr '[:upper:]' '[:lower:]')"
           if [ -n "${PR_NUMBER}" ]; then
             COMPOSITE_IDENTITY=$(jq -nc \
-              --arg repo "${GITHUB_REPOSITORY}" --arg sha "${MM_SHA}" --arg run_id "${GITHUB_RUN_ID}" \
-              --arg name "${NAME}" --arg attempt "${GITHUB_RUN_ATTEMPT}" --arg branch "${MM_BRANCH}" --arg pr "${PR_NUMBER}" \
+              --arg repo "${GITHUB_REPOSITORY}" --arg sha "${ORLU_SHA}" --arg run_id "${GITHUB_RUN_ID}" \
+              --arg name "${NAME}" --arg attempt "${GITHUB_RUN_ATTEMPT}" --arg branch "${ORLU_BRANCH}" --arg pr "${PR_NUMBER}" \
               '{repository:$repo, commit_sha:$sha, gh_run_id:$run_id, name:$name, gh_run_attempt:$attempt, branch:$branch, gh_pr_number:$pr}')
           else
             COMPOSITE_IDENTITY=$(jq -nc \
-              --arg repo "${GITHUB_REPOSITORY}" --arg sha "${MM_SHA}" --arg run_id "${GITHUB_RUN_ID}" \
-              --arg name "${NAME}" --arg attempt "${GITHUB_RUN_ATTEMPT}" --arg branch "${MM_BRANCH}" \
+              --arg repo "${GITHUB_REPOSITORY}" --arg sha "${ORLU_SHA}" --arg run_id "${GITHUB_RUN_ID}" \
+              --arg name "${NAME}" --arg attempt "${GITHUB_RUN_ATTEMPT}" --arg branch "${ORLU_BRANCH}" \
               '{repository:$repo, commit_sha:$sha, gh_run_id:$run_id, name:$name, gh_run_attempt:$attempt, branch:$branch}')
           fi
           echo "composite-identity-json=${COMPOSITE_IDENTITY}" >> "$GITHUB_OUTPUT"
@@ -232,10 +232,10 @@ jobs:
     with:
       runs-on: ${{ matrix.runner }}
       DESKTOP_VERSION: ${{ inputs.version_name }}
-      MM_TEST_SERVER_URL: ${{ matrix.url }}
-      MM_SERVER_VERSION: ${{ inputs.MM_SERVER_VERSION }}
-      MM_TEST_USER_NAME: ${{ inputs.MM_TEST_USER_NAME }}
-      MM_TEST_PASSWORD: ${{ inputs.MM_TEST_PASSWORD }}
+      ORLU_TEST_SERVER_URL: ${{ matrix.url }}
+      ORLU_SERVER_VERSION: ${{ inputs.ORLU_SERVER_VERSION }}
+      ORLU_TEST_USER_NAME: ${{ inputs.ORLU_TEST_USER_NAME }}
+      ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD }}
       TYPE: ${{ inputs.run_type || 'PR' }}
       shard: ${{ matrix.shard }}
       tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.prepare-matrix.outputs.tsio-composite-identity, needs.prepare-matrix.outputs.tsio-total-reports-expected) }}
@@ -259,10 +259,10 @@ jobs:
     with:
       runs-on: ${{ matrix.runner }}
       DESKTOP_VERSION: ${{ inputs.version_name }}
-      MM_TEST_SERVER_URL: ${{ matrix.url }}
-      MM_SERVER_VERSION: ${{ inputs.MM_SERVER_VERSION }}
-      MM_TEST_USER_NAME: ${{ inputs.MM_TEST_USER_NAME }}
-      MM_TEST_PASSWORD: ${{ inputs.MM_TEST_PASSWORD }}
+      ORLU_TEST_SERVER_URL: ${{ matrix.url }}
+      ORLU_SERVER_VERSION: ${{ inputs.ORLU_SERVER_VERSION }}
+      ORLU_TEST_USER_NAME: ${{ inputs.ORLU_TEST_USER_NAME }}
+      ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD }}
       TYPE: ${{ inputs.run_type || 'PR' }}
       shard: ${{ matrix.shard }}
       tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.prepare-matrix.outputs.tsio-composite-identity, needs.prepare-matrix.outputs.tsio-total-reports-expected) }}
@@ -287,10 +287,10 @@ jobs:
     with:
       runs-on: ${{ matrix.runner }}
       DESKTOP_VERSION: ${{ inputs.version_name }}
-      MM_TEST_SERVER_URL: ${{ matrix.url }}
-      MM_SERVER_VERSION: ${{ inputs.MM_SERVER_VERSION }}
-      MM_TEST_USER_NAME: ${{ inputs.MM_TEST_USER_NAME }}
-      MM_TEST_PASSWORD: ${{ inputs.MM_TEST_PASSWORD }}
+      ORLU_TEST_SERVER_URL: ${{ matrix.url }}
+      ORLU_SERVER_VERSION: ${{ inputs.ORLU_SERVER_VERSION }}
+      ORLU_TEST_USER_NAME: ${{ inputs.ORLU_TEST_USER_NAME }}
+      ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD }}
       TYPE: ${{ inputs.run_type || 'PR' }}
       shard: ${{ matrix.shard }}
       tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.prepare-matrix.outputs.tsio-composite-identity, needs.prepare-matrix.outputs.tsio-total-reports-expected) }}
@@ -453,8 +453,8 @@ jobs:
           TSIO_POLL_DELAY_MS: 5000
           UPSTREAM_JOBS_SUCCEEDED: ${{ (needs.e2e-linux.result == 'success' || needs.e2e-linux.result == 'skipped') && (needs.e2e-macos.result == 'success' || needs.e2e-macos.result == 'skipped') && (needs.e2e-windows.result == 'success' || needs.e2e-windows.result == 'skipped') && (needs.e2e-policy-macos.result == 'success' || needs.e2e-policy-macos.result == 'skipped') && (needs.e2e-policy-windows.result == 'success' || needs.e2e-policy-windows.result == 'skipped') }}
           PLATFORMS: ${{ needs.prepare-matrix.outputs.platforms }}
-          # PR → MM_DESKTOP_E2E_WEBHOOK_URL; master → MM_E2E_MASTER_HEALTH_WEBHOOK_URL;
-          # CMT/RC uses MM_E2E_RELEASE_WEBHOOK_URL (compatibility-matrix-testing.yml).
+          # PR → ORLU_DESKTOP_E2E_WEBHOOK_URL; master → ORLU_E2E_MASTER_HEALTH_WEBHOOK_URL;
+          # CMT/RC uses ORLU_E2E_RELEASE_WEBHOOK_URL (compatibility-matrix-testing.yml).
           # Routing is by compositeIdentity.name in cmt-channel-notify.js.
           ORLU_E2E_WEBHOOK_URL: ${{ secrets.MM_DESKTOP_E2E_WEBHOOK_URL }}
           ORLU_MASTER_HEALTH_WEBHOOK_URL: ${{ secrets.MM_E2E_MASTER_HEALTH_WEBHOOK_URL }}
@@ -560,9 +560,9 @@ jobs:
       platform: macos
       runs-on: macos-26
       DESKTOP_VERSION: ${{ inputs.version_name }}
-      MM_SERVER_VERSION: ${{ inputs.MM_SERVER_VERSION }}
-      MM_TEST_USER_NAME: ${{ inputs.MM_TEST_USER_NAME }}
-      MM_TEST_PASSWORD: ${{ inputs.MM_TEST_PASSWORD }}
+      ORLU_SERVER_VERSION: ${{ inputs.ORLU_SERVER_VERSION }}
+      ORLU_TEST_USER_NAME: ${{ inputs.ORLU_TEST_USER_NAME }}
+      ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD }}
       instance_details: ${{ inputs.instance_details }}
       tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.prepare-matrix.outputs.tsio-composite-identity, needs.prepare-matrix.outputs.tsio-total-reports-expected) }}
     secrets: inherit
@@ -585,9 +585,9 @@ jobs:
       # Visual Studio 18 / "2026", which current node-gyp doesn't recognise.
       runs-on: windows-2022
       DESKTOP_VERSION: ${{ inputs.version_name }}
-      MM_SERVER_VERSION: ${{ inputs.MM_SERVER_VERSION }}
-      MM_TEST_USER_NAME: ${{ inputs.MM_TEST_USER_NAME }}
-      MM_TEST_PASSWORD: ${{ inputs.MM_TEST_PASSWORD }}
+      ORLU_SERVER_VERSION: ${{ inputs.ORLU_SERVER_VERSION }}
+      ORLU_TEST_USER_NAME: ${{ inputs.ORLU_TEST_USER_NAME }}
+      ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD }}
       instance_details: ${{ inputs.instance_details }}
       tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.prepare-matrix.outputs.tsio-composite-identity, needs.prepare-matrix.outputs.tsio-total-reports-expected) }}
     secrets: inherit

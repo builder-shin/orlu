@@ -124,7 +124,7 @@ export default class GroupsList extends React.PureComponent<Props, State> {
 
     public linkSelectedGroups() {
         for (const group of this.props.groups) {
-            if (this.state.checked[group.primary_key] && !group.mattermost_group_id) {
+            if (this.state.checked[group.primary_key] && !group.orlu_group_id) {
                 this.props.actions.link(group.primary_key);
             }
         }
@@ -132,7 +132,7 @@ export default class GroupsList extends React.PureComponent<Props, State> {
 
     public unlinkSelectedGroups() {
         for (const group of this.props.groups) {
-            if (this.state.checked[group.primary_key] && group.mattermost_group_id) {
+            if (this.state.checked[group.primary_key] && group.orlu_group_id) {
                 this.props.actions.unlink(group.primary_key);
             }
         }
@@ -142,7 +142,7 @@ export default class GroupsList extends React.PureComponent<Props, State> {
         let hasSelectedLinked = false;
         for (const group of this.props.groups) {
             if (this.state.checked[group.primary_key]) {
-                if (!group.mattermost_group_id) {
+                if (!group.orlu_group_id) {
                     return 'link';
                 }
                 hasSelectedLinked = true;
@@ -262,7 +262,7 @@ export default class GroupsList extends React.PureComponent<Props, State> {
                     key={item.primary_key}
                     primary_key={item.primary_key}
                     name={item.name}
-                    mattermost_group_id={item.mattermost_group_id}
+                    orlu_group_id={item.orlu_group_id}
                     has_syncables={item.has_syncables}
                     failed={item.failed}
                     checked={Boolean(this.state.checked[item.primary_key])}

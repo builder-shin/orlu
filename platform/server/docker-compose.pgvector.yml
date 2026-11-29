@@ -1,5 +1,5 @@
 # Override file to use pgvector/pgvector image instead of standard postgres
-# This file is used when MM_USE_PGVECTOR=true is set
+# This file is used when ORLU_USE_PGVECTOR=true is set
 services:
   postgres:
     # Override the postgres image to use pgvector

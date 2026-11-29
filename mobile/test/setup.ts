@@ -27,7 +27,7 @@ jest.mock('expo-application', () => {
         nativeApplicationVersion: '0.0.0',
         nativeBuildVersion: '0',
         applicationName: 'Mattermost',
-        applicationId: 'com.mattermost.rnbeta',
+        applicationId: 'com.orlu.rnbeta',
     };
 });
 
@@ -45,7 +45,7 @@ jest.mock('expo-device', () => {
         deviceName: 'Device',
         osName: 'Test',
         osVersion: '0.0.0',
-        applicationId: 'com.mattermost.rnbeta',
+        applicationId: 'com.orlu.rnbeta',
         isRootedExperimentalAsync: jest.fn().mockResolvedValue(false),
     };
 });
@@ -78,7 +78,7 @@ jest.mock('expo-file-system', () => {
 jest.mock('expo-web-browser', () => ({
     openAuthSessionAsync: jest.fn().mockResolvedValue(({
         type: 'success',
-        url: 'mmauthbeta://callback?MMAUTHTOKEN=123&MMCSRF=456',
+        url: 'mmauthbeta://callback?ORLUAUTHTOKEN=123&ORLUCSRF=456',
     })),
 }));
 
@@ -249,7 +249,7 @@ jest.doMock('react-native', () => {
         },
         RNUtils: {
             getConstants: () => ({
-                appGroupIdentifier: 'group.mattermost.rnbeta',
+                appGroupIdentifier: 'group.com.orlu.rnbeta',
                 appGroupSharedDirectory: {
                     sharedDirectory: '',
                     databasePath: '',
@@ -497,7 +497,7 @@ jest.mock('@preeternal/react-native-cookie-manager', () => ({
     clearAll: jest.fn(),
     get: () => Promise.resolve(({
         res: {
-            MMCSRF: {
+            ORLUCSRF: {
                 value: 'the cookie',
             },
         },

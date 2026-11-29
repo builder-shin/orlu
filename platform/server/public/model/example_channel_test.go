@@ -14,8 +14,8 @@ import (
 )
 
 func ExampleClient4_CreateChannel() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channel, _, err := client.CreateChannel(context.Background(), &model.Channel{
 		Name:        "channel_name",
@@ -31,8 +31,8 @@ func ExampleClient4_CreateChannel() {
 }
 
 func ExampleClient4_CreateDirectChannel() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	userID1 := "user_id_1"
 	userID2 := "user_id_2"
@@ -45,8 +45,8 @@ func ExampleClient4_CreateDirectChannel() {
 }
 
 func ExampleClient4_CreateGroupChannel() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	userIDs := []string{"user_id_1", "user_id_2", "user_id_3"}
 	channel, _, err := client.CreateGroupChannel(context.Background(), userIDs)
@@ -58,8 +58,8 @@ func ExampleClient4_CreateGroupChannel() {
 }
 
 func ExampleClient4_SearchGroupChannels() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channels, _, err := client.SearchGroupChannels(context.Background(), &model.ChannelSearch{
 		Term: "member username",
@@ -71,8 +71,8 @@ func ExampleClient4_SearchGroupChannels() {
 }
 
 func ExampleClient4_GetPublicChannelsByIdsForTeam() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	teamId := "team_id"
 	channelIds := []string{"channel_id_1", "channel_id_2"}
@@ -85,8 +85,8 @@ func ExampleClient4_GetPublicChannelsByIdsForTeam() {
 }
 
 func ExampleClient4_GetChannelMembersTimezones() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	memberTimezones, _, err := client.GetChannelMembersTimezones(context.Background(), channelId)
@@ -98,8 +98,8 @@ func ExampleClient4_GetChannelMembersTimezones() {
 }
 
 func ExampleClient4_GetChannel() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	channel, _, err := client.GetChannel(context.Background(), channelId)
@@ -111,8 +111,8 @@ func ExampleClient4_GetChannel() {
 }
 
 func ExampleClient4_UpdateChannel() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channel, _, err := client.UpdateChannel(context.Background(), &model.Channel{
 		Id:          "channel_id",
@@ -128,8 +128,8 @@ func ExampleClient4_UpdateChannel() {
 }
 
 func ExampleClient4_DeleteChannel() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	_, err := client.DeleteChannel(context.Background(), channelId)
@@ -139,8 +139,8 @@ func ExampleClient4_DeleteChannel() {
 }
 
 func ExampleClient4_PatchChannel() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	patch := &model.ChannelPatch{
@@ -157,8 +157,8 @@ func ExampleClient4_PatchChannel() {
 }
 
 func ExampleClient4_UpdateChannelPrivacy() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 
@@ -174,8 +174,8 @@ func ExampleClient4_UpdateChannelPrivacy() {
 }
 
 func ExampleClient4_GetChannelStats() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	etag := ""
@@ -189,8 +189,8 @@ func ExampleClient4_GetChannelStats() {
 }
 
 func ExampleClient4_GetPinnedPosts() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	etag := ""
@@ -203,8 +203,8 @@ func ExampleClient4_GetPinnedPosts() {
 }
 
 func ExampleClient4_GetPublicChannelsForTeam() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	teamId := "team_id"
 	page := 0
@@ -219,8 +219,8 @@ func ExampleClient4_GetPublicChannelsForTeam() {
 }
 
 func ExampleClient4_GetPrivateChannelsForTeam() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	teamId := "team_id"
 	page := 0
@@ -235,8 +235,8 @@ func ExampleClient4_GetPrivateChannelsForTeam() {
 }
 
 func ExampleClient4_SearchChannels() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	teamId := "team_id"
 	searchTerm := "search"
@@ -251,8 +251,8 @@ func ExampleClient4_SearchChannels() {
 }
 
 func ExampleClient4_GetChannelByName() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelName := "channel_name"
 	teamId := "team_id"
@@ -266,8 +266,8 @@ func ExampleClient4_GetChannelByName() {
 }
 
 func ExampleClient4_GetChannelByNameForTeamName() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelName := "channel_name"
 	teamName := "team_name"
@@ -281,8 +281,8 @@ func ExampleClient4_GetChannelByNameForTeamName() {
 }
 
 func ExampleClient4_GetChannelMembers() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	page := 0
@@ -297,8 +297,8 @@ func ExampleClient4_GetChannelMembers() {
 }
 
 func ExampleClient4_AddChannelMember() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	userId := "user_id"
@@ -317,8 +317,8 @@ func ExampleClient4_AddChannelMember() {
 }
 
 func ExampleClient4_GetChannelMembersByIds() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	usersIds := []string{"user_id_1", "user_id_2"}
@@ -331,8 +331,8 @@ func ExampleClient4_GetChannelMembersByIds() {
 }
 
 func ExampleClient4_GetChannelMember() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	userId := "user_id"
@@ -346,8 +346,8 @@ func ExampleClient4_GetChannelMember() {
 }
 
 func ExampleClient4_RemoveUserFromChannel() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	userId := "user_id"
@@ -358,8 +358,8 @@ func ExampleClient4_RemoveUserFromChannel() {
 }
 
 func ExampleClient4_UpdateChannelRoles() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	userId := "user_id"
@@ -371,8 +371,8 @@ func ExampleClient4_UpdateChannelRoles() {
 }
 
 func ExampleClient4_UpdateChannelNotifyProps() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	userId := "user_id"
@@ -388,8 +388,8 @@ func ExampleClient4_UpdateChannelNotifyProps() {
 }
 
 func ExampleClient4_ViewChannel() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	prevChannelId := "prev_channel_id"
@@ -405,8 +405,8 @@ func ExampleClient4_ViewChannel() {
 }
 
 func ExampleClient4_GetChannelMembersForUser() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	userId := "user_id"
 	teamId := "team_id"
@@ -420,8 +420,8 @@ func ExampleClient4_GetChannelMembersForUser() {
 }
 
 func ExampleClient4_GetChannelsForTeamForUser() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	userId := "user_id"
 	teamId := "team_id"
@@ -436,8 +436,8 @@ func ExampleClient4_GetChannelsForTeamForUser() {
 }
 
 func ExampleClient4_GetChannelsForUserWithLastDeleteAt() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	userId := "user_id"
 	lastDeleteAt := 0
@@ -450,8 +450,8 @@ func ExampleClient4_GetChannelsForUserWithLastDeleteAt() {
 }
 
 func ExampleClient4_GetChannelUnread() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelId := "channel_id"
 	userId := "user_id"
@@ -464,8 +464,8 @@ func ExampleClient4_GetChannelUnread() {
 }
 
 func ExampleClient4_UpdateChannelScheme() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelID := "channel_id"
 	schemeID := "scheme_id"
@@ -476,8 +476,8 @@ func ExampleClient4_UpdateChannelScheme() {
 }
 
 func ExampleClient4_GetDirectOrGroupMessageMembersCommonTeams() {
-	client := model.NewAPIv4Client(os.Getenv("MM_SERVICESETTINGS_SITEURL"))
-	client.SetToken(os.Getenv("MM_AUTHTOKEN"))
+	client := model.NewAPIv4Client(os.Getenv("ORLU_SERVICESETTINGS_SITEURL"))
+	client.SetToken(os.Getenv("ORLU_AUTHTOKEN"))
 
 	channelID := "dm_or_gm_channel_id"
 	teams, _, err := client.GetDirectOrGroupMessageMembersCommonTeams(context.Background(), channelID)

@@ -14,7 +14,7 @@
 ENABLED_DOCKER_SERVICES ?= postgres inbucket redis prometheus grafana loki otel-collector
 
 # Disable entirely the use of docker
-MM_NO_DOCKER ?= false
+ORLU_NO_DOCKER ?= false
 
 # Run the server in the background
 RUN_SERVER_IN_BACKGROUND ?= true
@@ -25,7 +25,7 @@ RUN_SERVER_IN_BACKGROUND ?= true
 LDAP_DATA ?= test
 
 # Mock the CWS.
-MM_ENABLE_CWS_MOCK ?= false
+ORLU_ENABLE_CWS_MOCK ?= false
 
 # Skip running setup-go-work automatically.
 # IGNORE_GO_WORK_IF_EXISTS is supported for backwards compatibility.

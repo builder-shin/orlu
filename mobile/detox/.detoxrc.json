@@ -8,11 +8,11 @@
   "apps": {
     "ios.debug": {
       "type": "ios.app",
-      "binaryPath": "../mobile-artifacts/Mattermost.app"
+      "binaryPath": "../mobile-artifacts/Orlu.app"
     },
     "ios.release": {
       "type": "ios.app",
-      "binaryPath": "../ios/Build/Products/Release-iphonesimulator/Mattermost.app",
+      "binaryPath": "../ios/Build/Products/Release-iphonesimulator/Orlu.app",
       "build": "cd .. && npm run build:ios-sim && cd detox"
     },
     "android.debug": {
@@ -33,7 +33,7 @@
         "type": "iPhone 17 Pro"
       },
       "environment": {
-        "MM_FEATUREFLAGS_InteractiveDialogAppsForm": "true"
+        "ORLU_FEATUREFLAGS_InteractiveDialogAppsForm": "true"
       }
     },
     "ios.ipad": {
@@ -42,7 +42,7 @@
         "type": "iPad Pro 13-inch (M5)"
       },
       "environment": {
-        "MM_FEATUREFLAGS_InteractiveDialogAppsForm": "true"
+        "ORLU_FEATUREFLAGS_InteractiveDialogAppsForm": "true"
       }
     },
     "android.emulator": {
@@ -51,7 +51,7 @@
         "avdName": "detox_pixel_8_api_35"
       },
       "environment": {
-        "MM_FEATUREFLAGS_InteractiveDialogAppsForm": "true"
+        "ORLU_FEATUREFLAGS_InteractiveDialogAppsForm": "true"
       }
     }
   },

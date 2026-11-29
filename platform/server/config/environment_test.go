@@ -36,7 +36,7 @@ func TestRemoveEnvOverrides(t *testing.T) {
 				*in.ServiceSettings.TLSMinVer = "1.4"
 			}),
 			env: map[string]string{
-				"MM_SERVICESETTINGS_TLSMINVER": "1.5",
+				"ORLU_SERVICESETTINGS_TLSMINVER": "1.5",
 			},
 			expectedConfig: modifiedDefault(func(in *model.Config) {
 				*in.ServiceSettings.TLSMinVer = "1.5"
@@ -48,7 +48,7 @@ func TestRemoveEnvOverrides(t *testing.T) {
 				in.FeatureFlags.TestFeature = "somevalue"
 			}),
 			env: map[string]string{
-				"MM_FEATUREFLAGS_TESTFEATURE": "correctvalue",
+				"ORLU_FEATUREFLAGS_TESTFEATURE": "correctvalue",
 			},
 			expectedConfig: modifiedDefault(func(in *model.Config) {
 				in.FeatureFlags.TestFeature = "correctvalue"
@@ -60,7 +60,7 @@ func TestRemoveEnvOverrides(t *testing.T) {
 				*in.ClusterSettings.GossipPort = 500
 			}),
 			env: map[string]string{
-				"MM_CLUSTERSETTINGS_GOSSIPPORT": "600",
+				"ORLU_CLUSTERSETTINGS_GOSSIPPORT": "600",
 			},
 			expectedConfig: modifiedDefault(func(in *model.Config) {
 				*in.ClusterSettings.GossipPort = 600
@@ -72,7 +72,7 @@ func TestRemoveEnvOverrides(t *testing.T) {
 				*in.ServiceSettings.TLSStrictTransportMaxAge = 500
 			}),
 			env: map[string]string{
-				"MM_SERVICESETTINGS_TLSSTRICTTRANSPORTMAXAGE": "4294967294",
+				"ORLU_SERVICESETTINGS_TLSSTRICTTRANSPORTMAXAGE": "4294967294",
 			},
 			expectedConfig: modifiedDefault(func(in *model.Config) {
 				*in.ServiceSettings.TLSStrictTransportMaxAge = 4294967294
@@ -84,7 +84,7 @@ func TestRemoveEnvOverrides(t *testing.T) {
 				*in.ClusterSettings.UseIPAddress = false
 			}),
 			env: map[string]string{
-				"MM_CLUSTERSETTINGS_USEIPADDRESS": "true",
+				"ORLU_CLUSTERSETTINGS_USEIPADDRESS": "true",
 			},
 			expectedConfig: modifiedDefault(func(in *model.Config) {
 				*in.ClusterSettings.UseIPAddress = true
@@ -96,7 +96,7 @@ func TestRemoveEnvOverrides(t *testing.T) {
 				in.SqlSettings.DataSourceReplicas = []string{"something"}
 			}),
 			env: map[string]string{
-				"MM_SQLSETTINGS_DATASOURCEREPLICAS": "otherthing alsothis",
+				"ORLU_SQLSETTINGS_DATASOURCEREPLICAS": "otherthing alsothis",
 			},
 			expectedConfig: modifiedDefault(func(in *model.Config) {
 				in.SqlSettings.DataSourceReplicas = []string{"otherthing", "alsothis"}
@@ -115,14 +115,14 @@ func TestRemoveEnvOverrides(t *testing.T) {
 			inputConfig: modifiedDefault(func(in *model.Config) {
 			}),
 			env: map[string]string{
-				"MM_SERVICESETTINGS":        "huh?",
-				"NOTMM":                     "huh?",
-				"MM_NOTEXIST":               "huh?",
-				"MM_NOTEXIST_MORE_AND_MORE": "huh?",
-				"MM_":                       "huh?",
-				"MM":                        "huh?",
-				"MM__":                      "huh?",
-				"_":                         "huh?",
+				"ORLU_SERVICESETTINGS":        "huh?",
+				"NOTORLU":                     "huh?",
+				"ORLU_NOTEXIST":               "huh?",
+				"ORLU_NOTEXIST_MORE_AND_MORE": "huh?",
+				"ORLU_":                       "huh?",
+				"ORLU":                        "huh?",
+				"ORLU__":                      "huh?",
+				"_":                           "huh?",
 			},
 			expectedConfig: modifiedDefault(func(in *model.Config) {
 			}),

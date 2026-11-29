@@ -7,10 +7,10 @@ export function getBrowserInfo() {
     let browser = 'Unknown';
     let browserVersion = 'Unknown';
 
-    // Check if it's Mattermost Desktop App first
-    if (userAgent.includes('mattermost')) {
+    // Check if it's the orlu Desktop App first
+    if (userAgent.includes('orlu/')) {
         browser = 'orlu Desktop App';
-        const match = userAgent.match(/mattermost\/(\d+(\.\d+)*)/i);
+        const match = userAgent.match(/orlu\/(\d+(\.\d+)*)/i);
 
         if (match && match[1]) {
             browserVersion = match[1];
@@ -59,15 +59,14 @@ export function getBrowserInfo() {
     return {browser, browserVersion};
 }
 
-// orlu 데스크톱 앱은 "Orlu/<버전>"을 보낸다. 이름을 바꾸기 전에 설치한 앱은 "Mattermost/<버전>"을 보내므로 둘 다 받는다.
 export function isDesktopApp(): boolean {
     const userAgent = window.navigator.userAgent;
-    return (userAgent.indexOf('Orlu/') !== -1 || userAgent.indexOf('Mattermost') !== -1) && userAgent.indexOf('Electron') !== -1;
+    return userAgent.indexOf('Orlu/') !== -1 && userAgent.indexOf('Electron') !== -1;
 }
 
 export function getDesktopVersion(): string {
     // use if the value window.desktop.version is not set yet
-    const regex = /(?:Orlu|Mattermost)\/(\d+\.\d+\.\d+)/gm;
+    const regex = /Orlu\/(\d+\.\d+\.\d+)/gm;
     const match = regex.exec(window.navigator.appVersion)?.[1] || '';
     return match;
 }

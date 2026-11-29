@@ -6,7 +6,7 @@
 //
 // Usage:
 //
-//	go run . --license /path/to/license.mattermost-license
+//	go run . --license /path/to/license.orlu-license
 //	go run . --server-a http://already:9065 --server-b http://running:9066 --manage=false
 package main
 

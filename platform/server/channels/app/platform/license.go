@@ -23,7 +23,7 @@ import (
 )
 
 const (
-	LicenseEnv = "MM_LICENSE"
+	LicenseEnv = "ORLU_LICENSE"
 )
 
 // JWTClaims custom JWT claims with the needed information for the

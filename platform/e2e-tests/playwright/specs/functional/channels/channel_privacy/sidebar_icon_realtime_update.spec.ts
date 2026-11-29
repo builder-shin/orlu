@@ -57,7 +57,7 @@ test(
         await expect(sidebarItem.locator('.icon-globe')).toBeVisible();
         await expect(sidebarItem.locator('.icon-lock-outline')).not.toBeVisible();
 
-        // # Convert channel to private via admin API (simulates mmctl)
+        // # Convert channel to private via admin API (simulates orluctl)
         await adminClient.updateChannelPrivacy(channel.id, 'P');
 
         // * Verify sidebar icon updates to lock without page refresh
@@ -96,7 +96,7 @@ test(
         await expect(sidebarItem.locator('.icon-lock-outline')).toBeVisible();
         await expect(sidebarItem.locator('.icon-globe')).not.toBeVisible();
 
-        // # Convert channel to public via admin API (simulates mmctl)
+        // # Convert channel to public via admin API (simulates orluctl)
         await adminClient.updateChannelPrivacy(channel.id, 'O');
 
         // * Verify sidebar icon updates to globe without page refresh

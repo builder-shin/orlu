@@ -108,8 +108,8 @@ func TestMakeWorkerTeamAndChannelNameMapping(t *testing.T) {
 		require.True(t, app.receivedOpts.CreateArchive)
 	})
 
-	// The job-data key is a bare string shared with mmctl (see the --include-custom-emoji
-	// flag in cmd/mmctl/commands/export.go); a typo on either side would silently
+	// The job-data key is a bare string shared with orluctl (see the --include-custom-emoji
+	// flag in cmd/orluctl/commands/export.go); a typo on either side would silently
 	// disable the only way to get emoji into a scoped export.
 	t.Run("include_custom_emoji is mapped into opts", func(t *testing.T) {
 		jobServer, mockStore := makeTestJobServer(t)

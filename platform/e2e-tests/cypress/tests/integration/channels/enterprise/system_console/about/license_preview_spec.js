@@ -174,7 +174,7 @@ function selectLicenseFile() {
     cy.get('[data-testid="EnterpriseEditionLeftPanel"] input[type="file"]').
         selectFile({
             contents: Cypress.Buffer.from('dummy-license-content'),
-            fileName: 'test-license.mattermost-license',
+            fileName: 'test-license.orlu-license',
         }, {force: true});
 }
 

@@ -12,17 +12,17 @@ import (
 type OrluFeature string
 
 const (
-	PaidFeatureGuestAccounts                = OrluFeature("mattermost.feature.guest_accounts")
-	PaidFeatureCustomUsergroups             = OrluFeature("mattermost.feature.custom_user_groups")
-	PaidFeatureCreateMultipleTeams          = OrluFeature("mattermost.feature.create_multiple_teams")
-	PaidFeatureStartcall                    = OrluFeature("mattermost.feature.start_call")
-	PaidFeaturePlaybooksRetrospective       = OrluFeature("mattermost.feature.playbooks_retro")
-	PaidFeatureUnlimitedMessages            = OrluFeature("mattermost.feature.unlimited_messages")
-	PaidFeatureUnlimitedFileStorage         = OrluFeature("mattermost.feature.unlimited_file_storage")
-	PaidFeatureAllProfessionalfeatures      = OrluFeature("mattermost.feature.all_professional")
-	PaidFeatureAllEnterprisefeatures        = OrluFeature("mattermost.feature.all_enterprise")
-	UpgradeDowngradedWorkspace              = OrluFeature("mattermost.feature.upgrade_downgraded_workspace")
-	PaidFeatureHighlightWithoutNotification = OrluFeature("mattermost.feature.highlight_without_notification")
+	PaidFeatureGuestAccounts                = OrluFeature("orlu.feature.guest_accounts")
+	PaidFeatureCustomUsergroups             = OrluFeature("orlu.feature.custom_user_groups")
+	PaidFeatureCreateMultipleTeams          = OrluFeature("orlu.feature.create_multiple_teams")
+	PaidFeatureStartcall                    = OrluFeature("orlu.feature.start_call")
+	PaidFeaturePlaybooksRetrospective       = OrluFeature("orlu.feature.playbooks_retro")
+	PaidFeatureUnlimitedMessages            = OrluFeature("orlu.feature.unlimited_messages")
+	PaidFeatureUnlimitedFileStorage         = OrluFeature("orlu.feature.unlimited_file_storage")
+	PaidFeatureAllProfessionalfeatures      = OrluFeature("orlu.feature.all_professional")
+	PaidFeatureAllEnterprisefeatures        = OrluFeature("orlu.feature.all_enterprise")
+	UpgradeDowngradedWorkspace              = OrluFeature("orlu.feature.upgrade_downgraded_workspace")
+	PaidFeatureHighlightWithoutNotification = OrluFeature("orlu.feature.highlight_without_notification")
 )
 
 var validSKUs = map[string]struct{}{

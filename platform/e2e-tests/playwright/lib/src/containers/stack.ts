@@ -353,7 +353,7 @@ export function bootEnvMatches(env: Record<string, string>): boolean {
 /**
  * Stops the current Orlu container and starts a fresh one with additional env merged in —
  * used for settings like FileSettings.DriverName, ElasticsearchSettings.Backend, or
- * MM_FEATUREFLAGS_* which are never re-read from a running server, so patchConfig alone can't
+ * ORLU_FEATUREFLAGS_* which are never re-read from a running server, so patchConfig alone can't
  * change them.
  *
  * Safe to call from a Playwright worker process, unlike startStack()/stopStack(): it works from
@@ -668,16 +668,16 @@ function logStackStarted(stack: StartedStack): void {
 }
 
 const SENSITIVE_SERVER_ENV_KEYS = new Set([
-    'MM_LICENSE',
-    'MM_FILESETTINGS_AMAZONS3SECRETACCESSKEY',
-    'MM_FILESETTINGS_AZUREACCESSKEY',
+    'ORLU_LICENSE',
+    'ORLU_FILESETTINGS_AMAZONS3SECRETACCESSKEY',
+    'ORLU_FILESETTINGS_AZUREACCESSKEY',
 ]);
 
 function redactServerEnvValue(key: string, value: string): string {
     if (SENSITIVE_SERVER_ENV_KEYS.has(key)) {
         return '***';
     }
-    if (key === 'MM_SQLSETTINGS_DATASOURCE') {
+    if (key === 'ORLU_SQLSETTINGS_DATASOURCE') {
         return value.replace(/:([^:@/]+)@/, ':***@');
     }
     return value;
@@ -765,7 +765,7 @@ function applyResolvedConfig(stack: StartedStack): void {
             testConfig.baseURL = `${testConfig.nginxUrl}${SUBPATH_DEFAULT}`;
             testConfig.bootEnvOverrides = {
                 ...testConfig.bootEnvOverrides,
-                MM_SERVICESETTINGS_SITEURL: testConfig.subpathSiteURL,
+                ORLU_SERVICESETTINGS_SITEURL: testConfig.subpathSiteURL,
             };
             if (testConfig.sslServer) {
                 // baseGlobalSetup() makes its own HTTPS calls right after this.

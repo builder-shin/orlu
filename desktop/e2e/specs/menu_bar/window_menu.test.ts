@@ -305,8 +305,8 @@ async function navigateToSecondAndThirdTabs(serverName: string, expectedIds: num
 
 test.describe('Menu/window_menu', () => {
     test.beforeAll(async () => {
-        if (!process.env.MM_TEST_SERVER_URL) {
-            test.skip(true, 'MM_TEST_SERVER_URL required');
+        if (!process.env.ORLU_TEST_SERVER_URL) {
+            test.skip(true, 'ORLU_TEST_SERVER_URL required');
             return;
         }
 

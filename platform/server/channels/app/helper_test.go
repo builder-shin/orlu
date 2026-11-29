@@ -71,7 +71,7 @@ func setupTestHelper(dbStore store.Store, sqlStore *sqlstore.SqlStore, sqlSettin
 	*memoryConfig.LogSettings.EnableSentry = false // disable error reporting during tests
 
 	// Check for environment variable override for console log level (useful for debugging tests)
-	consoleLevel := os.Getenv("MM_LOGSETTINGS_CONSOLELEVEL")
+	consoleLevel := os.Getenv("ORLU_LOGSETTINGS_CONSOLELEVEL")
 	if consoleLevel == "" {
 		consoleLevel = mlog.LvlDebug.Name
 	}
@@ -79,7 +79,7 @@ func setupTestHelper(dbStore store.Store, sqlStore *sqlstore.SqlStore, sqlSettin
 
 	*memoryConfig.AnnouncementSettings.AdminNoticesEnabled = false
 	*memoryConfig.AnnouncementSettings.UserNoticesEnabled = false
-	// Use a subdirectory within the logging root (from MM_LOG_PATH or default)
+	// Use a subdirectory within the logging root (from ORLU_LOG_PATH or default)
 	// to ensure the path is within the allowed logging root for security validation.
 	// Each test gets its own subdirectory based on the tempWorkspace name for isolation.
 	testLogsDir := filepath.Join(config.GetLogRootPath(), filepath.Base(tempWorkspace))

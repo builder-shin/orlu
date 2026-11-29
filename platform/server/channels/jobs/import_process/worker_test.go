@@ -163,7 +163,7 @@ func TestMakeWorkerLocalModeOptsMapping(t *testing.T) {
 		require.False(t, app.removeFileCalled, "local_mode imports must not delete the source file")
 	})
 
-	// The job-data key is the only thing tying the mmctl flag to the importer. A
+	// The job-data key is the only thing tying the orluctl flag to the importer. A
 	// typo here would silently drop the operator's choice, and a scoped import
 	// would then fail with "choice required" despite the flag having been passed.
 	t.Run("imported_users maps both values", func(t *testing.T) {

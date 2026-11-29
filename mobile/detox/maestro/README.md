@@ -92,7 +92,7 @@ export ADMIN_PASSWORD="..."
 export TEST_USER_EMAIL="testuser@example.com"
 export TEST_USER_PASSWORD="User1234!"
 export TEST_CHANNEL_NAME="town-square"
-export MAESTRO_APP_ID="com.mattermost.rnbeta"   # optional, defaults to rnbeta
+export MAESTRO_APP_ID="com.orlu.rnbeta"   # optional, defaults to rnbeta
 ```
 
 ### 4. Build and install the app
@@ -114,7 +114,7 @@ after placing the `.app` under `mobile-artifacts/`:
 echo "RUNNING_E2E=true" > .env
 # Build release sim .app (same as CI build-ios-simulator job):
 cd fastlane && bundle exec fastlane ios simulator --env ios.simulator && cd ..
-unzip -o Mattermost-simulator-*.app.zip -d mobile-artifacts/
+unzip -o Orlu-simulator-*.app.zip -d mobile-artifacts/
 
 DEVICE_NAME="iPhone 17 Pro" DEVICE_OS_VERSION="iOS 26.2" \
   bash detox/scripts/preboot_ios_simulator.sh
@@ -192,7 +192,7 @@ source detox/maestro/.maestro-test-env.sh
 # 2. Build + boot simulator (CI-parity)
 echo "RUNNING_E2E=true" > .env
 cd fastlane && bundle exec fastlane ios simulator --env ios.simulator && cd ..
-unzip -o Mattermost-simulator-*.app.zip -d mobile-artifacts/
+unzip -o Orlu-simulator-*.app.zip -d mobile-artifacts/
 DEVICE_NAME="iPhone 17 Pro" DEVICE_OS_VERSION="iOS 26.2" \
   bash detox/scripts/preboot_ios_simulator.sh
 
@@ -257,8 +257,8 @@ parallel release build (see `.github/actions/build-android-maestro-apk`).
 ```bash
 echo "RUNNING_E2E=true" > .env
 cd fastlane && bundle exec fastlane ios simulator --env ios.simulator
-# Produces Mattermost-simulator-*.app.zip in repo root; unzip to mobile-artifacts/
-unzip -o Mattermost-simulator-*.app.zip -d mobile-artifacts/
+# Produces Orlu-simulator-*.app.zip in repo root; unzip to mobile-artifacts/
+unzip -o Orlu-simulator-*.app.zip -d mobile-artifacts/
 DEVICE_NAME="iPhone 17 Pro" DEVICE_OS_VERSION="iOS 26.2" \
   bash detox/scripts/preboot_ios_simulator.sh
 ```
@@ -375,7 +375,7 @@ appId: ${MAESTRO_APP_ID}
 | `TEST_USER_EMAIL` | — | Test user email for login |
 | `TEST_USER_PASSWORD` | — | Test user password for login |
 | `TEST_CHANNEL_NAME` | — | Channel name to navigate to |
-| `MAESTRO_APP_ID` | `com.mattermost.rnbeta` | iOS bundle ID or Android package |
+| `MAESTRO_APP_ID` | `com.orlu.rnbeta` | iOS bundle ID or Android package |
 | `SYNC_TOKEN` | random 8-char string | Unique token for multi-device sync |
 | `DEVICE_A_UDID` | — | UDID of first device (multi-device only) |
 | `DEVICE_B_UDID` | — | UDID of second device (multi-device only) |

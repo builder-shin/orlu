@@ -58,8 +58,8 @@ test.describe('mattermost/cmd_m', () => {
         'MM-T126 Windows Ctrl+M in post textbox reaches textbox without minimizing',
         {tag: ['@P2', '@win32']},
         async ({electronApp, serverMap}) => {
-            if (!process.env.MM_TEST_SERVER_URL) {
-                test.skip(true, 'MM_TEST_SERVER_URL required');
+            if (!process.env.ORLU_TEST_SERVER_URL) {
+                test.skip(true, 'ORLU_TEST_SERVER_URL required');
                 return;
             }
 
@@ -87,8 +87,8 @@ test.describe('mattermost/cmd_m', () => {
         'MM-T126 macOS Cmd+M in post textbox minimizes without sending',
         {tag: ['@P2', '@darwin']},
         async ({electronApp, mainWindow, serverMap}) => {
-            if (!process.env.MM_TEST_SERVER_URL) {
-                test.skip(true, 'MM_TEST_SERVER_URL required');
+            if (!process.env.ORLU_TEST_SERVER_URL) {
+                test.skip(true, 'ORLU_TEST_SERVER_URL required');
                 return;
             }
 
@@ -142,8 +142,8 @@ test.describe('mattermost/cmd_m', () => {
         'MM-T126 Linux Ctrl+M in post textbox must not send from the post textbox',
         {tag: ['@P2', '@linux']},
         async ({serverMap}) => {
-            if (!process.env.MM_TEST_SERVER_URL) {
-                test.skip(true, 'MM_TEST_SERVER_URL required');
+            if (!process.env.ORLU_TEST_SERVER_URL) {
+                test.skip(true, 'ORLU_TEST_SERVER_URL required');
                 return;
             }
 

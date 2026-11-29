@@ -50,27 +50,27 @@ func TestMloggerConfigFromAuditConfig(t *testing.T) {
 }
 
 func TestGetLogRootPath(t *testing.T) {
-	t.Run("returns MM_LOG_PATH when set", func(t *testing.T) {
-		// Create a temp directory to use as MM_LOG_PATH
+	t.Run("returns ORLU_LOG_PATH when set", func(t *testing.T) {
+		// Create a temp directory to use as ORLU_LOG_PATH
 		dir, err := os.MkdirTemp("", "logroot")
 		require.NoError(t, err)
 		t.Cleanup(func() {
 			os.RemoveAll(dir)
 		})
 
-		t.Setenv("MM_LOG_PATH", dir)
+		t.Setenv("ORLU_LOG_PATH", dir)
 
 		result := GetLogRootPath()
 		absDir, _ := filepath.Abs(dir)
 		assert.Equal(t, absDir, result)
 	})
 
-	t.Run("finds logs directory relative to binary when MM_LOG_PATH not set", func(t *testing.T) {
-		// When MM_LOG_PATH is not set, GetLogRootPath falls back to FindDir("logs"),
+	t.Run("finds logs directory relative to binary when ORLU_LOG_PATH not set", func(t *testing.T) {
+		// When ORLU_LOG_PATH is not set, GetLogRootPath falls back to FindDir("logs"),
 		// which searches for a "logs" directory relative to the working directory
 		// and the binary location. Create a logs directory relative to the test
 		// binary to verify this behavior.
-		t.Setenv("MM_LOG_PATH", "")
+		t.Setenv("ORLU_LOG_PATH", "")
 
 		// Get the test binary location
 		exe, err := os.Executable()
@@ -744,7 +744,7 @@ func TestManagedDirs(t *testing.T) {
 }
 
 func TestValidateLogPathsManagedDirs(t *testing.T) {
-	// root is wide, like MM_LOG_PATH=/opt, and contains the plugin directory
+	// root is wide, like ORLU_LOG_PATH=/opt, and contains the plugin directory
 	root := t.TempDir()
 	pluginDir := filepath.Join(root, "mattermost", "plugins")
 	logDir := filepath.Join(root, "mattermost", "logs")
@@ -777,7 +777,7 @@ func TestValidateLogPathsManagedDirs(t *testing.T) {
 
 	t.Run("target outside managed directories is accepted", func(t *testing.T) {
 		cfg := cfgWith(pluginDir)
-		cfg.LogSettings.AdvancedLoggingJSON = fileTargetJSON(filepath.Join(logDir, "mattermost.log"))
+		cfg.LogSettings.AdvancedLoggingJSON = fileTargetJSON(filepath.Join(logDir, "orlu.log"))
 		assert.NoError(t, ValidateLogPaths(cfg, nil, root))
 	})
 
@@ -908,13 +908,13 @@ func TestValidateLogFilePathSymlinkResolution(t *testing.T) {
 		linkedRoot := filepath.Join(base, "linked-logs")
 		require.NoError(t, os.Symlink(realRoot, linkedRoot))
 
-		logFile := filepath.Join(realRoot, "mattermost.log")
+		logFile := filepath.Join(realRoot, "orlu.log")
 		require.NoError(t, os.WriteFile(logFile, []byte("ok"), 0600))
 
 		// the root is reached through the symlink, the file through the real path
 		assert.NoError(t, ValidateLogFilePath(logFile, linkedRoot))
 		// ...and the other way around
-		assert.NoError(t, ValidateLogFilePath(filepath.Join(linkedRoot, "mattermost.log"), realRoot))
+		assert.NoError(t, ValidateLogFilePath(filepath.Join(linkedRoot, "orlu.log"), realRoot))
 	})
 
 	t.Run("rejects a not-yet-created file whose parent symlinks out of the root", func(t *testing.T) {

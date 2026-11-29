@@ -101,7 +101,7 @@ function createUsersProcess(team: {id: string}, channel: {id: string}, times: nu
 
 function userGroupsNotification() {
     cy.get('#product_switch_menu').click().then((() => {
-        cy.get('#mattermost_feature_custom_user_groups-restricted-indicator').click();
+        cy.get('#orlu_feature_custom_user_groups-restricted-indicator').click();
     }));
 
     cy.get('#FeatureRestrictedModal').should('exist');
@@ -117,7 +117,7 @@ function creatNewTeamNotification() {
 
     // # Click on the lock button on Create a team menu item
     cy.get('#sidebarTeamMenu').within(() => {
-        cy.get('#mattermost_feature_create_multiple_teams-restricted-indicator').click();
+        cy.get('#orlu_feature_create_multiple_teams-restricted-indicator').click();
     });
 
     cy.get('#FeatureRestrictedModal').should('exist');
@@ -182,19 +182,19 @@ function triggerNotifications(url: string, trial = false, _failOnStatusCode = tr
 
 function mapFeatureIdToId(id: string) {
     switch (id) {
-    case 'mattermost.feature.custom_user_groups':
+    case 'orlu.feature.custom_user_groups':
         return 'Custom User groups';
-    case 'mattermost.feature.create_multiple_teams':
+    case 'orlu.feature.create_multiple_teams':
         return 'Create Multiple Teams';
-    case 'mattermost.feature.unlimited_messages':
+    case 'orlu.feature.unlimited_messages':
         return 'Unlimited Messages';
-    case 'mattermost.feature.unlimited_file_storage':
+    case 'orlu.feature.unlimited_file_storage':
         return 'Unlimited File Storage';
-    case 'mattermost.feature.all_professional':
+    case 'orlu.feature.all_professional':
         return 'All Professional features';
-    case 'mattermost.feature.all_enterprise':
+    case 'orlu.feature.all_enterprise':
         return 'All Enterprise features';
-    case 'mattermost.feature.highlight_without_notification':
+    case 'orlu.feature.highlight_without_notification':
         return 'Keywords Highlight Without Notification';
     default:
         return '';
@@ -316,8 +316,8 @@ function testTrialNotifications(subscription: Partial<Subscription>, limits: Par
     });
 
     cy.then(() => {
-        assertNotification('mattermost.feature.all_professional', 'Professional plan', TOTAL, ALL_PROFESSIONAL_FEATURES_REQUESTS, myTeam.name, true);
-        assertNotification('mattermost.feature.all_enterprise', 'Enterprise plan', TOTAL, ALL_ENTERPRISE_FEATURES_REQUESTS, myTeam.name, true);
+        assertNotification('orlu.feature.all_professional', 'Professional plan', TOTAL, ALL_PROFESSIONAL_FEATURES_REQUESTS, myTeam.name, true);
+        assertNotification('orlu.feature.all_enterprise', 'Enterprise plan', TOTAL, ALL_ENTERPRISE_FEATURES_REQUESTS, myTeam.name, true);
         assertTrialMessageButton();
     });
 
@@ -359,7 +359,7 @@ function testFilesNotifications(subscription: Subscription, limits: Limits) {
     });
 
     cy.then(() => {
-        assertNotification('mattermost.feature.unlimited_file_storage', 'Professional plan', TOTAL, ALL_PROFESSIONAL_FEATURES_REQUESTS, myTeam.name);
+        assertNotification('orlu.feature.unlimited_file_storage', 'Professional plan', TOTAL, ALL_PROFESSIONAL_FEATURES_REQUESTS, myTeam.name);
         assertUpgradeMessageButton();
     });
     deletePost();
@@ -430,9 +430,9 @@ function testUpgradeNotifications(subscription: Partial<Subscription>, limits: P
     });
 
     cy.then(() => {
-        assertNotification('mattermost.feature.custom_user_groups', 'Enterprise plan', 10, CUSTOM_USER_GROUPS, myTeam.name);
-        assertNotification('mattermost.feature.create_multiple_teams', 'Professional plan', 10, CREATE_MULTIPLE_TEAMS_USERS, myTeam.name);
-        assertNotification('mattermost.feature.unlimited_messages', 'Professional plan', 10, UNLIMITED_MESSAGES_USERS, myTeam.name);
+        assertNotification('orlu.feature.custom_user_groups', 'Enterprise plan', 10, CUSTOM_USER_GROUPS, myTeam.name);
+        assertNotification('orlu.feature.create_multiple_teams', 'Professional plan', 10, CREATE_MULTIPLE_TEAMS_USERS, myTeam.name);
+        assertNotification('orlu.feature.unlimited_messages', 'Professional plan', 10, UNLIMITED_MESSAGES_USERS, myTeam.name);
         assertUpgradeMessageButton();
     });
     deletePost();

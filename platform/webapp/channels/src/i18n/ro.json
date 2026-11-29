@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Impuneți consecvența ID-ului de dispozitiv",
   "admin.accesscontrol.session_attributes": "Atribute de sesiune",
   "admin.accesscontrol.title": "Acces bazat pe atribute",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Când este activat, atributul **TLS device ID** este completat din antetul de cerere `X-Mattermost-Session-Attribute-Device-Id`, permițând unui proxy invers care efectuează TLS mutual să declare o identitate de dispozitiv pe care clientul nu o poate falsifica. **Notă:** Identitatea dispozitivului este preluată din antetul cererii, deci toți clienții trebuie să se conecteze la orlu printr-un proxy care îl setează și îl elimină din cererile primite.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Când este activat, atributul **TLS device ID** este completat din antetul de cerere `X-Orlu-Session-Attribute-Device-Id`, permițând unui proxy invers care efectuează TLS mutual să declare o identitate de dispozitiv pe care clientul nu o poate falsifica. **Notă:** Identitatea dispozitivului este preluată din antetul cererii, deci toți clienții trebuie să se conecteze la orlu printr-un proxy care îl setează și îl elimină din cererile primite.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Aveți încredere în antetul de identitate a dispozitivului trimis de proxy",
   "admin.accesscontrol.user_properties.link.label": "Gestionarea atributelor",
   "admin.accessibility.add_users_to_role": "Adăugați utilizatori la rol",

@@ -18,9 +18,9 @@
  * These tests skip themselves at runtime when the PermissionPolicies umbrella
  * OR the ChannelPermissionPolicies sub-flag is not enabled on the server —
  * the tab is invisible in either case and the workflow is not exercised.
- * Run with `MM_FEATUREFLAGS_PERMISSIONPOLICIES=true` AND
- * `MM_FEATUREFLAGS_CHANNELPERMISSIONPOLICIES=true`. The "Simulate rules"
- * button additionally requires `MM_FEATUREFLAGS_POLICYSIMULATION=true`.
+ * Run with `ORLU_FEATUREFLAGS_PERMISSIONPOLICIES=true` AND
+ * `ORLU_FEATUREFLAGS_CHANNELPERMISSIONPOLICIES=true`. The "Simulate rules"
+ * button additionally requires `ORLU_FEATUREFLAGS_POLICYSIMULATION=true`.
  */
 
 import {ChannelsPage, expect, test} from '@orlu/playwright-lib';

@@ -13,7 +13,7 @@ test('MM-T1778 sends an unenrolled user to MFA setup when MFA is enforced', {tag
     await pw.ensureLicense();
     await pw.skipIfNoLicense();
 
-    // Cleanup needs mmctl --local to disable enforced MFA for an unenrolled admin session.
+    // Cleanup needs orluctl --local to disable enforced MFA for an unenrolled admin session.
     test.skip(!testConfig.orluContainerId, 'Skipping test - requires PW_USE_TESTCONTAINERS=true');
 
     const {adminUser, adminClient} = await pw.initSetup();

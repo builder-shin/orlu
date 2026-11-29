@@ -22,7 +22,7 @@ test.describe('search_box/search_box', () => {
         'MM-T1309 Type some text in the search box',
         {tag: ['@P2', '@all']},
         async ({electronApp, serverMap}) => {
-            test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+            test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
             const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
             await activateServerEntry(electronApp, entry);

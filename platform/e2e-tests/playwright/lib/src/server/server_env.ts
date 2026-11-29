@@ -41,12 +41,12 @@ export async function ensureInternalSiteUrl(): Promise<void> {
         return;
     }
 
-    const override = testConfig.bootEnvOverrides.MM_SERVICESETTINGS_SITEURL;
+    const override = testConfig.bootEnvOverrides.ORLU_SERVICESETTINGS_SITEURL;
     if (override === undefined || override === testConfig.internalBaseURL) {
         return;
     }
 
-    await restartOrluContainer({MM_SERVICESETTINGS_SITEURL: testConfig.internalBaseURL});
+    await restartOrluContainer({ORLU_SERVICESETTINGS_SITEURL: testConfig.internalBaseURL});
 }
 
 /**
@@ -64,7 +64,7 @@ export async function ensureSiteUrl(): Promise<void> {
     }
 
     try {
-        const env = {MM_SERVICESETTINGS_SITEURL: testConfig.baseURL};
+        const env = {ORLU_SERVICESETTINGS_SITEURL: testConfig.baseURL};
         if (!bootEnvMatches(env)) {
             await restartOrluContainer(env);
         }

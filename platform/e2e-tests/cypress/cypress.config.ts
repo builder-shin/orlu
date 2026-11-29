@@ -34,7 +34,7 @@ export default defineConfig({
         cwsURL: 'http://localhost:8076',
         cwsAPIURL: 'http://localhost:8076',
         dbClient: 'postgres',
-        dbConnection: process.env.CYPRESS_dbConnection || 'postgres://mmuser:mostest_password@localhost/mattermost_test?sslmode=disable&connect_timeout=10',
+        dbConnection: process.env.CYPRESS_dbConnection || 'postgres://mmuser:mostest_password@localhost/orlu_test?sslmode=disable&connect_timeout=10',
         elasticsearchConnectionURL: 'http://localhost:9200',
         firstTest: false,
         keycloakAppName: 'mattermost',
@@ -45,7 +45,7 @@ export default defineConfig({
         ldapPort: 389,
         minioAccessKey: 'minioaccesskey',
         minioSecretKey: 'miniosecretkey',
-        minioS3Bucket: 'mattermost-test',
+        minioS3Bucket: 'orlu-test',
         minioS3Endpoint: 'localhost:9000',
         minioS3SSL: false,
         numberOfTrialUsers: 100,
@@ -117,7 +117,7 @@ export default defineConfig({
             on('file:preprocessor', webpackPreprocessor({webpackOptions}));
             return require('./tests/plugins/index.js')(on, config);
         },
-        baseUrl: process.env.MM_SERVICESETTINGS_SITEURL || 'http://localhost:8065',
+        baseUrl: process.env.ORLU_SERVICESETTINGS_SITEURL || 'http://localhost:8065',
         excludeSpecPattern: '**/node_modules/**/*',
         specPattern: 'tests/integration/**/*_spec.{js,ts}',
         supportFile: 'tests/support/index.js',

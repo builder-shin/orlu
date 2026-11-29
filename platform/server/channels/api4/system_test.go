@@ -66,7 +66,7 @@ func TestGetPing(t *testing.T) {
 
 		// Feature flags in ping response come from env var overrides, not config.
 		// Must use real env vars + ReloadConfig to test this path.
-		t.Setenv("MM_FEATUREFLAGS_TESTFEATURE", "testvalueunique")
+		t.Setenv("ORLU_FEATUREFLAGS_TESTFEATURE", "testvalueunique")
 		err = th.App.ReloadConfig()
 		require.NoError(t, err)
 
@@ -582,7 +582,7 @@ func TestDownloadLogs(t *testing.T) {
 		require.NoError(t, err2)
 
 		require.Equal(t, "text/plain", resp.Header.Get("Content-Type"))
-		require.Contains(t, resp.Header.Get("Content-Disposition"), "attachment;filename=\"mattermost.log\"")
+		require.Contains(t, resp.Header.Get("Content-Disposition"), "attachment;filename=\"orlu.log\"")
 
 		bodyString := string(resData)
 		for i := range 20 {

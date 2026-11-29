@@ -217,7 +217,7 @@ describe('main/views/modalManager', () => {
         });
 
         it('should include dev tools when env variable is enabled', () => {
-            process.env.MM_DEBUG_MODALS = true;
+            process.env.ORLU_DEBUG_MODALS = true;
             modalManager.showModal();
             expect(modalView.show).toBeCalledWith(undefined, true);
         });

@@ -157,9 +157,9 @@ export function blendColors(background: string, foreground: string, opacity: num
 }
 
 const themeTypeMap: ThemeTypeMap = {
-    Mattermost: 'denim',
+    Orlu: 'denim',
     Organization: 'sapphire',
-    'Mattermost Dark': 'indigo',
+    'Orlu Dark': 'indigo',
     'Windows Dark': 'onyx',
     Denim: 'denim',
     Sapphire: 'sapphire',

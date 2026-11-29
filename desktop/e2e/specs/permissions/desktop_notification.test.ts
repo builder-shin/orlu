@@ -110,7 +110,7 @@ test.describe('permissions/desktop_notification', () => {
         'MM-T1303 Receive a desktop notification',
         {tag: ['@P2', '@all']},
         async ({electronApp, serverMap}) => {
-            test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+            test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
             await stubNotificationDisplayMention(electronApp);
 

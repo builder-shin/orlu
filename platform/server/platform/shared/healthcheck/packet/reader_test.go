@@ -565,7 +565,7 @@ func TestFixturesMatchTheModel(t *testing.T) {
 	}
 }
 
-// The reader runs inside mmctl, so it must not pull in the server.
+// The reader runs inside orluctl, so it must not pull in the server.
 func TestImportsStayOutOfTheServer(t *testing.T) {
 	out, err := exec.Command("go", "list", "-deps", "-f", "{{.ImportPath}}", ".").Output()
 	require.NoError(t, err)

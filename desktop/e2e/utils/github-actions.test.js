@@ -210,7 +210,7 @@ describe('CMT posts only e2e/compatibility-matrix-testing', () => {
     it('uses the CMT aggregate context and keeps channel notify on', () => {
         assert.match(cmt, /context: e2e\/compatibility-matrix-testing/);
         assert.match(cmt, /COMMIT_STATUS_CONTEXT: e2e\/compatibility-matrix-testing/);
-        assert.match(cmt, /MATTERMOST_CMT_WEBHOOK_URL:/);
+        assert.match(cmt, /ORLU_CMT_WEBHOOK_URL:/);
         assert.doesNotMatch(cmt, /notifyChannel: false/);
     });
 

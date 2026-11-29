@@ -1231,7 +1231,7 @@ func (s *Server) cacheManagedCategoryIDs() error {
 
 func (s *Server) doCloudS3PathMigrations(rctx request.CTX) error {
 	// This migration is only applicable for cloud environments
-	if os.Getenv("MM_CLOUD_FILESTORE_BIFROST") == "" {
+	if os.Getenv("ORLU_CLOUD_FILESTORE_BIFROST") == "" {
 		return nil
 	}
 

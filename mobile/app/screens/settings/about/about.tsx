@@ -31,7 +31,7 @@ import Subtitle from './subtitle';
 import Title from './title';
 import TosPrivacyContainer from './tos_privacy';
 
-const MATTERMOST_BUNDLE_IDS = ['com.mattermost.rnbeta', 'com.mattermost.rn'];
+const ORLU_BUNDLE_IDS = ['com.orlu.rnbeta'];
 
 const TABLET_EXTRA_PADDING = 20;
 
@@ -315,7 +315,7 @@ const About = ({config, license}: AboutProps) => {
                             />
                         </View>
                     )}
-                    {!MATTERMOST_BUNDLE_IDS.includes(applicationId || '') &&
+                    {!ORLU_BUNDLE_IDS.includes(applicationId || '') &&
                     <FormattedText
                         defaultMessage='{site} is powered by orlu'
                         id={'settings.about.powered_by'}

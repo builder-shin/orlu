@@ -387,7 +387,7 @@ function generateTitle() {
     const appFileName = `Mattermost_Beta.${appExtension}`;
     const appBuildType = 'mattermost-mobile-beta';
     const s3Folder = `${platform.toLocaleLowerCase()}/${REPORT_PATH}`;
-    const appFilePath = IOS === 'true' ? 'Mattermost-simulator-x86_64.app.zip' : 'android/app/build/outputs/apk/release/app-release.apk';
+    const appFilePath = IOS === 'true' ? 'Orlu-simulator-x86_64.app.zip' : 'android/app/build/outputs/apk/release/app-release.apk';
     let buildLink = '';
     let releaseDate = '';
     let title;

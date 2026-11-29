@@ -101,7 +101,7 @@ The base config provides Babel transpilation, path alias resolution, and `Define
 
 #### Renderer entry points
 
-Each UI surface (modal, dropdown, screen) needs an entry in `webpack.config.renderer.js` and a matching `HtmlWebpackPlugin` instance. To add a new one: create the React entry point in `src/renderer/`, add both to the webpack config, then load it from the main process via `mattermost-desktop://renderer/myPage.html`.
+Each UI surface (modal, dropdown, screen) needs an entry in `webpack.config.renderer.js` and a matching `HtmlWebpackPlugin` instance. To add a new one: create the React entry point in `src/renderer/`, add both to the webpack config, then load it from the main process via `orlu-desktop://renderer/myPage.html`.
 
 ### electron-builder
 
@@ -272,7 +272,7 @@ Open Settings (`Ctrl/Cmd+,`) → switch logging to **Debug** → reproduce → *
 |---|---|
 | Web App (current server) | **View → Developer Tools for Current Server** |
 | Main Window wrapper | **View → Developer Tools for Application Wrapper** |
-| Modals | Run with `MM_DEBUG_MODALS=true` |
+| Modals | Run with `ORLU_DEBUG_MODALS=true` |
 
 ### Troubleshooting sequence
 

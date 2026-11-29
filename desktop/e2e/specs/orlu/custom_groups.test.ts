@@ -40,13 +40,13 @@ test.describe('mattermost/custom_groups', () => {
     // fixture is requested at the correct scope; subsequent tests are cheap because
     // the underlying session cookie is already established.
     test.beforeEach(async ({serverMap}) => {
-        if (!process.env.MM_TEST_SERVER_URL) {
-            test.skip(true, 'MM_TEST_SERVER_URL required');
+        if (!process.env.ORLU_TEST_SERVER_URL) {
+            test.skip(true, 'ORLU_TEST_SERVER_URL required');
             return;
         }
 
-        if (!process.env.MM_TEST_USER_NAME || !process.env.MM_TEST_PASSWORD) {
-            test.skip(true, 'MM_TEST_USER_NAME and MM_TEST_PASSWORD required');
+        if (!process.env.ORLU_TEST_USER_NAME || !process.env.ORLU_TEST_PASSWORD) {
+            test.skip(true, 'ORLU_TEST_USER_NAME and ORLU_TEST_PASSWORD required');
             return;
         }
 

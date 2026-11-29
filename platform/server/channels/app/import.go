@@ -360,7 +360,7 @@ func (a *App) bulkImport(rctx request.CTX, jsonlReader io.Reader, attachmentsRea
 
 			// The access posture for accounts this import creates has no safe default
 			// (see model.ImportedUsersPosture), so a scoped archive requires the
-			// operator to state it. Enforced here rather than in mmctl so that no
+			// operator to state it. Enforced here rather than in orluctl so that no
 			// caller — job API, REST, or a future one — can bypass it. It sits with
 			// the other version-line guards, all of which run before the preflight
 			// passes below, which are the first thing that writes.

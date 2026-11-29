@@ -11,7 +11,7 @@ ARG MATTERMOST_VERSION
 
 ENV POSTGRES_USER=mmuser
 ENV POSTGRES_PASSWORD=mostest_password
-ENV POSTGRES_DB=mattermost_test
+ENV POSTGRES_DB=orlu_test
 
 #
 # Configure Mattermost

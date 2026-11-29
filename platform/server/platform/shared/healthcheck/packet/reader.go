@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 // Package packet builds a healthcheck.Snapshot from a Support Packet zip. It depends only on
-// public/model and the healthcheck package, so mmctl can evaluate a packet with no server.
+// public/model and the healthcheck package, so orluctl can evaluate a packet with no server.
 package packet
 
 import (
@@ -188,7 +188,7 @@ func readNodes(z *budgetedZip, root []string, byNode map[string][]string) ([]*he
 	}
 
 	if newestSeen > model.CurrentSupportPacketVersion {
-		warnings = append(warnings, fmt.Sprintf("The packet is from a newer server (Support Packet version %d, this build reads version %d). Upgrade mmctl: fields this build does not know may read as missing.", newestSeen, model.CurrentSupportPacketVersion))
+		warnings = append(warnings, fmt.Sprintf("The packet is from a newer server (Support Packet version %d, this build reads version %d). Upgrade orluctl: fields this build does not know may read as missing.", newestSeen, model.CurrentSupportPacketVersion))
 	}
 
 	return nodes, warnings

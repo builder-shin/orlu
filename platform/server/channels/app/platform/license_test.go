@@ -91,7 +91,7 @@ func TestSaveLicenseWrongEnvironment(t *testing.T) {
 	// t.Setenv prevents t.Parallel — the service environment has no config equivalent.
 	th := Setup(t)
 
-	t.Setenv("MM_SERVICEENVIRONMENT", model.ServiceEnvironmentProduction)
+	t.Setenv("ORLU_SERVICEENVIRONMENT", model.ServiceEnvironmentProduction)
 
 	// validTestLicense is signed with the test key, so uploading it to a server running
 	// in the production service environment must report an environment mismatch rather

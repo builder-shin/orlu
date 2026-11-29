@@ -6,7 +6,7 @@ import {expect, test} from '@orlu/playwright-lib';
 /**
  * These specs cover the Discoverable Private Channels request-to-join UX
  * (MM-68764). They only run when the DiscoverableChannels feature flag is
- * enabled on the server (e.g. MM_FEATUREFLAGS_DiscoverableChannels=true);
+ * enabled on the server (e.g. ORLU_FEATUREFLAGS_DiscoverableChannels=true);
  * otherwise they self-skip.
  */
 

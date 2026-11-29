@@ -13,7 +13,7 @@ services:
     environment:
       POSTGRES_USER: mmuser
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mostest_password}
-      POSTGRES_DB: mattermost_test
+      POSTGRES_DB: orlu_test
       POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256"
     command: postgres -c 'config_file=/etc/postgresql/postgresql.conf'
     volumes:

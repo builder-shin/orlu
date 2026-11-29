@@ -281,8 +281,8 @@ func TestFileStoreGetEnvironmentOverrides(t *testing.T) {
 		assert.Equal(t, "http://TestStoreNew", *fs.Get().ServiceSettings.SiteURL)
 		assert.Empty(t, fs.GetEnvironmentOverrides())
 
-		os.Setenv("MM_SERVICESETTINGS_SITEURL", "http://override")
-		defer os.Unsetenv("MM_SERVICESETTINGS_SITEURL")
+		os.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://override")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_SITEURL")
 
 		fsInner, err = NewFileStore(path, false)
 		require.NoError(t, err)
@@ -307,8 +307,8 @@ func TestFileStoreGetEnvironmentOverrides(t *testing.T) {
 		assert.Equal(t, "http://TestStoreNew", *fs.Get().ServiceSettings.SiteURL)
 		assert.Empty(t, fs.GetEnvironmentOverrides())
 
-		os.Setenv("MM_SERVICESETTINGS_SITEURL", "http://override")
-		defer os.Unsetenv("MM_SERVICESETTINGS_SITEURL")
+		os.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://override")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_SITEURL")
 
 		fsInner, err = NewFileStore(path, false)
 		require.NoError(t, err)
@@ -334,8 +334,8 @@ func TestFileStoreGetEnvironmentOverrides(t *testing.T) {
 		assert.Equal(t, false, *fs.Get().ServiceSettings.EnableDeveloper)
 		assert.Empty(t, fs.GetEnvironmentOverrides())
 
-		os.Setenv("MM_SERVICESETTINGS_ENABLEDEVELOPER", "true")
-		defer os.Unsetenv("MM_SERVICESETTINGS_ENABLEDEVELOPER")
+		os.Setenv("ORLU_SERVICESETTINGS_ENABLEDEVELOPER", "true")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_ENABLEDEVELOPER")
 
 		fsInner, err = NewFileStore(path, false)
 		require.NoError(t, err)
@@ -360,8 +360,8 @@ func TestFileStoreGetEnvironmentOverrides(t *testing.T) {
 		assert.Equal(t, model.TeamSettingsDefaultMaxUsersPerTeam, *fs.Get().TeamSettings.MaxUsersPerTeam)
 		assert.Empty(t, fs.GetEnvironmentOverrides())
 
-		os.Setenv("MM_TEAMSETTINGS_MAXUSERSPERTEAM", "3000")
-		defer os.Unsetenv("MM_TEAMSETTINGS_MAXUSERSPERTEAM")
+		os.Setenv("ORLU_TEAMSETTINGS_MAXUSERSPERTEAM", "3000")
+		defer os.Unsetenv("ORLU_TEAMSETTINGS_MAXUSERSPERTEAM")
 
 		fsInner, err = NewFileStore(path, false)
 		require.NoError(t, err)
@@ -386,8 +386,8 @@ func TestFileStoreGetEnvironmentOverrides(t *testing.T) {
 		assert.Equal(t, int64(63072000), *fs.Get().ServiceSettings.TLSStrictTransportMaxAge)
 		assert.Empty(t, fs.GetEnvironmentOverrides())
 
-		os.Setenv("MM_SERVICESETTINGS_TLSSTRICTTRANSPORTMAXAGE", "123456")
-		defer os.Unsetenv("MM_SERVICESETTINGS_TLSSTRICTTRANSPORTMAXAGE")
+		os.Setenv("ORLU_SERVICESETTINGS_TLSSTRICTTRANSPORTMAXAGE", "123456")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_TLSSTRICTTRANSPORTMAXAGE")
 
 		fsInner, err = NewFileStore(path, false)
 		require.NoError(t, err)
@@ -412,8 +412,8 @@ func TestFileStoreGetEnvironmentOverrides(t *testing.T) {
 		assert.Equal(t, []string{}, fs.Get().SqlSettings.DataSourceReplicas)
 		assert.Empty(t, fs.GetEnvironmentOverrides())
 
-		os.Setenv("MM_SQLSETTINGS_DATASOURCEREPLICAS", "user:pwd@db:5432/test-db")
-		defer os.Unsetenv("MM_SQLSETTINGS_DATASOURCEREPLICAS")
+		os.Setenv("ORLU_SQLSETTINGS_DATASOURCEREPLICAS", "user:pwd@db:5432/test-db")
+		defer os.Unsetenv("ORLU_SQLSETTINGS_DATASOURCEREPLICAS")
 
 		fsInner, err = NewFileStore(path, false)
 		require.NoError(t, err)
@@ -438,8 +438,8 @@ func TestFileStoreGetEnvironmentOverrides(t *testing.T) {
 		assert.Equal(t, []string{}, fs.Get().SqlSettings.DataSourceReplicas)
 		assert.Empty(t, fs.GetEnvironmentOverrides())
 
-		os.Setenv("MM_SQLSETTINGS_DATASOURCEREPLICAS", "user:pwd@db:5432/test-db user:pwd@db2:5433/test-db2 user:pwd@db3:5434/test-db3")
-		defer os.Unsetenv("MM_SQLSETTINGS_DATASOURCEREPLICAS")
+		os.Setenv("ORLU_SQLSETTINGS_DATASOURCEREPLICAS", "user:pwd@db:5432/test-db user:pwd@db2:5433/test-db2 user:pwd@db3:5434/test-db3")
+		defer os.Unsetenv("ORLU_SQLSETTINGS_DATASOURCEREPLICAS")
 
 		fsInner, err = NewFileStore(path, false)
 		require.NoError(t, err)
@@ -584,8 +584,8 @@ func TestFileStoreSet(t *testing.T) {
 		configStore.AddListener(callback)
 
 		newCfg := minimalConfig
-		os.Setenv("MM_SERVICESETTINGS_SITEURL", "http://override")
-		defer os.Unsetenv("MM_SERVICESETTINGS_SITEURL")
+		os.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://override")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_SITEURL")
 
 		_, _, err := configStore.Set(newCfg)
 		require.NoError(t, err)
@@ -670,10 +670,10 @@ func TestFileStoreLoad(t *testing.T) {
 		configStore, tearDown := setupConfigFileStore(t, minimalConfig)
 		defer tearDown()
 
-		os.Setenv("MM_FEATUREFLAGS_APPSENABLED", "true")
-		defer os.Unsetenv("MM_FEATUREFLAGS_APPSENABLED")
-		os.Setenv("MM_FEATUREFLAGS_MOVETHREADSENABLED", "true")
-		defer os.Unsetenv("MM_FEATUREFLAGS_MOVETHREADSENABLED")
+		os.Setenv("ORLU_FEATUREFLAGS_APPSENABLED", "true")
+		defer os.Unsetenv("ORLU_FEATUREFLAGS_APPSENABLED")
+		os.Setenv("ORLU_FEATUREFLAGS_MOVETHREADSENABLED", "true")
+		defer os.Unsetenv("ORLU_FEATUREFLAGS_MOVETHREADSENABLED")
 
 		err := configStore.Load()
 		require.NoError(t, err)
@@ -687,8 +687,8 @@ func TestFileStoreLoad(t *testing.T) {
 
 		assert.Equal(t, "http://minimal", *configStore.Get().ServiceSettings.SiteURL)
 
-		os.Setenv("MM_SERVICESETTINGS_SITEURL", "http://override")
-		defer os.Unsetenv("MM_SERVICESETTINGS_SITEURL")
+		os.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://override")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_SITEURL")
 
 		err := configStore.Load()
 		require.NoError(t, err)
@@ -700,8 +700,8 @@ func TestFileStoreLoad(t *testing.T) {
 		path, tearDown := setupConfigFile(t, minimalConfig)
 		defer tearDown()
 
-		os.Setenv("MM_SERVICESETTINGS_SITEURL", "http://overridePersistEnvVariables")
-		defer os.Unsetenv("MM_SERVICESETTINGS_SITEURL")
+		os.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://overridePersistEnvVariables")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_SITEURL")
 
 		fsInner, err := NewFileStore(path, false)
 		require.NoError(t, err)
@@ -725,8 +725,8 @@ func TestFileStoreLoad(t *testing.T) {
 		path, tearDown := setupConfigFile(t, minimalConfig)
 		defer tearDown()
 
-		os.Setenv("MM_SERVICESETTINGS_ENABLEDEVELOPER", "true")
-		defer os.Unsetenv("MM_SERVICESETTINGS_ENABLEDEVELOPER")
+		os.Setenv("ORLU_SERVICESETTINGS_ENABLEDEVELOPER", "true")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_ENABLEDEVELOPER")
 
 		fsInner, err := NewFileStore(path, false)
 		require.NoError(t, err)
@@ -750,8 +750,8 @@ func TestFileStoreLoad(t *testing.T) {
 		path, tearDown := setupConfigFile(t, minimalConfig)
 		defer tearDown()
 
-		os.Setenv("MM_TEAMSETTINGS_MAXUSERSPERTEAM", "3000")
-		defer os.Unsetenv("MM_TEAMSETTINGS_MAXUSERSPERTEAM")
+		os.Setenv("ORLU_TEAMSETTINGS_MAXUSERSPERTEAM", "3000")
+		defer os.Unsetenv("ORLU_TEAMSETTINGS_MAXUSERSPERTEAM")
 
 		fsInner, err := NewFileStore(path, false)
 		require.NoError(t, err)
@@ -775,8 +775,8 @@ func TestFileStoreLoad(t *testing.T) {
 		path, tearDown := setupConfigFile(t, minimalConfig)
 		defer tearDown()
 
-		os.Setenv("MM_SERVICESETTINGS_TLSSTRICTTRANSPORTMAXAGE", "123456")
-		defer os.Unsetenv("MM_SERVICESETTINGS_TLSSTRICTTRANSPORTMAXAGE")
+		os.Setenv("ORLU_SERVICESETTINGS_TLSSTRICTTRANSPORTMAXAGE", "123456")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_TLSSTRICTTRANSPORTMAXAGE")
 
 		fsInner, err := NewFileStore(path, false)
 		require.NoError(t, err)
@@ -800,8 +800,8 @@ func TestFileStoreLoad(t *testing.T) {
 		path, tearDown := setupConfigFile(t, minimalConfig)
 		defer tearDown()
 
-		os.Setenv("MM_SQLSETTINGS_DATASOURCEREPLICAS", "user:pwd@db:5432/test-db")
-		defer os.Unsetenv("MM_SQLSETTINGS_DATASOURCEREPLICAS")
+		os.Setenv("ORLU_SQLSETTINGS_DATASOURCEREPLICAS", "user:pwd@db:5432/test-db")
+		defer os.Unsetenv("ORLU_SQLSETTINGS_DATASOURCEREPLICAS")
 
 		fsInner, err := NewFileStore(path, false)
 		require.NoError(t, err)
@@ -827,8 +827,8 @@ func TestFileStoreLoad(t *testing.T) {
 		path, tearDown := setupConfigFile(t, modifiedMinimalConfig)
 		defer tearDown()
 
-		os.Setenv("MM_SQLSETTINGS_DATASOURCEREPLICAS", "user:pwd@db:5432/test-db")
-		defer os.Unsetenv("MM_SQLSETTINGS_DATASOURCEREPLICAS")
+		os.Setenv("ORLU_SQLSETTINGS_DATASOURCEREPLICAS", "user:pwd@db:5432/test-db")
+		defer os.Unsetenv("ORLU_SQLSETTINGS_DATASOURCEREPLICAS")
 
 		fsInner, err := NewFileStore(path, false)
 		require.NoError(t, err)
@@ -876,8 +876,8 @@ func TestFileStoreLoad(t *testing.T) {
 		configStore, tearDown := setupConfigFileStore(t, emptyConfig)
 		defer tearDown()
 
-		os.Setenv("MM_SERVICESETTINGS_SITEURL", "invalid_url")
-		defer os.Unsetenv("MM_SERVICESETTINGS_SITEURL")
+		os.Setenv("ORLU_SERVICESETTINGS_SITEURL", "invalid_url")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_SITEURL")
 
 		newCfg := minimalConfig
 		_, _, err := configStore.Set(newCfg)
@@ -965,8 +965,8 @@ func TestFileStoreLoad(t *testing.T) {
 		}
 		configStore.AddListener(callback)
 
-		os.Setenv("MM_SERVICESETTINGS_SITEURL", "http://override")
-		defer os.Unsetenv("MM_SERVICESETTINGS_SITEURL")
+		os.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://override")
+		defer os.Unsetenv("ORLU_SERVICESETTINGS_SITEURL")
 
 		err := configStore.Load()
 		require.NoError(t, err)

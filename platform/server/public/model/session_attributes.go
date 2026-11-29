@@ -84,7 +84,7 @@ const (
 
 const (
 	SessionAttributeHeaderClientAttributes = "X-MM-Session-Attributes"
-	SessionAttributeHeaderProxyDeviceID    = "X-Mattermost-Session-Attribute-Device-Id"
+	SessionAttributeHeaderProxyDeviceID    = "X-Orlu-Session-Attribute-Device-Id"
 )
 
 const (
@@ -351,7 +351,7 @@ func SessionAttributeSystemFields(groupID string) []*PropertyField {
 				{"name": "BlackBerry"},
 				{"name": "Desktop App"},
 				{"name": "Mobile App"},
-				{"name": "mmctl"},
+				{"name": "orluctl"},
 				{"name": "Unknown"},
 			},
 		}),

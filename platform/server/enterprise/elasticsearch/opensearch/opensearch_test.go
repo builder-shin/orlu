@@ -67,8 +67,8 @@ func TestStartTemplateFailureDoesNotCreateBulkProcessors(t *testing.T) {
 		}
 	}))
 	defer server.Close()
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsOSBackend)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsOSBackend)
 
 	th := api4.SetupEnterprise(t)
 	th.App.UpdateConfig(func(cfg *model.Config) {
@@ -107,8 +107,8 @@ func TestStartWithoutPluginInventoryUsesTemplateValidation(t *testing.T) {
 		}
 	}))
 	defer server.Close()
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsOSBackend)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsOSBackend)
 
 	th := api4.SetupEnterprise(t)
 	th.App.UpdateConfig(func(cfg *model.Config) {
@@ -147,8 +147,8 @@ func TestSearchPostsReturnsHitsWithUnparseableHighlights(t *testing.T) {
 		cluster(w, r)
 	}))
 	defer server.Close()
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsOSBackend)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsOSBackend)
 
 	th := api4.SetupEnterprise(t)
 	th.App.UpdateConfig(func(cfg *model.Config) {
@@ -224,8 +224,8 @@ func setupCJKCluster(t *testing.T, recorder *common.ClusterRecorder, nodePlugins
 	server := httptest.NewServer(pluginsHandler(t, recorder, nodePlugins...))
 	t.Cleanup(server.Close)
 
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
-	t.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsOSBackend)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", server.URL)
+	t.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", model.ElasticsearchSettingsOSBackend)
 
 	th := api4.SetupEnterprise(t)
 	th.App.UpdateConfig(func(cfg *model.Config) {
@@ -346,8 +346,8 @@ func TestCJKAnalyzersWithoutAnyCJKPlugin(t *testing.T) {
 
 func (s *OpensearchInterfaceTestSuite) SetupSuite() {
 	if os.Getenv("IS_CI") == "true" {
-		os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://opensearch:9201")
-		os.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", "opensearch")
+		os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://opensearch:9201")
+		os.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", "opensearch")
 	}
 
 	s.th = api4.SetupEnterprise(s.T()).InitBasic(s.T())
@@ -416,8 +416,8 @@ func (s *OpensearchInterfaceTestSuite) SetupSuite() {
 
 func (s *OpensearchInterfaceTestSuite) TearDownSuite() {
 	if os.Getenv("IS_CI") == "true" {
-		os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-		os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+		os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+		os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 	}
 }
 

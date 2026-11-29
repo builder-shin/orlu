@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "اعمال یکنواختی شناسه دستگاه",
   "admin.accesscontrol.session_attributes": "ویژگی‌های جلسه",
   "admin.accesscontrol.title": "دسترسی مبتنی بر ویژگی",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "در صورت فعال بودن، ویژگی **شناسه دستگاه TLS** از هدر درخواست `X-Mattermost-Session-Attribute-Device-Id` پر می‌شود و به پروکسی معکوسی که TLS دوطرفه انجام می‌دهد اجازه می‌دهد هویتی برای دستگاه اعلام کند که کلاینت نتواند آن را جعل کند. **توجه:** هویت دستگاه از هدر درخواست پذیرفته می‌شود، بنابراین همه کلاینت‌ها باید از طریق پروکسی‌ای به orlu متصل شوند که این هدر را تنظیم می‌کند و آن را از درخواست‌های ورودی حذف می‌کند.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "در صورت فعال بودن، ویژگی **شناسه دستگاه TLS** از هدر درخواست `X-Orlu-Session-Attribute-Device-Id` پر می‌شود و به پروکسی معکوسی که TLS دوطرفه انجام می‌دهد اجازه می‌دهد هویتی برای دستگاه اعلام کند که کلاینت نتواند آن را جعل کند. **توجه:** هویت دستگاه از هدر درخواست پذیرفته می‌شود، بنابراین همه کلاینت‌ها باید از طریق پروکسی‌ای به orlu متصل شوند که این هدر را تنظیم می‌کند و آن را از درخواست‌های ورودی حذف می‌کند.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "اعتماد به هدر هویت دستگاه پروکسی",
   "admin.accesscontrol.user_properties.link.label": "مدیریت ویژگی‌ها",
   "admin.accessibility.add_users_to_role": "افزودن کاربران به نقش",

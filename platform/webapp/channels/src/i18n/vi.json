@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Bắt buộc nhất quán ID thiết bị",
   "admin.accesscontrol.session_attributes": "Thuộc tính phiên",
   "admin.accesscontrol.title": "Truy cập dựa trên thuộc tính",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Khi được bật, thuộc tính **TLS device ID** sẽ được điền từ tiêu đề yêu cầu `X-Mattermost-Session-Attribute-Device-Id`, cho phép một reverse proxy thực hiện mutual TLS xác nhận một danh tính thiết bị mà máy khách không thể giả mạo. **Lưu ý:** Danh tính thiết bị được chấp nhận từ tiêu đề yêu cầu, vì vậy tất cả máy khách phải kết nối tới orlu thông qua một proxy có đặt tiêu đề đó và loại bỏ nó khỏi các yêu cầu đến.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Khi được bật, thuộc tính **TLS device ID** sẽ được điền từ tiêu đề yêu cầu `X-Orlu-Session-Attribute-Device-Id`, cho phép một reverse proxy thực hiện mutual TLS xác nhận một danh tính thiết bị mà máy khách không thể giả mạo. **Lưu ý:** Danh tính thiết bị được chấp nhận từ tiêu đề yêu cầu, vì vậy tất cả máy khách phải kết nối tới orlu thông qua một proxy có đặt tiêu đề đó và loại bỏ nó khỏi các yêu cầu đến.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Tin cậy tiêu đề danh tính thiết bị từ proxy",
   "admin.accesscontrol.user_properties.link.label": "Quản lý thuộc tính",
   "admin.accessibility.add_users_to_role": "Thêm người dùng vào vai trò",
