@@ -22,10 +22,10 @@ async function postIncomingWebhook(webhookId: string, payload: Record<string, un
     }
 }
 
-test.describe('Interactive mm_blocks (incoming webhook)', () => {
+test.describe('Interactive orlu_blocks (incoming webhook)', () => {
     test(
-        'renders mm_blocks payload without message text from an incoming webhook',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook']},
+        'renders orlu_blocks payload without message text from an incoming webhook',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook']},
         async ({pw}) => {
             const {team, user, adminClient} = await pw.initSetup();
 
@@ -37,14 +37,14 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks no message text',
+                display_name: 'Playwright orlu_blocks no message text',
             });
 
-            const blockText = `E2E mm_blocks without message ${pw.random.id()}`;
+            const blockText = `E2E orlu_blocks without message ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 props: {
-                    mm_blocks: [{type: 'text', text: blockText}],
+                    orlu_blocks: [{type: 'text', text: blockText}],
                 },
             });
 
@@ -60,8 +60,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
     );
 
     test(
-        'renders native mm_blocks payload from an incoming webhook',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook']},
+        'renders native orlu_blocks payload from an incoming webhook',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook']},
         async ({pw}) => {
             const {team, user, adminClient} = await pw.initSetup();
 
@@ -73,14 +73,14 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks render',
+                display_name: 'Playwright orlu_blocks render',
             });
 
             await postIncomingWebhook(webhook.id, {
-                text: 'E2E mm_blocks (native props)',
+                text: 'E2E orlu_blocks (native props)',
                 props: {
-                    mm_blocks: [
-                        {type: 'text', text: 'Hello from **Playwright** mm_blocks.'},
+                    orlu_blocks: [
+                        {type: 'text', text: 'Hello from **Playwright** orlu_blocks.'},
                         {type: 'divider'},
                         {type: 'text', text: 'Second line after divider.'},
                     ],
@@ -99,8 +99,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
     );
 
     test(
-        'mm_blocks disabled button is not enabled for interaction',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook']},
+        'orlu_blocks disabled button is not enabled for interaction',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook']},
         async ({pw}) => {
             const {team, user, adminClient} = await pw.initSetup();
 
@@ -112,21 +112,21 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks disabled',
+                display_name: 'Playwright orlu_blocks disabled',
             });
 
-            const marker = `E2E mm_blocks disabled ${pw.random.id()}`;
+            const marker = `E2E orlu_blocks disabled ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: 'The following control must stay disabled.'},
                         {
                             type: 'button',
                             text: 'Disabled action',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_disabled_inert',
+                            action_id: 'pw_orlu_blocks_disabled_inert',
                             disabled: true,
                         },
                     ],
@@ -147,8 +147,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
     );
 
     test(
-        'mm_blocks omits malformed entries and keeps rendering valid blocks',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook']},
+        'orlu_blocks omits malformed entries and keeps rendering valid blocks',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook']},
         async ({pw}) => {
             const {team, user, adminClient} = await pw.initSetup();
 
@@ -160,11 +160,11 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks malformed',
+                display_name: 'Playwright orlu_blocks malformed',
             });
 
             const id = pw.random.id();
-            const marker = `E2E mm_blocks malformed ${id}`;
+            const marker = `E2E orlu_blocks malformed ${id}`;
             const goodA = `MM_OK_A_${id}`;
             const goodB = `MM_OK_B_${id}`;
             const goodC = `MM_OK_C_${id}`;
@@ -200,7 +200,7 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: malformedBlocks,
+                    orlu_blocks: malformedBlocks,
                 },
             });
 
@@ -224,8 +224,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
     );
 
     test(
-        'external mm_blocks button reaches webhook sidecar and shows ephemeral response',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook', '@external_service']},
+        'external orlu_blocks button reaches webhook sidecar and shows ephemeral response',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -252,25 +252,25 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks integration',
+                display_name: 'Playwright orlu_blocks integration',
             });
 
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration`;
 
             await postIncomingWebhook(webhook.id, {
-                text: 'E2E mm_blocks external integration',
+                text: 'E2E orlu_blocks external integration',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: 'Click the button to call the local webhook test server.'},
                         {
                             type: 'button',
                             text: 'Ping integration',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_integration',
+                            action_id: 'pw_orlu_blocks_integration',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_integration: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_integration: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -299,13 +299,13 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
             await expect(threadPanel).toBeVisible();
 
             await expect(threadPanel.getByText('(Only visible to you)', {exact: true})).toBeVisible();
-            await expect(threadPanel.getByText(/Playwright mm_blocks integration OK \(user:/)).toBeVisible();
+            await expect(threadPanel.getByText(/Playwright orlu_blocks integration OK \(user:/)).toBeVisible();
         },
     );
 
     test(
-        'external mm_blocks button applies integration update to webhook post',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook', '@external_service']},
+        'external orlu_blocks button applies integration update to webhook post',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -332,25 +332,25 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks update',
+                display_name: 'Playwright orlu_blocks update',
             });
 
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_update`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_update`;
 
             await postIncomingWebhook(webhook.id, {
-                text: 'E2E mm_blocks before apply update',
+                text: 'E2E orlu_blocks before apply update',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: 'Tap apply to run the update integration.'},
                         {
                             type: 'button',
                             text: 'Apply update',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_apply_update',
+                            action_id: 'pw_orlu_blocks_apply_update',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_apply_update: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_apply_update: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -372,8 +372,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
     );
 
     test(
-        'incoming webhook mm_blocks username override persists after integration update',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook', '@external_service']},
+        'incoming webhook orlu_blocks username override persists after integration update',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -401,28 +401,28 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks override author',
+                display_name: 'Playwright orlu_blocks override author',
             });
 
-            const overrideAuthorName = 'Playwright mm_blocks override';
-            const marker = `E2E mm_blocks override author ${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_update`;
+            const overrideAuthorName = 'Playwright orlu_blocks override';
+            const marker = `E2E orlu_blocks override author ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_update`;
 
             await postIncomingWebhook(webhook.id, {
                 username: overrideAuthorName,
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: 'Tap apply; author label must stay overridden.'},
                         {
                             type: 'button',
                             text: 'Apply update',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_apply_update_override',
+                            action_id: 'pw_orlu_blocks_apply_update_override',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_apply_update_override: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_apply_update_override: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -453,8 +453,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
     );
 
     test(
-        'external mm_blocks static_select sends selected_option to integration',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook', '@external_service']},
+        'external orlu_blocks static_select sends selected_option to integration',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -481,20 +481,20 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks static_select',
+                display_name: 'Playwright orlu_blocks static_select',
             });
 
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_static_select`;
-            const marker = `E2E mm_blocks static_select ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_static_select`;
+            const marker = `E2E orlu_blocks static_select ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: 'Choose a menu option to verify selected_option is POSTed.'},
                         {
                             type: 'static_select',
-                            action_id: 'pw_mm_blocks_static_select',
+                            action_id: 'pw_orlu_blocks_static_select',
                             placeholder: 'Pick a region',
                             options: [
                                 {text: 'North', value: 'opt_north'},
@@ -502,8 +502,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
                             ],
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_static_select: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_static_select: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -528,7 +528,7 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
             const threadPanel = channelsPage.page.getByRole('region', {name: /Thread/});
             await expect(threadPanel).toBeVisible();
 
-            // CRT: root + mm_blocks live in RHS thread rows (`rhsPostView`), not center `postView`.
+            // CRT: root + orlu_blocks live in RHS thread rows (`rhsPostView`), not center `postView`.
             const rootInThread = threadPanel.getByTestId('rhsPostView').filter({hasText: marker}).last();
             await expect(rootInThread).toBeVisible();
 
@@ -541,15 +541,15 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const integrationEphemeral = threadPanel
                 .getByTestId('rhsPostView')
-                .filter({hasText: /Playwright mm_blocks static_select OK \(selected_option: opt_south\)/});
+                .filter({hasText: /Playwright orlu_blocks static_select OK \(selected_option: opt_south\)/});
             await expect(integrationEphemeral).toBeVisible();
             await expect(integrationEphemeral.getByText('(Only visible to you)', {exact: true})).toBeVisible();
         },
     );
 
     test(
-        'external mm_blocks static_select data_source users sends selected user id to integration',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook', '@external_service']},
+        'external orlu_blocks static_select data_source users sends selected user id to integration',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -576,26 +576,26 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks static_select users',
+                display_name: 'Playwright orlu_blocks static_select users',
             });
 
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_static_select`;
-            const marker = `E2E mm_blocks static_select users ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_static_select`;
+            const marker = `E2E orlu_blocks static_select users ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: 'Pick a user; selected_option should be the user id.'},
                         {
                             type: 'static_select',
-                            action_id: 'pw_mm_blocks_ds_users',
+                            action_id: 'pw_orlu_blocks_ds_users',
                             placeholder: 'Pick a user',
                             data_source: 'users',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_ds_users: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_ds_users: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -634,7 +634,7 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
                 .click();
 
             const integrationEphemeral = threadPanel.getByTestId('rhsPostView').filter({
-                hasText: new RegExp(`Playwright mm_blocks static_select OK \\(selected_option: ${user.id}\\)`),
+                hasText: new RegExp(`Playwright orlu_blocks static_select OK \\(selected_option: ${user.id}\\)`),
             });
             await expect(integrationEphemeral).toBeVisible();
             await expect(integrationEphemeral.getByText('(Only visible to you)', {exact: true})).toBeVisible();
@@ -642,8 +642,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
     );
 
     test(
-        'external mm_blocks static_select data_source channels sends selected channel id to integration',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook', '@external_service']},
+        'external orlu_blocks static_select data_source channels sends selected channel id to integration',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -670,26 +670,26 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks static_select channels',
+                display_name: 'Playwright orlu_blocks static_select channels',
             });
 
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_static_select`;
-            const marker = `E2E mm_blocks static_select channels ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_static_select`;
+            const marker = `E2E orlu_blocks static_select channels ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: 'Pick a channel; selected_option should be the channel id.'},
                         {
                             type: 'static_select',
-                            action_id: 'pw_mm_blocks_ds_channels',
+                            action_id: 'pw_orlu_blocks_ds_channels',
                             placeholder: 'Pick a channel',
                             data_source: 'channels',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_ds_channels: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_ds_channels: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -727,7 +727,7 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
                 .click();
 
             const integrationEphemeral = threadPanel.getByTestId('rhsPostView').filter({
-                hasText: new RegExp(`Playwright mm_blocks static_select OK \\(selected_option: ${townSquare.id}\\)`),
+                hasText: new RegExp(`Playwright orlu_blocks static_select OK \\(selected_option: ${townSquare.id}\\)`),
             });
             await expect(integrationEphemeral).toBeVisible();
             await expect(integrationEphemeral.getByText('(Only visible to you)', {exact: true})).toBeVisible();
@@ -735,8 +735,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
     );
 
     test(
-        'external mm_blocks button sends mm_blocks_actions context to integration',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook', '@external_service']},
+        'external orlu_blocks button sends orlu_blocks_actions context to integration',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -763,30 +763,30 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks context',
+                display_name: 'Playwright orlu_blocks context',
             });
 
             const contextMarker = `ctx_${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_echo_context`;
-            const marker = `E2E mm_blocks action_context ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_echo_context`;
+            const marker = `E2E orlu_blocks action_context ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {
                             type: 'text',
-                            text: 'Tap the button; the integration should receive mm_blocks_actions.context.',
+                            text: 'Tap the button; the integration should receive orlu_blocks_actions.context.',
                         },
                         {
                             type: 'button',
                             text: 'Verify context',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_echo_ctx',
+                            action_id: 'pw_orlu_blocks_echo_ctx',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_echo_ctx: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_echo_ctx: {
                             type: 'external',
                             url: integrationUrl,
                             context: {test_marker: contextMarker},
@@ -812,15 +812,15 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const integrationEphemeral = threadPanel
                 .getByTestId('rhsPostView')
-                .filter({hasText: `Playwright mm_blocks context OK (test_marker: ${contextMarker})`});
+                .filter({hasText: `Playwright orlu_blocks context OK (test_marker: ${contextMarker})`});
             await expect(integrationEphemeral).toBeVisible();
             await expect(integrationEphemeral.getByText('(Only visible to you)', {exact: true})).toBeVisible();
         },
     );
 
     test(
-        'mm_blocks openURL action navigates with merged action query',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook']},
+        'orlu_blocks openURL action navigates with merged action query',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook']},
         async ({pw}) => {
             const {team, user, adminClient} = await pw.initSetup();
 
@@ -833,26 +833,26 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks openURL',
+                display_name: 'Playwright orlu_blocks openURL',
             });
 
-            const marker = `E2E mm_blocks openURL ${pw.random.id()}`;
+            const marker = `E2E orlu_blocks openURL ${pw.random.id()}`;
             const targetChannelPath = `/${team.name}/channels/off-topic`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: 'Use the button to jump to Off-Topic via openURL.'},
                         {
                             type: 'button',
                             text: 'Go to Off-Topic',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_openurl',
+                            action_id: 'pw_orlu_blocks_openurl',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_openurl: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_openurl: {
                             type: 'openURL',
                             url: targetChannelPath,
                             query: {mm_openurl: 'from_action'},
@@ -875,8 +875,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
     );
 
     test(
-        'external mm_blocks button merges mm_blocks_actions query with block query on integration URL',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook', '@external_service']},
+        'external orlu_blocks button merges orlu_blocks_actions query with block query on integration URL',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -903,16 +903,16 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks button query',
+                display_name: 'Playwright orlu_blocks button query',
             });
 
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_echo_query`;
-            const marker = `E2E mm_blocks button query ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_echo_query`;
+            const marker = `E2E orlu_blocks button query ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {
                             type: 'text',
                             text: 'Button merges action-level and block-level query into the integration URL.',
@@ -921,12 +921,12 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
                             type: 'button',
                             text: 'Run query merge',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_query_btn',
+                            action_id: 'pw_orlu_blocks_query_btn',
                             query: {cli: 'from_block'},
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_query_btn: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_query_btn: {
                             type: 'external',
                             url: integrationUrl,
                             query: {srv: 'from_action'},
@@ -954,15 +954,15 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
             await expect(threadPanel).toBeVisible();
 
             await expect(
-                threadPanel.getByText('Playwright mm_blocks query OK (cli=from_block&srv=from_action)'),
+                threadPanel.getByText('Playwright orlu_blocks query OK (cli=from_block&srv=from_action)'),
             ).toBeVisible();
             await expect(threadPanel.getByText('(Only visible to you)', {exact: true})).toBeVisible();
         },
     );
 
     test(
-        'external mm_blocks button block query overrides duplicate mm_blocks_actions query keys',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook', '@external_service']},
+        'external orlu_blocks button block query overrides duplicate orlu_blocks_actions query keys',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -989,26 +989,26 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks query override',
+                display_name: 'Playwright orlu_blocks query override',
             });
 
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_echo_query`;
-            const marker = `E2E mm_blocks query override ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_echo_query`;
+            const marker = `E2E orlu_blocks query override ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {
                             type: 'button',
                             text: 'Override dup key',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_query_override',
+                            action_id: 'pw_orlu_blocks_query_override',
                             query: {dup: 'from_block'},
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_query_override: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_query_override: {
                             type: 'external',
                             url: integrationUrl,
                             query: {dup: 'from_action'},
@@ -1031,13 +1031,13 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
             await anchorPost.getByRole('button', {name: 'reply'}).click();
 
             const threadPanel = channelsPage.page.getByRole('region', {name: /Thread/});
-            await expect(threadPanel.getByText('Playwright mm_blocks query OK (dup=from_block)')).toBeVisible();
+            await expect(threadPanel.getByText('Playwright orlu_blocks query OK (dup=from_block)')).toBeVisible();
         },
     );
 
     test(
-        'external mm_blocks static_select merges action and element query on integration URL',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook', '@external_service']},
+        'external orlu_blocks static_select merges action and element query on integration URL',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -1064,20 +1064,20 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks select query',
+                display_name: 'Playwright orlu_blocks select query',
             });
 
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_echo_query`;
-            const marker = `E2E mm_blocks static_select query ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_echo_query`;
+            const marker = `E2E orlu_blocks static_select query ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: 'Pick a region; the integration URL should include action + block query.'},
                         {
                             type: 'static_select',
-                            action_id: 'pw_mm_blocks_static_select_query',
+                            action_id: 'pw_orlu_blocks_static_select_query',
                             placeholder: 'Pick a region',
                             query: {cli: 'from_block'},
                             options: [
@@ -1086,8 +1086,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
                             ],
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_static_select_query: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_static_select_query: {
                             type: 'external',
                             url: integrationUrl,
                             query: {srv: 'from_action'},
@@ -1123,15 +1123,15 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
             await channelsPage.page.getByRole('option', {name: 'North'}).click();
 
             await expect(
-                threadPanel.getByText('Playwright mm_blocks query OK (cli=from_block&srv=from_action)'),
+                threadPanel.getByText('Playwright orlu_blocks query OK (cli=from_block&srv=from_action)'),
             ).toBeVisible();
             await expect(threadPanel.getByText('(Only visible to you)', {exact: true})).toBeVisible();
         },
     );
 
     test(
-        'mm_blocks collapsible defaults to collapsed and toggles open and closed',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook']},
+        'orlu_blocks collapsible defaults to collapsed and toggles open and closed',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook']},
         async ({pw}) => {
             const {team, user, adminClient} = await pw.initSetup();
 
@@ -1143,17 +1143,17 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks collapsible',
+                display_name: 'Playwright orlu_blocks collapsible',
             });
 
-            const marker = `E2E mm_blocks collapsible default ${pw.random.id()}`;
+            const marker = `E2E orlu_blocks collapsible default ${pw.random.id()}`;
             const headerLabel = `PW collapsible header ${pw.random.id()}`;
             const bodyLabel = `PW collapsible body ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {
                             type: 'collapsible',
                             header: [{type: 'text', text: headerLabel}],
@@ -1194,8 +1194,8 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
     );
 
     test(
-        'mm_blocks collapsible with collapsed false starts expanded and toggles closed',
-        {tag: ['@interactive_messages', '@mm_blocks', '@incoming_webhook']},
+        'orlu_blocks collapsible with collapsed false starts expanded and toggles closed',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@incoming_webhook']},
         async ({pw}) => {
             const {team, user, adminClient} = await pw.initSetup();
 
@@ -1207,17 +1207,17 @@ test.describe('Interactive mm_blocks (incoming webhook)', () => {
 
             const webhook = await adminClient.createIncomingWebhook({
                 channel_id: townSquare.id,
-                display_name: 'Playwright mm_blocks collapsible expanded',
+                display_name: 'Playwright orlu_blocks collapsible expanded',
             });
 
-            const marker = `E2E mm_blocks collapsible expanded ${pw.random.id()}`;
+            const marker = `E2E orlu_blocks collapsible expanded ${pw.random.id()}`;
             const headerLabel = `PW collapsible open header ${pw.random.id()}`;
             const bodyLabel = `PW collapsible open body ${pw.random.id()}`;
 
             await postIncomingWebhook(webhook.id, {
                 text: marker,
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {
                             type: 'collapsible',
                             collapsed: false,

@@ -4,7 +4,7 @@
 import type {CSSProperties} from 'react';
 
 import {buttonClassNames} from '@orlu/shared/components/button';
-import type {MmButtonStyle} from '@orlu/types/mm_blocks';
+import type {MmButtonStyle} from '@orlu/types/orlu_blocks';
 
 import type {Theme} from '@orlu/redux/selectors/entities/preferences';
 import {secureGetFromRecord} from '@orlu/redux/utils/post_utils';

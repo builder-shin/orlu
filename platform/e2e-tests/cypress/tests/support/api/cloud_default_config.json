@@ -339,8 +339,8 @@
     },
     "NativeAppSettings": {
         "AppCustomURLSchemes": [
-            "mmauth://",
-            "mmauthbeta://"
+            "orluauth://",
+            "orluauthbeta://"
         ],
         "AppDownloadLink": "",
         "AndroidAppDownloadLink": "",

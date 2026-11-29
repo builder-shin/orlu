@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {MmBlock} from '@orlu/types/mm_blocks';
+import type {MmBlock} from '@orlu/types/orlu_blocks';
 
 import {
     createDefaultBlock,
@@ -17,9 +17,9 @@ import {
     serializeMmBlocks,
     setPropertyValue,
     updateBlockAt,
-} from './mm_blocks_editor_utils';
+} from './orlu_blocks_editor_utils';
 
-describe('mm_blocks_editor_utils', () => {
+describe('orlu_blocks_editor_utils', () => {
     const sample: MmBlock[] = [
         {type: 'text', text: 'Hello'},
         {

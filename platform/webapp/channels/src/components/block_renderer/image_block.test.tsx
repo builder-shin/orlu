@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {MmImageBlock} from '@orlu/types/mm_blocks';
+import type {MmImageBlock} from '@orlu/types/orlu_blocks';
 
 import {openModal} from 'actions/views/modals';
 

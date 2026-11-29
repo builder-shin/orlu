@@ -53,7 +53,7 @@ describe('Interactive Menu', () => {
         // # Post an incoming webhook for interactive menu with search options
         cy.postIncomingWebhook({url: incomingWebhook.url, data: searchOptionsPayload, waitFor: 'attachment-pretext'});
 
-        // # Get mm_blocks from the last post
+        // # Get orlu_blocks from the last post
         cy.getLastPostId().then((postId) => {
             cy.getPostMmBlocks(postId).as('postMmBlocks');
         });

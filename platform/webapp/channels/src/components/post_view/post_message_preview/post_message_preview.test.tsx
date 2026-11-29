@@ -132,7 +132,7 @@ describe('PostMessagePreview', () => {
         const postPreview = {
             ...previewPost,
             props: {
-                mm_blocks: [{type: 'button', text: 'Go', action_id: 'go'}],
+                orlu_blocks: [{type: 'button', text: 'Go', action_id: 'go'}],
             },
         } as Post;
 
@@ -159,7 +159,7 @@ describe('PostMessagePreview', () => {
         const postPreview = {
             ...previewPost,
             props: {
-                mm_blocks: [{type: 'button', text: 'Go', action_id: 'go'}],
+                orlu_blocks: [{type: 'button', text: 'Go', action_id: 'go'}],
             },
         } as Post;
 

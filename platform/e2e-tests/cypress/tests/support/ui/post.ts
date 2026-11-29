@@ -302,7 +302,7 @@ declare global {
             getPost: typeof getPost;
 
             /**
-             * Get mm_blocks root within a center-channel post.
+             * Get orlu_blocks root within a center-channel post.
              *
              * @param {string} postId
              *
@@ -312,7 +312,7 @@ declare global {
             getPostMmBlocks: typeof getPostMmBlocks;
 
             /**
-             * Get mm_blocks root within an RHS/thread post row.
+             * Get orlu_blocks root within an RHS/thread post row.
              *
              * @param {string} postId
              *

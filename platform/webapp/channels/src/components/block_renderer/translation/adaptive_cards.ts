@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-// Microsoft Adaptive Cards (`props.cards`) → mm_blocks
+// Microsoft Adaptive Cards (`props.cards`) → orlu_blocks
 
 import type {
     MmBlock,
@@ -10,7 +10,7 @@ import type {
     MmContainerBlock,
     MmImageBlock,
     MmImageSize,
-} from '@orlu/types/mm_blocks';
+} from '@orlu/types/orlu_blocks';
 import {ensureString} from '@orlu/types/utilities';
 
 export function translateAdaptiveCards(cards: unknown[]): MmBlock[] {

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-// Legacy Attachments (`props.attachments`) → mm_blocks
+// Legacy Attachments (`props.attachments`) → orlu_blocks
 
 import type {IntlShape} from 'react-intl';
 
@@ -11,7 +11,7 @@ import type {
     MmColumnSetBlock,
     MmContainerBlock,
     MmStaticSelectOption,
-} from '@orlu/types/mm_blocks';
+} from '@orlu/types/orlu_blocks';
 import {ensureString} from '@orlu/types/utilities';
 
 import {isUrlSafe} from 'utils/url';

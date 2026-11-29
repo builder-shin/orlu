@@ -41,7 +41,7 @@ function setupControllablePromise() {
 
 describe('InlineActionButton', () => {
     const baseProps = {
-        href: 'mmaction://mx?tail=214&mds=C130J',
+        href: 'orluaction://mx?tail=214&mds=C130J',
         postId: 'abc',
         children: 'Click me',
     };
@@ -71,7 +71,7 @@ describe('InlineActionButton', () => {
         await userEvent.click(screen.getByRole('button'));
 
         expect(mockedDoPostActionWithCookie).toHaveBeenCalledTimes(1);
-        expect(mockedDoPostActionWithCookie).toHaveBeenCalledWith('abc', 'mx', '', '', {tail: '214', mds: 'C130J'}, 'mm_block');
+        expect(mockedDoPostActionWithCookie).toHaveBeenCalledWith('abc', 'mx', '', '', {tail: '214', mds: 'C130J'}, 'orlu_block');
 
         // Resolve pending dispatch inside act so the trailing setState commits cleanly.
         await act(async () => {
@@ -85,14 +85,14 @@ describe('InlineActionButton', () => {
         renderWithContext(
             <InlineActionButton
                 {...baseProps}
-                href='mmaction://mx'
+                href='orluaction://mx'
             />,
         );
 
         await userEvent.click(screen.getByRole('button'));
 
         expect(mockedDoPostActionWithCookie).toHaveBeenCalledTimes(1);
-        expect(mockedDoPostActionWithCookie).toHaveBeenCalledWith('abc', 'mx', '', '', {}, 'mm_block');
+        expect(mockedDoPostActionWithCookie).toHaveBeenCalledWith('abc', 'mx', '', '', {}, 'orlu_block');
 
         await act(async () => {
             resolve();
@@ -105,15 +105,15 @@ describe('InlineActionButton', () => {
         renderWithContext(
             <InlineActionButton
                 {...baseProps}
-                href='mmaction://MxPlan42?tail=214'
+                href='orluaction://MxPlan42?tail=214'
             />,
         );
 
         await userEvent.click(screen.getByRole('button'));
 
         // Server action ID regex allows [A-Za-z0-9_-]+; losing case would
-        // cause lookups to 404 when mm_blocks_actions keys are mixed-case.
-        expect(mockedDoPostActionWithCookie).toHaveBeenCalledWith('abc', 'MxPlan42', '', '', {tail: '214'}, 'mm_block');
+        // cause lookups to 404 when orlu_blocks_actions keys are mixed-case.
+        expect(mockedDoPostActionWithCookie).toHaveBeenCalledWith('abc', 'MxPlan42', '', '', {tail: '214'}, 'orlu_block');
 
         await act(async () => {
             resolve();
@@ -245,13 +245,13 @@ describe('InlineActionButton', () => {
         expect(container).toHaveTextContent('Click me');
     });
 
-    test('renders {children} as plain text for opaque mmaction: URI (no //)', () => {
-        // getScheme()-style accept of "mmaction:foo" without "//" would
+    test('renders {children} as plain text for opaque orluaction: URI (no //)', () => {
+        // getScheme()-style accept of "orluaction:foo" without "//" would
         // mis-slice the authority. Component must reject and fall back.
         const {container} = renderWithContext(
             <InlineActionButton
                 {...baseProps}
-                href='mmaction:MxPlan42'
+                href='orluaction:MxPlan42'
             />,
         );
 
@@ -260,9 +260,9 @@ describe('InlineActionButton', () => {
     });
 
     test.each([
-        {href: 'mmaction://my-plan?x=1', actionId: 'my-plan', query: {x: '1'}},
-        {href: 'mmaction://foo_bar', actionId: 'foo_bar', query: {}},
-        {href: 'mmaction://pw_mm_blocks_openurl_eph', actionId: 'pw_mm_blocks_openurl_eph', query: {}},
+        {href: 'orluaction://my-plan?x=1', actionId: 'my-plan', query: {x: '1'}},
+        {href: 'orluaction://foo_bar', actionId: 'foo_bar', query: {}},
+        {href: 'orluaction://pw_orlu_blocks_openurl_eph', actionId: 'pw_orlu_blocks_openurl_eph', query: {}},
     ])('accepts action ID $actionId and dispatches on click', async ({href, actionId, query}) => {
         const {resolve} = setupControllablePromise();
 
@@ -275,7 +275,7 @@ describe('InlineActionButton', () => {
 
         await userEvent.click(screen.getByRole('button'));
 
-        expect(mockedDoPostActionWithCookie).toHaveBeenCalledWith('abc', actionId, '', '', query, 'mm_block');
+        expect(mockedDoPostActionWithCookie).toHaveBeenCalledWith('abc', actionId, '', '', query, 'orlu_block');
 
         await act(async () => {
             resolve();
@@ -286,11 +286,11 @@ describe('InlineActionButton', () => {
         // Server regex is ^[A-Za-z0-9_-]+$; URL authority punctuation and
         // other characters would never resolve server-side.
         for (const href of [
-            'mmaction://plan:443',
-            'mmaction://user@plan',
-            'mmaction://my.plan',
-            'mmaction://my plan',
-            'mmaction://',
+            'orluaction://plan:443',
+            'orluaction://user@plan',
+            'orluaction://my.plan',
+            'orluaction://my plan',
+            'orluaction://',
         ]) {
             const {container, unmount} = renderWithContext(
                 <InlineActionButton
@@ -309,7 +309,7 @@ describe('InlineActionButton', () => {
         const {container} = renderWithContext(
             <InlineActionButton
                 {...baseProps}
-                href={`mmaction://mx?k=${'x'.repeat(2047)}`}
+                href={`orluaction://mx?k=${'x'.repeat(2047)}`}
             />,
         );
 
@@ -462,7 +462,7 @@ describe('InlineActionButton', () => {
             <InlineActionButton
                 {...baseProps}
                 mmBlocksActionCookie='encrypted-cookie'
-                integrationFormat='mm_block'
+                integrationFormat='orlu_block'
             />,
         );
 
@@ -475,7 +475,7 @@ describe('InlineActionButton', () => {
             'encrypted-cookie',
             '',
             {tail: '214', mds: 'C130J'},
-            'mm_block',
+            'orlu_block',
         );
         expect(mockedApplyIntegrationGotoLocation).toHaveBeenCalledTimes(1);
         expect(mockedApplyIntegrationGotoLocation).toHaveBeenCalledWith(gotoLocation);

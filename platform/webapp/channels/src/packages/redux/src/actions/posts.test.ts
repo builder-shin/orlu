@@ -683,10 +683,10 @@ describe('Actions.Posts', () => {
                 expected: new Set(['user1:org1', 'user2:org2', 'user3:org3', 'user4:org4', 'user5:org5', 'user6:org6']),
             },
             {
-                name: 'should return at-mentions from mm_blocks text blocks but not button labels',
+                name: 'should return at-mentions from orlu_blocks text blocks but not button labels',
                 input: TestHelper.getPostMock({
                     props: {
-                        mm_blocks: [
+                        orlu_blocks: [
                             {type: 'text', text: 'hello @bbb'},
                             {type: 'button', text: '@ccc', action_id: 'act'},
                         ],
@@ -695,10 +695,10 @@ describe('Actions.Posts', () => {
                 expected: new Set(['bbb']),
             },
             {
-                name: 'should return at-mentions from nested mm_blocks containers',
+                name: 'should return at-mentions from nested orlu_blocks containers',
                 input: TestHelper.getPostMock({
                     props: {
-                        mm_blocks: [
+                        orlu_blocks: [
                             {
                                 type: 'container',
                                 content: [

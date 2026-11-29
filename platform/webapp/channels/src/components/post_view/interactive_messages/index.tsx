@@ -33,7 +33,7 @@ const InteractiveMessages = ({post, interactionsDisabled = false}: Props) => {
     const [actionError, setActionError] = useState<string | null>(null);
 
     const postProps = post.props as Record<string, unknown> | undefined;
-    const mmBlocksActionsProp = postProps?.mm_blocks_actions;
+    const mmBlocksActionsProp = postProps?.orlu_blocks_actions;
     const mmBlocksActionCookie = typeof mmBlocksActionsProp === 'string' ? mmBlocksActionsProp : undefined;
     const integrationFormat = getPostInteractiveIntegrationFormat(postProps ?? {});
 

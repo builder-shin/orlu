@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {MmBlock} from '@orlu/types/mm_blocks';
+import type {MmBlock} from '@orlu/types/orlu_blocks';
 
 import {applyBlockTranslationLimits, BLOCK_TRANSLATION_LIMITS} from './limits';
 
@@ -67,7 +67,7 @@ function countMarkdownText(blocks: MmBlock[]): number {
 }
 
 describe('applyBlockTranslationLimits', () => {
-    it('truncates deeply nested mm_blocks', () => {
+    it('truncates deeply nested orlu_blocks', () => {
         let inner: MmBlock = {type: 'text', text: 'leaf'};
         for (let i = 0; i < BLOCK_TRANSLATION_LIMITS.maxDepth + 5; i++) {
             inner = {type: 'container', content: [inner]};
@@ -75,7 +75,7 @@ describe('applyBlockTranslationLimits', () => {
         expect(applyBlockTranslationLimits([inner])).toEqual([]);
     });
 
-    it('truncates total mm_blocks count', () => {
+    it('truncates total orlu_blocks count', () => {
         const blocks = Array.from({length: BLOCK_TRANSLATION_LIMITS.maxTotalBlocks + 10}, (_, i) => ({
             type: 'text' as const,
             text: `line ${i}`,

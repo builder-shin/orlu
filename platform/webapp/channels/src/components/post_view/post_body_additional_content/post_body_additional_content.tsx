@@ -130,7 +130,7 @@ class PostBodyAdditionalContent extends React.PureComponent<Props & WrappedCompo
         const embed = this.getEmbed();
 
         // New Interactive Messages framework — checked first per priority order.
-        // When the feature flag is on, mm_blocks/blocks/cards/attachments are all
+        // When the feature flag is on, orlu_blocks/blocks/cards/attachments are all
         // handled here. The existing paths below are only reached when the flag is off.
         if (this.props.mmBlocksEnabled) {
             const props = this.props.post.props as Record<string, unknown>;

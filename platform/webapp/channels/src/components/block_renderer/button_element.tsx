@@ -5,7 +5,7 @@ import React, {useCallback, useContext, useState} from 'react';
 import {useSelector} from 'react-redux';
 
 import {WithTooltip} from '@orlu/shared/components/tooltip';
-import type {MmButtonBlock} from '@orlu/types/mm_blocks';
+import type {MmButtonBlock} from '@orlu/types/orlu_blocks';
 
 import {getTheme} from '@orlu/redux/selectors/entities/preferences';
 

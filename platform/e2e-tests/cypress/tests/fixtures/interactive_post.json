@@ -40,7 +40,7 @@
             }
         },
         "with_actions": {
-            "message": "Fixture: attachment buttons — legacy actions require `id` (maps to mm_blocks `action_id`) plus integration URL.",
+            "message": "Fixture: attachment buttons — legacy actions require `id` (maps to orlu_blocks `action_id`) plus integration URL.",
             "props": {
                 "attachments": [
                     {
@@ -81,7 +81,7 @@
             }
         },
         "button_semantic_styles": {
-            "message": "Fixture: attachment action button styles — default, primary, good, success, warning, danger, hex (translated to mm_blocks).",
+            "message": "Fixture: attachment action button styles — default, primary, good, success, warning, danger, hex (translated to orlu_blocks).",
             "props": {
                 "attachments": [
                     {
@@ -384,14 +384,14 @@
             }
         }
     },
-    "mm_blocks": {
+    "orlu_blocks": {
         "basic": {
-            "message": "Fixture: native `mm_blocks` — text, divider, buttons.",
+            "message": "Fixture: native `orlu_blocks` — text, divider, buttons.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "text",
-                        "text": "Hello **from** mm_blocks (canonical interactive messages)."
+                        "text": "Hello **from** orlu_blocks (canonical interactive messages)."
                     },
                     {
                         "type": "divider"
@@ -400,21 +400,21 @@
                         "type": "button",
                         "text": "Primary action",
                         "style": "primary",
-                        "action_id": "e2e_mm_blocks_primary"
+                        "action_id": "e2e_orlu_blocks_primary"
                     },
                     {
                         "type": "button",
                         "text": "Secondary",
                         "style": "default",
-                        "action_id": "e2e_mm_blocks_secondary"
+                        "action_id": "e2e_orlu_blocks_secondary"
                     }
                 ]
             }
         },
         "container_image_columns": {
-            "message": "Fixture: `mm_blocks` with container, image, and column layout.",
+            "message": "Fixture: `orlu_blocks` with container, image, and column layout.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "container",
                         "accent_color": "#439FE0",
@@ -471,7 +471,7 @@
         "raw_metrics": {
             "message": "Fixture: raw metrics — bordered container with accent; three columns of bordered gray metric tiles.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "container",
                         "border": true,
@@ -563,7 +563,7 @@
         "collapsible_select": {
             "message": "Fixture: collapsible region and static select.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "collapsible",
                         "collapsed": false,
@@ -580,7 +580,7 @@
                             },
                             {
                                 "type": "static_select",
-                                "action_id": "e2e_mm_blocks_select",
+                                "action_id": "e2e_orlu_blocks_select",
                                 "placeholder": "Choose…",
                                 "options": [
                                     {
@@ -601,7 +601,7 @@
         "scrollable_content": {
             "message": "Fixture: container with `max_height` preset and stacked text blocks.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "text",
                         "text": "**Bounded** container demo — content overflows vertically."
@@ -638,7 +638,7 @@
         "nested_container_backgrounds": {
             "message": "Fixture: nested containers — mixed `background` (`gray` vs omitted / `none`).",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "text",
                         "text": "**Nested container backgrounds** — outer has no fill; inner blocks use `gray`, default, or explicit `none`."
@@ -721,7 +721,7 @@
         "nested_scrollable_three_levels_small": {
             "message": "Fixture: nested scrollable containers - root, 3 mids, 3 leaves each (9 leaves); all max_height small; 10 text lines per leaf.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "text",
                         "text": "**Nested scroll regions** - root to 3 mids to 3 leaves each; every container uses max_height small (160px cap)."
@@ -1170,7 +1170,7 @@
         "container_vertical_big_gap": {
             "message": "Fixture: bordered container with vertical flow and large gap.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "container",
                         "border": true,
@@ -1199,7 +1199,7 @@
         "image_alignment_and_style": {
             "message": "Fixture: image blocks — alignment, `image_style: person`, explicit max dimensions.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "text",
                         "text": "Centered avatar-style image:"
@@ -1231,9 +1231,9 @@
             }
         },
         "image_size_presets": {
-            "message": "Fixture: same image at each `mm_blocks` image `size` preset — auto through stretch.",
+            "message": "Fixture: same image at each `orlu_blocks` image `size` preset — auto through stretch.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "text",
                         "text": "**Image size presets** — same logo URL below; each block uses a different `size` value."
@@ -1310,10 +1310,10 @@
         "static_select_initial_and_query": {
             "message": "Fixture: static select with `initial_option` and optional `query` payload.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "static_select",
-                        "action_id": "e2e_mm_blocks_region",
+                        "action_id": "e2e_orlu_blocks_region",
                         "placeholder": "Region…",
                         "initial_option": "eu",
                         "query": {
@@ -1338,9 +1338,9 @@
             }
         },
         "select_users_and_channels": {
-            "message": "Fixture: dynamic selects (`data_source` users / channels) in mm_blocks.",
+            "message": "Fixture: dynamic selects (`data_source` users / channels) in orlu_blocks.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "text",
                         "text": "Assign and route:"
@@ -1352,13 +1352,13 @@
                         "content": [
                             {
                                 "type": "static_select",
-                                "action_id": "e2e_mm_blocks_users",
+                                "action_id": "e2e_orlu_blocks_users",
                                 "placeholder": "User…",
                                 "data_source": "users"
                             },
                             {
                                 "type": "static_select",
-                                "action_id": "e2e_mm_blocks_channels",
+                                "action_id": "e2e_orlu_blocks_channels",
                                 "placeholder": "Channel…",
                                 "data_source": "channels"
                             }
@@ -1370,19 +1370,19 @@
         "button_tooltip_disabled": {
             "message": "Fixture: button tooltip and disabled flag.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "button",
                         "text": "Runs integration",
                         "style": "primary",
-                        "action_id": "e2e_mm_blocks_run",
+                        "action_id": "e2e_orlu_blocks_run",
                         "tooltip": "POSTs to the configured outgoing integration"
                     },
                     {
                         "type": "button",
                         "text": "Unavailable",
                         "style": "default",
-                        "action_id": "e2e_mm_blocks_na",
+                        "action_id": "e2e_orlu_blocks_na",
                         "disabled": true,
                         "tooltip": "This control is intentionally disabled"
                     }
@@ -1390,12 +1390,12 @@
             }
         },
         "button_semantic_styles": {
-            "message": "Fixture: mm_blocks button styles — default, primary, good, success, warning, danger, and hex.",
+            "message": "Fixture: orlu_blocks button styles — default, primary, good, success, warning, danger, and hex.",
             "props": {
-                "mm_blocks": [
+                "orlu_blocks": [
                     {
                         "type": "text",
-                        "text": "Attachment action colors ported to native mm_blocks buttons."
+                        "text": "Attachment action colors ported to native orlu_blocks buttons."
                     },
                     {
                         "type": "container",
@@ -1452,7 +1452,7 @@
     },
     "block_kit": {
         "section_actions": {
-            "message": "Fixture: Block Kit in `props.blocks` (translated client-side to mm_blocks).",
+            "message": "Fixture: Block Kit in `props.blocks` (translated client-side to orlu_blocks).",
             "props": {
                 "blocks": [
                     {
@@ -1670,7 +1670,7 @@
     },
     "adaptive_card": {
         "simple": {
-            "message": "Fixture: Adaptive Card body text — card-level `Action.OpenUrl` is stored but not translated to mm_blocks buttons (use Action.Submit for actions row).",
+            "message": "Fixture: Adaptive Card body text — card-level `Action.OpenUrl` is stored but not translated to orlu_blocks buttons (use Action.Submit for actions row).",
             "props": {
                 "cards": [
                     {
@@ -1704,7 +1704,7 @@
             }
         },
         "column_set_two_columns": {
-            "message": "Fixture: ColumnSet + TextBlock facts (Adaptive `FactSet` is not translated to mm_blocks; use TextBlock for portable facts).",
+            "message": "Fixture: ColumnSet + TextBlock facts (Adaptive `FactSet` is not translated to orlu_blocks; use TextBlock for portable facts).",
             "props": {
                 "cards": [
                     {
@@ -1785,7 +1785,7 @@
             }
         },
         "submit_button_styles": {
-            "message": "Fixture: `Action.Submit` maps to mm_blocks buttons (`positive` → primary, `destructive` → danger).",
+            "message": "Fixture: `Action.Submit` maps to orlu_blocks buttons (`positive` → primary, `destructive` → danger).",
             "props": {
                 "cards": [
                     {
