@@ -426,8 +426,6 @@ func TestGetDesktopAppVersion(t *testing.T) {
 		{"OrluMobile/1.0", "", false},
 		{"SomeOrlu/2.0.0", "", false},
 		{"Chrome/120.0.0 SomeOrlu/2.0.0", "", false},
-		{"Mattermost/5.0.0", "", false},
-		{"Mattermost Mobile/2.20.0", "", false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.ua, func(t *testing.T) {

@@ -34,13 +34,13 @@ var InitDbCmd = &cobra.Command{
 
 This command should be run using a database configuration DSN.`,
 	Example: `  # you can use the config flag to pass the DSN
-  $ orlu db init --config postgres://localhost/mattermost
+  $ orlu db init --config postgres://localhost/orlu
 
   # or you can use the ORLU_CONFIG environment variable
-  $ ORLU_CONFIG=postgres://localhost/mattermost orlu db init
+  $ ORLU_CONFIG=postgres://localhost/orlu orlu db init
 
   # and you can set a custom defaults file to be loaded into the database
-  $ ORLU_CUSTOM_DEFAULTS_PATH=custom.json ORLU_CONFIG=postgres://localhost/mattermost orlu db init`,
+  $ ORLU_CUSTOM_DEFAULTS_PATH=custom.json ORLU_CONFIG=postgres://localhost/orlu orlu db init`,
 	Args: cobra.NoArgs,
 	RunE: initDbCmdF,
 }

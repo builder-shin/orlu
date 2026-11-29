@@ -58,7 +58,7 @@ describe('*** Operator: User Handlers tests ***', () => {
                 delete_at: 0,
                 username: 'a.l',
                 auth_service: 'saml',
-                email: 'a.l@mattermost.com',
+                email: 'a.l@example.com',
                 email_verified: true,
                 is_bot: false,
                 nickname: '',

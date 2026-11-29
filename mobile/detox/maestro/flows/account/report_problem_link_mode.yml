@@ -3,7 +3,7 @@
 # PRE-CONDITIONS:
 #   - Logged-in test user (via subflows/auth/login.yml)
 #   - Server configured with SupportSettings.ReportAProblemType=link and
-#     ReportAProblemLink=https://mattermost.com/pl/report_a_problem_licensed.
+#     ReportAProblemLink=https://example.com/pl/report_a_problem_licensed.
 #     Non-default config: the dedicated CI step patches it around this flow and
 #     restores the default afterwards (see e2e-maestro-template.yml); the flow is
 #     exclude-tagged out of the main batch run.
@@ -12,7 +12,7 @@
 #   - MAESTRO_APP_ID, TEST_USER_EMAIL, TEST_USER_PASSWORD
 #
 # ASSERTIONS:
-#   - iOS: the Safari sheet opens (breadcrumb, Done, or Mattermost back-to-app),
+#   - iOS: the Safari sheet opens (breadcrumb, Done, or orlu back-to-app),
 #     dismisses, and Settings is reachable again with Report a Problem listed
 #   - Android: the app leaves the report screen for the browser, Back returns, and
 #     Settings is reachable again with Report a Problem listed

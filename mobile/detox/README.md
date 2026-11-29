@@ -39,7 +39,7 @@ You can instead create a `detox/.env` file:
 **Note**: no need to provide all variables, only the ones that differ.
 
 `SITE_2_URL` and `SITE_3_URL` are only needed for tests that add distinct
-Mattermost servers, such as `server_login/server_list.e2e.ts`. If they are
+orlu servers, such as `server_login/server_list.e2e.ts`. If they are
 unset, their URL helpers alias site 1 and tests that require distinct servers
 are skipped. The five-server `ANDROID_SITE_*` and `IOS_SITE_*` topology is
 assigned by CI and is not required for ordinary local runs.
@@ -168,7 +168,7 @@ You can see the html report, failure screenshot under that folder.
 ## Webhook sidecar (mm_blocks / interactive dialog specs)
 
 The `mm_blocks_*` and interactive-dialog specs register integrations that the
-Mattermost server calls back into. `detox/webhook_server.js` serves those
+orlu server calls back into. `detox/webhook_server.js` serves those
 callbacks on `:3000`, and the server must be able to reach it:
 
 - **Local server** (`SITE_1_URL=http://localhost:8065`): no tunnel needed, the

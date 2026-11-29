@@ -3,7 +3,7 @@
 /* eslint-disable no-console, no-process-env, no-await-in-loop -- CI utility script */
 
 /**
- * Post one Mattermost channel rollup after per-job TSIO uploads.
+ * Post one chat channel rollup after per-job TSIO uploads.
  * Does not write GitHub commit statuses (those are finalized per job).
  *
  * Env:
@@ -179,7 +179,7 @@ async function main() {
 
     const useStaging = args['use-staging'] === 'true' || process.env.USE_STAGING === 'true';
     const baseUrl = args['base-url'] || (useStaging ? STAGING_URL : PRODUCTION_URL);
-    const audience = args.audience || 'mattermost-test-system-io';
+    const audience = args.audience || 'orlu-test-system-io';
     const upstreamSucceeded = (args['upstream-succeeded'] || process.env.UPSTREAM_SUCCEEDED || 'true') !== 'false';
     const pollAttempts = parseInt(args['poll-attempts'] || '6', 10);
 

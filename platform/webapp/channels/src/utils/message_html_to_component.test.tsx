@@ -71,7 +71,7 @@ const myFunction = () => {
 
     test('Inline markdown image', () => {
         const options = {markdown: true};
-        const html = TextFormatting.formatText('![Mattermost](/images/icon.png) and a [link](link)', options, emptyEmojiMap);
+        const html = TextFormatting.formatText('![orlu](/images/icon.png) and a [link](link)', options, emptyEmojiMap);
 
         const component = messageHtmlToComponent(html, {
             postId: 'post_id',
@@ -87,7 +87,7 @@ const myFunction = () => {
 
     test('Inline markdown image where image is link', () => {
         const options = {markdown: true};
-        const html = TextFormatting.formatText('[![Mattermost](images/icon.png)](images/icon.png)', options, emptyEmojiMap);
+        const html = TextFormatting.formatText('[![orlu](images/icon.png)](images/icon.png)', options, emptyEmojiMap);
 
         const component = messageHtmlToComponent(html, {
             postId: 'post_id',

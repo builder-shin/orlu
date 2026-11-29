@@ -1,7 +1,7 @@
 {
-  "name": "mattermost-mobile-maestro",
+  "name": "orlu-mobile-maestro",
   "version": "1.0.0",
-  "description": "Maestro system-level E2E tests for Mattermost Mobile",
+  "description": "Maestro system-level E2E tests for Orlu Mobile",
   "scripts": {
     "check": "tsc --noEmit",
     "test:ios": "maestro test --platform ios flows/",

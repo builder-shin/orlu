@@ -6,9 +6,8 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Build Arguments
 ARG PUID=2000
 ARG PGID=2000
-# ORLU_PACKAGE build arguments controls which version of mattermost to install, defaults to latest stable enterprise
-# e.g. https://releases.mattermost.com/9.7.1/mattermost-9.7.1-linux-amd64.tar.gz
-ARG ORLU_PACKAGE="https://latest.mattermost.com/mattermost-enterprise-linux"
+# ORLU_PACKAGE build argument is the URL of the orlu release tarball to install (required, no default)
+ARG ORLU_PACKAGE
 
 # Install needed packages and indirect dependencies
 RUN apt-get update \
@@ -24,22 +23,22 @@ RUN apt-get update \
   tzdata \
   && rm -rf /var/lib/apt/lists/*
 
-# Set mattermost group/user and download Mattermost
-RUN mkdir -p /mattermost/data /mattermost/plugins /mattermost/client/plugins \
-  && groupadd --gid ${PGID} mattermost \
-  && useradd --uid ${PUID} --gid ${PGID} --comment "" --home-dir /mattermost mattermost \
+# Set orlu group/user and download orlu
+RUN mkdir -p /orlu/data /orlu/plugins /orlu/client/plugins \
+  && groupadd --gid ${PGID} orlu \
+  && useradd --uid ${PUID} --gid ${PGID} --comment "" --home-dir /orlu orlu \
   && curl -L $ORLU_PACKAGE | tar -xvz \
-  && chown -R mattermost:mattermost /mattermost /mattermost/data /mattermost/plugins /mattermost/client/plugins
+  && chown -R orlu:orlu /orlu /orlu/data /orlu/plugins /orlu/client/plugins
 
 # Create PostgreSQL client SSL directory structure for ssl_mode=require
-RUN mkdir -p /mattermost/.postgresql \
-  && chmod 700 /mattermost/.postgresql
+RUN mkdir -p /orlu/.postgresql \
+  && chmod 700 /orlu/.postgresql
 
 # Final stage using distroless for minimal attack surface
 FROM gcr.io/distroless/base-debian12
 
 # Some ENV variables
-ENV PATH="/mattermost/bin:${PATH}"
+ENV PATH="/orlu/bin:${PATH}"
 ENV ORLU_SERVICESETTINGS_ENABLELOCALMODE="true"
 ENV ORLU_INSTALL_TYPE="docker"
 
@@ -65,24 +64,24 @@ COPY --from=builder /usr/lib/libwv.so* /usr/lib/
 COPY --from=builder /usr/lib/libtidy.so* /usr/lib/
 COPY --from=builder /usr/lib/libfontconfig.so* /usr/lib/
 
-# Copy mattermost from builder stage
-COPY --from=builder --chown=2000:2000 /mattermost /mattermost
+# Copy orlu from builder stage
+COPY --from=builder --chown=2000:2000 /orlu /orlu
 
-# Copy passwd including mattermost user
+# Copy passwd including orlu user
 COPY  passwd /etc/passwd
 
 # We should refrain from running as privileged user
-USER mattermost
+USER orlu
 
 # Healthcheck to make sure container is ready - using orluctl instead of curl for distroless compatibility
 HEALTHCHECK --interval=30s --timeout=10s \
-  CMD ["/mattermost/bin/orluctl", "system", "status", "--local"]
+  CMD ["/orlu/bin/orluctl", "system", "status", "--local"]
 
 # Configure entrypoint and command with proper permissions
-WORKDIR /mattermost
-CMD ["/mattermost/bin/mattermost"]
+WORKDIR /orlu
+CMD ["/orlu/bin/orlu"]
 
 EXPOSE 8065 8067 8074
 
 # Declare volumes for mount point directories
-VOLUME ["/mattermost/data", "/mattermost/logs", "/mattermost/config", "/mattermost/plugins", "/mattermost/client/plugins"]
+VOLUME ["/orlu/data", "/orlu/logs", "/orlu/config", "/orlu/plugins", "/orlu/client/plugins"]

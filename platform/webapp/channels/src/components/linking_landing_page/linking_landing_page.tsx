@@ -116,7 +116,7 @@ export default class LinkingLandingPage extends PureComponent<Props, State> {
     };
 
     isEmbedded = () => {
-        // this cookie is set by any plugin that facilitates iframe embedding (e.g. mattermost-plugin-msteams-sync).
+        // this cookie is set by any plugin that facilitates iframe embedding.
         const cookieName = 'ORLUEMBED';
         const cookies = document.cookie.split(';');
         for (let i = 0; i < cookies.length; i++) {
@@ -284,7 +284,6 @@ export default class LinkingLandingPage extends PureComponent<Props, State> {
                             a: (chunks) => (
                                 <ExternalLink
                                     href={this.state.location}
-                                    location='landingPage'
                                 >
                                     {chunks}
                                 </ExternalLink>

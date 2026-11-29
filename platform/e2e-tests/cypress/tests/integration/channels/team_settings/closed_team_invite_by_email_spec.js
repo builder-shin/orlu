@@ -24,7 +24,7 @@ describe('Team Settings', () => {
     const sysadmin = getAdminAccount();
     const randomId = getRandomId();
     const username = `user${randomId}`;
-    const email = `user${randomId}@sample.mattermost.com`;
+    const email = `user${randomId}@sample.orlu.example.com`;
     const password = newTestPassword();
 
     let testTeam;
@@ -69,7 +69,7 @@ describe('Team Settings', () => {
             });
 
             // * Verify that the '#allowedDomains' input field is empty
-            cy.get('#allowedDomains').should('have.text', 'corp.mattermost.com, mattermost.com');
+            cy.get('#allowedDomains').should('have.text', 'corp.orlu.example.com, orlu.example.com');
 
             // # Close the modal
             cy.get('button[aria-label="Close"]').should('be.visible').click();

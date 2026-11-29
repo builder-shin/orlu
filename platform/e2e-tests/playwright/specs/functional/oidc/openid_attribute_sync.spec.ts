@@ -156,7 +156,7 @@ test('syncs user attributes from OpenID Connect claims at every sign-in', {tag: 
         await pw.keycloakLoginPage.logout();
         await signInWithOpenId(pw, keycloakUser.username, keycloakUser.password);
 
-        // * Verify the claims the provider stopped sending are gone from Mattermost
+        // * Verify the claims the provider stopped sending are gone from Orlu
         expect(await attributeValues(adminClient, user.id, fields)).toEqual({
             [department.name]: '',
             [clearances.name]: ['secret'],

@@ -168,7 +168,7 @@ describe('Channels - Channel Bookmarks', () => {
 
         // ── Pre-create bookmarks ──────────────────────────────────────────────
         const {bookmark: bT5610} = await ChannelBookmark.apiCreateChannelBookmarkLink(
-            siteOneUrl, channelT5610.id, 'Original Bookmark', 'https://orlu.com',
+            siteOneUrl, channelT5610.id, 'Original Bookmark', 'https://example.com',
         );
         if (!bT5610?.id) {
             throw new Error('[beforeAll] Failed to create bookmarkT5610');
@@ -192,7 +192,7 @@ describe('Channels - Channel Bookmarks', () => {
         }
         bookmarkT5607 = bT5607;
         await ChannelBookmark.apiCreateChannelBookmarkLink(
-            siteOneUrl, channelT5609.id, 'Banner Test Bookmark', 'https://orlu.com',
+            siteOneUrl, channelT5609.id, 'Banner Test Bookmark', 'https://example.com',
         );
 
         /* eslint-disable no-await-in-loop */
@@ -427,7 +427,7 @@ describe('Channels - Channel Bookmarks', () => {
         const linkInput = ChannelBookmarkScreen.getLinkInput();
         await ChannelBookmarkScreen.runUnsynchronized(async () => {
             await linkInput.tap();
-            await linkInput.typeText('https://orlu.com');
+            await linkInput.typeText('https://example.com');
             await ChannelBookmarkScreen.waitForAutofilledTitle('Orlu');
         });
 
@@ -435,7 +435,7 @@ describe('Channels - Channel Bookmarks', () => {
         const titleInput = ChannelBookmarkScreen.getTitleInput();
         await waitFor(titleInput).toExist().withTimeout(timeouts.TEN_SEC);
 
-        // * Verify the title field is auto-populated (the OG title for orlu.com is non-empty)
+        // * Verify the title field is auto-populated (the OG title for example.com is non-empty)
         await expect(titleInput).toExist();
         const titleValue = await ChannelBookmarkScreen.getTitleValue();
         if (!titleValue) {
@@ -810,7 +810,7 @@ describe('Channels - Channel Bookmarks', () => {
         });
 
         const {bookmark: linkT69455, error: linkError} = await ChannelBookmark.apiCreateChannelBookmarkLink(
-            siteOneUrl, channelT69455.id, 'Tap Link Bookmark', 'https://orlu.com',
+            siteOneUrl, channelT69455.id, 'Tap Link Bookmark', 'https://example.com',
         );
         if (linkError || !linkT69455?.id) {
             throw new Error(`[MM-T69455_1] Failed to create bookmarkLinkT69455: ${JSON.stringify(linkError)}`);

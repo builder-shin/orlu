@@ -1,9 +1,9 @@
 apiVersion: 1
 
 providers:
-  - name: 'mattermost'
+  - name: 'orlu'
     orgId: 1
-    folder: 'mattermost'
+    folder: 'orlu'
     type: file
     disableDeletion: true
     updateIntervalSeconds: 300

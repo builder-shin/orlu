@@ -11,7 +11,7 @@ describe('Selectors.Bots', () => {
 
     const currentUser = {id: userID1, username: 'currentUser', first_name: 'Current', last_name: 'User', locale: 'en'};
     const otherUser1 = {id: userID2, username: 'otherUser1', first_name: 'Other', last_name: 'User', locale: 'en'};
-    const otherUser2 = {id: userID3, username: 'mattermost-advisor', first_name: 'Another', last_name: 'User', locale: 'en'};
+    const otherUser2 = {id: userID3, username: 'other-bot', first_name: 'Another', last_name: 'User', locale: 'en'};
 
     const bot1 = {
         user_id: userID1,
@@ -25,7 +25,7 @@ describe('Selectors.Bots', () => {
     };
     const bot2 = {
         user_id: userID3,
-        username: 'mattermost-advisor',
+        username: 'other-bot',
         display_name: 'xyz',
         description: '',
         owner_id: 'xyz',
@@ -63,6 +63,7 @@ describe('Selectors.Bots', () => {
     it('getExternalBotAccounts', () => {
         const expected = {
             currentUser: bot1,
+            otherUser2: bot2,
         };
         expect(Selectors.getExternalBotAccounts(testState)).toEqual(expected);
     });

@@ -23,7 +23,7 @@ func makeTestLocalProxy() *ImageProxy {
 	configService := &testutils.StaticConfigService{
 		Cfg: &model.Config{
 			ServiceSettings: model.ServiceSettings{
-				SiteURL:                             new("https://mattermost.example.com"),
+				SiteURL:                             new("https://orlu.example.com"),
 				AllowedUntrustedInternalConnections: new("127.0.0.1"),
 			},
 			ImageProxySettings: model.ImageProxySettings{

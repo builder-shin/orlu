@@ -88,7 +88,7 @@ appId: ${MAESTRO_APP_ID}
     commands:
       - tapOn:
           id: "channel_bookmark_add.link.input"
-- inputText: "https://mattermost.com"
+- inputText: "https://example.com"
 
 # # Wait for link metadata fetch to complete.
 # The loading indicator (channel_bookmark_add.link.loading) disappears once the server

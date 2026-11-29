@@ -30,7 +30,7 @@ const USER_GROUPS_SURFACE = [
     '[class*="user-groups-modal"]',
 ].join(', ');
 
-test.describe('mattermost/custom_groups', () => {
+test.describe('orlu/custom_groups', () => {
     test.describe.configure({mode: 'serial'});
     test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
@@ -51,7 +51,7 @@ test.describe('mattermost/custom_groups', () => {
         }
 
         const firstServer = serverMap[demoOrluConfig.servers[0].name]?.[0]?.win;
-        expect(firstServer, 'Mattermost server view should exist').toBeTruthy();
+        expect(firstServer, 'Orlu server view should exist').toBeTruthy();
 
         await loginToOrlu(firstServer!);
         await waitForOrluShellReady(firstServer!, {channelItem: '#sidebarItem_town-square'});

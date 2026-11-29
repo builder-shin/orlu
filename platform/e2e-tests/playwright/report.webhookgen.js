@@ -78,13 +78,13 @@ function generateWebhookBody() {
     const rollingReleaseFromField = rollingReleaseFrom ? `\nRolling release upgrade from: ${rollingReleaseFrom}` : '';
     return {
         username: 'Playwright UI Test',
-        icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
+        icon_url: 'https://example.com/icon.png',
         attachments: [
             {
                 color: testResult.color,
                 author_name: 'Webapp End-to-end Testing (Playwright)',
-                author_icon: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
-                author_link: 'https://www.mattermost.com',
+                author_icon: 'https://example.com/icon.png',
+                author_link: 'https://example.com',
                 title: generateTitle(),
                 text: `${summaryField}${serverTypeField}${rollingReleaseFromField}${mmEnvField}`,
             },

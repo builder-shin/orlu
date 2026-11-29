@@ -1245,7 +1245,7 @@ func TestAbacBookmarksBroadcastHook_Process(t *testing.T) {
 				ChannelId:   channelID,
 				DisplayName: "bookmark",
 				Type:        model.ChannelBookmarkLink,
-				LinkUrl:     "https://mattermost.com",
+				LinkUrl:     "https://example.net",
 			},
 		}
 		if withFile {
@@ -1468,7 +1468,7 @@ func TestSetupBroadcastHookForAbacBookmarks(t *testing.T) {
 			Id:        model.NewId(),
 			ChannelId: th.BasicChannel.Id,
 			Type:      model.ChannelBookmarkLink,
-			LinkUrl:   "https://mattermost.com",
+			LinkUrl:   "https://example.net",
 		},
 	}
 

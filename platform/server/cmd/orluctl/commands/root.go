@@ -5,7 +5,6 @@ package commands
 
 import (
 	"fmt"
-	"net/url"
 	"os"
 	"path/filepath"
 	"runtime/debug"
@@ -73,18 +72,7 @@ func Run(args []string) error {
 }
 
 func printPanic(x any) {
-	u, err := url.Parse("https://github.com/mattermost/mattermost/issues/new")
-	if err != nil {
-		panic(err)
-	}
-
-	q := u.Query()
-	q.Add("title", "[orluctl] [bug] panic on v"+Version)
-	q.Add("body", "<!--- Please provide the stack trace -->\n")
-	u.RawQuery = q.Encode()
-
-	printer.PrintError("Uh oh! Something unexpected happened :( Would you mind reporting it?")
-	printer.PrintError(u.String() + "\n")
+	printer.PrintError("Uh oh! Something unexpected happened :(")
 	printer.PrintError(fmt.Sprintf("%s", x))
 	printer.PrintError(string(debug.Stack()))
 }

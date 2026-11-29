@@ -62,7 +62,7 @@ describe('Guest Account - Guest User Invitation Email Flow', () => {
 
     it('MM-T1340 Invite Guests - New User not in the system - join via email', () => {
         const username = `g${getRandomId()}`; // username has to start with a letter
-        const email = `${username}@sample.mattermost.com`;
+        const email = `${username}@sample.orlu.example.com`;
 
         // # Search and add a new guest by email, who is not part of the team
         invitePeople(email, 1, email);

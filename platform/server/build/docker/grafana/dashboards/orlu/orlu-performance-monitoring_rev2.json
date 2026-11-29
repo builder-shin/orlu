@@ -1634,8 +1634,8 @@
   "schemaVersion": 26,
   "style": "dark",
   "tags": [
-    "mattermost",
-    "mattermost-perf"
+    "orlu",
+    "orlu-perf"
   ],
   "templating": {
     "list": [
@@ -1698,7 +1698,7 @@
     ]
   },
   "timezone": "browser",
-  "title": "Mattermost Performance Monitoring",
+  "title": "orlu Performance Monitoring",
   "uid": "000000011",
   "version": 1
 }

@@ -42,7 +42,7 @@ const channel: Channel = {
     group_constrained: true,
 } as Channel;
 
-const user1 = {id: 'userid1', username: 'user1', email: 'user1@mattermost.com', roles: ''} as UserProfile;
+const user1 = {id: 'userid1', username: 'user1', email: 'user1@example.com', roles: ''} as UserProfile;
 
 const group1 = {
     id: 'groupid1',

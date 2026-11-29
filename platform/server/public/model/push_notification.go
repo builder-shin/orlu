@@ -4,7 +4,6 @@
 package model
 
 import (
-	"slices"
 	"strings"
 )
 
@@ -29,35 +28,11 @@ const (
 	// with the push notifications
 	CategoryCanReply = "CAN_REPLY"
 
-	// Push notification server URLs
-	// Legacy URLs are DNS aliases that automatically route to the regional endpoints
-	MHPNSLegacyUS = "https://push.mattermost.com"
-	MHPNSLegacyDE = "https://hpns-de.mattermost.com"
-	// Current regional URLs
-	MHPNSGlobal = "https://global.push.mattermost.com"
-	MHPNSUS     = "https://us.push.mattermost.com"
-	MHPNSEU     = "https://eu.push.mattermost.com"
-	MHPNSAP     = "https://ap.push.mattermost.com"
-	MHPNS       = MHPNSUS // Legacy constant for backwards compatibility
-
 	PushSendPrepare = "Prepared to send"
 	PushSendSuccess = "Successful"
 	PushNotSent     = "Not Sent due to preferences"
 	PushReceived    = "Received by device"
 )
-
-// IsMHPNSEndpoint reports whether the given push notification server URL is one of the
-// Mattermost-hosted (HPNS) production endpoints.
-func IsMHPNSEndpoint(url string) bool {
-	return slices.Contains([]string{
-		MHPNSLegacyUS,
-		MHPNSLegacyDE,
-		MHPNSGlobal,
-		MHPNSUS,
-		MHPNSEU,
-		MHPNSAP,
-	}, url)
-}
 
 // PushSubType allows for passing additional message type information
 // to mobile clients in a backwards-compatible way

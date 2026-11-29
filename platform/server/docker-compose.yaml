@@ -1,20 +1,20 @@
 services:
   postgres:
-    container_name: mattermost-postgres
+    container_name: orlu-postgres
     ports:
       - "5432:5432"
     extends:
         file: build/docker-compose.common.yml
         service: postgres
   minio:
-    container_name: mattermost-minio
+    container_name: orlu-minio
     ports:
       - "9000:9000"
     extends:
         file: build/docker-compose.common.yml
         service: minio
   inbucket:
-    container_name: mattermost-inbucket
+    container_name: orlu-inbucket
     ports:
       - "9001:9001"
       - "10025:10025"
@@ -23,7 +23,7 @@ services:
         file: build/docker-compose.common.yml
         service: inbucket
   openldap:
-    container_name: mattermost-openldap
+    container_name: orlu-openldap
     ports:
       - "389:389"
       - "636:636"
@@ -31,7 +31,7 @@ services:
         file: build/docker-compose.common.yml
         service: openldap
   elasticsearch:
-    container_name: mattermost-elasticsearch
+    container_name: orlu-elasticsearch
     ports:
       - "9200:9200"
       - "9300:9300"
@@ -39,62 +39,62 @@ services:
         file: build/docker-compose.common.yml
         service: elasticsearch
   opensearch:
-    container_name: mattermost-opensearch
+    container_name: orlu-opensearch
     ports:
       - "9201:9201"
     extends:
         file: build/docker-compose.common.yml
         service: opensearch
   redis:
-    container_name: mattermost-redis
+    container_name: orlu-redis
     ports:
       - "6379:6379"
     extends:
         file: build/docker-compose.common.yml
         service: redis
   dejavu:
-    container_name: mattermost-dejavu
+    container_name: orlu-dejavu
     ports:
       - "1358:1358"
     extends:
         file: build/docker-compose.common.yml
         service: dejavu
   keycloak:
-    container_name: mattermost-saml
+    container_name: orlu-saml
     ports:
       - "8484:8080"
     extends:
         file: build/docker-compose.common.yml
         service: keycloak
   prometheus:
-    container_name: mattermost-prometheus
+    container_name: orlu-prometheus
     ports:
       - "9090:9090"
     extends:
         file: build/docker-compose.common.yml
         service: prometheus
   grafana:
-    container_name: mattermost-grafana
+    container_name: orlu-grafana
     ports:
       - "3000:3000"
     extends:
         file: build/docker-compose.common.yml
         service: grafana
   loki:
-    container_name: mattermost-loki
+    container_name: orlu-loki
     ports:
       - "3100:3100"
     extends:
         file: build/docker-compose.common.yml
         service: loki
   otel-collector:
-    container_name: mattermost-otel-collector
+    container_name: orlu-otel-collector
     extends:
         file: build/docker-compose.common.yml
         service: otel-collector
 
   start_dependencies:
-    image: mattermost/mattermost-wait-for-dep:latest
+    image: dadarek/wait-for-dependencies:latest
     networks:
       - mm-test
     depends_on:
@@ -114,7 +114,7 @@ services:
     build:
       context: .
       dockerfile: ./build/Dockerfile.buildenv
-    working_dir: '/home/mattermost-server/server'
+    working_dir: '/home/orlu/server'
     environment:
       - "ORLU_SQLSETTINGS_DRIVERNAME=postgres"
       - "ORLU_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@postgres/orlu_test?sslmode=disable&connect_timeout=10"
@@ -128,7 +128,7 @@ services:
     depends_on:
       - start_dependencies
     volumes:
-      - './../:/home/mattermost-server'
+      - './../:/home/orlu'
       - './../../enterprise:/home/enterprise'
     restart: on-failure
     healthcheck:
@@ -148,7 +148,7 @@ services:
     build:
       context: .
       dockerfile: ./build/Dockerfile.buildenv
-    working_dir: '/home/mattermost-server/server'
+    working_dir: '/home/orlu/server'
     environment:
       - "ORLU_SQLSETTINGS_DRIVERNAME=postgres"
       - "ORLU_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@postgres/orlu_test?sslmode=disable&connect_timeout=10"
@@ -162,7 +162,7 @@ services:
     depends_on:
       - leader
     volumes:
-      - './../:/home/mattermost-server:Z'
+      - './../:/home/orlu:Z'
       - './../../enterprise:/home/enterprise:Z'
     healthcheck:
       test: ["CMD", "curl", "-f", "http://follower:8065/api/v4/system/ping"]
@@ -182,7 +182,7 @@ services:
     build:
       context: .
       dockerfile: ./build/Dockerfile.buildenv
-    working_dir: '/home/mattermost-server/server'
+    working_dir: '/home/orlu/server'
     environment:
       - "ORLU_SQLSETTINGS_DRIVERNAME=postgres"
       - "ORLU_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@postgres/orlu_test?sslmode=disable&connect_timeout=10"
@@ -196,7 +196,7 @@ services:
     depends_on:
       - leader
     volumes:
-      - './../:/home/mattermost-server:Z'
+      - './../:/home/orlu:Z'
       - './../../enterprise:/home/enterprise:Z'
     healthcheck:
       test: ["CMD", "curl", "-f", "http://follower2:8065/api/v4/system/ping"]

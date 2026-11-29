@@ -27,7 +27,7 @@ describe('components/start_trial_form_modal/start_trial_form_modal', () => {
                     user1: {
                         id: 'user1',
                         roles: '',
-                        email: 'test@mattermost.com',
+                        email: 'test@example.com',
                     },
                 },
             },
@@ -86,7 +86,7 @@ describe('components/start_trial_form_modal/start_trial_form_modal', () => {
         );
 
         await waitFor(() => {
-            expect(screen.getByDisplayValue('test@mattermost.com')).toBeInTheDocument();
+            expect(screen.getByDisplayValue('test@example.com')).toBeInTheDocument();
         });
     });
 

@@ -70,7 +70,7 @@ test.describe('ABAC - Sync Job Details Modal', {tag: ['@abac', '@team_membership
             const uid = `${suffix}${label}`;
             const user = await adminClient.createUser(
                 {
-                    email: `${uid}@sample.mattermost.com`,
+                    email: `${uid}@sample.orlu.example.com`,
                     username: uid,
                     password: newTestPassword(),
                 } as any,
@@ -180,7 +180,7 @@ test.describe('ABAC - Sync Job Details Modal', {tag: ['@abac', '@team_membership
             const uid = `${suffix}${label}`;
             const user = await adminClient.createUser(
                 {
-                    email: `${uid}@sample.mattermost.com`,
+                    email: `${uid}@sample.orlu.example.com`,
                     username: uid,
                     password: newTestPassword(),
                 } as any,

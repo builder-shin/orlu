@@ -22,7 +22,7 @@
 # Exit 3: this installation forbids the write. Checked FIRST, before any patch attempt, since
 #         both signals are deterministic and retrying cannot change them. Two causes are
 #         checked and both are printed:
-#         the key being supplied by an environment variable (Mattermost keeps the env value
+#         the key being supplied by an environment variable (orlu keeps the env value
 #         and silently ignores config/patch while answering 200 -- this is what the PR
 #         Spinwicks do, proven in run 34452126763: "RestrictSystemAdmin=false,
 #         set-by-environment=true"), or ExperimentalSettings.RestrictSystemAdmin being true
@@ -71,7 +71,7 @@ print(config.get(key, '<key absent from client config>'))
 # rather than only after attempts have been spent:
 #   1. ExperimentalSettings.RestrictSystemAdmin drops every write_restrictable /
 #      cloud_restrictable field (server/channels/api4/config.go, makeFilterConfigByPermission).
-#   2. The field is supplied by an environment variable. Mattermost keeps the env value and
+#   2. The field is supplied by an environment variable. orlu keeps the env value and
 #      silently ignores config/patch while answering 200; GET /api/v4/config/environment
 #      reports which fields those are. Cloud provisioners configure installations this way.
 read_restricted() {

@@ -325,39 +325,39 @@ describe('handleUnicodeEmoji', () => {
 describe('linkOnlyMarkdown', () => {
     const options = {markdown: false, renderer: new LinkOnlyRenderer()};
     test('link without a title', () => {
-        const text = 'Do you like https://www.mattermost.com?';
+        const text = 'Do you like https://www.example.com?';
         const output = formatText(text, options, emptyEmojiMap);
         expect(output).toBe(
-            'Do you like <a class="theme markdown__link" href="https://www.mattermost.com" target="_blank">' +
-            'https://www.mattermost.com</a>?');
+            'Do you like <a class="theme markdown__link" href="https://www.example.com" target="_blank">' +
+            'https://www.example.com</a>?');
     });
     test('link with a title', () => {
-        const text = 'Do you like [Mattermost](https://www.mattermost.com)?';
+        const text = 'Do you like [orlu](https://www.example.com)?';
         const output = formatText(text, options, emptyEmojiMap);
         expect(output).toBe(
-            'Do you like <a class="theme markdown__link" href="https://www.mattermost.com" target="_blank">' +
-            'Mattermost</a>?');
+            'Do you like <a class="theme markdown__link" href="https://www.example.com" target="_blank">' +
+            'orlu</a>?');
     });
     test('link with header signs to skip', () => {
-        const text = '#### Do you like [Mattermost](https://www.mattermost.com)?';
+        const text = '#### Do you like [orlu](https://www.example.com)?';
         const output = formatText(text, options, emptyEmojiMap);
         expect(output).toBe(
-            'Do you like <a class="theme markdown__link" href="https://www.mattermost.com" target="_blank">' +
-            'Mattermost</a>?');
+            'Do you like <a class="theme markdown__link" href="https://www.example.com" target="_blank">' +
+            'orlu</a>?');
     });
 });
 
 describe('highlightCurrentMentions', () => {
     const tokens = new Map();
     const mentionKeys = [
-        {key: '메터모스트'}, // Korean word
-        {key: 'マッターモスト'}, // Japanese word
-        {key: 'маттермост'}, // Russian word
-        {key: 'Mattermost'}, // Latin word
+        {key: '안녕하세요'}, // Korean word
+        {key: 'こんにちは'}, // Japanese word
+        {key: 'привет'}, // Russian word
+        {key: 'Hello'}, // Latin word
     ];
 
     it('should find and match Korean, Japanese, latin and Russian words', () => {
-        const text = '메터모스트, notinkeys, マッターモスト, маттермост!, Mattermost, notinkeys';
+        const text = '안녕하세요, notinkeys, こんにちは, привет!, Hello, notinkeys';
         const highlightedText = highlightCurrentMentions(text, tokens, mentionKeys);
 
         const expectedOutput = '$MM_SELFMENTION0$, notinkeys, $MM_SELFMENTION1$, $MM_SELFMENTION2$!, $MM_SELFMENTION3$, notinkeys';

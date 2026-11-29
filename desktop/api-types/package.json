@@ -5,7 +5,7 @@
   "keywords": [
     "orlu"
   ],
-  "homepage": "https://github.com/mattermost/desktop",
+  "homepage": "https://github.com/builder-shin/orlu",
   "license": "MIT",
   "files": [
     "lib"
@@ -14,7 +14,7 @@
   "types": "lib/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "github:mattermost/desktop",
+    "url": "github:builder-shin/orlu",
     "directory": "api-types"
   },
   "peerDependencies": {

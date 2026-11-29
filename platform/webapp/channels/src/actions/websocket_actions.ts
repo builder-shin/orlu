@@ -393,7 +393,7 @@ function handleClose(failCount: number) {
         },
 
         // TODO The accompanying logic causes the post textbox to turn yellow when there are WebSocket issues,
-        // and it's been broken since https://github.com/mattermost/mattermost-webapp/pull/2981. Either this and the
+        // and it's been broken for a long time. Either this and the
         // batchActions should be removed, or we should fix this by changing incrementWsErrorCount to be a non-thunk
         // action.
         // incrementWsErrorCount(),
@@ -1677,7 +1677,6 @@ export function handleUserRemovedEvent(msg: WebSocketMessages.UserRemovedFromCha
 export async function handleUserUpdatedEvent(msg: WebSocketMessages.UserUpdated) {
     // This websocket event is sent to all non-guest users on the server, so be careful requesting data from the server
     // in response to it. That can overwhelm the server if every connected user makes such a request at the same time.
-    // See https://mattermost.atlassian.net/browse/MM-40050 for more information.
 
     const state = getState();
     const currentUser = getCurrentUser(state);

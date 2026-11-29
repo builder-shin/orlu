@@ -1099,7 +1099,7 @@ func TestCreateUserWithInviteId(t *testing.T) {
 		restoreTeam := saveTeamState(th)
 		defer restoreTeam()
 
-		th.BasicTeam.AllowedDomains = "mattermost.com"
+		th.BasicTeam.AllowedDomains = "example.net"
 		_, nErr := th.App.Srv().Store().Team().Update(th.BasicTeam)
 		require.NoError(t, nErr)
 		_, err := th.App.CreateUserWithInviteId(th.Context, &user, th.BasicTeam.InviteId, "")

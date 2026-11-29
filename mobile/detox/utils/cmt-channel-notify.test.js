@@ -155,8 +155,8 @@ describe('cmt-channel-notify', () => {
                         {id: 'rid-android', gh_job_name: 'detox-android-Server_11.9.0', status: 'complete'},
                     ],
                 },
-                reportUrl: 'https://test-io.test.mattermost.com/reports/mattermost-mobile/release-2.40/55afc0b/mobile-release',
-                baseUrl: 'https://test-io.test.mattermost.com',
+                reportUrl: 'https://test-io.test.orlu.com/reports/orlu/release-2.40/55afc0b/mobile-release',
+                baseUrl: 'https://test-io.test.orlu.com',
                 perJobCounts: {
                     'detox-ios-Server_11.9.0': {passed: 231, failed: 0, skipped: 20, flaky: 0},
                     'detox-android-Server_11.9.0': {passed: 230, failed: 1, skipped: 20, flaky: 0},
@@ -172,19 +172,19 @@ describe('cmt-channel-notify', () => {
             assert.match(text, /\| \*\*Overall\*\* \| \*\*460\*\* \| \*\*1\*\* \| \*\*40\*\* \| ❌ Failed \|/);
             assert.match(
                 text,
-                /\| \[📱 detox-ios \(11\.9\.0\)\]\(https:\/\/test-io\.test\.mattermost\.com\/reports\/r\/rid-ios\) \| 231 \| 0 \| 20 \| ✅ 231\/231 \|/,
+                /\| \[📱 detox-ios \(11\.9\.0\)\]\(https:\/\/test-io\.test\.orlu\.com\/reports\/r\/rid-ios\) \| 231 \| 0 \| 20 \| ✅ 231\/231 \|/,
             );
             assert.match(
                 text,
-                /\| \[🤖 detox-android \(11\.9\.0\)\]\(https:\/\/test-io\.test\.mattermost\.com\/reports\/r\/rid-android\) \| 230 \| 1 \| 20 \| ❌ 230\/231 \|/,
+                /\| \[🤖 detox-android \(11\.9\.0\)\]\(https:\/\/test-io\.test\.orlu\.com\/reports\/r\/rid-android\) \| 230 \| 1 \| 20 \| ❌ 230\/231 \|/,
             );
-            assert.match(text, /➡️ \*\*Consolidated report:\*\* https:\/\/test-io\.test\.mattermost\.com\/reports\/mattermost-mobile\/release-2\.40\/55afc0b\/mobile-release/);
+            assert.match(text, /➡️ \*\*Consolidated report:\*\* https:\/\/test-io\.test\.orlu\.com\/reports\/orlu\/release-2\.40\/55afc0b\/mobile-release/);
         });
 
         it('renders a passed PR report with PR link and no failure banner', () => {
             const text = formatCmtChannelMessage({
                 compositeIdentity: {
-                    repository: 'mattermost/mattermost-mobile',
+                    repository: 'builder-shin/orlu',
                     branch: 'feat/tsio',
                     commit_sha: '55afc0b839545804ee156fe95b4c1ac05c9d0cdc',
                     name: 'mobile-pr',
@@ -195,13 +195,13 @@ describe('cmt-channel-notify', () => {
                     test_stats: {passed: 240, failed: 0, skipped: 10, total: 250},
                     reports: [],
                 },
-                reportUrl: 'https://test-io.test.mattermost.com/reports/mattermost-mobile/feat~tsio/55afc0b/mobile-pr',
-                baseUrl: 'https://test-io.test.mattermost.com',
+                reportUrl: 'https://test-io.test.orlu.com/reports/orlu/feat~tsio/55afc0b/mobile-pr',
+                baseUrl: 'https://test-io.test.orlu.com',
                 perJobCounts: {},
                 upstreamJobsSucceeded: true,
             });
             assert.match(text, /^## ✅ Mobile PR E2E\n/);
-            assert.match(text, /\*\*PR:\*\* \[#9925\]\(https:\/\/github\.com\/mattermost\/mattermost-mobile\/pull\/9925\)/);
+            assert.match(text, /\*\*PR:\*\* \[#9925\]\(https:\/\/github\.com\/builder-shin\/orlu\/pull\/9925\)/);
             assert.doesNotMatch(text, /failing test/);
             assert.match(text, /\| \*\*Overall\*\* \| \*\*240\*\* \| \*\*0\*\* \| \*\*10\*\* \| ✅ Passed \|/);
         });
@@ -218,8 +218,8 @@ describe('cmt-channel-notify', () => {
                     test_stats: {passed: 100, failed: 0, skipped: 0, total: 100},
                     reports: [],
                 },
-                reportUrl: 'https://test-io.test.mattermost.com/reports/mattermost-mobile/main/a1b2c3d/mobile-main',
-                baseUrl: 'https://test-io.test.mattermost.com',
+                reportUrl: 'https://test-io.test.orlu.com/reports/orlu/main/a1b2c3d/mobile-main',
+                baseUrl: 'https://test-io.test.orlu.com',
                 perJobCounts: {},
                 upstreamJobsSucceeded: true,
                 hasFailures: true,
@@ -263,13 +263,13 @@ describe('cmt-channel-notify', () => {
             const text = formatCmtChannelMessage({
                 compositeIdentity: {branch: 'main', commit_sha: 'a1b2c3d', name: 'mobile-main'},
                 detail: {status: 'completed', test_stats: {passed: 1}, reports: []},
-                runUrl: 'https://github.com/mattermost/mattermost-mobile/actions/runs/30424009936',
+                runUrl: 'https://github.com/builder-shin/orlu/actions/runs/30424009936',
                 perJobCounts: {},
             });
             assert.doesNotMatch(text, /Consolidated report/);
             assert.match(
                 text,
-                /🔗 \*\*CI run:\*\* https:\/\/github\.com\/mattermost\/mattermost-mobile\/actions\/runs\/30424009936/,
+                /🔗 \*\*CI run:\*\* https:\/\/github\.com\/builder-shin\/orlu\/actions\/runs\/30424009936/,
             );
         });
     });
@@ -347,7 +347,7 @@ describe('cmt-channel-notify', () => {
 
         it('requests the consolidated endpoint with run_attempt, not gh_run_attempt', async () => {
             const identity = {
-                repository: 'mattermost/mattermost-mobile',
+                repository: 'builder-shin/orlu',
                 branch: 'refs/heads/build-release-833',
                 commit_sha: 'sha1',
                 gh_run_id: '40295770932',
@@ -362,7 +362,7 @@ describe('cmt-channel-notify', () => {
                 return Promise.resolve({ok: true, text: () => Promise.resolve(''), json: () => Promise.resolve({specs: []})});
             };
             try {
-                await fetchFailuresFromConsolidated('https://test-io.test.mattermost.com', identity, {reports: []});
+                await fetchFailuresFromConsolidated('https://test-io.test.orlu.com', identity, {reports: []});
             } finally {
                 global.fetch = original;
             }
@@ -445,7 +445,7 @@ describe('cmt-channel-notify', () => {
 
     describe('notifyCmtChannel', () => {
         const identity = {
-            repository: 'mattermost/mattermost-mobile',
+            repository: 'builder-shin/orlu',
             branch: 'refs/heads/main',
             commit_sha: 'a1b2c3d4e5f6',
             gh_run_id: '30424009936',
@@ -477,7 +477,7 @@ describe('cmt-channel-notify', () => {
             await withStubbedFetch(async (calls) => {
                 await notifyCmtChannel({
                     core,
-                    baseUrl: 'https://test-io.test.mattermost.com',
+                    baseUrl: 'https://test-io.test.orlu.com',
                     compositeIdentity: identity,
                     detail,
                     perJobCounts: {'detox-ios': {passed: 460, failed: 0, skipped: 40, flaky: 0}},
@@ -487,7 +487,7 @@ describe('cmt-channel-notify', () => {
                 assert.equal(calls.length, 1);
                 assert.equal(calls[0].url, 'https://mm.example/hooks/master-health');
                 const posted = JSON.parse(calls[0].options.body).text;
-                assert.match(posted, /\| \[📱 detox-ios\]\(https:\/\/test-io\.test\.mattermost\.com\/reports\/r\/rid-ios\) \| 460 \| 0 \| 40 \| ✅ 460\/460 \|/);
+                assert.match(posted, /\| \[📱 detox-ios\]\(https:\/\/test-io\.test\.orlu\.com\/reports\/r\/rid-ios\) \| 460 \| 0 \| 40 \| ✅ 460\/460 \|/);
                 assert.doesNotMatch(posted, /no-results/);
             });
         });
@@ -496,7 +496,7 @@ describe('cmt-channel-notify', () => {
             await withStubbedFetch(async (calls) => {
                 await notifyCmtChannel({
                     core,
-                    baseUrl: 'https://test-io.test.mattermost.com',
+                    baseUrl: 'https://test-io.test.orlu.com',
                     compositeIdentity: identity,
                     detail,
                     webhookUrl: 'https://mm.example/hooks/master-health',

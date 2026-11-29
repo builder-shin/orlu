@@ -1,12 +1,12 @@
 # @orlu/playwright-lib
 
-A comprehensive end-to-end testing library for Mattermost web, desktop and plugin applications using Playwright.
+A comprehensive end-to-end testing library for Orlu web, desktop and plugin applications using Playwright.
 
 ## Overview
 
 This library provides:
 
-- Pre-built page objects and components for common Mattermost UI elements
+- Pre-built page objects and components for common Orlu UI elements
 - Server configuration and initialization utilities
 - Test fixtures and helpers
 - Visual testing support with Percy integration
@@ -56,7 +56,7 @@ test('user can post message', async ({pw}) => {
 
 ### Page Objects
 
-Ready-to-use page objects for common Mattermost pages:
+Ready-to-use page objects for common Orlu pages:
 
 - Login
 - Signup
@@ -105,7 +105,7 @@ All environment variables are optional with sensible defaults.
 | `PW_BASE_URL`                 | Server URL                                 | `http://localhost:8065`          |
 | `PW_ADMIN_USERNAME`           | Admin username                             | `sysadmin`                       |
 | `PW_ADMIN_PASSWORD`           | Admin password                             | `Sys@dmin-sample1`               |
-| `PW_ADMIN_EMAIL`              | Admin email                                | `sysadmin@sample.mattermost.com` |
+| `PW_ADMIN_EMAIL`              | Admin email                                | `sysadmin@sample.orlu.example.com` |
 | `PW_ENSURE_PLUGINS_INSTALLED` | Comma-separated list of plugins to install | `[]`                             |
 | `PW_RESET_BEFORE_TEST`        | Reset server before test                   | `false`                          |
 | `PW_SMTP_URL`                 | Inbucket HTTP API URL                      | `http://localhost:9001`          |
@@ -122,7 +122,7 @@ All environment variables are optional with sensible defaults.
 
 | Variable                      | Description                  | Default                            |
 | ----------------------------- | ---------------------------- | ---------------------------------- |
-| `PW_PUSH_NOTIFICATION_SERVER` | Push notification server URL | `https://push-test.mattermost.com` |
+| `PW_PUSH_NOTIFICATION_SERVER` | Push notification server URL | `https://push.example.com` |
 
 #### Playwright Settings
 
@@ -155,8 +155,8 @@ Selects `testcontainers` mode — Playwright brings up the server + dependencies
 | `PW_TESTCONTAINERS_SERVICES`         | Comma-separated additional services to start (`openldap`, `keycloak`, `elasticsearch`, `opensearch`, `minio`, `azurite`, `nginx`); set to an empty string to start none                                                                                                                                                                                                            | `minio,openldap,keycloak,elasticsearch,nginx`                |
 | `PW_TESTCONTAINERS_REUSE`            | Reuse containers across repeated local runs instead of recreating them; tear down with `npm run testcontainers:down` (requires `testcontainers.reuse.enable=true` in `~/.testcontainers.properties`)                                                                                                                                                                               | `true`                                                       |
 | `PW_TESTCONTAINERS_CONTAINER_RUNNER` | Set when the Playwright process itself runs inside a Docker container (e.g. CI), to join it to the Testcontainers network                                                                                                                                                                                                                                                          | `false`                                                      |
-| `SERVER_IMAGE`                       | Prebuilt Mattermost server image `testcontainers` mode starts — also the upgrade tests' to-image                                                                                                                                                                                                                                                                                   | `mattermostdevelopment/mattermost-enterprise-edition:master` |
-| `PW_UPGRADE_FROM_SERVER_IMAGE`       | Older server image `test:upgrade:from` boots fresh on — use a `release-X.Y` tag (see `script/resolve_upgrade_matrix.mjs`). Required; if `.env.testcontainers` already exists, run `npm run testcontainers:down` first                                                                                                                                                              | none — required for `--project=upgrade-from`                 |
+| `SERVER_IMAGE`                       | Prebuilt Orlu server image `testcontainers` mode starts — also the upgrade tests' to-image                                                                                                                                                                                                                                                                                   | `orludevelopment/orlu-enterprise-edition:master` |
+| `PW_UPGRADE_FROM_SERVER_IMAGE`       | Older server image `test:upgrade:from` boots fresh on — use a `release-X.Y` tag. Required; if `.env.testcontainers` already exists, run `npm run testcontainers:down` first                                                                                                                                                              | none — required for `--project=upgrade-from`                 |
 | `ORLU_ENV`                             | Comma-separated `KEY=VALUE` server config overrides, merged over the test baseline                                                                                                                                                                                                                                                                                                 | none                                                         |
 | `PW_LDAP_HOST` / `PW_LDAP_PORT`      | OpenLDAP host/port (only used when `openldap` is started)                                                                                                                                                                                                                                                                                                                          | `localhost` / `389`                                          |
 | `PW_KEYCLOAK_URL`                    | Keycloak URL (only used when `keycloak` is started)                                                                                                                                                                                                                                                                                                                                | `http://localhost:8484`                                      |
@@ -170,7 +170,7 @@ Selects `testcontainers` mode — Playwright brings up the server + dependencies
 
 In `testcontainers` mode, these host/port defaults above are never actually used — Testcontainers assigns its own dynamic port or network alias per run for every one of these services, so a `testcontainers`-mode run can never collide with a same-machine `external`-mode session using the fixed defaults above.
 
-The one exception is the **Mattermost server container itself**, which publishes to a **fixed host port, `8055`** (`ORLU_FIXED_HOST_PORT` in `lib/src/containers/constants.ts`) rather than a dynamic one. This is deliberately not `8065` (the `external`-mode/`PW_BASE_URL` default above), so a `testcontainers`-mode run still doesn't collide with a locally-run dev server on the same machine. The fixed port exists so `testConfig.baseURL` stays stable across a `restartOrluContainer()` call — some settings (e.g. `ServiceSettings.SiteURL`, via `pw.ensureSiteUrl()`) depend on that stability to converge at all; a dynamic port would go stale the instant a restart replaced the container. This assumes one Mattermost `testcontainers` stack per host at a time (already true of `PW_TESTCONTAINERS_REUSE`'s single-stack model); CI runs each matrix job on its own isolated runner, so it doesn't collide there either.
+The one exception is the **Orlu server container itself**, which publishes to a **fixed host port, `8055`** (`ORLU_FIXED_HOST_PORT` in `lib/src/containers/constants.ts`) rather than a dynamic one. This is deliberately not `8065` (the `external`-mode/`PW_BASE_URL` default above), so a `testcontainers`-mode run still doesn't collide with a locally-run dev server on the same machine. The fixed port exists so `testConfig.baseURL` stays stable across a `restartOrluContainer()` call — some settings (e.g. `ServiceSettings.SiteURL`, via `pw.ensureSiteUrl()`) depend on that stability to converge at all; a dynamic port would go stale the instant a restart replaced the container. This assumes one Orlu `testcontainers` stack per host at a time (already true of `PW_TESTCONTAINERS_REUSE`'s single-stack model); CI runs each matrix job on its own isolated runner, so it doesn't collide there either.
 
 Starting the stack, restarting the server and the global setup run under a lock (`.testcontainers.lock`, ignored by git). A second invocation started while the first is still booting waits, then reuses the stack and admin the first one set up, instead of fighting for port `8055` or wiping the server's data directory. It waits at most 2 minutes, and takes over a lock whose owner has exited or stopped refreshing it. Before each server start, leftover containers from a failed attempt are removed and the host port is awaited until it is free. A server of this stack that is still running but no longer recorded in `.env.testcontainers`, which an interrupted run can leave behind (the worker is killed without cleanup), is removed at the next start and at teardown. If something else holds the port, the run fails right away and names the holder.
 
@@ -253,8 +253,8 @@ test('verify notification on mention', async ({pw}) => {
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/mattermost/mattermost/blob/master/CONTRIBUTING.md) for development setup and guidelines.
+See CONTRIBUTING.md for development setup and guidelines.
 
 ## License
 
-See [LICENSE.txt](https://github.com/mattermost/mattermost/blob/master/LICENSE.txt) for license information.
+See LICENSE.txt for license information.

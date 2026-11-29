@@ -416,13 +416,13 @@ jobs:
           # Delete AMD64 temp tag
           curl -X DELETE \
             -H "Authorization: JWT ${DOCKER_HUB_TOKEN}" \
-            "https://hub.docker.com/v2/repositories/mattermost/mattermost-push-proxy/tags/${TEMP_AMD64_TAG}/" \
+            "https://hub.docker.com/v2/repositories/orlu/orlu-push-proxy/tags/${TEMP_AMD64_TAG}/" \
             && echo "✅ Deleted AMD64 temp tag" || echo "⚠️  AMD64 temp tag not found or already deleted"
 
           # Delete ARM64 temp tag
           curl -X DELETE \
             -H "Authorization: JWT ${DOCKER_HUB_TOKEN}" \
-            "https://hub.docker.com/v2/repositories/mattermost/mattermost-push-proxy/tags/${TEMP_ARM64_TAG}/" \
+            "https://hub.docker.com/v2/repositories/orlu/orlu-push-proxy/tags/${TEMP_ARM64_TAG}/" \
             && echo "✅ Deleted ARM64 temp tag" || echo "⚠️  ARM64 temp tag not found or already deleted"
 
           echo "✅ Temp tags cleaned up from Docker Hub"
@@ -505,7 +505,7 @@ jobs:
 
           curl -X DELETE \
             -H "Authorization: JWT ${DOCKER_HUB_TOKEN}" \
-            "https://hub.docker.com/v2/repositories/mattermost/mattermost-push-proxy-fips/tags/temp-${GITHUB_SHA}-amd64/" \
+            "https://hub.docker.com/v2/repositories/orlu/orlu-push-proxy-fips/tags/temp-${GITHUB_SHA}-amd64/" \
             && echo "✅ Deleted FIPS temp tag" || echo "⚠️  FIPS temp tag not found or already deleted"
 
       - name: Create FIPS release

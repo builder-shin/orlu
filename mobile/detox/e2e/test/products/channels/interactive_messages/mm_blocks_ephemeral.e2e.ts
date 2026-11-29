@@ -16,7 +16,7 @@ import {
 } from '@support/ui/screen';
 import {expect} from 'detox';
 
-// T6230 is API-only (always run). Callback specs need Mattermost→sidecar reachability.
+// T6230 is API-only (always run). Callback specs need server→sidecar reachability.
 const itNeedsStableIngress = hasStableWebhookIngress ? it : it.skip;
 
 describe('Interactive mm_blocks (ephemeral post)', () => {

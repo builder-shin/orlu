@@ -17,7 +17,7 @@ import {getAdminAccount} from '@/support/env';
 import {getRandomId} from '@/utils';
 
 // assumes that E20 license is uploaded
-// for setup with AWS: Follow the instructions mentioned in the mattermost/platform-private/config/ldap-test-setup.txt file
+// for setup with AWS: Manual setup required
 describe('LDAP guest', () => {
     let testSettings: {siteName: string; siteUrl: string; teamName: string; user: null | Record<string, unknown>};
     let user1Data: Record<string, unknown>;

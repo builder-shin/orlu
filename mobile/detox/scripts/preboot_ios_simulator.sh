@@ -21,7 +21,7 @@
 set -euo pipefail
 
 readonly BUNDLE_ID="com.orlu.rnbeta"
-readonly AUTOFILL_MARKER="mattermost-ci-autofill-v1"
+readonly AUTOFILL_MARKER="orlu-ci-autofill-v1"
 readonly PREWARM_SECS="${PREBOOT_PREWARM_SECS:-15}"
 readonly REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 

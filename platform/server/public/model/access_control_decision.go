@@ -78,7 +78,7 @@ type ActionSearchRequest struct {
 // PERMITTED appear here. An empty Results ([]) is meaningful — all evaluated actions
 // were denied — and is always present (never null).
 //
-// Decisions is the Mattermost extension: all evaluated actions appear here with full
+// Decisions is the orlu extension: all evaluated actions appear here with full
 // decision detail (Allowed, Evaluated, Reason), including denied ones. Always present.
 //
 // Page is RESERVED; always absent in the current implementation.

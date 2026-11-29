@@ -1016,12 +1016,12 @@ describe('GlobalAttributesTable', () => {
             };
 
             it('names a plugin owner by its ID on a template row', async () => {
-                mockTemplateWithUserField({owners: [{id: 'com.mattermost.scim', type: 'plugin', scopes: []}]});
+                mockTemplateWithUserField({owners: [{id: 'com.example.scim', type: 'plugin', scopes: []}]});
 
                 renderWithContext(<GlobalAttributesTable/>, getAllScopesState());
 
                 await waitFor(() => {
-                    expect(screen.getByTestId('global-attribute-source')).toHaveTextContent('Managed by com.mattermost.scim');
+                    expect(screen.getByTestId('global-attribute-source')).toHaveTextContent('Managed by com.example.scim');
                 });
                 expect(screen.getByTestId('global-attribute-source').querySelector('svg')).toBeInTheDocument();
             });

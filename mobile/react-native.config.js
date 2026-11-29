@@ -1,22 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-const path = require('path');
-
-// eslint-disable-next-line no-process-env
-const intuneEnabled = process.env.INTUNE_ENABLED === '1' || process.env.INTUNE_ENABLED === 'true';
-
-const dependencies = {};
-
-// Conditionally add Intune dependency when enabled
-if (intuneEnabled) {
-    dependencies['@orlu/intune'] = {
-        root: path.resolve(__dirname, 'libraries/@orlu/intune'),
-    };
-}
-
 module.exports = {
-    dependencies,
     assets: [
         './assets/fonts',
     ],

@@ -155,7 +155,7 @@ func TestElasticsearchIndexerBulkWriteFailures(t *testing.T) {
 	}
 	require.NotEmpty(t, indexNames, "initial reindex should have created at least one index")
 
-	// Apply a write block to all Mattermost indices and remove it on cleanup.
+	// Apply a write block to all orlu indices and remove it on cleanup.
 	setWriteBlock := func(blocked bool) {
 		body := `{"index.blocks.write":true}`
 		if !blocked {

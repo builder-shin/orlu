@@ -26,7 +26,7 @@ APPS = {
 }
 BANNED = ['매터모스트', 'Mattermost', '글타래', '전자우편', '데스크탑', '당신', '하십시오', '성공적으로']
 # Mattermost가 들어가도 되는 문맥 (라이선스·URL·코드 식별자)
-BANNED_OK = re.compile(r'Mattermost (MIT Compiled|Source Available) License|mattermost\.com|[\w./@-]Mattermost|Mattermost[\w/-]')
+BANNED_OK = re.compile(r'Mattermost (MIT Compiled|Source Available) License|[\w./@-]Mattermost|Mattermost[\w/-]')
 TAG = re.compile(r'</?([A-Za-z][\w-]*)\s*/?>')
 GO_TEMPLATE = re.compile(r'\{\{[^}]*\}\}')
 PRINTF = re.compile(r'%(?:\[\d+\])?[-+# 0]*\d*(?:\.\d+)?[vsdqfgtxXeE]')

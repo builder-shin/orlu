@@ -852,7 +852,7 @@ func (a *App) isLinkAllowedForPreview(rctx request.CTX, link string) bool {
 
 func normalizeDomains(domains string) []string {
 	// commas and @ signs are optional
-	// can be in the form of "@corp.mattermost.com, mattermost.com mattermost.org" -> corp.mattermost.com mattermost.com mattermost.org
+	// can be in the form of "@corp.example.com, example.com example.org" -> corp.example.com example.com example.org
 	return strings.Fields(
 		strings.TrimSpace(
 			strings.ToLower(

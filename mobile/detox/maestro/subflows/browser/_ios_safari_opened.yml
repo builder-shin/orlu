@@ -33,4 +33,4 @@ appId: ${MAESTRO_APP_ID}
               text: "Done"
           commands:
             - assertVisible:
-                text: "Mattermost"
+                text: "orlu"

@@ -188,7 +188,7 @@ func buildAzureClientOptions(settings FileBackendSettings) *azblob.ClientOptions
 //     e.g. https://{account}.blob.core.usgovcloudapi.net/.
 //   - custom -> the admin-provided endpoint is the full service URL,
 //     including scheme and storage account (vhost-style for production
-//     Azure, path-style for Azurite or reverse proxies). Mattermost
+//     Azure, path-style for Azurite or reverse proxies). orlu
 //     does not modify the URL.
 //
 // Empty cloud is treated as commercial so existing configs that pre-date
@@ -236,8 +236,8 @@ func buildAzureServiceURL(cloud, scheme, account, endpoint string) (string, erro
 // Using a plain path.Join, a value like "foo/../../secret" can escape
 // the prefix entirely, so we compute the join and verify the result is
 // the prefix directory itself or a descendant of it. The descendant check
-// requires a path-separator boundary so a prefix of "mattermost" does not
-// match a sibling like "mattermost-evil/...". If the joined path escapes,
+// requires a path-separator boundary so a prefix of "orlu" does not
+// match a sibling like "orlu-evil/...". If the joined path escapes,
 // we fall back to joining the prefix with path.Base, which may drop any
 // intermediate directories the caller intended.
 func (b *AzureFileBackend) prefix(p string) string {

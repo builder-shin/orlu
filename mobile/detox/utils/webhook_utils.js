@@ -9,7 +9,7 @@ function getFullDialog(triggerId, webhookBaseUrl) {
             callback_id: 'somecallbackid',
             title: 'Title for Full Dialog Test',
             icon_url:
-                'http://www.mattermost.org/wp-content/uploads/2016/04/icon.png',
+                'https://example.com/icon.png',
             elements: [
                 {
                     display_name: 'Display Name',
@@ -181,7 +181,7 @@ function getSimpleDialog(triggerId, webhookBaseUrl) {
             callback_id: 'somecallbackid',
             title: 'Title for Dialog Test without elements',
             icon_url:
-                'http://www.mattermost.org/wp-content/uploads/2016/04/icon.png',
+                'https://example.com/icon.png',
             submit_label: 'Submit Test',
             notify_on_cancel: true,
             state: 'somestate',
@@ -197,7 +197,7 @@ function getUserAndChannelDialog(triggerId, webhookBaseUrl) {
             callback_id: 'somecallbackid',
             title: 'Title for Dialog Test with user and channel element',
             icon_url:
-                'http://www.mattermost.org/wp-content/uploads/2016/04/icon.png',
+                'https://example.com/icon.png',
             submit_label: 'Submit Test',
             notify_on_cancel: true,
             state: 'somestate',
@@ -243,7 +243,7 @@ function getBooleanDialog(triggerId, webhookBaseUrl) {
             callback_id: 'somecallbackid',
             title: 'Title for Dialog Test with boolean element',
             icon_url:
-                'http://www.mattermost.org/wp-content/uploads/2016/04/icon.png',
+                'https://example.com/icon.png',
             submit_label: 'Submit Test',
             notify_on_cancel: true,
             state: 'somestate',
@@ -270,7 +270,7 @@ function getTextFieldsDialog(triggerId, webhookBaseUrl) {
             callback_id: 'textfieldscallbackid',
             title: 'Text Fields Dialog Test',
             icon_url:
-                'http://www.mattermost.org/wp-content/uploads/2016/04/icon.png',
+                'https://example.com/icon.png',
             submit_label: 'Submit Test',
             notify_on_cancel: true,
             state: 'somestate',
@@ -357,7 +357,7 @@ function getMultiselectDynamicDialog(triggerId, webhookBaseUrl) {
         dialog: {
             callback_id: 'multiselect_dynamic_callback',
             title: 'Multiselect & Dynamic Dialog Test',
-            icon_url: 'http://www.mattermost.org/wp-content/uploads/2016/04/icon.png',
+            icon_url: 'https://example.com/icon.png',
             introduction_text: 'This dialog tests multiselect and dynamic select functionality',
             submit_label: 'Submit Test',
             notify_on_cancel: true,

@@ -321,7 +321,7 @@ test.describe('Bad Server Configurations', () => {
             }
         });
 
-        test('MM-T6181 should handle pre-configured unreachable server and still allow login to working Mattermost server', {tag: ['@P2', '@all']}, async ({}, testInfo) => {
+        test('MM-T6181 should handle pre-configured unreachable server and still allow login to working Orlu server', {tag: ['@P2', '@all']}, async ({}, testInfo) => {
             test.setTimeout(120_000);
             if (!process.env.ORLU_TEST_SERVER_URL) {
                 test.skip(true, 'ORLU_TEST_SERVER_URL required');
@@ -362,7 +362,7 @@ test.describe('Bad Server Configurations', () => {
                     return Boolean(mmEntry);
                 }, {
                     timeout: 45_000,
-                    message: 'Working Mattermost server view should be registered after switching servers',
+                    message: 'Working Orlu server view should be registered after switching servers',
                 }).toBe(true);
                 const mmServer = mmEntry!.win;
                 const cloudHost = new URL(process.env.ORLU_TEST_SERVER_URL!).host;

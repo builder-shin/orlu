@@ -6,16 +6,16 @@ import https from 'node:https';
 import path from 'node:path';
 
 /**
- * The Mattermost origin must never download this plugin (install_from_url).
+ * The server origin must never download this plugin (install_from_url).
  * Cloudflare in front of test servers 524s while the origin waits on GitHub,
  * which then takes down config/patch and file-upload for the rest of the shard.
  * CI and local fetch the tarball onto the runner, then multipart-upload it.
  */
-export const DEMO_PLUGIN_ID = 'com.mattermost.demo-plugin';
+export const DEMO_PLUGIN_ID = 'com.orlu.demo-plugin';
 export const DEMO_PLUGIN_VERSION = '0.12.1';
-export const DEMO_PLUGIN_FIXTURE_FILENAME = `mattermost-plugin-demo-v${DEMO_PLUGIN_VERSION}-linux-amd64.tar.gz`;
+export const DEMO_PLUGIN_FIXTURE_FILENAME = `orlu-plugin-demo-v${DEMO_PLUGIN_VERSION}-linux-amd64.tar.gz`;
 export const DEMO_PLUGIN_DOWNLOAD_URL =
-    `https://github.com/mattermost/mattermost-plugin-demo/releases/download/v${DEMO_PLUGIN_VERSION}/${DEMO_PLUGIN_FIXTURE_FILENAME}`;
+    `https://github.com/orlu/orlu-plugin-demo/releases/download/v${DEMO_PLUGIN_VERSION}/${DEMO_PLUGIN_FIXTURE_FILENAME}`;
 
 const MIN_FIXTURE_BYTES = 10_000;
 const DOWNLOAD_TIMEOUT_MS = 120_000;
@@ -58,7 +58,7 @@ const downloadToFile = (url: string, dest: string, redirects = 0): Promise<void>
             return;
         }
 
-        const req = https.get(url, {headers: {'User-Agent': 'mattermost-mobile-e2e'}}, (res) => {
+        const req = https.get(url, {headers: {'User-Agent': 'orlu-mobile-e2e'}}, (res) => {
             const location = res.headers.location;
             if (res.statusCode && res.statusCode >= 300 && res.statusCode < 400 && location) {
                 res.resume();

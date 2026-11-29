@@ -178,7 +178,7 @@ export async function loadServerViewUrl(
     }, {id: webContentsId, url});
 }
 
-/** Open the Mattermost search bar via the server view (Ctrl+Shift+F), bypassing menu focus routing. */
+/** Open the Orlu search bar via the server view (Ctrl+Shift+F), bypassing menu focus routing. */
 export async function openServerSearch(app: ElectronApplication, webContentsId: number): Promise<void> {
     await activateServerView(app, webContentsId);
     await evaluateInMainProcessWithArg(app, (_electron, id) => {

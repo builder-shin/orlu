@@ -14,7 +14,6 @@ import type {APIRequestContext} from '@playwright/test';
 
 import {
     expect,
-    getFileData,
     getFileFromAsset,
     getPluginStatus,
     listAzuriteBlobNames,
@@ -42,7 +41,7 @@ export const seeder = {
 
     UPGRADE_USER: {
         username: 'upgradetestuser',
-        email: 'upgradetestuser@sample.mattermost.com',
+        email: 'upgradetestuser@sample.orlu.example.com',
         password: 'Upgradetestuser123!',
         first_name: 'Upgrade',
         last_name: 'User',
@@ -51,17 +50,17 @@ export const seeder = {
     UPGRADE_PEER_USERS: [
         {
             username: 'upgradetestpeer1',
-            email: 'upgradetestpeer1@sample.mattermost.com',
+            email: 'upgradetestpeer1@sample.orlu.example.com',
             password: 'Upgradetestpeer123!',
         },
         {
             username: 'upgradetestpeer2',
-            email: 'upgradetestpeer2@sample.mattermost.com',
+            email: 'upgradetestpeer2@sample.orlu.example.com',
             password: 'Upgradetestpeer123!',
         },
         {
             username: 'upgradetestpeer3',
-            email: 'upgradetestpeer3@sample.mattermost.com',
+            email: 'upgradetestpeer3@sample.orlu.example.com',
             password: 'Upgradetestpeer123!',
         },
     ].map((u) => u as UserProfile),
@@ -108,10 +107,6 @@ export const seeder = {
     UPGRADE_ADMIN_SEARCH_MESSAGE: 'upgrade-check admin-searchable-marker-xyz789',
     UPGRADE_ADMIN_AVATAR_MESSAGE: 'upgrade-check admin avatar message',
 
-    UPGRADE_PLUGIN_ID: 'com.mattermost.demo-plugin',
-    UPGRADE_PLUGIN_BUNDLE_URL:
-        'https://github.com/mattermost/mattermost-plugin-demo/releases/download/v0.11.0/mattermost-plugin-demo-v0.11.0.tar.gz',
-    UPGRADE_PLUGIN_BUNDLE_PATH: path.resolve(process.cwd(), '.upgrade_plugin_bundle.tar.gz'),
 };
 
 /** Prepackaged plugin exercised across upgrade-from → upgrade-to (enabled in the from-spec). */
@@ -341,7 +336,7 @@ export async function persistUpgradeLicenseFromEnv(client: Client4): Promise<voi
         return;
     }
 
-    const file = new File([licenseKey], 'license.mattermost', {type: 'application/octet-stream'});
+    const file = new File([licenseKey], 'license.orlu', {type: 'application/octet-stream'});
     await client.uploadLicense(file);
 }
 
@@ -469,42 +464,6 @@ export async function ensureUpgradeServerConfig(client: Client4): Promise<void> 
     } as Parameters<typeof client.patchConfig>[0]);
 }
 
-/** Installs (if needed) and enables the upgrade demo plugin; asserts it is active. */
-export async function ensureUpgradePluginActive(request: APIRequestContext, client: Client4): Promise<void> {
-    // Only the plugin's own settings — PluginStates is left alone so this does not undo the
-    // playbooks enablement the from-spec just recorded in the baseline.
-    await client.patchConfig({
-        PluginSettings: {
-            Plugins: {
-                [seeder.UPGRADE_PLUGIN_ID]: {
-                    username: 'demouser',
-                    channelname: 'demo_plugin',
-                    lastname: 'User',
-                },
-            },
-        },
-    } as Parameters<typeof client.patchConfig>[0]);
-
-    const bundlePath = await ensurePluginBundleDownloaded(request);
-    const status = await getPluginStatus(client, seeder.UPGRADE_PLUGIN_ID);
-
-    if (!status.isInstalled) {
-        const fileData = getFileData(bundlePath);
-        await client.uploadPlugin(fileData, true);
-    }
-    if (!status.isActive) {
-        await client.enablePlugin(seeder.UPGRADE_PLUGIN_ID);
-    }
-
-    // Activation is asynchronous server-side, so poll rather than assert immediately.
-    await expect
-        .poll(() => getPluginStatus(client, seeder.UPGRADE_PLUGIN_ID), {timeout: 30000})
-        .toEqual({
-            isInstalled: true,
-            isActive: true,
-        });
-}
-
 /** Snapshot of a prepackaged plugin's config + runtime state for upgrade-to comparison. */
 export type UpgradePrepackagedPluginBaseline = {
     pluginId: string;
@@ -574,40 +533,6 @@ export async function assertUpgradePlaybooksMatches(client: Client4, baseline: U
     expect(current.isInstalled).toBe(baseline.playbooks!.isInstalled);
     expect(current.isActive).toBe(baseline.playbooks!.isActive);
     expect(current.configEnabled).toBe(baseline.playbooks!.configEnabled);
-}
-
-/** Downloads the demo plugin bundle via Playwright `request` (not raw fetch). */
-export async function ensurePluginBundleDownloaded(request: APIRequestContext): Promise<string> {
-    if (fs.existsSync(seeder.UPGRADE_PLUGIN_BUNDLE_PATH)) {
-        return seeder.UPGRADE_PLUGIN_BUNDLE_PATH;
-    }
-
-    const attempts = 3;
-    let lastError: Error | undefined;
-    for (let attempt = 1; attempt <= attempts; attempt++) {
-        let response: Awaited<ReturnType<APIRequestContext['get']>> | undefined;
-        try {
-            response = await request.get(seeder.UPGRADE_PLUGIN_BUNDLE_URL);
-            if (response.ok()) {
-                fs.writeFileSync(seeder.UPGRADE_PLUGIN_BUNDLE_PATH, await response.body());
-                return seeder.UPGRADE_PLUGIN_BUNDLE_PATH;
-            }
-            lastError = new Error(
-                `Failed to download plugin bundle (attempt ${attempt}/${attempts}): ${response.status()} ${response.statusText()}`,
-            );
-        } catch (error) {
-            lastError =
-                error instanceof Error
-                    ? error
-                    : new Error(`Failed to download plugin bundle (attempt ${attempt}/${attempts}): ${String(error)}`);
-        } finally {
-            await response?.dispose();
-        }
-        if (attempt < attempts) {
-            await new Promise((r) => setTimeout(r, 1000 * attempt));
-        }
-    }
-    throw lastError ?? new Error('Failed to download plugin bundle');
 }
 
 export type UpgradeFromContext = {

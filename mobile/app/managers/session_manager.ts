@@ -16,7 +16,6 @@ import DatabaseManager from '@database/manager';
 import {getAllServerCredentials} from '@init/credentials';
 import {determineRouteFromLaunchProps} from '@init/launch';
 import EphemeralModeManager from '@managers/ephemeral_mode_manager';
-import IntuneManager from '@managers/intune_manager';
 import SecurityManager from '@managers/security_manager';
 import SessionAttributesManager from '@managers/session_attributes_manager';
 import {queryGlobalValue} from '@queries/app/global';
@@ -136,8 +135,6 @@ export class SessionManagerSingleton {
             const activeServerUrl = await DatabaseManager.getActiveServerUrl();
             const activeServerDisplayName = await DatabaseManager.getActiveServerDisplayName();
 
-            // We do not unenroll with Wipe as we already removed all the data during terminateSession
-            await IntuneManager.unenrollServer(serverUrl, false);
             const result = await terminateSession(serverUrl, removeServer);
             await this.recordSessionWipeOutcome(serverUrl, auditEventId, result);
             SecurityManager.removeServer(serverUrl);
@@ -202,7 +199,6 @@ export class SessionManagerSingleton {
             SecurityManager.removeServer(serverUrl);
             EphemeralModeManager.removeServer(serverUrl);
             SessionAttributesManager.removeServer(serverUrl);
-            await IntuneManager.unenrollServer(serverUrl, true);
 
             const activeServerUrl = await DatabaseManager.getActiveServerUrl();
             const serverDisplayName = await getServerDisplayName(serverUrl);

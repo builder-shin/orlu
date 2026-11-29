@@ -5,7 +5,7 @@
 # Distinct from write_maestro_failure_stub.sh on purpose: a failure means the product or the
 # flow is wrong, a skip means the environment cannot host the test. The MM-T3261 flows need
 # SupportSettings.ReportAProblemType changed, and on the PR Spinwicks that key is supplied by
-# an environment variable -- Mattermost keeps the env value and silently ignores
+# an environment variable -- orlu keeps the env value and silently ignores
 # PUT /api/v4/config/patch while still answering 200. Proven by apply_client_config_value.sh's
 # own diagnostics in run 34452126763: "RestrictSystemAdmin=false, set-by-environment=true".
 # (RestrictSystemAdmin was the first guess and is checked too, but it is not the cause here.)

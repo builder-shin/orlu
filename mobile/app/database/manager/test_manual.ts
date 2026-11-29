@@ -30,9 +30,9 @@ export default async () => {
     const testNewServerConnection = async () => {
         await DatabaseManager.createServerDatabase({
             config: {
-                dbName: 'community mattermost',
+                dbName: 'community orlu',
                 dbType: DatabaseType.SERVER,
-                serverUrl: 'https://comm4.mattermost.com',
+                serverUrl: 'https://comm4.example.com',
                 identifier: 'test-server',
             },
         });
@@ -45,7 +45,7 @@ export default async () => {
 
     // Test: It should set the current active server database to the provided server url.
     const testSetActiveServerConnection = async () => {
-        await DatabaseManager.setActiveServerDatabase('https://comm4.mattermost.com');
+        await DatabaseManager.setActiveServerDatabase('https://comm4.example.com');
     };
 
     // Test: It should return database instance(s) if there are valid server urls in the provided list.
@@ -55,9 +55,9 @@ export default async () => {
             query(Q.where(
                 'url',
                 Q.oneOf([
-                    'https://xunity2.mattermost.com',
-                    'https://comm5.mattermost.com',
-                    'https://comm4.mattermost.com',
+                    'https://xunity2.example.com',
+                    'https://comm5.example.com',
+                    'https://comm4.example.com',
                 ]),
             )).fetch());
         return servers;
@@ -65,7 +65,7 @@ export default async () => {
 
     // Test: It should delete the associated *.db file for this  server url
     const testDeleteSQLFile = async () => {
-        await DatabaseManager.deleteServerDatabase('https://comm4.mattermost.com');
+        await DatabaseManager.deleteServerDatabase('https://comm4.example.com');
     };
 
     // Test: It should wipe out the databases folder under the documents direction on Android and in the shared directory for the AppGroup on iOS

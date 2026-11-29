@@ -606,7 +606,7 @@ func TestPost_AttachmentsEqual(t *testing.T) {
 								URL: "http://localhost",
 								Context: map[string]any{
 									"context": "foobar",
-									"test":    "mattermost",
+									"test":    "orlu",
 								},
 							},
 						},

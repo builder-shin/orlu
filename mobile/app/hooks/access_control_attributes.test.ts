@@ -12,7 +12,7 @@ import {useServerUrl} from '@context/server';
 import * as AccessControlAttributesModule from './access_control_attributes';
 import {useAccessControlAttributes} from './access_control_attributes';
 
-const MOCK_SERVER_URL = 'https://test-server.mattermost.com';
+const MOCK_SERVER_URL = 'https://test-server.example.com';
 
 jest.mock('@context/server', () => ({
     useServerUrl: jest.fn(() => MOCK_SERVER_URL),

@@ -93,7 +93,6 @@ export default class FilenameOverlay extends React.PureComponent<Props> {
                             aria-label={localizeMessage({id: 'view_image_popover.download', defaultMessage: 'Download'}).toLowerCase()}
                             className='btn btn-icon btn-sm'
                             download={fileName}
-                            location='filename_overlay'
                         >
                             {children || trimmedFilename}
                         </ExternalLink>

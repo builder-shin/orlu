@@ -65,7 +65,7 @@ describe('components/MessageExportSettings', () => {
                     CustomerType: 'A10',
                     SMTPUsername: 'globalRelayUser',
                     SMTPPassword: 'globalRelayPassword',
-                    EmailAddress: 'globalRelay@mattermost.com',
+                    EmailAddress: 'globalRelay@example.com',
                     CustomSMTPServerName: '',
                     CustomSMTPPort: '25',
                     SenderAddress: '',
@@ -93,7 +93,7 @@ describe('components/MessageExportSettings', () => {
                     CustomerType: 'A10',
                     SMTPUsername: 'globalRelayUser',
                     SMTPPassword: 'globalRelayPassword',
-                    EmailAddress: 'globalRelay@mattermost.com',
+                    EmailAddress: 'globalRelay@example.com',
                     CustomSMTPServerName: '',
                     CustomSMTPPort: '25',
                     SenderAddress: '',
@@ -121,12 +121,12 @@ describe('components/MessageExportSettings', () => {
                     CustomerType: 'CUSTOM',
                     SMTPUsername: 'globalRelayUser',
                     SMTPPassword: 'globalRelayPassword',
-                    EmailAddress: 'globalRelay@mattermost.com',
+                    EmailAddress: 'globalRelay@example.com',
                     CustomSMTPServerName: 'feeds.globalrelay.com',
                     CustomSMTPPort: '25',
                     CustomHeaderName: 'X-ProofpointArchiveMediaType',
                     CustomHeaderValue: 'Message',
-                    SenderAddress: 'compliance-export@mattermost.com',
+                    SenderAddress: 'compliance-export@example.com',
                 },
             },
         };
@@ -151,12 +151,12 @@ describe('components/MessageExportSettings', () => {
                     CustomerType: 'CUSTOM',
                     SMTPUsername: 'globalRelayUser',
                     SMTPPassword: 'globalRelayPassword',
-                    EmailAddress: 'globalRelay@mattermost.com',
+                    EmailAddress: 'globalRelay@example.com',
                     CustomSMTPServerName: 'feeds.globalrelay.com',
                     CustomSMTPPort: '25',
                     CustomHeaderName: 'X-ProofpointArchiveMediaType',
                     CustomHeaderValue: 'Message',
-                    SenderAddress: 'compliance-export@mattermost.com',
+                    SenderAddress: 'compliance-export@example.com',
                 },
             },
         };
@@ -169,7 +169,7 @@ describe('components/MessageExportSettings', () => {
 
         expect(screen.getByTestId('globalRelayCustomHeaderNameinput')).toHaveValue('X-ProofpointArchiveMediaType');
         expect(screen.getByTestId('globalRelayCustomHeaderValueinput')).toHaveValue('Message');
-        expect(screen.getByTestId('globalRelaySenderAddressinput')).toHaveValue('compliance-export@mattermost.com');
+        expect(screen.getByTestId('globalRelaySenderAddressinput')).toHaveValue('compliance-export@example.com');
     });
 
     test('should render the sender address field for non-CUSTOM customer types', () => {
@@ -184,10 +184,10 @@ describe('components/MessageExportSettings', () => {
                     CustomerType: 'A10',
                     SMTPUsername: 'globalRelayUser',
                     SMTPPassword: 'globalRelayPassword',
-                    EmailAddress: 'globalRelay@mattermost.com',
+                    EmailAddress: 'globalRelay@example.com',
                     CustomSMTPServerName: '',
                     CustomSMTPPort: '25',
-                    SenderAddress: 'compliance-export@mattermost.com',
+                    SenderAddress: 'compliance-export@example.com',
                 },
             },
         };
@@ -198,7 +198,7 @@ describe('components/MessageExportSettings', () => {
             />,
         );
 
-        expect(screen.getByTestId('globalRelaySenderAddressinput')).toHaveValue('compliance-export@mattermost.com');
+        expect(screen.getByTestId('globalRelaySenderAddressinput')).toHaveValue('compliance-export@example.com');
     });
 
     test('should not render the custom header fields for non-CUSTOM customer types', () => {
@@ -213,7 +213,7 @@ describe('components/MessageExportSettings', () => {
                     CustomerType: 'A10',
                     SMTPUsername: 'globalRelayUser',
                     SMTPPassword: 'globalRelayPassword',
-                    EmailAddress: 'globalRelay@mattermost.com',
+                    EmailAddress: 'globalRelay@example.com',
                     CustomSMTPServerName: '',
                     CustomSMTPPort: '25',
                     CustomHeaderName: 'X-ProofpointArchiveMediaType',
@@ -245,7 +245,7 @@ describe('components/MessageExportSettings', () => {
                     CustomerType: 'CUSTOM',
                     SMTPUsername: 'globalRelayUser',
                     SMTPPassword: 'globalRelayPassword',
-                    EmailAddress: 'globalRelay@mattermost.com',
+                    EmailAddress: 'globalRelay@example.com',
                     CustomSMTPServerName: 'feeds.globalrelay.com',
                     CustomSMTPPort: '25',
                     CustomHeaderName: '',
@@ -266,12 +266,12 @@ describe('components/MessageExportSettings', () => {
 
         fireEvent.change(screen.getByTestId('globalRelayCustomHeaderNameinput'), {target: {value: 'X-ProofpointArchiveMediaType'}});
         fireEvent.change(screen.getByTestId('globalRelayCustomHeaderValueinput'), {target: {value: 'Message'}});
-        fireEvent.change(screen.getByTestId('globalRelaySenderAddressinput'), {target: {value: 'compliance-export@mattermost.com'}});
+        fireEvent.change(screen.getByTestId('globalRelaySenderAddressinput'), {target: {value: 'compliance-export@example.com'}});
 
         const savedConfig = ref.current!.getConfigFromState(config);
         expect(savedConfig.MessageExportSettings.GlobalRelaySettings.CustomHeaderName).toBe('X-ProofpointArchiveMediaType');
         expect(savedConfig.MessageExportSettings.GlobalRelaySettings.CustomHeaderValue).toBe('Message');
-        expect(savedConfig.MessageExportSettings.GlobalRelaySettings.SenderAddress).toBe('compliance-export@mattermost.com');
+        expect(savedConfig.MessageExportSettings.GlobalRelaySettings.SenderAddress).toBe('compliance-export@example.com');
     });
 });
 

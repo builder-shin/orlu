@@ -318,7 +318,7 @@ async function isClosePromiseSettled(closePromise: Promise<void>): Promise<boole
 }
 
 /**
- * Linux CI can leave Mattermost Electron processes running when app.close() never
+ * Linux CI can leave Orlu Electron processes running when app.close() never
  * settles. Reap by executable path as a worker/global backstop after registry cleanup.
  */
 export async function forceKillStrayElectronProcesses(): Promise<void> {

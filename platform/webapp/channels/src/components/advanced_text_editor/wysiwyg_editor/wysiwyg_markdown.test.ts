@@ -31,7 +31,7 @@ describe('isRedundantLinkText', () => {
     });
 
     it.each([
-        ['Mattermost', 'https://mattermost.com'],
+        ['orlu', 'https://example.com'],
         ['https://example.com', 'https://example.com/other'],
         ['', 'https://example.com'],
         ['https://example.com', ''],
@@ -48,7 +48,7 @@ describe('stripRedundantLinkMarks', () => {
     });
 
     it('keeps the mark when the text is a label', () => {
-        const doc = paragraph(linkText('Mattermost', 'https://mattermost.com'));
+        const doc = paragraph(linkText('orlu', 'https://example.com'));
 
         expect(stripRedundantLinkMarks(doc)).toEqual(doc);
     });
@@ -135,9 +135,9 @@ describe('serializeToMarkdown', () => {
     });
 
     it('still serializes labelled links as markdown', () => {
-        editor.commands.setContent(paragraph(linkText('Mattermost', 'https://mattermost.com')));
+        editor.commands.setContent(paragraph(linkText('orlu', 'https://example.com')));
 
-        expect(serializeToMarkdown(editor)).toBe('[Mattermost](https://mattermost.com)');
+        expect(serializeToMarkdown(editor)).toBe('[orlu](https://example.com)');
     });
 });
 

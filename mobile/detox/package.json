@@ -1,7 +1,7 @@
 {
-  "name": "mattermost-mobile-e2e",
-  "description": "End-to-end testing for Mattermost Mobile",
-  "repository": "git@github.com:mattermost/mattermost-mobile.git",
+  "name": "orlu-mobile-e2e",
+  "description": "End-to-end testing for Orlu Mobile",
+  "repository": "git@github.com:builder-shin/orlu.git",
   "author": "Orlu, Inc.",
   "devDependencies": {
     "@aws-sdk/client-s3": "3.937.0",

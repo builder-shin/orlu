@@ -1,11 +1,7 @@
 {
   "name": "@orlu/client",
   "version": "12.1.0",
-  "description": "JavaScript/TypeScript client for Mattermost",
-  "keywords": [
-    "mattermost"
-  ],
-  "homepage": "https://github.com/mattermost/mattermost/tree/master/webapp/platform/client#readme",
+  "description": "JavaScript/TypeScript client for orlu",
   "license": "MIT",
   "type": "commonjs",
   "files": [
@@ -15,8 +11,8 @@
   "types": "lib/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mattermost/mattermost.git",
-    "directory": "webapp/platform/client"
+    "url": "git+https://github.com/builder-shin/orlu.git",
+    "directory": "platform/webapp/platform/client"
   },
   "devDependencies": {
     "@types/jest": "30.0.0",

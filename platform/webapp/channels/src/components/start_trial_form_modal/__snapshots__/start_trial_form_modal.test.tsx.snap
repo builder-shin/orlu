@@ -115,7 +115,7 @@ Object {
                     name="email"
                     placeholder="Business Email"
                     type="text"
-                    value="test@mattermost.com"
+                    value="test@example.com"
                   />
                 </div>
               </div>

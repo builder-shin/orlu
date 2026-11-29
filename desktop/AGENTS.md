@@ -1,10 +1,9 @@
-# AGENTS.md — Mattermost Desktop App
+# AGENTS.md — Orlu Desktop App
 
 ## Project overview
 
-Electron application wrapping the Mattermost Web App for a native desktop experience, enabling some additional features for end-users and admins. Supports multiple simultaneous Mattermost server connections, each in its own isolated process.
+Electron application wrapping the Orlu Web App for a native desktop experience, enabling some additional features for end-users and admins. Supports multiple simultaneous Orlu server connections, each in its own isolated process.
 
-Repository: https://github.com/mattermost/desktop
 
 ## Architecture
 
@@ -15,7 +14,7 @@ Repository: https://github.com/mattermost/desktop
   - `src/app/` — High-level app modules: windows, tabs, modals, and menus.
   - `src/common/` — Shared modules: configuration, server/view management, logging, IPC constants, utilities.
 - **Renderer processes** (`src/renderer/`): Chromium instances for the app's internal UI (top bar, settings, modals). React-based.
-- **External views**: Each Mattermost server runs in its own `WebContentsView`, loading the web app directly from that server.
+- **External views**: Each Orlu server runs in its own `WebContentsView`, loading the web app directly from that server.
 - **Preload scripts** (`src/app/preload/`): Bridge between main and renderer via `contextBridge`:
   - `internalAPI.js` → `window.desktop` (full API for trusted internal views)
   - `externalAPI.ts` → `window.desktopAPI` (restricted API for external server views)
@@ -34,7 +33,7 @@ src/
 │   └── server/     # Server info fetching, server API
 ├── app/            # High-level app modules: windows, tabs, modals, menus
 │   ├── mainWindow/ # Main BrowserWindow, modals, dropdowns
-│   ├── views/      # MattermostWebContentsView, loading screen, web content events
+│   ├── views/      # OrluWebContentsView, loading screen, web content events
 │   ├── windows/    # BaseWindow, popout manager
 │   ├── menus/      # App menu, tray menu
 │   ├── tabs/       # Tab management
@@ -48,7 +47,7 @@ src/
 ├── common/         # Generic shared main process modules (no Electron-specific imports)
 │   ├── config/     # Config reading/writing, defaults, upgrades, Windows GPO, macOS MDM
 │   ├── servers/    # ServerManager singleton
-│   ├── views/      # ViewManager, MattermostView
+│   ├── views/      # ViewManager, OrluView
 │   └── utils/      # URL utilities, constants, validators
 ├── jest/           # Jest test setup files
 ├── assets/         # Icons, images
@@ -182,7 +181,7 @@ const myModule = new MyModule();
 export default myModule;
 ```
 
-Only use for modules needing a single global instance. Use regular classes when multiple instances are needed (e.g., `MattermostWebContentsView` per server, `LoadingScreen` per window).
+Only use for modules needing a single global instance. Use regular classes when multiple instances are needed (e.g., `OrluWebContentsView` per server, `LoadingScreen` per window).
 
 Import singletons using PascalCase as if importing the class, since they represent the single instance: `import MyModule from 'app/myModule';`. For example: `import ServerManager from 'common/servers/serverManager';`, `import MainWindow from 'app/mainWindow/mainWindow';`.
 

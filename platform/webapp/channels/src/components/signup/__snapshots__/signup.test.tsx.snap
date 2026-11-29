@@ -329,7 +329,6 @@ exports[`components/signup/Signup should match snapshot for all signup options e
                   <span>
                     I agree to the 
                     <a
-                      location="signup-terms-of-use"
                       rel="noopener noreferrer"
                       target="_blank"
                     >
@@ -337,7 +336,6 @@ exports[`components/signup/Signup should match snapshot for all signup options e
                     </a>
                      and the 
                     <a
-                      location="signup-privacy-policy"
                       rel="noopener noreferrer"
                       target="_blank"
                     >
@@ -625,7 +623,6 @@ exports[`components/signup/Signup should match snapshot for all signup options e
                   <span>
                     I agree to the 
                     <a
-                      location="signup-terms-of-use"
                       rel="noopener noreferrer"
                       target="_blank"
                     >
@@ -633,7 +630,6 @@ exports[`components/signup/Signup should match snapshot for all signup options e
                     </a>
                      and the 
                     <a
-                      location="signup-privacy-policy"
                       rel="noopener noreferrer"
                       target="_blank"
                     >

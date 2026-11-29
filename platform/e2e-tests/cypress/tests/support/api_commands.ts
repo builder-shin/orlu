@@ -9,12 +9,10 @@ import type {ChainableT, ResponseT} from '@/types';
 // *****************************************************************************
 // Read more:
 // - https://on.cypress.io/custom-commands on writing Cypress commands
-// - https://api.mattermost.com/ for Mattermost API reference
 // *****************************************************************************
 
 // *****************************************************************************
 // Commands
-// https://api.mattermost.com/#tag/commands
 // *****************************************************************************
 
 type CypressResponseBody = Cypress.Response<unknown>;
@@ -51,7 +49,6 @@ Cypress.Commands.add('apiEmailTest', apiEmailTest);
 
 // *****************************************************************************
 // Posts
-// https://api.mattermost.com/#tag/posts
 // *****************************************************************************
 
 function apiCreatePost(channelId: string, message: string, rootId: string, props: Record<string, unknown>, token = '', failOnStatusCode = true): ResponseT {
@@ -119,7 +116,6 @@ Cypress.Commands.add('apiUnpinPosts', apiUnpinPosts);
 
 // *****************************************************************************
 // Webhooks
-// https://api.mattermost.com/#tag/webhooks
 // *****************************************************************************
 
 function apiCreateWebhook(hook: Record<string, unknown> = {}, isIncoming = true): ChainableT<{data: Cypress.IncomingWebhook | Cypress.OutgoingWebhook; url: string}> {
@@ -185,7 +181,6 @@ Cypress.Commands.add('apiGetLDAPSync', apiGetLDAPSync);
 
 // *****************************************************************************
 // Groups
-// https://api.mattermost.com/#tag/groups
 // *****************************************************************************
 function apiGetGroups(page = 0, perPage = 100): ResponseT {
     return cy.request({

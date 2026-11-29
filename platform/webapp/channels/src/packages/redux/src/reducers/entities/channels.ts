@@ -485,8 +485,7 @@ function receiveChannelMember(state: RelationOneToOne<Channel, ChannelMembership
         return state;
     }
 
-    // https://github.com/mattermost/mattermost-webapp/pull/10589 and
-    // https://github.com/mattermost/mattermost-webapp/pull/11094
+    // Ignore member updates that would move last_viewed_at backwards.
     if (existingChannelMember &&
         updatedChannelMember.last_viewed_at < existingChannelMember.last_viewed_at &&
         updatedChannelMember.last_update_at <= existingChannelMember.last_update_at) {

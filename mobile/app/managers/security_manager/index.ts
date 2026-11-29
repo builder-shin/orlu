@@ -5,43 +5,19 @@
 
 import Emm, {AuthenticationOutcome} from '@orlu/react-native-emm';
 import {isRootedExperimentalAsync} from 'expo-device';
-import {AppState, DeviceEventEmitter, type AppStateStatus, type EventSubscription} from 'react-native';
+import {AppState, DeviceEventEmitter, type AppStateStatus} from 'react-native';
 
-import {terminateSession} from '@actions/local/session';
-import {getCurrentUserLocale} from '@actions/local/user';
-import {logout} from '@actions/remote/session';
 import {Events} from '@constants';
 import DatabaseManager from '@database/manager';
 import {DEFAULT_LOCALE, getTranslations} from '@i18n';
 import ManagedApp from '@init/managed_app';
-import IntuneManager from '@managers/intune_manager';
-import {
-    IntuneConditionalLaunchBlockedReasons,
-    type IntuneAuthRequiredEvent,
-    type IntuneComplianceFailedEvent,
-    type IntuneConditionalLaunchBlockedEvent,
-    type IntuneEnrollmentChangedEvent,
-    type IntuneIdentitySwitchRequiredEvent,
-    type IntunePolicy,
-    type IntunePolicyChangedEvent,
-    type IntuneWipeRequestedEvent,
-} from '@managers/intune_manager/types';
 import {queryAllActiveServers} from '@queries/app/servers';
-import {getConfig, getConfigValue, getSecurityConfig} from '@queries/servers/system';
-import {getCurrentUser} from '@queries/servers/user';
+import {getSecurityConfig} from '@queries/servers/system';
 import {
     messages,
     showAuthenticationInterruptedAlert,
-    showAuthenticationRequiredAlert,
     showBiometricFailureAlert,
-    showBiometricFailureAlertForOrganization,
-    showConditionalAccessAlert,
     showDeviceNotTrustedAlert,
-    showIdentitySwitchRequiredAlert,
-    showMAMComplianceFailedAlert,
-    showMAMDeclinedAlert,
-    showMAMEnrollmentFailedAlert,
-    showMAMEnrollmentRequiredAlert,
     showNotSecuredAlert,
 } from '@utils/alerts';
 import {getFullErrorMessage} from '@utils/errors';
@@ -58,7 +34,6 @@ type SecurityManagerServerConfig = {
     authenticated?: boolean;
     lastAccessed?: number;
     siteName?: string;
-    intunePolicy?: IntunePolicy | null;
 };
 
 type SecurityManagerServersCollection = Record<string, SecurityManagerServerConfig>;
@@ -72,35 +47,16 @@ class SecurityManagerSingleton {
     previousAppState?: AppStateStatus;
     initialized = false;
     started = false;
-    isEnrolling = false;
     isCheckingBiometrics = false;
-    needsEnrollmentCheck = false;
-    intunePolicySubscription?: EventSubscription;
-    intuneEnrollmentSubscription?: EventSubscription;
-    intuneWipeSubscription?: EventSubscription;
-    intuneAuthSubscription?: EventSubscription;
-    intuneBlockedSubscription?: EventSubscription;
-    intuneIdentitySwitchSubscription?: EventSubscription;
-    intuneComplianceFailedSubscription?: EventSubscription;
 
     constructor() {
         AppState.addEventListener('change', this.onAppStateChange);
         DeviceEventEmitter.addListener(Events.ACTIVE_SERVER_CHANGED, this.setActiveServer);
-        DeviceEventEmitter.addListener(Events.LICENSE_CHANGED, this.onLicenseChanged);
         DeviceEventEmitter.addListener(Events.CONFIG_CHANGED, this.onConfigChanged);
-
-        // Setup Intune event listeners
-        this.intunePolicySubscription = IntuneManager.subscribeToPolicyChanges(this.onIntunePolicyChanged);
-        this.intuneEnrollmentSubscription = IntuneManager.subscribeToEnrollmentChanges(this.onEnrollmentChanged);
-        this.intuneWipeSubscription = IntuneManager.subscribeToWipeRequests(this.onWipeRequested);
-        this.intuneAuthSubscription = IntuneManager.subscribeToAuthRequired(this.onAuthRequired);
-        this.intuneBlockedSubscription = IntuneManager.subscribeToConditionalLaunchBlocked(this.onConditionalLaunchBlocked);
-        this.intuneIdentitySwitchSubscription = IntuneManager.subscribeToIdentitySwitchRequired(this.onIdentitySwitchRequired);
-        this.intuneComplianceFailedSubscription = IntuneManager.subscribeToComplianceFailed(this.onComplianceFailed);
     }
 
     /**
-     * Initializes SecurityManager by loading server configs and Intune policies
+     * Initializes SecurityManager by loading server configs
      * Should be called during app startup in app/init/app.ts
      */
     async init() {
@@ -116,11 +72,8 @@ class SecurityManagerSingleton {
                 const {database} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
                 const config = await getSecurityConfig(database);
 
-                // Get Intune policy if available
-                const intunePolicy = await IntuneManager.getPolicy(serverUrl);
-
                 // Add server to config map
-                this.addServer(serverUrl, config, false, intunePolicy);
+                this.addServer(serverUrl, config, false);
             } catch (error) {
                 logError('SecurityManager: Failed to load config for server', {error});
             }
@@ -135,11 +88,8 @@ class SecurityManagerSingleton {
                 return;
             }
 
-            // Fetch configs and policies for all servers in parallel
+            // Fetch configs for all servers in parallel
             await Promise.all(servers.map((server) => loadServerConfig(server.url)));
-
-            // Retry any pending wipes that failed previously
-            await this.retryPendingWipes();
         } catch (error) {
             logError('SecurityManager: Failed to initialize', error);
         }
@@ -173,14 +123,6 @@ class SecurityManagerSingleton {
     cleanup() {
         logDebug('SecurityManager: Cleaning up');
 
-        this.intunePolicySubscription?.remove();
-        this.intuneEnrollmentSubscription?.remove();
-        this.intuneWipeSubscription?.remove();
-        this.intuneAuthSubscription?.remove();
-        this.intuneBlockedSubscription?.remove();
-        this.intuneIdentitySwitchSubscription?.remove();
-        this.intuneComplianceFailedSubscription?.remove();
-
         this.initialized = false;
         this.serverConfig = {};
         this.activeServer = undefined;
@@ -197,11 +139,6 @@ class SecurityManagerSingleton {
         await handleAppStateResume(appState, this, {
             isEnabled: () => {
                 if (this.isAuthenticationHandledByEmm() || !config) {
-                    return false;
-                }
-
-                // Intune owns the prompt when it requires a PIN.
-                if (config.intunePolicy?.isPINRequired) {
                     return false;
                 }
 
@@ -224,7 +161,6 @@ class SecurityManagerSingleton {
 
         // Update server config
         const existingConfig = this.serverConfig[serverUrl] || {};
-        const intunePolicy = await IntuneManager.getPolicy(serverUrl);
 
         this.serverConfig[serverUrl] = {
             ...existingConfig,
@@ -232,218 +168,11 @@ class SecurityManagerSingleton {
             Biometrics: config.MobileEnableBiometrics === 'true',
             JailbreakProtection: config.MobileJailbreakProtection === 'true',
             PreventScreenCapture: config.MobilePreventScreenCapture === 'true',
-            intunePolicy,
         };
 
         if (serverUrl === this.activeServer) {
-            // If biometric auth is in progress, defer enrollment check
-            if (this.isCheckingBiometrics) {
-                logDebug('SecurityManager: Biometric auth in progress, deferring enrollment check');
-                this.needsEnrollmentCheck = true;
-                return;
-            }
-
-            // Check if MAM enrollment needed (method handles all checks internally)
-            const enrollmentOk = await this.ensureMAMEnrollmentForActiveServer(serverUrl);
-
-            // Only set screen capture policy if enrollment wasn't needed/succeeded
-            if (enrollmentOk && !this.isEnrolling) {
-                await IntuneManager.setCurrentIdentity(serverUrl);
-                this.setScreenCapturePolicy(serverUrl);
-            }
+            this.setScreenCapturePolicy(serverUrl);
         }
-    };
-
-    onLicenseChanged = async (event: {serverUrl: string; license: ClientLicense}) => {
-        const {serverUrl, license} = event;
-
-        logDebug('SecurityManager: License changed', {isLicensed: license.IsLicensed, sku: license.SkuShortName});
-
-        this.serverConfig[serverUrl] = this.serverConfig[serverUrl] || {};
-
-        const intunePolicy = await IntuneManager.getPolicy(serverUrl);
-        this.serverConfig[serverUrl].intunePolicy = intunePolicy;
-
-        if (serverUrl === this.activeServer) {
-            // Check if MAM enrollment needed (method handles all checks internally)
-            const enrollmentOk = await this.ensureMAMEnrollmentForActiveServer(serverUrl);
-
-            if (enrollmentOk && !this.isEnrolling) {
-                await IntuneManager.setCurrentIdentity(serverUrl);
-                this.setScreenCapturePolicy(serverUrl);
-            }
-        }
-    };
-
-    /**
-     * Handles Intune policy changes from IntuneManager
-     */
-    onIntunePolicyChanged = (event: IntunePolicyChangedEvent) => {
-        if (!this.initialized) {
-            return;
-        }
-
-        const {changed, removed, policy, serverUrls} = event;
-
-        // Update cached Intune policies for affected servers
-        for (const serverUrl of serverUrls) {
-            if (!this.serverConfig[serverUrl]) {
-                this.serverConfig[serverUrl] = {};
-            }
-
-            if (removed) {
-                this.serverConfig[serverUrl].intunePolicy = null;
-            } else if (changed && policy) {
-                this.serverConfig[serverUrl].intunePolicy = policy;
-            }
-        }
-
-        // Only re-apply policies if the active server is affected
-        if (this.activeServer && serverUrls.includes(this.activeServer)) {
-            this.setScreenCapturePolicy(this.activeServer);
-        }
-    };
-
-    /**
-     * Handles enrollment status changes from Intune SDK
-     */
-    onEnrollmentChanged = (event: IntuneEnrollmentChangedEvent) => {
-        const {enrolled, reason, serverUrls} = event;
-
-        logDebug('SecurityManager: Enrollment changed', {enrolled, reason});
-
-        if (enrolled) {
-            // Successful enrollment
-            this.handleEnrollmentSuccess(serverUrls);
-        } else {
-            // Unenrollment - remove intunePolicy from affected servers
-            this.handleUnenrollment(serverUrls, reason);
-        }
-    };
-
-    /**
-     * Handles selective wipe requests from Intune SDK
-     */
-    onWipeRequested = async (event: IntuneWipeRequestedEvent) => {
-        const {oid, serverUrls} = event;
-
-        logDebug('SecurityManager: Wipe requested', {serverCount: serverUrls.length});
-
-        let success = true;
-
-        // Wipe non-active servers
-        for await (const serverUrl of serverUrls) {
-            if (serverUrl === this.activeServer) {
-                // We do this one last to avoid issues with active server changes
-                continue;
-            }
-
-            const wipeSuccess = await this.performSelectiveWipe(serverUrl, true);
-            if (!wipeSuccess) {
-                success = false;
-            }
-            this.removeServer(serverUrl);
-        }
-
-        // Finally wipe active server if needed
-        if (this.activeServer && serverUrls.includes(this.activeServer)) {
-            const wipeSuccess = await this.performSelectiveWipe(this.activeServer, false);
-            if (!wipeSuccess) {
-                success = false;
-            }
-            this.removeServer(this.activeServer);
-        }
-
-        // Cleanup storage and MSAL account after all wipes complete
-        IntuneManager.cleanupAfterWipe(oid);
-
-        // Report completion status to native (clears pending state if successful)
-        IntuneManager.reportWipeComplete(oid, success);
-    };
-
-    /**
-     * Handles authentication required events from Intune SDK
-     */
-    onAuthRequired = async (event: IntuneAuthRequiredEvent) => {
-        const {oid, serverUrls, reason} = event;
-
-        logDebug('SecurityManager: Auth required', {serverCount: serverUrls.length, reason});
-
-        Emm.applyBlurEffect(0.5);
-        this.onWipeRequested({oid, serverUrls});
-
-        const locale = await getCurrentUserLocale(serverUrls[0]);
-        showAuthenticationRequiredAlert(reason, locale, () => {
-            Emm.removeBlurEffect();
-        });
-    };
-
-    /**
-     * Handles conditional launch blocked events from Intune SDK
-     */
-    onConditionalLaunchBlocked = async (event: IntuneConditionalLaunchBlockedEvent) => {
-        const {oid, reason, serverUrls} = event;
-
-        logDebug('SecurityManager: Conditional launch blocked', {reason, serverCount: serverUrls.length});
-
-        if (reason === IntuneConditionalLaunchBlockedReasons.LAUNCH_BLOCKED) {
-            // Conditional launch policy blocked (OS version, jailbreak, threat level)
-            // Trigger selective wipe of managed data
-            Emm.applyBlurEffect(0.5);
-
-            this.onWipeRequested({oid, serverUrls});
-            const locale = await getCurrentUserLocale(serverUrls[0]);
-            showConditionalAccessAlert(locale, () => {
-                Emm.removeBlurEffect();
-            });
-        } else if (reason === IntuneConditionalLaunchBlockedReasons.LAUNCH_CANCELED) {
-            // User canceled conditional launch (dismissed PIN/auth prompt)
-            // Allow retry with biometric prompt
-            await new Promise((resolve) => setTimeout(resolve, 250));
-            Emm.applyBlurEffect(0.5);
-
-            const locale = await getCurrentUserLocale(serverUrls[0]);
-
-            await showBiometricFailureAlertForOrganization(serverUrls[0], locale, async () => {
-                Emm.removeBlurEffect();
-
-                // Retry by setting current identity again
-                await IntuneManager.setCurrentIdentity(serverUrls[0]);
-            });
-        }
-    };
-
-    /**
-     * Handles identity switch required events from Intune SDK
-     */
-    onIdentitySwitchRequired = async (event: IntuneIdentitySwitchRequiredEvent) => {
-        const {oid, reason, serverUrls} = event;
-
-        logDebug('SecurityManager: Identity switch required', {reason, serverCount: serverUrls.length});
-        const locale = await getCurrentUserLocale(serverUrls[0]);
-        this.onWipeRequested({oid, serverUrls});
-
-        showIdentitySwitchRequiredAlert(locale);
-    };
-
-    /**
-     * Handles MAM compliance failures from Intune SDK (post-enrollment check).
-     * Triggered when CA policy is applied after user is already enrolled.
-     */
-    onComplianceFailed = async (event: IntuneComplianceFailedEvent) => {
-        const {oid, serverUrls, reason, errorTitle, errorMessage} = event;
-
-        logDebug('SecurityManager: Compliance failed', {reason, serverCount: serverUrls.length});
-
-        Emm.enableBlurScreen(true);
-        Emm.applyBlurEffect(20);
-        this.onWipeRequested({oid, serverUrls});
-
-        const locale = serverUrls.length > 0 ? await getCurrentUserLocale(serverUrls[0]) : undefined;
-        showMAMComplianceFailedAlert(errorTitle, errorMessage, reason, locale, () => {
-            Emm.removeBlurEffect();
-            Emm.enableBlurScreen(false);
-        });
     };
 
     /**
@@ -472,7 +201,6 @@ class SecurityManagerSingleton {
 
     /**
      * Get the configuration of a server to prevent screenshots.
-     * MAM policy takes precedence over server config.
      */
     isScreenCapturePrevented = (server: string) => {
         const config = this.getServerConfig(server);
@@ -480,19 +208,11 @@ class SecurityManagerSingleton {
             return false;
         }
 
-        // Check Intune MAM policy first - MAM always wins
-        if (config.intunePolicy?.isScreenCaptureAllowed === false) {
-            // MAM explicitly disallows screen capture, so server policy doesn't apply
-            return false;
-        }
-
-        // Fall back to server config if no MAM policy applies
         return config.PreventScreenCapture == null ? false : config.PreventScreenCapture;
     };
 
     /**
      * Checks if the device is Jailbroken or Rooted.
-     * Skips check if MAM controls jailbreak detection.
      */
     isDeviceJailbroken = async (server: string, siteName?: string) => {
         if (this.isJalbreakProtectionHandledByEmm()) {
@@ -504,12 +224,6 @@ class SecurityManagerSingleton {
             return false;
         }
 
-        // Skip check if MAM policy is active - MAM handles jailbreak detection
-        if (config?.intunePolicy != null) {
-            return false;
-        }
-
-        // Fall back to server config if MAM doesn't control jailbreak detection
         if (config?.JailbreakProtection || siteName) {
             const isRooted = await isRootedExperimentalAsync();
             if (isRooted) {
@@ -524,14 +238,13 @@ class SecurityManagerSingleton {
     /**
      * Add the config for a server.
      */
-    addServer = async (server: string, config?: SecurityClientConfig, authenticated = false, intunePolicy: IntunePolicy | null = null) => {
+    addServer = async (server: string, config?: SecurityClientConfig, authenticated = false) => {
         const mobileConfig: SecurityManagerServerConfig = {
             siteName: config?.SiteName,
             Biometrics: config?.MobileEnableBiometrics === 'true',
             JailbreakProtection: config?.MobileJailbreakProtection === 'true',
             PreventScreenCapture: config?.MobilePreventScreenCapture === 'true',
             authenticated,
-            intunePolicy,
         };
 
         this.serverConfig[server] = mobileConfig;
@@ -557,115 +270,6 @@ class SecurityManagerSingleton {
     };
 
     /**
-     * Ensures MAM enrollment for a server that requires it.
-     * Shows alert with blur screen and performs enrollment via direct IntuneManager calls.
-     *
-     * @param serverUrl - Server URL to check and enroll
-     * @returns Promise<boolean> - true if enrollment OK, false if failed/declined
-     */
-    async ensureMAMEnrollmentForActiveServer(serverUrl: string): Promise<boolean> {
-        // Check if already enrolling to prevent race conditions
-        if (this.isEnrolling) {
-            logDebug('ensureMAMEnrollment: Already enrolling, skipping');
-            return true;
-        }
-
-        // Check if Intune MAM is enabled
-        const isIntuneEnabled = await IntuneManager.isIntuneMAMEnabledForServer(serverUrl);
-        if (!isIntuneEnabled) {
-            return true;
-        }
-
-        // Check if already enrolled
-        const isManaged = IntuneManager.isManagedServer(serverUrl);
-        if (isManaged) {
-            return true;
-        }
-
-        // Get server config and current user
-        const {database} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
-        const currentUser = await getCurrentUser(database);
-        const authService = await getConfigValue(database, 'IntuneAuthService');
-
-        // Check if current user is not using SSO entra login, skip enrollment
-        if (currentUser && currentUser.authService.toLocaleLowerCase() !== authService?.toLocaleLowerCase()) {
-            return true;
-        }
-
-        const config = await getConfig(database);
-        const intuneScope = config.IntuneScope;
-
-        if (!intuneScope) {
-            logError('ensureMAMEnrollment: IntuneScope not configured');
-            return false;
-        }
-
-        // Set enrolling flag and apply blur
-        this.isEnrolling = true;
-
-        // Get site name and locale for alerts
-        const siteName = this.serverConfig[serverUrl]?.siteName;
-        const locale = await getCurrentUserLocale(serverUrl);
-
-        // Show alert and handle enrollment
-        return new Promise(async (resolve) => {
-            logDebug('ensureMAMEnrollment: Enrollment required', {serverUrl});
-
-            Emm.applyBlurEffect(0.5);
-
-            // Give time for blur effect to apply
-            await new Promise((resolveEffect) => setTimeout(resolveEffect, 250));
-
-            const beforeExit = () => {
-                // Always clear enrolling flag and remove blur
-                this.isEnrolling = false;
-                Emm.removeBlurEffect();
-                this.setScreenCapturePolicy(serverUrl);
-            };
-
-            const handleEnrollment = async () => {
-                try {
-                    // Step 1: Acquire MSAL tokens via native login
-                    const tokens = await IntuneManager.login(serverUrl, [intuneScope]);
-
-                    // Step 2: Enroll in MAM (NO token sent to server - session exists)
-                    // If enrollServer doesn't throw, consider it successful
-                    // Policy and enrollment status will be updated via events
-                    IntuneManager.enrollServer(serverUrl, tokens.identity);
-
-                    logDebug('ensureMAMEnrollment: Enrollment successful');
-
-                    // Always clear enrolling flag and remove blur
-                    beforeExit();
-                    resolve(true);
-                } catch (error) {
-                    logError('ensureMAMEnrollment: Failed', error);
-
-                    await showMAMEnrollmentFailedAlert(locale, () => {
-                        // Always clear enrolling flag and remove blur
-                        beforeExit();
-                        logout(serverUrl, undefined, {removeServer: true});
-                        resolve(false);
-                    });
-                }
-            };
-
-            const handleCancel = () => {
-                logDebug('ensureMAMEnrollment: User declined enrollment');
-
-                // Show declined alert with retry option
-                showMAMDeclinedAlert(serverUrl, siteName, locale, () => {
-                    beforeExit();
-                    resolve(false);
-                }, handleEnrollment);
-            };
-
-            // Show enrollment required alert
-            showMAMEnrollmentRequiredAlert(siteName, locale, handleEnrollment, handleCancel);
-        });
-    }
-
-    /**
      * Switches the active server and applies security policies.
      * Called via ACTIVE_SERVER_CHANGED event or directly.
      *
@@ -675,8 +279,6 @@ class SecurityManagerSingleton {
     setActiveServer = async ({serverUrl, options}: {serverUrl: string; options?: ActiveServerOptions}) => {
         const opts = options || {};
 
-        // Set Intune identity
-        await IntuneManager.setCurrentIdentity(serverUrl);
         if (this.activeServer === serverUrl && !opts.forceSwitch) {
             // active server is not changing, so no need to do anything here
             return;
@@ -695,19 +297,9 @@ class SecurityManagerSingleton {
         this.serverConfig[serverUrl].lastAccessed = Date.now();
         this.setScreenCapturePolicy(serverUrl);
 
-        // Security checks (moved from start() method)
-        // Order matters: MAM enrollment first, then jailbreak, then biometrics
-        // This way we only check jailbreak/biometrics if user doesn't need to enroll
+        // Security checks: jailbreak first, then biometrics
 
-        // 1. Check MAM enrollment requirement (IMPORTANT: do not skip without explicit flag)
-        if (!opts.skipMAMEnrollmentCheck) {
-            const enrollmentOk = await this.ensureMAMEnrollmentForActiveServer(serverUrl);
-            if (!enrollmentOk || this.isEnrolling) {
-                return;
-            }
-        }
-
-        // 2. Check jailbreak protection
+        // 1. Check jailbreak protection
         if (!opts.skipJailbreakCheck) {
             const isJailbroken = await this.isDeviceJailbroken(serverUrl);
             if (isJailbroken) {
@@ -715,7 +307,7 @@ class SecurityManagerSingleton {
             }
         }
 
-        // 3. Check biometric authentication
+        // 2. Check biometric authentication
         if (!opts.skipBiometricCheck) {
             await this.authenticateWithBiometricsIfNeeded(serverUrl);
         }
@@ -723,7 +315,6 @@ class SecurityManagerSingleton {
 
     /**
      * Determines if biometric authentication should be prompted.
-     * MAM policy takes precedence over server config.
      */
     authenticateWithBiometricsIfNeeded = async (server: string) => {
         if (this.isAuthenticationHandledByEmm()) {
@@ -735,12 +326,6 @@ class SecurityManagerSingleton {
             return true;
         }
 
-        // Check Intune MAM policy first - if MAM requires PIN, skip server config
-        if (config.intunePolicy?.isPINRequired === true) {
-            return true;
-        }
-
-        // Fall back to server config if MAM doesn't require PIN
         if (config?.Biometrics) {
             const lastAccessed = config?.lastAccessed ?? 0;
             const timeSinceLastAccessed = Date.now() - lastAccessed;
@@ -803,21 +388,6 @@ class SecurityManagerSingleton {
         }
     };
 
-    private runDeferredEnrollmentCheck = async (server: string) => {
-        if (!this.needsEnrollmentCheck) {
-            return;
-        }
-
-        this.needsEnrollmentCheck = false;
-        logDebug('SecurityManager: Triggering deferred enrollment check');
-        const enrollmentOk = await this.ensureMAMEnrollmentForActiveServer(server);
-
-        if (enrollmentOk && !this.isEnrolling) {
-            await IntuneManager.setCurrentIdentity(server);
-            this.setScreenCapturePolicy(server);
-        }
-    };
-
     /**
      * Handles biometric authentication.
      */
@@ -836,11 +406,6 @@ class SecurityManagerSingleton {
             return true;
         }
 
-        // Check Intune MAM policy first - if MAM requires PIN, skip server config
-        if (config?.intunePolicy?.isPINRequired === true) {
-            return true;
-        }
-
         this.isCheckingBiometrics = true;
 
         const locale = DEFAULT_LOCALE;
@@ -855,7 +420,6 @@ class SecurityManagerSingleton {
                 if (outcome === 'success') {
                     this.backgroundSince = 0;
                     this.isCheckingBiometrics = false;
-                    await this.runDeferredEnrollmentCheck(server);
                     return true;
                 }
 
@@ -896,115 +460,6 @@ class SecurityManagerSingleton {
         }
 
         Emm.enableBlurScreen(this.isScreenCapturePrevented(server));
-    };
-
-    /**
-     * Checks if saving to a location is allowed by Intune policy.
-     */
-    canSaveToLocation = (serverUrl: string, location: keyof IntunePolicy['allowedSaveLocations']) => {
-        const policy = this.serverConfig[serverUrl]?.intunePolicy;
-        if (!policy) {
-            return true;
-        }
-
-        return policy.allowedSaveLocations[location];
-    };
-
-    // ============================================================================
-    // Helper Methods for Intune Event Handling
-    // ============================================================================
-
-    /**
-     * Handle successful enrollment
-     */
-    private handleEnrollmentSuccess = async (serverUrls: string[]) => {
-        logDebug('SecurityManager: Handling enrollment success', {serverCount: serverUrls.length});
-
-        // Fetch policy for first server (all servers for same identity share policy)
-        const policy = await IntuneManager.getPolicy(serverUrls[0]);
-
-        // Update policy for all affected servers
-        for (const serverUrl of serverUrls) {
-            if (!this.serverConfig[serverUrl]) {
-                this.serverConfig[serverUrl] = {};
-            }
-            this.serverConfig[serverUrl].intunePolicy = policy;
-        }
-
-        // Set current identity if any affected server is active
-        const currentServer = await DatabaseManager.getActiveServerUrl();
-        if (currentServer && serverUrls.includes(currentServer)) {
-            await IntuneManager.setCurrentIdentity(currentServer);
-            this.setScreenCapturePolicy(currentServer);
-        }
-    };
-
-    /**
-     * Handle unenrollment - remove intunePolicy from affected servers
-     */
-    private handleUnenrollment = async (serverUrls: string[], reason?: string) => {
-        logDebug('SecurityManager: Handling unenrollment', {serverCount: serverUrls.length, reason});
-
-        // Remove intunePolicy from all affected servers
-        for (const serverUrl of serverUrls) {
-            if (this.serverConfig[serverUrl]) {
-                this.serverConfig[serverUrl].intunePolicy = null;
-            }
-        }
-
-        // Re-apply policies if the active server is affected
-        const currentServer = await DatabaseManager.getActiveServerUrl();
-        if (currentServer && serverUrls.includes(currentServer)) {
-            this.setScreenCapturePolicy(currentServer);
-        }
-    };
-
-    /**
-     * Perform selective wipe for affected servers
-     * @returns true if wipe succeeded, false if it failed
-     */
-    private performSelectiveWipe = async (serverUrl: string, skipEvents: boolean): Promise<boolean> => {
-        // Try to logout from server (skip alert dialog for automated wipes)
-        await logout(serverUrl, undefined, {skipServerLogout: false, skipEvents, skipAlert: true});
-
-        // Always call terminateSession to clean up local data (even if server logout failed)
-        if (skipEvents) {
-            const result = await terminateSession(serverUrl, false);
-            if (result.error) {
-                logError('SecurityManager: terminateSession failed', {errors: result.error});
-                return false;
-            }
-        }
-
-        logDebug('SecurityManager: Server wiped successfully');
-        return true;
-    };
-
-    /**
-     * Retry any pending wipes that failed in a previous app session
-     */
-    private retryPendingWipes = async () => {
-        const pendingWipes = IntuneManager.getPendingWipes();
-        if (pendingWipes.length === 0) {
-            return;
-        }
-
-        logDebug('SecurityManager: Retrying pending wipes', {count: pendingWipes.length});
-
-        pendingWipes.forEach(async (wipe) => {
-            const {oid, serverUrls} = wipe;
-
-            // Retry wipe for each server
-            const results = await Promise.all(
-                serverUrls.map((serverUrl) => this.performSelectiveWipe(serverUrl, true)),
-            );
-
-            // Check if all wipes succeeded
-            const success = results.every((result) => result === true);
-
-            // Report completion status (clears pending state if successful)
-            IntuneManager.reportWipeComplete(oid, success);
-        });
     };
 }
 

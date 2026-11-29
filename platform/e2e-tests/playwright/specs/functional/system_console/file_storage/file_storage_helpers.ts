@@ -7,7 +7,7 @@ import {expect, getFileFromAsset, getRandomId} from '@orlu/playwright-lib';
 
 /**
  * Uploads the shared test asset to the given team's town-square channel and downloads it back
- * through Mattermost, asserting the round-tripped bytes match exactly. When `listObjectKeys` is
+ * through Orlu, asserting the round-tripped bytes match exactly. When `listObjectKeys` is
  * provided (Minio/Azurite), also asserts the object landed in the backend's own listing —
  * local storage has no such listing to check.
  */

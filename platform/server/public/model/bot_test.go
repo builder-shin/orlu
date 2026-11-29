@@ -729,7 +729,7 @@ func TestBotHasUserOwner(t *testing.T) {
 		assert.True(t, (&Bot{OwnerId: "abcdefghijklmnopqrstuvwxyz"}).HasUserOwner())
 	})
 
-	for _, pluginID := range []string{"com.mattermost.calls", "playbooks", "focalboard"} {
+	for _, pluginID := range []string{"com.example.calls", "playbooks", "focalboard"} {
 		t.Run(pluginID, func(t *testing.T) {
 			assert.False(t, (&Bot{OwnerId: pluginID}).HasUserOwner())
 		})

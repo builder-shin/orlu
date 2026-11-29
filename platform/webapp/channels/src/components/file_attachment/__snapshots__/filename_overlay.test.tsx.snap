@@ -70,7 +70,6 @@ exports[`components/file_attachment/FilenameOverlay should match snapshot, stand
       class="btn btn-icon btn-sm"
       download="test_filename"
       href="/api/v4/files/thumbnail_id?download=1"
-      location="filename_overlay"
       rel="noopener noreferrer"
       target="_blank"
     >
@@ -90,7 +89,6 @@ exports[`components/file_attachment/FilenameOverlay should match snapshot, with 
       class="btn btn-icon btn-sm"
       download="test_filename"
       href="/api/v4/files/thumbnail_id?download=1"
-      location="filename_overlay"
       rel="noopener noreferrer"
       target="_blank"
     >

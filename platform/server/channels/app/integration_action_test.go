@@ -1508,8 +1508,8 @@ func TestGetPostActionClient(t *testing.T) {
 		},
 		{
 			name:       "subpath without subpath prefix does not get auth",
-			siteURL:    "http://localhost:8065/mattermost",
-			subpath:    "/mattermost",
+			siteURL:    "http://localhost:8065/orlu",
+			subpath:    "/orlu",
 			requestURL: "http://localhost:8065/plugins/myplugin/action",
 			expectAuth: false, // plugins path doesn't include subpath
 		},

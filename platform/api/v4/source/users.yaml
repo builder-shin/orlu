@@ -674,7 +674,7 @@
         __Minimum server version__: 5.26.0
 
 
-        __Local mode only__: This endpoint is only available through [local mode](https://docs.mattermost.com/administration/mmctl-cli-tool.html#local-mode).
+        __Local mode only__: This endpoint is only available through local mode.
       operationId: PermanentDeleteAllUsers
       responses:
         "200":

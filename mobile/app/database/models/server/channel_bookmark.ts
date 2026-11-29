@@ -20,7 +20,7 @@ const {
 } = MM_TABLES.SERVER;
 
 /**
- * The Channel model represents a channel in the Mattermost app.
+ * The Channel model represents a channel in the orlu app.
  */
 export default class ChannelBookmarkModel extends Model implements ChannelBookmarkInterface {
     /** table (name) : Channel */

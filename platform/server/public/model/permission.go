@@ -28,7 +28,6 @@ var PermissionInviteUser *Permission
 var PermissionAddUserToTeam *Permission
 
 // Deprecated: PermissionUseSlashCommands is not longer used. It's only kept for backwards compatibility.
-// See https://mattermost.atlassian.net/browse/MM-52574 for more details.
 var PermissionUseSlashCommands *Permission
 var PermissionManageSlashCommands *Permission
 var PermissionManageOthersSlashCommands *Permission

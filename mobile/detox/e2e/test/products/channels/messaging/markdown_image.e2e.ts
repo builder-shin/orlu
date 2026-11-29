@@ -62,7 +62,7 @@ describe('Messaging - Markdown Image', () => {
 
     it('MM-T4896_1 - should be able to display markdown image', async () => {
         // # Open a channel screen and post a markdown image
-        const markdownImage = `![Mattermost](${markdownImageUrl})`;
+        const markdownImage = `![Orlu](${markdownImageUrl})`;
         await ChannelScreen.open(channelsCategory, testChannel.name);
 
         // * Verify markdown image is displayed
@@ -81,7 +81,7 @@ describe('Messaging - Markdown Image', () => {
 
     it('MM-T4896_2 - should be able to display markdown image with link', async () => {
         // # Open a channel screen and post a markdown image with link
-        const markdownImage = `[![Mattermost](${markdownImageUrl})](https://github.com/mattermost/mattermost-server)`;
+        const markdownImage = `[![Orlu](${markdownImageUrl})](https://example.com)`;
         await ChannelScreen.open(channelsCategory, testChannel.name);
 
         // * Verify markdown image with link is displayed

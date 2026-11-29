@@ -18,7 +18,7 @@ import {getRandomId} from '@/utils';
 //  - assumes keycloak docker - uses api to update
 // assumes the CYPRESS_* variables are set (CYPRESS_keycloakBaseUrl / CYPRESS_keycloakAppName)
 // requires {"chromeWebSecurity": false}
-// copy ./mattermost-server/build/docker/keycloak/keycloak.crt -> ./mattermost-webapp/e2e/cypress/tests/fixtures/keycloak.crt
+// copy ./server/build/docker/keycloak/keycloak.crt -> ./cypress/tests/fixtures/keycloak.crt
 describe('SAML Guest', () => {
     const loginButtonText = 'SAML';
 

@@ -481,7 +481,7 @@ func TestCreateUserInputFilter(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.TeamSettings.EnableOpenServer = true
 			*cfg.TeamSettings.EnableUserCreation = true
-			*cfg.TeamSettings.RestrictCreationToDomains = "mattermost.com"
+			*cfg.TeamSettings.RestrictCreationToDomains = "example.net"
 			*cfg.ServiceSettings.EnableAPIUserDeletion = true
 		})
 
@@ -491,7 +491,7 @@ func TestCreateUserInputFilter(t *testing.T) {
 		})
 
 		th.TestForSystemAdminAndLocal(t, func(t *testing.T, client *model.Client4) {
-			user := &model.User{Email: "foobar+testdomainrestriction@mattermost.com", Password: model.NewTestPassword(), Username: GenerateTestUsername()}
+			user := &model.User{Email: "foobar+testdomainrestriction@example.net", Password: model.NewTestPassword(), Username: GenerateTestUsername()}
 			u, _, err := client.CreateUser(context.Background(), user) // we need the returned created user to use its Id for deletion.
 			require.NoError(t, err)
 			_, err = client.PermanentDeleteUser(context.Background(), u.Id)
@@ -499,7 +499,7 @@ func TestCreateUserInputFilter(t *testing.T) {
 		}, "ValidUser")
 
 		th.TestForSystemAdminAndLocal(t, func(t *testing.T, client *model.Client4) {
-			user := &model.User{Email: "foobar+testdomainrestriction@mattermost.org", Password: model.NewTestPassword(), Username: GenerateTestUsername()}
+			user := &model.User{Email: "foobar+testdomainrestriction@example.org", Password: model.NewTestPassword(), Username: GenerateTestUsername()}
 			_, resp, err := client.CreateUser(context.Background(), user)
 			require.Error(t, err)
 			CheckBadRequestStatus(t, resp)
@@ -508,7 +508,7 @@ func TestCreateUserInputFilter(t *testing.T) {
 		t.Run("ValidAuthServiceFilter", func(t *testing.T) {
 			t.Run("SystemAdminClient", func(t *testing.T) {
 				user := &model.User{
-					Email:       "foobar+testdomainrestriction@mattermost.org",
+					Email:       "foobar+testdomainrestriction@example.org",
 					Username:    GenerateTestUsername(),
 					AuthService: "ldap",
 					AuthData:    new("999099"),
@@ -520,7 +520,7 @@ func TestCreateUserInputFilter(t *testing.T) {
 			})
 			t.Run("LocalClient", func(t *testing.T) {
 				user := &model.User{
-					Email:       "foobar+testdomainrestrictionlocalclient@mattermost.org",
+					Email:       "foobar+testdomainrestrictionlocalclient@example.org",
 					Username:    GenerateTestUsername(),
 					AuthService: "ldap",
 					AuthData:    new("999100"),
@@ -533,7 +533,7 @@ func TestCreateUserInputFilter(t *testing.T) {
 		})
 
 		th.TestForSystemAdminAndLocal(t, func(t *testing.T, client *model.Client4) {
-			user := &model.User{Email: "foobar+testdomainrestriction@mattermost.org", Password: model.NewTestPassword(), Username: GenerateTestUsername(), AuthService: "ldap"}
+			user := &model.User{Email: "foobar+testdomainrestriction@example.org", Password: model.NewTestPassword(), Username: GenerateTestUsername(), AuthService: "ldap"}
 			_, resp, err := th.Client.CreateUser(context.Background(), user)
 			require.Error(t, err)
 			CheckBadRequestStatus(t, resp)
@@ -549,7 +549,7 @@ func TestCreateUserInputFilter(t *testing.T) {
 		})
 
 		th.TestForSystemAdminAndLocal(t, func(t *testing.T, client *model.Client4) {
-			emailAddr := "foobar+testinvalidrole@mattermost.com"
+			emailAddr := "foobar+testinvalidrole@example.net"
 			user := &model.User{Email: emailAddr, Password: model.NewTestPassword(), Username: GenerateTestUsername(), Roles: "system_user system_admin"}
 			_, _, err := client.CreateUser(context.Background(), user)
 			require.NoError(t, err)
@@ -566,7 +566,7 @@ func TestCreateUserInputFilter(t *testing.T) {
 			*cfg.TeamSettings.EnableOpenServer = true
 			*cfg.TeamSettings.EnableUserCreation = true
 		})
-		user := &model.User{Id: "AAAAAAAAAAAAAAAAAAAAAAAAAA", Email: "foobar+testinvalidid@mattermost.com", Password: model.NewTestPassword(), Username: GenerateTestUsername(), Roles: "system_user system_admin"}
+		user := &model.User{Id: "AAAAAAAAAAAAAAAAAAAAAAAAAA", Email: "foobar+testinvalidid@example.net", Password: model.NewTestPassword(), Username: GenerateTestUsername(), Roles: "system_user system_admin"}
 		_, resp, err := client.CreateUser(context.Background(), user)
 		require.Error(t, err)
 		CheckBadRequestStatus(t, resp)
@@ -3377,7 +3377,7 @@ func TestUpdateUserActive(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
 		ldapUser := &model.User{
-			Email:         "ldapuser@mattermost-customer.com",
+			Email:         "ldapuser@example-customer.com",
 			Username:      "ldapuser",
 			Password:      model.NewTestPassword(),
 			AuthService:   model.UserAuthServiceLdap,
@@ -5902,7 +5902,7 @@ func TestLoginCookies(t *testing.T) {
 
 	t.Run("should return cookie with ORLUCLOUDURL for cloud installations", func(t *testing.T) {
 		updateConfig := func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "https://testchips.cloud.mattermost.com"
+			*cfg.ServiceSettings.SiteURL = "https://testchips.cloud.example.net"
 		}
 		th := SetupAndApplyConfigBeforeLogin(t, updateConfig).InitBasic(t)
 
@@ -5917,7 +5917,7 @@ func TestLoginCookies(t *testing.T) {
 			if strings.Contains(cookies[i], "ORLUCLOUDURL") {
 				found = true
 				assert.Contains(t, cookies[i], "ORLUCLOUDURL=testchips;", "should contain ORLUCLOUDURL")
-				assert.Contains(t, cookies[i], "Domain=mattermost.com;", "should contain Domain=mattermost.com")
+				assert.Contains(t, cookies[i], "Domain=example.net;", "should contain Domain=example.net")
 				break
 			}
 		}
@@ -5928,7 +5928,7 @@ func TestLoginCookies(t *testing.T) {
 		token := model.NewRandomString(64)
 
 		updateConfig := func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "https://testchips.cloud.mattermost.com"
+			*cfg.ServiceSettings.SiteURL = "https://testchips.cloud.example.net"
 		}
 		th := SetupAndApplyConfigBeforeLogin(t, updateConfig).InitBasic(t)
 
@@ -5968,7 +5968,7 @@ func TestLoginCookies(t *testing.T) {
 
 	t.Run("should NOT return cookie with ORLUCLOUDURL for cloud installations without expected format of cloud URL", func(t *testing.T) {
 		updateConfig := func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "https://testchips.com" // correct cloud URL would be https://testchips.cloud.mattermost.com
+			*cfg.ServiceSettings.SiteURL = "https://testchips.com" // correct cloud URL would be https://testchips.cloud.example.net
 		}
 		th := SetupAndApplyConfigBeforeLogin(t, updateConfig).InitBasic(t)
 
@@ -6858,7 +6858,7 @@ func TestCreateUserAccessToken(t *testing.T) {
 		bot, appErr := th.App.CreateBot(th.Context, &model.Bot{
 			Username:    GenerateTestUsername(),
 			DisplayName: "plugin bot",
-			OwnerId:     "com.mattermost.test",
+			OwnerId:     "com.example.test",
 		})
 		require.Nil(t, appErr)
 		defer func() {
@@ -7191,7 +7191,7 @@ func seedNonCompliantTokens(t *testing.T, th *TestHelper) (nonCompliantIDs []str
 	// Plugin-owned bot token with no expiry — exempt.
 	pluginBot, appErr := th.App.CreateBot(th.Context, &model.Bot{
 		Username: GenerateTestUsername(),
-		OwnerId:  "com.mattermost.test",
+		OwnerId:  "com.example.test",
 	})
 	require.Nil(t, appErr)
 	pluginBotToken, appErr := th.App.CreateUserAccessToken(th.Context, &model.UserAccessToken{UserId: pluginBot.UserId, Description: "plugin bot token"})
@@ -8033,7 +8033,7 @@ func TestRotateUserAccessToken(t *testing.T) {
 			*cfg.ServiceSettings.MaximumPersonalAccessTokenLifetimeDays = 30
 		})
 
-		bot, appErr := th.App.CreateBot(th.Context, &model.Bot{Username: GenerateTestUsername(), OwnerId: "com.mattermost.test"})
+		bot, appErr := th.App.CreateBot(th.Context, &model.Bot{Username: GenerateTestUsername(), OwnerId: "com.example.test"})
 		require.Nil(t, appErr)
 		token, appErr := th.App.CreateUserAccessToken(th.Context, &model.UserAccessToken{UserId: bot.UserId, Description: "plugin bot token"})
 		require.Nil(t, appErr)
@@ -10795,7 +10795,7 @@ func TestGetUsersWithInvalidEmails(t *testing.T) {
 	client := th.SystemAdminClient
 
 	user := model.User{
-		Email:    "ben@invalid.mattermost.com",
+		Email:    "ben@invalid.example.net",
 		Nickname: "Ben Cooke",
 		Password: model.NewTestPassword(),
 		Username: GenerateTestUsername(),
@@ -10825,7 +10825,7 @@ func TestGetUsersWithInvalidEmails(t *testing.T) {
 
 	th.App.UpdateConfig(func(cfg *model.Config) {
 		*cfg.TeamSettings.EnableOpenServer = false
-		*cfg.TeamSettings.RestrictCreationToDomains = "localhost,simulator.amazonses.com,invalid.mattermost.com"
+		*cfg.TeamSettings.RestrictCreationToDomains = "localhost,simulator.amazonses.com,invalid.example.net"
 	})
 
 	users, _, err = client.GetUsersWithInvalidEmails(context.Background(), 0, 50)
@@ -11810,7 +11810,7 @@ func TestResetPasswordFailedAttempts(t *testing.T) {
 		username := GenerateTestUsername()
 
 		ldapUser := &model.User{
-			Email:         "foobar+testdomainrestriction@mattermost.org",
+			Email:         "foobar+testdomainrestriction@example.org",
 			Username:      username,
 			AuthService:   "ldap",
 			AuthData:      &username,

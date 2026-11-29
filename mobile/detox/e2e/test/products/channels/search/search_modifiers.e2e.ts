@@ -89,7 +89,7 @@ describe('Search - Modifiers', () => {
         await SearchMessagesScreen.toBeVisible();
 
         // # Search with in: modifier using @username syntax for the DM channel
-        // Mattermost requires @username prefix for in: searches in DM channels
+        // orlu requires @username prefix for in: searches in DM channels
         const searchQuery = `in: @${dmUser.username} ${dmMessage}`;
         await SearchMessagesScreen.searchInput.typeText(searchQuery);
         await SearchMessagesScreen.searchInput.tapReturnKey();
@@ -197,7 +197,7 @@ describe('Search - Modifiers', () => {
         const specialUsername = `test-user_name.${randomId}`;
         const {user: specialUser} = await User.apiCreateUser(siteOneUrl, {
             user: {
-                email: `${specialUsername}@sample.mattermost.com`,
+                email: `${specialUsername}@sample.example.com`,
                 username: specialUsername,
                 password: `P${randomId}!1234`,
                 first_name: `F${randomId}`,

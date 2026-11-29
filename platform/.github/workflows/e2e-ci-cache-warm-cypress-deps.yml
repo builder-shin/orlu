@@ -55,7 +55,7 @@ jobs:
       - name: ci/restore-npm-cache
         if: steps.deps.outputs.cache-hit != 'true'
         uses: ./.github/actions/restore-e2e-npm-cache
-      # Provides the @mattermost/eslint-plugin target the cypress install
+      # Provides the @orlu/eslint-plugin target the cypress install
       # symlinks to.
       - name: ci/setup-webapp-node-modules
         if: steps.deps.outputs.cache-hit != 'true'

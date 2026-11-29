@@ -24,8 +24,8 @@ export type EnsureMultipleTeamsResult = {
  * Ensure the logged-in user belongs to at least 2 teams.
  *
  * Some tests assert on the team sidebar (`#teamSidebarWrapper`), which the
- * webapp only renders when the user is in 2+ teams. Uses the Mattermost REST
- * API (same pattern as mattermost-mobile detox server_api).
+ * webapp only renders when the user is in 2+ teams. Uses the Orlu REST
+ * API (same pattern as orlu-mobile detox server_api).
  */
 export async function ensureMultipleTeams(
     app: ElectronApplication,

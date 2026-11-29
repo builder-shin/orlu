@@ -97,7 +97,6 @@ export interface Props extends MuiMenuItemProps {
      * Used when rendering as an external link (component={ExternalLink}).
      */
     href?: string;
-    location?: string;
 
     /**
      * ONLY to support submenus. Avoid passing children to this component. Support for children is only added to support submenus.
@@ -126,7 +125,7 @@ export type FirstMenuItemProps = Omit<
 
 /**
  * To be used as a child of Menu component.
- * Checkout Compass's Menu Item(compass.mattermost.com) for terminology, styling and usage guidelines.
+ * See Compass's Menu Item for terminology, styling and usage guidelines.
  *
  * @example <caption>Using a menu in a component</caption>
  * <Menu.Container>

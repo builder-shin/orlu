@@ -1226,33 +1226,33 @@ func TestMarkdownConversion(t *testing.T) {
 		},
 		{
 			name: "markdown: strong",
-			args: "This is **Mattermost**",
-			want: "This is <strong>Mattermost</strong>",
+			args: "This is **orlu**",
+			want: "This is <strong>orlu</strong>",
 		},
 		{
 			name: "markdown: blockquote",
 			args: "Below is blockquote\n" +
-				"> This is Mattermost blockquote\n" +
+				"> This is orlu blockquote\n" +
 				"> on multiple lines!",
 			want: "<blockquote>\n" +
-				"<p>This is Mattermost blockquote\n" +
+				"<p>This is orlu blockquote\n" +
 				"on multiple lines!</p>\n" +
 				"</blockquote>",
 		},
 		{
 			name: "markdown: emphasis",
-			args: "This is *Mattermost*",
-			want: "This is <em>Mattermost</em>",
+			args: "This is *orlu*",
+			want: "This is <em>orlu</em>",
 		},
 		{
 			name: "markdown: links",
-			args: "This is [Mattermost](https://mattermost.com)",
-			want: "This is <a href=\"https://mattermost.com\">Mattermost</a>",
+			args: "This is [orlu](https://example.net)",
+			want: "This is <a href=\"https://example.net\">orlu</a>",
 		},
 		{
 			name: "markdown: strikethrough",
-			args: "This is ~~Mattermost~~",
-			want: "This is <del>Mattermost</del>",
+			args: "This is ~~orlu~~",
+			want: "This is <del>orlu</del>",
 		},
 		{
 			name: "markdown: table",
@@ -1290,9 +1290,9 @@ func TestMarkdownConversion(t *testing.T) {
 		},
 		{
 			name: "markdown: multiline with header and links",
-			args: "###### H6 header\n[link 1](https://mattermost.com) - [link 2](https://mattermost.com)",
+			args: "###### H6 header\n[link 1](https://example.net) - [link 2](https://example.net)",
 			want: "<h6>H6 header</h6>\n" +
-				"<p><a href=\"https://mattermost.com\">link 1</a> - <a href=\"https://mattermost.com\">link 2</a></p>",
+				"<p><a href=\"https://example.net\">link 1</a> - <a href=\"https://example.net\">link 2</a></p>",
 		},
 	}
 

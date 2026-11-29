@@ -31,7 +31,6 @@ const ProfilePopoverUrl = ({attribute, userProfile}: Props) => {
                 data-testid='url-icon'
             />
             <ExternalLink
-                location='profile_popover_url'
                 href={url}
             >
                 {url}

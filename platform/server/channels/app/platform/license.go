@@ -113,7 +113,7 @@ func (ps *PlatformService) LoadLicense() {
 			return
 		}
 
-		if ps.Config().FeatureFlags.EnableMattermostEntry && model.BuildEnterpriseReady == "true" {
+		if ps.Config().FeatureFlags.EnableOrluEntry && model.BuildEnterpriseReady == "true" {
 			ps.logger.Info("orlu Entry is enabled. Unlocking enterprise features.")
 
 			if ps.LicenseManager() == nil {
@@ -356,7 +356,7 @@ func (ps *PlatformService) GetSanitizedClientLicense() map[string]string {
 	return utils.GetSanitizedClientLicense(ps.ClientLicense())
 }
 
-// RequestTrialLicense 는 Mattermost 고객 포털(CWS)에 요청하지 않도록 항상 실패한다.
+// RequestTrialLicense 는 업스트림 고객 포털(CWS)에 요청하지 않도록 항상 실패한다.
 func (ps *PlatformService) RequestTrialLicense(trialRequest *model.TrialLicenseRequest) *model.AppError {
 	return model.NewAppError("RequestTrialLicense", "api.license.request_trial_license.app_error", nil, "", http.StatusNotImplemented)
 }

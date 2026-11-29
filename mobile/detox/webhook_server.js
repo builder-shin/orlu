@@ -250,7 +250,7 @@ function onSimpleDialogErrorRequest(req, res) {
             dialog: {
                 callback_id: 'simpleerrorcallbackid',
                 title: 'Simple Dialog Error Test',
-                icon_url: 'http://www.mattermost.org/wp-content/uploads/2016/04/icon.png',
+                icon_url: 'https://example.com/icon.png',
                 submit_label: 'Submit Test',
                 notify_on_cancel: true,
                 state: 'somestate',
@@ -288,7 +288,7 @@ function onSelectFieldsDialogRequest(req, res) {
             dialog: {
                 callback_id: 'selectfieldscallbackid',
                 title: 'Select Fields Dialog Test',
-                icon_url: 'http://www.mattermost.org/wp-content/uploads/2016/04/icon.png',
+                icon_url: 'https://example.com/icon.png',
                 submit_label: 'Submit Test',
                 notify_on_cancel: true,
                 state: 'somestate',
@@ -571,7 +571,7 @@ function getWebhookResponse(body, {responseType, username, iconUrl}) {
 \`\`\`
 #### Outgoing Webhook Payload
 ${payload}
-#### Webhook override to Mattermost instance
+#### Webhook override to server instance
 - response_type: "${responseType}"
 - type: ""
 - username: "${username}"

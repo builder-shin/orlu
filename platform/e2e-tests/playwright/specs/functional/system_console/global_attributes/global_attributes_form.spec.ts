@@ -1771,7 +1771,7 @@ test.describe('System Console - Global Attributes form', {tag: '@system_console'
          * @objective Ensure a Users row on an AD/LDAP-synced attribute surfaces a Managed by
          * indicator naming that source, greyed out and impossible to interact with, carrying the
          * same sync icon the Definition block's synced chip uses, alongside helper text saying
-         * the values are not editable in Mattermost.
+         * the values are not editable in Orlu.
          */
         test('shows a disabled AD/LDAP Managed by indicator on the Users row of a synced attribute', async ({pw}) => {
             await pw.ensureFeatureFlag({ChannelAttributes: true, PostAttributes: true, PropertyFieldGraph: true});
@@ -1832,7 +1832,7 @@ test.describe('System Console - Global Attributes form', {tag: '@system_console'
 
         /**
          * @objective Ensure the Managed by indicator tracks the linked source live: absent while
-         * the attribute is managed in Mattermost, naming SAML once SAML is linked, and gone again
+         * the attribute is managed in Orlu, naming SAML once SAML is linked, and gone again
          * once the link is removed.
          */
         test('adds and removes the Managed by indicator as a source is linked and unlinked', async ({pw}) => {
@@ -1848,7 +1848,7 @@ test.describe('System Console - Global Attributes form', {tag: '@system_console'
             await page.getByRole('menuitem', {name: 'Users'}).click();
             await page.getByTestId('attributeAppliesToRow-user-toggle').click();
 
-            // * An attribute managed in Mattermost has no Managed by row at all
+            // * An attribute managed in Orlu has no Managed by row at all
             await expect(page.getByTestId('attributeAppliesToRow-user-body')).toBeVisible();
             await expect(page.getByTestId('attributeAppliesToUserManagedBy')).toHaveCount(0);
             await expect(page.getByText('Not editable in orlu.')).toHaveCount(0);

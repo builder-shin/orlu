@@ -12,7 +12,7 @@ import {renderWithContext, screen} from 'tests/react_testing_utils';
 import AttributeOwnersSource from './attribute_owners_source';
 
 describe('AttributeOwnersSource', () => {
-    const plugin: PropertyFieldOwner = {id: 'com.mattermost.scim', type: 'plugin', scopes: []};
+    const plugin: PropertyFieldOwner = {id: 'com.example.scim', type: 'plugin', scopes: []};
     const service: PropertyFieldOwner = {id: 'svc-sync', type: 'service', scopes: []};
 
     const renderComponent = (owners: PropertyFieldOwner[]) => {

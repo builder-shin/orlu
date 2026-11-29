@@ -26,7 +26,7 @@ test.describe('search_box/search_box', () => {
 
             const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
             await activateServerEntry(electronApp, entry);
-            await expectServerViewUrl(electronApp, entry.webContentsId, /mattermost|8065/i);
+            await expectServerViewUrl(electronApp, entry.webContentsId, /orlu|8065/i);
             const serverWin = entry.win;
             await loginToOrlu(serverWin);
             await waitForOrluShell(serverWin);

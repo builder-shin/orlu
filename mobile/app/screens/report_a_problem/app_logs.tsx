@@ -9,9 +9,7 @@ import {View, Text, ActivityIndicator, Platform} from 'react-native';
 import Share from 'react-native-share';
 
 import Button from '@components/button';
-import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
-import SecurityManager from '@managers/security_manager';
 import {deleteFile, pathWithPrefix} from '@utils/file';
 import {logDebug} from '@utils/log';
 import {makeStyleSheetFromTheme} from '@utils/theme';
@@ -34,7 +32,6 @@ const AppLogs = () => {
     const theme = useTheme();
     const styles = getStyleSheet(theme);
     const intl = useIntl();
-    const serverUrl = useServerUrl();
 
     const [logFiles, setLogFiles] = useState<string[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -63,7 +60,7 @@ const AppLogs = () => {
                     url: pathWithPrefix('file://', zipFilePath),
 
                     // If Allowing to save to Files app, save it there, otherwise show share dialog
-                    saveToFiles: SecurityManager.canSaveToLocation(serverUrl, 'FilesApp'),
+                    saveToFiles: true,
                 });
             }
         } catch (error) {
@@ -77,7 +74,7 @@ const AppLogs = () => {
                 logDebug('Failed to delete zip file', error);
             }
         }
-    }, [logFiles, serverUrl]);
+    }, [logFiles]);
 
     const hasLogs = logFiles.length > 0;
 

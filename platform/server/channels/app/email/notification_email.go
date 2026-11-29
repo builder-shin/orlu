@@ -87,7 +87,7 @@ func ProcessMessageAttachments(post *model.Post, siteURL string) []*EmailMessage
 		for i := range messageAttachment.Fields {
 			// Create a new instance to avoid altering the original pointer reference
 			// We update field value to parse markdown.
-			// If we do that on the original pointer, the rendered text in mattermost
+			// If we do that on the original pointer, the rendered text in orlu
 			// becomes invalid as its no longer a markdown string, but rather an HTML string.
 			field := &model.MessageAttachmentField{
 				Title: messageAttachment.Fields[i].Title,

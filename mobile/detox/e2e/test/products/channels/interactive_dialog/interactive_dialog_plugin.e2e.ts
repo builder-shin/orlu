@@ -880,7 +880,7 @@ describe('Interactive Dialog - Basic Dialog (Plugin)', () => {
                 FileSettings: {EnableMobileUpload: true},
             });
 
-            // No KV reset here by design. Mattermost exposes no plugin KV REST API
+            // No KV reset here by design. orlu exposes no plugin KV REST API
             // (there is no /api/v4/plugins/:id/kv route), so the previous call 404'd on
             // every run and was swallowed — isolation it appeared to provide never
             // existed. The demo plugin's file-upload-clear command was also removed.

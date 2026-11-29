@@ -86,12 +86,12 @@ func TestPushRules(t *testing.T) {
 		},
 		{
 			name:     "https production proxy",
-			snapshot: pushSnapshot(true, "https://push.mattermost.com"),
+			snapshot: pushSnapshot(true, "https://push.example.net"),
 			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved},
 		},
 		{
 			name:     "https test proxy",
-			snapshot: pushSnapshot(true, "https://push-test.mattermost.com"),
+			snapshot: pushSnapshot(true, "https://push-test.example.net"),
 			want: map[string]pushWant{
 				"PUSH_EMPTY_URL":  resolved,
 				"PUSH_BAD_SCHEME": resolved,
@@ -99,7 +99,7 @@ func TestPushRules(t *testing.T) {
 		},
 		{
 			name:     "https test proxy with port and path",
-			snapshot: pushSnapshot(true, "HTTPS://Push-Test.mattermost.com:443/"),
+			snapshot: pushSnapshot(true, "HTTPS://Push-Test.example.net:443/"),
 			want: map[string]pushWant{
 				"PUSH_EMPTY_URL":  resolved,
 				"PUSH_BAD_SCHEME": resolved,
@@ -107,20 +107,20 @@ func TestPushRules(t *testing.T) {
 		},
 		{
 			name:     "test proxy host only in query",
-			snapshot: pushSnapshot(true, "https://push.example.com/?ref=push-test.mattermost.com"),
+			snapshot: pushSnapshot(true, "https://push.example.com/?ref=push-test.example.net"),
 			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved},
 		},
 		{
 			name:     "lookalike test proxy host",
-			snapshot: pushSnapshot(true, "https://push-test.mattermost.com.example.com"),
+			snapshot: pushSnapshot(true, "https://push-test.example.net.example.com"),
 			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved},
 		},
 		{
 			name:     "http test proxy reports only the scheme",
-			snapshot: pushSnapshot(true, "http://push-test.mattermost.com"),
+			snapshot: pushSnapshot(true, "http://push-test.example.net"),
 			want: map[string]pushWant{
 				"PUSH_EMPTY_URL":  resolved,
-				"PUSH_BAD_SCHEME": {state: healthcheck.StateFiring, messageID: "health.rule.push_bad_scheme.message.http", url: "http://push-test.mattermost.com"},
+				"PUSH_BAD_SCHEME": {state: healthcheck.StateFiring, messageID: "health.rule.push_bad_scheme.message.http", url: "http://push-test.example.net"},
 			},
 		},
 	}

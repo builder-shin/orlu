@@ -106,7 +106,6 @@ export default function AboutBuildModalCloud(props: Props) {
                                     linkServer: (msg: React.ReactNode) => (
                                         <ExternalLink
                                             href='https://github.com/mattermost/mattermost-server/blob/master/NOTICE.txt'
-                                            location='about_build_modal_cloud'
                                         >
                                             {msg}
                                         </ExternalLink>
@@ -114,7 +113,6 @@ export default function AboutBuildModalCloud(props: Props) {
                                     linkDesktop: (msg: React.ReactNode) => (
                                         <ExternalLink
                                             href='https://github.com/mattermost/desktop/blob/master/NOTICE.txt'
-                                            location='about_build_modal_cloud'
                                         >
                                             {msg}
                                         </ExternalLink>
@@ -122,7 +120,6 @@ export default function AboutBuildModalCloud(props: Props) {
                                     linkMobile: (msg: React.ReactNode) => (
                                         <ExternalLink
                                             href='https://github.com/mattermost/mattermost-mobile/blob/master/NOTICE.txt'
-                                            location='about_build_modal_cloud'
                                         >
                                             {msg}
                                         </ExternalLink>

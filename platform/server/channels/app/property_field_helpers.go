@@ -10,7 +10,7 @@ import (
 // DefaultPropertyFieldPermissionLevel returns the permission level that
 // nil-fill / non-admin-pin should use for this field. Templates and system
 // fields default to sysadmin (templates define the schema linked fields
-// inherit; system fields attach to the Mattermost instance and only an
+// inherit; system fields attach to the orlu instance and only an
 // administrator should write them), and so does a system TargetType: there the
 // member level resolves to "any authenticated user", which would expose a
 // globally scoped field's definition, options and values to everyone. Other

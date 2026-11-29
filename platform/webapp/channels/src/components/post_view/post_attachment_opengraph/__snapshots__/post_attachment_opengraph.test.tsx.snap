@@ -5,13 +5,12 @@ exports[`PostAttachmentOpenGraph should match snapshot 1`] = `
   <a
     class="PostAttachmentOpenGraph"
     data-testid="link-preview"
-    href="https://www.mattermost.com/?utm_source=mattermost&utm_medium=in-product&utm_content=post_attachment_opengraph&uid=user-1&sid=&edition=team&server_version="
-    location="post_attachment_opengraph"
+    href="https://www.example.com"
     rel="noopener noreferrer"
     role="link"
     style="--open-graph-thumbnail-size: 80px; --open-graph-max-image-width: 392px; --open-graph-max-image-height: 240px;"
     target="_blank"
-    title="Mattermost | Open Source Collaboration for Developers"
+    title="orlu | Open Source Collaboration for Developers"
   >
     <div
       class="PostAttachmentOpenGraph__body"
@@ -19,17 +18,17 @@ exports[`PostAttachmentOpenGraph should match snapshot 1`] = `
       <span
         class="sitename"
       >
-        Mattermost.com
+        Example.com
       </span>
       <span
         class="title"
       >
-        Mattermost | Open Source Collaboration for Developers
+        orlu | Open Source Collaboration for Developers
       </span>
       <span
         class="description"
       >
-        Mattermost is a secure, open source platform for communication, collaboration, and workflow orchestration across tools and teams.
+        orlu is a secure, open source platform for communication, collaboration, and workflow orchestration across tools and teams.
       </span>
     </div>
     <div
@@ -88,7 +87,7 @@ exports[`PostAttachmentOpenGraph should match snapshot 1`] = `
               class="image-loaded-container"
             >
               <img
-                alt="Mattermost | Open Source Collaboration for Developers"
+                alt="orlu | Open Source Collaboration for Developers"
                 aria-label="file thumbnail"
                 class="undefined"
                 src="/api/v4/image?url=http%3A%2F%2Flocalhost%3A8065%2Fapi%2Fv4%2Fimage%3Furl%3Dhttp%253A%252F%252Fmattermo%E2%80%A6t.com%252Fwp-content%252Fuploads%252F2021%252F09%252FHomepage%25402x.png"

@@ -5,7 +5,6 @@ import * as TIMEOUTS from '../../fixtures/timeouts';
 
 // *****************************************************************************
 // Plugins
-// https://api.mattermost.com/#tag/plugins
 // *****************************************************************************
 
 Cypress.Commands.add('apiGetAllPlugins', () => {
@@ -151,22 +150,7 @@ Cypress.Commands.add('apiDisablePluginById', (pluginId) => {
     });
 });
 
-const prepackagedPlugins = [
-    'antivirus',
-    'mattermost-autolink',
-    'com.mattermost.aws-sns',
-    'com.mattermost.plugin-channel-export',
-    'com.mattermost.custom-attributes',
-    'github',
-    'com.github.manland.mattermost-plugin-gitlab',
-    'com.mattermost.plugin-incident-management',
-    'jenkins',
-    'jira',
-    'com.mattermost.nps',
-    'com.mattermost.welcomebot',
-    'zoom',
-    'playbooks',
-];
+const prepackagedPlugins = ['playbooks'];
 
 Cypress.Commands.add('apiDisableNonPrepackagedPlugins', () => {
     cy.apiGetAllPlugins().then(({plugins}) => {

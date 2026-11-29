@@ -296,7 +296,6 @@ class PluginsCategory extends SidebarCategory {
     readonly agents: SidebarSection;
     readonly calls: SidebarSection;
     readonly playbooks: SidebarSection;
-    readonly boards: SidebarSection;
 
     constructor(container: Locator) {
         super(container);
@@ -304,7 +303,6 @@ class PluginsCategory extends SidebarCategory {
         this.agents = this.section('Agents');
         this.calls = this.section('Calls');
         this.playbooks = this.section('Playbooks');
-        this.boards = this.section('Mattermost Boards');
     }
 
     getPlugin(pluginName: string): SidebarSection {

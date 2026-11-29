@@ -8,7 +8,7 @@
  * workspace is still coming up. CI 33915931136: Detox iOS `globalSetup` failed
  * on the first Axios 403; Maestro seed already retries `cloud/inactive`.
  *
- * Do not use this for general API calls — a Mattermost 403 is often a real
+ * Do not use this for general API calls — a orlu 403 is often a real
  * permission answer (`transport_retry` tests encode that).
  *
  * @param {{status?: number, message?: string, body?: unknown}} err

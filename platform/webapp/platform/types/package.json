@@ -1,11 +1,7 @@
 {
   "name": "@orlu/types",
   "version": "12.1.0",
-  "description": "Shared type definitions used by the Mattermost web app",
-  "keywords": [
-    "mattermost"
-  ],
-  "homepage": "https://github.com/mattermost/mattermost/tree/master/webapp/platform/types#readme",
+  "description": "Shared type definitions used by the orlu web app",
   "license": "MIT",
   "type": "commonjs",
   "files": [
@@ -24,8 +20,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mattermost/mattermost.git",
-    "directory": "webapp/platform/types"
+    "url": "git+https://github.com/builder-shin/orlu.git",
+    "directory": "platform/webapp/platform/types"
   },
   "devDependencies": {
     "typescript": "^5.0.0"

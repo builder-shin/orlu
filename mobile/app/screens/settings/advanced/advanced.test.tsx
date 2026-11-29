@@ -20,7 +20,7 @@ jest.mock('@screens/navigation');
 jest.mock('@hooks/android_back_handler', () => jest.fn());
 
 jest.mock('@context/server', () => ({
-    useServerUrl: jest.fn(() => 'https://test.mattermost.com'),
+    useServerUrl: jest.fn(() => 'https://test.example.com'),
 }));
 
 jest.mock('@hooks/utils', () => ({
@@ -181,7 +181,7 @@ describe('AdvancedSettings', () => {
             });
 
             await waitFor(() => {
-                expect(mockDeleteFileCache).toHaveBeenCalledWith('https://test.mattermost.com');
+                expect(mockDeleteFileCache).toHaveBeenCalledWith('https://test.example.com');
                 expect(mockGetAllFilesInCachesDirectory).toHaveBeenCalledTimes(2);
             });
         });
@@ -264,7 +264,7 @@ describe('AdvancedSettings', () => {
             renderWithIntlAndTheme(<AdvancedSettings {...defaultProps}/>);
 
             await waitFor(() => {
-                expect(mockGetAllFilesInCachesDirectory).toHaveBeenCalledWith('https://test.mattermost.com');
+                expect(mockGetAllFilesInCachesDirectory).toHaveBeenCalledWith('https://test.example.com');
             });
         });
 

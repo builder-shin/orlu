@@ -26,7 +26,7 @@ export async function ensureTrialLicense(client: OrluClient, token: string): Pro
         terms_accepted: true,
         receive_emails_accepted: true,
         contact_name: 'E2E Test',
-        contact_email: 'admin@example.orlu.com',
+        contact_email: 'admin@orlu.example.com',
         company_name: 'Orlu E2E',
         company_country: 'US',
         company_size: 'ONE_TO_50',

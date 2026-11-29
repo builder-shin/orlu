@@ -7754,10 +7754,6 @@
     "translation": "Windows, Linux, Mac, iOS, Android에서 더 편하게 사용할 수 있습니다."
   },
   {
-    "id": "api.templates.cloud_welcome_email.start_questions",
-    "translation": "시작하는 데 궁금한 점이 있으면 이메일로 문의하세요:"
-  },
-  {
     "id": "api.templates.cloud_welcome_email.subtitle",
     "translation": "워크스페이스 설정"
   },

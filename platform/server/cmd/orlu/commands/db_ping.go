@@ -37,10 +37,10 @@ Resolves the DSN exactly like 'orlu db migrate' / 'orlu db init':
 the --config flag, then ORLU_CONFIG, then config.json (which is then loaded as
 a config store and SqlSettings.DataSource is used).`,
 	Example: `  # Database DSN passed via --config (preferred for readiness probes)
-  $ orlu db ping --config postgres://mmuser:mostest_password@localhost/mattermost --timeout 2m
+  $ orlu db ping --config postgres://mmuser:mostest_password@localhost/orlu --timeout 2m
 
   # Or via ORLU_CONFIG
-  $ ORLU_CONFIG=postgres://localhost/mattermost orlu db ping`,
+  $ ORLU_CONFIG=postgres://localhost/orlu orlu db ping`,
 	Args: cobra.NoArgs,
 	RunE: dbPingCmdF,
 }

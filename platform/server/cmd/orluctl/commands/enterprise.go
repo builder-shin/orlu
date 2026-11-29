@@ -4,8 +4,7 @@
 //go:build enterprise
 
 // This file is needed to ensure the enterprise code get complied
-// when running tests. See https://mattermost.atlassian.net/browse/MM-54929
-// for more details.
+// when running tests.
 
 package commands
 

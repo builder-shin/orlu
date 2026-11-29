@@ -137,7 +137,6 @@ const FilePreviewModalMainActions: React.FC<Props> = ({
             <ExternalLink
                 href={fileURL}
                 className='file-preview-modal-main-actions__action-item'
-                location='file_preview_modal_main_actions'
                 download={filename}
                 aria-label={downloadMessage}
             >

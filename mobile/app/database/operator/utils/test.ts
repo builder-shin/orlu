@@ -64,7 +64,7 @@ describe('DataOperator: Utils tests', () => {
 
     it('=> sanitizeReactions: should triage between reactions that needs creation/deletion and emojis to be created', async () => {
         const dbName = 'server_schema_connection';
-        const serverUrl = 'https://appv2.mattermost.com';
+        const serverUrl = 'https://appv2.example.com';
         const server = await DatabaseManager.createServerDatabase({
             config: {
                 dbName,

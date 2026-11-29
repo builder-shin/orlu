@@ -11,7 +11,7 @@ import {recoverServerViewIfNeeded, waitForOrluShell} from '../../helpers/orluShe
 import {closeOverlayWindowsIfOpen} from '../../helpers/overlayWindows';
 import {prepareOrluServerView} from '../../helpers/prepareServerView';
 
-const EXTERNAL_BOOKMARK_URL = 'https://mattermost.com/';
+const EXTERNAL_BOOKMARK_URL = 'https://example.com/';
 
 function openExternalUrlMatchesBookmark(openedUrl: string, bookmarkUrl: string): boolean {
     try {
@@ -35,7 +35,7 @@ if (bookmarksConfig.servers.length === 0) {
 async function loginToOffTopicChannel(serverMap: ServerMap, electronApp: ElectronApplication) {
     const serverEntry = serverMap[bookmarksConfig.servers[0].name]?.[0];
     const firstServer = serverEntry?.win;
-    expect(firstServer, 'Mattermost server view should exist').toBeTruthy();
+    expect(firstServer, 'Orlu server view should exist').toBeTruthy();
     await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
     await loginToOrlu(firstServer!);
     await waitForOrluShell(firstServer!, {channelItem: '#sidebarItem_off-topic'});
@@ -45,7 +45,7 @@ async function loginToOffTopicChannel(serverMap: ServerMap, electronApp: Electro
     return firstServer!;
 }
 
-test.describe('mattermost/bookmarks', () => {
+test.describe('orlu/bookmarks', () => {
     test.describe.configure({mode: 'serial'});
     test.use({appConfig: bookmarksConfig});
     test.setTimeout(120_000);
@@ -152,11 +152,11 @@ test.describe('mattermost/bookmarks', () => {
 
                 await submitBookmarkModal(firstServer!);
                 await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
-                await waitForBookmarkInBar(firstServer!, 'mattermost.com');
+                await waitForBookmarkInBar(firstServer!, 'example.com');
 
-                await clickBookmarkInBar(firstServer!, 'mattermost.com');
+                await clickBookmarkInBar(firstServer!, 'example.com');
 
-                // Mattermost 11.7+ appends in-product UTM params to bookmark hrefs
+                // Orlu 11.7+ appends in-product UTM params to bookmark hrefs
                 // (utm_content=channel_bookmarks.item, uid, sid, etc.) before calling
                 // shell.openExternal — assert origin/path, not the raw saved URL.
                 await expect.poll(async () => {

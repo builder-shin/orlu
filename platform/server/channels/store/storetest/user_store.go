@@ -5047,13 +5047,13 @@ func testUserStoreAnalyticsGetSingleChannelGuestCount(t *testing.T, rctx request
 }
 
 func testUserStoreAnalyticsGetExternalUsers(t *testing.T, rctx request.CTX, ss store.Store) {
-	localHostDomain := "mattermost.com"
+	localHostDomain := "example.net"
 	result, err := ss.User().AnalyticsGetExternalUsers(localHostDomain)
 	require.NoError(t, err)
 	assert.False(t, result)
 
 	u1 := model.User{}
-	u1.Email = "a@mattermost.com"
+	u1.Email = "a@example.net"
 	u1.Username = model.NewUsername()
 	u1.Roles = "system_user system_admin"
 
@@ -6687,7 +6687,7 @@ func testIsEmpty(t *testing.T, rctx request.CTX, ss store.Store) {
 
 func testGetUsersWithInvalidEmails(t *testing.T, rctx request.CTX, ss store.Store) {
 	u1, err := ss.User().Save(rctx, &model.User{
-		Email:    "ben@invalid.mattermost.com",
+		Email:    "ben@invalid.example.net",
 		Username: "u1" + model.NewId(),
 	})
 
@@ -7658,7 +7658,7 @@ func testGetUserReport(t *testing.T, rctx request.CTX, ss store.Store, s SqlStor
 
 func testMfaUsedTimestamps(t *testing.T, rctx request.CTX, ss store.Store) {
 	u1, err := ss.User().Save(rctx, &model.User{
-		Email:    "ben@invalid.mattermost.com",
+		Email:    "ben@invalid.example.net",
 		Username: "u1" + model.NewId(),
 	})
 

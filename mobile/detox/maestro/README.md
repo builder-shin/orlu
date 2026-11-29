@@ -1,4 +1,4 @@
-# Maestro E2E Tests — Mattermost Mobile
+# Maestro E2E Tests — Orlu Mobile
 
 Maestro is a secondary E2E testing layer covering system-level scenarios that Detox cannot handle: share extension, multi-device sync, autocorrect, and calls UI.
 
@@ -86,7 +86,7 @@ Flows read the same variables as Detox. For Matterwick cloud servers, use
 Manual exports:
 
 ```bash
-export SITE_1_URL="https://your-server.test.mattermost.cloud"
+export SITE_1_URL="https://your-server.orlu.example.com"
 export ADMIN_USERNAME="admin"             # username, not email
 export ADMIN_PASSWORD="..."
 export TEST_USER_EMAIL="testuser@example.com"
@@ -136,7 +136,7 @@ APP_GROUP=$(find "$HOME/Library/Developer/CoreSimulator/Devices/$SIMULATOR_ID/da
   -name ".com.apple.mobile_container_manager.metadata.plist" \
   -exec grep -l "FileProvider.LocalStorage" {} \; | head -1 | xargs dirname)
 if [ -z "$APP_GROUP" ] || [ ! -d "$APP_GROUP" ]; then
-  echo "error: Mattermost App Group container was not found (APP_GROUP=${APP_GROUP:-empty}). Launch the app once on this simulator, then retry." >&2
+  echo "error: orlu App Group container was not found (APP_GROUP=${APP_GROUP:-empty}). Launch the app once on this simulator, then retry." >&2
   exit 1
 fi
 mkdir -p "$APP_GROUP/File Provider Storage"
@@ -164,7 +164,7 @@ source maestro/.maestro-test-env.sh    # exports TEST_USER_EMAIL, TEST_USER_PASS
 Or use the all-in-one provision + seed script for Matterwick servers:
 
 ```bash
-export SITE_URL="https://mobile-pr-XXXX-site-1-XXXX.test.mattermost.cloud"
+export SITE_URL="https://mobile-pr-XXXX-site-1-XXXX.orlu.example.com"
 export ADMIN_USERNAME=admin
 export ADMIN_PASSWORD="<from Matterwick PR comment>"
 ./detox/maestro/scripts/setup_local.sh
@@ -184,7 +184,7 @@ End-to-end steps that mirror CI (recommended before opening a Maestro PR):
 
 ```bash
 # 1. Server + seed (Matterwick cloud)
-export SITE_URL="https://...site-1....test.mattermost.cloud"
+export SITE_URL="https://...site-1....orlu.example.com"
 export ADMIN_USERNAME=admin ADMIN_PASSWORD="..."
 ./detox/maestro/scripts/setup_local.sh
 source detox/maestro/.maestro-test-env.sh
@@ -369,7 +369,7 @@ appId: ${MAESTRO_APP_ID}
 
 | Variable | Default | Description |
 |---|---|---|
-| `SITE_1_URL` | — | Mattermost server URL (required for manual seed; `setup_local.sh` accepts `SITE_URL` and writes this) |
+| `SITE_1_URL` | — | orlu server URL (required for manual seed; `setup_local.sh` accepts `SITE_URL` and writes this) |
 | `ADMIN_USERNAME` | — | Admin account username (not email) for seeding |
 | `ADMIN_PASSWORD` | — | Admin account password for seeding |
 | `TEST_USER_EMAIL` | — | Test user email for login |
@@ -379,7 +379,7 @@ appId: ${MAESTRO_APP_ID}
 | `SYNC_TOKEN` | random 8-char string | Unique token for multi-device sync |
 | `DEVICE_A_UDID` | — | UDID of first device (multi-device only) |
 | `DEVICE_B_UDID` | — | UDID of second device (multi-device only) |
-| `ADMIN_TOKEN` | — | Mattermost personal access token for API polling |
+| `ADMIN_TOKEN` | — | orlu personal access token for API polling |
 | `TEST_CHANNEL_ID` | — | Channel ID used in `poll_for_message.ts` |
 
 The all-in-one `scripts/setup_local.sh` helper instead accepts `SITE_URL` and

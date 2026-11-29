@@ -36,7 +36,7 @@ describe('components/integrations/bots/Bot', () => {
     });
 
     it('plugin-managed bot shows the managing plugin id', () => {
-        const bot = UtilsTestHelper.getBotMock({user_id: '1', owner_id: 'com.mattermost.calls'});
+        const bot = UtilsTestHelper.getBotMock({user_id: '1', owner_id: 'com.example.calls'});
         const user = UtilsTestHelper.getUserMock({id: bot.user_id});
         renderWithContext(
             <Bot
@@ -51,7 +51,7 @@ describe('components/integrations/bots/Bot', () => {
         );
 
         expect(screen.getByText(/\(@\)/)).toBeInTheDocument();
-        expect(screen.getByText('Managed by plugin com.mattermost.calls')).toBeInTheDocument();
+        expect(screen.getByText('Managed by plugin com.example.calls')).toBeInTheDocument();
 
         // if bot managed by plugin, remove ability to edit from UI
         expect(screen.queryByText('Create New Token')).not.toBeInTheDocument();
@@ -83,7 +83,7 @@ describe('components/integrations/bots/Bot', () => {
     });
 
     it('disabled plugin bot keeps the plugin id and only offers Enable', () => {
-        const bot = UtilsTestHelper.getBotMock({user_id: '1', owner_id: 'com.mattermost.calls'});
+        const bot = UtilsTestHelper.getBotMock({user_id: '1', owner_id: 'com.example.calls'});
         bot.delete_at = 100; // disabled
         const user = UtilsTestHelper.getUserMock({id: bot.user_id});
         renderWithContext(
@@ -98,7 +98,7 @@ describe('components/integrations/bots/Bot', () => {
             />,
         );
         expect(screen.getByText(/\(@\)/)).toBeInTheDocument();
-        expect(screen.getByText('Managed by plugin com.mattermost.calls')).toBeInTheDocument();
+        expect(screen.getByText('Managed by plugin com.example.calls')).toBeInTheDocument();
         expect(screen.queryByText('Create New Token')).not.toBeInTheDocument();
         expect(screen.queryByText('Edit')).not.toBeInTheDocument();
         expect(screen.queryByText(/^Disable$/)).not.toBeInTheDocument();

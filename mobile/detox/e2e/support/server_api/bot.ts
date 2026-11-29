@@ -8,7 +8,6 @@ import {getResponseFromError} from './common';
 
 // ****************************************************************
 // Bots
-// See https://api.orlu.com/#tag/bots
 //
 // Exported API function should have the following:
 // - documented using JSDoc
@@ -20,7 +19,6 @@ import {getResponseFromError} from './common';
 
 /**
  * Create a bot.
- * See https://api.orlu.com/#operation/CreateBot
  * @param {string} baseUrl - the base server URL
  * @param {string} option.prefix - prefix to username and display name
  * @param {Object} option.bot - bot object to be created

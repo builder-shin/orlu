@@ -45,10 +45,6 @@ concurrency:
   cancel-in-progress: ${{ inputs.pr_number != '' }}
 
 jobs:
-  # TSIO reporting model (PR / master / release):
-  #   1 workflow run  →  1 composite_identity (gh_run_id + resolved commit SHA + name)
-  #   →  1 TSIO report group aggregating every platform leg + both policy legs.
-  # Matterwick sets run_type=MASTER for master pushes; PR runs default to desktop-pr.
   prepare-matrix:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.instance_details != '' }}
     runs-on: ubuntu-latest
@@ -64,8 +60,6 @@ jobs:
       macos-runner: ${{ steps.generate.outputs.macos-runner }}
       windows-runner: ${{ steps.generate.outputs.windows-runner }}
       desktop-sha: ${{ steps.resolve-sha.outputs.sha }}
-      tsio-composite-identity: ${{ steps.tsio-identity.outputs.composite-identity-json }}
-      tsio-total-reports-expected: ${{ steps.tsio-identity.outputs.total-reports-expected }}
     steps:
       # Checkout first so generate can load e2e/utils/github-actions.js for shard counts.
       - name: e2e/checkout-desktop-version
@@ -125,30 +119,6 @@ jobs:
           ];
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `${lines.join('\n')}\n`);
           NODE
-
-      - id: tsio-identity
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          ORLU_SHA: ${{ steps.resolve-sha.outputs.sha }}
-          ORLU_BRANCH: ${{ inputs.version_name }}
-          PR_NUMBER: ${{ inputs.pr_number }}
-          RUN_TYPE: ${{ inputs.run_type || 'PR' }}
-          TOTAL_REPORTS_EXPECTED: ${{ steps.generate.outputs.total-reports-expected }}
-        run: |
-          echo "total-reports-expected=${TOTAL_REPORTS_EXPECTED}" >> "$GITHUB_OUTPUT"
-          NAME="desktop-$(echo "${RUN_TYPE}" | tr '[:upper:]' '[:lower:]')"
-          if [ -n "${PR_NUMBER}" ]; then
-            COMPOSITE_IDENTITY=$(jq -nc \
-              --arg repo "${GITHUB_REPOSITORY}" --arg sha "${ORLU_SHA}" --arg run_id "${GITHUB_RUN_ID}" \
-              --arg name "${NAME}" --arg attempt "${GITHUB_RUN_ATTEMPT}" --arg branch "${ORLU_BRANCH}" --arg pr "${PR_NUMBER}" \
-              '{repository:$repo, commit_sha:$sha, gh_run_id:$run_id, name:$name, gh_run_attempt:$attempt, branch:$branch, gh_pr_number:$pr}')
-          else
-            COMPOSITE_IDENTITY=$(jq -nc \
-              --arg repo "${GITHUB_REPOSITORY}" --arg sha "${ORLU_SHA}" --arg run_id "${GITHUB_RUN_ID}" \
-              --arg name "${NAME}" --arg attempt "${GITHUB_RUN_ATTEMPT}" --arg branch "${ORLU_BRANCH}" \
-              '{repository:$repo, commit_sha:$sha, gh_run_id:$run_id, name:$name, gh_run_attempt:$attempt, branch:$branch}')
-          fi
-          echo "composite-identity-json=${COMPOSITE_IDENTITY}" >> "$GITHUB_OUTPUT"
 
   update-initial-status:
     name: Set pending E2E OS statuses
@@ -238,7 +208,6 @@ jobs:
       ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD }}
       TYPE: ${{ inputs.run_type || 'PR' }}
       shard: ${{ matrix.shard }}
-      tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.prepare-matrix.outputs.tsio-composite-identity, needs.prepare-matrix.outputs.tsio-total-reports-expected) }}
     secrets: inherit
 
   e2e-macos:
@@ -265,7 +234,6 @@ jobs:
       ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD }}
       TYPE: ${{ inputs.run_type || 'PR' }}
       shard: ${{ matrix.shard }}
-      tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.prepare-matrix.outputs.tsio-composite-identity, needs.prepare-matrix.outputs.tsio-total-reports-expected) }}
     secrets: inherit
 
   e2e-windows:
@@ -293,190 +261,7 @@ jobs:
       ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD }}
       TYPE: ${{ inputs.run_type || 'PR' }}
       shard: ${{ matrix.shard }}
-      tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.prepare-matrix.outputs.tsio-composite-identity, needs.prepare-matrix.outputs.tsio-total-reports-expected) }}
     secrets: inherit
-
-  # Flip e2e/<os> as soon as that OS's shards finish. always() still runs after a
-  # failed or timed-out shard; !cancelled() skips superseded (cancelled) PR runs.
-  # Separate needs (not one matrix job) so e2e/linux does not wait on macOS.
-  e2e-linux-status:
-    name: Post e2e/linux
-    needs:
-      - prepare-matrix
-      - e2e-linux
-    if: ${{ always() && !cancelled() && needs.prepare-matrix.outputs.linux != '[]' }}
-    permissions:
-      contents: read
-      id-token: write
-      statuses: write
-    uses: ./.github/workflows/e2e-post-os-status.yml
-    with:
-      os: linux
-      DESKTOP_VERSION: ${{ inputs.version_name }}
-      tsio-composite-identity: ${{ needs.prepare-matrix.outputs.tsio-composite-identity }}
-      tsio-total-reports-expected: ${{ needs.prepare-matrix.outputs.tsio-total-reports-expected }}
-      min-reports: ${{ needs.prepare-matrix.outputs.linux-shard-count }}
-      upstream-jobs-succeeded: ${{ needs.e2e-linux.result == 'success' }}
-
-  e2e-macos-status:
-    name: Post e2e/macos
-    needs:
-      - prepare-matrix
-      - e2e-macos
-    if: ${{ always() && !cancelled() && needs.prepare-matrix.outputs.macos != '[]' }}
-    permissions:
-      contents: read
-      id-token: write
-      statuses: write
-    uses: ./.github/workflows/e2e-post-os-status.yml
-    with:
-      os: macos
-      DESKTOP_VERSION: ${{ inputs.version_name }}
-      tsio-composite-identity: ${{ needs.prepare-matrix.outputs.tsio-composite-identity }}
-      tsio-total-reports-expected: ${{ needs.prepare-matrix.outputs.tsio-total-reports-expected }}
-      min-reports: ${{ needs.prepare-matrix.outputs.macos-shard-count }}
-      upstream-jobs-succeeded: ${{ needs.e2e-macos.result == 'success' }}
-
-  e2e-windows-status:
-    name: Post e2e/windows
-    needs:
-      - prepare-matrix
-      - e2e-windows
-    if: ${{ always() && !cancelled() && needs.prepare-matrix.outputs.windows != '[]' }}
-    permissions:
-      contents: read
-      id-token: write
-      statuses: write
-    uses: ./.github/workflows/e2e-post-os-status.yml
-    with:
-      os: windows
-      DESKTOP_VERSION: ${{ inputs.version_name }}
-      tsio-composite-identity: ${{ needs.prepare-matrix.outputs.tsio-composite-identity }}
-      tsio-total-reports-expected: ${{ needs.prepare-matrix.outputs.tsio-total-reports-expected }}
-      min-reports: ${{ needs.prepare-matrix.outputs.windows-shard-count }}
-      upstream-jobs-succeeded: ${{ needs.e2e-windows.result == 'success' }}
-
-  e2e-policy-status:
-    name: Post e2e/<os>-policy
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    needs:
-      - prepare-matrix
-      - e2e-policy-macos
-      - e2e-policy-windows
-    if: ${{ always() && !cancelled() }}
-    permissions:
-      contents: read
-      id-token: write
-      statuses: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ inputs.version_name }}
-          persist-credentials: false
-          sparse-checkout: |
-            e2e/utils/tsio-report-status.js
-            e2e/utils/cmt-channel-notify.js
-            e2e/utils/github-actions.js
-          sparse-checkout-cone-mode: false
-      - name: Flip e2e/macos-policy and e2e/windows-policy
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          TSIO_COMPOSITE_IDENTITY: ${{ needs.prepare-matrix.outputs.tsio-composite-identity }}
-          TSIO_TOTAL_REPORTS_EXPECTED: ${{ needs.prepare-matrix.outputs.tsio-total-reports-expected }}
-          TSIO_POLL_ATTEMPTS: 24
-          TSIO_POLL_DELAY_MS: 5000
-          UPSTREAM_JOBS_SUCCEEDED: ${{ needs.e2e-policy-macos.result == 'success' && needs.e2e-policy-windows.result == 'success' }}
-        with:
-          script: |
-            const {E2E_POLICY_OS_LIST} = require('./e2e/utils/github-actions.js');
-            const {reportUrl, status, stats} = await require('./e2e/utils/tsio-report-status.js')({
-              core, context, github,
-              compositeIdentity: JSON.parse(process.env.TSIO_COMPOSITE_IDENTITY),
-              totalReportsExpected: parseInt(process.env.TSIO_TOTAL_REPORTS_EXPECTED, 10),
-              upstreamJobsSucceeded: process.env.UPSTREAM_JOBS_SUCCEEDED === 'true',
-              perOsCommitStatuses: true,
-              expectedOs: null,
-              expectedPolicyOs: E2E_POLICY_OS_LIST,
-              failOnTestFailures: true,
-              notifyChannel: false,
-              readyWhenPolicy: true,
-              minReports: E2E_POLICY_OS_LIST.length,
-            });
-            core.info(`TSIO policy ${reportUrl}: ${status} (${JSON.stringify(stats)})`);
-
-  # Per-OS E2E commit statuses (e2e/linux, e2e/macos, e2e/windows) plus
-  # e2e/macos-policy and e2e/windows-policy for the dedicated policy legs.
-  #
-  # Uses e2e/utils/tsio-report-status.js, not test-system-io-summary — summary
-  # only reads /api/v1/orchestration/status, which report-upload never
-  # populates (see that file's header comment).
-  # Channel notify lives here; merge statuses are posted by the per-OS jobs.
-  tsio-summary:
-    name: TSIO summary
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    needs:
-      - prepare-matrix
-      - e2e-linux
-      - e2e-macos
-      - e2e-windows
-      - e2e-policy-macos
-      - e2e-policy-windows
-    if: ${{ always() && !cancelled() }}
-    permissions:
-      contents: read
-      actions: read
-      id-token: write
-      statuses: write
-    steps:
-      # tsio-report-status.js is repo code, not fetched by github-script itself.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ inputs.version_name }}
-          persist-credentials: false
-          sparse-checkout: |
-            e2e/utils/tsio-report-status.js
-            e2e/utils/cmt-channel-notify.js
-            e2e/utils/github-actions.js
-          sparse-checkout-cone-mode: false
-
-      - name: Render TSIO summary + channel notify (does not flip per-OS statuses)
-        id: summary
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          TSIO_COMPOSITE_IDENTITY: ${{ needs.prepare-matrix.outputs.tsio-composite-identity }}
-          TSIO_TOTAL_REPORTS_EXPECTED: ${{ needs.prepare-matrix.outputs.tsio-total-reports-expected }}
-          # Uploads (esp. screenshots) can finish minutes after Playwright; give TSIO
-          # time to attach all legs before we snapshot the group for the channel post.
-          TSIO_POLL_ATTEMPTS: 36
-          TSIO_POLL_DELAY_MS: 5000
-          UPSTREAM_JOBS_SUCCEEDED: ${{ (needs.e2e-linux.result == 'success' || needs.e2e-linux.result == 'skipped') && (needs.e2e-macos.result == 'success' || needs.e2e-macos.result == 'skipped') && (needs.e2e-windows.result == 'success' || needs.e2e-windows.result == 'skipped') && (needs.e2e-policy-macos.result == 'success' || needs.e2e-policy-macos.result == 'skipped') && (needs.e2e-policy-windows.result == 'success' || needs.e2e-policy-windows.result == 'skipped') }}
-          PLATFORMS: ${{ needs.prepare-matrix.outputs.platforms }}
-          # PR → ORLU_DESKTOP_E2E_WEBHOOK_URL; master → ORLU_E2E_MASTER_HEALTH_WEBHOOK_URL;
-          # CMT/RC uses ORLU_E2E_RELEASE_WEBHOOK_URL (compatibility-matrix-testing.yml).
-          # Routing is by compositeIdentity.name in cmt-channel-notify.js.
-          ORLU_E2E_WEBHOOK_URL: ${{ secrets.MM_DESKTOP_E2E_WEBHOOK_URL }}
-          ORLU_MASTER_HEALTH_WEBHOOK_URL: ${{ secrets.MM_E2E_MASTER_HEALTH_WEBHOOK_URL }}
-        with:
-          script: |
-            const {canonicalizeOs, E2E_POLICY_OS_LIST} = require('./e2e/utils/github-actions.js');
-            const platforms = JSON.parse(process.env.PLATFORMS || '[]');
-            const expectedOs = [...new Set(
-              platforms.map((p) => canonicalizeOs(p.platform || p.os, p.runner)).filter(Boolean),
-            )];
-            const {reportUrl, status, stats} = await require('./e2e/utils/tsio-report-status.js')({
-              core, context, github,
-              compositeIdentity: JSON.parse(process.env.TSIO_COMPOSITE_IDENTITY),
-              totalReportsExpected: parseInt(process.env.TSIO_TOTAL_REPORTS_EXPECTED, 10),
-              upstreamJobsSucceeded: process.env.UPSTREAM_JOBS_SUCCEEDED === 'true',
-              perOsCommitStatuses: false,
-              expectedOs,
-              expectedPolicyOs: E2E_POLICY_OS_LIST,
-              failOnTestFailures: true,
-              notifyChannel: true,
-            });
-            core.info(`TSIO report ${reportUrl}: ${status} (${JSON.stringify(stats)})`);
 
   remove-e2e-label:
     name: Remove E2E label from PR
@@ -490,7 +275,6 @@ jobs:
       - e2e-windows
       - e2e-policy-macos
       - e2e-policy-windows
-      - tsio-summary
     if: always()
     steps:
       - name: e2e/remove-label-from-pr
@@ -564,7 +348,6 @@ jobs:
       ORLU_TEST_USER_NAME: ${{ inputs.ORLU_TEST_USER_NAME }}
       ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD }}
       instance_details: ${{ inputs.instance_details }}
-      tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.prepare-matrix.outputs.tsio-composite-identity, needs.prepare-matrix.outputs.tsio-total-reports-expected) }}
     secrets: inherit
 
   e2e-policy-windows:
@@ -589,5 +372,4 @@ jobs:
       ORLU_TEST_USER_NAME: ${{ inputs.ORLU_TEST_USER_NAME }}
       ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD }}
       instance_details: ${{ inputs.instance_details }}
-      tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.prepare-matrix.outputs.tsio-composite-identity, needs.prepare-matrix.outputs.tsio-total-reports-expected) }}
     secrets: inherit

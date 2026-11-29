@@ -3,7 +3,6 @@
 
 // *****************************************************************************
 // Status
-// https://api.mattermost.com/#tag/status
 // *****************************************************************************
 
 Cypress.Commands.add('apiUpdateUserStatus', (status = 'online') => {

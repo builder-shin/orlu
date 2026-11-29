@@ -221,7 +221,7 @@ type SubscriptionHistoryChange struct {
 	CreateAt       int64  `json:"create_at"`
 }
 
-// GetWorkSpaceNameFromDNS returns the work space name. For example from test.mattermost.cloud.com, it returns test
+// GetWorkSpaceNameFromDNS returns the work space name. For example from test.example.cloud.com, it returns test
 func (s *Subscription) GetWorkSpaceNameFromDNS() string {
 	return strings.Split(s.DNS, ".")[0]
 }

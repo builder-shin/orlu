@@ -12,7 +12,7 @@ import SelectTeam from './select_team';
 import type {WithDatabaseArgs} from '@typings/database/database';
 
 const enhanced = withObservables([], ({database}: WithDatabaseArgs) => {
-    // TODO https://mattermost.atlassian.net/browse/MM-43622
+    // TODO MM-43622
     // const canCreateTeams = observeCurrentUser(database).pipe(
     //     switchMap((u) => (u ? of$(u.roles.split(' ')) : of$([]))),
     //     switchMap((values) => queryRolesByNames(database, values).observeWithColumns(['permissions'])),

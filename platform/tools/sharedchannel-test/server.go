@@ -13,7 +13,7 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
-// ServerManager handles building, starting, and stopping Mattermost server instances.
+// ServerManager handles building, starting, and stopping orlu server instances.
 type ServerManager struct {
 	cfg    Config
 	logger *mlog.Logger
@@ -72,7 +72,7 @@ func stopProc(cmd *exec.Cmd) {
 
 func (sm *ServerManager) build(ctx context.Context) error {
 	sm.logger.Info("Building server binary with enterprise...")
-	sm.binary = filepath.Join(sm.cfg.ServerDir, "bin", "mattermost")
+	sm.binary = filepath.Join(sm.cfg.ServerDir, "bin", "orlu")
 
 	cmd := exec.CommandContext(ctx, "go", "build",
 		"-tags", "enterprise",
@@ -100,7 +100,7 @@ func (sm *ServerManager) resetDatabases(ctx context.Context) error {
 		} {
 			cmd := exec.CommandContext(ctx, "docker", "exec",
 				"-e", "PGPASSWORD=mostest_password",
-				"mattermost-postgres",
+				"orlu-postgres",
 				"psql", "-U", "mmuser", "-d", "postgres", "-c", sql,
 			)
 			if out, err := cmd.CombinedOutput(); err != nil {
@@ -266,7 +266,7 @@ func ProvisionAdmin(ctx context.Context, serverURL, dbName, username, email, pas
 	cmd := exec.CommandContext(ctx, "docker", "exec",
 		"-i",
 		"-e", "PGPASSWORD=mostest_password",
-		"mattermost-postgres",
+		"orlu-postgres",
 		"psql", "-U", "mmuser", "-d", dbName,
 		"-v", "uname="+username,
 	)

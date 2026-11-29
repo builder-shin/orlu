@@ -5,7 +5,7 @@ import Client4 from './client4';
 import {cleanUrlForLogging} from './errors';
 
 describe('cleanUrlForLogging', () => {
-    const baseUrl = 'https://mattermost.example.com/subpath';
+    const baseUrl = 'https://orlu.example.com/subpath';
 
     const client = new Client4();
     client.setUrl(baseUrl);

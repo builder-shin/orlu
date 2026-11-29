@@ -7,8 +7,6 @@ import type {GlobalState} from '@orlu/types/store';
 import {createSelector} from '@orlu/redux/selectors/create_selector';
 import {getUsers} from '@orlu/redux/selectors/entities/common';
 
-export const ExternalBotAccountNames: string[] = ['mattermost-advisor'];
-
 export function getBotAccounts(state: GlobalState) {
     return state.entities.bots.accounts;
 }
@@ -21,7 +19,7 @@ export const getExternalBotAccounts: (state: GlobalState) => Record<string, Bot>
         const nextState: Record<string, Bot> = {};
         Object.values(botAccounts).forEach((botAccount) => {
             const botUser = userProfiles[botAccount.user_id];
-            if (botUser && !ExternalBotAccountNames.includes(botUser.username)) {
+            if (botUser) {
                 nextState[botAccount.user_id] = botAccount;
             }
         });

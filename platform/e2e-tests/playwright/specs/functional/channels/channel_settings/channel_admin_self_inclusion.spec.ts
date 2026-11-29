@@ -80,7 +80,7 @@ async function createUserWithProgram(
     const id = Math.random().toString(36).substring(2, 9);
     const user = await adminClient.createUser(
         {
-            email: `${prefix}-${id}@sample.mattermost.com`,
+            email: `${prefix}-${id}@sample.orlu.example.com`,
             username: `${prefix}${id}`,
             password,
         } as UserProfile,

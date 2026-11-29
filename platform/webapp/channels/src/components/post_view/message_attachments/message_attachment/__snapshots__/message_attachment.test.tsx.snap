@@ -23,7 +23,6 @@ exports[`components/post_view/MessageAttachment should call actions.doPostAction
       >
         <a
           href="author_link"
-          location="message_attachment"
           rel="noopener noreferrer"
           target="_blank"
         >
@@ -46,7 +45,6 @@ exports[`components/post_view/MessageAttachment should call actions.doPostAction
           <a
             class="attachment__title-link"
             href="title_link"
-            location="message_attachment"
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -151,7 +149,6 @@ exports[`components/post_view/MessageAttachment should match snapshot 1`] = `
       >
         <a
           href="author_link"
-          location="message_attachment"
           rel="noopener noreferrer"
           target="_blank"
         >
@@ -174,7 +171,6 @@ exports[`components/post_view/MessageAttachment should match snapshot 1`] = `
           <a
             class="attachment__title-link"
             href="title_link"
-            location="message_attachment"
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -278,7 +274,6 @@ exports[`components/post_view/MessageAttachment should match snapshot when no fo
       >
         <a
           href="author_link"
-          location="message_attachment"
           rel="noopener noreferrer"
           target="_blank"
         >
@@ -301,7 +296,6 @@ exports[`components/post_view/MessageAttachment should match snapshot when no fo
           <a
             class="attachment__title-link"
             href="title_link"
-            location="message_attachment"
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -371,7 +365,7 @@ exports[`components/post_view/MessageAttachment should match snapshot when the a
           <div
             data-testid="markdown-mock"
           >
-            Do you like https://mattermost.com?
+            Do you like https://example.com?
           </div>
         </h1>
         <div>

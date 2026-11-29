@@ -29,13 +29,12 @@ export function getJoinEmailTemplate(sender, userEmail, team, isGuest = false) {
 
     return [
         `${sender} invited you to join the ${team.display_name} team.`,
-        `${isGuest ? 'You were invited as a guest to collaborate with the team' : 'Start collaborating with your team on Mattermost'}`,
+        `${isGuest ? 'You were invited as a guest to collaborate with the team' : 'Start collaborating with your team on Orlu'}`,
         '',
         `<join-link-check> Join now ( ${baseUrl}/signup_user_complete/?d=${encodeURIComponent(JSON.stringify({display_name: team.display_name.replace(' ', '+'), email: userEmail, name: team.name}))}&t=<actual-token> )`,
         '',
         'What is orlu?',
         'orlu is a flexible, open source messaging platform that enables secure team collaboration.',
-        'Learn more ( mattermost.com )',
         '',
         `© 2015 - ${new Date().getFullYear()} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303`,
     ];
@@ -111,7 +110,7 @@ export function getWelcomeEmailTemplate(userEmail, siteName, teamName) {
         'Download the desktop and mobile apps',
         'For the best experience, download the apps for PC, Mac, iOS and Android.',
         '',
-        'Download ( https://mattermost.com/pl/download-apps )',
+        'Download ( https://example.com/pl/download-apps )',
         '',
         `© 2015 - ${new Date().getFullYear()} Mattermost, Inc. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303`,
     ];

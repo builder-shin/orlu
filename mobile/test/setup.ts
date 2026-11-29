@@ -151,31 +151,6 @@ jest.mock('@nozbe/watermelondb/react/withObservables/garbageCollector', () => {
 /* eslint-disable no-console */
 jest.mock('@database/manager');
 
-jest.mock('@managers/intune_manager', () => ({
-    __esModule: true,
-    default: {
-        init: jest.fn(),
-        login: jest.fn(),
-        enrollServer: jest.fn(),
-        unenrollServer: jest.fn(),
-        setCurrentIdentity: jest.fn(),
-        cleanupAfterWipe: jest.fn(),
-        reportWipeComplete: jest.fn(),
-        getPendingWipes: jest.fn(() => Promise.resolve([])),
-        getPolicy: jest.fn(() => Promise.resolve(null)),
-        isIntuneMAMEnabledForServer: jest.fn(() => Promise.resolve(false)),
-        isManagedServer: jest.fn(() => Promise.resolve(false)),
-        subscribeToPolicyChanges: jest.fn(() => ({remove: jest.fn()})),
-        subscribeToEnrollmentChanges: jest.fn(() => ({remove: jest.fn()})),
-        subscribeToWipeRequests: jest.fn(() => ({remove: jest.fn()})),
-        subscribeToAuthRequired: jest.fn(() => ({remove: jest.fn()})),
-        subscribeToConditionalLaunchBlocked: jest.fn(() => ({remove: jest.fn()})),
-        subscribeToIdentitySwitchRequired: jest.fn(() => ({remove: jest.fn()})),
-        subscribeToComplianceFailed: jest.fn(() => ({remove: jest.fn()})),
-        subscribeToComplianceCompleted: jest.fn(() => ({remove: jest.fn()})),
-    },
-}));
-
 jest.doMock('react-native', () => {
     const {
         AppState: RNAppState,
@@ -311,15 +286,6 @@ jest.doMock('react-native', () => {
             senderGetCapabilities: jest.fn().mockReturnValue(null),
             receiverGetCapabilities: jest.fn().mockReturnValue(null),
         },
-        RNIntune: {
-            login: jest.fn(),
-            enrollInMAM: jest.fn(),
-            deregisterAndUnenroll: jest.fn(),
-            setCurrentIdentity: jest.fn(),
-            isManagedServer: jest.fn().mockResolvedValue(false),
-            getPolicy: jest.fn().mockResolvedValue(null),
-            getEnrolledAccount: jest.fn().mockResolvedValue(null),
-        },
     };
 
     const Linking = {
@@ -379,26 +345,6 @@ jest.doMock('react-native', () => {
         findNodeHandle: jest.fn(() => null),
     }, ReactNative);
 });
-
-// Mock Intune module - use virtual: true since module may not exist when Intune is disabled
-jest.mock('@orlu/intune', () => ({
-    __esModule: true,
-    default: {
-        login: jest.fn(),
-        enrollInMAM: jest.fn(),
-        deregisterAndUnenroll: jest.fn(),
-        isManagedServer: jest.fn().mockResolvedValue(false),
-        setCurrentIdentity: jest.fn(),
-        getPolicy: jest.fn().mockResolvedValue(null),
-        getEnrolledAccount: jest.fn().mockResolvedValue(null),
-        onIntunePolicyChanged: jest.fn(() => ({remove: jest.fn()})),
-        onIntuneEnrollmentChanged: jest.fn(() => ({remove: jest.fn()})),
-        onIntuneWipeRequested: jest.fn(() => ({remove: jest.fn()})),
-        onIntuneAuthRequired: jest.fn(() => ({remove: jest.fn()})),
-        onIntuneConditionalLaunchBlocked: jest.fn(() => ({remove: jest.fn()})),
-        onIntuneIdentitySwitchRequired: jest.fn(() => ({remove: jest.fn()})),
-    },
-}), {virtual: true});
 
 // Create a working DeviceEventEmitter mock
 const createEventEmitter = () => {

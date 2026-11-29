@@ -167,7 +167,7 @@
         "SMTPServerTimeout": 10,
         "ConnectionSecurity": "",
         "SendPushNotifications": true,
-        "PushNotificationServer": "https://push-test.mattermost.com",
+        "PushNotificationServer": "",
         "PushNotificationContents": "generic",
         "PushNotificationBuffer": 1000,
         "EnableEmailBatching": false,
@@ -182,11 +182,11 @@
         "ShowFullName": true
     },
     "SupportSettings": {
-        "TermsOfServiceLink": "https://mattermost.com/pl/terms-of-use/",
-        "PrivacyPolicyLink": "https://mattermost.com/pl/privacy-policy/",
-        "AboutLink": "https://mattermost.com/pl/about-mattermost",
-        "HelpLink": "https://mattermost.com/pl/help/",
-        "ReportAProblemLink": "https://mattermost.com/pl/report-a-bug",
+        "TermsOfServiceLink": "",
+        "PrivacyPolicyLink": "",
+        "AboutLink": "",
+        "HelpLink": "",
+        "ReportAProblemLink": "",
         "ReportAProblemType": "link",
         "ForgotPasswordLink": "",
         "SupportEmail": "",
@@ -202,7 +202,7 @@
         "AllowBannerDismissal": true,
         "AdminNoticesEnabled": false,
         "UserNoticesEnabled": false,
-        "NoticesURL": "https://notices.mattermost.com/",
+        "NoticesURL": "",
         "NoticesFetchFrequency": 3600,
         "NoticesSkipCache": false
     },
@@ -342,9 +342,9 @@
             "mmauth://",
             "mmauthbeta://"
         ],
-        "AppDownloadLink": "https://mattermost.com/pl/download-apps",
-        "AndroidAppDownloadLink": "https://mattermost.com/pl/android-app/",
-        "IosAppDownloadLink": "https://mattermost.com/pl/ios-app/"
+        "AppDownloadLink": "",
+        "AndroidAppDownloadLink": "",
+        "IosAppDownloadLink": ""
     },
     "ClusterSettings": {
         "Enable": false
@@ -398,12 +398,6 @@
         "ClientDirectory": "./client/plugins",
         "Plugins": {},
         "PluginStates": {
-            "com.mattermost.calls": {
-                "Enable": false
-            },
-            "com.mattermost.nps": {
-                "Enable": false
-            },
             "playbooks": {
                 "Enable": true
             }
@@ -412,7 +406,7 @@
         "EnableRemoteMarketplace": true,
         "AutomaticPrepackagedPlugins": true,
         "RequirePluginSignature": false,
-        "MarketplaceURL": "https://api.integrations.mattermost.com",
+        "MarketplaceURL": "",
         "SignaturePublicKeyFiles": [],
         "ChimeraOAuthProxyURL": ""
     },

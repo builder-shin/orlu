@@ -1,6 +1,6 @@
 # @orlu/eslint-plugin
 
-An ESLint plugin containing the configuration used by Mattermost as well as support for custom rules specific to the Mattermost code base.
+An ESLint plugin containing the configuration used by orlu as well as support for custom rules specific to the orlu code base.
 
 ## Custom Rules
 
@@ -78,7 +78,7 @@ Examples of **correct** code for this rule:
 
 ### use-external-link
 
-Ensures that any link which opens a URL outside of Mattermost using `target="_blank"` uses the `ExternalLink` component.
+Ensures that any link which opens a URL outside of orlu using `target="_blank"` uses the `ExternalLink` component.
 
 Examples of **incorrect** code for this rule:
 ```javascript

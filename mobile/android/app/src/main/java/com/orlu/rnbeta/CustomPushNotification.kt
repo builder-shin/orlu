@@ -84,7 +84,7 @@ class CustomPushNotification(
         }
 
         if (!CustomPushNotificationHelper.verifySignature(mContext, signature, serverUrl, ackId)) {
-            TurboLog.i("Mattermost Notifications Signature verification", "Notification skipped because we could not verify it.")
+            TurboLog.i("Notifications Signature verification", "Notification skipped because we could not verify it.")
             return
         }
 

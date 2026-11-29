@@ -11,7 +11,7 @@ Pod::Spec.new do |s|
   s.authors      = package["author"]
 
   s.platforms    = { :ios => "15.1" }
-  s.source       = { :git => "https://github.com/mattermost/react-native-network-client.git", :tag => "#{s.version}" }
+  s.source       = { :git => ".git", :tag => "#{s.version}" }
   s.prepare_command = 'ruby ios/patches/apply_patches.rb'
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"

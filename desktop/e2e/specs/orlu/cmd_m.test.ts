@@ -46,7 +46,7 @@ async function ensureMainWindowRestored(electronApp: ElectronApplication, mainWi
     await mainWindow.bringToFront().catch(() => {});
 }
 
-test.describe('mattermost/cmd_m', () => {
+test.describe('orlu/cmd_m', () => {
     test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 

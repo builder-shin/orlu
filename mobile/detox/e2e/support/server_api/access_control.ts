@@ -6,7 +6,6 @@ import {getResponseFromError} from './common';
 
 // ****************************************************************
 // Access Control (ABAC)
-// See https://api.orlu.com/#tag/access-control
 //
 // Exported API function should have the following:
 // - documented using JSDoc

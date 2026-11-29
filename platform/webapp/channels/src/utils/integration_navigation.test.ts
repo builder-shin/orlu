@@ -8,7 +8,7 @@ jest.mock('utils/browser_history', () => ({
 }));
 
 jest.mock('utils/url', () => ({
-    getSiteURL: () => 'https://mattermost.example.com',
+    getSiteURL: () => 'https://orlu.example.com',
     isUrlSafe: (url: string) => url.startsWith('https://'),
 }));
 

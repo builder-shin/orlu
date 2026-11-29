@@ -246,7 +246,7 @@ describe('Interactive Dialog - Apps Form', () => {
 
         // # Enter valid email
         // * Verify that error is not shown for valid email.
-        const validEmail = 'test@mattermost.com';
+        const validEmail = 'test@orlu.example.com';
         cy.get('#someemail').scrollIntoView().clear().type(validEmail);
 
         cy.get('#appsModalSubmit').click();

@@ -7,7 +7,7 @@ import {uploadAndVerifyFile} from './file_storage_helpers';
 
 /**
  * @objective Verify a file uploaded while FileSettings is configured for Azure Blob storage
- * (against Azurite) can be uploaded and downloaded back through Mattermost.
+ * (against Azurite) can be uploaded and downloaded back through Orlu.
  *
  * @precondition
  * An Azurite instance reachable at the configured FileSettings.AzureEndpoint.

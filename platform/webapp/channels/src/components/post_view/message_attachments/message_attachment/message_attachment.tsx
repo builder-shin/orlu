@@ -437,7 +437,6 @@ export default class MessageAttachment extends React.PureComponent<Props, State>
                 <ExternalLink
                     href={attachment.author_link}
                     key={'attachment__author-name'}
-                    location='message_attachment'
                 >
                     {author}
                 </ExternalLink>
@@ -452,7 +451,6 @@ export default class MessageAttachment extends React.PureComponent<Props, State>
                         <ExternalLink
                             className='attachment__title-link'
                             href={attachment.title_link}
-                            location='message_attachment'
                         >
                             {decodeHtmlEntities(attachment.title)}
                         </ExternalLink>

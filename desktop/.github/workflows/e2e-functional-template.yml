@@ -37,13 +37,6 @@ on:
       ORLU_SERVER_VERSION:
         type: string
         required: true
-      # Packed as one JSON input, not two, because workflow_call caps reusable
-      # workflows at 10 inputs total — this file is at the cap (shard is the 10th).
-      # Shape: {"composite_identity": {...}, "total_reports_expected": "N"}
-      tsio-config:
-        description: "TSIO reporting config: {composite_identity, total_reports_expected}. Empty disables TSIO reporting for this leg."
-        required: false
-        type: string
         default: ""
       shard:
         description: "Playwright shard as INDEX-of-TOTAL (e.g. 1-of-3). Default 1-of-1 omits the job-name suffix."
@@ -87,10 +80,6 @@ on:
       ORLU_SERVER_VERSION:
         type: string
         required: true
-      tsio-config:
-        description: "TSIO reporting config: {composite_identity, total_reports_expected}. Empty disables TSIO reporting for this leg."
-        required: false
-        type: string
         default: ""
       shard:
         description: "Playwright shard as INDEX-of-TOTAL (e.g. 1-of-3). Default 1-of-1 omits the job-name suffix."
@@ -127,7 +116,7 @@ jobs:
       run:
         shell: bash
     env:
-      # Must equal this job's `name:` — TSIO upload matches gh-job-name to it.
+      # Must equal this job's `name:`.
       E2E_GH_JOB_NAME: e2e-on-${{ inputs.runs-on }}-${{ inputs.ORLU_SERVER_VERSION }}${{ inputs.shard != '1-of-1' && format('-{0}', inputs.shard) || '' }}
       PLAYWRIGHT_SHARD: ${{ inputs.shard }}
     steps:
@@ -250,49 +239,14 @@ jobs:
           DESKTOP_VERSION: ${{ inputs.DESKTOP_VERSION }}
           CI_ENVIRONMENT_NAME: ${{ env.CI_ENVIRONMENT_NAME }}
 
-      - name: e2e/write-tsio-failure-stub
-        if: ${{ always() && inputs.tsio-config != '' && hashFiles('e2e/test-results/results.json') == '' && (failure() || cancelled() || (env.PLAYWRIGHT_EXIT_CODE != '0' && env.PLAYWRIGHT_EXIT_CODE != '')) }}
-        run: node e2e/utils/write-tsio-failure-stub.mjs
-        env:
-          TSIO_GH_JOB_NAME: ${{ env.E2E_GH_JOB_NAME }}
-          PLAYWRIGHT_EXIT_CODE: ${{ env.PLAYWRIGHT_EXIT_CODE }}
-
-      # report-upload walks every png/jpg under screenshots-dir; Electron userdata
-      # under e2e/test-results includes cache icons, so collect failure shots only.
-      - name: e2e/collect-tsio-screenshots
-        if: ${{ always() && inputs.tsio-config != '' && hashFiles('e2e/test-results/results.json') != '' }}
-        run: node e2e/utils/collect-tsio-screenshots.mjs
-
-      # Reporting only — a TSIO/upload flake (e.g. screenshot 504) must not fail
-      # the job when Playwright already passed. Commit status still comes from TSIO summary.
-      - name: e2e/upload-report-to-tsio
-        if: ${{ always() && inputs.tsio-config != '' && hashFiles('e2e/test-results/results.json') != '' }}
-        continue-on-error: true
-        uses: orlu/orlu-test-system-io/.github/actions/test-system-io-report-upload@45fb048848edc392f398144f45e2f3e30f43aeaa # release-0.12.0 / main@45fb048 (#81 Maestro FilePath + Detox paths, #82 background finalize)
-        with:
-          composite-identity: ${{ toJSON(fromJSON(inputs.tsio-config).composite_identity) }}
-          total-reports-expected: ${{ fromJSON(inputs.tsio-config).total_reports_expected }}
-          framework: playwright
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          # MUST match this job's `name:` field above.
-          gh-job-name: ${{ env.E2E_GH_JOB_NAME }}
-          json-path: e2e/test-results/results.json
-          screenshots-dir: e2e/test-results/tsio-screenshots
-
       - name: e2e/handle-nonzero-playwright-exit
         if: always()
         run: |
           if [ "${PLAYWRIGHT_EXIT_CODE:-1}" = "0" ]; then
             exit 0
           fi
-          if [ -n "${TSIO_CONFIG}" ]; then
-            echo "::warning::Playwright exited with code ${PLAYWRIGHT_EXIT_CODE:-unset} — not failing the job on this alone, see TSIO report for actual test results"
-          else
-            echo "Playwright exited with code ${PLAYWRIGHT_EXIT_CODE:-unset} and no TSIO config is set for this run — failing the job since there is no other failure signal" >&2
-            exit 1
-          fi
-        env:
-          TSIO_CONFIG: ${{ inputs.tsio-config }}
+          echo "Playwright exited with code ${PLAYWRIGHT_EXIT_CODE:-unset}" >&2
+          exit 1
 
       # Screenshots only — Playwright traces record fill() arguments, which include
       # ORLU_TEST_PASSWORD. Never glob e2e/test-results (Electron userdata is GB).
@@ -302,6 +256,6 @@ jobs:
         with:
           name: e2e-failure-${{ env.E2E_GH_JOB_NAME }}
           path: |
-            e2e/test-results/tsio-screenshots/**
+            e2e/test-results/screenshots/**
           if-no-files-found: ignore
           retention-days: 3

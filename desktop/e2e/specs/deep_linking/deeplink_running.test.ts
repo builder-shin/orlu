@@ -2,11 +2,11 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {mattermostURL, demoOrluConfig, type AppConfig} from '../../helpers/config';
+import {testServerURL, demoOrluConfig, type AppConfig} from '../../helpers/config';
 import {channelDeepLinkUrl, openDeepLinkInApp, waitForServerChannelNavigation} from '../../helpers/deeplink';
 import {loginToOrlu} from '../../helpers/login';
 
-// Use a real Mattermost server config so serverMap.example points to localhost:8065
+// Use a real Orlu server config so serverMap.example points to localhost:8065
 test.use({appConfig: demoOrluConfig});
 
 test(
@@ -30,7 +30,7 @@ test(
         const channelName = 'off-topic';
         expect(await serverWin.url(), 'Precondition: server view must not already be on target channel').not.toContain(channelName);
 
-        const deepLink = channelDeepLinkUrl(mattermostURL, channelName);
+        const deepLink = channelDeepLinkUrl(testServerURL, channelName);
 
         await openDeepLinkInApp(electronApp, deepLink);
         await waitForServerChannelNavigation(electronApp, 'example', channelName);
@@ -38,7 +38,7 @@ test(
 );
 
 test.describe('deep link server URL without trailing slash', () => {
-    const serverUrlWithoutSlash = mattermostURL.replace(/\/$/, '');
+    const serverUrlWithoutSlash = testServerURL.replace(/\/$/, '');
     const configWithoutTrailingSlash: AppConfig = {
         ...demoOrluConfig,
         servers: demoOrluConfig.servers.map((server, index) => (

@@ -2318,7 +2318,7 @@ func TestInviteNewUsersToTeamGracefully(t *testing.T) {
 	t.Run("it return list of email with no error on success", func(t *testing.T) {
 		emailServiceMock := emailmocks.ServiceInterface{}
 		memberInvite := &model.MemberInvite{
-			Emails: []string{"idontexist@mattermost.com"},
+			Emails: []string{"idontexist@example.net"},
 		}
 		emailServiceMock.On("SendInviteEmails",
 			mock.Anything,
@@ -2336,7 +2336,7 @@ func TestInviteNewUsersToTeamGracefully(t *testing.T) {
 	t.Run("it should assign errors to emails when failing to send", func(t *testing.T) {
 		emailServiceMock := emailmocks.ServiceInterface{}
 		memberInvite := &model.MemberInvite{
-			Emails: []string{"idontexist@mattermost.com"},
+			Emails: []string{"idontexist@example.net"},
 		}
 		emailServiceMock.On("SendInviteEmails",
 			mock.Anything,
@@ -2354,7 +2354,7 @@ func TestInviteNewUsersToTeamGracefully(t *testing.T) {
 	t.Run("it return list of email with no error when inviting to team and channels using memberInvite struct", func(t *testing.T) {
 		emailServiceMock := emailmocks.ServiceInterface{}
 		memberInvite := &model.MemberInvite{
-			Emails:     []string{"idontexist@mattermost.com"},
+			Emails:     []string{"idontexist@example.net"},
 			ChannelIds: []string{th.BasicChannel.Id},
 		}
 		emailServiceMock.On("SendInviteEmailsToTeamAndChannels",
@@ -2373,7 +2373,7 @@ func TestInviteNewUsersToTeamGracefully(t *testing.T) {
 	t.Run("it return list of email with no error when inviting to team and channels using plain emails array", func(t *testing.T) {
 		emailServiceMock := emailmocks.ServiceInterface{}
 		memberInvite := &model.MemberInvite{
-			Emails: []string{"idontexist@mattermost.com"},
+			Emails: []string{"idontexist@example.net"},
 		}
 		emailServiceMock.On("SendInviteEmails",
 			mock.Anything,
@@ -2391,9 +2391,9 @@ func TestInviteNewUsersToTeamGracefully(t *testing.T) {
 	t.Run("it passes the invite profiles keyed by email to the email service", func(t *testing.T) {
 		emailServiceMock := emailmocks.ServiceInterface{}
 		memberInvite := &model.MemberInvite{
-			Emails: []string{"idontexist@mattermost.com"},
+			Emails: []string{"idontexist@example.net"},
 			Profiles: []*model.MemberInviteProfile{{
-				Email:     "idontexist@mattermost.com",
+				Email:     "idontexist@example.net",
 				Username:  "un_" + model.NewId(),
 				FirstName: "Pre",
 				LastName:  "Set",
@@ -2415,9 +2415,9 @@ func TestInviteNewUsersToTeamGracefully(t *testing.T) {
 	t.Run("it fails the email gracefully when the pre-set username is taken", func(t *testing.T) {
 		emailServiceMock := emailmocks.ServiceInterface{}
 		memberInvite := &model.MemberInvite{
-			Emails: []string{"idontexist@mattermost.com"},
+			Emails: []string{"idontexist@example.net"},
 			Profiles: []*model.MemberInviteProfile{{
-				Email:    "idontexist@mattermost.com",
+				Email:    "idontexist@example.net",
 				Username: th.BasicUser2.Username,
 			}},
 		}
@@ -2501,7 +2501,7 @@ func TestInviteGuestsToChannelsGracefully(t *testing.T) {
 			mock.AnythingOfType("string"),
 			mock.AnythingOfType("string"),
 			mock.AnythingOfType("[]uint8"),
-			[]string{"idontexist@mattermost.com"},
+			[]string{"idontexist@example.net"},
 			"",
 			"",
 			true,
@@ -2513,7 +2513,7 @@ func TestInviteGuestsToChannelsGracefully(t *testing.T) {
 		th.App.Srv().EmailService = &emailServiceMock
 
 		res, err := th.App.InviteGuestsToChannelsGracefully(th.Context, th.BasicTeam.Id, &model.GuestsInvite{
-			Emails:   []string{"idontexist@mattermost.com"},
+			Emails:   []string{"idontexist@example.net"},
 			Channels: []string{th.BasicChannel.Id},
 		}, th.BasicUser.Id, false)
 		require.Nil(t, err)
@@ -2530,7 +2530,7 @@ func TestInviteGuestsToChannelsGracefully(t *testing.T) {
 			mock.AnythingOfType("string"),
 			mock.AnythingOfType("string"),
 			mock.AnythingOfType("[]uint8"),
-			[]string{"idontexist@mattermost.com"},
+			[]string{"idontexist@example.net"},
 			"",
 			"",
 			true,
@@ -2542,7 +2542,7 @@ func TestInviteGuestsToChannelsGracefully(t *testing.T) {
 		th.App.Srv().EmailService = &emailServiceMock
 
 		res, err := th.App.InviteGuestsToChannelsGracefully(th.Context, th.BasicTeam.Id, &model.GuestsInvite{
-			Emails:   []string{"idontexist@mattermost.com"},
+			Emails:   []string{"idontexist@example.net"},
 			Channels: []string{th.BasicChannel.Id},
 		}, th.BasicUser.Id, false)
 

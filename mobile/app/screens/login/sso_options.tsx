@@ -19,14 +19,12 @@ type SsoInfo = {
 
 type Props = {
     goToSso: (ssoType: string) => void;
-    intuneAuthService?: string;
-    isIntuneEnabled?: boolean;
     ssoOnly: boolean;
     ssoOptions: SsoWithOptions;
     theme: Theme;
 }
 
-const SsoOptions = ({goToSso, intuneAuthService, isIntuneEnabled, ssoOnly, ssoOptions, theme}: Props) => {
+const SsoOptions = ({goToSso, ssoOnly, ssoOptions, theme}: Props) => {
     const {formatMessage} = useIntl();
 
     const getSsoButtonOptions = ((ssoType: string): SsoInfo => {
@@ -35,11 +33,7 @@ const SsoOptions = ({goToSso, intuneAuthService, isIntuneEnabled, ssoOnly, ssoOp
         switch (ssoType) {
             case Sso.SAML:
                 sso.text = options.text || formatMessage({id: 'mobile.login_options.saml', defaultMessage: 'SAML'});
-                if (isIntuneEnabled && intuneAuthService?.toLocaleLowerCase() === ssoType.toLocaleLowerCase()) {
-                    sso.imageSrc = require('@assets/images/Icon_EntraID.png');
-                } else {
-                    sso.compassIcon = 'lock';
-                }
+                sso.compassIcon = 'lock';
                 break;
             case Sso.GITLAB:
                 sso.text = formatMessage({id: 'mobile.login_options.gitlab', defaultMessage: 'GitLab'});

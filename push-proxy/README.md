@@ -1,7 +1,5 @@
 # Orlu Push Proxy ![CircleCI branch](https://img.shields.io/circleci/project/github/orlu/orlu-push-proxy/master.svg)
 
-See https://developers.mattermost.com/contribute/mobile/push-notifications/service/
-
 ## VoIP push notifications (iOS Calls)
 
 The proxy delivers PushKit / VoIP pushes for iOS calls. Dispatch is driven by the `transport` field on the incoming notification: when `transport=voip`, the proxy emits a VoIP-shaped APNs request (`apns-push-type: voip`, topic `<ApplePushTopic>.voip`, minimal payload) using the existing `apple_rn` / `apple_rnbeta` `ApplePushSettings` entry indicated by the message's `platform`. No extra configuration block is required; the same APNs key is reused for both standard and VoIP pushes.

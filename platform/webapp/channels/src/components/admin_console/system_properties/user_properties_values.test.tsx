@@ -262,7 +262,7 @@ describe('UserPropertyValues', () => {
             attrs: {
                 ...baseField.attrs,
                 owners: [
-                    {id: 'com.mattermost.scim', type: 'plugin' as const, scopes: ['entra']},
+                    {id: 'com.example.scim', type: 'plugin' as const, scopes: ['entra']},
                 ],
             },
         };
@@ -270,8 +270,8 @@ describe('UserPropertyValues', () => {
         renderComponent(ownedField);
 
         expect(screen.getByText(/Synced with:/)).toBeInTheDocument();
-        expect(screen.getByTestId(`user-property-field-values__owner-${ownedField.name}-com.mattermost.scim`)).toBeInTheDocument();
-        expect(screen.getByText('com.mattermost.scim: entra')).toBeInTheDocument();
+        expect(screen.getByTestId(`user-property-field-values__owner-${ownedField.name}-com.example.scim`)).toBeInTheDocument();
+        expect(screen.getByText('com.example.scim: entra')).toBeInTheDocument();
 
         // Options remain visible and editable for owner-managed select fields.
         expect(screen.getByText('Option 1')).toBeInTheDocument();
@@ -287,7 +287,7 @@ describe('UserPropertyValues', () => {
                 ...baseField.attrs,
                 options: undefined,
                 owners: [
-                    {id: 'com.mattermost.scim', type: 'plugin' as const, scopes: ['entra']},
+                    {id: 'com.example.scim', type: 'plugin' as const, scopes: ['entra']},
                 ],
             },
         };
@@ -295,7 +295,7 @@ describe('UserPropertyValues', () => {
         renderComponent(ownedTextField);
 
         expect(screen.getByText(/Synced with:/)).toBeInTheDocument();
-        expect(screen.getByText('com.mattermost.scim: entra')).toBeInTheDocument();
+        expect(screen.getByText('com.example.scim: entra')).toBeInTheDocument();
         expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
         expect(screen.queryByText('-')).not.toBeInTheDocument();
     });
@@ -321,7 +321,7 @@ describe('UserPropertyValues', () => {
             attrs: {
                 ...baseField.attrs,
                 owners: [
-                    {id: 'com.mattermost.scim', type: 'plugin' as const, scopes: ['entra']},
+                    {id: 'com.example.scim', type: 'plugin' as const, scopes: ['entra']},
                 ],
             },
         };

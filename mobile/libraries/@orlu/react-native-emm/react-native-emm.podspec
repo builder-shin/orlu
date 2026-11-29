@@ -11,7 +11,7 @@ Pod::Spec.new do |s|
   s.authors      = package["author"]
 
   s.platforms    = { :ios => "12.4" }
-  s.source       = { :git => "https://github.com/mattermost/react-native-emm.git", :tag => "#{s.version}" }
+  s.source       = { :git => ".git", :tag => "#{s.version}" }
   s.swift_version = '5.0'
 
   

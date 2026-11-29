@@ -1,14 +1,17 @@
+# Pass FIPS-capable glibc/openssl dev and runtime images with --build-arg (no default).
+ARG BUILD_IMAGE
+ARG BASE_IMAGE
+
 # First stage - FIPS dev image with dependencies for building
-FROM cgr.dev/mattermost.com/glibc-openssl-fips:16-dev@sha256:42eb797b1a025197e6501e1116fb45391b6b8990f6910569594d08fb411c9e47 AS builder
+FROM ${BUILD_IMAGE} AS builder
 # Setting bash as our shell, and enabling pipefail option
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Build Arguments
 ARG PUID=2000
 ARG PGID=2000
-# ORLU_PACKAGE build arguments controls which version of mattermost to install, defaults to latest stable enterprise
-# e.g. https://releases.mattermost.com/9.7.1/mattermost-9.7.1-linux-amd64.tar.gz
-ARG ORLU_PACKAGE="https://latest.mattermost.com/mattermost-enterprise-linux"
+# ORLU_PACKAGE build argument is the URL of the orlu release tarball to install (required, no default)
+ARG ORLU_PACKAGE
 
 # Install needed packages and indirect dependencies
 USER 0:0
@@ -21,26 +24,26 @@ RUN apk add \
   poppler-utils \
   tzdata
 
-# Set mattermost group/user and download Mattermost
-RUN mkdir -p /mattermost/data /mattermost/plugins /mattermost/client/plugins \
-  && addgroup -g ${PGID} mattermost \
-  && adduser -D -u ${PUID} -G mattermost -g "" -s /bin/sh -h /mattermost mattermost \
+# Set orlu group/user and download orlu
+RUN mkdir -p /orlu/data /orlu/plugins /orlu/client/plugins \
+  && addgroup -g ${PGID} orlu \
+  && adduser -D -u ${PUID} -G orlu -g "" -s /bin/sh -h /orlu orlu \
   && curl -L $ORLU_PACKAGE | tar -xvz \
-  && chown -R mattermost:mattermost /mattermost /mattermost/data /mattermost/plugins /mattermost/client/plugins
+  && chown -R orlu:orlu /orlu /orlu/data /orlu/plugins /orlu/client/plugins
 
 # Create PostgreSQL client SSL directory structure for ssl_mode=require
-RUN mkdir -p /mattermost/.postgresql \
-  && chmod 700 /mattermost/.postgresql
+RUN mkdir -p /orlu/.postgresql \
+  && chmod 700 /orlu/.postgresql
 
 # Create /var/tmp directory needed for local socket files
 RUN mkdir -p /var/tmp \
   && chmod 755 /var/tmp
 
 # Final stage using FIPS runtime image
-FROM cgr.dev/mattermost.com/glibc-openssl-fips:16@sha256:0718ac97b4bec26e964019772743cec8c52c6e14208e14c2e978f395998b19aa
+FROM ${BASE_IMAGE}
 
 # Some ENV variables
-ENV PATH="/mattermost/bin:${PATH}"
+ENV PATH="/orlu/bin:${PATH}"
 ENV ORLU_SERVICESETTINGS_ENABLELOCALMODE="true"
 ENV ORLU_INSTALL_TYPE="docker"
 
@@ -64,10 +67,10 @@ COPY --from=builder /usr/lib/libpng16.so* /usr/lib/
 COPY --from=builder /usr/lib/libwv.so* /usr/lib/
 COPY --from=builder /usr/lib/libfontconfig.so* /usr/lib/
 
-# Copy mattermost from builder stage
-COPY --from=builder --chown=2000:2000 /mattermost /mattermost
+# Copy orlu from builder stage
+COPY --from=builder --chown=2000:2000 /orlu /orlu
 
-# Copy group and passwd files including mattermost user
+# Copy group and passwd files including orlu user
 COPY --from=builder /etc/passwd /etc/passwd
 COPY --from=builder /etc/group /etc/group
 
@@ -75,17 +78,17 @@ COPY --from=builder /etc/group /etc/group
 COPY --from=builder --chown=2000:2000 /var/tmp /var/tmp
 
 # We should refrain from running as privileged user
-USER mattermost
+USER orlu
 
 # Healthcheck to make sure container is ready - using orluctl instead of curl for distroless compatibility
 HEALTHCHECK --interval=30s --timeout=10s \
-  CMD ["/mattermost/bin/orluctl", "system", "status", "--local"]
+  CMD ["/orlu/bin/orluctl", "system", "status", "--local"]
 
 # Configure entrypoint and command with proper permissions
-WORKDIR /mattermost
-CMD ["/mattermost/bin/mattermost"]
+WORKDIR /orlu
+CMD ["/orlu/bin/orlu"]
 
 EXPOSE 8065 8067 8074
 
 # Declare volumes for mount point directories
-VOLUME ["/mattermost/data", "/mattermost/logs", "/mattermost/config", "/mattermost/plugins", "/mattermost/client/plugins"]
+VOLUME ["/orlu/data", "/orlu/logs", "/orlu/config", "/orlu/plugins", "/orlu/client/plugins"]

@@ -80,7 +80,6 @@ const FindingDetail = ({id, finding, now, hidden}: Props) => {
                     {finding.docs_url && (
                         <ExternalLink
                             href={finding.docs_url}
-                            location='health_dashboard_finding_detail'
                             className='HealthFinding__link'
                         >
                             <span className='HealthFinding__linkIcon'>

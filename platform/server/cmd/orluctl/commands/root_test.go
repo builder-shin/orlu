@@ -27,10 +27,9 @@ func TestRootRecover(t *testing.T) {
 	printPanic("some panic")
 
 	lines := printer.GetErrorLines()
-	assert.Equal(t, "Uh oh! Something unexpected happened :( Would you mind reporting it?", lines[0])
-	assert.True(t, strings.HasPrefix(lines[1], "https://github.com/mattermost/mattermost/issues/new?body="))
-	assert.Equal(t, "some panic", lines[2])
-	assert.True(t, strings.HasPrefix(lines[3], "goroutine "))
+	assert.Equal(t, "Uh oh! Something unexpected happened :(", lines[0])
+	assert.Equal(t, "some panic", lines[1])
+	assert.True(t, strings.HasPrefix(lines[2], "goroutine "))
 }
 
 func (s *OrluctlUnitTestSuite) TestArgumentsHaveWhitespaceTrimmed() {

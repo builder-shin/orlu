@@ -33,13 +33,12 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
 - 반영 후 위 표의 기준 버전을 갱신한다.
 - upstream 반영 PR은 **squash 말고 merge commit으로** 머지한다. squash하면 subtree 메타데이터가 끊겨 다음 업데이트가 깨진다.
 - 서버, 웹, 모바일, 데스크톱은 서로 호환되는 버전 조합으로 맞춰 올린다.
-- 반영 후 `python3 scripts/rebrand.py`를 다시 실행한다(아래 "브랜딩" 참고). 번역 JSON에서 충돌이 나면 upstream 쪽을 받고 스크립트를 다시 돌리면 된다.
 
 ## 브랜딩 (Orlu → orlu)
 
 화면에 보이는 이름은 모두 `orlu`다.
 
-- 번역 문구와 소스의 기본 문구(`defaultMessage`, `localizeMessage`)는 [`scripts/rebrand.py`](scripts/rebrand.py)가 바꾼다. 다시 실행해도 안전하고, 새로 들어온 문구만 바뀐다.
+- 번역 문구와 소스의 기본 문구(`defaultMessage`, `localizeMessage`)는 모두 orlu로 바꿨다. `python3 scripts/check_ko_i18n.py`로 한국어 번역의 빠진 키와 표현을 확인한다.
 - 데스크톱 앱은 서버 주소를 묻지 않고 `https://orlu.beginbuddy.com`에 바로 연결한다(`desktop/src/common/config/buildConfig.ts`의 `defaultServers`). 서버 추가·편집 메뉴는 껐다(`enableServerManagement: false`). 서버 주소가 바뀌면 이 값을 고치고 앱을 다시 빌드한다.
 - 모바일 앱도 처음 켜면 서버 주소를 묻지 않고 `https://orlu.beginbuddy.com` 로그인 화면으로 간다(`mobile/assets/base/config.json`의 `DefaultServerUrl`, `DefaultServerName`, `AutoSelectServerUrl`). 서버 주소가 바뀌면 이 값을 고치고 앱을 다시 빌드한다.
 - 그 밖의 화면 문구는 손으로 고쳤다: 하드코딩된 사이트 이름 기본값, 저작권 줄, 로그인/로딩 화면 로고, 파비콘·앱 아이콘·메일 로고 이미지(임시로 글자 'orlu'), 서버 기본 사이트 이름(`TeamSettingsDefaultSiteName`), 데스크톱·모바일 앱 표시 이름. upstream 반영 때 이 줄들이 충돌하면 orlu 쪽을 유지한다.

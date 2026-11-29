@@ -95,7 +95,7 @@ describe('Server Login - Edit Server Preauth Secret', () => {
     });
 
     // NOT COVERED HERE, deliberately:
-    // - Rejecting a wrong secret: the default e2e server is a plain Mattermost with no pre-auth
+    // - Rejecting a wrong secret: the default e2e server is a plain orlu server with no pre-auth
     //   proxy, so it ignores the header and any value validates as good (manual / proxy only).
     // - Asserting the stored value round-trips into the field: it is secureTextEntry, so the
     //   value is masked and not readable through the accessibility tree.

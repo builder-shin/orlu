@@ -31,8 +31,8 @@ describe('Customization', () => {
         cy.findByTestId('TeamSettings.SiteNamelabel').scrollIntoView().should('be.visible').and('have.text', 'Site Name:');
 
         // # Update both Site Name and Description to store test values
-        const siteName = 'Mattermost_Text';
-        const siteDescription = 'This is a testing Mattermost site';
+        const siteName = 'Orlu_Text';
+        const siteDescription = 'This is a testing Orlu site';
         cy.findByTestId('TeamSettings.SiteNameinput').clear().type(siteName);
         cy.findByTestId('TeamSettings.CustomDescriptionTextinput').clear().type(siteDescription);
 
@@ -64,7 +64,7 @@ describe('Customization', () => {
         // # Exit settings
         cy.visit('/');
 
-        // # Open About Mattermost menu option
+        // # Open About Orlu menu option
         cy.uiOpenSwitchProductMenu(`About ${siteName}`);
 
         // * Verify in the about modal that the new site name is being shown
@@ -75,8 +75,8 @@ describe('Customization', () => {
         // * Verify that setting is visible and matches text content
         cy.findByTestId('TeamSettings.SiteNamelabel').scrollIntoView().should('be.visible').and('have.text', 'Site Name:');
 
-        // Character limit is 30, and Mattermost is exactly 10 characters long
-        const siteName = 'Mattermost'.repeat(3);
+        // Character limit is 30, and OrluOrluOr is exactly 10 characters long
+        const siteName = 'OrluOrluOr'.repeat(3);
 
         // # Type the maximum amount of characters and then some more
         cy.findByTestId('TeamSettings.SiteNameinput').clear().type(siteName + 'something else');
@@ -200,7 +200,7 @@ describe('Customization', () => {
 **This has been bolded**
 ~~This has been strikethrough~~
 *This has been italicized*
-[This is a link to mattermost.com](https://mattermost.com)
+[This is a link to example.com](https://example.com)
 \`This is inline code\``;
 
         // # Update custom brand text
@@ -237,7 +237,7 @@ describe('Customization', () => {
                 cy.get('em').should('be.visible').and('have.text', 'This has been italicized');
 
                 // * Ensure the link has been rendered
-                cy.get('a.markdown__link').should('be.visible').and('have.text', 'This is a link to mattermost.com').and('have.attr', 'href', 'https://mattermost.com');
+                cy.get('a.markdown__link').should('be.visible').and('have.text', 'This is a link to example.com').and('have.attr', 'href', 'https://example.com');
 
                 // * Ensure the inline code has been rendered
                 cy.get('.codespan__pre-wrap').should('be.visible').and('have.text', 'This is inline code');
@@ -254,7 +254,7 @@ describe('Customization', () => {
         cy.findByTestId('TeamSettings.SiteNamelabel').scrollIntoView().should('be.visible').and('have.text', 'Site Name:');
 
         // # Update both Site Name and Description to store default or empty values
-        const siteName = 'Mattermost';
+        const siteName = 'Orlu';
         cy.findByTestId('TeamSettings.SiteNameinput').clear().type(siteName);
         cy.findByTestId('TeamSettings.CustomDescriptionTextinput').clear();
 

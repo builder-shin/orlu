@@ -567,10 +567,10 @@ func TestIsValidWebAuthRedirectURL(t *testing.T) {
 	t.Run("Valid redirect URL with path", func(t *testing.T) {
 		config := &model.Config{
 			ServiceSettings: model.ServiceSettings{
-				SiteURL: new("https://example.com/mattermost"),
+				SiteURL: new("https://example.com/orlu"),
 			},
 		}
-		redirectURL := "https://example.com/mattermost/oauth/callback"
+		redirectURL := "https://example.com/orlu/oauth/callback"
 
 		err := ValidateWebAuthRedirectUrl(config, redirectURL)
 		require.NoError(t, err)
@@ -603,10 +603,10 @@ func TestIsValidWebAuthRedirectURL(t *testing.T) {
 	t.Run("Invalid redirect URL with @ symbol in host", func(t *testing.T) {
 		config := &model.Config{
 			ServiceSettings: model.ServiceSettings{
-				SiteURL: new("https://qa-release.test.mattermost.cloud"),
+				SiteURL: new("https://qa-release.test.example.cloud"),
 			},
 		}
-		redirectURL := "https://qa-release.test.mattermost.cloud@example.com/oauth/callback"
+		redirectURL := "https://qa-release.test.example.cloud@example.com/oauth/callback"
 
 		err := ValidateWebAuthRedirectUrl(config, redirectURL)
 		require.Error(t, err)

@@ -37,15 +37,15 @@ describe('merge-jest-results-for-tsio', () => {
     it('should strip absolute paths against an explicit repo root', () => {
         assert.equal(
             relativizeDetoxPath(
-                '/home/runner/work/mattermost-mobile/mattermost-mobile/e2e/detox/test/foo.e2e.ts',
-                {repoRoot: '/home/runner/work/mattermost-mobile/mattermost-mobile'},
+                '/home/runner/work/orlu/orlu/e2e/detox/test/foo.e2e.ts',
+                {repoRoot: '/home/runner/work/orlu/orlu'},
             ),
             'e2e/detox/test/foo.e2e.ts',
         );
         assert.equal(
             relativizeDetoxPath(
-                '/home/runner/work/mattermost-mobile/mattermost-mobile/detox/e2e/test/foo.e2e.ts',
-                {repoRoot: '/home/runner/work/mattermost-mobile/mattermost-mobile'},
+                '/home/runner/work/orlu/orlu/detox/e2e/test/foo.e2e.ts',
+                {repoRoot: '/home/runner/work/orlu/orlu'},
             ),
             'detox/e2e/test/foo.e2e.ts',
         );
@@ -54,7 +54,7 @@ describe('merge-jest-results-for-tsio', () => {
     it('should fall back to GitHub Actions /work/<repo>/<repo>/ stripping', () => {
         assert.equal(
             relativizeDetoxPath(
-                '/home/runner/work/mattermost-mobile/mattermost-mobile/e2e/detox/test/foo.e2e.ts',
+                '/home/runner/work/orlu/orlu/e2e/detox/test/foo.e2e.ts',
                 {repoRoot: '/tmp/not-the-root'},
             ),
             'e2e/detox/test/foo.e2e.ts',

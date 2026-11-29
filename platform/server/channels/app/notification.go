@@ -29,16 +29,6 @@ func (a *App) canSendPushNotifications() bool {
 		return false
 	}
 
-	pushServer := *a.Config().EmailSettings.PushNotificationServer
-	if model.IsMHPNSEndpoint(pushServer) && !a.Srv().License().HasMHPNS() {
-		a.Log().LogM(mlog.MlvlNotificationWarn, "Push notifications are disabled - license missing",
-			mlog.String("status", model.NotificationStatusNotSent),
-			mlog.String("reason", "push_disabled_license"),
-		)
-		mlog.Warn("Push notifications have been disabled. Update your license or go to System Console > Environment > Push Notification Server to use a different server")
-		return false
-	}
-
 	return true
 }
 

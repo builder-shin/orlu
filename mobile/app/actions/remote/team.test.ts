@@ -190,7 +190,7 @@ describe('teamMember', () => {
     it('sendEmailInvitesToTeam - base case', async () => {
         await operator.handleTeam({teams: [team], prepareRecordsOnly: false});
 
-        const result = await sendEmailInvitesToTeam(serverUrl, teamId, ['user1@mattermost.com']) as {members: TeamInviteWithError[]};
+        const result = await sendEmailInvitesToTeam(serverUrl, teamId, ['user1@example.com']) as {members: TeamInviteWithError[]};
         expect(result).toBeDefined();
         expect(result.members).toBeDefined();
     });

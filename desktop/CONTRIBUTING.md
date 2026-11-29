@@ -1,7 +1,5 @@
 # Contributing Guidelines
-Thank you for your interest in contributing! Please see the guidelines below before contributing and [join our "Developers: Desktop App" community channel](https://community.mattermost.com/core/channels/desktop-app) to ask questions from community members and the Orlu Desktop team.
-
-You can also visit our [developer guide](https://developers.mattermost.com/contribute/desktop/) to learn more information about how to set up your environment, as well as develop and test changes to the Desktop App.
+Thank you for your interest in contributing! Please see the guidelines below before contributing.
 
 ## Issue
 We really appreciate your feedback on the Desktop App. We ask that you go through a few steps before filing an issue.
@@ -10,7 +8,7 @@ We really appreciate your feedback on the Desktop App. We ask that you go throug
 Orlu Desktop is based on Electron, which integrates the Chrome engine within a standalone application.
 If the problem you encounter can be reproduced on web browsers, it may be an issue with Orlu server (or Chrome).
 
-If this is the case, please create an issue in the [orlu-server](https://github.com/mattermost/mattermost-server) or [orlu-webapp](https://github.com/mattermost/mattermost-webapp) repositories.
+If this is the case, please report it against the Orlu server or webapp instead.
 
 ### Try "Clear Cache and Reload"
 Sometimes issues can be resolved simply by refreshing your Orlu server within the app.  
@@ -25,15 +23,8 @@ If the issue still persists, please provide detailed information to help us to u
 * Operating System
 * Orlu Server version
 
-## Feature idea
-If you have an idea for a new feature, we'd love to hear about it!  
-Please let us know in the Orlu Community server by making a post in the [Feature Proposals](https://community-daily.mattermost.com/core/channels/feature-ideas) channel.
-
 ## Pull request
 If you are interested in working on an issue, we would very much appreciate your help!
-
-We have a list of issues marked as [Help Wanted](https://mattermost.com/pl/help-wanted-desktop) that are available to be worked on.  
-If you'd like to take on an issue, simply comment on the issue and one of the Core Contributors will assign it to you.
 
 Once your change is ready, please make sure you perform the following tasks before submitting a pull request:
 1. Make sure that the PR passes all automated checks. You can do this by running the following commands:
@@ -43,4 +34,3 @@ npm run check-types
 npm run test
 ```
 2. If you are fixing a bug, consider writing a unit test for the change so that the issue does not resurface. If you are adding a new feature, consider additionally writing end-to-end (E2E) tests to thoroughly test the changes.
-3. Please complete the [Orlu CLA](https://mattermost.com/contribute/) prior to submitting a PR.

@@ -3,7 +3,7 @@
 
 package model
 
-// AppError is a mock of Mattermost's AppError type for testing
+// AppError is a mock of orlu's AppError type for testing
 type AppError struct {
 	Id            string
 	Message       string

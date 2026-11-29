@@ -42,7 +42,7 @@ async function setupModeFlipScenario(pw: any): Promise<ModeFlipScenario> {
         const uid = `${suffix}u${idx}`;
         const user = await adminClient.createUser(
             {
-                email: `testuser${uid}@sample.mattermost.com`,
+                email: `testuser${uid}@sample.orlu.example.com`,
                 username: `testuser${uid}`,
                 password: newTestPassword(),
             } as any,
@@ -427,7 +427,7 @@ test.describe('Team Settings Modal - Access Tab - Discoverability', {tag: ['@aba
 
         const mkt = await adminClient.createUser(
             {
-                email: `testuser${suffix}mkt@sample.mattermost.com`,
+                email: `testuser${suffix}mkt@sample.orlu.example.com`,
                 username: `testuser${suffix}mkt`,
                 password: newTestPassword(),
             } as any,

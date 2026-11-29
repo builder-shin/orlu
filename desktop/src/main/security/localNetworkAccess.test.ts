@@ -111,7 +111,7 @@ describe('main/security/localNetworkAccess', () => {
 
         it('allows public http targets and non-filtered protocols', async () => {
             const lookup = jest.fn().mockResolvedValue([{address: '8.8.8.8'}]);
-            await expect(localNetworkAccessManager.shouldBlockLocalNetworkRequest('https://mattermost.com', [], lookup)).resolves.toBe(false);
+            await expect(localNetworkAccessManager.shouldBlockLocalNetworkRequest('https://example.com', [], lookup)).resolves.toBe(false);
             await expect(localNetworkAccessManager.shouldBlockLocalNetworkRequest('file:///etc/hosts', [], lookup)).resolves.toBe(false);
         });
 
@@ -201,7 +201,7 @@ describe('main/security/localNetworkAccess', () => {
             const lookup = jest.fn().mockResolvedValue([{address: '8.8.8.8'}]);
             await expect(localNetworkAccessManager.shouldCancelLocalNetworkRequest(
                 {
-                    url: 'https://mattermost.com',
+                    url: 'https://example.com',
                 },
                 lookup,
             )).resolves.toBe(false);

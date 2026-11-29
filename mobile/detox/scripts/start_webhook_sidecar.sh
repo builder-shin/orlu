@@ -1,7 +1,7 @@
 #!/bin/bash
 # Start the Detox mm_blocks webhook sidecar with a *public* base URL.
 #
-# Mattermost cloud must call back into the runner. trycloudflare.com quick tunnels
+# The test server must call back into the runner. trycloudflare.com quick tunnels
 # are the historical default and are DNS-flaky — unbounded DNS retries there have
 # stalled a shard long enough to skip its tests — so prefer a stable ingress when
 # one is configured.
@@ -22,10 +22,10 @@ set -uo pipefail
 
 detox_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cloudflared="${RUNNER_TEMP:-/tmp}/cloudflared"
-webhook_log="${RUNNER_TEMP:-/tmp}/mattermost-webhook-sidecar.log"
-tunnel_log="${RUNNER_TEMP:-/tmp}/mattermost-webhook-tunnel.log"
-pid_file="${RUNNER_TEMP:-/tmp}/mattermost-webhook-sidecar.pid"
-tunnel_pid_file="${RUNNER_TEMP:-/tmp}/mattermost-webhook-tunnel.pid"
+webhook_log="${RUNNER_TEMP:-/tmp}/orlu-webhook-sidecar.log"
+tunnel_log="${RUNNER_TEMP:-/tmp}/orlu-webhook-tunnel.log"
+pid_file="${RUNNER_TEMP:-/tmp}/orlu-webhook-sidecar.pid"
+tunnel_pid_file="${RUNNER_TEMP:-/tmp}/orlu-webhook-tunnel.pid"
 
 CURL_CONNECT_TIMEOUT="${WEBHOOK_CURL_CONNECT_TIMEOUT:-5}"
 CURL_MAX_TIME="${WEBHOOK_CURL_MAX_TIME:-10}"
@@ -48,7 +48,7 @@ curl_quick() {
 mark_ready() {
     local url="$1"
     # stable=true only for WEBHOOK_PUBLIC_BASE_URL / named tunnel. trycloudflare
-    # passes curl health but Mattermost→tunnel callbacks hang.
+    # passes curl health but server→tunnel callbacks hang.
     local callbacks_reachable="${2:-true}"
     if [[ -n "${GITHUB_ENV:-}" ]]; then
         {

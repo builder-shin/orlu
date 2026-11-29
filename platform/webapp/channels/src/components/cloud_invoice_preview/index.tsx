@@ -58,7 +58,6 @@ function CloudInvoicePreview(props: Props) {
                             downloadLink: (msg) => (
                                 <ExternalLink
                                     href={props.url || ''}
-                                    location='cloud_invoice_preview'
                                 >
                                     {msg}
                                 </ExternalLink>),

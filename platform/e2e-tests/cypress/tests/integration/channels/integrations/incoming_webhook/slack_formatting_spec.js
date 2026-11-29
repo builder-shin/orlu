@@ -73,7 +73,7 @@ describe('Incoming webhook', () => {
 
         it('second payload', () => {
             const search = id + '-2';
-            const payload = {channel: 'off-topic', text: search, username: 'new_username', attachments: [{fallback: 'fallback text', image_url: imageUrl}], icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png'};
+            const payload = {channel: 'off-topic', text: search, username: 'new_username', attachments: [{fallback: 'fallback text', image_url: imageUrl}], icon_url: 'https://example.com/icon.png'};
 
             cy.postIncomingWebhook({url: incomingWebhook.url, data: payload});
             cy.visit(offTopicLink);
@@ -133,7 +133,7 @@ describe('Incoming webhook', () => {
             channel: testChannel.name,
             username: 'new_username',
             text,
-            icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
+            icon_url: 'https://example.com/icon.png',
         };
 
         cy.postIncomingWebhook({url: incomingWebhook.url, data: payload});

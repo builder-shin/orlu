@@ -1478,7 +1478,7 @@ func (s *Server) doReportUserCountForCloudSubscriptionJob() {
 func (s *Server) doLicenseExpirationCheck() {
 	s.LoadLicense()
 
-	// This takes care of a rare edge case reported here https://mattermost.atlassian.net/browse/MM-40962
+	// This takes care of a rare edge case
 	// To reproduce that case locally, attach a license to a server that was started with enterprise enabled
 	// Then restart using BUILD_ENTERPRISE=false make restart-server to enter Team Edition
 	if model.BuildEnterpriseReady != "true" {
@@ -1769,7 +1769,7 @@ func (s *Server) initJobs() {
 	s.platform.Jobs = s.Jobs
 }
 
-// ServerId returns the unique identifier for an installation of Mattermost servers.
+// ServerId returns the unique identifier for an installation of orlu servers.
 //
 // It is also known as the "telemetry id" or the "diagnostic id". Once generated
 // on first start, the value is persisted to the database and should remain static

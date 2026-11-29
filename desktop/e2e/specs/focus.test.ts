@@ -219,10 +219,10 @@ test.describe('focus', () => {
             await firstServer.fill('#post_textbox', '');
 
             // Make sure you can just start typing and it'll go in the post textbox
-            await firstServer.fill('#post_textbox', 'Mattermost');
+            await firstServer.fill('#post_textbox', 'Orlu');
 
             const textboxString = await firstServer.inputValue('#post_textbox');
-            expect(textboxString).toBe('Mattermost');
+            expect(textboxString).toBe('Orlu');
         });
 
         test('MM-T1316 should return focus to the message box when closing the Add Server modal', {tag: ['@P2', '@all']}, async () => {
@@ -239,10 +239,10 @@ test.describe('focus', () => {
             await firstServer.fill('#post_textbox', '');
 
             // Make sure you can just start typing and it'll go in the post textbox
-            await firstServer.fill('#post_textbox', 'Mattermost');
+            await firstServer.fill('#post_textbox', 'Orlu');
 
             const textboxString = await firstServer.inputValue('#post_textbox');
-            expect(textboxString).toBe('Mattermost');
+            expect(textboxString).toBe('Orlu');
         });
 
         test('MM-T1317 should return focus to the focused box when switching servers', {tag: ['@P2', '@all']}, async () => {
@@ -260,10 +260,10 @@ test.describe('focus', () => {
             await firstServer.fill('#post_textbox', '');
 
             // Make sure you can just start typing and it'll go in the post textbox
-            await firstServer.fill('#post_textbox', 'Mattermost');
+            await firstServer.fill('#post_textbox', 'Orlu');
 
             const textboxString = await firstServer.inputValue('#post_textbox');
-            expect(textboxString).toBe('Mattermost');
+            expect(textboxString).toBe('Orlu');
 
             await switchToServer(electronApp, 'community');
             const isLoginFocused = await secondServer.$eval('#input_loginId', (el) => el === document.activeElement);

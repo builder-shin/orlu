@@ -8,7 +8,7 @@ import {getFullErrorMessage} from '@utils/errors';
 import {logDebug, logWarning} from '@utils/log';
 
 /**
- * MM-70605 (https://mattermost.atlassian.net/browse/MM-70605): adopts the legacy shared pre-auth secret
+ * MM-70605 (MM-70605): adopts the legacy shared pre-auth secret
  * into the per-server entry only when exactly one server row exists (active or inactive); otherwise discards it.
  * If the JS share bundle ever runs on iOS this must be gated to the main app (legacy lookup falls back to the running bundle identifier).
  */

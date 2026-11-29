@@ -957,7 +957,7 @@ func TestFileSettingsExportDriverNameIsValid(t *testing.T) {
 			cfg.SetDefaults()
 			cfg.FileSettings.ExportDriverName = NewPointer(driverName)
 			if driverName == ImageDriverAzure {
-				cfg.FileSettings.ExportAzureStorageAccount = NewPointer("acmemattermost")
+				cfg.FileSettings.ExportAzureStorageAccount = NewPointer("acmeorlu")
 			}
 
 			require.Nil(t, cfg.FileSettings.isValid())
@@ -1104,7 +1104,7 @@ func TestFileSettingsAzureStorageAccountValidation(t *testing.T) {
 					cfg.SetDefaults()
 					variant.driver(cfg, NewPointer(ImageDriverAzure))
 					variant.cloud(cfg, NewPointer(cloud))
-					variant.account(cfg, NewPointer("acmemattermost"))
+					variant.account(cfg, NewPointer("acmeorlu"))
 
 					err := cfg.FileSettings.isValid()
 					require.Nil(t, err)
@@ -1515,7 +1515,7 @@ func TestMessageExportSettingsIsValidGlobalRelaySettingsInvalidCustomerType(t *t
 		BatchSize:           new(100),
 		GlobalRelaySettings: &GlobalRelayMessageExportSettings{
 			CustomerType: new("Invalid"),
-			EmailAddress: new("valid@mattermost.com"),
+			EmailAddress: new("valid@example.net"),
 			SMTPUsername: new("SomeUsername"),
 			SMTPPassword: new("SomePassword"),
 		},
@@ -1529,7 +1529,7 @@ func TestMessageExportSettingsIsValidGlobalRelaySettingsInvalidCustomerType(t *t
 func customRelaySettings(name, value string) *GlobalRelayMessageExportSettings {
 	return &GlobalRelayMessageExportSettings{
 		CustomerType:         new(GlobalrelayCustomerTypeCustom),
-		EmailAddress:         new("valid@mattermost.com"),
+		EmailAddress:         new("valid@example.net"),
 		SMTPUsername:         new("SomeUsername"),
 		SMTPPassword:         new("SomePassword"),
 		CustomSMTPServerName: new("feeds.example.com"),
@@ -1590,7 +1590,7 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"Missing smtp username",
 			&GlobalRelayMessageExportSettings{
 				CustomerType: new(GlobalrelayCustomerTypeA10),
-				EmailAddress: new("valid@mattermost.com"),
+				EmailAddress: new("valid@example.net"),
 				SMTPPassword: new("SomePassword"),
 			},
 			false,
@@ -1600,7 +1600,7 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"Invalid smtp username",
 			&GlobalRelayMessageExportSettings{
 				CustomerType: new(GlobalrelayCustomerTypeA10),
-				EmailAddress: new("valid@mattermost.com"),
+				EmailAddress: new("valid@example.net"),
 				SMTPUsername: new(""),
 				SMTPPassword: new("SomePassword"),
 			},
@@ -1611,7 +1611,7 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"Invalid smtp password",
 			&GlobalRelayMessageExportSettings{
 				CustomerType: new(GlobalrelayCustomerTypeA10),
-				EmailAddress: new("valid@mattermost.com"),
+				EmailAddress: new("valid@example.net"),
 				SMTPUsername: new("SomeUsername"),
 				SMTPPassword: new(""),
 			},
@@ -1622,7 +1622,7 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"Valid data",
 			&GlobalRelayMessageExportSettings{
 				CustomerType: new(GlobalrelayCustomerTypeA9),
-				EmailAddress: new("valid@mattermost.com"),
+				EmailAddress: new("valid@example.net"),
 				SMTPUsername: new("SomeUsername"),
 				SMTPPassword: new("SomePassword"),
 			},
@@ -1633,7 +1633,7 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"A9 with only custom header name set is ignored",
 			&GlobalRelayMessageExportSettings{
 				CustomerType:     new(GlobalrelayCustomerTypeA9),
-				EmailAddress:     new("valid@mattermost.com"),
+				EmailAddress:     new("valid@example.net"),
 				SMTPUsername:     new("SomeUsername"),
 				SMTPPassword:     new("SomePassword"),
 				CustomHeaderName: new("X-Custom"),
@@ -1721,7 +1721,7 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 		},
 		{
 			"Custom header name reserved: X-GlobalRelay-MsgType",
-			customRelaySettings(GlobalRelayMsgTypeHeader, "NotMattermost"),
+			customRelaySettings(GlobalRelayMsgTypeHeader, "Notorlu"),
 			false,
 			"model.config.is_valid.message_export.global_relay.custom_header_reserved.app_error",
 		},
@@ -1739,7 +1739,7 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 		},
 		{
 			"Custom header name reserved: mixed-case x-globalrelay-MSGTYPE",
-			customRelaySettings("x-globalrelay-MSGTYPE", "NotMattermost"),
+			customRelaySettings("x-globalrelay-MSGTYPE", "Notorlu"),
 			false,
 			"model.config.is_valid.message_export.global_relay.custom_header_reserved.app_error",
 		},
@@ -1753,7 +1753,7 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"Empty sender address is valid",
 			&GlobalRelayMessageExportSettings{
 				CustomerType:  new(GlobalrelayCustomerTypeA9),
-				EmailAddress:  new("valid@mattermost.com"),
+				EmailAddress:  new("valid@example.net"),
 				SMTPUsername:  new("SomeUsername"),
 				SMTPPassword:  new("SomePassword"),
 				SenderAddress: new(""),
@@ -1765,10 +1765,10 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"Valid sender address",
 			&GlobalRelayMessageExportSettings{
 				CustomerType:  new(GlobalrelayCustomerTypeA9),
-				EmailAddress:  new("valid@mattermost.com"),
+				EmailAddress:  new("valid@example.net"),
 				SMTPUsername:  new("SomeUsername"),
 				SMTPPassword:  new("SomePassword"),
-				SenderAddress: new("compliance-export@mattermost.com"),
+				SenderAddress: new("compliance-export@example.net"),
 			},
 			true,
 			"",
@@ -1777,7 +1777,7 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"Invalid sender address",
 			&GlobalRelayMessageExportSettings{
 				CustomerType:  new(GlobalrelayCustomerTypeA9),
-				EmailAddress:  new("valid@mattermost.com"),
+				EmailAddress:  new("valid@example.net"),
 				SMTPUsername:  new("SomeUsername"),
 				SMTPPassword:  new("SomePassword"),
 				SenderAddress: new("not-an-email"),
@@ -1789,10 +1789,10 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"Sender address with multiple at-signs",
 			&GlobalRelayMessageExportSettings{
 				CustomerType:  new(GlobalrelayCustomerTypeA9),
-				EmailAddress:  new("valid@mattermost.com"),
+				EmailAddress:  new("valid@example.net"),
 				SMTPUsername:  new("SomeUsername"),
 				SMTPPassword:  new("SomePassword"),
-				SenderAddress: new("invalid@@mattermost.com"),
+				SenderAddress: new("invalid@@example.net"),
 			},
 			false,
 			"model.config.is_valid.message_export.global_relay.sender_address.app_error",
@@ -1801,7 +1801,7 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"Sender address with trailing at-sign",
 			&GlobalRelayMessageExportSettings{
 				CustomerType:  new(GlobalrelayCustomerTypeA9),
-				EmailAddress:  new("valid@mattermost.com"),
+				EmailAddress:  new("valid@example.net"),
 				SMTPUsername:  new("SomeUsername"),
 				SMTPPassword:  new("SomePassword"),
 				SenderAddress: new("sender@"),
@@ -1813,10 +1813,10 @@ func TestMessageExportSettingsGlobalRelaySettings(t *testing.T) {
 			"Sender address with surrounding whitespace",
 			&GlobalRelayMessageExportSettings{
 				CustomerType:  new(GlobalrelayCustomerTypeA9),
-				EmailAddress:  new("valid@mattermost.com"),
+				EmailAddress:  new("valid@example.net"),
 				SMTPUsername:  new("SomeUsername"),
 				SMTPPassword:  new("SomePassword"),
-				SenderAddress: new(" compliance-export@mattermost.com "),
+				SenderAddress: new(" compliance-export@example.net "),
 			},
 			false,
 			"model.config.is_valid.message_export.global_relay.sender_address.app_error",
@@ -2186,7 +2186,7 @@ func TestSSOSettingsIsValid(t *testing.T) {
 		{Name: "unset", AdditionalScopes: nil},
 		{Name: "empty", AdditionalScopes: new("")},
 		{Name: "one scope", AdditionalScopes: new("groups")},
-		{Name: "several scopes, extra spaces", AdditionalScopes: new(" groups  offline_access api://mattermost/read ")},
+		{Name: "several scopes, extra spaces", AdditionalScopes: new(" groups  offline_access api://orlu/read ")},
 		{Name: "every allowed character", AdditionalScopes: new("!#[]~")},
 		{Name: "double quote", AdditionalScopes: new(`gro"ups`), ExpectError: true},
 		{Name: "backslash", AdditionalScopes: new(`gro\ups`), ExpectError: true},
@@ -2980,73 +2980,73 @@ func TestSanitizeDataSource(t *testing.T) {
 		},
 		{
 			name:       "credentials before other query parameters",
-			dataSource: "postgres://localhost/mattermost?user=mmuser&password=sentinel_pw_charlie&sslmode=disable",
-			sanitized:  "postgres://" + redacted + "@localhost/mattermost?sslmode=disable",
+			dataSource: "postgres://localhost/orlu?user=mmuser&password=sentinel_pw_charlie&sslmode=disable",
+			sanitized:  "postgres://" + redacted + "@localhost/orlu?sslmode=disable",
 			credential: "sentinel_pw_charlie",
 		},
 		{
 			name:       "user info with an explicit port",
-			dataSource: "postgres://mmuser:sentinel_pw_alpha@localhost:5432/mattermost?sslmode=disable",
-			sanitized:  "postgres://" + redacted + "@localhost:5432/mattermost?sslmode=disable",
+			dataSource: "postgres://mmuser:sentinel_pw_alpha@localhost:5432/orlu?sslmode=disable",
+			sanitized:  "postgres://" + redacted + "@localhost:5432/orlu?sslmode=disable",
 			credential: "sentinel_pw_alpha",
 		},
 		{
 			name:       "user info and query parameters together",
-			dataSource: "postgres://mmuser:sentinel_pw_bravo@localhost/mattermost?user=other&password=sentinel_pw_charlie&sslmode=disable",
-			sanitized:  "postgres://" + redacted + "@localhost/mattermost?sslmode=disable",
+			dataSource: "postgres://mmuser:sentinel_pw_bravo@localhost/orlu?user=other&password=sentinel_pw_charlie&sslmode=disable",
+			sanitized:  "postgres://" + redacted + "@localhost/orlu?sslmode=disable",
 			credential: "sentinel_pw_bravo",
 		},
 		{
 			name:       "percent encoded parameter name",
-			dataSource: "postgres://localhost/mattermost?%70assword=sentinel_pw_delta&sslmode=disable",
-			sanitized:  "postgres://" + redacted + "@localhost/mattermost?sslmode=disable",
+			dataSource: "postgres://localhost/orlu?%70assword=sentinel_pw_delta&sslmode=disable",
+			sanitized:  "postgres://" + redacted + "@localhost/orlu?sslmode=disable",
 			credential: "sentinel_pw_delta",
 		},
 		{
 			name:       "repeated password parameter",
-			dataSource: "postgres://localhost/mattermost?password=sentinel_pw_echo&password=sentinel_pw_foxtrot&sslmode=disable",
-			sanitized:  "postgres://" + redacted + "@localhost/mattermost?sslmode=disable",
+			dataSource: "postgres://localhost/orlu?password=sentinel_pw_echo&password=sentinel_pw_foxtrot&sslmode=disable",
+			sanitized:  "postgres://" + redacted + "@localhost/orlu?sslmode=disable",
 			credential: "sentinel_pw_echo",
 		},
 		{
 			name:       "percent encoded user info",
-			dataSource: "postgres://mmuser:sentinel%5Fpw%5Fgolf@localhost/mattermost",
-			sanitized:  "postgres://" + redacted + "@localhost/mattermost",
+			dataSource: "postgres://mmuser:sentinel%5Fpw%5Fgolf@localhost/orlu",
+			sanitized:  "postgres://" + redacted + "@localhost/orlu",
 			credential: "sentinel",
 		},
 		{
 			name:       "plus sign in user info",
-			dataSource: "postgres://mmuser:sentinel_pw_hotel+india@localhost/mattermost",
-			sanitized:  "postgres://" + redacted + "@localhost/mattermost",
+			dataSource: "postgres://mmuser:sentinel_pw_hotel+india@localhost/orlu",
+			sanitized:  "postgres://" + redacted + "@localhost/orlu",
 			credential: "sentinel_pw_hotel",
 		},
 		{
 			name:       "postgresql scheme",
-			dataSource: "postgresql://mmuser:sentinel_pw_juliett@localhost/mattermost",
-			sanitized:  "postgresql://" + redacted + "@localhost/mattermost",
+			dataSource: "postgresql://mmuser:sentinel_pw_juliett@localhost/orlu",
+			sanitized:  "postgresql://" + redacted + "@localhost/orlu",
 			credential: "sentinel_pw_juliett",
 		},
 		{
 			name:       "postgresql scheme with an explicit port",
-			dataSource: "postgresql://mmuser:sentinel_pw_bravo@localhost:5432/mattermost?sslmode=disable",
-			sanitized:  "postgresql://" + redacted + "@localhost:5432/mattermost?sslmode=disable",
+			dataSource: "postgresql://mmuser:sentinel_pw_bravo@localhost:5432/orlu?sslmode=disable",
+			sanitized:  "postgresql://" + redacted + "@localhost:5432/orlu?sslmode=disable",
 			credential: "sentinel_pw_bravo",
 		},
 		{
 			name:       "bracketed IPv6 host",
-			dataSource: "postgres://mmuser:sentinel_pw_kilo@[::1]:5432/mattermost",
-			sanitized:  "postgres://" + redacted + "@[::1]:5432/mattermost",
+			dataSource: "postgres://mmuser:sentinel_pw_kilo@[::1]:5432/orlu",
+			sanitized:  "postgres://" + redacted + "@[::1]:5432/orlu",
 			credential: "sentinel_pw_kilo",
 		},
 		{
 			name:       "trailing whitespace",
-			dataSource: "postgres://mmuser:sentinel_pw_lima@localhost/mattermost ",
-			sanitized:  "postgres://" + redacted + "@localhost/mattermost ",
+			dataSource: "postgres://mmuser:sentinel_pw_lima@localhost/orlu ",
+			sanitized:  "postgres://" + redacted + "@localhost/orlu ",
 			credential: "sentinel_pw_lima",
 		},
 		{
 			name:       "keyword/value",
-			dataSource: "user=mmuser password=sentinel_pw_alpha host=localhost dbname=mattermost sslmode=disable",
+			dataSource: "user=mmuser password=sentinel_pw_alpha host=localhost dbname=orlu sslmode=disable",
 			rejected:   true,
 			credential: "sentinel_pw_alpha",
 		},
@@ -3058,7 +3058,7 @@ func TestSanitizeDataSource(t *testing.T) {
 		},
 		{
 			name:       "keyword/value, none of it reported",
-			dataSource: "user=mmuser password=sentinel_pw_juliett host=localhost dbname=mattermost",
+			dataSource: "user=mmuser password=sentinel_pw_juliett host=localhost dbname=orlu",
 			rejected:   true,
 			credential: "sentinel_pw_juliett",
 			absent:     []string{"mmuser", "localhost", "dbname"},
@@ -3071,13 +3071,13 @@ func TestSanitizeDataSource(t *testing.T) {
 		},
 		{
 			name:       "mysql scheme",
-			dataSource: "mysql://mmuser:sentinel_pw_delta@localhost/mattermost",
+			dataSource: "mysql://mmuser:sentinel_pw_delta@localhost/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_delta",
 		},
 		{
 			name:       "http scheme",
-			dataSource: "http://mmuser:sentinel_pw_echo@localhost/mattermost",
+			dataSource: "http://mmuser:sentinel_pw_echo@localhost/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_echo",
 		},
@@ -3089,19 +3089,19 @@ func TestSanitizeDataSource(t *testing.T) {
 		},
 		{
 			name:       "upper case scheme",
-			dataSource: "POSTGRES://mmuser:sentinel_pw_alpha@localhost/mattermost",
+			dataSource: "POSTGRES://mmuser:sentinel_pw_alpha@localhost/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_alpha",
 		},
 		{
 			name:       "mixed case scheme",
-			dataSource: "PostgreSQL://mmuser:sentinel_pw_bravo@localhost/mattermost",
+			dataSource: "PostgreSQL://mmuser:sentinel_pw_bravo@localhost/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_bravo",
 		},
 		{
 			name:       "leading whitespace before a URL",
-			dataSource: " postgres://mmuser:sentinel_pw_charlie@localhost/mattermost",
+			dataSource: " postgres://mmuser:sentinel_pw_charlie@localhost/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_charlie",
 		},
@@ -3125,83 +3125,83 @@ func TestSanitizeDataSource(t *testing.T) {
 		},
 		{
 			name:       "invalid percent escape",
-			dataSource: "postgres://mmuser:sentinel_pw_golf%zz@localhost/mattermost",
+			dataSource: "postgres://mmuser:sentinel_pw_golf%zz@localhost/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_golf",
 		},
 		{
 			name:       "unreadable escape in password",
-			dataSource: "postgres://mmuser:sentinel_pw_bravo%QXtailmarker@localhost:5432/mattermost?sslmode=disable",
+			dataSource: "postgres://mmuser:sentinel_pw_bravo%QXtailmarker@localhost:5432/orlu?sslmode=disable",
 			rejected:   true,
 			credential: "sentinel_pw_bravo",
 			absent:     []string{"tailmarker"},
 		},
 		{
 			name:       "password ends in a bare percent sign",
-			dataSource: "postgres://mmuser:sentinel_pw_charlie%@localhost/mattermost",
+			dataSource: "postgres://mmuser:sentinel_pw_charlie%@localhost/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_charlie",
 		},
 		{
 			name:       "password ends mid-escape",
-			dataSource: "postgres://mmuser:sentinel_pw_delta%Z@localhost/mattermost",
+			dataSource: "postgres://mmuser:sentinel_pw_delta%Z@localhost/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_delta",
 		},
 		{
 			name:       "unreadable escape in username",
-			dataSource: "postgres://mmuser%QX:sentinel_pw_echo@localhost/mattermost",
+			dataSource: "postgres://mmuser%QX:sentinel_pw_echo@localhost/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_echo",
 			absent:     []string{"mmuser"},
 		},
 		{
 			name:       "non-numeric port",
-			dataSource: "postgres://mmuser:sentinel_pw_hotel@localhost:notaport/mattermost",
+			dataSource: "postgres://mmuser:sentinel_pw_hotel@localhost:notaport/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_hotel",
 		},
 		{
 			name:       "port is not a number",
-			dataSource: "postgres://mmuser:sentinel_pw_foxtrot@localhost:notaport/mattermost",
+			dataSource: "postgres://mmuser:sentinel_pw_foxtrot@localhost:notaport/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_foxtrot",
 		},
 		{
 			name:       "unescaped slash in password",
-			dataSource: "postgres://mmuser:sentinel_pw_slash/tail@localhost:5432/mattermost",
+			dataSource: "postgres://mmuser:sentinel_pw_slash/tail@localhost:5432/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_slash",
 			absent:     []string{"tail"},
 		},
 		{
 			name:       "unescaped question mark in password",
-			dataSource: "postgres://mmuser:sentinel_pw_query?tail@localhost:5432/mattermost",
+			dataSource: "postgres://mmuser:sentinel_pw_query?tail@localhost:5432/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_query",
 			absent:     []string{"tail"},
 		},
 		{
 			name:       "unescaped hash in password",
-			dataSource: "postgres://mmuser:#sentinel_pw_hash@localhost:5432/mattermost",
+			dataSource: "postgres://mmuser:#sentinel_pw_hash@localhost:5432/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_hash",
 		},
 		{
 			name:       "unescaped hash after a numeric password start",
-			dataSource: "postgres://mmuser:5432#sentinel_pw_numhash@db.internal:5432/mattermost",
+			dataSource: "postgres://mmuser:5432#sentinel_pw_numhash@db.internal:5432/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_numhash",
 		},
 		{
 			name:       "unescaped question mark after a numeric password start",
-			dataSource: "postgres://mmuser:5432?sentinel_pw_numquery@db.internal/mattermost",
+			dataSource: "postgres://mmuser:5432?sentinel_pw_numquery@db.internal/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_numquery",
 		},
 		{
 			name:       "unusable character in host",
-			dataSource: "postgres://mmuser:sentinel_pw_golf@marklocal^markhost/mattermost",
+			dataSource: "postgres://mmuser:sentinel_pw_golf@marklocal^markhost/orlu",
 			rejected:   true,
 			credential: "sentinel_pw_golf",
 			absent:     []string{"marklocal", "markhost"},
@@ -3215,10 +3215,10 @@ func TestSanitizeDataSource(t *testing.T) {
 		},
 		{
 			name:       "unreadable escape after a fragment marker",
-			dataSource: "postgres://mmuser:sentinel_pw_india@localhost/mattermost#marker%QX",
+			dataSource: "postgres://mmuser:sentinel_pw_india@localhost/orlu#marker%QX",
 			rejected:   true,
 			credential: "sentinel_pw_india",
-			absent:     []string{"marker", "mattermost"},
+			absent:     []string{"marker", "orlu"},
 		},
 	}
 
@@ -3278,7 +3278,7 @@ func TestSanitizeDataSource(t *testing.T) {
 			},
 			{
 				name:       "escape sequence behind a url error",
-				err:        &url.Error{Op: "parse", URL: "postgres://mmuser:" + sanitizeSentinelPrefix + "mike@localhost/mattermost", Err: url.EscapeError("%QX")},
+				err:        &url.Error{Op: "parse", URL: "postgres://mmuser:" + sanitizeSentinelPrefix + "mike@localhost/orlu", Err: url.EscapeError("%QX")},
 				credential: sanitizeSentinelPrefix + "mike",
 			},
 		}
@@ -3299,12 +3299,12 @@ func TestSanitizeDataSource(t *testing.T) {
 // for; every other value is replaced with the fully redacted setting.
 func TestConfigSanitizeDataSource(t *testing.T) {
 	keywordValue := func(credential string) string {
-		return "user=mmuser password=" + credential + " host=localhost dbname=mattermost sslmode=disable"
+		return "user=mmuser password=" + credential + " host=localhost dbname=orlu sslmode=disable"
 	}
 	connectionURL := func(credential string) string {
-		return "postgres://mmuser:" + credential + "@localhost:5432/mattermost?sslmode=disable"
+		return "postgres://mmuser:" + credential + "@localhost:5432/orlu?sslmode=disable"
 	}
-	redactedURL := "postgres://" + SanitizedPassword + ":" + SanitizedPassword + "@localhost:5432/mattermost?sslmode=disable"
+	redactedURL := "postgres://" + SanitizedPassword + ":" + SanitizedPassword + "@localhost:5432/orlu?sslmode=disable"
 
 	// Each connection string field gets its own credential so that an assertion
 	// failure points at the field it came from.
@@ -3412,11 +3412,11 @@ func TestConfigSanitizeDataSource(t *testing.T) {
 				cfg := &Config{}
 				cfg.SetDefaults()
 				cfg.SqlSettings.DriverName = tc.driverName
-				cfg.SqlSettings.DataSource = NewPointer("postgres://mmuser:sentinel_pw_master@localhost:5432/mattermost")
+				cfg.SqlSettings.DataSource = NewPointer("postgres://mmuser:sentinel_pw_master@localhost:5432/orlu")
 				cfg.SqlSettings.DataSourceReplicas = []string{"user=mmuser password=sentinel_pw_replica host=localhost"}
-				cfg.SqlSettings.DataSourceSearchReplicas = []string{"postgres://mmuser:sentinel_pw_searchreplica@localhost/mattermost"}
+				cfg.SqlSettings.DataSourceSearchReplicas = []string{"postgres://mmuser:sentinel_pw_searchreplica@localhost/orlu"}
 				cfg.SqlSettings.ReplicaLagSettings = []*ReplicaLagSettings{
-					{DataSource: NewPointer("postgres://mmuser:sentinel_pw_replicalag@localhost/mattermost")},
+					{DataSource: NewPointer("postgres://mmuser:sentinel_pw_replicalag@localhost/orlu")},
 				}
 
 				cfg.Sanitize(&SanitizeOptions{PartiallyRedactDataSources: true})
@@ -3496,12 +3496,12 @@ func TestConfigSanitizeDataSource(t *testing.T) {
 		}{
 			{
 				name:       "URL",
-				dataSource: "postgres://mmuser:sentinel_pw_alpha@localhost:5432/mattermost?sslmode=disable",
+				dataSource: "postgres://mmuser:sentinel_pw_alpha@localhost:5432/orlu?sslmode=disable",
 				expected:   redactedURL,
 			},
 			{
 				name:       "keyword/value",
-				dataSource: "user=mmuser password=sentinel_pw_bravo host=localhost dbname=mattermost",
+				dataSource: "user=mmuser password=sentinel_pw_bravo host=localhost dbname=orlu",
 				expected:   FakeSetting,
 			},
 		}
@@ -3535,17 +3535,17 @@ func TestConfigSanitizeDataSource(t *testing.T) {
 		}{
 			{
 				name:       "invalid percent escape",
-				dataSource: "postgres://mmuser:sentinel_pw_alpha%zz@localhost:5432/mattermost?sslmode=disable",
+				dataSource: "postgres://mmuser:sentinel_pw_alpha%zz@localhost:5432/orlu?sslmode=disable",
 				credential: "sentinel_pw_alpha",
 			},
 			{
 				name:       "non-numeric port",
-				dataSource: "postgres://mmuser:sentinel_pw_bravo@localhost:notaport/mattermost",
+				dataSource: "postgres://mmuser:sentinel_pw_bravo@localhost:notaport/orlu",
 				credential: "sentinel_pw_bravo",
 			},
 			{
 				name:       "keyword/value",
-				dataSource: "user=mmuser password=sentinel_pw_charlie host=localhost dbname=mattermost sslmode=disable",
+				dataSource: "user=mmuser password=sentinel_pw_charlie host=localhost dbname=orlu sslmode=disable",
 				credential: "sentinel_pw_charlie",
 			},
 		}
@@ -4260,7 +4260,7 @@ func TestFilterConfig(t *testing.T) {
 		cfg := &Config{}
 		cfg.SetDefaults()
 
-		dsn := "somedb://user:password@localhost:5432/mattermost"
+		dsn := "somedb://user:password@localhost:5432/orlu"
 		cfg.SqlSettings.DataSource = new(dsn)
 
 		m, err := FilterConfig(cfg, ConfigFilterOptions{
@@ -4728,22 +4728,22 @@ func TestNativeAppSettingsIsValid(t *testing.T) {
 		cfg := Config{}
 		cfg.SetDefaults()
 		*cfg.NativeAppSettings.AppDownloadLink = "https://example.com/download"
-		*cfg.NativeAppSettings.AndroidAppDownloadLink = "https://play.google.com/store/apps/details?id=com.mattermost.rn"
-		*cfg.NativeAppSettings.IosAppDownloadLink = "https://apps.apple.com/us/app/mattermost/id1257222717"
+		*cfg.NativeAppSettings.AndroidAppDownloadLink = "https://play.google.com/store/apps/details?id=com.example.rn"
+		*cfg.NativeAppSettings.IosAppDownloadLink = "https://apps.apple.com/us/app/orlu/id1257222717"
 		require.Nil(t, cfg.NativeAppSettings.AreDownloadLinksValid())
 	})
 
 	t.Run("custom scheme URLs are accepted for enterprise use cases", func(t *testing.T) {
 		cfg := Config{}
 		cfg.SetDefaults()
-		*cfg.NativeAppSettings.AppDownloadLink = "myapp://install/mattermost"
+		*cfg.NativeAppSettings.AppDownloadLink = "myapp://install/orlu"
 		require.Nil(t, cfg.NativeAppSettings.AreDownloadLinksValid())
 	})
 
 	t.Run("malformed AppDownloadLink is rejected", func(t *testing.T) {
 		cfg := Config{}
 		cfg.SetDefaults()
-		*cfg.NativeAppSettings.AppDownloadLink = "http://://mattermost.com"
+		*cfg.NativeAppSettings.AppDownloadLink = "http://://example.net"
 		appErr := cfg.NativeAppSettings.AreDownloadLinksValid()
 		require.NotNil(t, appErr)
 		require.Equal(t, "model.config.is_valid.native_app_settings.download_link.app_error", appErr.Id)

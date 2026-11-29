@@ -45,10 +45,8 @@ describe('Incoming webhook', () => {
     });
 
     it('MM-T622 Disallow override of username and profile picture', () => {
-        // The mattermost.com marketing asset this used to point at was removed (404), which the
-        // server can't fetch/proxy — points at a fixture already committed to this repo instead,
-        // so the URL doesn't rot again.
-        const iconUrl = 'https://raw.githubusercontent.com/mattermost/mattermost/master/e2e-tests/cypress/tests/fixtures/mattermost-icon.png';
+        // Placeholder image URL: this test needs a reachable image the server can fetch/proxy.
+        const iconUrl = 'https://example.com/icon_128x128.png';
 
         // # Enable username and icon override
         cy.apiAdminLogin();

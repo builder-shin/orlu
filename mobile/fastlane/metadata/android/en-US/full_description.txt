@@ -9,11 +9,3 @@ Orlu is secure workplace messaging from behind your firewall.
 - Connect in-house systems with webhooks and Slack-compatible integrations
 
 To use this app, you need a URL for a Orlu server. 
-
--------
-
-Host your own server: https://about.orlu.com/download 
-
-Terms of Service: http://about.orlu.com/terms/ 
-
-Contribute to the project: https://github.com/orlu/orlu-mobile

@@ -75,7 +75,7 @@ async function getLoggedInUsername(win: ServerView): Promise<string | null> {
 }
 
 /**
- * Log out the current Mattermost session and wait for the login form.
+ * Log out the current Orlu session and wait for the login form.
  * Safe to call when no session is active — the logout fetch will fail silently.
  * A loading hex shell still has cookies, so logout must not wait for the app shell.
  */
@@ -99,7 +99,7 @@ export async function logoutFromOrlu(win: ServerView): Promise<void> {
 }
 
 /**
- * Log in to a Mattermost server in the given window/page.
+ * Log in to a Orlu server in the given window/page.
  * Callers must ensure the server WebContentsView is loaded first
  * (switch server, prepareOrluServerView, waitForOrluShell).
  *
@@ -141,7 +141,7 @@ export async function loginToOrlu(
     }, {
         timeout,
         intervals: [500, 1000, 2000],
-        message: `Mattermost login form or app shell must appear (URL: ${await win.url()})`,
+        message: `Orlu login form or app shell must appear (URL: ${await win.url()})`,
     }).not.toBe('loading');
 
     if (await hasAppShell(win)) {
@@ -162,6 +162,6 @@ export async function loginToOrlu(
     await expect.poll(async () => hasAppShell(win), {
         timeout,
         intervals: [500, 1000, 2000],
-        message: `Mattermost app shell must appear after login (URL: ${await win.url()})`,
+        message: `Orlu app shell must appear after login (URL: ${await win.url()})`,
     }).toBe(true);
 }

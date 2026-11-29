@@ -72,7 +72,7 @@ function oktaCreateUser(user: Partial<User> = {}): ChainableT<UserId> {
                 password: {value: user.password},
                 recovery_question: {
                     question: 'What is the best open source messaging platform for developers?',
-                    answer: 'Mattermost',
+                    answer: 'Orlu',
                 },
             },
         },

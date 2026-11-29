@@ -29,7 +29,7 @@ const (
 	actionSymlink
 )
 
-const root = "___mattermost-server"
+const root = "___orlu-server"
 
 type testResourceDetails struct {
 	src     string
@@ -77,7 +77,7 @@ func getTestResourcesToSetup() []testResourceDetails {
 	var found bool
 
 	var testResourcesToSetup = []testResourceDetails{
-		{root, "mattermost-server", resourceTypeFolder, actionSymlink},
+		{root, "orlu-server", resourceTypeFolder, actionSymlink},
 		{"go.mod", "go.mod", resourceTypeFile, actionSymlink},
 		{"i18n", "i18n", resourceTypeFolder, actionSymlink},
 		{"templates", "templates", resourceTypeFolder, actionSymlink},

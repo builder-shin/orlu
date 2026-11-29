@@ -136,7 +136,7 @@ func TestIsEligibleForGlobalAttributesMigration(t *testing.T) {
 		{
 			name: "plugin-managed field (source_plugin_id set) is not eligible",
 			field: &model.PropertyField{
-				Attrs: model.StringInterface{model.PropertyAttrsSourcePluginID: "com.mattermost.some-plugin"},
+				Attrs: model.StringInterface{model.PropertyAttrsSourcePluginID: "com.example.some-plugin"},
 			},
 			eligible: false,
 		},
@@ -319,7 +319,7 @@ func TestMigrateCPAFieldsToGlobalAttributes_SkipsIneligibleFields(t *testing.T) 
 	t.Run("plugin-managed field is left unlinked", func(t *testing.T) {
 		th := setupMigrationTestHelper(t)
 		seedCPAField(t, th, "plugin_field", model.StringInterface{
-			model.PropertyAttrsSourcePluginID: "com.mattermost.some-plugin",
+			model.PropertyAttrsSourcePluginID: "com.example.some-plugin",
 		})
 
 		migrated, skipped, retryable, err := th.service.MigrateCPAFieldsToGlobalAttributes(th.Context)
@@ -1116,7 +1116,7 @@ func TestMigrateCPAFieldsToGlobalAttributes_RerunLeavesPluginManagedLinkedFieldA
 		TargetType:    string(model.PropertyFieldTargetLevelSystem),
 		LinkedFieldID: &template.ID,
 		Attrs: model.StringInterface{
-			model.PropertyAttrsSourcePluginID:   "com.mattermost.some-plugin",
+			model.PropertyAttrsSourcePluginID:   "com.example.some-plugin",
 			model.PropertyFieldAttributeOptions: []map[string]any{{"name": "x"}, {"name": "y"}},
 		},
 	})

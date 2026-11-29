@@ -16,7 +16,7 @@ const {SERVERS} = MM_TABLES.APP;
 // 2. Deletion of the 'databases' folder on those two platforms
 
 describe('*** Database Manager tests ***', () => {
-    const serverUrls = ['https://appv1.mattermost.com', 'https://appv2.mattermost.com'];
+    const serverUrls = ['https://appv1.example.com', 'https://appv2.example.com'];
 
     beforeAll(async () => {
         await DatabaseManager.init(serverUrls);
@@ -45,8 +45,8 @@ describe('*** Database Manager tests ***', () => {
 
         const connection1 = await DatabaseManager!.createServerDatabase({
             config: {
-                dbName: 'appv3 mattermost',
-                serverUrl: 'https://appv3.mattermost.com',
+                dbName: 'appv3 orlu',
+                serverUrl: 'https://appv3.example.com',
                 identifier: 'appv3',
             },
         });
@@ -69,7 +69,7 @@ describe('*** Database Manager tests ***', () => {
         expect(activeServerUrl).toBe(serverUrls[0]);
         expect(serverA).toEqual(DatabaseManager.serverDatabases[serverUrls[0]]!.database);
 
-        await DatabaseManager.setActiveServerDatabase('https://appv2.mattermost.com');
+        await DatabaseManager.setActiveServerDatabase('https://appv2.example.com');
 
         // new active server should change and we have a Database and is active
         activeServerUrl = await DatabaseManager.getActiveServerUrl();
@@ -81,8 +81,8 @@ describe('*** Database Manager tests ***', () => {
     it('=> should delete appv1 server from the servers table of App database', async () => {
         expect.assertions(2);
 
-        await DatabaseManager.setActiveServerDatabase('https://appv1.mattermost.com');
-        await DatabaseManager.destroyServerDatabase('https://appv1.mattermost.com');
+        await DatabaseManager.setActiveServerDatabase('https://appv1.example.com');
+        await DatabaseManager.destroyServerDatabase('https://appv1.example.com');
 
         const fetchServerRecords = async (serverUrl: string) => {
             const servers = await DatabaseManager.appDatabase?.database!.collections.get<ServersModel>(SERVERS).query(Q.where('url', serverUrl)).fetch();
@@ -101,13 +101,13 @@ describe('*** Database Manager tests ***', () => {
         expect.assertions(1);
 
         const serverUrl = await DatabaseManager.getServerUrlFromIdentifier('appv3');
-        expect(serverUrl).toBe('https://appv3.mattermost.com');
+        expect(serverUrl).toBe('https://appv3.example.com');
     });
 
     it('=> updatePersistenceFlag persists the flag on the matching server record', async () => {
         expect.assertions(2);
 
-        const targetUrl = 'https://appv3.mattermost.com';
+        const targetUrl = 'https://appv3.example.com';
         const fetchServer = async () => {
             const servers = await DatabaseManager.appDatabase?.database.collections.
                 get<ServersModel>(SERVERS).query(Q.where('url', targetUrl)).fetch();

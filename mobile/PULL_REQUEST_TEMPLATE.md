@@ -1,10 +1,3 @@
-<!-- Thank you for contributing a pull request! Here are a few tips to help you:
-
-1. If this is your first contribution, make sure you've read the Contribution Checklist https://developers.orlu.com/contribute/getting-started/contribution-checklist/
-2. Read our blog post about "Submitting Great PRs" https://developers.orlu.com/blog/2019-01-24-submitting-great-prs
-3. Take a look at other repository specific documentation at https://developers.orlu.com/contribute
--->
-
 #### Summary
 <!--
 A brief description of what this pull request does.
@@ -12,9 +5,7 @@ A brief description of what this pull request does.
 
 #### Ticket Link
 <!--
-If this pull request addresses a Help Wanted ticket, please link the relevant GitHub issue, e.g.
-
-  Fixes https://github.com/orlu/orlu-server/issues/XXXXX
+If this pull request addresses a Help Wanted ticket, please link the relevant GitHub issue.
 
 Otherwise, link the JIRA ticket.
 -->

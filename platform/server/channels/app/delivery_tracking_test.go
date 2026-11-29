@@ -428,7 +428,7 @@ func TestRecordPermalinkPreviewDelivery(t *testing.T) {
 func TestSanitizePostMetadataForUserRecordsPreviewDelivery(t *testing.T) {
 	th := setupDeliveryTracking(t)
 	th.App.UpdateConfig(func(cfg *model.Config) {
-		*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+		*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		*cfg.ServiceSettings.EnablePermalinkPreviews = true
 	})
 	th.Context.Session().UserId = th.BasicUser.Id
@@ -478,7 +478,7 @@ func TestSanitizePostMetadataForUserRecordsPreviewDelivery(t *testing.T) {
 func TestCreatePostWithPermalinkRecordsPreviewForAuthor(t *testing.T) {
 	th := setupDeliveryTracking(t)
 	th.App.UpdateConfig(func(cfg *model.Config) {
-		*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+		*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		*cfg.ServiceSettings.EnablePermalinkPreviews = true
 	})
 

@@ -30,7 +30,7 @@ export default class MarketplaceModal {
     }
 
     /**
-     * Locates a plugin's row by its manifest id (e.g. "com.mattermost.plugin-channel-export").
+     * Locates a plugin's row by its manifest id (e.g. "com.example.plugin").
      * Uses an attribute-equals selector rather than a `#id` locator since manifest ids contain
      * dots, which have special meaning in compound CSS id selectors.
      */

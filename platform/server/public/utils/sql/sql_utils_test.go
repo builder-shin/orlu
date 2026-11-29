@@ -33,31 +33,31 @@ func TestSetupConnectionDataSourceLogField(t *testing.T) {
 	}{
 		{
 			name:         "URL",
-			dataSource:   "postgres://mmuser:sentinel_pw_alpha@127.0.0.1:1/mattermost?sslmode=disable",
+			dataSource:   "postgres://mmuser:sentinel_pw_alpha@127.0.0.1:1/orlu?sslmode=disable",
 			credential:   "sentinel_pw_alpha",
-			wantLogField: `"dataSource":"postgres://` + model.SanitizedPassword + `:` + model.SanitizedPassword + `@127.0.0.1:1/mattermost?sslmode=disable"`,
+			wantLogField: `"dataSource":"postgres://` + model.SanitizedPassword + `:` + model.SanitizedPassword + `@127.0.0.1:1/orlu?sslmode=disable"`,
 		},
 		{
 			name:         "URL with credentials in the query string",
-			dataSource:   "postgres://127.0.0.1:1/mattermost?user=mmuser&password=sentinel_pw_bravo&sslmode=disable",
+			dataSource:   "postgres://127.0.0.1:1/orlu?user=mmuser&password=sentinel_pw_bravo&sslmode=disable",
 			credential:   "sentinel_pw_bravo",
-			wantLogField: `"dataSource":"postgres://` + model.SanitizedPassword + `:` + model.SanitizedPassword + `@127.0.0.1:1/mattermost?sslmode=disable"`,
+			wantLogField: `"dataSource":"postgres://` + model.SanitizedPassword + `:` + model.SanitizedPassword + `@127.0.0.1:1/orlu?sslmode=disable"`,
 		},
 		{
 			name:         "URL with an unescaped special character in the password",
-			dataSource:   "postgres://mmuser:#sentinel_pw_foxtrot@127.0.0.1:1/mattermost?sslmode=disable",
+			dataSource:   "postgres://mmuser:#sentinel_pw_foxtrot@127.0.0.1:1/orlu?sslmode=disable",
 			credential:   "sentinel_pw_foxtrot",
 			wantLogField: fullyRedacted,
 		},
 		{
 			name:         "keyword/value",
-			dataSource:   "user=mmuser password=sentinel_pw_charlie host=127.0.0.1 port=1 dbname=mattermost sslmode=disable",
+			dataSource:   "user=mmuser password=sentinel_pw_charlie host=127.0.0.1 port=1 dbname=orlu sslmode=disable",
 			credential:   "sentinel_pw_charlie",
 			wantLogField: fullyRedacted,
 		},
 		{
 			name:         "keyword/value with a quoted value",
-			dataSource:   "host=127.0.0.1 port=1 user=mmuser password='sentinel_pw_delta with space' dbname=mattermost sslmode=disable",
+			dataSource:   "host=127.0.0.1 port=1 user=mmuser password='sentinel_pw_delta with space' dbname=orlu sslmode=disable",
 			credential:   "sentinel_pw_delta",
 			wantLogField: fullyRedacted,
 		},

@@ -22,7 +22,7 @@ const {SERVER: {SYSTEM, MY_CHANNEL}} = MM_TABLES;
  * access changed. Instead each post stores the epoch its metadata was confirmed under, and any ABAC
  * input change raises the epoch that post must reach before its attachments render again.
  *
- * Persisted, unlike the webapp equivalent (mattermost-redux render_permissions.ts): websocket
+ * Persisted, unlike the webapp equivalent (redux render_permissions.ts): websocket
  * events are not replayed across process death, but post rows survive it.
  */
 export type RedactionEpochState = {

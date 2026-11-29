@@ -31,7 +31,7 @@ const boundsInfoPath = path.join(userDataDir, 'bounds-info.json');
 const appUpdatePath = path.join(userDataDir, 'app-update.yml');
 const certificateStorePath = path.join(userDataDir, 'certificate.json');
 const exampleURL = 'https://example.com/';
-const mattermostURL = process.env.ORLU_TEST_SERVER_URL || 'http://localhost:8065/';
+const testServerURL = process.env.ORLU_TEST_SERVER_URL || 'http://localhost:8065/';
 
 const exampleServer = {
     name: 'example',
@@ -74,7 +74,7 @@ const demoOrluConfig = {
     ...demoConfig,
     servers: [{
         ...exampleServer,
-        url: mattermostURL,
+        url: testServerURL,
     }, githubServer],
 };
 
@@ -118,7 +118,7 @@ module.exports = {
     boundsInfoPath,
     appUpdatePath,
     exampleURL,
-    mattermostURL,
+    testServerURL,
     demoConfig,
     demoOrluConfig,
     cmdOrCtrl,

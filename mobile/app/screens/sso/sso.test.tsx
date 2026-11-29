@@ -24,7 +24,7 @@ describe('SSO with redirect url', () => {
         intl: {},
         loginError: '',
         loginUrl: '',
-        serverUrl: 'https://example.mattermost.com',
+        serverUrl: 'https://orlu.example.com',
         setLoginError: jest.fn(),
         theme: Preferences.THEMES.denim,
     };
@@ -63,36 +63,36 @@ describe('Server origin verification', () => {
 
     test('should normalize URLs to lowercase', () => {
         expect(sanitizeUrl('https://EXAMPLE.COM')).toBe('https://example.com');
-        expect(sanitizeUrl('https://Example.Mattermost.Com')).toBe('https://example.mattermost.com');
+        expect(sanitizeUrl('https://Orlu.Example.Com')).toBe('https://orlu.example.com');
     });
 
     test('should match identical normalized URLs', () => {
-        const serverUrl = 'https://example.mattermost.com';
-        const srvParam = 'https://example.mattermost.com';
+        const serverUrl = 'https://orlu.example.com';
+        const srvParam = 'https://orlu.example.com';
         expect(sanitizeUrl(serverUrl)).toBe(sanitizeUrl(srvParam));
     });
 
     test('should match URLs with different casing', () => {
-        const serverUrl = 'https://example.mattermost.com';
-        const srvParam = 'https://EXAMPLE.MATTERMOST.COM';
+        const serverUrl = 'https://orlu.example.com';
+        const srvParam = 'https://ORLU.EXAMPLE.COM';
         expect(sanitizeUrl(serverUrl)).toBe(sanitizeUrl(srvParam));
     });
 
     test('should match URLs with trailing slash differences', () => {
-        const serverUrl = 'https://example.mattermost.com';
-        const srvParam = 'https://example.mattermost.com/';
+        const serverUrl = 'https://orlu.example.com';
+        const srvParam = 'https://orlu.example.com/';
         expect(sanitizeUrl(serverUrl)).toBe(sanitizeUrl(srvParam));
     });
 
     test('should not match different server URLs', () => {
-        const serverUrl = 'https://legitimate.mattermost.com';
+        const serverUrl = 'https://legitimate.example.com';
         const srvParam = 'https://malicious.attacker.com';
         expect(sanitizeUrl(serverUrl)).not.toBe(sanitizeUrl(srvParam));
     });
 
     test('should not match when server URL contains attacker URL as substring', () => {
-        const serverUrl = 'https://legitimate.mattermost.com';
-        const srvParam = 'https://legitimate.mattermost.com.attacker.com';
+        const serverUrl = 'https://legitimate.example.com';
+        const srvParam = 'https://legitimate.example.com.attacker.com';
         expect(sanitizeUrl(serverUrl)).not.toBe(sanitizeUrl(srvParam));
     });
 });

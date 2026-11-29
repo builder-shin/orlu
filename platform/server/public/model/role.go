@@ -63,7 +63,7 @@ func init() {
 		builtInRoleSet[id] = true
 	}
 
-	// When updating the values here, the values in mattermost-redux must also be updated.
+	// When updating the values here, the values in the webapp redux package must also be updated.
 	SysconsoleAncillaryPermissions = map[string][]*Permission{
 		PermissionSysconsoleReadAboutEditionAndLicense.Id: {
 			PermissionReadLicenseInformation,

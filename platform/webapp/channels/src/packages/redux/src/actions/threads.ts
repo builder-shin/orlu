@@ -393,7 +393,7 @@ export function setThreadFollow(userId: string, teamId: string, threadId: string
             return {error};
         }
 
-        // As a short term fix for https://mattermost.atlassian.net/browse/MM-62113, we will fetch
+        // As a short term fix, we will fetch
         // the users team unreads after following or unfollowing a thread. This will ensure that the unreads are
         // updated correctly in the case where the user is following or unfollowing a thread that has unread messages.
         dispatch(getMyTeamUnreads(isCollapsedThreadsEnabled(getState())));

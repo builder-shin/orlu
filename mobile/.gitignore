@@ -130,13 +130,6 @@ libraries/**/**/.build
 android/app/src/main/res/raw/*
 .aider*
 
-# Intune submodule (private repository - internal builds only)
-# Track submodule reference but ignore content
-libraries/@orlu/intune/*
-!libraries/@orlu/intune/.gitkeep
-
-# Prevent committing Intune module in node_modules
-node_modules/@orlu/intune
 # Claude Code
 .claude/settings.local.json
 .codex/

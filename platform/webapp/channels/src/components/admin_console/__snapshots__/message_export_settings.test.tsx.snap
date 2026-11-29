@@ -652,7 +652,7 @@ exports[`components/MessageExportSettings should match snapshot, disabled, globa
                     maxlength="-1"
                     placeholder="E.g.: \\"globalrelay@example.com\\""
                     type="text"
-                    value="globalRelay@mattermost.com"
+                    value="globalRelay@example.com"
                   />
                   <div
                     class="help-text"
@@ -1415,7 +1415,7 @@ exports[`components/MessageExportSettings should match snapshot, enabled, global
                     maxlength="-1"
                     placeholder="E.g.: \\"globalrelay@example.com\\""
                     type="text"
-                    value="globalRelay@mattermost.com"
+                    value="globalRelay@example.com"
                   />
                   <div
                     class="help-text"
@@ -1916,7 +1916,7 @@ exports[`components/MessageExportSettings should match snapshot, enabled, global
                     maxlength="-1"
                     placeholder="E.g.: \\"globalrelay@example.com\\""
                     type="text"
-                    value="globalRelay@mattermost.com"
+                    value="globalRelay@example.com"
                   />
                   <div
                     class="help-text"
@@ -1947,7 +1947,7 @@ exports[`components/MessageExportSettings should match snapshot, enabled, global
                     maxlength="-1"
                     placeholder="E.g.: \\"compliance-export@example.com\\""
                     type="text"
-                    value="compliance-export@mattermost.com"
+                    value="compliance-export@example.com"
                   />
                   <div
                     class="help-text"

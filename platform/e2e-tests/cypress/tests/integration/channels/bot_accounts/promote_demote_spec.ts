@@ -20,7 +20,7 @@ describe('Managing bots in Teams and Channels', () => {
     before(() => {
         cy.apiUpdateConfig({
             TeamSettings: {
-                RestrictCreationToDomains: 'sample.mattermost.com',
+                RestrictCreationToDomains: 'sample.orlu.example.com',
             },
         });
         cy.apiInitSetup({loginAfter: true}).then((out) => {

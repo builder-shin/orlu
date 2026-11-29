@@ -13,12 +13,12 @@ import (
 )
 
 func TestGetProxiedImageURL(t *testing.T) {
-	siteURL := "https://mattermost.example.com"
+	siteURL := "https://orlu.example.com"
 	parsedURL, err := url.Parse(siteURL)
 	require.NoError(t, err)
 
-	imageURL := "https://mattermost.com/wp-content/uploads/2022/02/logoHorizontal.png"
-	proxiedURL := "https://mattermost.example.com/api/v4/image?url=https%3A%2F%2Fmattermost.com%2Fwp-content%2Fuploads%2F2022%2F02%2FlogoHorizontal.png"
+	imageURL := "https://example.net/wp-content/uploads/2022/02/logoHorizontal.png"
+	proxiedURL := "https://orlu.example.com/api/v4/image?url=https%3A%2F%2Fexample.net%2Fwp-content%2Fuploads%2F2022%2F02%2FlogoHorizontal.png"
 
 	proxy := ImageProxy{siteURL: parsedURL}
 
@@ -35,7 +35,7 @@ func TestGetProxiedImageURL(t *testing.T) {
 		{
 			Name:     "should not proxy a relative image",
 			Input:    "/static/logo.png",
-			Expected: "https://mattermost.example.com/static/logo.png",
+			Expected: "https://orlu.example.com/static/logo.png",
 		},
 		{
 			Name:     "should bypass opaque URLs",
@@ -43,9 +43,9 @@ func TestGetProxiedImageURL(t *testing.T) {
 			Expected: siteURL,
 		},
 		{
-			Name:     "should not proxy an image on the Mattermost server",
-			Input:    "https://mattermost.example.com/static/logo.png",
-			Expected: "https://mattermost.example.com/static/logo.png",
+			Name:     "should not proxy an image on the orlu server",
+			Input:    "https://orlu.example.com/static/logo.png",
+			Expected: "https://orlu.example.com/static/logo.png",
 		},
 		{
 			Name:     "should not proxy an image that has already been proxied",
@@ -54,18 +54,18 @@ func TestGetProxiedImageURL(t *testing.T) {
 		},
 		{
 			Name:     "should not bypass protocol relative URLs",
-			Input:    "//mattermost.com/static/logo.png",
-			Expected: "https://mattermost.example.com/api/v4/image?url=https%3A%2F%2Fmattermost.com%2Fstatic%2Flogo.png",
+			Input:    "//example.net/static/logo.png",
+			Expected: "https://orlu.example.com/api/v4/image?url=https%3A%2F%2Fexample.net%2Fstatic%2Flogo.png",
 		},
 		{
 			Name:     "should not bypass if the host prefix is same",
-			Input:    "https://mattermost.example.com.anothersite.com/static/logo.png",
-			Expected: "https://mattermost.example.com/api/v4/image?url=https%3A%2F%2Fmattermost.example.com.anothersite.com%2Fstatic%2Flogo.png",
+			Input:    "https://orlu.example.com.anothersite.com/static/logo.png",
+			Expected: "https://orlu.example.com/api/v4/image?url=https%3A%2F%2Forlu.example.com.anothersite.com%2Fstatic%2Flogo.png",
 		},
 		{
 			Name:     "should not bypass for user auth URLs",
-			Input:    "https://mattermost.example.com@anothersite.com/static/logo.png",
-			Expected: "https://mattermost.example.com/api/v4/image?url=https%3A%2F%2Fmattermost.example.com%40anothersite.com%2Fstatic%2Flogo.png",
+			Input:    "https://orlu.example.com@anothersite.com/static/logo.png",
+			Expected: "https://orlu.example.com/api/v4/image?url=https%3A%2F%2Forlu.example.com%40anothersite.com%2Fstatic%2Flogo.png",
 		},
 		{
 			Name:     "should not proxy embedded image",
@@ -80,10 +80,10 @@ func TestGetProxiedImageURL(t *testing.T) {
 }
 
 func TestGetUnproxiedImageURL(t *testing.T) {
-	siteURL := "https://mattermost.example.com"
+	siteURL := "https://orlu.example.com"
 
-	imageURL := "https://mattermost.com/wp-content/uploads/2022/02/logoHorizontal.png"
-	proxiedURL := "https://mattermost.example.com/api/v4/image?url=https%3A%2F%2Fmattermost.com%2Fwp-content%2Fuploads%2F2022%2F02%2FlogoHorizontal.png"
+	imageURL := "https://example.net/wp-content/uploads/2022/02/logoHorizontal.png"
+	proxiedURL := "https://orlu.example.com/api/v4/image?url=https%3A%2F%2Fexample.net%2Fwp-content%2Fuploads%2F2022%2F02%2FlogoHorizontal.png"
 
 	for _, test := range []struct {
 		Name     string
@@ -101,9 +101,9 @@ func TestGetUnproxiedImageURL(t *testing.T) {
 			Expected: "/static/logo.png",
 		},
 		{
-			Name:     "should not remove proxy from an image on the Mattermost server",
-			Input:    "https://mattermost.example.com/static/logo.png",
-			Expected: "https://mattermost.example.com/static/logo.png",
+			Name:     "should not remove proxy from an image on the orlu server",
+			Input:    "https://orlu.example.com/static/logo.png",
+			Expected: "https://orlu.example.com/static/logo.png",
 		},
 		{
 			Name:     "should not remove proxy from a non-proxied image",
@@ -121,8 +121,8 @@ func TestOnConfigChange(t *testing.T) {
 	t.Run("for local proxy, should update site URL when that changes", func(t *testing.T) {
 		proxy := makeTestLocalProxy()
 
-		require.Equal(t, "https://mattermost.example.com", proxy.siteURL.String())
-		require.Equal(t, "https://mattermost.example.com", proxy.backend.(*LocalBackend).baseURL.String())
+		require.Equal(t, "https://orlu.example.com", proxy.siteURL.String())
+		require.Equal(t, "https://orlu.example.com", proxy.backend.(*LocalBackend).baseURL.String())
 
 		newConfig := proxy.ConfigService.Config().Clone()
 		newConfig.ServiceSettings.SiteURL = new("https://new.example.com")

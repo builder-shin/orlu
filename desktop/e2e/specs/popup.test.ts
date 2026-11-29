@@ -136,7 +136,7 @@ test.describe('popup', () => {
 
         const loginField = await popupWindow.waitForSelector('#login_field');
         await loginField.focus();
-        await popupWindow.keyboard.type('Mattermost');
+        await popupWindow.keyboard.type('Orlu');
 
         const selectAllKey = cmdOrCtrl === 'command' ? 'Meta+a' : 'Control+a';
         await popupWindow.keyboard.press(selectAllKey);
@@ -145,7 +145,7 @@ test.describe('popup', () => {
             const box = document.querySelectorAll('#login_field')[0] as HTMLInputElement;
             return box.value.substring(box.selectionStart!, box.selectionEnd!);
         });
-        expect(selectedText).toBe('Mattermost');
+        expect(selectedText).toBe('Orlu');
     });
 
     test('MM-T2827_2 should be able to cut and paste in popup windows', {tag: ['@P2', '@all']}, async () => {
@@ -153,7 +153,7 @@ test.describe('popup', () => {
 
         const loginField = await popupWindow.waitForSelector('#login_field');
         await loginField.focus();
-        await popupWindow.keyboard.type('Mattermost');
+        await popupWindow.keyboard.type('Orlu');
 
         const textbox = await popupWindow.waitForSelector('#login_field');
         await textbox.selectText({force: true});
@@ -166,7 +166,7 @@ test.describe('popup', () => {
         const pasteKey = cmdOrCtrl === 'command' ? 'Meta+v' : 'Control+v';
         await popupWindow.keyboard.press(pasteKey);
         textValue = await textbox.inputValue();
-        expect(textValue).toBe('Mattermost');
+        expect(textValue).toBe('Orlu');
     });
 
     test('MM-T2827_3 should be able to copy and paste in popup windows', {tag: ['@P2', '@all']}, async () => {
@@ -174,7 +174,7 @@ test.describe('popup', () => {
 
         const loginField = await popupWindow.waitForSelector('#login_field');
         await loginField.focus();
-        await popupWindow.keyboard.type('Mattermost');
+        await popupWindow.keyboard.type('Orlu');
 
         const textbox = await popupWindow.waitForSelector('#login_field');
         await textbox.selectText({force: true});
@@ -185,7 +185,7 @@ test.describe('popup', () => {
         const pasteKey = cmdOrCtrl === 'command' ? 'Meta+v' : 'Control+v';
         await popupWindow.keyboard.press(pasteKey);
         const textValue = await textbox.inputValue();
-        expect(textValue).toBe('other-textMattermost');
+        expect(textValue).toBe('other-textOrlu');
     });
 
     test('MM-T1659 should not be able to go Back or Forward in the popup window', {tag: ['@P2', '@all']}, async () => {

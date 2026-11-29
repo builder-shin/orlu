@@ -161,7 +161,7 @@ exports[`components/GetPublicLinkModal should match snapshot when link is not em
             id="linkModalTextArea"
             readonly=""
           >
-            http://mattermost.com/files/n5bnoaz3e7g93nyipzo1bixdwr/public?h=atw9qQHI1nUPnxo1e48tPspo1Qvwd3kHtJZjysmI5zs
+            http://example.com/files/n5bnoaz3e7g93nyipzo1bixdwr/public?h=atw9qQHI1nUPnxo1e48tPspo1Qvwd3kHtJZjysmI5zs
           </textarea>
         </div>
         <div

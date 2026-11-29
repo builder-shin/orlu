@@ -30,7 +30,7 @@ describe('E2E_STATUS_CONTEXTS', () => {
 
 describe('buildTsioJobConfig', () => {
     const base = {
-        repository: 'mattermost/mattermost-mobile',
+        repository: 'builder-shin/orlu',
         commit_sha: 'abc1234',
         gh_run_id: '99',
         gh_run_attempt: '1',
@@ -87,7 +87,7 @@ describe('buildTsioJobConfigMap / jobKeysForPlatform', () => {
     });
 
     it('should build a map for the selected keys', () => {
-        const base = {name: 'mobile-main', repository: 'mattermost/mattermost-mobile', commit_sha: 'deadbee'};
+        const base = {name: 'mobile-main', repository: 'builder-shin/orlu', commit_sha: 'deadbee'};
         const map = buildTsioJobConfigMap(base, jobKeysForPlatform('android'));
         assert.deepEqual(Object.keys(map).sort(), ['detox-android', 'maestro-android-e2e']);
         assert.equal(map['detox-android'].status_context, 'e2e-test/detox-android');

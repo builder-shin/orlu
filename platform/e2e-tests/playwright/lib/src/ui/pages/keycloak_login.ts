@@ -7,7 +7,7 @@ import {KEYCLOAK_REALM} from '@/containers/constants';
 import {testConfig} from '@/test_config';
 import {duration} from '@/util';
 
-// Keycloak's own hosted login form (not part of the Mattermost webapp). Its element ids are
+// Keycloak's own hosted login form (not part of the Orlu webapp). Its element ids are
 // Keycloak's default theme, stable across releases, unlike its (locale-dependent) label text.
 export default class KeycloakLoginPage {
     readonly page: Page;

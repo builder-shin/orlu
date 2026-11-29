@@ -123,7 +123,6 @@ type SqlStoreStores struct {
 
 type SqlStore struct {
 	// rrCounter and srCounter should be kept first.
-	// See https://github.com/mattermost/mattermost/server/v8/channels/pull/7281
 	rrCounter int64
 	srCounter int64
 
@@ -1150,7 +1149,7 @@ func (ss *SqlStore) DeliveryTracking() store.DeliveryTrackingStore {
 }
 
 // preMigration	runs before running the actual Morph migrations.
-// The main reason for having a preMigration is to fix https://mattermost.atlassian.net/browse/MM-68848?focusedCommentId=217769
+// The main reason for having a preMigration is to fix a migration ordering issue
 // However, using that as an opportunity, a general purpose system is created that allows running
 // arbitrary code just before the Morph migrations run. This allows us to have a way to fix
 // any issues in the DB that might prevent the Morph migrations from running successfully.
@@ -1219,7 +1218,7 @@ func (ss *SqlStore) preMigration() error {
 	return nil
 }
 
-// This is for resolving the issue described here - https://mattermost.atlassian.net/browse/MM-68848?focusedCommentId=217769
+// This is for resolving a migration ordering issue.
 // Briefly describing here for quick reference -
 // The DB migrations originally numbered 156, 157 and 158 were cherrypicked onto v10.11 release branch but their numbers
 // were changed. When upgrading from v10.11.17 to v11.7, the migrations which were actually supposed to be 142, 143 and 144

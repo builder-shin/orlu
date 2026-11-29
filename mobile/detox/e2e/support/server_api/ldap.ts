@@ -8,7 +8,6 @@ import {getResponseFromError} from './common';
 
 // ****************************************************************
 // LDAP
-// See https://api.orlu.com/#tag/LDAP
 //
 // Exported API function should have the following:
 // - documented using JSDoc
@@ -20,7 +19,6 @@ import {getResponseFromError} from './common';
 
 /**
  * Synchronize any user attribute changes in the configured AD/LDAP server with Orlu.
- * See https://api.orlu.com/#operation/SyncLdap
  * @param {string} baseUrl - the base server URL
  * @return {string} returns response on success or {error, status} on error
  */
@@ -34,7 +32,6 @@ export const apiLDAPSync = async (baseUrl: string): Promise<any> => {
 
 /**
  * Test the current AD/LDAP configuration to see if the AD/LDAP server can be contacted successfully.
- * See https://api.orlu.com/#operation/TestLdap
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns {status} on success or {error, status} on error
  */

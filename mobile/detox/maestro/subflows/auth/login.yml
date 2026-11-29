@@ -1,4 +1,4 @@
-# Sub-flow: Login to Mattermost
+# Sub-flow: Login to orlu
 # Usage: - runFlow: ../../subflows/auth/login.yml
 # Requires: SITE_1_URL, TEST_USER_EMAIL, TEST_USER_PASSWORD env vars
 # Optional: MAESTRO_APP_ID (defaults to com.orlu.rnbeta)

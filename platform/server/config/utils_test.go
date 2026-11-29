@@ -386,19 +386,19 @@ func TestFixEmailAddressSettings(t *testing.T) {
 	}
 
 	for value, expected := range map[string]string{
-		"Mattermost <noreply@example.com>":                            "noreply@example.com",
-		"<noreply@example.com>":                                       "noreply@example.com",
-		`"Mattermost, Inc." <noreply@example.com>`:                    "noreply@example.com",
-		" noreply@example.com ":                                       "noreply@example.com",
-		"noreply@example.com, other@example.com":                      "noreply@example.com",
-		"Mattermost <noreply@example.com>, Other <other@example.com>": "noreply@example.com",
-		"noreply@example.com;other@example.com":                       "",
-		"noreply@example.com other@example.com":                       "",
-		"not an email, noreply@example.com":                           "",
-		"not an email":                                                "",
-		"noreply":                                                     "",
-		"Mattermost Support":                                          "",
-		"noreply@example.com@example.com":                             "",
+		"orlu <noreply@example.com>":                            "noreply@example.com",
+		"<noreply@example.com>":                                 "noreply@example.com",
+		`"orlu, Inc." <noreply@example.com>`:                    "noreply@example.com",
+		" noreply@example.com ":                                 "noreply@example.com",
+		"noreply@example.com, other@example.com":                "noreply@example.com",
+		"orlu <noreply@example.com>, Other <other@example.com>": "noreply@example.com",
+		"noreply@example.com;other@example.com":                 "",
+		"noreply@example.com other@example.com":                 "",
+		"not an email, noreply@example.com":                     "",
+		"not an email":                                          "",
+		"noreply":                                               "",
+		"orlu Support":                                          "",
+		"noreply@example.com@example.com":                       "",
 	} {
 		t.Run("fixed "+value, func(t *testing.T) {
 			cfg := newConfig(value)
@@ -494,7 +494,7 @@ func TestFixOutOfRangeNumericSettings(t *testing.T) {
 	})
 }
 
-func TestFixMattermostServices(t *testing.T) {
+func TestFixUpstreamServices(t *testing.T) {
 	cfg := &model.Config{}
 	cfg.SetDefaults()
 	*cfg.LogSettings.EnableDiagnostics = true
@@ -509,7 +509,7 @@ func TestFixMattermostServices(t *testing.T) {
 	*cfg.EmailSettings.PushNotificationServer = "https://push-test.mattermost.com"
 	*cfg.NativeAppSettings.AppDownloadLink = "https://notmattermost.com/apps"
 
-	fixMattermostServices(cfg)
+	fixUpstreamServices(cfg)
 
 	assert.False(t, *cfg.LogSettings.EnableDiagnostics)
 	assert.False(t, *cfg.ServiceSettings.EnableSecurityFixAlert)
@@ -523,7 +523,7 @@ func TestFixMattermostServices(t *testing.T) {
 	assert.Empty(t, *cfg.EmailSettings.PushNotificationServer)
 	assert.Equal(t, "https://notmattermost.com/apps", *cfg.NativeAppSettings.AppDownloadLink)
 
-	fixMattermostServices(cfg)
+	fixUpstreamServices(cfg)
 	require.Nil(t, cfg.IsValid())
 }
 
@@ -560,7 +560,7 @@ func TestIsDatabaseDSN(t *testing.T) {
 		},
 		{
 			Name:     "Absolute path DSN",
-			DSN:      "/opt/mattermost/configuration/config.json",
+			DSN:      "/opt/orlu/configuration/config.json",
 			Expected: false,
 		},
 	}
@@ -591,7 +591,7 @@ func TestIsJSONMap(t *testing.T) {
 		{name: "array json", data: `["test1", "test2"]`, want: false},
 		{name: "bad json", data: `{huh?}`, want: false},
 		{name: "filename", data: "/tmp/logger.conf", want: false},
-		{name: "postgres dsn", data: "postgres://mmuser:passwordlocalhost:5432/mattermost?sslmode=disable&connect_timeout=10", want: false},
+		{name: "postgres dsn", data: "postgres://mmuser:passwordlocalhost:5432/orlu?sslmode=disable&connect_timeout=10", want: false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

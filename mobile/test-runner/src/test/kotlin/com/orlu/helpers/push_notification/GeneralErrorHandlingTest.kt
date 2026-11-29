@@ -12,9 +12,6 @@ import org.mockito.Mockito.*
  * The fix guards against calling getMap("data") when the "data" field is not
  * actually a Map (e.g., when a proxy returns an HTML error page as a String),
  * and handles every ReadableType explicitly to avoid UnexpectedNativeTypeException.
- *
- * Sentry issue: MATTERMOST-MOBILE-ANDROID-AWY6
- * https://mattermost-mr.sentry.io/issues/6911684498/
  */
 class GeneralErrorHandlingTest {
 

@@ -186,7 +186,7 @@ func TestNotifyExpiringAccessTokens(t *testing.T) {
 	t.Run("plugin-owned bot token is not notified", func(t *testing.T) {
 		th := setup(t)
 
-		bot, appErr := th.App.CreateBot(th.Context, &model.Bot{Username: "plugin_expiring_bot", OwnerId: "com.mattermost.test"})
+		bot, appErr := th.App.CreateBot(th.Context, &model.Bot{Username: "plugin_expiring_bot", OwnerId: "com.example.test"})
 		require.Nil(t, appErr)
 		token := &model.UserAccessToken{Token: model.NewId(), UserId: bot.UserId, Description: "plugin bot token", ExpiresAt: model.GetMillis() + 5*model.DayInMilliseconds}
 		_, err := th.App.Srv().Store().UserAccessToken().Save(token)

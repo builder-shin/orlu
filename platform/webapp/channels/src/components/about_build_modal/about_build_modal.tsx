@@ -131,7 +131,6 @@ export default function AboutBuildModal(props: Props) {
 
     const termsOfService = config.TermsOfServiceLink && (
         <ExternalLink
-            location='about_build_modal'
             id='tosLink'
             href={config.TermsOfServiceLink}
         >
@@ -145,7 +144,6 @@ export default function AboutBuildModal(props: Props) {
     const privacyPolicy = config.PrivacyPolicyLink && (
         <ExternalLink
             id='privacyLink'
-            location='about_build_modal'
             href={config.PrivacyPolicyLink}
         >
             <FormattedMessage
@@ -340,7 +338,6 @@ export default function AboutBuildModal(props: Props) {
                             values={{
                                 linkServer: (msg: React.ReactNode) => (
                                     <ExternalLink
-                                        location='about_build_modal'
                                         href='https://github.com/mattermost/mattermost-server/blob/master/NOTICE.txt'
                                     >
                                         {msg}
@@ -348,7 +345,6 @@ export default function AboutBuildModal(props: Props) {
                                 ),
                                 linkDesktop: (msg: React.ReactNode) => (
                                     <ExternalLink
-                                        location='about_build_modal'
                                         href='https://github.com/mattermost/desktop/blob/master/NOTICE.txt'
                                     >
                                         {msg}
@@ -356,7 +352,6 @@ export default function AboutBuildModal(props: Props) {
                                 ),
                                 linkMobile: (msg: React.ReactNode) => (
                                     <ExternalLink
-                                        location='about_build_modal'
                                         href='https://github.com/mattermost/mattermost-mobile/blob/master/NOTICE.txt'
                                     >
                                         {msg}

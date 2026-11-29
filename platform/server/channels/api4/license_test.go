@@ -360,11 +360,11 @@ func TestRequestTrialLicenseWithExtraFields(t *testing.T) {
 	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.SiteURL = "http://localhost:8065/" })
 	nUsers := 1
 	validTrialRequest := &model.TrialLicenseRequest{
-		Email:          "test@mattermost.com",
+		Email:          "test@example.net",
 		Users:          nUsers,
 		TermsAccepted:  true,
 		CompanyCountry: "US",
-		CompanyName:    "mattermost",
+		CompanyName:    "orlu",
 		CompanySize:    "1-10",
 		ContactName:    "Matter Most",
 	}

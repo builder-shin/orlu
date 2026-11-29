@@ -121,12 +121,12 @@ describe('popout_windows', () => {
         });
 
         it('should include subpath in popout URL when basename is set', async () => {
-            setupBrowser('/company/mattermost');
+            setupBrowser('/company/orlu');
 
             await popoutThread('Thread - {channelName} - {teamName} - {serverName}', 'thread-123', 'test-team', mockOnFocusPost);
 
             expect(getMockSetupBrowserPopout()).toHaveBeenCalledWith(
-                '/company/mattermost/_popout/thread/test-team/thread-123',
+                '/company/orlu/_popout/thread/test-team/thread-123',
             );
         });
     });
@@ -153,12 +153,12 @@ describe('popout_windows', () => {
         });
 
         it('should include subpath in popout URL when basename is set', async () => {
-            setupBrowser('/company/mattermost');
+            setupBrowser('/company/orlu');
 
             await popoutChannel('Title', 'test-team', 'channels', 'town-square');
 
             expect(getMockSetupBrowserPopout()).toHaveBeenCalledWith(
-                '/company/mattermost/_popout/channel/test-team/channels/town-square',
+                '/company/orlu/_popout/channel/test-team/channels/town-square',
             );
         });
 
@@ -226,12 +226,12 @@ describe('popout_windows', () => {
         });
 
         it('should include subpath when basename is set', async () => {
-            setupBrowser('/company/mattermost');
+            setupBrowser('/company/orlu');
 
             await popoutRhsSearch('Search Results - {serverName}', 'test-team', 'hello', 'search', 'messages');
 
             expect(getMockSetupBrowserPopout()).toHaveBeenCalledWith(
-                expect.stringContaining('/company/mattermost/_popout/rhs/test-team/search'),
+                expect.stringContaining('/company/orlu/_popout/rhs/test-team/search'),
             );
         });
 

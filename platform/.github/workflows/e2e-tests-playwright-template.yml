@@ -187,7 +187,7 @@ jobs:
       - name: ci/setup-webapp-node-modules
         uses: ./.github/actions/webapp-setup
       - name: ci/cache-playwright-deps
-        # Caches node_modules + the rolled-up @mattermost/playwright-lib dist
+        # Caches node_modules + the rolled-up @orlu/playwright-lib dist
         # so workers don't re-run rollup on every job.
         id: cache-playwright
         uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
@@ -198,7 +198,7 @@ jobs:
             e2e-tests/playwright/lib/node_modules
           key: e2e-playwright-deps-${{ runner.os }}-${{ hashFiles('e2e-tests/playwright/package-lock.json', 'e2e-tests/playwright/lib/src/**', 'e2e-tests/playwright/lib/package.json', 'e2e-tests/playwright/lib/rollup.config.js', 'e2e-tests/playwright/lib/tsconfig.json') }}
       - name: ci/install-playwright-deps
-        # `npm ci` creates symlinks at node_modules/@mattermost/{client,types}
+        # `npm ci` creates symlinks at node_modules/@orlu/{client,types}
         # → webapp/platform/{client,types}; targets must already be built.
         # The postinstall then builds lib/dist via rollup. Skip browser
         # download here — chromium is cached separately below.

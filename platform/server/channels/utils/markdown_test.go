@@ -127,7 +127,7 @@ func getStripMarkdownTestCases() []stripMarkdownTestCase {
 		},
 		{
 			name: "heading: multiline with header and links",
-			args: "###### H6 header\n[link 1](https://mattermost.com) - [link 2](https://mattermost.com)",
+			args: "###### H6 header\n[link 1](https://example.net) - [link 2](https://example.net)",
 			want: "H6 header link 1 - link 2",
 		},
 		{

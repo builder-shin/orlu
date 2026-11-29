@@ -86,9 +86,9 @@ func TestTextRanges(t *testing.T) {
 			ExpectedValues: []string{"&amp test"},
 		},
 		"notcharref2": {
-			Markdown:       "this is &mattermost;",
-			ExpectedRanges: []Range{{0, 20}},
-			ExpectedValues: []string{"this is &mattermost;"},
+			Markdown:       "this is &orlu;",
+			ExpectedRanges: []Range{{0, 14}},
+			ExpectedValues: []string{"this is &orlu;"},
 		},
 		"standalone-ampersand": {
 			Markdown:       "Hello & World",

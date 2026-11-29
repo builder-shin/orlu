@@ -62,7 +62,7 @@ func TestDBPingTimeoutOnUnreachableDB(t *testing.T) {
 	// Loopback to a port nothing listens on; connect_timeout=1 keeps each
 	// attempt short. We allow 2s total with 500ms between attempts so we get
 	// multiple "Waiting for database" lines.
-	dsn := "postgres://nobody@127.0.0.1:1/mattermost?sslmode=disable&connect_timeout=1"
+	dsn := "postgres://nobody@127.0.0.1:1/orlu?sslmode=disable&connect_timeout=1"
 
 	start := time.Now()
 	output, err := th.RunCommandWithOutput(t, "--config", dsn, "db", "ping",
@@ -114,7 +114,7 @@ func TestDBPingMissingConfigFile(t *testing.T) {
 func TestDBPingFlagValidation(t *testing.T) {
 	th := SetupWithStoreMock(t)
 	th.SetAutoConfig(false)
-	dsn := "postgres://localhost:1/mattermost?sslmode=disable&connect_timeout=1"
+	dsn := "postgres://localhost:1/orlu?sslmode=disable&connect_timeout=1"
 
 	t.Run("zero timeout", func(t *testing.T) {
 		output, err := th.RunCommandWithOutput(t, "--config", dsn, "db", "ping",
@@ -156,7 +156,7 @@ func TestDBPingRetryIntervalHonored(t *testing.T) {
 	th := SetupWithStoreMock(t)
 	th.SetAutoConfig(false)
 
-	dsn := "postgres://nobody@127.0.0.1:1/mattermost?sslmode=disable&connect_timeout=1"
+	dsn := "postgres://nobody@127.0.0.1:1/orlu?sslmode=disable&connect_timeout=1"
 
 	start := time.Now()
 	output, err := th.RunCommandWithOutput(t, "--config", dsn, "db", "ping",
@@ -185,7 +185,7 @@ func TestDBPingShortRetryIntervalProducesMoreAttempts(t *testing.T) {
 	th := SetupWithStoreMock(t)
 	th.SetAutoConfig(false)
 
-	dsn := "postgres://nobody@127.0.0.1:1/mattermost?sslmode=disable&connect_timeout=1"
+	dsn := "postgres://nobody@127.0.0.1:1/orlu?sslmode=disable&connect_timeout=1"
 
 	output, err := th.RunCommandWithOutput(t, "--config", dsn, "db", "ping",
 		"--timeout", "3s", "--retry-interval", "200ms")
@@ -237,7 +237,7 @@ func TestPingWithRetry_SuccessOnFirstAttempt(t *testing.T) {
 }
 
 func TestPingWithRetry_TimeoutAgainstUnreachable(t *testing.T) {
-	dsn := "postgres://nobody@127.0.0.1:1/mattermost?sslmode=disable&connect_timeout=1"
+	dsn := "postgres://nobody@127.0.0.1:1/orlu?sslmode=disable&connect_timeout=1"
 	db, err := dbsql.Open(model.DatabaseDriverPostgres, dsn)
 	require.NoError(t, err)
 	defer db.Close()
@@ -261,7 +261,7 @@ func TestPingWithRetry_TimeoutAgainstUnreachable(t *testing.T) {
 }
 
 func TestPingWithRetry_ContextCancelImmediately(t *testing.T) {
-	dsn := "postgres://nobody@127.0.0.1:1/mattermost?sslmode=disable&connect_timeout=1"
+	dsn := "postgres://nobody@127.0.0.1:1/orlu?sslmode=disable&connect_timeout=1"
 	db, err := dbsql.Open(model.DatabaseDriverPostgres, dsn)
 	require.NoError(t, err)
 	defer db.Close()

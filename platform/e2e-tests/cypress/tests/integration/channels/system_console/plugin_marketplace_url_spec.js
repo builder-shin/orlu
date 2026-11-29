@@ -8,7 +8,7 @@
 // ***************************************************************
 
 //  - Requires orluctl at fixtures folder
-//  -> copy ./orluctl/orluctl to ./mattermost-webapp/e2e/cypress/tests/fixtures/orluctl
+//  -> copy ./orluctl/orluctl to ./cypress/tests/fixtures/orluctl
 
 // Group: @channels @plugin @system_console
 

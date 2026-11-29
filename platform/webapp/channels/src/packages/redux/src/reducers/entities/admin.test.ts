@@ -42,7 +42,7 @@ describe('reducers.entities.admin', () => {
                         {
                             primary_key: 'test2',
                             name: 'test2',
-                            orlu_group_id: 'mattermost-id',
+                            orlu_group_id: 'orlu-id',
                             has_syncables: true,
                         },
                     ],
@@ -58,7 +58,7 @@ describe('reducers.entities.admin', () => {
                 test2: {
                     primary_key: 'test2',
                     name: 'test2',
-                    orlu_group_id: 'mattermost-id',
+                    orlu_group_id: 'orlu-id',
                     has_syncables: true,
                 },
             };
@@ -78,7 +78,7 @@ describe('reducers.entities.admin', () => {
                 test2: {
                     primary_key: 'test2',
                     name: 'test2',
-                    orlu_group_id: 'mattermost-id',
+                    orlu_group_id: 'orlu-id',
                     has_syncables: true,
                 },
             };
@@ -96,7 +96,7 @@ describe('reducers.entities.admin', () => {
                         {
                             primary_key: 'test4',
                             name: 'test4',
-                            orlu_group_id: 'mattermost-id',
+                            orlu_group_id: 'orlu-id',
                             has_syncables: false,
                         },
                     ],
@@ -112,7 +112,7 @@ describe('reducers.entities.admin', () => {
                 test4: {
                     primary_key: 'test4',
                     name: 'test4',
-                    orlu_group_id: 'mattermost-id',
+                    orlu_group_id: 'orlu-id',
                     has_syncables: false,
                 },
             };
@@ -132,7 +132,7 @@ describe('reducers.entities.admin', () => {
                 test2: {
                     primary_key: 'test2',
                     name: 'test2',
-                    orlu_group_id: 'mattermost-id',
+                    orlu_group_id: 'orlu-id',
                     has_syncables: true,
                 },
             };
@@ -141,7 +141,7 @@ describe('reducers.entities.admin', () => {
                 data: {
                     primary_key: 'test1',
                     name: 'test1',
-                    orlu_group_id: 'new-mattermost-id',
+                    orlu_group_id: 'new-orlu-id',
                     has_syncables: false,
                 },
             };
@@ -149,13 +149,13 @@ describe('reducers.entities.admin', () => {
                 test1: {
                     primary_key: 'test1',
                     name: 'test1',
-                    orlu_group_id: 'new-mattermost-id',
+                    orlu_group_id: 'new-orlu-id',
                     has_syncables: false,
                 },
                 test2: {
                     primary_key: 'test2',
                     name: 'test2',
-                    orlu_group_id: 'mattermost-id',
+                    orlu_group_id: 'orlu-id',
                     has_syncables: true,
                 },
             };
@@ -175,7 +175,7 @@ describe('reducers.entities.admin', () => {
                 test2: {
                     primary_key: 'test2',
                     name: 'test2',
-                    orlu_group_id: 'mattermost-id',
+                    orlu_group_id: 'orlu-id',
                     has_syncables: true,
                 },
             };
@@ -214,7 +214,7 @@ describe('reducers.entities.admin', () => {
                 test2: {
                     primary_key: 'test2',
                     name: 'test2',
-                    orlu_group_id: 'mattermost-id',
+                    orlu_group_id: 'orlu-id',
                     has_syncables: true,
                 },
             };
@@ -233,7 +233,7 @@ describe('reducers.entities.admin', () => {
                 test2: {
                     primary_key: 'test2',
                     name: 'test2',
-                    orlu_group_id: 'mattermost-id',
+                    orlu_group_id: 'orlu-id',
                     has_syncables: true,
                 },
             };
@@ -253,7 +253,7 @@ describe('reducers.entities.admin', () => {
                 test2: {
                     primary_key: 'test2',
                     name: 'test2',
-                    orlu_group_id: 'mattermost-id',
+                    orlu_group_id: 'orlu-id',
                     has_syncables: true,
                 },
             };
@@ -271,7 +271,7 @@ describe('reducers.entities.admin', () => {
                 test2: {
                     primary_key: 'test2',
                     name: 'test2',
-                    orlu_group_id: 'mattermost-id',
+                    orlu_group_id: 'orlu-id',
                     has_syncables: true,
                     failed: true,
                 },

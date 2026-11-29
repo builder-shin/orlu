@@ -15,7 +15,7 @@ import type ServerDataOperator from '@database/operator/server_data_operator';
 import type {Database} from '@nozbe/watermelondb';
 import type PostModel from '@typings/database/models/servers/post';
 
-const serverUrl = 'https://www.community.mattermost.com';
+const serverUrl = 'https://www.community.example.com';
 
 jest.mock('react-native-reanimated', () => {
     const Reanimated = require('react-native-reanimated/mock');

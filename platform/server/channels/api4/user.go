@@ -3849,7 +3849,7 @@ func migrateAuthToLDAP(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Email auth in Mattermost system is represented by ""
+	// Email auth in orlu is represented by ""
 	if from == "email" {
 		from = ""
 	}
@@ -3908,7 +3908,7 @@ func migrateAuthToSaml(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Email auth in Mattermost system is represented by ""
+	// Email auth in orlu is represented by ""
 	if from == "email" {
 		from = ""
 	}
@@ -4125,7 +4125,6 @@ func setUnreadThreadByPostId(c *Context, w http.ResponseWriter, r *http.Request)
 	}
 
 	// We want to make sure the thread is followed when marking as unread
-	// https://mattermost.atlassian.net/browse/MM-36430
 	err := c.App.UpdateThreadFollowForUser(c.Params.UserId, c.Params.TeamId, c.Params.ThreadId, true)
 	if err != nil {
 		c.Err = err

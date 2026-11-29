@@ -1,7 +1,7 @@
 {
   "name": "@orlu/rnutils",
   "version": "0.0.0",
-  "description": "Native utility functions for the Mattermost app",
+  "description": "Native utility functions for the orlu app",
   "main": "src/index",
   "codegenConfig": {
     "name": "RNUtilsSpec",

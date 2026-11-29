@@ -81,7 +81,7 @@ describe('Channels - Channel Bookmarks Search', () => {
 
         // ── Pre-create bookmarks ──────────────────────────────────────────────
         const deleteResult = await ChannelBookmark.apiCreateChannelBookmarkLink(
-            siteOneUrl, channelDelete.id, 'Delete Bookmark Test', 'https://orlu.com/delete-bookmark',
+            siteOneUrl, channelDelete.id, 'Delete Bookmark Test', 'https://example.com/delete-bookmark',
         );
         if (!deleteResult.bookmark) {
             throw new Error(`Failed to create delete bookmark: ${JSON.stringify(deleteResult)}`);

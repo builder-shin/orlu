@@ -47,7 +47,7 @@ func TestHandlerServeHTTPErrors(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			request := httptest.NewRequest("GET", tt.url, nil)
 			if tt.mobile {
-				request.Header.Add("X-Mobile-App", "mattermost")
+				request.Header.Add("X-Mobile-App", "orlu")
 			}
 			response := httptest.NewRecorder()
 			handler.ServeHTTP(response, request)

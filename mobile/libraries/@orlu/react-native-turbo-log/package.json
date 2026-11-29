@@ -26,13 +26,9 @@
     "ios",
     "android"
   ],
-  "repository": "https://github.com/mattermost/react-native-turbo-log",
-  "author": "Mattermost, Inc. <nahumhbl@gmail.com> (https://github.com/mattermost)",
+  "author": "Orlu, Inc.",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/mattermost/react-native-turbo-log/issues"
-  },
-  "homepage": "https://github.com/mattermost/react-native-turbo-log#readme",
+  "homepage": "#readme",
   "peerDependencies": {
     "react": "*",
     "react-native": "*"

@@ -121,8 +121,8 @@ describe('tsio-report-status', () => {
     });
 
     describe('decideTargetUrl', () => {
-        const display = 'https://test-io.test.mattermost.com/reports/mattermost-mobile/main/abc1234/mobile-pr';
-        const runUrl = 'https://github.com/mattermost/mattermost-mobile/actions/runs/99';
+        const display = 'https://test-io.test.orlu.com/reports/orlu/main/abc1234/mobile-pr';
+        const runUrl = 'https://github.com/builder-shin/orlu/actions/runs/99';
 
         it('returns TSIO URL with gid when both terminal and success', () => {
             assert.equal(
@@ -186,42 +186,42 @@ describe('tsio-report-status', () => {
     });
 
     describe('buildDisplayReportUrl', () => {
-        const base = 'https://test-io.test.mattermost.com';
+        const base = 'https://test-io.test.orlu.com';
 
         it('strips refs/heads/ and encodes path slashes as ~', () => {
             assert.equal(
                 buildDisplayReportUrl(base, {
-                    repository: 'mattermost/mattermost-mobile',
+                    repository: 'builder-shin/orlu',
                     branch: 'refs/heads/feat/tsio-mobile',
                     commit_sha: 'abcdef1234567890',
                     name: 'mobile-pr',
                 }),
-                `${base}/reports/mattermost-mobile/feat~tsio-mobile/abcdef1/mobile-pr`,
+                `${base}/reports/orlu/feat~tsio-mobile/abcdef1/mobile-pr`,
             );
         });
 
         it('prefers run_group over name', () => {
             assert.equal(
                 buildDisplayReportUrl(base, {
-                    repository: 'mattermost/mattermost-mobile',
+                    repository: 'builder-shin/orlu',
                     branch: 'main',
                     commit_sha: 'deadbeef',
                     name: 'detox-ios',
                     run_group: 'mobile-pr',
                 }),
-                `${base}/reports/mattermost-mobile/main/deadbee/mobile-pr`,
+                `${base}/reports/orlu/main/deadbee/mobile-pr`,
             );
         });
 
         it('falls back to name when run_group is absent', () => {
             assert.equal(
                 buildDisplayReportUrl(base, {
-                    repository: 'mattermost/mattermost-mobile',
+                    repository: 'builder-shin/orlu',
                     branch: 'main',
                     commit_sha: 'deadbeef',
                     name: 'mobile-release',
                 }),
-                `${base}/reports/mattermost-mobile/main/deadbee/mobile-release`,
+                `${base}/reports/orlu/main/deadbee/mobile-release`,
             );
         });
     });

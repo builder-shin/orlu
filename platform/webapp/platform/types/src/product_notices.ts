@@ -10,10 +10,10 @@ export type ProductNotice = {
     /** Unique identifier for this notice. Can be a running number. Used for storing 'viewed' state on the server. */
     id: string;
 
-    /** Notice title. Use {{Mattermost}} instead of plain text to support white-labeling. Text supports Markdown. */
+    /** Notice title. Text supports Markdown. */
     title: string;
 
-    /** Notice content. Use {{Mattermost}} instead of plain text to support white-labeling. Text supports Markdown. */
+    /** Notice content. Text supports Markdown. */
     description: string;
     image?: string;
 

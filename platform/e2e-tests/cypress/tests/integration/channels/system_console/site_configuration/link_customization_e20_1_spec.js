@@ -16,12 +16,12 @@ import * as TIMEOUTS from '@/fixtures/timeouts';
 import {TERMS_OF_SERVICE_LINK} from '@/utils/constants';
 
 describe('SupportSettings', () => {
-    const tosLink = 'https://github.com/mattermost/platform/blob/master/README.md';
-    const privacyLink = 'https://github.com/mattermost/platform/blob/master/README.md';
-    const aboutLink = 'https://mattermost.com/default-about/';
-    const helpLink = 'https://github.com/mattermost/platform/blob/master/doc/help/README.md';
-    const problemLink = 'https://forum.mattermost.com/c/trouble-shoot';
-    const askCommunityLink = 'https://mattermost.com/pl/default-ask-mattermost-community';
+    const tosLink = 'https://example.com/readme';
+    const privacyLink = 'https://example.com/readme';
+    const aboutLink = 'https://example.com/default-about/';
+    const helpLink = 'https://example.com/readme';
+    const problemLink = 'https://example.com/trouble-shoot';
+    const askCommunityLink = 'https://example.com/default-ask-community';
 
     before(() => {
         cy.shouldNotRunOnCloudEdition();
@@ -134,7 +134,7 @@ describe('SupportSettings', () => {
         });
 
         // # Edit links in the support email field
-        const link = 'https://github.com/mattermost/desktop/releases';
+        const link = 'https://example.com/desktop/releases';
         cy.findByTestId('NativeAppSettings.AppDownloadLinkinput').clear().type(link);
 
         // # Save setting then back to team view
@@ -153,7 +153,7 @@ describe('SupportSettings', () => {
         cy.findByTestId('SupportSettings.EnableAskCommunityLinktrue').should('be.checked');
 
         // * Verify the help text
-        cy.findByTestId('SupportSettings.EnableAskCommunityLinkhelp-text').should('contain', 'When true, "Ask the community" link appears on the Mattermost user interface and Help Menu, which allows users to join the Mattermost Community to ask questions and help others troubleshoot issues. When false, the link is hidden from users.');
+        cy.findByTestId('SupportSettings.EnableAskCommunityLinkhelp-text').should('contain', 'When true, "Ask the community" link appears on the Orlu user interface and Help Menu, which allows users to join the Orlu Community to ask questions and help others troubleshoot issues. When false, the link is hidden from users.');
 
         // # Back to team view
         backToTeam();

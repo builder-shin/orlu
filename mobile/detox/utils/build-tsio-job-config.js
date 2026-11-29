@@ -9,7 +9,7 @@
  * and one commit-status context, so jobs cannot clobber each other's finalize.
  */
 
-// Commit-status namespace, aligned with the mattermost monorepo (`e2e-test/*`).
+// Commit-status namespace, aligned with the orlu monorepo (`e2e-test/*`).
 const STATUS_CONTEXT_PREFIX = 'e2e-test';
 
 const PR_MAIN_JOBS = {

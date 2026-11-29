@@ -23,7 +23,7 @@ describe('common/utils/url', () => {
     });
     describe('parseURL', () => {
         it('should return the URL if it is already a URL', () => {
-            const url = new URL('http://mattermost.com');
+            const url = new URL('http://example.com');
             expect(parseURL(url)).toBe(url);
         });
 
@@ -33,10 +33,10 @@ describe('common/utils/url', () => {
         });
 
         it('should remove duplicate slashes in a URL when parsing', () => {
-            const urlWithExtraSlashes = 'https://mattermost.com//sub//path//example';
+            const urlWithExtraSlashes = 'https://example.com//sub//path//example';
             const parsedURL = parseURL(urlWithExtraSlashes);
 
-            expect(parsedURL.toString()).toBe('https://mattermost.com/sub/path/example');
+            expect(parsedURL.toString()).toBe('https://example.com/sub/path/example');
         });
 
         it('should preserve triple slashes for non-special schemes', () => {
@@ -81,11 +81,11 @@ describe('common/utils/url', () => {
 
     describe('isValidURL', () => {
         it('should be true for a valid web url', () => {
-            const testURL = 'https://developers.mattermost.com/';
+            const testURL = 'https://developers.example.com/';
             expect(isValidURL(testURL)).toBe(true);
         });
         it('should be true for a valid, non-https web url', () => {
-            const testURL = 'http://developers.mattermost.com/';
+            const testURL = 'http://developers.example.com/';
             expect(isValidURL(testURL)).toBe(true);
         });
         it('should be true for an invalid, self-defined, top-level domain', () => {
@@ -93,11 +93,11 @@ describe('common/utils/url', () => {
             expect(isValidURL(testURL)).toBe(true);
         });
         it('should be true for a file download url', () => {
-            const testURL = 'https://community.mattermost.com/api/v4/files/ka3xbfmb3ffnmgdmww8otkidfw?download=1';
+            const testURL = 'https://orlu.example.com/api/v4/files/ka3xbfmb3ffnmgdmww8otkidfw?download=1';
             expect(isValidURL(testURL)).toBe(true);
         });
         it('should be true for a permalink url', () => {
-            const testURL = 'https://community.mattermost.com/test-channel/pl/pdqowkij47rmbyk78m5hwc7r6r';
+            const testURL = 'https://orlu.example.com/test-channel/pl/pdqowkij47rmbyk78m5hwc7r6r';
             expect(isValidURL(testURL)).toBe(true);
         });
         it('should be true for a valid, internal domain', () => {
@@ -130,43 +130,43 @@ describe('common/utils/url', () => {
 
     describe('isInternalURL', () => {
         it('should return false on different hosts', () => {
-            const baseURL = new URL('http://mattermost.com');
+            const baseURL = new URL('http://example.com');
             const externalURL = new URL('http://google.com');
 
             expect(isInternalURL(externalURL, baseURL)).toBe(false);
         });
 
         it('should return false on different ports', () => {
-            const baseURL = new URL('http://mattermost.com:8080');
-            const externalURL = new URL('http://mattermost.com:9001');
+            const baseURL = new URL('http://example.com:8080');
+            const externalURL = new URL('http://example.com:9001');
 
             expect(isInternalURL(externalURL, baseURL)).toBe(false);
         });
 
         it('should return false on different subpaths', () => {
-            const baseURL = new URL('http://mattermost.com/sub/path/');
-            const externalURL = new URL('http://mattermost.com/different/sub/path');
+            const baseURL = new URL('http://example.com/sub/path/');
+            const externalURL = new URL('http://example.com/different/sub/path');
 
             expect(isInternalURL(externalURL, baseURL)).toBe(false);
         });
 
         it('should return true if matching', () => {
-            const baseURL = new URL('http://mattermost.com/');
-            const externalURL = new URL('http://mattermost.com');
+            const baseURL = new URL('http://example.com/');
+            const externalURL = new URL('http://example.com');
 
             expect(isInternalURL(externalURL, baseURL)).toBe(true);
         });
 
         it('should return true if matching with subpath', () => {
-            const baseURL = new URL('http://mattermost.com/sub/path/');
-            const externalURL = new URL('http://mattermost.com/sub/path');
+            const baseURL = new URL('http://example.com/sub/path/');
+            const externalURL = new URL('http://example.com/sub/path');
 
             expect(isInternalURL(externalURL, baseURL)).toBe(true);
         });
 
         it('should return true if subpath of', () => {
-            const baseURL = new URL('http://mattermost.com/');
-            const externalURL = new URL('http://mattermost.com/sub/path');
+            const baseURL = new URL('http://example.com/');
+            const externalURL = new URL('http://example.com/sub/path');
 
             expect(isInternalURL(externalURL, baseURL)).toBe(true);
         });
@@ -178,21 +178,21 @@ describe('common/utils/url', () => {
         });
 
         it('should return false for http target on an https server', () => {
-            const baseURL = new URL('https://mattermost.com/');
-            const externalURL = new URL('http://mattermost.com/plugins/x');
+            const baseURL = new URL('https://example.com/');
+            const externalURL = new URL('http://example.com/plugins/x');
 
             expect(isInternalURL(externalURL, baseURL)).toBe(false);
         });
 
         it('should allow web socket protocol equivalent', () => {
-            const baseURL = new URL('https://mattermost.com/');
-            const externalURL = new URL('wss://mattermost.com/plugins/x');
+            const baseURL = new URL('https://example.com/');
+            const externalURL = new URL('wss://example.com/plugins/x');
             expect(isInternalURL(externalURL, baseURL, false, true)).toBe(true);
         });
 
         it('should not allow web socket protocol equivalent when security is different', () => {
-            const baseURL = new URL('https://mattermost.com/');
-            const externalURL = new URL('ws://mattermost.com/plugins/x');
+            const baseURL = new URL('https://example.com/');
+            const externalURL = new URL('ws://example.com/plugins/x');
             expect(isInternalURL(externalURL, baseURL, false, true)).toBe(false);
         });
     });
@@ -235,32 +235,32 @@ describe('common/utils/url', () => {
     });
 
     describe('isUrlType', () => {
-        const serverURL = new URL('http://mattermost.com');
+        const serverURL = new URL('http://example.com');
         const urlType = 'url-type';
 
         it('should identify base url', () => {
-            const adminURL = new URL(`http://mattermost.com/${urlType}`);
+            const adminURL = new URL(`http://example.com/${urlType}`);
             expect(isUrlType('url-type', serverURL, adminURL)).toBe(true);
         });
 
         it('should identify url of correct type', () => {
-            const adminURL = new URL(`http://mattermost.com/${urlType}/some/path`);
+            const adminURL = new URL(`http://example.com/${urlType}/some/path`);
             expect(isUrlType('url-type', serverURL, adminURL)).toBe(true);
         });
 
         it('should not identify other url', () => {
-            const adminURL = new URL('http://mattermost.com/some/other/path');
+            const adminURL = new URL('http://example.com/some/other/path');
             expect(isUrlType('url-type', serverURL, adminURL)).toBe(false);
         });
     });
 
     describe('isTeamUrl', () => {
-        const serverURL = new URL('http://mattermost.com');
+        const serverURL = new URL('http://example.com');
 
         it('should not treat download page and installer links as team urls', () => {
-            expect(isTeamUrl(serverURL, new URL('http://mattermost.com/static/download.html'))).toBe(false);
-            expect(isTeamUrl(serverURL, new URL('http://mattermost.com/download/desktop/win'))).toBe(false);
-            expect(isTeamUrl(serverURL, new URL('http://mattermost.com/team/channels/town-square'))).toBe(true);
+            expect(isTeamUrl(serverURL, new URL('http://example.com/static/download.html'))).toBe(false);
+            expect(isTeamUrl(serverURL, new URL('http://example.com/download/desktop/win'))).toBe(false);
+            expect(isTeamUrl(serverURL, new URL('http://example.com/team/channels/town-square'))).toBe(true);
         });
     });
 });

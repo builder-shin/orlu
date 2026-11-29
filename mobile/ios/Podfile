@@ -44,13 +44,6 @@ setup_permissions([
   "Bluetooth"
 ])
 
-# Conditional Intune MAM support
-intune_enabled = ENV['INTUNE_ENABLED'] == 'true' || ENV['INTUNE_ENABLED'] == '1'
-
-if intune_enabled
-  puts "🔐 Intune MAM features enabled"
-end
-
 if ENV['EXPO_USE_COMMUNITY_AUTOLINKING'] == '1'
   config_command = ['node', '-e', "process.argv=['', '', 'config'];require('@react-native-community/cli').run()"];
 else
@@ -84,11 +77,6 @@ target 'Orlu' do
   pod 'Gekidou', :path => './Gekidou'
   pod 'CocoaLumberjack', :modular_headers => true
   pod 'TurboLogIOSNative', :git => 'https://github.com/larkox/react-native-turbo-log-ios-native.git', :modular_headers => true
-
-  # Conditional Intune MAM pod (internal builds only)
-  if intune_enabled
-    pod 'mattermost-intune', :path => '../libraries/@orlu/intune'
-  end
 end
 
 target 'NotificationService' do

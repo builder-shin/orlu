@@ -66,7 +66,7 @@ test.describe('ABAC - Sync System Messages', {tag: ['@abac', '@team_membership']
         const joinerPassword = newTestPassword();
         const joiner = await adminClient.createUser(
             {
-                email: `${joinerUid}@sample.mattermost.com`,
+                email: `${joinerUid}@sample.orlu.example.com`,
                 username: joinerUid,
                 password: joinerPassword,
             } as any,
@@ -139,7 +139,7 @@ test.describe('ABAC - Sync System Messages', {tag: ['@abac', '@team_membership']
         const mkt1Password = newTestPassword();
         const mkt1 = await adminClient.createUser(
             {
-                email: `${mkt1Uid}@sample.mattermost.com`,
+                email: `${mkt1Uid}@sample.orlu.example.com`,
                 username: mkt1Uid,
                 password: mkt1Password,
             } as any,

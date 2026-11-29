@@ -1,7 +1,7 @@
 services:
   postgres:
     restart: 'no'
-    container_name: mattermost-postgres
+    container_name: orlu-postgres
     ports:
       - "5432:5432"
     volumes:
@@ -11,7 +11,7 @@ services:
         service: postgres
   minio:
     restart: 'no'
-    container_name: mattermost-minio
+    container_name: orlu-minio
     ports:
       - "9000:9000"
       - "9002:9002"
@@ -20,7 +20,7 @@ services:
         service: minio
   azurite:
     restart: 'no'
-    container_name: mattermost-azurite
+    container_name: orlu-azurite
     ports:
       - "10000:10000"
     extends:
@@ -28,7 +28,7 @@ services:
         service: azurite
   inbucket:
     restart: 'no'
-    container_name: mattermost-inbucket
+    container_name: orlu-inbucket
     ports:
       - "9001:9001"
       - "10025:10025"
@@ -38,7 +38,7 @@ services:
         service: inbucket
   openldap:
     restart: 'no'
-    container_name: mattermost-openldap
+    container_name: orlu-openldap
     ports:
       - "389:389"
       - "636:636"
@@ -47,7 +47,7 @@ services:
         service: openldap
   elasticsearch:
     restart: 'no'
-    container_name: mattermost-elasticsearch
+    container_name: orlu-elasticsearch
     ports:
       - "9200:9200"
       - "9300:9300"
@@ -55,14 +55,14 @@ services:
         file: build/docker-compose.common.yml
         service: elasticsearch
   opensearch:
-    container_name: mattermost-opensearch
+    container_name: orlu-opensearch
     ports:
       - "9201:9201"
     extends:
         file: build/docker-compose.common.yml
         service: opensearch
   redis:
-    container_name: mattermost-redis
+    container_name: orlu-redis
     ports:
       - "6379:6379"
     extends:
@@ -70,7 +70,7 @@ services:
         service: redis
   dejavu:
     restart: 'no'
-    container_name: mattermost-dejavu
+    container_name: orlu-dejavu
     ports:
       - "1358:1358"
     extends:
@@ -78,7 +78,7 @@ services:
         service: dejavu
   keycloak:
     restart: 'no'
-    container_name: mattermost-saml
+    container_name: orlu-saml
     ports:
       - "8484:8080"
     extends:
@@ -86,7 +86,7 @@ services:
         service: keycloak
   prometheus:
     restart: 'no'
-    container_name: mattermost-prometheus
+    container_name: orlu-prometheus
     ports:
       - "9090:9090"
     extends:
@@ -94,21 +94,21 @@ services:
         service: prometheus
   grafana:
     restart: 'no'
-    container_name: mattermost-grafana
+    container_name: orlu-grafana
     ports:
       - "3000:3000"
     extends:
         file: build/docker-compose.common.yml
         service: grafana
   loki:
-    container_name: mattermost-loki
+    container_name: orlu-loki
     ports:
       - "3100:3100"
     extends:
         file: build/docker-compose.common.yml
         service: loki
   otel-collector:
-    container_name: mattermost-otel-collector
+    container_name: orlu-otel-collector
     ports:
       - "13133:13133"
     extends:

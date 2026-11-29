@@ -39,7 +39,7 @@ test.describe('server_management/show_tray_icon', () => {
     test.use({appConfig: trayIconConfig});
 
     test(
-        'MM-T1298 Show Mattermost icon in the menu bar (macOS and Linux)',
+        'MM-T1298 Show Orlu icon in the menu bar (macOS and Linux)',
         {tag: ['@P2', '@darwin', '@linux']},
         async ({electronApp}) => {
             expect(trayIconConfig.showTrayIcon).toBe(true);

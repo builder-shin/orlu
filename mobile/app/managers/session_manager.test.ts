@@ -14,7 +14,6 @@ import {getAllServerCredentials, removeServerCredentials} from '@init/credential
 import {determineRouteFromLaunchProps} from '@init/launch';
 import PushNotifications from '@init/push_notifications';
 import EphemeralModeManager from '@managers/ephemeral_mode_manager';
-import IntuneManager from '@managers/intune_manager';
 import NetworkManager from '@managers/network_manager';
 import SecurityManager from '@managers/security_manager';
 import SessionAttributesManager from '@managers/session_attributes_manager';
@@ -62,19 +61,6 @@ jest.mock('@actions/remote/ephemeral_mode', () => ({
 jest.mock('@init/credentials');
 jest.mock('@init/launch');
 jest.mock('@init/push_notifications');
-jest.mock('@managers/intune_manager', () => ({
-    __esModule: true,
-    default: {
-        unenrollServer: jest.fn().mockResolvedValue(undefined),
-        subscribeToPolicyChanges: jest.fn().mockReturnValue({remove: jest.fn()}),
-        subscribeToEnrollmentChanges: jest.fn().mockReturnValue({remove: jest.fn()}),
-        subscribeToWipeRequests: jest.fn().mockReturnValue({remove: jest.fn()}),
-        subscribeToAuthRequired: jest.fn().mockReturnValue({remove: jest.fn()}),
-        subscribeToConditionalLaunchBlocked: jest.fn().mockReturnValue({remove: jest.fn()}),
-        subscribeToIdentitySwitchRequired: jest.fn().mockReturnValue({remove: jest.fn()}),
-        subscribeToComplianceFailed: jest.fn().mockReturnValue({remove: jest.fn()}),
-    },
-}));
 jest.mock('@managers/network_manager');
 jest.mock('@managers/ephemeral_mode_manager');
 jest.mock('@managers/security_manager');
@@ -208,7 +194,6 @@ describe('SessionManager', () => {
             expect(SecurityManager.removeServer).toHaveBeenCalledWith(mockServerUrl);
             expect(EphemeralModeManager.removeServer).toHaveBeenCalledWith(mockServerUrl);
             expect(SessionAttributesManager.removeServer).toHaveBeenCalledWith(mockServerUrl);
-            expect(IntuneManager.unenrollServer).toHaveBeenCalledWith(mockServerUrl, false);
 
             // No auditEventId on this event (a non-push-triggered logout) — still
             // flushes opportunistically, but has nothing to attach a reason to.
@@ -225,7 +210,6 @@ describe('SessionManager', () => {
             expect(SecurityManager.removeServer).toHaveBeenCalledWith(mockServerUrl);
             expect(EphemeralModeManager.removeServer).toHaveBeenCalledWith(mockServerUrl);
             expect(SessionAttributesManager.removeServer).toHaveBeenCalledWith(mockServerUrl);
-            expect(IntuneManager.unenrollServer).toHaveBeenCalledWith(mockServerUrl, true);
             expect(determineRouteFromLaunchProps).toHaveBeenCalled();
         });
 

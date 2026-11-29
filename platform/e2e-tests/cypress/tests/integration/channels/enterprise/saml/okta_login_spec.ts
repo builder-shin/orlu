@@ -14,7 +14,7 @@
 import type {UserCollection} from '@/support/okta_commands';
 import users from '@/fixtures/saml_users.json';
 
-//Manual Setup required: Follow the instructions mentioned in the mattermost/platform-private/config/saml-okta-setup.txt file
+//Manual Setup required: Manual setup required
 context('Okta', () => {
     const loginButtonText = 'SAML';
 
@@ -68,7 +68,7 @@ context('Okta', () => {
     // TestSettings type is not exported from saml_commands; uses SAMLUser | null for user field
     let testSettings: any;
 
-    //Note: the assumption is that this test suite runs on a clean setup (empty DB) which would ensure that the users are not present in the Mattermost instance beforehand
+    //Note: the assumption is that this test suite runs on a clean setup (empty DB) which would ensure that the users are not present in the Orlu instance beforehand
     describe('SAML Login flow', () => {
         before(() => {
             // * Check if server has license for SAML

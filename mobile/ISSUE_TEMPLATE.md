@@ -1,4 +1,4 @@
-Submit feature requests to https://orlu.com/suggestions/. File non-security related bugs here in the following format: 
+File non-security related bugs here in the following format: 
 
 #### Summary
 Issue in one concise sentence.

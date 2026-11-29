@@ -20,7 +20,6 @@ export interface ClientUsersMix {
     login: (loginId: string, password: string, token?: string, deviceId?: string, voipDeviceId?: string, ldapOnly?: boolean) => Promise<UserProfile>;
     loginById: (id: string, password: string, token?: string, deviceId?: string, voipDeviceId?: string) => Promise<UserProfile>;
     loginByMagicLinkLogin: (token: string, deviceId?: string, voipDeviceId?: string) => Promise<UserProfile>;
-    loginByIntune: (accessToken: string, deviceId?: string, voipDeviceId?: string) => Promise<UserProfile>;
     logout: () => Promise<any>;
     getProfiles: (page?: number, perPage?: number, options?: Record<string, any>) => Promise<UserProfile[]>;
     getProfilesByIds: (userIds: string[], options?: Record<string, any>, groupLabel?: RequestGroupLabel) => Promise<UserProfile[]>;
@@ -157,26 +156,6 @@ const ClientUsers = <TBase extends Constructor<ClientBase>>(superclass: TBase) =
 
         const resp = await this.doFetch(
             `${this.getUsersRoute()}/login`,
-            {
-                method: 'post',
-                body,
-                headers: {'Cache-Control': 'no-store'},
-            },
-            false,
-        );
-
-        return resp?.data;
-    };
-
-    loginByIntune = async (accessToken: string, deviceId = '', voipDeviceId = '') => {
-        const body = {
-            device_id: deviceId,
-            voip_device_id: voipDeviceId,
-            access_token: accessToken,
-        };
-
-        const resp = await this.doFetch(
-            '/oauth/intune',
             {
                 method: 'post',
                 body,

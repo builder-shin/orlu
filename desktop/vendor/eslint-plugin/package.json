@@ -1,15 +1,9 @@
 {
   "name": "@orlu/eslint-plugin",
   "version": "1.1.0-0",
-  "description": "ESLint configuration and custom rules used by Mattermost",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mattermost/mattermost.git",
-    "directory": "webapp/platform/eslint-plugin"
-  },
+  "description": "ESLint configuration and custom rules used by Orlu",
   "author": "Mattermost, Inc.",
   "license": "Apache 2.0",
-  "homepage": "https://github.com/mattermost/mattermost/tree/master/webapp/platform/eslint-plugin#readme",
   "main": "index.js",
   "dependencies": {
     "@typescript-eslint/eslint-plugin": "^7.1.0",

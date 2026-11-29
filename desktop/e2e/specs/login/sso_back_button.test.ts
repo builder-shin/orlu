@@ -85,7 +85,7 @@ test.describe('login/sso_back_button', () => {
                 await navigateBackInServerView(serverWin!);
                 await expect.poll(
                     async () => serverWin!.evaluate(() => Boolean(document.querySelector('#input_loginId'))),
-                    {timeout: 15_000, message: 'Browser back must return to the Mattermost login form'},
+                    {timeout: 15_000, message: 'Browser back must return to the Orlu login form'},
                 ).toBe(true);
 
                 expect(await getShellOpenExternalCalls(electronApp)).toHaveLength(0);

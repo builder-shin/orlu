@@ -17,7 +17,7 @@ export function withTimestamp(prefix: string, timestamp: number) {
 }
 
 export function createEmail(name: string, timestamp: number) {
-    return name + timestamp + '@sample.mattermost.com';
+    return name + timestamp + '@sample.orlu.example.com';
 }
 
 // Helper function to start @mention

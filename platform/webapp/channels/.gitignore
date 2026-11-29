@@ -3,7 +3,6 @@
 *.tar.gz
 tests/reports
 .DS_Store
-mattermost-webapp.iml
 .vscode/
 coverage
 *.tsbuildinfo
@@ -13,7 +12,6 @@ coverage
 *.crt
 *.key
 
-mattermost-license.txt
 
 # Vim temporary files
 [._]*.s[a-w][a-z]

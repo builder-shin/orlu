@@ -22,7 +22,7 @@ const nativeUrl = 'orlu://localhost:8065/team-name/channels/town-square';
 
 describe('components/LinkingLandingPage', () => {
     const baseProps = {
-        desktopAppLink: 'https://mattermost.com/download/',
+        desktopAppLink: 'https://example.com/download/',
         siteUrl,
         siteName: 'orlu',
         enableCustomBrand: false,

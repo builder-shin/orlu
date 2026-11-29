@@ -881,7 +881,6 @@ const Login = ({onCustomizeHeader}: LoginProps) => {
             return (
                 <div className='login-body-card-form-link'>
                     <ExternalLink
-                        location='login_page'
                         href={ForgotPasswordLink}
                     >
                         {formatMessage({id: 'login.forgot', defaultMessage: 'Forgot your password?'})}

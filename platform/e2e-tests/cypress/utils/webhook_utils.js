@@ -100,7 +100,7 @@ function createElement(type, config) {
 }
 
 // Standard icon URL
-const STANDARD_ICON = 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png';
+const STANDARD_ICON = 'https://example.com/icon.png';
 
 const WAIVER_REASON_OPTIONS = [
     {text: 'Reason 1', value: 'reason_1'},
@@ -409,7 +409,7 @@ function getMultiSelectDialog(triggerId, webhookBaseUrl, includeDefaults = false
             callback_id: 'somecallbackid',
             title: 'Title for Dialog Test with multiselect elements',
             icon_url:
-                'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
+                'https://example.com/icon.png',
             submit_label: 'Submit Multiselect Test',
             notify_on_cancel: true,
             state: 'somestate',
@@ -503,7 +503,7 @@ function getDynamicSelectDialog(triggerId, webhookBaseUrl) {
             callback_id: 'somecallbackid',
             title: 'Title for Dialog Test with dynamic select element',
             icon_url:
-                'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
+                'https://example.com/icon.png',
             submit_label: 'Submit Dynamic Select Test',
             notify_on_cancel: true,
             state: 'somestate',
@@ -547,7 +547,7 @@ function getBasicDateDialog(triggerId, webhookBaseUrl) {
         dialog: {
             callback_id: 'basic_date_callback',
             title: 'DateTime Fields Test',
-            icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
+            icon_url: 'https://example.com/icon.png',
             elements: [
                 {
                     display_name: 'Event Date',
@@ -574,7 +574,7 @@ function getBasicDateTimeDialog(triggerId, webhookBaseUrl) {
         dialog: {
             callback_id: 'basic_datetime_callback',
             title: 'DateTime Fields Test',
-            icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
+            icon_url: 'https://example.com/icon.png',
             elements: [
                 {
                     display_name: 'Event Date',
@@ -613,7 +613,7 @@ function getMinDateConstraintDialog(triggerId, webhookBaseUrl) {
         dialog: {
             callback_id: 'mindate_callback',
             title: 'DateTime Fields Test',
-            icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
+            icon_url: 'https://example.com/icon.png',
             elements: [
                 {
                     display_name: 'Future Date Only',
@@ -643,7 +643,7 @@ function getCustomIntervalDialog(triggerId, webhookBaseUrl) {
         dialog: {
             callback_id: 'interval_callback',
             title: 'DateTime Fields Test',
-            icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
+            icon_url: 'https://example.com/icon.png',
             elements: [
                 {
                     display_name: 'Custom Interval Time',
@@ -673,7 +673,7 @@ function getRelativeDateDialog(triggerId, webhookBaseUrl) {
         dialog: {
             callback_id: 'relative_callback',
             title: 'DateTime Fields Test',
-            icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
+            icon_url: 'https://example.com/icon.png',
             elements: [
                 {
                     display_name: 'Relative Date Example',
@@ -757,7 +757,7 @@ function getFileUploadDialog(triggerId, webhookBaseUrl) {
             callback_id: 'somecallbackid',
             title: 'Title for Dialog Test with file upload element',
             icon_url:
-                'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
+                'https://example.com/icon.png',
             submit_label: 'Submit File Upload Test',
             notify_on_cancel: true,
             state: 'somestate',

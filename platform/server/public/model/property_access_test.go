@@ -56,24 +56,24 @@ func TestGetPropertyFieldOwners(t *testing.T) {
 	t.Run("reads the typed []PropertyOwner shape", func(t *testing.T) {
 		field := &PropertyField{Attrs: StringInterface{
 			PropertyAttrsOwners: []PropertyOwner{
-				{ID: "com.mattermost.scim", Type: PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
+				{ID: "com.example.scim", Type: PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
 			},
 		}}
 		owners := GetPropertyFieldOwners(field)
 		require.Len(t, owners, 1)
-		assert.Equal(t, "com.mattermost.scim", owners[0].ID)
+		assert.Equal(t, "com.example.scim", owners[0].ID)
 		assert.True(t, HasPropertyFieldOwners(field))
 	})
 
 	t.Run("reads the generic JSON-round-tripped shape", func(t *testing.T) {
 		field := &PropertyField{Attrs: StringInterface{
 			PropertyAttrsOwners: []any{
-				map[string]any{"id": "com.mattermost.scim", "type": "plugin", "scopes": []any{"entra"}},
+				map[string]any{"id": "com.example.scim", "type": "plugin", "scopes": []any{"entra"}},
 			},
 		}}
 		owners := GetPropertyFieldOwners(field)
 		require.Len(t, owners, 1)
-		assert.Equal(t, "com.mattermost.scim", owners[0].ID)
+		assert.Equal(t, "com.example.scim", owners[0].ID)
 		assert.Equal(t, PropertyOwnerTypePlugin, owners[0].Type)
 		assert.Equal(t, []string{"entra"}, owners[0].Scopes)
 	})

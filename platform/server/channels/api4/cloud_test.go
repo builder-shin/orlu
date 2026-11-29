@@ -142,7 +142,7 @@ func TestValidateBusinessEmail(t *testing.T) {
 		_, _, err := th.Client.Login(context.Background(), th.BasicUser.Email, th.BasicUser.Password)
 		require.NoError(t, err)
 
-		validBusinessEmail := model.ValidateBusinessEmailRequest{Email: "valid@mattermost.com"}
+		validBusinessEmail := model.ValidateBusinessEmailRequest{Email: "valid@example.net"}
 
 		th.App.Srv().SetLicense(model.NewTestLicense("cloud"))
 
@@ -191,7 +191,7 @@ func TestValidateWorkspaceBusinessEmail(t *testing.T) {
 		cloud := mocks.CloudInterface{}
 
 		cloudCustomerInfo := model.CloudCustomerInfo{
-			Email: "valid@mattermost.com",
+			Email: "valid@example.net",
 		}
 
 		cloudCustomer := &model.CloudCustomer{

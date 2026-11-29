@@ -55,15 +55,15 @@ func TestSiteURLRules(t *testing.T) {
 		},
 		{
 			name:     "http",
-			snapshot: siteURLSnapshot("http://mattermost.example.com"),
+			snapshot: siteURLSnapshot("http://orlu.example.com"),
 			want: map[string]siteURLWant{
 				"SITE_URL_EMPTY": resolved,
-				"SITE_URL_HTTP":  {state: healthcheck.StateFiring, messageID: "health.rule.site_url_http.message", url: "http://mattermost.example.com"},
+				"SITE_URL_HTTP":  {state: healthcheck.StateFiring, messageID: "health.rule.site_url_http.message", url: "http://orlu.example.com"},
 			},
 		},
 		{
 			name:     "https",
-			snapshot: siteURLSnapshot("https://mattermost.example.com"),
+			snapshot: siteURLSnapshot("https://orlu.example.com"),
 			want:     map[string]siteURLWant{"SITE_URL_EMPTY": resolved, "SITE_URL_HTTP": resolved},
 		},
 	}

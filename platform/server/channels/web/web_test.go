@@ -182,7 +182,7 @@ func TestStaticFilesCaching(t *testing.T) {
 	fakeMainBundleName := "main.1234ab.js"
 	fakeRootHTML := `<html>
 <head>
-	<title>Mattermost</title>
+	<title>orlu</title>
 </head>
 </html>`
 	fakeMainBundle := `module.exports = 'main';`

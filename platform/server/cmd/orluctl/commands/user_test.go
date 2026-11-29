@@ -667,11 +667,11 @@ func (s *OrluctlUnitTestSuite) TestSearchUserCmd() {
 
 	s.Run("Avoid path traversal", func() {
 		printer.Clean()
-		arg := "test/../hello?@mattermost.com"
+		arg := "test/../hello?@example.net"
 
 		err := searchUserCmdF(s.client, &cobra.Command{}, []string{arg})
 		s.Require().NotNil(err)
-		s.Require().Equal("1 error occurred:\n\t* user test/../hello?@mattermost.com not found\n\n", printer.GetErrorLines()[0])
+		s.Require().Equal("1 error occurred:\n\t* user test/../hello?@example.net not found\n\n", printer.GetErrorLines()[0])
 	})
 
 	s.Run("Error while getting user by email", func() {

@@ -23,7 +23,7 @@ test.describe('external_links', () => {
         }
 
         const firstServer = serverMap[externalLinksConfig.servers[0].name]?.[0]?.win;
-        expect(firstServer, 'Mattermost server view should exist').toBeTruthy();
+        expect(firstServer, 'Orlu server view should exist').toBeTruthy();
 
         await loginToOrlu(firstServer!);
         await firstServer!.waitForSelector('#post_textbox', {timeout: 15_000});
@@ -77,14 +77,14 @@ test.describe('external_links', () => {
         });
     });
 
-    test('MM-T6145 clicking an internal Mattermost channel link stays in the app', {tag: ['@P2', '@darwin', '@win32']}, async ({electronApp, serverMap}) => {
+    test('MM-T6145 clicking an internal Orlu channel link stays in the app', {tag: ['@P2', '@darwin', '@win32']}, async ({electronApp, serverMap}) => {
         if (!process.env.ORLU_TEST_SERVER_URL) {
             test.skip(true, 'ORLU_TEST_SERVER_URL required');
             return;
         }
 
         const firstServer = serverMap[externalLinksConfig.servers[0].name]?.[0]?.win;
-        expect(firstServer, 'Mattermost server view should exist').toBeTruthy();
+        expect(firstServer, 'Orlu server view should exist').toBeTruthy();
 
         await loginToOrlu(firstServer!);
         await firstServer!.waitForSelector('#post_textbox', {timeout: 15_000});

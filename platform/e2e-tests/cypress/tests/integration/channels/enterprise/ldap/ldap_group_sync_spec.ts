@@ -27,7 +27,7 @@ function setLDAPTestSettings(config: AdminConfig) {
 
 // assumes the CYPRESS_* variables are set
 // assumes that E20 license is uploaded
-// for setup with AWS: Follow the instructions mentioned in the mattermost/platform-private/config/ldap-test-setup.txt file
+// for setup with AWS: Manual setup required
 context('ldap', () => {
     let testChannel: Channel;
     let testTeam: Team;

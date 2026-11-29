@@ -21,7 +21,7 @@ const windowMenuConfig = {
         ...demoOrluConfig.servers,
         {
             name: 'community',
-            url: 'https://community.mattermost.com',
+            url: 'https://orlu.example.com',
             order: 2,
         },
     ],
@@ -150,7 +150,7 @@ async function getActiveTabTitle(
 
 function getOrluServer() {
     const mmServer = serverMap[windowMenuConfig.servers[0].name]?.[0]?.win;
-    expect(mmServer, 'Mattermost server view should exist').toBeTruthy();
+    expect(mmServer, 'Orlu server view should exist').toBeTruthy();
     return mmServer!;
 }
 
@@ -237,7 +237,7 @@ async function createExtraTabs() {
         return map[serverName]?.length ?? 0;
     }, {
         timeout: 30_000,
-        message: 'Three Mattermost tabs should be registered',
+        message: 'Three Orlu tabs should be registered',
     }).toBeGreaterThanOrEqual(3);
 
     return buildServerMap(electronApp);
@@ -263,13 +263,13 @@ async function switchToTabAndOpenChannel(
         return localServerMap[serverName]?.[tabIndex - 1]?.webContentsId ?? null;
     }, {
         timeout: 30_000,
-        message: `Mattermost tab ${tabIndex} must be registered before switch`,
+        message: `Orlu tab ${tabIndex} must be registered before switch`,
     }).not.toBeNull();
 
     const expectedId = expectedIds[tabIndex - 1];
     const entry = localServerMap[serverName].find((candidate) => candidate.webContentsId === expectedId) ??
         localServerMap[serverName][tabIndex - 1];
-    expect(entry?.webContentsId, `Mattermost tab ${tabIndex} webContentsId must match createExtraTabs map`).toBe(expectedId);
+    expect(entry?.webContentsId, `Orlu tab ${tabIndex} webContentsId must match createExtraTabs map`).toBe(expectedId);
 
     // Switch via TabManager (same path the Window menu uses). Avoid DOM tab click +
     // focusMainWindow here: that widened the race where a loading secondary tab's
@@ -280,9 +280,9 @@ async function switchToTabAndOpenChannel(
 
     localServerMap = await buildServerMap(electronApp);
     const actualIds = getServerWebContentsIds(localServerMap, serverName);
-    expect(actualIds.length, `Mattermost tabs must remain registered after opening channel on tab ${tabIndex}`).
+    expect(actualIds.length, `Orlu tabs must remain registered after opening channel on tab ${tabIndex}`).
         toBeGreaterThanOrEqual(expectedIds.length);
-    expect(actualIds, `Mattermost tab webContentsIds must remain stable after opening channel on tab ${tabIndex}`).
+    expect(actualIds, `Orlu tab webContentsIds must remain stable after opening channel on tab ${tabIndex}`).
         toEqual(expect.arrayContaining(expectedIds));
 
     return localServerMap;

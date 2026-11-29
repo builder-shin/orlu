@@ -2,7 +2,7 @@
 
 ## Purpose
 - Cross-product React components (GenericModal, tour tips, loaders, hooks) shared by Channels, Boards, Playbooks, and plugins.
-- Ensures consistent UX, theming, and accessibility across Mattermost surfaces.
+- Ensures consistent UX, theming, and accessibility across orlu surfaces.
 
 ## Implementation Guidelines
 - Follow `webapp/STYLE_GUIDE.md → React Component Structure`, `Styling & Theming`, `Accessibility`.

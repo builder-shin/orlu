@@ -44,7 +44,7 @@ describe('*** USER Prepare Records Test ***', () => {
                     delete_at: 0,
                     username: 'a.l',
                     auth_service: '',
-                    email: 'a.l@mattermost.com',
+                    email: 'a.l@example.com',
                     nickname: '',
                     first_name: 'A',
                     last_name: 'L',

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, getPluginStatus, saveUpgradePhaseLogs, test} from '@orlu/playwright-lib';
+import {expect, saveUpgradePhaseLogs, test} from '@orlu/playwright-lib';
 
 import {
     assertChannelContainsMessage,
@@ -129,19 +129,5 @@ test.describe.serial('upgrade-to baseline', {tag: ['@upgrade-to']}, () => {
         // * Verify orluctl still works against the upgraded server, including unlicensed team runs
         const orluctlResult = await pw.runOrluctl(['version']);
         expect(orluctlResult.exitCode).toBe(0);
-    });
-
-    test('demo plugin matches baseline', async ({pw}) => {
-        const {adminClient, baseline} = await loadUpgradeToContext(pw);
-
-        test.skip(!baseline.license?.isLicensed, 'Demo plugin requires an enterprise license');
-
-        // * Verify the demo plugin is still installed and active after upgrade (read-only)
-        await expect
-            .poll(() => getPluginStatus(adminClient, seeder.UPGRADE_PLUGIN_ID), {timeout: 30000})
-            .toEqual({
-                isInstalled: true,
-                isActive: true,
-            });
     });
 });

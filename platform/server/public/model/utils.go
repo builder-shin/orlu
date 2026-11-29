@@ -109,7 +109,7 @@ func (sa StringArray) Value() (driver.Value, error) {
 	if err != nil {
 		return nil, err
 	}
-	// non utf8 characters are not supported https://mattermost.atlassian.net/browse/MM-41066
+	// non utf8 characters are not supported
 	return string(j), err
 }
 
@@ -210,7 +210,7 @@ func (si StringInterface) Value() (driver.Value, error) {
 		return nil, ErrMaxPropSizeExceeded
 	}
 
-	// non utf8 characters are not supported https://mattermost.atlassian.net/browse/MM-41066
+	// non utf8 characters are not supported
 	return string(j), err
 }
 
@@ -670,7 +670,7 @@ func IsValidEmail(input string) bool {
 		// accept plain addresses like "billy@example.com"
 
 		// Log a warning for admins in case pre-existing users with emails like <billy@example.com>, which used
-		// to be valid before https://github.com/mattermost/mattermost/pull/29661, know how to deal with this
+		// to be valid before stricter email parsing, know how to deal with this
 		// error. We don't need to check for the case addr.Name != "", since that has always been rejected
 		if addr.Name == "" {
 			mlog.Warn("email seems to be enclosed in angle brackets, which is not valid; if this relates to an existing user, use the following orluctl command to modify their email: `orluctl user email \"<affecteduser@domain.com>\" affecteduser@domain.com`", mlog.String("email", input))

@@ -830,7 +830,7 @@ func BenchmarkTrimTrailingCharactersFromLink_UnmatchedClosingParens(b *testing.B
 }
 
 func TestAutolinking(t *testing.T) {
-	// These tests are adapted from https://github.com/mattermost/commonmark.js/test/mattermost.txt.
+	// These tests are adapted from the mobile app's commonmark.js fork tests.
 	// It is missing tests for:
 	// 1. Links surrounded by emphasis (emphasis not implemented on the server)
 	// 2. IPv6 addresses (not implemented on the server or by GitHub)

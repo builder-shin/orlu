@@ -40,7 +40,7 @@ const fabricIdlingPath = path.join(
 
 function applyFabricIdlingPatch(kt) {
     // Idempotent marker so we can detect "already patched".
-    const patchedMarker = '// mattermost-mobile patch: null-guard getUIManager';
+    const patchedMarker = '// orlu-mobile patch: null-guard getUIManager';
     if (kt.includes(patchedMarker)) {
         return {kt, msg: 'already applied (null-guard)'};
     }
@@ -70,7 +70,7 @@ function applyFabricIdlingPatch(kt) {
     const wrongFieldRenameGetter =
         '    private fun getMountItemDispatcher(): Any {\n' +
         '        val fabricUIManager = UIManagerHelper.getUIManager(reactContext, UIManagerType.FABRIC)\n' +
-        '        // mattermost-mobile patch: RN 0.81+ dropped the `m` prefix from this field, matching\n' +
+        '        // orlu-mobile patch: RN 0.81+ dropped the `m` prefix from this field, matching\n' +
         '        // the version gate Detox already applies to `mountItems` (line ~92) and\n' +
         '        // `viewCommandMountItems` (line ~109). Without this, RN 0.83 crashes with\n' +
         '        // `NoSuchFieldException: mMountItemDispatcher` via the periodic sync poll.\n' +
@@ -135,7 +135,7 @@ const javaTimersPath = path.join(
 );
 
 function applyJavaTimersPatch(kt) {
-    const patchedMarker = '// mattermost-mobile patch: null-guard reactInstance chain';
+    const patchedMarker = '// orlu-mobile patch: null-guard reactInstance chain';
     if (kt.includes(patchedMarker)) {
         return {kt, msg: 'already applied (null-guard)'};
     }

@@ -208,7 +208,7 @@ func getSystemPing(c *Context, w http.ResponseWriter, r *http.Request) {
 			w.Header().Set(filestoreStatusKey, res)
 		}
 
-		// Checking if mattermost is running as root, if the user is system admin
+		// Checking if orlu is running as root, if the user is system admin
 		if c.App.SessionHasPermissionTo(*c.AppContext.Session(), model.PermissionManageSystem) {
 			s["root_status"] = os.Geteuid() == 0
 		}
@@ -683,7 +683,7 @@ func getRedirectLocation(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	location = res.Header.Get("Location")
 
-	// If the location length is > 2100, we can probably ignore. Fixes https://mattermost.atlassian.net/browse/MM-54219
+	// If the location length is > 2100, we can probably ignore.
 	if len(location) > RedirectLocationMaximumLength {
 		// Treating as a "failure". Cache failures to prevent retries.
 		cacheErr := redirectLocationDataCache.SetWithExpiry(url, "", RedirectLocationCacheExpiry)
@@ -906,8 +906,8 @@ func upgradeToEnterprise(c *Context, w http.ResponseWriter, r *http.Request) {
 		case errors.As(err, &ipErr):
 			params := map[string]any{
 				"OrluUsername": ipErr.OrluUsername,
-				"FileUsername":       ipErr.FileUsername,
-				"Path":               ipErr.Path,
+				"FileUsername": ipErr.FileUsername,
+				"Path":         ipErr.Path,
 			}
 			if ipErr.ErrType == "invalid-user-and-permission" {
 				c.Err = model.NewAppError("upgradeToEnterprise", "api.upgrade_to_enterprise.invalid-user-and-permission.app_error", params, "", http.StatusForbidden).Wrap(err)

@@ -80,7 +80,7 @@ describe('Integrations', () => {
             return newValue;
         }, '');
 
-        // Point at an image served by the Mattermost server itself so the test does not
+        // Point at an image served by the Orlu server itself so the test does not
         // depend on an external placeholder service, while keeping the URL long.
         const url = `${baseUrl}/static/icon_152x152.png?expires=213134234234234234234234${queries}`;
         const payload = getPayload(testChannel, url);

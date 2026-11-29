@@ -7,10 +7,6 @@ import Emm, {AuthenticationOutcome} from '@orlu/react-native-emm';
 import {isRootedExperimentalAsync} from 'expo-device';
 
 import DatabaseManager from '@database/manager';
-import IntuneManager from '@managers/intune_manager';
-import {
-    type IntunePolicy,
-} from '@managers/intune_manager/types';
 import {queryAllActiveServers} from '@queries/app/servers';
 import {getSecurityConfig} from '@queries/servers/system';
 import * as alerts from '@utils/alerts';
@@ -117,15 +113,11 @@ describe('SecurityManager', () => {
                 return {database: 'db-2'} as unknown as ServerDatabase;
             });
 
-            jest.mocked(IntuneManager.getPolicy).mockResolvedValue(null);
-
             await SecurityManager.init();
 
             expect(queryAllActiveServers).toHaveBeenCalled();
             expect(mockFetch).toHaveBeenCalled();
             expect(getSecurityConfig).toHaveBeenCalledTimes(2);
-            expect(IntuneManager.getPolicy).toHaveBeenCalledWith('server-1');
-            expect(IntuneManager.getPolicy).toHaveBeenCalledWith('server-2');
             expect(SecurityManager.initialized).toBe(true);
             expect(SecurityManager.serverConfig['server-1']).toBeDefined();
             expect(SecurityManager.serverConfig['server-2']).toBeDefined();
@@ -158,48 +150,6 @@ describe('SecurityManager', () => {
             expect(SecurityManager.initialized).toBe(true);
         });
 
-        test('should load Intune policies along with server configs', async () => {
-            const mockServers = [{url: 'server-1'}];
-            const mockFetch = jest.fn().mockResolvedValue(mockServers);
-            jest.mocked(queryAllActiveServers).mockReturnValue({fetch: mockFetch} as unknown as Query<ServersModel>);
-
-            const mockConfig = {SiteName: 'Server One', MobileEnableBiometrics: 'false'} as unknown as SecurityClientConfig;
-            const mockIntunePolicy: IntunePolicy = {
-                isPINRequired: false,
-                isContactSyncAllowed: true,
-                isWidgetContentSyncAllowed: true,
-                isSpotlightIndexingAllowed: true,
-                areSiriIntentsAllowed: true,
-                areAppIntentsAllowed: true,
-                isAppSharingAllowed: true,
-                shouldFileProviderEncryptFiles: false,
-                isManagedBrowserRequired: false,
-                isFileEncryptionRequired: false,
-                isScreenCaptureAllowed: false,
-                notificationPolicy: 0,
-                allowedSaveLocations: {
-                    Other: false,
-                    OneDriveForBusiness: true,
-                    SharePoint: true,
-                    LocalDrive: false,
-                    PhotoLibrary: false,
-                    CameraRoll: false,
-                    FilesApp: false,
-                    iCloudDrive: false,
-                },
-                allowedOpenLocations: 0,
-            };
-
-            jest.mocked(getSecurityConfig).mockResolvedValue(mockConfig);
-            jest.mocked(DatabaseManager.getServerDatabaseAndOperator).mockReturnValue({database: 'db-1'} as unknown as ServerDatabase);
-            jest.mocked(IntuneManager.getPolicy).mockResolvedValue(mockIntunePolicy);
-
-            await SecurityManager.init();
-
-            expect(IntuneManager.getPolicy).toHaveBeenCalledWith('server-1');
-            expect(SecurityManager.serverConfig['server-1'].intunePolicy).toEqual(mockIntunePolicy);
-        });
-
         test('should handle errors when loading server config', async () => {
             const mockServers = [{url: 'server-1'}, {url: 'server-2'}];
             const mockFetch = jest.fn().mockResolvedValue(mockServers);
@@ -215,7 +165,6 @@ describe('SecurityManager', () => {
 
             const mockConfig2 = {SiteName: 'Server Two'} as unknown as SecurityClientConfig;
             jest.mocked(getSecurityConfig).mockResolvedValue(mockConfig2);
-            jest.mocked(IntuneManager.getPolicy).mockResolvedValue(null);
 
             await SecurityManager.init();
 
@@ -235,7 +184,6 @@ describe('SecurityManager', () => {
                 JailbreakProtection: false,
                 PreventScreenCapture: false,
                 authenticated: false,
-                intunePolicy: null,
             });
         });
 
@@ -247,7 +195,6 @@ describe('SecurityManager', () => {
                 JailbreakProtection: true,
                 PreventScreenCapture: false,
                 authenticated: false,
-                intunePolicy: null,
             });
         });
 
@@ -259,7 +206,6 @@ describe('SecurityManager', () => {
                 JailbreakProtection: false,
                 PreventScreenCapture: true,
                 authenticated: false,
-                intunePolicy: null,
             });
         });
 
@@ -276,7 +222,6 @@ describe('SecurityManager', () => {
                 JailbreakProtection: true,
                 PreventScreenCapture: true,
                 authenticated: false,
-                intunePolicy: null,
             });
         });
 
@@ -288,7 +233,6 @@ describe('SecurityManager', () => {
                 JailbreakProtection: false,
                 PreventScreenCapture: false,
                 authenticated: true,
-                intunePolicy: null,
             });
         });
 
@@ -300,7 +244,6 @@ describe('SecurityManager', () => {
                 JailbreakProtection: false,
                 PreventScreenCapture: false,
                 authenticated: false,
-                intunePolicy: null,
             });
         });
 
@@ -312,7 +255,6 @@ describe('SecurityManager', () => {
                 JailbreakProtection: false,
                 PreventScreenCapture: true,
                 authenticated: true,
-                intunePolicy: null,
             });
         });
     });
@@ -391,8 +333,6 @@ describe('SecurityManager', () => {
         const serverUrl2 = 'https://test2.server.com';
 
         beforeEach(async () => {
-            jest.mocked(IntuneManager.isIntuneMAMEnabledForServer).mockResolvedValue(true);
-            jest.mocked(IntuneManager.isManagedServer).mockReturnValue(false);
             jest.mocked(isRootedExperimentalAsync).mockResolvedValue(true);
             jest.mocked(Emm.isDeviceSecured).mockResolvedValue(true);
             jest.mocked(Emm.authenticate).mockResolvedValue(true);
@@ -401,28 +341,10 @@ describe('SecurityManager', () => {
             await SecurityManager.addServer(serverUrl2, {SiteName: 'Test Server 2'} as SecurityClientConfig);
         });
 
-        test('should skip MAM enrollment check when skipMAMEnrollmentCheck is true', async () => {
-            const ensureMAMSpy = jest.spyOn(SecurityManager, 'ensureMAMEnrollmentForActiveServer');
-
-            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipMAMEnrollmentCheck: true}});
-
-            expect(ensureMAMSpy).not.toHaveBeenCalled();
-            ensureMAMSpy.mockRestore();
-        });
-
-        test('should perform MAM enrollment check when skipMAMEnrollmentCheck is false', async () => {
-            const ensureMAMSpy = jest.spyOn(SecurityManager, 'ensureMAMEnrollmentForActiveServer').mockResolvedValue(true);
-
-            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipMAMEnrollmentCheck: false}});
-
-            expect(ensureMAMSpy).toHaveBeenCalledWith(serverUrl1);
-            ensureMAMSpy.mockRestore();
-        });
-
         test('should skip jailbreak check when skipJailbreakCheck is true', async () => {
             const jailbreakSpy = jest.spyOn(SecurityManager, 'isDeviceJailbroken');
 
-            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipMAMEnrollmentCheck: true, skipJailbreakCheck: true}});
+            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipJailbreakCheck: true}});
 
             expect(jailbreakSpy).not.toHaveBeenCalled();
             jailbreakSpy.mockRestore();
@@ -431,7 +353,7 @@ describe('SecurityManager', () => {
         test('should perform jailbreak check when skipJailbreakCheck is false', async () => {
             const jailbreakSpy = jest.spyOn(SecurityManager, 'isDeviceJailbroken').mockResolvedValue(false);
 
-            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipMAMEnrollmentCheck: true, skipJailbreakCheck: false}});
+            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipJailbreakCheck: false}});
 
             expect(jailbreakSpy).toHaveBeenCalledWith(serverUrl1);
             jailbreakSpy.mockRestore();
@@ -440,7 +362,7 @@ describe('SecurityManager', () => {
         test('should skip biometric auth when skipBiometricCheck is true', async () => {
             const biometricSpy = jest.spyOn(SecurityManager, 'authenticateWithBiometricsIfNeeded');
 
-            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipMAMEnrollmentCheck: true, skipJailbreakCheck: true, skipBiometricCheck: true}});
+            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipJailbreakCheck: true, skipBiometricCheck: true}});
 
             expect(biometricSpy).not.toHaveBeenCalled();
             biometricSpy.mockRestore();
@@ -449,29 +371,29 @@ describe('SecurityManager', () => {
         test('should perform biometric auth when skipBiometricCheck is false', async () => {
             const biometricSpy = jest.spyOn(SecurityManager, 'authenticateWithBiometricsIfNeeded');
 
-            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipMAMEnrollmentCheck: true, skipJailbreakCheck: true, skipBiometricCheck: false}});
+            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipJailbreakCheck: true, skipBiometricCheck: false}});
 
             expect(biometricSpy).toHaveBeenCalledWith(serverUrl1);
             biometricSpy.mockRestore();
         });
 
         test('should force switch to same server when forceSwitch is true', async () => {
-            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipMAMEnrollmentCheck: true, skipJailbreakCheck: true, skipBiometricCheck: true}});
+            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipJailbreakCheck: true, skipBiometricCheck: true}});
             const setScreenCaptureSpy = jest.spyOn(SecurityManager, 'setScreenCapturePolicy');
             setScreenCaptureSpy.mockClear();
 
-            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipMAMEnrollmentCheck: true, skipJailbreakCheck: true, skipBiometricCheck: true, forceSwitch: true}});
+            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipJailbreakCheck: true, skipBiometricCheck: true, forceSwitch: true}});
 
             expect(setScreenCaptureSpy).toHaveBeenCalledWith(serverUrl1);
             setScreenCaptureSpy.mockRestore();
         });
 
         test('should not switch to same server when forceSwitch is false', async () => {
-            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipMAMEnrollmentCheck: true, skipJailbreakCheck: true, skipBiometricCheck: true}});
+            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipJailbreakCheck: true, skipBiometricCheck: true}});
             const setScreenCaptureSpy = jest.spyOn(SecurityManager, 'setScreenCapturePolicy');
             setScreenCaptureSpy.mockClear();
 
-            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipMAMEnrollmentCheck: true, skipJailbreakCheck: true, skipBiometricCheck: true, forceSwitch: false}});
+            await SecurityManager.setActiveServer({serverUrl: serverUrl1, options: {skipJailbreakCheck: true, skipBiometricCheck: true, forceSwitch: false}});
 
             expect(setScreenCaptureSpy).not.toHaveBeenCalled();
             setScreenCaptureSpy.mockRestore();

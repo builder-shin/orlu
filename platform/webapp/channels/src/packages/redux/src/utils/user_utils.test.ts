@@ -71,7 +71,7 @@ describe('user utils', () => {
             nickname: 'tester',
             first_name: 'Test',
             last_name: 'UsEr NaMe',
-            position: 'Software Engineer at Mattermost',
+            position: 'Software Engineer at Orlu',
             email: 'test.user_name@example.com',
         });
 
@@ -80,7 +80,7 @@ describe('user utils', () => {
             const expectedSuggestions = [
                 'test.user', '.user', 'user',
                 'test', 'user name', 'test user name', 'tester',
-                'software engineer at mattermost', 'engineer at mattermost', 'at mattermost', 'mattermost',
+                'software engineer at orlu', 'engineer at orlu', 'at orlu', 'orlu',
                 'test.user_name',
             ];
             expect(suggestions).toEqual(expectedSuggestions);
@@ -91,7 +91,7 @@ describe('user utils', () => {
             const expectedSuggestions = [
                 'test.user', '.user', 'user',
                 'test', 'user name', 'test user name', 'tester',
-                'software engineer at mattermost', 'engineer at mattermost', 'at mattermost', 'mattermost',
+                'software engineer at orlu', 'engineer at orlu', 'at orlu', 'orlu',
                 'test.user_name',
                 'test.user_name@example.com',
             ];

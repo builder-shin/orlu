@@ -9,7 +9,7 @@
 
 // - Requires openldap and keycloak running
 // - Requires keycloak certificate at fixtures folder
-//  -> copy ./mattermost-server/build/docker/keycloak/keycloak.crt to ./mattermost-webapp/e2e/cypress/tests/fixtures/keycloak.crt
+//  -> copy ./server/build/docker/keycloak/keycloak.crt to ./cypress/tests/fixtures/keycloak.crt
 // - Requires Cypress' chromeWebSecurity to be false
 
 // Group: @channels @enterprise @not_cloud @extend_session @ldap @saml @keycloak

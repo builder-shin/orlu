@@ -95,7 +95,7 @@ test.describe('Invite People - Team Membership Policy', {tag: ['@abac', '@team_m
         const createUser = async (dept: string, tag: string) => {
             const uid = `${userPrefix}${tag}`;
             const user = await adminClient.createUser(
-                {email: `${uid}@sample.mattermost.com`, username: uid, password: newTestPassword()} as any,
+                {email: `${uid}@sample.orlu.example.com`, username: uid, password: newTestPassword()} as any,
                 '',
                 '',
             );
@@ -186,7 +186,7 @@ test.describe('Invite People - Team Membership Policy', {tag: ['@abac', '@team_m
         const createUser = async (dept: string, tag: string) => {
             const uid = `${userPrefix}${tag}`;
             const user = await adminClient.createUser(
-                {email: `${uid}@sample.mattermost.com`, username: uid, password: newTestPassword()} as any,
+                {email: `${uid}@sample.orlu.example.com`, username: uid, password: newTestPassword()} as any,
                 '',
                 '',
             );
@@ -288,7 +288,7 @@ test.describe('Invite People - Team Membership Policy', {tag: ['@abac', '@team_m
         const createEngUser = async (tag: string) => {
             const uid = `${userPrefix}eng${tag}`;
             const user = await adminClient.createUser(
-                {email: `${uid}@sample.mattermost.com`, username: uid, password: newTestPassword()} as any,
+                {email: `${uid}@sample.orlu.example.com`, username: uid, password: newTestPassword()} as any,
                 '',
                 '',
             );

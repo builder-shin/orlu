@@ -341,7 +341,7 @@ func TestListDirectory(t *testing.T) {
 		DriverName:                         driverS3,
 		AmazonS3AccessKeyId:                "minioaccesskey",
 		AmazonS3SecretAccessKey:            "miniosecretkey",
-		AmazonS3Bucket:                     "mattermost-test-1",
+		AmazonS3Bucket:                     "orlu-test-1",
 		AmazonS3Region:                     "",
 		AmazonS3Endpoint:                   s3Endpoint,
 		AmazonS3PathPrefix:                 "",

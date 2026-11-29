@@ -5,7 +5,7 @@ import {DatabaseType} from '@constants/database';
 import DatabaseManager from '@database/manager';
 
 export const createTestConnection = async ({databaseName = 'db_name', setActive = false}) => {
-    const serverUrl = 'https://appv2.mattermost.com';
+    const serverUrl = 'https://appv2.example.com';
     await DatabaseManager.init([]);
     const server = await DatabaseManager.createServerDatabase({
         config: {

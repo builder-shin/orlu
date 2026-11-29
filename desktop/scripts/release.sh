@@ -39,7 +39,7 @@ trap 'last_command=$current_command; current_command=$BASH_COMMAND' DEBUG
 trap 'echo "\"${last_command}\" command filed with exit code $?."' EXIT
 
 # orlu repo might not be the origin one, we don't want to enforce that.
-org="github.com:orlu|https://github.com/mattermost"
+org="github.com:orlu"
 git_origin="$(git remote -v | grep -E ${org} | grep push | awk '{print $1}')"
 if [[ -z "${git_origin}" ]]; then
     print_warning "Can't find a orlu remote, defaulting to origin"

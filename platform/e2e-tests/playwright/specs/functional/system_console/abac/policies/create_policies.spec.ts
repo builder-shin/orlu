@@ -190,7 +190,6 @@ test.describe('ABAC Policies - Create Policies', () => {
      * MM-T5784: Attribute-based access policy created in System Console controls access as specified
      * (one attribute, = is, with auto-add)
      *
-     * @reference https://github.com/mattermost/mattermost-test-management/blob/main/data/test-cases/channels/abac-attribute-based-access/abac-system-admin/MM-T5784.md
      *
      * Test Steps:
      * 1. As system admin, go to ABAC page, click Add policy, enter name, set Auto-add = TRUE

@@ -78,7 +78,7 @@ class TestHelperSingleton {
     }
 
     setupServerDatabase = async (url?: string) => {
-        const serverUrl = url || 'https://appv1.mattermost.com';
+        const serverUrl = url || 'https://appv1.example.com';
         await DatabaseManager.init([serverUrl]);
         const {database, operator} = DatabaseManager.serverDatabases[serverUrl]!;
 
@@ -190,7 +190,7 @@ class TestHelperSingleton {
 
     createClient = () => {
         const mockApiClient: APIClientInterface = {
-            baseUrl: 'https://community.mattermost.com',
+            baseUrl: 'https://community.example.com',
             delete: jest.fn(),
             head: jest.fn(),
             get: jest.fn(),

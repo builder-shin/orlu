@@ -36,7 +36,7 @@ const channel: Channel = {
     total_msg_count: 0,
 } as Channel;
 
-const user1 = {id: 'userid1', username: 'user1', email: 'user1@mattermost.com', roles: ''} as UserProfile;
+const user1 = {id: 'userid1', username: 'user1', email: 'user1@example.com', roles: ''} as UserProfile;
 
 const preference1 = {category: 'category1', name: 'name1', user_id: user1.id, value: 'value1'} as PreferenceType;
 const post1 = TestHelper.fakePost({channel_id: channelId, id: 'postid1'});

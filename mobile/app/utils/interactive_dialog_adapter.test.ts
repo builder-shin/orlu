@@ -280,7 +280,7 @@ describe('InteractiveDialogAdapter', () => {
     });
 
     describe('createSubmitHandler', () => {
-        const serverUrl = 'https://test.mattermost.com';
+        const serverUrl = 'https://test.example.com';
         const mockAppFormValues: AppFormValues = {
             text_field: 'test input',
         };
@@ -418,7 +418,7 @@ describe('InteractiveDialogAdapter', () => {
     });
 
     describe('createCancelHandler', () => {
-        const serverUrl = 'https://test.mattermost.com';
+        const serverUrl = 'https://test.example.com';
 
         it('should handle cancellation when notify_on_cancel is true', async () => {
             const configWithNotification = {

@@ -353,7 +353,7 @@ export class DynamicVirtualizedList extends PureComponent<DynamicVirtualizedList
                         this._listMetaData,
 
                         // @ts-expect-error This is a pre-existing issue that's been around since the initial commit
-                        // of mattermost/dynamic-virtualized-list
+                        // of dynamic-virtualized-list
                     ).size;
 
                     if (!sizeOfNextElement && this.state.scrolledToInitIndex) {

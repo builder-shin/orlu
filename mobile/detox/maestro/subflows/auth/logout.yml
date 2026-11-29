@@ -1,4 +1,4 @@
-# Sub-flow: Logout from Mattermost (called by login.yml when app is already logged in).
+# Sub-flow: Logout from orlu (called by login.yml when app is already logged in).
 # Usage: - runFlow: ../../subflows/auth/logout.yml
 # Requires: MAESTRO_APP_ID env var
 appId: ${MAESTRO_APP_ID}

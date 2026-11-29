@@ -433,7 +433,7 @@ test.describe('ABAC - Team Membership console', {tag: ['@abac', '@team_membershi
         createdTeamIds.push(team.id);
         const matchUser = await adminClient.createUser(
             {
-                email: `match${suffix}@sample.mattermost.com`,
+                email: `match${suffix}@sample.orlu.example.com`,
                 username: `match${suffix}`,
                 password: newTestPassword(),
             } as any,
@@ -446,7 +446,7 @@ test.describe('ABAC - Team Membership console', {tag: ['@abac', '@team_membershi
 
         const nonMatchUser = await adminClient.createUser(
             {
-                email: `nomatch${suffix}@sample.mattermost.com`,
+                email: `nomatch${suffix}@sample.orlu.example.com`,
                 username: `nomatch${suffix}`,
                 password: newTestPassword(),
             } as any,
@@ -591,7 +591,7 @@ test.describe('ABAC - Team Membership console', {tag: ['@abac', '@team_membershi
         await adminClient.removeFromTeam(team.id, adminUser.id).catch(() => {});
         const mktUser = await adminClient.createUser(
             {
-                email: `mkt${suffix}@sample.mattermost.com`,
+                email: `mkt${suffix}@sample.orlu.example.com`,
                 username: `mkt${suffix}`,
                 password: newTestPassword(),
             } as any,
@@ -608,7 +608,7 @@ test.describe('ABAC - Team Membership console', {tag: ['@abac', '@team_membershi
         // # evaluate) — while keeping the team's sole member non-qualifying.
         const engUser = await adminClient.createUser(
             {
-                email: `eng${suffix}@sample.mattermost.com`,
+                email: `eng${suffix}@sample.orlu.example.com`,
                 username: `eng${suffix}`,
                 password: newTestPassword(),
             } as any,
@@ -694,7 +694,7 @@ test.describe('ABAC - Team Membership console', {tag: ['@abac', '@team_membershi
 
         const matchUser = await adminClient.createUser(
             {
-                email: `match${suffix}@sample.mattermost.com`,
+                email: `match${suffix}@sample.orlu.example.com`,
                 username: `match${suffix}`,
                 password: newTestPassword(),
             } as any,
@@ -707,7 +707,7 @@ test.describe('ABAC - Team Membership console', {tag: ['@abac', '@team_membershi
 
         const nonMatchUser = await adminClient.createUser(
             {
-                email: `nomatch${suffix}@sample.mattermost.com`,
+                email: `nomatch${suffix}@sample.orlu.example.com`,
                 username: `nomatch${suffix}`,
                 password: newTestPassword(),
             } as any,

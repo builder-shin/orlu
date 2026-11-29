@@ -1,6 +1,6 @@
-# Mattermost Go Vet
+# orlu Go Vet
 
-This package contains mattermost-specific go-vet rules that are used to maintain code consistency in `mattermost`.
+This package contains orlu-specific go-vet rules that are used to maintain code consistency in this repository.
 
 ## Included analyzers
 
@@ -23,7 +23,7 @@ This package contains mattermost-specific go-vet rules that are used to maintain
 
 ## Running Locally
 
-Mattermost Go Vet lives in the `tools/orlu-govet/` directory of the `mattermost/mattermost` repo. It can also be imported and installed independently for use by plugins or other projects:
+orlu Go Vet lives in the `platform/tools/orlu-govet/` directory of this repo. It can also be imported and installed independently for use by plugins or other projects:
 
 ```bash
 go install github.com/builder-shin/orlu/platform/tools/orlu-govet@latest

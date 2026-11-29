@@ -3,7 +3,7 @@
 
 import type Model from '@nozbe/watermelondb/Model';
 
-/**  The CustomEmoji model describes all the custom emojis used in the Mattermost app */
+/**  The CustomEmoji model describes all the custom emojis used in the orlu app */
 declare class CustomEmojiModel extends Model {
     /** table (name) : CustomEmoji */
     static table: string;

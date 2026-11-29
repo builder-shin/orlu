@@ -1,8 +1,8 @@
-# Mattermost Shared Package
+# orlu Shared Package
 
 [![npm version](https://img.shields.io/npm/v/@orlu/shared?style=flat)](https://www.npmjs.com/package/@orlu/shared)
 
-This package contains shared components and other utilities for use by the Mattermost web app and its plugins.
+This package contains shared components and other utilities for use by the orlu web app.
 
 > [!CAUTION]
 > This is a pre-release package in active development. It is currently for internal use only, and it may change significantly between now and when it is fully released.

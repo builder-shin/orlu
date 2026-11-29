@@ -17,7 +17,7 @@
 // Flex chain (from outermost in, all need to participate or the chain
 // breaks): .modal-content (cap height) → .modal-body (Bootstrap layer,
 // must be flex 1 column with hidden overflow so its child can grow) →
-// .GenericModal__body (Mattermost wrapper, ditto) → modal content
+// .GenericModal__body (app wrapper, ditto) → modal content
 // scrolls inside the GenericModal body. Skipping .modal-body — which
 // is what the previous attempt did — leaves Bootstrap's default
 // block-level body in place and the height constraint never reaches

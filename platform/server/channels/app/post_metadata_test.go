@@ -762,7 +762,7 @@ func TestPreparePostForClient(t *testing.T) {
 		th := setup(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.Context.Session().UserId = th.BasicUser.Id
@@ -794,7 +794,7 @@ func TestPreparePostForClient(t *testing.T) {
 		th := setup(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 			*cfg.ServiceSettings.PostPriority = true
 		})
 
@@ -839,7 +839,7 @@ func TestPreparePostForClient(t *testing.T) {
 		th := setup(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.Context.Session().UserId = th.BasicUser.Id
@@ -901,7 +901,7 @@ func TestPreparePostForClient(t *testing.T) {
 		th := setup(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.Context.Session().UserId = th.BasicUser.Id
@@ -937,7 +937,7 @@ func TestPreparePostForClient(t *testing.T) {
 		th := setup(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.Context.Session().UserId = th.BasicUser.Id
@@ -983,7 +983,7 @@ func TestPreparePostForClient(t *testing.T) {
 		th := setup(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.Context.Session().UserId = th.BasicUser.Id
@@ -1033,7 +1033,7 @@ func TestPreparePostForClientWithImageProxy(t *testing.T) {
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.ServiceSettings.EnableLinkPreviews = true
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 			*cfg.ServiceSettings.AllowedUntrustedInternalConnections = "localhost,127.0.0.1"
 			*cfg.ImageProxySettings.Enable = true
 			*cfg.ImageProxySettings.ImageProxyType = "local"
@@ -1060,7 +1060,7 @@ func TestPreparePostForClientWithImageProxy(t *testing.T) {
 func testProxyLinkedImage(t *testing.T, th *TestHelper, shouldProxy bool) {
 	postTemplate := "![foo](%v)"
 	imageURL := "http://mydomain.com/myimage"
-	proxiedImageURL := "http://mymattermost.com/api/v4/image?url=http%3A%2F%2Fmydomain.com%2Fmyimage"
+	proxiedImageURL := "http://myorlu.example.com/api/v4/image?url=http%3A%2F%2Fmydomain.com%2Fmyimage"
 
 	post := &model.Post{
 		UserId:    th.BasicUser.Id,
@@ -1135,7 +1135,7 @@ func testProxyOpenGraphImage(t *testing.T, th *TestHelper, shouldProxy bool) {
 	image := og.Images[0]
 	if shouldProxy {
 		assert.Equal(t, "", image.URL, "image URL should not be set with proxy")
-		assert.Equal(t, "http://mymattermost.com/api/v4/image?url="+url.QueryEscape(server.URL+"/test-image3.png"), image.SecureURL, "secure image URL should be sent through proxy")
+		assert.Equal(t, "http://myorlu.example.com/api/v4/image?url="+url.QueryEscape(server.URL+"/test-image3.png"), image.SecureURL, "secure image URL should be sent through proxy")
 	} else {
 		assert.Equal(t, server.URL+"/test-image3.png", image.URL, "image URL should be set")
 		assert.Equal(t, "", image.SecureURL, "secure image URL should not be set")
@@ -1558,7 +1558,7 @@ func TestGetImagesForPost(t *testing.T) {
 		assert.Equal(t, images, map[string]*model.PostImage{})
 	})
 
-	t.Run("should not process OpenGraph image that's a Mattermost permalink", func(t *testing.T) {
+	t.Run("should not process OpenGraph image that's a orlu permalink", func(t *testing.T) {
 		th := SetupWithStoreMock(t)
 
 		ogURL := "https://example.com/index.html"
@@ -1585,7 +1585,7 @@ func TestGetImagesForPost(t *testing.T) {
 
 		mockPostStore := mocks.PostStore{}
 		mockPostStore.On("GetSingle", "qwertyuiopasdfghjklzxcvbnm", false).RunFn = func(args mock.Arguments) {
-			assert.Fail(t, "should not have tried to process Mattermost permalink in OG image URL")
+			assert.Fail(t, "should not have tried to process orlu permalink in OG image URL")
 		}
 
 		mockLinkMetadataStore := mocks.LinkMetadataStore{}
@@ -2800,7 +2800,7 @@ func TestGetLinkMetadata(t *testing.T) {
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.ServiceSettings.AllowedUntrustedInternalConnections = ""
-			*cfg.ServiceSettings.SiteURL = "http://mattermost.example.com"
+			*cfg.ServiceSettings.SiteURL = "http://orlu.example.com"
 			*cfg.ImageProxySettings.Enable = true
 			*cfg.ImageProxySettings.ImageProxyType = "local"
 		})
@@ -2980,14 +2980,14 @@ func TestResolveMetadataURL(t *testing.T) {
 		{
 			Name:       "relative to root",
 			RequestURL: "/file?param=1",
-			SiteURL:    "https://mattermost.example.com:123",
-			Expected:   "https://mattermost.example.com:123/file?param=1",
+			SiteURL:    "https://orlu.example.com:123",
+			Expected:   "https://orlu.example.com:123/file?param=1",
 		},
 		{
 			Name:       "relative to root with subpath",
 			RequestURL: "/file?param=1",
-			SiteURL:    "https://mattermost.example.com:123/subpath",
-			Expected:   "https://mattermost.example.com:123/file?param=1",
+			SiteURL:    "https://orlu.example.com:123/subpath",
+			Expected:   "https://orlu.example.com:123/file?param=1",
 		},
 	} {
 		t.Run(test.Name, func(t *testing.T) {
@@ -3292,7 +3292,7 @@ func TestSanitizePostMetaDataForAudit(t *testing.T) {
 	th := Setup(t).InitBasic(t)
 
 	th.App.UpdateConfig(func(cfg *model.Config) {
-		*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+		*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 	})
 
 	th.Context.Session().UserId = th.BasicUser.Id
@@ -3393,7 +3393,7 @@ func TestSanitizePostMetadataForUser(t *testing.T) {
 					},
 					{
 						Type: model.PostEmbedLink,
-						URL:  "https://mattermost.com",
+						URL:  "https://example.net",
 					},
 				},
 			},
@@ -3445,7 +3445,7 @@ func TestSanitizePostMetadataForUser(t *testing.T) {
 					},
 					{
 						Type: model.PostEmbedLink,
-						URL:  "https://mattermost.com",
+						URL:  "https://example.net",
 					},
 				},
 			},
@@ -3644,7 +3644,7 @@ func TestSanitizePostMetadataForUser(t *testing.T) {
 					},
 					{
 						Type: model.PostEmbedLink,
-						URL:  "https://mattermost.com",
+						URL:  "https://example.net",
 					},
 				},
 			},
@@ -3682,7 +3682,7 @@ func TestSanitizePostMetadataForUser(t *testing.T) {
 					},
 					{
 						Type: model.PostEmbedLink,
-						URL:  "https://mattermost.com",
+						URL:  "https://example.net",
 					},
 				},
 			},

@@ -24,7 +24,7 @@ declare class ServersModel extends Model {
     /** display_name : The server display name */
     displayName: string;
 
-    /** url : The online address for the Mattermost server */
+    /** url : The online address for the orlu server */
     url: string;
 
     /** last_active_at: The last time this server was active */

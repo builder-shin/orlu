@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-// This script is intended to be used by Mattermost plugins to set up their Webpack externals to share their
+// This script is intended to be used by plugins to set up their Webpack externals to share their
 // dependencies with the web app. It includes both third party dependencies (React, etc) and the MM Shared package.
 
 const windowExternals = {

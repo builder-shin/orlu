@@ -768,7 +768,7 @@ func TestS3TestConnection(t *testing.T) {
 		CheckBadRequestStatus(t, resp)
 		CheckErrorMessage(t, err, "S3 Bucket is required")
 		// If this fails, check the test configuration to ensure minio is setup with the
-		// `mattermost-test` bucket defined by model.MINIO_BUCKET.
+		// `orlu-test` bucket defined by model.MINIO_BUCKET.
 		*config.FileSettings.AmazonS3Bucket = model.MinioBucket
 		config.FileSettings.AmazonS3PathPrefix = new("")
 		*config.FileSettings.AmazonS3Region = "us-east-1"
@@ -880,16 +880,16 @@ func TestS3TestConnection(t *testing.T) {
 			mut  func(*model.FileSettings)
 		}{
 			{"missing storage account", func(fs *model.FileSettings) {
-				fs.AzureContainer = model.NewPointer("mattermost")
+				fs.AzureContainer = model.NewPointer("orlu")
 				fs.AzureAccessKey = model.NewPointer("secret")
 			}},
 			{"missing container", func(fs *model.FileSettings) {
-				fs.AzureStorageAccount = model.NewPointer("acmemattermost")
+				fs.AzureStorageAccount = model.NewPointer("acmeorlu")
 				fs.AzureAccessKey = model.NewPointer("secret")
 			}},
 			{"missing access key", func(fs *model.FileSettings) {
-				fs.AzureStorageAccount = model.NewPointer("acmemattermost")
-				fs.AzureContainer = model.NewPointer("mattermost")
+				fs.AzureStorageAccount = model.NewPointer("acmeorlu")
+				fs.AzureContainer = model.NewPointer("orlu")
 			}},
 		}
 		for _, tc := range cases {
@@ -919,7 +919,7 @@ func TestSupportedTimezones(t *testing.T) {
 
 func TestRedirectLocation(t *testing.T) {
 	mainHelper.Parallel(t)
-	expected := "https://mattermost.com/wp-content/themes/mattermostv2/img/logo-light.svg"
+	expected := "https://example.net/static/logo-light.svg"
 
 	testServer := httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 		res.Header().Set("Location", expected)
@@ -941,7 +941,7 @@ func TestRedirectLocation(t *testing.T) {
 	*th.App.Config().ServiceSettings.EnableLinkPreviews = true
 	*th.App.Config().ServiceSettings.AllowedUntrustedInternalConnections = "127.0.0.1"
 
-	_, _, err := th.SystemAdminClient.GetRedirectLocation(context.Background(), "https://mattermost.com/", "")
+	_, _, err := th.SystemAdminClient.GetRedirectLocation(context.Background(), "https://example.net/", "")
 	require.NoError(t, err)
 
 	_, resp, err := th.SystemAdminClient.GetRedirectLocation(context.Background(), "", "")
@@ -958,7 +958,7 @@ func TestRedirectLocation(t *testing.T) {
 	assert.Equal(t, expected, actual)
 
 	*th.App.Config().ServiceSettings.EnableLinkPreviews = false
-	actual, _, err = th.SystemAdminClient.GetRedirectLocation(context.Background(), "https://mattermost.com/", "")
+	actual, _, err = th.SystemAdminClient.GetRedirectLocation(context.Background(), "https://example.net/", "")
 	require.NoError(t, err)
 	assert.Equal(t, actual, "")
 

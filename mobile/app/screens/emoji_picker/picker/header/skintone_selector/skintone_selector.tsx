@@ -151,7 +151,7 @@ const SkinToneSelector = ({skinTone = 'default', containerWidth, isSearching, tu
             >
                 <Animated.View
                     style={widthAnimatedStyle}
-                    exiting={Platform.select({ios: FadeOut})} /* https://mattermost.atlassian.net/browse/MM-63814?focusedCommentId=178584 */
+                    exiting={Platform.select({ios: FadeOut})} /* MM-63814 */
                     entering={FadeIn}
                     collapsable={false}
                 >
@@ -169,7 +169,7 @@ const SkinToneSelector = ({skinTone = 'default', containerWidth, isSearching, tu
             <Animated.View
                 style={styles.expanded}
                 entering={entering}
-                exiting={Platform.select({ios: exiting})} /* https://mattermost.atlassian.net/browse/MM-63814?focusedCommentId=178584 */
+                exiting={Platform.select({ios: exiting})} /* MM-63814 */
             >
                 {!isTablet && <CloseButton collapse={collapse}/>}
                 <SkinSelector
