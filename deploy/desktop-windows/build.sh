@@ -23,7 +23,9 @@ else
 
     # 토큰을 주소에 넣지 않고 헤더로만 넘긴다. -c 값은 checkout의 지연 받기에도 이어진다
     header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
-    git -c "http.https://github.com/.extraheader=$header" clone --quiet --filter=blob:none --no-checkout https://github.com/builder-shin/orlu.git "$src"
+    git -c "http.https://github.com/.extraheader=$header" clone --quiet --filter=blob:none --no-checkout --sparse https://github.com/builder-shin/orlu.git "$src"
+    # 저장소 전체를 체크아웃하면 지연 받기 요청이 너무 커서 GitHub가 400을 돌려준다. 빌드에 필요한 desktop/만 받는다.
+    git -C "$src" sparse-checkout set desktop
     git -c "http.https://github.com/.extraheader=$header" -C "$src" checkout --quiet "$commit"
 fi
 
