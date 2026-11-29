@@ -8,7 +8,6 @@ import {useDispatch, useSelector} from 'react-redux';
 import {closeModal} from 'actions/views/modals';
 import {isModalOpen} from 'selectors/views/modals';
 
-import {useOpenCloudZendeskSupportForm} from 'components/common/hooks/useOpenZendeskForm';
 import PaymentFailedSvg from 'components/common/svg_images_components/payment_failed_svg';
 import IconMessage from 'components/purchase_modal/icon_message';
 import FullScreenModal from 'components/widgets/modals/full_screen_modal';
@@ -26,8 +25,6 @@ type Props = {
 
 function ErrorModal(props: Props) {
     const dispatch = useDispatch();
-
-    const [openContactSupport] = useOpenCloudZendeskSupportForm('Cloud Subscription', '');
 
     const isSuccessModalOpen = useSelector((state: GlobalState) =>
         isModalOpen(state, ModalIdentifiers.ERROR_MODAL),
@@ -81,15 +78,6 @@ function ErrorModal(props: Props) {
                             id={'error_modal.try_again'}
                         />
                     }
-                    formattedTertiaryButonText={
-                        <FormattedMessage
-                            defaultMessage={'Contact Support'}
-                            id={
-                                'admin.billing.subscription.privateCloudCard.contactSupport'
-                            }
-                        />
-                    }
-                    tertiaryButtonHandler={openContactSupport}
                     buttonHandler={onBackButtonPress}
                     className={'success'}
                 />

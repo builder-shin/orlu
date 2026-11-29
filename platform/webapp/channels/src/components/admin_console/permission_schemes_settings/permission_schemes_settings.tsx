@@ -1,8 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-/* eslint-disable formatjs/enforce-placeholders -- link placeholders provided by admin panel components */
-
 import React from 'react';
 import {type MessageDescriptor} from 'react-intl';
 import {FormattedMessage, defineMessage, defineMessages} from 'react-intl';
@@ -12,13 +10,12 @@ import type {Scheme, SchemeScope, SchemesState} from '@mattermost/types/schemes'
 
 import type {ActionResult} from 'mattermost-redux/types/actions';
 
-import ExternalLink from 'components/external_link';
 import LoadingScreen from 'components/loading_screen';
 import AdminHeader from 'components/widgets/admin_console/admin_header';
 import AdminPanelWithLink from 'components/widgets/admin_console/admin_panel_with_link';
 import LoadingWrapper from 'components/widgets/loading/loading_wrapper';
 
-import {DocLinks, LicenseSkus} from 'utils/constants';
+import {LicenseSkus} from 'utils/constants';
 
 import PermissionsSchemeSummary from './permissions_scheme_summary';
 
@@ -50,12 +47,12 @@ type State = {
 const messages = defineMessages({
     teamOverrideSchemesNoSchemes: {id: 'admin.permissions.teamOverrideSchemesNoSchemes', defaultMessage: 'No team override schemes created.'},
     loadMoreSchemes: {id: 'admin.permissions.loadMoreSchemes', defaultMessage: 'Load more schemes'},
-    introBanner: {id: 'admin.permissions.introBanner', defaultMessage: 'Permission Schemes set the default permissions for Team Admins, Channel Admins and everyone else. Learn more about permission schemes in our <link>documentation</link>.'},
+    introBanner: {id: 'admin.permissions.introBanner', defaultMessage: 'Permission Schemes set the default permissions for Team Admins, Channel Admins and everyone else.'},
     systemSchemeBannerTitle: {id: 'admin.permissions.systemSchemeBannerTitle', defaultMessage: 'System Scheme'},
-    systemSchemeBannerText: {id: 'admin.permissions.systemSchemeBannerText', defaultMessage: 'Set the default permissions inherited by all teams unless a <link>Team Override Scheme</link> is applied.'},
+    systemSchemeBannerText: {id: 'admin.permissions.systemSchemeBannerText', defaultMessage: 'Set the default permissions inherited by all teams unless a Team Override Scheme is applied.'},
     systemSchemeBannerButton: {id: 'admin.permissions.systemSchemeBannerButton', defaultMessage: 'Edit Scheme'},
     teamOverrideSchemesTitle: {id: 'admin.permissions.teamOverrideSchemesTitle', defaultMessage: 'Team Override Schemes'},
-    teamOverrideSchemesBannerText: {id: 'admin.permissions.teamOverrideSchemesBannerText', defaultMessage: 'Use when specific teams need permission exceptions to the <link>System Scheme</link>.'},
+    teamOverrideSchemesBannerText: {id: 'admin.permissions.teamOverrideSchemesBannerText', defaultMessage: 'Use when specific teams need permission exceptions to the System Scheme.'},
     teamOverrideSchemesNewButton: {id: 'admin.permissions.teamOverrideSchemesNewButton', defaultMessage: 'New Team Override Scheme'},
 });
 
@@ -128,7 +125,7 @@ export default class PermissionSchemesSettings extends React.PureComponent<Props
             return this.teamOverrideUnavalableView(
                 defineMessage({
                     id: 'admin.permissions.teamOverrideSchemesInProgress',
-                    defaultMessage: 'Migration job in progress: Team Override Schemes are not available until the job server completes the permissions migration. Learn more in the <link>documentation</link>.',
+                    defaultMessage: 'Migration job in progress: Team Override Schemes are not available until the job server completes the permissions migration.',
                 }),
             );
         }
@@ -136,7 +133,7 @@ export default class PermissionSchemesSettings extends React.PureComponent<Props
         return this.teamOverrideUnavalableView(
             defineMessage({
                 id: 'admin.permissions.teamOverrideSchemesNoJobsEnabled',
-                defaultMessage: 'Migration job on hold: Team Override Schemes are not available until the job server can execute the permissions migration. The job will be automatically started when the job server is enabled. Learn more in the <link>documentation</link>.',
+                defaultMessage: 'Migration job on hold: Team Override Schemes are not available until the job server can execute the permissions migration. The job will be automatically started when the job server is enabled.',
             }),
         );
     };
@@ -147,16 +144,6 @@ export default class PermissionSchemesSettings extends React.PureComponent<Props
                 <div className='team-override-unavailable__inner'>
                     <FormattedMessage
                         {...message}
-                        values={{
-                            link: (chunks) => (
-                                <ExternalLink
-                                    href='https://docs.mattermost.com/administration/config-settings.html#jobs'
-                                    location='permission_scheme_settings'
-                                >
-                                    {chunks}
-                                </ExternalLink>
-                            ),
-                        }}
                     />
                 </div>
             </div>
@@ -184,16 +171,6 @@ export default class PermissionSchemesSettings extends React.PureComponent<Props
                     className='permissions-block'
                     title={messages.teamOverrideSchemesTitle}
                     subtitle={messages.teamOverrideSchemesBannerText}
-                    subtitleValues={{
-                        link: (msg: React.ReactNode) => (
-                            <ExternalLink
-                                href={DocLinks.ONBOARD_ADVANCED_PERMISSIONS}
-                                location='permission_scheme_settings'
-                            >
-                                {msg}
-                            </ExternalLink>
-                        ),
-                    }}
                     url='/admin_console/user_management/permissions/team_override_scheme'
                     disabled={(teamOverrideView !== null) || this.props.isDisabled}
                     linkText={messages.teamOverrideSchemesNewButton}
@@ -248,16 +225,6 @@ export default class PermissionSchemesSettings extends React.PureComponent<Props
                                 <span>
                                     <FormattedMessage
                                         {...messages.introBanner}
-                                        values={{
-                                            link: (msg: React.ReactNode) => (
-                                                <ExternalLink
-                                                    href={DocLinks.ONBOARD_ADVANCED_PERMISSIONS}
-                                                    location='permission_scheme_settings'
-                                                >
-                                                    {msg}
-                                                </ExternalLink>
-                                            ),
-                                        }}
                                     />
                                 </span>
                             </div>
@@ -267,16 +234,6 @@ export default class PermissionSchemesSettings extends React.PureComponent<Props
                             id='systemScheme'
                             title={messages.systemSchemeBannerTitle}
                             subtitle={messages.systemSchemeBannerText}
-                            subtitleValues={{
-                                link: (msg: React.ReactNode) => (
-                                    <ExternalLink
-                                        href={DocLinks.ONBOARD_ADVANCED_PERMISSIONS}
-                                        location='permission_scheme_settings'
-                                    >
-                                        {msg}
-                                    </ExternalLink>
-                                ),
-                            }}
                             url='/admin_console/user_management/permissions/system_scheme'
                             disabled={teamOverrideView !== null}
                             linkText={messages.systemSchemeBannerButton}

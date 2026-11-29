@@ -10,11 +10,8 @@ import {getCloudErrors, getCloudInvoices, isCurrentLicenseCloud} from 'mattermos
 
 import CloudFetchError from 'components/cloud_fetch_error';
 import EmptyBillingHistorySvg from 'components/common/svg_images_components/empty_billing_history_svg';
-import ExternalLink from 'components/external_link';
 import AdminHeader from 'components/widgets/admin_console/admin_header';
 import LoadingSpinner from 'components/widgets/loading/loading_spinner';
-
-import {CloudLinks, HostedCustomerLinks} from 'utils/constants';
 
 import BillingHistoryTable from './billing_history_table';
 
@@ -28,10 +25,7 @@ export const searchableStrings = [
     messages.title,
 ];
 
-interface NoBillingHistorySectionProps {
-    selfHosted: boolean;
-}
-export const NoBillingHistorySection = (props: NoBillingHistorySectionProps) => (
+export const NoBillingHistorySection = () => (
     <div className='BillingHistory__noHistory'>
         <EmptyBillingHistorySvg
             width={152}
@@ -43,17 +37,6 @@ export const NoBillingHistorySection = (props: NoBillingHistorySectionProps) => 
                 defaultMessage='In the future, this is where your billing history will show.'
             />
         </div>
-        <ExternalLink
-            data-testid='billingHistoryLink'
-            location='billing_history'
-            href={props.selfHosted ? HostedCustomerLinks.SELF_HOSTED_BILLING : CloudLinks.BILLING_DOCS}
-            className='BillingHistory__noHistory-link'
-        >
-            <FormattedMessage
-                id='admin.billing.history.seeHowBillingWorks'
-                defaultMessage='See how billing works'
-            />
-        </ExternalLink>
     </div>
 );
 
@@ -102,7 +85,7 @@ const BillingHistory = () => {
 
                         <div className='BillingHistory__cardBody'>
                             {invoices != null && (
-                                areInvoicesEmpty ? <NoBillingHistorySection selfHosted={!isCloud}/> : billingHistoryTable
+                                areInvoicesEmpty ? <NoBillingHistorySection/> : billingHistoryTable
                             )}
                             {invoices == null && (
                                 <div className='BillingHistory__spinner'>

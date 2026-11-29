@@ -185,7 +185,7 @@ describe('components/marketplace/', () => {
         expect(baseElement).toMatchSnapshot();
     });
 
-    test('hides search and shows web marketplace banner', async () => {
+    test('hides search', async () => {
         mockState.views.marketplace.plugins = [
             samplePlugin,
             sampleInstalledPlugin,
@@ -199,22 +199,6 @@ describe('components/marketplace/', () => {
         await waitForListingToLoad();
 
         expect(baseElement.querySelector('#searchMarketplaceTextbox')).not.toBeInTheDocument();
-        expect(document.querySelector('.WebMarketplaceBanner')).toBeInTheDocument();
-
-        expect(baseElement).toMatchSnapshot();
-    });
-
-    test("doesn't show web marketplace banner for Cloud", async () => {
-        mockState.entities.general.license.Cloud = 'true';
-
-        const {baseElement} = renderWithContext(
-            <MarketplaceModal/>,
-            mockState,
-        );
-
-        await waitForListingToLoad();
-
-        expect(document.querySelector('.WebMarketplaceBanner')).not.toBeInTheDocument();
 
         expect(baseElement).toMatchSnapshot();
     });

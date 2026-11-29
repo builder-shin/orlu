@@ -12,13 +12,7 @@ exports[`components/CommercialSupportModal should match snapshot 1`] = `
       <div
         class="CommercialSupportModal"
       >
-        If you're experiencing issues, 
-        <a
-          href="https://support.mattermost.com/hc/en-us/requests/new"
-        >
-          submit a support ticket
-        </a>
-        . To help with troubleshooting, it's recommended to download the Support Packet below that includes more details about your orlu environment.
+        To help with troubleshooting, it's recommended to download the Support Packet below that includes more details about your orlu environment.
         <div
           class="CommercialSupportModal__packet_contents_download"
         >

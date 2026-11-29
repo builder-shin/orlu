@@ -4,7 +4,6 @@
 import {connect} from 'react-redux';
 
 import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
 
 import type {GlobalState} from 'types/store';
 
@@ -14,7 +13,6 @@ function mapStateToProps(state: GlobalState) {
     const config = getConfig(state);
     const license = getLicense(state);
     const isCloud = license.Cloud === 'true';
-    const currentUser = getCurrentUser(state);
     const showBannerWarning = (config.EnableFile !== 'true' || config.FileLevel !== 'DEBUG') && !(isCloud);
     const packetContents = [
         {id: 'basic.contents', label: 'Basic contents', selected: true, mandatory: true},
@@ -33,8 +31,6 @@ function mapStateToProps(state: GlobalState) {
     }
 
     return {
-        isCloud,
-        currentUser,
         showBannerWarning,
         packetContents,
     };

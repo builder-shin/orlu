@@ -16,7 +16,6 @@ import GeneralConstants from 'mattermost-redux/constants/general';
 import type {ActionResult} from 'mattermost-redux/types/actions';
 
 import BlockableLink from 'components/admin_console/blockable_link';
-import ExternalLink from 'components/external_link';
 import FormError from 'components/form_error';
 import LoadingScreen from 'components/loading_screen';
 import LocalizedPlaceholderInput from 'components/localized_placeholder_input';
@@ -28,7 +27,7 @@ import AdminPanel from 'components/widgets/admin_console/admin_panel';
 import AdminPanelTogglable from 'components/widgets/admin_console/admin_panel_togglable';
 import AdminPanelWithButton from 'components/widgets/admin_console/admin_panel_with_button';
 
-import {PermissionsScope, ModalIdentifiers, DocLinks, ModeratedPermissions} from 'utils/constants';
+import {PermissionsScope, ModalIdentifiers, ModeratedPermissions} from 'utils/constants';
 
 import TeamInList from './team_in_list';
 
@@ -614,25 +613,7 @@ export default class PermissionTeamSchemeSettings extends React.PureComponent<Pr
                                 <span>
                                     <FormattedMessage
                                         id='admin.permissions.teamScheme.introBanner'
-                                        defaultMessage='<linkOverrideTeam>Team Override Schemes</linkOverrideTeam> set the permissions for Team Admins, Channel Admins and other members in specific teams. Use a Team Override Scheme when specific teams need permission exceptions to the <linkSystemScheme>System Scheme</linkSystemScheme>.'
-                                        values={{
-                                            linkOverrideTeam: (msg: React.ReactNode) => (
-                                                <ExternalLink
-                                                    href={DocLinks.ONBOARD_ADVANCED_PERMISSIONS}
-                                                    location='permission_team_scheme_settings'
-                                                >
-                                                    {msg}
-                                                </ExternalLink>
-                                            ),
-                                            linkSystemScheme: (msg: React.ReactNode) => (
-                                                <ExternalLink
-                                                    href={DocLinks.ONBOARD_ADVANCED_PERMISSIONS}
-                                                    location='permission_team_scheme_settings'
-                                                >
-                                                    {msg}
-                                                </ExternalLink>
-                                            ),
-                                        }}
+                                        defaultMessage='Team Override Schemes set the permissions for Team Admins, Channel Admins and other members in specific teams. Use a Team Override Scheme when specific teams need permission exceptions to the System Scheme.'
                                     />
                                 </span>
                             </div>

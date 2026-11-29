@@ -7,7 +7,7 @@ import {useDispatch, useSelector} from 'react-redux';
 
 import {ChevronRightIcon} from '@mattermost/compass-icons/components';
 
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
+import {getConfig} from 'mattermost-redux/selectors/entities/general';
 import {getMyTeams} from 'mattermost-redux/selectors/entities/teams';
 
 import {deferNavigation} from 'actions/admin_actions';
@@ -17,7 +17,6 @@ import {getCurrentLocale} from 'selectors/i18n';
 import {getNavigationBlocked} from 'selectors/views/admin';
 
 import AboutBuildModal from 'components/about_build_modal';
-import CommercialSupportModal from 'components/commercial_support_modal';
 import * as Menu from 'components/menu';
 
 import {ModalIdentifiers} from 'utils/constants';
@@ -35,9 +34,6 @@ const AdminNavbarDropdown = (firstItemFocusProps: Menu.FirstMenuItemProps) => {
     const teams = useSelector(getMyTeams);
     const siteName = useSelector((state: GlobalState) => getConfig(state).SiteName);
     const navigationBlocked = useSelector(getNavigationBlocked);
-    const license = useSelector(getLicense);
-    const isLicensed = license.IsLicensed === 'true';
-    const isCloud = license.Cloud === 'true';
 
     const sortedTeams = useMemo(
         () => filterAndSortTeamsByDisplayName(teams, locale),
@@ -53,30 +49,12 @@ const AdminNavbarDropdown = (firstItemFocusProps: Menu.FirstMenuItemProps) => {
         }
     }, [dispatch, navigationBlocked]);
 
-    const handleCommercialSupport = useCallback(() => {
-        dispatch(openModal({
-            modalId: ModalIdentifiers.COMMERCIAL_SUPPORT,
-            dialogType: CommercialSupportModal,
-        }));
-    }, [dispatch]);
-
     const handleAbout = useCallback(() => {
         dispatch(openModal({
             modalId: ModalIdentifiers.ABOUT,
             dialogType: AboutBuildModal,
         }));
     }, [dispatch]);
-
-    const adminGuideLink = isCloud ?
-        'https://docs.mattermost.com/guides/administration.html#cloud-workspace-management' :
-        'https://docs.mattermost.com/guides/administration.html';
-
-    const commercialSupportLabels = (
-        <FormattedMessage
-            id='admin.nav.commercialSupport'
-            defaultMessage='Commercial Support'
-        />
-    );
 
     let switchTeamsMenuItem = null;
     if (sortedTeams.length === 0) {
@@ -124,47 +102,8 @@ const AdminNavbarDropdown = (firstItemFocusProps: Menu.FirstMenuItemProps) => {
         <>
             {switchTeamsMenuItem}
             {switchTeamsMenuItem && <Menu.Separator/>}
-            <Menu.ItemExternalLink
-                {...(switchTeamsMenuItem ? {} : firstItemFocusProps)}
-                id='adminConsoleAdministratorsGuide'
-                href={adminGuideLink}
-                location='admin_navbar_dropdown'
-                showOpenInNewIcon={true}
-                labels={
-                    <FormattedMessage
-                        id='admin.nav.administratorsGuide'
-                        defaultMessage="Administrator's Guide"
-                    />
-                }
-            />
-            <Menu.ItemExternalLink
-                id='adminConsoleTroubleshootingForum'
-                href='https://forum.mattermost.com/t/how-to-use-the-troubleshooting-forum/150'
-                location='admin_navbar_dropdown'
-                showOpenInNewIcon={true}
-                labels={
-                    <FormattedMessage
-                        id='admin.nav.troubleshootingForum'
-                        defaultMessage='Troubleshooting Forum'
-                    />
-                }
-            />
-            {isLicensed ? (
-                <Menu.Item
-                    id='adminConsoleCommercialSupport'
-                    onClick={handleCommercialSupport}
-                    labels={commercialSupportLabels}
-                />
-            ) : (
-                <Menu.ItemExternalLink
-                    id='adminConsoleCommercialSupport'
-                    href='https://mattermost.com/support/'
-                    location='admin_navbar_dropdown'
-                    showOpenInNewIcon={true}
-                    labels={commercialSupportLabels}
-                />
-            )}
             <Menu.Item
+                {...(switchTeamsMenuItem ? {} : firstItemFocusProps)}
                 id='adminConsoleAbout'
                 onClick={handleAbout}
                 labels={

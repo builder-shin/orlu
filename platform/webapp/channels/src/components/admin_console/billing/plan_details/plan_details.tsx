@@ -4,9 +4,6 @@
 import React from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-
-import useOpenPricingModal from 'components/common/hooks/useOpenPricingModal';
 import Tag from 'components/widgets/tag/tag';
 
 import {CloudProducts} from 'utils/constants';
@@ -29,7 +26,6 @@ export const PlanDetailsTopElements = ({
     isYearly,
 }: Props) => {
     let productName;
-    const {openPricingModal, isAirGapped} = useOpenPricingModal();
     const {formatMessage} = useIntl();
 
     const userCountDisplay = (
@@ -133,26 +129,12 @@ export const PlanDetailsTopElements = ({
         return monthlyBadge;
     };
 
-    const viewPlansButton = isAirGapped ? null : (
-        <Button
-            onClick={openPricingModal}
-            emphasis='secondary'
-            className='PlanDetails__viewPlansButton'
-        >
-            {formatMessage({
-                id: 'workspace_limits.menu_limit.view_plans',
-                defaultMessage: 'View plans',
-            })}
-        </Button>
-    );
-
     return (
         <>
             <div className='PlanDetails__top'>
                 <div className='PlanDetails__productName'>
                     {productName}{getBadge()}
                 </div>
-                {viewPlansButton}
             </div>
             {userCountDisplay}
         </>

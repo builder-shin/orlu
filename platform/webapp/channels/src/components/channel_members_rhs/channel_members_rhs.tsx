@@ -17,7 +17,6 @@ import {areChannelAccessControlIndicatorsEnabled, getConnectionId} from 'selecto
 import AlertBanner from 'components/alert_banner';
 import ChannelInviteModal from 'components/channel_invite_modal';
 import useAccessControlAttributes, {EntityType} from 'components/common/hooks/useAccessControlAttributes';
-import ExternalLink from 'components/external_link';
 import MoreDirectChannels from 'components/more_direct_channels';
 import AlertTag from 'components/widgets/tag/alert_tag';
 import TagGroup from 'components/widgets/tag/tag_group';
@@ -328,16 +327,7 @@ export default function ChannelMembersRHS({
                         variant='app'
                         message={formatMessage({
                             id: 'channel_members_rhs.default_channel_moderation_restrictions',
-                            defaultMessage: 'In this channel, you can only remove guests. Only <link>channel admins</link> can manage other members.',
-                        }, {
-                            link: (msg: React.ReactNode) => (
-                                <ExternalLink
-                                    href='https://docs.mattermost.com/welcome/about-user-roles.html#channel-admin'
-                                    location='channel_members_rhs'
-                                >
-                                    {msg}
-                                </ExternalLink>
-                            ),
+                            defaultMessage: 'In this channel, you can only remove guests. Only channel admins can manage other members.',
                         })}
                     />
                 </div>

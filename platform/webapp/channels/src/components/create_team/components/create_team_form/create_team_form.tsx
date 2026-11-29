@@ -11,8 +11,6 @@ import type {ActionResult} from 'mattermost-redux/types/actions';
 
 import {isAnonymousURLEnabled} from 'selectors/config';
 
-import ExternalLink from 'components/external_link';
-
 import Constants from 'utils/constants';
 import {cleanUpUrlable} from 'utils/url';
 
@@ -185,17 +183,7 @@ export default function CreateTeamForm({step, state: parentState, updateParent, 
                     setNameError(
                         <FormattedMessage
                             id='create_team.team_url.taken'
-                            defaultMessage='This URL <link>starts with a reserved word</link> or is unavailable. Please try another.'
-                            values={{
-                                link: (msg: React.ReactNode) => (
-                                    <ExternalLink
-                                        href='https://docs.mattermost.com/help/getting-started/creating-teams.html#team-url'
-                                        location='team_url'
-                                    >
-                                        {msg}
-                                    </ExternalLink>
-                                ),
-                            }}
+                            defaultMessage='This URL starts with a reserved word or is unavailable. Please try another.'
                         />,
                     );
                     return false;

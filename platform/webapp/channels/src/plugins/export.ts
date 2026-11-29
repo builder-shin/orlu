@@ -50,12 +50,6 @@ import {wrapReactDOMRoot} from './react_dom_compatibility';
 import {loadSharedDependency} from './shared_dependencies';
 import Textbox from './textbox';
 
-// Note: We can't directly use the hook here, but we can create a function that opens the external pricing page
-// For plugins, we'll always try to open the external page and let the browser handle if it's blocked
-const openPricingModalForPlugins = () => {
-    (window as any).open('https://mattermost.com/pricing', '_blank', 'noopener,noreferrer');
-};
-
 interface WindowWithLibraries {
     React: typeof import('react');
     ReactJSXRuntime: typeof import('react/jsx-runtime');
@@ -216,9 +210,8 @@ window.WebappUtils = {
 };
 window.loadSharedDependency = loadSharedDependency;
 
-// For plugins, we provide a simple function that always tries to open the external pricing page
-// This won't respect air-gapped status, but plugins shouldn't be calling this in air-gapped environments
-window.openPricingModal = openPricingModalForPlugins;
+// 플러그인 호환을 위해 남겨두되 아무 동작도 하지 않는다.
+window.openPricingModal = () => {};
 
 // Components exposed on window FOR INTERNAL PLUGIN USE ONLY. These components may have breaking changes in the future
 // outside of major releases. They will be replaced by common components once that project is more mature and able to

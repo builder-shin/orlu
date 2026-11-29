@@ -192,17 +192,6 @@ exports[`components/integrations/AbstractOutgoingOAuthConnection should match sn
         </div>
       </form>
     </div>
-    <div
-      class="outgoing-oauth-connections-docs-link"
-    >
-      Get help with 
-      <a
-        href="https://mattermost.com/pl/outgoing-oauth-connections"
-      >
-        configuring outgoing OAuth connections
-      </a>
-      .
-    </div>
   </div>
 </div>
 `;
@@ -405,17 +394,6 @@ exports[`components/integrations/AbstractOutgoingOAuthConnection should match sn
           </div>
         </div>
       </form>
-    </div>
-    <div
-      class="outgoing-oauth-connections-docs-link"
-    >
-      Get help with 
-      <a
-        href="https://mattermost.com/pl/outgoing-oauth-connections"
-      >
-        configuring outgoing OAuth connections
-      </a>
-      .
     </div>
   </div>
 </div>

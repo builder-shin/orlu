@@ -48,25 +48,7 @@ exports[`components/integrations/InstalledOutgoingWebhooks should match snapshot
     <span
       class="backstage-list__help"
     >
-      Use outgoing webhooks to connect external tools to orlu. 
-      <a
-        href="https://mattermost.com/pl/setup-outgoing-webhooks?utm_source=mattermost&utm_medium=in-product&utm_content=installed_outgoing_webhooks&uid=currentUserId&sid=&edition=team&server_version="
-        location="installed_outgoing_webhooks"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        Build your own
-      </a>
-       or visit the 
-      <a
-        href="https://mattermost.com/marketplace?utm_source=mattermost&utm_medium=in-product&utm_content=installed_outgoing_webhooks&uid=currentUserId&sid=&edition=team&server_version="
-        location="installed_outgoing_webhooks"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        App Directory
-      </a>
-       to find self-hosted, third-party apps and integrations.
+      Use outgoing webhooks to connect external tools to orlu.
     </span>
     <div
       class="backstage-list"

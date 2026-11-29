@@ -4,10 +4,9 @@
 import React from 'react';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
-import {CloudLinks, HostedCustomerLinks} from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
 
-import BillingHistory, {NoBillingHistorySection} from './billing_history';
+import BillingHistory from './billing_history';
 
 const NO_INVOICES_LEGEND = 'All of your invoices will be shown here';
 
@@ -131,8 +130,6 @@ describe('components/admin_console/billing/billing_history', () => {
         expect(screen.queryByTestId(invoiceA.id)).not.toBeInTheDocument();
         expect(screen.queryByTestId(invoiceB.id)).not.toBeInTheDocument();
 
-        expect(screen.getByRole('link')).toHaveAttribute('href', CloudLinks.BILLING_DOCS + '?utm_source=mattermost&utm_medium=in-product-cloud&utm_content=billing_history&uid=current_user_id&sid=&edition=team&server_version=');
-        expect(screen.getByRole('link')).toHaveTextContent('See how billing works');
         expect(screen.getByTestId('no-invoices')).toHaveTextContent(NO_INVOICES_LEGEND);
     });
 
@@ -162,23 +159,3 @@ describe('components/admin_console/billing/billing_history', () => {
         expect(screen.getByTestId(`billingHistoryLink-${invoiceB.id}`)).toHaveAttribute('href', '/api/v4/cloud/subscription/invoices/in_1KIWNTI67GP2qpb4KjGj1KAy/pdf');
     });
 });
-
-describe('NoBillingHistorySection', () => {
-    const state = {entities: {users: {}, general: {config: {}, license: {}}}} as any;
-    test('goes to cloud docs on cloud', () => {
-        renderWithContext(
-            <NoBillingHistorySection selfHosted={false}/>,
-            state,
-        );
-        expect((screen.getByRole('link') as HTMLAnchorElement).href).toContain(CloudLinks.BILLING_DOCS);
-    });
-
-    test('goes to self-hosted docs on self-hosted', () => {
-        renderWithContext(
-            <NoBillingHistorySection selfHosted={true}/>,
-            state,
-        );
-        expect((screen.getByRole('link') as HTMLAnchorElement).href).toContain(HostedCustomerLinks.SELF_HOSTED_BILLING);
-    });
-});
-

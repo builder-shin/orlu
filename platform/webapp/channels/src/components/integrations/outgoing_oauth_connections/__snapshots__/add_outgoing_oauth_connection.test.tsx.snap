@@ -187,17 +187,6 @@ exports[`components/integrations/AddOutgoingOAuthConnection should match snapsho
         </div>
       </form>
     </div>
-    <div
-      class="outgoing-oauth-connections-docs-link"
-    >
-      Get help with 
-      <a
-        href="https://mattermost.com/pl/outgoing-oauth-connections"
-      >
-        configuring outgoing OAuth connections
-      </a>
-      .
-    </div>
   </div>
 </div>
 `;

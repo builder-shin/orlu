@@ -18,7 +18,7 @@ import useOpenPricingModal from 'components/common/hooks/useOpenPricingModal';
 import GuestAccessSvg from 'components/common/svg_images_components/guest_access_svg';
 import MonitorImacLikeSVG from 'components/common/svg_images_components/monitor_imaclike_svg';
 
-import {ConsolePages, DocLinks, ModalIdentifiers} from 'utils/constants';
+import {ModalIdentifiers} from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
 
@@ -53,8 +53,6 @@ function ThreeDaysLeftTrialModal(props: Props): JSX.Element | null {
         openPricingModal();
     };
 
-    const buttonLabel = formatMessage({id: 'three_days_left_trial_modal.learnMore', defaultMessage: 'Learn more'});
-
     const steps: ThreeDaysLeftTrialCardProps[] = useMemo(() => [
         {
             id: 'useSso',
@@ -67,8 +65,6 @@ function ThreeDaysLeftTrialModal(props: Props): JSX.Element | null {
                     height={90}
                 />
             ),
-            pageURL: DocLinks.SETUP_SAML,
-            buttonLabel,
         },
         {
             id: 'ldap',
@@ -81,8 +77,6 @@ function ThreeDaysLeftTrialModal(props: Props): JSX.Element | null {
                     height={90}
                 />
             ),
-            pageURL: DocLinks.ONBOARD_LDAP,
-            buttonLabel,
         },
         {
             id: 'systemConsole',
@@ -95,8 +89,6 @@ function ThreeDaysLeftTrialModal(props: Props): JSX.Element | null {
                     height={90}
                 />
             ),
-            pageURL: ConsolePages.LICENSE,
-            buttonLabel,
         },
     ], []);
 

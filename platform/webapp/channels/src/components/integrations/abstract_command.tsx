@@ -11,12 +11,11 @@ import type {Command} from '@mattermost/types/integrations';
 import type {Team} from '@mattermost/types/teams';
 
 import BackstageHeader from 'components/backstage/components/backstage_header';
-import ExternalLink from 'components/external_link';
 import FormError from 'components/form_error';
 import LocalizedPlaceholderInput from 'components/localized_placeholder_input';
 import SpinnerButton from 'components/spinner_button';
 
-import {Constants, DeveloperLinks} from 'utils/constants';
+import {Constants} from 'utils/constants';
 import * as Utils from 'utils/utils';
 
 import OAuthConnectionAudienceInput from './outgoing_oauth_connections/oauth_connection_audience_input';
@@ -493,25 +492,6 @@ export default class AbstractCommand extends React.PureComponent<Props, State> {
                                         defaultMessage='Examples: client, employee, patient, weather'
                                     />
                                 </div>
-                                <div className='form__help'>
-                                    <FormattedMessage
-                                        id='add_command.trigger.helpReserved'
-                                        defaultMessage='Reserved: {link}'
-                                        values={{
-                                            link: (
-                                                <ExternalLink
-                                                    href={DeveloperLinks.CUSTOM_SLASH_COMMANDS}
-                                                    location='abstract_command'
-                                                >
-                                                    <FormattedMessage
-                                                        id='add_command.trigger.helpReservedLinkText'
-                                                        defaultMessage='See built-in slash commands'
-                                                    />
-                                                </ExternalLink>
-                                            ),
-                                        }}
-                                    />
-                                </div>
                             </div>
                         </div>
                         <div className='form-group'>
@@ -537,17 +517,6 @@ export default class AbstractCommand extends React.PureComponent<Props, State> {
                                     <FormattedMessage
                                         id='add_command.url.help'
                                         defaultMessage='Specify the callback URL to receive the HTTP POST or GET event request when the slash command is run.'
-                                    />
-                                </div>
-                                <div className='form__help'>
-                                    <FormattedMessage
-                                        id={'add_command.outgoing_oauth_connections.help_text'}
-                                        defaultMessage={'You can connect commands to <link>outgoing OAuth connections</link>.'}
-                                        values={{
-                                            link: (text) => (
-                                                <a href='https://mattermost.com/pl/outgoing-oauth-connections'>{text}</a>
-                                            ),
-                                        }}
                                     />
                                 </div>
                             </div>

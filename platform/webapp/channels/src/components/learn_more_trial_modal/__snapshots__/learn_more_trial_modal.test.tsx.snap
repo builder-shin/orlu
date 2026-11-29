@@ -541,11 +541,6 @@ exports[`components/learn_more_trial_modal/learn_more_trial_modal should match s
                     >
                       Sign on quickly and easily with our SSO feature that works with OpenID, SAML, Google, and O365.
                     </div>
-                    <a
-                      class="TrialBenefitsModalStepMore "
-                    >
-                      Learn more about this feature.
-                    </a>
                   </div>
                 </div>
                 <div
@@ -653,11 +648,6 @@ exports[`components/learn_more_trial_modal/learn_more_trial_modal should match s
                     >
                       Use AD/LDAP groups to organize and apply actions to multiple users at once. Manage team and channel memberships, permissions and more.
                     </div>
-                    <a
-                      class="TrialBenefitsModalStepMore "
-                    >
-                      Learn more about this feature.
-                    </a>
                   </div>
                 </div>
                 <div
@@ -1186,11 +1176,6 @@ exports[`components/learn_more_trial_modal/learn_more_trial_modal should match s
                     >
                       Assign customizable admin roles to give designated users read and/or write access to select sections of System Console.
                     </div>
-                    <a
-                      class="TrialBenefitsModalStepMore "
-                    >
-                      Learn more about this feature.
-                    </a>
                   </div>
                 </div>
                 <div

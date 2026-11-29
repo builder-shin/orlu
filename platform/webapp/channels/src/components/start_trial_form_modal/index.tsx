@@ -18,19 +18,16 @@ import {closeModal, openModal} from 'actions/views/modals';
 import {isModalOpen} from 'selectors/views/modals';
 
 import {makeAsyncComponent} from 'components/async_load';
-import useCWSAvailabilityCheck, {CSWAvailabilityCheckTypes} from 'components/common/hooks/useCWSAvailabilityCheck';
 import useGetTotalUsersNoBots from 'components/common/hooks/useGetTotalUsersNoBots';
 import DropdownInput from 'components/dropdown_input';
-import ExternalLink from 'components/external_link';
 import CountrySelector from 'components/payment_form/country_selector';
 import Input, {SIZE} from 'components/widgets/inputs/input/input';
 import type {CustomMessageInputType} from 'components/widgets/inputs/input/input';
 
-import {AboutLinks, ModalIdentifiers} from 'utils/constants';
+import {ModalIdentifiers} from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
 
-import AirGappedModal from './air_gapped_modal';
 import StartTrialFormModalResult from './failure_modal';
 
 import './start_trial_form_modal.scss';
@@ -95,7 +92,6 @@ function StartTrialFormModal(props: Props): JSX.Element | null {
     const [country, setCountry] = useState('');
     const [businessEmailError, setBusinessEmailError] = useState<CustomMessageInputType | undefined>(undefined);
     const {formatMessage} = useIntl();
-    const cwsAvailability = useCWSAvailabilityCheck();
     const show = useSelector((state: GlobalState) => isModalOpen(state, ModalIdentifiers.START_TRIAL_FORM_MODAL));
     const totalUsers = useGetTotalUsersNoBots(true) || 0;
     const [didOnce, setDidOnce] = useState(false);
@@ -233,14 +229,6 @@ function StartTrialFormModal(props: Props): JSX.Element | null {
         status === TrialLoadStatus.Success
     );
 
-    if (cwsAvailability === CSWAvailabilityCheckTypes.Unavailable) {
-        return (
-            <AirGappedModal
-                onClose={handleOnClose}
-            />
-        );
-    }
-
     return (
         <Modal
             className={classNames('StartTrialFormModal', {error: TrialLoadStatus.Failed === status})}
@@ -312,30 +300,6 @@ function StartTrialFormModal(props: Props): JSX.Element | null {
                     <CountrySelector
                         onChange={(e) => setCountry(e.value)}
                         value={country}
-                    />
-                </div>
-                <div className='disclaimer'>
-                    <FormattedMessage
-                        id='start_trial_form.disclaimer'
-                        defaultMessage='By selecting Start trial, I agree to the <agreement>orlu Software Evaluation Agreement</agreement>, <privacypolicy>Privacy Policy</privacypolicy>, and receiving product emails.'
-                        values={{
-                            agreement: (msg: React.ReactNode) => (
-                                <ExternalLink
-                                    href='https://mattermost.com/software-evaluation-agreement/'
-                                    location='start_trial_form_modal'
-                                >
-                                    {msg}
-                                </ExternalLink>
-                            ),
-                            privacypolicy: (msg: React.ReactNode) => (
-                                <ExternalLink
-                                    href={AboutLinks.PRIVACY_POLICY}
-                                    location='start_trial_form_modal'
-                                >
-                                    {msg}
-                                </ExternalLink>
-                            ),
-                        }}
                     />
                 </div>
                 <div className='buttons'>

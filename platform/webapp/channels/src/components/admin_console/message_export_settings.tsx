@@ -2,7 +2,6 @@
 // See LICENSE.txt for license information.
 
 import React from 'react';
-import type {ReactNode} from 'react';
 import type {MessageDescriptor, WrappedComponentProps} from 'react-intl';
 import {FormattedMessage, defineMessage, defineMessages, injectIntl} from 'react-intl';
 import {Link} from 'react-router-dom';
@@ -10,9 +9,7 @@ import {Link} from 'react-router-dom';
 import type {AdminConfig} from '@mattermost/types/config';
 import type {Job} from '@mattermost/types/jobs';
 
-import ExternalLink from 'components/external_link';
-
-import {DocLinks, JobTypes, exportFormats} from 'utils/constants';
+import {JobTypes, exportFormats} from 'utils/constants';
 
 import BooleanSetting from './boolean_setting';
 import DropdownSetting from './dropdown_setting';
@@ -51,7 +48,7 @@ const messages = defineMessages({
     globalRelaySenderAddress_title: {id: 'admin.complianceExport.globalRelaySenderAddress.title', defaultMessage: 'Sender Address:'},
     globalRelaySenderAddress_description: {id: 'admin.complianceExport.globalRelaySenderAddress.description', defaultMessage: 'Optional fixed From address used for every exported EML and as the SMTP envelope sender. Leave blank to use the first channel participant by username. Participant emails remain in the To header.'},
     complianceExportTitle: {id: 'admin.service.complianceExportTitle', defaultMessage: 'Enable Compliance Export:'},
-    complianceExportDesc: {id: 'admin.service.complianceExportDesc', defaultMessage: 'When true, orlu will export all messages that were posted in the last 24 hours. The export task is scheduled to run once per day. See <link>the documentation</link> to learn more.'},
+    complianceExportDesc: {id: 'admin.service.complianceExportDesc', defaultMessage: 'When true, orlu will export all messages that were posted in the last 24 hours. The export task is scheduled to run once per day.'},
     exportJobStartTime_title: {id: 'admin.complianceExport.exportJobStartTime.title', defaultMessage: 'Compliance Export Time:'},
     exportJobStartTime_description: {id: 'admin.complianceExport.exportJobStartTime.description', defaultMessage: 'Set the start time of the daily scheduled compliance export job. Choose a time when fewer people are using your system. Must be a 24-hour time stamp in the form HH:MM.'},
     exportFormat_title: {id: 'admin.complianceExport.exportFormat.title', defaultMessage: 'Export Format:'},
@@ -262,7 +259,7 @@ export class MessageExportSettings extends OLDAdminSettings<BaseProps & WrappedC
                 <TextSetting
                     id='globalRelayEmailAddress'
                     label={<FormattedMessage {...messages.globalRelayEmailAddress_title}/>}
-                    placeholder={defineMessage({id: 'admin.complianceExport.globalRelayEmailAddress.example', defaultMessage: 'E.g.: "globalrelay@mattermost.com"'})}
+                    placeholder={defineMessage({id: 'admin.complianceExport.globalRelayEmailAddress.example', defaultMessage: 'E.g.: "globalrelay@example.com"'})}
                     helpText={<FormattedMessage {...messages.globalRelayEmailAddress_description}/>}
                     value={this.state.globalRelayEmailAddress ? this.state.globalRelayEmailAddress : ''}
                     onChange={this.handleChange}
@@ -275,7 +272,7 @@ export class MessageExportSettings extends OLDAdminSettings<BaseProps & WrappedC
                 <TextSetting
                     id='globalRelaySenderAddress'
                     label={<FormattedMessage {...messages.globalRelaySenderAddress_title}/>}
-                    placeholder={defineMessage({id: 'admin.complianceExport.globalRelaySenderAddress.example', defaultMessage: 'E.g.: "compliance-export@mattermost.com"'})}
+                    placeholder={defineMessage({id: 'admin.complianceExport.globalRelaySenderAddress.example', defaultMessage: 'E.g.: "compliance-export@example.com"'})}
                     helpText={<FormattedMessage {...messages.globalRelaySenderAddress_description}/>}
                     value={this.state.globalRelaySenderAddress ? this.state.globalRelaySenderAddress : ''}
                     onChange={this.handleChange}
@@ -433,16 +430,6 @@ export class MessageExportSettings extends OLDAdminSettings<BaseProps & WrappedC
                     helpText={
                         <FormattedMessage
                             {...messages.complianceExportDesc}
-                            values={{
-                                link: (msg: ReactNode) => (
-                                    <ExternalLink
-                                        href={DocLinks.COMPILANCE_EXPORT}
-                                        location='message_export_settings'
-                                    >
-                                        {msg}
-                                    </ExternalLink>
-                                ),
-                            }}
                         />
                     }
                     value={this.state.enableComplianceExport}

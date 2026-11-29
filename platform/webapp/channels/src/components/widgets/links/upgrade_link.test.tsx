@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
+import {renderWithContext} from 'tests/react_testing_utils';
 
 import UpgradeLink from './upgrade_link';
 
@@ -12,29 +12,5 @@ describe('components/widgets/links/UpgradeLink', () => {
         const {container} = renderWithContext(<UpgradeLink/>);
 
         expect(container).toMatchSnapshot();
-    });
-
-    test('should open window when button clicked', async () => {
-        const mockWindowOpen = jest.fn();
-        global.window.open = mockWindowOpen;
-
-        renderWithContext(<UpgradeLink/>, {
-            entities: {
-                general: {},
-                cloud: {
-                    customer: {},
-                },
-                users: {
-                    profiles: {},
-                },
-            },
-        });
-
-        const button = screen.getByRole('button');
-        expect(button).toBeInTheDocument();
-
-        await userEvent.click(button);
-
-        expect(mockWindowOpen).toHaveBeenCalled();
     });
 });

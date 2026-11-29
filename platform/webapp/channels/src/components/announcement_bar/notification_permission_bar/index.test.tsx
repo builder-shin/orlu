@@ -39,7 +39,6 @@ describe('NotificationPermissionBar', () => {
         expect(container).toMatchSnapshot();
 
         expect(screen.queryByText('Your browser does not support browser notifications.')).toBeInTheDocument();
-        expect(screen.queryByText('Update your browser')).toBeInTheDocument();
     });
 
     test('should render the NotificationPermissionNeverGrantedBar when permission is never granted yet', () => {

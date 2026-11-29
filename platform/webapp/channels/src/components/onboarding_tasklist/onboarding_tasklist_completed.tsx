@@ -7,17 +7,14 @@ import {useSelector, useDispatch} from 'react-redux';
 import {CSSTransition} from 'react-transition-group';
 import styled from 'styled-components';
 
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
 import type {GlobalState} from '@mattermost/types/store';
 
 import {getPrevTrialLicense} from 'mattermost-redux/actions/admin';
 import {getLicense} from 'mattermost-redux/selectors/entities/general';
 
-import ExternalLink from 'components/external_link';
 import StartTrialBtn from 'components/learn_more_trial_modal/start_trial_btn';
 
 import completedImg from 'images/completed.svg';
-import {AboutLinks, LicenseLinks} from 'utils/constants';
 
 const CompletedWrapper = styled.div`
     display: flex;
@@ -215,52 +212,6 @@ const Completed = (props: Props): JSX.Element => {
                             />
                         </button>
                     )}
-                    {!isDesktopApp() && (
-                        <div className='download-apps'>
-                            <span>
-                                <FormattedMessage
-                                    id='onboardingTask.checklist.downloads'
-                                    defaultMessage='Now that you’re all set up, <link>download our apps.</link>'
-                                    values={{
-                                        link: (msg: React.ReactNode) => (
-                                            <ExternalLink
-                                                location='onboarding_tasklist_completed'
-                                                href='https://mattermost.com/download#desktop'
-                                            >
-                                                {msg}
-                                            </ExternalLink>
-                                        ),
-                                    }}
-                                />
-                            </span>
-                        </div>
-                    )}
-                    {showStartTrialBtn && <div className='disclaimer'>
-                        <span>
-                            <FormattedMessage
-                                id='onboardingTask.checklist.disclaimer'
-                                defaultMessage='By clicking “Start trial”, I agree to the <linkEvaluation>orlu Software Evaluation Agreement</linkEvaluation>, <linkPrivacy>privacy policy</linkPrivacy> and receiving product emails.'
-                                values={{
-                                    linkEvaluation: (msg: React.ReactNode) => (
-                                        <ExternalLink
-                                            href={LicenseLinks.SOFTWARE_SERVICES_LICENSE_AGREEMENT}
-                                            location='onboarding_tasklist_completed'
-                                        >
-                                            {msg}
-                                        </ExternalLink>
-                                    ),
-                                    linkPrivacy: (msg: React.ReactNode) => (
-                                        <ExternalLink
-                                            href={AboutLinks.PRIVACY_POLICY}
-                                            location='onboarding_tasklist_completed'
-                                        >
-                                            {msg}
-                                        </ExternalLink>
-                                    ),
-                                }}
-                            />
-                        </span>
-                    </div>}
                 </CompletedWrapper>
             </CSSTransition>
         </>

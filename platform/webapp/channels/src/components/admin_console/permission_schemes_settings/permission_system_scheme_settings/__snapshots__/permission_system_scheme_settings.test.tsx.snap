@@ -198,16 +198,7 @@ exports[`components/admin_console/permission_schemes_settings/permission_system_
             class="banner__content"
           >
             <span>
-              Configure the default permissions for Team Admins, Channel Admins and other members. This scheme is inherited by all teams unless a 
-              <a
-                href="https://mattermost.com/pl/advanced-permissions?utm_source=mattermost&utm_medium=in-product&utm_content=permission_system_scheme_settings&uid=&sid=&edition=team&server_version="
-                location="permission_system_scheme_settings"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Team Override Scheme
-              </a>
-               is applied in specific teams.
+              Configure the default permissions for Team Admins, Channel Admins and other members. This scheme is inherited by all teams unless a Team Override Scheme is applied in specific teams.
             </span>
           </div>
         </div>
@@ -4266,16 +4257,7 @@ exports[`components/admin_console/permission_schemes_settings/permission_system_
             class="banner__content"
           >
             <span>
-              Configure the default permissions for Team Admins, Channel Admins and other members. This scheme is inherited by all teams unless a 
-              <a
-                href="https://mattermost.com/pl/advanced-permissions?utm_source=mattermost&utm_medium=in-product&utm_content=permission_system_scheme_settings&uid=&sid=&edition=team&server_version="
-                location="permission_system_scheme_settings"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Team Override Scheme
-              </a>
-               is applied in specific teams.
+              Configure the default permissions for Team Admins, Channel Admins and other members. This scheme is inherited by all teams unless a Team Override Scheme is applied in specific teams.
             </span>
           </div>
         </div>
@@ -8333,16 +8315,7 @@ exports[`components/admin_console/permission_schemes_settings/permission_system_
             class="banner__content"
           >
             <span>
-              Configure the default permissions for Team Admins, Channel Admins and other members. This scheme is inherited by all teams unless a 
-              <a
-                href="https://mattermost.com/pl/advanced-permissions?utm_source=mattermost&utm_medium=in-product&utm_content=permission_system_scheme_settings&uid=&sid=&edition=team&server_version="
-                location="permission_system_scheme_settings"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Team Override Scheme
-              </a>
-               is applied in specific teams.
+              Configure the default permissions for Team Admins, Channel Admins and other members. This scheme is inherited by all teams unless a Team Override Scheme is applied in specific teams.
             </span>
           </div>
         </div>
@@ -12401,16 +12374,7 @@ exports[`components/admin_console/permission_schemes_settings/permission_system_
             class="banner__content"
           >
             <span>
-              Configure the default permissions for Team Admins, Channel Admins and other members. This scheme is inherited by all teams unless a 
-              <a
-                href="https://mattermost.com/pl/advanced-permissions?utm_source=mattermost&utm_medium=in-product&utm_content=permission_system_scheme_settings&uid=&sid=&edition=team&server_version="
-                location="permission_system_scheme_settings"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Team Override Scheme
-              </a>
-               is applied in specific teams.
+              Configure the default permissions for Team Admins, Channel Admins and other members. This scheme is inherited by all teams unless a Team Override Scheme is applied in specific teams.
             </span>
           </div>
         </div>

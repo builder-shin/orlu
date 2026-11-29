@@ -4,7 +4,6 @@
 import React from 'react';
 import {useIntl} from 'react-intl';
 
-import ExternalLink from 'components/external_link';
 import BaseSettingItem from 'components/widgets/modals/components/base_setting_item';
 import PublicPrivateSelector from 'components/widgets/public-private-selector/public-private-selector';
 
@@ -24,16 +23,7 @@ const OpenInvite = ({isPublic, isGroupConstrained, onChange}: Props) => {
             <p id='groupConstrainedContent'>{
                 formatMessage({
                     id: 'team_settings.openInviteDescription.groupConstrained',
-                    defaultMessage: 'Members of this team are added and removed by linked groups. <link>Learn More</link>',
-                }, {
-                    link: (msg: React.ReactNode) => (
-                        <ExternalLink
-                            href='https://mattermost.com/pl/default-ldap-group-constrained-team-channel.html'
-                            location='open_invite'
-                        >
-                            {msg}
-                        </ExternalLink>
-                    ),
+                    defaultMessage: 'Members of this team are added and removed by linked groups.',
                 })}
             </p>
         );

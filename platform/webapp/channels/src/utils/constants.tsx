@@ -448,7 +448,6 @@ export const ModalIdentifiers = {
     DELINQUENCY_MODAL_DOWNGRADE: 'delinquency_modal_downgrade',
     CLOUD_LIMITS_DOWNGRADE: 'cloud_limits_downgrade',
     PERSIST_NOTIFICATION_CONFIRM_MODAL: 'persist_notification_confirm_modal',
-    AIR_GAPPED_SELF_HOSTED_PURCHASE: 'air_gapped_self_hosted_purchase',
     DOWNGRADE_MODAL: 'downgrade_modal',
     PURCHASE_IN_PROGRESS: 'purchase_in_progress',
     DELETE_WORKSPACE: 'delete_workspace',
@@ -467,7 +466,6 @@ export const ModalIdentifiers = {
     IP_FILTERING_DELETE_CONFIRMATION_MODAL: 'ip_filtering_delete_confirmation_modal',
     IP_FILTERING_SAVE_CONFIRMATION_MODAL: 'ip_filtering_save_confirmation_modal',
     REACTION_LIMIT_REACHED: 'reaction_limit_reached',
-    AIR_GAPPED_CONTACT_SALES: 'air_gapped_contact_sales',
     MANAGE_ROLES_MODAL: 'manage_roles_modal',
     MANAGE_TEAMS_MODAL: 'manage_teams_modal',
     MANAGE_TOKENS_MODAL: 'manage_teams_modal',
@@ -930,7 +928,7 @@ defineMessages({
     },
     socketError: {
         id: 'channel_loader.socketError',
-        defaultMessage: 'Please check connection, orlu unreachable. If issue persists, ask administrator to [check WebSocket port](!https://docs.mattermost.com/install/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port).',
+        defaultMessage: 'Please check connection, orlu unreachable. If issue persists, ask administrator to check WebSocket port.',
     },
     trialLicenseExpiring: {
         id: 'announcement_bar.error.trial_license_expiring',
@@ -1047,98 +1045,6 @@ export const DraggingStateTypes = {
     DM: 'DM',
     MIXED_CHANNELS: 'mixed_channels',
 };
-
-export const AboutLinks = {
-    TERMS_OF_SERVICE: 'https://mattermost.com/pl/terms-of-use/',
-    PRIVACY_POLICY: 'https://mattermost.com/pl/privacy-policy/',
-};
-
-export const CloudLinks = {
-    BILLING_DOCS: 'https://docs.mattermost.com/product-overview/cloud-subscriptions.html',
-    PRICING: 'https://mattermost.com/pl/pricing/',
-    PRORATED_PAYMENT: 'https://mattermost.com/pl/mattermost-cloud-prorate-documentation',
-    DEPLOYMENT_OPTIONS: 'https://mattermost.com/deploy/',
-    DOWNLOAD_UPDATE: 'https://mattermost.com/deploy/',
-    CLOUD_SIGNUP_PAGE: 'https://mattermost.com/sign-up/',
-    SELF_HOSTED_SIGNUP: 'https://customers.mattermost.com/signup',
-    DELINQUENCY_DOCS: 'https://docs.mattermost.com/about/cloud-subscriptions.html#failed-or-late-payments',
-    SELF_HOSTED_PRICING: 'https://mattermost.com/pl/pricing/#self-hosted',
-};
-
-export const HostedCustomerLinks = {
-    BILLING_DOCS: 'https://mattermost.com/pl/how-self-hosted-billing-works',
-    SELF_HOSTED_BILLING: 'https://mattermost.com/pl/self-hosted-billing',
-    TERMS_AND_CONDITIONS: 'https://mattermost.com/enterprise-edition-terms/',
-    SECURITY_UPDATES: 'https://mattermost.com/security-updates/',
-    DOWNLOAD: 'https://mattermost.com/download',
-    NEWSLETTER_UNSUBSCRIBE_LINK: 'https://forms.mattermost.com/UnsubscribePage.html',
-    PRIVACY: AboutLinks.PRIVACY_POLICY,
-};
-
-export const DocLinks = {
-    ABOUT_TEAMS: 'https://docs.mattermost.com/welcome/about-teams.html#team-url',
-    ADVANCED_LOGGING: 'https://mattermost.com/pl/advanced-logging',
-    CONFIGURE_DOCUMENT_CONTENT_SEARCH: 'https://mattermost.com/pl/configure-document-content-search',
-    CONFIGURE_AD_LDAP_QUERY_TIMEOUT: 'https://mattermost.com/pl/configure-ad-ldap-query-timeout',
-    CONFIGURE_OVERRIDE_SAML_BIND_DATA_WITH_LDAP: 'https://mattermost.com/pl/configure-override-saml-bind-data-with-ldap',
-    COMPILANCE_EXPORT: 'https://mattermost.com/pl/compliance-export',
-    COMPILANCE_MONITORING: 'https://mattermost.com/pl/compliance-monitoring',
-    DATA_RETENTION_POLICY: 'https://mattermost.com/pl/data-retention-policy',
-    DEFAULT_LDAP_GROUP_SYNC: 'https://mattermost.com/pl/default-ldap-group-sync',
-    DESKTOP_MANAGED_RESOURCES: 'https://mattermost.com/pl/desktop-managed-resources',
-    ELASTICSEARCH: 'https://mattermost.com/pl/setup-elasticsearch',
-    ENABLE_HARDENED_MODE: 'https://mattermost.com/pl/enable-hardened-mode',
-    FORMAT_MESSAGES: 'https://mattermost.com/pl/format-messages',
-    FILE_STORAGE: 'https://mattermost.com/pl/configure-file-storage',
-    GUEST_ACCOUNTS: 'https://docs.mattermost.com/onboard/guest-accounts.html',
-    HIGH_AVAILABILITY_CLUSTER: 'https://mattermost.com/pl/high-availability-cluster',
-    IN_PRODUCT_NOTICES: 'https://mattermost.com/pl/in-product-notices',
-    MULTI_FACTOR_AUTH: 'https://mattermost.com/pl/multi-factor-authentication',
-    ONBOARD_ADVANCED_PERMISSIONS: 'https://mattermost.com/pl/advanced-permissions',
-    ONBOARD_LDAP: 'https://mattermost.com/pl/setup-ldap',
-    SELF_HOSTED_BILLING: HostedCustomerLinks.SELF_HOSTED_BILLING,
-    SESSION_LENGTHS: 'https://mattermost.com/pl/configure-session-lengths',
-    SETUP_IMAGE_PROXY: 'https://mattermost.com/pl/setup-image-proxy',
-    SETUP_LDAP: 'https://mattermost.com/pl/setup-ldap',
-    SETUP_PERFORMANCE_MONITORING: 'https://mattermost.com/pl/setup-performance-monitoring',
-    SETUP_PUSH_NOTIFICATIONS: 'https://mattermost.com/pl/setup-push-notifications',
-    SETUP_SAML: 'https://docs.mattermost.com/administration-guide/onboard/sso-saml.html',
-    SHARE_LINKS_TO_MESSAGES: 'https://mattermost.com/pl/share-links-to-messages',
-    SITE_URL: 'https://mattermost.com/pl/configure-site-url',
-    SSL_CERTIFICATE: 'https://mattermost.com/pl/setup-ssl-client-certificate',
-    TRUE_UP_REVIEW: 'https://mattermost.com/pl/true-up-documentation',
-    TRUSTED_CONNECTION: 'https://mattermost.com/pl/default-allow-untrusted-internal-connections',
-    UPGRADE_SERVER: 'https://mattermost.com/pl/upgrade-mattermost',
-};
-
-export const DeveloperLinks = {
-    CUSTOM_SLASH_COMMANDS: 'https://mattermost.com/pl/custom-slash-commands',
-    ENABLE_OAUTH2: 'https://mattermost.com/pl/enable-oauth',
-    INCOMING_WEBHOOKS: 'https://mattermost.com/pl/incoming-webhooks',
-    OUTGOING_WEBHOOKS: 'https://mattermost.com/pl/outgoing-webhooks',
-    INTERACTIVE_MESSAGES: 'https://mattermost.com/pl/interactive-messages',
-    INTERACTIVE_DIALOGS: 'https://mattermost.com/pl/interactive-dialogs',
-    PERSONAL_ACCESS_TOKENS: 'https://mattermost.com/pl/personal-access-tokens',
-    PLUGIN_SIGNING: 'https://mattermost.com/pl/sign-plugins',
-    PLUGINS: 'https://mattermost.com/pl/plugins',
-    SETUP_CUSTOM_SLASH_COMMANDS: 'https://mattermost.com/pl/setup-custom-slash-commands',
-    SETUP_INCOMING_WEBHOOKS: 'https://mattermost.com/pl/setup-incoming-webhooks',
-    SETUP_OAUTH2: 'https://mattermost.com/pl/setup-oauth-2.0',
-    SETUP_OUTGOING_WEBHOOKS: 'https://mattermost.com/pl/setup-outgoing-webhooks',
-};
-
-export const LicenseLinks = {
-    CONTACT_SALES: 'https://mattermost.com/contact-sales/',
-    ENTRY_LIMITS_INFO: 'https://mattermost.com/pl/mattermost-entry-limits',
-    TRIAL_INFO_LINK: 'https://mattermost.com/trial',
-    EMBARGOED_COUNTRIES: 'https://mattermost.com/pl/limitations-for-embargoed-countries',
-    SOFTWARE_SERVICES_LICENSE_AGREEMENT: 'https://mattermost.com/pl/software-and-services-license-agreement',
-    SOFTWARE_SERVICES_LICENSE_AGREEMENT_TEXT: 'Software Services and License Agreement',
-    UNSUPPORTED: 'https://mattermost.com/pricing/',
-    UNSUPPORTED_UPGRADE_LINK: 'https://docs.mattermost.com/administration-guide/upgrade/enterprise-install-upgrade.html#upgrading-to-enterprise-edition-from-mattermost-team-edition',
-};
-
-export const MattermostLink = 'https://mattermost.com/';
 
 export const BillingSchemes = {
     FLAT_FEE: 'flat_fee',
@@ -2035,13 +1941,6 @@ export const Constants = {
     EMOJI_PATH: '/static/emoji',
     RECENT_EMOJI_KEY: 'recentEmojis',
     DEFAULT_WEBHOOK_LOGO: logoWebhook,
-    MHPNS_LEGACY_US: 'https://push.mattermost.com',
-    MHPNS_LEGACY_DE: 'https://hpns-de.mattermost.com',
-    MHPNS_GLOBAL: 'https://global.push.mattermost.com',
-    MHPNS_US: 'https://us.push.mattermost.com',
-    MHPNS_DE: 'https://eu.push.mattermost.com',
-    MHPNS_JP: 'https://ap.push.mattermost.com',
-    MTPNS: 'https://push-test.mattermost.com',
     MAX_PREV_MSGS: 100,
     POST_COLLAPSE_TIMEOUT: 1000 * 60 * 5, // five minutes
     SAVE_DRAFT_TIMEOUT: 500,

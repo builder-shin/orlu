@@ -13,7 +13,7 @@ import {
     screen,
     userEvent,
 } from 'tests/react_testing_utils';
-import {LicenseLinks, OverActiveUserLimits, Preferences, SelfHostedProducts, StatTypes} from 'utils/constants';
+import {OverActiveUserLimits, Preferences, SelfHostedProducts, StatTypes} from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
 import {generateId} from 'utils/utils';
 
@@ -39,8 +39,6 @@ const seatsMinimumFor10PercentageState = (Math.ceil(seatsPurchased * OverActiveU
 const text5PercentageState = `Your workspace user count has exceeded your licensed seat count by ${seatsMinimumFor5PercentageState - seatsPurchased} seat`;
 const text10PercentageState = `Your workspace user count has exceeded your licensed seat count by ${seatsMinimumFor10PercentageState - seatsPurchased} seat`;
 const notifyText = 'Notify your Customer Success Manager on your next true-up check';
-
-const contactSalesTextLink = 'Contact Sales';
 
 const licenseId = generateId();
 
@@ -199,33 +197,6 @@ describe('components/invitation_modal/overage_users_banner_notice', () => {
         expect(screen.getByText(notifyText, {exact: false})).toBeInTheDocument();
     });
 
-    it('should track if the admin click Contact Sales CTA in a 5% overage state', async () => {
-        const store: GlobalState = JSON.parse(JSON.stringify(initialState));
-
-        store.entities.admin = {
-            ...store.entities.admin,
-            analytics: {
-                [StatTypes.TOTAL_USERS]: seatsMinimumFor5PercentageState,
-            },
-        };
-
-        store.entities.cloud = {
-            ...store.entities.cloud,
-        };
-
-        renderWithContext(
-            <OverageUsersBannerNotice/>,
-            store,
-        );
-
-        await userEvent.click(screen.getByText(contactSalesTextLink));
-        expect(screen.getByRole('link')).toHaveAttribute(
-            'href',
-            LicenseLinks.CONTACT_SALES +
-                '?utm_source=mattermost&utm_medium=in-product&utm_content=overage_users_banner&uid=current_user&sid=&edition=team&server_version=',
-        );
-    });
-
     it('should render the banner because we are over 5% and we have preferences from one old banner', () => {
         const store: GlobalState = JSON.parse(JSON.stringify(initialState));
 
@@ -298,33 +269,6 @@ describe('components/invitation_modal/overage_users_banner_notice', () => {
 
         expect(screen.getByText(text10PercentageState)).toBeInTheDocument();
         expect(screen.getByText(notifyText, {exact: false})).toBeInTheDocument();
-    });
-
-    it('should track if the admin click Contact Sales CTA in a 10% overage state', async () => {
-        const store: GlobalState = JSON.parse(JSON.stringify(initialState));
-
-        store.entities.admin = {
-            ...store.entities.admin,
-            analytics: {
-                [StatTypes.TOTAL_USERS]: seatsMinimumFor10PercentageState,
-            },
-        };
-
-        store.entities.cloud = {
-            ...store.entities.cloud,
-        };
-
-        renderWithContext(
-            <OverageUsersBannerNotice/>,
-            store,
-        );
-
-        await userEvent.click(screen.getByText(contactSalesTextLink));
-        expect(screen.getByRole('link')).toHaveAttribute(
-            'href',
-            LicenseLinks.CONTACT_SALES +
-                '?utm_source=mattermost&utm_medium=in-product&utm_content=overage_users_banner&uid=current_user&sid=&edition=team&server_version=',
-        );
     });
 
     it('should render the banner because we are over 10%, and we have preference only for the warning state', () => {

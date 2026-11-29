@@ -71,7 +71,6 @@ export default function StartTrialFormModalResult(props: Props) {
                     height={100}
                 />
             }
-            contactSupportButtonVisible={true}
         />
     );
 }

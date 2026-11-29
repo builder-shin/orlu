@@ -3,13 +3,11 @@
 
 import React, {type JSX} from 'react';
 import {Modal} from 'react-bootstrap';
-import {FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
 import {closeModal} from 'actions/views/modals';
 import {isModalOpen} from 'selectors/views/modals';
 
-import {useOpenCloudZendeskSupportForm} from 'components/common/hooks/useOpenZendeskForm';
 import IconMessage from 'components/purchase_modal/icon_message';
 import FullScreenModal from 'components/widgets/modals/full_screen_modal';
 
@@ -26,15 +24,12 @@ type Props = {
     primaryButtonText: JSX.Element;
     primaryButtonHandler: () => void;
     identifier: string;
-    contactSupportButtonVisible?: boolean;
     resultType: string;
     ignoreExit: boolean;
 };
 
-export default function ResultModal({type, icon, title, subtitle, primaryButtonText, primaryButtonHandler, identifier, contactSupportButtonVisible, resultType, ignoreExit, onHide}: Props) {
+export default function ResultModal({type, icon, title, subtitle, primaryButtonText, primaryButtonHandler, identifier, resultType, ignoreExit, onHide}: Props) {
     const dispatch = useDispatch();
-
-    const [openContactSupport] = useOpenCloudZendeskSupportForm('Delete workspace', '');
 
     const isResultModalOpen = useSelector((state: GlobalState) =>
         isModalOpen(state, identifier),
@@ -63,15 +58,6 @@ export default function ResultModal({type, icon, title, subtitle, primaryButtonT
                         formattedButtonText={primaryButtonText}
                         buttonHandler={primaryButtonHandler}
                         className={'success'}
-                        formattedTertiaryButonText={
-                            contactSupportButtonVisible ? (
-                                <FormattedMessage
-                                    id={'admin.billing.deleteWorkspace.resultModal.ContactSupport'}
-                                    defaultMessage={'Contact Support'}
-                                />
-                            ) : undefined
-                        }
-                        tertiaryButtonHandler={contactSupportButtonVisible ? openContactSupport : undefined}
                     />
                 </div>
             </Modal>
@@ -93,15 +79,6 @@ export default function ResultModal({type, icon, title, subtitle, primaryButtonT
                     formattedButtonText={primaryButtonText}
                     buttonHandler={primaryButtonHandler}
                     className={'success'}
-                    formattedTertiaryButonText={
-                        contactSupportButtonVisible ? (
-
-                            <FormattedMessage
-                                id={'admin.billing.deleteWorkspace.resultModal.ContactSupport'}
-                                defaultMessage={'Contact Support'}
-                            />) : undefined
-                    }
-                    tertiaryButtonHandler={contactSupportButtonVisible ? openContactSupport : undefined}
                 />
             </div>
         </FullScreenModal>

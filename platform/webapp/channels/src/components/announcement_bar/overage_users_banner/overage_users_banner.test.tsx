@@ -40,8 +40,6 @@ const seatsMinimumFor10PercentageState = (Math.ceil(seatsPurchased * OverActiveU
 const text5PercentageState = `(Only visible to admins) The user count exceeds the number of licensed seats by ${seatsMinimumFor5PercentageState - seatsPurchased} seat. Purchase more seats to stay compliant.`;
 const text10PercentageState = `(Only visible to admins) The user count exceeds the number of licensed seats by ${seatsMinimumFor10PercentageState - seatsPurchased} seat. Purchase more seats to stay compliant.`;
 
-const contactSalesTextLink = 'Contact Sales';
-
 const licenseId = generateId();
 
 describe('components/overage_users_banner', () => {
@@ -106,17 +104,6 @@ describe('components/overage_users_banner', () => {
             },
         },
     };
-
-    let windowSpy: jest.SpyInstance;
-
-    beforeAll(() => {
-        windowSpy = jest.spyOn(window, 'open');
-        windowSpy.mockImplementation(() => {});
-    });
-
-    afterAll(() => {
-        windowSpy.mockRestore();
-    });
 
     it('should not render the banner because we are not on overage state', () => {
         renderWithContext(<OverageUsersBanner/>);
@@ -198,31 +185,6 @@ describe('components/overage_users_banner', () => {
         renderWithContext(<OverageUsersBanner/>, store);
 
         expect(screen.getByText(text5PercentageState)).toBeInTheDocument();
-        expect(screen.getByText(contactSalesTextLink)).toBeInTheDocument();
-    });
-
-    it('should track if the admin click Contact Sales CTA in a 10% overage state', async () => {
-        const store = JSON.parse(JSON.stringify(initialState));
-
-        store.entities.cloud = {
-            ...store.entities.cloud,
-        };
-
-        store.entities.admin = {
-            ...store.entities.admin,
-            analytics: {
-                [StatTypes.TOTAL_USERS]: seatsMinimumFor5PercentageState,
-            },
-        };
-
-        renderWithContext(<OverageUsersBanner/>, store);
-
-        await userEvent.click(screen.getByText(contactSalesTextLink));
-        expect(windowSpy).toHaveBeenCalledTimes(1);
-
-        // only the email is encoded and other params are empty. See logic for useOpenSalesLink hook
-        const salesLinkWithEncodedParams = 'https://mattermost.com/contact-sales/?qk=&qp=&qw=&qx=dGVzdEBtYXR0ZXJtb3N0LmNvbQ==&utm_source=mattermost&utm_medium=in-product';
-        expect(windowSpy).toHaveBeenCalledWith(salesLinkWithEncodedParams, '_blank');
     });
 
     it('should render the banner because we are over 5% and we have preferences from one old banner', () => {
@@ -252,7 +214,6 @@ describe('components/overage_users_banner', () => {
         renderWithContext(<OverageUsersBanner/>, store);
 
         expect(screen.getByText(text5PercentageState)).toBeInTheDocument();
-        expect(screen.getByText(contactSalesTextLink)).toBeInTheDocument();
     });
 
     it('should save the preferences for 5% banner if admin click on close', async () => {
@@ -295,30 +256,5 @@ describe('components/overage_users_banner', () => {
         renderWithContext(<OverageUsersBanner/>, store);
 
         expect(screen.getByText(text10PercentageState)).toBeInTheDocument();
-        expect(screen.getByText(contactSalesTextLink)).toBeInTheDocument();
-    });
-
-    it('should track if the admin click Contact Sales CTA in a 10% overage state', async () => {
-        const store = JSON.parse(JSON.stringify(initialState));
-
-        store.entities.cloud = {
-            ...store.entities.cloud,
-        };
-
-        store.entities.admin = {
-            ...store.entities.admin,
-            analytics: {
-                [StatTypes.TOTAL_USERS]: seatsMinimumFor10PercentageState + 1,
-            },
-        };
-
-        renderWithContext(<OverageUsersBanner/>, store);
-
-        await userEvent.click(screen.getByText(contactSalesTextLink));
-        expect(windowSpy).toHaveBeenCalledTimes(1);
-
-        // only the email is encoded and other params are empty. See logic for useOpenSalesLink hook
-        const salesLinkWithEncodedParams = 'https://mattermost.com/contact-sales/?qk=&qp=&qw=&qx=dGVzdEBtYXR0ZXJtb3N0LmNvbQ==&utm_source=mattermost&utm_medium=in-product';
-        expect(windowSpy).toHaveBeenCalledWith(salesLinkWithEncodedParams, '_blank');
     });
 });

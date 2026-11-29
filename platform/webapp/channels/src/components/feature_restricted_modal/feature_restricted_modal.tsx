@@ -3,7 +3,7 @@
 
 import classNames from 'classnames';
 import React, {useEffect} from 'react';
-import {useIntl, FormattedMessage} from 'react-intl';
+import {useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 
 import {GenericModal} from '@mattermost/components';
@@ -16,13 +16,10 @@ import {closeModal} from 'actions/views/modals';
 import {isModalOpen} from 'selectors/views/modals';
 
 import {NotifyStatus} from 'components/common/hooks/useGetNotifyAdmin';
-import useOpenPricingModal from 'components/common/hooks/useOpenPricingModal';
-import ExternalLink from 'components/external_link';
 import StartTrialBtn from 'components/learn_more_trial_modal/start_trial_btn';
 import {useNotifyAdmin} from 'components/notify_admin_cta/notify_admin_cta';
 
-import {FREEMIUM_TO_ENTERPRISE_TRIAL_LENGTH_DAYS} from 'utils/cloud_utils';
-import {ModalIdentifiers, AboutLinks, LicenseLinks} from 'utils/constants';
+import {ModalIdentifiers} from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
 
@@ -66,7 +63,6 @@ const FeatureRestrictedModal = ({
     const show = useSelector((state: GlobalState) => isModalOpen(state, ModalIdentifiers.FEATURE_RESTRICTED_MODAL));
     const license = useSelector(getLicense);
     const isCloud = license?.Cloud === 'true';
-    const {openPricingModal, isAirGapped} = useOpenPricingModal();
 
     const [notifyAdminBtnText, notifyAdmin, notifyRequestStatus] = useNotifyAdmin({
         ctaText: formatMessage({
@@ -88,10 +84,7 @@ const FeatureRestrictedModal = ({
     };
 
     const handleViewPlansClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-        if (isSystemAdmin && !isAirGapped) {
-            openPricingModal();
-            dismissAction();
-        } else if (!isSystemAdmin) {
+        if (!isSystemAdmin) {
             notifyAdmin(e);
         }
     };
@@ -125,8 +118,8 @@ const FeatureRestrictedModal = ({
         secondaryBtnAction = customSecondaryButton.action;
     }
 
-    // Hide view plans button for admins if air-gapped
-    const showSecondaryButton = !isAirGapped || !isSystemAdmin || customSecondaryButton;
+    // 관리자의 '플랜 보기' 버튼은 숨긴다
+    const showSecondaryButton = !isSystemAdmin || customSecondaryButton;
 
     const trialBtn = (
         <StartTrialBtn
@@ -147,36 +140,6 @@ const FeatureRestrictedModal = ({
                 <p className='FeatureRestrictedModal__description'>
                     {getMessage()}
                 </p>
-                {showStartTrial && (
-                    <p className='FeatureRestrictedModal__terms'>
-                        <FormattedMessage
-                            id='feature_restricted_modal.agreement'
-                            defaultMessage='By selecting <highlight>Try free for {trialLength} days</highlight>, I agree to the <linkEvaluation>orlu Software Evaluation Agreement</linkEvaluation>, <linkPrivacy>Privacy Policy</linkPrivacy>, and receiving product emails.'
-                            values={{
-                                trialLength: FREEMIUM_TO_ENTERPRISE_TRIAL_LENGTH_DAYS,
-                                highlight: (msg: React.ReactNode) => (
-                                    <strong>{msg}</strong>
-                                ),
-                                linkEvaluation: (msg: React.ReactNode) => (
-                                    <ExternalLink
-                                        href={LicenseLinks.SOFTWARE_SERVICES_LICENSE_AGREEMENT}
-                                        location='feature_restricted_modal'
-                                    >
-                                        {msg}
-                                    </ExternalLink>
-                                ),
-                                linkPrivacy: (msg: React.ReactNode) => (
-                                    <ExternalLink
-                                        href={AboutLinks.PRIVACY_POLICY}
-                                        location='feature_restricted_modal'
-                                    >
-                                        {msg}
-                                    </ExternalLink>
-                                ),
-                            }}
-                        />
-                    </p>
-                )}
                 <div className={classNames('FeatureRestrictedModal__buttons', {single: !showStartTrial})}>
                     {showSecondaryButton && (
                         <button

@@ -17,7 +17,7 @@ import {BtnStyle} from 'components/common/carousel/carousel_button';
 import GuestAccessSvg from 'components/common/svg_images_components/guest_access_svg';
 import MonitorImacLikeSVG from 'components/common/svg_images_components/monitor_imaclike_svg';
 
-import {ConsolePages, DocLinks, ModalIdentifiers} from 'utils/constants';
+import {ModalIdentifiers} from 'utils/constants';
 
 import LearnMoreTrialModalStep from './learn_more_trial_modal_step';
 import type {LearnMoreTrialModalStepProps} from './learn_more_trial_modal_step';
@@ -59,8 +59,6 @@ const LearnMoreTrialModal = (
         onExited();
     }, [onClose, onExited]);
 
-    const buttonLabel = formatMessage({id: 'learn_more_trial_modal_step.learnMoreAboutFeature', defaultMessage: 'Learn more about this feature.'});
-
     const steps: LearnMoreTrialModalStepProps[] = useMemo(() => [
         {
             id: 'useSso',
@@ -73,8 +71,6 @@ const LearnMoreTrialModal = (
                     height={180}
                 />
             ),
-            pageURL: DocLinks.SETUP_SAML,
-            buttonLabel,
         },
         {
             id: 'ldap',
@@ -87,8 +83,6 @@ const LearnMoreTrialModal = (
                     height={180}
                 />
             ),
-            pageURL: DocLinks.SETUP_LDAP,
-            buttonLabel,
         },
         {
             id: 'systemConsole',
@@ -101,8 +95,6 @@ const LearnMoreTrialModal = (
                     height={180}
                 />
             ),
-            pageURL: ConsolePages.LICENSE,
-            buttonLabel,
         },
     ], []);
 
