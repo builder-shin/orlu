@@ -1,7 +1,7 @@
 .. _orluctl_permissions_role:
 
 orluctl permissions role
-----------------------
+------------------------
 
 Management of roles
 

@@ -1,7 +1,7 @@
 .. _orluctl_channel_list:
 
 orluctl channel list
-------------------
+--------------------
 
 List all channels on specified teams.
 

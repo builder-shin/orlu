@@ -1,7 +1,7 @@
 .. _orluctl_team_create:
 
 orluctl team create
------------------
+-------------------
 
 Create a team
 

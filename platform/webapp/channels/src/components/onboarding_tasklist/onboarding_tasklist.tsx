@@ -277,7 +277,7 @@ const OnBoardingTaskList = (): JSX.Element | null => {
                         <>
                             <h1>
                                 <FormattedMessage
-                                    id='next_steps_view.welcomeToMattermost'
+                                    id='next_steps_view.welcomeToOrlu'
                                     defaultMessage='Welcome to orlu'
                                 />
                             </h1>

@@ -1,7 +1,7 @@
 .. _orluctl_system_supportpacket:
 
 orluctl system supportpacket
---------------------------
+----------------------------
 
 Download a Support Packet
 
@@ -9,7 +9,7 @@ Synopsis
 ~~~~~~~~
 
 
-Generate and download a Support Packet of the server to share it with Mattermost Support
+Generate and download a Support Packet of the server to share it with orlu Support
 
 ::
 

@@ -1,7 +1,7 @@
 .. _orluctl_token_generate:
 
 orluctl token generate
---------------------
+----------------------
 
 Generate token for a user
 

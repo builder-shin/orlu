@@ -28,13 +28,13 @@ describe('i18n', () => {
             entities: {
                 general: {
                     config: {
-                        AvailableLocales: 'de,fr',
+                        AvailableLocales: 'ko,en',
                     },
                 },
             },
         } as GlobalState;
 
-        expect(Object.keys(getLanguages(state))).toEqual(['de', 'fr']);
+        expect(Object.keys(getLanguages(state))).toEqual(['ko', 'en']);
     });
 
     test('getLanguages ignores unsupported codes in AvailableLocales', () => {
@@ -42,25 +42,25 @@ describe('i18n', () => {
             entities: {
                 general: {
                     config: {
-                        AvailableLocales: 'de,fy',
+                        AvailableLocales: 'ko,ja',
                     },
                 },
             },
         } as GlobalState;
 
-        expect(Object.keys(getLanguages(state))).toEqual(['de']);
+        expect(Object.keys(getLanguages(state))).toEqual(['ko']);
     });
 
     test('getLanguageInfo', () => {
         expect(getLanguageInfo('en')).toStrictEqual({
             name: 'English (US)',
-            order: 1,
+            order: 0,
             url: '',
             value: 'en',
         });
 
-        // a locale that is not supported
-        expect(getLanguageInfo('fy')).not.toBeDefined();
+        // a locale that is not supported, including ones removed from this build
+        expect(getLanguageInfo('ja')).not.toBeDefined();
         expect(getLanguageInfo('invalid')).not.toBeDefined();
     });
 
@@ -74,7 +74,7 @@ describe('i18n', () => {
             },
         } as GlobalState;
 
-        expect(isLanguageAvailable(state, 'de')).toBe(true);
-        expect(isLanguageAvailable(state, 'fy')).toBe(false);
+        expect(isLanguageAvailable(state, 'ko')).toBe(true);
+        expect(isLanguageAvailable(state, 'ja')).toBe(false);
     });
 });

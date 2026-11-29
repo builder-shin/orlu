@@ -26,6 +26,6 @@
 - `tests/react_testing_utils.tsx` – demonstrates how to provide Intl context for tests.
 
 ## References
-- Example translations: `en.json`, `es.json`.
+- Example translations: `en.json`, `ko.json`.
 - React Intl docs: <https://formatjs.io/docs/react-intl/>.
 

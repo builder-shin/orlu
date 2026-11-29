@@ -1,7 +1,7 @@
 .. _orluctl_user_activate:
 
 orluctl user activate
--------------------
+---------------------
 
 Activate users
 

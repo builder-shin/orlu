@@ -1,7 +1,7 @@
 .. _orluctl_channel:
 
 orluctl channel
--------------
+---------------
 
 Management of channels
 

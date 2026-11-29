@@ -1,7 +1,7 @@
 .. _orluctl_bot:
 
 orluctl bot
----------
+-----------
 
 Management of bots
 

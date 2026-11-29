@@ -1,7 +1,7 @@
 .. _orluctl_logs:
 
 orluctl logs
-----------
+------------
 
 Display logs in a human-readable format
 

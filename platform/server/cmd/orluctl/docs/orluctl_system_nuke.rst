@@ -1,7 +1,7 @@
 .. _orluctl_system_nuke:
 
 orluctl system nuke
------------------
+-------------------
 
 Destructive operations that permanently delete data
 

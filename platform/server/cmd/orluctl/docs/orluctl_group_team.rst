@@ -1,7 +1,7 @@
 .. _orluctl_group_team:
 
 orluctl group team
-----------------
+------------------
 
 Management of team groups
 

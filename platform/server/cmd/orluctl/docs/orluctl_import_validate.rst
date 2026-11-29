@@ -1,7 +1,7 @@
 .. _orluctl_import_validate:
 
 orluctl import validate
----------------------
+-----------------------
 
 Validate an import file
 

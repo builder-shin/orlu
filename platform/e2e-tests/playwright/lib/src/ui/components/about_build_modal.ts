@@ -5,7 +5,7 @@ import type {Locator} from '@playwright/test';
 import {expect} from '@playwright/test';
 
 /**
- * The "About Mattermost" modal — opened from the Channels product switch menu
+ * The "About orlu" modal — opened from the Channels product switch menu
  * (GlobalHeader.openAbout()) or from System Console's sidebar header menu
  * (SystemConsoleSidebarHeader.openAbout()). Same component either way.
  */

@@ -18,27 +18,7 @@ jest.mock('@utils/log', () => ({
 }));
 
 jest.mock('@assets/i18n/en.json', () => ({test: 'Test', hello: 'Hello', englishOnly: 'English only'}));
-jest.mock('@assets/i18n/bg.json', () => ({test: 'Тест', hello: 'Здравейте'}));
-jest.mock('@assets/i18n/de.json', () => ({test: 'Test', hello: 'Hallo'}));
-jest.mock('@assets/i18n/en_AU.json', () => ({test: 'Test', hello: 'G\'day'}));
-jest.mock('@assets/i18n/es.json', () => ({test: 'Prueba', hello: 'Hola'}));
-jest.mock('@assets/i18n/fa.json', () => ({test: 'تست', hello: 'سلام'}));
-jest.mock('@assets/i18n/fr.json', () => ({test: 'Test', hello: 'Bonjour'}));
-jest.mock('@assets/i18n/hu.json', () => ({test: 'Teszt', hello: 'Helló'}));
-jest.mock('@assets/i18n/it.json', () => ({test: 'Test', hello: 'Ciao'}));
-jest.mock('@assets/i18n/ja.json', () => ({test: 'テスト', hello: 'こんにちは'}));
 jest.mock('@assets/i18n/ko.json', () => ({test: '테스트', hello: '안녕하세요'}));
-jest.mock('@assets/i18n/nl.json', () => ({test: 'Test', hello: 'Hallo'}));
-jest.mock('@assets/i18n/pl.json', () => ({test: 'Test', hello: 'Cześć'}));
-jest.mock('@assets/i18n/pt-BR.json', () => ({test: 'Teste', hello: 'Olá'}));
-jest.mock('@assets/i18n/ro.json', () => ({test: 'Test', hello: 'Bună'}));
-jest.mock('@assets/i18n/ru.json', () => ({test: 'Тест', hello: 'Привет'}));
-jest.mock('@assets/i18n/sv.json', () => ({test: 'Test', hello: 'Hej'}));
-jest.mock('@assets/i18n/tr.json', () => ({test: 'Test', hello: 'Merhaba'}));
-jest.mock('@assets/i18n/uk.json', () => ({test: 'Тест', hello: 'Привіт'}));
-jest.mock('@assets/i18n/vi.json', () => ({test: 'Kiểm tra', hello: 'Xin chào'}));
-jest.mock('@assets/i18n/zh-CN.json', () => ({test: '测试', hello: '你好'}));
-jest.mock('@assets/i18n/zh-TW.json', () => ({test: '測試', hello: '你好'}));
 
 describe('i18n', () => {
     beforeEach(() => {
@@ -52,23 +32,18 @@ describe('i18n', () => {
     });
 
     describe('getLocaleFromLanguage', () => {
-        it('returns correct locale for full language code', () => {
-            expect(getLocaleFromLanguage('es-ES')).toBe('es');
-            expect(getLocaleFromLanguage('pt-BR')).toBe('pt-BR');
-            expect(getLocaleFromLanguage('zh-TW')).toBe('zh-TW');
-            expect(getLocaleFromLanguage('zh-CN')).toBe('zh-CN');
-            expect(getLocaleFromLanguage('en-AU')).toBe('en-AU');
-        });
-
-        it('returns correct locale for language code', () => {
-            expect(getLocaleFromLanguage('es')).toBe('es');
+        it('returns supported locales', () => {
             expect(getLocaleFromLanguage('en')).toBe('en');
-            expect(getLocaleFromLanguage('fr')).toBe('fr');
-            expect(getLocaleFromLanguage('de')).toBe('de');
-            expect(getLocaleFromLanguage('ja')).toBe('ja');
+            expect(getLocaleFromLanguage('ko')).toBe('ko');
+            expect(getLocaleFromLanguage('en-AU')).toBe('en');
+            expect(getLocaleFromLanguage('ko-KR')).toBe('ko');
         });
 
-        it('returns default locale for unsupported language', () => {
+        it('returns default locale for removed or unsupported languages', () => {
+            expect(getLocaleFromLanguage('es')).toBe('ko');
+            expect(getLocaleFromLanguage('es-ES')).toBe('ko');
+            expect(getLocaleFromLanguage('zh-TW')).toBe('ko');
+            expect(getLocaleFromLanguage('pt-BR')).toBe('ko');
             expect(getLocaleFromLanguage('xx')).toBe('ko');
             expect(getLocaleFromLanguage('')).toBe('ko');
             expect(getLocaleFromLanguage('not-valid')).toBe('ko');
@@ -86,31 +61,31 @@ describe('i18n', () => {
             spy.mockRestore();
         });
 
-        it('sets moment locale correctly for various languages', () => {
-            resetMomentLocale('es-ES');
-            expect(spy).toHaveBeenCalledWith('es');
-
+        it('sets moment locale correctly for supported languages', () => {
             resetMomentLocale('en');
             expect(spy).toHaveBeenCalledWith('en');
 
-            resetMomentLocale('zh-TW');
-            expect(spy).toHaveBeenCalledWith('zh');
+            resetMomentLocale('en-AU');
+            expect(spy).toHaveBeenLastCalledWith('en');
 
-            resetMomentLocale('pt-BR');
-            expect(spy).toHaveBeenCalledWith('pt');
+            resetMomentLocale('ko');
+            expect(spy).toHaveBeenLastCalledWith('ko');
         });
 
         it('uses default locale when no locale provided', () => {
             resetMomentLocale();
-            expect(spy).toHaveBeenCalledWith(DEFAULT_LOCALE.split('-')[0]);
+            expect(spy).toHaveBeenCalledWith(DEFAULT_LOCALE);
         });
 
-        it('handles invalid locales gracefully', () => {
+        it('uses default locale for removed or invalid locales', () => {
+            resetMomentLocale('es-ES');
+            expect(spy).toHaveBeenLastCalledWith(DEFAULT_LOCALE);
+
             resetMomentLocale('invalid-locale');
-            expect(spy).toHaveBeenCalledWith('invalid');
+            expect(spy).toHaveBeenLastCalledWith(DEFAULT_LOCALE);
 
             resetMomentLocale('');
-            expect(spy).toHaveBeenCalledWith(DEFAULT_LOCALE.split('-')[0]);
+            expect(spy).toHaveBeenLastCalledWith(DEFAULT_LOCALE);
         });
     });
 
@@ -121,28 +96,9 @@ describe('i18n', () => {
 
         it('returns correct translations for all supported locales', () => {
             const testCases = [
-                {locale: 'bg', hello: 'Здравейте', test: 'Тест'},
-                {locale: 'de', hello: 'Hallo', test: 'Test'},
                 {locale: 'en', hello: 'Hello', test: 'Test'},
-                {locale: 'en-AU', hello: 'G\'day', test: 'Test'},
-                {locale: 'es', hello: 'Hola', test: 'Prueba'},
-                {locale: 'fa', hello: 'سلام', test: 'تست'},
-                {locale: 'fr', hello: 'Bonjour', test: 'Test'},
-                {locale: 'hu', hello: 'Helló', test: 'Teszt'},
-                {locale: 'it', hello: 'Ciao', test: 'Test'},
-                {locale: 'ja', hello: 'こんにちは', test: 'テスト'},
+                {locale: 'en-AU', hello: 'Hello', test: 'Test'},
                 {locale: 'ko', hello: '안녕하세요', test: '테스트'},
-                {locale: 'nl', hello: 'Hallo', test: 'Test'},
-                {locale: 'pl', hello: 'Cześć', test: 'Test'},
-                {locale: 'pt-BR', hello: 'Olá', test: 'Teste'},
-                {locale: 'ro', hello: 'Bună', test: 'Test'},
-                {locale: 'ru', hello: 'Привет', test: 'Тест'},
-                {locale: 'sv', hello: 'Hej', test: 'Test'},
-                {locale: 'tr', hello: 'Merhaba', test: 'Test'},
-                {locale: 'uk', hello: 'Привіт', test: 'Тест'},
-                {locale: 'vi', hello: 'Xin chào', test: 'Kiểm tra'},
-                {locale: 'zh-CN', hello: '你好', test: '测试'},
-                {locale: 'zh-TW', hello: '你好', test: '測試'},
             ];
 
             testCases.forEach(({locale, hello, test: testWord}) => {
@@ -152,39 +108,31 @@ describe('i18n', () => {
             });
         });
 
-        it('returns korean translations for unsupported locale', () => {
-            const translations = getTranslations('xx');
-            expect(translations.hello).toBe('안녕하세요');
+        it('returns korean translations for removed or unsupported locales', () => {
+            ['xx', 'es', 'zh-TW', 'pt-BR'].forEach((locale) => {
+                expect(getTranslations(locale).hello).toBe('안녕하세요');
+            });
             expect(logUtils.logError).not.toHaveBeenCalled();
-        });
-
-        it('loads correct polyfills for Chinese locales', () => {
-            const zhCNTranslations = getTranslations('zh-CN');
-            expect(zhCNTranslations.hello).toBe('你好');
-            expect(zhCNTranslations.test).toBe('测试');
-
-            const zhTWTranslations = getTranslations('zh-TW');
-            expect(zhTWTranslations.hello).toBe('你好');
-            expect(zhTWTranslations.test).toBe('測試');
         });
     });
 
     describe('getLocalizedMessage', () => {
         it('returns correct message for existing key in various languages', () => {
             expect(getLocalizedMessage('en', 'test')).toBe('Test');
-            expect(getLocalizedMessage('es', 'test')).toBe('Prueba');
+            expect(getLocalizedMessage('ko', 'test')).toBe('테스트');
             expect(getLocalizedMessage('en', 'hello')).toBe('Hello');
-            expect(getLocalizedMessage('es', 'hello')).toBe('Hola');
+            expect(getLocalizedMessage('ko', 'hello')).toBe('안녕하세요');
+            expect(getLocalizedMessage('es', 'hello')).toBe('안녕하세요');
         });
 
         it('returns default message when key not found', () => {
             expect(getLocalizedMessage('en', 'nonexistent', 'Default')).toBe('Default');
-            expect(getLocalizedMessage('es', 'nonexistent', 'Por defecto')).toBe('Por defecto');
+            expect(getLocalizedMessage('ko', 'nonexistent', '기본값')).toBe('기본값');
         });
 
         it('returns empty string when no translation or default', () => {
             expect(getLocalizedMessage('en', 'nonexistent')).toBe('');
-            expect(getLocalizedMessage('es', 'nonexistent')).toBe('');
+            expect(getLocalizedMessage('ko', 'nonexistent')).toBe('');
         });
 
         it('falls back to the english message when the locale lacks the key', () => {

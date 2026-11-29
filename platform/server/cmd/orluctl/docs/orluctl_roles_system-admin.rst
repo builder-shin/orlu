@@ -1,7 +1,7 @@
 .. _orluctl_roles_system-admin:
 
 orluctl roles system-admin
-------------------------
+--------------------------
 
 Set a user as system admin
 

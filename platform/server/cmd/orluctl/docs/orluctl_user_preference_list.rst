@@ -1,7 +1,7 @@
 .. _orluctl_user_preference_list:
 
 orluctl user preference list
---------------------------
+----------------------------
 
 List user preferences
 

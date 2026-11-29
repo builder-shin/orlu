@@ -1,7 +1,7 @@
 .. _orluctl_user_attributes_value:
 
 orluctl user attributes value
----------------------------
+-----------------------------
 
 Management of User Attributes values
 

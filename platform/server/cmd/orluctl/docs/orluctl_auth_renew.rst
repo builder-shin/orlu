@@ -1,7 +1,7 @@
 .. _orluctl_auth_renew:
 
 orluctl auth renew
-----------------
+------------------
 
 Renews a set of credentials
 
@@ -50,5 +50,5 @@ Options inherited from parent commands
 SEE ALSO
 ~~~~~~~~
 
-* `orluctl auth <orluctl_auth.rst>`_ 	 - Manages the credentials of the remote Mattermost instances
+* `orluctl auth <orluctl_auth.rst>`_ 	 - Manages the credentials of the remote orlu instances
 

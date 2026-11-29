@@ -1,7 +1,7 @@
 .. _orluctl_command:
 
 orluctl command
--------------
+---------------
 
 Management of slash commands
 

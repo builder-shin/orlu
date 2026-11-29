@@ -1,7 +1,7 @@
 .. _orluctl_extract:
 
 orluctl extract
--------------
+---------------
 
 Management of content extraction job.
 

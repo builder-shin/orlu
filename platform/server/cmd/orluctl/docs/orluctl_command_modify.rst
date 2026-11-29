@@ -1,7 +1,7 @@
 .. _orluctl_command_modify:
 
 orluctl command modify
---------------------
+----------------------
 
 Modify a slash command
 

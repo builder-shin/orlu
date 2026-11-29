@@ -181,26 +181,26 @@ describe('Verify Accessibility Support in different sections in Settings and Pro
         cy.get('@inputEl').typeWithForce('{esc}');
         cy.get('@listBox').should('not.exist');
 
-        // # Press down arrow twice and check aria label
+        // # Press down arrow once and check aria label
         cy.get('@inputEl').typeWithForce(' ');
-        cy.get('@inputEl').typeWithForce('{downarrow}{downarrow}');
+        cy.get('@inputEl').typeWithForce('{downarrow}');
         cy.get('#displayLanguage').within(($el) => {
             cy.wrap($el).findByRole('log').should('have.attr', 'aria-live', 'assertive').as('ariaEl');
         });
         cy.get('@ariaEl').within(($el) => {
-            cy.wrap($el).get('#aria-focused').should('contain', 'option English (Australia) focused');
+            cy.wrap($el).get('#aria-focused').should('contain', 'option 한국어 focused');
             cy.wrap($el).get('#aria-guidance').should('contain', 'Use Up and Down to choose options, press Enter to select the currently focused option, press Escape to exit the menu, press Tab to select the option and exit the menu.');
         });
 
         // # Check if language setting gets changed after user presses space
         cy.get('@inputEl').typeWithForce(' ');
-        cy.get('#displayLanguage').should('contain', 'English (Australia)');
+        cy.get('#displayLanguage').should('contain', '한국어');
         cy.get('@ariaEl').within(($el) => {
-            cy.wrap($el).get('#aria-selection').should('contain', 'option English (Australia) selected');
+            cy.wrap($el).get('#aria-selection').should('contain', 'option 한국어 selected');
         });
 
         // # Press down arrow, then up arrow and press space
-        cy.get('@inputEl').typeWithForce('{downarrow}{downarrow}{downarrow}{uparrow}');
+        cy.get('@inputEl').typeWithForce('{downarrow}{downarrow}{uparrow}');
         cy.get('@ariaEl').within(($el) => {
             cy.wrap($el).get('#aria-focused').should('contain', 'option English (US) focused');
         });

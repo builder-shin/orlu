@@ -1,7 +1,7 @@
 .. _orluctl_group_channel_status:
 
 orluctl group channel status
---------------------------
+----------------------------
 
 Show's the group constrain status for the specified channel
 

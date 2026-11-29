@@ -1,7 +1,7 @@
 .. _orluctl_channel_move:
 
 orluctl channel move
-------------------
+--------------------
 
 Moves channels to the specified team
 

@@ -1,15 +1,15 @@
 .. _orluctl_export_generate-presigned-url:
 
 orluctl export generate-presigned-url
------------------------------------
+-------------------------------------
 
-Generate a presigned url for an export file. This is helpful when an export is big and might have trouble downloading from the Mattermost server.
+Generate a presigned url for an export file. This is helpful when an export is big and might have trouble downloading from the orlu server.
 
 Synopsis
 ~~~~~~~~
 
 
-Generate a presigned url for an export file. This is helpful when an export is big and might have trouble downloading from the Mattermost server.
+Generate a presigned url for an export file. This is helpful when an export is big and might have trouble downloading from the orlu server.
 
 ::
 

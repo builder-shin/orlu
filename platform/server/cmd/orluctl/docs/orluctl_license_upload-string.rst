@@ -1,7 +1,7 @@
 .. _orluctl_license_upload-string:
 
 orluctl license upload-string
----------------------------
+-----------------------------
 
 Upload a license from a string.
 

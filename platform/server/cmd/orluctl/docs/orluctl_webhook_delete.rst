@@ -1,7 +1,7 @@
 .. _orluctl_webhook_delete:
 
 orluctl webhook delete
---------------------
+----------------------
 
 Delete webhooks
 

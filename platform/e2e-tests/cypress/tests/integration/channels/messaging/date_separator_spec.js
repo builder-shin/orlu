@@ -64,21 +64,21 @@ describe('Messaging', () => {
         verifyDateSeparator(2, 'Yesterday');
         verifyDateSeparator(3, 'Today');
 
-        // # Change user locale to "es" and reload
-        cy.apiPatchMe({locale: 'es'});
+        // # Change user locale to "ko" and reload
+        cy.apiPatchMe({locale: 'ko'});
         cy.reload();
 
-        // * Verify that the date separators are rendered in Spanish
-        verifyDateSeparator(0, /^(04|05) de enero de 2019/);
-        verifyDateSeparator(1, /^(lunes|martes|miércoles|jueves|viernes|sábado|domingo)$/);
-        verifyDateSeparator(2, 'Ayer');
-        verifyDateSeparator(3, 'Hoy');
+        // * Verify that the date separators are rendered in Korean
+        verifyDateSeparator(0, /^2019년 1월 (04|05)일/);
+        verifyDateSeparator(1, /^(월요일|화요일|수요일|목요일|금요일|토요일|일요일)$/);
+        verifyDateSeparator(2, '어제');
+        verifyDateSeparator(3, '오늘');
 
         // # Change user timezone which is not supported by react-intl and reload
         cy.apiPatchMe({timezone: {automaticTimezone: '', manualTimezone: 'NZ-CHAT', useAutomaticTimezone: 'false'}});
         cy.reload();
 
-        // * Verify that it renders in "es" locale
-        verifyDateSeparator(0, /^(05|06) de enero de 2019/);
+        // * Verify that it renders in "ko" locale
+        verifyDateSeparator(0, /^2019년 1월 (05|06)일/);
     });
 });

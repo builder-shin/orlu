@@ -1,7 +1,7 @@
 .. _orluctl_user_change-password:
 
 orluctl user change-password
---------------------------
+----------------------------
 
 Changes a user's password
 

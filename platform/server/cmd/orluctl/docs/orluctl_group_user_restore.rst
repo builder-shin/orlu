@@ -1,7 +1,7 @@
 .. _orluctl_group_user_restore:
 
 orluctl group user restore
-------------------------
+--------------------------
 
 Restore user group
 

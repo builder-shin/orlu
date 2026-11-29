@@ -1,7 +1,7 @@
 .. _orluctl_channel_users_list:
 
 orluctl channel users list
-------------------------
+--------------------------
 
 List users of a channel
 

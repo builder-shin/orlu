@@ -1,7 +1,7 @@
 .. _orluctl_team_delete:
 
 orluctl team delete
------------------
+-------------------
 
 Delete teams
 

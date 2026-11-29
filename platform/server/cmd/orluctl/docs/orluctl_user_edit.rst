@@ -1,7 +1,7 @@
 .. _orluctl_user_edit:
 
 orluctl user edit
----------------
+-----------------
 
 Edit user properties
 

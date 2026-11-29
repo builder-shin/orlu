@@ -1,7 +1,7 @@
 .. _orluctl_system_setbusy:
 
 orluctl system setbusy
---------------------
+----------------------
 
 Set the busy state to true
 

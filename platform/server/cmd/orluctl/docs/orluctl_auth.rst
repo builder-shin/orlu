@@ -1,15 +1,15 @@
 .. _orluctl_auth:
 
 orluctl auth
-----------
+------------
 
-Manages the credentials of the remote Mattermost instances
+Manages the credentials of the remote orlu instances
 
 Synopsis
 ~~~~~~~~
 
 
-Manages the credentials of the remote Mattermost instances
+Manages the credentials of the remote orlu instances
 
 Options
 ~~~~~~~

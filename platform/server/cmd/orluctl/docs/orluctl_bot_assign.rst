@@ -1,7 +1,7 @@
 .. _orluctl_bot_assign:
 
 orluctl bot assign
-----------------
+------------------
 
 Assign bot
 

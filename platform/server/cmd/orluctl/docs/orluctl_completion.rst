@@ -1,7 +1,7 @@
 .. _orluctl_completion:
 
 orluctl completion
-----------------
+------------------
 
 Generate the autocompletion script for the specified shell
 

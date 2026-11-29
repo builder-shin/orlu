@@ -1,7 +1,7 @@
 .. _orluctl_team_rename:
 
 orluctl team rename
------------------
+-------------------
 
 Rename team
 

@@ -1,7 +1,7 @@
 .. _orluctl_team_search:
 
 orluctl team search
------------------
+-------------------
 
 Search for teams
 

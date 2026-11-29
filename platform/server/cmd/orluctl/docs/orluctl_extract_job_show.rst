@@ -1,7 +1,7 @@
 .. _orluctl_extract_job_show:
 
 orluctl extract job show
-----------------------
+------------------------
 
 Show extract job
 

@@ -14,7 +14,7 @@ server:
   total_memory_mb: 16000 # host/VM total RAM; may exceed container limit
   # Process lifecycle
   process_id: 1
-  started_at: 2026-09-20T08:00:00Z # when Mattermost process started
+  started_at: 2026-09-20T08:00:00Z # when orlu process started
   host_started_at: 2026-09-01T06:00:00Z # when the host OS booted; omitted if unavailable
   open_file_descriptors: 120 # current open FDs for this process
   max_file_descriptors: 65536 # system limit (ulimit -n)

@@ -1,7 +1,7 @@
 .. _orluctl_export_delete:
 
 orluctl export delete
--------------------
+---------------------
 
 Delete export file
 

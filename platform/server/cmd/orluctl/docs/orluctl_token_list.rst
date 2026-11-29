@@ -1,7 +1,7 @@
 .. _orluctl_token_list:
 
 orluctl token list
-----------------
+------------------
 
 List users tokens
 

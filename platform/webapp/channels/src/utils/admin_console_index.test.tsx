@@ -7,7 +7,7 @@ import AdminDefinition from 'components/admin_console/admin_definition';
 
 import {generateIndex} from './admin_console_index';
 
-const esMessages = require('../i18n/es');
+const koMessages = require('../i18n/ko');
 
 describe('AdminConsoleIndex.generateIndex', () => {
     it('should generate an index where I can search', () => {
@@ -66,7 +66,7 @@ describe('AdminConsoleIndex.generateIndex', () => {
     });
 
     xit('should generate a index where I can search in other language', () => {
-        const intl = createIntl({locale: 'es', messages: esMessages, defaultLocale: 'es'});
+        const intl = createIntl({locale: 'ko', messages: koMessages, defaultLocale: 'ko'});
 
         const idx = generateIndex(AdminDefinition, intl);
         expect(idx.search('ldap').sort()).toEqual([

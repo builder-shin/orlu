@@ -1,7 +1,7 @@
 .. _orluctl_completion_powershell:
 
 orluctl completion powershell
----------------------------
+-----------------------------
 
 Generate the autocompletion script for powershell
 

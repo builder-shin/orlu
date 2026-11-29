@@ -1,7 +1,7 @@
 .. _orluctl_command_create:
 
 orluctl command create
---------------------
+----------------------
 
 Create a custom slash command
 

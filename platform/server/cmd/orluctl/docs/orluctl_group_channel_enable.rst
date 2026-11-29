@@ -1,7 +1,7 @@
 .. _orluctl_group_channel_enable:
 
 orluctl group channel enable
---------------------------
+----------------------------
 
 Enables group constrains in the specified channel
 

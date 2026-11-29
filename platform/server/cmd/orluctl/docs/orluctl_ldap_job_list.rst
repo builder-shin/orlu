@@ -1,7 +1,7 @@
 .. _orluctl_ldap_job_list:
 
 orluctl ldap job list
--------------------
+---------------------
 
 List LDAP sync jobs
 

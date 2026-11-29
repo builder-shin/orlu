@@ -1,7 +1,7 @@
 .. _orluctl_team_users_add:
 
 orluctl team users add
---------------------
+----------------------
 
 Add users to team
 

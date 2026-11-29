@@ -100,7 +100,7 @@ context('ldap', () => {
 
             // # Click save settings on bottom screen to save settings
             cy.get('#saveSetting').should('be.enabled').click();
-            cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'Mattermost Channels');
+            cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'orlu Channels');
 
             // # Go back to the testChannel management page
             cy.visit(`/admin_console/user_management/channels/${testChannel.id}`);
@@ -114,7 +114,7 @@ context('ldap', () => {
 
             // # Save settings
             cy.get('#saveSetting').should('be.enabled').click();
-            cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'Mattermost Channels');
+            cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'orlu Channels');
 
             // # Go back to testChannel management page
             cy.visit(`/admin_console/user_management/channels/${testChannel.id}`);
@@ -147,7 +147,7 @@ context('ldap', () => {
 
             // # Accept confirmation modal
             cy.get('#confirmModalButton').should('be.visible').click();
-            cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'Mattermost Teams');
+            cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'orlu Teams');
 
             // # Go to board group edit page
             cy.visit('/admin_console/user_management/groups');
@@ -177,7 +177,7 @@ context('ldap', () => {
 
             // # Save the settings
             cy.get('#saveSetting').should('be.enabled').click();
-            cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'Mattermost Teams');
+            cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'orlu Teams');
 
             // # Start with a new team
             cy.apiCreateTeam('team', 'Team').then(({team}) => {
@@ -259,7 +259,7 @@ context('ldap', () => {
                 cy.findByTestId('allow-all-toggle').click();
                 cy.get('#cancelButtonSettings').click();
                 cy.get('#confirmModalButton').click();
-                cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'Mattermost Channels');
+                cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'orlu Channels');
 
                 // Reload
                 cy.visit(`/admin_console/user_management/channels/${privateChannel.id}`);
@@ -271,7 +271,7 @@ context('ldap', () => {
                 cy.findByTestId('allow-all-toggle').should('has.have.text', 'Private').click();
                 cy.get('#saveSetting').should('be.enabled').click();
                 cy.get('#confirmModalButton').click();
-                cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'Mattermost Channels');
+                cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'orlu Channels');
 
                 // Reload
                 cy.visit(`/admin_console/user_management/channels/${privateChannel.id}`);

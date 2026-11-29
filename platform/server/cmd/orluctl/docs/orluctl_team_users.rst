@@ -1,7 +1,7 @@
 .. _orluctl_team_users:
 
 orluctl team users
-----------------
+------------------
 
 Management of team users
 

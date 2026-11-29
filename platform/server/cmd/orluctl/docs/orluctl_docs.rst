@@ -1,7 +1,7 @@
 .. _orluctl_docs:
 
 orluctl docs
-----------
+------------
 
 Generates orluctl documentation
 

@@ -1,7 +1,7 @@
 .. _orluctl_user_create:
 
 orluctl user create
------------------
+-------------------
 
 Create a user
 

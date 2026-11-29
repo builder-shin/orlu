@@ -1,7 +1,7 @@
 .. _orluctl_export_job:
 
 orluctl export job
-----------------
+------------------
 
 List, show and cancel export jobs
 

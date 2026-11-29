@@ -1,7 +1,7 @@
 .. _orluctl_webhook_show:
 
 orluctl webhook show
-------------------
+--------------------
 
 Show a webhook
 

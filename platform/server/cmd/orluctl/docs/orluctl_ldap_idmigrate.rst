@@ -1,7 +1,7 @@
 .. _orluctl_ldap_idmigrate:
 
 orluctl ldap idmigrate
---------------------
+----------------------
 
 Migrate LDAP IdAttribute to new value
 
@@ -14,7 +14,7 @@ Migrate LDAP "IdAttribute" to a new value. Run this utility to change the value 
 1. Wait for an off-peak time when your users won’t be impacted by a server restart.
 2. Run the command "orluctl ldap idmigrate objectGUID".
 3. Update the config within the System Console to the new value "objectGUID".
-4. Restart the Mattermost server.
+4. Restart the orlu server.
 
 ::
 

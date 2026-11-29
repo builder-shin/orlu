@@ -1,7 +1,7 @@
 .. _orluctl_permissions:
 
 orluctl permissions
------------------
+-------------------
 
 Management of permissions
 

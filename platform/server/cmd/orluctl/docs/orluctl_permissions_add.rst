@@ -1,7 +1,7 @@
 .. _orluctl_permissions_add:
 
 orluctl permissions add
----------------------
+-----------------------
 
 Add permissions to a role (EE Only)
 

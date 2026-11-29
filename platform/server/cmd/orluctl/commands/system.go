@@ -53,7 +53,7 @@ var SystemClearBusyCmd = &cobra.Command{
 var SystemVersionCmd = &cobra.Command{
 	Use:     "version",
 	Short:   "Prints the remote server version",
-	Long:    "Prints the server version of the currently connected Mattermost instance",
+	Long:    "Prints the server version of the currently connected orlu instance",
 	Example: `  system version`,
 	Args:    cobra.NoArgs,
 	RunE:    withClient(systemVersionCmdF),
@@ -71,7 +71,7 @@ var SystemStatusCmd = &cobra.Command{
 var SystemSupportPacketCmd = &cobra.Command{
 	Use:     "supportpacket",
 	Short:   "Download a Support Packet",
-	Long:    "Generate and download a Support Packet of the server to share it with Mattermost Support",
+	Long:    "Generate and download a Support Packet of the server to share it with orlu Support",
 	Example: `  system supportpacket`,
 	Args:    cobra.NoArgs,
 	RunE:    withClient(systemSupportPacketCmdF),

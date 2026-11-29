@@ -1,7 +1,7 @@
 .. _orluctl_team_restore:
 
 orluctl team restore
-------------------
+--------------------
 
 Restore teams
 

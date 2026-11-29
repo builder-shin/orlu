@@ -1,7 +1,7 @@
 .. _orluctl_user_status_set:
 
 orluctl user status set
----------------------
+-----------------------
 
 Set a user's status
 

@@ -1,7 +1,7 @@
 .. _orluctl_bot_list:
 
 orluctl bot list
---------------
+----------------
 
 List bots
 

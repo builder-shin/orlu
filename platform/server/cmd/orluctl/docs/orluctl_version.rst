@@ -1,7 +1,7 @@
 .. _orluctl_version:
 
 orluctl version
--------------
+---------------
 
 Prints the version of orluctl.
 

@@ -1,7 +1,7 @@
 .. _orluctl_command_archive:
 
 orluctl command archive
----------------------
+-----------------------
 
 Archive a slash command
 

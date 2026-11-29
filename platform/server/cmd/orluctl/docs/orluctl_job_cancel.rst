@@ -1,7 +1,7 @@
 .. _orluctl_job_cancel:
 
 orluctl job cancel
-----------------
+------------------
 
 Cancel a job
 

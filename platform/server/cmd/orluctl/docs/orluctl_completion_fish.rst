@@ -1,7 +1,7 @@
 .. _orluctl_completion_fish:
 
 orluctl completion fish
----------------------
+-----------------------
 
 Generate the autocompletion script for fish
 

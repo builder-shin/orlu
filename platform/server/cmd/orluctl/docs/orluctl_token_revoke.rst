@@ -1,7 +1,7 @@
 .. _orluctl_token_revoke:
 
 orluctl token revoke
-------------------
+--------------------
 
 Revoke tokens for a user
 

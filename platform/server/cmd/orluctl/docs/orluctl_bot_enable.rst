@@ -1,7 +1,7 @@
 .. _orluctl_bot_enable:
 
 orluctl bot enable
-----------------
+------------------
 
 Enable bot
 

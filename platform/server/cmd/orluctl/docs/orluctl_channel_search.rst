@@ -1,7 +1,7 @@
 .. _orluctl_channel_search:
 
 orluctl channel search
---------------------
+----------------------
 
 Search a channel
 

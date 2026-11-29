@@ -1,7 +1,7 @@
 .. _orluctl_websocket:
 
 orluctl websocket
----------------
+-----------------
 
 Display websocket in a human-readable format
 

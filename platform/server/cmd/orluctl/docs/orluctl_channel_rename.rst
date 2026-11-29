@@ -1,7 +1,7 @@
 .. _orluctl_channel_rename:
 
 orluctl channel rename
---------------------
+----------------------
 
 Rename channel
 

@@ -1,7 +1,7 @@
 .. _orluctl_webhook_list:
 
 orluctl webhook list
-------------------
+--------------------
 
 List webhooks
 

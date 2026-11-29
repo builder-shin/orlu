@@ -1,7 +1,7 @@
 .. _orluctl_config_reload:
 
 orluctl config reload
--------------------
+---------------------
 
 Reload the server configuration
 

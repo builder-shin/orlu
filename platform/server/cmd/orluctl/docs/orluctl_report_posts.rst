@@ -1,7 +1,7 @@
 .. _orluctl_report_posts:
 
 orluctl report posts
-------------------
+--------------------
 
 Retrieve posts for reporting purposes
 

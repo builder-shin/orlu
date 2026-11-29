@@ -184,7 +184,7 @@ describe('CoreMenuOptions Component', () => {
     it('should format teammate time according to user locale', () => {
         setMockDate(2); // Tuesday
 
-        const stateWithFrenchLocale = {
+        const stateWithKoreanLocale = {
             ...initialState,
             entities: {
                 ...initialState.entities,
@@ -192,7 +192,7 @@ describe('CoreMenuOptions Component', () => {
                     ...initialState.entities.users,
                     profiles: {
                         currentUserId: {
-                            locale: 'fr',
+                            locale: 'ko',
                         },
                     },
                 },
@@ -206,10 +206,10 @@ describe('CoreMenuOptions Component', () => {
             isBot: false,
         });
 
-        renderComponent(stateWithFrenchLocale);
+        renderComponent(stateWithKoreanLocale);
 
-        // Verify French format (no AM/PM)
-        const timeTexts = screen.getAllByText(/\d{2}:\d{2}(?!\s*[AP]M)/);
+        // Verify Korean format (오전/오후 instead of AM/PM)
+        const timeTexts = screen.getAllByText(/오[전후] \d{1,2}:\d{2}/);
         expect(timeTexts.length).toBeGreaterThan(0);
     });
 });

@@ -1,7 +1,7 @@
 .. _orluctl_compliance-export_show:
 
 orluctl compliance-export show
-----------------------------
+------------------------------
 
 Show compliance export job
 

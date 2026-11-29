@@ -15,7 +15,7 @@ export default function OrluLogo(props: React.HTMLAttributes<HTMLSpanElement>) {
                 viewBox='0 0 500 500'
                 enableBackground='new 0 0 500 500'
                 role='img'
-                aria-label={formatMessage({id: 'generic_icons.mattermost', defaultMessage: 'orlu Logo'})}
+                aria-label={formatMessage({id: 'generic_icons.orlu', defaultMessage: 'orlu Logo'})}
             >
                 <text
                     x='250'

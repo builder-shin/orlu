@@ -1,7 +1,7 @@
 .. _orluctl_user_convert:
 
 orluctl user convert
-------------------
+--------------------
 
 Convert users to bots, or a bot to a user
 

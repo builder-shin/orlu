@@ -194,28 +194,23 @@ test.describe('System Console - Autotranslation (Localization)', () => {
             await expect(systemConsolePage.localization.targetLanguagesMultiSelect).toBeVisible();
             await expect(systemConsolePage.localization.container.getByText('Languages allowed')).toBeVisible();
 
-            // Select multiple languages (Spanish and French)
+            // Select Korean in addition to the default English (en and ko are the only shipped locales)
             const multiSelect = systemConsolePage.localization.targetLanguagesMultiSelect;
             const multiSelectInput = multiSelect.locator('input');
             const languageOptions = multiSelect.getByRole('option');
 
-            // Open dropdown and select Spanish
             await multiSelectInput.click();
-            await languageOptions.filter({hasText: /Español/}).click();
-
-            // Dropdown closes after each selection — reopen it, then select French
-            await multiSelectInput.click();
-            await languageOptions.filter({hasText: /Français/}).click();
+            await languageOptions.filter({hasText: /한국어/}).click();
 
             // Close multiselect
             await multiSelect.press('Escape');
 
             // Verify both languages are selected by checking for their remove buttons in the multiselect
-            const spanishChip = multiSelect.getByRole('button', {name: /Remove Español/});
-            const frenchChip = multiSelect.getByRole('button', {name: /Remove Français/});
+            const englishChip = multiSelect.getByRole('button', {name: /Remove English/});
+            const koreanChip = multiSelect.getByRole('button', {name: /Remove 한국어/});
 
-            await expect(spanishChip).toBeVisible();
-            await expect(frenchChip).toBeVisible();
+            await expect(englishChip).toBeVisible();
+            await expect(koreanChip).toBeVisible();
         },
     );
 });

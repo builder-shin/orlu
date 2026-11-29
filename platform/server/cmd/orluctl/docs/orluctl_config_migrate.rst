@@ -1,7 +1,7 @@
 .. _orluctl_config_migrate:
 
 orluctl config migrate
---------------------
+----------------------
 
 Migrate existing config between backends
 
@@ -9,7 +9,7 @@ Synopsis
 ~~~~~~~~
 
 
-Migrate a file-based configuration to (or from) a database-based configuration. Point the Mattermost server at the target configuration to start using it. Note that this command is only available in `--local` mode.
+Migrate a file-based configuration to (or from) a database-based configuration. Point the orlu server at the target configuration to start using it. Note that this command is only available in `--local` mode.
 
 ::
 

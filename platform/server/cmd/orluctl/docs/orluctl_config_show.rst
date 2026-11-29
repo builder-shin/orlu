@@ -1,7 +1,7 @@
 .. _orluctl_config_show:
 
 orluctl config show
------------------
+-------------------
 
 Writes the server configuration to STDOUT
 

@@ -1,7 +1,7 @@
 .. _orluctl_config_edit:
 
 orluctl config edit
------------------
+-------------------
 
 Edit the config
 

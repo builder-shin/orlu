@@ -214,7 +214,7 @@ describe('LDAP guest', () => {
 
                     // # Accept confirmation modal
                     cy.get('#confirmModalButton').should('be.visible').click();
-                    cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'Mattermost Teams');
+                    cy.get('.admin-console__header', {timeout: TIMEOUTS.ONE_MIN}).should('be.visible').and('have.text', 'orlu Teams');
 
                     // # Login as board.one user
                     testSettings.user = userBoard1;

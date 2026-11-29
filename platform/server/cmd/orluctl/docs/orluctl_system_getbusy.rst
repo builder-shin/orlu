@@ -1,7 +1,7 @@
 .. _orluctl_system_getbusy:
 
 orluctl system getbusy
---------------------
+----------------------
 
 Get the current busy state
 

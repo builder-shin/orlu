@@ -1,7 +1,7 @@
 .. _orluctl_roles_member:
 
 orluctl roles member
-------------------
+--------------------
 
 Remove system admin privileges
 

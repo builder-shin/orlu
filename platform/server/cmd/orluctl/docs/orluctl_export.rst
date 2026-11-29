@@ -1,7 +1,7 @@
 .. _orluctl_export:
 
 orluctl export
-------------
+--------------
 
 Management of exports
 
@@ -40,7 +40,7 @@ SEE ALSO
 * `orluctl export create <orluctl_export_create.rst>`_ 	 - Create export file
 * `orluctl export delete <orluctl_export_delete.rst>`_ 	 - Delete export file
 * `orluctl export download <orluctl_export_download.rst>`_ 	 - Download export files
-* `orluctl export generate-presigned-url <orluctl_export_generate-presigned-url.rst>`_ 	 - Generate a presigned url for an export file. This is helpful when an export is big and might have trouble downloading from the Mattermost server.
+* `orluctl export generate-presigned-url <orluctl_export_generate-presigned-url.rst>`_ 	 - Generate a presigned url for an export file. This is helpful when an export is big and might have trouble downloading from the orlu server.
 * `orluctl export job <orluctl_export_job.rst>`_ 	 - List, show and cancel export jobs
 * `orluctl export list <orluctl_export_list.rst>`_ 	 - List export files
 

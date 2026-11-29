@@ -1,7 +1,7 @@
 .. _orluctl_user_invite:
 
 orluctl user invite
------------------
+-------------------
 
 Send user an email invite to a team.
 

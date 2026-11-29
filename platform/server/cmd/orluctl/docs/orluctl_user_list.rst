@@ -1,7 +1,7 @@
 .. _orluctl_user_list:
 
 orluctl user list
----------------
+-----------------
 
 List users
 

@@ -1,7 +1,7 @@
 .. _orluctl_extract_run:
 
 orluctl extract run
------------------
+-------------------
 
 Start a content extraction job.
 

@@ -1,7 +1,7 @@
 .. _orluctl_user_status:
 
 orluctl user status
------------------
+-------------------
 
 Get a user's status
 

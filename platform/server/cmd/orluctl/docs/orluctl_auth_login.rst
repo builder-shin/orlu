@@ -1,7 +1,7 @@
 .. _orluctl_auth_login:
 
 orluctl auth login
-----------------
+------------------
 
 Login into an instance
 
@@ -56,5 +56,5 @@ Options inherited from parent commands
 SEE ALSO
 ~~~~~~~~
 
-* `orluctl auth <orluctl_auth.rst>`_ 	 - Manages the credentials of the remote Mattermost instances
+* `orluctl auth <orluctl_auth.rst>`_ 	 - Manages the credentials of the remote orlu instances
 

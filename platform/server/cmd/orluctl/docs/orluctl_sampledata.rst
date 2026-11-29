@@ -1,7 +1,7 @@
 .. _orluctl_sampledata:
 
 orluctl sampledata
-----------------
+------------------
 
 Generate sample data
 

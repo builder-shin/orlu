@@ -1,7 +1,7 @@
 .. _orluctl_group:
 
 orluctl group
------------
+-------------
 
 Management of groups
 

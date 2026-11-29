@@ -1,7 +1,7 @@
 .. _orluctl_config_get:
 
 orluctl config get
-----------------
+------------------
 
 Get config setting
 

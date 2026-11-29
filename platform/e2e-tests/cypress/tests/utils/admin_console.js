@@ -48,7 +48,7 @@ export const adminConsoleNavigation = [
     },
     {
         type: ['team', 'e20', 'cloud_enterprise'],
-        header: 'Mattermost Users',
+        header: 'orlu Users',
         headerSelector: '.admin-console__header #systemUsersTable-headerId',
         sidebar: 'Users',
         url: 'admin_console/user_management/users',
@@ -61,13 +61,13 @@ export const adminConsoleNavigation = [
     },
     {
         type: ['team', 'e20', 'cloud_enterprise'],
-        header: 'Mattermost Teams',
+        header: 'orlu Teams',
         sidebar: 'Teams',
         url: 'admin_console/user_management/teams',
     },
     {
         type: ['team', 'e20', 'cloud_enterprise'],
-        header: 'Mattermost Channels',
+        header: 'orlu Channels',
         team_header: 'Channels',
         sidebar: 'Channels',
         url: 'admin_console/user_management/channels',

@@ -1,7 +1,7 @@
 .. _orluctl_team_users_remove:
 
 orluctl team users remove
------------------------
+-------------------------
 
 Remove users from team
 

@@ -31,13 +31,13 @@ describe('Localization', () => {
         const {user} = await Setup.apiInit(siteOneUrl);
         testUser = user;
 
-        // # Patch user locale to Spanish
-        await User.apiPatchUser(siteOneUrl, testUser.id, {locale: 'es'});
+        // # Patch user locale to Korean
+        await User.apiPatchUser(siteOneUrl, testUser.id, {locale: 'ko'});
 
         // # Log in to server
         await ServerScreen.connectToServer(serverOneUrl, serverOneDisplayName);
         await LoginScreen.login(testUser);
-        await waitForElementToBeVisible(element(by.text('Hilos')), timeouts.ONE_MIN);
+        await waitForElementToBeVisible(element(by.text('스레드')), timeouts.ONE_MIN);
     });
 
     afterAll(async () => {
@@ -47,21 +47,21 @@ describe('Localization', () => {
     });
 
     it('MM-T303 - Text looks correct when viewed in a non-English language', async () => {
-        // * Verify Home screen elements are in Spanish
-        await waitForElementToBeVisible(element(by.text('Hilos')), timeouts.TEN_SEC);
-        await expect(element(by.text('CANALES'))).toBeVisible();
-        await expect(element(by.text('MENSAJES DIRECTOS'))).toBeVisible();
-        await expect(element(by.text('Encontrar canales...'))).toBeVisible();
+        // * Verify Home screen elements are in Korean
+        await waitForElementToBeVisible(element(by.text('스레드')), timeouts.TEN_SEC);
+        await expect(element(by.text('채널'))).toBeVisible();
+        await expect(element(by.text('개인 메시지'))).toBeVisible();
+        await expect(element(by.text('채널 찾기...'))).toBeVisible();
 
         // # Go to Account screen
         await AccountScreen.open();
         await wait(timeouts.TWO_SEC);
 
-        // * Verify Account screen elements are in Spanish
-        await expect(element(by.text('Establecer un estado personalizado'))).toBeVisible();
-        await expect(element(by.text('Tu Perfil'))).toBeVisible();
-        await expect(element(by.text('Ajustes'))).toBeVisible();
-        await expect(element(by.text('Salir'))).toBeVisible();
+        // * Verify Account screen elements are in Korean
+        await expect(element(by.text('사용자 지정 상태 설정'))).toBeVisible();
+        await expect(element(by.text('내 프로필'))).toBeVisible();
+        await expect(element(by.text('설정'))).toBeVisible();
+        await expect(element(by.text('로그아웃'))).toBeVisible();
 
         // # Go to Settings screen
         await AccountScreen.settingsOption.tap();
@@ -69,24 +69,24 @@ describe('Localization', () => {
         // * Verify Settings screen title or elements
         await SettingsScreen.toBeVisible();
 
-        // "Pantalla" instead of "Display"
-        await expect(element(by.text('Pantalla'))).toBeVisible();
+        // "화면" instead of "Display"
+        await expect(element(by.text('화면'))).toBeVisible();
 
         // # Go to Display Settings
         await DisplaySettingsScreen.open();
         await DisplaySettingsScreen.toBeVisible();
 
         // * Verify Display Settings elements
-        // "Tema" instead of "Theme"
-        await expect(element(by.text('Tema'))).toBeVisible();
+        // "테마" instead of "Theme"
+        await expect(element(by.text('테마'))).toBeVisible();
 
         // # Navigate back
         await DisplaySettingsScreen.back();
         await SettingsScreen.close();
     });
 
-    it('MM-T304 - RN: No crash when setting language to zh-TW (Chinese Traditional)', async () => {
-        // # Change language to zh-TW via API
+    it('MM-T304 - RN: No crash when the stored language is no longer supported', async () => {
+        // # Change language to a removed locale (zh-TW) via API
         await User.apiPatchUser(siteOneUrl, testUser.id, {locale: 'zh-TW'});
 
         // # Reload the app so it picks up the new locale from the server DB.
@@ -104,7 +104,7 @@ describe('Localization', () => {
         await HomeScreen.channelListTab.tap();
         await HomeScreen.toBeVisible();
 
-        // * Verify text update — "頻道" is Traditional Chinese for "Channels"
-        await expect(element(by.text('頻道'))).toBeVisible();
+        // * Verify the app falls back to the default locale (Korean)
+        await expect(element(by.text('채널 찾기...'))).toBeVisible();
     });
 });

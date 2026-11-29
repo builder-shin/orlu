@@ -1,7 +1,7 @@
 .. _orluctl_permissions_remove:
 
 orluctl permissions remove
-------------------------
+--------------------------
 
 Remove permissions from a role (EE Only)
 

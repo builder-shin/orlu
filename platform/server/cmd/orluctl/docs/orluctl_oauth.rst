@@ -1,7 +1,7 @@
 .. _orluctl_oauth:
 
 orluctl oauth
------------
+-------------
 
 Management of OAuth2 apps
 

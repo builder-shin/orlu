@@ -1,7 +1,7 @@
 .. _orluctl_channel_modify:
 
 orluctl channel modify
---------------------
+----------------------
 
 Modify a channel's public/private type
 

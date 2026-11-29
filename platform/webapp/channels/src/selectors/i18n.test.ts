@@ -16,7 +16,7 @@ describe('selectors/i18n', () => {
                 entities: {
                     general: {
                         config: {
-                            DefaultClientLocale: 'fr',
+                            DefaultClientLocale: 'ko',
                         },
                     },
                     users: {
@@ -26,7 +26,7 @@ describe('selectors/i18n', () => {
                 },
             };
 
-            expect(getCurrentLocale(state as GlobalState)).toEqual('fr');
+            expect(getCurrentLocale(state as GlobalState)).toEqual('ko');
         });
 
         test('logged in', () => {
@@ -34,21 +34,43 @@ describe('selectors/i18n', () => {
                 entities: {
                     general: {
                         config: {
-                            DefaultClientLocale: 'fr',
+                            DefaultClientLocale: 'en',
                         },
                     },
                     users: {
                         currentUserId: 'abcd',
                         profiles: {
                             abcd: {
-                                locale: 'de',
+                                locale: 'ko',
                             },
                         },
                     },
                 },
             };
 
-            expect(getCurrentLocale(state as GlobalState)).toEqual('de');
+            expect(getCurrentLocale(state as GlobalState)).toEqual('ko');
+        });
+
+        test('falls back to DefaultClientLocale when the stored user locale is no longer shipped', () => {
+            const state: DeepPartial<GlobalState> = {
+                entities: {
+                    general: {
+                        config: {
+                            DefaultClientLocale: 'ko',
+                        },
+                    },
+                    users: {
+                        currentUserId: 'abcd',
+                        profiles: {
+                            abcd: {
+                                locale: 'ja',
+                            },
+                        },
+                    },
+                },
+            };
+
+            expect(getCurrentLocale(state as GlobalState)).toEqual('ko');
         });
 
         test('returns default locale when invalid user locale specified', () => {
@@ -90,7 +112,7 @@ describe('selectors/i18n', () => {
                     entities: {
                         general: {
                             config: {
-                                DefaultClientLocale: 'fr',
+                                DefaultClientLocale: 'en',
                             },
                         },
                         users: {
@@ -110,7 +132,7 @@ describe('selectors/i18n', () => {
                     entities: {
                         general: {
                             config: {
-                                DefaultClientLocale: 'fr',
+                                DefaultClientLocale: 'ko',
                             },
                         },
                         users: {
@@ -122,7 +144,7 @@ describe('selectors/i18n', () => {
 
                 setWindowLocaleQueryParameter('invalid_locale');
 
-                expect(getCurrentLocale(state as GlobalState)).toEqual('fr');
+                expect(getCurrentLocale(state as GlobalState)).toEqual('ko');
             });
 
             test('returns user locale when logged in and locale is provided in query parameter', () => {
@@ -130,14 +152,14 @@ describe('selectors/i18n', () => {
                     entities: {
                         general: {
                             config: {
-                                DefaultClientLocale: 'fr',
+                                DefaultClientLocale: 'en',
                             },
                         },
                         users: {
                             currentUserId: 'abcd',
                             profiles: {
                                 abcd: {
-                                    locale: 'de',
+                                    locale: 'en',
                                 },
                             },
                         },
@@ -146,7 +168,7 @@ describe('selectors/i18n', () => {
 
                 setWindowLocaleQueryParameter('ko');
 
-                expect(getCurrentLocale(state as GlobalState)).toEqual('de');
+                expect(getCurrentLocale(state as GlobalState)).toEqual('en');
             });
         });
     });
@@ -170,7 +192,7 @@ describe('selectors/i18n', () => {
         });
 
         test('returns null for unloaded translations', () => {
-            expect(getTranslations(state, 'fr')).toEqual(undefined);
+            expect(getTranslations(state, 'ko')).toEqual(undefined);
         });
 
         test('returns English translations for unsupported locale', () => {

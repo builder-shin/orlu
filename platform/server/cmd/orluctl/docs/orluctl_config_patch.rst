@@ -1,7 +1,7 @@
 .. _orluctl_config_patch:
 
 orluctl config patch
-------------------
+--------------------
 
 Patch the config
 

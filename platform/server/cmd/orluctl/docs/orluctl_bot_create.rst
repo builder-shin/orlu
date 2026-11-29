@@ -1,7 +1,7 @@
 .. _orluctl_bot_create:
 
 orluctl bot create
-----------------
+------------------
 
 Create bot
 

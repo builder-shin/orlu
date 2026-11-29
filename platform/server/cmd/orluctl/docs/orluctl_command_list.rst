@@ -1,7 +1,7 @@
 .. _orluctl_command_list:
 
 orluctl command list
-------------------
+--------------------
 
 List all commands on specified teams.
 

@@ -1,7 +1,7 @@
 .. _orluctl_group_team_list:
 
 orluctl group team list
----------------------
+-----------------------
 
 List team groups
 

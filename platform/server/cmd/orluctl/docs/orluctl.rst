@@ -1,7 +1,7 @@
 .. _orluctl:
 
 orluctl
------
+-------
 
 Remote client for the Open Source, self-hosted Slack-alternative
 
@@ -9,7 +9,7 @@ Synopsis
 ~~~~~~~~
 
 
-Mattermost offers workplace messaging across web, PC and phones with archiving, search and integration with your existing systems.
+orlu offers workplace messaging across web, PC and phones with archiving, search and integration with your existing systems.
 
 Options
 ~~~~~~~
@@ -30,7 +30,7 @@ Options
 SEE ALSO
 ~~~~~~~~
 
-* `orluctl auth <orluctl_auth.rst>`_ 	 - Manages the credentials of the remote Mattermost instances
+* `orluctl auth <orluctl_auth.rst>`_ 	 - Manages the credentials of the remote orlu instances
 * `orluctl bot <orluctl_bot.rst>`_ 	 - Management of bots
 * `orluctl channel <orluctl_channel.rst>`_ 	 - Management of channels
 * `orluctl command <orluctl_command.rst>`_ 	 - Management of slash commands
@@ -50,7 +50,6 @@ SEE ALSO
 * `orluctl logs <orluctl_logs.rst>`_ 	 - Display logs in a human-readable format
 * `orluctl oauth <orluctl_oauth.rst>`_ 	 - Management of OAuth2 apps
 * `orluctl permissions <orluctl_permissions.rst>`_ 	 - Management of permissions
-* `orluctl plugin <orluctl_plugin.rst>`_ 	 - Management of plugins
 * `orluctl post <orluctl_post.rst>`_ 	 - Management of posts
 * `orluctl report <orluctl_report.rst>`_ 	 - Reporting commands
 * `orluctl roles <orluctl_roles.rst>`_ 	 - Manage user roles

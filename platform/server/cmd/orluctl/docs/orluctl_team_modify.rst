@@ -1,7 +1,7 @@
 .. _orluctl_team_modify:
 
 orluctl team modify
------------------
+-------------------
 
 Modify teams
 

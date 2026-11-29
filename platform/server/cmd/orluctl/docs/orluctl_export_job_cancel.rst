@@ -1,7 +1,7 @@
 .. _orluctl_export_job_cancel:
 
 orluctl export job cancel
------------------------
+-------------------------
 
 Cancel export job
 

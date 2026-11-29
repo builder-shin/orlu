@@ -1,7 +1,7 @@
 .. _orluctl_saml_auth-data-reset:
 
 orluctl saml auth-data-reset
---------------------------
+----------------------------
 
 Reset AuthData field to Email
 

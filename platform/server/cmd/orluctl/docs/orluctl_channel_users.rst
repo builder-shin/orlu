@@ -1,7 +1,7 @@
 .. _orluctl_channel_users:
 
 orluctl channel users
--------------------
+---------------------
 
 Management of channel users
 

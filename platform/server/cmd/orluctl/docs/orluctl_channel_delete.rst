@@ -1,7 +1,7 @@
 .. _orluctl_channel_delete:
 
 orluctl channel delete
---------------------
+----------------------
 
 Delete channels
 

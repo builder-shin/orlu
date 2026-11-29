@@ -1,7 +1,7 @@
 .. _orluctl_system_nuke_users:
 
 orluctl system nuke users
------------------------
+-------------------------
 
 Delete all users and all posts. Local command only.
 

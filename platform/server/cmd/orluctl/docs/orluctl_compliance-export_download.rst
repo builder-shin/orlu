@@ -1,7 +1,7 @@
 .. _orluctl_compliance-export_download:
 
 orluctl compliance-export download
---------------------------------
+----------------------------------
 
 Download compliance export file
 

@@ -1,7 +1,7 @@
 .. _orluctl_ldap_sync:
 
 orluctl ldap sync
----------------
+-----------------
 
 Synchronize now
 

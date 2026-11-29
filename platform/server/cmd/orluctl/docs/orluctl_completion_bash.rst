@@ -1,7 +1,7 @@
 .. _orluctl_completion_bash:
 
 orluctl completion bash
----------------------
+-----------------------
 
 Generate the autocompletion script for bash
 
