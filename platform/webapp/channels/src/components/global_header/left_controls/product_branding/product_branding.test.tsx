@@ -9,7 +9,7 @@ import {TestHelper} from 'utils/test_helper';
 import {ProductBranding} from './product_branding';
 
 describe('ProductBranding', () => {
-    test('should render TEAM EDITION for unlicensed users', () => {
+    test('should not render an edition badge for unlicensed users', () => {
         const state = {
             entities: {
                 general: {
@@ -23,10 +23,10 @@ describe('ProductBranding', () => {
 
         renderWithContext(<ProductBranding/>, state);
 
-        expect(screen.getByText('TEAM EDITION')).toBeInTheDocument();
+        expect(screen.queryByText('TEAM EDITION')).not.toBeInTheDocument();
     });
 
-    test('should render ENTRY EDITION for Entry license', () => {
+    test('should not render an edition badge for Entry license', () => {
         const state = {
             entities: {
                 general: {
@@ -40,7 +40,7 @@ describe('ProductBranding', () => {
 
         renderWithContext(<ProductBranding/>, state);
 
-        expect(screen.getByText('ENTRY EDITION')).toBeInTheDocument();
+        expect(screen.queryByText('ENTRY EDITION')).not.toBeInTheDocument();
     });
 
     test('should not render a license name for a licensed edition that is not Entry', () => {
