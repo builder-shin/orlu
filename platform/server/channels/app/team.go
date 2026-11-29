@@ -17,7 +17,6 @@ import (
 	"strings"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
@@ -797,23 +796,6 @@ func (a *App) JoinUserToTeam(rctx request.CTX, team *model.Team, user *model.Use
 			}
 		}
 
-		var rejectionReason string
-		pluginContext := pluginContext(rctx)
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			updatedMember, reason := hooks.TeamMemberWillBeAdded(pluginContext, tm)
-			if reason != "" {
-				rejectionReason = reason
-				return false
-			}
-			if updatedMember != nil {
-				tm = updatedMember
-			}
-			return true
-		}, plugin.TeamMemberWillBeAddedID)
-		if rejectionReason != "" {
-			return nil, model.NewAppError("JoinUserToTeam", "app.team.join_user_to_team.rejected_by_plugin",
-				map[string]any{"Reason": rejectionReason}, "", http.StatusBadRequest)
-		}
 		return tm, nil
 	}
 
@@ -873,19 +855,6 @@ func (a *App) JoinUserToTeam(rctx request.CTX, team *model.Team, user *model.Use
 	a.ClearSessionCacheForUser(user.Id)
 	a.InvalidateCacheForUser(user.Id)
 	a.invalidateCacheForUserTeams(user.Id)
-
-	var actor *model.User
-	if userRequestorId != "" {
-		actor, _ = a.GetUser(rctx, userRequestorId)
-	}
-
-	a.Srv().Go(func() {
-		pluginContext := pluginContext(rctx)
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.UserHasJoinedTeam(pluginContext, teamMember, actor)
-			return true
-		}, plugin.UserHasJoinedTeamID)
-	})
 
 	message := model.NewWebSocketEvent(model.WebsocketEventAddedToTeam, "", "", user.Id, nil, "")
 	message.Add("team_id", team.Id)
@@ -1293,19 +1262,6 @@ func (a *App) removeUserFromTeam(rctx request.CTX, teamID string, userID string,
 }
 
 func (a *App) postProcessTeamMemberLeave(rctx request.CTX, teamMember *model.TeamMember, requestorId string) *model.AppError {
-	var actor *model.User
-	if requestorId != "" {
-		actor, _ = a.GetUser(rctx, requestorId)
-	}
-
-	a.Srv().Go(func() {
-		pluginContext := pluginContext(rctx)
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.UserHasLeftTeam(pluginContext, teamMember, actor)
-			return true
-		}, plugin.UserHasLeftTeamID)
-	})
-
 	user, nErr := a.Srv().Store().User().Get(rctx, teamMember.UserId)
 	if nErr != nil {
 		var nfErr *store.ErrNotFound

@@ -20,7 +20,6 @@ const (
 	DeliveryMechanismEmail           = "email"
 	DeliveryMechanismPush            = "push"
 	DeliveryMechanismOutgoingWebhook = "outgoing_webhook"
-	DeliveryMechanismPlugin          = "plugin"
 )
 
 // Keys used in the meta payload of a postDelivered audit record.
@@ -28,7 +27,6 @@ const (
 	PostDeliveryKeyPostID       = "post_id"
 	PostDeliveryKeyChannelID    = "channel_id"
 	PostDeliveryKeyMechanism    = "mechanism"
-	PostDeliveryKeyPluginID     = "plugin_id"
 	PostDeliveryKeyWebhookID    = "webhook_id"
 	PostDeliveryKeyViaPostID    = "via_post_id"
 	PostDeliveryKeyViaChannelID = "via_channel_id"

@@ -82,9 +82,6 @@ describe('components/SearchResults', () => {
                 searchTerms: 'hello',
             },
         },
-        plugins: {
-            components: {},
-        },
     };
 
     const baseProps: Props = {

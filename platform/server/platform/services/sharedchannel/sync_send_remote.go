@@ -1178,15 +1178,11 @@ func (scs *Service) scheduleNextUserSyncBatch(rc *model.RemoteCluster, timestamp
 	scs.addTask(task)
 }
 
-// sendSyncMsgToRemote synchronously sends the sync message to the remote cluster (or plugin).
+// sendSyncMsgToRemote synchronously sends the sync message to the remote cluster.
 func (scs *Service) sendSyncMsgToRemote(msg *model.SyncMsg, rc *model.RemoteCluster, f sendSyncMsgResultFunc) error {
 	rcs := scs.server.GetRemoteClusterService()
 	if rcs == nil {
 		return fmt.Errorf("cannot update remote cluster %s for channel id %s; Remote Cluster Service not enabled", rc.Name, msg.ChannelId)
-	}
-
-	if rc.IsPlugin() {
-		return scs.sendSyncMsgToPlugin(msg, rc, f)
 	}
 
 	b, err := json.Marshal(msg)
@@ -1281,17 +1277,6 @@ func (scs *Service) notifyRemoteSyncFailed(rc *model.RemoteCluster) {
 	if rcs := scs.server.GetRemoteClusterService(); rcs != nil {
 		rcs.NotifySyncFailed(rc.RemoteId)
 	}
-}
-
-// sendSyncMsgToRemote synchronously sends the sync message to a plugin.
-func (scs *Service) sendSyncMsgToPlugin(msg *model.SyncMsg, rc *model.RemoteCluster, f sendSyncMsgResultFunc) error {
-	syncResp, errResp := scs.app.OnSharedChannelsSyncMsg(msg, rc)
-
-	if f != nil {
-		f(syncResp, errResp)
-	}
-
-	return errResp
 }
 
 func sanitizeSyncData(sd *syncData) {

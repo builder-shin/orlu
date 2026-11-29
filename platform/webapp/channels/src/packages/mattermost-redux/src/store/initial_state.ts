@@ -7,16 +7,10 @@ import {zeroStateLimitedViews} from '../reducers/entities/posts';
 
 const state: GlobalState = {
     entities: {
-        agents: {
-            agents: [],
-            llmServices: [],
-            agentsStatus: {available: false},
-        },
         general: {
             config: {},
             license: {},
             serverVersion: '',
-            firstAdminVisitMarketplaceStatus: false,
             firstAdminCompleteSetup: false,
             customProfileAttributes: {},
             cwsAvailability: 'pending',
@@ -109,12 +103,6 @@ const state: GlobalState = {
             counts: {},
             countsIncludingDirect: {},
         },
-        recaps: {
-            byId: {},
-            allIds: [],
-            scheduledRecaps: {},
-            limitStatus: null,
-        },
         preferences: {
             myPreferences: {},
             userPreferences: {},
@@ -152,8 +140,6 @@ const state: GlobalState = {
             oauthApps: {},
             systemCommands: {},
             commands: {},
-            appsBotIDs: [],
-            appsOAuthAppIDs: [],
             dialogTriggerId: '',
             dialogs: {},
             outgoingOAuthConnections: {},
@@ -197,17 +183,6 @@ const state: GlobalState = {
             byId: {},
             orderByTeam: {},
             managedCategoryMappings: {},
-        },
-        apps: {
-            main: {
-                bindings: [],
-                forms: {},
-            },
-            rhs: {
-                bindings: [],
-                forms: {},
-            },
-            pluginEnabled: true,
         },
         cloud: {
             limits: {

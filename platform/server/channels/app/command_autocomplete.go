@@ -4,10 +4,8 @@
 package app
 
 import (
-	"encoding/json"
 	"errors"
 	"fmt"
-	"net/url"
 	"slices"
 	"strings"
 
@@ -242,52 +240,16 @@ func parseStaticListArgument(arg *model.AutocompleteArg, parsed, toBeParsed stri
 func (a *App) getDynamicListArgument(rctx request.CTX, commandArgs *model.CommandArgs, arg *model.AutocompleteArg, parsed, toBeParsed string) (found bool, alreadyParsed string, yetToBeParsed string, suggestions []model.AutocompleteSuggestion) {
 	dynamicArg := arg.Data.(*model.AutocompleteDynamicListArg)
 
-	if strings.HasPrefix(dynamicArg.FetchURL, "builtin:") {
-		listItems, err := a.getBuiltinDynamicListArgument(rctx, commandArgs, arg, parsed, toBeParsed)
-		if err != nil {
-			rctx.Logger().Error("Can't fetch dynamic list arguments for", mlog.String("url", dynamicArg.FetchURL), mlog.Err(err))
-			return false, parsed, toBeParsed, []model.AutocompleteSuggestion{}
-		}
-		return parseListItems(listItems, parsed, toBeParsed)
+	// 플러그인이 없으므로 builtin: 동적 목록만 지원한다
+	if !strings.HasPrefix(dynamicArg.FetchURL, "builtin:") {
+		return false, parsed, toBeParsed, []model.AutocompleteSuggestion{}
 	}
 
-	params := url.Values{}
-	params.Add("user_input", parsed+toBeParsed)
-	params.Add("parsed", parsed)
-
-	// Encode the information normally provided to a plugin slash command handler into the request parameters
-	// Encode PluginContext:
-	pluginContext := pluginContext(rctx)
-	params.Add("request_id", pluginContext.RequestId)
-	params.Add("session_id", pluginContext.SessionId)
-	params.Add("ip_address", pluginContext.IPAddress)
-	params.Add("accept_language", pluginContext.AcceptLanguage)
-	params.Add("user_agent", pluginContext.UserAgent)
-
-	// Encode CommandArgs:
-	params.Add("channel_id", commandArgs.ChannelId)
-	params.Add("team_id", commandArgs.TeamId)
-	params.Add("root_id", commandArgs.RootId)
-	params.Add("user_id", commandArgs.UserId)
-
-	// Use configured SiteURL to prevent SSRF via Host header spoofing (MM-67142)
-	siteURL := *a.Config().ServiceSettings.SiteURL
-	if siteURL != "" {
-		params.Add("site_url", siteURL)
-	}
-
-	resp, err := a.doPluginRequest(rctx, "GET", dynamicArg.FetchURL, params, nil)
-
+	listItems, err := a.getBuiltinDynamicListArgument(rctx, commandArgs, arg, parsed, toBeParsed)
 	if err != nil {
 		rctx.Logger().Error("Can't fetch dynamic list arguments for", mlog.String("url", dynamicArg.FetchURL), mlog.Err(err))
 		return false, parsed, toBeParsed, []model.AutocompleteSuggestion{}
 	}
-
-	var listItems []model.AutocompleteListItem
-	if jsonErr := json.NewDecoder(resp.Body).Decode(&listItems); jsonErr != nil {
-		rctx.Logger().Warn("Failed to decode from JSON", mlog.Err(jsonErr))
-	}
-
 	return parseListItems(listItems, parsed, toBeParsed)
 }
 

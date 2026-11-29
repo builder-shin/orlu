@@ -17,9 +17,6 @@ import PopoutButton from 'components/popout_button';
 import Timestamp from 'components/timestamp';
 import Tag from 'components/widgets/tag/tag';
 
-import CallButton from 'plugins/call_button';
-import ChannelHeaderPlug from 'plugins/channel_header_plug';
-import Pluggable from 'plugins/pluggable';
 import {getChannelRoutePathAndIdentifier} from 'utils/channel_utils';
 import {
     Constants,
@@ -417,11 +414,6 @@ class ChannelHeader extends React.PureComponent<Props> {
                                             {channelFilesIcon}
                                         </HeaderIconWrapper>
                                     }
-                                    <Pluggable
-                                        pluggableName='ChannelHeaderIcon'
-                                        channel={channel}
-                                        channelMember={channelMember!}
-                                    />
                                     {!isDirect && !isGroup && (
                                         <ChannelAttributeLabels
                                             channelId={channel.id}
@@ -445,11 +437,6 @@ class ChannelHeader extends React.PureComponent<Props> {
                             </div>
                         </div>
                     </div>
-                    <ChannelHeaderPlug
-                        channel={channel}
-                        channelMember={channelMember}
-                    />
-                    <CallButton/>
                     {canPopout() && !isChannelPopoutWindow() && (
                         <PopoutButton
                             className='channel-header__icon'

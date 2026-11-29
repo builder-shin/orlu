@@ -3,14 +3,12 @@
 
 import classNames from 'classnames';
 import React from 'react';
-import {FormattedMessage} from 'react-intl';
 
 import Constants from 'utils/constants';
 import {isKeyPressed} from 'utils/keyboard';
-import {isValidUrl} from 'utils/url';
 
 export type Tab = {
-    icon: string | {url: string};
+    icon: string;
     iconTitle: string;
     name: string;
     uiName: string;
@@ -21,27 +19,9 @@ export type Tab = {
 export type Props = {
     activeTab?: string;
     tabs: Tab[];
-    pluginTabs?: Tab[];
     updateTab: (name: string) => void;
     isMobileView: boolean;
 };
-
-export function normalizePluginIcon(icon?: string, basePath = ''): Tab['icon'] {
-    if (!icon) {
-        return 'icon icon-power-plug-outline';
-    }
-
-    if (isValidUrl(icon)) {
-        return {url: icon};
-    }
-
-    if (icon.startsWith('/')) {
-        const normalizedBasePath = basePath === '/' ? '' : basePath;
-        return {url: `${normalizedBasePath}${icon}`};
-    }
-
-    return `icon ${icon}`;
-}
 
 export default class SettingsSidebar extends React.PureComponent<Props> {
     buttonRefs: Map<string, HTMLButtonElement>;
@@ -52,11 +32,8 @@ export default class SettingsSidebar extends React.PureComponent<Props> {
         this.buttonRefs = new Map();
     }
 
-    // Get all visible tabs in the correct order
     private getVisibleTabs(): Tab[] {
-        const visibleTabs = this.props.tabs.filter((tab) => tab.display !== false);
-        const visiblePluginTabs = this.props.pluginTabs?.filter((tab) => tab.display !== false) || [];
-        return [...visibleTabs, ...visiblePluginTabs];
+        return this.props.tabs.filter((tab) => tab.display !== false);
     }
 
     public handleClick = (tab: Tab, e: React.MouseEvent) => {
@@ -119,23 +96,12 @@ export default class SettingsSidebar extends React.PureComponent<Props> {
         const key = `${tab.name}_li`;
         const isActive = this.props.activeTab === tab.name;
 
-        let icon;
-        if (typeof tab.icon === 'string') {
-            icon = (
-                <i
-                    className={tab.icon}
-                    title={tab.iconTitle}
-                />
-            );
-        } else {
-            icon = (
-                <img
-                    src={tab.icon.url}
-                    alt={tab.iconTitle}
-                    className='icon'
-                />
-            );
-        }
+        const icon = (
+            <i
+                className={tab.icon}
+                title={tab.iconTitle}
+            />
+        );
 
         return (
             <React.Fragment key={key}>
@@ -167,41 +133,7 @@ export default class SettingsSidebar extends React.PureComponent<Props> {
     }
 
     public render() {
-        // Filter regular tabs and plugin tabs separately for rendering
-        const visibleTabs = this.props.tabs.filter((tab) => tab.display !== false);
-
-        // Map regular tabs
-        const tabList = visibleTabs.map((tab) => this.renderTab(tab));
-
-        let pluginTabList: React.ReactNode;
-        if (this.props.pluginTabs?.length) {
-            const visiblePluginTabs = this.props.pluginTabs.filter((tab) => tab.display !== false);
-            if (visiblePluginTabs.length) {
-                pluginTabList = (
-                    <>
-                        <hr/>
-                        <div
-                            role='group'
-                            aria-labelledby='settingsSidebar_pluginSection_header'
-                        >
-                            <div
-                                key={'plugin preferences heading'}
-                                role='heading'
-                                className={'header'}
-                                aria-level={3}
-                                id='settingsSidebar_pluginSection_header'
-                            >
-                                <FormattedMessage
-                                    id={'userSettingsModal.pluginPreferences.header'}
-                                    defaultMessage={'PLUGIN PREFERENCES'}
-                                />
-                            </div>
-                            {visiblePluginTabs.map((tab) => this.renderTab(tab))}
-                        </div>
-                    </>
-                );
-            }
-        }
+        const tabList = this.getVisibleTabs().map((tab) => this.renderTab(tab));
 
         return (
             <div
@@ -213,7 +145,6 @@ export default class SettingsSidebar extends React.PureComponent<Props> {
                 <div role='group'>
                     {tabList}
                 </div>
-                {pluginTabList}
             </div>
         );
     }

@@ -611,22 +611,6 @@
         "CleanupJobsThresholdDays": null,
         "CleanupConfigThresholdDays": null
     },
-    "PluginSettings": {
-        "Enable": null,
-        "EnableUploads": null,
-        "AllowInsecureDownloadURL": null,
-        "EnableHealthCheck": null,
-        "Directory": null,
-        "ClientDirectory": null,
-        "Plugins": null,
-        "PluginStates": null,
-        "EnableMarketplace": null,
-        "EnableRemoteMarketplace": null,
-        "AutomaticPrepackagedPlugins": null,
-        "RequirePluginSignature": null,
-        "MarketplaceURL": null,
-        "SignaturePublicKeyFiles": null
-    },
     "DisplaySettings": {
         "CustomURLSchemes": null,
         "MaxMarkdownNodes": null
@@ -704,17 +688,6 @@
         "LibreTranslate": null,
         "Agents": null
     },
-    "AIRecapSettings": {
-        "Enable": null,
-        "DefaultLimits": null,
-        "EnforceRecapsPerDay": null,
-        "EnforceScheduledRecaps": null,
-        "EnforceChannelsPerRecap": null,
-        "EnforcePostsPerRecap": null,
-        "EnforceTokensPerRecap": null,
-        "EnforcePostsPerDay": null,
-        "EnforceCooldown": null
-    },
     "FeatureFlags": {
         "TestFeature": "true",
         "TestBoolFeature": false,
@@ -736,12 +709,9 @@
         "AutoTranslation": false,
         "ClassificationMarkings": false,
         "BurnOnRead": false,
-        "EnableAIPluginBridge": false,
-        "EnableAIRecaps": false,
         "IntegratedBoards": false,
         "EnableDocs": false,
         "CJKSearch": false,
-        "AggregatePluginMetrics": false,
         "ManagedChannelCategories": false,
         "SessionAttributes": false,
         "PostAttributes": false,
@@ -755,7 +725,6 @@
         "ResourceAttributesInPolicies": false,
         "MmBlocksEnabled": false,
         "ClusterGracefulDrain": false,
-        "EnableMFIPluginSignaturePublicKey": false,
         "RecurringScheduledPosts": false,
         "PostDeliveryTracking": false,
         "EnforceLogPathRoot": false,

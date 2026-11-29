@@ -54,13 +54,6 @@ func (a *App) SaveScheduledPost(rctx request.CTX, scheduledPost *model.Scheduled
 		return nil, model.NewAppError("App.scheduledPostPreSaveChecks", "app.save_scheduled_post.channel_deleted.app_error", map[string]any{"user_id": scheduledPost.UserId, "channel_id": scheduledPost.ChannelId}, "", http.StatusBadRequest)
 	}
 
-	scheduledPost, appErr = a.runGuardedScheduledPostWillBeCreated(rctx, scheduledPost, "SaveScheduledPost", func(reason string) *model.AppError {
-		return model.NewAppError("SaveScheduledPost", "app.scheduled_post.save.rejected_by_plugin", map[string]any{"Reason": reason}, "", http.StatusBadRequest)
-	})
-	if appErr != nil {
-		return nil, appErr
-	}
-
 	savedScheduledPost, err := a.Srv().Store().ScheduledPost().CreateScheduledPost(rctx, scheduledPost)
 	if err != nil {
 		return nil, model.NewAppError("App.ScheduledPost", "app.save_scheduled_post.save.app_error", map[string]any{"user_id": scheduledPost.UserId, "channel_id": scheduledPost.ChannelId}, "", http.StatusBadRequest).Wrap(err)
@@ -123,14 +116,6 @@ func (a *App) UpdateScheduledPost(rctx request.CTX, userId string, scheduledPost
 	// client sent. Only now is the type the one the post will actually be delivered with.
 	if scheduledPost.RepeatType == model.ScheduledPostRepeatTypeWeekly && scheduledPost.Type == model.PostTypeBurnOnRead {
 		return nil, model.NewAppError("App.UpdateScheduledPost", "model.scheduled_post.is_valid.repeat_burn_on_read.app_error", nil, "id="+scheduledPost.Id, http.StatusBadRequest)
-	}
-
-	var appErr *model.AppError
-	scheduledPost, appErr = a.runGuardedScheduledPostWillBeCreated(rctx, scheduledPost, "UpdateScheduledPost", func(reason string) *model.AppError {
-		return model.NewAppError("UpdateScheduledPost", "app.scheduled_post.update.rejected_by_plugin", map[string]any{"Reason": reason}, "", http.StatusBadRequest)
-	})
-	if appErr != nil {
-		return nil, appErr
 	}
 
 	if err := a.Srv().Store().ScheduledPost().UpdatedScheduledPost(rctx, scheduledPost); err != nil {

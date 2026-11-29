@@ -2,11 +2,8 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {exec as execOriginal} from 'child_process';
 import fs from 'fs';
 import path from 'path';
-import {promisify} from 'util';
-const exec = promisify(execOriginal);
 
 import type {BrowserWindow} from 'electron';
 import {app, shell} from 'electron';
@@ -123,22 +120,6 @@ export function shouldIncrementFilename(filepath: string, increment = 0): string
         return shouldIncrementFilename(filepath, increment + 1);
     }
     return filename;
-}
-
-export function resetScreensharePermissionsMacOS() {
-    if (process.platform !== 'darwin') {
-        return Promise.resolve();
-    }
-    return exec('tccutil reset ScreenCapture Orlu.Desktop',
-        {timeout: 1000});
-}
-
-export function openScreensharePermissionsSettingsMacOS() {
-    if (process.platform !== 'darwin') {
-        return Promise.resolve();
-    }
-    return exec('open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"',
-        {timeout: 1000});
 }
 
 export function isKDE() {

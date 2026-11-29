@@ -21,9 +21,6 @@ exports[`components/post_view/PostAttachment should match snapshot 1`] = `
           post message
         </div>
       </div>
-      <div
-        data-testid="pluggable-mock"
-      />
     </div>
   </div>
 </div>
@@ -50,9 +47,6 @@ exports[`components/post_view/PostAttachment should match snapshot, on Show Less
           post message
         </div>
       </div>
-      <div
-        data-testid="pluggable-mock"
-      />
     </div>
     <div
       class="post-collapse"
@@ -102,9 +96,6 @@ exports[`components/post_view/PostAttachment should match snapshot, on Show More
           post message
         </div>
       </div>
-      <div
-        data-testid="pluggable-mock"
-      />
     </div>
     <div
       class="post-collapse"
@@ -162,9 +153,6 @@ exports[`components/post_view/PostAttachment should match snapshot, on edited po
           post message
         </div>
       </div>
-      <div
-        data-testid="pluggable-mock"
-      />
     </div>
   </div>
 </div>
@@ -191,9 +179,6 @@ exports[`components/post_view/PostAttachment should match snapshot, on ephemeral
           post message
         </div>
       </div>
-      <div
-        data-testid="pluggable-mock"
-      />
     </div>
   </div>
 </div>

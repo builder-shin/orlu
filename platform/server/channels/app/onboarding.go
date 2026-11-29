@@ -45,45 +45,6 @@ func (a *App) CompleteOnboarding(rctx request.CTX, request *model.CompleteOnboar
 		}
 	}
 
-	pluginsEnvironment := a.Channels().GetPluginsEnvironment()
-	if pluginsEnvironment == nil {
-		return a.markAdminOnboardingComplete(rctx)
-	}
-
-	pluginContext := pluginContext(rctx)
-
-	for _, pluginID := range request.InstallPlugins {
-		go func(id string) {
-			installRequest := &model.InstallMarketplacePluginRequest{
-				Id: id,
-			}
-			_, appErr := a.Channels().InstallMarketplacePlugin(installRequest)
-			if appErr != nil {
-				rctx.Logger().Error("Failed to install plugin for onboarding", mlog.String("id", id), mlog.Err(appErr))
-				return
-			}
-
-			appErr = a.EnablePlugin(id)
-			if appErr != nil {
-				rctx.Logger().Error("Failed to enable plugin for onboarding", mlog.String("id", id), mlog.Err(appErr))
-				return
-			}
-
-			hooks, err := a.ch.HooksForPlugin(id)
-			if err != nil {
-				rctx.Logger().Warn("Getting hooks for plugin failed", mlog.String("plugin_id", id), mlog.Err(err))
-				return
-			}
-
-			event := model.OnInstallEvent{
-				UserId: rctx.Session().UserId,
-			}
-			if err = hooks.OnInstall(pluginContext, event); err != nil {
-				rctx.Logger().Error("Plugin OnInstall hook failed", mlog.String("plugin_id", id), mlog.Err(err))
-			}
-		}(pluginID)
-	}
-
 	return a.markAdminOnboardingComplete(rctx)
 }
 

@@ -21,7 +21,7 @@ import type {SelectOption} from 'components/widgets/modals/components/react_sele
 
 import {focusElement} from 'utils/a11y_utils';
 import {NotificationLevels, DesktopSound, IgnoreChannelMentions} from 'utils/constants';
-import {convertDesktopSoundNotifyPropFromUserToDesktop, DesktopNotificationSounds, getValueOfNotificationSoundsSelect, stopTryNotificationRing, tryNotificationSound} from 'utils/notification_sounds';
+import {convertDesktopSoundNotifyPropFromUserToDesktop, DesktopNotificationSounds, getValueOfNotificationSoundsSelect, tryNotificationSound} from 'utils/notification_sounds';
 
 import ResetToDefaultButton, {SectionName} from './reset_to_default_button';
 import utils from './utils';
@@ -164,8 +164,6 @@ export default function ChannelNotificationsModal(props: Props) {
     );
 
     const handleChangeForMessageNotificationSoundSelect = (selectedOption: OnChangeValue<SelectOption, boolean>) => {
-        stopTryNotificationRing();
-
         if (selectedOption && 'value' in selectedOption) {
             handleChange({desktop_notification_sound: ((selectedOption as SelectOption).value)});
             tryNotificationSound(selectedOption.value);

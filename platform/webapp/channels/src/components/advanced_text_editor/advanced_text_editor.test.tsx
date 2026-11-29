@@ -15,7 +15,7 @@ import type {FileUpload} from 'components/file_upload/file_upload';
 import type Textbox from 'components/textbox/textbox';
 
 import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
-import {renderWithContext, userEvent, screen, act, createEvent, fireEvent} from 'tests/react_testing_utils';
+import {renderWithContext, userEvent, screen, act, createEvent} from 'tests/react_testing_utils';
 import Constants, {Locations, PostTypes, StoragePrefixes} from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
 
@@ -298,49 +298,6 @@ describe('components/avanced_text_editor/advanced_text_editor', () => {
         );
 
         expect(screen.getByPlaceholderText('Write to Other Channel')).toHaveValue('a different draft');
-    });
-
-    it('should mount and send when rootId is omitted, as plugins may do via window.Components', async () => {
-        // Plugins reach AdvancedTextEditor through the untyped window.Components bridge, so
-        // TypeScript cannot enforce the required rootId prop. An undefined rootId used to
-        // mismatch the draft's '' on every render pass, throwing React error #301 on mount
-        // and, once mounted, leaving the post-submit draft reset silently dropped.
-        const message = 'a message sent from a composer without a rootId';
-
-        renderWithContext(
-            <AdvancedTextEditor
-                {...baseProps}
-                rootId={undefined as unknown as string}
-            />,
-            mergeObjects(initialState, {
-                entities: {
-                    roles: {
-                        roles: {
-                            user_roles: {permissions: [Permissions.CREATE_POST]},
-                        },
-                    },
-                },
-            }),
-        );
-
-        const textbox = screen.getByTestId('post_textbox');
-
-        // SuggestionBox listens to onInput, not onChange.
-        fireEvent.input(textbox, {target: {value: message}});
-        expect(textbox).toHaveValue(message);
-
-        await act(async () => {
-            fireEvent.click(screen.getByTestId('SendMessageButton'));
-        });
-
-        expect(mockedOnSubmit).toHaveBeenCalledWith(
-            channelId,
-            '',
-            expect.objectContaining({message, channelId, rootId: ''}),
-            expect.anything(),
-            undefined,
-        );
-        expect(textbox).toHaveValue('');
     });
 
     it('should submit a destination-owned draft while the textbox still holds the previous channel value', async () => {
@@ -1032,66 +989,6 @@ describe('components/avanced_text_editor/advanced_text_editor', () => {
             expect(textbox).toHaveValue('aaa \uD83D\uDE0A bbb');
             expect(textbox.selectionStart).toEqual(7);
             expect(textbox.selectionEnd).toEqual(textbox.selectionEnd);
-        });
-    });
-
-    describe('composer placeholder', () => {
-        const suffixState = {
-            plugins: {
-                components: {
-                    ComposerPlaceholder: [
-                        {
-                            id: 'suffix-1',
-                            pluginId: 'test-plugin',
-                            transform: (placeholder: string) => `${placeholder} (encrypted)`,
-                        },
-                    ],
-                },
-            },
-        };
-
-        it('appends registered suffix to the composer placeholder', () => {
-            renderWithContext(
-                <AdvancedTextEditor
-                    {...baseProps}
-                />,
-                mergeObjects(initialState, suffixState),
-            );
-
-            expect(screen.getByPlaceholderText('Write to Test Channel (encrypted)')).toBeInTheDocument();
-        });
-
-        it('appends suffix to the thread-reply placeholder', () => {
-            renderWithContext(
-                <AdvancedTextEditor
-                    {...baseProps}
-                    rootId='root-post-id'
-                />,
-                mergeObjects(initialState, suffixState),
-            );
-
-            expect(screen.getByPlaceholderText('Reply to this thread... (encrypted)')).toBeInTheDocument();
-        });
-
-        it('appends suffix to the read-only channel placeholder', () => {
-            renderWithContext(
-                <AdvancedTextEditor
-                    {...baseProps}
-                />,
-                mergeObjects(mergeObjects(initialState, suffixState), {
-                    entities: {
-                        roles: {
-                            roles: {
-                                user_roles: {permissions: []},
-                            },
-                        },
-                    },
-                }),
-            );
-
-            expect(screen.getByPlaceholderText(
-                'This channel is read-only. Only members with permission can post here. (encrypted)',
-            )).toBeInTheDocument();
         });
     });
 });

@@ -14,28 +14,24 @@ import {Client4} from 'mattermost-redux/client';
 import {temporarilySetPageLoadContext} from 'actions/telemetry_actions';
 import BrowserStore from 'stores/browser_store';
 
-import {makeAsyncComponent, makeAsyncPluggableComponent} from 'components/async_load';
+import {makeAsyncComponent} from 'components/async_load';
 import GlobalClassificationBanner from 'components/global_classification_banner';
 import GlobalHeader from 'components/global_header';
 import {HFRoute} from 'components/header_footer_route/header_footer_route';
 import {HFTRoute, LoggedInHFTRoute} from 'components/header_footer_template_route';
 import InitialLoadingScreen from 'components/initial_loading_screen';
-import LoggedIn from 'components/logged_in';
 import LoggedInRoute from 'components/logged_in_route';
 import {LAUNCHING_WORKSPACE_FULLSCREEN_Z_INDEX} from 'components/preparing_workspace/launching_workspace';
 import {Animations} from 'components/preparing_workspace/steps';
-import ProductPluggable from 'components/product_pluggable';
 import Readout from 'components/readout/readout';
 import {WithUserTheme} from 'components/theme_provider';
 
-import {initializePlugins} from 'plugins';
 import 'utils/a11y_controller_instance';
 import {expirationScheduler} from 'utils/burn_on_read_expiration_scheduler';
 import {PageLoadContext, SCHEDULED_POST_URL_SUFFIX} from 'utils/constants';
 import DesktopApp from 'utils/desktop_api';
 import {EmojiIndicesByAlias} from 'utils/emoji';
 import {TEAM_NAME_PATH_PATTERN} from 'utils/path';
-import {isTeamScopedProduct} from 'utils/products';
 import {getSiteURL} from 'utils/url';
 import {isTextDroppableEvent} from 'utils/utils';
 
@@ -45,8 +41,6 @@ import RootProvider from './root_provider';
 import RootRedirect from './root_redirect';
 
 import type {PropsFromRedux} from './index';
-
-import 'plugins/export';
 
 const MobileViewWatcher = makeAsyncComponent('MobileViewWatcher', lazy(() => import('components/mobile_view_watcher')));
 const WindowSizeObserver = makeAsyncComponent('WindowSizeObserver', lazy(() => import('components/window_size_observer/WindowSizeObserver')));
@@ -74,12 +68,9 @@ const CloudEffects = makeAsyncComponent('CloudEffects', lazy(() => import('compo
 const TeamSidebar = makeAsyncComponent('TeamSidebar', lazy(() => import('components/team_sidebar')));
 const SidebarRight = makeAsyncComponent('SidebarRight', lazy(() => import('components/sidebar_right')));
 const ModalController = makeAsyncComponent('ModalController', lazy(() => import('components/modal_controller')));
-const AppBar = makeAsyncComponent('AppBar', lazy(() => import('components/app_bar/app_bar')));
 const ComponentLibrary = makeAsyncComponent('ComponentLibrary', lazy(() => import('components/component_library')));
 const PopoutController = makeAsyncComponent('PopoutController', lazy(() => import('components/popout_controller')));
 const Help = makeAsyncComponent('Help', lazy(() => import('components/help')));
-
-const Pluggable = makeAsyncPluggableComponent();
 
 export type Props = PropsFromRedux & RouteComponentProps;
 
@@ -106,12 +97,7 @@ export default class Root extends React.PureComponent<Props, State> {
     }
 
     onConfigLoaded = () => {
-        Promise.all([
-            this.props.actions.initializeProducts(),
-            initializePlugins(),
-        ]).then(() => {
-            this.setState({shouldMountAppRoutes: true});
-        });
+        this.setState({shouldMountAppRoutes: true});
 
         this.props.actions.migrateRecentEmojis();
         this.props.actions.loadRecentlyUsedCustomEmojis();
@@ -189,7 +175,6 @@ export default class Root extends React.PureComponent<Props, State> {
         }
 
         if (
-            this.props.shouldShowAppBar !== prevProps.shouldShowAppBar ||
             this.props.rhsIsOpen !== prevProps.rhsIsOpen ||
             this.props.rhsIsExpanded !== prevProps.rhsIsExpanded
         ) {
@@ -254,7 +239,7 @@ export default class Root extends React.PureComponent<Props, State> {
     };
 
     handleDragOverEvent = (e: DragEvent) => {
-        if (!isTextDroppableEvent(e) && !document.body.classList.contains('focalboard-body')) {
+        if (!isTextDroppableEvent(e)) {
             e.preventDefault();
             e.stopPropagation();
         }
@@ -294,7 +279,6 @@ export default class Root extends React.PureComponent<Props, State> {
         const root = document.getElementById('root')!;
 
         for (const [className, enabled] of Object.entries({
-            'app-bar-enabled': this.props.shouldShowAppBar,
             'rhs-open': this.props.rhsIsOpen,
             'rhs-open-expanded': this.props.rhsIsExpanded,
         })) {
@@ -426,47 +410,6 @@ export default class Root extends React.PureComponent<Props, State> {
                         <TeamSidebar/>
                         <div className='main-wrapper'>
                             <Switch>
-                                {this.props.products?.filter((product) => Boolean(product.publicComponent)).map((product) => (
-                                    <Route
-                                        key={`${product.id}-public`}
-                                        path={`${product.baseURL}/public`}
-                                        render={(props) => {
-                                            return (
-                                                <Pluggable
-                                                    pluggableName={'Product'}
-                                                    subComponentName={'publicComponent'}
-                                                    pluggableId={product.id}
-                                                    css={{gridArea: 'center'}}
-                                                    {...props}
-                                                />
-                                            );
-                                        }}
-                                    />
-                                ))}
-                                {this.props.products?.filter((product) => !isTeamScopedProduct(product)).map((product) => (
-                                    <Route
-                                        key={product.id}
-                                        path={product.baseURL}
-                                        render={(props) => (
-                                            <LoggedIn {...props}>
-                                                <ProductPluggable product={product}/>
-                                            </LoggedIn>
-                                        )}
-                                    />
-                                ))}
-                                {this.props.plugins?.map((plugin) => (
-                                    <Route
-                                        key={plugin.id}
-                                        path={'/plug/' + plugin.route}
-                                        render={() => (
-                                            <Pluggable
-                                                pluggableName={'CustomRouteComponent'}
-                                                pluggableId={plugin.id}
-                                                css={{gridArea: 'center'}}
-                                            />
-                                        )}
-                                    />
-                                ))}
                                 <LoggedInRoute
                                     path={`/:team(${TEAM_NAME_PATH_PATTERN})`}
                                     component={TeamController}
@@ -476,8 +419,6 @@ export default class Root extends React.PureComponent<Props, State> {
                             <SidebarRight/>
                         </div>
                         <GlobalClassificationBanner position='bottom'/>
-                        <Pluggable pluggableName='Global'/>
-                        <AppBar/>
                         <Readout/>
                     </WithUserTheme>
                 </Switch>
@@ -489,7 +430,7 @@ export default class Root extends React.PureComponent<Props, State> {
 export function doesRouteBelongToTeamControllerRoutes(pathname: RouteComponentProps['location']['pathname']): boolean {
     // Note: we have specifically added admin_console to the negative lookahead as admin_console can have integrations as subpaths (admin_console/integrations/bot_accounts)
     // and we don't want to treat those as team controller routes.
-    const TEAM_CONTROLLER_PATH_PATTERN = new RegExp(`^/(?!admin_console)([a-z0-9\\-_]+)/(channels|messages|threads|recaps|drafts|integrations|emoji|${SCHEDULED_POST_URL_SUFFIX})(/.*)?$`);
+    const TEAM_CONTROLLER_PATH_PATTERN = new RegExp(`^/(?!admin_console)([a-z0-9\\-_]+)/(channels|messages|threads|drafts|integrations|emoji|${SCHEDULED_POST_URL_SUFFIX})(/.*)?$`);
 
     return TEAM_CONTROLLER_PATH_PATTERN.test(pathname);
 }

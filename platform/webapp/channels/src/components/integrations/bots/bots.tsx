@@ -36,16 +36,6 @@ type Props = {
     bots: Record<string, BotType>;
 
     /**
-     * List of bot IDs managed by the app framework
-     */
-    appsBotIDs: string[];
-
-    /**
-     * Whether apps framework is enabled
-     */
-    appsEnabled: boolean;
-
-    /**
     *  Map from botUserId to accessTokens.
     */
     accessTokens?: RelationOneToOne<UserProfile, Record<string, UserAccessToken>>;
@@ -59,7 +49,6 @@ type Props = {
     *  Map from botUserId to user.
     */
     users: Record<string, UserProfile>;
-    pluginDisplayNames?: Record<string, string>;
     createBots?: boolean;
     maxLifetimeDays: number;
 
@@ -99,11 +88,6 @@ type Props = {
         * Enable a bot
         */
         enableBot: (userId: string) => Promise<ActionResult>;
-
-        /**
-         * Load bot IDs managed by the apps
-         */
-        fetchAppsBotIDs: () => Promise<ActionResult>;
     };
 
     /**
@@ -140,10 +124,6 @@ export default class Bots extends React.PureComponent<Props, State> {
 
     public componentDidMount(): void {
         this.loadAllBots();
-
-        if (this.props.appsEnabled) {
-            this.props.actions.fetchAppsBotIDs();
-        }
 
         const {location} = this.props;
         const search = location ? stripBotCreateWarningsParam(location.search) : undefined;
@@ -285,11 +265,9 @@ export default class Bots extends React.PureComponent<Props, State> {
                 bot={bot}
                 owner={this.props.owners[bot.user_id]}
                 user={this.props.users[bot.user_id]}
-                pluginDisplayName={this.props.pluginDisplayNames?.[bot.user_id]}
                 accessTokens={(this.props.accessTokens && this.props.accessTokens[bot.user_id]) || {}}
                 actions={this.props.actions}
                 team={this.props.team}
-                fromApp={this.props.appsBotIDs.includes(bot.user_id)}
                 maxLifetimeDays={this.props.maxLifetimeDays}
             />
         );
@@ -352,7 +330,7 @@ export default class Bots extends React.PureComponent<Props, State> {
                     <>
                         <FormattedMessage
                             id='bots.manage.help1'
-                            defaultMessage='Use Bot Accounts to integrate with orlu through plugins or the API. Bot accounts are available to everyone on your server. '
+                            defaultMessage='Use Bot Accounts to integrate with orlu through the API. Bot accounts are available to everyone on your server. '
                         />
                         <FormattedMessage
                             id='bots.help2'

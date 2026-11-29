@@ -56,22 +56,7 @@ describe('actions/file_actions', () => {
             }));
         }
 
-        test('suppresses the inline error on plugin rejection by passing an empty message', () => {
-            const onError = jest.fn();
-            startUpload(onError);
-
-            mockXhr.status = 400;
-            mockXhr.readyState = 4;
-            mockXhr.response = JSON.stringify({
-                id: 'app.upload.run_plugins_hook.rejected',
-                message: 'Unable to upload the file. File rejected by plugin. blocked by policy',
-            });
-            mockXhr.onload!();
-
-            expect(onError).toHaveBeenCalledWith('', 'client1', 'channel1', 'root1');
-        });
-
-        test('passes the original error message for non-plugin upload failures', () => {
+        test('passes the original error message for upload failures', () => {
             const onError = jest.fn();
             startUpload(onError);
 

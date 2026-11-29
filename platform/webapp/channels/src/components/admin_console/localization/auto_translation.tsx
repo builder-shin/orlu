@@ -3,7 +3,6 @@
 
 import React, {useCallback, useMemo, useState} from 'react';
 import {defineMessage, defineMessages, FormattedMessage} from 'react-intl';
-import {Link} from 'react-router-dom';
 
 import type {AutoTranslationSettings} from '@mattermost/types/config';
 
@@ -16,13 +15,11 @@ import {
     SectionHeader,
 } from 'components/admin_console/system_properties/controls';
 import TextSetting from 'components/admin_console/text_setting';
-import useGetAgentsBridgeEnabled from 'components/common/hooks/useGetAgentsBridgeEnabled';
 import Toggle from 'components/toggle';
 import BetaTag from 'components/widgets/tag/beta_tag';
 
 import * as I18n from 'i18n/i18n';
 
-import AgentsSettings from './agents_settings';
 import AutoTranslationInfo from './auto_translation_info';
 import LibreTranslateSettings from './libreTranslate_settings';
 
@@ -47,7 +44,6 @@ const messages = defineMessages({
 export const searchableStrings: SearchableStrings = Object.values(messages);
 
 export default function AutoTranslation(props: SystemConsoleCustomSettingsComponentProps) {
-    const {available: isAgentsBridgeEnabled, reason: agentsBridgeUnavailableReason} = useGetAgentsBridgeEnabled();
     const [autoTranslationSettings, setAutoTranslationSettings] = useState<AutoTranslationSettings>(() => {
         const settings = props.value as AutoTranslationSettings;
         if (!settings.Provider) {
@@ -111,8 +107,6 @@ export default function AutoTranslation(props: SystemConsoleCustomSettingsCompon
         values.sort((a, b) => a.order - b.order);
         return values;
     }, []);
-
-    const showAgentsError = autoTranslationSettings.Provider === 'agents' && !isAgentsBridgeEnabled;
 
     const providerDescription = useMemo(() => (
         <div className='auto-translation-provider-description'>
@@ -188,7 +182,7 @@ export default function AutoTranslation(props: SystemConsoleCustomSettingsCompon
             {autoTranslationSettings.Enable &&
             <SectionContent $compact={true}>
                 <AutoTranslationInfo/>
-                <div className={showAgentsError ? 'autotranslation-provider-error' : ''}>
+                <div>
                     <Setting
                         label={
                             <FormattedMessage
@@ -211,38 +205,10 @@ export default function AutoTranslation(props: SystemConsoleCustomSettingsCompon
                                 disabled={props.disabled || props.setByEnv}
                             >
                                 <option value='libretranslate'>{'LibreTranslate'}</option>
-                                <option value='agents'>{'orlu Agents'}</option>
                             </select>
-                            {showAgentsError && (
-                                <div className='auto-translation-provider-error-message'>
-                                    <i className='icon icon-alert-outline'/>
-                                    <FormattedMessage
-                                        id={agentsBridgeUnavailableReason || 'admin.site.localization.autoTranslationAgentsError'}
-                                        defaultMessage={agentsBridgeUnavailableReason ? 'orlu AI plugin is unavailable.' : 'orlu Agents plugin is either disabled or not configured properly.'}
-                                    />
-                                </div>
-                            )}
-                            {showAgentsError && (
-                                <Link
-                                    to='/admin_console/plugins/plugin_mattermost-ai'
-                                    className='agents-config-link'
-                                >
-                                    <FormattedMessage
-                                        id='admin.site.localization.goToAgentsConfig'
-                                        defaultMessage='Go to Agents plugin config'
-                                    />
-                                    <i className='icon icon-chevron-right'/>
-                                </Link>
-                            )}
                         </div>
                     </Setting>
                 </div>
-                {autoTranslationSettings.Provider === 'agents' && !showAgentsError &&
-                <AgentsSettings
-                    {...props}
-                    onChange={handleChange}
-                />
-                }
                 {autoTranslationSettings.Provider === 'libretranslate' &&
                 <LibreTranslateSettings
                     {...props}

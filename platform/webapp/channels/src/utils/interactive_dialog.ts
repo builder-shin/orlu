@@ -6,9 +6,8 @@ import {ModalIdentifiers} from 'utils/constants';
 import type {GlobalState} from 'types/store';
 
 // Maximum number of interactive dialogs that may be open at once. Kept in a
-// side-effect-free module so it can be shared by both plugins/interactive_dialog
-// (which runs a store.subscribe side-effect at module load) and websocket_actions
-// without dragging that side-effect into the importer's module graph.
+// side-effect-free module so it can be shared by the interactive dialog code
+// and websocket_actions without dragging side effects into the importer's module graph.
 export const MAX_OPEN_DIALOGS = 3;
 
 export function getOpenDialogCount(state: GlobalState): number {

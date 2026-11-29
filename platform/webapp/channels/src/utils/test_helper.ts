@@ -25,7 +25,6 @@ import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
 import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
 
 import type {PostDraft} from 'types/store/draft';
-import type {ProductComponent} from 'types/store/plugins';
 
 export class TestHelper {
     public static getPostDraftMock(override?: Partial<PostDraft>): PostDraft {
@@ -65,7 +64,6 @@ export class TestHelper {
                 comments: 'never',
                 desktop: 'default',
                 desktop_sound: 'false',
-                calls_desktop_sound: 'true',
                 email: 'false',
                 first_name: 'false',
                 mark_unread: 'mention',
@@ -438,25 +436,6 @@ export class TestHelper {
             local: false,
         };
         return Object.assign({}, defaultSession, override);
-    }
-
-    public static makeProduct(name: string): ProductComponent {
-        return {
-            id: name,
-            pluginId: '',
-            switcherIcon: `product-${name.toLowerCase()}` as ProductComponent['switcherIcon'],
-            switcherText: name,
-            baseURL: '',
-            switcherLinkURL: '',
-            mainComponent: () => null,
-            headerCentreComponent: () => null,
-            headerRightComponent: () => null,
-            showTeamSidebar: false,
-            showAppBar: false,
-            wrapped: true,
-            publicComponent: () => null,
-            isTeamScoped: false,
-        };
     }
 
     public static getCustomEmojiMock(override: Partial<CustomEmoji>): CustomEmoji {

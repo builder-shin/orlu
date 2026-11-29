@@ -201,7 +201,6 @@ describe('components/integrations/bots/AddBot', () => {
                     {...overrides}
                     actions={botActions}
                 />,
-                {plugins: {plugins: {}}},
             );
             return {...result, actions: botActions};
         };

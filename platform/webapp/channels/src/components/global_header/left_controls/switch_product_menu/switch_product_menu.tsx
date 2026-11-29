@@ -5,8 +5,6 @@ import React, {useEffect} from 'react';
 import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {ProductIdentifier} from '@mattermost/types/products';
-
 import {getPrevTrialLicense} from 'mattermost-redux/actions/admin';
 import {getCloudSubscription} from 'mattermost-redux/selectors/entities/cloud';
 import {getConfig, isCloudLicense} from 'mattermost-redux/selectors/entities/general';
@@ -15,17 +13,12 @@ import {isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/user
 
 import * as Menu from 'components/menu';
 
-import {isChannels} from 'utils/products';
-
 import ProductSwitcherAboutMenuItem from './switch_product_about_menuitem';
 import ProductSwitcherChannelsMenuItem from './switch_product_channels_menuitem';
 import ProductSwitcherCloudLimitsFooter from './switch_product_cloud_limits_footer';
 import ProductSwitcherCloudTrialMenuItem from './switch_product_cloud_trial_menuitem';
 import ProductSwitcherDownloadMenuItem from './switch_product_download_menuitem';
 import ProductSwitcherIntegrationsMenuItem from './switch_product_integrations_menuitem';
-import ProductSwitcherMarketplaceMenuItem from './switch_product_marketplace_menuitem';
-import ProductSwitcherPluginMenuItems from './switch_product_plugin_menuitems';
-import ProductSwitcherProductsMenuItems from './switch_product_products_menuitems';
 import ProductSwitcherSystemConsoleMenuItem from './switch_product_system_console_menuitem';
 import ProductSwitcherUserGroupsMenuItem from './switch_product_user_groups_menuitem';
 
@@ -34,11 +27,7 @@ import ProductBranding from '../product_branding';
 export const ELEMENT_ID_FOR_SWITCH_PRODUCT_MENU = 'switchProductMenu';
 export const ELEMENT_ID_FOR_SWITCH_PRODUCT_MENU_BUTTON = 'switchProductMenuButton';
 
-type Props = {
-    productId: ProductIdentifier;
-};
-
-export function SwitchProductMenu(props: Props) {
+export function SwitchProductMenu() {
     const {formatMessage} = useIntl();
 
     const dispatch = useDispatch();
@@ -57,7 +46,6 @@ export function SwitchProductMenu(props: Props) {
     const isEnterpriseReady = config.BuildEnterpriseReady === 'true';
 
     const currentTeam = useSelector(getCurrentTeam);
-    const currentTeamId = currentTeam?.id;
     const currentTeamName = currentTeam?.name;
 
     const isUserAdmin = useSelector(isCurrentUserSystemAdmin);
@@ -65,8 +53,6 @@ export function SwitchProductMenu(props: Props) {
     const isCloudLicensed = useSelector(isCloudLicense);
     const subscription = useSelector(getCloudSubscription);
     const isFreeTrialSubscription = subscription?.is_free_trial === 'true';
-
-    const isChannelsProductActive = isChannels(props.productId);
 
     useEffect(() => {
         dispatch(getPrevTrialLicense());
@@ -107,13 +93,7 @@ export function SwitchProductMenu(props: Props) {
                 />
             }
         >
-            <ProductSwitcherChannelsMenuItem
-                isChannelsProductActive={isChannelsProductActive}
-            />
-            <ProductSwitcherProductsMenuItems
-                currentProductID={props.productId}
-            />
-            <ProductSwitcherPluginMenuItems/>
+            <ProductSwitcherChannelsMenuItem/>
             <Menu.Separator/>
             <ProductSwitcherCloudTrialMenuItem
                 isUserAdmin={isUserAdmin}
@@ -122,7 +102,6 @@ export function SwitchProductMenu(props: Props) {
             />
             <ProductSwitcherSystemConsoleMenuItem/>
             <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={isChannelsProductActive}
                 haveEnabledIncomingWebhooks={haveEnabledIncomingWebhooks}
                 haveEnabledOutgoingWebhooks={haveEnabledOutgoingWebhooks}
                 haveEnabledSlashCommands={haveEnabledSlashCommands}
@@ -133,10 +112,6 @@ export function SwitchProductMenu(props: Props) {
                 isEnterpriseReady={isEnterpriseReady}
                 isCloudLicensed={isCloudLicensed}
                 isFreeTrialSubscription={isFreeTrialSubscription}
-            />
-            <ProductSwitcherMarketplaceMenuItem
-                isChannelsProductActive={isChannelsProductActive}
-                currentTeamId={currentTeamId}
             />
             <ProductSwitcherDownloadMenuItem appDownloadLink={appDownloadLink}/>
             <ProductSwitcherAboutMenuItem siteName={siteName}/>

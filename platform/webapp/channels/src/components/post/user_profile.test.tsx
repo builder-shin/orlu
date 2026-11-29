@@ -8,7 +8,6 @@ import type {DeepPartial} from '@mattermost/types/utilities';
 import {Client4} from 'mattermost-redux/client';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
-import {Locations} from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
 
 import type {GlobalState} from 'types/store';
@@ -43,7 +42,6 @@ describe('PostUserProfile guest tag', () => {
         isBot: false,
         isSystemMessage: false,
         isMobileView: false,
-        location: Locations.CENTER,
     };
 
     const webhookPost = TestHelper.getPostMock({user_id: guestUser.id, props: {from_webhook: 'true'}});
@@ -169,7 +167,6 @@ describe('PostUserProfile bot attributes in the username popover', () => {
         isBot: true,
         isSystemMessage: false,
         isMobileView: false,
-        location: Locations.CENTER,
     };
 
     beforeEach(() => {

@@ -6,7 +6,6 @@ import React from 'react';
 import {combineLatest} from 'rxjs';
 import {distinctUntilChanged, map} from 'rxjs/operators';
 
-import {observeIsAgentsEnabled} from '@agents/queries/agents';
 import {Preferences} from '@constants';
 import {RenderPermissionAction} from '@constants/access_control';
 import {withServerUrl} from '@context/server';
@@ -52,7 +51,6 @@ const enhanced = withObservables(['channelId'], ({database, channelId, serverUrl
 
     return {
         canUploadFiles,
-        isAgentsEnabled: observeIsAgentsEnabled(serverUrl),
         isPostPriorityEnabled: observeIsPostPriorityEnabled(database),
         isBoREnabled,
         maxFileCount,

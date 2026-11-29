@@ -306,24 +306,7 @@ exports[`messageHtmlToComponent latex 1`] = `
 </div>
 `;
 
-exports[`messageHtmlToComponent link with enabled a tooltip plugin 1`] = `
-<div>
-  <p>
-    lorem ipsum 
-    <a
-      class="theme markdown__link"
-      href="http://www.dolor.com"
-      rel="noreferrer"
-      target="_blank"
-    >
-      www.dolor.com
-    </a>
-     sit amet
-  </p>
-</div>
-`;
-
-exports[`messageHtmlToComponent link without enabled tooltip plugins 1`] = `
+exports[`messageHtmlToComponent link 1`] = `
 <div>
   <p>
     lorem ipsum 

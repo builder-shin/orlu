@@ -21,7 +21,7 @@ import {setNavigationBlocked} from 'actions/admin_actions';
 import BlockableLink from 'components/admin_console/blockable_link';
 import {findRankCollision, isValidRank} from 'components/admin_console/system_properties/rank_utils';
 import Card from 'components/card/card';
-import {useInstalledPluginIds, useIsFieldOrphaned, usePluginInventoryLoaded} from 'components/common/hooks/use_field_orphaned';
+import {NO_INSTALLED_PLUGIN_IDS} from 'components/common/hooks/use_field_orphaned';
 import useGetFeatureFlagValue from 'components/common/hooks/useGetFeatureFlagValue';
 import LoadingScreen from 'components/loading_screen';
 import {pageAllAccessControlFieldOptions} from 'components/property_fields/graph/page_all_access_control_field_options';
@@ -42,7 +42,6 @@ import AttributeExternalSource from './attribute_external_source';
 import AttributeOptionsRankValues from './attribute_options_rank_values';
 import AttributeOptionsValues from './attribute_options_values';
 import AttributeOwnersSource from './attribute_owners_source';
-import AttributePluginSource from './attribute_plugin_source';
 import {useConfirmRemoveAppliesTo} from './attribute_remove_applies_to_warning_modal';
 import AttributeSelect from './attribute_select';
 import type {ExternalSource, ExternalSourceLinks} from './external_source';
@@ -344,8 +343,7 @@ function AttributeDetails({disabled = false}: Props): JSX.Element {
     // as the single source of truth for the plugin-owned lock (see
     // effectiveDisabled below) rather than recomputing getSourceKind(field) at
     // every render site.
-    const [sourcePluginId, setSourcePluginId] = useState<string | undefined>(undefined);
-    const isPluginOwned = Boolean(sourcePluginId);
+    const [isPluginOwned, setIsPluginOwned] = useState(false);
 
     // Plugin-created attributes are excluded: they have their own, stricter lock and wording.
     const [owners, setOwners] = useState<PropertyFieldOwner[]>(NO_OWNERS);
@@ -483,23 +481,6 @@ function AttributeDetails({disabled = false}: Props): JSX.Element {
         isMountedRef.current = false;
     }, []);
 
-    // The Source column's plugin-name resolution degrades to a raw plugin ID for
-    // server-only plugins (no webapp bundle registered) until pluginStatuses has
-    // been fetched -- mirrors global_attributes_table.tsx's own fetch-once
-    // pattern (shared via usePluginInventoryLoaded) so a direct deep-link to
-    // this page resolves the same name the listing would show. Also needed to
-    // settle orphan detection below: an inventory that hasn't loaded yet reads
-    // identically to "nothing installed" (see useIsFieldOrphaned's own doc
-    // comment), so isOrphaned is only trusted once this is true.
-    const pluginInventoryLoaded = usePluginInventoryLoaded(isPluginOwned || owners.some((owner) => owner.type === 'plugin'));
-
-    // protected: true is safe to hardcode here (rather than threaded from the
-    // loaded field) -- sourcePluginId is only ever set when getSourceKind(field)
-    // === 'plugin', which itself requires attrs.protected === true on the real
-    // field (see getSourceKind), so the invariant holds by construction.
-    const isOrphanedRaw = useIsFieldOrphaned({attrs: {source_plugin_id: sourcePluginId, protected: true}});
-    const isOrphaned = pluginInventoryLoaded && isOrphanedRaw;
-
     useEffect(() => {
         if (!fieldId) {
             return undefined;
@@ -554,7 +535,7 @@ function AttributeDetails({disabled = false}: Props): JSX.Element {
                 const loadedDisplayName = (field.attrs?.display_name as string | undefined) || '';
                 originalDisplayNameRef.current = loadedDisplayName;
 
-                setSourcePluginId(getSourceKind(field) === 'plugin' ? (field.attrs?.source_plugin_id as string | undefined) : undefined);
+                setIsPluginOwned(getSourceKind(field) === 'plugin');
                 setDisplayName(loadedDisplayName);
                 setManualName(field.name);
                 setIsNameManuallyEdited(true);
@@ -700,7 +681,7 @@ function AttributeDetails({disabled = false}: Props): JSX.Element {
     // so it is the more specific reason to show.
     let appliesToLockedTooltip: string | undefined;
     if (isPluginOwned) {
-        appliesToLockedTooltip = formatMessage(isOrphaned ? messages.appliesToLockedPluginOrphanedTooltip : messages.appliesToLockedPluginTooltip);
+        appliesToLockedTooltip = formatMessage(messages.appliesToLockedPluginOrphanedTooltip);
     } else if (standaloneRowLocked) {
         appliesToLockedTooltip = formatMessage(messages.appliesToLockedSingleResourceTooltip);
     }
@@ -709,8 +690,7 @@ function AttributeDetails({disabled = false}: Props): JSX.Element {
 
     // An uninstalled plugin can't manage the Users field, so once every owner is one,
     // Remove unlocks, matching the Delete action in the attributes table.
-    const installedPluginIds = useInstalledPluginIds();
-    const ownersGone = pluginInventoryLoaded && allOwnersAreUninstalledPlugins(owners, installedPluginIds);
+    const ownersGone = allOwnersAreUninstalledPlugins(owners, NO_INSTALLED_PLUGIN_IDS);
     const userRemoveLocked = isOwned && !ownersGone;
     const ownedRemoveLockedTooltip = userRemoveLocked ? ownedLockedTooltip : undefined;
 
@@ -1407,21 +1387,18 @@ function AttributeDetails({disabled = false}: Props): JSX.Element {
     const selectableTypes = isEditMode ? ALL_TYPES.filter((descriptor) => descriptor.id !== 'graph') : ALL_TYPES;
 
     // Reason derived once, then looked up for both the tooltip and the
-    // aria-label below -- pluginOrphaned/plugin checked first: a plugin-owned
+    // aria-label below -- plugin checked first: a plugin-owned
     // field with zero applied resources has typeLockedByAppliesTo === false and
     // hasExternalSource === false, so it must not fall through to the
     // "applies to a resource" copy, which would be factually wrong when it
-    // applies to nothing. pluginOrphaned (not plain "plugin") whenever the
-    // field is also orphaned, so this tooltip doesn't contradict the
-    // "(no longer installed)" copy the Managed-by panel shows one card up.
+    // applies to nothing.
     // graph outranks externalSource/appliesTo because it is the only one of the
     // three the admin cannot undo: telling them to remove resources or unlink a
     // source would promise an unlock that never arrives. owned outranks graph
     // and the rest: an owned template always has a linked Users field, so a
     // lower-ranked reason would blame "applies to a resource" instead of the
     // integration that actually holds the attribute.
-    const typeLockReason = firstMatchingReason<'pluginOrphaned' | 'plugin' | 'owned' | 'graph' | 'externalSource' | 'appliesTo'>(
-        ['pluginOrphaned', isPluginOwned && isOrphaned],
+    const typeLockReason = firstMatchingReason<'plugin' | 'owned' | 'graph' | 'externalSource' | 'appliesTo'>(
         ['plugin', isPluginOwned],
         ['owned', isOwned],
         ['graph', typeLockedByGraph],
@@ -1675,10 +1652,8 @@ function AttributeDetails({disabled = false}: Props): JSX.Element {
                                             {(() => {
                                                 // Reason derived once, then looked up for both the aria-label
                                                 // and the tooltip below -- same priority reasoning as
-                                                // typeLockReason above, including preferring pluginOrphaned
-                                                // over plain "plugin" once the field is confirmed orphaned.
-                                                const nameLockReason = firstMatchingReason<'pluginOrphaned' | 'plugin' | 'owned' | 'appliesTo'>(
-                                                    ['pluginOrphaned', isPluginOwned && isOrphaned],
+                                                // typeLockReason above.
+                                                const nameLockReason = firstMatchingReason<'plugin' | 'owned' | 'appliesTo'>(
                                                     ['plugin', isPluginOwned],
                                                     ['owned', isOwned],
                                                     ['appliesTo', nameLockedByAppliesTo],
@@ -1793,19 +1768,10 @@ function AttributeDetails({disabled = false}: Props): JSX.Element {
                                 </span>
                                 <div className='AttributeDetails__fieldControl'>
                                     {optionsEditor}
-                                    {isPluginOwned ? (
-                                        <AttributePluginSource
-                                            pluginId={sourcePluginId!}
-                                            isOrphaned={isOrphaned}
-                                            pluginInventoryLoaded={pluginInventoryLoaded}
-                                        />
-                                    ) : (
+                                    {!isPluginOwned && (
                                         <>
                                             {isOwned && (
-                                                <AttributeOwnersSource
-                                                    owners={owners}
-                                                    pluginInventoryLoaded={pluginInventoryLoaded}
-                                                />
+                                                <AttributeOwnersSource owners={owners}/>
                                             )}
                                             {showsExternalSource && fieldType !== 'graph' && (
                                                 <AttributeExternalSource
@@ -1898,14 +1864,6 @@ const messages = defineMessages({
         id: 'admin.global_attributes.attribute_details.unique_name.locked_applies_to_tooltip',
         defaultMessage: 'Name cannot be changed while this attribute applies to a resource. Remove and save first.',
     },
-    nameLockedPluginAriaLabel: {
-        id: 'admin.global_attributes.attribute_details.unique_name.locked_plugin_aria_label',
-        defaultMessage: 'Edit unique name. Locked because this attribute is managed by a plugin.',
-    },
-    nameLockedPluginTooltip: {
-        id: 'admin.global_attributes.attribute_details.unique_name.locked_plugin_tooltip',
-        defaultMessage: 'Name cannot be changed — this attribute is managed by a plugin.',
-    },
     nameLockedOwnedAriaLabel: {
         id: 'admin.global_attributes.attribute_details.unique_name.locked_owned_aria_label',
         defaultMessage: 'Edit unique name. Locked because this attribute is managed by {owners}.',
@@ -1938,10 +1896,6 @@ const messages = defineMessages({
         id: 'admin.global_attributes.attribute_details.type.field_locked_applies_to_aria_label',
         defaultMessage: 'Type: {value}. Locked while this attribute applies to a resource.',
     },
-    typeFieldLockedPluginAriaLabel: {
-        id: 'admin.global_attributes.attribute_details.type.field_locked_plugin_aria_label',
-        defaultMessage: 'Type: {value}. Locked because this attribute is managed by a plugin.',
-    },
     typeFieldLockedOwnedAriaLabel: {
         id: 'admin.global_attributes.attribute_details.type.field_locked_owned_aria_label',
         defaultMessage: 'Type: {value}. Locked because this attribute is managed by {owners}.',
@@ -1962,10 +1916,6 @@ const messages = defineMessages({
         id: 'admin.global_attributes.attribute_details.type.locked_external_source_tooltip',
         defaultMessage: 'Type cannot be changed while this attribute is linked to an external source.',
     },
-    typeLockedPluginTooltip: {
-        id: 'admin.global_attributes.attribute_details.type.locked_plugin_tooltip',
-        defaultMessage: 'Type cannot be changed — this attribute is managed by a plugin.',
-    },
     typeLockedOwnedTooltip: {
         id: 'admin.global_attributes.attribute_details.type.locked_owned_tooltip',
         defaultMessage: 'Type cannot be changed — this attribute is managed by {owners}.',
@@ -1977,10 +1927,6 @@ const messages = defineMessages({
     typeLockedGraphTooltip: {
         id: 'admin.global_attributes.attribute_details.type.locked_graph_tooltip',
         defaultMessage: 'Type cannot be changed — a hierarchical attribute cannot be converted to another type. Create a new attribute of the type you need instead.',
-    },
-    appliesToLockedPluginTooltip: {
-        id: 'admin.global_attributes.attribute_details.applies_to.locked_plugin_tooltip',
-        defaultMessage: 'This resource cannot be changed — this attribute is managed by a plugin.',
     },
     appliesToLockedPluginOrphanedTooltip: {
         id: 'admin.global_attributes.attribute_details.applies_to.locked_plugin_orphaned_tooltip',
@@ -2022,18 +1968,16 @@ const messages = defineMessages({
 // One reason derived once (see typeLockReason above), looked up here for both
 // the tooltip and the aria-label -- a new lock reason becomes one entry in
 // this map instead of a fourth branch across two separate if/else chains.
-const TYPE_LOCK_MESSAGES: Record<'pluginOrphaned' | 'plugin' | 'owned' | 'graph' | 'externalSource' | 'appliesTo', {tooltip: MessageDescriptor; ariaLabel: MessageDescriptor}> = {
-    pluginOrphaned: {tooltip: messages.typeLockedPluginOrphanedTooltip, ariaLabel: messages.typeFieldLockedPluginOrphanedAriaLabel},
-    plugin: {tooltip: messages.typeLockedPluginTooltip, ariaLabel: messages.typeFieldLockedPluginAriaLabel},
+const TYPE_LOCK_MESSAGES: Record<'plugin' | 'owned' | 'graph' | 'externalSource' | 'appliesTo', {tooltip: MessageDescriptor; ariaLabel: MessageDescriptor}> = {
+    plugin: {tooltip: messages.typeLockedPluginOrphanedTooltip, ariaLabel: messages.typeFieldLockedPluginOrphanedAriaLabel},
     owned: {tooltip: messages.typeLockedOwnedTooltip, ariaLabel: messages.typeFieldLockedOwnedAriaLabel},
     graph: {tooltip: messages.typeLockedGraphTooltip, ariaLabel: messages.typeFieldLockedGraphAriaLabel},
     externalSource: {tooltip: messages.typeLockedExternalSourceTooltip, ariaLabel: messages.typeFieldLockedAriaLabel},
     appliesTo: {tooltip: messages.typeLockedAppliesToTooltip, ariaLabel: messages.typeFieldLockedAppliesToAriaLabel},
 };
 
-const NAME_LOCK_MESSAGES: Record<'pluginOrphaned' | 'plugin' | 'owned' | 'appliesTo', {tooltip: MessageDescriptor; ariaLabel: MessageDescriptor}> = {
-    pluginOrphaned: {tooltip: messages.nameLockedPluginOrphanedTooltip, ariaLabel: messages.nameLockedPluginOrphanedAriaLabel},
-    plugin: {tooltip: messages.nameLockedPluginTooltip, ariaLabel: messages.nameLockedPluginAriaLabel},
+const NAME_LOCK_MESSAGES: Record<'plugin' | 'owned' | 'appliesTo', {tooltip: MessageDescriptor; ariaLabel: MessageDescriptor}> = {
+    plugin: {tooltip: messages.nameLockedPluginOrphanedTooltip, ariaLabel: messages.nameLockedPluginOrphanedAriaLabel},
     owned: {tooltip: messages.nameLockedOwnedTooltip, ariaLabel: messages.nameLockedOwnedAriaLabel},
     appliesTo: {tooltip: messages.nameLockedAppliesToTooltip, ariaLabel: messages.nameLockedAppliesToAriaLabel},
 };

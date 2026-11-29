@@ -5,7 +5,7 @@ import {isHttpsUri, isHttpUri, isUri} from 'valid-url';
 
 import buildConfig from 'common/config/buildConfig';
 import {MAX_URL_LENGTH, WEBSOCKET_PROTOCOL_EQUIVALENTS} from 'common/constants';
-import {nonTeamUrlPaths, CALLS_PLUGIN_ID} from 'common/utils/constants';
+import {nonTeamUrlPaths} from 'common/utils/constants';
 
 export const getFormattedPathName = (pn: string) => (pn.endsWith('/') ? pn : `${pn}/`);
 export const parseURL = (inputURL: string | URL) => {
@@ -88,8 +88,6 @@ export const isHelpUrl = (serverURL: URL, inputURL: URL) => isUrlType('help', se
 export const isImageProxyUrl = (serverURL: URL, inputURL: URL) => isUrlType('api/v4/image', serverURL, inputURL);
 export const isPublicFilesUrl = (serverURL: URL, inputURL: URL) => isUrlType('files', serverURL, inputURL);
 export const isAdminUrl = (serverURL: URL, inputURL: URL) => isUrlType('admin_console', serverURL, inputURL);
-export const isPluginUrl = (serverURL: URL, inputURL: URL) => isUrlType('plugins', serverURL, inputURL);
-export const isChannelExportUrl = (serverURL: URL, inputURL: URL) => isUrlType('plugins/com.mattermost.plugin-channel-export/api/v1/export', serverURL, inputURL);
 export const isMagicLinkUrl = (serverURL: URL, inputURL: URL) => isUrlType('login/one_time_link', serverURL, inputURL);
 export const isManagedResource = (serverURL: URL, inputURL: URL) => [...buildConfig.managedResources].some((testPath) => isUrlType(testPath, serverURL, inputURL));
 export const isTeamUrl = (serverURL: URL, inputURL: URL, withApi?: boolean) => {
@@ -103,18 +101,6 @@ export const isTeamUrl = (serverURL: URL, inputURL: URL, withApi?: boolean) => {
         paths.push('api');
     }
     return !(paths.some((testPath) => isUrlType(testPath, serverURL, inputURL)));
-};
-
-export const isCallsPopOutURL = (serverURL: URL, inputURL: URL, callID: string) => {
-    const matches = inputURL.pathname.match(new RegExp(`^${escapeRegExp(getFormattedPathName(serverURL.pathname))}([A-Za-z0-9-_]+)/`, 'i'));
-    if (matches?.length !== 2) {
-        return false;
-    }
-
-    const teamName = matches[1];
-    const subPath = `${teamName}/${CALLS_PLUGIN_ID}/expanded/${callID}`;
-
-    return isUrlType(subPath, serverURL, inputURL);
 };
 
 /**
@@ -133,10 +119,4 @@ const equalUrlsIgnoringSubpath = (url1: URL, url2: URL, ignoreScheme?: boolean) 
         return url1.host.toLowerCase() === url2.host.toLowerCase();
     }
     return url1.origin.toLowerCase() === url2.origin.toLowerCase();
-};
-
-// RegExp string escaping function, as recommended by
-// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions#escaping
-const escapeRegExp = (s: string) => {
-    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // $& means the whole matched string
 };

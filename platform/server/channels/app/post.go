@@ -17,7 +17,6 @@ import (
 	"time"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
@@ -104,7 +103,7 @@ func (a *App) CreatePostMissingChannel(rctx request.CTX, post *model.Post, trigg
 
 // CreatePostMissingChannelWithFlags is the flags-aware variant of
 // CreatePostMissingChannel. Used by entry points that need to assert
-// integration authority (FromIncomingWebhook, FromPlugin) which the
+// integration authority (FromIncomingWebhook) which the
 // older two-bool signature can't express.
 func (a *App) CreatePostMissingChannelWithFlags(rctx request.CTX, post *model.Post, flags model.CreatePostFlags) (*model.Post, bool, *model.AppError) {
 	channel, err := a.Srv().Store().Channel().Get(post.ChannelId, true)
@@ -283,10 +282,6 @@ func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Chan
 		post.AddProp(model.PostPropsFromWebhook, "true")
 	}
 
-	if flags.FromPlugin {
-		post.AddProp(model.PostPropsFromPlugin, "true")
-	}
-
 	if flags.ForceNotification {
 		post.AddProp(model.PostPropsForceNotification, model.NewId())
 	}
@@ -413,18 +408,6 @@ func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Chan
 		}
 	}
 
-	pluginContext := pluginContext(rctx)
-
-	var willBePostedPluginIDs []string
-	if post.Type != model.PostTypeBurnOnRead {
-		newPost, deliveredIDs, guardErr := a.runGuardedMessageWillBePosted(rctx, post)
-		if guardErr != nil {
-			return nil, false, guardErr
-		}
-		post = newPost
-		willBePostedPluginIDs = deliveredIDs
-	}
-
 	// Pre-fill the CreateAt field for link previews to get the correct timestamp.
 	if post.CreateAt == 0 {
 		post.CreateAt = model.GetMillis()
@@ -453,10 +436,6 @@ func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Chan
 		}
 	}
 
-	// MessageWillBePosted ran before the post had an ID, so this is recorded here, now that
-	// rpost carries the one assigned by Save.
-	a.RecordPostDeliveryToPlugins(rctx, willBePostedPluginIDs, rpost)
-
 	// Update the mapping from pending post id to the actual post id, for any clients that
 	// might be duplicating requests.
 	if appErr := a.Srv().seenPendingPostIdsCache.SetWithExpiry(post.PendingPostId, rpost.Id, pendingPostIDsCacheTTL); appErr != nil {
@@ -479,26 +458,6 @@ func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Chan
 		if a.Metrics() != nil {
 			a.Metrics().IncrementPostFileAttachment(len(post.FileIds))
 		}
-	}
-
-	// We make a copy of the post for the plugin hook to avoid a race condition,
-	// and to remove the non-GOB-encodable Metadata from it.
-	// Skip plugin hooks for burn-on-read posts
-	if rpost.Type != model.PostTypeBurnOnRead {
-		pluginPost := rpost.ForPlugin()
-		trackPluginDelivery := a.deliveryTrackingEnabled()
-		a.Srv().Go(func() {
-			var pluginIDs []string
-			a.ch.RunMultiHook(func(hooks plugin.Hooks, manifest *model.Manifest) bool {
-				hooks.MessageHasBeenPosted(pluginContext, pluginPost)
-				if trackPluginDelivery && manifest != nil {
-					pluginIDs = append(pluginIDs, manifest.Id)
-				}
-				return true
-			}, plugin.MessageHasBeenPostedID)
-
-			a.RecordPostDeliveryToPlugins(rctx, pluginIDs, pluginPost)
-		})
 	}
 
 	// Normally, we would let the API layer call PreparePostForClient, but we do it here since it also needs
@@ -531,8 +490,6 @@ func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Chan
 			rctx.Logger().Warn("Failed to check if channel is enabled for auto-translation", mlog.String("channel_id", rpost.ChannelId), mlog.Err(atErr))
 		}
 	}
-
-	a.applyPostWillBeConsumedHook(rctx, &rpost)
 
 	if rpost.RootId != "" {
 		if appErr := a.ResolvePersistentNotification(rctx, parentPostList.Posts[post.RootId], rpost.UserId); appErr != nil {
@@ -750,7 +707,6 @@ func (a *App) FillInPostProps(rctx request.CTX, post *model.Post, channel *model
 //     which is a human SSO login)
 //   - flags.FromIncomingWebhook — set only by app.CreateWebhookPost and
 //     app.CreateCommandPost (trusted server entry points)
-//   - flags.FromPlugin        — set only by PluginAPI.CreatePost
 //
 // Do NOT add Session.IsUserAccessToken() here to "align" with IsIntegration():
 // that would re-open silent-post forgery for every PAT-holding human user.
@@ -761,7 +717,7 @@ func (a *App) isIntegrationPostAuthor(rctx request.CTX, user *model.User, flags 
 	if rctx.Session().IsOAuth {
 		return true
 	}
-	if flags.FromIncomingWebhook || flags.FromPlugin {
+	if flags.FromIncomingWebhook {
 		return true
 	}
 	return false
@@ -1114,14 +1070,6 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 		oldPost.RemoteId = new(*receivedUpdatedPost.RemoteId)
 	}
 
-	if newPost.Type != model.PostTypeBurnOnRead {
-		var appErr2 *model.AppError
-		newPost, appErr2 = a.runGuardedMessageWillBeUpdated(rctx, newPost, oldPost)
-		if appErr2 != nil {
-			return nil, false, appErr2
-		}
-	}
-
 	// Always use incoming metadata when provided, otherwise retain existing
 	if receivedUpdatedPost.Metadata != nil {
 		newPost.Metadata = receivedUpdatedPost.Metadata.Copy()
@@ -1141,25 +1089,6 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 		default:
 			return nil, false, model.NewAppError("UpdatePost", "app.post.update.app_error", nil, "", http.StatusInternalServerError).Wrap(nErr)
 		}
-	}
-
-	pCtx := pluginContext(rctx)
-	pluginOldPost := oldPost.ForPlugin()
-	pluginNewPost := newPost.ForPlugin()
-	if newPost.Type != model.PostTypeBurnOnRead {
-		trackPluginDelivery := a.deliveryTrackingEnabled()
-		a.Srv().Go(func() {
-			var pluginIDs []string
-			a.ch.RunMultiHook(func(hooks plugin.Hooks, manifest *model.Manifest) bool {
-				hooks.MessageHasBeenUpdated(pCtx, pluginNewPost, pluginOldPost)
-				if trackPluginDelivery && manifest != nil {
-					pluginIDs = append(pluginIDs, manifest.Id)
-				}
-				return true
-			}, plugin.MessageHasBeenUpdatedID)
-
-			a.RecordPostDeliveryToPlugins(rctx, pluginIDs, pluginNewPost)
-		})
 	}
 
 	rpost = a.PreparePostForClientWithEmbedsAndImages(rctx, rpost, &model.PreparePostForClientOpts{IsEditPost: true, IncludePriority: true})
@@ -1198,8 +1127,6 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 			rctx.Logger().Warn("Failed to check if channel is enabled for auto-translation", mlog.String("channel_id", rpost.ChannelId), mlog.Err(atErr))
 		}
 	}
-
-	a.applyPostWillBeConsumedHook(rctx, &rpost)
 
 	message := model.NewWebSocketEvent(model.WebsocketEventPostEdited, "", rpost.ChannelId, "", nil, "")
 	a.markPostDeliveryForBroadcast(rctx, message, rpost)
@@ -1501,8 +1428,6 @@ func (a *App) GetPostsPage(rctx request.CTX, options model.GetPostsOptions) (*mo
 		return nil, appErr
 	}
 
-	a.applyPostsWillBeConsumedHook(rctx, postList.Posts)
-
 	return postList, nil
 }
 
@@ -1534,8 +1459,6 @@ func (a *App) GetPostsForView(rctx request.CTX, options model.GetPostsOptions) (
 		return nil, appErr
 	}
 
-	a.applyPostsWillBeConsumedHook(rctx, postList.Posts)
-
 	return postList, nil
 }
 
@@ -1564,8 +1487,6 @@ func (a *App) GetPosts(rctx request.CTX, channelID string, offset int, limit int
 	if appErr = a.filterInaccessiblePosts(postList, filterPostOptions{}); appErr != nil {
 		return nil, appErr
 	}
-
-	a.applyPostsWillBeConsumedHook(rctx, postList.Posts)
 
 	return postList, nil
 }
@@ -1662,8 +1583,6 @@ func (a *App) GetPostsSince(rctx request.CTX, options model.GetPostsSinceOptions
 	if appErr != nil {
 		return nil, appErr
 	}
-
-	a.applyPostsWillBeConsumedHook(rctx, postList.Posts)
 
 	return postList, nil
 }
@@ -1769,8 +1688,6 @@ func (a *App) GetSinglePost(rctx request.CTX, postID string, includeDeleted bool
 	}
 	post = filtered[0]
 
-	a.applyPostWillBeConsumedHook(rctx, &post)
-
 	return post, nil
 }
 
@@ -1811,8 +1728,6 @@ func (a *App) GetPostThread(rctx request.CTX, postID string, opts model.GetPosts
 		return nil, appErr
 	}
 
-	a.applyPostsWillBeConsumedHook(rctx, posts.Posts)
-
 	return posts, nil
 }
 
@@ -1836,8 +1751,6 @@ func (a *App) GetFlaggedPosts(rctx request.CTX, userID string, offset int, limit
 	if appErr = a.filterSuppressedMembershipPosts(rctx, postList); appErr != nil {
 		return nil, appErr
 	}
-
-	a.applyPostsWillBeConsumedHook(rctx, postList.Posts)
 
 	return postList, nil
 }
@@ -1863,8 +1776,6 @@ func (a *App) GetFlaggedPostsForTeam(rctx request.CTX, userID, teamID string, of
 		return nil, appErr
 	}
 
-	a.applyPostsWillBeConsumedHook(rctx, postList.Posts)
-
 	return postList, nil
 }
 
@@ -1888,8 +1799,6 @@ func (a *App) GetFlaggedPostsForChannel(rctx request.CTX, userID, channelID stri
 	if appErr = a.filterSuppressedMembershipPosts(rctx, postList); appErr != nil {
 		return nil, appErr
 	}
-
-	a.applyPostsWillBeConsumedHook(rctx, postList.Posts)
 
 	return postList, nil
 }
@@ -1937,8 +1846,6 @@ func (a *App) GetPermalinkPost(rctx request.CTX, postID string, userID string) (
 		return nil, appErr
 	}
 
-	a.applyPostsWillBeConsumedHook(rctx, list.Posts)
-
 	return list, nil
 }
 
@@ -1978,8 +1885,6 @@ func (a *App) GetPostsBeforePost(rctx request.CTX, options model.GetPostsOptions
 		return nil, appErr
 	}
 
-	a.applyPostsWillBeConsumedHook(rctx, postList.Posts)
-
 	return postList, nil
 }
 
@@ -2018,8 +1923,6 @@ func (a *App) GetPostsAfterPost(rctx request.CTX, options model.GetPostsOptions)
 	if appErr := a.filterInaccessiblePosts(postList, filterOptions); appErr != nil {
 		return nil, appErr
 	}
-
-	a.applyPostsWillBeConsumedHook(rctx, postList.Posts)
 
 	return postList, nil
 }
@@ -2068,8 +1971,6 @@ func (a *App) GetPostsAroundPost(rctx request.CTX, before bool, options model.Ge
 		return nil, appErr
 	}
 
-	a.applyPostsWillBeConsumedHook(rctx, postList.Posts)
-
 	return postList, nil
 }
 
@@ -2078,8 +1979,6 @@ func (a *App) GetPostAfterTime(rctx request.CTX, channelID string, time int64, c
 	if err != nil {
 		return nil, model.NewAppError("GetPostAfterTime", "app.post.get_post_after_time.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
-
-	a.applyPostWillBeConsumedHook(rctx, &post)
 
 	return post, nil
 }
@@ -3327,91 +3226,6 @@ func (a *App) GetPostInfo(rctx request.CTX, postID string, channel *model.Channe
 	return &info, nil
 }
 
-func (a *App) applyPostsWillBeConsumedHook(rctx request.CTX, posts map[string]*model.Post) {
-	env := a.GetPluginsEnvironment()
-	if env == nil || (!env.HasPluginImplementing(plugin.MessagesWillBeConsumedID) && !env.HasPluginImplementing(plugin.MessagesWillBeConsumedWithContextID)) {
-		return
-	}
-
-	metadataByPostID := make(map[string]*model.PostMetadata, len(posts))
-	postsSlice := make([]*model.Post, 0, len(posts))
-	rebuildPostsSlice := func() {
-		postsSlice = postsSlice[:0]
-		for postID, post := range posts {
-			if _, ok := metadataByPostID[postID]; !ok {
-				continue
-			}
-			postsSlice = append(postsSlice, post.ForPlugin())
-		}
-	}
-	for postID, post := range posts {
-		if post.Type == model.PostTypeBurnOnRead {
-			continue
-		}
-		metadataByPostID[postID] = post.Metadata
-	}
-	if len(metadataByPostID) == 0 {
-		return
-	}
-	rebuildPostsSlice()
-
-	applyReplacements := func(postReplacements []*model.Post) {
-		for _, postReplacement := range postReplacements {
-			if postReplacement == nil {
-				continue
-			}
-			// if the plugin returned a post with a new id, ignore it.
-			metadata, ok := metadataByPostID[postReplacement.Id]
-			if !ok {
-				continue
-			}
-			postReplacement.Metadata = metadata
-			posts[postReplacement.Id] = postReplacement
-		}
-		rebuildPostsSlice()
-	}
-
-	// RunMultiHook only invokes plugins that implement the hook, so the callback firing is
-	// itself the evidence that the plugin received the post content.
-	trackPluginDelivery := a.deliveryTrackingEnabled()
-	consumerIDs := make(map[string]struct{})
-
-	a.ch.RunMultiHook(func(hooks plugin.Hooks, manifest *model.Manifest) bool {
-		postReplacements := hooks.MessagesWillBeConsumed(postsSlice)
-		applyReplacements(postReplacements)
-		if trackPluginDelivery && manifest != nil {
-			consumerIDs[manifest.Id] = struct{}{}
-		}
-		return true
-	}, plugin.MessagesWillBeConsumedID)
-
-	pluginContext := pluginContext(rctx)
-	a.ch.RunMultiHook(func(hooks plugin.Hooks, manifest *model.Manifest) bool {
-		postReplacements := hooks.MessagesWillBeConsumedWithContext(pluginContext, postsSlice)
-		applyReplacements(postReplacements)
-		if trackPluginDelivery && manifest != nil {
-			consumerIDs[manifest.Id] = struct{}{}
-		}
-		return true
-	}, plugin.MessagesWillBeConsumedWithContextID)
-
-	if len(consumerIDs) > 0 {
-		consumedPosts := make([]*model.Post, 0, len(posts))
-		for _, post := range posts {
-			consumedPosts = append(consumedPosts, post)
-		}
-		for pluginID := range consumerIDs {
-			a.RecordPostsDeliveryToPlugin(rctx, pluginID, consumedPosts)
-		}
-	}
-}
-
-func (a *App) applyPostWillBeConsumedHook(rctx request.CTX, post **model.Post) {
-	posts := map[string]*model.Post{(*post).Id: *post}
-	a.applyPostsWillBeConsumedHook(rctx, posts)
-	*post = posts[(*post).Id]
-}
-
 func makePostLink(siteURL, teamName, postID string) string {
 	return fmt.Sprintf("%s/%s/pl/%s", siteURL, teamName, postID)
 }
@@ -3765,22 +3579,6 @@ func (a *App) CleanUpAfterPostDeletion(rctx request.CTX, post *model.Post, delet
 		a.deleteFlaggedPosts(rctx, post.Id)
 	})
 
-	pluginPost := post.ForPlugin()
-	pluginContext := pluginContext(rctx)
-	trackPluginDelivery := a.deliveryTrackingEnabled()
-	a.Srv().Go(func() {
-		var pluginIDs []string
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, manifest *model.Manifest) bool {
-			hooks.MessageHasBeenDeleted(pluginContext, pluginPost)
-			if trackPluginDelivery && manifest != nil {
-				pluginIDs = append(pluginIDs, manifest.Id)
-			}
-			return true
-		}, plugin.MessageHasBeenDeletedID)
-
-		a.RecordPostDeliveryToPlugins(rctx, pluginIDs, pluginPost)
-	})
-
 	a.Srv().Go(func() {
 		if err = a.RemoveNotifications(rctx, post, channel); err != nil {
 			rctx.Logger().Error("DeletePost failed to delete notification", mlog.Err(err))
@@ -3831,279 +3629,6 @@ func (a *App) SendTestMessage(rctx request.CTX, userID string) (*model.Post, *mo
 	}
 
 	return post, nil
-}
-
-// rewriteResponseJSONSchema is the structured output schema for the LLM rewrite response.
-// Defined at package level to avoid re-allocating on every call.
-var rewriteResponseJSONSchema = map[string]any{
-	"type": "object",
-	"properties": map[string]any{
-		"rewritten_text": map[string]any{
-			"type":        "string",
-			"description": "The rewritten version of the message",
-		},
-	},
-	"required":             []any{"rewritten_text"},
-	"additionalProperties": false,
-}
-
-// RewriteMessage rewrites a message using AI based on the specified action
-func (a *App) RewriteMessage(
-	rctx request.CTX,
-	agentID string,
-	message string,
-	action model.RewriteAction,
-	customPrompt string,
-	rootID string,
-) (*model.RewriteResponse, *model.AppError) {
-	// Build thread context if rootID is provided
-	var threadContext string
-	if rootID != "" {
-		context, appErr := a.buildThreadContextForRewrite(rctx, rootID)
-		if appErr != nil {
-			return nil, appErr
-		}
-		threadContext = context
-	}
-
-	userPrompt := getRewritePromptForAction(action, message, customPrompt, threadContext)
-	if userPrompt == "" {
-		return nil, model.NewAppError("RewriteMessage", "app.post.rewrite.invalid_action", nil, fmt.Sprintf("invalid action: %s", action), 400)
-	}
-
-	userLocale := ""
-	if session := rctx.Session(); session != nil && session.UserId != "" {
-		user, appErr := a.GetUser(rctx, session.UserId)
-		if appErr == nil {
-			userLocale = user.Locale
-		} else {
-			rctx.Logger().Warn("Failed to get user for rewrite locale", mlog.Err(appErr), mlog.String("user_id", session.UserId))
-		}
-	}
-
-	systemPrompt := buildRewriteSystemPrompt(userLocale)
-
-	sessionUserID := ""
-	if session := rctx.Session(); session != nil {
-		sessionUserID = session.UserId
-	}
-
-	completionRequest := BridgeCompletionRequest{
-		Operation:       BridgeOperationRewrite,
-		ClientOperation: "message_rewrite",
-		Messages: []BridgeMessage{
-			{Role: "system", Message: systemPrompt},
-			{Role: "user", Message: userPrompt},
-		},
-		JSONOutputFormat: rewriteResponseJSONSchema,
-		OperationSubType: normalizeRewriteAction(action),
-		UserID:           sessionUserID,
-	}
-
-	completion, err := a.ch.agentsBridge.AgentCompletion(sessionUserID, agentID, completionRequest)
-	if err != nil {
-		return nil, model.NewAppError("RewriteMessage", "app.post.rewrite.agent_call_failed", nil, err.Error(), 500)
-	}
-
-	var response model.RewriteResponse
-	if err := json.Unmarshal([]byte(completion), &response); err != nil {
-		return nil, model.NewAppError("RewriteMessage", "app.post.rewrite.parse_response_failed", nil, err.Error(), 500)
-	}
-
-	if response.RewrittenText == "" {
-		return nil, model.NewAppError("RewriteMessage", "app.post.rewrite.empty_response", nil, "", 500)
-	}
-
-	return &response, nil
-}
-
-// buildThreadContextForRewrite builds context from root post + last 10 posts in the thread
-func (a *App) buildThreadContextForRewrite(rctx request.CTX, rootID string) (string, *model.AppError) {
-	const maxContextPosts = 10
-
-	anchorPost, appErr, _ := a.GetPostIfAuthorized(rctx, rootID, rctx.Session(), false)
-	if appErr != nil {
-		return "", appErr
-	}
-	threadRootID := anchorPost.RootId
-	if threadRootID == "" {
-		threadRootID = anchorPost.Id
-	}
-
-	// Get the thread posts (only after confirming the session may read the anchor post's channel)
-	postList, appErr := a.GetPostThread(rctx, anchorPost.Id, model.GetPostsOptions{}, rctx.Session().UserId)
-	if appErr != nil {
-		return "", appErr
-	}
-
-	if postList == nil || len(postList.Posts) == 0 {
-		return "", nil
-	}
-
-	// Get root post
-	rootPost, ok := postList.Posts[threadRootID]
-	if !ok {
-		return "", nil
-	}
-
-	// Skip if root post is a system post or deleted
-	if strings.HasPrefix(rootPost.Type, model.PostSystemMessagePrefix) || rootPost.DeleteAt > 0 {
-		return "", nil
-	}
-
-	// Collect reply posts, filtering out system posts and deleted posts
-	var replies []*model.Post
-	for _, postID := range postList.Order {
-		if postID == threadRootID {
-			continue // Skip root post
-		}
-		post, ok := postList.Posts[postID]
-		if !ok {
-			continue
-		}
-		// Skip system posts
-		if strings.HasPrefix(post.Type, model.PostSystemMessagePrefix) {
-			continue
-		}
-		// Skip deleted posts
-		if post.DeleteAt > 0 {
-			continue
-		}
-		replies = append(replies, post)
-	}
-
-	// Get last maxContextPosts replies
-	var contextReplies []*model.Post
-	startIdx := 0
-	if len(replies) > maxContextPosts {
-		startIdx = len(replies) - maxContextPosts
-	}
-	contextReplies = replies[startIdx:]
-
-	// Get user profiles for all posts in context
-	userIDs := []string{rootPost.UserId}
-	for _, reply := range contextReplies {
-		userIDs = append(userIDs, reply.UserId)
-	}
-	slices.Sort(userIDs)
-	userIDs = slices.Compact(userIDs)
-
-	users, appErr := a.GetUsersByIds(rctx, userIDs, &store.UserGetByIdsOpts{})
-	if appErr != nil {
-		return "", appErr
-	}
-
-	userMap := make(map[string]string, len(users))
-	for _, user := range users {
-		userMap[user.Id] = user.Username
-	}
-
-	// Build context string
-	var contextBuilder strings.Builder
-	contextBuilder.WriteString("Thread context:\n")
-
-	rootUsername := userMap[rootPost.UserId]
-	if rootUsername == "" {
-		rootUsername = "Unknown"
-	}
-	contextBuilder.WriteString(fmt.Sprintf("Root post (%s): %s\n", rootUsername, rootPost.Message))
-
-	if len(contextReplies) > 0 {
-		contextBuilder.WriteString("\nRecent replies:\n")
-		for _, reply := range contextReplies {
-			username := userMap[reply.UserId]
-			if username == "" {
-				username = "Unknown"
-			}
-			contextBuilder.WriteString(fmt.Sprintf("- %s: %s\n", username, reply.Message))
-		}
-	}
-
-	return contextBuilder.String(), nil
-}
-
-// normalizeRewriteAction maps a RewriteAction to a known subtype string for
-// operation tracking. Unknown actions are mapped to "unknown".
-func normalizeRewriteAction(action model.RewriteAction) string {
-	switch action {
-	case model.RewriteActionCustom,
-		model.RewriteActionShorten,
-		model.RewriteActionElaborate,
-		model.RewriteActionImproveWriting,
-		model.RewriteActionFixSpelling,
-		model.RewriteActionSimplify,
-		model.RewriteActionSummarize:
-		return string(action)
-	default:
-		return "unknown"
-	}
-}
-
-// getRewritePromptForAction returns the appropriate prompt and system prompt for the given rewrite action
-func getRewritePromptForAction(action model.RewriteAction, message string, customPrompt string, threadContext string) string {
-	var actionPrompt string
-
-	if message == "" {
-		actionPrompt = fmt.Sprintf(`Write according to these instructions: %s`, customPrompt)
-	} else {
-		switch action {
-		case model.RewriteActionCustom:
-			actionPrompt = fmt.Sprintf(`%s
-
-%s`, customPrompt, message)
-
-		case model.RewriteActionShorten:
-			actionPrompt = fmt.Sprintf(`Make this up to 2 to 3 times shorter: %s`, message)
-
-		case model.RewriteActionElaborate:
-			actionPrompt = fmt.Sprintf(`Make this up to 2 to 3 times longer, using Markdown if necessary: %s`, message)
-
-		case model.RewriteActionImproveWriting:
-			actionPrompt = fmt.Sprintf(`Improve this writing, using Markdown if necessary: %s`, message)
-
-		case model.RewriteActionFixSpelling:
-			actionPrompt = fmt.Sprintf(`Fix spelling and grammar: %s`, message)
-
-		case model.RewriteActionSimplify:
-			actionPrompt = fmt.Sprintf(`Simplify this: %s`, message)
-
-		case model.RewriteActionSummarize:
-			actionPrompt = fmt.Sprintf(`Summarize this, using Markdown if necessary: %s`, message)
-
-		default:
-			// Invalid action - return empty string to trigger validation error
-			return ""
-		}
-	}
-
-	// If no action prompt was generated, return empty string
-	if actionPrompt == "" {
-		return ""
-	}
-
-	// Build final prompt with thread context if available
-	if threadContext != "" {
-		var promptBuilder strings.Builder
-		promptBuilder.WriteString("=== THREAD CONTEXT (for reference only) ===\n")
-		promptBuilder.WriteString(threadContext)
-		promptBuilder.WriteString("\n\n=== REWRITE TASK ===\n")
-		promptBuilder.WriteString(actionPrompt)
-		promptBuilder.WriteString("\n\nRewrite the message considering the thread context above.")
-		return promptBuilder.String()
-	}
-
-	return actionPrompt
-}
-
-func buildRewriteSystemPrompt(userLocale string) string {
-	locale := strings.TrimSpace(userLocale)
-	if locale == "" {
-		return model.RewriteSystemPrompt
-	}
-
-	return fmt.Sprintf(`%s
-
-User locale: %s. Preserve locale-specific spelling, grammar, and formatting. Keep locale identifiers (like %s) unchanged. Do not translate between locales.`, model.RewriteSystemPrompt, locale, locale)
 }
 
 // RevealPost reveals a burn-on-read post for a specific user, creating a read receipt

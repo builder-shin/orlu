@@ -51,7 +51,7 @@ export function fetchUser(userId: string): ActionFuncAsync {
 ## Conventions & Best Practices
 - **Response Structure**: Async actions return `{data}` on success or `{error}` on failure (see `webapp/STYLE_GUIDE.md → Redux & Data Fetching`).
 - **Actions Only**: Call `Client4` only inside actions; components should dispatch actions, never hit APIs directly.
-- **Helpers**: Extract reusable async logic into helpers (`hooks.ts`, `apps.ts`) rather than duplicating inside multiple actions.
+- **Helpers**: Extract reusable async logic into helpers rather than duplicating inside multiple actions.
 - **Entity Data**: When adding new entity data, first wire it through `channels/src/packages/mattermost-redux`, then consume selectors here.
 
 ## Error & Logging Requirements

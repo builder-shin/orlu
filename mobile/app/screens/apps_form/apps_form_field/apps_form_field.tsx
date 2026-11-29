@@ -246,7 +246,7 @@ const AppsFormFieldComponent = React.memo(({
                     textContentType={field.subtype === 'password' ? 'oneTimeCode' : undefined}
                     disabled={Boolean(field.readonly)}
                     testID={testID}
-                    location={Screens.APPS_FORM}
+                    location={Screens.DIALOG_ROUTER}
                 />
             );
         }
@@ -270,7 +270,7 @@ const AppsFormFieldComponent = React.memo(({
                     disabled={field.readonly}
                     isMultiselect={field.multiselect}
                     testID={testID}
-                    location={Screens.APPS_FORM}
+                    location={Screens.DIALOG_ROUTER}
                 />
             );
         }
@@ -286,7 +286,7 @@ const AppsFormFieldComponent = React.memo(({
                     onChange={handleChange}
                     disabled={field.readonly}
                     testID={testID}
-                    location={Screens.APPS_FORM}
+                    location={Screens.DIALOG_ROUTER}
                 />
             );
         }
@@ -300,7 +300,7 @@ const AppsFormFieldComponent = React.memo(({
                     onChange={handleChange}
                     testID={testID}
                     value={value as string}
-                    location={Screens.APPS_FORM}
+                    location={Screens.DIALOG_ROUTER}
                 />
             );
         }
@@ -316,7 +316,7 @@ const AppsFormFieldComponent = React.memo(({
                     <Markdown
                         value={field.description}
                         disableAtMentions={true}
-                        location={Screens.APPS_FORM}
+                        location={Screens.DIALOG_ROUTER}
                         baseTextStyle={style.markdownFieldText}
                         theme={theme}
                     />

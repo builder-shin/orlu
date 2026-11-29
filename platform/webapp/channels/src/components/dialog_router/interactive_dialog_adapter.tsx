@@ -437,7 +437,7 @@ class InteractiveDialogAdapter extends React.PureComponent<Props> {
             return {
                 error: {
                     type: 'error' as const,
-                    text: 'Invalid lookup URL: must be HTTPS URL or /plugins/ path',
+                    text: 'Invalid lookup URL: must be HTTPS URL',
                 },
             };
         }
@@ -554,7 +554,7 @@ class InteractiveDialogAdapter extends React.PureComponent<Props> {
             // does not permanently contaminate this.accumulatedValues
             const refreshPayload = {...this.accumulatedValues};
 
-            // Include the changed field name in the submission so the plugin
+            // Include the changed field name in the submission so the integration
             // knows which field triggered the refresh
             if (call.selected_field) {
                 refreshPayload.selected_field = call.selected_field;
@@ -651,15 +651,6 @@ class InteractiveDialogAdapter extends React.PureComponent<Props> {
             } catch {
                 return false;
             }
-        }
-
-        // Only allow plugin paths that start with /plugins/
-        if (url.startsWith('/plugins/')) {
-            // Additional validation for plugin paths - ensure no path traversal
-            if (url.includes('..') || url.includes('//')) {
-                return false;
-            }
-            return true;
         }
 
         return false;

@@ -281,10 +281,6 @@ else
 	docker volume rm mattermost-server_postgres-14-data || true
 endif
 
-.PHONY: plugin-checker
-plugin-checker: setup-go-work
-	$(GO) run $(GOFLAGS) ./public/plugin/checker
-
 .PHONY: prepackaged-binaries
 prepackaged-binaries: ## Populate the prepackaged-binaries to the bin directory
 ifeq ($(shell test -f bin/mmctl && printf "yes"),yes)
@@ -363,10 +359,6 @@ filestore-mocks: setup-go-work install-mockery ## Creates mock files.
 ldap-mocks: setup-go-work install-mockery ## Creates mock files for ldap.
 	$(GOBIN)/mockery --dir $(BUILD_ENTERPRISE_DIR)/ldap --all --inpackage --note 'Regenerate this file using `make ldap-mocks`.'
 
-.PHONY: plugin-mocks
-plugin-mocks: setup-go-work install-mockery ## Creates mock files for plugins.
-	$(GOBIN)/mockery --config public/plugin/.mockery.yaml
-
 .PHONY: einterfaces-mocks
 einterfaces-mocks: setup-go-work install-mockery ## Creates mock files for einterfaces.
 	$(GOBIN)/mockery --config einterfaces/.mockery.yaml
@@ -399,10 +391,6 @@ install-mockgen:
 mmctl-mocks: setup-go-work install-mockgen ## Creates mocks for mmctl
 	$(GOBIN)/mockgen -destination=cmd/mmctl/mocks/client_mock.go -copyright_file=cmd/mmctl/mocks/copyright.txt -package=mocks github.com/mattermost/mattermost/server/v8/cmd/mmctl/client Client
 
-.PHONY: pluginapi
-pluginapi: setup-go-work ## Generates api and hooks glue code for plugins
-	cd ./public && $(GO) generate $(GOFLAGS) ./plugin
-
 .PHONY: default-roles-permissions
 default-roles-permissions: setup-go-work start-docker ## Generates the Cypress and Playwright default_roles_permissions files from a live database.
 	$(GO) run $(GOFLAGS) ./scripts/default_permissions_generator \
@@ -415,10 +403,10 @@ default-feature-flags: setup-go-work ## Generates the Playwright default_feature
 		-out ../e2e-tests/playwright/lib/src/server/default_feature_flags.ts
 
 .PHONY: mocks
-mocks: store-mocks filestore-mocks ldap-mocks plugin-mocks einterfaces-mocks searchengine-mocks sharedchannel-mocks misc-mocks email-mocks platform-mocks mmctl-mocks mocks-public cache-mocks
+mocks: store-mocks filestore-mocks ldap-mocks einterfaces-mocks searchengine-mocks sharedchannel-mocks misc-mocks email-mocks platform-mocks mmctl-mocks mocks-public cache-mocks
 
 .PHONY: layers
-layers: store-layers pluginapi
+layers: store-layers
 
 .PHONY: generated
 generated: mocks layers gen-serialized migrations-extract build-templates mmctl-docs modules-tidy default-roles-permissions default-feature-flags ## Regenerate every committed generated asset checked by the check-generated CI job.
@@ -455,7 +443,7 @@ check-go-fix: setup-go-work ## Check if go fix would modify any files.
 	$(GO) fix -diff ./...
 
 .PHONY: check-style
-check-style: plugin-checker vet golangci-lint check-go-fix ## Runs style/lint checks
+check-style: vet golangci-lint check-go-fix ## Runs style/lint checks
 
 .PHONY: gotestsum
 gotestsum:

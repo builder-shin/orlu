@@ -1,7 +1,6 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Caption} from '@mattermost/calls/lib/types';
 import type {PanGesture, TapGesture} from 'react-native-gesture-handler';
 import type {SharedValue} from 'react-native-reanimated';
 
@@ -33,7 +32,7 @@ export type GalleryItemType = {
     authorId?: string;
     size?: number;
     postId?: string;
-    postProps?: Record<string, unknown> & {captions?: Caption[]};
+    postProps?: Record<string, unknown>;
     cacheKey: string;
 };
 

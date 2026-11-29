@@ -1,20 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {AppCallResponseType, AppExpandLevel, AppFieldType} from '@mattermost/types/apps';
-
-export const AppBindingLocations = {
-    POST_MENU_ITEM: '/post_menu',
-    CHANNEL_HEADER_ICON: '/channel_header',
-    APP_BAR: '/app_bar',
-    COMMAND: '/command',
-    IN_POST: '/in_post',
-    MARKETPLACE: '/marketplace',
-};
-
-export const AppBindingPresentations = {
-    MODAL: 'modal',
-};
+import type {AppCallResponseType, AppFieldType} from '@mattermost/types/apps';
 
 export const AppCallResponseTypes: {[name: string]: AppCallResponseType} = {
     OK: 'ok',
@@ -22,13 +9,6 @@ export const AppCallResponseTypes: {[name: string]: AppCallResponseType} = {
     FORM: 'form',
     CALL: 'call',
     NAVIGATE: 'navigate',
-};
-
-export const AppExpandLevels: {[name: string]: AppExpandLevel} = {
-    EXPAND_DEFAULT: '',
-    EXPAND_NONE: 'none',
-    EXPAND_ALL: 'all',
-    EXPAND_SUMMARY: 'summary',
 };
 
 export const AppFieldTypes: {[name: string]: AppFieldType} = {

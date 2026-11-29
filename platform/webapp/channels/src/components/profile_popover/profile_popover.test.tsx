@@ -6,7 +6,6 @@ import {screen} from '@testing-library/react';
 import React from 'react';
 import type {ComponentProps} from 'react';
 
-import type {UserProfile} from '@mattermost/types/users';
 import {CustomStatusDuration} from '@mattermost/types/users';
 import type {DeepPartial} from '@mattermost/types/utilities';
 
@@ -24,7 +23,6 @@ import ProfilePopover from './profile_popover';
 jest.mock('@mattermost/client', () => ({
     ...jest.requireActual('@mattermost/client'),
     Client4: class MockClient4 extends jest.requireActual('@mattermost/client').Client4 {
-        getCallsChannelState = jest.fn();
         getUserCustomProfileAttributesValues = jest.fn();
     },
 }));
@@ -51,7 +49,6 @@ jest.mock('./profile_popover_other_user_row', () => {
 
     // Import the real ProfilePopoverAddToChannel component
     const RealProfilePopoverAddToChannel = jest.requireActual('./profile_popover_add_to_channel').default;
-    const RealProfilePopoverCallButtonWrapper = jest.requireActual('./profile_popover_call_button_wrapper').default;
 
     return function MockProfilePopoverOtherUserRow(props: ComponentProps<any>) {
         // For the test cases, we'll simulate what would happen with a remote user
@@ -78,12 +75,6 @@ jest.mock('./profile_popover_other_user_row', () => {
                             returnFocus={props.returnFocus}
                             user={props.user}
                             hide={props.hide}
-                        />
-                        <RealProfilePopoverCallButtonWrapper
-                            currentUserId={props.currentUserId}
-                            fullname={props.fullname}
-                            userId={props.user.id}
-                            username={props.user.username}
                         />
                     </div>
                 </div>
@@ -112,12 +103,6 @@ jest.mock('./profile_popover_other_user_row', () => {
                         user={props.user}
                         hide={props.hide}
                     />
-                    <RealProfilePopoverCallButtonWrapper
-                        currentUserId={props.currentUserId}
-                        fullname={props.fullname}
-                        userId={props.user.id}
-                        username={props.user.username}
-                    />
                 </div>
             </div>
         );
@@ -126,15 +111,6 @@ jest.mock('./profile_popover_other_user_row', () => {
 
 type Props = ComponentProps<typeof ProfilePopover>;
 
-function renderWithPluginReducers(
-    c: Parameters<typeof renderWithContext>[0],
-    s: Parameters<typeof renderWithContext>[1],
-    o?: Parameters<typeof renderWithContext>[2],
-): ReturnType<typeof renderWithContext> {
-    const options = o || {};
-    options.pluginReducers = ['plugins-com.mattermost.calls'];
-    return renderWithContext(c, s, options);
-}
 function getBasePropsAndState(): [Props, DeepPartial<GlobalState>] {
     const user = TestHelper.getUserMock({
         id: 'user1',
@@ -233,24 +209,6 @@ function getBasePropsAndState(): [Props, DeepPartial<GlobalState>] {
                 windowSize: '',
             },
         },
-        plugins: {
-            components: {
-                CallButton: [{}],
-            },
-            plugins: {
-                'com.mattermost.calls': {
-                    version: '0.4.2',
-                },
-            },
-        },
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        'plugins-com.mattermost.calls': {
-            sessions: {},
-            callsConfig: {
-                DefaultEnabled: true,
-            },
-        },
     };
     const props: Props = {
         src: 'src',
@@ -282,8 +240,6 @@ function setUpAttributes(state: DeepPartial<GlobalState>) {
 }
 
 describe('components/ProfilePopover', () => {
-    (Client4.getCallsChannelState as jest.Mock).mockImplementation(async () => ({enabled: true}));
-
     test('should correctly handle remote users based on connection status', async () => {
         // Test 1: Verify shared user is shown for any remote user
         {
@@ -294,7 +250,7 @@ describe('components/ProfilePopover', () => {
                 ExperimentalSharedChannels: 'true',
             };
 
-            const {unmount} = renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+            const {unmount} = renderWithContext(<ProfilePopover {...props}/>, initialState);
             expect(await screen.findByLabelText('shared user')).toBeInTheDocument();
             unmount();
         }
@@ -322,7 +278,7 @@ describe('components/ProfilePopover', () => {
                 },
             };
 
-            const {unmount} = renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+            const {unmount} = renderWithContext(<ProfilePopover {...props}/>, initialState);
 
             // Ensure the Message button is enabled
             const messageButton = await screen.findByText('Message');
@@ -353,7 +309,7 @@ describe('components/ProfilePopover', () => {
                 },
             };
 
-            renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+            renderWithContext(<ProfilePopover {...props}/>, initialState);
 
             // Wait for the component to load
             await screen.findByText('user');
@@ -370,7 +326,7 @@ describe('components/ProfilePopover', () => {
         initialState.entities!.users!.profiles!.user1!.is_bot = true;
         initialState.entities!.users!.profiles!.user1!.bot_description = 'bot description';
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
         expect(await screen.findByText('bot description')).toBeInTheDocument();
         expect(screen.getByText('BOT')).toBeInTheDocument();
     });
@@ -378,7 +334,7 @@ describe('components/ProfilePopover', () => {
     test('should show add-to-channel option if in a team', async () => {
         const [props, initialState] = getBasePropsAndState();
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
         expect(await screen.findByLabelText('Add to a Channel')).toBeInTheDocument();
     });
 
@@ -386,66 +342,25 @@ describe('components/ProfilePopover', () => {
         const [props, initialState] = getBasePropsAndState();
         initialState.entities!.teams!.membersInTeam!.currentTeam = {};
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
-        // Use find to wait for the first re-render because of the calls fetch
+        // Use find to wait for the first re-render because of the membership fetch
         await screen.findByText('user');
 
         expect(await screen.queryByLabelText('Add to a Channel dialog')).not.toBeInTheDocument();
     });
 
-    test('should match props passed into PopoverUserAttributes Pluggable component', async () => {
-        const [props, initialState] = getBasePropsAndState();
-        const mockPluginComponent: React.ComponentType<{
-            hide?: Props['hide'];
-            status: string | null;
-            user: UserProfile;
-            fromWebhook?: boolean;
-            theme?: any;
-            webSocketClient?: any;
-        }> = ({hide, status, user}) => {
-            hide?.();
-            return (<span>{`${status} ${user.id}`}</span>);
-        };
-
-        initialState.plugins!.components!.PopoverUserAttributes = [{component: mockPluginComponent}];
-
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
-        expect(props.hide).toHaveBeenCalled();
-        expect(await screen.findByText('offline user1')).toBeInTheDocument();
-    });
-
-    test('should match props passed into PopoverUserActions Pluggable component', async () => {
-        const [props, initialState] = getBasePropsAndState();
-        const mockPluginComponent: React.ComponentType<{
-            hide?: Props['hide'];
-            status: string | null;
-            user: UserProfile;
-            theme?: any;
-            webSocketClient?: any;
-        }> = ({hide, status, user}) => {
-            hide?.();
-            return (<span>{`${status} ${user.id}`}</span>);
-        };
-
-        initialState.plugins!.components!.PopoverUserActions = [{component: mockPluginComponent}];
-
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
-        expect(props.hide).toHaveBeenCalled();
-        expect(await screen.findByText('offline user1')).toBeInTheDocument();
-    });
-
     test('should show custom status', async () => {
         const [props, initialState] = getBasePropsAndState();
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
         expect(await screen.findByText('In a meeting')).toBeInTheDocument();
     });
 
     test('should show to set a status for the current user', async () => {
         const [props, initialState] = getBasePropsAndState();
         props.userId = initialState.entities!.users!.currentUserId!;
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
         expect(await screen.findByText('Set a status')).toBeInTheDocument();
     });
 
@@ -460,9 +375,9 @@ describe('components/ProfilePopover', () => {
 
         initialState.entities!.users!.profiles!.user1!.props!.customStatus = customStatus;
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
-        // Use find to wait for the first re-render because of the calls fetch
+        // Use find to wait for the first re-render because of the membership fetch
         await screen.findByText('user');
 
         expect(await screen.queryByText('In a meeting')).not.toBeInTheDocument();
@@ -471,7 +386,7 @@ describe('components/ProfilePopover', () => {
     test('should show last active display', async () => {
         const [props, initialState] = getBasePropsAndState();
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
         expect(await screen.findByText('January 01, 1970')).toBeInTheDocument();
     });
 
@@ -479,137 +394,11 @@ describe('components/ProfilePopover', () => {
         const [props, initialState] = getBasePropsAndState();
         initialState.entities!.general!.config!.EnableLastActiveTime = 'false';
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
-        // Use find to wait for the first re-render because of the calls fetch
+        // Use find to wait for the first re-render because of the membership fetch
         await screen.findByText('user');
         expect(screen.queryByText('January 01, 1970')).not.toBeInTheDocument();
-    });
-
-    test('should show start a call button', async () => {
-        const [props, initialState] = getBasePropsAndState();
-
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
-        expect(await screen.findByLabelText('Start Call')).toBeInTheDocument();
-    });
-
-    test('should not show start call button when plugin is disabled', async () => {
-        const [props, initialState] = getBasePropsAndState();
-        initialState.plugins!.plugins = {};
-
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
-        await act(async () => {
-            expect(screen.queryByLabelText('Start Call')).not.toBeInTheDocument();
-        });
-    });
-
-    test('should disable start call button when call is ongoing in the DM', async () => {
-        const [props, initialState] = getBasePropsAndState();
-
-        // Type assertion needed for dynamic plugin state access
-        (initialState as DeepPartial<GlobalState> & {
-            'plugins-com.mattermost.calls': {
-                sessions: Record<string, unknown>;
-                channels?: Record<string, {enabled: boolean}>;
-                callsConfig?: {DefaultEnabled: boolean};
-            };
-        })['plugins-com.mattermost.calls'].sessions = {dmChannelId: {currentUser: {user_id: 'currentUser'}}};
-
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
-        const button = (await screen.findByLabelText('Call with user is ongoing')).closest('button');
-        expect(button).toBeDisabled();
-    });
-
-    test('should not show start call button when calls in channel have been explicitly disabled', async () => {
-        const [props, initialState] = getBasePropsAndState();
-
-        // Type assertion needed for dynamic plugin state access
-        (initialState as DeepPartial<GlobalState> & {
-            'plugins-com.mattermost.calls': {
-                sessions?: Record<string, unknown>;
-                channels: Record<string, {enabled: boolean}>;
-                callsConfig?: {DefaultEnabled: boolean};
-            };
-        })['plugins-com.mattermost.calls'].channels = {dmChannelId: {enabled: false}};
-
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
-        await act(async () => {
-            expect(await screen.queryByLabelText('Start Call')).not.toBeInTheDocument();
-            expect(await screen.queryByLabelText('Call with user is ongoing')).not.toBeInTheDocument();
-        });
-    });
-
-    test('should not show start call button for users when calls test mode is on', async () => {
-        const [props, initialState] = getBasePropsAndState();
-
-        // Type assertion needed for dynamic plugin state access
-        (initialState as DeepPartial<GlobalState> & {
-            'plugins-com.mattermost.calls': {
-                sessions?: Record<string, unknown>;
-                channels?: Record<string, {enabled: boolean}>;
-                callsConfig: {DefaultEnabled: boolean};
-            };
-        })['plugins-com.mattermost.calls'].callsConfig = {DefaultEnabled: false};
-
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
-        await act(async () => {
-            expect(await screen.queryByLabelText('Start Call')).not.toBeInTheDocument();
-        });
-    });
-
-    test('should show start call button for users when calls test mode is on if calls in channel have been explicitly enabled', async () => {
-        const [props, initialState] = getBasePropsAndState();
-
-        // Type assertion needed for dynamic plugin state access
-        (initialState as DeepPartial<GlobalState> & {
-            'plugins-com.mattermost.calls': {
-                sessions?: Record<string, unknown>;
-                channels?: Record<string, {enabled: boolean}>;
-                callsConfig: {DefaultEnabled: boolean};
-            };
-        })['plugins-com.mattermost.calls'].callsConfig = {DefaultEnabled: false};
-
-        // Set channels
-        (initialState as DeepPartial<GlobalState> & {
-            'plugins-com.mattermost.calls': {
-                sessions?: Record<string, unknown>;
-                channels: Record<string, {enabled: boolean}>;
-                callsConfig?: {DefaultEnabled: boolean};
-            };
-        })['plugins-com.mattermost.calls'].channels = {dmChannelId: {enabled: true}};
-
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
-        await act(async () => {
-            expect(await screen.queryByLabelText('Start Call')).toBeInTheDocument();
-        });
-    });
-
-    test('should show start call button for admin when calls test mode is on', async () => {
-        const [props, initialState] = getBasePropsAndState();
-
-        // Type assertion needed for dynamic plugin state access
-        (initialState as DeepPartial<GlobalState> & {
-            'plugins-com.mattermost.calls': {
-                sessions?: Record<string, unknown>;
-                channels?: Record<string, {enabled: boolean}>;
-                callsConfig: {DefaultEnabled: boolean};
-            };
-        })['plugins-com.mattermost.calls'].callsConfig = {DefaultEnabled: false};
-        initialState.entities = {
-            ...initialState.entities!,
-            users: {
-                ...initialState.entities!.users,
-                profiles: {
-                    ...initialState.entities!.users!.profiles,
-                    currentUser: TestHelper.getUserMock({id: 'currentUser', roles: General.SYSTEM_ADMIN_ROLE}),
-                },
-            },
-        };
-
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
-        await act(async () => {
-            expect(await screen.findByLabelText('Start Call')).toBeInTheDocument();
-        });
     });
 
     test('should display attributes if attribute exists for user', async () => {
@@ -631,7 +420,7 @@ describe('components/ProfilePopover', () => {
             789: {id: '789', name: 'Base', type: 'text'},
         };
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         expect(await screen.findByText('Private')).toBeInTheDocument();
         expect(await screen.findByText('CO')).toBeInTheDocument();
@@ -667,7 +456,7 @@ describe('components/ProfilePopover', () => {
             },
         };
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         expect(await screen.findByText('Engineering')).toBeInTheDocument();
         expect(screen.queryByText('opt1')).not.toBeInTheDocument();
@@ -699,7 +488,7 @@ describe('components/ProfilePopover', () => {
             },
         };
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         expect(await screen.findByText(/JavaScript/)).toBeInTheDocument();
         expect(await screen.findByText(/Python/)).toBeInTheDocument();
@@ -718,7 +507,7 @@ describe('components/ProfilePopover', () => {
         };
         (Client4.getUserCustomProfileAttributesValues as jest.Mock).mockImplementation(async () => ({}));
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
         await act(async () => {
             expect(await screen.queryByText('Rank')).not.toBeInTheDocument();
             expect(await screen.queryByText('CO')).not.toBeInTheDocument();
@@ -743,7 +532,7 @@ describe('components/ProfilePopover', () => {
             456: {id: '456', name: 'CO', type: 'text'},
         };
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
         await act(async () => {
             expect(await screen.queryByText('Rank')).not.toBeInTheDocument();
             expect(await screen.queryByText('CO')).not.toBeInTheDocument();
@@ -770,7 +559,7 @@ describe('components/ProfilePopover', () => {
             456: {id: '456', name: 'CO', type: 'text'},
         };
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         expect(await screen.findByText('Private')).toBeInTheDocument();
         expect(await screen.findByText('Seargent York')).toBeInTheDocument();
@@ -781,7 +570,7 @@ describe('components/ProfilePopover', () => {
         setUpBot(initialState);
         setUpAttributes(initialState);
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         expect(await screen.findByText('Top Secret')).toBeInTheDocument();
         expect(screen.getByText('Clearance')).toBeInTheDocument();
@@ -796,7 +585,7 @@ describe('components/ProfilePopover', () => {
         setUpAttributes(initialState);
         props.hideStatus = true;
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         expect(await screen.findByText('Top Secret')).toBeInTheDocument();
         expect(screen.getByText('Clearance')).toBeInTheDocument();
@@ -807,7 +596,7 @@ describe('components/ProfilePopover', () => {
         setUpBot(initialState);
         setUpAttributes(initialState);
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         const attributeValue = await screen.findByText('Top Secret');
         const botTag = screen.getByText('BOT');
@@ -823,7 +612,7 @@ describe('components/ProfilePopover', () => {
         props.fromWebhook = true;
         props.hideStatus = true;
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         expect(await screen.findByText('bot description')).toBeInTheDocument();
         expect(screen.queryByText('Clearance')).not.toBeInTheDocument();
@@ -838,7 +627,7 @@ describe('components/ProfilePopover', () => {
         props.overwriteName = 'Webhook name';
         props.hideStatus = true;
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         expect((await screen.findAllByText('Webhook name')).length).toBeGreaterThan(0);
         expect(screen.queryByText('Clearance')).not.toBeInTheDocument();
@@ -853,7 +642,7 @@ describe('components/ProfilePopover', () => {
         props.overwriteIcon = 'http://example.com/icon.png';
         props.hideStatus = true;
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         expect(await screen.findByText('BOT')).toBeInTheDocument();
         expect(screen.queryByText('Clearance')).not.toBeInTheDocument();
@@ -870,7 +659,7 @@ describe('components/ProfilePopover', () => {
             SkuShortName: '',
         };
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         expect(await screen.findByText('bot description')).toBeInTheDocument();
         expect(screen.queryByText('Clearance')).not.toBeInTheDocument();
@@ -883,7 +672,7 @@ describe('components/ProfilePopover', () => {
         setUpAttributes(initialState);
         props.hideStatus = true;
 
-        renderWithPluginReducers(<ProfilePopover {...props}/>, initialState);
+        renderWithContext(<ProfilePopover {...props}/>, initialState);
 
         await act(async () => {});
         expect(Client4.getUserCustomProfileAttributesValues).not.toHaveBeenCalled();

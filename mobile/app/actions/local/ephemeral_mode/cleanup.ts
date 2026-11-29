@@ -4,7 +4,6 @@
 import {enqueueAuditEvent} from '@actions/local/ephemeral_mode/audit_queue';
 import {deletePostsInChannelsByCutoff} from '@actions/local/post';
 import {flushAuditQueue} from '@actions/remote/ephemeral_mode';
-import {queryAIThreadsBefore} from '@agents/database/queries/thread';
 import {Screens} from '@constants';
 import {MM_TABLES, SYSTEM_IDENTIFIERS} from '@constants/database';
 import {EphemeralModeAuditEventKind} from '@constants/ephemeral_mode';
@@ -12,7 +11,6 @@ import {AUTO_CACHE_CLEANUP_PROTECTION_BUFFER} from '@constants/post';
 import {SNACK_BAR_TYPE} from '@constants/snack_bar';
 import DatabaseManager from '@database/manager';
 import EphemeralModeManager from '@managers/ephemeral_mode_manager';
-import {queryPlaybookRunsBefore} from '@playbooks/database/queries/run';
 import {
     createAtOfNthPostOlderThan,
     getPostById,
@@ -25,7 +23,7 @@ import {getFullErrorMessage} from '@utils/errors';
 import {logDebug, logError} from '@utils/log';
 import {showSnackBar} from '@utils/snack_bar';
 
-import type {Database, Model} from '@nozbe/watermelondb';
+import type {Database} from '@nozbe/watermelondb';
 import type PostInChannelModel from '@typings/database/models/servers/posts_in_channel';
 import type SystemModel from '@typings/database/models/servers/system';
 
@@ -41,7 +39,6 @@ interface CleanupProtections {
     threadParentLimit: number;
     viewedThreadId: string | undefined;
     fileViewerPostId: string | undefined;
-    viewedPlaybookRunId: string | undefined;
 }
 
 async function getLastAutoCacheCleanupRun(database: Database): Promise<number> {
@@ -77,7 +74,6 @@ async function computeCleanupProtections(
             threadParentChannelId: undefined,
             threadParentLimit: Infinity,
             fileViewerPostId: undefined,
-            viewedPlaybookRunId: undefined,
         };
     }
 
@@ -114,7 +110,6 @@ async function computeCleanupProtections(
     }
 
     const fileViewerPostId = EphemeralStore.getCurrentFileViewerPostId() || undefined;
-    const viewedPlaybookRunId = EphemeralStore.getCurrentPlaybookRunId() || undefined;
 
     return {
         viewedChannelId,
@@ -123,7 +118,6 @@ async function computeCleanupProtections(
         threadParentChannelId,
         threadParentLimit,
         fileViewerPostId,
-        viewedPlaybookRunId,
     };
 }
 
@@ -193,57 +187,16 @@ async function cleanupPosts(
     return {postsDeleted};
 }
 
-// AI threads self-heal on next open (re-fetched from the server), so the only
-// protection is the currently-viewed thread. viewedThreadId is the open thread's
-// root post id, which equals the AiThread id; it is undefined on non-active servers.
-async function cleanupAiThreads(
-    database: Database,
-    operator: {batchRecords: (models: Model[], description: string) => Promise<void>},
-    cutoff: number,
-    viewedThreadId: string | undefined,
-) {
-    const staleThreads = await queryAIThreadsBefore(database, cutoff).fetch();
-    const prepared = staleThreads.
-        filter((thread) => thread.id !== viewedThreadId).
-        map((thread) => thread.prepareDestroyPermanently());
-
-    if (prepared.length > 0) {
-        await operator.batchRecords(prepared, 'cleanupAiThreads');
-    }
-}
-
-// Playbook runs re-fetch from the server on next open, so the only protection is
-// the currently-viewed run; viewedPlaybookRunId is undefined on non-active servers.
-async function cleanupPlaybookRuns(
-    database: Database,
-    operator: {batchRecords: (models: Model[], description: string) => Promise<void>},
-    cutoff: number,
-    viewedPlaybookRunId: string | undefined,
-): Promise<number> {
-    const staleRuns = await queryPlaybookRunsBefore(database, cutoff).fetch();
-    const runsToDelete = staleRuns.filter((run) => run.id !== viewedPlaybookRunId);
-    const prepared = (await Promise.all(
-        runsToDelete.map((run) => run.prepareDestroyWithRelations()),
-    )).flat();
-
-    if (prepared.length > 0) {
-        await operator.batchRecords(prepared, 'cleanupPlaybookRuns');
-    }
-
-    return runsToDelete.length;
-}
-
 async function enqueueAndFlushCleanupAuditEvent(
     serverUrl: string,
     postsDeleted: number,
-    playbookRunsDeleted: number,
     errorReason?: string,
 ): Promise<void> {
     try {
         await enqueueAuditEvent(serverUrl, {
             kind: EphemeralModeAuditEventKind.Cleanup,
             postsDeleted,
-            playbookRunsDeleted,
+            playbookRunsDeleted: 0,
             occurredAt: Date.now(),
             errorReason,
         });
@@ -269,9 +222,8 @@ export async function autoCacheCleanup(serverUrl: string): Promise<{error?: unkn
 
     try {
         let database: Database;
-        let operator: {batchRecords: (models: Model[], description: string) => Promise<void>};
         try {
-            ({database, operator} = DatabaseManager.getServerDatabaseAndOperator(serverUrl));
+            ({database} = DatabaseManager.getServerDatabaseAndOperator(serverUrl));
         } catch (error) {
             logError('autoCacheCleanup getServerDatabaseAndOperator', getFullErrorMessage(error));
             return {error};
@@ -286,7 +238,6 @@ export async function autoCacheCleanup(serverUrl: string): Promise<{error?: unkn
         }
 
         let postsDeleted = 0;
-        let playbookRunsDeleted = 0;
         try {
             const cutoff = Date.now() - toMilliseconds({days: cleanupDays});
             const activeUrl = await DatabaseManager.getActiveServerUrl();
@@ -309,7 +260,6 @@ export async function autoCacheCleanup(serverUrl: string): Promise<{error?: unkn
                 '— threadParentLimit:', toDateOrInf(limits.threadParentLimit),
                 '— currentThreadId:', limits.viewedThreadId,
                 '— fileViewerPostId:', limits.fileViewerPostId,
-                '— currentPlaybookRunId:', limits.viewedPlaybookRunId,
             );
 
             const postsResult = await cleanupPosts(serverUrl, cutoff, limits);
@@ -317,9 +267,6 @@ export async function autoCacheCleanup(serverUrl: string): Promise<{error?: unkn
             if (postsResult.error) {
                 throw postsResult.error;
             }
-
-            await cleanupAiThreads(database, operator, cutoff, limits.viewedThreadId);
-            playbookRunsDeleted = await cleanupPlaybookRuns(database, operator, cutoff, limits.viewedPlaybookRunId);
 
             await setLastAutoCacheCleanupRun(serverUrl);
 
@@ -330,13 +277,12 @@ export async function autoCacheCleanup(serverUrl: string): Promise<{error?: unkn
             logDebug(
                 'autoCacheCleanup: completed successfully for', serverUrl,
                 '— postsDeleted:', postsDeleted,
-                '— playbookRunsDeleted:', playbookRunsDeleted,
             );
-            await enqueueAndFlushCleanupAuditEvent(serverUrl, postsDeleted, playbookRunsDeleted);
+            await enqueueAndFlushCleanupAuditEvent(serverUrl, postsDeleted);
             return {error: undefined};
         } catch (error) {
             logError('autoCacheCleanup', getFullErrorMessage(error));
-            await enqueueAndFlushCleanupAuditEvent(serverUrl, postsDeleted, playbookRunsDeleted, 'cleanup failed before completion');
+            await enqueueAndFlushCleanupAuditEvent(serverUrl, postsDeleted, 'cleanup failed before completion');
             return {error};
         }
     } finally {

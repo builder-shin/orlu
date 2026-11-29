@@ -13,26 +13,12 @@ import {
     USER_ACTIVITY_UPDATE,
     BROWSER_HISTORY_PUSH,
     GET_VIEW_INFO_FOR_TEST,
-    CALLS_JOIN_CALL,
-    CALLS_JOINED_CALL,
-    CALLS_LEAVE_CALL,
-    DESKTOP_SOURCES_MODAL_REQUEST,
-    CALLS_WIDGET_SHARE_SCREEN,
-    CALLS_ERROR,
-    CALLS_JOIN_REQUEST,
     GET_IS_DEV_MODE,
     TOGGLE_SECURE_INPUT,
     GET_APP_INFO,
     REQUEST_BROWSER_HISTORY_STATUS,
     BROWSER_HISTORY_STATUS_UPDATED,
     NOTIFICATION_CLICKED,
-    CALLS_WIDGET_RESIZE,
-    CALLS_LINK_CLICK,
-    CALLS_POPOUT_FOCUS,
-    CALLS_WIDGET_OPEN_THREAD,
-    CALLS_WIDGET_OPEN_STOP_RECORDING_MODAL,
-    CALLS_WIDGET_OPEN_USER_SETTINGS,
-    GET_DESKTOP_SOURCES,
     UNREADS_AND_MENTIONS,
     TAB_LOGIN_CHANGED,
     SESSION_ATTRIBUTES_MANIFEST_INVALIDATED,
@@ -103,39 +89,6 @@ const desktopAPI: DesktopAPI = {
     updateTheme: (theme) => ipcRenderer.send(UPDATE_THEME, theme),
     getDarkMode: () => ipcRenderer.invoke(GET_DARK_MODE),
     onDarkModeChanged: (listener) => createListener(DARK_MODE_CHANGE, listener),
-
-    // Calls
-    joinCall: (opts) => ipcRenderer.invoke(CALLS_JOIN_CALL, opts),
-    leaveCall: () => ipcRenderer.send(CALLS_LEAVE_CALL),
-
-    callsWidgetConnected: (callID, sessionID) => ipcRenderer.send(CALLS_JOINED_CALL, callID, sessionID),
-    resizeCallsWidget: (width, height) => ipcRenderer.send(CALLS_WIDGET_RESIZE, width, height),
-
-    sendCallsError: (err, callID, errMsg) => ipcRenderer.send(CALLS_ERROR, err, callID, errMsg),
-    onCallsError: (listener) => createListener(CALLS_ERROR, listener),
-
-    getDesktopSources: (opts) => ipcRenderer.invoke(GET_DESKTOP_SOURCES, opts),
-    openScreenShareModal: () => ipcRenderer.send(DESKTOP_SOURCES_MODAL_REQUEST),
-    onOpenScreenShareModal: (listener) => createListener(DESKTOP_SOURCES_MODAL_REQUEST, listener),
-
-    shareScreen: (sourceID, withAudio) => ipcRenderer.send(CALLS_WIDGET_SHARE_SCREEN, sourceID, withAudio),
-    onScreenShared: (listener) => createListener(CALLS_WIDGET_SHARE_SCREEN, listener),
-
-    sendJoinCallRequest: (callId) => ipcRenderer.send(CALLS_JOIN_REQUEST, callId),
-    onJoinCallRequest: (listener) => createListener(CALLS_JOIN_REQUEST, listener),
-
-    openLinkFromCalls: (url) => ipcRenderer.send(CALLS_LINK_CLICK, url),
-
-    focusPopout: () => ipcRenderer.send(CALLS_POPOUT_FOCUS),
-
-    openThreadForCalls: (threadID) => ipcRenderer.send(CALLS_WIDGET_OPEN_THREAD, threadID),
-    onOpenThreadForCalls: (listener) => createListener(CALLS_WIDGET_OPEN_THREAD, listener),
-
-    openStopRecordingModal: (channelID) => ipcRenderer.send(CALLS_WIDGET_OPEN_STOP_RECORDING_MODAL, channelID),
-    onOpenStopRecordingModal: (listener) => createListener(CALLS_WIDGET_OPEN_STOP_RECORDING_MODAL, listener),
-
-    openCallsUserSettings: () => ipcRenderer.send(CALLS_WIDGET_OPEN_USER_SETTINGS),
-    onOpenCallsUserSettings: (listener) => createListener(CALLS_WIDGET_OPEN_USER_SETTINGS, listener),
 
     onSendMetrics: (listener) => createListener(METRICS_SEND, listener),
 

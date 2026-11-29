@@ -2,8 +2,6 @@
 // See LICENSE.txt for license information.
 
 import type {AdminState} from './admin';
-import type {LLMService} from './agents';
-import type {AppsState} from './apps';
 import type {Bot} from './bots';
 import type {ChannelBookmarksState} from './channel_bookmarks';
 import type {ChannelCategoriesState} from './channel_categories';
@@ -22,7 +20,6 @@ import type {LimitsState} from './limits';
 import type {PostsState} from './posts';
 import type {PreferenceType} from './preferences';
 import type {PropertiesState} from './properties';
-import type {Recap, ScheduledRecap, RecapLimitStatus} from './recaps';
 import type {RenderPermissionsState} from './render_permissions';
 import type {
     AdminRequestsStatuses, ChannelsRequestsStatuses,
@@ -50,23 +47,6 @@ export type GlobalState = {
         channelBookmarks: ChannelBookmarksState;
         posts: PostsState;
         threads: ThreadsState;
-        recaps: {
-            byId: Record<string, Recap>;
-            allIds: string[];
-            scheduledRecaps: Record<string, ScheduledRecap>;
-            limitStatus: RecapLimitStatus | null;
-        };
-        agents: {
-            agents: Array<{
-                id: string;
-                displayName: string;
-                username: string;
-                service_id: string;
-                service_type: string;
-            }>;
-            llmServices: LLMService[];
-            agentsStatus: {available: boolean; reason?: string};
-        };
         bots: {
             accounts: Record<string, Bot>;
         };
@@ -96,7 +76,6 @@ export type GlobalState = {
         schemes: SchemesState;
         groups: GroupsState;
         channelCategories: ChannelCategoriesState;
-        apps: AppsState;
         cloud: CloudState;
         hostedCustomer: HostedCustomerState;
         usage: CloudUsage;

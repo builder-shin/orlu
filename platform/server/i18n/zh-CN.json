@@ -1242,18 +1242,6 @@
     "translation": "传出 Webhook 已被系统管理员禁用。"
   },
   {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "multipart/form 请求中的文件数组为空。"
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "无法打开 multipart/form 请求中的文件。"
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "multipart/form 请求缺少文件。"
-  },
-  {
     "id": "api.post.check_for_out_of_channel_mentions.message.multiple",
     "translation": "@{{.Usernames}} 与 @{{.LastUsername}} 被提到了，但是他们因不在这个频道而不会收到通知。"
   },
@@ -1400,10 +1388,6 @@
   {
     "id": "api.reaction.save_reaction.user_id.app_error",
     "translation": "您不能保存其他用户的表情回应。"
-  },
-  {
-    "id": "api.restricted_system_admin",
-    "translation": "受限系统管理员禁止执行此操作。"
   },
   {
     "id": "api.roles.patch_roles.license.error",
@@ -2698,78 +2682,6 @@
     "translation": "[{{ .SiteName }}] {{.Year}} 年 {{.Month}} 月 {{.Day}} 日在 {{ .TeamName}} 中的通知"
   },
   {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "当集群开启并使用 ReadOnlyConfig 时，config.json 文件中的插件设置必须手动上传。"
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "保存插件状态到配置出错。"
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "无法停用插件。"
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "日志已停用。请检查您的日志了解详情。"
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "解压插件时遇到错误。"
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "遇到文件系统错误。"
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "无法从集群获取插件状态。"
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "无法获取启动的插件。"
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "无法获取插件状态。"
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "无法安装插件。"
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "无法安装插件。已存在相同 ID 的插件。"
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "无法安装插件。已经有同样 ID 的插件存在并且无法被移除。"
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "插件 Id 必须至少 {{.Min}} 个字符，最多 {{.Max}} 个字符并匹配 {{.Regex}}。"
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "找不到已提取插件的清单。"
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "无法将插件从临时目录移动到最终目录。可能已有其他插件使用相同目录名。"
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "插件未安装。"
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "无法删除插件。"
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "插件上传已禁用。"
-  },
-  {
     "id": "app.role.check_roles_exist.role_not_found",
     "translation": "提供的角色不存在"
   },
@@ -3982,18 +3894,6 @@
     "translation": "用户名无效。"
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "执行此指令时发生了错误。"
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "键无效，必须为 {{.Min}} 至 {{.Max}} 个字符。"
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "插件 ID 无效，必须为 {{.Min}} 至 {{.Max}} 个字符。"
-  },
-  {
     "id": "model.post.is_valid.channel_id.app_error",
     "translation": "频道 ID 无效。"
   },
@@ -4238,30 +4138,6 @@
     "translation": "GitLab 的使用条款已更新。请到 {{.URL}} 接受新的使用条款后再尝试登录 orlu。"
   },
   {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "无法设置用户状态。未知用户状态。"
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "公共链接已被禁用。"
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "无法获取文件公开链接。文件必须附在当前用户可读的消息上。"
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "缺少 HTML 内容。"
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "缺少标题。"
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "缺少 TO 地址。"
-  },
-  {
     "id": "store.sql_bot.get.missing.app_error",
     "translation": "机器人不存在。"
   },
@@ -4442,78 +4318,6 @@
     "translation": "AuthService 与 AuthData 必须同时使用。"
   },
   {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "从存储获取公钥时遇到错误。"
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "安装市场插件失败。"
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "无法解析插件版本。"
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "创建市场客户端失败。"
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "市场已停用。请检查您的日志了解详情。"
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "无法解码市场插件请求。"
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "无法找到请求的市场插件。"
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "无法找到请求的市场插件签字。"
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "封装市场插件失败。"
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "无法修改 SAML 文件。"
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "无法升级时重启插件。"
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "无法解码 base64 签名。"
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "无法将插件存储到配置的文件存储。"
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "从文件存储读取插件文件失败。"
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "读取本地插件文件夹错误。"
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "无法生成插件应用包。"
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "读取文件时发生错误。"
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "保存文件时发生错误。"
-  },
-  {
     "id": "app.team.invite_token.group_constrained.error",
     "translation": "无法以令牌加入组受限团队。"
   },
@@ -4654,10 +4458,6 @@
     "translation": "邮箱无效。"
   },
   {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "旧值无效，操作非原子操作时不应该设置。"
-  },
-  {
     "id": "model.team.is_valid.invite_id.app_error",
     "translation": "邀请 ID 无效。"
   },
@@ -4696,14 +4496,6 @@
   {
     "id": "model.user.is_valid.position.app_error",
     "translation": "位置无效：不能超过 128 个字符。"
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "无法获取用户，排序条件无效。"
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "机器人用户无法创建机器人用户。"
   },
   {
     "id": "api.admin.delete_brand_image.storage.not_found",
@@ -4748,10 +4540,6 @@
   {
     "id": "api.file.upload_file.incorrect_channelId.app_error",
     "translation": "无法上传文件。频道 ID {{.channelId}} 不正确。"
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "无法验证插件签名。"
   },
   {
     "id": "api.post.check_for_out_of_channel_groups_mentions.message.multiple",
@@ -4832,22 +4620,6 @@
   {
     "id": "app.import.validate_user_teams_import_data.invalid_team_theme.error",
     "translation": "用户风格无效"
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "删除公钥时遇到错误。"
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "从市场服务器获取插件失败。"
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "无法从文件存储移除插件。"
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "无法存储插件签名到文件存储。"
   },
   {
     "id": "app.team.invite_id.group_constrained.error",
@@ -5044,10 +4816,6 @@
   {
     "id": "api.license.remove_expired_license.failed.error",
     "translation": "无法发送过期许可证移除邮件。"
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "下载插件时遇到错误。"
   },
   {
     "id": "api.post.check_for_out_of_channel_group_users.message.none",
@@ -5810,22 +5578,6 @@
     "translation": "获取状态时遇到错误。"
   },
   {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "无法保存或更新插件键值。"
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "无法列出所有插件密钥。"
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "无法获取插件键值。"
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "无法删除插件键值。"
-  },
-  {
     "id": "migrations.system.save.app_error",
     "translation": "保存系统属性时遇到错误。"
   },
@@ -6522,14 +6274,6 @@
     "translation": "ChannelId 无效。"
   },
   {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "/{{.Command}} 的插件无法正常工作。请联系系统管理员"
-  },
-  {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "插件 ID 无效。"
-  },
-  {
     "id": "ent.saml.do_login.invalid_signature.app_error",
     "translation": "从身份提供者响应中收到的签名无效。请联系系统管理员。"
   },
@@ -6550,24 +6294,12 @@
     "translation": "读取文件失败。"
   },
   {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "无法上传文件 {{.Filename}}。被插件拒绝：{{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "移动文件失败。"
-  },
-  {
     "id": "ent.saml.do_login.invalid_time.app_error",
     "translation": "身份提供者响应中包含的时间无效。请联系系统管理员。"
   },
   {
     "id": "app.channel.autofollow.app_error",
     "translation": "更新提及用户的串成员失败"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "/{{.Command}} 命令导致 {{.PluginId}} 插件崩溃。请联系系统管理员"
   },
   {
     "id": "api.templates.email_us_anytime_at",
@@ -7204,14 +6936,6 @@
   {
     "id": "api.templates.cloud_welcome_email.info",
     "translation": "感谢创建 "
-  },
-  {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "尝试保存商店中检索第一个管理员访问市场状态时出错。"
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "尝试从商店中检索第一个管理员访问市场状态时出错。"
   },
   {
     "id": "api.channel.patch_channel_moderations.cache_invalidation.error",
@@ -7886,10 +7610,6 @@
     "translation": "无法获取用户的话题数。"
   },
   {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "无法延长会话"
-  },
-  {
     "id": "app.role.get_all.app_error",
     "translation": "无法获取所有角色。"
   },
@@ -7916,10 +7636,6 @@
   {
     "id": "app.system.complete_onboarding_request.app_error",
     "translation": "无法完整的解码该导引请求。"
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "无法解析该插件包。"
   },
   {
     "id": "app.member_count",
@@ -8110,14 +7826,6 @@
     "translation": "访客账号已禁用"
   },
   {
-    "id": "api.command_marketplace.name",
-    "translation": "市场"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "打开市场"
-  },
-  {
     "id": "api.drafts.disabled.app_error",
     "translation": "草稿功能已被禁用。"
   },
@@ -8128,10 +7836,6 @@
   {
     "id": "api.config.update_config.translations.app_error",
     "translation": "服务器翻译文件更新失败。"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "marketplace 命令在您的设备上不受支持。"
   },
   {
     "id": "api.admin.syncables_error",
@@ -8354,10 +8058,6 @@
     "translation": "未提供自助托管引导的组织名称。"
   },
   {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "由于现有版本相等或更新，跳过插件 {{.Id}} 的安装。"
-  },
-  {
     "id": "app.post.delete_post.get_team.app_error",
     "translation": "获取团队时发生错误。"
   },
@@ -8444,10 +8144,6 @@
   {
     "id": "app.post_persistent_notification.delete_by_team.app_error",
     "translation": "无法通过团队删除持久通知。"
-  },
-  {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "在保存配置时运行插件钩子时发生错误。"
   },
   {
     "id": "model.channel_member.is_valid.channel_auto_follow_threads_value.app_error",
@@ -8684,10 +8380,6 @@
   {
     "id": "model.outgoing_oauth_connection.is_valid.oauth_token_url.error",
     "translation": "OAuth 令牌 URL 无效。"
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "解析 SiteURL 子路径失败"
   },
   {
     "id": "model.outgoing_oauth_connection.is_valid.audience.error",
@@ -9270,10 +8962,6 @@
     "translation": "认证切换不可用，因为邮箱登录和用户名登录均未启用。"
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "解析请求失败"
-  },
-  {
     "id": "model.user.is_valid.pwd_max_length.app_error",
     "translation": "您的密码不能超过 72 个字符。"
   },
@@ -9288,18 +8976,6 @@
   {
     "id": "api.post.check_for_out_of_team_mentions.message.one",
     "translation": "@{{.Username}} 没有收到此提及通知，因为该用户不是该团队的成员。"
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "重新连接插件失败"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "缺少清单"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "缺少插件重新连接配置"
   },
   {
     "id": "app.import.attachment.file_stat.error",
@@ -9424,10 +9100,6 @@
   {
     "id": "api.user.login_with_desktop_token.not_oauth_or_saml_user.app_error",
     "translation": "用户不是 OAuth 或 SAML 用户。"
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "上传的插件大小超出限制。可以在系统控制台的文件存储 > 最大文件大小中更改此限制"
   },
   {
     "id": "model.thread.is_valid.user_id.app_error",
@@ -9718,10 +9390,6 @@
     "translation": "客户端重复发送相同请求后，缓存消息失败。"
   },
   {
-    "id": "app.plugin.seek.app_error",
-    "translation": "无法将读取位置重置到插件包的起始位置。"
-  },
-  {
     "id": "web.command_webhook.general.app_error",
     "translation": "处理命令 Webhook {{.hook_id}} 失败。"
   },
@@ -9884,10 +9552,6 @@
   {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "无法为用户删除草稿。"
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "需要 LDAP 许可证。"
   },
   {
     "id": "ent.ldap.get_user_by_auth.app_error",
@@ -10054,10 +9718,6 @@
     "translation": "策略已强制的频道无法被更新。"
   },
   {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "OnSamlLogin 钩子中遇到错误。请联系您的系统管理员。"
-  },
-  {
     "id": "app.channel.get.app_error",
     "translation": "无法获取频道。"
   },
@@ -10079,10 +9739,6 @@
   },
   {
     "id": "app.pap.delete_access_control_policy.app_error",
-    "translation": "无法删除访问控制策略。"
-  },
-  {
-    "id": "app.pap.delete_policy.app_error",
     "translation": "无法删除访问控制策略。"
   },
   {
@@ -10160,14 +9816,6 @@
   {
     "id": "model.channel.is_valid.banner_info.background_color.invalid.app_error",
     "translation": "频道横幅颜色必须为有效的十六进制颜色（例如：#FF0000 或 #F00）"
-  },
-  {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "无法创建群组同步成员资格。"
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "无法删除无效群组同步成员资格。"
   },
   {
     "id": "model.config.is_valid.directory_whitespace.app_error",
@@ -10442,22 +10090,6 @@
     "translation": "团队 ID 与被标记消息的团队 ID 不匹配。"
   },
   {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "获取代理失败。"
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "桥接调用失败。"
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "获取 LLM 服务失败。"
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "桥接调用失败。"
-  },
-  {
     "id": "app.channel.get_common_teams.app_error",
     "translation": "获取频道的常用团队时出错。"
   },
@@ -10684,22 +10316,6 @@
   {
     "id": "app.post.get_posts_for_reporting.license_error",
     "translation": "您的许可证不支持消息报告功能。"
-  },
-  {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "调用 AI 代理失败。"
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "AI 返回空响应。"
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "重写操作无效。"
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "解析 AI 的重写响应失败。"
   },
   {
     "id": "app.reveal_post.cannot_reveal_own_post.app_error",
@@ -10982,76 +10598,8 @@
     "translation": "时间字段无效。"
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "此功能尚未启用。"
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "您没有权限访问此摘要。"
-  },
-  {
     "id": "api.user.oauth_to_email.not_oauth_user.app_error",
     "translation": "无法切换到邮箱认证，因为用户未使用 OAuth 或 SAML 认证。"
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "AI 代理调用失败。"
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "解析 AI 摘要响应失败。"
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "删除摘要失败。"
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "删除摘要频道失败。"
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "获取摘要失败。"
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "获取频道失败。"
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "获取摘要频道失败。"
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "获取最后查看时间戳失败。"
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "获取团队失败。"
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "获取摘要列表失败。"
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "将摘要标记为已读失败。"
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "无摘要权限。"
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "保存摘要失败。"
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "保存摘要频道失败。"
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "更新摘要失败。"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -11294,10 +10842,6 @@
     "translation": "权限策略功能未启用。"
   },
   {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "桥接测试助手已禁用。"
-  },
-  {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
     "translation": "无法为用户构建访问控制主体。"
   },
@@ -11418,40 +10962,12 @@
     "translation": "您没有下载此文件所需的访问权限。"
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "插件钩子超时"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "插件拒绝了文件下载"
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "插件拒绝了文件预览下载"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "插件拒绝了文件缩略图下载"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "插件拒绝了公共文件下载"
-  },
-  {
     "id": "api.file.upload_file.abac_denied.app_error",
     "translation": "您没有向此频道上传文件所需的访问权限。"
   },
   {
     "id": "api.oauth.get_access_token.client_id_mismatch.app_error",
     "translation": "invalid_grant：令牌授权并非发放给此客户端。"
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "检查插件目录配置时发生错误。"
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "无法安装插件：PluginSettings.Directory 与 ImportSettings.Directory 冲突。"
   },
   {
     "id": "api.post.create_post.card_type_disabled.app_error",
@@ -11534,22 +11050,6 @@
     "translation": "无法更新这么多属性值。一次最多只能更新 {{.Max}} 个属性值。"
   },
   {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId 为必填项。"
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "文件数据为必填项。"
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo 为必填项。"
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name 为必填项。"
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "需要帮助？"
   },
@@ -11568,14 +11068,6 @@
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
     "translation": "请立即续费许可证，以继续使用 orlu 的全部功能。"
-  },
-  {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "检查导入目录配置时发生错误。"
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "无法创建导入上传：ImportSettings.Directory 与 PluginSettings.Directory 冲突。"
   },
   {
     "id": "api.view.create.deleted_channel.app_error",
@@ -11628,18 +11120,6 @@
   {
     "id": "app.access_control.build_subject.group_id.app_error",
     "translation": "无法检索访问控制属性组。"
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "AI 桥接测试助手配置无效。"
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "插件拒绝添加频道成员：{{.Reason}}"
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "插件拒绝归档频道：{{.Reason}}"
   },
   {
     "id": "app.channel.set_members.context_cancelled.app_error",
@@ -12036,18 +11516,6 @@
   {
     "id": "app.team.access_policies.validation_error.app_error",
     "translation": "验证策略规则失败。"
-  },
-  {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "插件拒绝添加团队成员：{{.Reason}}"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "消息为必填项"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "用户 ID 为必填项"
   },
   {
     "id": "app.user.analytics_get_single_channel_guest_count.app_error",
@@ -12502,10 +11970,6 @@
     "translation": "无效的 CPA 字段名称“{{.Name}}”：这是 CEL 保留字，不能用作字段标识符。"
   },
   {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "无法将回顾标记为已查看。"
-  },
-  {
     "id": "api.channel.update_channel.policy_enforced_type_conversion.app_error",
     "translation": "此频道已应用基于属性的成员资格策略。请先移除该策略，再在公共频道和私有频道之间转换。"
   },
@@ -12706,40 +12170,8 @@
     "translation": "无法更新频道加入请求。"
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "插件拒绝恢复频道：{{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "无法保存频道成员。"
-  },
-  {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "插件 {{.PluginID}} 试图通过 ChannelWillBeUpdated 更改频道类型；类型更改必须通过专用的类型更改路径进行"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "插件拒绝更新频道：{{.Reason}}"
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "频道 ID 不是有效的频道标识符。"
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "无法注册频道保护器。"
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "注册频道保护器需要频道 ID。"
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "无法取消注册频道保护器。"
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "取消注册频道保护器需要频道 ID。"
   },
   {
     "id": "app.compile_csv_chunks.write_error",
@@ -12784,10 +12216,6 @@
   {
     "id": "app.data_spillage.report.zip_create.app_error",
     "translation": "无法在已标记帖子报告归档中创建条目。"
-  },
-  {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "插件拒绝草稿：{{.Reason}}"
   },
   {
     "id": "app.pap.delete_policy.masked_values",
@@ -12866,14 +12294,6 @@
     "translation": "模拟器不支持策略类型“{{.Type}}”。"
   },
   {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "操作被拒绝：声明插件 {{.PluginID}} 的钩子调用失败"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "操作被拒绝：所需插件未激活"
-  },
-  {
     "id": "app.property.access_denied.app_error",
     "translation": "你没有执行此操作的权限。"
   },
@@ -12936,14 +12356,6 @@
   {
     "id": "app.property_value.validate.app_error",
     "translation": "属性值验证失败。"
-  },
-  {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "插件拒绝定时帖子：{{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "插件拒绝更新定时帖子：{{.Reason}}"
   },
   {
     "id": "app.user_access_token.expired",
@@ -13094,10 +12506,6 @@
     "translation": "看板视图需要带有 group_by 配置的 props。"
   },
   {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "插件帖子更新中的 mm_blocks_actions 无效。"
-  },
-  {
     "id": "api.access_control.assign.team_group_constrained",
     "translation": "已同步组的团队不能应用成员资格策略。"
   },
@@ -13216,10 +12624,6 @@
   {
     "id": "app.pap.mask_expression.app_error",
     "translation": "无法屏蔽策略表达式。"
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "无法还原策略表达式中的已排序运算符。"
   },
   {
     "id": "app.pap.save_policy.forbidden",
@@ -13370,10 +12774,6 @@
     "translation": "静默消息不能使用持久通知。"
   },
   {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "您没有权限访问此计划回顾。"
-  },
-  {
     "id": "api.team.access_control.added.system_message",
     "translation": "由于您现在满足团队 **{{.TeamName}}** 的成员资格要求，您已被添加到该团队。"
   },
@@ -13440,38 +12840,6 @@
   {
     "id": "api.user.upload_profile_user.profile_field_locked.app_error",
     "translation": "个人资料图片由您的系统管理员管理，无法更改。"
-  },
-  {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "无法对此资源进行访问控制评估。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "操作用户无效或不存在。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "该操作不是有效的访问控制操作。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "提供给访问控制 API 的标识符无效。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "该资源类型不是有效的插件访问控制资源类型。"
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "未找到访问控制策略。"
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "调用方插件不拥有此资源类型。"
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "此 ID 已存在其他类型的访问控制策略。"
   },
   {
     "id": "app.bot.update_bot_active.protected_bot.app_error",
@@ -13666,84 +13034,8 @@
     "translation": "模拟引用了频道属性的策略时，必须指定一个频道。"
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "贵组织的策略要求两次回顾之间间隔 {{.CooldownMinutes}} 分钟。您可以在 {{.RetryAfterMinutes}} 分钟后创建另一个回顾。"
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "检查冷却状态失败。"
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "检查回顾限制失败。"
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "贵组织的策略将回顾限制为 {{.Limit}} 个频道。您请求了 {{.Requested}} 个频道。"
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "贵组织的策略限制您每天最多创建 {{.Limit}} 个回顾。请明天再试。"
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "检查回顾消息用量失败。"
-  },
-  {
     "id": "app.scheduled_post.recurring_disabled.app_error",
     "translation": "此服务器已禁用重复计划消息。"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "无法计算计划回顾的下次运行时间。"
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "无法创建计划回顾。"
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "无法删除计划回顾。"
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "无法获取计划回顾。"
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "无法获取计划回顾的未读频道。"
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "无法获取计划回顾列表。"
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "贵组织的策略将回顾限制为 {{.Limit}} 个频道。您请求了 {{.Requested}} 个频道。"
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "贵组织的策略限制您最多创建 {{.Limit}} 个计划回顾。请先删除一个现有的计划回顾，再创建新的。"
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "计划回顾必须至少包含一个频道。"
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "无法暂停计划回顾。"
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "无法恢复计划回顾。"
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "无法为计划回顾保存回顾。"
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "无法更新计划回顾。"
   },
   {
     "id": "app.submit_interactive_dialog.file_not_owned",
@@ -13790,10 +13082,6 @@
     "translation": "无法重新生成该访问令牌。"
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "访问控制策略无效：类型不是有效的插件资源类型。"
-  },
-  {
     "id": "model.command_response.is_valid.attachment.app_error",
     "translation": "附件无效。"
   },
@@ -13816,34 +13104,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "访问控制同步作业间隔无效。必须至少为 60 秒。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "AI 回顾冷却分钟数无效。必须大于或等于 0。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "AI 回顾单次回顾的最大频道数无效。必须大于或等于 1，或为 -1 表示不限制。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "AI 回顾每日最大消息数无效。必须大于或等于 1，或为 -1 表示不限制。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "AI 回顾单次回顾的最大消息数无效。必须大于或等于 1，或为 -1 表示不限制。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "AI 回顾每日最大回顾数无效。必须大于或等于 1，或为 -1 表示不限制。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "AI 回顾最大计划回顾数无效。必须大于或等于 1，或为 -1 表示不限制。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "AI 回顾单次回顾的最大 token 数无效。必须大于或等于 1，或为 -1 表示不限制。"
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
@@ -13928,78 +13188,6 @@
   {
     "id": "model.scheduled_post.is_valid.repeat_type.app_error",
     "translation": "重复类型对计划消息无效。"
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "计划回顾的星期几设置无效。"
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "未找到计划回顾的有效日期。"
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "计划回顾的时间格式无效。"
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "计划回顾的时区无效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "计划回顾必须有代理 ID。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "计划回顾的频道 ID 无效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "使用指定频道时，计划回顾必须至少包含一个频道。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "计划回顾的频道模式无效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "计划回顾的自定义指令超过最大长度。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "计划回顾的星期几设置无效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "计划回顾必须有 ID。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "计划回顾的每日时间无效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "计划回顾的时间段无效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "计划回顾的时区无效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "计划回顾的标题不能为空。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "计划回顾的标题超过最大长度。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "计划回顾必须有用户 ID。"
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "空间频道无法设置通知属性。"
   },
   {
     "id": "api.access_control.decision.unsupported_resource_type.app_error",
@@ -14204,10 +13392,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "无法读取调用者的图字段值。"
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "此插件需要 {{.AddOn}} 附加组件，但您的许可证不包含该组件。"
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14560,10 +13744,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "许可证详情不可用。"
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "插件列表不可用。"
   },
   {
     "id": "health.reason.rule_panicked",

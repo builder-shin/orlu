@@ -4,7 +4,6 @@
 import {useIntl} from 'react-intl';
 
 import NavigationHeaderTitle from '@components/navigation_header_title';
-import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
 import {getHeaderOptions, useNavigationHeader} from '@hooks/navigation_header';
 import {usePropsFromParams} from '@hooks/props_from_params';
@@ -17,7 +16,6 @@ type ChannelSettingsProps = {
 
 export default function ChannelSettingsRoute() {
     const theme = useTheme();
-    const serverUrl = useServerUrl();
     const intl = useIntl();
     const {channelId, subtitle} = usePropsFromParams<ChannelSettingsProps>();
 
@@ -35,9 +33,6 @@ export default function ChannelSettingsRoute() {
     });
 
     return (
-        <ChannelSettingsScreen
-            channelId={channelId}
-            serverUrl={serverUrl}
-        />
+        <ChannelSettingsScreen channelId={channelId}/>
     );
 }

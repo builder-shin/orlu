@@ -1973,7 +1973,7 @@ describe('components/interactive_dialog/InteractiveDialogAdapter', () => {
                 min_length: 0,
                 subtype: '',
                 data_source: 'dynamic',
-                data_source_url: '/plugins/myplugin/lookup',
+                data_source_url: 'https://example.com/lookup',
                 options: [],
             };
 
@@ -2007,7 +2007,7 @@ describe('components/interactive_dialog/InteractiveDialogAdapter', () => {
 
             expect(mockLookupDialog).toHaveBeenCalledWith(
                 expect.objectContaining({
-                    url: '/plugins/myplugin/lookup', // Should use data_source_url, not dialog URL
+                    url: 'https://example.com/lookup', // Should use data_source_url, not dialog URL
                     submission: expect.objectContaining({
                         query: 'plugin test',
                         selected_field: 'dynamic-data-source-lookup',
@@ -2167,7 +2167,7 @@ describe('components/interactive_dialog/InteractiveDialogAdapter', () => {
             });
 
             expect(result.error).toBeDefined();
-            expect(result.error.text).toBe('Invalid lookup URL: must be HTTPS URL or /plugins/ path');
+            expect(result.error.text).toBe('Invalid lookup URL: must be HTTPS URL');
         });
 
         test('should handle dynamic select value conversion in submissions', async () => {
@@ -2319,7 +2319,7 @@ describe('components/interactive_dialog/InteractiveDialogAdapter', () => {
 
             const props = {
                 ...baseProps,
-                sourceUrl: '/plugins/myplugin/refresh',
+                sourceUrl: 'https://example.com/refresh',
                 elements: [refreshSelectElement],
                 actions: {
                     submitInteractiveDialog: mockSubmitDialog,
@@ -2347,7 +2347,7 @@ describe('components/interactive_dialog/InteractiveDialogAdapter', () => {
 
             expect(mockSubmitDialog).toHaveBeenCalledWith(
                 expect.objectContaining({
-                    url: '/plugins/myplugin/refresh',
+                    url: 'https://example.com/refresh',
                     submission: expect.objectContaining({
                         selected_field: 'category',
                         category: 'a',
@@ -2379,7 +2379,7 @@ describe('components/interactive_dialog/InteractiveDialogAdapter', () => {
 
             const props = {
                 ...baseProps,
-                sourceUrl: '/plugins/myplugin/refresh',
+                sourceUrl: 'https://example.com/refresh',
                 elements: [refreshSelectElement],
                 actions: {
                     submitInteractiveDialog: mockSubmitDialog,

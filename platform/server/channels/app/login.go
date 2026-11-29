@@ -17,7 +17,6 @@ import (
 	"github.com/avct/uasurfer"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
 	"github.com/mattermost/mattermost/server/v8/channels/store"
@@ -140,16 +139,6 @@ func (a *App) GetUserForLogin(rctx request.CTX, id, loginId string) (*model.User
 }
 
 func (a *App) DoLogin(rctx request.CTX, w http.ResponseWriter, r *http.Request, user *model.User, opts model.LoginOptions) (*model.Session, *model.AppError) {
-	var rejectionReason string
-	pluginContext := pluginContext(rctx)
-	a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-		rejectionReason = hooks.UserWillLogIn(pluginContext, user)
-		return rejectionReason == ""
-	}, plugin.UserWillLogInID)
-
-	if rejectionReason != "" {
-		return nil, model.NewAppError("DoLogin", "Login rejected by plugin: "+rejectionReason, nil, "", http.StatusBadRequest)
-	}
 
 	if opts.DeviceId != "" && !model.IsValidStandardDeviceId(opts.DeviceId) {
 		return nil, model.NewAppError("DoLogin", "api.user.attach_device_id.invalid_device_id.app_error", nil, "", http.StatusBadRequest)
@@ -243,13 +232,6 @@ func (a *App) DoLogin(rctx request.CTX, w http.ResponseWriter, r *http.Request, 
 			a.Ldap().UpdateProfilePictureIfNecessary(rctx, userVal, sessionVal)
 		})
 	}
-
-	a.Srv().Go(func() {
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.UserHasLoggedIn(pluginContext, user)
-			return true
-		}, plugin.UserHasLoggedInID)
-	})
 
 	return session, nil
 }

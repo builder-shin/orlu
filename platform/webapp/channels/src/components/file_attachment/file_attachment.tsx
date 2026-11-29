@@ -195,9 +195,8 @@ export default function FileAttachment(props: Props) {
     };
 
     const renderFileMenuItems = () => {
-        const {enablePublicLink, fileInfo, pluginMenuItems} = props;
+        const {enablePublicLink, fileInfo} = props;
 
-        let divider;
         const defaultItems = [];
         if (enablePublicLink) {
             defaultItems.push(
@@ -211,31 +210,8 @@ export default function FileAttachment(props: Props) {
             );
         }
 
-        const pluginItems = pluginMenuItems?.filter((item) => item?.match(fileInfo)).map((item) => {
-            return (
-                <Menu.ItemAction
-                    id={item.id + '_pluginmenuitem'}
-                    key={item.id + '_pluginmenuitem'}
-                    onClick={() => item?.action(fileInfo)}
-                    text={item.text}
-                />
-            );
-        });
-
-        const isMenuVisible = defaultItems?.length || pluginItems?.length;
-        if (!isMenuVisible) {
+        if (!defaultItems.length) {
             return null;
-        }
-
-        const isDividerVisible = defaultItems?.length && pluginItems?.length;
-        if (isDividerVisible) {
-            divider = (
-                <li
-                    id={`divider_file_${fileInfo.id}_plugins`}
-                    className='MenuItem__divider'
-                    role='menuitem'
-                />
-            );
         }
 
         return (
@@ -267,8 +243,6 @@ export default function FileAttachment(props: Props) {
                     openUp={openUp}
                 >
                     {defaultItems}
-                    {divider}
-                    {pluginItems}
                 </Menu>
             </MenuWrapper>
         );

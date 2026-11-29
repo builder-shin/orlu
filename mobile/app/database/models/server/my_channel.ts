@@ -56,9 +56,6 @@ export default class MyChannelModel extends Model implements MyChannelModelInter
     /** viewed_at : The timestamp showing when the user's last opened this channel (this is used for the new line message indicator) */
     @field('viewed_at') viewedAt!: number;
 
-    /** last_playbook_runs_fetch_at : The timestamp of the last successful fetch of playbook runs for this channel, used as the "since" parameter for incremental updates */
-    @field('last_playbook_runs_fetch_at') lastPlaybookRunsFetchAt!: number;
-
     /* autotranslation: Determines if the channel has automatic translation enabled for this user*/
     @field('autotranslation_disabled') autotranslationDisabled!: boolean;
 

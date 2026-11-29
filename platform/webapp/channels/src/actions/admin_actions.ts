@@ -23,7 +23,6 @@ import store from 'stores/redux_store';
 import {ActionTypes, JobTypes} from 'utils/constants';
 
 import type {ThunkActionFunc} from 'types/store';
-import type {AdminConsolePluginComponent} from 'types/store/plugins';
 
 const dispatch = store.dispatch;
 
@@ -506,29 +505,6 @@ export async function testSmtp(success: SuccessCallback, error: ErrorCallback) {
     }
 }
 
-export function registerAdminConsolePlugin(pluginId: string, reducer: unknown): ThunkActionFunc<void> {
-    return (storeDispatch) => {
-        storeDispatch({
-            type: ActionTypes.RECEIVED_ADMIN_CONSOLE_REDUCER,
-            data: {
-                pluginId,
-                reducer,
-            },
-        });
-    };
-}
-
-export function unregisterAdminConsolePlugin(pluginId: string): ThunkActionFunc<void> {
-    return (storeDispatch) => {
-        storeDispatch({
-            type: ActionTypes.REMOVED_ADMIN_CONSOLE_REDUCER,
-            data: {
-                pluginId,
-            },
-        });
-    };
-}
-
 export async function testSiteURL(success: SuccessCallback, error: ErrorCallback, siteURL: string) {
     const {data, error: err} = await dispatch(AdminActions.testSiteURL(siteURL));
     if (data && success) {
@@ -536,42 +512,6 @@ export async function testSiteURL(success: SuccessCallback, error: ErrorCallback
     } else if (err && error) {
         error({id: err.server_error_id, ...err});
     }
-}
-
-export function registerAdminConsoleCustomSetting(
-    pluginId: string,
-    key: string,
-    component: React.Component,
-    {showTitle}: AdminConsolePluginComponent['options'],
-): ThunkActionFunc<void> {
-    return (storeDispatch) => {
-        storeDispatch({
-            type: ActionTypes.RECEIVED_ADMIN_CONSOLE_CUSTOM_COMPONENT,
-            data: {
-                pluginId,
-                key,
-                component,
-                options: {showTitle},
-            },
-        });
-    };
-}
-
-export function registerAdminConsoleCustomSection(
-    pluginId: string,
-    key: string,
-    component: React.Component,
-): ThunkActionFunc<void> {
-    return (storeDispatch) => {
-        storeDispatch({
-            type: ActionTypes.RECEIVED_ADMIN_CONSOLE_CUSTOM_SECTION,
-            data: {
-                pluginId,
-                key,
-                component,
-            },
-        });
-    };
 }
 
 export async function getSamlMetadataFromIdp(

@@ -199,7 +199,7 @@ export default class Integrations extends React.PureComponent <Props> {
                     description={
                         <FormattedMessage
                             id='bots.manage.description'
-                            defaultMessage='Use bot accounts to integrate with orlu through plugins or the API'
+                            defaultMessage='Use bot accounts to integrate with orlu through the API'
                         />
                     }
                     link={'/' + this.props.team.name + '/integrations/bots'}

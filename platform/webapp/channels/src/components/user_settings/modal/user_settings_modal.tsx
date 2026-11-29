@@ -12,7 +12,7 @@ import type {UserProfile} from '@mattermost/types/users';
 import type {ActionResult} from 'mattermost-redux/types/actions';
 
 import ConfirmModal from 'components/confirm_modal';
-import SettingsSidebar, {normalizePluginIcon} from 'components/settings_sidebar';
+import SettingsSidebar from 'components/settings_sidebar';
 import UserSettings from 'components/user_settings';
 import LoadingSpinner from 'components/widgets/loading/loading_spinner';
 import SmartLoader from 'components/widgets/smart_loader';
@@ -20,10 +20,7 @@ import SmartLoader from 'components/widgets/smart_loader';
 import {focusElement} from 'utils/a11y_utils';
 import Constants from 'utils/constants';
 import {cmdOrCtrlPressed, isKeyPressed} from 'utils/keyboard';
-import {stopTryNotificationRing} from 'utils/notification_sounds';
 import {getDisplayName} from 'utils/utils';
-
-import type {PluginConfiguration} from 'types/plugins/user_settings';
 
 import './user_settings_modal.scss';
 
@@ -37,8 +34,6 @@ export type OwnProps = {
 
 export type Props = OwnProps & {
     intl: IntlShape;
-    basePath: string;
-    pluginSettings: {[pluginId: string]: PluginConfiguration};
     user?: UserProfile;
     onExited: () => void;
     focusOriginElement?: string;
@@ -153,8 +148,6 @@ class UserSettingsModal extends React.PureComponent<Props, State> {
             return;
         }
 
-        // Cancel any ongoing notification sound, if any (from DesktopNotificationSettings)
-        stopTryNotificationRing();
         this.setState({show: false});
     };
 
@@ -304,17 +297,6 @@ class UserSettingsModal extends React.PureComponent<Props, State> {
         ];
     };
 
-    getPluginsSettingsTab = () => {
-        return Object.values(this.props.pluginSettings).map((v) => {
-            return {
-                name: v.id,
-                uiName: v.uiName,
-                icon: normalizePluginIcon(v.icon, this.props.basePath),
-                iconTitle: v.uiName,
-            };
-        });
-    };
-
     render() {
         const {formatMessage} = this.props.intl;
 
@@ -388,7 +370,6 @@ class UserSettingsModal extends React.PureComponent<Props, State> {
                                 <div className='settings-links'>
                                     <SettingsSidebar
                                         tabs={this.props.isContentProductSettings ? this.getUserSettingsTabs() : this.getProfileSettingsTab()}
-                                        pluginTabs={this.props.isContentProductSettings ? this.getPluginsSettingsTab() : []}
                                         activeTab={this.state.active_tab}
                                         updateTab={this.updateTab}
                                     />
@@ -405,7 +386,6 @@ class UserSettingsModal extends React.PureComponent<Props, State> {
                                             this.requireConfirm = requireConfirm || false;
                                             this.customConfirmAction = customConfirmAction || null;
                                         }}
-                                        pluginSettings={this.props.pluginSettings}
                                         user={this.props.user}
                                         adminMode={this.props.adminMode}
                                         userPreferences={this.props.userPreferences}

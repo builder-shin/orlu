@@ -22,7 +22,6 @@ import {markChannelAsViewed} from '@actions/local/channel';
 import {enqueueAuditEvent} from '@actions/local/ephemeral_mode/audit_queue';
 import {updateThread} from '@actions/local/thread';
 import {backgroundNotification, openNotification} from '@actions/remote/notifications';
-import {isCallsStartedMessage} from '@calls/utils';
 import {Device, Events, PushNotification, Screens} from '@constants';
 import {EphemeralModeAuditEventKind} from '@constants/ephemeral_mode';
 import DatabaseManager from '@database/manager';
@@ -87,9 +86,6 @@ class PushNotificationsSingleton {
             await requestNotifications(['alert', 'sound', 'badge']);
         }
         Notifications.registerRemoteNotifications();
-
-        // Never call Notifications.registerPushKit() — PushKit is owned by
-        // @mattermost/calls-native; a second PKPushRegistry would break it.
     }
 
     createReplyCategory = () => {
@@ -139,11 +135,6 @@ class PushNotificationsSingleton {
 
     handleInAppNotification = async (serverUrl: string, notification: NotificationWithData) => {
         const {payload} = notification;
-
-        // Do not show overlay if this is a call-started message (the call_notification will alert the user)
-        if (isCallsStartedMessage(payload)) {
-            return;
-        }
 
         const database = DatabaseManager.serverDatabases[serverUrl]?.database;
         if (database) {
@@ -316,9 +307,7 @@ class PushNotificationsSingleton {
             this.processNotification(notification);
         }
 
-        // Always play a sound, except when this is a foreground notification about a call
-        const sound = !(notification.foreground && isCallsStartedMessage(notification.payload));
-        completion({alert: false, sound, badge: true});
+        completion({alert: false, sound: true, badge: true});
     };
 
     onRemoteNotificationsRegistered = async (event: Registered) => {

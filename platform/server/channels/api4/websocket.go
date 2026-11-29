@@ -73,14 +73,12 @@ func connectWebSocket(c *Context, w http.ResponseWriter, r *http.Request) {
 	// We initialize webconn with all the necessary data.
 	// If the queues are empty, they are initialized in the constructor.
 	cfg := &platform.WebConnConfig{
-		WebSocket:     ws,
-		Session:       *c.AppContext.Session(),
-		TFunc:         c.AppContext.T,
-		Locale:        "",
-		Active:        true,
-		PostedAck:     r.URL.Query().Get(postedAckParam) == "true",
-		RemoteAddress: c.AppContext.IPAddress(),
-		XForwardedFor: c.AppContext.XForwardedFor(),
+		WebSocket: ws,
+		Session:   *c.AppContext.Session(),
+		TFunc:     c.AppContext.T,
+		Locale:    "",
+		Active:    true,
+		PostedAck: r.URL.Query().Get(postedAckParam) == "true",
 	}
 
 	disconnectErrCode := r.URL.Query().Get(disconnectErrCodeParam)
@@ -111,7 +109,7 @@ func connectWebSocket(c *Context, w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	wc := c.App.Srv().Platform().NewWebConn(cfg, c.App, c.App.Srv().Channels())
+	wc := c.App.Srv().Platform().NewWebConn(cfg, c.App)
 	if c.AppContext.Session().UserId != "" {
 		err = c.App.Srv().Platform().HubRegister(wc)
 		if err != nil {

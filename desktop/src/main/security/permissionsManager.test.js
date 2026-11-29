@@ -5,7 +5,6 @@ import fs from 'fs';
 
 import {shell, systemPreferences} from 'electron';
 
-import CallsWidgetWindow from 'app/callsWidgetWindow';
 import MainWindow from 'app/mainWindow/mainWindow';
 import MessageModal from 'app/mainWindow/modals/messageModal';
 import WebContentsManager from 'app/views/webContentsManager';
@@ -65,10 +64,6 @@ jest.mock('main/i18nManager', () => ({
 jest.mock('common/views/viewManager', () => ({
     getViewByWebContentsId: jest.fn(),
     on: jest.fn(),
-}));
-jest.mock('app/callsWidgetWindow', () => ({
-    isCallsWidget: jest.fn(),
-    getViewURL: jest.fn(),
 }));
 jest.mock('app/mainWindow/mainWindow', () => ({
     get: jest.fn(),
@@ -218,7 +213,6 @@ describe('main/PermissionsManager', () => {
                 }
                 return null;
             });
-            CallsWidgetWindow.isCallsWidget.mockReturnValue(false);
             parseURL.mockImplementation((url) => {
                 try {
                     return new URL(url);
@@ -474,76 +468,6 @@ describe('main/PermissionsManager', () => {
             MessageModal.showMessageModal.mockReturnValue(Promise.resolve({response: 2}));
             await permissionsManager.handlePermissionRequest({id: 2}, 'openExternal', cb, {requestingUrl: 'http://anyurl.com', externalURL: 'ms-excel://differenturl.com'});
             expect(MessageModal.showMessageModal).toHaveBeenCalled();
-        });
-
-        it('PM-U01: should allow Calls widget request when pre-granted and not consult WebContentsManager', async () => {
-            CallsWidgetWindow.isCallsWidget.mockReturnValue(true);
-            CallsWidgetWindow.getViewURL.mockReturnValue(new URL('http://anyurl.com'));
-            isTrustedURL.mockReturnValue(true);
-            const permissionsManager = new PermissionsManager('anyfile.json');
-            permissionsManager.json = {
-                'http://anyurl.com': {'display-capture': {allowed: true}},
-            };
-            const cb = jest.fn();
-            await permissionsManager.handlePermissionRequest(
-                {id: 2},
-                'display-capture',
-                cb,
-                {requestingUrl: 'http://anyurl.com'},
-            );
-            expect(cb).toHaveBeenCalledWith(true);
-            expect(WebContentsManager.getViewByWebContentsId).not.toHaveBeenCalled();
-            expect(CallsWidgetWindow.getViewURL).toHaveBeenCalled();
-        });
-
-        it('should allow display-capture requests from the Calls widget when previously allowed', async () => {
-            CallsWidgetWindow.isCallsWidget.mockReturnValue(true);
-            CallsWidgetWindow.getViewURL.mockReturnValue(new URL('http://anyurl.com'));
-            const permissionsManager = new PermissionsManager('anyfile.json');
-            permissionsManager.json = {
-                'http://anyurl.com': {'display-capture': {allowed: true}},
-            };
-            const cb = jest.fn();
-            await permissionsManager.handlePermissionRequest(
-                {id: 2},
-                'display-capture',
-                cb,
-                {requestingUrl: 'http://anyurl.com/plugins/com.mattermost.calls/standalone/widget.html', securityOrigin: 'http://anyurl.com', mediaTypes: ['video']},
-            );
-            expect(cb).toHaveBeenCalledWith(true);
-            expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
-        });
-
-        it('should not grant display-capture requests from the media permission', async () => {
-            CallsWidgetWindow.isCallsWidget.mockReturnValue(true);
-            CallsWidgetWindow.getViewURL.mockReturnValue(new URL('http://anyurl.com'));
-            const permissionsManager = new PermissionsManager('anyfile.json');
-            permissionsManager.json = {
-                'http://anyurl.com': {media: {allowed: true}, 'display-capture': {alwaysDeny: true}},
-            };
-            const cb = jest.fn();
-            await permissionsManager.handlePermissionRequest(
-                {id: 2},
-                'display-capture',
-                cb,
-                {requestingUrl: 'http://anyurl.com/plugins/com.mattermost.calls/standalone/widget.html', securityOrigin: 'http://anyurl.com', mediaTypes: ['video']},
-            );
-            expect(cb).toHaveBeenCalledWith(false);
-        });
-
-        it('PM-U02: should deny Calls widget request when getViewURL returns null', async () => {
-            CallsWidgetWindow.isCallsWidget.mockReturnValue(true);
-            CallsWidgetWindow.getViewURL.mockReturnValue(null);
-            const permissionsManager = new PermissionsManager('anyfile.json');
-            const cb = jest.fn();
-            await permissionsManager.handlePermissionRequest(
-                {id: 2},
-                'display-capture',
-                cb,
-                {requestingUrl: 'http://anyurl.com'},
-            );
-            expect(cb).toHaveBeenCalledWith(false);
-            expect(WebContentsManager.getViewByWebContentsId).not.toHaveBeenCalled();
         });
 
         it('PM-U03: should show dialog for fullscreen from an external origin', async () => {

@@ -2,13 +2,12 @@
 // See LICENSE.txt for license information.
 
 import React, {
-    useCallback,
     useMemo,
     useState,
     useRef,
 } from 'react';
 import {useIntl} from 'react-intl';
-import {shallowEqual, useSelector} from 'react-redux';
+import {useSelector} from 'react-redux';
 
 import {GenericModal} from '@mattermost/components';
 import type {Channel} from '@mattermost/types/channels';
@@ -18,11 +17,9 @@ import {getChannel} from 'mattermost-redux/selectors/entities/channels';
 import {getConfig, getLicense, isChannelPermissionPoliciesEnabled} from 'mattermost-redux/selectors/entities/general';
 import {haveIChannelPermission, haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
 
-import {getBasePath, isChannelAccessControlEnabled} from 'selectors/general';
-import {getChannelSettingsTabs} from 'selectors/plugins';
+import {isChannelAccessControlEnabled} from 'selectors/general';
 
 import type {Tab as SidebarTab} from 'components/settings_sidebar/settings_sidebar';
-import {normalizePluginIcon} from 'components/settings_sidebar/settings_sidebar';
 
 import {focusElement} from 'utils/a11y_utils';
 import Constants from 'utils/constants';
@@ -35,7 +32,6 @@ import ChannelSettingsArchiveTab from './channel_settings_archive_tab';
 import ChannelSettingsConfigurationTab from './channel_settings_configuration_tab';
 import ChannelSettingsInfoTab from './channel_settings_info_tab';
 import ChannelSettingsPermissionsPolicyTab from './channel_settings_permissions_policy_tab';
-import ChannelSettingsPluginTab from './channel_settings_plugin_tab';
 
 import './channel_settings_modal.scss';
 
@@ -59,47 +55,24 @@ const BuiltInTabIds = {
 type BuiltInTabId = typeof BuiltInTabIds[keyof typeof BuiltInTabIds];
 
 const builtInTabIdSet = new Set<BuiltInTabId>(Object.values(BuiltInTabIds));
-const PLUGIN_TAB_PREFIX = 'plugin_';
 
 const SHOW_PANEL_ERROR_STATE_TAB_SWITCH_TIMEOUT = 3000;
-
-function getPluginTabName(registrationId: string): string {
-    return `${PLUGIN_TAB_PREFIX}${registrationId}`;
-}
-
-function getPluginRegistrationId(tabName: string): string | undefined {
-    if (!tabName.startsWith(PLUGIN_TAB_PREFIX)) {
-        return undefined;
-    }
-
-    const registrationId = tabName.slice(PLUGIN_TAB_PREFIX.length);
-    return registrationId || undefined;
-}
 
 function isBuiltInTabId(tabName: string): tabName is BuiltInTabId {
     return builtInTabIdSet.has(tabName as BuiltInTabId);
 }
 
-function getPreferredActiveTab(activeTab: string, visibleBuiltInTabs: SidebarTab[], visiblePluginTabs: SidebarTab[]): string {
-    const visibleTabNames = [...visibleBuiltInTabs, ...visiblePluginTabs].map((tab) => tab.name);
-    if (visibleTabNames.includes(activeTab)) {
+function getPreferredActiveTab(activeTab: string, visibleTabs: SidebarTab[]): string {
+    if (visibleTabs.some((tab) => tab.name === activeTab)) {
         return activeTab;
     }
 
-    return visibleBuiltInTabs[0]?.name ?? visiblePluginTabs[0]?.name ?? BuiltInTabIds.INFO;
+    return visibleTabs[0]?.name ?? BuiltInTabIds.INFO;
 }
 
 function ChannelSettingsModal({channelId, isOpen, onExited, focusOriginElement}: ChannelSettingsModalProps) {
     const {formatMessage} = useIntl();
     const channel = useSelector((state: GlobalState) => getChannel(state, channelId)) as Channel;
-    const visiblePluginTabRegistrations = useSelector((state: GlobalState) => {
-        const currentChannel = getChannel(state, channelId);
-        if (!currentChannel) {
-            return [];
-        }
-
-        return getChannelSettingsTabs(state).filter((registration) => registration.shouldRender?.(state, currentChannel) ?? true);
-    }, shallowEqual);
     const isDMorGM = channel.type === Constants.DM_CHANNEL || channel.type === Constants.GM_CHANNEL;
     const channelBannerEnabled = isMinimumEnterpriseAdvancedLicense(useSelector(getLicense));
 
@@ -162,7 +135,6 @@ function ChannelSettingsModal({channelId, isOpen, onExited, focusOriginElement}:
         haveIChannelPermission(state, channel.team_id, channel.id, Permissions.MANAGE_CHANNEL_ACCESS_RULES),
     );
 
-    const basePath = useSelector(getBasePath);
     const channelAdminABACControlEnabled = useSelector(isChannelAccessControlEnabled);
 
     // Channel-scope permission rules sit behind a dedicated sub-flag
@@ -259,42 +231,14 @@ function ChannelSettingsModal({channelId, isOpen, onExited, focusOriginElement}:
         shouldShowArchiveTab,
     ]);
 
-    const pluginTabs = useMemo((): SidebarTab[] => {
-        return visiblePluginTabRegistrations.map((registration) => {
-            return {
-                name: getPluginTabName(registration.id),
-                uiName: registration.uiName,
-                iconTitle: registration.uiName,
-                icon: normalizePluginIcon(registration.icon, basePath),
-            };
-        });
-    }, [basePath, visiblePluginTabRegistrations]);
-
-    const visibleBuiltInTabs = useMemo(() => tabs.filter((tab) => tab.display !== false), [tabs]);
-    const visiblePluginTabs = useMemo(() => pluginTabs.filter((tab) => tab.display !== false), [pluginTabs]);
+    const visibleTabs = useMemo(() => tabs.filter((tab) => tab.display !== false), [tabs]);
 
     // The tab to actually display: the user's selection if still visible,
     // otherwise the first available tab. Derived rather than stored so we never
     // need to sync state back when visibility changes. As a result, a tab that
     // becomes unavailable mid-edit switches away even with unsaved changes —
     // an acceptable trade for avoiding the extra render the old sync caused.
-    const activeTab = useMemo(() => getPreferredActiveTab(selectedTab, visibleBuiltInTabs, visiblePluginTabs), [selectedTab, visibleBuiltInTabs, visiblePluginTabs]);
-
-    const activePluginRegistrationId = getPluginRegistrationId(activeTab);
-    const visibleActivePluginRegistration = useMemo(() => {
-        if (!activePluginRegistrationId) {
-            return undefined;
-        }
-
-        return visiblePluginTabRegistrations.find((registration) => registration.id === activePluginRegistrationId);
-    }, [activePluginRegistrationId, visiblePluginTabRegistrations]);
-
-    const setUnsaved = useCallback((unsaved: boolean) => {
-        setAreThereUnsavedChanges(unsaved);
-        if (!unsaved) {
-            setHasBeenWarned(false);
-        }
-    }, []);
+    const activeTab = useMemo(() => getPreferredActiveTab(selectedTab, visibleTabs), [selectedTab, visibleTabs]);
 
     // Called to set the active tab, prompting save changes panel if there are unsaved changes
     const updateTab = (newTab: string) => {
@@ -424,19 +368,6 @@ function ChannelSettingsModal({channelId, isOpen, onExited, focusOriginElement}:
 
     // Renders content based on active tab
     const renderTabContent = () => {
-        if (visibleActivePluginRegistration) {
-            return (
-                <ChannelSettingsPluginTab
-                    key={visibleActivePluginRegistration.id}
-                    channel={channel}
-                    registration={visibleActivePluginRegistration}
-                    areThereUnsavedChanges={areThereUnsavedChanges}
-                    showTabSwitchError={showTabSwitchError}
-                    setUnsaved={setUnsaved}
-                />
-            );
-        }
-
         return renderBuiltInTabContent(isBuiltInTabId(activeTab) ? activeTab : BuiltInTabIds.INFO);
     };
 
@@ -451,7 +382,6 @@ function ChannelSettingsModal({channelId, isOpen, onExited, focusOriginElement}:
                     <React.Suspense fallback={null}>
                         <SettingsSidebar
                             tabs={tabs}
-                            pluginTabs={pluginTabs}
                             activeTab={activeTab}
                             updateTab={updateTab}
                         />

@@ -40,13 +40,13 @@ describe('SwitchProductMenu', () => {
     };
 
     test('should label the menu button as opening the product menu', () => {
-        renderWithContext(<SwitchProductMenu productId={null}/>, initialState);
+        renderWithContext(<SwitchProductMenu/>, initialState);
 
         expect(screen.getByRole('button', {name: 'Open product menu'})).toBeInTheDocument();
     });
 
     test('should render the product name inside the menu button so clicking it opens the menu', () => {
-        renderWithContext(<SwitchProductMenu productId={null}/>, initialState);
+        renderWithContext(<SwitchProductMenu/>, initialState);
 
         const menuButton = screen.getByRole('button', {name: 'Open product menu'});
 
@@ -54,7 +54,7 @@ describe('SwitchProductMenu', () => {
     });
 
     test('should open the menu when the product name is clicked', async () => {
-        renderWithContext(<SwitchProductMenu productId={null}/>, initialState);
+        renderWithContext(<SwitchProductMenu/>, initialState);
 
         expect(screen.queryByRole('menu', {name: 'Product menu'})).not.toBeInTheDocument();
 
@@ -65,7 +65,7 @@ describe('SwitchProductMenu', () => {
 
     test('should run a menu item action when it is selected from the open menu', async () => {
         const {store} = renderWithContext(
-            <SwitchProductMenu productId={null}/>,
+            <SwitchProductMenu/>,
             initialState,
             {useMockedStore: true},
         );

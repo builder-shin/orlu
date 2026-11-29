@@ -11,7 +11,6 @@ import {getReportAProblemLink} from 'mattermost-redux/selectors/entities/report_
 import {isFirstAdmin} from 'mattermost-redux/selectors/entities/users';
 
 import {openModal} from 'actions/views/modals';
-import {getUserGuideDropdownPluginMenuItems} from 'selectors/plugins';
 
 import type {GlobalState} from 'types/store';
 
@@ -24,7 +23,6 @@ function mapStateToProps(state: GlobalState) {
     return {
         helpLink: HelpLink || '',
         reportAProblemLink,
-        pluginMenuItems: getUserGuideDropdownPluginMenuItems(state),
         isFirstAdmin: isFirstAdmin(state),
     };
 }

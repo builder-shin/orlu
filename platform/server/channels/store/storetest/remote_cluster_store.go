@@ -21,8 +21,6 @@ func TestRemoteClusterStore(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("RemoteClusterSave", func(t *testing.T) { testRemoteClusterSave(t, rctx, ss) })
 	t.Run("RemoteClusterDelete", func(t *testing.T) { testRemoteClusterDelete(t, rctx, ss) })
 	t.Run("RemoteClusterGet", func(t *testing.T) { testRemoteClusterGet(t, rctx, ss) })
-	t.Run("RemoteClusterGetByPluginID", func(t *testing.T) { testRemoteClusterGetByPluginID(t, rctx, ss) })
-	t.Run("RemoteClusterGetAllByPluginID", func(t *testing.T) { testRemoteClusterGetAllByPluginID(t, rctx, ss) })
 	t.Run("RemoteClusterGetBySiteURL", func(t *testing.T) { testRemoteClusterGetBySiteURL(t, rctx, ss) })
 	t.Run("RemoteClusterGetAll", func(t *testing.T) { testRemoteClusterGetAll(t, rctx, ss) })
 	t.Run("RemoteClusterGetByTopic", func(t *testing.T) { testRemoteClusterGetByTopic(t, rctx, ss) })
@@ -313,31 +311,6 @@ func testRemoteClusterGet(t *testing.T, _ request.CTX, ss store.Store) {
 
 	t.Run("Get not found", func(t *testing.T) {
 		_, err := ss.RemoteCluster().Get(model.NewId(), false)
-		require.Error(t, err)
-	})
-}
-
-func testRemoteClusterGetByPluginID(t *testing.T, _ request.CTX, ss store.Store) {
-	const pluginID = "com.acme.bogus.plugin"
-
-	t.Run("GetByPluginID", func(t *testing.T) {
-		rc := &model.RemoteCluster{
-			Name:      "shortlived_remote_4",
-			SiteURL:   makeSiteURL(),
-			CreatorId: model.NewId(),
-			PluginID:  pluginID,
-		}
-		rcSaved, err := ss.RemoteCluster().Save(rc)
-		require.NoError(t, err)
-
-		rcGet, err := ss.RemoteCluster().GetByPluginID(pluginID)
-		require.NoError(t, err)
-		require.Equal(t, rcSaved.RemoteId, rcGet.RemoteId)
-		require.Equal(t, pluginID, rcGet.PluginID)
-	})
-
-	t.Run("GetByPluginID not found", func(t *testing.T) {
-		_, err := ss.RemoteCluster().GetByPluginID(model.NewId())
 		require.Error(t, err)
 	})
 }
@@ -860,58 +833,6 @@ func testRemoteClusterUpdateTopics(t *testing.T, _ request.CTX, ss store.Store) 
 
 		require.Equal(t, tt.expected, rcUpdated.Topics)
 	}
-}
-
-func testRemoteClusterGetAllByPluginID(t *testing.T, _ request.CTX, ss store.Store) {
-	pluginID := "com.test.multi-remote-" + model.NewId()
-
-	t.Run("GetAllByPluginID returns multiple remotes", func(t *testing.T) {
-		rc1 := &model.RemoteCluster{
-			Name:      "remote_a",
-			SiteURL:   makeSiteURL(),
-			CreatorId: model.NewId(),
-			PluginID:  pluginID,
-		}
-		saved1, err := ss.RemoteCluster().Save(rc1)
-		require.NoError(t, err)
-
-		rc2 := &model.RemoteCluster{
-			Name:      "remote_b",
-			SiteURL:   makeSiteURL(),
-			CreatorId: model.NewId(),
-			PluginID:  pluginID,
-		}
-		saved2, err := ss.RemoteCluster().Save(rc2)
-		require.NoError(t, err)
-
-		results, err := ss.RemoteCluster().GetAllByPluginID(pluginID)
-		require.NoError(t, err)
-		require.Len(t, results, 2)
-
-		ids := getIds(results)
-		assert.Contains(t, ids, saved1.RemoteId)
-		assert.Contains(t, ids, saved2.RemoteId)
-	})
-
-	t.Run("GetAllByPluginID excludes deleted", func(t *testing.T) {
-		results, err := ss.RemoteCluster().GetAllByPluginID(pluginID)
-		require.NoError(t, err)
-		require.Len(t, results, 2)
-
-		// Delete one
-		_, err = ss.RemoteCluster().Delete(results[0].RemoteId)
-		require.NoError(t, err)
-
-		results, err = ss.RemoteCluster().GetAllByPluginID(pluginID)
-		require.NoError(t, err)
-		require.Len(t, results, 1)
-	})
-
-	t.Run("GetAllByPluginID not found", func(t *testing.T) {
-		results, err := ss.RemoteCluster().GetAllByPluginID("com.nonexistent.plugin")
-		require.NoError(t, err)
-		require.Empty(t, results)
-	})
 }
 
 func testRemoteClusterGetBySiteURL(t *testing.T, _ request.CTX, ss store.Store) {

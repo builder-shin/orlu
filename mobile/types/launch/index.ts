@@ -28,19 +28,6 @@ export interface DeepLinkGM extends DeepLink {
     channelName: string;
 }
 
-export interface DeepLinkPlugin extends DeepLink {
-    id: string;
-    route?: string;
-}
-
-export interface DeepLinkPlaybooks extends DeepLink {
-    playbookId: string;
-}
-
-export interface DeepLinkPlaybookRuns extends DeepLink {
-    playbookRunId: string;
-}
-
 export interface DeepLinkMagicLink extends DeepLink {
     serverUrl: string;
     token: string;
@@ -51,7 +38,7 @@ export type DeepLinkType = typeof DeepLinkConstant[keyof typeof DeepLinkConstant
 export interface DeepLinkWithData {
     type: DeepLinkType;
     url: string;
-    data?: DeepLinkChannel | DeepLinkDM | DeepLinkGM | DeepLinkPermalink | DeepLinkPlugin | DeepLinkServer | DeepLinkPlaybooks | DeepLinkPlaybookRuns | DeepLinkMagicLink;
+    data?: DeepLinkChannel | DeepLinkDM | DeepLinkGM | DeepLinkPermalink | DeepLinkServer | DeepLinkMagicLink;
 }
 
 export type LaunchType = typeof Launch[keyof typeof Launch];

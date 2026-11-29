@@ -61,9 +61,6 @@ export default function PerformanceDebuggingSection(props: Props) {
 const PerformanceDebuggingSectionCollapsed = React.forwardRef<SettingItemMinComponent, Props>((props, ref) => {
     let settingsEnabled = 0;
 
-    if (props.disableClientPlugins) {
-        settingsEnabled += 1;
-    }
     if (props.disableTypingMessages) {
         settingsEnabled += 1;
     }
@@ -103,7 +100,6 @@ const PerformanceDebuggingSectionCollapsed = React.forwardRef<SettingItemMinComp
 });
 
 function PerformanceDebuggingSectionExpanded(props: Props) {
-    const [disableClientPlugins, setDisableClientPlugins] = useState(props.disableClientPlugins);
     const [disableTypingMessages, setDisableTypingMessages] = useState(props.disableTypingMessages);
 
     const handleSubmit = useCallback(() => {
@@ -113,14 +109,6 @@ function PerformanceDebuggingSectionExpanded(props: Props) {
 
         const preferences = [];
 
-        if (disableClientPlugins !== props.disableClientPlugins) {
-            preferences.push({
-                user_id: props.userId,
-                category: Preferences.CATEGORY_PERFORMANCE_DEBUGGING,
-                name: Preferences.NAME_DISABLE_CLIENT_PLUGINS,
-                value: disableClientPlugins.toString(),
-            });
-        }
         if (disableTypingMessages !== props.disableTypingMessages) {
             preferences.push({
                 user_id: props.userId,
@@ -139,7 +127,6 @@ function PerformanceDebuggingSectionExpanded(props: Props) {
         props.userId,
         props.onUpdateSection,
         props.savePreferences,
-        disableClientPlugins,
         disableTypingMessages,
     ]);
 
@@ -153,21 +140,6 @@ function PerformanceDebuggingSectionExpanded(props: Props) {
             }
             inputs={[
                 <fieldset key='settings'>
-                    <div className='checkbox'>
-                        <label>
-                            <input
-                                type='checkbox'
-                                checked={disableClientPlugins}
-                                onChange={(e) => {
-                                    setDisableClientPlugins(e.target.checked);
-                                }}
-                            />
-                            <FormattedMessage
-                                id='user.settings.advance.performance.disableClientPlugins'
-                                defaultMessage='Disable Client-side Plugins'
-                            />
-                        </label>
-                    </div>
                     <div className='checkbox'>
                         <label>
                             <input

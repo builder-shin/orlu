@@ -15,7 +15,6 @@ export type ClientConfig = {
     AndroidLatestVersion: string;
     AndroidMinVersion: string;
     AppDownloadLink: string;
-    AppsPluginEnabled: string;
     AsymmetricSigningPublicKey: string;
     AvailableLocales: string;
     BannerColor: string;
@@ -84,7 +83,6 @@ export type ClientConfig = {
     EnableInlineLatex: string;
     EnableLdap: string;
     EnableLinkPreviews: string;
-    EnableMarketplace: string;
     EnableMetrics: string;
     EnableMobileFileDownload: string;
     EnableMobileFileUpload: string;
@@ -124,8 +122,6 @@ export type ClientConfig = {
     ExperimentalGroupUnreadChannels: string;
     ExperimentalPrimaryTeam: string;
     FileLevel: string;
-    FeatureFlagAppsEnabled: string;
-    FeatureFlagCallsEnabled: string;
     FeatureFlagTeamMembershipAccessControl: string;
     FeatureFlagPermissionPolicies: string;
     FeatureFlagChannelPermissionPolicies: string;
@@ -155,7 +151,6 @@ export type ClientConfig = {
     IosLatestVersion: string;
     IosMinVersion: string;
     InstallationDate: string;
-    IsDefaultMarketplace: string;
     LdapFirstNameAttributeSet: string;
     LdapLastNameAttributeSet: string;
     LdapLoginFieldName: string;
@@ -180,7 +175,6 @@ export type ClientConfig = {
     PasswordRequireNumber: string;
     PasswordRequireSymbol: string;
     PasswordRequireUppercase: string;
-    PluginsEnabled: string;
     PostEditTimeLimit: string;
     PrivacyPolicyLink: string;
     ReportAProblemLink: string;
@@ -214,7 +208,6 @@ export type ClientConfig = {
     WebsocketURL: string;
     ExperimentalSharedChannels: string;
     ExperimentalRemoteClusterService: string;
-    DisableAppBar: string;
     EnableComplianceExport: string;
     PostPriority: string;
     PostAcknowledgements: string;
@@ -793,13 +786,10 @@ export type AutoTranslationSettings = {
     Enable: boolean;
     TargetLanguages: string[];
     Workers: number;
-    Provider: '' | 'libretranslate' | 'agents';
+    Provider: '' | 'libretranslate';
     LibreTranslate: {
         URL: string;
         APIKey: string;
-    };
-    Agents?: {
-        LLMServiceID: string;
     };
     TimeoutMs: number;
     RestrictDMAndGM: boolean;
@@ -895,7 +885,6 @@ export type ExperimentalSettings = {
     RestrictSystemAdmin: boolean;
     EnableSharedChannels: boolean;
     EnableRemoteClusterService: boolean;
-    DisableAppBar: boolean;
     DisableRefetchingOnBrowserFocus: boolean;
     DelayChannelAutocomplete: boolean;
     DisableWakeUpReconnectHandler: boolean;
@@ -996,24 +985,6 @@ export type JobSettings = {
     CleanupConfigThresholdDays: number;
 };
 
-export type PluginSettings = {
-    Enable: boolean;
-    EnableUploads: boolean;
-    AllowInsecureDownloadURL: boolean;
-    EnableHealthCheck: boolean;
-    Directory: string;
-    ClientDirectory: string;
-    Plugins: Record<string, any>;
-    PluginStates: Record<string, {Enable: boolean}>;
-    EnableMarketplace: boolean;
-    EnableRemoteMarketplace: boolean;
-    AutomaticPrepackagedPlugins: boolean;
-    RequirePluginSignature: boolean;
-    MarketplaceURL: string;
-    SignaturePublicKeyFiles: string[];
-    ChimeraOAuthProxyURL: string;
-};
-
 export type DisplaySettings = {
     CustomURLSchemes: string[];
     MaxMarkdownNodes: number;
@@ -1094,28 +1065,6 @@ export type ContentFlaggingSettings = {
     AdditionalSettings: ContentFlaggingAdditionalSettings;
 };
 
-export type RecapLimitSettings = {
-    MaxRecapsPerDay: number;
-    MaxScheduledRecaps: number;
-    MaxChannelsPerRecap: number;
-    MaxPostsPerRecap: number;
-    MaxTokensPerRecap: number;
-    MaxPostsPerDay: number;
-    CooldownMinutes: number;
-};
-
-export type AIRecapSettings = {
-    Enable: boolean;
-    DefaultLimits: RecapLimitSettings;
-    EnforceRecapsPerDay: boolean;
-    EnforceScheduledRecaps: boolean;
-    EnforceChannelsPerRecap: boolean;
-    EnforcePostsPerRecap: boolean;
-    EnforceTokensPerRecap: boolean;
-    EnforcePostsPerDay: boolean;
-    EnforceCooldown: boolean;
-};
-
 export type AdminConfig = {
     ServiceSettings: ServiceSettings;
     TeamSettings: TeamSettings;
@@ -1150,7 +1099,6 @@ export type AdminConfig = {
     DataRetentionSettings: DataRetentionSettings;
     MessageExportSettings: MessageExportSettings;
     JobSettings: JobSettings;
-    PluginSettings: PluginSettings;
     DisplaySettings: DisplaySettings;
     GuestAccountsSettings: GuestAccountsSettings;
     ImageProxySettings: ImageProxySettings;
@@ -1163,7 +1111,6 @@ export type AdminConfig = {
     AccessControlSettings: AccessControlSettings;
     ContentFlaggingSettings: ContentFlaggingSettings;
     AutoTranslationSettings: AutoTranslationSettings;
-    AIRecapSettings: AIRecapSettings;
     MobileEphemeralModeSettings: MobileEphemeralModeSettings;
 };
 

@@ -125,16 +125,6 @@ export const groupRolesStrings: Record<string, Record<string, MessageDescriptor>
             defaultMessage: 'Manage own and others\' outgoing webhooks.',
         },
     }),
-    manage_agents_group: defineMessages({
-        name: {
-            id: 'admin.permissions.group.manage_agents.name',
-            defaultMessage: 'Manage AI Agents',
-        },
-        description: {
-            id: 'admin.permissions.group.manage_agents.description',
-            defaultMessage: 'Manage own and others\' AI agents.',
-        },
-    }),
     manage_slash_commands_group: defineMessages({
         name: {
             id: 'admin.permissions.group.manage_slash_commands.name',
@@ -293,36 +283,6 @@ export const groupRolesStrings: Record<string, Record<string, MessageDescriptor>
         description: {
             id: 'admin.permissions.group.manage_shared_channels.description',
             defaultMessage: 'Manage Shared Channels',
-        },
-    }),
-    playbook_public: defineMessages({
-        name: {
-            id: 'admin.permissions.group.playbook_public.name',
-            defaultMessage: 'Manage Public Playbooks',
-        },
-        description: {
-            id: 'admin.permissions.group.playbook_public.description',
-            defaultMessage: 'Manage public playbooks.',
-        },
-    }),
-    playbook_private: defineMessages({
-        name: {
-            id: 'admin.permissions.group.playbook_private.name',
-            defaultMessage: 'Manage Private Playbooks',
-        },
-        description: {
-            id: 'admin.permissions.group.playbook_private.description',
-            defaultMessage: 'Manage private playbooks.',
-        },
-    }),
-    runs: defineMessages({
-        name: {
-            id: 'admin.permissions.group.runs.name',
-            defaultMessage: 'Manage Runs',
-        },
-        description: {
-            id: 'admin.permissions.group.runs.description',
-            defaultMessage: 'Manage runs.',
         },
     }),
     custom_groups: defineMessages({

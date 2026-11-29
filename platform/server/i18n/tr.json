@@ -1245,18 +1245,6 @@
     "translation": "Giden İnternet kancaları sistem yöneticisi tarafından kapatılmış."
   },
   {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "Multipart/form isteğindeki dosya dizisi boş."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Multipart/form isteğindeki dosya açılamadı."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Multipart/form isteğindeki dosya eksik."
-  },
-  {
     "id": "api.post.check_for_out_of_channel_mentions.message.multiple",
     "translation": "@{{.Usernames}} ve @{{.LastUsername}} anıldı, ancak bu kanalın üyesi olmadıklarından bildirimleri almayacaklar."
   },
@@ -1405,10 +1393,6 @@
   {
     "id": "api.reaction.save_reaction.user_id.app_error",
     "translation": "Başka bir kullanıcı için tepki kaydedemezsiniz."
-  },
-  {
-    "id": "api.restricted_system_admin",
-    "translation": "Bu işlemi kısıtlı yetkileri olan bir sistem yöneticisi yapamaz."
   },
   {
     "id": "api.roles.patch_roles.license.error",
@@ -2703,78 +2687,6 @@
     "translation": "[{{ .SiteName }}] {{ .TeamName}} takımında {{.Month}} {{.Day}}, {{.Year}} tarihinde yeni bildirim"
   },
   {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "Küme özelliği kullanılırken ve ReadOnlyConfig seçeneği açıkken config.json dosyasındaki uygulama eki yapılandırması el ile güncellenmelidir."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Uygulama eki durumu yapılandırmaya kaydedilirken sorun çıktı."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Uygulama eki kullanımdan kaldırılamadı."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Uygulama ekleri kullanımdan kaldırıldı. Ayrıntılar için günlük kayıtlarına bakın."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Uygulama eki paketi ayıklanırken bir sorun çıktı."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Dosya sistemi sorunu çıktı."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Kümenin uygulama eki durumları alınamadı."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Etkin uygulama ekleri alınamadı."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Uygulama eki durumları alınamadı."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Uygulama eki kurulamadı."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Uygulama eki kurulamadı. Aynı kimliği taşıyan bir uygulama eki zaten var."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Uygulama eki kurulamadı. Aynı kimliği taşıyan bir uygulama eki zaten kurulmuş ve kaldırılamadı."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "Uygulama eki kimliği {{.Min}} ile {{.Max}} karakter arasında olmalı ve {{.Regex}}. ile uyumlu olmalıdır."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Ayıklanan uygulama eki bilgi dosyası bulunamadı."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Uygulama eki geçici klasörden hedef klasöre taşınamadı. Başka bir uygulama eki aynı klasör adını kullanıyor olabilir."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Uygulama eki kurulmamış."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Uygulama eki silinemedi."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Uygulama ekleri ve/veya uygulama eki yüklemeleri kapalı."
-  },
-  {
     "id": "app.role.check_roles_exist.role_not_found",
     "translation": "Belirtilen rol bulunamadı"
   },
@@ -3987,18 +3899,6 @@
     "translation": "Kullanıcı adı geçersiz."
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "Bu komut yürütülürken bir sorun çıktı."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Anahtar geçersiz, {{.Min}} ile {{.Max}} karakter arasında olmalıdır."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Uygulama eki kimliği geçersiz, {{.Min}} ile {{.Max}} karakter arasında olmalıdır."
-  },
-  {
     "id": "model.post.is_valid.channel_id.app_error",
     "translation": "Kanal kimliği geçersiz."
   },
@@ -4243,30 +4143,6 @@
     "translation": "GitLab hizmet koşulları güncellendi. Lütfen {{.URL}} adresine giderek yeni hizmet koşullarını onayladıktan sonra orlu oturumunu yeniden açmayı deneyin."
   },
   {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Kullanıcı durumu ayarlanamadı. Kullanıcı durumu bilinmiyor."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Herkese açık bağlantılar kapalı."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Dosyanın herkese açık bağlantısı alınamadı. Dosya okunabilecek bir iletiye eklenmiş olmalıdır."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "HTML içeriği eksik."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "E-posta konusu eksik."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "KİME adresi eksik."
-  },
-  {
     "id": "store.sql_bot.get.missing.app_error",
     "translation": "Bot bulunamadı."
   },
@@ -4443,74 +4319,6 @@
     "translation": "Kullanıcının ileti biçimlendirme ayarı geçersiz"
   },
   {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "Herkese açık anahtar silinirken bir sorun çıktı."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Mağaza uygulama eki kurulamadı."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Uygulama eki sürümü işlenemedi."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Mağaza istemcisi oluşturulamadı."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Uygulama ekleri mağaza sunucusundan alınamadı."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Mağaza uygulama eki isteğinin kodu çözülemedi."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "İstenilen mağaza uygulama eki bulunamadı."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "İstenilen mağaza uygulama eki imzası bulunamadı."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Mağaza uygulama ekleri sıraya alınamadı."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "SAML dosyaları değiştirilemedi."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Üst tarifeye geçilirken uygulama eki yeniden başlatılamadı."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Base64 imzasının kodu çözülemedi."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Uygulama eki, yapılandırılmış dosya depolama alanına kaydedilemedi."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Dosya depolama alanında uygulama eki klasöründeki dosyalar okunurken sorun çıktı."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Yerel uygulama eki klasörü okunurken sorun çıktı."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Uygulama eki İnternet uygulaması paketi oluşturulamadı."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Dosya okunurken bir sorun çıktı."
-  },
-  {
     "id": "app.team.rename_team.name_occupied",
     "translation": "Takım adı değiştirilemedi. Aynı adlı bir takım zaten var."
   },
@@ -4673,10 +4481,6 @@
   {
     "id": "model.user.is_valid.update_at.app_error",
     "translation": "Güncellenme zamanı geçerli bir zaman olmalıdır."
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Bot kullanıcısı bir bot kullanıcısı ekleyemez."
   },
   {
     "id": "api.license.request-trial.bad-request",
@@ -4855,26 +4659,6 @@
     "translation": "Kullanıcının takım teması geçersiz"
   },
   {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "Herkese açık anahtar depodan alınırken bir sorun çıktı."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Mağaza özelliği kapatıldı. Ayrıntılar için günlük kayıtlarına bakın."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Uygulama eki paketi dosya depolama alanından silinemedi."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Uygulama eki imzası yapılandırılmış dosya depolama alanına kaydedilemedi."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Dosya kaydedilirken bir sorun çıktı."
-  },
-  {
     "id": "app.team.invite_id.group_constrained.error",
     "translation": "Grup ile kısıtlanmış bir takıma davet ile katılınamaz."
   },
@@ -4931,10 +4715,6 @@
     "translation": "E-posta adresleri geçersiz."
   },
   {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Eski değer geçersiz. İşlem atomik değil ise ayarlanmamış olmalıdır."
-  },
-  {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "{{.ChannelName}} kanalında kanal bildirimleri kapatılmış. {{.Mention}} ile herhangi bir bildirim gönderilmez."
   },
@@ -4949,10 +4729,6 @@
   {
     "id": "model.user.is_valid.password_limit.app_error",
     "translation": "Bcrypt sınırlaması nedeniyle parola 72 karakterden uzun olamaz."
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Kullanıcılar alınamadı. Sıralama ölçütü geçersiz."
   },
   {
     "id": "web.error.unsupported_browser.browser_get_latest.chrome",
@@ -5089,14 +4865,6 @@
   {
     "id": "api.license.remove_expired_license.failed.error",
     "translation": "Lisansı kullanımdan kaldırma bildirimi e-postası gönderilemedi."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "Uygulama eki indirilirken bir sorun çıktı."
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Uygulama ekinin imzası doğrulanamadı."
   },
   {
     "id": "api.post.check_for_out_of_channel_groups_mentions.message.one",
@@ -5695,10 +5463,6 @@
     "translation": "UserId değeriyle bir kullanıcı oturumu bulunamadı."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Uygulama eki kimliği geçersiz."
-  },
-  {
     "id": "app.webhooks.delete_incoming.app_error",
     "translation": "İnternet kancası silinemedi."
   },
@@ -5839,10 +5603,6 @@
     "translation": "İleti silinemedi."
   },
   {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Uygulama eki anahtarı değeri silinemedi."
-  },
-  {
     "id": "app.import.import_user_teams.save_members.conflict.app_error",
     "translation": "Zaten var olduğundan, yeni takım üyeliği içe aktarılamadı"
   },
@@ -5877,18 +5637,6 @@
   {
     "id": "app.import.import_user_teams.save_members.error",
     "translation": "Yeni takım üyelikleri içe aktarılamadı"
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Uygulama eki anahtarı değeri alınamadı."
-  },
-  {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Uygulama eki anahtarı değeri kaydedilemedi ya da güncellenemedi."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Tüm uygulama eki anahtarları listelenemedi."
   },
   {
     "id": "migrations.system.save.app_error",
@@ -6455,14 +6203,6 @@
     "translation": "Müşteri site sunucusu isteği işlenirken sorun çıktı."
   },
   {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "/{{.Command}} komutunun uygulama eki çalışmıyor. Lütfen sistem yöneticiniz ile görüşün"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "/{{.Command}} komutu {{.PluginId}} uygulama ekinin çökmesine neden oldu. Lütfen sistem yöneticiniz ile görüşün"
-  },
-  {
     "id": "ent.saml.do_login.invalid_time.app_error",
     "translation": "Kimlik hizmeti sağlayıcıdan alınan yanıt içindeki zaman geçersiz. Lütfen sistem yöneticiniz ile görüşün."
   },
@@ -6677,14 +6417,6 @@
   {
     "id": "app.upload.upload_data.concurrent.app_error",
     "translation": "Birden çok isteğin verileri yüklenemedi."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "{{.Filename}} dosyası yüklenemedi. Uygulama eki tarafından reddedildi: {{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Dosya taşınamadı."
   },
   {
     "id": "app.upload.get_for_user.app_error",
@@ -7229,14 +6961,6 @@
   {
     "id": "model.user.is_valid.marshal.app_error",
     "translation": "Alan JSON olarak kodlanamadı"
-  },
-  {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Mağazada ilk yönetici ziyareti durum bilgisi kaydedilirken sorun çıktı."
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Mağazadan ilk yönetici ziyareti durum bilgisi alınırken sorun çıktı."
   },
   {
     "id": "api.channel.patch_channel_moderations.cache_invalidation.error",
@@ -7902,10 +7626,6 @@
     "translation": "Anımsatıcı"
   },
   {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Oturum süresi uzatılamadı"
-  },
-  {
     "id": "api.post.posts_by_ids.invalid_body.request_error",
     "translation": "Alınan ileti kimliklerinin sayısı en fazla boyut sınırı olan {{.MaxLength}} değerini aşıyor"
   },
@@ -7984,10 +7704,6 @@
   {
     "id": "api.team.invite_members.unable_to_send_email.app_error",
     "translation": "E-posta gönderilirken sorun çıktı"
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Önceden hazırlanmış uygulama eki sürümü işlenemedi."
   },
   {
     "id": "model.oauth.is_valid.mattermost_app_id.app_error",
@@ -8108,18 +7824,6 @@
   {
     "id": "api.command_help.success",
     "translation": "orlu, sağladığı araçlar ile takımların güvenli iletişim, işbirliği ve birlikte çalışmasını sağlayan açık kaynaklı bir platformdur.\norlu üç temel araç sunar:\n\n**Kanallar** - Takımınızla toplu olarak ve üyeleriyle birebir iletişim kurabilirsiniz.\n**[Senaryolar](/playbooks)** - Yinelenen işlemlere özel yapılandırmalar oluşturarak öngörülebilir sonuçlar alabilirsiniz.\n\n[İlgili belgeler ve rehberler]({{.HelpLink}})"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "Aygıtınızda marketplace komutu desteklenmiyor."
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "marketplace"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "Mağazayı aç"
   },
   {
     "id": "app.notify_admin.send_notification_post.app_error",
@@ -8370,10 +8074,6 @@
     "translation": "Silinmek için yok sayılan dizinler tire ile başlamamalıdır."
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Yapılandırma kaydında uygulama eki kancası yürütülürken bir sorun çıktı."
-  },
-  {
     "id": "api.post.post_priority.max_recipients_persistent_notification_post.request_error",
     "translation": "Kalıcı bildirim iletisinde en fazla {{.MaxRecipients}} alıcı olabilir."
   },
@@ -8396,10 +8096,6 @@
   {
     "id": "app.post_priority.delete_persistent_notification_post.app_error",
     "translation": "Kalıcı bildirim iletisi silinemedi"
-  },
-  {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Kurulu sürümü aynı ya da daha yeni olduğundan {{.Id}} uygulama ekinin kurulumu atlanıyor."
   },
   {
     "id": "model.config.is_valid.local_mode_socket.app_error",
@@ -9270,10 +8966,6 @@
     "translation": "Değişiklikleri gözden geçirin"
   },
   {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "SiteURL alt yolu işlenemedi"
-  },
-  {
     "id": "app.report.date_range.last_6_months",
     "translation": "son 6 ay"
   },
@@ -9300,10 +8992,6 @@
   {
     "id": "api.user.auth_switch.not_available.email_signup_disabled.app_error",
     "translation": "E-posta ile hesap açma seçeneği kapalı olduğu için kimlik doğrulama aktarımı kullanılamaz."
-  },
-  {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "İşleme isteği yerine getirilemedi"
   },
   {
     "id": "api.user.update_password.password_hash.app_error",
@@ -9366,10 +9054,6 @@
     "translation": "Kullanıcı sayısı alınamadı"
   },
   {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Uygulama eki yeniden eklenemedi"
-  },
-  {
     "id": "api.context.request_body_too_large.app_error",
     "translation": "İsteğiniz yerine getirilemedi. İstek içeriği çok büyük."
   },
@@ -9392,14 +9076,6 @@
   {
     "id": "app.user.update.lastAdmin.app_error",
     "translation": "Son sistem yöneticisinin rolü düşürülemez."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Envanter eksik"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Uygulama eki yeniden ekleme yapılandırması eksik"
   },
   {
     "id": "store.sql_team.save_team.existing.app_error",
@@ -9472,10 +9148,6 @@
   {
     "id": "app.import.import_direct_channel.no_members.error",
     "translation": "Doğrudan kanalın herhangi bir üyesi yok"
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Yüklenen uygulama eki boyut sınırını aşıyor. Bu sınır sistem panosundan Dosya depolama alanı > En büyük dosya boyutu bölümünden değiştirilebilir"
   },
   {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
@@ -9730,10 +9402,6 @@
   {
     "id": "api.post.deduplicate_create_post.cache_error",
     "translation": "Aynı isteği yineleyen bir istemci tekilleştirildikten sonra gönderi ön belleğe alınamadı."
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Okuma konumu eklenti paketinin başlangıcına sıfırlanamadı."
   },
   {
     "id": "web.command_webhook.general.app_error",
@@ -9992,10 +9660,6 @@
     "translation": "Kullanıcının taslakları silinemedi."
   },
   {
-    "id": "app.group.license_error",
-    "translation": "LDAP lisansı gereklidir."
-  },
-  {
     "id": "app.user.reset_password_failed_attempts.app_error",
     "translation": "Oturum açma girişimi sayısı sıfırlanamadı."
   },
@@ -10092,10 +9756,6 @@
     "translation": "Dosya yüklenemedi. Yükleme kanalı uzak taraf ile paylaşılmıyor."
   },
   {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "OnSamlLogin kancasında bir sorun çıktı. Lütfen sistem yöneticiniz ile görüşün."
-  },
-  {
     "id": "api.user.check_user_password.invalid_hash.app_error",
     "translation": "Karma parola, biçimi geçersiz olduğundan ayrıştırılamadı."
   },
@@ -10138,14 +9798,6 @@
   {
     "id": "app.cloud.preview_modal_data_parse_error",
     "translation": "Ön izleme penceresi verileri ayrıştırılamadı"
-  },
-  {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Grup eşitlenebilir üyelikleri oluşturulamadı."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Geçersiz grup eşitlenebilir üyelikleri silinemedi."
   },
   {
     "id": "app.group.user_not_found",
@@ -10233,10 +9885,6 @@
   },
   {
     "id": "app.pap.delete_access_control_policy.app_error",
-    "translation": "Erişim denetimi ilkesi silinemedi."
-  },
-  {
-    "id": "app.pap.delete_policy.app_error",
     "translation": "Erişim denetimi ilkesi silinemedi."
   },
   {
@@ -10480,22 +10128,6 @@
     "translation": "Takım kimliği, işaretlenmiş iletinin takım kimliği ile eşleşmiyor."
   },
   {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Aracılar alınamadı."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Köprü çağrısı yapılamadı."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "LLM hizmetleri alınamadı."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Köprü çağrısı yapılamadı."
-  },
-  {
     "id": "api.post.create_post.burn_on_read.app_error",
     "translation": "Okunduğunda yok edilecek ileti oluşturulurken bir sorun çıktı."
   },
@@ -10586,10 +10218,6 @@
   {
     "id": "api.access_control_policy.permission_policies.feature_disabled",
     "translation": "İzin ilkeleri özelliği açılmamış."
-  },
-  {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Köprü sınaması yardımcısı kapalı."
   },
   {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
@@ -10884,28 +10512,8 @@
     "translation": "Belirtilen işaretlenmiş ileti kimliği eşleşmiyor."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Uygulama eki kancası zaman aşımına uğradı"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Dosya indirme işlemi uygulama eki tarafından reddedildi"
-  },
-  {
     "id": "api.file.get_file_info.app_error",
     "translation": "Dosya bilgileri alınamadı."
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Dosya ön izlemesini indirme işlemi uygulama eki tarafından reddedildi"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Dosyanın küçük görselini indirme işlemi uygulama eki tarafından reddedildi"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Herkese açık dosya indirme işlemi uygulama eki tarafından reddedildi"
   },
   {
     "id": "api.file.test_connection_auth.app_error",
@@ -10970,14 +10578,6 @@
   {
     "id": "api.oauth.regenerate_secret.public_client.app_error",
     "translation": "invalid_request: Herkese açık OAuth istemcilerinin gizli anahtarı yeniden oluşturulamaz."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Uygulama eki klasörü yapılandırması denetlenirken bir sorun çıktı."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Uygulama eki kurulamadı: PluginSettings.Directory ile ImportSettings.Directory çakışıyor."
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -11124,34 +10724,6 @@
     "translation": "Kalıp alanlarının değerleri olamaz."
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Bu özellik açılmamış."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Bu özete erişme izniniz yok."
-  },
-  {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Bu zamanlanmış özete erişme izniniz yok."
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId alanı zorunludur."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Dosya verisi zorunludur."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo zorunludur."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name alanı zorunludur."
-  },
-  {
     "id": "api.team.access_control.added.system_message",
     "translation": "Üyelik gereksinimlerini artık karşıladığınız için **{{.TeamName}}** takımına eklendiniz."
   },
@@ -11250,14 +10822,6 @@
   {
     "id": "api.templates.user_access_token_rotated_subject",
     "translation": "[{{ .SiteName }}] Kişisel erişim kodu yeniden oluşturuldu"
-  },
-  {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "İçe aktarma klasörü yapılandırması denetlenirken bir sorun çıktı."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "İçe aktarma yüklemesi oluşturulamadı: ImportSettings.Directory ile PluginSettings.Directory ayarları çakışıyor."
   },
   {
     "id": "api.user.attach_device_id.invalid_device_id.app_error",
@@ -11436,50 +11000,6 @@
     "translation": "Oturum öznitelikleri alınamadı."
   },
   {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Bu kaynak için erişim denetimi değerlendirilemedi."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "İşlemi yapan kullanıcı geçersiz ya da böyle bir kullanıcı yok."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "Eylem, geçerli bir erişim denetimi eylemi değil."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Erişim denetimi API için geçersiz bir tanımlayıcı belirtilmiş."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Kaynak türü, geçerli bir uygulama eki erişim denetimi kaynak türü değil."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Erişim denetimi ilkesi bulunamadı."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "Çağıran uygulama eki bu kaynak türünün sahibi değil."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Bu kimlik için farklı türde bir erişim denetimi ilkesi zaten var."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "Yapay zeka aracısı çağrısı yapılamadı."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Yapay zeka özetleme yanıtı işlenemedi."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Yapay zeka köprüsü sınama yardımcısı yapılandırması geçersiz."
-  },
-  {
     "id": "app.bot.update.internal_error",
     "translation": "Bot güncellenemedi."
   },
@@ -11494,10 +11014,6 @@
   {
     "id": "app.burn_post.read_receipt.update.error",
     "translation": "Okundu bilgisi güncellenirken bir sorun çıktı."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Kanal üyesi ekleme işlemi uygulama eki tarafından reddedildi: {{.Reason}}"
   },
   {
     "id": "app.channel.create_board_channel.boards_not_enabled.app_error",
@@ -11528,10 +11044,6 @@
     "translation": "Docs özelliği etkin değil."
   },
   {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Kanalın arşivlenmesi uygulama eki tarafından reddedildi: {{.Reason}}"
-  },
-  {
     "id": "app.channel.get_channels_by_team_with_unreads_and_with_mentions.app_error",
     "translation": "Okunmamış ileti ve anma bilgileriyle birlikte kanallar alınamadı."
   },
@@ -11556,10 +11068,6 @@
     "translation": "Space kanalları bu uç nokta üzerinden taşınamaz."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Kanalın geri yüklenmesi uygulama eki tarafından reddedildi: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Kanal üyesi kaydedilemedi."
   },
@@ -11580,36 +11088,8 @@
     "translation": "Rol eşitlemesi için kanal üyeleri alınamadı."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "{{.PluginID}} uygulama eki, ChannelWillBeUpdated üzerinden kanal türünü değiştirmeye çalıştı; tür değişiklikleri özel tür değiştirme yolu üzerinden yapılmalıdır"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Kanal güncellemesi uygulama eki tarafından reddedildi: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Space kanallarının gizliliği bu uç nokta üzerinden değiştirilemez."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "Kanal kimliği geçerli bir kanal tanımlayıcısı değil."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Kanal koruması kaydedilemedi."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "Bir kanal koruması kaydetmek için kanal kimliği gereklidir."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Kanal korumasının kaydı silinemedi."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Bir kanal korumasının kaydını silmek için kanal kimliği gereklidir."
   },
   {
     "id": "app.command.validatecommandtriggeruniqueness.internal_error",
@@ -12078,10 +11558,6 @@
     "translation": "İşaretlenmiş iletinin konu yanıtlarına özellik değerleri ayarlanamadı."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Taslak, uygulama eki tarafından reddedildi: {{.Reason}}"
-  },
-  {
     "id": "app.export.generate_presigned_url.config.app_error",
     "translation": "Bu işlem için ayrılmış bir dışa aktarma deposu kullanılması gereklidir."
   },
@@ -12234,10 +11710,6 @@
     "translation": "İlke ifadesi, kayıtlı maskelenmiş değerlerle birleştirilemedi."
   },
   {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "İlke ifadesindeki sıralama işleçleri geri yüklenemedi."
-  },
-  {
     "id": "app.pap.save_policy.forbidden",
     "translation": "İlkede bu değişikliği yapma izniniz yok."
   },
@@ -12346,14 +11818,6 @@
     "translation": "İzin ilkesi değerlendirilemedi."
   },
   {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "İşlem reddedildi: {{.PluginID}} uygulama ekinin kanca çağrısı başarısız oldu"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "İşlem reddedildi: gerekli bir uygulama eki etkin değil"
-  },
-  {
     "id": "app.post.get_posts_for_reporting.app_error",
     "translation": "Raporlama için iletiler alınamadı."
   },
@@ -12368,22 +11832,6 @@
   {
     "id": "app.post.get_posts_for_view.app_error",
     "translation": "Görünümün iletileri alınamadı."
-  },
-  {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Yapay zeka aracısı çağrılamadı."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Yapay zekadan boş yanıt alındı."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Yeniden yazma işlemi geçersiz."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Yapay zekadan gelen yeniden yazma yanıtı ayrıştırılamadı."
   },
   {
     "id": "app.post_priority.get_for_post_with_context.app_error",
@@ -12666,86 +12114,6 @@
     "translation": "Özellik değeri doğrulamadan geçemedi."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Kuruluşunuzun ilkesi, özetler arasında {{.CooldownMinutes}} dakika olmasını gerektiriyor. {{.RetryAfterMinutes}} dakika sonra yeni bir özet oluşturabilirsiniz."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Bekleme süresi durumu denetlenemedi."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Özet silinemedi."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Özet kanalları silinemedi."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Özet alınamadı."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Kanal alınamadı."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Özet kanalları alınamadı."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Özet sınırları denetlenemedi."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Son görüntülenme zaman damgası alınamadı."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Takım alınamadı."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Özetler alınamadı."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Özet okundu olarak işaretlenemedi."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Özetler görüntülendi olarak işaretlenemedi."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Kuruluşunuzun ilkesi özetleri {{.Limit}} kanalla sınırlıyor. Siz {{.Requested}} kanal istediniz."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Kuruluşunuzun ilkesi günde en fazla {{.Limit}} özete izin veriyor. Lütfen yarın yeniden deneyin."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Özet için izin yok."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Özet kaydedilemedi."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Özet kanalı kaydedilemedi."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Özetlerin ileti kullanımı denetlenemedi."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Özet güncellenemedi."
-  },
-  {
     "id": "app.reveal_post.read_receipt.get.error",
     "translation": "Okundu bilgisi alınırken bir sorun çıktı."
   },
@@ -12768,66 +12136,6 @@
   {
     "id": "app.scheduled_post.recurring_disabled.app_error",
     "translation": "Bu sunucuda yinelenen zamanlanmış iletiler kapalı."
-  },
-  {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Zamanlanmış ileti, uygulama eki tarafından reddedildi: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Zamanlanmış ileti güncellemesi, uygulama eki tarafından reddedildi: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Zamanlanmış özetin bir sonraki çalıştırılma zamanı hesaplanamadı."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Zamanlanmış özet oluşturulamadı."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Zamanlanmış özet silinemedi."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Zamanlanmış özet alınamadı."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Zamanlanmış özet için okunmamış kanallar alınamadı."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Zamanlanmış özetler alınamadı."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Kuruluşunuzun ilkesi özetleri {{.Limit}} kanalla sınırlıyor. Siz {{.Requested}} kanal istediniz."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Kuruluşunuzun ilkesi en fazla {{.Limit}} zamanlanmış özete izin veriyor. Lütfen yeni bir tane oluşturmadan önce var olan bir zamanlanmış özeti silin."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Zamanlanmış özet en az bir kanal içermelidir."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Zamanlanmış özet duraklatılamadı."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Zamanlanmış özet sürdürülemedi."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Zamanlanmış özet için özet kaydedilemedi."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Zamanlanmış özet güncellenemedi."
   },
   {
     "id": "app.session.revoke_other_sessions.empty_device_id.app_error",
@@ -12888,18 +12196,6 @@
   {
     "id": "app.team.access_policies.validation_error.app_error",
     "translation": "İlke kuralları doğrulanamadı."
-  },
-  {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Takım üyesi ekleme, uygulama eki tarafından reddedildi: {{.Reason}}"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "İleti gereklidir"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "Kullanıcı kimliği gereklidir"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -13254,10 +12550,6 @@
     "translation": "İzin eylemi kuralları yalnızca kanal ilkelerinde kullanılabilir."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Erişim denetimi ilkesi geçersiz: tür, geçerli bir uygulama eki kaynak türü değil."
-  },
-  {
     "id": "model.access_policy.is_valid.roles.app_error",
     "translation": "İzin ilkeleri tam olarak bir role uygulanmalıdır."
   },
@@ -13452,34 +12744,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Erişim denetimi eşitleme görevi aralığı geçersiz. En az 60 saniye olmalıdır."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Yapay zeka özeti bekleme süresi dakika değeri geçersiz. 0 ya da daha büyük olmalıdır."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Yapay zeka özeti başına en fazla kanal sayısı geçersiz. 1 ya da daha büyük, sınırsız için -1 olmalıdır."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Yapay zeka özeti için günlük en fazla ileti sayısı geçersiz. 1 ya da daha büyük, sınırsız için -1 olmalıdır."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Yapay zeka özeti başına en fazla ileti sayısı geçersiz. 1 ya da daha büyük, sınırsız için -1 olmalıdır."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Günlük en fazla yapay zeka özeti sayısı geçersiz. 1 ya da daha büyük, sınırsız için -1 olmalıdır."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "En fazla zamanlanmış yapay zeka özeti sayısı geçersiz. 1 ya da daha büyük, sınırsız için -1 olmalıdır."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Yapay zeka özeti başına en fazla token sayısı geçersiz. 1 ya da daha büyük, sınırsız için -1 olmalıdır."
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
@@ -13786,74 +13050,6 @@
     "translation": "Zamanlanmış ileti için yineleme türü geçersiz."
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Zamanlanmış özetin haftanın günleri değeri geçersiz."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Zamanlanmış özet için geçerli bir gün bulunamadı."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Zamanlanmış özetin zaman biçimi geçersiz."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Zamanlanmış özetin saat dilimi geçersiz."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Zamanlanmış özetin bir aracı kimliği olmalıdır."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Zamanlanmış özetin kanal kimliği geçersiz."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Belirli kanallar kullanılırken zamanlanmış özete en az bir kanal eklenmelidir."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Zamanlanmış özetin kanal kipi geçersiz."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "Zamanlanmış özetin özel yönergeleri en fazla uzunluğu aşıyor."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Zamanlanmış özetin haftanın günleri değeri geçersiz."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Zamanlanmış özetin bir kimliği olmalıdır."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Zamanlanmış özetin gün içi zamanı geçersiz."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Zamanlanmış özetin zaman aralığı geçersiz."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Zamanlanmış özetin saat dilimi geçersiz."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Zamanlanmış özet başlığı boş olamaz."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Zamanlanmış özet başlığı en fazla uzunluğu aşıyor."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Zamanlanmış özetin bir kullanıcı kimliği olmalıdır."
-  },
-  {
     "id": "model.translation.is_valid.lang.app_error",
     "translation": "Dil kodu geçersiz. 'en', 'ja' ya da 'fr' gibi standart bir ISO kodu kullanın."
   },
@@ -13960,14 +13156,6 @@
   {
     "id": "model.view.is_valid.update_at.app_error",
     "translation": "Görünüm güncellenme zamanı geçersiz."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Uygulama eki ileti güncellemesindeki mm_blocks_actions geçersiz."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Alan (space) kanallarında bildirim özellikleri ayarlanamaz."
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14216,10 +13404,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "İsteği yapan kullanıcının graph alanı değeri okunamadı."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Bu uygulama eki için lisansınızın kapsamadığı {{.AddOn}} ek paketi gereklidir."
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14572,10 +13756,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Lisans ayrıntıları kullanılamıyor."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Uygulama eki listesi kullanılamıyor."
   },
   {
     "id": "health.reason.rule_panicked",

@@ -17,8 +17,7 @@
 #   MAESTRO_APP_ID       — default com.mattermost.rnbeta
 #   FLOW_PATH            — optional; space-separated flow dirs (default: detox/maestro/flows/* categories)
 #   SITE_1_URL, TEST_*   — passed through to maestro --env
-#   ADMIN_TOKEN           — re-applies the server config baseline at startup and enables
-#                           Calls in the test channel; passed through to maestro --env
+#   ADMIN_TOKEN           — re-applies the server config baseline at startup; passed through to maestro --env
 #   MAESTRO_DRIVER_STARTUP_TIMEOUT — default 180000 (Maestro CI recommendation)
 
 set -euo pipefail
@@ -105,14 +104,13 @@ build_maestro_env_args
 platform_args=()
 [[ "$PLATFORM" == "android" ]] && platform_args=(--platform android)
 
-DEFAULT_FLOW_PATH="detox/maestro/flows/timezone detox/maestro/flows/channels detox/maestro/flows/account detox/maestro/flows/calls"
+DEFAULT_FLOW_PATH="detox/maestro/flows/timezone detox/maestro/flows/channels detox/maestro/flows/account"
 
 flow_sort_key() {
   case "$1" in
     detox/maestro/flows/timezone/*) echo "1:$1" ;;
     detox/maestro/flows/channels/*) echo "2:$1" ;;
     detox/maestro/flows/account/*) echo "3:$1" ;;
-    detox/maestro/flows/calls/*) echo "4:$1" ;;
     *) echo "9:$1" ;;
   esac
 }
@@ -128,13 +126,6 @@ should_skip_flow() {
   [[ "$base" == *_picker.yml ]] && return 0
   [[ "$base" == "attach_logs_disabled_when_download_logs_off.yml" ]] && return 0
   [[ "$base" == "file_type_preview.yml" ]] && return 0
-  [[ "$base" == "start_call.yml" ]] && return 0
-  # iOS Simulator cannot reliably run CallKit + WebRTC (Maestro CI run 28306039412:
-  # call_ui_permission, leave_call, mute_unmute fail waiting for id mute-unmute).
-  # See CallKitProvider.swift — "RTCAudioSession may never activate on CI simulators
-  # and peer connection times out before CurrentCallBar appears."
-  # libraries/@mattermost/calls-native/ios/Source/Managers/CallKitProvider.swift
-  [[ "$PLATFORM" == "ios" && "$flow" == *"/calls/"* ]] && return 0
   # Skip flows whose tags appear in the platform-specific exclude list.
   if [[ -n "$EXCLUDE_TAGS_STR" && -f "$flow" ]]; then
     local flow_tags
@@ -217,25 +208,6 @@ ensure_android_app_launchable() {
   adb shell settings put secure autofill_service null 2>/dev/null || true
 }
 
-grant_ios_calls_permissions() {
-  [[ "$PLATFORM" != "ios" ]] && return 0
-  local udid="${DEVICE_ARGS[1]:-}"
-  [[ -n "$udid" ]] || return 0
-
-  echo "==> Re-granting iOS microphone/camera for Calls ($MAESTRO_APP_ID)"
-  xcrun simctl privacy "$udid" grant microphone "$MAESTRO_APP_ID" 2>/dev/null || true
-  xcrun simctl privacy "$udid" grant camera "$MAESTRO_APP_ID" 2>/dev/null || true
-}
-
-grant_android_calls_permissions() {
-  [[ "$PLATFORM" != "android" ]] && return 0
-  command -v adb >/dev/null 2>&1 || return 0
-
-  echo "==> Re-granting Android microphone/camera for Calls ($MAESTRO_APP_ID)"
-  adb shell pm grant "$MAESTRO_APP_ID" android.permission.RECORD_AUDIO 2>/dev/null || true
-  adb shell pm grant "$MAESTRO_APP_ID" android.permission.CAMERA 2>/dev/null || true
-}
-
 # Idempotent and non-destructive: re-asserts only the state a run requires, so a shared
 # server or a crashed earlier job cannot leak config into this one. Called once before any
 # batch runs. AllowDownloadLogs is intentionally NOT included here: MM-T67856_4 flips it in
@@ -254,22 +226,6 @@ apply_config_baseline() {
     -d '{"SupportSettings":{"AllowDownloadLogs":true},"ServiceSettings":{"EnableSignInWithEmail":true,"EnableSignInWithUsername":true}}' \
     "${SITE_1_URL}/api/v4/config/patch" >/dev/null; then
     echo "Warning: could not PUT config baseline on ${SITE_1_URL}" >&2
-  fi
-}
-
-ensure_calls_channel_enabled() {
-  [[ -n "${TEST_CHANNEL_ID:-}" && -n "${ADMIN_TOKEN:-}" && -n "${SITE_1_URL:-}" ]] || {
-    echo "Warning: missing TEST_CHANNEL_ID/ADMIN_TOKEN/SITE_1_URL; skipping calls channel enable" >&2
-    return 0
-  }
-
-  echo "==> Ensuring Calls enabled in channel ${TEST_CHANNEL_ID}"
-  if ! curl -fsS -X POST \
-    -H "Authorization: Bearer $ADMIN_TOKEN" \
-    -H "Content-Type: application/json" \
-    -d '{"enabled":true}' \
-    "${SITE_1_URL}/plugins/com.mattermost.calls/${TEST_CHANNEL_ID}" >/dev/null; then
-    echo "Warning: could not POST calls enable for channel ${TEST_CHANNEL_ID}" >&2
   fi
 }
 
@@ -461,11 +417,6 @@ for batch_paths in "${BATCHES[@]}"; do
   log_resource_snapshot "batch-${batch_idx}-pre"
   [[ "$batch_paths" == *"/timezone/"* ]] && ensure_android_timezone
   ensure_ios_simulator_healthy
-  if [[ "$batch_paths" == *"/calls/"* ]]; then
-    ensure_calls_channel_enabled
-    grant_ios_calls_permissions
-    grant_android_calls_permissions
-  fi
   [[ "$PLATFORM" == "android" ]] && reset_android_app_state
   ensure_android_app_launchable
 

@@ -5,12 +5,9 @@ import React, {type JSX} from 'react';
 import {injectIntl} from 'react-intl';
 import type {WrappedComponentProps} from 'react-intl';
 
-import {isAppBinding, type AppBinding} from '@mattermost/types/apps';
 import {isMessageAttachmentArray} from '@mattermost/types/message_attachments';
 import type {Post, PostEmbed} from '@mattermost/types/posts';
-import {isArrayOf} from '@mattermost/types/utilities';
 
-import {validateBindings} from 'mattermost-redux/utils/apps';
 import {getEmbedFromMetadata} from 'mattermost-redux/utils/post_utils';
 
 import {hasInteractiveMessageProps} from 'components/block_renderer/translation';
@@ -20,22 +17,15 @@ import PostImage from 'components/post_view/post_image';
 import PostMessagePreview from 'components/post_view/post_message_preview';
 import YoutubeVideo from 'components/youtube_video';
 
-import webSocketClient from 'client/web_websocket_client';
-import PluggableErrorBoundary from 'plugins/pluggable/error_boundary';
 import type {TextFormattingOptions} from 'utils/text_formatting';
 
-import type {PostWillRenderEmbedComponent} from 'types/store/plugins';
-
-import EmbeddedBindings from '../embedded_bindings/embedded_bindings';
 import InteractiveMessages from '../interactive_messages';
 
 export type Props = {
     post: Post;
-    pluginPostWillRenderEmbedComponents?: PostWillRenderEmbedComponent[];
     children?: JSX.Element;
     isEmbedVisible?: boolean;
     options?: Partial<TextFormattingOptions>;
-    appsEnabled: boolean;
     mmBlocksEnabled: boolean;
     handleFileDropdownOpened?: (open: boolean) => void;
     actions: {
@@ -54,31 +44,10 @@ class PostBodyAdditionalContent extends React.PureComponent<Props & WrappedCompo
     };
 
     isEmbedToggleable = (embed: PostEmbed) => {
-        const postWillRenderEmbedComponents = this.props.pluginPostWillRenderEmbedComponents || [];
-        for (const c of postWillRenderEmbedComponents) {
-            if (c.match(embed)) {
-                return Boolean(c.toggleable);
-            }
-        }
-
         return embed.type === 'image' || (embed.type === 'opengraph' && YoutubeVideo.isYoutubeLink(embed.url));
     };
 
     renderEmbed = (embed: PostEmbed) => {
-        const postWillRenderEmbedComponents = this.props.pluginPostWillRenderEmbedComponents || [];
-        for (const c of postWillRenderEmbedComponents) {
-            if (c.match(embed)) {
-                const Component = c.component;
-                return this.props.isEmbedVisible && (
-                    <PluggableErrorBoundary pluginId={c.pluginId}>
-                        <Component
-                            embed={embed}
-                            webSocketClient={webSocketClient}
-                        />
-                    </PluggableErrorBoundary>
-                );
-            }
-        }
         switch (embed.type) {
         case 'image':
             if (!this.props.isEmbedVisible) {
@@ -171,22 +140,6 @@ class PostBodyAdditionalContent extends React.PureComponent<Props & WrappedCompo
                     <>
                         {this.props.children}
                         <InteractiveMessages post={this.props.post}/>
-                    </>
-                );
-            }
-        }
-
-        if (this.props.appsEnabled) {
-            const appEmbeds = isArrayOf<AppBinding>(this.props.post.props?.app_bindings, isAppBinding) ? validateBindings(this.props.post.props?.app_bindings) : [];
-            if (appEmbeds.length) {
-                // TODO Put some log / message if the form is not valid?
-                return (
-                    <>
-                        {this.props.children}
-                        <EmbeddedBindings
-                            embeds={appEmbeds}
-                            post={this.props.post}
-                        />
                     </>
                 );
             }

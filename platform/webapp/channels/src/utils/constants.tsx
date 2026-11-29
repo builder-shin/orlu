@@ -134,8 +134,6 @@ export const Preferences = {
     ADMIN_CLOUD_UPGRADE_PANEL: 'admin_cloud_upgrade_panel',
     CATEGORY_EMOJI: 'emoji',
     EMOJI_SKINTONE: 'emoji_skintone',
-    CATEGORY_AGENTS: 'agents',
-    SELECTED_AGENT: 'selected_agent',
     ONE_CLICK_REACTIONS_ENABLED: 'one_click_reactions_enabled',
     ONE_CLICK_REACTIONS_ENABLED_DEFAULT: 'true',
     CLOUD_TRIAL_END_BANNER: 'cloud_trial_end_banner',
@@ -192,17 +190,6 @@ export const TrialPeriodDays = {
     TRIAL_0_DAYS: 0,
 };
 
-export const suitePluginIds = {
-    agents: 'mattermost-ai',
-    playbooks: 'playbooks',
-    focalboard: 'focalboard',
-
-    apps: 'com.mattermost.apps',
-    calls: 'com.mattermost.calls',
-    nps: 'com.mattermost.nps',
-    channelExport: 'com.mattermost.plugin-channel-export',
-};
-
 export const ActionTypes = keyMirror({
     RECEIVED_FOCUSED_POST: null,
     SELECT_POST: null,
@@ -243,23 +230,6 @@ export const ActionTypes = keyMirror({
     BROWSER_CHANGE_FOCUS: null,
     BROWSER_WINDOW_RESIZED: null,
 
-    RECEIVED_PLUGIN_COMPONENT: null,
-    REMOVED_PLUGIN_COMPONENT: null,
-    RECEIVED_PLUGIN_POST_COMPONENT: null,
-    RECEIVED_PLUGIN_POST_CARD_COMPONENT: null,
-    REMOVED_PLUGIN_POST_COMPONENT: null,
-    REMOVED_PLUGIN_POST_CARD_COMPONENT: null,
-    RECEIVED_WEBAPP_PLUGINS: null,
-    RECEIVED_WEBAPP_PLUGIN: null,
-    REMOVED_WEBAPP_PLUGIN: null,
-    RECEIVED_ADMIN_CONSOLE_REDUCER: null,
-    REMOVED_ADMIN_CONSOLE_REDUCER: null,
-    RECEIVED_ADMIN_CONSOLE_CUSTOM_COMPONENT: null,
-    RECEIVED_ADMIN_CONSOLE_CUSTOM_SECTION: null,
-    RECEIVED_PLUGIN_STATS_HANDLER: null,
-    RECEIVED_PLUGIN_USER_SETTINGS: null,
-    RECEIVED_PLUGIN_CHANNEL_SETTINGS_TAB: null,
-
     MODAL_OPEN: null,
     MODAL_CLOSE: null,
 
@@ -299,13 +269,6 @@ export const ActionTypes = keyMirror({
     ALL_CHANNEL_SYNC_STATUS: null,
 
     UPDATE_ACTIVE_SECTION: null,
-
-    RECEIVED_MARKETPLACE_PLUGINS: null,
-    RECEIVED_MARKETPLACE_APPS: null,
-    FILTER_MARKETPLACE_LISTING: null,
-    INSTALLING_MARKETPLACE_ITEM: null,
-    INSTALLING_MARKETPLACE_ITEM_SUCCEEDED: null,
-    INSTALLING_MARKETPLACE_ITEM_FAILED: null,
 
     POST_UNREAD_SUCCESS: null,
 
@@ -381,7 +344,6 @@ export const ModalIdentifiers = {
     DISABLE_AUTOTRANSLATION_CONFIRM: 'disable_autotranslation_confirm',
     EMAIL_INVITE: 'email_invite',
     INTERACTIVE_DIALOG: 'interactive_dialog',
-    APPS_MODAL: 'apps_modal',
     ADD_TEAMS_TO_SCHEME: 'add_teams_to_scheme',
     INVITATION: 'invitation',
     ADD_GROUPS_TO_TEAM: 'add_groups_to_team',
@@ -390,7 +352,6 @@ export const ModalIdentifiers = {
     MANAGE_CHANNEL_GROUPS: 'manage_channel_groups',
     GROUP_MEMBERS: 'group_members',
     MOBILE_SUBMENU: 'mobile_submenu',
-    PLUGIN_MARKETPLACE: 'plugin_marketplace',
     EDIT_CATEGORY: 'edit_category',
     DELETE_CATEGORY: 'delete_category',
     SIDEBAR_WHATS_NEW_MODAL: 'sidebar_whats_new_modal',
@@ -504,7 +465,6 @@ export const ModalIdentifiers = {
     RANKED_SCHEMA_MODAL: 'ranked_schema_modal',
     FLAG_POST: 'flag_post',
     REMOVE_FLAGGED_POST: 'remove_flagged_post',
-    CREATE_RECAP_MODAL: 'create_recap_modal',
 };
 
 export const UserStatuses = {
@@ -559,14 +519,11 @@ export const MattermostFeatures = {
     GUEST_ACCOUNTS: 'mattermost.feature.guest_accounts',
     CUSTOM_USER_GROUPS: 'mattermost.feature.custom_user_groups',
     CREATE_MULTIPLE_TEAMS: 'mattermost.feature.create_multiple_teams',
-    START_CALL: 'mattermost.feature.start_call',
-    PLAYBOOKS_RETRO: 'mattermost.feature.playbooks_retro',
     UNLIMITED_MESSAGES: 'mattermost.feature.unlimited_messages',
     UNLIMITED_FILE_STORAGE: 'mattermost.feature.unlimited_file_storage',
     ALL_PROFESSIONAL_FEATURES: 'mattermost.feature.all_professional',
     ALL_ENTERPRISE_FEATURES: 'mattermost.feature.all_enterprise',
     UPGRADE_DOWNGRADED_WORKSPACE: 'mattermost.feature.upgrade_downgraded_workspace',
-    PLUGIN_FEATURE: 'mattermost.feature.plugin',
     HIGHLIGHT_WITHOUT_NOTIFICATION: 'mattermost.feature.highlight_without_notification',
 };
 
@@ -640,10 +597,6 @@ export const AppEvents = {
  * @deprecated Use WebSocketEvents from @mattermost/client instead.
  */
 export const SocketEvents = {
-    APPS_FRAMEWORK_REFRESH_BINDINGS: 'custom_com.mattermost.apps_refresh_bindings',
-    APPS_FRAMEWORK_PLUGIN_ENABLED: 'custom_com.mattermost.apps_plugin_enabled',
-    APPS_FRAMEWORK_PLUGIN_DISABLED: 'custom_com.mattermost.apps_plugin_disabled',
-    FIRST_ADMIN_VISIT_MARKETPLACE_STATUS_RECEIVED: 'first_admin_visit_marketplace_status_received',
     THREAD_UPDATED: 'thread_updated',
     THREAD_FOLLOW_CHANGED: 'thread_follow_changed',
     THREAD_READ_CHANGED: 'thread_read_changed',
@@ -662,7 +615,6 @@ export const SocketEvents = {
     CPA_FIELD_DELETED: 'custom_profile_attributes_field_deleted',
     CPA_VALUES_UPDATED: 'custom_profile_attributes_values_updated',
     CONTENT_FLAGGING_REPORT_VALUE_CHANGED: 'content_flagging_report_value_updated',
-    RECAP_UPDATED: 'recap_updated',
 };
 
 export const TutorialSteps = {
@@ -679,11 +631,6 @@ export const TutorialSteps = {
 
 // note: add steps in same order as the keys in TutorialSteps above
 export const AdminTutorialSteps = ['START_TRIAL'];
-
-export const TopLevelProducts = {
-    BOARDS: 'Boards',
-    PLAYBOOKS: 'Playbooks',
-};
 
 export enum ItemStatus {
     NONE = 'none',
@@ -766,8 +713,6 @@ export const PostTypes = {
     ME: 'me',
     REMINDER: 'reminder',
     WRANGLER: 'system_wrangler',
-    CUSTOM_CALLS: 'custom_calls',
-    CUSTOM_CALLS_RECORDING: 'custom_calls_recording',
     CUSTOM_DATA_SPILLAGE_REPORT: 'custom_spillage_report',
     AUTO_TRANSLATION_CHANGE: 'system_autotranslation',
     BURN_ON_READ: 'burn_on_read',
@@ -1009,7 +954,6 @@ export const RHSStates = {
     SEARCH: 'search',
     FLAG: 'flag',
     PIN: 'pin',
-    PLUGIN: 'plugin',
     CHANNEL_FILES: 'channel-files',
     CHANNEL_INFO: 'channel-info',
     CHANNEL_MEMBERS: 'channel-members',

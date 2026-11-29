@@ -12,7 +12,6 @@ import (
 const (
 	UpgradeNotifyJobName = "UpgradeNotifyAdmin"
 	TrialNotifyJobName   = "TrialNotifyAdmin"
-	InstallNotifyJobName = "InstallNotifyAdmin"
 )
 
 type AppIface interface {
@@ -52,23 +51,5 @@ func MakeTrialNotifyWorker(jobServer *jobs.JobServer, license *model.License, ap
 		return nil
 	}
 	worker := jobs.NewSimpleWorker(TrialNotifyJobName, jobServer, execute, isEnabled)
-	return worker
-}
-
-func MakeInstallPluginNotifyWorker(jobServer *jobs.JobServer, app AppIface) *jobs.SimpleWorker {
-	isEnabled := func(_ *model.Config) bool {
-		return true
-	}
-	execute := func(logger mlog.LoggerIFace, job *model.Job) error {
-		defer jobServer.HandleJobPanic(logger, job)
-
-		appErr := app.DoCheckForAdminNotifications(false)
-		if appErr != nil {
-			return appErr
-		}
-
-		return nil
-	}
-	worker := jobs.NewSimpleWorker(InstallNotifyJobName, jobServer, execute, isEnabled)
 	return worker
 }

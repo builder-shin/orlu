@@ -295,18 +295,18 @@ func TestDatabaseStoreGetEnvironmentOverrides(t *testing.T) {
 		require.NoError(t, err)
 		defer ds.Close()
 
-		assert.Equal(t, false, *ds.Get().PluginSettings.EnableUploads)
+		assert.Equal(t, false, *ds.Get().ServiceSettings.EnableDeveloper)
 		assert.Empty(t, ds.GetEnvironmentOverrides())
 
-		os.Setenv("MM_PLUGINSETTINGS_ENABLEUPLOADS", "true")
-		defer os.Unsetenv("MM_PLUGINSETTINGS_ENABLEUPLOADS")
+		os.Setenv("MM_SERVICESETTINGS_ENABLEDEVELOPER", "true")
+		defer os.Unsetenv("MM_SERVICESETTINGS_ENABLEDEVELOPER")
 
 		ds, err = newTestDatabaseStore(nil)
 		require.NoError(t, err)
 		defer ds.Close()
 
-		assert.Equal(t, true, *ds.Get().PluginSettings.EnableUploads)
-		assert.Equal(t, map[string]any{"PluginSettings": map[string]any{"EnableUploads": true}}, ds.GetEnvironmentOverrides())
+		assert.Equal(t, true, *ds.Get().ServiceSettings.EnableDeveloper)
+		assert.Equal(t, map[string]any{"ServiceSettings": map[string]any{"EnableDeveloper": true}}, ds.GetEnvironmentOverrides())
 	})
 
 	t.Run("get override for an int variable", func(t *testing.T) {
@@ -679,23 +679,23 @@ func TestDatabaseStoreLoad(t *testing.T) {
 		_, tearDown := setupConfigDatabase(t, minimalConfig, nil)
 		defer tearDown()
 
-		os.Setenv("MM_PLUGINSETTINGS_ENABLEUPLOADS", "true")
-		defer os.Unsetenv("MM_PLUGINSETTINGS_ENABLEUPLOADS")
+		os.Setenv("MM_SERVICESETTINGS_ENABLEDEVELOPER", "true")
+		defer os.Unsetenv("MM_SERVICESETTINGS_ENABLEDEVELOPER")
 
 		ds, err := newTestDatabaseStore(nil)
 		require.NoError(t, err)
 		defer ds.Close()
 
-		assert.Equal(t, true, *ds.Get().PluginSettings.EnableUploads)
+		assert.Equal(t, true, *ds.Get().ServiceSettings.EnableDeveloper)
 
 		_, _, err = ds.Set(ds.Get())
 		require.NoError(t, err)
 
-		assert.Equal(t, true, *ds.Get().PluginSettings.EnableUploads)
-		assert.Equal(t, map[string]any{"PluginSettings": map[string]any{"EnableUploads": true}}, ds.GetEnvironmentOverrides())
+		assert.Equal(t, true, *ds.Get().ServiceSettings.EnableDeveloper)
+		assert.Equal(t, map[string]any{"ServiceSettings": map[string]any{"EnableDeveloper": true}}, ds.GetEnvironmentOverrides())
 		// check that in DB config does not include overwritten variable
 		_, actualConfig := getActualDatabaseConfig(t)
-		assert.Equal(t, false, *actualConfig.PluginSettings.EnableUploads)
+		assert.Equal(t, false, *actualConfig.ServiceSettings.EnableDeveloper)
 	})
 
 	t.Run("do not persist environment variables - int", func(t *testing.T) {

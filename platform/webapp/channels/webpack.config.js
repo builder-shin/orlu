@@ -7,7 +7,6 @@ const path = require('path');
 const url = require('url');
 
 const CopyWebpackPlugin = require('copy-webpack-plugin');
-const ExternalTemplateRemotesPlugin = require('external-remotes-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const ImageMinimizerPlugin = require('image-minimizer-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
@@ -343,22 +342,8 @@ async function initializeModuleFederation() {
         return sharedObject;
     }
 
-    async function getRemoteContainers() {
-        const products = [];
-
-        const remotes = {};
-        for (const product of products) {
-            remotes[product.name] = `${product.name}@[window.basename]/static/products/${product.name}/remote_entry.js?bt=${buildTimestamp}`;
-        }
-
-        return {remotes};
-    }
-
-    const {remotes} = await getRemoteContainers();
-
     const moduleFederationPluginOptions = {
         name: 'mattermost_webapp',
-        remotes,
         shared: [
 
             // Shared modules will be made available to other containers (ie products and plugins using module federation).
@@ -397,13 +382,6 @@ async function initializeModuleFederation() {
     moduleFederationPluginOptions.filename = `remote_entry.js?bt=${buildTimestamp}`;
 
     config.plugins.push(new ModuleFederationPlugin(moduleFederationPluginOptions));
-
-    // Add this plugin to perform the substitution of window.basename when loading remote containers
-    config.plugins.push(new ExternalTemplateRemotesPlugin());
-
-    config.plugins.push(new webpack.DefinePlugin({
-        REMOTE_CONTAINERS: JSON.stringify(remotes),
-    }));
 }
 
 if (DEV) {
@@ -487,14 +465,6 @@ if (targetIsDevServer) {
                     context: '/api',
                     ...proxyToServer,
                     ws: true,
-                },
-                {
-                    context: '/plugins',
-                    ...proxyToServer,
-                },
-                {
-                    context: '/static/plugins',
-                    ...proxyToServer,
                 },
             ],
             port: 9005,

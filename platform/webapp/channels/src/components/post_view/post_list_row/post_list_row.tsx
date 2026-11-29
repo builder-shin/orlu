@@ -22,8 +22,6 @@ import NewMessageSeparator from 'components/post_view/new_message_separator/new_
 import {PostListRowListIds, Locations} from 'utils/constants';
 import {isIdNotPost} from 'utils/post_utils';
 
-import type {NewMessagesSeparatorActionComponent} from 'types/store/plugins';
-
 export type PostListRowProps = {
     listId: string;
     previousListId?: string;
@@ -52,9 +50,6 @@ export type PostListRowProps = {
     loadingOlderPosts: boolean;
     exceededLimitChannelId?: string;
     firstInaccessiblePostTime?: number;
-    channelId: string;
-
-    newMessagesSeparatorActions: NewMessagesSeparatorActionComponent[];
 
     isChannelAutotranslated: boolean;
 
@@ -112,11 +107,7 @@ export default class PostListRow extends React.PureComponent<PostListRowProps> {
 
         if (PostListUtils.isStartOfNewMessages(listId)) {
             return (
-                <NewMessageSeparator
-                    separatorId={listId}
-                    newMessagesSeparatorActions={this.props.newMessagesSeparatorActions}
-                    channelId={this.props.channelId}
-                />
+                <NewMessageSeparator/>
             );
         }
 

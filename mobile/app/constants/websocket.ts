@@ -1,8 +1,6 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import Calls from '@constants/calls';
-
 const WebsocketEvents = {
     POSTED: 'posted',
     POST_ACKNOWLEDGEMENT_ADDED: 'post_acknowledgement_added',
@@ -49,9 +47,6 @@ const WebsocketEvents = {
     EMOJI_ADDED: 'emoji_added',
     LICENSE_CHANGED: 'license_changed',
     CONFIG_CHANGED: 'config_changed',
-    PLUGIN_ENABLED: 'plugin_enabled',
-    PLUGIN_DISABLED: 'plugin_disabled',
-    PLUGIN_STATUSES_CHANGED: 'plugin_statuses_changed',
     OPEN_DIALOG: 'open_dialog',
     INCREASE_POST_VISIBILITY_BY_ONE: 'increase_post_visibility_by_one',
     MEMBERROLE_UPDATED: 'memberrole_updated',
@@ -60,32 +55,7 @@ const WebsocketEvents = {
     THREAD_READ_CHANGED: 'thread_read_changed',
     DELETE_TEAM: 'delete_team',
     RESTORE_TEAM: 'restore_team',
-    APPS_FRAMEWORK_REFRESH_BINDINGS: 'custom_com.mattermost.apps_refresh_bindings',
     POST_TRANSLATION_UPDATED: 'post_translation_updated',
-
-    CALLS_CHANNEL_ENABLED: `custom_${Calls.PluginId}_channel_enable_voice`,
-    CALLS_CHANNEL_DISABLED: `custom_${Calls.PluginId}_channel_disable_voice`,
-    CALLS_USER_JOINED: `custom_${Calls.PluginId}_user_joined`,
-    CALLS_USER_LEFT: `custom_${Calls.PluginId}_user_left`,
-    CALLS_USER_MUTED: `custom_${Calls.PluginId}_user_muted`,
-    CALLS_USER_UNMUTED: `custom_${Calls.PluginId}_user_unmuted`,
-    CALLS_USER_VOICE_ON: `custom_${Calls.PluginId}_user_voice_on`,
-    CALLS_USER_VOICE_OFF: `custom_${Calls.PluginId}_user_voice_off`,
-    CALLS_CALL_START: `custom_${Calls.PluginId}_call_start`,
-    CALLS_CALL_END: `custom_${Calls.PluginId}_call_end`,
-    CALLS_SCREEN_ON: `custom_${Calls.PluginId}_user_screen_on`,
-    CALLS_SCREEN_OFF: `custom_${Calls.PluginId}_user_screen_off`,
-    CALLS_USER_RAISE_HAND: `custom_${Calls.PluginId}_user_raise_hand`,
-    CALLS_USER_UNRAISE_HAND: `custom_${Calls.PluginId}_user_unraise_hand`,
-    CALLS_USER_REACTED: `custom_${Calls.PluginId}_user_reacted`,
-    CALLS_JOB_STATE: `custom_${Calls.PluginId}_call_job_state`,
-    CALLS_HOST_CHANGED: `custom_${Calls.PluginId}_call_host_changed`,
-    CALLS_USER_DISMISSED_NOTIFICATION: `custom_${Calls.PluginId}_user_dismissed_notification`,
-    CALLS_CAPTION: `custom_${Calls.PluginId}_caption`,
-    CALLS_HOST_MUTE: `custom_${Calls.PluginId}_host_mute`,
-    CALLS_HOST_LOWER_HAND: `custom_${Calls.PluginId}_host_lower_hand`,
-    CALLS_HOST_REMOVED: `custom_${Calls.PluginId}_host_removed`,
-    CALLS_CALL_STATE: `custom_${Calls.PluginId}_call_state`,
 
     GROUP_RECEIVED: 'received_group',
     GROUP_MEMBER_ADD: 'group_member_add',
@@ -110,11 +80,6 @@ const WebsocketEvents = {
     CUSTOM_PROFILE_ATTRIBUTES_FIELD_UPDATED: 'custom_profile_attributes_field_updated',
     CUSTOM_PROFILE_ATTRIBUTES_FIELD_CREATED: 'custom_profile_attributes_field_created',
     CUSTOM_PROFILE_ATTRIBUTES_FIELD_DELETED: 'custom_profile_attributes_field_deleted',
-
-    // Agents
-    AGENTS_POST_UPDATE: 'custom_mattermost-ai_postupdate',
-    AGENTS_TOOL_CALL_STATUS: 'custom_mattermost-ai_tool_call_status_updated',
-    AGENTS_CONVERSATION_UPDATED: 'custom_mattermost-ai_conversation_updated',
 
     // Burn on Read
     BOR_POST_REVEALED: 'post_revealed',

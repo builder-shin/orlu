@@ -58,7 +58,6 @@ type Props = PropsFromRedux & OwnProps;
 
 export default class PostMarkdown extends React.PureComponent<Props> {
     static defaultProps = {
-        pluginHooks: [],
         options: {},
         showPostEditedIndicator: true,
     };
@@ -75,7 +74,7 @@ export default class PostMarkdown extends React.PureComponent<Props> {
         });
 
     render() {
-        let message = this.props.message;
+        const message = this.props.message;
 
         if (this.props.post) {
             const renderedSystemMessage = this.props.channel ? renderSystemMessage(this.props.post,
@@ -116,12 +115,6 @@ export default class PostMarkdown extends React.PureComponent<Props> {
 
         const channelNamesMap = isChannelNamesMap(this.props.post?.props?.channel_mentions) ? this.props.post?.props?.channel_mentions : undefined;
 
-        this.props.pluginHooks?.forEach((o) => {
-            if (o && o.hook && this.props.post) {
-                message = o.hook(this.props.post, message);
-            }
-        });
-
         let mentionHighlight = this.props.options?.mentionHighlight;
         if (this.props.post && this.props.post.props) {
             mentionHighlight = !this.props.post.props.mentionHighlightDisabled;
@@ -129,9 +122,8 @@ export default class PostMarkdown extends React.PureComponent<Props> {
 
         const isBot = this.props.post?.props?.from_bot === 'true';
         const isWebhook = this.props.post?.props?.from_webhook === 'true';
-        const isPlugin = this.props.post?.props?.from_plugin === 'true';
 
-        const allowInlineActions = !this.props.disableInteractions && (isBot || isWebhook || isPlugin);
+        const allowInlineActions = !this.props.disableInteractions && (isBot || isWebhook);
         const postProps = this.props.post?.props as Record<string, unknown> | undefined;
         const mmBlocksActionsCookie = typeof postProps?.mm_blocks_actions === 'string' ?
             postProps.mm_blocks_actions :
@@ -159,7 +151,6 @@ export default class PostMarkdown extends React.PureComponent<Props> {
                 highlightKeys={highlightKeys}
                 options={options}
                 channelNamesMap={channelNamesMap}
-                hasPluginTooltips={this.props.hasPluginTooltips}
                 imagesMetadata={this.props.post?.metadata?.images}
                 postId={this.props.post?.id}
                 editedAt={this.props.showPostEditedIndicator ? this.props.post?.edit_at : undefined}

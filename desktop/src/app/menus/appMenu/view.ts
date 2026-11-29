@@ -3,7 +3,6 @@
 
 import {type MenuItemConstructorOptions} from 'electron';
 
-import CallsWidgetWindow from 'app/callsWidgetWindow';
 import MainWindow from 'app/mainWindow/mainWindow';
 import TabManager from 'app/tabs/tabManager';
 import WebContentsManager from 'app/views/webContentsManager';
@@ -38,24 +37,6 @@ export default function createViewMenu() {
             accelerator: 'f12',
         },
     ];
-
-    if (CallsWidgetWindow.isOpen()) {
-        devToolsSubMenu.push({
-            label: localizeMessage('main.menus.app.view.devToolsCurrentCallWidget', 'Developer Tools for Call Widget'),
-            click() {
-                CallsWidgetWindow.openDevTools();
-            },
-        });
-
-        if (CallsWidgetWindow.isPopoutOpen()) {
-            devToolsSubMenu.push({
-                label: localizeMessage('main.menus.app.view.devToolsCurrentCallWidgetPopout', 'Developer Tools for Call Widget Popout'),
-                click() {
-                    CallsWidgetWindow.openPopoutDevTools();
-                },
-            });
-        }
-    }
 
     if (DeveloperMode.enabled()) {
         devToolsSubMenu.push(

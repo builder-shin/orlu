@@ -45,7 +45,7 @@ func (scs *Service) onReceiveSyncMessage(msg model.RemoteClusterMsg, rc *model.R
 	return scs.processSyncMessageForRemote(request.EmptyContext(scs.server.Log()), &sm, rc, response)
 }
 
-// processGlobalUserSync processes a global user sync message from a remote cluster or plugin.
+// processGlobalUserSync processes a global user sync message from a remote cluster.
 // Returns the SyncResponse directly.
 func (scs *Service) processGlobalUserSync(rctx request.CTX, syncMsg *model.SyncMsg, rc *model.RemoteCluster) (model.SyncResponse, error) {
 	syncResp := model.SyncResponse{
@@ -77,7 +77,7 @@ func (scs *Service) processGlobalUserSync(rctx request.CTX, syncMsg *model.SyncM
 	return syncResp, nil
 }
 
-// ProcessSyncMessage processes an inbound sync message from a remote cluster or plugin.
+// ProcessSyncMessage processes an inbound sync message from a remote cluster.
 // Returns the SyncResponse directly.
 func (scs *Service) ProcessSyncMessage(rctx request.CTX, syncMsg *model.SyncMsg, rc *model.RemoteCluster) (model.SyncResponse, error) {
 	var targetChannel *model.Channel

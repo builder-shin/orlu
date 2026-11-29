@@ -12,32 +12,23 @@ import {showMobileSubMenuModal} from 'actions/global_actions';
 import Constants from 'utils/constants';
 import * as Keyboard from 'utils/keyboard';
 
-import type {Menu} from 'types/store/plugins';
-
 import {isMobile as isMobileViewHack} from '../is_mobile_view_hack';
 
 import './menu_item.scss';
 
-// Requires an object conforming to a submenu structure passed to registerPostDropdownSubMenuAction
-// of the form:
-// {
-//     "id": "A",
-//     "parentMenuId": null,
-//     "text": "A text",
-//     "subMenu": [
-//         {
-//             "id": "B",
-//             "parentMenuId": "A",
-//             "text": "B text"
-//             "subMenu": [],
-//             "action": () => {},
-//             "filter": () => {},
-//         }
-//     ],
-//     "action": () => {},
-//     "filter": () => {},
-// }
 // Submenus can contain Submenus as well
+export type Menu = {
+    id: string;
+    parentMenuId?: string;
+    text?: React.ReactNode;
+    selectedValueText?: string;
+    subMenu?: Menu[];
+    filter?: (id: string) => boolean;
+    action?: (...args: any) => void;
+    icon?: React.ReactNode;
+    direction?: 'left' | 'right';
+    isHeader?: boolean;
+};
 
 export type Props = WrappedComponentProps & {
     id?: string;

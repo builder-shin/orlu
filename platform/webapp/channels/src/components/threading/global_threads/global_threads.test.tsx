@@ -8,17 +8,13 @@ import {ThreadTypes} from 'mattermost-redux/action_types';
 import {getThreadsForCurrentTeam} from 'mattermost-redux/actions/threads';
 import {getCurrentChannelId} from 'mattermost-redux/selectors/entities/common';
 
-import {toggleRHSPlugin} from 'actions/views/rhs';
-import {getIsRhsOpen, getPluggableId, getRhsState} from 'selectors/rhs';
+import {getIsRhsOpen} from 'selectors/rhs';
 
-import AppBarPluginComponent from 'components/app_bar/app_bar_plugin_component';
-
-import {renderWithContext, runPostRenderAct, screen, userEvent} from 'tests/react_testing_utils';
+import {renderWithContext, runPostRenderAct, screen} from 'tests/react_testing_utils';
 import {RHSStates} from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
 
 import {LhsPage} from 'types/store/lhs';
-import type {ChannelHeaderButtonAction, RightHandSidebarComponent} from 'types/store/plugins';
 
 import GlobalThreads from './global_threads';
 
@@ -35,17 +31,7 @@ jest.mock('actions/user_actions', () => ({
 }));
 
 describe('components/threading/global_threads', () => {
-    const pluginId = 'com.mattermost.test-plugin';
-    const rhsComponentId = 'the_rhs_component_id';
-
     const channel = TestHelper.getChannelMock({id: 'channel1'});
-
-    const rhsComponents: RightHandSidebarComponent[] = [{
-        id: rhsComponentId,
-        pluginId,
-        component: () => null,
-        title: 'Test Plugin',
-    }];
 
     const baseState = {
         entities: {
@@ -78,11 +64,6 @@ describe('components/threading/global_threads', () => {
             },
             rhsSuppressed: false,
         },
-        plugins: {
-            components: {
-                RightHandSidebarComponent: rhsComponents,
-            },
-        },
     };
 
     const stateWithRhsState = (rhsState: string) => ({
@@ -92,19 +73,15 @@ describe('components/threading/global_threads', () => {
             rhs: {
                 ...baseState.views.rhs,
                 rhsState,
-                pluggableId: rhsState === RHSStates.PLUGIN ? rhsComponentId : '',
             },
         },
     });
 
     let store: Store;
 
-    const renderGlobalThreads = async (rhsState: string, children?: React.ReactNode) => {
+    const renderGlobalThreads = async (rhsState: string) => {
         const rendered = renderWithContext(
-            <>
-                <GlobalThreads/>
-                {children}
-            </>,
+            <GlobalThreads/>,
             stateWithRhsState(rhsState),
         );
         store = rendered.store;
@@ -115,14 +92,13 @@ describe('components/threading/global_threads', () => {
     };
 
     test('should select the Threads page and clear the current channel on mount', async () => {
-        await renderGlobalThreads(RHSStates.PLUGIN);
+        await renderGlobalThreads(RHSStates.MENTION);
 
         expect(store.getState().views.lhs.currentStaticPageId).toBe(LhsPage.Threads);
         expect(getCurrentChannelId(store.getState())).toBe('');
     });
 
     test.each([
-        RHSStates.PLUGIN,
         RHSStates.MENTION,
         RHSStates.SEARCH,
         RHSStates.FLAG,
@@ -154,30 +130,6 @@ describe('components/threading/global_threads', () => {
         unmount();
 
         expect(getIsRhsOpen(store.getState())).toBe(true);
-    });
-
-    test('should open a plugin RHS from the App Bar while showing the Threads view', async () => {
-        const channelHeaderButton: ChannelHeaderButtonAction = {
-            id: 'the_channel_header_button_id',
-            pluginId,
-            icon: <i className='icon icon-test'/>,
-            dropdownText: 'Test Plugin',
-            tooltipText: 'Test Plugin',
-            action: () => store.dispatch(toggleRHSPlugin(rhsComponentId)),
-        };
-
-        await renderGlobalThreads(
-            RHSStates.PIN,
-            <AppBarPluginComponent component={channelHeaderButton}/>,
-        );
-
-        expect(getIsRhsOpen(store.getState())).toBe(false);
-
-        await userEvent.click(screen.getByRole('button'));
-
-        expect(getIsRhsOpen(store.getState())).toBe(true);
-        expect(getRhsState(store.getState())).toBe(RHSStates.PLUGIN);
-        expect(getPluggableId(store.getState())).toBe(rhsComponentId);
     });
 
     describe('unreads filter', () => {

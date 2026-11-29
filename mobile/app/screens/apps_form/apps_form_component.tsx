@@ -19,7 +19,6 @@ import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
 import useDidUpdate from '@hooks/did_update';
 import {navigateBack} from '@screens/navigation';
-import {filterEmptyOptions} from '@utils/apps';
 import {resolveRelativeDate, parseDateInTimezone} from '@utils/date_utils';
 import {mapAppFieldTypeToDialogType, getDataSourceForAppFieldType} from '@utils/dialog_utils';
 import {checkDialogElementForError, checkIfErrorsMatchElements} from '@utils/integrations';
@@ -416,7 +415,7 @@ function AppsFormComponent({
         switch (callResp.type) {
             case AppCallResponseTypes.OK: {
                 let items = callResp.data?.items || [];
-                items = items.filter(filterEmptyOptions);
+                items = items.filter((option: AppSelectOption) => Boolean(option.value && !option.value.match(/^[ \t]+$/)));
                 return items;
             }
             case AppCallResponseTypes.FORM:
@@ -492,7 +491,7 @@ function AppsFormComponent({
                     <View style={style.errorContainer} >
                         <Markdown
                             baseTextStyle={style.errorLabel}
-                            location={Screens.APPS_FORM}
+                            location={Screens.DIALOG_ROUTER}
                             disableAtMentions={true}
                             value={error}
                             theme={theme}

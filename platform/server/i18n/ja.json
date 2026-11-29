@@ -1242,18 +1242,6 @@
     "translation": "外向きのウェブフックはシステム管理者によって無効にされています。"
   },
   {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "multipart/formリクエストのファイル配列が空です。"
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "multipart/formリクエストのファイルを開けませんでした。"
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "multipart/formリクエストにファイルが存在しません。"
-  },
-  {
     "id": "api.post.check_for_out_of_channel_mentions.message.multiple",
     "translation": "@{{.Usernames}}と@{{.LastUsername}}にメンションしましたが、彼らはこのチャンネルには属していないため通知を受け取ることができませんでした。"
   },
@@ -1400,10 +1388,6 @@
   {
     "id": "api.reaction.save_reaction.user_id.app_error",
     "translation": "他のユーザーのリアクションを保存することはできません。"
-  },
-  {
-    "id": "api.restricted_system_admin",
-    "translation": "この操作は制限されたシステム管理者には禁止されています。"
   },
   {
     "id": "api.roles.patch_roles.license.error",
@@ -2698,78 +2682,6 @@
     "translation": "[{{ .SiteName }}] {{.Month}} {{.Day}}, {{.Year}} {{ .TeamName}}の通知"
   },
   {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "クラスター化を有効にするとともにReadOnlyConfigを使用する際は、config.jsonファイルのプラグイン設定は手動で更新する必要があります。"
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "設定にプラグインの状態を保存する際にエラーが発生しました。"
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "プラグインを無効化できませんでした。"
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "プラグインは無効化されています。詳しくはログを確認してください。"
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "プラグインの抽出に失敗しました。"
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "filesystemエラーが発生しました。"
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "クラスターからプラグインの状態を取得できませんでした。"
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "有効なプラグインを取得できませんでした。"
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "プラグインの状態を取得できませんでした。"
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "プラグインをインストールできません。"
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "プラグインをインストールできません。同じIDを持つプラグインがすでにインストールされています。"
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "プラグインをインストールできません。同じIDのプラグインが既にインストールされており、削除できませんでした。"
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "プラグインIDは {{.Min}} 文字以上 {{.Max}} 文字以下で、{{.Regex}}にマッチしなければなりません。"
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "抽出されたプラグインのマニフェストが見付かりませんでした。"
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "プラグインを一時ディレクトリから最終的な移動先へ移すことができません。他のプラグインが同じディレクトリ名を使用しています。"
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "プラグインはインストールされていません。"
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "プラグインを削除できませんでした。"
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "プラグインのアップロードは無効化されています。"
-  },
-  {
     "id": "app.role.check_roles_exist.role_not_found",
     "translation": "指定されたロールは存在しません"
   },
@@ -3982,18 +3894,6 @@
     "translation": "不正なユーザー名です。"
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "このコマンドを実行中にエラーが発生しました。"
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "不正なキーです。{{.Min}}文字以上 {{.Max}}文字以下でなくてはなりません。"
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "不正なプラグインIDです。{{.Min}}文字以上 {{.Max}}文字以下でなくてはなりません。"
-  },
-  {
     "id": "model.post.is_valid.channel_id.app_error",
     "translation": "不正なチャンネルIDです。"
   },
@@ -4238,30 +4138,6 @@
     "translation": "GitLabの利用規約が更新されました。{{.URL}}で新しい利用規約に同意してから、もう一度orluへログインしてみてください。"
   },
   {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "ユーザーステータスを設定できませんでした。不明なユーザーステータスです。"
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "公開リンクが無効化されています。"
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "ファイルの公開リンクを取得できません。ファイルは現在のユーザーが読むことができる投稿に添付されている必要があります。"
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "HTMLボディが存在しません。"
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "電子メールの題名が存在しません。"
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "送信先アドレスが存在しません。"
-  },
-  {
     "id": "store.sql_bot.get.missing.app_error",
     "translation": "Bot does not exist。"
   },
@@ -4454,14 +4330,6 @@
     "translation": "最新のChromeブラウザを取得してください"
   },
   {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "BotユーザーはBotユーザーを作成できません。"
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "不正なソート基準のため、ユーザーを取得できません。"
-  },
-  {
     "id": "model.user.is_valid.update_at.app_error",
     "translation": "更新日時は有効な時刻にしてください。"
   },
@@ -4516,10 +4384,6 @@
   {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "チャンネル通知は {{.ChannelName}} で無効になっています。{{.Mention}} は通知をトリガーしません。"
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "古い値が不正です。操作がアトミックでない場合は設定しないでください。"
   },
   {
     "id": "model.guest.is_valid.emails.app_error",
@@ -4700,94 +4564,6 @@
   {
     "id": "app.team.invite_id.group_constrained.error",
     "translation": "グループ制約が設定されたチームに参加できません。"
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "ファイルを保存する際にエラーが発生しました。"
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "ファイルを読み込む際にエラーが発生しました。"
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "プラグインwebappのバンドルを生成できませんでした。"
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "ローカルプラグインフォルダを読み込む際にエラーが発生しました。"
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "ファイルストアのプラグインフォルダからファイルを読み込む際にエラーが発生しました。"
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "プラグイン署名を設定されたファイルストアへ保存できませんでした。"
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "プラグインを設定されたファイルストアへ保存できませんでした。"
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Base64署名をデコードできませんでした。"
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "アップグレード時にプラグインを再起動できませんでした。"
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "ファイルストアからプラグインを削除できませんでした。"
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "SAMLファイルを変更できません。"
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "マーケットプレースプラグインを変換できませんでした。"
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "リクエストされたプラグインの署名が見つかりませんでした。"
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "リクエストされたマーケットプレースのプラグインが見つかりませんでした。"
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "マーケットプレースのプラグインリクエストをデコードできませんでした。"
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "マーケットプレースは無効化されています。詳しくはログを確認してください。"
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "マーケットプレースサーバーからプラグインを取得できませんでした。"
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "マーケットプレースのクライアントを作成できませんでした。"
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "プラグインのバージョンを解析できません。"
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "マーケットプレースプラグインをインストールできませんでした。"
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "ストアから公開鍵を取得する際にエラーが発生しました。"
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "公開鍵を削除中にエラーが発生しました。"
   },
   {
     "id": "app.import.validate_user_teams_import_data.invalid_team_theme.error",
@@ -5124,14 +4900,6 @@
   {
     "id": "api.post.check_for_out_of_channel_group_users.message.none",
     "translation": "このチームに @{{.GroupName}} のメンバーがいません"
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "プラグイン署名を検証できませんでした。"
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "プラグインをダウンロードする際にエラーが発生しました。"
   },
   {
     "id": "api.license.remove_expired_license.failed.error",
@@ -5758,10 +5526,6 @@
     "translation": "内向きのウェブフックをカウントできませんでした。"
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "不正なプラグインIDです。"
-  },
-  {
     "id": "app.job.download_export_results_not_enabled",
     "translation": "config.json内のDownloadExportResultsが無効になっています。このジョブの結果をダウンロードするには有効にしてください。"
   },
@@ -5840,22 +5604,6 @@
   {
     "id": "app.status.get.app_error",
     "translation": "状態を取得する際にエラーが発生しました。"
-  },
-  {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "プラグインのキーを保存、更新できませんでした。"
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "全てのプラグインキーを一覧化できませんでした。"
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "プラグインのキーを取得できませんでした。"
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "プラグインのキーを削除できませんでした。"
   },
   {
     "id": "migrations.system.save.app_error",
@@ -6530,14 +6278,6 @@
     "translation": "投稿数を取得できませんでした。"
   },
   {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "/{{.Command}} に対するプラグインが動作していません。システム管理者に連絡してください"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "/{{.Command}} コマンドにより {{.PluginId}} プラグインがクラッシュしました。システム管理者に連絡してください"
-  },
-  {
     "id": "ent.saml.do_login.invalid_time.app_error",
     "translation": "認証プロバイダからのレスポンスに不正な時刻が見つかりました。システム管理者に連絡してください。"
   },
@@ -6548,14 +6288,6 @@
   {
     "id": "api.cloud.request_error",
     "translation": "CWSへのリクエストを処理する際にエラーが発生しました。"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "ファイル {{.Filename}} をアップロードできませんでした。プラグインによって拒否されました: {{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "ファイルを移動できませんでした。"
   },
   {
     "id": "api.cloud.license_error",
@@ -7282,14 +7014,6 @@
     "translation": "取得しようとしているジョブのジョブタイプにパーミッションが含まれていません"
   },
   {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "ストア に初回管理者訪問マーケットプレースステータスを保存する際にエラーが発生しました。"
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "ストアから初回管理者アクセスマーケットプレースステータスを取得する際にエラーが発生しました。"
-  },
-  {
     "id": "api.context.remote_id_missing.app_error",
     "translation": "安全な接続IDが存在しません。"
   },
@@ -7886,10 +7610,6 @@
     "translation": "そのユーザーのスレッド数を取得できませんでした。"
   },
   {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "セッションの長さを延長できませんでした"
-  },
-  {
     "id": "app.role.get_all.app_error",
     "translation": "全てのロールを取得できませんでした。"
   },
@@ -7968,10 +7688,6 @@
   {
     "id": "api.error_get_first_admin_complete_setup",
     "translation": "ストアから最初の管理者向けセットアップを取得する際にエラーが発生しました。"
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "パッケージ済みプラグインのバージョンを解析できませんでした。"
   },
   {
     "id": "api.team.invite_members.unable_to_send_email_with_defaults.app_error",
@@ -8092,18 +7808,6 @@
   {
     "id": "app.post_reminder_dm",
     "translation": "このメッセージ（@{{.Username}}により投稿された）についてのリマインダーです: {{.SiteURL}}/{{.TeamName}}/pl/{{.PostId}}"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "このデバイスではmarketplaceコマンドはサポートされていません。"
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "マーケットプレイス"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "マーケットプレイスを開く"
   },
   {
     "id": "api.command_help.success",
@@ -8346,10 +8050,6 @@
     "translation": "ライセンスをアップロードする際の bytes が不正な値です。"
   },
   {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "プラグイン {{.Id}} は、既存のバージョンと同じかより新しいため、インストールをスキップします。"
-  },
-  {
     "id": "api.license.request-trial.bad-request.business-email",
     "translation": "トライアル用のビジネス用電子メールが不正です"
   },
@@ -8494,10 +8194,6 @@
     "translation": "チャンネルメンバーを更新できませんでした。"
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "設定保存時のplugin hookを実行する際にエラーが発生しました。"
-  },
-  {
     "id": "api.channel.gm_to_channel_conversion.not_allowed_for_user.request_error",
     "translation": "グループメッセージから非公開チャンネルへの変換は許可されていません"
   },
@@ -8640,10 +8336,6 @@
   {
     "id": "api.templates.ip_filters_changed.subTitle",
     "translation": "@{{ .InitiatingUsername }}が、次のワークスペースのIPフィルタリング設定を変更しました: {{ .SiteURL }}"
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "SiteURLのサブパスを解析できませんでした"
   },
   {
     "id": "model.outgoing_oauth_connection.is_valid.audience.empty",
@@ -9274,22 +8966,6 @@
     "translation": "電子メールログインもユーザー名ログインも無効化されているため、認証転送は利用できません。"
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "リクエストを解析できませんでした"
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "プラグインをreattachできませんでした"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "マニフェストが見つかりません"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "プラグインのreattach設定が見つかりません"
-  },
-  {
     "id": "model.user.is_valid.pwd_max_length.app_error",
     "translation": "パスワードは72文字以内でなければなりません。"
   },
@@ -9448,10 +9124,6 @@
   {
     "id": "api.shared_channel.has_remote_error",
     "translation": "チャンネルがリモートと共有されているか確認できませんでした"
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "アップロードされたプラグインのサイズが制限を超えています。この制限はシステムコンソールのファイルストレージ > 最大ファイルサイズで変更できます"
   },
   {
     "id": "api.shared_channel.invite_remote_to_channel_error",
@@ -9722,10 +9394,6 @@
     "translation": "同じリクエストを繰り返すクライアントを重複を排除した後、投稿のキャッシュできませんでした。"
   },
   {
-    "id": "app.plugin.seek.app_error",
-    "translation": "読み取り位置をプラグインバンドルの開始位置にリセットできませんでした。"
-  },
-  {
     "id": "web.command_webhook.general.app_error",
     "translation": "コマンドウェブフック {{.hook_id}} を処理できませんでした。"
   },
@@ -9908,10 +9576,6 @@
   {
     "id": "app.custom_profile_attributes.property_field_conversion.app_error",
     "translation": "プロパティフィールドをカスタムプロフィール属性フィールドに変換できません"
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "LDAPライセンスが必要です。"
   },
   {
     "id": "model.access_policy.is_valid.id.app_error",
@@ -10150,10 +9814,6 @@
     "translation": "ポリシーが強制されたチャンネルは更新できません。"
   },
   {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "OnSamlLoginフックでエラーが発生しました。システム管理者に問い合わせてください。"
-  },
-  {
     "id": "app.channel.get.app_error",
     "translation": "チャネルを取得できませんでした。"
   },
@@ -10179,10 +9839,6 @@
   },
   {
     "id": "app.pap.delete_access_control_policy.app_error",
-    "translation": "アクセス制御ポリシーを削除できませんでした。"
-  },
-  {
-    "id": "app.pap.delete_policy.app_error",
     "translation": "アクセス制御ポリシーを削除できませんでした。"
   },
   {
@@ -10280,14 +9936,6 @@
   {
     "id": "model.acknowledgement.is_valid.channel_id.app_error",
     "translation": "不正なchannel idです。"
-  },
-  {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "グループ同期可能なメンバーシップを作成できませんでした。"
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "不正なグループ同期可能なメンバーシップを削除できませんでした。"
   },
   {
     "id": "api.ldap.invalid_test_type.app_error",
@@ -10460,10 +10108,6 @@
   {
     "id": "api.admin.test_azure.missing_azure_field",
     "translation": "Azure Blob Storageの設定が存在しないか不正です。"
-  },
-  {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "ブリッジテストヘルパーは無効化されています。"
   },
   {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
@@ -10742,28 +10386,8 @@
     "translation": "指定されたフラグ付き投稿IDが一致しません。"
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "プラグインフックがタイムアウトしました"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "ファイルのダウンロードがプラグインによって拒否されました"
-  },
-  {
     "id": "api.file.get_file_info.app_error",
     "translation": "ファイル情報を取得できませんでした。"
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "ファイルプレビューのダウンロードがプラグインによって拒否されました"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "ファイルサムネイルのダウンロードがプラグインによって拒否されました"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "公開ファイルのダウンロードがプラグインによって拒否されました"
   },
   {
     "id": "api.file.test_connection_auth.app_error",
@@ -10828,14 +10452,6 @@
   {
     "id": "api.oauth.regenerate_secret.public_client.app_error",
     "translation": "invalid_request: パブリックOAuthクライアントのシークレットは再生成できません。"
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "プラグインディレクトリ設定の確認中にエラーが発生しました。"
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "プラグインをインストールできません: PluginSettings.DirectoryがImportSettings.Directoryと競合しています。"
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -11038,34 +10654,6 @@
     "translation": "閲覧後消去の投稿にリアクションすることはできません。"
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "この機能は有効になっていません。"
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "このリキャップにアクセスする権限がありません。"
-  },
-  {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "このスケジュールされたリキャップにアクセスする権限がありません。"
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorIdは必須です。"
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "ファイルデータは必須です。"
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfoは必須です。"
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Nameは必須です。"
-  },
-  {
     "id": "api.team.access_control.added.system_message",
     "translation": "メンバーシップ要件を満たすようになったため、チーム**{{.TeamName}}**に追加されました。"
   },
@@ -11168,14 +10756,6 @@
   {
     "id": "api.templates.user_access_token_rotated_subject",
     "translation": "[{{ .SiteName }}] パーソナルアクセストークンが再生成されました"
-  },
-  {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "インポートディレクトリ設定の確認中にエラーが発生しました。"
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "インポートアップロードを作成できません: ImportSettings.DirectoryがPluginSettings.Directoryと競合しています。"
   },
   {
     "id": "api.user.attach_device_id.invalid_device_id.app_error",
@@ -11354,66 +10934,6 @@
     "translation": "セッション属性を取得できませんでした。"
   },
   {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "このリソースに対するアクセス制御を評価できませんでした。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "操作を行うユーザーが不正であるか、存在しません。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "そのアクションは有効なアクセス制御アクションではありません。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "アクセス制御APIに不正な識別子が指定されました。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "そのリソース種別は、有効なプラグインのアクセス制御リソース種別ではありません。"
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "アクセス制御ポリシーが見つかりません。"
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "呼び出し元のプラグインは、このリソース種別を所有していません。"
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "このIDには、異なる種別のアクセス制御ポリシーが既に存在します。"
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "エージェントを取得できませんでした。"
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "ブリッジ呼び出しに失敗しました。"
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "LLMサービスを取得できませんでした。"
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "ブリッジ呼び出しに失敗しました。"
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "AIエージェントの呼び出しに失敗しました。"
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "AI要約のレスポンスを解析できませんでした。"
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "AIブリッジテストヘルパーの設定が不正です。"
-  },
-  {
     "id": "app.bot.update.internal_error",
     "translation": "Botを更新できません。"
   },
@@ -11436,10 +10956,6 @@
   {
     "id": "app.burn_post.read_receipt.update.error",
     "translation": "開封確認の更新中にエラーが発生しました。"
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "チャンネルメンバーの追加がプラグインによって拒否されました: {{.Reason}}"
   },
   {
     "id": "app.channel.create_board_channel.boards_not_enabled.app_error",
@@ -11470,10 +10986,6 @@
     "translation": "Docs機能が有効になっていません。"
   },
   {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "チャンネルのアーカイブがプラグインによって拒否されました: {{.Reason}}"
-  },
-  {
     "id": "app.channel.get_channels_by_team_with_unreads_and_with_mentions.app_error",
     "translation": "未読とメンションを含むチャンネルを取得できませんでした。"
   },
@@ -11502,10 +11014,6 @@
     "translation": "スペースはこのエンドポイントでは移動できません。"
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "チャンネルの復元がプラグインによって拒否されました: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "チャンネルメンバーを保存できませんでした。"
   },
@@ -11526,36 +11034,8 @@
     "translation": "ロールを調整するためのチャンネルメンバーを取得できませんでした。"
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "プラグイン {{.PluginID}} が ChannelWillBeUpdated を介してチャンネルタイプを変更しようとしました。タイプの変更は専用のタイプ変更経路を経由する必要があります"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "チャンネルの更新がプラグインによって拒否されました: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "スペースの公開範囲はこのエンドポイントでは変更できません。"
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "チャンネルIDが有効なチャンネル識別子ではありません。"
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "チャンネルガードを登録できませんでした。"
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "チャンネルガードを登録するにはチャンネルIDが必要です。"
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "チャンネルガードの登録を解除できませんでした。"
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "チャンネルガードの登録を解除するにはチャンネルIDが必要です。"
   },
   {
     "id": "app.command.validatecommandtriggeruniqueness.internal_error",
@@ -12022,10 +11502,6 @@
     "translation": "フラグが立てられた投稿のスレッド返信にプロパティ値を設定できませんでした。"
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "下書きがプラグインによって拒否されました: {{.Reason}}"
-  },
-  {
     "id": "app.export.generate_presigned_url.config.app_error",
     "translation": "この操作には専用のエクスポートストアの使用が必要です。"
   },
@@ -12178,10 +11654,6 @@
     "translation": "ポリシーの式を保存されたマスク値と統合できませんでした。"
   },
   {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "ポリシーの式のランク演算子を復元できませんでした。"
-  },
-  {
     "id": "app.pap.save_policy.forbidden",
     "translation": "このポリシーの変更を行う権限がありません。"
   },
@@ -12290,14 +11762,6 @@
     "translation": "権限ポリシーを評価できませんでした。"
   },
   {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "操作は拒否されました: プラグイン {{.PluginID}} のフック呼び出しに失敗しました"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "操作は拒否されました: 必要なプラグインが有効になっていません"
-  },
-  {
     "id": "app.post.get_post.app_error",
     "translation": "閲覧後消去投稿のコンテンツを取得する際にエラーが発生しました。"
   },
@@ -12316,22 +11780,6 @@
   {
     "id": "app.post.get_posts_for_view.app_error",
     "translation": "ビューの投稿を取得できませんでした。"
-  },
-  {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "AIエージェントの呼び出しに失敗しました。"
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "AIからのレスポンスが空です。"
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "不正な書き換えアクションです。"
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "AIからの書き換えレスポンスを解析できませんでした。"
   },
   {
     "id": "app.post_priority.get_for_post_with_context.app_error",
@@ -12614,86 +12062,6 @@
     "translation": "プロパティ値の検証に失敗しました。"
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "組織のポリシーにより、リキャップの間隔は{{.CooldownMinutes}}分空ける必要があります。次のリキャップは{{.RetryAfterMinutes}}分後に作成できます。"
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "クールダウンのステータスを確認できませんでした。"
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "リキャップを削除できませんでした。"
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "リキャップのチャンネルを削除できませんでした。"
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "リキャップを取得できませんでした。"
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "チャンネルを取得できませんでした。"
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "リキャップのチャンネルを取得できませんでした。"
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "リキャップの上限を確認できませんでした。"
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "最終閲覧日時を取得できませんでした。"
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "チームを取得できませんでした。"
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "リキャップを取得できませんでした。"
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "リキャップを既読にできませんでした。"
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "リキャップを閲覧済みにできませんでした。"
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "組織のポリシーにより、リキャップは{{.Limit}}チャンネルまでに制限されています。{{.Requested}}チャンネルがリクエストされました。"
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "組織のポリシーにより、リキャップは1日あたり{{.Limit}}件までに制限されています。明日もう一度お試しください。"
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "リキャップに対する権限がありません。"
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "リキャップを保存できませんでした。"
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "リキャップのチャンネルを保存できませんでした。"
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "リキャップの投稿使用量を確認できませんでした。"
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "リキャップを更新できませんでした。"
-  },
-  {
     "id": "app.reveal_post.cannot_reveal_own_post.app_error",
     "translation": "自分の閲覧後消去投稿を開封することはできません。"
   },
@@ -12736,66 +12104,6 @@
   {
     "id": "app.scheduled_post.recurring_disabled.app_error",
     "translation": "繰り返しのスケジュール済みの投稿は、このサーバーでは無効になっています。"
-  },
-  {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "スケジュール済みの投稿はプラグインによって拒否されました: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "スケジュール済みの投稿の更新はプラグインによって拒否されました: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "スケジュール済みリキャップの次回実行時刻を算出できませんでした。"
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "スケジュール済みリキャップを作成できませんでした。"
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "スケジュール済みリキャップを削除できませんでした。"
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "スケジュール済みリキャップを取得できませんでした。"
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "スケジュール済みリキャップの未読チャンネルを取得できませんでした。"
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "スケジュール済みリキャップの一覧を取得できませんでした。"
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "組織のポリシーにより、リキャップは{{.Limit}}チャンネルまでに制限されています。{{.Requested}}チャンネルがリクエストされました。"
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "組織のポリシーにより、スケジュール済みリキャップは{{.Limit}}件までに制限されています。新しく作成する前に、既存のスケジュール済みリキャップを削除してください。"
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "スケジュール済みリキャップには少なくとも1つのチャンネルを含める必要があります。"
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "スケジュール済みリキャップを一時停止できませんでした。"
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "スケジュール済みリキャップを再開できませんでした。"
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "スケジュール済みリキャップのリキャップを保存できませんでした。"
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "スケジュール済みリキャップを更新できませんでした。"
   },
   {
     "id": "app.session.revoke_other_sessions.empty_device_id.app_error",
@@ -12860,18 +12168,6 @@
   {
     "id": "app.team.access_policies.validation_error.app_error",
     "translation": "ポリシールールを検証できませんでした。"
-  },
-  {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "チームメンバーの追加はプラグインによって拒否されました: {{.Reason}}"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "メッセージは必須です"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "ユーザーIDは必須です"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -13226,10 +12522,6 @@
     "translation": "権限アクションのルールはチャンネルポリシーでのみ許可されています。"
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "不正なアクセス制御ポリシー: 種別が有効なプラグインリソース種別ではありません。"
-  },
-  {
     "id": "model.access_policy.is_valid.roles.app_error",
     "translation": "権限ポリシーはちょうど1つのロールに適用する必要があります。"
   },
@@ -13424,34 +12716,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "アクセス制御の同期ジョブの間隔が不正です。60秒以上である必要があります。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "AIリキャップのクールダウン (分) が不正です。0以上でなければなりません。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "AIリキャップのリキャップあたり最大チャンネル数が不正です。1以上、または無制限の場合は-1でなければなりません。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "AIリキャップの1日あたり最大投稿数が不正です。1以上、または無制限の場合は-1でなければなりません。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "AIリキャップのリキャップあたり最大投稿数が不正です。1以上、または無制限の場合は-1でなければなりません。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "AIリキャップの1日あたり最大リキャップ数が不正です。1以上、または無制限の場合は-1でなければなりません。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "AIリキャップのスケジュール済みリキャップの最大数が不正です。1以上、または無制限の場合は-1でなければなりません。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "AIリキャップのリキャップあたり最大トークン数が不正です。1以上、または無制限の場合は-1でなければなりません。"
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
@@ -13770,74 +13034,6 @@
     "translation": "スケジュール済みの投稿の繰り返し種別が不正です。"
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "スケジュール済みリキャップの曜日が不正です。"
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "スケジュール済みリキャップに有効な曜日が見つかりません。"
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "スケジュール済みリキャップの時刻形式が不正です。"
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "スケジュール済みリキャップのタイムゾーンが不正です。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "スケジュール済みリキャップにはエージェントIDが必要です。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "スケジュール済みリキャップのチャンネルIDが不正です。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "特定のチャンネルを使用する場合、スケジュール済みリキャップには少なくとも1つのチャンネルを含める必要があります。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "スケジュール済みリキャップのチャンネルモードが不正です。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "スケジュール済みリキャップのカスタム指示が最大長を超えています。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "スケジュール済みリキャップの曜日が不正です。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "スケジュール済みリキャップにはIDが必要です。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "スケジュール済みリキャップの時刻が不正です。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "スケジュール済みリキャップの対象期間が不正です。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "スケジュール済みリキャップのタイムゾーンが不正です。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "スケジュール済みリキャップのタイトルを空にすることはできません。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "スケジュール済みリキャップのタイトルが最大長を超えています。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "スケジュール済みリキャップにはユーザーIDが必要です。"
-  },
-  {
     "id": "model.translation.is_valid.lang.app_error",
     "translation": "不正な言語コードです。'en'、'ja'、'fr'などの標準的なISOコードを使用してください。"
   },
@@ -13944,14 +13140,6 @@
   {
     "id": "model.view.is_valid.update_at.app_error",
     "translation": "ビューの更新日時が不正です。"
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "プラグインの投稿更新に含まれるmm_blocks_actionsが不正です。"
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "スペースチャンネルにNotify propsを設定することはできません。"
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14204,10 +13392,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "呼び出し元のグラフフィールドの値を読み取れませんでした。"
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "このプラグインには {{.AddOn}} アドオンが必要ですが、お使いのライセンスには含まれていません。"
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14560,10 +13744,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "ライセンスの詳細を取得できません。"
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "プラグイン一覧を取得できません。"
   },
   {
     "id": "health.reason.rule_panicked",

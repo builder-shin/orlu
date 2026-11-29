@@ -19,6 +19,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
+	"github.com/mattermost/mattermost/server/v8/channels/testlib"
 	emocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
 	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
 	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/packet"
@@ -48,7 +49,7 @@ func TestBuildHealthSnapshotStandaloneLeaderDiagnostics(t *testing.T) {
 
 // threeNodeCluster reports this node as id-2 of three.
 type threeNodeCluster struct {
-	captureClusterMock
+	testlib.FakeClusterInterface
 }
 
 func (c *threeNodeCluster) GetClusterId() string { return "id-2" }
@@ -138,14 +139,10 @@ func TestBuildHealthSnapshotSectionFailureIsolationWithPartialStats(t *testing.T
 
 	require.NotNil(t, snapshot.Config)
 	require.NotNil(t, snapshot.Jobs)
-	require.NotNil(t, snapshot.Plugins)
 	ok, sectionErr = snapshot.SectionErr(model.SectionConfig)
 	require.True(t, ok)
 	require.NoError(t, sectionErr)
 	ok, sectionErr = snapshot.SectionErr(model.SectionJobs)
-	require.True(t, ok)
-	require.NoError(t, sectionErr)
-	ok, sectionErr = snapshot.SectionErr(model.SectionPlugins)
 	require.True(t, ok)
 	require.NoError(t, sectionErr)
 }

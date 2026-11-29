@@ -5,6 +5,9 @@ package app
 
 import (
 	"encoding/json"
+	"errors"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -12,6 +15,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
 	"github.com/mattermost/mattermost/server/v8/channels/app/properties"
+	"github.com/mattermost/mattermost/server/v8/config"
 )
 
 // The CPA value sink writes through AddMeta rather than event parameters, so
@@ -39,7 +43,7 @@ func TestCPAValueChangeAuditForChannelValues(t *testing.T) {
 	th := Setup(t).InitBasic(t)
 	// LicenseCheckHook gates access_control writes on an Enterprise license.
 	th.App.Srv().SetLicense(model.NewTestLicenseSKU(model.LicenseShortSkuEnterprise))
-	capture := startPluginAuditCapture(t, th)
+	capture := startAuditCapture(t, th)
 
 	rctx := request.TestContext(t)
 	cpaGroup, groupErr := th.App.GetPropertyGroup(rctx, model.AccessControlPropertyGroupName)
@@ -148,4 +152,65 @@ func TestCPAValueChangeAuditForChannelValues(t *testing.T) {
 		require.False(t, auditMetaHasKey(t, rec, "prior_value"))
 		require.False(t, auditMetaHasKey(t, rec, "new_value"))
 	})
+}
+
+// auditCapture routes the test server's audit logger to a temp file so
+// tests can assert on emitted audit records.
+type auditCapture struct {
+	t    *testing.T
+	th   *TestHelper
+	path string
+}
+
+func startAuditCapture(t *testing.T, th *TestHelper) *auditCapture {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "audit.log")
+	cfg, err := config.MloggerConfigFromAuditConfig(model.ExperimentalAuditSettings{
+		FileEnabled: model.NewPointer(true),
+		FileName:    model.NewPointer(path),
+	}, nil)
+	require.NoError(t, err)
+	require.NoError(t, th.App.Srv().Audit.Configure(cfg))
+	return &auditCapture{t: t, th: th, path: path}
+}
+
+// recordsFor returns all audit records logged so far for the given event.
+func (c *auditCapture) recordsFor(event string) []map[string]any {
+	c.t.Helper()
+	require.NoError(c.t, c.th.App.Srv().Audit.Flush())
+	data, err := os.ReadFile(c.path)
+	if errors.Is(err, os.ErrNotExist) {
+		// The file target creates the log lazily on first write.
+		return nil
+	}
+	require.NoError(c.t, err)
+
+	var out []map[string]any
+	for line := range bytesLines(data) {
+		var rec map[string]any
+		require.NoError(c.t, json.Unmarshal(line, &rec))
+		if rec[model.AuditKeyEventName] == event {
+			out = append(out, rec)
+		}
+	}
+	return out
+}
+
+// bytesLines yields non-empty newline-separated chunks of data.
+func bytesLines(data []byte) func(func([]byte) bool) {
+	return func(yield func([]byte) bool) {
+		start := 0
+		for i := range data {
+			if data[i] != '\n' {
+				continue
+			}
+			if i > start && !yield(data[start:i]) {
+				return
+			}
+			start = i + 1
+		}
+		if start < len(data) {
+			yield(data[start:])
+		}
+	}
 }

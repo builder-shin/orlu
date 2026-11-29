@@ -36,7 +36,7 @@ function getBaseProps(): Props {
     };
 }
 
-describe('PluginAction', () => {
+describe('SectionNotice', () => {
     it('does show the correct information', async () => {
         const props = getBaseProps();
         renderWithContext(<SectionNotice {...props}/>);

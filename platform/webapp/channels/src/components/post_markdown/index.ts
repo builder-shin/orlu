@@ -56,10 +56,6 @@ export function makeGetMentionKeysForPost(): (
     );
 }
 
-export function hasPluginTooltips(linkTooltip?: unknown[]): boolean {
-    return Boolean(linkTooltip?.length);
-}
-
 function makeMapStateToProps() {
     const getMentionKeysForPost = makeGetMentionKeysForPost();
 
@@ -76,8 +72,6 @@ function makeMapStateToProps() {
         return {
             channel,
             currentTeam,
-            pluginHooks: state.plugins.components.MessageWillFormat,
-            hasPluginTooltips: hasPluginTooltips(state.plugins.components.LinkTooltip),
             isUserCanManageMembers: channel && canManageMembers(state, channel),
             mentionKeys: getMentionKeysForPost(state, ownProps.post, channel),
             highlightKeys: getHighlightWithoutNotificationKeys(state),

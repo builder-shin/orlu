@@ -17,22 +17,19 @@ import type {ActionResult} from 'mattermost-redux/types/actions';
 import {reconnect} from 'actions/websocket_actions';
 import LocalStorageStore from 'stores/local_storage_store';
 
-import {makeAsyncComponent, makeAsyncPluggableComponent} from 'components/async_load';
+import {makeAsyncComponent} from 'components/async_load';
 import ChannelController from 'components/channel_layout/channel_controller';
 import useTelemetryIdentitySync from 'components/common/hooks/useTelemetryIdentifySync';
 import InitialLoadingScreen from 'components/initial_loading_screen';
-import ProductPluggable from 'components/product_pluggable';
 
 import Constants from 'utils/constants';
 import DesktopApp from 'utils/desktop_api';
 import {cmdOrCtrlPressed, isKeyPressed} from 'utils/keyboard';
 import {TEAM_NAME_PATH_PATTERN} from 'utils/path';
-import {getTeamScopedProductRoutePath} from 'utils/products';
 
 import type {OwnProps, PropsFromRedux} from './index';
 
 const BackstageController = makeAsyncComponent('BackstageController', lazy(() => import('components/backstage')));
-const Pluggable = makeAsyncPluggableComponent();
 
 const WAKEUP_CHECK_INTERVAL = 30000; // 30 seconds
 const WAKEUP_THRESHOLD = 60000; // 60 seconds
@@ -217,11 +214,6 @@ function TeamController(props: Props) {
 
     const teamLoaded = team?.name.toLowerCase() === teamNameParam?.toLowerCase();
 
-    // The team-resolution effect above sets currentTeamId (via initializeTeam) only after render,
-    // so it lags the URL on a cold deep-link or team switch. Gate the product on the URL team being
-    // both resolved and current, so it never mounts against a stale team.
-    const teamScopedProductReady = teamLoaded && props.currentTeamId === team.id;
-
     return (
         <Switch>
             <Route
@@ -232,32 +224,6 @@ function TeamController(props: Props) {
                 path={`/:team(${TEAM_NAME_PATH_PATTERN})/emoji`}
                 component={BackstageController}
             />
-            {props.plugins?.map((plugin) => (
-                <Route
-                    key={plugin.id}
-                    path={`/:team(${TEAM_NAME_PATH_PATTERN})/` + (plugin as any).route}
-                    render={() => (
-                        <Pluggable
-                            pluggableName={'NeedsTeamComponent'}
-                            pluggableId={plugin.id}
-                            css={{gridArea: 'center'}}
-                        />
-                    )}
-                />
-            ))}
-            {props.products?.map((product) => (
-                <Route
-                    key={product.id}
-                    path={getTeamScopedProductRoutePath(product.baseURL)}
-                    render={() => {
-                        if (!teamScopedProductReady) {
-                            return null;
-                        }
-
-                        return <ProductPluggable product={product}/>;
-                    }}
-                />
-            ))}
             <ChannelController shouldRenderCenterChannel={initialChannelsLoaded && teamLoaded}/>
         </Switch>
     );

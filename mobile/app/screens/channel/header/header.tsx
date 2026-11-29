@@ -1,13 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import React, {useCallback, useEffect, useMemo} from 'react';
+import React, {useCallback, useMemo} from 'react';
 import {useIntl} from 'react-intl';
 import {DeviceEventEmitter, Platform, Text, View} from 'react-native';
 
-import {useAgentsConfig} from '@agents/store/agents_config';
-import {useNavigationHeaderCallButtonForDM} from '@calls/hooks';
-import {getCallsConfig} from '@calls/state';
 import {CHANNEL_ACTIONS_OPTIONS_HEIGHT} from '@components/channel_actions/channel_actions';
 import ChannelAttributeLabels from '@components/channel_attribute_labels';
 import ChannelBanner from '@components/channel_banner';
@@ -18,16 +15,12 @@ import {ITEM_HEIGHT} from '@components/option_item';
 import OtherMentionsBadge from '@components/other_mentions_badge';
 import RoundedHeaderContext from '@components/rounded_header_context';
 import {Events, General, Screens} from '@constants';
-import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
 import {useIsTablet} from '@hooks/device';
 import {useDefaultHeaderHeight} from '@hooks/header';
 import {usePreventDoubleTap} from '@hooks/utils';
-import {fetchPlaybookRunsForChannel} from '@playbooks/actions/remote/runs';
-import {goToCreateQuickChecklist, goToPlaybookRun, goToPlaybookRuns} from '@playbooks/screens/navigation';
 import {bottomSheet, navigateBack, navigateToScreen} from '@screens/navigation';
-import EphemeralStore from '@store/ephemeral_store';
-import {isDMChannel, isTypeDMorGM} from '@utils/channel';
+import {isTypeDMorGM} from '@utils/channel';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
 
@@ -39,10 +32,8 @@ import type {ResolvedChannelAttribute} from '@utils/channel_attributes';
 
 type ChannelProps = {
     canAddBookmarks: boolean;
-    canCallDMUser: boolean;
     channelId: string;
     channelType: ChannelType;
-    currentUserId: string;
     customStatus?: UserCustomStatus;
     isBookmarksEnabled: boolean;
     isCustomStatusEnabled: boolean;
@@ -52,15 +43,9 @@ type ChannelProps = {
     isOwnDirectMessage: boolean;
     memberCount?: number;
     teamId: string;
-    callsEnabledInChannel: boolean;
-    groupCallsAllowed: boolean;
     isTabletView?: boolean;
     shouldRenderBookmarks: boolean;
     shouldRenderChannelBanner: boolean;
-    hasPlaybookRuns: boolean;
-    playbooksActiveRuns: number;
-    isPlaybooksEnabled: boolean;
-    activeRunId?: string;
     isChannelAutotranslated: boolean;
     channelAttributes: ResolvedChannelAttribute[];
 
@@ -94,10 +79,8 @@ const getStyleSheet = makeStyleSheetFromTheme((theme: Theme) => ({
 
 const ChannelHeader = ({
     canAddBookmarks,
-    canCallDMUser,
     channelId,
     channelType,
-    currentUserId,
     customStatus,
     displayName,
     hasBookmarks,
@@ -107,15 +90,9 @@ const ChannelHeader = ({
     isOwnDirectMessage,
     memberCount,
     teamId,
-    callsEnabledInChannel,
-    groupCallsAllowed,
     isTabletView,
     shouldRenderBookmarks,
     shouldRenderChannelBanner,
-    playbooksActiveRuns,
-    hasPlaybookRuns,
-    isPlaybooksEnabled,
-    activeRunId,
     isChannelAutotranslated,
     channelAttributes,
 }: ChannelProps) => {
@@ -124,21 +101,8 @@ const ChannelHeader = ({
     const theme = useTheme();
     const styles = getStyleSheet(theme);
     const defaultHeight = useDefaultHeaderHeight();
-    const serverUrl = useServerUrl();
-
-    const callsConfig = getCallsConfig(serverUrl);
-    const {pluginEnabled: agentsEnabled} = useAgentsConfig(serverUrl);
-
-    // NOTE: callsEnabledInChannel will be true/false (not undefined) based on explicit state + the DefaultEnabled system setting
-    //   which ultimately comes from channel/index.tsx, and observeIsCallsEnabledInChannel
-    let callsAvailable = callsConfig.pluginEnabled && callsEnabledInChannel;
-    if (!groupCallsAllowed && channelType !== General.DM_CHANNEL) {
-        callsAvailable = false;
-    }
 
     const isDMorGM = isTypeDMorGM(channelType);
-    const isDM = isDMChannel(channelType);
-    const navigationHeaderCallButton = useNavigationHeaderCallButtonForDM(channelId, channelType);
     const contextStyle = useMemo(() => ({
         top: defaultHeight,
     }), [defaultHeight]);
@@ -170,72 +134,26 @@ const ChannelHeader = ({
                 break;
         }
 
-        navigateToScreen(Screens.CHANNEL_INFO, {channelId, title, groupCallsAllowed});
-    }), [channelId, channelType, groupCallsAllowed, intl]));
+        navigateToScreen(Screens.CHANNEL_INFO, {channelId, title});
+    }), [channelId, channelType, intl]));
 
     const onChannelQuickAction = useCallback(() => {
-        // When calls is enabled, we need space to move the "Copy Link" from a button to an option
-        let items = 2;
-        if (callsAvailable && !isDMorGM) {
-            items += 1;
-        }
-        if (hasPlaybookRuns && !isDMorGM) {
-            items += 1;
-        }
-        if (agentsEnabled) {
-            items += 1; // Ask Agents action (shown in all channel types)
-        }
+        const items = 2;
         const height = CHANNEL_ACTIONS_OPTIONS_HEIGHT + SEPARATOR_HEIGHT + (MARGIN * 2) + (items * ITEM_HEIGHT);
 
         const renderContent = () => {
             return (
                 <QuickActions
                     channelId={channelId}
-                    callsEnabled={callsAvailable}
-                    isDMorGM={isDMorGM}
-                    hasPlaybookRuns={hasPlaybookRuns}
                 />
             );
         };
 
         bottomSheet(renderContent, [1, height]);
-    }, [callsAvailable, isDMorGM, hasPlaybookRuns, agentsEnabled, channelId]);
-
-    const openPlaybooksRuns = useCallback(() => {
-        // If no active runs, create a new one instead
-        if (playbooksActiveRuns === 0) {
-            goToCreateQuickChecklist(
-                channelId,
-                displayName,
-                currentUserId,
-                teamId,
-            );
-            return;
-        }
-
-        if (activeRunId) {
-            goToPlaybookRun(activeRunId);
-            return;
-        }
-
-        goToPlaybookRuns(channelId, displayName);
-    }, [playbooksActiveRuns, activeRunId, channelId, displayName, currentUserId, teamId]);
+    }, [channelId]);
 
     const rightButtons = useMemo(() => {
         const buttons: NavigationButtonProps[] = [];
-        if (isPlaybooksEnabled && !isDMorGM) {
-            buttons.push({
-                id: 'playbooks',
-                iconName: 'product-playbooks',
-                onPress: openPlaybooksRuns,
-                count: playbooksActiveRuns || '+',
-            });
-        }
-
-        if (isDM && callsAvailable && canCallDMUser && navigationHeaderCallButton) {
-            buttons.push(navigationHeaderCallButton);
-        }
-
         buttons.push({
             id: 'channel-quick-actions',
             iconName: Platform.select({android: 'dots-vertical', default: 'dots-horizontal'}),
@@ -244,7 +162,7 @@ const ChannelHeader = ({
         });
 
         return buttons;
-    }, [isPlaybooksEnabled, playbooksActiveRuns, isDMorGM, onChannelQuickAction, openPlaybooksRuns, isDM, callsAvailable, canCallDMUser, navigationHeaderCallButton]);
+    }, [onChannelQuickAction]);
 
     let title = displayName;
     if (isOwnDirectMessage) {
@@ -320,15 +238,6 @@ const ChannelHeader = ({
         }
         return undefined;
     }, [isChannelAutotranslated, theme.sidebarHeaderTextColor]);
-
-    useEffect(() => {
-        const asyncEffect = async () => {
-            if (isPlaybooksEnabled && !EphemeralStore.getChannelPlaybooksSynced(serverUrl, channelId)) {
-                await fetchPlaybookRunsForChannel(serverUrl, channelId);
-            }
-        };
-        asyncEffect();
-    }, [channelId, serverUrl, isPlaybooksEnabled]);
 
     const showBookmarkBar = isBookmarksEnabled && hasBookmarks && shouldRenderBookmarks;
 

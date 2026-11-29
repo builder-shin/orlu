@@ -14,7 +14,6 @@ import {
     systemPreferences,
 } from 'electron';
 
-import CallsWidgetWindow from 'app/callsWidgetWindow';
 import MainWindow from 'app/mainWindow/mainWindow';
 import MessageModal from 'app/mainWindow/modals/messageModal';
 import WebContentsManager from 'app/views/webContentsManager';
@@ -31,7 +30,6 @@ import {Logger} from 'common/log';
 import type {OrluServer} from 'common/servers/OrluServer';
 import {isTrustedURL, parseURL} from 'common/utils/url';
 import {t} from 'common/utils/util';
-import ViewManager from 'common/views/viewManager';
 import {permissionsJson} from 'main/constants';
 import {localizeMessage} from 'main/i18nManager';
 import {openExternalSafely} from 'main/utils';
@@ -153,21 +151,12 @@ export class PermissionsManager extends JsonFileManager<PermissionsByOrigin> {
             return false;
         }
 
-        let serverURL: URL | undefined;
-        let serverId: string | undefined;
-        if (CallsWidgetWindow.isCallsWidget(webContentsId)) {
-            serverURL = CallsWidgetWindow.getViewURL();
-            if (CallsWidgetWindow.mainViewId) {
-                serverId = ViewManager.getView(CallsWidgetWindow.mainViewId)?.serverId;
-            }
-        } else {
-            const view = WebContentsManager.getViewByWebContentsId(webContentsId);
-            if (!view) {
-                return false;
-            }
-            serverURL = WebContentsManager.getServerURLByViewId(view.id);
-            serverId = view.serverId;
+        const view = WebContentsManager.getViewByWebContentsId(webContentsId);
+        if (!view) {
+            return false;
         }
+        const serverURL = WebContentsManager.getServerURLByViewId(view.id);
+        const serverId = view.serverId;
 
         if (!serverURL) {
             return false;

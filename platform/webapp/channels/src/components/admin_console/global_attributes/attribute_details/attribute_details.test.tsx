@@ -3238,24 +3238,7 @@ describe('AttributeDetails', () => {
         describe('plugin-owned field', () => {
             const PLUGIN_ID = 'com.example.plugin';
 
-            function mockPluginInstalled() {
-                return jest.spyOn(Client4, 'getPluginStatuses').mockResolvedValue([{
-                    plugin_id: PLUGIN_ID,
-                    name: 'Example Plugin',
-                    description: '',
-                    version: '1.0.0',
-                    cluster_id: '',
-                    plugin_path: '',
-                    state: 1,
-                }]);
-            }
-
-            function mockPluginNotInstalled() {
-                return jest.spyOn(Client4, 'getPluginStatuses').mockResolvedValue([]);
-            }
-
             it('does not redirect to the listing (R1 regression)', async () => {
-                mockPluginInstalled();
                 mockLoadedField(makePluginOwnedTemplate());
 
                 renderEdit();
@@ -3265,7 +3248,6 @@ describe('AttributeDetails', () => {
             });
 
             it('renders every Definition control disabled, and suppresses the options-validation error', async () => {
-                mockPluginInstalled();
                 mockLoadedField(makePluginOwnedTemplate({
                     type: 'select',
                     attrs: {display_name: 'Plugin field', source_plugin_id: PLUGIN_ID, protected: true, options: [{id: 'opt-1', name: 'dup'}, {id: 'opt-2', name: 'dup'}]},
@@ -3286,40 +3268,25 @@ describe('AttributeDetails', () => {
             });
 
             it('shows the plugin-owned Type lock reason (not "applies to a resource") when the field has zero applied resources', async () => {
-                mockPluginInstalled();
                 mockLoadedField(makePluginOwnedTemplate());
 
                 renderEdit();
                 await waitForForm();
 
-                expect(screen.getByTestId('attributeTypeMenuButton')).toHaveAccessibleName(/managed by a plugin/);
+                expect(screen.getByTestId('attributeTypeMenuButton')).toHaveAccessibleName(/no longer installed/);
             });
 
             it('shows the plugin-owned Unique Name lock reason when the field has zero applied resources', async () => {
-                mockPluginInstalled();
                 mockLoadedField(makePluginOwnedTemplate());
 
                 renderEdit();
                 await waitForForm();
 
                 expect(screen.getByTestId('attributeNameEditLink')).toBeDisabled();
-                expect(screen.getByTestId('attributeNameEditLink')).toHaveAccessibleName(/managed by a plugin/);
-            });
-
-            it('renders AttributePluginSource instead of AttributeExternalSource, resolving the same plugin name the listing would show', async () => {
-                mockPluginInstalled();
-                mockLoadedField(makePluginOwnedTemplate());
-
-                renderEdit();
-                await waitForForm();
-
-                expect(screen.queryByTestId('attributeExternalSource')).not.toBeInTheDocument();
-                const pluginSource = await screen.findByTestId('attributePluginSource');
-                expect(pluginSource).toHaveTextContent('Example Plugin');
+                expect(screen.getByTestId('attributeNameEditLink')).toHaveAccessibleName(/no longer installed/);
             });
 
             it('hides both Add-resource triggers even with fewer than 3 resource types applied', async () => {
-                mockPluginInstalled();
                 mockLoadedField(makePluginOwnedTemplate(), [makeLinked('user', 'user-field')]);
 
                 renderEdit();
@@ -3330,7 +3297,6 @@ describe('AttributeDetails', () => {
             });
 
             it('keeps existing Applies-to rows visible but disables their toggle', async () => {
-                mockPluginInstalled();
                 mockLoadedField(makePluginOwnedTemplate(), [makeLinked('user', 'user-field')]);
 
                 renderEdit();
@@ -3346,7 +3312,6 @@ describe('AttributeDetails', () => {
             });
 
             it('does not show Managed by when leftover ldap/saml attrs are present on a plugin-owned field', async () => {
-                mockPluginInstalled();
                 mockLoadedField(makePluginOwnedTemplate({
                     attrs: {display_name: 'Plugin field', source_plugin_id: PLUGIN_ID, protected: true, ldap: 'dept', saml: 'department'},
                 }), [makeLinked('user', 'user-field')]);
@@ -3360,7 +3325,6 @@ describe('AttributeDetails', () => {
             });
 
             it('keeps Save disabled regardless of otherwise-valid field state', async () => {
-                mockPluginInstalled();
                 mockLoadedField(makePluginOwnedTemplate());
 
                 renderEdit();
@@ -3379,41 +3343,21 @@ describe('AttributeDetails', () => {
                 expect(screen.getByTestId('saveSetting')).toBeDisabled();
             });
 
-            it('stays fully locked when the owning plugin is orphaned, and shows the orphaned Managed-by copy with no link', async () => {
-                mockPluginNotInstalled();
+            it('stays fully locked', async () => {
                 mockLoadedField(makePluginOwnedTemplate());
 
                 renderEdit();
                 await waitForForm();
-
-                const pluginSource = await screen.findByTestId('attributePluginSource');
-                await waitFor(() => expect(pluginSource).toHaveTextContent('no longer installed'));
-                expect(screen.queryByTestId('attributePluginSourceLink')).not.toBeInTheDocument();
 
                 expect(screen.getByTestId('attributeDisplayNameInput')).toBeDisabled();
                 expect(screen.getByTestId('saveSetting')).toBeDisabled();
             });
 
-            it('switches the Type and Unique Name lock reasons to the orphaned copy, not the plain "managed by a plugin" text', async () => {
-                mockPluginNotInstalled();
-                mockLoadedField(makePluginOwnedTemplate());
-
-                renderEdit();
-                await waitForForm();
-                await waitFor(() => expect(screen.getByTestId('attributePluginSource')).toHaveTextContent('no longer installed'));
-
-                expect(screen.getByTestId('attributeTypeMenuButton')).toHaveAccessibleName(/no longer installed/);
-                expect(screen.getByTestId('attributeTypeMenuButton')).not.toHaveAccessibleName(/managed by a plugin\./);
-                expect(screen.getByTestId('attributeNameEditLink')).toHaveAccessibleName(/no longer installed/);
-            });
-
             it('keeps the Applies-to row locked (toggle disabled, Remove unreachable) when orphaned, even though the server would permit that delete', async () => {
-                mockPluginNotInstalled();
                 mockLoadedField(makePluginOwnedTemplate(), [makeLinked('user', 'user-field')]);
 
                 renderEdit();
                 await waitForForm();
-                await waitFor(() => expect(screen.getByTestId('attributePluginSource')).toHaveTextContent('no longer installed'));
 
                 // Remove is only rendered once the row is expanded, and expanding it
                 // requires clicking this same toggle -- asserting it stays disabled
@@ -3429,22 +3373,9 @@ describe('AttributeDetails', () => {
 
         describe('owned field', () => {
             const SCIM_ID = 'com.mattermost.scim';
-            const scimOwner = {id: SCIM_ID, type: 'plugin', scopes: []};
-
-            function mockScimStatus(installed: boolean) {
-                return jest.spyOn(Client4, 'getPluginStatuses').mockResolvedValue(installed ? [{
-                    plugin_id: SCIM_ID,
-                    name: 'SCIM',
-                    description: '',
-                    version: '1.0.0',
-                    cluster_id: '',
-                    plugin_path: '',
-                    state: 1,
-                }] : []);
-            }
+            const scimOwner = {id: SCIM_ID, type: 'service', scopes: []};
 
             it('locks Type and Unique Name on an owned template, naming the owner instead of "applies to a resource"', async () => {
-                const getPluginStatuses = mockScimStatus(true);
                 mockLoadedField(makeTemplate(), [makeLinked('user', 'user-field', {attrs: {display_name: 'Department', owners: [scimOwner]}})]);
 
                 renderEdit();
@@ -3452,37 +3383,23 @@ describe('AttributeDetails', () => {
 
                 const typeButton = screen.getByTestId('attributeTypeMenuButton');
                 const nameLink = screen.getByTestId('attributeNameEditLink');
-                await waitFor(() => expect(typeButton).toHaveAccessibleName(/managed by SCIM/));
+                await waitFor(() => expect(typeButton).toHaveAccessibleName(new RegExp(`managed by ${SCIM_ID}`)));
                 expect(typeButton).toBeDisabled();
                 expect(nameLink).toBeDisabled();
-                expect(nameLink).toHaveAccessibleName(/managed by SCIM/);
+                expect(nameLink).toHaveAccessibleName(new RegExp(`managed by ${SCIM_ID}`));
                 expect(typeButton).not.toHaveAccessibleName(/applies to a resource/);
                 expect(nameLink).not.toHaveAccessibleName(/applies to a resource/);
-                expect(getPluginStatuses).toHaveBeenCalled();
             });
 
             it('locks Type and Unique Name on an owned standalone user field', async () => {
-                mockScimStatus(true);
                 mockLoadedNonTemplateField(makeNonTemplate('user', {attrs: {display_name: 'Department', owners: [scimOwner]}}));
 
                 renderEdit();
                 await waitForForm();
 
-                await waitFor(() => expect(screen.getByTestId('attributeTypeMenuButton')).toHaveAccessibleName(/managed by SCIM/));
+                await waitFor(() => expect(screen.getByTestId('attributeTypeMenuButton')).toHaveAccessibleName(new RegExp(`managed by ${SCIM_ID}`)));
                 expect(screen.getByTestId('attributeTypeMenuButton')).toBeDisabled();
                 expect(screen.getByTestId('attributeNameEditLink')).toBeDisabled();
-                expect(screen.getByTestId('attributeNameEditLink')).toHaveAccessibleName(/managed by SCIM/);
-            });
-
-            it('stays locked and names the plugin ID when the owner plugin is not installed', async () => {
-                mockScimStatus(false);
-                mockLoadedField(makeTemplate(), [makeLinked('user', 'user-field', {attrs: {display_name: 'Department', owners: [scimOwner]}})]);
-
-                renderEdit();
-                await waitForForm();
-
-                expect(screen.getByTestId('attributeTypeMenuButton')).toBeDisabled();
-                expect(screen.getByTestId('attributeTypeMenuButton')).toHaveAccessibleName(new RegExp(`managed by ${SCIM_ID}`));
                 expect(screen.getByTestId('attributeNameEditLink')).toHaveAccessibleName(new RegExp(`managed by ${SCIM_ID}`));
             });
 
@@ -3497,7 +3414,6 @@ describe('AttributeDetails', () => {
             });
 
             it('keeps display name and options editable, and lets a display name change enable Save', async () => {
-                mockScimStatus(true);
                 mockLoadedField(makeTemplate({
                     type: 'select',
                     attrs: {display_name: 'Department', options: [{id: 'opt-1', name: 'Engineering'}]},
@@ -3514,14 +3430,13 @@ describe('AttributeDetails', () => {
             });
 
             it('keeps the plugin-created reasons when the linked Users field also has owners', async () => {
-                mockScimStatus(true);
                 mockLoadedField(makePluginOwnedTemplate(), [makeLinked('user', 'user-field', {attrs: {display_name: 'Plugin field', owners: [scimOwner]}})]);
 
                 renderEdit();
                 await waitForForm();
 
-                expect(screen.getByTestId('attributeTypeMenuButton')).toHaveAccessibleName(/managed by a plugin/);
-                expect(screen.getByTestId('attributeNameEditLink')).toHaveAccessibleName(/managed by a plugin/);
+                expect(screen.getByTestId('attributeTypeMenuButton')).toHaveAccessibleName(/no longer installed/);
+                expect(screen.getByTestId('attributeNameEditLink')).toHaveAccessibleName(/no longer installed/);
             });
 
             it('keeps the applies-to reasons when the linked Users field has no owners', async () => {
@@ -3535,19 +3450,16 @@ describe('AttributeDetails', () => {
             });
 
             it('shows the owners note beside the external-source editor on an owned template', async () => {
-                mockScimStatus(true);
                 mockLoadedField(makeTemplate(), [makeLinked('user', 'user-field', {attrs: {display_name: 'Department', owners: [scimOwner]}})]);
 
                 renderEdit();
                 await waitForForm();
 
-                await waitFor(() => expect(screen.getByTestId('attributeOwnersSourceManagedBy')).toHaveTextContent('Managed by SCIM'));
+                await waitFor(() => expect(screen.getByTestId('attributeOwnersSourceManagedBy')).toHaveTextContent(`Managed by ${SCIM_ID}`));
                 expect(screen.getByTestId('attributeExternalSource')).toBeInTheDocument();
-                expect(screen.queryByTestId('attributePluginSource')).not.toBeInTheDocument();
             });
 
             it('locks Who can set the value and names the owners on Remove for an owned standalone user field', async () => {
-                mockScimStatus(true);
                 mockLoadedNonTemplateField(makeNonTemplate('user', {attrs: {display_name: 'Department', owners: [scimOwner], managed: 'admin'}}));
 
                 renderEdit();
@@ -3560,11 +3472,10 @@ describe('AttributeDetails', () => {
                 expect(screen.getByTestId('attributeAppliesToRow-user-remove')).toBeDisabled();
 
                 await userEvent.hover(screen.getByTestId('attributeAppliesToRow-user-removeLockWrap'));
-                expect(await screen.findByText(/managed by SCIM/)).toBeInTheDocument();
+                expect(await screen.findByText(new RegExp(`managed by ${SCIM_ID}`))).toBeInTheDocument();
             });
 
             it('shows the owners note beside the external-source editor on an owned standalone user field', async () => {
-                mockScimStatus(true);
                 mockLoadedNonTemplateField(makeNonTemplate('user', {attrs: {display_name: 'Department', owners: [scimOwner]}}));
 
                 renderEdit();
@@ -3583,20 +3494,17 @@ describe('AttributeDetails', () => {
                 expect(screen.queryByTestId('attributeOwnersSource')).not.toBeInTheDocument();
             });
 
-            it('shows only the plugin note, without the external-source editor, for a plugin-created template', async () => {
-                mockScimStatus(true);
+            it('shows neither the owners note nor the external-source editor for a plugin-created template', async () => {
                 mockLoadedField(makePluginOwnedTemplate(), [makeLinked('user', 'user-field', {attrs: {display_name: 'Plugin field', owners: [scimOwner]}})]);
 
                 renderEdit();
                 await waitForForm();
 
-                expect(screen.getByTestId('attributePluginSource')).toBeInTheDocument();
                 expect(screen.queryByTestId('attributeOwnersSource')).not.toBeInTheDocument();
                 expect(screen.queryByTestId('attributeExternalSource')).not.toBeInTheDocument();
             });
 
             it('locks Who can set the value on an owned template while Profile display stays editable', async () => {
-                mockScimStatus(true);
                 mockLoadedField(makeTemplate(), [makeLinked('user', 'user-field', {attrs: {display_name: 'Department', visibility: 'always', managed: 'admin', owners: [scimOwner]}})]);
 
                 renderEdit();
@@ -3638,7 +3546,6 @@ describe('AttributeDetails', () => {
                 }
 
                 it('locks Remove on the Users row only, keeping Remove on other rows', async () => {
-                    mockScimStatus(true);
                     mockLoadedField(makeTemplate(), [
                         makeLinked('user', 'user-field', {attrs: ownedAttrs}),
                         makeLinked('channel', 'channel-field'),
@@ -3655,9 +3562,8 @@ describe('AttributeDetails', () => {
                     expect(screen.getByTestId('attributeAppliesToRow-channel-remove')).toBeEnabled();
                 });
 
-                it('unlocks Remove and deletes the Users field on save once the owner plugin is uninstalled', async () => {
-                    mockScimStatus(false);
-                    mockLoadedField(makeTemplate(), [makeLinked('user', 'user-field', {attrs: ownedAttrs})]);
+                it('unlocks Remove and deletes the Users field on save when every owner is a plugin, none of which can be installed', async () => {
+                    mockLoadedField(makeTemplate(), [makeLinked('user', 'user-field', {attrs: {...ownedAttrs, owners: [{...scimOwner, type: 'plugin'}]}})]);
                     jest.spyOn(Client4, 'patchPropertyField').mockResolvedValue(makeTemplate());
                     const deletePropertyField = jest.spyOn(Client4, 'deletePropertyField').mockResolvedValue({status: 'OK'});
 
@@ -3686,7 +3592,6 @@ describe('AttributeDetails', () => {
                 });
 
                 it('saves a Profile display change without sending owners or deleting the Users field', async () => {
-                    mockScimStatus(true);
                     mockLoadedField(makeTemplate(), [makeLinked('user', 'user-field', {attrs: ownedAttrs})]);
                     const patchPropertyField = mockPatch();
                     const deletePropertyField = jest.spyOn(Client4, 'deletePropertyField');
@@ -3707,7 +3612,6 @@ describe('AttributeDetails', () => {
                 });
 
                 it('saves a display name change without sending owners or managed', async () => {
-                    mockScimStatus(true);
                     mockLoadedField(makeTemplate(), [makeLinked('user', 'user-field', {attrs: ownedAttrs})]);
                     const patchPropertyField = mockPatch();
                     const deletePropertyField = jest.spyOn(Client4, 'deletePropertyField');

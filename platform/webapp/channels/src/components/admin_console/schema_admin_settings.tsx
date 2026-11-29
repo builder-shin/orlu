@@ -4,22 +4,17 @@
 import React, {type JSX} from 'react';
 import {FormattedMessage, injectIntl} from 'react-intl';
 import type {IntlShape, MessageDescriptor, WrappedComponentProps} from 'react-intl';
-import {Link} from 'react-router-dom';
 
-import {AlertOutlineIcon, CheckIcon, CloseCircleIcon, InformationOutlineIcon} from '@mattermost/compass-icons/components';
 import {WithTooltip} from '@mattermost/shared/components/tooltip';
 import type {CloudState} from '@mattermost/types/cloud';
 import type {AdminConfig, ClientLicense, EnvironmentConfig} from '@mattermost/types/config';
-import type {PluginRedux, PluginStatusRedux} from '@mattermost/types/plugins';
 import type {Role} from '@mattermost/types/roles';
 import type {DeepPartial} from '@mattermost/types/utilities';
 
-import PluginState from 'mattermost-redux/constants/plugins';
 import type {ActionResult} from 'mattermost-redux/types/actions';
 
 import BooleanSetting from 'components/admin_console/boolean_setting';
 import ColorSetting from 'components/admin_console/color_setting';
-import PluginEnableButton from 'components/admin_console/custom_plugin_settings/enable_plugin_button';
 import DropdownSetting from 'components/admin_console/dropdown_setting';
 import FileUploadSetting from 'components/admin_console/file_upload_setting';
 import GeneratedSetting from 'components/admin_console/generated_setting';
@@ -35,18 +30,15 @@ import UserAutocompleteSetting from 'components/admin_console/user_autocomplete_
 import FormError from 'components/form_error';
 import Markdown from 'components/markdown';
 import SaveButton from 'components/save_button';
-import SectionNotice from 'components/section_notice';
 import AdminHeader from 'components/widgets/admin_console/admin_header';
 import AdminSectionPanel from 'components/widgets/admin_console/admin_section_panel';
 import WarningIcon from 'components/widgets/icons/fa_warning_icon';
 import BetaTag from 'components/widgets/tag/beta_tag';
 
 import * as I18n from 'i18n/i18n';
-import {isUnlicensedAddOn} from 'utils/addons';
 import Constants from 'utils/constants';
 import {mappingValueFromRoles, rolesFromMapping} from 'utils/policy_roles_adapter';
 
-import PluginMetadataPanel from './plugin_metadata_panel/plugin_metadata_panel';
 import ProductionWarning from './production_warning';
 import Setting from './setting';
 import type {AdminDefinitionConfigSchemaSection, AdminDefinitionSetting, AdminDefinitionSettingBanner, AdminDefinitionSettingDropdownOption, AdminDefinitionSubSectionSchema, ConsoleAccess} from './types';
@@ -78,7 +70,7 @@ export type SchemaAdminSettingsProps = {
     config: Partial<AdminConfig>;
     environmentConfig: Partial<EnvironmentConfig>;
     setNavigationBlocked: (blocked: boolean) => void;
-    schema: AdminDefinitionSubSectionSchema | null;
+    schema: AdminDefinitionSubSectionSchema;
     roles: Record<string, Role>;
     license: ClientLicense;
     editRole: (role: Role) => void;
@@ -88,9 +80,6 @@ export type SchemaAdminSettingsProps = {
     cloud: CloudState;
     isCurrentUserSystemAdmin: boolean;
     enterpriseReady: boolean;
-    plugin?: PluginRedux;
-    pluginStatus?: PluginStatusRedux;
-    pluginVersion?: string;
 } & WrappedComponentProps;
 
 type State = {
@@ -105,22 +94,6 @@ type State = {
     prevSchemaKey?: string;
     prevConfig?: Partial<AdminConfig>;
 };
-
-// Some path parts may contain periods (e.g. plugin ids), but path walking the configuration
-// relies on splitting by periods. Use this pair of functions to allow such path parts.
-//
-// It is assumed that no path contains the symbol '+'.
-export function escapePathPart(pathPart: string) {
-    return pathPart.replace(/\./g, '+');
-}
-
-export function unescapePathPart(pathPart: string) {
-    return pathPart.replace(/\+/g, '.');
-}
-
-export function getPluginEnabledConfigKey(pluginId: string) {
-    return 'PluginSettings.PluginStates.' + escapePathPart(pluginId) + '.Enable';
-}
 
 export function descriptorOrStringToString(text: string | MessageDescriptor | undefined, intl: IntlShape, values?: {[key: string]: any}): string | undefined {
     if (!text) {
@@ -148,13 +121,11 @@ function getSchemaSettings(schema: AdminDefinitionSubSectionSchema | null): Admi
 }
 
 export class SchemaAdminSettings extends React.PureComponent<SchemaAdminSettingsProps, State> {
-    private isPlugin: boolean;
     private saveActions: Array<() => Promise<{error?: {message?: string}}>>;
     private buildSettingFunctions: {[x: string]: (setting: any) => JSX.Element};
 
     constructor(props: SchemaAdminSettingsProps) {
         super(props);
-        this.isPlugin = false;
 
         this.saveActions = [];
 
@@ -344,16 +315,11 @@ export class SchemaAdminSettings extends React.PureComponent<SchemaAdminSettings
             />
         );
 
-        const pluginStateBadge = this.props.plugin && this.renderPluginStateBadge(
-            this.props.pluginStatus?.state ?? (this.props.plugin.active ? PluginState.PLUGIN_STATE_RUNNING : PluginState.PLUGIN_STATE_NOT_RUNNING),
-        );
-
         if (typeof name === 'string') {
             return (
                 <AdminHeader>
                     <div className='admin-console__header-left'>
                         {name}
-                        {pluginStateBadge}
                         {betaBadge}
                     </div>
                 </AdminHeader>
@@ -366,176 +332,9 @@ export class SchemaAdminSettings extends React.PureComponent<SchemaAdminSettings
                     <FormattedMessage
                         {...name}
                     />
-                    {pluginStateBadge}
                     {betaBadge}
                 </div>
             </AdminHeader>
-        );
-    };
-
-    renderPluginMetadata = () => {
-        if (!this.props.plugin) {
-            return null;
-        }
-
-        const pluginState = this.props.pluginStatus?.state ?? (this.props.plugin.active ? PluginState.PLUGIN_STATE_RUNNING : PluginState.PLUGIN_STATE_NOT_RUNNING);
-        const description = (this.props.plugin.description || this.props.pluginStatus?.description || '').trim();
-
-        // Enabling an unlicensed add-on only ever returns 403, and the settings list
-        // already shows an explanation in place of the toggle.
-        const unlicensedAddOn = isUnlicensedAddOn(this.props.plugin.required_add_on, this.props.license);
-
-        return (
-            <div className='PluginMetadataPanel__settingsWrapper'>
-                <div className='PluginMetadataPanel__actionsPanel'>
-                    <div className='PluginMetadataPanel__actionsRow'>
-                        <div className='PluginMetadataPanel__identity'>
-                            <div className='PluginMetadataPanel__details'>
-                                <PluginMetadataPanel
-                                    name={this.props.plugin.name}
-                                    id={this.props.plugin.id}
-                                    version={this.props.pluginVersion || this.props.plugin.version}
-                                    homepageUrl={this.props.plugin.homepage_url}
-                                    releaseNotesUrl={this.props.plugin.release_notes_url}
-                                    hideName={true}
-                                />
-                                {description && (
-                                    <p className='PluginMetadataPanel__description'>
-                                        {description}
-                                    </p>
-                                )}
-                            </div>
-                        </div>
-                        {!unlicensedAddOn && (
-                            <PluginEnableButton
-                                id={getPluginEnabledConfigKey(this.props.plugin.id)}
-                                disabled={this.props.isDisabled}
-                                homepageUrl={this.props.plugin.homepage_url}
-                                saveNeeded={this.state.saveNeeded}
-                                value={this.props.plugin.active}
-                            />
-                        )}
-                    </div>
-                    {this.renderPluginStateError(pluginState, this.props.pluginStatus?.error)}
-                </div>
-            </div>
-        );
-    };
-
-    renderPluginStateBadge = (state: number) => {
-        const badge = (modifier: string, icon: React.ReactNode, message: React.ReactNode) => (
-            <span
-                className={`PluginMetadataPanel__statusBadge PluginMetadataPanel__statusBadge--${modifier}`}
-                data-testid='plugin-metadata-status'
-            >
-                {icon}
-                {message}
-            </span>
-        );
-
-        switch (state) {
-        case PluginState.PLUGIN_STATE_NOT_RUNNING:
-            return badge(
-                'not-running',
-                <CloseCircleIcon size={12}/>,
-                <FormattedMessage
-                    id='admin.plugin.state.not_running'
-                    defaultMessage='Not running'
-                />,
-            );
-        case PluginState.PLUGIN_STATE_STARTING:
-            return badge(
-                'starting',
-                <InformationOutlineIcon size={12}/>,
-                <FormattedMessage
-                    id='admin.plugin.state.starting'
-                    defaultMessage='Starting'
-                />,
-            );
-        case PluginState.PLUGIN_STATE_RUNNING:
-            return badge(
-                'running',
-                <CheckIcon size={12}/>,
-                <FormattedMessage
-                    id='admin.plugin.state.running'
-                    defaultMessage='Running'
-                />,
-            );
-        case PluginState.PLUGIN_STATE_FAILED_TO_START:
-            return badge(
-                'warning',
-                <AlertOutlineIcon size={12}/>,
-                <FormattedMessage
-                    id='admin.plugin.state.failed_to_start'
-                    defaultMessage='Failed to start'
-                />,
-            );
-        case PluginState.PLUGIN_STATE_FAILED_TO_STAY_RUNNING:
-            return badge(
-                'warning',
-                <AlertOutlineIcon size={12}/>,
-                <FormattedMessage
-                    id='admin.plugin.state.failed_to_stay_running'
-                    defaultMessage='Crashing'
-                />,
-            );
-        case PluginState.PLUGIN_STATE_STOPPING:
-            return badge(
-                'stopping',
-                <InformationOutlineIcon size={12}/>,
-                <FormattedMessage
-                    id='admin.plugin.state.stopping'
-                    defaultMessage='Stopping'
-                />,
-            );
-        default:
-            return null;
-        }
-    };
-
-    renderPluginStateError = (state: number, error?: string) => {
-        let title: React.ReactNode = null;
-        let text: string | undefined;
-
-        if (state === PluginState.PLUGIN_STATE_FAILED_TO_START) {
-            title = (
-                <FormattedMessage
-                    id='admin.plugin.state.failed_to_start'
-                    defaultMessage='Failed to start'
-                />
-            );
-            text = error || this.props.intl.formatMessage({
-                id: 'admin.plugin.state.failed_to_start.check_logs',
-                defaultMessage: 'Check your system logs for errors.',
-            });
-        } else if (state === PluginState.PLUGIN_STATE_FAILED_TO_STAY_RUNNING) {
-            title = (
-                <FormattedMessage
-                    id='admin.plugin.state.failed_to_stay_running'
-                    defaultMessage='Crashing'
-                />
-            );
-            text = this.props.intl.formatMessage({
-                id: 'admin.plugin.state.failed_to_stay_running.description',
-                defaultMessage: 'This plugin crashed multiple times and is no longer running. Check your system logs for errors.',
-            });
-        }
-
-        if (!title) {
-            return null;
-        }
-
-        return (
-            <div
-                className='PluginMetadataPanel__statusError'
-                data-testid='plugin-metadata-status-error'
-            >
-                <SectionNotice
-                    type='warning'
-                    title={title}
-                    text={text}
-                />
-            </div>
         );
     };
 
@@ -1199,8 +998,7 @@ export class SchemaAdminSettings extends React.PureComponent<SchemaAdminSettings
                 showConfirm={this.state.showConfirmId === setting.key}
             />);
 
-        // Show the plugin custom setting title
-        // consistently as other settings with the Setting component
+        // Show the custom setting title consistently as other settings with the Setting component
         if (setting.showTitle) {
             return (
                 <Setting
@@ -1250,7 +1048,7 @@ export class SchemaAdminSettings extends React.PureComponent<SchemaAdminSettings
         };
 
         let header;
-        if ('header' in schema && schema.header && !this.props.plugin) {
+        if ('header' in schema && schema.header) {
             header = (
                 <div className='banner'>
                     <SchemaText
@@ -1332,25 +1130,6 @@ export class SchemaAdminSettings extends React.PureComponent<SchemaAdminSettings
                             />
                         </div>
                     );
-                }
-
-                // Plugin enable/disable is handled in the metadata panel. This leftover
-                // section only exists to hold schema footer (or a disabled-plugin warning).
-                if (section.key.startsWith('PluginSettings.PluginStates') && section.key.endsWith('Enable.Section')) {
-                    if (header || footer || settingsList.length > 0) {
-                        sections.push(
-                            <SettingsGroup
-                                container={false}
-                                key={section.key}
-                            >
-                                {header}
-                                {settingsList}
-                                {footer}
-                            </SettingsGroup>,
-                        );
-                    }
-
-                    return;
                 }
 
                 // Sections with enhanced properties use AdminSectionPanel for richer UI
@@ -1463,7 +1242,7 @@ export class SchemaAdminSettings extends React.PureComponent<SchemaAdminSettings
                 return null;
             }
 
-            return obj[unescapePathPart(pathPart)];
+            return obj[pathPart];
         }, config);
     }
 
@@ -1539,37 +1318,6 @@ export class SchemaAdminSettings extends React.PureComponent<SchemaAdminSettings
             );
         }
 
-        if (!schema) {
-            return (
-                <div className={'wrapper--fixed'}>
-                    <AdminHeader>
-                        <FormattedMessage
-                            id='error.plugin_not_found.title'
-                            defaultMessage='Plugin Not Found'
-                        />
-                    </AdminHeader>
-                    <div className='admin-console__wrapper'>
-                        <div className='admin-console__content'>
-                            <p>
-                                <FormattedMessage
-                                    id='error.plugin_not_found.desc'
-                                    defaultMessage='The plugin you are looking for does not exist.'
-                                />
-                            </p>
-                            <Link
-                                to={'plugin_management'}
-                            >
-                                <FormattedMessage
-                                    id='admin.plugin.backToPlugins'
-                                    defaultMessage='Go back to the Plugins'
-                                />
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            );
-        }
-
         return (
             <div
                 className={'wrapper--fixed ' + this.state.customComponentWrapperClass}
@@ -1578,7 +1326,6 @@ export class SchemaAdminSettings extends React.PureComponent<SchemaAdminSettings
                 {this.renderTitle()}
                 <div className='admin-console__wrapper'>
                     <div className='admin-console__content'>
-                        {this.renderPluginMetadata()}
                         <form
                             className='form-horizontal'
                             role='form'
@@ -1685,7 +1432,7 @@ export const renderDropdownOptionHelpText = (option: AdminDefinitionSettingDropd
 
 export const setConfigValue = (config: any, path: string, value: any) => {
     function setValue(obj: any, pathParts: string[]) {
-        const part = unescapePathPart(pathParts[0]);
+        const part = pathParts[0];
 
         if (pathParts.length === 1) {
             obj[part] = value;

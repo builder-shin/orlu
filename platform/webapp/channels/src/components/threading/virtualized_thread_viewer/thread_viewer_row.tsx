@@ -16,8 +16,6 @@ import type {Props as TimestampProps} from 'components/timestamp/timestamp';
 
 import {Locations} from 'utils/constants';
 
-import type {NewMessagesSeparatorActionComponent} from 'types/store/plugins';
-
 import Reply from './reply';
 
 type Props = {
@@ -29,8 +27,6 @@ type Props = {
     onCardClick: (post: Post) => void;
     previousPostId: string;
     timestampProps?: Partial<TimestampProps>;
-    threadId: string;
-    newMessagesSeparatorActions: NewMessagesSeparatorActionComponent[];
     isChannelAutotranslated: boolean;
 };
 
@@ -44,8 +40,6 @@ function ThreadViewerRow({
     onCardClick,
     previousPostId,
     timestampProps,
-    threadId,
-    newMessagesSeparatorActions,
     isChannelAutotranslated,
 }: Props) {
     switch (true) {
@@ -61,11 +55,7 @@ function ThreadViewerRow({
 
     case PostListUtils.isStartOfNewMessages(listId):
         return (
-            <NewMessageSeparator
-                separatorId={listId}
-                threadId={threadId}
-                newMessagesSeparatorActions={newMessagesSeparatorActions}
-            />
+            <NewMessageSeparator/>
         );
 
     case isRootPost:

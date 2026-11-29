@@ -46,7 +46,6 @@ type Store struct {
 	ReactionStore                   mocks.ReactionStore
 	JobStore                        mocks.JobStore
 	UserAccessTokenStore            mocks.UserAccessTokenStore
-	PluginStore                     mocks.PluginStore
 	ChannelMemberHistoryStore       mocks.ChannelMemberHistoryStore
 	RoleStore                       mocks.RoleStore
 	SchemeStore                     mocks.SchemeStore
@@ -64,7 +63,6 @@ type Store struct {
 	PostPersistentNotificationStore mocks.PostPersistentNotificationStore
 	DesktopTokensStore              mocks.DesktopTokensStore
 	ChannelBookmarkStore            mocks.ChannelBookmarkStore
-	ChannelGuardStore               mocks.ChannelGuardStore
 	ScheduledPostStore              mocks.ScheduledPostStore
 	PropertyGroupStore              mocks.PropertyGroupStore
 	PropertyFieldStore              mocks.PropertyFieldStore
@@ -75,8 +73,6 @@ type Store struct {
 	AutoTranslationStore            mocks.AutoTranslationStore
 	ContentFlaggingStore            mocks.ContentFlaggingStore
 	DeliveryTrackingStore           mocks.DeliveryTrackingStore
-	RecapStore                      mocks.RecapStore
-	ScheduledRecapStore             mocks.ScheduledRecapStore
 	ReadReceiptStore                mocks.ReadReceiptStore
 	TemporaryPostStore              mocks.TemporaryPostStore
 	ViewStore                       mocks.ViewStore
@@ -116,7 +112,6 @@ func (s *Store) UploadSession() store.UploadSessionStore           { return &s.U
 func (s *Store) Reaction() store.ReactionStore                     { return &s.ReactionStore }
 func (s *Store) Job() store.JobStore                               { return &s.JobStore }
 func (s *Store) UserAccessToken() store.UserAccessTokenStore       { return &s.UserAccessTokenStore }
-func (s *Store) Plugin() store.PluginStore                         { return &s.PluginStore }
 func (s *Store) Role() store.RoleStore                             { return &s.RoleStore }
 func (s *Store) Scheme() store.SchemeStore                         { return &s.SchemeStore }
 func (s *Store) TermsOfService() store.TermsOfServiceStore         { return &s.TermsOfServiceStore }
@@ -126,7 +121,6 @@ func (s *Store) ChannelMemberHistory() store.ChannelMemberHistoryStore {
 	return &s.ChannelMemberHistoryStore
 }
 func (s *Store) ChannelBookmark() store.ChannelBookmarkStore { return &s.ChannelBookmarkStore }
-func (s *Store) ChannelGuard() store.ChannelGuardStore       { return &s.ChannelGuardStore }
 func (s *Store) DesktopTokens() store.DesktopTokensStore     { return &s.DesktopTokensStore }
 func (s *Store) NotifyAdmin() store.NotifyAdminStore         { return &s.NotifyAdminStore }
 func (s *Store) Group() store.GroupStore                     { return &s.GroupStore }
@@ -185,12 +179,6 @@ func (s *Store) ContentFlagging() store.ContentFlaggingStore {
 func (s *Store) DeliveryTracking() store.DeliveryTrackingStore {
 	return &s.DeliveryTrackingStore
 }
-func (s *Store) Recap() store.RecapStore {
-	return &s.RecapStore
-}
-func (s *Store) ScheduledRecap() store.ScheduledRecapStore {
-	return &s.ScheduledRecapStore
-}
 func (s *Store) ReadReceipt() store.ReadReceiptStore {
 	return &s.ReadReceiptStore
 }
@@ -244,7 +232,6 @@ func (s *Store) AssertExpectations(t mock.TestingT) bool {
 		&s.JobStore,
 		&s.UserAccessTokenStore,
 		&s.ChannelMemberHistoryStore,
-		&s.PluginStore,
 		&s.RoleStore,
 		&s.SchemeStore,
 		&s.ThreadStore,
@@ -257,7 +244,6 @@ func (s *Store) AssertExpectations(t mock.TestingT) bool {
 		&s.PostPersistentNotificationStore,
 		&s.DesktopTokensStore,
 		&s.ChannelBookmarkStore,
-		&s.ChannelGuardStore,
 		&s.ScheduledPostStore,
 		&s.AccessControlPolicyStore,
 		&s.AttributesStore,
@@ -265,8 +251,6 @@ func (s *Store) AssertExpectations(t mock.TestingT) bool {
 		&s.AutoTranslationStore,
 		&s.ContentFlaggingStore,
 		&s.DeliveryTrackingStore,
-		&s.RecapStore,
-		&s.ScheduledRecapStore,
 		&s.ReadReceiptStore,
 		&s.TemporaryPostStore,
 		&s.ViewStore,

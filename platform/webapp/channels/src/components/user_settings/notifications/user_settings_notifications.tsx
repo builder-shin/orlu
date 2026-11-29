@@ -19,7 +19,7 @@ import SettingItemMax from 'components/setting_item_max';
 import RestrictedIndicator from 'components/widgets/menu/menu_items/restricted_indicator';
 
 import Constants, {NotificationLevels, MattermostFeatures, LicenseSkus, UserSettingsNotificationSections} from 'utils/constants';
-import {notificationSoundKeys, stopTryNotificationRing} from 'utils/notification_sounds';
+import {notificationSoundKeys} from 'utils/notification_sounds';
 import {a11yFocus} from 'utils/utils';
 
 import DesktopAndMobileNotificationSettings from './desktop_and_mobile_notification_setting';
@@ -52,9 +52,7 @@ type State = {
     pushActivity: UserNotifyProps['push'];
     pushStatus: UserNotifyProps['push_status'];
     desktopSound: UserNotifyProps['desktop_sound'];
-    callsDesktopSound: UserNotifyProps['calls_desktop_sound'];
     desktopNotificationSound: UserNotifyProps['desktop_notification_sound'];
-    callsNotificationSound: UserNotifyProps['calls_notification_sound'];
     usernameKey: boolean;
     isCustomKeysWithNotificationInputChecked: boolean;
     customKeysWithNotification: MultiInputValue[];
@@ -78,9 +76,7 @@ function getDefaultStateFromProps(props: Props): State {
     let pushThreads: UserNotifyProps['push_threads'] = NotificationLevels.ALL;
     let emailThreads: UserNotifyProps['email_threads'] = NotificationLevels.ALL;
     let sound: UserNotifyProps['desktop_sound'] = 'true';
-    let callsSound: UserNotifyProps['calls_desktop_sound'] = 'true';
     let desktopNotificationSound: UserNotifyProps['desktop_notification_sound'] = notificationSoundKeys[0] as UserNotifyProps['desktop_notification_sound'];
-    let callsNotificationSound: UserNotifyProps['calls_notification_sound'] = 'Calm';
     let comments: UserNotifyProps['comments'] = 'never';
     let enableEmail: UserNotifyProps['email'] = 'true';
     let pushActivity: UserNotifyProps['push'] = NotificationLevels.MENTION;
@@ -108,14 +104,8 @@ function getDefaultStateFromProps(props: Props): State {
         if (props.user.notify_props.desktop_sound) {
             sound = props.user.notify_props.desktop_sound;
         }
-        if (props.user.notify_props.calls_desktop_sound) {
-            callsSound = props.user.notify_props.calls_desktop_sound;
-        }
         if (props.user.notify_props.desktop_notification_sound) {
             desktopNotificationSound = props.user.notify_props.desktop_notification_sound;
-        }
-        if (props.user.notify_props.calls_notification_sound) {
-            callsNotificationSound = props.user.notify_props.calls_notification_sound;
         }
         if (props.user.notify_props.comments) {
             comments = props.user.notify_props.comments;
@@ -195,9 +185,7 @@ function getDefaultStateFromProps(props: Props): State {
         pushActivity,
         pushStatus,
         desktopSound: sound,
-        callsDesktopSound: callsSound,
         desktopNotificationSound,
-        callsNotificationSound,
         usernameKey,
         customKeysWithNotification,
         isCustomKeysWithNotificationInputChecked,
@@ -243,9 +231,7 @@ class NotificationsTab extends React.PureComponent<Props, State> {
         const data: UserNotifyProps = {...this.props.user.notify_props};
         data.email = this.state.enableEmail;
         data.desktop_sound = this.state.desktopSound;
-        data.calls_desktop_sound = this.state.callsDesktopSound;
         data.desktop_notification_sound = this.state.desktopNotificationSound;
-        data.calls_notification_sound = this.state.callsNotificationSound;
         data.desktop = this.state.desktopActivity;
         data.desktop_threads = this.state.desktopThreads;
         data.email_threads = this.state.emailThreads;
@@ -292,7 +278,6 @@ class NotificationsTab extends React.PureComponent<Props, State> {
         data.highlight_keys = highlightKeys.join(',');
 
         this.setState({isSaving: true});
-        stopTryNotificationRing();
 
         let updatedUser: UserProfile | undefined;
         let error;
@@ -320,7 +305,6 @@ class NotificationsTab extends React.PureComponent<Props, State> {
 
     handleCancel = (): void => {
         this.setState(getDefaultStateFromProps(this.props));
-        stopTryNotificationRing();
     };
 
     handleUpdateSection = (section: string): void => {
@@ -1123,9 +1107,6 @@ class NotificationsTab extends React.PureComponent<Props, State> {
                         areAllSectionsInactive={areAllSectionsInactive}
                         desktopSound={this.state.desktopSound}
                         desktopNotificationSound={this.state.desktopNotificationSound}
-                        isCallsRingingEnabled={this.props.isCallsRingingEnabled}
-                        callsDesktopSound={this.state.callsDesktopSound}
-                        callsNotificationSound={this.state.callsNotificationSound}
                     />
                     <div className='divider-light'/>
                     <EmailNotificationSetting

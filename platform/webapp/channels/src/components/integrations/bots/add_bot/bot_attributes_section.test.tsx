@@ -61,7 +61,6 @@ describe('components/integrations/bots/add_bot/BotAttributesSection', () => {
             {...overrides}
             state={{status, rows, values, initialValues, errors}}
         />,
-        {plugins: {plugins: {}}},
     );
 
     const getTrigger = () => screen.getByRole('button', {name: 'Add attribute'});

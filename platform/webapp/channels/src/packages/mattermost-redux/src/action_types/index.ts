@@ -4,8 +4,6 @@
 import type {AnyAction} from 'redux';
 
 import AdminTypes from './admin';
-import AgentTypes from './agents';
-import AppsTypes from './apps';
 import BotTypes from './bots';
 import ChannelBookmarkTypes from './channel_bookmarks';
 import ChannelCategoryTypes from './channel_categories';
@@ -23,12 +21,9 @@ import HostedCustomerTypes from './hosted_customer';
 import IntegrationTypes from './integrations';
 import JobTypes from './jobs';
 import LimitsTypes from './limits';
-import PlaybookType from './playbooks';
-import PluginTypes from './plugins';
 import PostTypes from './posts';
 import PreferenceTypes from './preferences';
 import PropertyTypes from './properties';
-import RecapTypes from './recaps';
 import RenderPermissionTypes from './render_permissions';
 import RoleTypes from './roles';
 import SchemeTypes from './schemes';
@@ -49,7 +44,6 @@ export {
     PostTypes,
     FileTypes,
     PreferenceTypes,
-    RecapTypes,
     IntegrationTypes,
     EmojiTypes,
     AdminTypes,
@@ -60,20 +54,16 @@ export {
     SchemeTypes,
     GroupTypes,
     BotTypes,
-    PluginTypes,
     ChannelCategoryTypes,
     CloudTypes,
-    AppsTypes,
     ThreadTypes,
     HostedCustomerTypes,
     DraftTypes,
-    PlaybookType,
     ChannelBookmarkTypes,
     ScheduledPostTypes,
     SharedChannelTypes,
     ContentFlaggingTypes,
     PropertyTypes,
-    AgentTypes,
     RenderPermissionTypes,
     HealthTypes,
     WebSocketTypes,

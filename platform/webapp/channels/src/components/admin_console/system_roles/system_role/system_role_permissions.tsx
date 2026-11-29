@@ -115,11 +115,6 @@ const sectionsList: SystemSection[] = [
         ],
     },
     {
-        name: 'plugins',
-        hasDescription: true,
-        subsections: [],
-    },
-    {
         name: 'integrations',
         hasDescription: true,
         subsections: [

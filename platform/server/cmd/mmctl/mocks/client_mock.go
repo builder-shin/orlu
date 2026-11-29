@@ -547,21 +547,6 @@ func (mr *MockClientMockRecorder) DisableBot(ctx, botUserID any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DisableBot", reflect.TypeOf((*MockClient)(nil).DisableBot), ctx, botUserID)
 }
 
-// DisablePlugin mocks base method.
-func (m *MockClient) DisablePlugin(ctx context.Context, id string) (*model.Response, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "DisablePlugin", ctx, id)
-	ret0, _ := ret[0].(*model.Response)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// DisablePlugin indicates an expected call of DisablePlugin.
-func (mr *MockClientMockRecorder) DisablePlugin(ctx, id any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DisablePlugin", reflect.TypeOf((*MockClient)(nil).DisablePlugin), ctx, id)
-}
-
 // DoAPIPost mocks base method.
 func (m *MockClient) DoAPIPost(ctx context.Context, url, data string) (*http.Response, error) {
 	m.ctrl.T.Helper()
@@ -622,21 +607,6 @@ func (m *MockClient) EnableBot(ctx context.Context, botUserID string) (*model.Bo
 func (mr *MockClientMockRecorder) EnableBot(ctx, botUserID any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "EnableBot", reflect.TypeOf((*MockClient)(nil).EnableBot), ctx, botUserID)
-}
-
-// EnablePlugin mocks base method.
-func (m *MockClient) EnablePlugin(ctx context.Context, id string) (*model.Response, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "EnablePlugin", ctx, id)
-	ret0, _ := ret[0].(*model.Response)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// EnablePlugin indicates an expected call of EnablePlugin.
-func (mr *MockClientMockRecorder) EnablePlugin(ctx, id any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "EnablePlugin", reflect.TypeOf((*MockClient)(nil).EnablePlugin), ctx, id)
 }
 
 // GeneratePresignedURL mocks base method.
@@ -1090,22 +1060,6 @@ func (mr *MockClientMockRecorder) GetLogs(ctx, page, perPage any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetLogs", reflect.TypeOf((*MockClient)(nil).GetLogs), ctx, page, perPage)
 }
 
-// GetMarketplacePlugins mocks base method.
-func (m *MockClient) GetMarketplacePlugins(arg0 context.Context, arg1 *model.MarketplacePluginFilter) ([]*model.MarketplacePlugin, *model.Response, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetMarketplacePlugins", arg0, arg1)
-	ret0, _ := ret[0].([]*model.MarketplacePlugin)
-	ret1, _ := ret[1].(*model.Response)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
-}
-
-// GetMarketplacePlugins indicates an expected call of GetMarketplacePlugins.
-func (mr *MockClientMockRecorder) GetMarketplacePlugins(arg0, arg1 any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetMarketplacePlugins", reflect.TypeOf((*MockClient)(nil).GetMarketplacePlugins), arg0, arg1)
-}
-
 // GetMe mocks base method.
 func (m *MockClient) GetMe(ctx context.Context, etag string) (*model.User, *model.Response, error) {
 	m.ctrl.T.Helper()
@@ -1264,22 +1218,6 @@ func (m *MockClient) GetPingWithOptions(ctx context.Context, options model.Syste
 func (mr *MockClientMockRecorder) GetPingWithOptions(ctx, options any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPingWithOptions", reflect.TypeOf((*MockClient)(nil).GetPingWithOptions), ctx, options)
-}
-
-// GetPlugins mocks base method.
-func (m *MockClient) GetPlugins(ctx context.Context) (*model.PluginsResponse, *model.Response, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetPlugins", ctx)
-	ret0, _ := ret[0].(*model.PluginsResponse)
-	ret1, _ := ret[1].(*model.Response)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
-}
-
-// GetPlugins indicates an expected call of GetPlugins.
-func (mr *MockClientMockRecorder) GetPlugins(ctx any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPlugins", reflect.TypeOf((*MockClient)(nil).GetPlugins), ctx)
 }
 
 // GetPost mocks base method.
@@ -1696,38 +1634,6 @@ func (m *MockClient) GetUsersWithCustomQueryParameters(ctx context.Context, page
 func (mr *MockClientMockRecorder) GetUsersWithCustomQueryParameters(ctx, page, perPage, queryParameters, etag any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUsersWithCustomQueryParameters", reflect.TypeOf((*MockClient)(nil).GetUsersWithCustomQueryParameters), ctx, page, perPage, queryParameters, etag)
-}
-
-// InstallMarketplacePlugin mocks base method.
-func (m *MockClient) InstallMarketplacePlugin(arg0 context.Context, arg1 *model.InstallMarketplacePluginRequest) (*model.Manifest, *model.Response, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "InstallMarketplacePlugin", arg0, arg1)
-	ret0, _ := ret[0].(*model.Manifest)
-	ret1, _ := ret[1].(*model.Response)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
-}
-
-// InstallMarketplacePlugin indicates an expected call of InstallMarketplacePlugin.
-func (mr *MockClientMockRecorder) InstallMarketplacePlugin(arg0, arg1 any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InstallMarketplacePlugin", reflect.TypeOf((*MockClient)(nil).InstallMarketplacePlugin), arg0, arg1)
-}
-
-// InstallPluginFromURL mocks base method.
-func (m *MockClient) InstallPluginFromURL(arg0 context.Context, arg1 string, arg2 bool) (*model.Manifest, *model.Response, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "InstallPluginFromURL", arg0, arg1, arg2)
-	ret0, _ := ret[0].(*model.Manifest)
-	ret1, _ := ret[1].(*model.Response)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
-}
-
-// InstallPluginFromURL indicates an expected call of InstallPluginFromURL.
-func (mr *MockClientMockRecorder) InstallPluginFromURL(arg0, arg1, arg2 any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InstallPluginFromURL", reflect.TypeOf((*MockClient)(nil).InstallPluginFromURL), arg0, arg1, arg2)
 }
 
 // InviteUsersToTeam mocks base method.
@@ -2178,21 +2084,6 @@ func (m *MockClient) RemoveLicenseFile(ctx context.Context) (*model.Response, er
 func (mr *MockClientMockRecorder) RemoveLicenseFile(ctx any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RemoveLicenseFile", reflect.TypeOf((*MockClient)(nil).RemoveLicenseFile), ctx)
-}
-
-// RemovePlugin mocks base method.
-func (m *MockClient) RemovePlugin(ctx context.Context, id string) (*model.Response, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "RemovePlugin", ctx, id)
-	ret0, _ := ret[0].(*model.Response)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// RemovePlugin indicates an expected call of RemovePlugin.
-func (mr *MockClientMockRecorder) RemovePlugin(ctx, id any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RemovePlugin", reflect.TypeOf((*MockClient)(nil).RemovePlugin), ctx, id)
 }
 
 // RemoveTeamMember mocks base method.
@@ -2706,38 +2597,6 @@ func (m *MockClient) UploadLicenseFile(ctx context.Context, data []byte) (*model
 func (mr *MockClientMockRecorder) UploadLicenseFile(ctx, data any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UploadLicenseFile", reflect.TypeOf((*MockClient)(nil).UploadLicenseFile), ctx, data)
-}
-
-// UploadPlugin mocks base method.
-func (m *MockClient) UploadPlugin(ctx context.Context, file io.Reader) (*model.Manifest, *model.Response, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "UploadPlugin", ctx, file)
-	ret0, _ := ret[0].(*model.Manifest)
-	ret1, _ := ret[1].(*model.Response)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
-}
-
-// UploadPlugin indicates an expected call of UploadPlugin.
-func (mr *MockClientMockRecorder) UploadPlugin(ctx, file any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UploadPlugin", reflect.TypeOf((*MockClient)(nil).UploadPlugin), ctx, file)
-}
-
-// UploadPluginForced mocks base method.
-func (m *MockClient) UploadPluginForced(ctx context.Context, file io.Reader) (*model.Manifest, *model.Response, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "UploadPluginForced", ctx, file)
-	ret0, _ := ret[0].(*model.Manifest)
-	ret1, _ := ret[1].(*model.Response)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
-}
-
-// UploadPluginForced indicates an expected call of UploadPluginForced.
-func (mr *MockClientMockRecorder) UploadPluginForced(ctx, file any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UploadPluginForced", reflect.TypeOf((*MockClient)(nil).UploadPluginForced), ctx, file)
 }
 
 // VerifyUserEmailWithoutToken mocks base method.

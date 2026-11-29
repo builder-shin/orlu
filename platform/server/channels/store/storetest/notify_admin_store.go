@@ -14,8 +14,6 @@ import (
 	"github.com/mattermost/mattermost/server/v8/channels/store"
 )
 
-const PluginIDJenkins = "jenkins"
-
 func TestNotifyAdminStore(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("Save", func(t *testing.T) { testNotifyAdminStoreSave(t, rctx, ss) })
 	t.Run("testGetDataByUserIdAndFeature", func(t *testing.T) { testGetDataByUserIDAndFeature(t, rctx, ss) })
@@ -155,8 +153,8 @@ func testUpdate(t *testing.T, rctx request.CTX, ss store.Store) {
 	userID1 := model.NewId()
 	d1 := &model.NotifyAdminData{
 		UserId:          userID1,
-		RequiredPlan:    PluginIDJenkins,
-		RequiredFeature: model.PluginFeature,
+		RequiredPlan:    model.LicenseShortSkuProfessional,
+		RequiredFeature: model.PaidFeatureAllProfessionalfeatures,
 	}
 	_, err := ss.NotifyAdmin().Save(d1)
 	require.NoError(t, err)

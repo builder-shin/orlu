@@ -8,9 +8,6 @@ export type RemoteInfo = {
     siteName?: string;
     siteURL?: string;
     licenseSku?: string;
-    hasFocalboard?: boolean;
-    hasPlaybooks?: boolean;
-    hasUserSurvey?: boolean;
     sessionAttributesEnabled?: boolean;
     sessionAttributesManifest?: SAField[];
 };
@@ -19,7 +16,6 @@ export type ClientConfig = {
     Version: string;
     SiteURL: string;
     SiteName: string;
-    BuildBoards: string;
     FeatureFlagSessionAttributes: string;
 }
 

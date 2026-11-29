@@ -694,11 +694,6 @@ func (scs *Service) syncProfileImage(user *model.User, channelID string, rc *mod
 		return
 	}
 
-	if rc.IsPlugin() {
-		scs.sendProfileImageToPlugin(user, channelID, rc)
-		return
-	}
-
 	ctx, cancel := context.WithTimeout(context.Background(), ProfileImageSyncTimeout)
 	defer cancel()
 
@@ -715,18 +710,6 @@ func (scs *Service) syncProfileImage(user *model.User, channelID string, rc *mod
 			mlog.Err(err),
 		)
 	})
-}
-
-func (scs *Service) sendProfileImageToPlugin(user *model.User, channelID string, rc *model.RemoteCluster) {
-	if err := scs.app.OnSharedChannelsProfileImageSyncMsg(user, rc); err != nil {
-		scs.server.Log().LogM(mlog.MlvlSharedChannelServiceWarn, "Error synchronizing users profile image for plugin",
-			mlog.String("user_id", user.Id),
-			mlog.String("channel_id", channelID),
-			mlog.String("remote_id", rc.RemoteId),
-			mlog.Err(err),
-		)
-	}
-	scs.recordProfileImageSuccess(user.Id, channelID, rc.RemoteId)
 }
 
 func (scs *Service) recordProfileImageSuccess(userID, channelID, remoteID string) {

@@ -127,11 +127,6 @@ interface FormattingBarProps {
     additionalControls?: readonly React.ReactNode[];
 
     /**
-     * AI actions menu rendered at the far left of the formatting bar
-     */
-    aiActionsMenu?: React.ReactNode;
-
-    /**
      * When in WYSIWYG mode, the parent passes a getter for the live TipTap
      * editor. The bar uses it for active-state subscriptions, the heading
      * dropdown, and the link popover. Formatting commands themselves go
@@ -176,7 +171,6 @@ const FormattingBar = forwardRef<FormattingBarHandle, FormattingBarProps>((props
         disableControls,
         location,
         additionalControls,
-        aiActionsMenu,
         getEditor,
     } = props;
     const [showHiddenControls, setShowHiddenControls] = useState(false);
@@ -308,8 +302,6 @@ const FormattingBar = forwardRef<FormattingBarHandle, FormattingBarProps>((props
             ref={formattingBarRef}
             data-testid='formattingBarContainer'
         >
-            {aiActionsMenu}
-            {aiActionsMenu && showSeparators && <Separator/>}
             {getEditor && showTextStyleDropdown && (
                 <>
                     <TextStyleDropdown

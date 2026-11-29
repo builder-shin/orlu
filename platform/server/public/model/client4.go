@@ -349,20 +349,8 @@ func (c *Client4) uploadRoute(uploadId string) clientRoute {
 	return c.uploadsRoute().Join(uploadId)
 }
 
-func (c *Client4) pluginsRoute() clientRoute {
-	return newClientRoute("plugins")
-}
-
-func (c *Client4) pluginRoute(pluginId string) clientRoute {
-	return c.pluginsRoute().Join(pluginId)
-}
-
 func (c *Client4) systemRoute() clientRoute {
 	return newClientRoute("system")
-}
-
-func (c *Client4) aiBridgeTestHelperRoute() clientRoute {
-	return c.systemRoute().Join("e2e", "ai_bridge")
 }
 
 func (c *Client4) cloudRoute() clientRoute {
@@ -6685,174 +6673,6 @@ func (c *Client4) GetChannelsForScheme(ctx context.Context, schemeId string, pag
 	return DecodeJSONFromResponse[ChannelList](r)
 }
 
-// Plugin Section
-
-// UploadPlugin takes an io.Reader stream pointing to the contents of a .tar.gz plugin.
-func (c *Client4) UploadPlugin(ctx context.Context, file io.Reader) (*Manifest, *Response, error) {
-	return c.uploadPlugin(ctx, file, false)
-}
-
-func (c *Client4) UploadPluginForced(ctx context.Context, file io.Reader) (*Manifest, *Response, error) {
-	return c.uploadPlugin(ctx, file, true)
-}
-
-func (c *Client4) uploadPlugin(ctx context.Context, file io.Reader, force bool) (*Manifest, *Response, error) {
-	body := new(bytes.Buffer)
-	writer := multipart.NewWriter(body)
-
-	if force {
-		err := writer.WriteField("force", c.boolString(true))
-		if err != nil {
-			return nil, nil, err
-		}
-	}
-
-	part, err := writer.CreateFormFile("plugin", "plugin.tar.gz")
-	if err != nil {
-		return nil, nil, err
-	}
-
-	if _, err = io.Copy(part, file); err != nil {
-		return nil, nil, err
-	}
-
-	if err = writer.Close(); err != nil {
-		return nil, nil, err
-	}
-
-	r, err := c.doAPIRequestReaderRoute(ctx, http.MethodPost, c.pluginsRoute(), writer.FormDataContentType(), body, nil)
-	if err != nil {
-		return nil, BuildResponse(r), err
-	}
-
-	return DecodeJSONFromResponse[*Manifest](r)
-}
-
-func (c *Client4) InstallPluginFromURL(ctx context.Context, downloadURL string, force bool) (*Manifest, *Response, error) {
-	values := url.Values{}
-	values.Set("plugin_download_url", downloadURL)
-	values.Set("force", c.boolString(force))
-	r, err := c.doAPIPostWithQuery(ctx, c.pluginsRoute().Join("install_from_url"), values, "")
-	if err != nil {
-		return nil, BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return DecodeJSONFromResponse[*Manifest](r)
-}
-
-// InstallMarketplacePlugin will install marketplace plugin.
-func (c *Client4) InstallMarketplacePlugin(ctx context.Context, request *InstallMarketplacePluginRequest) (*Manifest, *Response, error) {
-	r, err := c.doAPIPostJSON(ctx, c.pluginsRoute().Join("marketplace"), request)
-	if err != nil {
-		return nil, BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return DecodeJSONFromResponse[*Manifest](r)
-}
-
-// ReattachPlugin asks the server to reattach to a plugin launched by another process.
-//
-// Only available in local mode, and currently only used for testing.
-func (c *Client4) ReattachPlugin(ctx context.Context, request *PluginReattachRequest) (*Response, error) {
-	r, err := c.doAPIPostJSON(ctx, c.pluginsRoute().Join("reattach"), request)
-	if err != nil {
-		return BuildResponse(r), err
-	}
-	defer closeBody(r)
-
-	return BuildResponse(r), nil
-}
-
-// DetachPlugin detaches a previously reattached plugin.
-//
-// Only available in local mode, and currently only used for testing.
-func (c *Client4) DetachPlugin(ctx context.Context, pluginID string) (*Response, error) {
-	r, err := c.doAPIPost(ctx, c.pluginRoute(pluginID).Join("detach"), "")
-	if err != nil {
-		return BuildResponse(r), err
-	}
-	defer closeBody(r)
-
-	return BuildResponse(r), nil
-}
-
-// GetPlugins will return a list of plugin manifests for currently active plugins.
-func (c *Client4) GetPlugins(ctx context.Context) (*PluginsResponse, *Response, error) {
-	r, err := c.doAPIGet(ctx, c.pluginsRoute(), "")
-	if err != nil {
-		return nil, BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return DecodeJSONFromResponse[*PluginsResponse](r)
-}
-
-// GetPluginStatuses will return the plugins installed on any server in the cluster, for reporting
-// to the administrator via the system console.
-func (c *Client4) GetPluginStatuses(ctx context.Context) (PluginStatuses, *Response, error) {
-	r, err := c.doAPIGet(ctx, c.pluginsRoute().Join("statuses"), "")
-	if err != nil {
-		return nil, BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return DecodeJSONFromResponse[PluginStatuses](r)
-}
-
-// RemovePlugin will disable and delete a plugin.
-func (c *Client4) RemovePlugin(ctx context.Context, id string) (*Response, error) {
-	r, err := c.doAPIDelete(ctx, c.pluginRoute(id))
-	if err != nil {
-		return BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return BuildResponse(r), nil
-}
-
-// GetWebappPlugins will return a list of plugins that the webapp should download.
-func (c *Client4) GetWebappPlugins(ctx context.Context) ([]*Manifest, *Response, error) {
-	r, err := c.doAPIGet(ctx, c.pluginsRoute().Join("webapp"), "")
-	if err != nil {
-		return nil, BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return DecodeJSONFromResponse[[]*Manifest](r)
-}
-
-// EnablePlugin will enable an plugin installed.
-func (c *Client4) EnablePlugin(ctx context.Context, id string) (*Response, error) {
-	r, err := c.doAPIPost(ctx, c.pluginRoute(id).Join("enable"), "")
-	if err != nil {
-		return BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return BuildResponse(r), nil
-}
-
-// DisablePlugin will disable an enabled plugin.
-func (c *Client4) DisablePlugin(ctx context.Context, id string) (*Response, error) {
-	r, err := c.doAPIPost(ctx, c.pluginRoute(id).Join("disable"), "")
-	if err != nil {
-		return BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return BuildResponse(r), nil
-}
-
-// GetMarketplacePlugins will return a list of plugins that an admin can install.
-func (c *Client4) GetMarketplacePlugins(ctx context.Context, filter *MarketplacePluginFilter) ([]*MarketplacePlugin, *Response, error) {
-	r, err := c.doAPIGetWithQuery(ctx, c.pluginsRoute().Join("marketplace"), filter.ToValues(), "")
-	if err != nil {
-		return nil, BuildResponse(r), err
-	}
-	defer closeBody(r)
-
-	plugins, err := MarketplacePluginsFromReader(r.Body)
-	if err != nil {
-		return nil, BuildResponse(r), fmt.Errorf("failed to parse marketplace plugins response: %w", err)
-	}
-
-	return plugins, BuildResponse(r), nil
-}
-
 // UpdateChannelScheme will update a channel's scheme.
 func (c *Client4) UpdateChannelScheme(ctx context.Context, channelId, schemeId string) (*Response, error) {
 	sip := &SchemeIDPatch{SchemeID: &schemeId}
@@ -7913,33 +7733,6 @@ func (c *Client4) GetAppliedSchemaMigrations(ctx context.Context) ([]AppliedMigr
 	}
 	defer closeBody(r)
 	return DecodeJSONFromResponse[[]AppliedMigration](r)
-}
-
-func (c *Client4) SetAIBridgeTestHelper(ctx context.Context, config *AIBridgeTestHelperConfig) (*AIBridgeTestHelperState, *Response, error) {
-	r, err := c.doAPIPutJSON(ctx, c.aiBridgeTestHelperRoute(), config)
-	if err != nil {
-		return nil, BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return DecodeJSONFromResponse[*AIBridgeTestHelperState](r)
-}
-
-func (c *Client4) GetAIBridgeTestHelper(ctx context.Context) (*AIBridgeTestHelperState, *Response, error) {
-	r, err := c.doAPIGet(ctx, c.aiBridgeTestHelperRoute(), "")
-	if err != nil {
-		return nil, BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return DecodeJSONFromResponse[*AIBridgeTestHelperState](r)
-}
-
-func (c *Client4) DeleteAIBridgeTestHelper(ctx context.Context) (*Response, error) {
-	r, err := c.doAPIDelete(ctx, c.aiBridgeTestHelperRoute())
-	if err != nil {
-		return BuildResponse(r), err
-	}
-	defer closeBody(r)
-	return BuildResponse(r), nil
 }
 
 // Usage Section

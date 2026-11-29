@@ -43,7 +43,6 @@ describe('UserAttributeFields', () => {
                 canEditAdminManaged={true}
                 {...props}
             />,
-            {plugins: {plugins: {}}},
         );
         return {...result, onChange};
     };

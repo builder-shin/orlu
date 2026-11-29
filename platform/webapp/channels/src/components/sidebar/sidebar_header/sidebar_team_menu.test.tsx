@@ -91,11 +91,6 @@ describe('components/sidebar/sidebar_header/sidebar_team_menu', () => {
                 },
             },
         },
-        plugins: {
-            components: {
-                MainMenu: [],
-            },
-        },
     };
 
     const baseProps = {
@@ -173,47 +168,6 @@ describe('components/sidebar/sidebar_header/sidebar_team_menu', () => {
 
         await waitFor(() => {
             expect(screen.queryByText('Leave team')).not.toBeInTheDocument();
-        });
-    });
-
-    test('should display plugin menu items when available', async () => {
-        // State with plugin components
-        const state: DeepPartial<GlobalState> = {
-            ...initialState,
-            plugins: {
-                ...initialState.plugins,
-                components: {
-                    ...initialState.plugins?.components,
-                    MainMenu: [
-                        {
-                            id: 'plugin-1',
-                            pluginId: 'plugin-1',
-                            text: 'Plugin Menu Item 1',
-                            action: jest.fn(),
-                            mobileIcon: <i className='icon-plugin-1'/>,
-                        },
-                        {
-                            id: 'plugin-2',
-                            pluginId: 'plugin-2',
-                            text: 'Plugin Menu Item 2',
-                            action: jest.fn(),
-                            mobileIcon: <i className='icon-plugin-2'/>,
-                        },
-                    ],
-                },
-            },
-        };
-
-        renderWithContext(
-            <SidebarTeamMenu {...baseProps}/>,
-            state,
-        );
-
-        await userEvent.click(screen.getByText(currentTeam.display_name));
-
-        await waitFor(() => {
-            expect(screen.getByText('Plugin Menu Item 1')).toBeInTheDocument();
-            expect(screen.getByText('Plugin Menu Item 2')).toBeInTheDocument();
         });
     });
 

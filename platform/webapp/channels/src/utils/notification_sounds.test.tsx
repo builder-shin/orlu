@@ -5,9 +5,7 @@ import type {SelectOption} from 'components/widgets/modals/components/react_sele
 
 import {
     optionsOfMessageNotificationSoundsSelect,
-    optionsOfIncomingCallSoundsSelect,
     getValueOfNotificationSoundsSelect,
-    getValueOfIncomingCallSoundsSelect,
     DesktopNotificationSounds,
 } from './notification_sounds';
 
@@ -59,53 +57,6 @@ describe('notification sounds accessibility', () => {
         });
     });
 
-    describe('optionsOfIncomingCallSoundsSelect', () => {
-        test('should have proper structure for all call sound options', () => {
-            expect(optionsOfIncomingCallSoundsSelect).toHaveLength(4);
-
-            optionsOfIncomingCallSoundsSelect.forEach((option: SelectOption) => {
-                expect(option).toHaveProperty('value');
-                expect(option).toHaveProperty('label');
-                expect(typeof option.value).toBe('string');
-
-                // Label should be MessageDescriptor or string, not React element
-                if (typeof option.label === 'object') {
-                    expect(option.label).toHaveProperty('id');
-                    expect(option.label).toHaveProperty('defaultMessage');
-                    expect(typeof option.label.id).toBe('string');
-                    expect(typeof option.label.defaultMessage).toBe('string');
-                } else {
-                    expect(typeof option.label).toBe('string');
-                }
-            });
-        });
-
-        test('should have correct MessageDescriptor for each call sound type', () => {
-            const dynamicOption = optionsOfIncomingCallSoundsSelect.find((o) => o.value === 'Dynamic');
-            expect(dynamicOption).toBeDefined();
-            if (dynamicOption && typeof dynamicOption.label === 'object') {
-                expect(dynamicOption.label.id).toBe('user.settings.notifications.desktopNotificationSound.soundDynamic');
-                expect(dynamicOption.label.defaultMessage).toBe('Dynamic');
-            }
-
-            const calmOption = optionsOfIncomingCallSoundsSelect.find((o) => o.value === 'Calm');
-            expect(calmOption).toBeDefined();
-            if (calmOption && typeof calmOption.label === 'object') {
-                expect(calmOption.label.id).toBe('user.settings.notifications.desktopNotificationSound.soundCalm');
-                expect(calmOption.label.defaultMessage).toBe('Calm');
-            }
-        });
-
-        test('should not contain React elements that would cause [object,object]', () => {
-            optionsOfIncomingCallSoundsSelect.forEach((option: SelectOption) => {
-                // Ensure label is not a React element
-                expect(option.label).not.toHaveProperty('$$typeof');
-                expect(option.label).not.toHaveProperty('type');
-                expect(option.label).not.toHaveProperty('props');
-            });
-        });
-    });
-
     describe('getValueOfNotificationSoundsSelect', () => {
         test('should return valid option for known sound names', () => {
             const result = getValueOfNotificationSoundsSelect(DesktopNotificationSounds.BING);
@@ -126,30 +77,6 @@ describe('notification sounds accessibility', () => {
 
         test('should return undefined for undefined input', () => {
             const result = getValueOfNotificationSoundsSelect(undefined);
-            expect(result).toBeUndefined();
-        });
-    });
-
-    describe('getValueOfIncomingCallSoundsSelect', () => {
-        test('should return valid option for known call sound names', () => {
-            const result = getValueOfIncomingCallSoundsSelect('Dynamic');
-            expect(result).toBeDefined();
-            expect(result?.value).toBe('Dynamic');
-
-            // Ensure the returned option has proper label structure
-            if (result && typeof result.label === 'object') {
-                expect(result.label).toHaveProperty('id');
-                expect(result.label).toHaveProperty('defaultMessage');
-            }
-        });
-
-        test('should return undefined for unknown call sound names', () => {
-            const result = getValueOfIncomingCallSoundsSelect('UnknownCallSound');
-            expect(result).toBeUndefined();
-        });
-
-        test('should return undefined for undefined input', () => {
-            const result = getValueOfIncomingCallSoundsSelect(undefined);
             expect(result).toBeUndefined();
         });
     });

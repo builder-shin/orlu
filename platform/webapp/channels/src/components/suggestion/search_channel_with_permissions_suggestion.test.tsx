@@ -20,31 +20,12 @@ describe('SearchChannelWithPermissionsSuggestion', () => {
         onMouseMove: jest.fn(),
     };
 
-    function makeState(overrides: any[] = []) {
-        return {plugins: {components: {ChannelIconOverride: overrides}}} as any;
-    }
-
-    it('should render override icon when matcher matches', () => {
+    it('should render globe icon for open channel', () => {
         const {container} = renderWithContext(
             <SearchChannelWithPermissionsSuggestion
                 ref={null}
                 {...baseProps}
             />,
-            makeState([{id: '1', pluginId: 'mbe', matcher: () => true, iconName: 'shield-outline'}]),
-        );
-
-        const icon = container.querySelector('i');
-        expect(icon).toHaveClass('icon', 'icon-shield-outline');
-        expect(icon).not.toHaveClass('icon-globe');
-    });
-
-    it('should render fallback globe icon when matcher returns false', () => {
-        const {container} = renderWithContext(
-            <SearchChannelWithPermissionsSuggestion
-                ref={null}
-                {...baseProps}
-            />,
-            makeState([{id: '1', pluginId: 'mbe', matcher: () => false, iconName: 'shield-outline'}]),
         );
 
         const icon = container.querySelector('i');
@@ -57,7 +38,6 @@ describe('SearchChannelWithPermissionsSuggestion', () => {
                 ref={null}
                 {...baseProps}
             />,
-            makeState(),
         );
 
         const span = container.querySelector('.suggestion-list__icon');
@@ -75,7 +55,6 @@ describe('SearchChannelWithPermissionsSuggestion', () => {
                 ref={null}
                 {...props}
             />,
-            makeState(),
         );
 
         const span = container.querySelector('.suggestion-list__icon');
@@ -93,7 +72,6 @@ describe('SearchChannelWithPermissionsSuggestion', () => {
                 ref={null}
                 {...props}
             />,
-            makeState(),
         );
 
         const span = container.querySelector('.suggestion-list__icon');

@@ -66,7 +66,6 @@ function mapStateToProps(state: GlobalState) {
         experimentalPrimaryTeam,
         helpLink,
         reportAProblemLink,
-        pluginMenuItems: state.plugins.components.MainMenu,
         moreTeamsToJoin,
         siteName,
         teamId: currentTeam?.id,

@@ -2,9 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {flushOrphanedAuditQueues} from '@actions/remote/ephemeral_mode';
-import {CallsManager} from '@calls/calls_manager';
 import DatabaseManager from '@database/manager';
-import CallsNative from '@init/calls_native';
 import {getAllServerCredentials} from '@init/credentials';
 import {migrateLegacyPreauthSecret} from '@init/credentials_migration';
 import ManagedApp from '@init/managed_app';
@@ -83,8 +81,6 @@ export async function initialize() {
     GlobalEventHandler.init();
     ManagedApp.init();
     SessionManager.init();
-    CallsManager.initialize();
-    CallsNative.init();
 
     PushNotifications.init(serverCredentials.length > 0);
 }
@@ -94,8 +90,6 @@ export function cleanup() {
     GlobalEventHandler.cleanup();
     SecurityManager.cleanup();
     SessionManager.cleanup();
-    CallsManager.cleanup();
-    CallsNative.cleanup();
     PushNotifications.cleanup();
     EphemeralModeManager.cleanup();
 }

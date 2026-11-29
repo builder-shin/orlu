@@ -24,7 +24,7 @@ All IPC channel names as exported constants. Define new channels here first, the
 
 Joi-based validation schemas for all persisted data: config (V0–V4), servers, args, certificates, downloads, window state, and app state. Every module that reads user-editable JSON calls through `Validator` before trusting the data.
 
-Also exports `ipcValidate(handler, schemas)` — a wrapper used at every `ipcMain.on`/`ipcMain.handle` registration whose handler reads renderer-supplied arguments. It validates each positional argument against the provided Joi schemas, drops the call and logs on failure, and only invokes the handler when every argument is well-typed. Shared schemas for renderer payloads (`themeSchema`, `popoutViewPropsSchema`, `joinCallOptsSchema`, `desktopSourcesOptsSchema`) are exported alongside it; add new shared schemas here instead of declaring them in the consumer module.
+Also exports `ipcValidate(handler, schemas)` — a wrapper used at every `ipcMain.on`/`ipcMain.handle` registration whose handler reads renderer-supplied arguments. It validates each positional argument against the provided Joi schemas, drops the call and logs on failure, and only invokes the handler when every argument is well-typed. Shared schemas for renderer payloads (`themeSchema`, `popoutViewPropsSchema`) are exported alongside it; add new shared schemas here instead of declaring them in the consumer module.
 
 ### JsonFileManager (`JsonFileManager.ts`)
 

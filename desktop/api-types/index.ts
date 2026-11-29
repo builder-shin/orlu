@@ -1,16 +1,6 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-export type DesktopSourcesOptions = {
-    types: Array<'screen' | 'window'>;
-    thumbnailSize?: {height: number; width: number};
-    fetchWindowIcons?: boolean;
-};
-export type DesktopCaptureSource = {
-    id: string;
-    name: string;
-    thumbnailURL: string;
-};
 export type Theme = {
     sidebarBg: string;
     sidebarText: string;
@@ -88,45 +78,6 @@ export type DesktopAPI = {
     updateTheme: (theme: Theme) => void;
     getDarkMode: () => Promise<boolean>;
     onDarkModeChanged: (listener: (darkMode: boolean) => void) => () => void;
-
-    // Calls
-    joinCall: (opts: {
-        callID: string;
-        title: string;
-        rootID: string;
-        channelURL: string;
-    }) => Promise<{callID: string; sessionID: string}>;
-    leaveCall: () => void;
-
-    callsWidgetConnected: (callID: string, sessionID: string) => void;
-    resizeCallsWidget: (width: number, height: number) => void;
-
-    sendCallsError: (err: string, callID?: string, errMsg?: string) => void;
-    onCallsError: (listener: (err: string, callID?: string, errMsg?: string) => void) => () => void;
-
-    getDesktopSources: (opts: DesktopSourcesOptions) => Promise<DesktopCaptureSource[]>;
-
-    openScreenShareModal: () => void;
-    onOpenScreenShareModal: (listener: () => void) => () => void;
-
-    shareScreen: (sourceID: string, withAudio: boolean) => void;
-    onScreenShared: (listener: (sourceID: string, withAudio: boolean) => void) => () => void;
-
-    sendJoinCallRequest: (callId: string) => void;
-    onJoinCallRequest: (listener: (callID: string) => void) => () => void;
-
-    openLinkFromCalls: (url: string) => void;
-
-    focusPopout: () => void;
-
-    openThreadForCalls: (threadID: string) => void;
-    onOpenThreadForCalls: (listener: (threadID: string) => void) => () => void;
-
-    openStopRecordingModal: (channelID: string) => void;
-    onOpenStopRecordingModal: (listener: (channelID: string) => void) => () => void;
-
-    openCallsUserSettings: () => void;
-    onOpenCallsUserSettings: (listener: () => void) => () => void;
 
     onSendMetrics: (listener: (metricsMap: Map<string, {cpu?: number; memory?: number}>) => void) => () => void;
 

@@ -1240,18 +1240,6 @@
     "translation": "Ieşire webhooks au fost dezactivate de sistem admin."
   },
   {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "Fişier array este gol în multipart/formular cerere."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Imposibil de deschis fişierul în multipart/formular cerere."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Fişier lipsă în multipart/formular cerere."
-  },
-  {
     "id": "api.post.check_for_out_of_channel_mentions.message.multiple",
     "translation": "@{{.Usernames}} şi @{{.LastUsername}} au fost menţionate, dar că nu au primit notificări, deoarece acestea nu aparțin de acest canal."
   },
@@ -1402,10 +1390,6 @@
   {
     "id": "api.reaction.save_reaction.user_id.app_error",
     "translation": "Nu puteți salva reacția pentru celălalt utilizator."
-  },
-  {
-    "id": "api.restricted_system_admin",
-    "translation": "Această acțiune este interzisă unui administrator de sistem restricționat."
   },
   {
     "id": "api.roles.patch_roles.license.error",
@@ -2696,78 +2680,6 @@
     "translation": "[{{ .SiteName }}] Notificare în {{ .TeamName}} pe {{.Month}} {{.Day}}, {{.Year}}"
   },
   {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "Plugin-ul de configurare din fişierul config.json trebuie să fie actualizate manual atunci când se utilizează ReadOnlyConfig cu gruparea activat."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Eroare la salvarea stării pluginului în config."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Imposibil de dezactivat pluginul."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "S-a dezactivat plugin-uri. Verificați jurnalele pentru detalii."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Întâlnite eroare extragerea plugin."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Eroare de sistem de fişiere întâlnite."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Imposibilitatea de a obţine plugin stările de cluster-ului."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Imposibilitatea de a obţine plugin-uri active."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Nu se pot obține starea pluginurilor."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Imposibilitatea de a instala plugin-ul."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Imposibilitatea de a instala plugin-ul. Un plug-in cu același ID este deja instalat."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Nu se poate instala plugin-ul. Un plugin cu același ID-ul este deja instalat și nu a fost eliminate."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "Plugin-ul ID-ul trebuie să fie cel puţin {{.Min}} caractere, cel {{.Max}} caractere şi meci {{.Regex}}."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Nu se poate găsi un manifest pentru plugin extras."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Incapabil să se mişte plugin-ul de la director temporar la destinaţia finală. Un alt plug-in pot fi utilizând acelaşi nume de director."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Modulul% 1 nu este instalat."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Imposibil de șters plugin."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "S-a dezactivat plugin-uri şi/sau plugin-ul încărcat."
-  },
-  {
     "id": "app.role.check_roles_exist.role_not_found",
     "translation": "Rolul furnizate nu exista"
   },
@@ -3916,18 +3828,6 @@
     "translation": "Nume de utilizator invalid."
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "Eroare la încercarea de a executa această comandă."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Invalid cheie, trebuie să fie mai mult {{.Min}} şi un maxim {{.Max}} caractere."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Invalid ID plugin-ul, trebuie să fie mai mult {{.Min}} şi un maxim {{.Max}} caractere."
-  },
-  {
     "id": "model.post.is_valid.channel_id.app_error",
     "translation": "Cod de identificare invalid."
   },
@@ -4168,30 +4068,6 @@
     "translation": "Imposibil de conectat la serverul WebSocket."
   },
   {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Nu s-a putut seta starea utilizatorului. Stare utilizator necunoscut."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Link-urile publice au fost dezactivate."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Nu se poate obține linkul public pentru fișier. Fișierul trebuie atașat la un mesaj care poate fi citit de utilizatorul curent."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Lipsește corpul HTML."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Subiectul e-mailului lipsește."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Lipsește adresa CATRE."
-  },
-  {
     "id": "store.sql_bot.get.missing.app_error",
     "translation": "Botul nu există."
   },
@@ -4364,14 +4240,6 @@
     "translation": "Obțineți cel mai recent browser Chrome"
   },
   {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Utilizatorul Bot nu poate crea utilizator de bot."
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Utilizatorii nu pot fi obținuți, criteriile de sortare invalide."
-  },
-  {
     "id": "model.user.is_valid.update_at.app_error",
     "translation": "Actualizați la trebuie să fie un timp valabil."
   },
@@ -4426,10 +4294,6 @@
   {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "Notificările canalului sunt dezactivate în {{.ChannelName}}. {{.Mention}} nu a declanșat nicio notificare."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Valoare veche invalidă, nu trebuie setată atunci când operațiunea nu este atomică."
   },
   {
     "id": "model.guest.is_valid.emails.app_error",
@@ -4582,94 +4446,6 @@
   {
     "id": "app.team.invite_id.group_constrained.error",
     "translation": "Nu poți participa la o echipă cu constrângeri de grup prin invitație."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "A apărut o eroare la salvarea fișierului."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "A apărut o eroare la citirea fișierului."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Imposibil să genereze pachetul webapp plugin."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Eroare la citirea dosarului de pluginuri locale."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Eroare la citirea fișierelor din dosarul de pluginuri din depozitul de fișiere."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Nu se poate stoca semnătura pluginului în discul configurat."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Imposibil de stocat plugin-ul în depozitul de fișiere configurat."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Imposibil de decodat semnătura base64."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Imposibil de repornit pluginul la actualizare."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Imposibil de eliminat pachetul de pluginuri din magazinul de fișiere."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Nu pot modifica fișierele saml."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Nu a reușit plugin-urile de pe piața Marshal."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Nu s-a putut găsi semnătura pluginului solicitată pentru piață."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Nu a putut găsi pluginul solicitat pentru piață."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Nu a reușit să decodeze cererea pluginului de pe piață."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Piața a fost dezactivată. Vă rugăm să verificați jurnalele pentru detalii."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Eșecul de a primi pluginuri de pe serverul de pe piață."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Nu a reușit să creeze clientul de pe piață."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Versiunea pluginului nu a putut fi analizată."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Instalarea pluginului din repozitorul oficial nu a reușit."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "A apărut o eroare la preluarea cheii publice din magazin."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "A apărut o eroare la ștergerea cheii publice."
   },
   {
     "id": "app.import.validate_user_teams_import_data.invalid_team_theme.error",
@@ -4994,14 +4770,6 @@
   {
     "id": "api.post.check_for_out_of_channel_group_users.message.none",
     "translation": "@{{.GroupName}} nu are membri în această echipă"
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Nu se poate verifica semnătura pluginului."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "A apărut o eroare la descărcarea pluginului."
   },
   {
     "id": "api.license.remove_expired_license.failed.error",
@@ -5632,10 +5400,6 @@
     "translation": "Imposibil de numărat webhook-urile primite."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "ID-ul pluginului este invalid."
-  },
-  {
     "id": "model.config.is_valid.directory.app_error",
     "translation": "Director de stocare local invalid. Trebuie să fie un șir care nu este gol."
   },
@@ -5702,22 +5466,6 @@
   {
     "id": "app.status.get.app_error",
     "translation": "A apărut o eroare la preluarea stării."
-  },
-  {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Nu ar putea salva sau actualiza valoarea cheii plugin."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Imposibil de listat toate cheile pluginului."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Nu am putut obţine plugin cheie value."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Imposibil de șters valoarea cheii plugin."
   },
   {
     "id": "migrations.system.save.app_error",
@@ -6460,14 +6208,6 @@
     "translation": "Nu se pot încărca date de la mai multe cereri."
   },
   {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Imposibil de încărcat fișierul {{.Filename}}. Respins de plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Nu s-a putut muta fișierul."
-  },
-  {
     "id": "app.upload.get_for_user.app_error",
     "translation": "Nu s-au putut obține încărcări pentru utilizator."
   },
@@ -6626,14 +6366,6 @@
   {
     "id": "model.search_params_list.is_valid.include_deleted_channels.app_error",
     "translation": "Toți parametrii IncludeDeletedChannels ar trebui să aibă aceeași valoare."
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Pluginul pentru / {{.Command}} nu funcționează. Vă rugăm să contactați administratorul de sistem"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "Comanda / {{.Command}} a blocat pluginul {{.PluginId}}. Vă rugăm să contactați administratorul de sistem"
   },
   {
     "id": "ent.saml.do_login.invalid_time.app_error",
@@ -7208,14 +6940,6 @@
     "translation": "Tipurile de lucrări ale unei lucrări pe care încercați să le recuperați nu conțin permisiuni"
   },
   {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Eroare la încercarea de a salva statutul primei vizite a administratorului pe piața din magazin."
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Eroare la încercarea de a prelua statutul primei vizite a administratorului pe piață din magazin."
-  },
-  {
     "id": "api.context.remote_id_missing.app_error",
     "translation": "Lipsește ID-ul clusterului la distanță."
   },
@@ -7526,10 +7250,6 @@
   {
     "id": "api.admin.test_azure.missing_azure_field",
     "translation": "O setare Azure Blob Storage lipsește sau este invalidă."
-  },
-  {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Utilitarul de testare bridge este dezactivat."
   },
   {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
@@ -7908,18 +7628,6 @@
     "translation": "Puteți adăuga {{.FirstUser}} și alți {{.Others}} la acest canal după ce devin membri ai echipei **{{.Team}}**."
   },
   {
-    "id": "api.command_marketplace.desc",
-    "translation": "Deschideți Marketplace"
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "marketplace"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "Comanda marketplace nu este acceptată pe dispozitivul dvs."
-  },
-  {
     "id": "api.command_mobile_logs.cross_user_unavailable.app_error",
     "translation": "Nu se pot modifica setările de loguri mobile pentru acel utilizator."
   },
@@ -8244,28 +7952,8 @@
     "translation": "ID-ul postării semnalate specificat nu corespunde."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Hook-ul de plugin a expirat"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Descărcarea fișierului a fost respinsă de plugin"
-  },
-  {
     "id": "api.file.get_file_info.app_error",
     "translation": "Nu s-au putut obține informațiile fișierului."
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Descărcarea previzualizării fișierului a fost respinsă de plugin"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Descărcarea miniaturii fișierului a fost respinsă de plugin"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Descărcarea fișierului public a fost respinsă de plugin"
   },
   {
     "id": "api.file.test_connection_auth.app_error",
@@ -8418,18 +8106,6 @@
   {
     "id": "api.payload.parse.error",
     "translation": "A apărut o eroare la analizarea conținutului cererii."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "A apărut o eroare la verificarea configurației directorului de pluginuri."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Nu se poate instala pluginul: PluginSettings.Directory intră în conflict cu ImportSettings.Directory."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Dimensiunea pluginului încărcat depășește limita. Această limită poate fi modificată în Consola de sistem prin Stocare fișiere > Dimensiune maximă fișier"
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -8728,14 +8404,6 @@
     "translation": "Nu se poate reacționa într-un mesaj direct restricționat"
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Această funcționalitate nu este activată."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Nu aveți permisiunea de a accesa această recapitulare."
-  },
-  {
     "id": "api.remote_cluster.accept_invitation_error",
     "translation": "Nu s-a putut accepta invitația pentru clusterul la distanță"
   },
@@ -8788,10 +8456,6 @@
     "translation": "Funcționalitatea de postări programate necesită o licență"
   },
   {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Nu aveți permisiunea de a accesa această recapitulare programată."
-  },
-  {
     "id": "api.server.cws.disabled",
     "translation": "Interacțiunile cu Portalul pentru clienți orlu au fost dezactivate de administratorul de sistem."
   },
@@ -8806,22 +8470,6 @@
   {
     "id": "api.server.license_up_for_renewal.error_sending_email",
     "translation": "Nu s-au putut trimite e-mailurile privind reînnoirea licenței"
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId este obligatoriu."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Datele fișierului sunt obligatorii."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo este obligatoriu."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name este obligatoriu."
   },
   {
     "id": "api.shared_channel.get_shared_channel_remotes_error",
@@ -9084,14 +8732,6 @@
     "translation": "orlu nu a reușit să facă upgrade la Enterprise Edition. Utilizatorul de sistem orlu {{.MattermostUsername}} nu are acces de scriere la fișierul binar necesar. Un administrator de sistem poate actualiza permisiunile fișierului executând următoarea comandă pe serverul pe care este instalat orlu:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nDupă modificarea permisiunilor fișierului, încercați să faceți din nou upgrade la orlu. După ce ați făcut upgrade și ați repornit, nu uitați să restaurați permisiunile originale ale fișierului binar:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "A apărut o eroare la verificarea configurației directorului de import."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Nu se poate crea încărcarea de import: ImportSettings.Directory intră în conflict cu PluginSettings.Directory."
-  },
-  {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
     "translation": "Încărcarea fișierului a eșuat. Canalul de încărcare nu este partajat cu serverul la distanță."
   },
@@ -9122,10 +8762,6 @@
   {
     "id": "api.user.auth_switch.not_available.login_disabled.app_error",
     "translation": "Transferul autentificării nu este disponibil, deoarece nici conectarea prin e-mail, nici conectarea cu nume de utilizator nu sunt activate."
-  },
-  {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "A apărut o eroare în hook-ul OnSamlLogin. Vă rugăm să contactați administratorul de sistem."
   },
   {
     "id": "api.user.authorize_oauth_user.saml_response_too_long.app_error",
@@ -9372,10 +9008,6 @@
     "translation": "Nu puteți atribui un webhook unui utilizator cu privilegii mai mari decât ale dumneavoastră."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Nu s-a putut analiza cererea"
-  },
-  {
     "id": "app.access_control.build_subject.get_subject.app_error",
     "translation": "Nu s-a putut prelua subiectul de control al accesului."
   },
@@ -9394,38 +9026,6 @@
   {
     "id": "app.access_control.insufficient_permissions",
     "translation": "Nu aveți permisiunea de a gestiona această politică de control al accesului."
-  },
-  {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Controlul accesului nu a putut fi evaluat pentru această resursă."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "Utilizatorul care efectuează acțiunea este nevalid sau nu există."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "Acțiunea nu este o acțiune validă de control al accesului."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Identificator nevalid furnizat API-ului de control al accesului."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Tipul de resursă nu este un tip de resursă valid pentru controlul accesului din plugin-uri."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Politica de control al accesului nu a fost găsită."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "Plugin-ul apelant nu deține acest tip de resursă."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Există deja o politică de control al accesului de alt tip pentru acest ID."
   },
   {
     "id": "app.acknowledgement.batch_save.app_error",
@@ -9454,34 +9054,6 @@
   {
     "id": "app.acknowledgement.save.save.app_error",
     "translation": "Imposibil de salvat confirmarea pentru postare."
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Nu s-au putut obține agenții."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Apelul bridge a eșuat."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Nu s-au putut obține serviciile LLM."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Apelul bridge a eșuat."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "Apelul către agentul AI a eșuat."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Nu s-a putut analiza răspunsul de rezumare AI."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Configurație invalidă pentru instrumentul de testare AI bridge."
   },
   {
     "id": "app.bot.get_system_bot.empty_admin_list.app_error",
@@ -9518,10 +9090,6 @@
   {
     "id": "app.channel.add_member.deleted_user.app_error",
     "translation": "Imposibil de adăugat utilizatorul ca membru al canalului."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Adăugarea membrului în canal a fost respinsă de plugin: {{.Reason}}"
   },
   {
     "id": "app.channel.bookmark.delete.app_error",
@@ -9586,10 +9154,6 @@
   {
     "id": "app.channel.create_channel.spaces_not_enabled.app_error",
     "translation": "Funcționalitatea Docs nu este activată."
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Arhivarea canalului a fost respinsă de plugin: {{.Reason}}"
   },
   {
     "id": "app.channel.get.app_error",
@@ -9688,10 +9252,6 @@
     "translation": "Nu se pot actualiza atât de mulți membri de canal. Doar {{.Max}} membri de canal pot fi actualizați simultan."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Restaurarea canalului a fost respinsă de plugin: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Nu s-a putut salva membrul canalului."
   },
@@ -9712,14 +9272,6 @@
     "translation": "Nu s-au putut obține membrii canalului pentru reconcilierea rolurilor."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Pluginul {{.PluginID}} a încercat să modifice tipul canalului prin ChannelWillBeUpdated; modificările de tip trebuie efectuate prin calea dedicată de schimbare a tipului"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Actualizarea canalului a fost respinsă de plugin: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Confidențialitatea canalelor de tip Space nu poate fi modificată prin acest endpoint."
   },
@@ -9730,26 +9282,6 @@
   {
     "id": "app.channel.update_member.notify_props_limit_exceeded.app_error",
     "translation": "Nu s-a putut actualiza membrul canalului; a fost depășită limita de dimensiune a setărilor de notificare."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "ID-ul canalului nu este un identificator de canal valid."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Nu s-a putut înregistra protecția canalului."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "ID-ul canalului este obligatoriu pentru a înregistra o protecție de canal."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Nu s-a putut anula înregistrarea protecției canalului."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "ID-ul canalului este obligatoriu pentru a anula înregistrarea unei protecții de canal."
   },
   {
     "id": "app.cloud.preview_modal_bucket_url_not_configured",
@@ -10316,10 +9848,6 @@
     "translation": "Nu s-a putut salva schița."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Schița a fost respinsă de plugin: {{.Reason}}"
-  },
-  {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "Nu s-au putut șterge schițele utilizatorului."
   },
@@ -10408,20 +9936,8 @@
     "translation": "A apărut o eroare la preluarea postărilor programate."
   },
   {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Nu s-au putut crea apartenențele sincronizabile ale grupului."
-  },
-  {
     "id": "app.group.crud_permission",
     "translation": "Nu se poate efectua operațiunea pentru acel tip de sursă."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Nu s-au putut șterge apartenențele sincronizabile nevalide ale grupului."
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "Este necesară o licență LDAP."
   },
   {
     "id": "app.group.user_not_found",
@@ -10772,10 +10288,6 @@
     "translation": "Nu s-a putut șterge politica de control al accesului."
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Nu s-a putut șterge politica de control al accesului."
-  },
-  {
     "id": "app.pap.delete_policy.masked_values",
     "translation": "Nu puteți șterge această politică deoarece conține valori de atribute pe care nu aveți permisiunea să le vizualizați."
   },
@@ -10862,10 +10374,6 @@
   {
     "id": "app.pap.query_expression.app_error",
     "translation": "Nu s-a putut interoga expresia."
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Nu s-au putut restaura operatorii de rang din expresia politicii."
   },
   {
     "id": "app.pap.save_policy.app_error",
@@ -10992,30 +10500,6 @@
     "translation": "Nu s-a putut evalua politica de permisiuni."
   },
   {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Operațiune respinsă: apelul hook al pluginului {{.PluginID}} a eșuat"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Operațiune respinsă: un plugin necesar nu este activ"
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Nu s-a putut reatașa pluginul"
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Nu s-a putut reseta poziția de citire la începutul pachetului de plugin."
-  },
-  {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Se omite instalarea pluginului {{.Id}} deoarece versiunea existentă este egală sau mai nouă."
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Nu s-a putut analiza subcalea SiteURL"
-  },
-  {
     "id": "app.post.analytics_teams_count.app_error",
     "translation": "Nu s-a putut obține utilizarea echipelor"
   },
@@ -11100,22 +10584,6 @@
     "translation": "ID-ul de istoric al postării furnizat nu corespunde unui element de istoric al postării."
   },
   {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Nu s-a putut apela agentul AI."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Răspuns gol de la AI."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Acțiune de rescriere nevalidă."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Nu s-a putut analiza răspunsul de rescriere de la AI."
-  },
-  {
     "id": "app.post.save.thread_membership.app_error",
     "translation": "Nu s-a putut salva apartenența la fir pentru postare."
   },
@@ -11146,10 +10614,6 @@
   {
     "id": "app.post_reminder_dm",
     "translation": "Bună, iată mementoul dvs. despre acest mesaj de la @{{.Username}}: {{.SiteURL}}/{{.TeamName}}/pl/{{.PostId}}"
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Versiunea pluginului preambalat nu a putut fi analizată."
   },
   {
     "id": "app.property.access_denied.app_error",
@@ -11436,86 +10900,6 @@
     "translation": "Limita de reacții a fost atinsă pentru această postare."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Politica organizației dvs. impune {{.CooldownMinutes}} minute între recapitulări. Puteți crea o altă recapitulare în {{.RetryAfterMinutes}} minute."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Nu s-a putut verifica starea perioadei de așteptare."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Nu s-a putut șterge recapitularea."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Nu s-au putut șterge canalele recapitulării."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Nu s-a putut obține recapitularea."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Nu s-a putut obține canalul."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Nu s-au putut obține canalele recapitulării."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Nu s-au putut verifica limitele recapitulărilor."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Nu s-a putut obține data ultimei vizualizări."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Nu s-a putut obține echipa."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Nu s-au putut obține recapitulările."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Nu s-a putut marca recapitularea ca citită."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Nu s-au putut marca recapitulările ca vizualizate."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Politica organizației dvs. limitează recapitulările la {{.Limit}} canale. Ați solicitat {{.Requested}} canale."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Politica organizației dvs. vă limitează la {{.Limit}} recapitulări pe zi. Vă rugăm să încercați din nou mâine."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Nu aveți permisiune pentru recapitulare."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Nu s-a putut salva recapitularea."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Nu s-a putut salva canalul recapitulării."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Nu s-a putut verifica utilizarea postărilor pentru recapitulări."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Nu s-a putut actualiza recapitularea."
-  },
-  {
     "id": "app.report.date_range.all_time",
     "translation": "întreaga perioadă"
   },
@@ -11616,10 +11000,6 @@
     "translation": "A apărut o eroare la difuzarea actualizării rolului: domeniu de aplicare necunoscut al schemei."
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "A apărut o eroare la rularea hook-ului pluginului la salvarea configurației."
-  },
-  {
     "id": "app.save_csv_chunk.write_error",
     "translation": "Nu s-a putut scrie fragmentul CSV."
   },
@@ -11708,76 +11088,12 @@
     "translation": "Postările programate recurente sunt dezactivate pe acest server."
   },
   {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Postarea programată a fost respinsă de plugin: {{.Reason}}"
-  },
-  {
     "id": "app.scheduled_post.unknown_channel",
     "translation": "Canal necunoscut"
   },
   {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Actualizarea postării programate a fost respinsă de plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Nu s-a putut calcula următoarea rulare a recapitulării programate."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Nu s-a putut crea recapitularea programată."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Nu s-a putut șterge recapitularea programată."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Nu s-a putut obține recapitularea programată."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Nu s-au putut obține canalele necitite pentru recapitularea programată."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Nu s-au putut obține recapitulările programate."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Politica organizației dvs. limitează recapitulările la {{.Limit}} canale. Ați solicitat {{.Requested}} canale."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Politica organizației dvs. vă limitează la {{.Limit}} recapitulări programate. Vă rugăm să ștergeți o recapitulare programată existentă înainte de a crea una nouă."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Recapitularea programată trebuie să includă cel puțin un canal."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Nu s-a putut întrerupe recapitularea programată."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Nu s-a putut relua recapitularea programată."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Nu s-a putut salva recapitularea pentru recapitularea programată."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Nu s-a putut actualiza recapitularea programată."
-  },
-  {
     "id": "app.scheme.get_all_page.app_error",
     "translation": "Nu s-a putut obține pagina de scheme."
-  },
-  {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Nu s-a putut prelungi durata sesiunii"
   },
   {
     "id": "app.session.get_lru_sessions.app_error",
@@ -11888,10 +11204,6 @@
     "translation": "Nu s-au putut obține ID-urile echipelor comune."
   },
   {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Adăugarea membrului echipei a fost respinsă de plugin: {{.Reason}}"
-  },
-  {
     "id": "app.teams.analytics_teams_count.app_error",
     "translation": "Nu s-a putut obține numărul de echipe"
   },
@@ -11902,14 +11214,6 @@
   {
     "id": "app.thread.mark_all_as_read_by_channels.app_error",
     "translation": "Nu s-au putut marca toate firele ca citite după canal"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Mesajul este obligatoriu"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "ID-ul utilizatorului este obligatoriu"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -12652,10 +11956,6 @@
     "translation": "Nume nevalid pentru politică."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Politică de control al accesului nevalidă: tipul nu este un tip de resursă valid pentru plugin-uri."
-  },
-  {
     "id": "model.access_policy.is_valid.revision.app_error",
     "translation": "Revizie de politică nevalidă."
   },
@@ -12970,34 +12270,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Interval nevalid pentru sarcina de sincronizare a controlului accesului. Trebuie să fie de cel puțin 60 de secunde."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Valoare invalidă pentru minutele de pauză între recapitulările AI. Trebuie să fie mai mare sau egală cu 0."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Valoare invalidă pentru numărul maxim de canale per recapitulare AI. Trebuie să fie mai mare sau egală cu 1, sau -1 pentru nelimitat."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Valoare invalidă pentru numărul maxim de postări pe zi pentru recapitularea AI. Trebuie să fie mai mare sau egală cu 1, sau -1 pentru nelimitat."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Valoare invalidă pentru numărul maxim de postări per recapitulare AI. Trebuie să fie mai mare sau egală cu 1, sau -1 pentru nelimitat."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Valoare invalidă pentru numărul maxim de recapitulări AI pe zi. Trebuie să fie mai mare sau egală cu 1, sau -1 pentru nelimitat."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Valoare invalidă pentru numărul maxim de recapitulări AI programate. Trebuie să fie mai mare sau egală cu 1, sau -1 pentru nelimitat."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Valoare invalidă pentru numărul maxim de tokenuri per recapitulare AI. Trebuie să fie mai mare sau egală cu 1, sau -1 pentru nelimitat."
   },
   {
     "id": "model.config.is_valid.amazons3_timeout.app_error",
@@ -13676,74 +12948,6 @@
     "translation": "Timp de programare invalid."
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Zile ale săptămânii invalide pentru recapitularea programată."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Nu a fost găsită nicio zi validă pentru recapitularea programată."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Format de oră invalid pentru recapitularea programată."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Fus orar invalid pentru recapitularea programată."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Recapitularea programată trebuie să aibă un ID de agent."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "ID de canal invalid pentru recapitularea programată."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Recapitularea programată trebuie să includă cel puțin un canal atunci când se folosesc canale specifice."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Mod de canale invalid pentru recapitularea programată."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "Instrucțiunile personalizate ale recapitulării programate depășesc lungimea maximă."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Zile ale săptămânii invalide pentru recapitularea programată."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Recapitularea programată trebuie să aibă un ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Oră a zilei invalidă pentru recapitularea programată."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Perioadă de timp invalidă pentru recapitularea programată."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Fus orar invalid pentru recapitularea programată."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Titlul recapitulării programate nu poate fi gol."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Titlul recapitulării programate depășește lungimea maximă."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Recapitularea programată trebuie să aibă un ID de utilizator."
-  },
-  {
     "id": "model.scheme.is_valid.app_error",
     "translation": "Schemă invalidă."
   },
@@ -13914,22 +13118,6 @@
   {
     "id": "oauth.gitlab.tos.error",
     "translation": "Termenii și condițiile GitLab au fost actualizați. Vă rugăm să accesați {{.URL}} pentru a-i accepta și apoi încercați să vă conectați din nou la orlu."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "mm_blocks_actions invalid în actualizarea postării de către plugin."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Proprietățile de notificare nu pot fi setate pe canalele de tip spațiu."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Manifest lipsă"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Configurație de reatașare a pluginului lipsă"
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14226,10 +13414,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "Nu s-a putut citi valoarea câmpului de tip graf a apelantului."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Acest plugin necesită suplimentul {{.AddOn}}, pe care licența dvs. nu îl include."
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14582,10 +13766,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Detaliile licenței nu sunt disponibile."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Lista de pluginuri nu este disponibilă."
   },
   {
     "id": "health.reason.rule_panicked",

@@ -50,11 +50,6 @@ jest.mock('components/toast_wrapper', () => ({
     default: () => <div data-testid='toast-wrapper'/>,
 }));
 
-jest.mock('plugins/pluggable', () => ({
-    __esModule: true,
-    default: () => <div data-testid='pluggable'/>,
-}));
-
 jest.mock('./latest_post_reader', () => ({
     __esModule: true,
     default: () => <div data-testid='latest-post-reader'/>,

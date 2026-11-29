@@ -82,13 +82,6 @@ type Props = {
     */
     filter?: string;
 
-    /**
-     * Determine whether this bot is managed by the app framework
-     */
-    fromApp: boolean;
-
-    pluginDisplayName?: string;
-
     maxLifetimeDays: number;
 
     actions: {
@@ -188,7 +181,7 @@ export default class Bot extends React.PureComponent<Props, State> {
         if (this.props.bot.system_owned) {
             return false;
         }
-        return Boolean(this.props.owner?.username) && !this.props.fromApp;
+        return Boolean(this.props.owner?.username);
     };
 
     isExpiryEnforced = (): boolean => {
@@ -376,9 +369,7 @@ export default class Bot extends React.PureComponent<Props, State> {
         const displayName = this.props.bot.display_name || '';
 
         let ownerUsername = 'plugin';
-        if (this.props.fromApp) {
-            ownerUsername = 'Apps Framework';
-        } else if (this.props.owner && this.props.owner.username) {
+        if (this.props.owner && this.props.owner.username) {
             ownerUsername = this.props.owner.username;
         }
         const filter = this.props.filter ? this.props.filter.toLowerCase() : '';
@@ -780,13 +771,6 @@ export default class Bot extends React.PureComponent<Props, State> {
                     defaultMessage='Managed by orlu'
                 />
             );
-        } else if (this.props.fromApp) {
-            managedBy = (
-                <FormattedMessage
-                    id='bots.managed_by.app'
-                    defaultMessage='Managed by Apps Framework'
-                />
-            );
         } else if (this.props.owner && this.props.owner.username) {
             managedBy = (
                 <FormattedMessage
@@ -796,13 +780,7 @@ export default class Bot extends React.PureComponent<Props, State> {
                 />
             );
         } else if (this.props.bot.owner_id) {
-            managedBy = this.props.pluginDisplayName && this.props.pluginDisplayName !== this.props.bot.owner_id ? (
-                <FormattedMessage
-                    id='bots.managed_by.plugin_named'
-                    defaultMessage='Managed by {pluginName} plugin'
-                    values={{pluginName: this.props.pluginDisplayName}}
-                />
-            ) : (
+            managedBy = (
                 <FormattedMessage
                     id='bots.managed_by.plugin'
                     defaultMessage='Managed by plugin {pluginId}'

@@ -38,13 +38,3 @@ fi
 
 echo "Generating Compass Icons glyph map"
 node "$GENERATE_GLYPH_MAP_SCRIPT"
-
-SOUNDS="assets/sounds"
-if [ -z "$SOUNDS" ]; then
-    echo "Sound assets not found"
-    exit 1
-else
-    echo "Copying sound assets for bundling"
-    mkdir -p "android/app/src/main/res/raw/"
-    cp $SOUNDS/* "android/app/src/main/res/raw/"
-fi

@@ -21,7 +21,6 @@ import {Client4} from 'mattermost-redux/client';
 import {Permissions, Posts} from 'mattermost-redux/constants';
 import {createSelector} from 'mattermost-redux/selectors/create_selector';
 import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
 import {getAllGroupsForReferenceByName} from 'mattermost-redux/selectors/entities/groups';
 import {isPostFlagged, makeGetReactionsForPost} from 'mattermost-redux/selectors/entities/posts';
 import {getTeammateNameDisplaySetting, isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
@@ -160,25 +159,6 @@ export function shouldShowDotMenu(state: GlobalState, post: Post, channel: Chann
     }
 
     return false;
-}
-
-export function shouldShowActionsMenu(state: GlobalState, post: Post): boolean {
-    const config = getConfig(state);
-    const pluginsEnabled = config.PluginsEnabled === 'true';
-    if (!pluginsEnabled) {
-        return false;
-    }
-
-    if (isSystemMessage(post)) {
-        return false;
-    }
-
-    // Hide plugin/app actions for burn-on-read posts
-    if (post.type === Constants.PostTypes.BURN_ON_READ) {
-        return false;
-    }
-
-    return true;
 }
 
 export function containsAtChannel(text: string, options?: {checkAllMentions: boolean}): boolean {
@@ -689,30 +669,17 @@ export function areConsecutivePostsBySameUser(post: Post, previousPost: Post): b
         return false;
     }
 
-    if (hasAiGeneratedMetadata(post)) {
-        return false;
-    }
-
     const sameUser = post.user_id === previousPost.user_id;
     const withinTimeWindow = post.create_at - previousPost.create_at <= Posts.POST_COLLAPSE_TIMEOUT;
     const notFromWebhook = !(post.props && post.props.from_webhook) && !(previousPost.props && previousPost.props.from_webhook);
     const notSystemMessage = !isSystemMessage(post) && !isSystemMessage(previousPost);
-    const sameAiGeneratedStatus = post.props?.ai_generated_by === previousPost.props?.ai_generated_by;
     const notBoRMessage = post.type !== Constants.PostTypes.BURN_ON_READ && previousPost.type !== Constants.PostTypes.BURN_ON_READ; // And neither is a burn-on-read post
 
     return sameUser &&
         withinTimeWindow &&
         notFromWebhook &&
         notSystemMessage &&
-        sameAiGeneratedStatus &&
         notBoRMessage;
-}
-
-// Checks if a post has valid AI-generated metadata
-export function hasAiGeneratedMetadata(post: Post): boolean {
-    return Boolean(post.props && post.props.ai_generated_by && post.props.ai_generated_by_username) &&
-        typeof post.props.ai_generated_by === 'string' &&
-        typeof post.props.ai_generated_by_username === 'string';
 }
 
 // Constructs the URL of a post.

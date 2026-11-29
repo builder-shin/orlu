@@ -54,7 +54,6 @@ function getBasePropsAndState(): [Props, DeepPartial<GlobalState>] {
         useRelativeTimestamp: true,
         isMobileView: false,
         isThreadView: false,
-        newMessagesSeparatorActions: [],
         measureRhsOpened: jest.fn(),
         isChannelAutotranslated: false,
     };

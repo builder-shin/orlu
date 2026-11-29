@@ -1245,18 +1245,6 @@
     "translation": "Uitgaande webhooks zijn uitgeschakeld door de beheerder."
   },
   {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "File array is leeg in multipart/form request."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Kan file niet openen in multipart/form request."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Ontbrekende file in multipart/form request."
-  },
-  {
     "id": "api.post.check_for_out_of_channel_mentions.message.multiple",
     "translation": "{{.Usernames}} en {{.LastUsername}} zijn genoemd, maar ze hebben geen notificatie gekregen, omdat ze niet deelnemen aan dit kanaal."
   },
@@ -1405,10 +1393,6 @@
   {
     "id": "api.reaction.save_reaction.user_id.app_error",
     "translation": "Je kan de reactie voor de andere gebruiker niet bewaren."
-  },
-  {
-    "id": "api.restricted_system_admin",
-    "translation": "Deze actie kan niet worden uitgevoerd door een systeembeheerder met beperkte rechten."
   },
   {
     "id": "api.roles.patch_roles.license.error",
@@ -2703,78 +2687,6 @@
     "translation": "[{{ .SiteName }}] Melding in {{ .TeamName}} op {{.Day}} {{.Month}} {{.Year}}"
   },
   {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "De plugin configuratie in het 'config.json' bestand moet handmatig aangepast worden als je 'ReadOnlyConfig' met clustering ingeschakeld hebt."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Fout bij het opslaan van de plugin status in configuratie."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Kan plugin niet deactiveren."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Plugins zijn uitgeschakeld. Controleer je logs voor meer informatie."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Er is een fout opgetreden bij het uitpakken van de pluginbundel."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Fout in bestandssysteem tegengekomen."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Fout bij het ophalen van de statussen van plugins van de cluster."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Actieve plugins kunnen niet worden opgehaald."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Kon statussen van plugins niet ophalen."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Kan de plugin niet installeren."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Plugin kan niet worden geïnstalleerd. Er is al een plugin met hetzelfde ID geïnstalleerd."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Plugin kan niet geïnstalleerd worden. Er is al een plugin met hetzelfde ID geïnstalleerd en kon deze niet verwijderen."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "Plugin ID moet minimaal {{.Min}}, en maximaal {{.Max}} lang zijn en moet overeenkomen met {{.Regex}}."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Kan het manifest niet vinden voor de uitgepakte plugin."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Plugin kon niet worden verplaatst van tijdelijke directory naar eindbestemming. Een andere plugin gebruikt mogelijks dezelfde directorynaam."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Plugin is niet geïnstalleerd."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Plugin kan niet worden gewist."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Plugins en/of uploads van plugins is uitgeschakeld."
-  },
-  {
     "id": "app.role.check_roles_exist.role_not_found",
     "translation": "De opgegeven rol bestaat niet"
   },
@@ -3987,18 +3899,6 @@
     "translation": "Ongeldige gebruikersnaam."
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "Er is een fout opgetreden bij het uitvoeren van deze opdracht."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Ongeldige sleutel, moet groter zijn dan {{.Min}} en een maximum van {{.Max}} tekens lang."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Ongeldig plugin-ID, moet groter zijn dan {{.Min}} en een maximum van {{.Max}} tekens lang."
-  },
-  {
     "id": "model.post.is_valid.channel_id.app_error",
     "translation": "Ongeldige kanaal id."
   },
@@ -4243,30 +4143,6 @@
     "translation": "GitLab's gebruiksvoorwaarden zijn bijgewerkt. Ga naar {{.URL}} om deze te aanvaarden probeer opnieuw in te loggen op orlu."
   },
   {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "De gebruikersstatus kan niet worden ingesteld. Onbekende gebruikersstatus."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Openbare links zijn uitgeschakeld."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Kon publieke link voor bestand niet ophalen. Bestand moet bijgevoegd zijn aan een bericht dat kan worden gelezen door de huidige gebruiker."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Ontbrekende HTML-tekst."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "E-mailonderwerp ontbreekt."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Aan-adres ontbreekt."
-  },
-  {
     "id": "store.sql_bot.get.missing.app_error",
     "translation": "Bot bestaat niet."
   },
@@ -4479,14 +4355,6 @@
     "translation": "Download de nieuwste Chrome browser"
   },
   {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Een bot-gebruiker kan geen bot-gebruiker aanmaken."
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "De gebruikers kunnen niet worden opgehaald, ongeldige sorteercriteria."
-  },
-  {
     "id": "model.user.is_valid.update_at.app_error",
     "translation": "Het veld 'bijgewerkt op' moet een geldige tijd zijn."
   },
@@ -4541,10 +4409,6 @@
   {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "Kanaalmeldingen zijn uitgeschakeld in {{.ChannelName}}. De {{.Mention}} heeft geen meldingen geactiveerd."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Ongeldige oude waarde, deze moet niet worden ingesteld als de bewerking niet atomisch is."
   },
   {
     "id": "model.guest.is_valid.emails.app_error",
@@ -4725,94 +4589,6 @@
   {
     "id": "app.team.invite_id.group_constrained.error",
     "translation": "Kan per uitnodiging niet deelnemen aan een groepsbeperkt team."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Er is een fout opgetreden bij het opslaan van het bestand."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Er is een fout opgetreden bij het lezen van het bestand."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Plugin webapp-bundel kan niet worden gegenereerd."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Fout bij lezen van map voor lokale plugins."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Fout bij het lezen van bestanden uit de map plugins in de bestandsarchief."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "De plugin-handtekening kan niet worden opgeslagen in het geconfigureerde bestandsarchief."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "De plugin kan niet worden opgeslagen in het geconfigureerde bestandsarchief."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Fout bij decoderen van base64-handtekening."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Plugin kon niet worden herstart na upgrade."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Kan de plugin bundel niet verwijderen van het bestandssysteem."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Kan saml-bestanden niet wijzigen."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Samenstellen marketplace-plugins is mislukt."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Kon de gevraagde handtekening voor de marktplace plugin niet vinden."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Kon de gevraagde marketplace plugin niet vinden."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Fout bij decoderen van aanvraag voor marketplace plugin."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Marketplace is uitgeschakeld. Bekijk de logs voor meer informatie."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Het ophalen van plugins van de marketplaceserver is mislukt."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Maken van markketplaceclient is mislukt."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Plugin-versie kon niet worden verwerkt."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Fout bij het installeren van de marketplace plugin."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "Er is een fout opgetreden bij het ophalen van de publieke sleutel."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "Er deed zich een fout voor tijdens het verwijderen van publieke sleutel."
   },
   {
     "id": "app.import.validate_user_teams_import_data.invalid_team_theme.error",
@@ -5149,14 +4925,6 @@
   {
     "id": "api.post.check_for_out_of_channel_group_users.message.none",
     "translation": "@{{.GroupName}} heeft geen leden in dit team"
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Kon plugin handtekening niet verifiëren."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "Fout tijdens het downloaden van de plugin."
   },
   {
     "id": "api.license.remove_expired_license.failed.error",
@@ -5775,10 +5543,6 @@
     "translation": "Fout bij het tellen van de inkomende webhooks."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Ongeldige plugin id."
-  },
-  {
     "id": "app.role.save.invalid_role.app_error",
     "translation": "De rol is niet geldig."
   },
@@ -5857,22 +5621,6 @@
   {
     "id": "app.status.get.app_error",
     "translation": "Er is een probleem opgetreden tijdens het ophalen van de status."
-  },
-  {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Kan de plugin sleutelwaarde niet bewaren of bijwerken."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Kan niet alle pluginsleutels oplijsten."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Kan de plugin sleutelwaarde niet ophalen."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Kan de plugin sleutelwaarde niet verwijderen."
   },
   {
     "id": "app.import.import_user_teams.save_members.max_accounts.app_error",
@@ -6543,14 +6291,6 @@
     "translation": "Aantal berichten kan niet worden opgehaald."
   },
   {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Plugin voor /{{.Command}} werkt niet. Contaceer je systeembeheerder"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "/{{.Command}} opdracht heeft de plugin {{.PluginId}} gecrasht. Neem contact op met je systeembeheerder"
-  },
-  {
     "id": "ent.saml.do_login.invalid_time.app_error",
     "translation": "We kregen een ongeldige tijd in het antwoord van de Identiteitsaanbieder. Neem contact op met jouw systeembeheerder."
   },
@@ -6565,14 +6305,6 @@
   {
     "id": "app.channel.autofollow.app_error",
     "translation": "Fout bij het bijwerken van het lidmaatschap van het draadje voor de genoemde gebruiker"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Kon het bestand niet opladen {{.Filename}}. Geweigerd door plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Fout bij het verplaatsen van het bestand."
   },
   {
     "id": "api.templates.email_us_anytime_at",
@@ -7231,14 +6963,6 @@
     "translation": "Fout bij het genereren van het wachtwoord."
   },
   {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Fout bij het opslaan van de eerste-admin-bezoek-marktplaats-status in de winkel."
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Fout bij het ophalen van de eerste adminbezoek-marktplaats-status van de winkel."
-  },
-  {
     "id": "api.channel.patch_channel_moderations.cache_invalidation.error",
     "translation": "Fout bij het ongeldig maken van de cache"
   },
@@ -7890,10 +7614,6 @@
     "translation": "We konden het aantal draadjes voor de gebruiker niet ophalen."
   },
   {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Kan sessielengte niet verlengen"
-  },
-  {
     "id": "app.role.get_all.app_error",
     "translation": "Alle rollen kunnen niet worden opgehaald."
   },
@@ -7984,10 +7704,6 @@
   {
     "id": "api.team.invite_members.unable_to_send_email.app_error",
     "translation": "Fout bij het verzenden van de e-mail"
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Voorverpakte plugin versie kon niet geparsed worden."
   },
   {
     "id": "model.oauth.is_valid.mattermost_app_id.app_error",
@@ -8104,18 +7820,6 @@
   {
     "id": "app.team.clear_cache.app_error",
     "translation": "Fout bij het wissen van de cache van teamleden"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "De opdracht marktplaats wordt niet ondersteund op jouw toestel."
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "marktplaats"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "Open de Marktplaats"
   },
   {
     "id": "api.command_help.success",
@@ -8358,10 +8062,6 @@
     "translation": "Ongeldig zakelijk e-mailadres voor proefperiode"
   },
   {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "De installatie van plugin {{.Id}} wordt overgeslagen omdat de bestaande versie gelijk is of nieuwer."
-  },
-  {
     "id": "model.config.is_valid.elastic_search.ignored_indexes_dash_prefix.app_error",
     "translation": "Genegeerde indexen voor purge mogen niet beginnen met een streepje."
   },
@@ -8500,10 +8200,6 @@
   {
     "id": "model.license_record.is_valid.bytes.app_error",
     "translation": "Ongeldige waarde voor bytes bij het uploaden van een licentie."
-  },
-  {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Er is een fout opgetreden bij het uitvoeren van de pluginhook bij het opslaan van de configuratie."
   },
   {
     "id": "api.user.invalidate_password_recovery_tokens_delete.error",
@@ -8668,10 +8364,6 @@
   {
     "id": "app.login.doLogin.updateLastLogin.error",
     "translation": "Timestamp van de laatste aanmelding kon niet worden bijgewerkt"
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Fout bij het parsen van het subpad van de SiteURL"
   },
   {
     "id": "api.templates.ip_filters_changed.title",
@@ -9254,24 +8946,8 @@
     "translation": "Authenticatieoverdracht is niet beschikbaar omdat inloggen via e-mail of via gebruikersnaam niet ingeschakeld is."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Kan het verzoek niet verwerken"
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Fout bij het herkoppelen van plugin"
-  },
-  {
     "id": "app.session.get_lru_sessions.app_error",
     "translation": "Kan de laatst recent gebruikte sessies niet ophalen."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Ontbrekende configuratie voor reattach plugin"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Ontbrekend manifest"
   },
   {
     "id": "app.user.update_active.user_limit.exceeded",
@@ -9472,10 +9148,6 @@
   {
     "id": "app.post.save.thread_membership.app_error",
     "translation": "Kan lidmaatschap voor dit draadje niet opslaan voor bericht."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "De grootte van de geüploade plugin overschrijdt de limiet. Deze limiet kan worden gewijzigd in de Systeemconsole via Bestandsopslag > Maximale bestandsgrootte"
   },
   {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
@@ -9728,10 +9400,6 @@
     "translation": "Kan post niet in cache plaatsen na ontdubbelen van een client die hetzelfde verzoek herhaalt."
   },
   {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Kan de leespositie niet terugzetten naar het begin van de plugin-bundel."
-  },
-  {
     "id": "web.command_webhook.general.app_error",
     "translation": "Kon de opdracht webhook {{.hook_id}} niet verwerken."
   },
@@ -9900,10 +9568,6 @@
     "translation": "Kan concepten voor gebruiker niet verwijderen."
   },
   {
-    "id": "app.group.license_error",
-    "translation": "LDAP-licentie vereist."
-  },
-  {
     "id": "ent.ldap.get_user_by_auth.app_error",
     "translation": "Fout bij het ophalen van gebruiker."
   },
@@ -10064,10 +9728,6 @@
     "translation": "Kanalen met afgedwongen beleid kunnen niet worden bijgewerkt."
   },
   {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "Er is een fout opgetreden in de OnSamlLogin hook. Neem contact op met je systeembeheerder."
-  },
-  {
     "id": "app.channel.get.app_error",
     "translation": "Kan kanaal niet ophalen."
   },
@@ -10090,10 +9750,6 @@
   {
     "id": "app.pap.delete_access_control_policy.app_error",
     "translation": "Kon het toegangscontrolebeleid niet verwijderen."
-  },
-  {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Kan toegangscontrolebeleid niet verwijderen."
   },
   {
     "id": "app.pap.expression_to_visual_ast.app_error",
@@ -10174,14 +9830,6 @@
   {
     "id": "model.config.is_valid.directory_whitespace.app_error",
     "translation": "Spatie voor of spatie achteraan gedetecteerd voor {{.Setting}}. Gevonden \"{{.Value}}\"."
-  },
-  {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Kan geen synchroniseerbare lidmaatschappen voor groepen maken."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Kan ongeldige synchroniseerbare lidmaatschappen van groepen niet verwijderen."
   },
   {
     "id": "app.import.validate_attachment_import_data.invalid_path.error",
@@ -10480,22 +10128,6 @@
     "translation": "TeamID komt niet overeen met de teamID van het gemarkeerde bericht."
   },
   {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Fout bij het ophalen van de agenten."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Bridge call mislukt."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Fout bij het ophalen van de LLM-diensten."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Bridge call mislukt."
-  },
-  {
     "id": "api.command.move_command.creator_no_permission.app_error",
     "translation": "Geen rechten om commando te verplaatsen"
   },
@@ -10526,22 +10158,6 @@
   {
     "id": "api.post.fill_in_post_props.invalid_ai_generated_user.app_error",
     "translation": "De AI-gegenereerde gebruiker moet de maker van het bericht of een bot zijn."
-  },
-  {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Fout bij het aanspreken van AI-agent."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Leeg antwoord van AI."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Ongeldige herschrijfactie."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Fout bij het parsen van het herschrijfantwoord van AI."
   },
   {
     "id": "ent.push_proxy.delete.app_error",
@@ -11000,74 +10616,6 @@
     "translation": "Kan gepland bericht niet omzetten naar berichtformaat."
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Deze functie is niet ingeschakeld."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Je hebt geen toegang tot deze samenvatting."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "AI agent aanroepen mislukt."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Fout bij het verwerken van het AI-samenvattingsantwoord."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Fout bij het verwijderen van de samenvatting."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Fout bij het verwijderen van de kanelen voor samenvattingen."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Fout bij het ophalen van de samenvatting."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Kanaal niet gevonden."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Fout bij het opahelen van de kanalen voor samenvattingen."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Fout bij het ophalen van de laatst bekeken tijdstempel."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Fout bij het ophalen van het team."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Het is niet gelukt om samenvattingen op te halen."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Het is niet gelukt om de samenvatting als gelezen te markeren."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Geen toestemming voor samenvatting."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Fout bij het bewaren van samenvatting."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Het is niet gelukt om het kanaal voor samenvatting op te slaan."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Fout bij het bijwerken van de samenvatting."
-  },
-  {
     "id": "api.user.oauth_to_email.not_oauth_user.app_error",
     "translation": "Kan niet overschakelen naar e-mailauthenticatie omdat gebruiker geen OAuth- of SAML-authenticatie gebruikt."
   },
@@ -11300,36 +10848,8 @@
     "translation": "{{.Searching}} instelling moet worden ingesteld op actief als {{.EnableCJKAnalyzers}} is ingesteld op actief"
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Plugin hook timed out"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Downloaden van bestand geweigerd door plugin"
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Downloadvoorbeeld van bestand geweigerd door plugin"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Download voorbeeld van bestanden geweigerd door plugin"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Publiek bestanden downloaden geweigerd door plugin"
-  },
-  {
     "id": "app.post_priority.get_for_post_with_context.app_error",
     "translation": "Kan geen postprioriteit krijgen voor bericht met context"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Bericht is vereist"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "Gebruikers-ID is vereist"
   },
   {
     "id": "ent.autotranslation.add_task.worker_stopped",
@@ -11378,22 +10898,6 @@
   {
     "id": "api.data_spillage.error.user_not_reviewer",
     "translation": "De gebruiker is geen inhoudsreviewer."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Er is een fout opgetreden tijdens het controleren van de plugin directory configuratie."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Kan plugin niet installeren: PluginSettings.Directory conflicteert met ImportSettings.Directory."
-  },
-  {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "Er is een fout opgetreden tijdens het controleren van de configuratie van de importmap."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Kan import upload niet maken: ImportSettings.Directory conflicteert met PluginSettings.Directory."
   },
   {
     "id": "app.command.validatecommandtriggeruniqueness.internal_error",
@@ -11628,10 +11132,6 @@
     "translation": "Een of meer links voor het downloaden van apps zijn geen geldige URL's."
   },
   {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Bridgetesthelper is uitgeschakeld."
-  },
-  {
     "id": "api.command.execute_command.provided_site_url_different.app_error",
     "translation": "Hostnaam verzoek verschilt van geconfigureerde SiteURL. De geconfigureerde SiteURL zal worden gebruikt voor de slash commando antwoord URL."
   },
@@ -11788,18 +11288,6 @@
     "translation": "Kan de sorteervolgorde van weergaven in een verwijderd kanaal niet bijwerken."
   },
   {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Ongeldige configuratie voor AI bridge test helper."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Kanaallid toevoegen afgewezen door plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Kanaalarchief afgekeurd door plugin: {{.Reason}}"
-  },
-  {
     "id": "app.pap.save_policy.name_exists.app_error",
     "translation": "Er bestaat al een beleid met deze naam. Kies een andere naam."
   },
@@ -11942,10 +11430,6 @@
   {
     "id": "app.property_value.upsert_many.app_error",
     "translation": "Kan de waarden van eigenschappen niet upsertten."
-  },
-  {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Toevoegen teamlid afgewezen door plugin: {{.Reason}}"
   },
   {
     "id": "app.view.count_for_channel.app_error",
@@ -12142,22 +11626,6 @@
   {
     "id": "api.file.upload_file.abac_denied.app_error",
     "translation": "Je hebt niet de vereiste toegang om bestanden te uploaden naar dit kanaal."
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId is vereist."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Bestandsgegevens zijn vereist."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo is vereist."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name is vereist."
   },
   {
     "id": "app.access_control.build_subject.get_subject.app_error",
@@ -12472,10 +11940,6 @@
     "translation": "Sjabloonvelden kunnen geen waarden hebben."
   },
   {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Je hebt geen rechten voor toegang tot deze geplande samenvatting."
-  },
-  {
     "id": "api.team.access_control.added.system_message",
     "translation": "Je bent toegevoegd aan het team **{{.TeamName}}** omdat je nu aan de lidmaatschapsvereisten voldoet."
   },
@@ -12592,38 +12056,6 @@
     "translation": "Het ophalen van de sessieattributen is mislukt."
   },
   {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "De toegangscontrole kon voor deze bron niet worden geëvalueerd."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "De handelende gebruiker is ongeldig of bestaat niet."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "De actie is geen geldige toegangscontroleactie."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Ongeldige identifier opgegeven aan de toegangscontrole-API."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Het brontype is geen geldig brontype voor plugin-toegangscontrole."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Toegangscontrolebeleid niet gevonden."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "De aanroepende plugin is geen eigenaar van dit brontype."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Er bestaat voor deze ID al een toegangscontrolebeleid van een ander type."
-  },
-  {
     "id": "app.bot.update.internal_error",
     "translation": "Kan de bot niet bijwerken."
   },
@@ -12684,44 +12116,12 @@
     "translation": "Spaces kunnen niet via dit endpoint worden verplaatst."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Herstellen van kanaal geweigerd door plugin: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Kan kanaallid niet opslaan."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Plugin {{.PluginID}} probeerde het kanaaltype te wijzigen via ChannelWillBeUpdated; typewijzigingen moeten via het speciale pad voor typewijzigingen verlopen"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Kanaalupdate geweigerd door plugin: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "De privacy van Spaces kan niet via dit endpoint worden gewijzigd."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "Kanaal-ID is geen geldige kanaalidentificatie."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Kan de channel guard niet registreren."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "Kanaal-ID is vereist om een channel guard te registreren."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Kan de registratie van de channel guard niet ongedaan maken."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Kanaal-ID is vereist om de registratie van een channel guard ongedaan te maken."
   },
   {
     "id": "app.compile_csv_chunks.write_error",
@@ -13034,10 +12434,6 @@
     "translation": "Fout bij het aanmaken van een item in het rapportarchief van het gemarkeerde bericht."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Concept geweigerd door plugin: {{.Reason}}"
-  },
-  {
     "id": "app.export.generate_presigned_url.config.app_error",
     "translation": "Voor deze actie is een speciale exportopslag vereist."
   },
@@ -13142,10 +12538,6 @@
     "translation": "Kon beleidsexpressie niet samenvoegen met opgeslagen gemaskeerde waarden."
   },
   {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Kon rangorde-operatoren in beleidsexpressie niet herstellen."
-  },
-  {
     "id": "app.pap.save_policy.forbidden",
     "translation": "Je hebt niet het recht om deze wijziging in het beleid aan te brengen."
   },
@@ -13240,14 +12632,6 @@
   {
     "id": "app.pap.unassign_access_control_policy_from_teams.app_error",
     "translation": "Kon toegangscontrolebeleid niet weghalen van de teams."
-  },
-  {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Bewerking geweigerd: hook-aanroep van claimende plugin {{.PluginID}} is mislukt"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Bewerking geweigerd: een vereiste plugin is niet actief"
   },
   {
     "id": "app.property.access_denied.app_error",
@@ -13390,96 +12774,8 @@
     "translation": "Eigenschapwaarde heeft de validatie niet doorstaan."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Het beleid van je organisatie vereist {{.CooldownMinutes}} minuten tussen samenvattingen. Je kunt over {{.RetryAfterMinutes}} minuten een nieuwe samenvatting maken."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Kon de status van de afkoelperiode niet controleren."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Kon de limieten voor samenvattingen niet controleren."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Het is niet gelukt om de samenvattingen als bekeken te markeren."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Het beleid van je organisatie beperkt samenvattingen tot {{.Limit}} kanalen. Je hebt {{.Requested}} kanalen aangevraagd."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Het beleid van je organisatie staat maximaal {{.Limit}} samenvattingen per dag toe. Probeer het morgen opnieuw."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Kon het berichtgebruik van samenvattingen niet controleren."
-  },
-  {
     "id": "app.scheduled_post.recurring_disabled.app_error",
     "translation": "Terugkerende geplande berichten zijn uitgeschakeld op deze server."
-  },
-  {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Gepland bericht geweigerd door plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Update van gepland bericht geweigerd door plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Kan de volgende geplande uitvoering van de samenvatting niet berekenen."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Kan geplande samenvatting niet aanmaken."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Kan geplande samenvatting niet verwijderen."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Kan geplande samenvatting niet ophalen."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Kan ongelezen kanalen voor geplande samenvatting niet ophalen."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Kan geplande samenvattingen niet ophalen."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Het beleid van je organisatie beperkt samenvattingen tot {{.Limit}} kanalen. Je hebt {{.Requested}} kanalen aangevraagd."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Het beleid van je organisatie staat maximaal {{.Limit}} geplande samenvattingen toe. Verwijder een bestaande geplande samenvatting voordat je een nieuwe aanmaakt."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Geplande samenvatting moet minstens één kanaal bevatten."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Kan geplande samenvatting niet pauzeren."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Kan geplande samenvatting niet hervatten."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Kan samenvatting voor geplande samenvatting niet opslaan."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Kan geplande samenvatting niet bijwerken."
   },
   {
     "id": "app.session.revoke_other_sessions.empty_device_id.app_error",
@@ -13580,10 +12876,6 @@
   {
     "id": "model.access_policy.is_valid.actions.permission_type.app_error",
     "translation": "Regels met rechtenacties zijn alleen toegestaan in kanaalbeleid."
-  },
-  {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Ongeldig toegangscontrolebeleid: het type is geen geldig plugin-brontype."
   },
   {
     "id": "model.access_policy.is_valid.rule_name.app_error",
@@ -13712,34 +13004,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Ongeldig interval voor de synchronisatietaak van de toegangscontrole. Moet minstens 60 seconden zijn."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Ongeldig aantal minuten afkoeltijd voor AI-samenvattingen. Moet groter dan of gelijk zijn aan 0."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Ongeldig maximum aantal kanalen per AI-samenvatting. Moet groter dan of gelijk zijn aan 1, of -1 voor onbeperkt."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Ongeldig maximum aantal berichten per dag voor AI-samenvattingen. Moet groter dan of gelijk zijn aan 1, of -1 voor onbeperkt."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Ongeldig maximum aantal berichten per AI-samenvatting. Moet groter dan of gelijk zijn aan 1, of -1 voor onbeperkt."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Ongeldig maximum aantal AI-samenvattingen per dag. Moet groter dan of gelijk zijn aan 1, of -1 voor onbeperkt."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Ongeldig maximum aantal geplande AI-samenvattingen. Moet groter dan of gelijk zijn aan 1, of -1 voor onbeperkt."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Ongeldig maximum aantal tokens per AI-samenvatting. Moet groter dan of gelijk zijn aan 1, of -1 voor onbeperkt."
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
@@ -13894,74 +13158,6 @@
     "translation": "Ongeldig herhalingstype voor gepland bericht."
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Ongeldige weekdagen voor de geplande samenvatting."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Geen geldige dag gevonden voor de geplande samenvatting."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Ongeldige tijdnotatie voor de geplande samenvatting."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Ongeldige tijdzone voor de geplande samenvatting."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Een geplande samenvatting moet een agent-id hebben."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Ongeldig kanaal-id voor de geplande samenvatting."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Een geplande samenvatting moet ten minste één kanaal bevatten wanneer specifieke kanalen worden gebruikt."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Ongeldige kanaalmodus voor de geplande samenvatting."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "De aangepaste instructies van de geplande samenvatting overschrijden de maximale lengte."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Ongeldige weekdagen voor de geplande samenvatting."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Een geplande samenvatting moet een ID hebben."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Ongeldig tijdstip van de dag voor de geplande samenvatting."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Ongeldige tijdsperiode voor de geplande samenvatting."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Ongeldige tijdzone voor de geplande samenvatting."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "De titel van de geplande samenvatting kan niet leeg zijn."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "De titel van de geplande samenvatting overschrijdt de maximale lengte."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Een geplande samenvatting moet een gebruikers-id hebben."
-  },
-  {
     "id": "model.user_access_token.is_valid.expires_at.app_error",
     "translation": "Ongeldige expires_at, moet nul of een positieve Unix-tijdstempel in milliseconden zijn."
   },
@@ -13996,14 +13192,6 @@
   {
     "id": "model.view.is_valid.props.kanban_required.app_error",
     "translation": "Een Kanban-weergave vereist props met een group_by-configuratie."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Ongeldige mm_blocks_actions in plugin-berichtupdate."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Notify props kunnen niet worden ingesteld op space-kanalen."
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14216,10 +13404,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "Kan de waarde van het graafveld van de aanvrager niet lezen."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Deze plugin vereist de add-on {{.AddOn}}, die niet in je licentie is inbegrepen."
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14572,10 +13756,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Licentiegegevens niet beschikbaar."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Pluginlijst niet beschikbaar."
   },
   {
     "id": "health.reason.rule_panicked",

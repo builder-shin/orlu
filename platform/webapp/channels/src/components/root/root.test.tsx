@@ -55,13 +55,10 @@ describe('components/Root', () => {
         androidDownloadLink: undefined,
         appDownloadLink: undefined,
         showTermsOfService: false,
-        plugins: [],
-        products: [],
         showLaunchingWorkspace: false,
         rhsIsExpanded: false,
         rhsIsOpen: false,
         rhsState: null,
-        shouldShowAppBar: false,
         isCloud: false,
         enableDesktopLandingPage: true,
         actions: {
@@ -73,7 +70,6 @@ describe('components/Root', () => {
             }),
             loadRecentlyUsedCustomEmojis: jest.fn(),
             migrateRecentEmojis: jest.fn(),
-            initializeProducts: jest.fn(),
             ...bindActionCreators({
                 handleLoginLogoutSignal,
                 redirectToOnboardingOrDefaultTeam,
@@ -297,13 +293,9 @@ describe('doesRouteBelongToTeamControllerRoutes', () => {
     test('should return false for other of team_controller routes', () => {
         expect(doesRouteBelongToTeamControllerRoutes('/team_name_example_2')).toBe(false);
         expect(doesRouteBelongToTeamControllerRoutes('/team_name_example_2/pl/permalink123')).toBe(false);
-        expect(doesRouteBelongToTeamControllerRoutes('/team_name_example_2/needs_team_component_plugin')).toBe(false);
     });
 
     test('should return false for other routes of root', () => {
-        expect(doesRouteBelongToTeamControllerRoutes('/plug/custom_route_component')).toBe(false);
-        expect(doesRouteBelongToTeamControllerRoutes('/main_component_product_1')).toBe(false);
-        expect(doesRouteBelongToTeamControllerRoutes('/product_1/public')).toBe(false);
         expect(doesRouteBelongToTeamControllerRoutes('/_redirect/pl/message_1')).toBe(false);
         expect(doesRouteBelongToTeamControllerRoutes('/preparing-workspace')).toBe(false);
         expect(doesRouteBelongToTeamControllerRoutes('/mfa')).toBe(false);
@@ -330,7 +322,6 @@ describe('doesRouteBelongToTeamControllerRoutes', () => {
         expect(doesRouteBelongToTeamControllerRoutes('/admin_console/user_management')).toBe(false);
         expect(doesRouteBelongToTeamControllerRoutes('/admin_console/environment')).toBe(false);
         expect(doesRouteBelongToTeamControllerRoutes('/admin_console/site_config')).toBe(false);
-        expect(doesRouteBelongToTeamControllerRoutes('/admin_console/plugins/')).toBe(false);
         expect(doesRouteBelongToTeamControllerRoutes('/admin_console/integrations/')).toBe(false);
         expect(doesRouteBelongToTeamControllerRoutes('/admin_console/integrations/bot_accounts')).toBe(false);
         expect(doesRouteBelongToTeamControllerRoutes('/admin_console/compliance')).toBe(false);

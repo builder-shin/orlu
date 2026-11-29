@@ -1,6 +1,6 @@
 # src/app/ — High-Level App Modules
 
-Windows, tabs, modals, menus, and Calls integration. These modules sit between the main process (OS-level) and the renderer (React UI).
+Windows, tabs, modals, and menus. These modules sit between the main process (OS-level) and the renderer (React UI).
 
 ## Key modules
 
@@ -25,7 +25,6 @@ To add a menu item: find the appropriate factory function in `appMenu/` (e.g., `
 ### Other modules
 
 - **`NavigationManager`**: Deep linking (`orlu://`) and browser history push from the web app.
-- **`CallsWidgetWindow`**: Calls plugin widget — screen sharing, desktop sources, call lifecycle. Registers its own IPC handlers in constructor.
 - **`ServerHub`**: Server management IPC — add/edit/remove server modals, URL validation.
 - **`PopoutMenu`** (`popoutMenu.ts`): Context menu for popout windows and tabs — copy link, close, reopen in tab.
 

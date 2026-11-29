@@ -85,7 +85,7 @@ const Categories = ({flattenedItems, unreadChannelIds, onlyUnreads, isTablet, li
 
     useEffect(() => {
         const listener = DeviceEventEmitter.addListener(Events.ACTIVE_SCREEN, (screen: string) => {
-            setChannelScreenActive(screen !== Screens.GLOBAL_DRAFTS && screen !== Screens.THREAD && screen !== Screens.PARTICIPANT_PLAYBOOKS);
+            setChannelScreenActive(screen !== Screens.GLOBAL_DRAFTS && screen !== Screens.THREAD);
         });
 
         return () => {
