@@ -56,7 +56,7 @@ function getProfilePictureId() {
 }
 
 function setInitialPicture(user: Cypress.UserProfile) {
-    cy.apiUploadFile('image', 'mattermost-icon.png', {
+    cy.apiUploadFile('image', 'orlu-icon.png', {
         url: `/api/v4/users/${user.id}/image`,
         method: 'POST',
         successStatus: 200,

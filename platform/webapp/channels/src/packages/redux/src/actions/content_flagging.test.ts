@@ -9,8 +9,8 @@ import type {GlobalState} from '@orlu/types/store';
 import * as Actions from '@orlu/redux/actions/content_flagging';
 import {Client4} from '@orlu/redux/client';
 
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
-import configureStore from 'packages/mattermost-redux/test/test_store';
+import TestHelper from 'packages/redux/test/test_helper';
+import configureStore from 'packages/redux/test/test_store';
 
 describe('Actions.getTeamContentFlaggingStatus', () => {
     const store = configureStore();

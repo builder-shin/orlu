@@ -127,7 +127,7 @@ describe('Customization', () => {
 
         // # Upload the image
         cy.findByTestId('CustomBrandImage').should('be.visible').within(() => {
-            cy.get('input').attachFile('mattermost-icon.png');
+            cy.get('input').attachFile('orlu-icon.png');
         });
 
         // * Verify that custom brand image setting is visible and matches text content
@@ -176,7 +176,7 @@ describe('Customization', () => {
         cy.get('.backstage-form').should('be.visible').within(() => {
             // # Fill the emoji data
             cy.get('input#name').clear().type(emojiText);
-            cy.get('input#select-emoji').attachFile('mattermost-icon.png');
+            cy.get('input#select-emoji').attachFile('orlu-icon.png');
 
             // # Save emoji
             cy.get('.backstage-form__footer button').click();

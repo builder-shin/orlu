@@ -7,7 +7,7 @@ import {bindActionCreators} from 'redux';
 
 import * as GlobalActions from 'actions/global_actions';
 
-import testConfigureStore from 'packages/mattermost-redux/test/test_store';
+import testConfigureStore from 'packages/redux/test/test_store';
 import {renderWithContext, waitFor} from 'tests/react_testing_utils';
 import * as BrowserUtils from 'utils/browser_utils';
 import {StoragePrefixes} from 'utils/constants';

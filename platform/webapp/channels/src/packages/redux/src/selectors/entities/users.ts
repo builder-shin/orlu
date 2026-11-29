@@ -39,7 +39,7 @@ import {
     applyRolesFilters,
 } from '@orlu/redux/utils/user_utils';
 
-// Re-define these types to ensure that these are typed correctly when mattermost-redux is published
+// Re-define these types to ensure that these are typed correctly when @orlu/redux is published
 export const getCurrentUser: (state: GlobalState) => UserProfile = getCurrentUserInternal;
 export const getCurrentUserId: (state: GlobalState) => string = getCurrentUserIdInternal;
 export const getUsers: (state: GlobalState) => IDMappedObjects<UserProfile> = getUsersInternal;

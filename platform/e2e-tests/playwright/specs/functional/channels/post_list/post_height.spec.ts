@@ -99,7 +99,7 @@ test.describe('Post height', () => {
             makePost: () =>
                 seedPost({
                     message: 'post with a single image',
-                    files: ['mattermost.png'],
+                    files: ['orlu.png'],
                 }),
             additionalCheck: async ({postComponent}) => {
                 // * Verify that the image has rendered
@@ -179,7 +179,7 @@ test.describe('Post height', () => {
             makePost: () =>
                 seedPost({
                     message: 'post with multiple images',
-                    files: ['mattermost.png', 'mattermost-icon_128x128.png', 'mattermost.png'],
+                    files: ['orlu.png', 'orlu-icon_128x128.png', 'orlu.png'],
                 }),
             additionalCheck: async ({postComponent}) => {
                 // * Verify that the images have rendered
@@ -238,7 +238,7 @@ test.describe('Post height', () => {
             name: 'post with a Markdown image',
             makePost: ({fileServerUrl}) =>
                 seedPost({
-                    message: `![mattermost](${fileServerUrl}/mattermost.png)`,
+                    message: `![mattermost](${fileServerUrl}/orlu.png)`,
                 }),
             additionalCheck: async ({postComponent}) => {
                 // * Verify that the Markdown image has rendered
@@ -314,7 +314,7 @@ test.describe('Post height', () => {
             name: 'post with an image preview',
             makePost: ({fileServerUrl}) =>
                 seedPost({
-                    message: `${fileServerUrl}/mattermost.png`,
+                    message: `${fileServerUrl}/orlu.png`,
                 }),
             additionalCheck: async ({postComponent}) => {
                 // * Verify that the image is rendered

@@ -63,7 +63,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             );
 
             await setupWebhookTestServer(request, {
-                mattermostBaseUrl: testConfig.internalBaseURL,
+                orluBaseUrl: testConfig.internalBaseURL,
                 adminUsername: testConfig.adminUsername,
                 adminPassword: testConfig.adminPassword,
             });
@@ -153,7 +153,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             );
 
             await setupWebhookTestServer(request, {
-                mattermostBaseUrl: testConfig.internalBaseURL,
+                orluBaseUrl: testConfig.internalBaseURL,
                 adminUsername: testConfig.adminUsername,
                 adminPassword: testConfig.adminPassword,
             });
@@ -238,7 +238,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             );
 
             await setupWebhookTestServer(request, {
-                mattermostBaseUrl: testConfig.internalBaseURL,
+                orluBaseUrl: testConfig.internalBaseURL,
                 adminUsername: testConfig.adminUsername,
                 adminPassword: testConfig.adminPassword,
             });
@@ -331,7 +331,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             );
 
             await setupWebhookTestServer(request, {
-                mattermostBaseUrl: testConfig.internalBaseURL,
+                orluBaseUrl: testConfig.internalBaseURL,
                 adminUsername: testConfig.adminUsername,
                 adminPassword: testConfig.adminPassword,
             });
@@ -418,7 +418,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             );
 
             await setupWebhookTestServer(request, {
-                mattermostBaseUrl: testConfig.internalBaseURL,
+                orluBaseUrl: testConfig.internalBaseURL,
                 adminUsername: testConfig.adminUsername,
                 adminPassword: testConfig.adminPassword,
             });
@@ -501,7 +501,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             );
 
             await setupWebhookTestServer(request, {
-                mattermostBaseUrl: testConfig.internalBaseURL,
+                orluBaseUrl: testConfig.internalBaseURL,
                 adminUsername: testConfig.adminUsername,
                 adminPassword: testConfig.adminPassword,
             });
@@ -596,7 +596,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             );
 
             await setupWebhookTestServer(request, {
-                mattermostBaseUrl: testConfig.internalBaseURL,
+                orluBaseUrl: testConfig.internalBaseURL,
                 adminUsername: testConfig.adminUsername,
                 adminPassword: testConfig.adminPassword,
             });
@@ -690,7 +690,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             );
 
             await setupWebhookTestServer(request, {
-                mattermostBaseUrl: testConfig.internalBaseURL,
+                orluBaseUrl: testConfig.internalBaseURL,
                 adminUsername: testConfig.adminUsername,
                 adminPassword: testConfig.adminPassword,
             });
@@ -783,7 +783,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             );
 
             await setupWebhookTestServer(request, {
-                mattermostBaseUrl: testConfig.internalBaseURL,
+                orluBaseUrl: testConfig.internalBaseURL,
                 adminUsername: testConfig.adminUsername,
                 adminPassword: testConfig.adminPassword,
             });

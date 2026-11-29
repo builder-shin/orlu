@@ -13,7 +13,7 @@ import {Client4} from '@orlu/redux/client';
 import CopyButton from 'components/copy_button';
 import ExternalLink from 'components/external_link';
 import Nbsp from 'components/html_entities/nbsp';
-import MattermostLogo from 'components/widgets/icons/mattermost_logo';
+import OrluLogo from 'components/widgets/icons/orlu_logo';
 
 import {getSkuDisplayName} from 'utils/subscription';
 
@@ -273,7 +273,7 @@ export default function AboutBuildModal(props: Props) {
             <Modal.Body>
                 <div className='about-modal__content'>
                     <div className='about-modal__logo'>
-                        <MattermostLogo/>
+                        <OrluLogo/>
                     </div>
                     <div>
                         <h3 className='about-modal__title'>

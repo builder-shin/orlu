@@ -19,7 +19,7 @@ import {
     getPathFromIdentifier,
 } from 'components/channel_layout/channel_identifier_router/actions';
 
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
+import TestHelper from 'packages/redux/test/test_helper';
 import mockStore from 'tests/test_store';
 import {joinPrivateChannelPrompt} from 'utils/channel_utils';
 import {ModalIdentifiers} from 'utils/constants';

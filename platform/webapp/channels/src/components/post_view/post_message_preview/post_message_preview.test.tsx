@@ -11,7 +11,7 @@ import {General} from '@orlu/redux/constants';
 
 import InteractiveMessages from 'components/post_view/interactive_messages';
 
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
+import mergeObjects from 'packages/redux/test/merge_objects';
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
 

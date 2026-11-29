@@ -9,8 +9,8 @@ import type {GlobalState} from '@orlu/types/store';
 import {fetchPropertyFields, patchPropertyField} from '@orlu/redux/actions/properties';
 import {Client4} from '@orlu/redux/client';
 
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
-import configureStore from 'packages/mattermost-redux/test/test_store';
+import TestHelper from 'packages/redux/test/test_helper';
+import configureStore from 'packages/redux/test/test_store';
 
 const GROUP = 'session_attributes';
 const OBJECT_TYPE = 'session';

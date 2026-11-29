@@ -59,7 +59,7 @@ export default defineConfig([
         },
     },
     {
-        ignores: ['src/packages/mattermost-redux/**'],
+        ignores: ['src/packages/redux/**'],
         rules: {
             '@typescript-eslint/no-restricted-imports': [
                 'error',

@@ -154,9 +154,9 @@ test.describe('System Console - Autotranslation (Localization)', () => {
             await systemConsolePage.localization.selectTranslationProvider('Mattermost Agents');
 
             // * Verify Mattermost Agents guidance is shown for the inactive plugin
-            await expect(systemConsolePage.localization.mattermostAgentsInactiveNotice).toBeVisible();
-            await expect(systemConsolePage.localization.mattermostAgentsConfigLink).toBeVisible();
-            await expect(systemConsolePage.localization.mattermostAgentsConfigLink).toHaveHrefPath(
+            await expect(systemConsolePage.localization.orluAgentsInactiveNotice).toBeVisible();
+            await expect(systemConsolePage.localization.orluAgentsConfigLink).toBeVisible();
+            await expect(systemConsolePage.localization.orluAgentsConfigLink).toHaveHrefPath(
                 '/admin_console/plugins/plugin_mattermost-ai',
             );
 

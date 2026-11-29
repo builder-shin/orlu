@@ -21,6 +21,6 @@ dist
 .global-setup-failure.json
 
 # upgrade-path tests
-.mattermost_data
+.orlu_data
 .upgrade_baseline.json
 .upgrade_plugin_bundle.tar.gz

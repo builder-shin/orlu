@@ -1,4 +1,4 @@
-# CLAUDE: `packages/mattermost-redux/`
+# CLAUDE: `packages/redux/`
 
 ## Purpose
 - Embedded copy of the `@orlu/redux` package for local development.
@@ -32,7 +32,7 @@ All state managed here lives under `state.entities` (users, channels, posts, tea
 UI-specific state lives outside this package in `state.views`.
 
 ## Import Convention
-Import from mattermost-redux using the package alias:
+Import from @orlu/redux using the package alias:
 
 ```typescript
 // Actions

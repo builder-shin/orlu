@@ -16,8 +16,8 @@ export default class Localization {
     readonly autoTranslationSection: Locator;
     readonly autoTranslationToggle: Locator;
     readonly providerDropdown: Locator;
-    readonly mattermostAgentsInactiveNotice: Locator;
-    readonly mattermostAgentsConfigLink: Locator;
+    readonly orluAgentsInactiveNotice: Locator;
+    readonly orluAgentsConfigLink: Locator;
     readonly libreTranslateUrlInput: Locator;
     readonly libreTranslateApiKeyInput: Locator;
     readonly targetLanguagesMultiSelect: Locator;
@@ -31,10 +31,10 @@ export default class Localization {
         this.autoTranslationSection = container.getByTestId('autotranslation-section-header');
         this.autoTranslationToggle = container.getByTestId('autotranslation-section-toggle').locator('button');
         this.providerDropdown = container.getByTestId('Providerdropdown');
-        this.mattermostAgentsInactiveNotice = container.getByText(
+        this.orluAgentsInactiveNotice = container.getByText(
             'LLMs must first be configured in the Agents plugin.',
         );
-        this.mattermostAgentsConfigLink = container.getByRole('link', {name: /Go to Agents plugin config/i});
+        this.orluAgentsConfigLink = container.getByRole('link', {name: /Go to Agents plugin config/i});
         this.libreTranslateUrlInput = container.locator('#URL');
         this.libreTranslateApiKeyInput = container.locator('#APIKey');
         this.targetLanguagesMultiSelect = container.getByTestId('TargetLanguages');

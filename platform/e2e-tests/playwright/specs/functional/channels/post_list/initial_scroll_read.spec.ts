@@ -94,7 +94,7 @@ test.describe('Post list initial scroll in read channel', () => {
             name: 'with multiple pages of image attachments',
             setupPosts: async () => {
                 for (let i = 0; i < 120; i++) {
-                    await userClient.createTestPost(makeTestPost(i), ['mattermost.png']);
+                    await userClient.createTestPost(makeTestPost(i), ['orlu.png']);
                 }
             },
         },
@@ -104,7 +104,7 @@ test.describe('Post list initial scroll in read channel', () => {
                 for (let i = 0; i < 120; i++) {
                     await userClient.createTestPost({
                         channel_id: channel.id,
-                        message: `![test image](${fileServerUrl}/mattermost.png)`,
+                        message: `![test image](${fileServerUrl}/orlu.png)`,
                     });
                 }
             },

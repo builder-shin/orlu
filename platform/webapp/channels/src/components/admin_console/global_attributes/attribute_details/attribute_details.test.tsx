@@ -14,7 +14,7 @@ import {DISPLAY_LABEL_HEADER} from '@orlu/redux/constants/properties';
 
 import ModalController from 'components/modal_controller';
 
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
+import mergeObjects from 'packages/redux/test/merge_objects';
 import {renderWithContext, runPostRenderAct, screen, userEvent, waitFor, within} from 'tests/react_testing_utils';
 
 import AttributeDetails from './attribute_details';

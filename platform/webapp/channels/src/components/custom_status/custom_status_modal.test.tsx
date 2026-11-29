@@ -7,7 +7,7 @@ import type {DeepPartial} from '@orlu/types/utilities';
 
 import {Preferences} from '@orlu/redux/constants';
 
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
+import mergeObjects from 'packages/redux/test/merge_objects';
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
 

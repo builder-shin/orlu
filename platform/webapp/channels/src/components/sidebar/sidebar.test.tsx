@@ -8,7 +8,7 @@ import type {DeepPartial} from '@orlu/types/utilities';
 import {Permissions, Preferences} from '@orlu/redux/constants';
 import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
 
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
+import mergeObjects from 'packages/redux/test/merge_objects';
 import {fireEvent, renderWithContext, screen, waitFor} from 'tests/react_testing_utils';
 import Constants, {ModalIdentifiers} from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';

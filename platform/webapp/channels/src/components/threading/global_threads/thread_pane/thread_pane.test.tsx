@@ -10,7 +10,7 @@ import type {DeepPartial} from '@orlu/types/utilities';
 
 import {setThreadFollow} from '@orlu/redux/actions/threads';
 
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
+import TestHelper from 'packages/redux/test/test_helper';
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 
 import type {GlobalState} from 'types/store';

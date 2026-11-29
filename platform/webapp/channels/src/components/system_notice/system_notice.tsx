@@ -11,7 +11,7 @@ import type {ClientConfig, ClientLicense} from '@orlu/types/config';
 import type {PreferenceType} from '@orlu/types/preferences';
 
 import type {Notice} from 'components/system_notice/types';
-import MattermostLogo from 'components/widgets/icons/mattermost_logo';
+import OrluLogo from 'components/widgets/icons/orlu_logo';
 
 import {Preferences} from 'utils/constants';
 
@@ -125,7 +125,7 @@ export class SystemNotice extends React.PureComponent<Props> {
             );
         }
 
-        const icon = notice.icon || <MattermostLogo/>;
+        const icon = notice.icon || <OrluLogo/>;
 
         return (
             <div

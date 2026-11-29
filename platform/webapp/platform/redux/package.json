@@ -5,7 +5,7 @@
   "keywords": [
     "mattermost"
   ],
-  "homepage": "https://github.com/mattermost/mattermost/tree/master/webapp/platform/mattermost-redux#readme",
+  "homepage": "https://github.com/mattermost/mattermost/tree/master/webapp/platform/redux#readme",
   "license": "MIT",
   "type": "commonjs",
   "files": [
@@ -36,7 +36,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mattermost/mattermost.git",
-    "directory": "webapp/platform/mattermost-redux"
+    "directory": "webapp/platform/redux"
   },
   "dependencies": {
     "@orlu/client": "12.1.0",

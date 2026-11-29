@@ -5,7 +5,7 @@ import {WebSocketTypes} from '@orlu/redux/action_types';
 import {getMissingProfilesByIds, getStatusesByIds} from '@orlu/redux/actions/users';
 import {General} from '@orlu/redux/constants';
 
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
+import mergeObjects from 'packages/redux/test/merge_objects';
 import configureStore from 'tests/test_store';
 
 import {userStartedTyping} from './actions';

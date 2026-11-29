@@ -16,7 +16,7 @@ let user: UserProfile;
 let team: Team;
 let townSquareChannel: ServerChannel;
 
-const filename = 'mattermost-icon_128x128.png';
+const filename = 'orlu-icon_128x128.png';
 const file = getFileFromAsset(filename);
 const blob = getBlobFromAsset(filename);
 

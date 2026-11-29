@@ -1,4 +1,4 @@
-# mattermost-redux
+# @orlu/redux
 
 This package contains a large part of the [Redux](http://redux.js.org) code and some utilities used by [the Mattermost web app](https://github.com/mattermost/mattermost/tree/master/webapp/channels) for usage in Mattermost plugins and other related projects.
 
@@ -7,5 +7,5 @@ This code doesn't strictly follow semantic versioning as it is mostly internal c
 ## Installation
 
 ```sh
-$ npm install mattermost-redux @orlu/types @orlu/client
+$ npm install @orlu/redux @orlu/types @orlu/client
 ```

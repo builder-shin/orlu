@@ -38,7 +38,7 @@ function IntlCapture() {
 
 export default class IntlProvider extends React.PureComponent<Props> {
     componentDidMount() {
-        // Pass localization function back to mattermost-redux
+        // Pass localization function back to @orlu/redux
         setLocalizeFunction(localizeMessage);
 
         this.handleLocaleChange(this.props.locale);

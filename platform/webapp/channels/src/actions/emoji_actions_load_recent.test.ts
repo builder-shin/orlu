@@ -12,7 +12,7 @@ import {Client4} from '@orlu/redux/client';
 
 import * as Actions from 'actions/emoji_actions';
 
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
+import mergeObjects from 'packages/redux/test/merge_objects';
 import mockStore from 'tests/test_store';
 import {Preferences} from 'utils/constants';
 import {EmojiIndicesByAlias} from 'utils/emoji';

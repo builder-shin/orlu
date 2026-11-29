@@ -58,7 +58,7 @@ describe('System Console - Payment Information section', () => {
                     card_brand: '',
                     name: ''},
             }}).as('feedbackResponse');
-        cy.get('.UpgradeMattermostCloud__upgradeButton').click();
+        cy.get('.UpgradeOrluCloud__upgradeButton').click();
         cy.get('button#monthlySubscription').as('paymentFeedbackLink').should('be.visible').should('have.text', 'Looking for other payment options?').click();
         cy.get('.Form-section-title').should('be.visible');
         cy.get('input#wire').should('be.not.checked');

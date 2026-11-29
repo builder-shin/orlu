@@ -103,11 +103,11 @@ test.describe('Post list initial scroll in unread channel', () => {
             name: 'with multiple pages of image attachments',
             setupPosts: async () => {
                 for (let i = 0; i < 80; i++) {
-                    await userClient.createTestPost(makeTestPost(i), ['mattermost.png']);
+                    await userClient.createTestPost(makeTestPost(i), ['orlu.png']);
                 }
 
                 for (let i = 0; i < 80; i++) {
-                    await adminClient.createTestPost(makeTestPost(i), ['mattermost.png']);
+                    await adminClient.createTestPost(makeTestPost(i), ['orlu.png']);
                 }
             },
         },
@@ -117,14 +117,14 @@ test.describe('Post list initial scroll in unread channel', () => {
                 for (let i = 0; i < 80; i++) {
                     await userClient.createTestPost({
                         channel_id: channel.id,
-                        message: `![test image](${fileServerUrl}/mattermost.png)`,
+                        message: `![test image](${fileServerUrl}/orlu.png)`,
                     });
                 }
 
                 for (let i = 0; i < 80; i++) {
                     await adminClient.createTestPost({
                         channel_id: channel.id,
-                        message: `![test image](${fileServerUrl}/mattermost.png)`,
+                        message: `![test image](${fileServerUrl}/orlu.png)`,
                     });
                 }
             },

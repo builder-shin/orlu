@@ -19,7 +19,7 @@ import {
 import {getTeamMemberships, getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
 import {isSyncableSource} from '@orlu/redux/utils/group_utils';
 
-// Re-define these types to ensure that these are typed correctly when mattermost-redux is published
+// Re-define these types to ensure that these are typed correctly when @orlu/redux is published
 export const getMySystemPermissions: (state: GlobalState) => Set<string> = getMySystemPermissionsInternal;
 export const getMySystemRoles: (state: GlobalState) => Set<string> = getMySystemRolesInternal;
 export const getRoles: (state: GlobalState) => Record<string, Role> = getRolesInternal;

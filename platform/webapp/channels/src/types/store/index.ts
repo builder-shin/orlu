@@ -22,7 +22,7 @@ export type GlobalState = BaseGlobalState & {
 };
 
 /**
- * An MMAction is any non-Thunk Redux action accepted by the web app and mattermost-redux.
+ * An MMAction is any non-Thunk Redux action accepted by the web app and @orlu/redux.
  */
 export type MMAction = MMReduxAction;
 

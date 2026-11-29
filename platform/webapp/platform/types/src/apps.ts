@@ -155,7 +155,7 @@ export type MatrixConfig = {
     row_selection?: 'multiple' | 'single';
 };
 
-// This should go in mattermost-redux
+// This should go in @orlu/redux
 export type AppField = {
 
     // Name is the name of the JSON field to use.

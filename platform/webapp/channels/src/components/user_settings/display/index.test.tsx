@@ -4,7 +4,7 @@
 import type {UserProfile} from '@orlu/types/users';
 
 import {getLanguageInfo} from 'i18n/i18n';
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
+import mergeObjects from 'packages/redux/test/merge_objects';
 import {TestHelper} from 'utils/test_helper';
 
 import type {GlobalState} from 'types/store';

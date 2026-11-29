@@ -26,7 +26,7 @@ export const SharedContext = window?.__MATTERMOST_SHARED_CONTEXT__ ?? (
         null as unknown as SharedContextValue,
     )
 );
-SharedContext.displayName = 'MattermostSharedContext';
+SharedContext.displayName = 'OrluSharedContext';
 
 export interface SharedProviderProps extends SharedContextValue {
     children?: React.ReactNode;

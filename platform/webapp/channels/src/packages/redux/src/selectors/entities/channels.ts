@@ -76,7 +76,7 @@ import {getCurrentUserLocale} from './i18n';
 import {isPostPriorityEnabled} from './posts';
 import {getThreadCounts, getThreadCountsIncludingDirect} from './threads';
 
-// Re-define these types to ensure that these are typed correctly when mattermost-redux is published
+// Re-define these types to ensure that these are typed correctly when @orlu/redux is published
 export const getCurrentChannelId: (state: GlobalState) => string = getCurrentChannelIdInternal;
 export const getMyChannelMemberships: (state: GlobalState) => RelationOneToOne<Channel, ChannelMembership> = getMyChannelMembershipsInternal;
 export const getMyCurrentChannelMembership: (state: GlobalState) => ChannelMembership | undefined = getMyCurrentChannelMembershipInternal;
@@ -1001,7 +1001,7 @@ export function canManageChannelJoinRequests(state: GlobalState, channel: Channe
 }
 
 // Memoized list of every discoverable private channel id the current user can
-// review join requests for. Kept in mattermost-redux with granular permission
+// review join requests for. Kept in @orlu/redux with granular permission
 // inputs so it only recomputes when channels or permissions change, rather than
 // on every dispatched action.
 export const getManageableDiscoverableChannelIds: (state: GlobalState) => string[] = createIdsSelector(

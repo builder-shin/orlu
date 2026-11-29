@@ -70,6 +70,6 @@ export {
 };
 
 /**
- * An MMReduxAction is any non-Thunk Redux action accepted by mattermost-redux.
+ * An MMReduxAction is any non-Thunk Redux action accepted by @orlu/redux.
  */
 export type MMReduxAction = AnyAction;

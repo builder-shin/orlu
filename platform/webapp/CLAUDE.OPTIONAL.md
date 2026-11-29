@@ -28,7 +28,7 @@ This is the Mattermost web app codebase, a React-based frontend application for 
 ## Top-Level Directory Map
 
 - `channels/` – Channels workspace. See `channels/CLAUDE.md`.
-  - `src/` – App source with further scoped guides (components, actions, selectors, reducers, store, sass, i18n, tests, utils, types, plugins, packages/mattermost-redux).
+  - `src/` – App source with further scoped guides (components, actions, selectors, reducers, store, sass, i18n, tests, utils, types, plugins, packages/redux).
 - `platform/` – Shared packages (`client`, `components`, `types`, `eslint-plugin`). See `platform/CLAUDE.md` plus sub-guides.
 - `scripts/` – Build/dev automation. See `scripts/CLAUDE.md`.
 - `STYLE_GUIDE.md` – Authoritative style + accessibility + testing reference.
@@ -90,13 +90,13 @@ import Client4 from '../platform/client/src/client4.ts';
 - **Accessibility**: Follow guidance in `STYLE_GUIDE.md` (semantic elements, keyboard support, focus management).
 - **Platform Packages**: Rebuild automatically on `npm install`; re-run if types appear stale.
 - **Adding Dependencies**: Always add dependencies with `npm add <pkg> --workspace=channels` (or the relevant workspace).
-- **Redux State Split**: `state.entities.*` (server data via mattermost-redux) vs `state.views.*` (UI/persisted). Store new server entities in mattermost-redux first.
+- **Redux State Split**: `state.entities.*` (server data via @orlu/redux) vs `state.views.*` (UI/persisted). Store new server entities in @orlu/redux first.
 - **Client4 Returns**: Methods return `{response, headers, data}` – unwrap accordingly in actions.
 
 ## Nested CLAUDE Files
 
 - Channels workspace: `channels/CLAUDE.md`, `channels/src/CLAUDE.md`.
-- Channels source subfolders: `components/`, `actions/`, `selectors/`, `reducers/`, `store/`, `sass/`, `i18n/`, `tests/`, `utils/`, `types/`, `packages/mattermost-redux/`.
+- Channels source subfolders: `components/`, `actions/`, `selectors/`, `reducers/`, `store/`, `sass/`, `i18n/`, `tests/`, `utils/`, `types/`, `packages/redux/`.
 - Platform packages: `platform/CLAUDE.md`, plus `platform/client/`, `platform/components/`, `platform/shared/`, `platform/types/`.
 - Tooling: `scripts/CLAUDE.md`.
 

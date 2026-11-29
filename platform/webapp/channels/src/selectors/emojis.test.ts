@@ -6,7 +6,7 @@ import type {DeepPartial} from '@orlu/types/utilities';
 
 import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
+import mergeObjects from 'packages/redux/test/merge_objects';
 import Constants, {Preferences} from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
 

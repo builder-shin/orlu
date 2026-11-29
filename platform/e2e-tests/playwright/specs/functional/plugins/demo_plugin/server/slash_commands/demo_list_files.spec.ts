@@ -96,7 +96,7 @@ test('should list uploaded files with running total via /list_files command', as
 
     // 5. Upload first batch of 2 files via API
     // (avoids demo plugin's custom attachment menu intercepting the UI)
-    await uploadAndPostFiles(adminClient, createdChannel.id, ['sample_text_file.txt', 'mattermost-icon_128x128.png']);
+    await uploadAndPostFiles(adminClient, createdChannel.id, ['sample_text_file.txt', 'orlu-icon_128x128.png']);
 
     // 6. Send /list_files — expect count of 2 and both file names
     await sendSlashCommand(
@@ -112,11 +112,11 @@ test('should list uploaded files with running total via /list_files command', as
         .filter({hasText: 'Last 2 Files uploaded to this channel'})
         .last();
     await expect(response2).toBeVisible();
-    await expect(response2.getByRole('link', {name: 'mattermost-icon_128x128.png'})).toBeVisible();
+    await expect(response2.getByRole('link', {name: 'orlu-icon_128x128.png'})).toBeVisible();
     await expect(response2.getByRole('link', {name: 'sample_text_file.txt'})).toBeVisible();
 
     // 7. Upload second batch of 2 more files via API
-    await uploadAndPostFiles(adminClient, createdChannel.id, ['mattermost.png', 'archive.zip']);
+    await uploadAndPostFiles(adminClient, createdChannel.id, ['orlu.png', 'archive.zip']);
 
     // 8. Send /list_files — expect count of 4 and all file names
     await sendSlashCommand(
@@ -132,8 +132,8 @@ test('should list uploaded files with running total via /list_files command', as
         .filter({hasText: 'Last 4 Files uploaded to this channel'})
         .last();
     await expect(response4).toBeVisible();
-    await expect(response4.getByRole('link', {name: 'mattermost.png'})).toBeVisible();
+    await expect(response4.getByRole('link', {name: 'orlu.png'})).toBeVisible();
     await expect(response4.getByRole('link', {name: 'archive.zip'})).toBeVisible();
-    await expect(response4.getByRole('link', {name: 'mattermost-icon_128x128.png'})).toBeVisible();
+    await expect(response4.getByRole('link', {name: 'orlu-icon_128x128.png'})).toBeVisible();
     await expect(response4.getByRole('link', {name: 'sample_text_file.txt'})).toBeVisible();
 });

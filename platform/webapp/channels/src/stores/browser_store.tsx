@@ -84,8 +84,8 @@ class BrowserStoreClass {
         return localStorage.getItem(StoragePrefixes.LANDING_PREFERENCE + String(siteUrl));
     }
 
-    setLandingPreferenceToMattermostApp(siteUrl?: string) {
-        localStorage.setItem(StoragePrefixes.LANDING_PREFERENCE + String(siteUrl), LandingPreferenceTypes.MATTERMOSTAPP);
+    setLandingPreferenceToOrluApp(siteUrl?: string) {
+        localStorage.setItem(StoragePrefixes.LANDING_PREFERENCE + String(siteUrl), LandingPreferenceTypes.ORLUAPP);
     }
 
     setLandingPreferenceToBrowser(siteUrl?: string) {

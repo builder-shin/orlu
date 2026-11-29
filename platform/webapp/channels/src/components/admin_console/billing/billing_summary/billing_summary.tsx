@@ -59,14 +59,14 @@ type FreeTrialProps = {
 
 export const FreeTrial = ({daysLeftOnTrial}: FreeTrialProps) => {
     return (
-        <div className='UpgradeMattermostCloud'>
-            <div className='UpgradeMattermostCloud__image'>
+        <div className='UpgradeOrluCloud'>
+            <div className='UpgradeOrluCloud__image'>
                 <UpgradeSvg
                     height={167}
                     width={234}
                 />
             </div>
-            <div className='UpgradeMattermostCloud__title'>
+            <div className='UpgradeOrluCloud__title'>
                 {daysLeftOnTrial > TrialPeriodDays.TRIAL_1_DAY &&
                     <FormattedMessage
                         id='admin.billing.subscription.freeTrial.title'
@@ -80,7 +80,7 @@ export const FreeTrial = ({daysLeftOnTrial}: FreeTrialProps) => {
                     />
                 }
             </div>
-            <div className='UpgradeMattermostCloud__description'>
+            <div className='UpgradeOrluCloud__description'>
                 {daysLeftOnTrial > TrialPeriodDays.TRIAL_WARNING_THRESHOLD &&
                     <FormattedMessage
                         id='admin.billing.subscription.freeTrial.description'

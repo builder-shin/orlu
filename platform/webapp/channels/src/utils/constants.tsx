@@ -515,7 +515,7 @@ export const SelfHostedProducts = {
     ENTERPRISE: 'enterprise',
 };
 
-export const MattermostFeatures = {
+export const OrluFeatures = {
     GUEST_ACCOUNTS: 'mattermost.feature.guest_accounts',
     CUSTOM_USER_GROUPS: 'mattermost.feature.custom_user_groups',
     CREATE_MULTIPLE_TEAMS: 'mattermost.feature.create_multiple_teams',
@@ -784,7 +784,7 @@ export const StoragePrefixes = {
 };
 
 export const LandingPreferenceTypes = {
-    MATTERMOSTAPP: 'mattermostapp',
+    ORLUAPP: 'mattermostapp',
     BROWSER: 'browser',
 };
 

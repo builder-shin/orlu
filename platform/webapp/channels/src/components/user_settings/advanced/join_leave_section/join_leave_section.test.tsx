@@ -8,7 +8,7 @@ import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import JoinLeaveSection from 'components/user_settings/advanced/join_leave_section/join_leave_section';
 
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
+import mergeObjects from 'packages/redux/test/merge_objects';
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 
 import type {GlobalState} from 'types/store';

@@ -5,7 +5,7 @@ playwright-report
 storage_state
 test-results
 results
-.mattermost_data
+.orlu_data
 logs
 .upgrade_baseline.json
 .upgrade_plugin_bundle.tar.gz
