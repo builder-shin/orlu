@@ -1,7 +1,7 @@
 .. _orluctl_config_set:
 
 orluctl config set
-----------------
+------------------
 
 Set config setting
 

@@ -24,7 +24,7 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
-var usage = `Mattermost testing commands to help configure the system
+var usage = `orlu testing commands to help configure the system
 
 	COMMANDS:
 

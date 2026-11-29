@@ -1,7 +1,7 @@
 .. _orluctl_user_reset-password:
 
 orluctl user reset-password
--------------------------
+---------------------------
 
 Send users an email to reset their password
 

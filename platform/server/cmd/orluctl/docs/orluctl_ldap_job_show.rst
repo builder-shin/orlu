@@ -1,7 +1,7 @@
 .. _orluctl_ldap_job_show:
 
 orluctl ldap job show
--------------------
+---------------------
 
 Show LDAP sync job
 

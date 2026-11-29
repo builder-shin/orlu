@@ -1,7 +1,7 @@
 .. _orluctl_compliance-export_cancel:
 
 orluctl compliance-export cancel
-------------------------------
+--------------------------------
 
 Cancel compliance export job
 

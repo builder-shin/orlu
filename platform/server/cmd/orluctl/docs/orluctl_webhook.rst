@@ -1,7 +1,7 @@
 .. _orluctl_webhook:
 
 orluctl webhook
--------------
+---------------
 
 Management of webhooks
 

@@ -1,7 +1,7 @@
 .. _orluctl_license_get:
 
 orluctl license get
------------------
+-------------------
 
 Get the current license.
 

@@ -1,7 +1,7 @@
 .. _orluctl_team_archive:
 
 orluctl team archive
-------------------
+--------------------
 
 Archive teams
 

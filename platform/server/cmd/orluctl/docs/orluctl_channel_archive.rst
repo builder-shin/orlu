@@ -1,7 +1,7 @@
 .. _orluctl_channel_archive:
 
 orluctl channel archive
----------------------
+-----------------------
 
 Archive channels
 

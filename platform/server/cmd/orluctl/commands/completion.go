@@ -32,7 +32,7 @@ func validateArgsWithClient(fn validateArgsFn) func(cmd *cobra.Command, args []s
 	}
 }
 
-type fetcher[T any] func(ctx context.Context, c client.Client, page int, perPage int) ([]T, *model.Response, error) // fetcher calls the Mattermost API to fetch a list of entities T.
+type fetcher[T any] func(ctx context.Context, c client.Client, page int, perPage int) ([]T, *model.Response, error) // fetcher calls the orlu API to fetch a list of entities T.
 type matcher[T any] func(t T) []string                                                                              // matcher returns list of field that are T uses for shell completion.
 
 func fetchAndComplete[T any](f fetcher[T], m matcher[T]) validateArgsFn {

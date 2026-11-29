@@ -1,7 +1,7 @@
 .. _orluctl_user_resetmfa:
 
 orluctl user resetmfa
--------------------
+---------------------
 
 Turn off MFA
 

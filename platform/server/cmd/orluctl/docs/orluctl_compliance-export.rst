@@ -1,7 +1,7 @@
 .. _orluctl_compliance-export:
 
 orluctl compliance-export
------------------------
+-------------------------
 
 Management of compliance exports
 

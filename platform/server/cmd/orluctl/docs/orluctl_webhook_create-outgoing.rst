@@ -1,7 +1,7 @@
 .. _orluctl_webhook_create-outgoing:
 
 orluctl webhook create-outgoing
------------------------------
+-------------------------------
 
 Create outgoing webhook
 

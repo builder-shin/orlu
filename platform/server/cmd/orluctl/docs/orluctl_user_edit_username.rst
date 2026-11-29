@@ -1,7 +1,7 @@
 .. _orluctl_user_edit_username:
 
 orluctl user edit username
-------------------------
+--------------------------
 
 Edit user's username
 

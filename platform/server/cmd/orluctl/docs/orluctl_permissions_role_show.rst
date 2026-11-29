@@ -1,7 +1,7 @@
 .. _orluctl_permissions_role_show:
 
 orluctl permissions role show
----------------------------
+-----------------------------
 
 Show the role information
 

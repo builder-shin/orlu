@@ -1,7 +1,7 @@
 .. _orluctl_health_check:
 
 orluctl health check
-------------------
+--------------------
 
 Report current health findings
 

@@ -1,7 +1,7 @@
 .. _orluctl_system_version:
 
 orluctl system version
---------------------
+----------------------
 
 Prints the remote server version
 
@@ -9,7 +9,7 @@ Synopsis
 ~~~~~~~~
 
 
-Prints the server version of the currently connected Mattermost instance
+Prints the server version of the currently connected orlu instance
 
 ::
 

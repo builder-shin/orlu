@@ -1,7 +1,7 @@
 .. _orluctl_post_list:
 
 orluctl post list
----------------
+-----------------
 
 List posts for a channel
 

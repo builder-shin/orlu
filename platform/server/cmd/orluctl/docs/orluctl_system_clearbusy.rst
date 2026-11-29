@@ -1,7 +1,7 @@
 .. _orluctl_system_clearbusy:
 
 orluctl system clearbusy
-----------------------
+------------------------
 
 Clears the busy state
 

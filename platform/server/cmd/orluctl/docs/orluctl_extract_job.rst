@@ -1,7 +1,7 @@
 .. _orluctl_extract_job:
 
 orluctl extract job
------------------
+-------------------
 
 List and show content extraction jobs
 

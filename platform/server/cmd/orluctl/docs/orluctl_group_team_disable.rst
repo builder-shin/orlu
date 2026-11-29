@@ -1,7 +1,7 @@
 .. _orluctl_group_team_disable:
 
 orluctl group team disable
-------------------------
+--------------------------
 
 Disables group constrains in the specified team
 

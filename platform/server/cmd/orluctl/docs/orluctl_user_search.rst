@@ -1,7 +1,7 @@
 .. _orluctl_user_search:
 
 orluctl user search
------------------
+-------------------
 
 Search for users
 

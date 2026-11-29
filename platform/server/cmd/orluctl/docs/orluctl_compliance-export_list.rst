@@ -1,7 +1,7 @@
 .. _orluctl_compliance-export_list:
 
 orluctl compliance-export list
-----------------------------
+------------------------------
 
 List compliance export jobs, sorted by creation date descending (newest first)
 

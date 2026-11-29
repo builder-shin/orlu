@@ -1,7 +1,7 @@
 .. _orluctl_job_show:
 
 orluctl job show
---------------
+----------------
 
 Show a job
 

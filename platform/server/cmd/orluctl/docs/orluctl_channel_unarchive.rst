@@ -1,7 +1,7 @@
 .. _orluctl_channel_unarchive:
 
 orluctl channel unarchive
------------------------
+-------------------------
 
 Unarchive some channels
 

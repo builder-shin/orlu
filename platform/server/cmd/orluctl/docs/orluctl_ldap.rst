@@ -1,7 +1,7 @@
 .. _orluctl_ldap:
 
 orluctl ldap
-----------
+------------
 
 LDAP related utilities
 

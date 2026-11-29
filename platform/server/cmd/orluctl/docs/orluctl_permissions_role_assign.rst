@@ -1,7 +1,7 @@
 .. _orluctl_permissions_role_assign:
 
 orluctl permissions role assign
------------------------------
+-------------------------------
 
 Assign users to role (EE Only)
 

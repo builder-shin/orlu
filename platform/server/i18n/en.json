@@ -222,7 +222,7 @@
   {
     "id": "api.admin.saml.metadata.app_error",
     "translation": "An error occurred while building Service Provider Metadata.",
-    "description": "Admin console error when generating the Mattermost Service Provider metadata for SAML setup fails; 'Service Provider' is a SAML role term."
+    "description": "Admin console error when generating the orlu Service Provider metadata for SAML setup fails; 'Service Provider' is a SAML role term."
   },
   {
     "id": "api.admin.saml.not_available.app_error",
@@ -307,7 +307,7 @@
   {
     "id": "api.back_to_app",
     "translation": "Back to {{.SiteName}}",
-    "description": "Link label on the mobile login error page that returns the user to the app; {{.SiteName}} is the configured site name (e.g. 'Mattermost')."
+    "description": "Link label on the mobile login error page that returns the user to the app; {{.SiteName}} is the configured site name (e.g. 'orlu')."
   },
   {
     "id": "api.bot.create_disabled",
@@ -317,7 +317,7 @@
   {
     "id": "api.bot.teams_channels.add_message_mobile",
     "translation": "Please add me to teams and channels you want me to interact in. To do this, use the browser or orlu Desktop App.",
-    "description": "Message a bot sends to a mobile user asking to be added to teams and channels; instructs them to use the browser or the Mattermost Desktop App because mobile cannot do it."
+    "description": "Message a bot sends to a mobile user asking to be added to teams and channels; instructs them to use the browser or the orlu Desktop App because mobile cannot do it."
   },
   {
     "id": "api.channel.add_guest.added",
@@ -492,7 +492,7 @@
   {
     "id": "api.channel.create_channel.direct_channel.remote_restricted.app_error",
     "translation": "Cannot create a direct channel with a remote user",
-    "description": "API error when creating a direct message channel with a remote user (from another Mattermost server via shared channels) is not allowed."
+    "description": "API error when creating a direct message channel with a remote user (from another orlu server via shared channels) is not allowed."
   },
   {
     "id": "api.channel.create_channel.direct_channel.team_member.app_error",
@@ -557,7 +557,7 @@
   {
     "id": "api.channel.create_group.remote_restricted.app_error",
     "translation": "Cannot create a group channel with remote users",
-    "description": "API error when creating a group message that includes remote users (from other Mattermost servers via shared channels) is not allowed."
+    "description": "API error when creating a group message that includes remote users (from other orlu servers via shared channels) is not allowed."
   },
   {
     "id": "api.channel.delete_channel.archived",
@@ -957,7 +957,7 @@
   {
     "id": "api.channel.update_channel_member_roles.scheme_role.app_error",
     "translation": "The provided role is managed by a Scheme and therefore cannot be applied directly to a Channel Member.",
-    "description": "API error returned when trying to assign a scheme-managed role directly to a channel member; 'Scheme' is the Mattermost permissions scheme feature."
+    "description": "API error returned when trying to assign a scheme-managed role directly to a channel member; 'Scheme' is the orlu permissions scheme feature."
   },
   {
     "id": "api.channel.update_channel_member_roles.unset_user_scheme.app_error",
@@ -997,12 +997,12 @@
   {
     "id": "api.cloud.app_error",
     "translation": "Internal error during cloud api request.",
-    "description": "Generic error for requests to the Mattermost Cloud billing/subscription API; admin audience."
+    "description": "Generic error for requests to the orlu Cloud billing/subscription API; admin audience."
   },
   {
     "id": "api.cloud.cws_webhook_event_missing_error",
     "translation": "Webhook event was not handled. Either it is missing or it is not valid.",
-    "description": "Error when a webhook sent by the Mattermost customer portal (CWS) has an unknown or missing event type; admin/log audience."
+    "description": "Error when a webhook sent by the orlu customer portal (CWS) has an unknown or missing event type; admin/log audience."
   },
   {
     "id": "api.cloud.license_error",
@@ -1017,17 +1017,17 @@
   {
     "id": "api.cloud.request_error",
     "translation": "Error processing request to CWS.",
-    "description": "Error when a request to CWS (the Mattermost customer web server / customer portal) fails; admin audience."
+    "description": "Error when a request to CWS (the orlu customer web server / customer portal) fails; admin audience."
   },
   {
     "id": "api.cloud.teams_limit_reached.create",
     "translation": "Unable to create team because teams limit has been reached",
-    "description": "API error on Mattermost Cloud when creating a team would exceed the Cloud plan's team limit."
+    "description": "API error on orlu Cloud when creating a team would exceed the Cloud plan's team limit."
   },
   {
     "id": "api.cloud.teams_limit_reached.restore",
     "translation": "Unable to restore team because teams limit has been reached",
-    "description": "API error on Mattermost Cloud when restoring an archived team would exceed the Cloud plan's team limit."
+    "description": "API error on orlu Cloud when restoring an archived team would exceed the Cloud plan's team limit."
   },
   {
     "id": "api.command.admin_only.app_error",
@@ -1560,7 +1560,7 @@
   {
     "id": "api.command_help.success",
     "translation": "orlu is an open source platform for secure communication, collaboration, and orchestration of work across tools and teams.\r\norlu contains two key tools:\r\n\r\n**Channels** - Stay connected with your team via 1:1 and group messaging.\r\n**[Playbooks](/playbooks)** - Build and configure repeatable processes to achieve specific and predictable outcomes.{{if .HelpLink}}\r\n\r\n[View documentation and guides]({{.HelpLink}}){{end}}",
-    "description": "Ephemeral Markdown message posted by the /help slash command describing Mattermost; {{.HelpLink}} is the documentation URL; keep the Markdown links and bold formatting."
+    "description": "Ephemeral Markdown message posted by the /help slash command describing orlu; {{.HelpLink}} is the documentation URL; keep the Markdown links and bold formatting."
   },
   {
     "id": "api.command_invite.channel.app_error",
@@ -1713,7 +1713,7 @@
   {
     "id": "api.command_logout.desc",
     "translation": "Logout of orlu",
-    "description": "Autocomplete description for the /logout slash command, which logs the user out of Mattermost."
+    "description": "Autocomplete description for the /logout slash command, which logs the user out of orlu."
   },
   {
     "id": "api.command_logout.name",
@@ -1913,7 +1913,7 @@
   {
     "id": "api.command_remote.accept.help",
     "translation": "Accept an invitation from an external orlu instance",
-    "description": "Autocomplete help for the 'accept' subcommand of the /secure-connection slash command, used for connecting Mattermost instances (shared channels)."
+    "description": "Autocomplete help for the 'accept' subcommand of the /secure-connection slash command, used for connecting orlu instances (shared channels)."
   },
   {
     "id": "api.command_remote.accept_invitation",
@@ -1928,7 +1928,7 @@
   {
     "id": "api.command_remote.add_remote.error",
     "translation": "Could not add secure connection: {{.Error}}",
-    "description": "Ephemeral error from the /secure-connection slash command; {{.Error}} is the underlying error text; 'secure connection' is a connection between Mattermost instances."
+    "description": "Ephemeral error from the /secure-connection slash command; {{.Error}} is the underlying error text; 'secure connection' is a connection between orlu instances."
   },
   {
     "id": "api.command_remote.cluster_removed",
@@ -1958,7 +1958,7 @@
   {
     "id": "api.command_remote.desc",
     "translation": "Invite secure connections for communication across orlu instances.",
-    "description": "Autocomplete description for the /secure-connection slash command, which manages connections between Mattermost instances for shared channels."
+    "description": "Autocomplete description for the /secure-connection slash command, which manages connections between orlu instances for shared channels."
   },
   {
     "id": "api.command_remote.displayname.help",
@@ -1993,7 +1993,7 @@
   {
     "id": "api.command_remote.invitation.help",
     "translation": "Invitation from secure connection",
-    "description": "Autocomplete help for the invitation argument of the /secure-connection accept subcommand; the invitation is an encrypted string received from another Mattermost instance."
+    "description": "Autocomplete help for the invitation argument of the /secure-connection accept subcommand; the invitation is an encrypted string received from another orlu instance."
   },
   {
     "id": "api.command_remote.invitation.hint",
@@ -2008,7 +2008,7 @@
   {
     "id": "api.command_remote.invite.help",
     "translation": "Invite a secure connection",
-    "description": "Autocomplete help for the 'invite' subcommand of the /secure-connection slash command; 'invite' is a verb, the object is another Mattermost instance."
+    "description": "Autocomplete help for the 'invite' subcommand of the /secure-connection slash command; 'invite' is a verb, the object is another orlu instance."
   },
   {
     "id": "api.command_remote.invite_password.help",
@@ -2043,7 +2043,7 @@
   {
     "id": "api.command_remote.name.help",
     "translation": "Secure connection name",
-    "description": "Help text for the 'name' argument in the /secure-connection slash command autocomplete; a 'secure connection' links two Mattermost servers for shared channels."
+    "description": "Help text for the 'name' argument in the /secure-connection slash command autocomplete; a 'secure connection' links two orlu servers for shared channels."
   },
   {
     "id": "api.command_remote.name.hint",
@@ -2063,17 +2063,17 @@
   {
     "id": "api.command_remote.remote_table_header",
     "translation": "| Secure connection | Display name | Connection ID | Site URL | Default Team | Invite accepted | Online | Last ping | Deleted |",
-    "description": "Markdown table header row for the /secure-connection status output listing connections to other Mattermost instances; keep the pipe separators and column count."
+    "description": "Markdown table header row for the /secure-connection status output listing connections to other orlu instances; keep the pipe separators and column count."
   },
   {
     "id": "api.command_remote.remotes_not_found",
     "translation": "No secure connections found.",
-    "description": "Ephemeral notice from the /secure-connection status subcommand when no connections to other Mattermost instances exist."
+    "description": "Ephemeral notice from the /secure-connection status subcommand when no connections to other orlu instances exist."
   },
   {
     "id": "api.command_remote.remove.help",
     "translation": "Removes a secure connection",
-    "description": "Autocomplete help for the 'remove' subcommand of the /secure-connection slash command, which deletes a connection to another Mattermost instance."
+    "description": "Autocomplete help for the 'remove' subcommand of the /secure-connection slash command, which deletes a connection to another orlu instance."
   },
   {
     "id": "api.command_remote.remove_remote.error",
@@ -2198,7 +2198,7 @@
   {
     "id": "api.command_share.channel_invite.error",
     "translation": "Error inviting `{{.Name}}` to this channel: {{.Error}}",
-    "description": "Ephemeral error when inviting a remote Mattermost instance to a shared channel fails; {{.Name}} is the connection's display name in backticks and {{.Error}} is the underlying error text."
+    "description": "Ephemeral error when inviting a remote orlu instance to a shared channel fails; {{.Name}} is the connection's display name in backticks and {{.Error}} is the underlying error text."
   },
   {
     "id": "api.command_share.channel_invite_not_home.error",
@@ -2218,12 +2218,12 @@
   {
     "id": "api.command_share.channel_shared",
     "translation": "This channel is now shared.",
-    "description": "Ephemeral confirmation after the /share-channel slash command makes the current channel shared with other Mattermost instances."
+    "description": "Ephemeral confirmation after the /share-channel slash command makes the current channel shared with other orlu instances."
   },
   {
     "id": "api.command_share.channel_status.help",
     "translation": "Displays status for this shared channel",
-    "description": "Autocomplete help for the 'status' subcommand of the /share-channel slash command; 'shared channel' is a channel shared across Mattermost instances."
+    "description": "Autocomplete help for the 'status' subcommand of the /share-channel slash command; 'shared channel' is a channel shared across orlu instances."
   },
   {
     "id": "api.command_share.channel_status_id",
@@ -2243,12 +2243,12 @@
   {
     "id": "api.command_share.desc",
     "translation": "Shares the current channel with an external orlu instance.",
-    "description": "Autocomplete description for the /share-channel slash command; 'shares' is a verb, sharing the channel with another Mattermost instance."
+    "description": "Autocomplete description for the /share-channel slash command; 'shares' is a verb, sharing the channel with another orlu instance."
   },
   {
     "id": "api.command_share.fetch_remote.error",
     "translation": "Error fetching secure connections: {{.Error}}",
-    "description": "Ephemeral error when the /share-channel slash command cannot fetch the list of secure connections (connected Mattermost instances); {{.Error}} is the underlying error text."
+    "description": "Ephemeral error when the /share-channel slash command cannot fetch the list of secure connections (connected orlu instances); {{.Error}} is the underlying error text."
   },
   {
     "id": "api.command_share.fetch_remote_status.error",
@@ -2273,12 +2273,12 @@
   {
     "id": "api.command_share.invite_remote.help",
     "translation": "Invites an external orlu instance to the current shared channel",
-    "description": "Autocomplete help for the 'invite' subcommand of the /share-channel slash command; 'invites' is a verb, inviting another Mattermost instance to the shared channel."
+    "description": "Autocomplete help for the 'invite' subcommand of the /share-channel slash command; 'invites' is a verb, inviting another orlu instance to the shared channel."
   },
   {
     "id": "api.command_share.invite_remote_to_channel.error",
     "translation": "Cannot invite remote to channel: {{.Error}}",
-    "description": "Ephemeral error from the /share-channel invite subcommand; 'remote' is a connected Mattermost instance and {{.Error}} is the underlying error text."
+    "description": "Ephemeral error from the /share-channel invite subcommand; 'remote' is a connected orlu instance and {{.Error}} is the underlying error text."
   },
   {
     "id": "api.command_share.missing_action",
@@ -2288,7 +2288,7 @@
   {
     "id": "api.command_share.must_specify_valid_remote",
     "translation": "Must specify a valid secure connection ID to invite.",
-    "description": "Ephemeral error when the /share-channel invite subcommand is given an invalid secure connection (remote Mattermost instance) ID."
+    "description": "Ephemeral error when the /share-channel invite subcommand is given an invalid secure connection (remote orlu instance) ID."
   },
   {
     "id": "api.command_share.name",
@@ -2298,7 +2298,7 @@
   {
     "id": "api.command_share.no_remote_invited",
     "translation": "No secure connections have been invited to this channel.",
-    "description": "Ephemeral notice from the /share-channel status subcommand when no secure connections (remote Mattermost instances) have been invited to the channel."
+    "description": "Ephemeral notice from the /share-channel status subcommand when no secure connections (remote orlu instances) have been invited to the channel."
   },
   {
     "id": "api.command_share.not_shared_channel_unshare",
@@ -2313,7 +2313,7 @@
   {
     "id": "api.command_share.remote_already_invited",
     "translation": "The secure connection has already been invited.",
-    "description": "Ephemeral notice when the /share-channel invite subcommand targets a secure connection (remote Mattermost instance) that was already invited to the channel."
+    "description": "Ephemeral notice when the /share-channel invite subcommand targets a secure connection (remote orlu instance) that was already invited to the channel."
   },
   {
     "id": "api.command_share.remote_id.help",
@@ -2333,7 +2333,7 @@
   {
     "id": "api.command_share.remote_table_header",
     "translation": "| Secure connection | Site URL | Read only | Invite accepted | Online | Last sync |",
-    "description": "Markdown table header row for the /share-channel status output listing remote Mattermost instances the channel is shared with; keep the pipe separators and column count."
+    "description": "Markdown table header row for the /share-channel status output listing remote orlu instances the channel is shared with; keep the pipe separators and column count."
   },
   {
     "id": "api.command_share.remote_uninvited",
@@ -2378,7 +2378,7 @@
   {
     "id": "api.command_share.uninvite_remote.help",
     "translation": "Uninvites a secure connection from this shared channel",
-    "description": "Autocomplete help for the 'uninvite' subcommand of the /share-channel slash command; 'uninvites' means revokes a remote Mattermost instance's invitation to the channel."
+    "description": "Autocomplete help for the 'uninvite' subcommand of the /share-channel slash command; 'uninvites' means revokes a remote orlu instance's invitation to the channel."
   },
   {
     "id": "api.command_share.uninvite_remote_id.help",
@@ -2623,7 +2623,7 @@
   {
     "id": "api.context.remote_id_mismatch.app_error",
     "translation": "Secure connection ID mismatch.",
-    "description": "API error when the remote cluster ID in a request does not match the expected secure connection; 'secure connection' is the shared-channels connection between Mattermost servers."
+    "description": "API error when the remote cluster ID in a request does not match the expected secure connection; 'secure connection' is the shared-channels connection between orlu servers."
   },
   {
     "id": "api.context.remote_id_missing.app_error",
@@ -2833,12 +2833,12 @@
   {
     "id": "api.email_batching.send_batched_email_notification.button",
     "translation": "Open orlu",
-    "description": "Main button label in the batched notification email; opens the Mattermost site."
+    "description": "Main button label in the batched notification email; opens the orlu site."
   },
   {
     "id": "api.email_batching.send_batched_email_notification.messageButton",
     "translation": "View this message",
-    "description": "Per-message button label in the batched notification email; opens that specific message in Mattermost."
+    "description": "Per-message button label in the batched notification email; opens that specific message in orlu."
   },
   {
     "id": "api.email_batching.send_batched_email_notification.subTitle",
@@ -3001,7 +3001,7 @@
   {
     "id": "api.file.cloud_upload.app_error",
     "translation": "Uploading via mmctl to a Cloud instance is not supported.",
-    "description": "API error when an mmctl import upload targets a Mattermost Cloud instance, which is unsupported; the URL is a documentation link and 'mmctl' is the CLI tool name."
+    "description": "API error when an mmctl import upload targets a orlu Cloud instance, which is unsupported; the URL is a documentation link and 'mmctl' is the CLI tool name."
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -3431,7 +3431,7 @@
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
     "translation": "You must accept the orlu Software Evaluation Agreement and Privacy Policy to request a license.",
-    "description": "API error when a system admin requests a trial license without checking the agreement checkbox; 'Mattermost Software Evaluation Agreement' and 'Privacy Policy' are document titles."
+    "description": "API error when a system admin requests a trial license without checking the agreement checkbox; 'orlu Software Evaluation Agreement' and 'Privacy Policy' are document titles."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -3446,12 +3446,12 @@
   {
     "id": "api.license.request_trial_license.app_error",
     "translation": "Unable to get a trial license.",
-    "description": "Error shown to admins when requesting a trial license from Mattermost's servers fails; the support email address should be kept."
+    "description": "Error shown to admins when requesting a trial license from orlu's servers fails; the support email address should be kept."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
     "translation": "Feature requires an upgrade to Enterprise Edition.",
-    "description": "API error when a feature requires Enterprise Edition; 'Enterprise Edition' is a Mattermost product tier name."
+    "description": "API error when a feature requires Enterprise Edition; 'Enterprise Edition' is a orlu product tier name."
   },
   {
     "id": "api.license_error",
@@ -3476,7 +3476,7 @@
   {
     "id": "api.no_license",
     "translation": "E10 or E20 license required to use this endpoint.",
-    "description": "API error when an endpoint requires a paid license; 'E10' and 'E20' are legacy Mattermost license tier names."
+    "description": "API error when an endpoint requires a paid license; 'E10' and 'E20' are legacy orlu license tier names."
   },
   {
     "id": "api.oauth.allow_oauth.pkce_required_public.app_error",
@@ -3957,7 +3957,7 @@
   {
     "id": "api.post.reveal_post.disabled.app_error",
     "translation": "Burn-on-read feature is not enabled or requires an Enterprise Advanced license.",
-    "description": "API error when a user tries to reveal a burn-on-read message but the feature is off or unlicensed; 'Enterprise Advanced' is a Mattermost license tier name."
+    "description": "API error when a user tries to reveal a burn-on-read message but the feature is off or unlicensed; 'Enterprise Advanced' is a orlu license tier name."
   },
   {
     "id": "api.post.reveal_post.invalid_request.app_error",
@@ -4087,7 +4087,7 @@
   {
     "id": "api.property.channel_attributes.license.app_error",
     "translation": "Channel attributes require an Enterprise Advanced license.",
-    "description": "API error when managing channel attribute fields (custom fields defined for channels by admins) on a server without the required license. 'Enterprise Advanced' is a Mattermost license tier name; keep it in English."
+    "description": "API error when managing channel attribute fields (custom fields defined for channels by admins) on a server without the required license. 'Enterprise Advanced' is a orlu license tier name; keep it in English."
   },
   {
     "id": "api.property.session_attributes.license.app_error",
@@ -4347,7 +4347,7 @@
   {
     "id": "api.remote_cluster.accept_invitation_error",
     "translation": "Could not accept the remote cluster invitation",
-    "description": "API error when accepting an invitation to connect with another Mattermost server (remote cluster) fails."
+    "description": "API error when accepting an invitation to connect with another orlu server (remote cluster) fails."
   },
   {
     "id": "api.remote_cluster.base64_decode_error",
@@ -4357,17 +4357,17 @@
   {
     "id": "api.remote_cluster.cluster_not_deleted",
     "translation": "Remote cluster has not been deleted",
-    "description": "API error when a request to delete a remote cluster (secure connection to another Mattermost server) did not remove it."
+    "description": "API error when a request to delete a remote cluster (secure connection to another orlu server) did not remove it."
   },
   {
     "id": "api.remote_cluster.create_invite_error",
     "translation": "Could not create remote cluster invite",
-    "description": "API error shown to an admin when generating an invite for connecting another Mattermost server (remote cluster / Connected Workspaces) fails."
+    "description": "API error shown to an admin when generating an invite for connecting another orlu server (remote cluster / Connected Workspaces) fails."
   },
   {
     "id": "api.remote_cluster.delete.app_error",
     "translation": "We encountered an error deleting the secure connection.",
-    "description": "API error shown to an admin when deleting a secure connection (a link to a remote Mattermost server) fails."
+    "description": "API error shown to an admin when deleting a secure connection (a link to a remote orlu server) fails."
   },
   {
     "id": "api.remote_cluster.encrypt_invite_error",
@@ -4382,12 +4382,12 @@
   {
     "id": "api.remote_cluster.get.app_error",
     "translation": "We encountered an error retrieving a secure connection.",
-    "description": "API error shown to an admin when fetching a secure connection (remote Mattermost server link) fails."
+    "description": "API error shown to an admin when fetching a secure connection (remote orlu server link) fails."
   },
   {
     "id": "api.remote_cluster.get.not_found",
     "translation": "Remote Cluster not found",
-    "description": "API error shown when the requested remote cluster (connected Mattermost server) does not exist; 'Remote Cluster' is the feature term."
+    "description": "API error shown when the requested remote cluster (connected orlu server) does not exist; 'Remote Cluster' is the feature term."
   },
   {
     "id": "api.remote_cluster.import_not_allowed.app_error",
@@ -4397,7 +4397,7 @@
   {
     "id": "api.remote_cluster.invalid_id.app_error",
     "translation": "Invalid id.",
-    "description": "API error when a remote cluster (shared-channels secure connection between Mattermost servers) record has a malformed ID."
+    "description": "API error when a remote cluster (shared-channels secure connection between orlu servers) record has a malformed ID."
   },
   {
     "id": "api.remote_cluster.invalid_topic.app_error",
@@ -4412,7 +4412,7 @@
   {
     "id": "api.remote_cluster.save.app_error",
     "translation": "We encountered an error saving the secure connection.",
-    "description": "API error shown to an admin when creating/saving a secure connection to a remote Mattermost server fails."
+    "description": "API error shown to an admin when creating/saving a secure connection to a remote orlu server fails."
   },
   {
     "id": "api.remote_cluster.save_not_unique.app_error",
@@ -4427,7 +4427,7 @@
   {
     "id": "api.remote_cluster.update.app_error",
     "translation": "We encountered an error updating the secure connection.",
-    "description": "API error shown to an admin when updating a secure connection (remote Mattermost server link) fails."
+    "description": "API error shown to an admin when updating a secure connection (remote orlu server link) fails."
   },
   {
     "id": "api.remote_cluster.update_not_unique.app_error",
@@ -4492,17 +4492,17 @@
   {
     "id": "api.server.cws.disabled",
     "translation": "Interactions with the orlu Customer Portal have been disabled by the system admin.",
-    "description": "API error when connections to the Mattermost Customer Portal are turned off by the system admin."
+    "description": "API error when connections to the orlu Customer Portal are turned off by the system admin."
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
     "translation": "Service only available in orlu Enterprise edition",
-    "description": "API error when a customer-portal-related endpoint is called on a server that is not Mattermost Enterprise edition; 'Mattermost Enterprise' is a product name."
+    "description": "API error when a customer-portal-related endpoint is called on a server that is not orlu Enterprise edition; 'orlu Enterprise' is a product name."
   },
   {
     "id": "api.server.hosted_signup_unavailable.error",
     "translation": "Portal unavailable for self-hosted signup.",
-    "description": "API error when the Mattermost customer portal cannot be reached during self-hosted license signup; 'Portal' is the customer portal; admin audience."
+    "description": "API error when the orlu customer portal cannot be reached during self-hosted license signup; 'Portal' is the customer portal; admin audience."
   },
   {
     "id": "api.server.license_up_for_renewal.error_sending_email",
@@ -4537,22 +4537,22 @@
   {
     "id": "api.shared_channel.get_shared_channel_remotes_error",
     "translation": "Could not fetch shared channel remotes",
-    "description": "API error when listing the remote servers a shared channel is shared with fails; 'remotes' are connected Mattermost servers."
+    "description": "API error when listing the remote servers a shared channel is shared with fails; 'remotes' are connected orlu servers."
   },
   {
     "id": "api.shared_channel.has_remote_error",
     "translation": "Could not determine if channel is shared with the remote",
-    "description": "API error when the server cannot determine whether a channel is already shared with a specific remote (connected Mattermost server)."
+    "description": "API error when the server cannot determine whether a channel is already shared with a specific remote (connected orlu server)."
   },
   {
     "id": "api.shared_channel.invite_remote_to_channel_error",
     "translation": "Could not invite remote to channel.",
-    "description": "API error when inviting a remote (connected Mattermost server) to participate in a shared channel fails."
+    "description": "API error when inviting a remote (connected orlu server) to participate in a shared channel fails."
   },
   {
     "id": "api.shared_channel.uninvite_remote_to_channel_error",
     "translation": "Could not uninvite remote from channel.",
-    "description": "API error when removing a remote (connected Mattermost server) from a shared channel fails; 'uninvite' means revoking the share."
+    "description": "API error when removing a remote (connected orlu server) from a shared channel fails; 'uninvite' means revoking the share."
   },
   {
     "id": "api.status.user_not_found.app_error",
@@ -4577,7 +4577,7 @@
   {
     "id": "api.system.update_notices.clear_failed",
     "translation": "Clearing old product notices failed",
-    "description": "Internal/log error when purging outdated in-product notices fails; 'product notices' are announcement banners fetched from Mattermost."
+    "description": "Internal/log error when purging outdated in-product notices fails; 'product notices' are announcement banners fetched from orlu."
   },
   {
     "id": "api.system.update_notices.fetch_failed",
@@ -4977,12 +4977,12 @@
   {
     "id": "api.templates.cloud_welcome_email.button",
     "translation": "Open orlu",
-    "description": "Call-to-action button label in the Cloud welcome email that opens the user's new Mattermost workspace."
+    "description": "Call-to-action button label in the Cloud welcome email that opens the user's new orlu workspace."
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
     "translation": "Download the orlu App",
-    "description": "Section heading in the Cloud welcome email prompting the user to download the Mattermost desktop/mobile apps."
+    "description": "Section heading in the Cloud welcome email prompting the user to download the orlu desktop/mobile apps."
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -4992,7 +4992,7 @@
   {
     "id": "api.templates.cloud_welcome_email.info2",
     "translation": "Make sure to save or bookmark your link for future use.",
-    "description": "Body line in the Mattermost Cloud welcome email reminding the new workspace owner to keep their workspace URL."
+    "description": "Body line in the orlu Cloud welcome email reminding the new workspace owner to keep their workspace URL."
   },
   {
     "id": "api.templates.cloud_welcome_email.invite_info",
@@ -5027,7 +5027,7 @@
   {
     "id": "api.templates.cloud_welcome_email.subject",
     "translation": "Congratulations!",
-    "description": "Subject line of the welcome email sent when a new Mattermost Cloud workspace is created."
+    "description": "Subject line of the welcome email sent when a new orlu Cloud workspace is created."
   },
   {
     "id": "api.templates.cloud_welcome_email.subtitle",
@@ -5047,12 +5047,12 @@
   {
     "id": "api.templates.deactivate_body.info",
     "translation": "You deactivated your account on {{ .SiteURL }}.",
-    "description": "Body text of the email confirming the user deactivated their own account; {{ .SiteURL }} is the Mattermost server URL."
+    "description": "Body text of the email confirming the user deactivated their own account; {{ .SiteURL }} is the orlu server URL."
   },
   {
     "id": "api.templates.deactivate_body.title",
     "translation": "Your account has been deactivated at {{ .ServerURL }}",
-    "description": "Heading of the account-deactivation confirmation email; {{ .ServerURL }} is the Mattermost server address."
+    "description": "Heading of the account-deactivation confirmation email; {{ .ServerURL }} is the orlu server address."
   },
   {
     "id": "api.templates.deactivate_body.warning",
@@ -5107,7 +5107,7 @@
   {
     "id": "api.templates.email_footer_v2",
     "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303",
-    "description": "Legal footer at the bottom of Mattermost emails; {{.CurrentYear}} is the current year in the copyright range, and the company address should remain unchanged."
+    "description": "Legal footer at the bottom of orlu emails; {{.CurrentYear}} is the current year in the copyright range, and the company address should remain unchanged."
   },
   {
     "id": "api.templates.email_info1",
@@ -5122,7 +5122,7 @@
   {
     "id": "api.templates.email_info3",
     "translation": "The {{.SiteName}} Team",
-    "description": "Email footer signature line naming the sender; {{.SiteName}} is the site name (e.g. 'The Mattermost Team')."
+    "description": "Email footer signature line naming the sender; {{.SiteName}} is the site name (e.g. 'The orlu Team')."
   },
   {
     "id": "api.templates.email_organization",
@@ -5167,7 +5167,7 @@
   {
     "id": "api.templates.invite_body.button",
     "translation": "Join now",
-    "description": "Button label in the team invitation email that accepts the invite and opens Mattermost."
+    "description": "Button label in the team invitation email that accepts the invite and opens orlu."
   },
   {
     "id": "api.templates.invite_body.subTitle",
@@ -5187,17 +5187,17 @@
   {
     "id": "api.templates.invite_body_footer.info",
     "translation": "orlu is a flexible, open source messaging platform that enables secure team collaboration.",
-    "description": "Footer paragraph in invitation emails briefly describing what Mattermost is, for recipients unfamiliar with the product."
+    "description": "Footer paragraph in invitation emails briefly describing what orlu is, for recipients unfamiliar with the product."
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
     "translation": "Learn more",
-    "description": "Link text in the invitation email footer pointing to more information about Mattermost."
+    "description": "Link text in the invitation email footer pointing to more information about orlu."
   },
   {
     "id": "api.templates.invite_body_footer.title",
     "translation": "What is orlu?",
-    "description": "Footer heading in invitation emails, above the short description of Mattermost."
+    "description": "Footer heading in invitation emails, above the short description of orlu."
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -5257,7 +5257,7 @@
   {
     "id": "api.templates.ip_filters_changed_footer.contact_support",
     "translation": "Contact support",
-    "description": "Link/button text in the IP-filtering-change email footer for contacting Mattermost support."
+    "description": "Link/button text in the IP-filtering-change email footer for contacting orlu support."
   },
   {
     "id": "api.templates.ip_filters_changed_footer.log_in_to_customer_portal",
@@ -5277,7 +5277,7 @@
   {
     "id": "api.templates.license_need_help.info",
     "translation": "Contact your system administrator for help with plans and renewal options.",
-    "description": "Help paragraph in license expiry/renewal emails sent to admins; contains an HTML <a> link to Mattermost sales that must be preserved."
+    "description": "Help paragraph in license expiry/renewal emails sent to admins; contains an HTML <a> link to orlu sales that must be preserved."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -5287,7 +5287,7 @@
   {
     "id": "api.templates.license_up_for_renewal_contact_sales",
     "translation": "Contact sales",
-    "description": "Button label in the license renewal reminder email, linking to Mattermost sales."
+    "description": "Button label in the license renewal reminder email, linking to orlu sales."
   },
   {
     "id": "api.templates.license_up_for_renewal_subject",
@@ -5302,7 +5302,7 @@
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
     "translation": "Renew soon to ensure your team can keep enjoying these benefits.",
-    "description": "Second subtitle paragraph in the email sent to admins when their Mattermost license is approaching its renewal date."
+    "description": "Second subtitle paragraph in the email sent to admins when their orlu license is approaching its renewal date."
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
@@ -5352,7 +5352,7 @@
   {
     "id": "api.templates.post_body.button",
     "translation": "Reply in orlu",
-    "description": "Button label in message notification emails; clicking opens the message in Mattermost. 'Reply' is a verb."
+    "description": "Button label in message notification emails; clicking opens the message in orlu. 'Reply' is a verb."
   },
   {
     "id": "api.templates.questions_footer.info",
@@ -5367,7 +5367,7 @@
   {
     "id": "api.templates.remove_expired_license.body.heading",
     "translation": "Your orlu license has expired",
-    "description": "Heading of the email telling admins that the server's Mattermost license has expired."
+    "description": "Heading of the email telling admins that the server's orlu license has expired."
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -5597,22 +5597,22 @@
   {
     "id": "api.upgrade_to_enterprise.generic_error.app_error",
     "translation": "orlu was unable to upgrade to Enterprise Edition.",
-    "description": "Generic API error when the in-product upgrade to Mattermost Enterprise Edition fails; admin-facing."
+    "description": "Generic API error when the in-product upgrade to orlu Enterprise Edition fails; admin-facing."
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "orlu was unable to upgrade to Enterprise Edition. The orlu system user {{.MattermostUsername}} does not have write access to the necessary binary file. A system administrator can update the file permissions by executing the following command on the server where orlu is installed:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nAfter changing the file permissions, try to upgrade orlu again. When you have upgraded and restarted, remember to restore the original binary file permissions:\n\n```\nchmod -w \"{{.Path}}\"\n```",
-    "description": "Long admin-facing error for the in-product Enterprise upgrade when the server binary is not writable; {{.MattermostUsername}} is the OS account running Mattermost, {{.Path}} is the binary file path, and the fenced blocks contain literal shell commands that must not be translated."
+    "translation": "orlu was unable to upgrade to Enterprise Edition. The orlu system user {{.OrluUsername}} does not have write access to the necessary binary file. A system administrator can update the file permissions by executing the following command on the server where orlu is installed:\n\n```\nchmod +w \"{{.Path}}\"\n```\n\nAfter changing the file permissions, try to upgrade orlu again. When you have upgraded and restarted, remember to restore the original binary file permissions:\n\n```\nchmod -w \"{{.Path}}\"\n```",
+    "description": "Long admin-facing error for the in-product Enterprise upgrade when the server binary is not writable; {{.OrluUsername}} is the OS account running orlu, {{.Path}} is the binary file path, and the fenced blocks contain literal shell commands that must not be translated."
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "orlu was unable to upgrade to Enterprise Edition. The orlu system user {{.MattermostUsername}} does not have write access to the necessary binary file. A system administrator can update the file permissions by executing the following command on the server where orlu is installed:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nAfter changing the file permissions, try to upgrade orlu again. When you have upgraded and restarted, remember to restore the original binary file permissions:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```",
-    "description": "Long admin-facing error for the in-product Enterprise upgrade when both file owner and permissions block writing the binary; {{.MattermostUsername}} and {{.FileUsername}} are OS account names, {{.Path}} is the binary path, and the fenced shell commands must not be translated."
+    "translation": "orlu was unable to upgrade to Enterprise Edition. The orlu system user {{.OrluUsername}} does not have write access to the necessary binary file. A system administrator can update the file permissions by executing the following command on the server where orlu is installed:\n\n```\nchown {{.OrluUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\nAfter changing the file permissions, try to upgrade orlu again. When you have upgraded and restarted, remember to restore the original binary file permissions:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```",
+    "description": "Long admin-facing error for the in-product Enterprise upgrade when both file owner and permissions block writing the binary; {{.OrluUsername}} and {{.FileUsername}} are OS account names, {{.Path}} is the binary path, and the fenced shell commands must not be translated."
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "orlu was unable to upgrade to Enterprise Edition. The orlu system user {{.MattermostUsername}} does not have write access to the necessary binary file. A system administrator can update the file permissions by executing the following command on the server where orlu is installed:\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\nAfter changing the file permissions, try to upgrade orlu again. When you have upgraded and restarted, remember to restore the original binary file permissions:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```",
-    "description": "Long admin-facing error for the in-product Enterprise upgrade when the binary file is owned by a different OS user; {{.MattermostUsername}} and {{.FileUsername}} are OS account names, {{.Path}} is the binary path, and the fenced shell commands must not be translated."
+    "translation": "orlu was unable to upgrade to Enterprise Edition. The orlu system user {{.OrluUsername}} does not have write access to the necessary binary file. A system administrator can update the file permissions by executing the following command on the server where orlu is installed:\n\n```\nchown {{.OrluUsername}} \"{{.Path}}\"\n```\n\nAfter changing the file permissions, try to upgrade orlu again. When you have upgraded and restarted, remember to restore the original binary file permissions:\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```",
+    "description": "Long admin-facing error for the in-product Enterprise upgrade when the binary file is owned by a different OS user; {{.OrluUsername}} and {{.FileUsername}} are OS account names, {{.Path}} is the binary path, and the fenced shell commands must not be translated."
   },
   {
     "id": "api.upgrade_to_enterprise.system_not_supported.app_error",
@@ -5632,7 +5632,7 @@
   {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
     "translation": "Failed to upload file. Upload channel is not shared with remote.",
-    "description": "API error when a remote Mattermost instance tries to upload a file into a channel that is not shared with it; 'remote' is the other instance."
+    "description": "API error when a remote orlu instance tries to upload a file into a channel that is not shared with it; 'remote' is the other instance."
   },
   {
     "id": "api.upload.create.upload_too_large.app_error",
@@ -5647,7 +5647,7 @@
   {
     "id": "api.upload.invalid_type_for_shared_channel.app_error",
     "translation": "Failed to upload file. Upload channel is not shared with remote.",
-    "description": "API error when a file upload from a remote Mattermost instance has an upload type not allowed for shared channels."
+    "description": "API error when a file upload from a remote orlu instance has an upload type not allowed for shared channels."
   },
   {
     "id": "api.upload.upload_data.invalid_content_length",
@@ -5797,7 +5797,7 @@
   {
     "id": "api.user.create_oauth_user.create.app_error",
     "translation": "Could not create user out of {{.Service}} user object.",
-    "description": "API error when the server cannot build a Mattermost account from the SSO provider's user data; {{.Service}} is the provider name (e.g. GitLab, Google)."
+    "description": "API error when the server cannot build a orlu account from the SSO provider's user data; {{.Service}} is the provider name (e.g. GitLab, Google)."
   },
   {
     "id": "api.user.create_password_token.error",
@@ -6082,7 +6082,7 @@
   {
     "id": "api.user.login.remote_users.login.error",
     "translation": "Login failed because remote users are not allowed to log in.",
-    "description": "Login error when a remote user (an account synchronized from another Mattermost server via shared channels) tries to log in locally."
+    "description": "Login error when a remote user (an account synchronized from another orlu server via shared channels) tries to log in locally."
   },
   {
     "id": "api.user.login.use_auth_service.app_error",
@@ -6092,7 +6092,7 @@
   {
     "id": "api.user.login_by_cws.invalid_token.app_error",
     "translation": "CWS token is not valid",
-    "description": "Login error when the one-time token from the Customer Web Server (Mattermost cloud portal) is invalid; 'CWS' is that portal's name."
+    "description": "Login error when the one-time token from the Customer Web Server (orlu cloud portal) is invalid; 'CWS' is that portal's name."
   },
   {
     "id": "api.user.login_by_intune.account_locked.app_error",
@@ -6132,7 +6132,7 @@
   {
     "id": "api.user.login_cws.license.error",
     "translation": "CWS login is forbidden.",
-    "description": "Login error when a Customer Web Server (CWS) portal login is attempted where it is not permitted; 'CWS' is the Mattermost customer portal."
+    "description": "Login error when a Customer Web Server (CWS) portal login is attempted where it is not permitted; 'CWS' is the orlu customer portal."
   },
   {
     "id": "api.user.login_ldap.not_available.app_error",
@@ -6222,7 +6222,7 @@
   {
     "id": "api.user.reset_password.sso.app_error",
     "translation": "Unable to reset password for SSO accounts.",
-    "description": "API error when a password reset is attempted for an account that signs in via SSO and therefore has no Mattermost password."
+    "description": "API error when a password reset is attempted for an account that signs in via SSO and therefore has no orlu password."
   },
   {
     "id": "api.user.reset_password.token_parse.error",
@@ -6257,7 +6257,7 @@
   {
     "id": "api.user.send_cloud_welcome_email.error",
     "translation": "Failed to send cloud welcome email",
-    "description": "Error when sending the welcome email to a new Mattermost Cloud workspace user fails; admin/log audience."
+    "description": "Error when sending the welcome email to a new orlu Cloud workspace user fails; admin/log audience."
   },
   {
     "id": "api.user.send_deactivate_email_and_forget.failed.error",
@@ -6282,7 +6282,7 @@
   {
     "id": "api.user.send_password_reset.sso.app_error",
     "translation": "Unable to reset password for SSO accounts.",
-    "description": "API error when a password reset is requested for an account that signs in via SSO and has no Mattermost password."
+    "description": "API error when a password reset is requested for an account that signs in via SSO and has no orlu password."
   },
   {
     "id": "api.user.send_sign_in_change_email_and_forget.error",
@@ -6702,7 +6702,7 @@
   {
     "id": "app.admin.test_site_url.failure",
     "translation": "This is not a valid live URL",
-    "description": "API error in the System Console when the Site URL being tested does not respond as a live Mattermost URL; admin-facing."
+    "description": "API error in the System Console when the Site URL being tested does not respond as a live orlu URL; admin-facing."
   },
   {
     "id": "app.analytics.getanalytics.internal_error",
@@ -6792,7 +6792,7 @@
   {
     "id": "app.bot.update_bot_active.protected_bot.app_error",
     "translation": "Cannot disable a system-owned bot.",
-    "description": "API error (403) shown to a system admin who tries to deactivate a bot account that Mattermost itself owns and manages (for example a built-in system bot), which is not permitted."
+    "description": "API error (403) shown to a system admin who tries to deactivate a bot account that orlu itself owns and manages (for example a built-in system bot), which is not permitted."
   },
   {
     "id": "app.burn_post.not_burn_on_read.app_error",
@@ -6927,7 +6927,7 @@
   {
     "id": "app.channel.create_channel.spaces_not_enabled.app_error",
     "translation": "The Docs feature is not enabled.",
-    "description": "API error returned when creating a Space channel while the Docs feature is turned off; 'Docs' is the Mattermost feature name."
+    "description": "API error returned when creating a Space channel while the Docs feature is turned off; 'Docs' is the orlu feature name."
   },
   {
     "id": "app.channel.create_direct_channel.internal_error",
@@ -7612,12 +7612,12 @@
   {
     "id": "app.data_spillage.exposure.column.user_id",
     "translation": "User ID",
-    "description": "Column header in the post exposure report CSV holding the user's internal Mattermost ID. Keep it short; \"ID\" is an identifier, not a document."
+    "description": "Column header in the post exposure report CSV holding the user's internal orlu ID. Keep it short; \"ID\" is an identifier, not a document."
   },
   {
     "id": "app.data_spillage.exposure.column.username",
     "translation": "Username",
-    "description": "Column header in the post exposure report CSV holding the user's Mattermost username. Keep it short."
+    "description": "Column header in the post exposure report CSV holding the user's orlu username. Keep it short."
   },
   {
     "id": "app.data_spillage.exposure.column.was_channel_member",
@@ -8343,7 +8343,7 @@
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
     "translation": "Direct download of exports is only available in orlu Cloud.",
-    "description": "API error (403) shown to a system admin on a self-hosted server who requests a presigned direct download link for an export; the feature is restricted to Mattermost Cloud."
+    "description": "API error (403) shown to a system admin on a self-hosted server who requests a presigned direct download link for an export; the feature is restricted to orlu Cloud."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -8378,7 +8378,7 @@
   {
     "id": "app.file.cloud.get.app_error",
     "translation": "Cannot fetch the file as it is past the cloud plan's limit.",
-    "description": "Error when a file cannot be fetched because it exceeds the Mattermost Cloud plan's storage limit; end-user audience."
+    "description": "Error when a file cannot be fetched because it exceeds the orlu Cloud plan's storage limit; end-user audience."
   },
   {
     "id": "app.file_info.delete_for_post_ids.app_error",
@@ -8488,7 +8488,7 @@
   {
     "id": "app.group.no_rows",
     "translation": "no matching group found",
-    "description": "Lowercase error detail returned when a user group lookup finds no match; 'group' is a Mattermost user group."
+    "description": "Lowercase error detail returned when a user group lookup finds no match; 'group' is a orlu user group."
   },
   {
     "id": "app.group.permanent_delete_members_by_user.app_error",
@@ -9633,7 +9633,7 @@
   {
     "id": "app.notification.footer.infoLogin",
     "translation": "Login to orlu",
-    "description": "Link/label text in the footer of notification emails inviting the recipient to sign in to the Mattermost server."
+    "description": "Link/label text in the footer of notification emails inviting the recipient to sign in to the orlu server."
   },
   {
     "id": "app.notification.footer.title",
@@ -9798,7 +9798,7 @@
   {
     "id": "app.pap.access_control.channel_shared",
     "translation": "Shared channels cannot have access control policy applied.",
-    "description": "API error when an access control policy is applied to a shared channel (shared with another Mattermost server); admin-facing."
+    "description": "API error when an access control policy is applied to a shared channel (shared with another orlu server); admin-facing."
   },
   {
     "id": "app.pap.access_control.channel_type_not_supported",
@@ -10133,7 +10133,7 @@
   {
     "id": "app.post.cloud.get.app_error",
     "translation": "Cannot fetch the post as it is past the cloud plan's limit.",
-    "description": "API error on Mattermost Cloud when a post (message) cannot be fetched because it is older than the message history limit of the workspace's Cloud plan."
+    "description": "API error on orlu Cloud when a post (message) cannot be fetched because it is older than the message history limit of the workspace's Cloud plan."
   },
   {
     "id": "app.post.create_post.shared_dm_or_gm.app_error",
@@ -11214,7 +11214,7 @@
   {
     "id": "app.scheme.get_all_page.app_error",
     "translation": "Unable to get page of schemes.",
-    "description": "API error returned when loading a page of permission schemes fails; 'scheme' is the Mattermost permissions scheme feature."
+    "description": "API error returned when loading a page of permission schemes fails; 'scheme' is the orlu permissions scheme feature."
   },
   {
     "id": "app.scheme.permanent_delete_all.app_error",
@@ -12739,7 +12739,7 @@
   {
     "id": "ent.elasticsearch.delete_channel.error",
     "translation": "Failed to delete the channel",
-    "description": "Error when removing a deleted channel from the search index fails; 'channel' is a Mattermost channel document in the index."
+    "description": "Error when removing a deleted channel from the search index fails; 'channel' is a orlu channel document in the index."
   },
   {
     "id": "ent.elasticsearch.delete_channel_posts.error",
@@ -12984,7 +12984,7 @@
   {
     "id": "ent.intune.login.account_not_found.app_error",
     "translation": "Your account isn't fully set up yet. Please sign in to orlu via the web or desktop app first.",
-    "description": "Error shown on the mobile app sign-in flow via Microsoft Intune when no matching Mattermost account exists yet; end-user audience."
+    "description": "Error shown on the mobile app sign-in flow via Microsoft Intune when no matching orlu account exists yet; end-user audience."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -13039,7 +13039,7 @@
   {
     "id": "ent.ldap.create_fail",
     "translation": "Unable to create LDAP user.",
-    "description": "Error when the server fails to create a Mattermost account for an AD/LDAP user (e.g. during first login or sync)."
+    "description": "Error when the server fails to create a orlu account for an AD/LDAP user (e.g. during first login or sync)."
   },
   {
     "id": "ent.ldap.disabled.app_error",
@@ -13089,7 +13089,7 @@
   {
     "id": "ent.ldap.do_login.unable_to_connect.app_error",
     "translation": "Unable to connect to AD/LDAP server.",
-    "description": "Error shown on the login page when the Mattermost server cannot reach the AD/LDAP directory server."
+    "description": "Error shown on the login page when the orlu server cannot reach the AD/LDAP directory server."
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
@@ -13109,7 +13109,7 @@
   {
     "id": "ent.ldap.get_user_by_auth.app_error",
     "translation": "Failed to get user.",
-    "description": "Error when looking up a Mattermost user by their AD/LDAP authentication data fails."
+    "description": "Error when looking up a orlu user by their AD/LDAP authentication data fails."
   },
   {
     "id": "ent.ldap.no.users.checkcertificate",
@@ -13124,7 +13124,7 @@
   {
     "id": "ent.ldap.save_user.username_exists.ldap_app_error",
     "translation": "An account with that username already exists. Please contact your Administrator.",
-    "description": "Error during AD/LDAP sign-in when the username from the directory is already taken by a different Mattermost account; shown to end users."
+    "description": "Error during AD/LDAP sign-in when the username from the directory is already taken by a different orlu account; shown to end users."
   },
   {
     "id": "ent.ldap.syncronize.get_all.app_error",
@@ -13254,7 +13254,7 @@
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
     "translation": "Username already used by another orlu user.",
-    "description": "Error from the migrate-to-SAML admin command when a mapped username is already taken by another Mattermost account."
+    "description": "Error from the migrate-to-SAML admin command when a mapped username is already taken by another orlu account."
   },
   {
     "id": "ent.outgoing_oauth_connections.authenticate.app_error",
@@ -13424,7 +13424,7 @@
   {
     "id": "ent.saml.configure.load_private_key.app_error",
     "translation": "SAML login was unsuccessful because the Service Provider Private Key was not found. Please contact your System Administrator.",
-    "description": "SAML login error when the Service Provider private key file is missing; 'Service Provider' is a SAML term for the Mattermost side."
+    "description": "SAML login error when the Service Provider private key file is missing; 'Service Provider' is a SAML term for the orlu side."
   },
   {
     "id": "ent.saml.configure.not_encrypted_response.app_error",
@@ -13474,7 +13474,7 @@
   {
     "id": "ent.saml.save_user.username_exists.saml_app_error",
     "translation": "An account with that username already exists. Please contact your Administrator.",
-    "description": "Error during SAML sign-in when the username from the Identity Provider is already taken by a different Mattermost account."
+    "description": "Error during SAML sign-in when the username from the Identity Provider is already taken by a different orlu account."
   },
   {
     "id": "ent.saml.service_disable.app_error",
@@ -13554,7 +13554,7 @@
   {
     "id": "health.rule.push_bad_scheme.remediation",
     "translation": "Prefix PushNotificationServer with https:// and verify reachability from the app node.",
-    "description": "Health dashboard fix-it step for a push notification server URL that does not use https://; 'PushNotificationServer' is a config setting name and 'app node' is the Mattermost application server."
+    "description": "Health dashboard fix-it step for a push notification server URL that does not use https://; 'PushNotificationServer' is a config setting name and 'app node' is the orlu application server."
   },
   {
     "id": "health.rule.push_bad_scheme.title",
@@ -16052,14 +16052,14 @@
     "description": "API error returned when an OAuth app's icon URL is set but is not a valid http(s) URL; keep 'http://' and 'https://' literal."
   },
   {
-    "id": "model.oauth.is_valid.mattermost_app_id.app_error",
-    "translation": "The maximum length of MattermostAppID is 32 characters.",
-    "description": "API error returned when an OAuth app's MattermostAppID field is too long; 'MattermostAppID' is a field name and should not be translated."
-  },
-  {
     "id": "model.oauth.is_valid.name.app_error",
     "translation": "Invalid name.",
     "description": "API error returned when an OAuth app's display name is empty or too long."
+  },
+  {
+    "id": "model.oauth.is_valid.orlu_app_id.app_error",
+    "translation": "The maximum length of OrluAppID is 32 characters.",
+    "description": "API error returned when an OAuth app's OrluAppID field is too long; 'OrluAppID' is a field name and should not be translated."
   },
   {
     "id": "model.oauth.is_valid.update_at.app_error",
@@ -16129,7 +16129,7 @@
   {
     "id": "model.outgoing_hook.is_valid.team_id.app_error",
     "translation": "Invalid team ID.",
-    "description": "API error when an outgoing webhook's team ID is malformed; 'team' is a Mattermost workspace team."
+    "description": "API error when an outgoing webhook's team ID is malformed; 'team' is a orlu workspace team."
   },
   {
     "id": "model.outgoing_hook.is_valid.token.app_error",
@@ -16424,17 +16424,17 @@
   {
     "id": "model.remote_cluster_invite.is_valid.remote_id.app_error",
     "translation": "Invalid remote id.",
-    "description": "API error when an invitation to connect two Mattermost servers (shared channels) contains a malformed remote server ID."
+    "description": "API error when an invitation to connect two orlu servers (shared channels) contains a malformed remote server ID."
   },
   {
     "id": "model.remote_cluster_invite.is_valid.site_url.app_error",
     "translation": "Invalid site url.",
-    "description": "API error when an invitation to connect two Mattermost servers contains an invalid site URL for the inviting server."
+    "description": "API error when an invitation to connect two orlu servers contains an invalid site URL for the inviting server."
   },
   {
     "id": "model.remote_cluster_invite.is_valid.token.app_error",
     "translation": "Invalid token.",
-    "description": "API error when an invitation to connect two Mattermost servers contains a malformed authentication token."
+    "description": "API error when an invitation to connect two orlu servers contains a malformed authentication token."
   },
   {
     "id": "model.reporting_base_options.is_valid.bad_date_range",
@@ -17014,32 +17014,32 @@
   {
     "id": "model.websocket_client.connect_fail.app_error",
     "translation": "Unable to connect to the WebSocket server.",
-    "description": "Error from the Go WebSocket client library when it cannot establish a connection to the Mattermost WebSocket endpoint; audience is developers/CLI users."
+    "description": "Error from the Go WebSocket client library when it cannot establish a connection to the orlu WebSocket endpoint; audience is developers/CLI users."
   },
   {
     "id": "oauth.gitlab.tos.error",
     "translation": "GitLab's Terms of Service have updated. Please go to {{.URL}} to accept them and then try logging into orlu again.",
-    "description": "Login error for GitLab SSO users who must accept GitLab's updated Terms of Service; {{.URL}} is the GitLab ToS page link. Keep 'GitLab' and 'Mattermost' as product names."
+    "description": "Login error for GitLab SSO users who must accept GitLab's updated Terms of Service; {{.URL}} is the GitLab ToS page link. Keep 'GitLab' and 'orlu' as product names."
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
     "translation": "This channel is no longer shared with {{.WorkspaceName}}.",
-    "description": "System message posted in a channel when sharing with a remote Mattermost instance ends; {{.WorkspaceName}} is the remote instance's display name."
+    "description": "System message posted in a channel when sharing with a remote orlu instance ends; {{.WorkspaceName}} is the remote instance's display name."
   },
   {
     "id": "shared_channel.system_message.no_longer_shared_unknown",
     "translation": "This channel is no longer shared with another workspace.",
-    "description": "System message posted in a channel when it stops being shared with another Mattermost server and the remote workspace's name is unknown; 'workspace' is the other server."
+    "description": "System message posted in a channel when it stops being shared with another orlu server and the remote workspace's name is unknown; 'workspace' is the other server."
   },
   {
     "id": "shared_channel.system_message.now_shared",
     "translation": "This channel is now shared with {{.WorkspaceName}}.",
-    "description": "System message posted in a channel when it starts being shared with a remote Mattermost instance; {{.WorkspaceName}} is the remote instance's display name."
+    "description": "System message posted in a channel when it starts being shared with a remote orlu instance; {{.WorkspaceName}} is the remote instance's display name."
   },
   {
     "id": "sharedchannel.cannot_deliver_post",
     "translation": "One or more posts could not be delivered to remote site {{.Remote}} because it is offline. The post(s) will be delivered when the site is online.",
-    "description": "Ephemeral notice in a shared channel when messages cannot be synced to a remote site; {{.Remote}} is the remote Mattermost instance's name; 'posts' are messages."
+    "description": "Ephemeral notice in a shared channel when messages cannot be synced to a remote site; {{.Remote}} is the remote orlu instance's name; 'posts' are messages."
   },
   {
     "id": "sharedchannel.permalink.not_found",
@@ -17209,12 +17209,12 @@
   {
     "id": "web.error.unsupported_browser.no_longer_support",
     "translation": "This browser is no longer supported by orlu",
-    "description": "Main heading of the full-page error shown when someone opens Mattermost in an outdated/unsupported web browser."
+    "description": "Main heading of the full-page error shown when someone opens orlu in an outdated/unsupported web browser."
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
     "translation": "This version of your browser is no longer supported by orlu",
-    "description": "Headline on the full-page error shown when someone opens Mattermost in an outdated browser version."
+    "description": "Headline on the full-page error shown when someone opens orlu in an outdated browser version."
   },
   {
     "id": "web.error.unsupported_browser.open_system_browser.edge",
@@ -17234,7 +17234,7 @@
   {
     "id": "web.error.unsupported_desktop_app.assistance",
     "translation": "Contact your system administrator if you need further assistance.",
-    "description": "Closing line on the full-page error shown when the user's Mattermost desktop app version is too old."
+    "description": "Closing line on the full-page error shown when the user's orlu desktop app version is too old."
   },
   {
     "id": "web.error.unsupported_desktop_app.download_button",
@@ -17269,7 +17269,7 @@
   {
     "id": "web.error.unsupported_desktop_app.title",
     "translation": "Update Required",
-    "description": "Heading of the full-page error shown when the Mattermost desktop app version is below the server's minimum; 'update' refers to updating the app."
+    "description": "Heading of the full-page error shown when the orlu desktop app version is below the server's minimum; 'update' refers to updating the app."
   },
   {
     "id": "web.get_access_token.internal_saving.app_error",

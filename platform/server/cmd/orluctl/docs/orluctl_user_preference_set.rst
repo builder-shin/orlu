@@ -1,7 +1,7 @@
 .. _orluctl_user_preference_set:
 
 orluctl user preference set
--------------------------
+---------------------------
 
 Set a specific user preference
 

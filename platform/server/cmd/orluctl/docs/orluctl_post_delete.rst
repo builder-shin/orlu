@@ -1,7 +1,7 @@
 .. _orluctl_post_delete:
 
 orluctl post delete
------------------
+-------------------
 
 Mark posts as deleted or permanently delete posts with the --permanent flag
 

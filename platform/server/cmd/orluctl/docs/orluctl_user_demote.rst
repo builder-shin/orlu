@@ -1,7 +1,7 @@
 .. _orluctl_user_demote:
 
 orluctl user demote
------------------
+-------------------
 
 Demote users to guests
 

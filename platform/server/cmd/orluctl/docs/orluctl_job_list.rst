@@ -1,7 +1,7 @@
 .. _orluctl_job_list:
 
 orluctl job list
---------------
+----------------
 
 List the latest jobs
 

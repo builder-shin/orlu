@@ -1,7 +1,7 @@
 .. _orluctl_user_preference_delete:
 
 orluctl user preference delete
-----------------------------
+------------------------------
 
 Delete a specific user preference
 

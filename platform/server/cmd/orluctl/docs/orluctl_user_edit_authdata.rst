@@ -1,7 +1,7 @@
 .. _orluctl_user_edit_authdata:
 
 orluctl user edit authdata
-------------------------
+--------------------------
 
 Edit user's authdata
 

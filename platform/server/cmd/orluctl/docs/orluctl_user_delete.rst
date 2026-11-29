@@ -1,7 +1,7 @@
 .. _orluctl_user_delete:
 
 orluctl user delete
------------------
+-------------------
 
 Delete users
 

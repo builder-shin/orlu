@@ -1,7 +1,7 @@
 .. _orluctl_user_attributes_value_list:
 
 orluctl user attributes value list
---------------------------------
+----------------------------------
 
 List User Attributes values for a user
 

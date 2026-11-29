@@ -29,7 +29,7 @@ const (
 var DBPingCmd = &cobra.Command{
 	Use:   "ping",
 	Short: "Wait for the database to become reachable",
-	Long: `Pings the configured Mattermost database, retrying until --timeout expires.
+	Long: `Pings the configured orlu database, retrying until --timeout expires.
 Exits 0 once the database accepts a ping. Exits non-zero on timeout or fatal error.
 
 Intended for use as a readiness probe (e.g. a Kubernetes init container).
@@ -142,7 +142,7 @@ func resolvePingDataSource(command *cobra.Command) (string, error) {
 		return "", errors.New("no database DSN configured: set --config or ORLU_CONFIG to a postgres:// URL, or ensure SqlSettings.DataSource is set in your configuration")
 	}
 	if !config.IsDatabaseDSN(*sqlSettings.DataSource) {
-		// Defensive: the loaded config has a non-postgres DataSource. Mattermost is postgres-only.
+		// Defensive: the loaded config has a non-postgres DataSource. orlu is postgres-only.
 		return "", errors.New("configured SqlSettings.DataSource is not a postgres DSN")
 	}
 	return *sqlSettings.DataSource, nil

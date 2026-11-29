@@ -1,7 +1,7 @@
 .. _orluctl_token_rotate:
 
 orluctl token rotate
-------------------
+--------------------
 
 Rotate a personal access token
 

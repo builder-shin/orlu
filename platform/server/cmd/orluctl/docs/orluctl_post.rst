@@ -1,7 +1,7 @@
 .. _orluctl_post:
 
 orluctl post
-----------
+------------
 
 Management of posts
 

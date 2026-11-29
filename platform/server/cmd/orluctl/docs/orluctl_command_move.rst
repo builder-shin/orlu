@@ -1,7 +1,7 @@
 .. _orluctl_command_move:
 
 orluctl command move
-------------------
+--------------------
 
 Move a slash command to a different team
 

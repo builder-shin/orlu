@@ -1,7 +1,7 @@
 .. _orluctl_user_promote:
 
 orluctl user promote
-------------------
+--------------------
 
 Promote guests to users
 

@@ -1,7 +1,7 @@
 .. _orluctl_roles:
 
 orluctl roles
------------
+-------------
 
 Manage user roles
 

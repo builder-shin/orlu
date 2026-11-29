@@ -1,7 +1,7 @@
 .. _orluctl_user_migrate-auth:
 
 orluctl user migrate-auth
------------------------
+-------------------------
 
 Mass migrate user accounts authentication type
 
@@ -52,7 +52,7 @@ Options
 
 ::
 
-      --auto      Automatically migrate all users. Assumes the usernames and emails are identical between Mattermost and SAML services. (saml only)
+      --auto      Automatically migrate all users. Assumes the usernames and emails are identical between orlu and SAML services. (saml only)
       --confirm   Confirm you really want to proceed with auto migration. (saml only)
       --force     Force the migration to occur even if there are duplicates on the LDAP server. Duplicates will not be migrated. (ldap only)
   -h, --help      help for migrate-auth

@@ -1,7 +1,7 @@
 .. _orluctl_group_channel_list:
 
 orluctl group channel list
-------------------------
+--------------------------
 
 List channel groups
 

@@ -1,7 +1,7 @@
 .. _orluctl_user_preference_get:
 
 orluctl user preference get
--------------------------
+---------------------------
 
 Get a specific user preference
 

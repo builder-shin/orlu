@@ -1,7 +1,7 @@
 .. _orluctl_group_list-ldap:
 
 orluctl group list-ldap
----------------------
+-----------------------
 
 List LDAP groups
 

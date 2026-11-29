@@ -1,7 +1,7 @@
 .. _orluctl_user_verify:
 
 orluctl user verify
------------------
+-------------------
 
 Mark user's email as verified
 

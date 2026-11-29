@@ -1,7 +1,7 @@
 .. _orluctl_group_team_enable:
 
 orluctl group team enable
------------------------
+-------------------------
 
 Enables group constrains in the specified team
 

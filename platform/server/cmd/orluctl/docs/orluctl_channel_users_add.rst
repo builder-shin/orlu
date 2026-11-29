@@ -1,7 +1,7 @@
 .. _orluctl_channel_users_add:
 
 orluctl channel users add
------------------------
+-------------------------
 
 Add users to channel
 

@@ -213,7 +213,7 @@ func (es *Service) getConfigSiteName() string {
 	if siteName := *es.config().TeamSettings.SiteName; siteName != "" {
 		return siteName
 	}
-	return "Mattermost"
+	return "orlu"
 }
 
 func (es *Service) Store() store.Store {

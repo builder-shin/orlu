@@ -1,7 +1,7 @@
 .. _orluctl_channel_users_remove:
 
 orluctl channel users remove
---------------------------
+----------------------------
 
 Remove users from channel
 

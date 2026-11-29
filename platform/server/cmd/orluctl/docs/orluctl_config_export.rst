@@ -1,7 +1,7 @@
 .. _orluctl_config_export:
 
 orluctl config export
--------------------
+---------------------
 
 Export the server configuration
 

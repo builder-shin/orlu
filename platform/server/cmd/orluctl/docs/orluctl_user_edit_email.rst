@@ -1,7 +1,7 @@
 .. _orluctl_user_edit_email:
 
 orluctl user edit email
----------------------
+-----------------------
 
 Edit user's email
 

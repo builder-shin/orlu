@@ -203,7 +203,7 @@ func TestFixInvalidLocales(t *testing.T) {
 	assert.Equal(t, "en", *cfg.LocalizationSettings.DefaultServerLocale)
 
 	*cfg.LocalizationSettings.AvailableLocales = "en"
-	*cfg.LocalizationSettings.DefaultServerLocale = "de"
+	*cfg.LocalizationSettings.DefaultServerLocale = "ko"
 	changed = fixInvalidLocales(cfg)
 	assert.False(t, changed)
 	assert.NotContains(t, *cfg.LocalizationSettings.AvailableLocales, *cfg.LocalizationSettings.DefaultServerLocale, "DefaultServerLocale should not be added to AvailableLocales")
@@ -220,7 +220,7 @@ func TestFixInvalidLocales(t *testing.T) {
 	assert.Equal(t, "en", *cfg.LocalizationSettings.DefaultClientLocale)
 
 	*cfg.LocalizationSettings.AvailableLocales = "en"
-	*cfg.LocalizationSettings.DefaultClientLocale = "de"
+	*cfg.LocalizationSettings.DefaultClientLocale = "ko"
 	changed = fixInvalidLocales(cfg)
 	assert.True(t, changed)
 	assert.Contains(t, *cfg.LocalizationSettings.AvailableLocales, *cfg.LocalizationSettings.DefaultServerLocale, "DefaultClientLocale should have been added to AvailableLocales")
@@ -233,18 +233,27 @@ func TestFixInvalidLocales(t *testing.T) {
 	assert.True(t, changed)
 	assert.Equal(t, "", *cfg.LocalizationSettings.AvailableLocales)
 
-	*cfg.LocalizationSettings.AvailableLocales = "en,de,junk"
+	*cfg.LocalizationSettings.AvailableLocales = "en,ko,junk"
 	changed = fixInvalidLocales(cfg)
 	assert.True(t, changed)
 	assert.Equal(t, "", *cfg.LocalizationSettings.AvailableLocales)
 
-	*cfg.LocalizationSettings.DefaultServerLocale = "fr"
-	*cfg.LocalizationSettings.DefaultClientLocale = "de"
+	*cfg.LocalizationSettings.DefaultServerLocale = "en"
+	*cfg.LocalizationSettings.DefaultClientLocale = "ko"
 	*cfg.LocalizationSettings.AvailableLocales = "en"
 	changed = fixInvalidLocales(cfg)
 	assert.True(t, changed)
-	assert.NotContains(t, *cfg.LocalizationSettings.AvailableLocales, *cfg.LocalizationSettings.DefaultServerLocale, "DefaultServerLocale should not be added to AvailableLocales")
 	assert.Contains(t, *cfg.LocalizationSettings.AvailableLocales, *cfg.LocalizationSettings.DefaultClientLocale, "DefaultClientLocale should have been added to AvailableLocales")
+
+	// A stored config that still names a removed locale is repaired instead of failing validation.
+	*cfg.LocalizationSettings.DefaultServerLocale = "ja"
+	*cfg.LocalizationSettings.DefaultClientLocale = "ja"
+	*cfg.LocalizationSettings.AvailableLocales = "en,ko,ja"
+	changed = fixInvalidLocales(cfg)
+	assert.True(t, changed)
+	assert.Equal(t, "en", *cfg.LocalizationSettings.DefaultServerLocale)
+	assert.Equal(t, "en", *cfg.LocalizationSettings.DefaultClientLocale)
+	assert.Equal(t, "", *cfg.LocalizationSettings.AvailableLocales)
 }
 
 func TestFixLegacyImageProxyType(t *testing.T) {

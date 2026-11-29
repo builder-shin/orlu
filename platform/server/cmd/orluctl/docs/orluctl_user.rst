@@ -1,7 +1,7 @@
 .. _orluctl_user:
 
 orluctl user
-----------
+------------
 
 Management of users
 

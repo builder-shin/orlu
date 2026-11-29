@@ -1,7 +1,7 @@
 .. _orluctl_permissions_reset:
 
 orluctl permissions reset
------------------------
+-------------------------
 
 Reset default permissions for role (EE Only)
 

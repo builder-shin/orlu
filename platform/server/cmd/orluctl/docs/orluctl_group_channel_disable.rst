@@ -1,7 +1,7 @@
 .. _orluctl_group_channel_disable:
 
 orluctl group channel disable
----------------------------
+-----------------------------
 
 Disables group constrains in the specified channel
 

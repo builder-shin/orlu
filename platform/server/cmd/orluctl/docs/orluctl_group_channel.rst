@@ -1,7 +1,7 @@
 .. _orluctl_group_channel:
 
 orluctl group channel
--------------------
+---------------------
 
 Management of channel groups
 

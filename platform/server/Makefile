@@ -585,7 +585,7 @@ inject-test-data: # add test data to the local instance.
 	bin/orluctl config set TeamSettings.MaxUsersPerTeam 100 --local
 	bin/orluctl sampledata -u 60 --local
 
-	@echo You may need to restart the Mattermost server before using the following
+	@echo You may need to restart the orlu server before using the following
 	@echo ========================================================================
 	@echo Login with a system admin account username=sysadmin password=Sys@dmin-sample1
 	@echo Login with a regular account username=user-1 password=SampleUs@r-001

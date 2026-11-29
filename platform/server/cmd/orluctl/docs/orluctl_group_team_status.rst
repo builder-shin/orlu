@@ -1,7 +1,7 @@
 .. _orluctl_group_team_status:
 
 orluctl group team status
------------------------
+-------------------------
 
 Show's the group constrain status for the specified team
 

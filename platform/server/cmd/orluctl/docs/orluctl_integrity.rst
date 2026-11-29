@@ -1,7 +1,7 @@
 .. _orluctl_integrity:
 
 orluctl integrity
----------------
+-----------------
 
 Check database records integrity.
 

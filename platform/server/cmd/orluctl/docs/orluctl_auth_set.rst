@@ -1,7 +1,7 @@
 .. _orluctl_auth_set:
 
 orluctl auth set
---------------
+----------------
 
 Set the credentials to use
 
@@ -47,5 +47,5 @@ Options inherited from parent commands
 SEE ALSO
 ~~~~~~~~
 
-* `orluctl auth <orluctl_auth.rst>`_ 	 - Manages the credentials of the remote Mattermost instances
+* `orluctl auth <orluctl_auth.rst>`_ 	 - Manages the credentials of the remote orlu instances
 

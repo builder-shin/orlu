@@ -1,7 +1,7 @@
 .. _orluctl_system_status:
 
 orluctl system status
--------------------
+---------------------
 
 Prints the status of the server
 

@@ -6063,15 +6063,15 @@
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user.app_error",
-    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. orlu 시스템 사용자 {{.MattermostUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 orlu가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 orlu 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
+    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. orlu 시스템 사용자 {{.OrluUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 orlu가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchown {{.OrluUsername}} \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 orlu 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-user-and-permission.app_error",
-    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. orlu 시스템 사용자 {{.MattermostUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 orlu가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchown {{.MattermostUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 orlu 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. orlu 시스템 사용자 {{.OrluUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 orlu가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchown {{.OrluUsername}} \"{{.Path}}\"\nchmod +w \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 orlu 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchown {{.FileUsername}} \"{{.Path}}\"\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.upgrade_to_enterprise.invalid-permission.app_error",
-    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. orlu 시스템 사용자 {{.MattermostUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 orlu가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchmod +w \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 orlu 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchmod -w \"{{.Path}}\"\n```"
+    "translation": "orlu를 Enterprise 에디션으로 업그레이드하지 못했습니다. orlu 시스템 사용자 {{.OrluUsername}}에게 필요한 바이너리 파일의 쓰기 권한이 없습니다. 시스템 관리자는 orlu가 설치된 서버에서 다음 명령을 실행해 파일 권한을 변경할 수 있습니다.\n\n```\nchmod +w \"{{.Path}}\"\n```\n\n파일 권한을 변경한 뒤 orlu 업그레이드를 다시 시도하세요. 업그레이드하고 다시 시작한 뒤에는 바이너리 파일 권한을 원래대로 되돌리세요.\n\n```\nchmod -w \"{{.Path}}\"\n```"
   },
   {
     "id": "api.cloud.request_error",
@@ -9822,8 +9822,8 @@
     "translation": "이메일 목록이 비어 있습니다"
   },
   {
-    "id": "model.oauth.is_valid.mattermost_app_id.app_error",
-    "translation": "MattermostAppID는 최대 32자까지 입력할 수 있습니다."
+    "id": "model.oauth.is_valid.orlu_app_id.app_error",
+    "translation": "OrluAppID는 최대 32자까지 입력할 수 있습니다."
   },
   {
     "id": "model.outgoing_oauth_connection.is_valid.audience.empty",

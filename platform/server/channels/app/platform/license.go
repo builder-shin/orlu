@@ -114,7 +114,7 @@ func (ps *PlatformService) LoadLicense() {
 		}
 
 		if ps.Config().FeatureFlags.EnableMattermostEntry && model.BuildEnterpriseReady == "true" {
-			ps.logger.Info("Mattermost Entry is enabled. Unlocking enterprise features.")
+			ps.logger.Info("orlu Entry is enabled. Unlocking enterprise features.")
 
 			if ps.LicenseManager() == nil {
 				ps.logger.Warn("License manager not available, setting license to nil.")

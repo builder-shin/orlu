@@ -1,7 +1,7 @@
 .. _orluctl_job:
 
 orluctl job
----------
+-----------
 
 Management of jobs
 

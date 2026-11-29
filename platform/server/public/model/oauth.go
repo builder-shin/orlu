@@ -136,7 +136,7 @@ func (a *OAuthApp) IsValid() *AppError {
 	}
 
 	if len(a.OrluAppID) > 32 {
-		return NewAppError("OAuthApp.IsValid", "model.oauth.is_valid.mattermost_app_id.app_error", nil, "app_id="+a.Id, http.StatusBadRequest)
+		return NewAppError("OAuthApp.IsValid", "model.oauth.is_valid.orlu_app_id.app_error", nil, "app_id="+a.Id, http.StatusBadRequest)
 	}
 
 	return nil

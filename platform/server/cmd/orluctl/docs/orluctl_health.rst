@@ -1,7 +1,7 @@
 .. _orluctl_health:
 
 orluctl health
-------------
+--------------
 
 Inspect workspace health findings
 

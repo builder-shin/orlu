@@ -1,7 +1,7 @@
 .. _orluctl_post_reveal:
 
 orluctl post reveal
------------------
+-------------------
 
 Reveal a post
 

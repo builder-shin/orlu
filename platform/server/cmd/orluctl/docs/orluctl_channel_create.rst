@@ -1,7 +1,7 @@
 .. _orluctl_channel_create:
 
 orluctl channel create
---------------------
+----------------------
 
 Create a channel
 

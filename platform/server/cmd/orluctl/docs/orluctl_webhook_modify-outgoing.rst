@@ -1,7 +1,7 @@
 .. _orluctl_webhook_modify-outgoing:
 
 orluctl webhook modify-outgoing
------------------------------
+-------------------------------
 
 Modify outgoing webhook
 

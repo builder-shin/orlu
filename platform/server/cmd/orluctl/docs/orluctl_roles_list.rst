@@ -1,7 +1,7 @@
 .. _orluctl_roles_list:
 
 orluctl roles list
-----------------
+------------------
 
 List available roles
 

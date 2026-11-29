@@ -1,7 +1,7 @@
 .. _orluctl_saml:
 
 orluctl saml
-----------
+------------
 
 SAML related utilities
 

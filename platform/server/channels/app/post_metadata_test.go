@@ -1147,13 +1147,13 @@ func TestGetEmbedForPost(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/index.html" {
 			w.Header().Set("Content-Type", "text/html")
-			if r.Header.Get("Accept-Language") == "fr" {
-				w.Header().Set("Content-Language", "fr")
+			if r.Header.Get("Accept-Language") == "ko" {
+				w.Header().Set("Content-Language", "ko")
 				_, err := w.Write([]byte(`
 				<html>
 				<head>
-				<meta property="og:title" content="Title-FR" />
-				<meta property="og:description" content="Bonjour le monde" />
+				<meta property="og:title" content="Title-KO" />
+				<meta property="og:description" content="안녕하세요" />
 				</head>
 				</html>`))
 				require.NoError(t, err)
@@ -1243,7 +1243,7 @@ func TestGetEmbedForPost(t *testing.T) {
 
 		t.Run("should return an opengraph embed in different Server Language", func(t *testing.T) {
 			th.App.UpdateConfig(func(cfg *model.Config) {
-				*cfg.LocalizationSettings.DefaultServerLocale = "fr"
+				*cfg.LocalizationSettings.DefaultServerLocale = "ko"
 			})
 			embed, err := th.App.getEmbedForPost(th.Context, &model.Post{}, ogURL, false)
 
@@ -1251,8 +1251,8 @@ func TestGetEmbedForPost(t *testing.T) {
 				Type: model.PostEmbedOpengraph,
 				URL:  ogURL,
 				Data: &opengraph.OpenGraph{
-					Title:       "Title-FR",
-					Description: "Bonjour le monde",
+					Title:       "Title-KO",
+					Description: "안녕하세요",
 				},
 			}, embed)
 			assert.NoError(t, err)

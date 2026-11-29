@@ -1,7 +1,7 @@
 .. _orluctl_import_delete:
 
 orluctl import delete
--------------------
+---------------------
 
 Delete an import file
 

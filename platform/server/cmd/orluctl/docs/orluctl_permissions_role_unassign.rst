@@ -1,7 +1,7 @@
 .. _orluctl_permissions_role_unassign:
 
 orluctl permissions role unassign
--------------------------------
+---------------------------------
 
 Unassign users from role (EE Only)
 

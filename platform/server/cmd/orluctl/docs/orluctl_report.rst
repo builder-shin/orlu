@@ -1,7 +1,7 @@
 .. _orluctl_report:
 
 orluctl report
-------------
+--------------
 
 Reporting commands
 

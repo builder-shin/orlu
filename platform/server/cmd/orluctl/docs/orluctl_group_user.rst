@@ -1,7 +1,7 @@
 .. _orluctl_group_user:
 
 orluctl group user
-----------------
+------------------
 
 Management of custom user groups
 

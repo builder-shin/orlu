@@ -1,7 +1,7 @@
 .. _orluctl_license_remove:
 
 orluctl license remove
---------------------
+----------------------
 
 Remove the current license.
 

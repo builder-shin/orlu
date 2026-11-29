@@ -1,7 +1,7 @@
 .. _orluctl_oauth_list:
 
 orluctl oauth list
-----------------
+------------------
 
 List OAuth2 apps
 

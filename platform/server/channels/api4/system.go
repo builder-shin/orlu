@@ -905,7 +905,7 @@ func upgradeToEnterprise(c *Context, w http.ResponseWriter, r *http.Request) {
 		switch {
 		case errors.As(err, &ipErr):
 			params := map[string]any{
-				"MattermostUsername": ipErr.OrluUsername,
+				"OrluUsername": ipErr.OrluUsername,
 				"FileUsername":       ipErr.FileUsername,
 				"Path":               ipErr.Path,
 			}

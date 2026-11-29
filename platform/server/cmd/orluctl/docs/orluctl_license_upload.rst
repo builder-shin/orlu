@@ -1,7 +1,7 @@
 .. _orluctl_license_upload:
 
 orluctl license upload
---------------------
+----------------------
 
 Upload a license.
 

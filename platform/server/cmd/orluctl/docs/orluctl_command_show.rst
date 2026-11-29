@@ -1,7 +1,7 @@
 .. _orluctl_command_show:
 
 orluctl command show
-------------------
+--------------------
 
 Show a custom slash command
 

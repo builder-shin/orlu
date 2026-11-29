@@ -1,7 +1,7 @@
 .. _orluctl_webhook_create-incoming:
 
 orluctl webhook create-incoming
------------------------------
+-------------------------------
 
 Create incoming webhook
 

@@ -1,7 +1,7 @@
 .. _orluctl_completion_zsh:
 
 orluctl completion zsh
---------------------
+----------------------
 
 Generate the autocompletion script for zsh
 

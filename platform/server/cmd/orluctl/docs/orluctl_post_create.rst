@@ -1,7 +1,7 @@
 .. _orluctl_post_create:
 
 orluctl post create
------------------
+-------------------
 
 Create a post
 

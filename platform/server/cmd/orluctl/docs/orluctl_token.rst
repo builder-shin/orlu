@@ -1,7 +1,7 @@
 .. _orluctl_token:
 
 orluctl token
------------
+-------------
 
 manage users' access tokens
 

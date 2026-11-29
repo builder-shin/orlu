@@ -1,7 +1,7 @@
 .. _orluctl_config_reset:
 
 orluctl config reset
-------------------
+--------------------
 
 Reset config setting
 

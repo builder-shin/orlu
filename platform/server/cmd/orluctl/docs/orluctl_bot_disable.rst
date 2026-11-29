@@ -1,7 +1,7 @@
 .. _orluctl_bot_disable:
 
 orluctl bot disable
------------------
+-------------------
 
 Disable bot
 

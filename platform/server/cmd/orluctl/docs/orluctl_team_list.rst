@@ -1,7 +1,7 @@
 .. _orluctl_team_list:
 
 orluctl team list
----------------
+-----------------
 
 List all teams
 

@@ -1,7 +1,7 @@
 .. _orluctl_job_create:
 
 orluctl job create
-----------------
+------------------
 
 Create a new job
 

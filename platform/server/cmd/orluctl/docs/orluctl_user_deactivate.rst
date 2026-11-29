@@ -1,7 +1,7 @@
 .. _orluctl_user_deactivate:
 
 orluctl user deactivate
----------------------
+-----------------------
 
 Deactivate users
 

@@ -1,7 +1,7 @@
 .. _orluctl_bot_update:
 
 orluctl bot update
-----------------
+------------------
 
 Update bot
 
