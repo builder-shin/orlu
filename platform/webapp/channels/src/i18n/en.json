@@ -22251,14 +22251,6 @@
     "defaultMessage": "Download Apps",
     "description": "Menu item in the product menu at the top left of the global header. It opens the download page for the desktop and mobile apps. Hidden in the desktop app."
   },
-  "globalHeader.productSwitcherMenu.editionMenuitem.entry": {
-    "defaultMessage": "Entry offers Enterprise Advanced capabilities <b>with limits</b> designed to support evaluation.",
-    "description": "Clickable item at the bottom of the product menu on servers with an Entry license, next to an 'ENTRY EDITION' badge. The whole item opens a page about Entry's limits; 'Learn more.' is not a separate link. 'Entry' and 'Enterprise Advanced' are edition names. <b> marks bold text."
-  },
-  "globalHeader.productSwitcherMenu.editionMenuitem.unsupported": {
-    "defaultMessage": "This is the free <b>unsupported</b> edition of orlu.",
-    "description": "Clickable item at the bottom of the product menu on unlicensed (Team Edition) servers, next to a 'TEAM EDITION' badge. The whole item opens the pricing page; 'See pricing.' is not a separate link. <b> marks bold text."
-  },
   "globalHeader.productSwitcherMenu.integrationsMenuItem.label": {
     "defaultMessage": "Integrations",
     "description": "Menu item in the product menu at the top left of the global header. It opens the team's Integrations page (webhooks, slash commands, bots). Plural noun."
@@ -25143,10 +25135,6 @@
     "defaultMessage": "During your trial you are able to create multiple teams. These teams will be archived after your trial.",
     "description": "Tooltip on the create-team option during a Cloud free trial, warning that teams created will be archived when the trial ends."
   },
-  "navbar_dropdown.entryVersionText": {
-    "defaultMessage": "Entry offers Enterprise Advanced capabilities with limits designed to support evaluation.",
-    "description": "Text in the main menu describing the free Entry edition; 'Entry' and 'Enterprise Advanced' are plan names; <link> wraps the linked words."
-  },
   "navbar_dropdown.help": {
     "defaultMessage": "Help",
     "description": "Menu item in the mobile right sidebar menu linking to help documentation."
@@ -25230,10 +25218,6 @@
   "navbar_dropdown.userGroups.tooltip.cloudFreeTrial": {
     "defaultMessage": "During your trial you are able to create user groups. These user groups will be archived after your trial.",
     "description": "Tooltip on the user groups option during a Cloud free trial, warning that groups created will be archived when the trial ends."
-  },
-  "navbar_dropdown.versionText": {
-    "defaultMessage": "This is the free unsupported edition of orlu.",
-    "description": "Text in the main menu describing the free unsupported edition; <link> wraps the word that links to more information."
   },
   "navbar_dropdown.viewMembers": {
     "defaultMessage": "View Members",
