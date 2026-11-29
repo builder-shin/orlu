@@ -22,8 +22,8 @@ var latestVersionCache = cache.NewLRU(&cache.CacheOptions{
 	Size: 1,
 })
 
-// LatestVersionURL is the GitHub endpoint for the latest server release.
-const LatestVersionURL = "https://api.github.com/repos/mattermost/mattermost-server/releases/latest"
+// LatestVersionURL 는 비워 둔다. orlu 는 Mattermost 릴리스 정보를 가져오지 않는다.
+const LatestVersionURL = ""
 
 func (s *Server) GetLogs(rctx request.CTX, page, perPage int) ([]string, *model.AppError) {
 	var lines []string

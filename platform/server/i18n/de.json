@@ -627,10 +627,6 @@
     "translation": "Fehler beim Laden des aktuellen Kanals."
   },
   {
-    "id": "api.command_invite.channel.error",
-    "translation": "Konnte den Kanal {{.Channel}} nicht finden. Bitte nutze den [Kanal-Handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel), um Kanäle zu identifizieren."
-  },
-  {
     "id": "api.command_invite.desc",
     "translation": "Benutzer in einen Kanal einladen"
   },
@@ -661,10 +657,6 @@
   {
     "id": "api.command_invite.permission.app_error",
     "translation": "Du hast nicht die nötigen Berechtigungen um {{.User}} dem Kanal {{.Channel}} hinzuzufügen."
-  },
-  {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "Konnte den Kanal {{.Channel}} nicht finden. Bitte den [Kanal Handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) verwenden, um Kanäle zu identifizieren."
   },
   {
     "id": "api.command_invite.success",
@@ -774,20 +766,12 @@
     "translation": "Schaltet Desktop-, E-Mail- und Push-Benachrichtigungen für den aktuellen Kanal oder den spezifizierten [Kanal] ab."
   },
   {
-    "id": "api.command_mute.error",
-    "translation": "Konnte den Kanal {{.Channel}} nicht finden. Bitte nutze den [Kanal-Handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel), um Kanäle zu identifizieren."
-  },
-  {
     "id": "api.command_mute.hint",
     "translation": "~[Kanal]"
   },
   {
     "id": "api.command_mute.name",
     "translation": "stumm"
-  },
-  {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Konnte den Kanal nicht finden. Bitte nutze den [Kanal-Handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel), um Kanäle zu identifizieren."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -3131,10 +3115,6 @@
     "translation": "Konnte die Kanäle nicht abrufen."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "orlu Security Mitteilung"
-  },
-  {
     "id": "mfa.activate.bad_token.app_error",
     "translation": "Ungültiges MFA-Token."
   },
@@ -4475,14 +4455,6 @@
     "translation": "Dieser Browser wird von orlu nicht mehr unterstützt"
   },
   {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 11+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 14+"
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Version 26.2+"
   },
@@ -4499,28 +4471,8 @@
     "translation": "Version 144+"
   },
   {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Erfahre mehr über unterstützte Browser."
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Installationsanleitung"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Installationsanleitung"
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Lade die App herunter"
-  },
-  {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
     "translation": "Lade die Mattermost-App herunter oder verwende einen unterstützten Browser für ein besseres Benutzererlebnis."
-  },
-  {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Lade die App herunter"
   },
   {
     "id": "web.error.unsupported_browser.browser_title.safari",
@@ -4685,10 +4637,6 @@
   {
     "id": "ent.ldap.validate_admin_filter.app_error",
     "translation": "Ungültiger AD/LDAP-Admin-Filter."
-  },
-  {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Das Größenlimit wurde überschritten. Versuche, deine Einstellung für die maximale Seitengröße zu erhöhen. Weitere Informationen findest du unter https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
   },
   {
     "id": "ent.id_loaded.license_disable.app_error",
@@ -5041,10 +4989,6 @@
   {
     "id": "app.bot.getbot.internal_error",
     "translation": "Konnte den Bot nicht abrufen."
-  },
-  {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}}{{.UserName}} wurde deaktiviert. Du verwaltetest die folgenden Bot-Konten, die nun deaktiviert wurden.\n\n{{.BotNames}}{{else}}{{.UserName}} wurde deaktiviert und verwaltete {{.NumBots}} Bot-Konten, die nun deaktiviert wurden, darunter die folgenden:\n\n{{.BotNames}}{{end}}Du kannst den Besitz jedes Bots übernehmen, indem du ihn unter **Integrationen > Bot-Konten** aktivierst und neue Token für den Bot erstellst.\n\nErfahre mehr in der [Dokumentation](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} wurde deaktiviert. Du verwaltest die folgenden Bot-Konten, die noch aktiviert sind.\n\n{{.BotNames}}\n{{else}}{{.UserName}} wurde deaktiviert und verwaltete {{.NumBots}} Bot-Konten, die immer noch aktiviert sind, einschließlich der folgenden:\n\n{{.BotNames}}{{end}}Wir empfehlen dir dringend, die Eigentumsrechte an jedem Bot zu übernehmen, indem du ihn unter **Integrationen > Bot-Konten** wieder aktivierst und neue Token für den Bot erstellst.\n\nErfahre mehr in der [Dokumentation] (https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nWenn du möchtest, dass Bot-Konten nach der Benutzerdeaktivierung automatisch deaktiviert werden, setze \"Bot-Konten nach der Benutzerdeaktivierung deaktivieren\" in **Systemkonsole > Integrationen > Bot-Konten** auf wahr.{{end}}"
   },
   {
     "id": "app.bot.createbot.internal_error",
@@ -6671,14 +6615,6 @@
     "translation": "Kann SAML nicht migrieren."
   },
   {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Konnte keine Test-Lizenz holen. Bitte nochmal versuchen oder support@mattermost.com kontaktieren."
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Die Anwendung einer neuen Testlizenz ist fehlgeschlagen, da dein Arbeitsbereich bereits eine Testlizenz hat. Wenn du deinen Testzeitraum verlängern möchtest, wende dich bitte [an unser Vertriebsteam](https://mattermost.com/contact-us/)."
-  },
-  {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "Konnte nicht prüfen, ob ein Test gestartet werden kann"
   },
@@ -8062,10 +7998,6 @@
     "translation": "OnlyThreads und OnlyTotals Parameter für getThreadsForUser schließen sich gegenseitig aus"
   },
   {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Wir konnten die Anfrage aufgrund von Einschränkungen für Embargoländer nicht verarbeiten. [Lerne mehr in unserer Dokumentation](https://mattermost.com/pl/limitations-for-embargoed-countries), oder kontaktiere legal@mattermost.com für Fragen rund um Exportbeschränkungen."
-  },
-  {
     "id": "model.member.is_valid.emails.app_error",
     "translation": "Emailliste ist leer"
   },
@@ -8104,10 +8036,6 @@
   {
     "id": "api.elasticsearch.test_elasticsearch_settings_nil.app_error",
     "translation": "Die Elasticsearch-Einstellungen haben nicht definierte Werte."
-  },
-  {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Hochladen über mmctl zu einer Cloud Instanz wird nicht unterstützt. Bitte prüfe die Dokumentation: https://docs.mattermost.com/manage/cloud-data-export.html."
   },
   {
     "id": "app.teams.analytics_teams_count.app_error",
@@ -10540,18 +10468,6 @@
     "translation": "Die Team-ID stimmt nicht mit der Team-ID des markierten Beitrags überein."
   },
   {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Die Funktion zum permanenten Löschen von Kanälen ist nicht aktiviert. ServiceSettings.EnableAPIChannelDeletion muss auf true gesetzt werden, um diesen Befehl zu verwenden. Siehe https://mattermost.com/pl/environment-configuration-settings für weitere Informationen"
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Die Funktion zum permanenten Löschen von Teams ist nicht aktiviert. ServiceSettings.EnableAPITeamDeletion muss auf true gesetzt werden, um diesen Befehl zu verwenden. Siehe https://mattermost.com/pl/environment-configuration-settings für weitere Informationen."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Die Funktion zum permanenten Löschen von Benutzern ist nicht aktiviert. ServiceSettings.EnableAPIUserDeletion muss auf true gesetzt werden, um diesen Befehl zu verwenden. Siehe https://mattermost.com/pl/environment-configuration-settings für weitere Informationen."
-  },
-  {
     "id": "app.agents.get_agents.app_error",
     "translation": "Agenten konnten nicht abgerufen werden."
   },
@@ -12146,10 +12062,6 @@
   {
     "id": "api.team.update_team_member_roles.guest_and_admin.app_error",
     "translation": "Ungültige Aktualisierung von Teammitglied: Ein Benutzer muss ein Gast oder ein Administrator sein, aber nicht beides."
-  },
-  {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Sprechen Sie mit einem Mattermost-Experten</a>, um Hilfe zu Tarifen und Verlängerungsoptionen zu erhalten."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -14694,24 +14606,8 @@
     "translation": "Jeder Push-Versuch schlägt mit „unsupported protocol scheme“ fehl."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Setzen Sie PushNotificationServer auf https://push.mattermost.com oder einen selbst gehosteten Push-Proxy."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Push-Benachrichtigungen aktiviert, aber PushNotificationServer ist leer"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com ist der Test-Push-Proxy von orlu. Er hat kein SLA, einen begrenzten Durchsatz und ist nicht für den Produktivbetrieb vorgesehen. Die Zustellung mobiler Push-Benachrichtigungen ist über kleine Tests hinaus unzuverlässig."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Wechseln Sie zu https://push.mattermost.com (dem in Enterprise enthaltenen produktiven Hosted Push Notification Service) oder zu einem selbst gehosteten Push-Proxy."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer verweist auf push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

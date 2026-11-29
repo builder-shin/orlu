@@ -628,10 +628,6 @@
     "translation": "Eroare la regăsirea canalul curent."
   },
   {
-    "id": "api.command_invite.channel.error",
-    "translation": "Canalul nu a putut fi găsit {{.Channel}}. Utilizați [mânerul canalului](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) pentru a identifica canalele."
-  },
-  {
     "id": "api.command_invite.desc",
     "translation": "Invitați un utilizator la un canal"
   },
@@ -764,20 +760,12 @@
     "translation": "Se stinge desktop, e-mail şi push notifications pentru canalul curent sau [canal] specificate."
   },
   {
-    "id": "api.command_mute.error",
-    "translation": "Canalul nu a putut fi găsit {{.Channel}}. Utilizați [mânerul canalului](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) pentru a identifica canalele."
-  },
-  {
     "id": "api.command_mute.hint",
     "translation": "~[canal]"
   },
   {
     "id": "api.command_mute.name",
     "translation": "muțește"
-  },
-  {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Canalul specificat nu a putut găsi. Vă rugăm să folosiţi [mâner canal](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) pentru a identifica canalele."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -3064,10 +3052,6 @@
     "translation": "Imposibil de obținut canale."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "Buletin de securitate orlu"
-  },
-  {
     "id": "mfa.activate.bad_token.app_error",
     "translation": "Indicator invalid MFA."
   },
@@ -4332,14 +4316,6 @@
     "translation": "Acest browser nu mai este suportat de orlu"
   },
   {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 7+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 10.9+"
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Versiunea 12+"
   },
@@ -4356,28 +4332,8 @@
     "translation": "Versiunea 61+"
   },
   {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Aflați mai multe despre browserele acceptate."
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Ghid de instalare"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Ghid de instalare"
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Descărcați Aplicația"
-  },
-  {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
     "translation": "Descărcați aplicația orlu sau utilizați un browser acceptat pentru o experiență mai bună."
-  },
-  {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Descărcați Aplicația"
   },
   {
     "id": "web.error.unsupported_browser.browser_title.safari",
@@ -4538,10 +4494,6 @@
   {
     "id": "ent.ldap.validate_admin_filter.app_error",
     "translation": "Filtrul admin AD/LDAP invalid."
-  },
-  {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Limita de dimensiune a fost depășită. Încercați să verificați [mărimea paginii maximă] (https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
   },
   {
     "id": "ent.id_loaded.license_disable.app_error",
@@ -4862,10 +4814,6 @@
   {
     "id": "app.bot.getbot.internal_error",
     "translation": "Imposibil de obținut bot."
-  },
-  {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} a fost dezactivat. Au gestionat următoarele conturi bot care acum au fost dezactivate.\n\n{{.BotNames}}{{else}}{{.UserName}} a fost dezactivat. Au gestionat {{.NumBots}} conturi bot care acum au fost dezactivate, inclusiv următoarele:\n\n{{.BotNames}}{{end}} Puteți deține proprietatea fiecărui bot activându-l la **Integrări > Conturi bot** și crearea de noi jetoane pentru bot.\n\nPentru mai multe informații, consultați [documentația](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} a fost dezactivat. Au gestionat următoarele conturi bot care sunt încă activate.\n\n{{.BotNames}}\n{{else}}{{.UserName}} a fost dezactivat. Au gestionat {{.NumBots}} conturi de bot care sunt încă activate, inclusiv următoarele:\n\n{{.BotNames}}{{end}}Vă recomandăm cu tărie să luați proprietatea fiecărui bot reactivându-l la **Integrări > Conturi bot** și crearea de noi jetoane pentru bot.\n\nPentru mai multe informații, consultați [documentația](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nDacă doriți ca conturile bot să se dezactiveze automat după dezactivarea utilizatorului, setați “Dezactivați conturile bot după dezactivarea utilizatorului” în **Consola de sistem > Integrări > Conturi bot** la adevărat.{{end}}"
   },
   {
     "id": "app.bot.createbot.internal_error",
@@ -5294,10 +5242,6 @@
   {
     "id": "api.post.error_get_post_id.pending",
     "translation": "Nu puteți obține postarea în așteptare."
-  },
-  {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Nu se poate obține o licență de încercare, încercați din nou sau contactați la adresa support@mattermost.com."
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
@@ -8292,10 +8236,6 @@
     "translation": "Eroare la încercarea de a salva în stocare marcajul de finalizare a configurării de către primul administrator."
   },
   {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Încărcarea prin mmctl către o instanță Cloud nu este acceptată. Vă rugăm să consultați documentația aici: https://docs.mattermost.com/manage/cloud-data-export.html."
-  },
-  {
     "id": "api.file.get_file.abac_denied.app_error",
     "translation": "Nu aveți accesul necesar pentru a descărca acest fișier."
   },
@@ -8426,14 +8366,6 @@
   {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "Nu s-a putut verifica dacă poate fi începută o perioadă de probă"
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Nu s-a putut aplica o nouă licență de probă, deoarece spațiul dvs. de lucru a aplicat deja o licență de probă. Dacă doriți să vă extindeți perioada de probă, vă rugăm să [contactați echipa noastră de vânzări](https://mattermost.com/contact-us/)."
-  },
-  {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Nu am putut procesa cererea din cauza limitărilor pentru țările aflate sub embargo. [Aflați mai multe în documentația noastră](https://mattermost.com/pl/limitations-for-embargoed-countries) sau contactați legal@mattermost.com pentru întrebări legate de limitările de export."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -9092,10 +9024,6 @@
     "translation": "Aveți probleme la accesarea spațiului de lucru?"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Discutați cu un expert orlu</a> pentru ajutor privind planurile și opțiunile de reînnoire."
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "Aveți nevoie de ajutor?"
   },
@@ -9222,18 +9150,6 @@
   {
     "id": "api.user.create_user.user_limits.exceeded",
     "translation": "Nu se poate crea utilizatorul. Serverul depășește limita de siguranță pentru utilizatori. Contactați administratorul cu: ERROR_SAFETY_LIMITS_EXCEEDED."
-  },
-  {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Funcția de ștergere permanentă a canalului nu este activată. ServiceSettings.EnableAPIChannelDeletion trebuie setat la true pentru a utiliza această comandă. Consultați https://mattermost.com/pl/environment-configuration-settings pentru mai multe informații"
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Funcția de ștergere permanentă a echipei nu este activată. ServiceSettings.EnableAPITeamDeletion trebuie setat la true pentru a utiliza această comandă. Consultați https://mattermost.com/pl/environment-configuration-settings pentru mai multe informații."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Funcția de ștergere permanentă a utilizatorului nu este activată. ServiceSettings.EnableAPIUserDeletion trebuie setat la true pentru a utiliza această comandă. Consultați https://mattermost.com/pl/environment-configuration-settings pentru mai multe informații."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -14700,24 +14616,8 @@
     "translation": "Fiecare încercare de trimitere push va eșua cu eroarea „unsupported protocol scheme”."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Setați PushNotificationServer la https://push.mattermost.com sau la un proxy push auto-găzduit."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Notificările push sunt activate, dar PushNotificationServer este gol"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com este proxy-ul push de test al orlu. Nu are SLA, are un debit limitat și nu este destinat utilizării în producție. Livrarea notificărilor push pe mobil nu va fi fiabilă pentru nimic dincolo de testarea la scară mică."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Treceți la https://push.mattermost.com (Hosted Push Notification Service de producție, inclus în Enterprise) sau la un proxy push auto-găzduit."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer indică spre push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

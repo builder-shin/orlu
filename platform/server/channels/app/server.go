@@ -19,8 +19,6 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/getsentry/sentry-go"
-	sentryhttp "github.com/getsentry/sentry-go/http"
 	"github.com/gorilla/mux"
 	"github.com/pkg/errors"
 	"github.com/rs/cors"
@@ -88,8 +86,6 @@ const (
 	debugScheduledPostJobInterval = 2 * time.Second
 )
 
-var SentryDSN = "https://eaf281226106b5bba68694d1316da21c@o94110.ingest.us.sentry.io/5212327"
-
 type Server struct {
 	// RootRouter is the starting point for all HTTP requests to the server.
 	RootRouter *mux.Router
@@ -127,9 +123,6 @@ type Server struct {
 	openGraphDataCache      cache.Cache
 	clusterLeaderListenerId string
 	loggerLicenseListenerId string
-
-	pushNotificationServerLicenseListenerId       string
-	pushNotificationServerClusterLeaderListenerId string
 
 	platform         *platform.PlatformService
 	platformOptions  []platform.Option
@@ -424,35 +417,6 @@ func NewServer(options ...Option) (*Server, error) {
 	// below this. Otherwise, please add it to Channels struct in app/channels.go.
 	// -------------------------------------------------------------------------
 
-	if *s.platform.Config().LogSettings.EnableDiagnostics && *s.platform.Config().LogSettings.EnableSentry {
-		switch model.GetServiceEnvironment() {
-		case model.ServiceEnvironmentDev:
-			mlog.Warn("Sentry reporting is enabled, but service environment is dev. Disabling reporting.")
-		case model.ServiceEnvironmentProduction, model.ServiceEnvironmentTest:
-			if err2 := sentry.Init(sentry.ClientOptions{
-				Dsn:              SentryDSN,
-				Release:          model.BuildHash,
-				AttachStacktrace: true,
-				BeforeSend: func(event *sentry.Event, hint *sentry.EventHint) *sentry.Event {
-					// sanitize data sent to sentry to reduce exposure of PII
-					if event.Request != nil {
-						event.Request.Cookies = ""
-						event.Request.QueryString = ""
-						event.Request.Headers = nil
-						event.Request.Data = ""
-					}
-					return event
-				},
-				EnableTracing: false,
-				TracesSampler: sentry.TracesSampler(func(ctx sentry.SamplingContext) float64 {
-					return 0.0
-				}),
-			}); err2 != nil {
-				mlog.Warn("Sentry could not be initiated, probably bad DSN?", mlog.Err(err2))
-			}
-		}
-	}
-
 	s.pushNotificationClient = s.httpService.MakeClient(true)
 	// Slash commands and outgoing webhooks give each request a deadline derived from
 	// ServiceSettings.OutgoingIntegrationRequestsTimeout, so this client must not impose a
@@ -548,7 +512,7 @@ func NewServer(options ...Option) (*Server, error) {
 	if _, err = url.ParseRequestURI(*s.platform.Config().ServiceSettings.SiteURL); err != nil {
 		// Don't spam the logs when in CI or local testing mode
 		if !(os.Getenv("IS_CI") == "true" || os.Getenv("IS_LOCAL_TESTING") == "true") {
-			mlog.Error("SiteURL must be set. Some features will operate incorrectly if the SiteURL is not set. See documentation for details: https://mattermost.com/pl/configure-site-url")
+			mlog.Error("SiteURL must be set. Some features will operate incorrectly if the SiteURL is not set.")
 		}
 	}
 
@@ -595,15 +559,6 @@ func NewServer(options ...Option) (*Server, error) {
 		s.platform.RemoveUnlicensedLogTargets(newLicense)
 		s.platform.EnableLoggingMetrics()
 		s.warnIfDeliveryAuditTargetMissing(s.platform.Config())
-	})
-
-	// Keep the push notification server in sync with the license's HPNS entitlement, and let a
-	// newly-elected cluster leader repair any transition missed while another node was leader.
-	s.pushNotificationServerLicenseListenerId = s.AddLicenseListener(func(oldLicense, newLicense *model.License) {
-		s.syncPushNotificationServerWithLicense()
-	})
-	s.pushNotificationServerClusterLeaderListenerId = s.AddClusterLeaderChangedListener(func() {
-		s.syncPushNotificationServerWithLicense()
 	})
 
 	// if enabled - perform initial product notices fetch
@@ -680,9 +635,6 @@ func (s *Server) runJobs() {
 	s.Go(func() {
 		appInstance := New(ServerConnector(s.Channels()))
 		runLeaderTasks(appInstance)
-	})
-	s.Go(func() {
-		runSecurityJob(s)
 	})
 	s.Go(func() {
 		runSessionCleanupJob(s)
@@ -827,12 +779,8 @@ func (s *Server) StopHTTPServer() {
 func (s *Server) Shutdown() {
 	s.Log().Info("Stopping Server...")
 
-	defer sentry.Flush(2 * time.Second)
-
 	s.RemoveLicenseListener(s.loggerLicenseListenerId)
 	s.RemoveClusterLeaderChangedListener(s.clusterLeaderListenerId)
-	s.RemoveLicenseListener(s.pushNotificationServerLicenseListenerId)
-	s.RemoveClusterLeaderChangedListener(s.pushNotificationServerClusterLeaderListenerId)
 
 	var err error
 	s.serviceMux.RLock()
@@ -1074,8 +1022,6 @@ func (s *Server) Start() error {
 		}
 	}
 
-	s.syncPushNotificationServerWithLicense()
-
 	s.checkPushNotificationServerURL()
 
 	if err = s.platform.ReloadConfig(); err != nil {
@@ -1085,17 +1031,6 @@ func (s *Server) Start() error {
 	mlog.Info("Starting Server...")
 
 	var handler http.Handler = s.RootRouter
-
-	switch model.GetServiceEnvironment() {
-	case model.ServiceEnvironmentProduction, model.ServiceEnvironmentTest:
-		if *s.platform.Config().LogSettings.EnableDiagnostics && *s.platform.Config().LogSettings.EnableSentry {
-			sentryHandler := sentryhttp.New(sentryhttp.Options{
-				Repanic: true,
-			})
-			handler = sentryHandler.Handle(handler)
-		}
-	case model.ServiceEnvironmentDev:
-	}
 
 	if allowedOrigins := *s.platform.Config().ServiceSettings.AllowCorsFrom; allowedOrigins != "" {
 		exposedCorsHeaders := *s.platform.Config().ServiceSettings.CorsExposedHeaders
@@ -1369,13 +1304,6 @@ func (s *Server) checkPushNotificationServerURL() {
 	}
 }
 
-func runSecurityJob(s *Server) {
-	doSecurity(s)
-	model.CreateRecurringTask("Security", func() {
-		doSecurity(s)
-	}, time.Hour*4)
-}
-
 func runTokenCleanupJob(s *Server) {
 	doTokenCleanup(s)
 	model.CreateRecurringTask("Token Cleanup", func() {
@@ -1440,10 +1368,6 @@ func doReportUsageToAWSMeteringService(s *Server) {
 	if err := awsMeter.ReportUserCategoryUsage(ctx, reports); err != nil {
 		mlog.Error("Failed to report usage to AWS Metering Service", mlog.Err(err))
 	}
-}
-
-func doSecurity(s *Server) {
-	s.DoSecurityUpdateCheck()
 }
 
 // Reports activated user count to the CWS every 24 hours

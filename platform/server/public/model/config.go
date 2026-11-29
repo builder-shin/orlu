@@ -73,8 +73,6 @@ const (
 
 	GenericNoChannelNotification = "generic_no_channel"
 	GenericNotification          = "generic"
-	GenericNotificationServer    = "https://push-test.mattermost.com"
-	MmSupportAdvisorAddress      = "support-advisor@mattermost.com"
 	FullNotification             = "full"
 	IdLoadedNotification         = "id_loaded"
 
@@ -171,11 +169,11 @@ const (
 
 	EmailSettingsDefaultFeedbackOrganization = ""
 
-	SupportSettingsDefaultTermsOfServiceLink = "https://mattermost.com/pl/terms-of-use/"
-	SupportSettingsDefaultPrivacyPolicyLink  = "https://mattermost.com/pl/privacy-policy/"
-	SupportSettingsDefaultAboutLink          = "https://mattermost.com/pl/about-mattermost"
-	SupportSettingsDefaultHelpLink           = "https://mattermost.com/pl/help/"
-	SupportSettingsDefaultReportAProblemLink = "https://mattermost.com/pl/report-a-bug"
+	SupportSettingsDefaultTermsOfServiceLink = ""
+	SupportSettingsDefaultPrivacyPolicyLink  = ""
+	SupportSettingsDefaultAboutLink          = ""
+	SupportSettingsDefaultHelpLink           = ""
+	SupportSettingsDefaultReportAProblemLink = ""
 	SupportSettingsDefaultSupportEmail       = ""
 	SupportSettingsDefaultReAcceptancePeriod = 365
 
@@ -183,7 +181,7 @@ const (
 	SupportSettingsReportAProblemTypeMail    = "email"
 	SupportSettingsReportAProblemTypeHidden  = "hidden"
 	SupportSettingsReportAProblemTypeDefault = "default"
-	SupportSettingsDefaultReportAProblemType = SupportSettingsReportAProblemTypeDefault
+	SupportSettingsDefaultReportAProblemType = SupportSettingsReportAProblemTypeHidden
 
 	LdapSettingsDefaultFirstNameAttribute        = ""
 	LdapSettingsDefaultLastNameAttribute         = ""
@@ -218,9 +216,9 @@ const (
 	SamlSettingsCanonicalAlgorithmC14n11  = "Canonical1.1"
 	SamlSettingsDefaultCanonicalAlgorithm = SamlSettingsCanonicalAlgorithmC14n
 
-	NativeappSettingsDefaultAppDownloadLink        = "https://mattermost.com/pl/download-apps"
-	NativeappSettingsDefaultAndroidAppDownloadLink = "https://mattermost.com/pl/android-app/"
-	NativeappSettingsDefaultIosAppDownloadLink     = "https://mattermost.com/pl/ios-app/"
+	NativeappSettingsDefaultAppDownloadLink        = ""
+	NativeappSettingsDefaultAndroidAppDownloadLink = ""
+	NativeappSettingsDefaultIosAppDownloadLink     = ""
 
 	ExperimentalSettingsDefaultLinkMetadataTimeoutMilliseconds                       = 5000
 	ExperimentalSettingsDefaultUsersStatusAndProfileFetchingPollIntervalMilliseconds = 3000
@@ -229,7 +227,7 @@ const (
 
 	AnnouncementSettingsDefaultBannerColor                  = "#f2a93b"
 	AnnouncementSettingsDefaultBannerTextColor              = "#333333"
-	AnnouncementSettingsDefaultNoticesJsonURL               = "https://notices.mattermost.com/"
+	AnnouncementSettingsDefaultNoticesJsonURL               = ""
 	AnnouncementSettingsDefaultNoticesFetchFrequencySeconds = 3600
 
 	AutoTranslationDefaultWorkers = 6
@@ -268,8 +266,7 @@ const (
 	PluginSettingsDefaultDirectory          = "./plugins"
 	PluginSettingsDefaultClientDirectory    = "./client/plugins"
 	PluginSettingsDefaultEnableMarketplace  = true
-	PluginSettingsDefaultMarketplaceURL     = "https://api.integrations.mattermost.com"
-	PluginSettingsOldMarketplaceURL         = "https://marketplace.integrations.mattermost.com"
+	PluginSettingsDefaultMarketplaceURL     = ""
 	PluginSettingsDefaultHookTimeoutSeconds = 30
 
 	ComplianceExportDirectoryFormat                = "compliance-export-2006-01-02-15h04m"
@@ -303,11 +300,6 @@ const (
 	Office365SettingsDefaultAuthEndpoint    = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize"
 	Office365SettingsDefaultTokenEndpoint   = "https://login.microsoftonline.com/common/oauth2/v2.0/token"
 	Office365SettingsDefaultUserAPIEndpoint = "https://graph.microsoft.com/v1.0/me"
-
-	CloudSettingsDefaultCwsURL        = "https://customers.mattermost.com"
-	CloudSettingsDefaultCwsAPIURL     = "https://portal.internal.prod.cloud.mattermost.com"
-	CloudSettingsDefaultCwsURLTest    = "https://portal.test.cloud.mattermost.com"
-	CloudSettingsDefaultCwsAPIURLTest = "https://api.internal.test.cloud.mattermost.com"
 
 	OpenidSettingsDefaultScope = "profile openid email"
 
@@ -588,7 +580,7 @@ func (s *ServiceSettings) SetDefaults(isUpdate bool) {
 	}
 
 	if s.EnableSecurityFixAlert == nil {
-		s.EnableSecurityFixAlert = new(true)
+		s.EnableSecurityFixAlert = new(false)
 	}
 
 	if s.EnableInsecureOutgoingConnections == nil {
@@ -1761,7 +1753,7 @@ func (s *LogSettings) SetDefaults() {
 	}
 
 	if s.EnableDiagnostics == nil {
-		s.EnableDiagnostics = new(true)
+		s.EnableDiagnostics = new(false)
 	}
 
 	if s.EnableSentry == nil {
@@ -2332,11 +2324,7 @@ func (s *EmailSettings) SetDefaults(isUpdate bool) {
 	}
 
 	if s.PushNotificationServer == nil {
-		if isUpdate {
-			s.PushNotificationServer = new("")
-		} else {
-			s.PushNotificationServer = new(GenericNotificationServer)
-		}
+		s.PushNotificationServer = new("")
 	}
 
 	if s.PushNotificationContents == nil {
@@ -2522,7 +2510,7 @@ func (s *SupportSettings) SetDefaults() {
 	}
 
 	if s.EnableAskCommunityLink == nil {
-		s.EnableAskCommunityLink = new(true)
+		s.EnableAskCommunityLink = new(false)
 	}
 }
 
@@ -2593,11 +2581,11 @@ func (s *AnnouncementSettings) SetDefaults() {
 	}
 
 	if s.AdminNoticesEnabled == nil {
-		s.AdminNoticesEnabled = new(true)
+		s.AdminNoticesEnabled = new(false)
 	}
 
 	if s.UserNoticesEnabled == nil {
-		s.UserNoticesEnabled = new(true)
+		s.UserNoticesEnabled = new(false)
 	}
 	if s.NoticesURL == nil {
 		s.NoticesURL = new(AnnouncementSettingsDefaultNoticesJsonURL)
@@ -3645,23 +3633,12 @@ type CloudSettings struct {
 }
 
 func (s *CloudSettings) SetDefaults() {
-	serviceEnvironment := GetServiceEnvironment()
-	if s.CWSURL == nil || serviceEnvironment == ServiceEnvironmentProduction {
-		switch serviceEnvironment {
-		case ServiceEnvironmentProduction:
-			s.CWSURL = new(CloudSettingsDefaultCwsURL)
-		case ServiceEnvironmentTest, ServiceEnvironmentDev:
-			s.CWSURL = new(CloudSettingsDefaultCwsURLTest)
-		}
+	if s.CWSURL == nil {
+		s.CWSURL = new("")
 	}
 
 	if s.CWSAPIURL == nil {
-		switch serviceEnvironment {
-		case ServiceEnvironmentProduction:
-			s.CWSAPIURL = new(CloudSettingsDefaultCwsAPIURL)
-		case ServiceEnvironmentTest, ServiceEnvironmentDev:
-			s.CWSAPIURL = new(CloudSettingsDefaultCwsAPIURLTest)
-		}
+		s.CWSAPIURL = new("")
 	}
 	if s.Disable == nil {
 		s.Disable = new(false)
@@ -3751,14 +3728,14 @@ func (s *PluginSettings) SetDefaults(ls LogSettings) {
 	}
 
 	if s.EnableRemoteMarketplace == nil {
-		s.EnableRemoteMarketplace = new(true)
+		s.EnableRemoteMarketplace = new(false)
 	}
 
 	if s.AutomaticPrepackagedPlugins == nil {
 		s.AutomaticPrepackagedPlugins = new(true)
 	}
 
-	if s.MarketplaceURL == nil || *s.MarketplaceURL == "" || *s.MarketplaceURL == PluginSettingsOldMarketplaceURL {
+	if s.MarketplaceURL == nil {
 		s.MarketplaceURL = new(PluginSettingsDefaultMarketplaceURL)
 	}
 

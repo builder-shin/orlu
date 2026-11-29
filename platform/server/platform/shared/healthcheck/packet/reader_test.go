@@ -125,7 +125,7 @@ func TestReadGoldenPackets(t *testing.T) {
 		{
 			name: "standalone",
 			expected: []finding{
-				{Code: "PUSH_TEST_PROXY", State: healthcheck.StateFiring, Subject: pushSubject},
+				{Code: "PUSH_BAD_SCHEME", State: healthcheck.StateFiring, Subject: pushSubject},
 				{Code: "SITE_URL_HTTP", State: healthcheck.StateFiring, Subject: siteURLSubject},
 			},
 		},
@@ -287,7 +287,7 @@ func TestReadCloud(t *testing.T) {
 	for _, f := range evaluate(t, snapshot) {
 		codes = append(codes, f.Code)
 	}
-	assert.ElementsMatch(t, []string{"PUSH_TEST_PROXY"}, codes)
+	assert.ElementsMatch(t, []string{"PUSH_BAD_SCHEME"}, codes)
 }
 
 func TestReadMissingStats(t *testing.T) {
@@ -304,7 +304,7 @@ func TestReadMissingStats(t *testing.T) {
 
 	findings := evaluate(t, s)
 	assert.Contains(t, findings, finding{Code: "SITE_URL_HTTP", State: healthcheck.StateFiring, Subject: siteURLSubject})
-	assert.Contains(t, findings, finding{Code: "PUSH_TEST_PROXY", State: healthcheck.StateFiring, Subject: pushSubject})
+	assert.Contains(t, findings, finding{Code: "PUSH_BAD_SCHEME", State: healthcheck.StateFiring, Subject: pushSubject})
 }
 
 func TestReadUnparsableStats(t *testing.T) {

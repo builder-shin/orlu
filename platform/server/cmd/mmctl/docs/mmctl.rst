@@ -9,7 +9,7 @@ Synopsis
 ~~~~~~~~
 
 
-Mattermost offers workplace messaging across web, PC and phones with archiving, search and integration with your existing systems. Documentation available at https://docs.mattermost.com
+Mattermost offers workplace messaging across web, PC and phones with archiving, search and integration with your existing systems.
 
 Options
 ~~~~~~~

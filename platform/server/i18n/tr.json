@@ -627,10 +627,6 @@
     "translation": "Geçerli kanal alınırken sorun çıktı."
   },
   {
-    "id": "api.command_invite.channel.error",
-    "translation": "{{.Channel}} kanalı bulunamadı. Lütfen kanalları belirtmek için [kanal kısaltması](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kullanın."
-  },
-  {
     "id": "api.command_invite.desc",
     "translation": "Bir kullanıcıyı bir kanala davet eder"
   },
@@ -661,10 +657,6 @@
   {
     "id": "api.command_invite.permission.app_error",
     "translation": "{{.User}} kullanıcısını {{.Channel}} kanalına eklemek için yeterli izinleriniz yok."
-  },
-  {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "{{.Channel}} kanalı bulunamadı. Lütfen kanalları belirtmek için [kanal kısaltmasını](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kullanın."
   },
   {
     "id": "api.command_invite.success",
@@ -774,20 +766,12 @@
     "translation": "Geçerli kanal ya da belirtilen [kanal] için bilgisayar, e-posta ve anlık bildirimlerini kapatır."
   },
   {
-    "id": "api.command_mute.error",
-    "translation": "{{.Channel}} kanalı bulunamadı. Lütfen kanalları belirtmek için [kanal kısaltması](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kullanın."
-  },
-  {
     "id": "api.command_mute.hint",
     "translation": "~[kanal]"
   },
   {
     "id": "api.command_mute.name",
     "translation": "bildirimleri kapat"
-  },
-  {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Belirtilen kanal bulunamadı. Lütfen kanalları belirtmek için [kanal kısaltması](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kullanın."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -3131,10 +3115,6 @@
     "translation": "Kanallar alınamadı."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "orlu güvenlik duyurusu"
-  },
-  {
     "id": "mfa.activate.bad_token.app_error",
     "translation": "Çok adımlı doğrulama kodu geçersiz."
   },
@@ -4623,10 +4603,6 @@
     "translation": "Lisansınızda kimlik ile yüklenen anında bildirimler özelliği bulunmuyor."
   },
   {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Boyut sınırı aşıldı. En büyük dosya boyutu ayarını artırmayı deneyin. Ayrıntılı bilgi almak için https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded adresine bakabilirsiniz."
-  },
-  {
     "id": "ent.ldap.validate_admin_filter.app_error",
     "translation": "AD/LDAP yönetici süzgeci geçersiz."
   },
@@ -4705,10 +4681,6 @@
   {
     "id": "api.license.request-trial.bad-request",
     "translation": "İstenilen kullanıcı sayısı geçersiz."
-  },
-  {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Deneme lisansı alınamadı. Lütfen yeniden deneyin ya da support@mattermost.com adresine yazın."
   },
   {
     "id": "api.admin.delete_brand_image.storage.not_found",
@@ -4849,10 +4821,6 @@
   {
     "id": "web.error.unsupported_browser.system_browser_or",
     "translation": "ya da"
-  },
-  {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} kullanımdan kaldırılmış. Bunlar şu anda kullanımdan kaldırılmış şu bot hesaplarını yönetiyor.\n\n{{.BotNames}}{{else}}{{.UserName}} kullanımdan kaldırılmış. Bunlar şu anda kullanımdan kaldırılmış şu {{.NumBots}} bot hesaplarını yönetiyor:\n\n{{.BotNames}}{{end}}Bu bot hesaplarının sahipliğini almak için, hesapları **Bütünleştirmeler > Bot Hesapları** bölümünden kullanıma alın ve bot hesapları için yeni kodlar oluşturun.\n\nAyrıntılı bilgi almak için [belgelere bakabilirsiniz](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} kullanımdan kaldırılmış Bunlar şu anda hala etkin olan şu bot hesaplarını yönetiyor.\n\n{{.BotNames}}\n{{else}}{{.UserName}} kullanımdan kaldırılmış. Bunlar şu anda hala kullanımda olan şu {{.NumBots}} bot hesaplarını yönetiyor:\n\n{{.BotNames}}{{end}}Bu bot hesaplarının sahipliğini almak için, hesapları **Bütünleştirmeler > Bot Hesapları** bölümünden yeniden kullanıma almanız ve bot hesapları için yeni kodlar oluşturmanız önemle önerilir.\n\nAyrıntılı bilgi almak için [belgelere bakabilirsiniz](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nKullanıcıların kullanımdan kaldırılmasından sonra bot hesaplarının da otomatik olarak kullanımdan kaldırılmasını istiyorsanız, **Sistem panosu > Bütünleştirmeler > Bot hesapları** bölümünden “Kullanıcı hesabı kullanımdan kaldırıldığında bot hesapları da kullanımdan kaldırılsın” seçeneğini açın.{{end}}"
   },
   {
     "id": "app.channel.get_more_channels.get.app_error",
@@ -5339,26 +5307,6 @@
     "translation": "Safari"
   },
   {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Uygulamayı indir"
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Uygulamayı indir"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Kurulum rehberi"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Kurulum rehberi"
-  },
-  {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Desteklenen tarayıcıları öğrenin."
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.chrome",
     "translation": "Sürüm 146+"
   },
@@ -5373,14 +5321,6 @@
   {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Sürüm 26.2+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 14+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 11+"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
@@ -7810,10 +7750,6 @@
     "translation": "Kullanıcının konu üyeliği alınamadı"
   },
   {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Çalışma alanınız daha önce bir deneme lisansı kullandığı için yeni deneme lisansı için başvurulamadı. Deneme sürenizi uzatmak istiyorsanız [satış ekibimizle](https://mattermost.com/contact-us/) görüşebilirsiniz."
-  },
-  {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "Deneme süresi başlatılmış mı öğrenilemedi"
   },
@@ -8110,16 +8046,8 @@
     "translation": "İstek içeriği geçersiz."
   },
   {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Ambargo uygulanan ülkelerdeki sınırlamalar nedeniyle isteği işleyemedik. [Belgelerimizden ayrıntılı bilgi alın](https://mattermost.com/pl/limitations-for-embargoed-countries) ya da ihracat sınırlamalarıyla ilgili sorularınız için legal@mattermost.com adresine yazın."
-  },
-  {
     "id": "api.elasticsearch.test_elasticsearch_settings_nil.app_error",
     "translation": "Elasticsearch yapılandırmasında ayarlanmamış değerler var."
-  },
-  {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Bir Cloud kopyasına mmctl ile yükleme desteklenmiyor. Lütfen şu makaleye bakın: https://docs.mattermost.com/manage/cloud-data-export.html."
   },
   {
     "id": "app.teams.analytics_teams_count.app_error",
@@ -10552,18 +10480,6 @@
     "translation": "Takım kimliği, işaretlenmiş iletinin takım kimliği ile eşleşmiyor."
   },
   {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Kalıcı kanal silme özelliği açılmamış. Bu komutu kullanabilmek için ServiceSettings.EnableAPIChannelDeletion seçeneği true olarak ayarlanmalıdır. Ayrıntılı bilgi almak için https://mattermost.com/pl/environment-configuration-settings adresine bakın."
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Kalıcı takım silme özelliği açılmamış. Bu komutu kullanabilmek için ServiceSettings.EnableAPITeamDeletion seçeneği true olarak ayarlanmalıdır. Ayrıntılı bilgi almak için https://mattermost.com/pl/environment-configuration-settings adresine bakın."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Kalıcı kullanıcı silme özelliği açılmamış. Bu komutu kullanabilmek için ServiceSettings.EnableAPIUserDeletion seçeneği true olarak ayarlanmalıdır. Ayrıntılı bilgi almak için https://mattermost.com/pl/environment-configuration-settings adresine bakın."
-  },
-  {
     "id": "app.agents.get_agents.app_error",
     "translation": "Aracılar alınamadı."
   },
@@ -11302,10 +11218,6 @@
   {
     "id": "api.templates.guest_magic_link_subject",
     "translation": "{{ .SiteName }} üzerinde oturum açın"
-  },
-  {
-    "id": "api.templates.license_need_help.info",
-    "translation": "Tarifeler ve yenileme seçenekleriyle ilgili yardım almak için <a href=\"https://mattermost.com/contact-sales/\">bir orlu uzmanıyla görüşün</a>."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -14694,24 +14606,8 @@
     "translation": "Her anında bildirim girişimi 'unsupported protocol scheme' hatasıyla başarısız olacak."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "PushNotificationServer ayarını https://push.mattermost.com ya da kendi barındırdığınız bir anında bildirim vekil sunucusu olarak ayarlayın."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Anında bildirimler açık ancak PushNotificationServer boş"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com, orlu test anında bildirim vekil sunucusudur. Hizmet düzeyi anlaşması (SLA) yoktur, aktarım kapasitesi sınırlıdır ve üretim ortamında kullanılmak üzere tasarlanmamıştır. Küçük ölçekli testlerin ötesinde mobil anında bildirim teslimi güvenilir olmayacaktır."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "https://push.mattermost.com (Enterprise ile birlikte gelen üretim ortamı Hosted Push Notification Service hizmeti) ya da kendi barındırdığınız bir anında bildirim vekil sunucusu kullanın."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer push-test.mattermost.com adresini gösteriyor"
   },
   {
     "id": "health.rule.site_url_empty.message",

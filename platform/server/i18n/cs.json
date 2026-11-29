@@ -1600,10 +1600,6 @@
     "translation": "Nepodařilo se získat bota."
   },
   {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}Uživatel {{.UserName}} byl zneplatněn. Uživatel spravoval následující účty robotů, které byly nyní též zneplatněny.\n\n{{.BotNames}}{{else}}Uživatel {{.UserName}} byl zneplatněn. Uživatel spravoval určitý počet ({{.NumBots}}) účty robotů, které byly nyní též zneplatněny. Jsou to také tyto:\n\n{{.BotNames}}{{end}}Můžeš převzít vlastnictví každého robota tím, že to povolíš v nabídce **Integrace > Účty robotů** a vytvoříš nového peška pro robota.\n\nPro více informací, viz naše [dokumentace](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}Uživatel {{.UserName}} byl zneplatněn. Uživatel spravoval následující účty robotů, které jsou stále zplatněny.\n\n{{.BotNames}}\n{{else}}Uživatel {{.UserName}} byl zneplatněn. Uživatel spravoval určitý počet ({{.NumBots}}) účty robotů, , které jsou stále zplatněny. Jsou to také tyto:\n\n{{.BotNames}}{{end}}Silně doporučujeme převzít vlastiství nad těmito roboty tím, že je povolíš v nabídce **Integrace > Účty robotů** a vytvoříš nového peška pro robota.\n\nPro více informací, viz naše [dokumentace](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nPokud chceš, aby se účty robotů automaticky zneplatniIy po zneplatnění uživatele, nastav na hodnotu \"pravda\" položku \"Zneplatnit účty robotů po zneplatnění uživatele\" v nabídce **Konzola Systému > Integrace > Účty robotů**.{{end}}"
-  },
-  {
     "id": "app.bot.createbot.internal_error",
     "translation": "Nepodařilo se uložit bota."
   },
@@ -2236,10 +2232,6 @@
     "translation": "Neplatný MFA token."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "Bezpečnostní zpravodaj Mattermostu"
-  },
-  {
     "id": "manualtesting.test_autolink.unable.app_error",
     "translation": "Nepodařilo se načíst kanály."
   },
@@ -2378,10 +2370,6 @@
   {
     "id": "ent.ldap.validate_admin_filter.app_error",
     "translation": "Neplatný AD/LDAP filtr na správce."
-  },
-  {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Překročen limit velikosti. Zkuste zvýšit nastavení maximální velikosti stránky. Další podrobnosti najdete na: https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
@@ -3847,20 +3835,12 @@
     "translation": "Nebudete dostávat upozornění pro {{.Channel}}, dokud nevypnete ztlumení."
   },
   {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Zadaný kanál nebyl nalezen. Použijte prosím [identifikátor kanálu](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) k určení kanálů."
-  },
-  {
     "id": "api.command_mute.name",
     "translation": "ztlumit"
   },
   {
     "id": "api.command_mute.hint",
     "translation": "~[kanál]"
-  },
-  {
-    "id": "api.command_mute.error",
-    "translation": "Kanál {{.Channel}} nebyl nalezen. Použijte prosím [identifikátor kanálu](https://about.mattermost.com/default-channel-handle-documentation) k identifikaci kanálů."
   },
   {
     "id": "api.command_mute.desc",
@@ -3976,10 +3956,6 @@
     "translation": "{{.User}} přidán do kanálu {{.Channel}}."
   },
   {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "Nelze najít kanál {{.Channel}}. K identifikaci kanálů prosím použijte [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
-  },
-  {
     "id": "api.command_invite.permission.app_error",
     "translation": "Nemáte dostatečná oprávnění k přidání {{.User}} do {{.Channel}}."
   },
@@ -4010,10 +3986,6 @@
   {
     "id": "api.command_invite.desc",
     "translation": "Pozvěte uživatele do kanálu"
-  },
-  {
-    "id": "api.command_invite.channel.error",
-    "translation": "Nelze najít kanál {{.Channel}}. Použijte prosím [channel handle](https://about.mattermost.com/default-channel-handle-documentation) k identifikaci kanálů."
   },
   {
     "id": "api.command_invite.channel.app_error",
@@ -4941,10 +4913,6 @@
     "translation": "@{{.GroupName}} nemá žádné členy v tomto týmu"
   },
   {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Nelze získat zkušební licenci, prosím zkuste to znovu nebo kontaktujte support@mattermost.com."
-  },
-  {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
     "translation": "Chcete-li požádat o licenci, musíte odsouhlasit Dohodu o vyhodnocování softwaru orlu a Zásady ochrany osobních údajů."
   },
@@ -5045,14 +5013,6 @@
     "translation": "Open Edge"
   },
   {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 8.1+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 12+"
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Verze 17.4+"
   },
@@ -5067,14 +5027,6 @@
   {
     "id": "web.error.unsupported_browser.min_browser_version.chrome",
     "translation": "Verze 138+"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Instalační příručka"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Instalační příručka"
   },
   {
     "id": "web.error.unsupported_browser.browser_title.edge",
@@ -5203,10 +5155,6 @@
   {
     "id": "app.recover.save.app_error",
     "translation": "Nepodařilo se uložit token."
-  },
-  {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Zjistěte více o podporovaných prohlížečích."
   },
   {
     "id": "web.error.unsupported_browser.browser_get_latest.safari",
@@ -7009,10 +6957,6 @@
     "translation": "Došlo k chybě při odstraňování odchozího OAuth připojení."
   },
   {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Nebylo možné zpracovat požadavek kvůli omezením pro embargoované země. Zjistěte více v naší dokumentaci nebo se obraťte na legal@mattermost.com s dotazy ohledně exportních omezení."
-  },
-  {
     "id": "api.payload.parse.error",
     "translation": "Došlo k chybě při analýze datového obsahu."
   },
@@ -7719,10 +7663,6 @@
   {
     "id": "api.channel.create_channel.direct_channel.remote_restricted.app_error",
     "translation": "Nelze vytvořit přímý kanál se vzdáleným uživatelem"
-  },
-  {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Nahrávání přes mmctl na cloudovou instanci není podporováno. Prosím, podívejte se na dokumentaci zde: https://docs.mattermost.com/manage/cloud-data-export.html."
   },
   {
     "id": "api.getThreadsForUser.bad_only_params",
@@ -9503,10 +9443,6 @@
     "translation": "Název kanálu není platný"
   },
   {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Stáhnout aplikaci"
-  },
-  {
     "id": "model.draft.is_valid.file_ids.app_error",
     "translation": "Neplatné ID souborů."
   },
@@ -9617,10 +9553,6 @@
   {
     "id": "model.config.is_valid.tls_overwrite_cipher.app_error",
     "translation": "Neplatná hodnota pro přepsání šifry TLS – prosím, odkazujte se na dokumentaci pro platné hodnoty."
-  },
-  {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Stáhnout aplikaci"
   },
   {
     "id": "store.sql_channel.save_channel.limit.app_error",
@@ -11307,10 +11239,6 @@
     "translation": "Přihlášení do {{ .SiteName }}"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Obraťte se na odborníka orlu</a>, který vám pomůže s plány a možnostmi obnovení."
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "Potřebujete pomoc?"
   },
@@ -11357,18 +11285,6 @@
   {
     "id": "api.user.attach_device_id.invalid_voip_device_id.app_error",
     "translation": "Neplatné ID zařízení VoIP."
-  },
-  {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Funkce trvalého smazání kanálu není povolena. Pro použití tohoto příkazu musí být ServiceSettings.EnableAPIChannelDeletion nastaveno na true. Další informace naleznete na https://mattermost.com/pl/environment-configuration-settings"
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Funkce trvalého smazání týmu není povolena. Pro použití tohoto příkazu musí být ServiceSettings.EnableAPITeamDeletion nastaveno na true. Další informace naleznete na https://mattermost.com/pl/environment-configuration-settings."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Funkce trvalého smazání uživatele není povolena. Pro použití tohoto příkazu musí být ServiceSettings.EnableAPIUserDeletion nastaveno na true. Další informace naleznete na https://mattermost.com/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -14713,24 +14629,8 @@
     "translation": "Každý pokus o odeslání oznámení push selže s chybou „unsupported protocol scheme“."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Nastavte PushNotificationServer na https://push.mattermost.com nebo na vlastní hostovanou push proxy."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Oznámení push jsou zapnutá, ale PushNotificationServer je prázdný"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com je testovací push proxy orlu. Nemá žádnou smlouvu o úrovni služeb (SLA), má omezenou propustnost a není určena pro produkční provoz. Doručování oznámení push do mobilních zařízení bude nespolehlivé pro cokoli nad rámec testování v malém měřítku."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Přejděte na https://push.mattermost.com (produkční službu Hosted Push Notification Service, která je součástí Enterprise) nebo na vlastní hostovanou push proxy."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer odkazuje na push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

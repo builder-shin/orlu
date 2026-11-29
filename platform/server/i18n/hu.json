@@ -452,10 +452,6 @@
     "translation": "Nem sikerült frissíteni az MFA aktív állapotot a felhasználónak."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "orlu biztonsági értesítő"
-  },
-  {
     "id": "manualtesting.test_autolink.unable.app_error",
     "translation": "Nem lehet lekérni a csatornákat."
   },
@@ -646,10 +642,6 @@
   {
     "id": "ent.ldap.validate_admin_filter.app_error",
     "translation": "Érvénytelen AD/LDAP Admin szűrő."
-  },
-  {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Méret korlát túllépve. Próbálja meg ellenőrizni a [maximális oldalméretet](https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
@@ -2752,14 +2744,6 @@
     "translation": "Ezt a böngészőt a orlu már nem támogatja"
   },
   {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 8.1+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 12+"
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Verzió 17.0+"
   },
@@ -2776,28 +2760,8 @@
     "translation": "Verzió 126+"
   },
   {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "További információ a támogatott böngészőkről."
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Telepítési útmutató"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Telepítési útmutató"
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Töltse le az alkalmazást"
-  },
-  {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
     "translation": "Töltse le a orlu alkalmazást, vagy használjon támogatott böngészőt a jobb élmény érdekében."
-  },
-  {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Töltse le az alkalmazást"
   },
   {
     "id": "web.error.unsupported_browser.browser_title.safari",
@@ -6865,10 +6829,6 @@
     "translation": "Adatkonverzió nem sikerült."
   },
   {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Nem sikerült megszerezni a próba licencet, kérjük próbálkozzon újra, vagy írjon a support@mattermost.com címre."
-  },
-  {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
     "translation": "A licenc igényléséhez el kell fogadnia a orlu szoftver használati megállapodását és az adatvédelmi irányelveit."
   },
@@ -7073,20 +7033,12 @@
     "translation": "Nem fog kapni értesítéseket a {{.Channel}} csatornán, amíg a csatorna el van némítva."
   },
   {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Nem található a megadott csatorna. A csatornák azonosításához használja a [csatorna azonosítót](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
-  },
-  {
     "id": "api.command_mute.name",
     "translation": "némítás"
   },
   {
     "id": "api.command_mute.hint",
     "translation": "~[csatorna]"
-  },
-  {
-    "id": "api.command_mute.error",
-    "translation": "Nem sikerült megtalálni a {{.Channel}} csatornát. A csatornák azonosításához használja a [csatorna azonosítót](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_mute.desc",
@@ -7234,10 +7186,6 @@
   {
     "id": "api.command_invite.desc",
     "translation": "Felhasználó meghívása egy csatornába"
-  },
-  {
-    "id": "api.command_invite.channel.error",
-    "translation": "Nem sikerült megtalálni a {{.Channel}} csatornát. A csatornák azonosításához használja a [csatorna azonosítót](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_invite.channel.app_error",
@@ -7623,10 +7571,6 @@
     "translation": "Nem sikerült becsomagolni a választ."
   },
   {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} ki lett kapcsolva. A következő bot fiókokat kezelték, amelyek le lettek tiltva.\n\n{{.BotNames}}{{else}}{{.UserName}} tiltásra került. Ők kezeltek {{.NumBots}} botfiókot, amelyek le lettek tiltva, beleértve a következőket:\n\n{{.BotNames}}{{end}}Az egyes botok tulajdonjogát úgy veheti át, hogy engedélyezi őket az **Integrációk > Botfiókok** menüpontban, és új tokeneket hoz létre a bothoz.\n\nTovábbi információért lásd a [dokumentációnkat](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} letiltásra került. A következő botfiókokat kezelték, amelyek még mindig engedélyezve vannak.\n\n{{.BotNames}}\n{{else}}{{.UserName}} letiltásra került. Ők kezelték a még mindig engedélyezett {{.NumBots}} botfiókokat, köztük a következőket:\n\n{{.BotNames}}{{end}}Nyomatékosan javasoljuk, hogy vegye tulajdonába az egyes botokat, és engedélyezze újra a **Integrációk > Botfiókok** menüpontban, és hozzon létre új tokeneket a bothoz.\n\nTovábbi információért lásd a [dokumentációnkat](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nHa azt szeretné, hogy a botfiókok automatikusan kikapcsolódjanak a tulajdonos litáltása után, állítsa a **Rendszerkonzol > Integrációk > Botfiókok** pontban a \"Botfiókok kikapcsolása, ha a tulajdonos letiltásra kerül\" opciót igazra.{{end}}"
-  },
-  {
     "id": "api.user.upload_profile_user.check_image_limits.app_error",
     "translation": "Sikertelen kép korlát ellenőrzés. A felbontás túl nagy."
   },
@@ -7669,10 +7613,6 @@
   {
     "id": "app.bot.get_system_bot.empty_admin_list.app_error",
     "translation": "A rendszergazdák listája üres."
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Ez a teszt kulcs a orlu Enterprise kiadáshoz lejárt és már nem érvényes. Ha szeretné meghosszabbítani a próba időszakot, kérjük [vegye fel a kapcsolatot értékesítési csapatunkkal](https://mattermost.com/contact-us/)."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -7927,10 +7867,6 @@
     "translation": "Érvénytelen a kérés törzse."
   },
   {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Az embargóval sújtott országokra vonatkozó korlátozások miatt nem tudtuk feldolgozni a kérelmet. [További információ a dokumentációnkban](https://mattermost.com/pl/limitations-for-embargoed-countries), vagy forduljon a legal@mattermost.com címhez az exportkorlátozásokkal kapcsolatos kérdésekkel kapcsolatban."
-  },
-  {
     "id": "api.getThreadsForUser.bad_only_params",
     "translation": "A getThreadsForUser OnlyThreads és OnlyTotals paraméterei kölcsönösen kizárják egymást"
   },
@@ -7973,10 +7909,6 @@
   {
     "id": "api.elasticsearch.test_elasticsearch_settings_nil.app_error",
     "translation": "Az Elasticsearch beállításában nem mentett értékek vannak."
-  },
-  {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Az mmctl segítségével történő feltöltés egy felhő alapú példányra nem támogatott. Kérjük, tekintse meg a dokumentációt itt: https://docs.mattermost.com/manage/cloud-data-export.html."
   },
   {
     "id": "app.usage.get_storage_usage.app_error",
@@ -9419,10 +9351,6 @@
     "translation": "Problémája van a munkaterülete elérésével?"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Beszéljen egy orlu szakértővel</a>, ha segítségre van szüksége a csomagokkal és a megújítási lehetőségekkel kapcsolatban."
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "Segítségre van szüksége?"
   },
@@ -9529,18 +9457,6 @@
   {
     "id": "api.user.create_user.user_limits.exceeded",
     "translation": "Nem hozható létre a felhasználó. A szerver túllépte a biztonságos felhasználói korlátot. Forduljon a rendszergazdához a következővel: ERROR_SAFETY_LIMITS_EXCEEDED."
-  },
-  {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "A végleges csatorna törlés funkció nincs engedélyezve. A parancs használatához a ServiceSettings.EnableAPIChannelDeletion beállítást true értékre kell állítani. További információ: https://mattermost.com/pl/environment-configuration-settings"
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "A végleges csapat törlés funkció nincs engedélyezve. A parancs használatához a ServiceSettings.EnableAPITeamDeletion beállítást true értékre kell állítani. További információ: https://mattermost.com/pl/environment-configuration-settings."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "A végleges felhasználó törlés funkció nincs engedélyezve. A parancs használatához a ServiceSettings.EnableAPIUserDeletion beállítást true értékre kell állítani. További információ: https://mattermost.com/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -14691,24 +14607,8 @@
     "translation": "Minden push kísérlet „unsupported protocol scheme” hibával meghiúsul."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Állítsa a PushNotificationServer értékét a https://push.mattermost.com címre vagy egy saját üzemeltetésű push proxyra."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "A push értesítések engedélyezve vannak, de a PushNotificationServer üres"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "A push-test.mattermost.com a orlu teszt push proxyja. Nem tartozik hozzá SLA, korlátozott az átviteli kapacitása, és nem éles használatra készült. A mobil push értesítések kézbesítése a kis léptékű tesztelésen túl megbízhatatlan lesz."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Váltson a https://push.mattermost.com címre (az Enterprise részét képező éles Hosted Push Notification Service) vagy egy saját üzemeltetésű push proxyra."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "A PushNotificationServer a push-test.mattermost.com címre mutat"
   },
   {
     "id": "health.rule.site_url_empty.message",

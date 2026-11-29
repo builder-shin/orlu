@@ -1265,10 +1265,6 @@
     "translation": "Klaida gaunant dabartinį kanalą."
   },
   {
-    "id": "api.command_invite.channel.error",
-    "translation": "Nepavyko rasti kanalo {{.Channel}}. Kanalams nurodyti naudokite [kanalo identifikatorių](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
-  },
-  {
     "id": "api.command_invite.channel_constrained_user_denied",
     "translation": "Šį kanalą valdo grupės. Šis naudotojas nepriklauso grupei, sinchronizuojamai su šiuo kanalu."
   },
@@ -1299,10 +1295,6 @@
   {
     "id": "api.command_invite.permission.app_error",
     "translation": "Neturite pakankamai leidimų pridėti {{.User}} į kanalą {{.Channel}}."
-  },
-  {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "Nepavyko rasti kanalo {{.Channel}}. Kanalams nurodyti naudokite [kanalo identifikatorių](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_invite.success",
@@ -1486,20 +1478,12 @@
     "translation": "Išjungia darbalaukio, el. pašto ir tiesioginius pranešimus dabartiniam arba nurodytam [kanalas] kanalui."
   },
   {
-    "id": "api.command_mute.error",
-    "translation": "Nepavyko rasti kanalo {{.Channel}}. Kanalams nurodyti naudokite [kanalo identifikatorių](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
-  },
-  {
     "id": "api.command_mute.hint",
     "translation": "~[kanalas]"
   },
   {
     "id": "api.command_mute.name",
     "translation": "nutildyti"
-  },
-  {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Nepavyko rasti nurodyto kanalo. Kanalams nurodyti naudokite [kanalo identifikatorių](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -2415,10 +2399,6 @@
     "translation": "Failų priedai šiame serveryje išjungti."
   },
   {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Įkėlimas per mmctl į Cloud egzempliorių nepalaikomas. Žr. dokumentaciją: https://docs.mattermost.com/manage/cloud-data-export.html."
-  },
-  {
     "id": "api.file.file_exists.app_error",
     "translation": "Nepavyko patikrinti, ar failas egzistuoja."
   },
@@ -2777,18 +2757,6 @@
   {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "Nepavyko patikrinti, ar galima pradėti bandomąjį laikotarpį"
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Nepavyko pritaikyti naujos bandomosios licencijos, nes jūsų darbo sritis bandomąją licenciją jau naudojo. Jei norite pratęsti bandomąjį laikotarpį, [susisiekite su mūsų pardavimo komanda](https://mattermost.com/contact-us/)."
-  },
-  {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Nepavyko gauti bandomosios licencijos, bandykite dar kartą arba susisiekite adresu support@mattermost.com."
-  },
-  {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Nepavyko apdoroti užklausos dėl apribojimų šalims, kurioms taikomas embargas. [Sužinokite daugiau mūsų dokumentacijoje](https://mattermost.com/pl/limitations-for-embargoed-countries) arba, jei turite klausimų apie eksporto apribojimus, kreipkitės adresu legal@mattermost.com."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -4317,10 +4285,6 @@
     "translation": "Nepavyksta pasiekti darbo srities?"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Pasitarkite su orlu ekspertu</a> dėl planų ir atnaujinimo galimybių."
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "Reikia pagalbos?"
   },
@@ -4817,24 +4781,12 @@
     "translation": "Negrįžtamo kanalų ištrynimo funkcija neįjungta. Kreipkitės į sistemos administratorių."
   },
   {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Negrįžtamo kanalų ištrynimo funkcija neįjungta. Norint naudoti šią komandą, ServiceSettings.EnableAPIChannelDeletion turi būti nustatyta į true. Daugiau informacijos rasite https://mattermost.com/pl/environment-configuration-settings"
-  },
-  {
     "id": "api.user.delete_team.not_enabled.app_error",
     "translation": "Negrįžtamo komandų ištrynimo funkcija neįjungta. Kreipkitės į sistemos administratorių."
   },
   {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Negrįžtamo komandų ištrynimo funkcija neįjungta. Norint naudoti šią komandą, ServiceSettings.EnableAPITeamDeletion turi būti nustatyta į true. Daugiau informacijos rasite https://mattermost.com/pl/environment-configuration-settings."
-  },
-  {
     "id": "api.user.delete_user.not_enabled.app_error",
     "translation": "Negrįžtamo naudotojų ištrynimo funkcija neįjungta. Kreipkitės į sistemos administratorių."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Negrįžtamo naudotojų ištrynimo funkcija neįjungta. Norint naudoti šią komandą, ServiceSettings.EnableAPIUserDeletion turi būti nustatyta į true. Daugiau informacijos rasite https://mattermost.com/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.demote_user_to_guest.already_guest.app_error",
@@ -5563,10 +5515,6 @@
   {
     "id": "app.bot.createbot.reserved_username.app_error",
     "translation": "Šis naudotojo vardas rezervuotas sistemai priklausančiam robotui."
-  },
-  {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė toliau nurodytas robotų paskyras, kurios dabar išjungtos.\n\n{{.BotNames}}{{else}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė {{.NumBots}} robotų paskyras, kurios dabar išjungtos, įskaitant šias:\n\n{{.BotNames}}{{end}}Galite perimti kiekvieno roboto valdymą įjungdami jį skiltyje **Integracijos > Robotų paskyros** ir sukurdami robotui naujus prieigos raktus.\n\nDaugiau informacijos rasite mūsų [dokumentacijoje](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė toliau nurodytas robotų paskyras, kurios vis dar įjungtos.\n\n{{.BotNames}}\n{{else}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė {{.NumBots}} robotų paskyras, kurios vis dar įjungtos, įskaitant šias:\n\n{{.BotNames}}{{end}}Primygtinai rekomenduojame perimti kiekvieno roboto valdymą iš naujo įjungiant jį skiltyje **Integracijos > Robotų paskyros** ir sukuriant robotui naujus prieigos raktus.\n\nDaugiau informacijos rasite mūsų [dokumentacijoje](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nJei norite, kad robotų paskyros būtų automatiškai išjungiamos išaktyvinus jų savininką, skiltyje **Sistemos konsolė > Integracijos > Robotų paskyros** nustatykite parinktį „Išjungti robotų paskyras, kai savininkas išaktyvinamas“ į „true“.{{end}}"
   },
   {
     "id": "app.bot.get_system_bot.empty_admin_list.app_error",
@@ -11113,10 +11061,6 @@
     "translation": "Nepavyko atlikti naudotojų paieškos AD/LDAP. Patikrinkite, ar orlu serveris gali prisijungti prie jūsų AD/LDAP serverio, ir bandykite dar kartą."
   },
   {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Viršytas dydžio limitas. Pabandykite padidinti nustatymą „Didžiausias puslapio dydis“. Daugiau informacijos rasite adresu https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
-  },
-  {
     "id": "ent.ldap.validate_admin_filter.app_error",
     "translation": "Netinkamas AD/LDAP administratorių filtras."
   },
@@ -11471,10 +11415,6 @@
   {
     "id": "manualtesting.test_autolink.unable.app_error",
     "translation": "Nepavyksta gauti kanalų."
-  },
-  {
-    "id": "mattermost.bulletin.subject",
-    "translation": "orlu saugumo biuletenis"
   },
   {
     "id": "mfa.activate.app_error",
@@ -14437,28 +14377,8 @@
     "translation": "Safari"
   },
   {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Atsisiųsti programą"
-  },
-  {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
     "translation": "Geresnei patirčiai atsisiųskite orlu programą arba naudokite palaikomą naršyklę."
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Atsisiųsti programą"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Diegimo vadovas"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Diegimo vadovas"
-  },
-  {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Sužinokite daugiau apie palaikomas naršykles."
   },
   {
     "id": "web.error.unsupported_browser.min_browser_version.chrome",
@@ -14475,14 +14395,6 @@
   {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Versija 27+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 15+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 11+"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
@@ -14713,24 +14625,8 @@
     "translation": "Kiekvienas bandymas išsiųsti tiesioginį pranešimą baigsis klaida „unsupported protocol scheme“."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Nukreipkite PushNotificationServer į https://push.mattermost.com arba į savarankiškai talpinamą tiesioginių pranešimų tarpinį serverį."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Tiesioginiai pranešimai įjungti, bet PushNotificationServer tuščias"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com yra orlu bandomasis tiesioginių pranešimų tarpinis serveris. Jam netaikomas SLA, jo pralaidumas ribotas ir jis neskirtas gamybinei aplinkai. Tiesioginių pranešimų pristatymas į mobiliuosius įrenginius bus nepatikimas visais atvejais, išskyrus nedidelio masto bandymus."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Perjunkite į https://push.mattermost.com (gamybinę Hosted Push Notification Service paslaugą, įtrauktą į Enterprise) arba į savarankiškai talpinamą tiesioginių pranešimų tarpinį serverį."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer nukreiptas į push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

@@ -60,14 +60,6 @@
     "translation": "Den här webbläsaren stöds inte längre av orlu"
   },
   {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 11+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 14+"
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Version 26.2+"
   },
@@ -84,28 +76,8 @@
     "translation": "Version 144+"
   },
   {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Mer om supporterade webbläsare."
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Installationsguide"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Installationsguide"
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Ladda ner Appen"
-  },
-  {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
     "translation": "Ladda ner Mattermostappen eller använd en supporterad webbläsare för en bättre användarupplevelse."
-  },
-  {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Ladda ner Appen"
   },
   {
     "id": "web.error.unsupported_browser.browser_title.safari",
@@ -974,10 +946,6 @@
   {
     "id": "mfa.activate.bad_token.app_error",
     "translation": "Ogiltigt MFA-token."
-  },
-  {
-    "id": "mattermost.bulletin.subject",
-    "translation": "orlu Tavlan för säkerheten"
   },
   {
     "id": "manualtesting.test_autolink.unable.app_error",
@@ -2656,10 +2624,6 @@
     "translation": "Ogiltigt AD/LDAP-adminfilter."
   },
   {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Storleksbegränsningen överskriden. Öka inställningen för Maximum page size. Kolla https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded för mer information."
-  },
-  {
     "id": "ent.ldap.syncronize.search_failure.app_error",
     "translation": "Kunde inte söka på användare i AD/LDAP. Testa om Mattermost-servern kan ansluta till din AD/LDAP-server och försök igen."
   },
@@ -4020,10 +3984,6 @@
     "translation": "Kunde inte hämta bot."
   },
   {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} har inaktiverats. De hanterar följande bot-konton som nu är inaktiverade.\n\n{{.BotNames}}{{else}}{{.UserName}} har inaktiverats. De hanterade {{.NumBots}} bot-konton som nu är avstängda, inkluderat:\n\n{{.BotNames}}{{end}}Du kan ta ägandeskap över respektive bot genom att aktivera den på **Integrations > Bot Accounts** och där skapa nya tokens för bot:en.\n\nFör mer information, läs [dokumentationen](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} har inaktiverats. De hanterar följande bot-konton som fortfarande är aktiverade.\n\n{{.BotNames}}\n{{else}}{{.UserName}} har inaktiverats. De hanterade {{.NumBots}} bot-konton som fortfarande är aktiverade, inkluderat:\n\n{{.BotNames}}{{end}}Vi rekommenderar starkt att du tar ägandeskap över respektive bot genom att aktivera dem på **Integrations > Bot Accounts** och skapa nya tokens för bot:en.\n\nFör mer information, läs [dokumentationen](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nOm du vill inaktivera bot-konton automatiskt när du inaktiverar en användare, gå till **System console > Integration's > Bot Accounts** och aktivera \"Disable bot accounts when owner is deactivated\".{{end}}"
-  },
-  {
     "id": "app.bot.createbot.internal_error",
     "translation": "Det gick inte att spara bot:en."
   },
@@ -5048,10 +5008,6 @@
     "translation": "Misslyckades att arrangera."
   },
   {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Kunde inte få en prova-på-licens. Försök igen eller kontakta support@mattermost.com."
-  },
-  {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
     "translation": "Du måste acceptera orlu Software Evaluation Agreement och Privacy Policy för att efterfråga en licens."
   },
@@ -5751,20 +5707,12 @@
     "translation": "Du kommer inte ta emot notifieringar om {{.Channel}} tills tyst kanal är avaktiverad."
   },
   {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Hittar ej den utpekade kanalen. Använd [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
-  },
-  {
     "id": "api.command_mute.name",
     "translation": "tysta"
   },
   {
     "id": "api.command_mute.hint",
     "translation": "~[kanal]"
-  },
-  {
-    "id": "api.command_mute.error",
-    "translation": "Hittar ej kanalen {{.Channel}}. Använd [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
   },
   {
     "id": "api.command_mute.desc",
@@ -5878,10 +5826,6 @@
     "translation": "{{.User}} tillagd till kanalen {{.Channel}}."
   },
   {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "Kunde inte hitta kanalen {{.Channel}}. Använd [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
-  },
-  {
     "id": "api.command_invite.permission.app_error",
     "translation": "Du har inte behörighet att lägga till {{.User}} i {{.Channel}}."
   },
@@ -5912,10 +5856,6 @@
   {
     "id": "api.command_invite.desc",
     "translation": "Bjud in en användare till en kanal"
-  },
-  {
-    "id": "api.command_invite.channel.error",
-    "translation": "Hittar ej kanalen {{.Channel}}. Använd [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
   },
   {
     "id": "api.command_invite.channel.app_error",
@@ -7798,10 +7738,6 @@
     "translation": "Kunde inte få fram användarens trådmedlemskap"
   },
   {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Misslyckades med att installera ny testlicens eftersom din arbetsyta tidigare använt en testlicens. [Kontakta försäljningsteamet] (https://mattermost.com/contact-us/) om du vill utöka testperioden."
-  },
-  {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "Kunde inte kontrollera om en testperiod kan startas"
   },
@@ -8074,10 +8010,6 @@
     "translation": "api-anslutningspunkten kräver en licens"
   },
   {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Vi kunde inte behandla begäran på grund av begränsningar för länder med embargo. [Läs mer i vår dokumentation] (https://mattermost.com/pl/limitations-for-embargoed-countries), eller kontakta legal@mattermost.com för frågor om exportbegränsningar."
-  },
-  {
     "id": "api.getThreadsForUser.bad_only_params",
     "translation": "Parametrarna OnlyThreads och OnlyTotals för getThreadsForUser utesluter varandra"
   },
@@ -8096,10 +8028,6 @@
   {
     "id": "api.elasticsearch.test_elasticsearch_settings_nil.app_error",
     "translation": "Elasticsearch-inställningarna har odefinierade värden."
-  },
-  {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Uppladdning via mmctl till en molninstans stöds inte. Se dokumentationen här: https://docs.mattermost.com/manage/cloud-data-export.html."
   },
   {
     "id": "app.usage.get_storage_usage.app_error",
@@ -11432,10 +11360,6 @@
     "translation": "Klicka på knappen nedan för att logga in på ditt konto. Kom ihåg att inte dela denna länk med någon annan."
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Prata med en Mattermost-expert</a> för hjälp med planer och förnyelsealternativ."
-  },
-  {
     "id": "api.templates.license_up_for_renewal_subject",
     "translation": "Din {{.SkuName}}-licens ska förnyas"
   },
@@ -11490,18 +11414,6 @@
   {
     "id": "api.user.attach_device_id.invalid_voip_device_id.app_error",
     "translation": "Ogiltigt VoIP-enhets-id."
-  },
-  {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Funktionen att radera kanaler permanent är inte aktiverad. ServiceSettings.EnableAPIChannelDeletion måste vara satt till true för att använda detta kommando. Se https://mattermost.com/pl/environment-configuration-settings för mer information"
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Funktionen att radera team permanent är inte aktiverad. ServiceSettings.EnableAPITeamDeletion måste vara satt till true för att använda detta kommando. Se https://mattermost.com/pl/environment-configuration-settings för mer information."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Funktionen att radera användare permanent är inte aktiverad. ServiceSettings.EnableAPIUserDeletion måste vara satt till true för att använda detta kommando. Se https://mattermost.com/pl/environment-configuration-settings för mer information."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -14694,24 +14606,8 @@
     "translation": "Varje push-försök kommer att misslyckas med 'unsupported protocol scheme'."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Låt PushNotificationServer peka på https://push.mattermost.com eller på en egen push-proxy."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Push-notifieringar är aktiverade men PushNotificationServer är tom"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com är Mattermosts push-proxy för test. Den har inget SLA, begränsad kapacitet och är inte avsedd för produktionsbruk. Push-leveranser till mobiler blir opålitliga för allt utöver småskaliga tester."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Byt till https://push.mattermost.com (produktionstjänsten Hosted Push Notification Service som ingår i Enterprise) eller till en egen push-proxy."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer pekar på push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

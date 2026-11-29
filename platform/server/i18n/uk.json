@@ -620,10 +620,6 @@
     "translation": "Помилка завантаження поточного каналу."
   },
   {
-    "id": "api.command_invite.channel.error",
-    "translation": "Не вдалося знайти канал {{.Channel}}. Будь ласка, використовуйте [назву каналу](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) для ідентифікації каналів."
-  },
-  {
     "id": "api.command_invite.desc",
     "translation": "Запросити користувача на канал"
   },
@@ -654,10 +650,6 @@
   {
     "id": "api.command_invite.permission.app_error",
     "translation": "У вас недостатньо прав, щоб додати {{.User}} до {{.Channel}}."
-  },
-  {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "Не вдалося знайти канал {{.Channel}}. Будь ласка, використовуйте [управління каналом](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) для ідентифікації каналів."
   },
   {
     "id": "api.command_invite.success",
@@ -760,20 +752,12 @@
     "translation": "Вимкнути сповіщення на робочому столі, електронній пошті та push-сповіщення для поточного каналу або вказаного [каналу]."
   },
   {
-    "id": "api.command_mute.error",
-    "translation": "Канал {{.Channel}} не знайдено. Зверніть, будь ласка, увагу, що для ідентифікації каналів слід використовувати [ідентифікатор каналу](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
-  },
-  {
     "id": "api.command_mute.hint",
     "translation": "~[канал]"
   },
   {
     "id": "api.command_mute.name",
     "translation": "вимкнути звук"
-  },
-  {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Не вдалося знайти вказаний канал. Будь ласка, використовуйте [гештег каналу](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) для ідентифікаціі каналів."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -3096,10 +3080,6 @@
     "translation": "Не вдалось отримати канали."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "Бюлетень безпеки orlu"
-  },
-  {
     "id": "mfa.activate.bad_token.app_error",
     "translation": "Недійсний токен БФА."
   },
@@ -4396,14 +4376,6 @@
     "translation": "Цей браузер більше не підтримується orlu"
   },
   {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 11+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 12+"
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Версія 17.4+"
   },
@@ -4420,28 +4392,8 @@
     "translation": "Версія 144+"
   },
   {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Дізнайтеся більше про підтримувані браузери."
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Посібник з інсталяції"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Посібник з інсталяції"
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Завантажити додаток"
-  },
-  {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
     "translation": "Завантажте додаток orlu або використовуйте підтримуваний браузер для кращого досвіду."
-  },
-  {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Завантажити додаток"
   },
   {
     "id": "web.error.unsupported_browser.browser_title.safari",
@@ -4606,10 +4558,6 @@
   {
     "id": "ent.ldap.validate_admin_filter.app_error",
     "translation": "Недійсний фільтр адміністратора AD/LDAP."
-  },
-  {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Розмір перевищено. Спробуйте збільшити налаштування максимальної кількості елементів на сторінці. Для отримання додаткової інформації відвідайте https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
   },
   {
     "id": "ent.id_loaded.license_disable.app_error",
@@ -4962,10 +4910,6 @@
   {
     "id": "app.bot.getbot.internal_error",
     "translation": "Не вдалося отримати бота."
-  },
-  {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} був деактивований. Вони керували наступними бот-акаунтами, які тепер вимкнені.\n\n{{.BotNames}}{{else}}{{.UserName}} був деактивований. Вони керували {{.NumBots}} бот-акаунтами, які тепер були вимкнені, включаючи наступні:\n\n{{.BotNames}}{{end}} Ви можете взяти на себе керування кожним ботом, увімкнувши його в розділі **Інтеграції > Бот-акаунти** та створивши нові токени для бота.\n\nДля додаткової інформації ознайомтесь з нашою [документацією](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} був деактивований. Вони керували наступними бот-акаунтами, які все ще увімкнені.\n\n{{.BotNames}}\n{{else}}{{.UserName}} був деактивований. Вони керували {{.NumBots}} бот-акаунтами, які все ще увімкнені, включаючи наступні:\n\n{{.BotNames}}{{end}} Ми рішуче рекомендуємо взяти на себе керування кожним ботом, повторно увімкнувши його в розділі **Інтеграції > Бот-акаунти** та створивши нові токени для бота.\n\nДля додаткової інформації ознайомтесь з нашою [документацією](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nЯкщо ви хочете, щоб бот-акаунти вимикалися автоматично після деактивації власника, встановіть опцію \"Вимикати бот-акаунти після деактивації власника\" в **Системній консолі > Інтеграції > Бот-акаунти** на значення \"так\".{{end}}"
   },
   {
     "id": "app.bot.createbot.internal_error",
@@ -7084,10 +7028,6 @@
     "translation": "Поки вас не було, {{.SenderName}} відповів на допис у вашому особистому повідомленні."
   },
   {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Завантаження через mmctl до хмарного екземпляра не підтримується. Будь ласка, ознайомтеся з документацією тут: https://docs.mattermost.com/manage/cloud-data-export.html."
-  },
-  {
     "id": "api.file.file_exists.app_error",
     "translation": "Неможливо перевірити, чи існує файл."
   },
@@ -7154,10 +7094,6 @@
   {
     "id": "api.getUsersForReporting.invalid_page_size",
     "translation": "Недопустимий або занадто великий розмір сторінки."
-  },
-  {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Не вдалося отримати пробну ліцензію, спробуйте ще раз або зверніться до support@mattermost.com."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -7254,14 +7190,6 @@
   {
     "id": "api.license.request-trial.bad-request.business-email",
     "translation": "Недійсний робоча адреса електронної пошти для пробної версії"
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Не вдалося застосувати нову пробну ліцензію, оскільки у вашому робочому просторі вже було застосовано пробну ліцензію. Якщо ви хочете продовжити пробний період, будь ласка, [зв'яжіться з нашим відділом продажів] (https://mattermost.com/contact-us/)."
-  },
-  {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Ми не змогли обробити запит через обмеження для країн, на які накладено ембарго. [Дізнайтеся більше в нашій документації] (https://mattermost.com/pl/limitations-for-embargoed-countries) або зверніться за адресою legal@mattermost.com з питаннями щодо експортних обмежень."
   },
   {
     "id": "api.oauth.auth_complete",
@@ -10917,10 +10845,6 @@
     "translation": "Увійдіть у {{ .SiteName }}"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Зверніться до експерта orlu</a>, щоб отримати допомогу з тарифними планами та варіантами поновлення."
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "Потрібна допомога?"
   },
@@ -10971,18 +10895,6 @@
   {
     "id": "api.user.check_user_password.invalid_hash.app_error",
     "translation": "Формат хешованого пароля недійсний, і його не вдалося розібрати."
-  },
-  {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Функцію остаточного видалення каналів не ввімкнено. Щоб використовувати цю команду, параметр ServiceSettings.EnableAPIChannelDeletion має бути встановлений у true. Докладніше див. https://mattermost.com/pl/environment-configuration-settings"
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Функцію остаточного видалення команди не ввімкнено. Щоб використовувати цю команду, параметр ServiceSettings.EnableAPITeamDeletion має бути встановлений у true. Докладніше див. https://mattermost.com/pl/environment-configuration-settings."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Функцію остаточного видалення користувача не ввімкнено. Щоб використовувати цю команду, параметр ServiceSettings.EnableAPIUserDeletion має бути встановлений у true. Докладніше див. https://mattermost.com/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -14709,24 +14621,8 @@
     "translation": "Кожна спроба надіслати push-сповіщення завершиться помилкою «unsupported protocol scheme»."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Укажіть у PushNotificationServer https://push.mattermost.com або власний push-проксі."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Push-сповіщення ввімкнено, але PushNotificationServer порожній"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com — це тестовий push-проксі orlu. Він не має SLA, має обмежену пропускну здатність і не призначений для робочого використання. Доставка push-сповіщень на мобільні пристрої буде ненадійною для будь-чого, крім невеликого тестування."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Перейдіть на https://push.mattermost.com (робочий сервіс Hosted Push Notification Service, що входить до Enterprise) або на власний push-проксі."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer вказує на push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

@@ -498,6 +498,46 @@ func TestFixOutOfRangeNumericSettings(t *testing.T) {
 	})
 }
 
+func TestFixMattermostServices(t *testing.T) {
+	cfg := &model.Config{}
+	cfg.SetDefaults()
+	*cfg.LogSettings.EnableDiagnostics = true
+	*cfg.ServiceSettings.EnableSecurityFixAlert = true
+	*cfg.PluginSettings.EnableRemoteMarketplace = true
+	*cfg.PluginSettings.MarketplaceURL = "https://api.integrations.mattermost.com"
+	*cfg.AnnouncementSettings.NoticesURL = "https://notices.mattermost.com/"
+	*cfg.CloudSettings.CWSURL = "https://customers.mattermost.com"
+	*cfg.SupportSettings.HelpLink = "https://mattermost.com/pl/help/"
+	*cfg.SupportSettings.AboutLink = "https://orlu.beginbuddy.com/about"
+	*cfg.SupportSettings.ReportAProblemType = model.SupportSettingsReportAProblemTypeLink
+	*cfg.SupportSettings.ReportAProblemLink = "https://Docs.Mattermost.com/x"
+	*cfg.SupportSettings.SupportEmail = "feedback@mattermost.com"
+	*cfg.EmailSettings.PushNotificationServer = "https://push-test.mattermost.com"
+	*cfg.NativeAppSettings.AppDownloadLink = "https://notmattermost.com/apps"
+
+	fixMattermostServices(cfg)
+
+	assert.False(t, *cfg.LogSettings.EnableDiagnostics)
+	assert.False(t, *cfg.ServiceSettings.EnableSecurityFixAlert)
+	assert.False(t, *cfg.PluginSettings.EnableRemoteMarketplace)
+	assert.Empty(t, *cfg.PluginSettings.MarketplaceURL)
+	assert.Empty(t, *cfg.AnnouncementSettings.NoticesURL)
+	assert.Empty(t, *cfg.CloudSettings.CWSURL)
+	assert.Empty(t, *cfg.SupportSettings.HelpLink)
+	assert.Equal(t, "https://orlu.beginbuddy.com/about", *cfg.SupportSettings.AboutLink)
+	assert.Empty(t, *cfg.SupportSettings.ReportAProblemLink)
+	assert.Equal(t, model.SupportSettingsReportAProblemTypeHidden, *cfg.SupportSettings.ReportAProblemType)
+	assert.Empty(t, *cfg.SupportSettings.SupportEmail)
+	assert.Empty(t, *cfg.EmailSettings.PushNotificationServer)
+	assert.Equal(t, "https://notmattermost.com/apps", *cfg.NativeAppSettings.AppDownloadLink)
+
+	*cfg.PluginSettings.EnableRemoteMarketplace = true
+	*cfg.PluginSettings.MarketplaceURL = "https://marketplace.example.com"
+	fixMattermostServices(cfg)
+	assert.True(t, *cfg.PluginSettings.EnableRemoteMarketplace)
+	require.Nil(t, cfg.IsValid())
+}
+
 func TestIsDatabaseDSN(t *testing.T) {
 	testCases := []struct {
 		Name     string
