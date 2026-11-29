@@ -211,6 +211,18 @@ describe('main/updateNotifier', () => {
             expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled();
         });
 
+        it('should leave updates to the Store when installed from the Microsoft Store', async () => {
+            Object.defineProperty(process, 'windowsStore', {value: true, configurable: true});
+            try {
+                const updateNotifier = new UpdateNotifier();
+
+                await expect(updateNotifier.performUpdateCheck(true)).resolves.toBeNull();
+                expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled();
+            } finally {
+                delete (process as {windowsStore?: boolean}).windowsStore;
+            }
+        });
+
         it('should not check when the app is not packaged', async () => {
             app.isPackaged = false;
             const updateNotifier = new UpdateNotifier();

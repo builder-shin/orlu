@@ -54,6 +54,7 @@ func (w *Web) InitStatic() {
 			http.Redirect(w, r, r.URL.String(), http.StatusFound)
 		}))
 		w.MainRouter.Handle("/robots.txt", http.HandlerFunc(robotsHandler))
+		w.MainRouter.HandleFunc("/download/desktop/{target}", desktopDownloadHandler).Methods(http.MethodGet, http.MethodHead)
 		w.MainRouter.Handle("/unsupported_browser.js", http.HandlerFunc(unsupportedBrowserScriptHandler))
 		w.MainRouter.Handle("/{anything:.*}", w.NewStaticHandler(root)).Methods(http.MethodGet, http.MethodHead)
 

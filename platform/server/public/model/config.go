@@ -216,9 +216,9 @@ const (
 	SamlSettingsCanonicalAlgorithmC14n11  = "Canonical1.1"
 	SamlSettingsDefaultCanonicalAlgorithm = SamlSettingsCanonicalAlgorithmC14n
 
-	NativeappSettingsDefaultAppDownloadLink        = ""
-	NativeappSettingsDefaultAndroidAppDownloadLink = ""
-	NativeappSettingsDefaultIosAppDownloadLink     = ""
+	NativeappSettingsDefaultAppDownloadLink        = "https://orlu.beginbuddy.com/static/download.html"
+	NativeappSettingsDefaultAndroidAppDownloadLink = "https://orlu.beginbuddy.com/static/download.html"
+	NativeappSettingsDefaultIosAppDownloadLink     = "https://testflight.apple.com/join/vaWhNdj5"
 
 	ExperimentalSettingsDefaultLinkMetadataTimeoutMilliseconds                       = 5000
 	ExperimentalSettingsDefaultUsersStatusAndProfileFetchingPollIntervalMilliseconds = 3000

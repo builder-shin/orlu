@@ -29,7 +29,7 @@ const buildConfig: BuildConfig = {
 
     // orlu: 업데이트는 electron-updater가 설치된 앱의 app-update.yml 주소(updates.beginbuddy.com)에서 받는다
     enableUpdateNotifications: true,
-    windowsStoreUpdateURL: 'ms-windows-store://pdp/?productid=XP8BR8MH3LPKLT',
+    windowsStoreUpdateURL: 'ms-windows-store://pdp/?productid=9P2RGFB3F4T2',
     managedResources: ['trusted'],
     allowedProtocols: [
         'orlu',

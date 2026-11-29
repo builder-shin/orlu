@@ -68,6 +68,10 @@ export const nonTeamUrlPaths = [
     'post',
     'oauth',
     'admin_console',
+
+    // orlu 다운로드 페이지와 설치 파일은 앱 탭이 아니라 기본 브라우저로 연다
+    'static',
+    'download',
 ];
 
 export const localeTranslations: Record<string, string> = {

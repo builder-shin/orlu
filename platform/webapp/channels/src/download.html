@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>orlu 앱 다운로드</title>
+<style>
+  body { margin: 0; background: #fff; color: #1f2328; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 19px; margin: 32px 0 12px; }
+  .muted { color: #59636e; }
+  .btn { display: block; margin: 8px 0; padding: 14px 16px; border: 1px solid #d0d7de; border-radius: 8px; color: inherit; text-decoration: none; }
+  .btn:hover, .btn:focus-visible { border-color: #1c58d9; }
+  .btn.primary { background: #1c58d9; border-color: #1c58d9; color: #fff; }
+  .btn small { display: block; opacity: .8; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0d1117; color: #e6edf3; }
+    .muted { color: #9198a1; }
+    .btn { border-color: #30363d; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>orlu 앱 다운로드</h1>
+<p class="muted">설치한 뒤 orlu 계정으로 로그인하세요. 데스크톱 앱은 새 버전이 나오면 저절로 업데이트됩니다.</p>
+
+<h2>데스크톱</h2>
+<a class="btn" data-os="mac" href="/download/desktop/mac-arm64">macOS (Apple 실리콘: M1 이후)<small>dmg를 열어 orlu를 '응용 프로그램'으로 옮깁니다.</small></a>
+<a class="btn" data-os="mac" href="/download/desktop/mac-x64">macOS (Intel)<small>Apple 메뉴 → 이 Mac에 관하여에서 칩을 확인할 수 있습니다.</small></a>
+<a class="btn" data-os="win" href="https://apps.microsoft.com/detail/9P2RGFB3F4T2">Windows (Microsoft Store)<small>Microsoft Store에서 설치합니다. 업데이트도 Store가 알아서 받습니다.</small></a>
+
+<h2>모바일</h2>
+<a class="btn" data-os="ios" href="https://testflight.apple.com/join/vaWhNdj5">iPhone (TestFlight)<small>App Store에서 TestFlight 앱을 먼저 설치한 뒤 이 링크를 엽니다.</small></a>
+<p class="muted">Android 앱은 준비 중입니다. 그 전까지는 휴대폰 브라우저에서 orlu에 접속해 쓸 수 있습니다.</p>
+</main>
+<script>
+  // 지금 쓰는 기기에 맞는 버튼을 강조한다
+  var ua = navigator.userAgent;
+  var os = /iPhone|iPad/.test(ua) ? 'ios' : /Mac/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'win' : '';
+  var btn = os && document.querySelector('[data-os="' + os + '"]');
+  if (btn) { btn.classList.add('primary'); }
+</script>
+</body>
+</html>
