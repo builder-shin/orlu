@@ -7,7 +7,7 @@ import {distinctUntilChanged} from 'rxjs/operators';
 
 import {logDebug} from '@utils/log';
 
-import type {ClientResponseMetrics} from '@mattermost/react-native-network-client';
+import type {ClientResponseMetrics} from '@orlu/react-native-network-client';
 
 export type NetworkPerformanceState = 'normal' | 'slow';
 

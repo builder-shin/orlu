@@ -1,0 +1,1 @@
+{"version":3,"names":["_reactNative","require","_default","exports","default","TurboModuleRegistry","get"],"sourceRoot":"../../src","sources":["NativeEmm.ts"],"mappings":";;;;;;AAAA,IAAAA,YAAA,GAAAC,OAAA;AAgCC;AAAC,IAAAC,QAAA,GAAAC,OAAA,CAAAC,OAAA,GAEaC,gCAAmB,CAACC,GAAG,CAAO,KAAK,CAAC","ignoreList":[]}

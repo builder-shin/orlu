@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {RequestOptions} from '@mattermost/react-native-network-client';
+import type {RequestOptions} from '@orlu/react-native-network-client';
 
 export const mockApiClient = {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

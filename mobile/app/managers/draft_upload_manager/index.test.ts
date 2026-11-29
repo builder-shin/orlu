@@ -13,7 +13,7 @@ import TestHelper from '@test/test_helper';
 import {exportedForTesting} from './index';
 
 import type ServerDataOperator from '@database/operator/server_data_operator';
-import type {ClientResponse, ProgressPromise} from '@mattermost/react-native-network-client';
+import type {ClientResponse, ProgressPromise} from '@orlu/react-native-network-client';
 
 const {DraftEditPostUploadManagerSingleton} = exportedForTesting;
 

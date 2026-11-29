@@ -50,8 +50,8 @@ function setup() {
         npm install --ignore-scripts || exit 1
 
         # postinstall.sh is skipped by --ignore-scripts; copy the font manually
-        cp "node_modules/@mattermost/compass-icons/font/compass-icons.ttf" "assets/fonts/" || exit 1
-        cp "node_modules/@mattermost/compass-icons/font/compass-icons.ttf" "android/app/src/main/assets/fonts/" || exit 1
+        cp "node_modules/@orlu/compass-icons/font/compass-icons.ttf" "assets/fonts/" || exit 1
+        cp "node_modules/@orlu/compass-icons/font/compass-icons.ttf" "android/app/src/main/assets/fonts/" || exit 1
 
         npx patch-package || exit 1
 
@@ -69,7 +69,7 @@ function setup() {
             echo "Generating app assets"
         fi
 
-        COMPASS_ICONS="node_modules/@mattermost/compass-icons/font/compass-icons.ttf"
+        COMPASS_ICONS="node_modules/@orlu/compass-icons/font/compass-icons.ttf"
         GENERATE_GLYPH_MAP_SCRIPT="scripts/generate-compass-glyph-map.mjs"
 
         if [ ! -f "$COMPASS_ICONS" ]; then

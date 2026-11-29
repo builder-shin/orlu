@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import GenericClient from '@mattermost/react-native-network-client';
+import GenericClient from '@orlu/react-native-network-client';
 import {Linking} from 'react-native';
 import urlParse from 'url-parse';
 

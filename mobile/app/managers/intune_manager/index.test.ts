@@ -24,7 +24,7 @@ jest.mock('@database/manager', () => ({
 jest.mock('@queries/servers/system');
 jest.mock('@utils/alerts');
 jest.mock('@utils/helpers');
-jest.mock('@mattermost/react-native-emm');
+jest.mock('@orlu/react-native-emm');
 jest.mock('@managers/security_manager', () => ({
     __esModule: true,
     default: {},
@@ -35,7 +35,7 @@ const mockedGetLicense = jest.mocked(getLicense);
 const mockedIsMinimumLicenseTier = jest.mocked(isMinimumLicenseTier);
 
 // Get mocked Intune from the global mock
-const Intune = jest.requireMock<{default: any}>('@mattermost/intune').default;
+const Intune = jest.requireMock<{default: any}>('@orlu/intune').default;
 
 describe('IntuneManager', () => {
     const serverUrl = 'https://example.com';

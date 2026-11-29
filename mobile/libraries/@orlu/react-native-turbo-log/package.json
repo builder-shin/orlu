@@ -1,0 +1,48 @@
+{
+  "name": "@orlu/react-native-turbo-log",
+  "version": "0.6.0",
+  "description": "test",
+  "main": "lib/commonjs/index",
+  "module": "lib/module/index",
+  "types": "lib/typescript/index.d.ts",
+  "react-native": "src/index",
+  "source": "src/index",
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "ios",
+    "cpp",
+    "mattermost-react-native-turbo-log.podspec",
+    "!lib/typescript/example",
+    "!android/build",
+    "!ios/build",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__"
+  ],
+  "keywords": [
+    "react-native",
+    "ios",
+    "android"
+  ],
+  "repository": "https://github.com/mattermost/react-native-turbo-log",
+  "author": "Mattermost, Inc. <nahumhbl@gmail.com> (https://github.com/mattermost)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mattermost/react-native-turbo-log/issues"
+  },
+  "homepage": "https://github.com/mattermost/react-native-turbo-log#readme",
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "codegenConfig": {
+    "name": "RNTurboLogSpec",
+    "type": "modules",
+    "jsSrcsDir": "./src",
+    "android": {
+      "javaPackageName": "com.mattermost.turbolog"
+    }
+  }
+}

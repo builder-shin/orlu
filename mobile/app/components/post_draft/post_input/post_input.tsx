@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {useHardwareKeyboardEvents} from '@mattermost/hardware-keyboard';
-import {useManagedConfig} from '@mattermost/react-native-emm';
-import PasteableTextInput, {type PastedFile} from '@mattermost/react-native-paste-input';
+import {useHardwareKeyboardEvents} from '@orlu/hardware-keyboard';
+import {useManagedConfig} from '@orlu/react-native-emm';
+import PasteableTextInput, {type PastedFile} from '@orlu/react-native-paste-input';
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {defineMessage, type IntlShape, useIntl} from 'react-intl';
 import {

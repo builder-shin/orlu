@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {BottomSheetScrollView} from '@gorhom/bottom-sheet';
-import {useManagedConfig} from '@mattermost/react-native-emm';
+import {useManagedConfig} from '@orlu/react-native-emm';
 import React, {useMemo} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 

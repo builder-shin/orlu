@@ -4,7 +4,7 @@
 import {toMilliseconds} from '@utils/datetime';
 
 import type ClientBase from './base';
-import type {ClientResponse, ClientResponseError, ProgressPromise, UploadRequestOptions} from '@mattermost/react-native-network-client';
+import type {ClientResponse, ClientResponseError, ProgressPromise, UploadRequestOptions} from '@orlu/react-native-network-client';
 
 export interface ClientFilesMix {
     getFileUrl: (fileId: string, timestamp: number) => string;

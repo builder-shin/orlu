@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import fontelloConfig from '@mattermost/compass-icons/config.json';
+import fontelloConfig from '@orlu/compass-icons/config.json';
 import {createIconSet, type IconComponent} from '@react-native-vector-icons/common';
 
 import {compassGlyphMap} from '@assets/compassGlyphMap';

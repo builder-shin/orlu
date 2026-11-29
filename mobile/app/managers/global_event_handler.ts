@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import RNUtils, {type SplitViewResult} from '@mattermost/rnutils';
+import RNUtils, {type SplitViewResult} from '@orlu/rnutils';
 import {defineMessages} from 'react-intl';
 import {Alert, DeviceEventEmitter, NativeEventEmitter, type EventSubscription} from 'react-native';
 import semver from 'semver';

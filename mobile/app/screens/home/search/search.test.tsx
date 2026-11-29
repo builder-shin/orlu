@@ -42,7 +42,7 @@ jest.mock('@actions/remote/search', () => ({
     searchFiles: jest.fn().mockResolvedValue({files: [], channels: []}),
 }));
 
-jest.mock('@mattermost/hardware-keyboard', () => ({
+jest.mock('@orlu/hardware-keyboard', () => ({
     useHardwareKeyboardEvents: jest.fn(),
 }));
 

@@ -3,7 +3,7 @@
 
 import {testExports} from './network_performance_manager';
 
-import type {ClientResponseMetrics} from '@mattermost/react-native-network-client';
+import type {ClientResponseMetrics} from '@orlu/react-native-network-client';
 import type {AppStateStatus} from 'react-native';
 
 jest.mock('@utils/log', () => ({

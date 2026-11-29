@@ -3,7 +3,7 @@
 
 /* eslint-disable max-lines */
 
-import Emm from '@mattermost/react-native-emm';
+import Emm from '@orlu/react-native-emm';
 import {isRootedExperimentalAsync} from 'expo-device';
 import {type AppStateStatus} from 'react-native';
 
@@ -26,7 +26,7 @@ import {toMilliseconds} from '@utils/datetime';
 
 import SecurityManager from './index';
 
-jest.mock('@mattermost/react-native-emm', () => ({
+jest.mock('@orlu/react-native-emm', () => ({
     AuthenticationOutcome: {
         Failed: 'E_AUTH_FAILED',
         Cancelled: 'E_CANCELLED',

@@ -16,7 +16,7 @@ import {logDebug, logError} from '@utils/log';
 import {getIOSAppGroupDetails} from '@utils/orlu_managed';
 import {urlSafeBase64Encode} from '@utils/security';
 
-import type {PastedFile} from '@mattermost/react-native-paste-input';
+import type {PastedFile} from '@orlu/react-native-paste-input';
 import type {DocumentPickerResponse} from '@react-native-documents/picker';
 import type FileModel from '@typings/database/models/servers/file';
 import type {IntlShape} from 'react-intl';

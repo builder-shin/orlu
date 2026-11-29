@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import Emm, {AuthenticationOutcome} from '@mattermost/react-native-emm';
+import Emm, {AuthenticationOutcome} from '@orlu/react-native-emm';
 import deepEqual from 'deep-equal';
 import {isRootedExperimentalAsync} from 'expo-device';
 import {defineMessages} from 'react-intl';

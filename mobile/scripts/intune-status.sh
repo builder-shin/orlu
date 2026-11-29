@@ -8,9 +8,9 @@ echo "========================="
 echo ""
 
 # Check submodule
-if [ -d "libraries/@mattermost/intune/.git" ]; then
+if [ -d "libraries/@orlu/intune/.git" ]; then
     echo "✅ Intune submodule: initialized"
-    cd libraries/@mattermost/intune
+    cd libraries/@orlu/intune
     BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
     COMMIT=$(git rev-parse --short HEAD 2>/dev/null)
     REMOTE=$(git remote get-url origin 2>/dev/null)
@@ -26,10 +26,10 @@ fi
 echo ""
 
 # Check node_modules symlink
-if [ -L "node_modules/@mattermost/intune" ] || [ -d "node_modules/@mattermost/intune" ]; then
+if [ -L "node_modules/@orlu/intune" ] || [ -d "node_modules/@orlu/intune" ]; then
     echo "✅ Intune module: linked"
-    if [ -L "node_modules/@mattermost/intune" ]; then
-        TARGET=$(readlink node_modules/@mattermost/intune)
+    if [ -L "node_modules/@orlu/intune" ]; then
+        TARGET=$(readlink node_modules/@orlu/intune)
         echo "   Target: $TARGET"
     fi
 else

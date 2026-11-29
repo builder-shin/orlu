@@ -1,0 +1,60 @@
+{
+  "name": "@orlu/react-native-paste-input",
+  "version": "2.0.1",
+  "description": "React Native TextInput replacement to allow pasting files (Fabric only)",
+  "main": "lib/commonjs/index.js",
+  "module": "lib/module/index.js",
+  "types": "lib/typescript/src/index.d.ts",
+  "react-native": "src/index",
+  "source": "src/index",
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "ios",
+    "cpp",
+    "react-native-paste-input.podspec",
+    "!lib/typescript/example",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__",
+    "!example",
+    "!.vscode",
+    "!**/.idea",
+    "!**/.gradle",
+    "!android/build",
+    "!ios/Build",
+    ".circleci"
+  ],
+  "keywords": [
+    "react-native",
+    "ios",
+    "android",
+    "paste",
+    "text-input"
+  ],
+  "repository": "https://github.com/mattermost/react-native-paste-input",
+  "author": "Elias Nahum <nahumhbl@gmail.com> (https://github.com/mattermost)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mattermost/react-native-paste-input/issues"
+  },
+  "homepage": "https://github.com/mattermost/react-native-paste-input#readme",
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.76.0"
+  },
+  "codegenConfig": {
+    "name": "PasteTextInputSpecs",
+    "type": "all",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.mattermost.pasteinputtext"
+    },
+    "ios": {
+      "componentProvider": {
+        "PasteTextInput": "PasteTextInputComponentView"
+      }
+    }
+  }
+}

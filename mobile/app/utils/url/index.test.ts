@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import GenericClient, {type ClientResponse} from '@mattermost/react-native-network-client';
+import GenericClient, {type ClientResponse} from '@orlu/react-native-network-client';
 import {Linking} from 'react-native';
 
 import * as ClientConstants from '@client/rest/constants';
@@ -30,7 +30,7 @@ import {
     tryOpenURL,
 } from './index';
 
-jest.mock('@mattermost/react-native-network-client', () => ({
+jest.mock('@orlu/react-native-network-client', () => ({
     head: jest.fn(),
 }));
 

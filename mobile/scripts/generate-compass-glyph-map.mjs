@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const configPath = path.resolve('node_modules/@mattermost/compass-icons/config.json');
+const configPath = path.resolve('node_modules/@orlu/compass-icons/config.json');
 const outFile = path.resolve('dist/assets/compassGlyphMap.ts');
 
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {useManagedConfig} from '@mattermost/react-native-emm';
+import {useManagedConfig} from '@orlu/react-native-emm';
 import React, {useCallback, useMemo} from 'react';
 import {useIntl} from 'react-intl';
 import {Pressable, StyleSheet} from 'react-native';

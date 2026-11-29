@@ -36,7 +36,7 @@ jest.mock('@actions/remote/session_attributes', () => ({
     fetchSessionAttributesManifest: (...args: unknown[]) => mockFetchSessionAttributesManifest(...args),
 }));
 jest.mock('@database/manager');
-jest.mock('@mattermost/react-native-network-client', () => ({
+jest.mock('@orlu/react-native-network-client', () => ({
     setSessionAttributesEnabled: (...args: unknown[]) => mockSetSessionAttributesEnabled(...args),
     removeSessionAttributesServer: (...args: unknown[]) => mockRemoveSessionAttributesServer(...args),
     setSessionAttributesManifest: (...args: unknown[]) => mockSetSessionAttributesManifest(...args),

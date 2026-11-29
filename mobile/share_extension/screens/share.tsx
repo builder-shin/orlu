@@ -21,7 +21,7 @@ import PostButton from '@share/components/header/post_button';
 import {allActiveServersZeroPersistence, hasChannels} from '@share/queries';
 import {setShareExtensionState, useShareExtensionServerUrl} from '@share/state';
 
-import type {SharedItem} from '@mattermost/rnshare';
+import type {SharedItem} from '@orlu/rnshare';
 
 export const errorScreenMessages = defineMessages({
     label: {

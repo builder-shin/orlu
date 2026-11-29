@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import Emm from '@mattermost/react-native-emm';
+import Emm from '@orlu/react-native-emm';
 import {defineMessages} from 'react-intl';
 import {Alert, Platform, type AlertButton} from 'react-native';
 

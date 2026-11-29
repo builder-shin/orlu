@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import RNUtils, {type WindowDimensions} from '@mattermost/rnutils';
+import RNUtils, {type WindowDimensions} from '@orlu/rnutils';
 import React, {useEffect, useRef, useState, useContext} from 'react';
 import {AppState, Keyboard, NativeEventEmitter, Platform} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';

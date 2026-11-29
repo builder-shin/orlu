@@ -10,7 +10,7 @@ import {PROGRESS_TIME_TO_STORE} from '@constants/files';
 import RenderPermissionsStore from '@store/render_permissions_store';
 import {getFullErrorMessage} from '@utils/errors';
 
-import type {ClientResponse, ClientResponseError} from '@mattermost/react-native-network-client';
+import type {ClientResponse, ClientResponseError} from '@orlu/react-native-network-client';
 
 type FileHandler = {
     [clientId: string]: {

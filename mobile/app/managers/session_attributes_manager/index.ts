@@ -8,7 +8,7 @@ import {
     setSessionAttributesManifest,
     setSessionAttributesStableValues,
     upsertSessionAttributesField,
-} from '@mattermost/react-native-network-client';
+} from '@orlu/react-native-network-client';
 import {getAndroidId, getIosIdForVendorAsync, nativeApplicationVersion, nativeBuildVersion} from 'expo-application';
 import {isRootedExperimentalAsync, osVersion} from 'expo-device';
 import {defineMessages} from 'react-intl';

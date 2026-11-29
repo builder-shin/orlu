@@ -9,7 +9,7 @@ import {logDebug, logError} from '@utils/log';
 import {forceLogoutIfNecessary} from './session';
 
 import type {Client} from '@client/rest';
-import type {ClientResponse, ClientResponseError} from '@mattermost/react-native-network-client';
+import type {ClientResponse, ClientResponseError} from '@orlu/react-native-network-client';
 
 export const downloadFile = (serverUrl: string, fileId: string, desitnation: string) => { // Let it throw and handle it accordingly
     const client = NetworkManager.getClient(serverUrl);

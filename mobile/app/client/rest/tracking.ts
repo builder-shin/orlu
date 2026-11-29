@@ -20,7 +20,7 @@ import {cleanUrlForLogging, isSecureUrl} from '@utils/url';
 import * as ClientConstants from './constants';
 import ClientError from './error';
 
-import type {APIClientInterface, ClientHeaders, ClientResponse, ClientResponseMetrics, RequestOptions} from '@mattermost/react-native-network-client';
+import type {APIClientInterface, ClientHeaders, ClientResponse, ClientResponseMetrics, RequestOptions} from '@orlu/react-native-network-client';
 
 type UrlData = {
     count: number;

@@ -13,6 +13,9 @@ env.d.ts
 .tsbuildinfo.precommit
 
 */**/compass-icons.ttf
+# vendored package keeps its own font and build output
+!libraries/@orlu/compass-icons/font/compass-icons.ttf
+!libraries/@orlu/commonmark/dist/
 
 # OSX
 #
@@ -129,11 +132,11 @@ android/app/src/main/res/raw/*
 
 # Intune submodule (private repository - internal builds only)
 # Track submodule reference but ignore content
-libraries/@mattermost/intune/*
-!libraries/@mattermost/intune/.gitkeep
+libraries/@orlu/intune/*
+!libraries/@orlu/intune/.gitkeep
 
 # Prevent committing Intune module in node_modules
-node_modules/@mattermost/intune
+node_modules/@orlu/intune
 # Claude Code
 .claude/settings.local.json
 .codex/

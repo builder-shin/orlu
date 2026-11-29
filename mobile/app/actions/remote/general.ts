@@ -17,7 +17,7 @@ import {forceLogoutIfNecessary} from './session';
 
 import type {Client} from '@client/rest';
 import type ClientError from '@client/rest/error';
-import type {ClientResponse} from '@mattermost/react-native-network-client';
+import type {ClientResponse} from '@orlu/react-native-network-client';
 
 async function getDeviceIdForPing(serverUrl: string, checkDeviceId: boolean) {
     if (!checkDeviceId) {

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import RNUtils from '@mattermost/rnutils';
+import RNUtils from '@orlu/rnutils';
 import {pick, keepLocalCopy, type DocumentPickerResponse} from '@react-native-documents/picker';
 import {applicationName} from 'expo-application';
 import {Alert, Platform} from 'react-native';
@@ -36,7 +36,7 @@ jest.mock('@utils/log', () => ({
     logWarning: jest.fn(),
 }));
 
-jest.mock('@mattermost/rnutils', () => ({
+jest.mock('@orlu/rnutils', () => ({
     getRealFilePath: jest.fn(),
     isRunningInSplitView: jest.fn().mockReturnValue({isSplit: false, isTablet: false}),
     getConstants: jest.fn().mockReturnValue({
