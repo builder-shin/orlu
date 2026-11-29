@@ -83,7 +83,7 @@ export type MarkdownProps = {
     value?: string;
     onLinkLongPress?: (url?: string) => void;
 
-    /** Encrypted mm_blocks_actions cookie from post.props; used with allowInlineActions for mmaction:// links. */
+    /** Encrypted orlu_blocks_actions cookie from post.props; used with allowInlineActions for orluaction:// links. */
     mmBlocksActionCookie?: string;
 
     /** integration_format for postActionWithCookie when mmBlocksActionCookie is set. */
@@ -507,7 +507,7 @@ const Markdown = ({
             return renderText({context: [], literal: href});
         }
 
-        if (getScheme(href) === 'mmaction') {
+        if (getScheme(href) === 'orluaction') {
             if (allowInlineActions && postId) {
                 return (
                     <InlineActionButton

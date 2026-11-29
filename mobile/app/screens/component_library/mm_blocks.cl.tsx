@@ -20,17 +20,17 @@ import {typography} from '@utils/typography';
 import {serializeMmBlocks, type BlockPath} from './mm_blocks_editor_utils';
 import MmBlocksHierarchyEditor from './mm_blocks_hierarchy_editor';
 
-type InputMode = 'mm_blocks' | 'attachments' | 'block_kit' | 'adaptive_cards';
+type InputMode = 'orlu_blocks' | 'attachments' | 'block_kit' | 'adaptive_cards';
 
 const INPUT_MODE_OPTIONS: Array<{id: InputMode; label: string}> = [
-    {id: 'mm_blocks', label: 'MM blocks (canonical mm_blocks)'},
+    {id: 'orlu_blocks', label: 'MM blocks (canonical orlu_blocks)'},
     {id: 'attachments', label: 'Attachments (props.attachments)'},
     {id: 'block_kit', label: 'Block Kit (props.blocks)'},
     {id: 'adaptive_cards', label: 'Adaptive Cards (props.cards)'},
 ];
 
 const INITIAL_DRAFTS: Record<InputMode, string> = {
-    mm_blocks: `[
+    orlu_blocks: `[
   {
     "type": "text",
     "text": "Hello **from** mm blocks"
@@ -124,7 +124,7 @@ function parsePayload(text: string, mode: InputMode, intl: IntlShape): ParseResu
     }
     const parsed = json.value;
 
-    if (mode === 'mm_blocks') {
+    if (mode === 'orlu_blocks') {
         if (!Array.isArray(parsed)) {
             return {ok: false, error: 'Top-level JSON value must be an array of mm blocks.'};
         }
@@ -192,7 +192,7 @@ const MmBlocksComponentLibrary = () => {
     const theme = useTheme();
     const intl = useIntl();
     const style = getStyleSheet(theme);
-    const [inputMode, setInputMode] = useState<InputMode>('mm_blocks');
+    const [inputMode, setInputMode] = useState<InputMode>('orlu_blocks');
     const [drafts, setDrafts] = useState<Record<InputMode, string>>(() => ({...INITIAL_DRAFTS}));
     const [selectedBlockPath, setSelectedBlockPath] = useState<BlockPath | null>(null);
     const [simulateSlowAction, setSimulateSlowAction] = useState(false);
@@ -210,13 +210,13 @@ const MmBlocksComponentLibrary = () => {
 
     const onChangeJson = useCallback((value: string) => {
         setDrafts((d) => ({...d, [inputMode]: value}));
-        if (inputMode === 'mm_blocks') {
+        if (inputMode === 'orlu_blocks') {
             setSelectedBlockPath(null);
         }
     }, [inputMode]);
 
     const onHierarchyBlocksChange = useCallback((blocks: MmBlock[]) => {
-        setDrafts((d) => ({...d, mm_blocks: serializeMmBlocks(blocks)}));
+        setDrafts((d) => ({...d, orlu_blocks: serializeMmBlocks(blocks)}));
     }, []);
 
     const onAction = useCallback(async (actionId: string, selectedOption?: string, query?: Record<string, string>, attachmentCookie?: string) => {
@@ -237,8 +237,8 @@ const MmBlocksComponentLibrary = () => {
     const emptyTranslation =
         parsed.ok &&
         parsed.blocks.length === 0 &&
-        inputMode !== 'mm_blocks';
-    const showMmBlocksEditor = inputMode === 'mm_blocks' && parsed.ok;
+        inputMode !== 'orlu_blocks';
+    const showMmBlocksEditor = inputMode === 'orlu_blocks' && parsed.ok;
 
     return (
         <View style={style.root}>

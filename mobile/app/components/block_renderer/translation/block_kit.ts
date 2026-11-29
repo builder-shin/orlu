@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-// Block Kit (`props.blocks`) → mm_blocks
+// Block Kit (`props.blocks`) → orlu_blocks
 
 import {ensureString} from '@utils/types';
 

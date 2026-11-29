@@ -132,7 +132,7 @@ type PostActionIntegrationFormat =
     | 'apps_binding'
     | 'block'
     | 'card'
-    | 'mm_block';
+    | 'orlu_block';
 
 type PostActionResponse = {
     status: string;

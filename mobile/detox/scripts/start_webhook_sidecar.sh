@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start the Detox mm_blocks webhook sidecar with a *public* base URL.
+# Start the Detox orlu_blocks webhook sidecar with a *public* base URL.
 #
 # The test server must call back into the runner. trycloudflare.com quick tunnels
 # are the historical default and are DNS-flaky — unbounded DNS retries there have
@@ -12,8 +12,8 @@
 #   3) trycloudflare quick tunnel — last resort, hard-bounded
 #
 # This script always exits 0 after best-effort setup so the shard is never blocked
-# on Cloudflare. mm_blocks specs fail fast via requireWebhookServer when the URL
-# is unset. Pair with dedicated mm_blocks sharding so unrelated specs never share
+# on Cloudflare. orlu_blocks specs fail fast via requireWebhookServer when the URL
+# is unset. Pair with dedicated orlu_blocks sharding so unrelated specs never share
 # this step's fate.
 #
 # Local usage is documented in detox/README.md ("Webhook sidecar").
@@ -64,7 +64,7 @@ mark_ready() {
 
 mark_unavailable() {
     local reason="$1"
-    echo "::warning::Webhook sidecar unavailable — mm_blocks specs needing Cloud→sidecar callbacks will SKIP (hasStableWebhookIngress=false). ${reason}"
+    echo "::warning::Webhook sidecar unavailable — orlu_blocks specs needing Cloud→sidecar callbacks will SKIP (hasStableWebhookIngress=false). ${reason}"
     if [[ -n "${GITHUB_ENV:-}" ]]; then
         {
             echo "WEBHOOK_BASE_URL="
@@ -94,7 +94,7 @@ cleanup_tunnel() {
     fi
 }
 
-# Pinned so a bad upstream release cannot break mm_blocks shards; bump deliberately.
+# Pinned so a bad upstream release cannot break orlu_blocks shards; bump deliberately.
 CLOUDFLARED_VERSION="${CLOUDFLARED_VERSION:-2026.7.3}"
 
 ensure_cloudflared() {

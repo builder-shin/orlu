@@ -32,7 +32,7 @@ type BenchmarkFormat = {
 };
 
 const BENCHMARK_FORMATS: BenchmarkFormat[] = [
-    {label: 'mm_blocks', props: {mm_blocks: [...MM_BLOCKS_COMPLEX]}},
+    {label: 'orlu_blocks', props: {orlu_blocks: [...MM_BLOCKS_COMPLEX]}},
     {label: 'block_kit', props: {blocks: [...BLOCK_KIT_COMPLEX]}},
     {label: 'adaptive_cards', props: {cards: [...ADAPTIVE_CARDS_COMPLEX]}},
     {label: 'attachments', props: {attachments: [...ATTACHMENTS_COMPLEX]}},
@@ -74,7 +74,7 @@ describe('translatePostProps benchmark', () => {
 });
 
 // Results from running this benchmark:
-// [translatePostProps benchmark] mm_blocks: 15.34ms total, 0.026ms per post, 600 posts
+// [translatePostProps benchmark] orlu_blocks: 15.34ms total, 0.026ms per post, 600 posts
 // [translatePostProps benchmark] block_kit: 3.31ms total, 0.006ms per post, 600 posts
 // [translatePostProps benchmark] adaptive_cards: 9.21ms total, 0.015ms per post, 600 posts
 // [translatePostProps benchmark] attachments: 4.40ms total, 0.007ms per post, 600 posts

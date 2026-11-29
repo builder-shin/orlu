@@ -3,7 +3,7 @@ import Foundation
 public typealias SessionAttributesOutboundHeaderHandler = (String) -> String?
 
 @objc public class SessionAttributesOutboundHeader: NSObject {
-    @objc public static let headerName = "X-MM-Session-Attributes"
+    @objc public static let headerName = "X-Orlu-Session-Attributes"
 
     private static let lock = NSLock()
     private static var handler: SessionAttributesOutboundHeaderHandler?

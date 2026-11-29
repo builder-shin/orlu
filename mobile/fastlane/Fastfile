@@ -187,8 +187,8 @@ lane :configure do
   end
 
   # Configure the auth schemes
-  auth_scheme = ENV['APP_AUTH_SCHEME'].to_s.empty? ? 'mmauth' : ENV['APP_AUTH_SCHEME']
-  auth_scheme_dev = ENV['APP_AUTH_SCHEME_BETA'].to_s.empty? ? 'mmauthbeta' : ENV['APP_AUTH_SCHEME_BETA']
+  auth_scheme = ENV['APP_AUTH_SCHEME'].to_s.empty? ? 'orluauth' : ENV['APP_AUTH_SCHEME']
+  auth_scheme_dev = ENV['APP_AUTH_SCHEME_BETA'].to_s.empty? ? 'orluauthbeta' : ENV['APP_AUTH_SCHEME_BETA']
   json["AuthUrlScheme"] = auth_scheme.end_with?('://') ? auth_scheme : "#{auth_scheme}://"
   json["AuthUrlSchemeDev"] = auth_scheme_dev.end_with?('://') ? auth_scheme_dev : "#{auth_scheme_dev}://"
 
@@ -827,7 +827,7 @@ platform :android do
 
     find_replace_string(
         path_to_file: "./android/app/src/main/AndroidManifest.xml",
-        old_string: 'scheme="mmauthbeta"',
+        old_string: 'scheme="orluauthbeta"',
         new_string: "scheme=\"#{app_auth_scheme}\"",
     )
 
@@ -998,9 +998,9 @@ end
 
 def get_auth_scheme
   if ENV['BETA_BUILD'] == 'true'
-    ENV['APP_AUTH_SCHEME_BETA'].to_s.empty? ? 'mmauthbeta' : ENV['APP_AUTH_SCHEME_BETA']
+    ENV['APP_AUTH_SCHEME_BETA'].to_s.empty? ? 'orluauthbeta' : ENV['APP_AUTH_SCHEME_BETA']
   else
-    ENV['APP_AUTH_SCHEME'].to_s.empty? ? 'mmauth' : ENV['APP_AUTH_SCHEME']
+    ENV['APP_AUTH_SCHEME'].to_s.empty? ? 'orluauth' : ENV['APP_AUTH_SCHEME']
   end
 end
 

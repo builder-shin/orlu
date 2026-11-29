@@ -24,7 +24,7 @@ const InteractiveMessages = ({channelId, location, post, theme}: Props) => {
     const intl = useIntl();
     const serverUrl = useServerUrl();
     const props = post.props as Record<string, unknown> | undefined;
-    const mmBlocksActionsProp = props?.mm_blocks_actions;
+    const mmBlocksActionsProp = props?.orlu_blocks_actions;
     const mmBlocksActionCookie = typeof mmBlocksActionsProp === 'string' ? mmBlocksActionsProp : undefined;
     const integrationFormat = getPostInteractiveIntegrationFormat(props ?? {});
 

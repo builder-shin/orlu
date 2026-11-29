@@ -323,11 +323,11 @@ describe('ClientPosts', () => {
         });
 
         test('should include integration_format when provided', async () => {
-            await client.doPostActionWithCookie(postId, actionId, '', '', undefined, 'mm_block');
+            await client.doPostActionWithCookie(postId, actionId, '', '', undefined, 'orlu_block');
 
             expect(client.doFetch).toHaveBeenCalledWith(
                 getEndpoint(),
-                {method: 'post', body: {selected_option: '', integration_format: 'mm_block'}},
+                {method: 'post', body: {selected_option: '', integration_format: 'orlu_block'}},
             );
         });
 

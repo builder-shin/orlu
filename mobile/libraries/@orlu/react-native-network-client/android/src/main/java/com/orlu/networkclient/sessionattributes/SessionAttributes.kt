@@ -5,7 +5,7 @@ import android.content.Context
 /**
  * React-free entry point for native code outside this library (e.g. app
  * background handlers, standalone OkHttp usage) to resolve the outbound
- * X-MM-Session-Attributes header for a server.
+ * X-Orlu-Session-Attributes header for a server.
  *
  * Callers that reach this outside the React module (e.g. WorkManager jobs) must
  * call [init] from their Application.onCreate, which runs before any component

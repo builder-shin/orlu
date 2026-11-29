@@ -649,7 +649,7 @@ describe('post utils', () => {
         it('should return false when mmBlocksEnabled is false', () => {
             const post = TestHelper.fakePostModel({
                 props: {
-                    mm_blocks: [{type: 'text', text: {type: 'plain_text', text: 'Hello'}}],
+                    orlu_blocks: [{type: 'text', text: {type: 'plain_text', text: 'Hello'}}],
                 },
             });
 
@@ -665,7 +665,7 @@ describe('post utils', () => {
         it('should return false when all interactive arrays are empty', () => {
             const post = TestHelper.fakePostModel({
                 props: {
-                    mm_blocks: [],
+                    orlu_blocks: [],
                     blocks: [],
                     cards: [],
                     attachments: [],
@@ -678,7 +678,7 @@ describe('post utils', () => {
         it('should return false when interactive props are not arrays', () => {
             const post = TestHelper.fakePostModel({
                 props: {
-                    mm_blocks: 'invalid',
+                    orlu_blocks: 'invalid',
                     blocks: {},
                     cards: null,
                     attachments: 'invalid',
@@ -688,10 +688,10 @@ describe('post utils', () => {
             expect(hasInteractivePostContent(post, true)).toBe(false);
         });
 
-        it('should return true when mm_blocks are present', () => {
+        it('should return true when orlu_blocks are present', () => {
             const post = TestHelper.fakePostModel({
                 props: {
-                    mm_blocks: [{type: 'text', text: {type: 'plain_text', text: 'Hello'}}],
+                    orlu_blocks: [{type: 'text', text: {type: 'plain_text', text: 'Hello'}}],
                 },
             });
 

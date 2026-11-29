@@ -19,7 +19,7 @@ import {expect} from 'detox';
 // T6230 is API-only (always run). Callback specs need server→sidecar reachability.
 const itNeedsStableIngress = hasStableWebhookIngress ? it : it.skip;
 
-describe('Interactive mm_blocks (ephemeral post)', () => {
+describe('Interactive orlu_blocks (ephemeral post)', () => {
     let testChannel: any;
     let testTeam: any;
     let testUser: any;
@@ -57,16 +57,16 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await HomeScreen.logout();
     });
 
-    it('MM-T6230_1 - should render mm_blocks in an ephemeral post created via API', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks ephemeral');
+    it('MM-T6230_1 - should render orlu_blocks in an ephemeral post created via API', async () => {
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks ephemeral');
         const secondLine = 'Second line after divider.';
 
         await User.apiAdminLogin(siteOneUrl);
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
-            message: 'E2E mm_blocks (ephemeral)',
+            message: 'E2E orlu_blocks (ephemeral)',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: marker},
                     {type: 'divider'},
                     {type: 'text', text: secondLine},
@@ -79,9 +79,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await expect(element(by.text(secondLine))).toExist();
     });
 
-    itNeedsStableIngress('MM-T6231_1 - should show integration ephemeral after mm_blocks button in thread', async () => {
-        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks anchor');
-        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks ephemeral action');
+    itNeedsStableIngress('MM-T6231_1 - should show integration ephemeral after orlu_blocks button in thread', async () => {
+        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks anchor');
+        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks ephemeral action');
 
         const {post: anchor} = await Post.apiCreatePost(siteOneUrl, {
             channelId: testChannel.id,
@@ -92,9 +92,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
             root_id: anchor.id,
-            message: 'E2E mm_blocks (ephemeral + external action)',
+            message: 'E2E orlu_blocks (ephemeral + external action)',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: ephemeralMarker},
                     {
                         type: 'button',
@@ -103,7 +103,7 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
                         action_id: 'detox_mm_blocks_integration',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_integration: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration'),
@@ -124,9 +124,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await ThreadScreen.back();
     });
 
-    itNeedsStableIngress('MM-T6232_1 - should apply integration update to ephemeral mm_blocks post in thread', async () => {
-        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks anchor');
-        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks ephemeral update');
+    itNeedsStableIngress('MM-T6232_1 - should apply integration update to ephemeral orlu_blocks post in thread', async () => {
+        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks anchor');
+        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks ephemeral update');
 
         const {post: anchor} = await Post.apiCreatePost(siteOneUrl, {
             channelId: testChannel.id,
@@ -137,9 +137,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
             root_id: anchor.id,
-            message: 'E2E mm_blocks (ephemeral + apply update)',
+            message: 'E2E orlu_blocks (ephemeral + apply update)',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: ephemeralMarker},
                     {
                         type: 'button',
@@ -148,7 +148,7 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
                         action_id: 'detox_mm_blocks_apply_update',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_apply_update: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_update'),
@@ -174,9 +174,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
             ServiceSettings: {EnablePostUsernameOverride: true},
         });
 
-        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks anchor override');
-        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks ephemeral override');
-        const overrideAuthorName = 'Detox mm_blocks eph override';
+        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks anchor override');
+        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks ephemeral override');
+        const overrideAuthorName = 'Detox orlu_blocks eph override';
 
         const {post: anchor} = await Post.apiCreatePost(siteOneUrl, {
             channelId: testChannel.id,
@@ -186,11 +186,11 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
             root_id: anchor.id,
-            message: 'E2E mm_blocks (ephemeral + override + apply update)',
+            message: 'E2E orlu_blocks (ephemeral + override + apply update)',
             props: {
                 from_webhook: 'true',
                 override_username: overrideAuthorName,
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: ephemeralMarker},
                     {
                         type: 'button',
@@ -199,7 +199,7 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
                         action_id: 'detox_mm_blocks_apply_update_eph_override',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_apply_update_eph_override: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_update'),
@@ -221,9 +221,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await ThreadScreen.back();
     });
 
-    itNeedsStableIngress('MM-T6234_1 - should merge mm_blocks_actions query with block query on integration URL', async () => {
-        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph query anchor');
-        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph query merge');
+    itNeedsStableIngress('MM-T6234_1 - should merge orlu_blocks_actions query with block query on integration URL', async () => {
+        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph query anchor');
+        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph query merge');
 
         const {post: anchor} = await Post.apiCreatePost(siteOneUrl, {
             channelId: testChannel.id,
@@ -234,9 +234,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
             root_id: anchor.id,
-            message: 'E2E mm_blocks (ephemeral + query merge)',
+            message: 'E2E orlu_blocks (ephemeral + query merge)',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: ephemeralMarker},
                     {
                         type: 'button',
@@ -246,7 +246,7 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
                         query: {cli: 'from_block'},
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_query_btn_eph: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_echo_query'),
@@ -262,15 +262,15 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await MmBlocksTestHelper.waitForPostText(ephemeralMarker);
         await MmBlocksTestHelper.tapMmBlocksButton('detox_mm_blocks_query_btn_eph');
 
-        await MmBlocksTestHelper.waitForTextMatching(/Detox mm_blocks query OK \(cli=from_block&srv=from_action\)/);
+        await MmBlocksTestHelper.waitForTextMatching(/Detox orlu_blocks query OK \(cli=from_block&srv=from_action\)/);
         await MmBlocksTestHelper.expectOnlyVisibleToYou();
 
         await ThreadScreen.back();
     });
 
-    itNeedsStableIngress('MM-T6235_1 - should let block query override duplicate mm_blocks_actions query keys', async () => {
-        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph override anchor');
-        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph query override');
+    itNeedsStableIngress('MM-T6235_1 - should let block query override duplicate orlu_blocks_actions query keys', async () => {
+        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph override anchor');
+        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph query override');
 
         const {post: anchor} = await Post.apiCreatePost(siteOneUrl, {
             channelId: testChannel.id,
@@ -281,9 +281,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
             root_id: anchor.id,
-            message: 'E2E mm_blocks (ephemeral + query override)',
+            message: 'E2E orlu_blocks (ephemeral + query override)',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: ephemeralMarker},
                     {
                         type: 'button',
@@ -293,7 +293,7 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
                         query: {dup: 'from_block'},
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_query_override_eph: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_echo_query'),
@@ -309,14 +309,14 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await MmBlocksTestHelper.waitForPostText(ephemeralMarker);
         await MmBlocksTestHelper.tapMmBlocksButton('detox_mm_blocks_query_override_eph');
 
-        await MmBlocksTestHelper.waitForTextMatching('Detox mm_blocks query OK (dup=from_block)');
+        await MmBlocksTestHelper.waitForTextMatching('Detox orlu_blocks query OK (dup=from_block)');
 
         await ThreadScreen.back();
     });
 
     itNeedsStableIngress('MM-T6236_1 - should merge static_select action and element query on integration URL', async () => {
-        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph select query anchor');
-        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph static_select query');
+        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph select query anchor');
+        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph static_select query');
 
         const {post: anchor} = await Post.apiCreatePost(siteOneUrl, {
             channelId: testChannel.id,
@@ -327,9 +327,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
             root_id: anchor.id,
-            message: 'E2E mm_blocks (ephemeral + static_select query)',
+            message: 'E2E orlu_blocks (ephemeral + static_select query)',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: ephemeralMarker},
                     {
                         type: 'static_select',
@@ -342,7 +342,7 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
                         ],
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_static_select_query_eph: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_echo_query'),
@@ -359,15 +359,15 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await MmBlocksTestHelper.tapMmBlocksStaticSelect('detox_mm_blocks_static_select_query_eph');
         await MmBlocksTestHelper.selectStaticOption('North');
 
-        await MmBlocksTestHelper.waitForTextMatching(/Detox mm_blocks query OK \(cli=from_block&srv=from_action\)/);
+        await MmBlocksTestHelper.waitForTextMatching(/Detox orlu_blocks query OK \(cli=from_block&srv=from_action\)/);
         await MmBlocksTestHelper.expectOnlyVisibleToYou();
 
         await ThreadScreen.back();
     });
 
     itNeedsStableIngress('MM-T6237_1 - should send selected user id from static_select data_source users', async () => {
-        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph ds users anchor');
-        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph static_select users');
+        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph ds users anchor');
+        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph static_select users');
 
         const {post: anchor} = await Post.apiCreatePost(siteOneUrl, {
             channelId: testChannel.id,
@@ -378,9 +378,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
             root_id: anchor.id,
-            message: 'E2E mm_blocks (ephemeral + static_select users)',
+            message: 'E2E orlu_blocks (ephemeral + static_select users)',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: ephemeralMarker},
                     {
                         type: 'static_select',
@@ -389,7 +389,7 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
                         data_source: 'users',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_ds_users_eph: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_static_select'),
@@ -412,8 +412,8 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
     });
 
     itNeedsStableIngress('MM-T6238_1 - should send selected channel id from static_select data_source channels', async () => {
-        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph ds channels anchor');
-        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph static_select channels');
+        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph ds channels anchor');
+        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph static_select channels');
 
         const {post: anchor} = await Post.apiCreatePost(siteOneUrl, {
             channelId: testChannel.id,
@@ -424,9 +424,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
             root_id: anchor.id,
-            message: 'E2E mm_blocks (ephemeral + static_select channels)',
+            message: 'E2E orlu_blocks (ephemeral + static_select channels)',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: ephemeralMarker},
                     {
                         type: 'static_select',
@@ -435,7 +435,7 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
                         data_source: 'channels',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_ds_channels_eph: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_static_select'),
@@ -457,9 +457,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await ThreadScreen.back();
     });
 
-    itNeedsStableIngress('MM-T6239_1 - should send mm_blocks_actions context to integration', async () => {
-        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph context anchor');
-        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph action_context');
+    itNeedsStableIngress('MM-T6239_1 - should send orlu_blocks_actions context to integration', async () => {
+        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph context anchor');
+        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph action_context');
         const contextMarker = MmBlocksTestHelper.randomMarker('ctx');
 
         const {post: anchor} = await Post.apiCreatePost(siteOneUrl, {
@@ -471,9 +471,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
             root_id: anchor.id,
-            message: 'E2E mm_blocks (ephemeral + action context)',
+            message: 'E2E orlu_blocks (ephemeral + action context)',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: ephemeralMarker},
                     {
                         type: 'button',
@@ -482,7 +482,7 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
                         action_id: 'detox_mm_blocks_echo_ctx_eph',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_echo_ctx_eph: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_echo_context'),
@@ -503,9 +503,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await ThreadScreen.back();
     });
 
-    itNeedsStableIngress('MM-T6240_1 - should navigate via openURL action from ephemeral mm_blocks button', async () => {
-        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph openurl anchor');
-        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E mm_blocks eph openurl');
+    itNeedsStableIngress('MM-T6240_1 - should navigate via openURL action from ephemeral orlu_blocks button', async () => {
+        const anchorMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph openurl anchor');
+        const ephemeralMarker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks eph openurl');
 
         const {channel: targetChannel} = await Channel.apiCreateChannel(siteOneUrl, {teamId: testTeam.id});
         await Channel.apiAddUserToChannel(siteOneUrl, testUser.id, targetChannel.id);
@@ -520,9 +520,9 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
         await Post.apiCreatePostEphemeral(siteOneUrl, testUser.id, {
             channel_id: testChannel.id,
             root_id: anchor.id,
-            message: 'E2E mm_blocks (ephemeral + openURL)',
+            message: 'E2E orlu_blocks (ephemeral + openURL)',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: ephemeralMarker},
                     {
                         type: 'button',
@@ -531,7 +531,7 @@ describe('Interactive mm_blocks (ephemeral post)', () => {
                         action_id: 'detox_mm_blocks_openurl_eph',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_openurl_eph: {
                         type: 'openURL',
                         url: targetChannelPath,

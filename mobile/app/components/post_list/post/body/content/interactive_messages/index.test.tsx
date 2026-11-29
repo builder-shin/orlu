@@ -42,8 +42,8 @@ describe('InteractiveMessages', () => {
                 id: POST_ID,
                 channelId: CHANNEL_ID,
                 props: {
-                    mm_blocks: [...MM_BLOCKS_SIMPLE],
-                    mm_blocks_actions: ACTION_COOKIE,
+                    orlu_blocks: [...MM_BLOCKS_SIMPLE],
+                    orlu_blocks_actions: ACTION_COOKIE,
                 },
             }),
             theme,
@@ -80,7 +80,7 @@ describe('InteractiveMessages', () => {
                 post={TestHelper.fakePostModel({
                     id: POST_ID,
                     props: {
-                        mm_blocks: [],
+                        orlu_blocks: [],
                         attachments: [],
                     },
                 })}
@@ -104,8 +104,8 @@ describe('InteractiveMessages', () => {
                     channelId: CHANNEL_ID,
                     metadata: {images: imagesMetadata},
                     props: {
-                        mm_blocks: [...MM_BLOCKS_SIMPLE],
-                        mm_blocks_actions: ACTION_COOKIE,
+                        orlu_blocks: [...MM_BLOCKS_SIMPLE],
+                        orlu_blocks_actions: ACTION_COOKIE,
                     },
                 })}
             />,
@@ -124,26 +124,26 @@ describe('InteractiveMessages', () => {
         expect(blockRenderer.props.imagesMetadata).toEqual(imagesMetadata);
     });
 
-    it('should pass inlineMarkdownActions for mm_block format', () => {
+    it('should pass inlineMarkdownActions for orlu_block format', () => {
         const {getByTestId} = renderWithIntlAndTheme(
             <InteractiveMessages {...getBaseProps()}/>,
         );
 
         expect(getByTestId('block-renderer').props.inlineMarkdownActions).toEqual({
             mmBlocksActionCookie: ACTION_COOKIE,
-            integrationFormat: 'mm_block',
+            integrationFormat: 'orlu_block',
         });
     });
 
-    it('should ignore non-string mm_blocks_actions values', () => {
+    it('should ignore non-string orlu_blocks_actions values', () => {
         const {getByTestId} = renderWithIntlAndTheme(
             <InteractiveMessages
                 {...getBaseProps()}
                 post={TestHelper.fakePostModel({
                     id: POST_ID,
                     props: {
-                        mm_blocks: [...MM_BLOCKS_SIMPLE],
-                        mm_blocks_actions: {invalid: true},
+                        orlu_blocks: [...MM_BLOCKS_SIMPLE],
+                        orlu_blocks_actions: {invalid: true},
                     },
                 })}
             />,
@@ -151,7 +151,7 @@ describe('InteractiveMessages', () => {
 
         expect(getByTestId('block-renderer').props.inlineMarkdownActions).toEqual({
             mmBlocksActionCookie: undefined,
-            integrationFormat: 'mm_block',
+            integrationFormat: 'orlu_block',
         });
     });
 
@@ -174,7 +174,7 @@ describe('InteractiveMessages', () => {
         });
     });
 
-    it('should call postActionWithCookie with mm_blocks_actions cookie for mm_block format', async () => {
+    it('should call postActionWithCookie with orlu_blocks_actions cookie for orlu_block format', async () => {
         jest.mocked(integrationActions.postActionWithCookie).mockResolvedValue({data: {}});
 
         const {getByTestId} = renderWithIntlAndTheme(
@@ -193,7 +193,7 @@ describe('InteractiveMessages', () => {
             ACTION_COOKIE,
             'selected',
             {row: '1'},
-            'mm_block',
+            'orlu_block',
         );
     });
 

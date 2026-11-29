@@ -3,7 +3,7 @@
 
 import {ensureString} from '@utils/types';
 
-// Microsoft Adaptive Cards (`props.cards`) → mm_blocks
+// Microsoft Adaptive Cards (`props.cards`) → orlu_blocks
 
 export function translateAdaptiveCards(cards: unknown[]): MmBlock[] {
     const result: MmBlock[] = [];

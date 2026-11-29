@@ -1,17 +1,17 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-// mm_blocks — canonical block schema for the Interactive Messages framework.
-// The server treats mm_blocks as opaque data; all validation and rendering is client-side.
+// orlu_blocks — canonical block schema for the Interactive Messages framework.
+// The server treats orlu_blocks as opaque data; all validation and rendering is client-side.
 //
-// Native payloads use `props.mm_blocks` as a `MmBlock[]`. Each interactive control carries its
+// Native payloads use `props.orlu_blocks` as a `MmBlock[]`. Each interactive control carries its
 // own dispatch data: post actions use `action_id` (and optional `value` / `query`); client-side URL
 // opens use `url`. Optional per-control `query` is sent in the post-action API body alongside
-// `selected_option`, `cookie`, and `integration_format` (e.g. `mm_block`).
+// `selected_option`, `cookie`, and `integration_format` (e.g. `orlu_block`).
 //
 // Cookie handling:
-// - Native mm_blocks: the client sends `props.mm_blocks_actions` (string) as the post-action cookie.
-// - Legacy attachments translated into mm_blocks: each control may carry `cookie` copied from
+// - Native orlu_blocks: the client sends `props.orlu_blocks_actions` (string) as the post-action cookie.
+// - Legacy attachments translated into orlu_blocks: each control may carry `cookie` copied from
 //   `props.attachments[].actions[].cookie` (encrypted PostAction cookie per button/select).
 
 /** Semantic attachment / integration action colors. Hex colors use the same `style` field (`#RRGGBB`). */
@@ -39,7 +39,7 @@ type MmButtonBlock = {
 
     /**
      * Legacy attachment actions only: encrypted cookie from `attachments[].actions[].cookie`.
-     * Omitted for native mm_blocks (use post `mm_blocks_actions` instead).
+     * Omitted for native orlu_blocks (use post `orlu_blocks_actions` instead).
      */
     cookie?: string;
 };
@@ -56,7 +56,7 @@ type MmStaticSelectBlock = {
 
     /**
      * Legacy attachment actions only: encrypted cookie from `attachments[].actions[].cookie`.
-     * Omitted for native mm_blocks (use post `mm_blocks_actions` instead).
+     * Omitted for native orlu_blocks (use post `orlu_blocks_actions` instead).
      */
     cookie?: string;
 };

@@ -335,7 +335,7 @@ export function hasInteractivePostContent(post: Post | PostModel, mmBlocksEnable
     }
     const nAttachments = Array.isArray(post.props?.attachments) ? post.props?.attachments.length : 0;
     const hasMmBlocksContent = Boolean(
-        (Array.isArray(post.props?.mm_blocks) && post.props.mm_blocks.length) ||
+        (Array.isArray(post.props?.orlu_blocks) && post.props.orlu_blocks.length) ||
         (Array.isArray(post.props?.blocks) && post.props.blocks.length) ||
         (Array.isArray(post.props?.cards) && post.props.cards.length) ||
         nAttachments,

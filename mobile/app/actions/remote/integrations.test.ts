@@ -63,7 +63,7 @@ describe('postActionWithCookie', () => {
             actionCookie,
             'selected',
             query,
-            'mm_block',
+            'orlu_block',
         );
 
         expect(mockDoPostActionWithCookie).toHaveBeenCalledWith(
@@ -72,7 +72,7 @@ describe('postActionWithCookie', () => {
             actionCookie,
             'selected',
             query,
-            'mm_block',
+            'orlu_block',
         );
     });
 

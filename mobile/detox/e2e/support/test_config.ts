@@ -49,7 +49,7 @@ export const webhookBaseUrl = (() => {
 const isLoopbackWebhook = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/.test(webhookBaseUrl);
 const isTrycloudflareWebhook = webhookBaseUrl.includes('trycloudflare.com');
 
-/** Sidecar URL present — enough for runner→sidecar posts (render-only mm_blocks). */
+/** Sidecar URL present — enough for runner→sidecar posts (render-only orlu_blocks). */
 export const hasWebhookSidecar = Boolean(webhookBaseUrl);
 
 /**

@@ -78,7 +78,7 @@ jest.mock('expo-file-system', () => {
 jest.mock('expo-web-browser', () => ({
     openAuthSessionAsync: jest.fn().mockResolvedValue(({
         type: 'success',
-        url: 'mmauthbeta://callback?ORLUAUTHTOKEN=123&ORLUCSRF=456',
+        url: 'orluauthbeta://callback?ORLUAUTHTOKEN=123&ORLUCSRF=456',
     })),
 }));
 

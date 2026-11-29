@@ -25,7 +25,7 @@ on:
         required: false
       MM_MOBILE_DETOX_AWS_SECRET_ACCESS_KEY:
         required: false
-      # Webhook sidecar. Unset means mm_blocks specs fall back to trycloudflare.
+      # Webhook sidecar. Unset means orlu_blocks specs fall back to trycloudflare.
       MM_MOBILE_E2E_WEBHOOK_PUBLIC_BASE_URL:
         required: false
       MM_MOBILE_E2E_CLOUDFLARED_TUNNEL_TOKEN:
@@ -618,7 +618,7 @@ jobs:
 
           echo "✅ Simulator is healthy and ready"
 
-      - name: Start mm_blocks webhook sidecar
+      - name: Start orlu_blocks webhook sidecar
         if: contains(matrix.specs, 'mm_blocks_')
         continue-on-error: true
         env:
@@ -626,7 +626,7 @@ jobs:
           # Prefer a stable public origin over trycloudflare (optional repo secrets).
           WEBHOOK_PUBLIC_BASE_URL: ${{ secrets.MM_MOBILE_E2E_WEBHOOK_PUBLIC_BASE_URL }}
           CLOUDFLARED_TUNNEL_TOKEN: ${{ secrets.MM_MOBILE_E2E_CLOUDFLARED_TUNNEL_TOKEN }}
-        # mm_blocks specs are sharded alone (split-tests.js). This step must not hang:
+        # orlu_blocks specs are sharded alone (split-tests.js). This step must not hang:
         # the script bounds all curls and exits 0 on tunnel failure so Jest still runs.
         run: bash detox/scripts/start_webhook_sidecar.sh
 

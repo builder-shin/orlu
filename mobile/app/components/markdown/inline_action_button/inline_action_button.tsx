@@ -13,15 +13,15 @@ import {useTheme} from '@context/theme';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
 
-// Server's mm_blocks action ID regex; mirrors webapp's MMACTION_ID_REGEX.
-const MMACTION_ID_REGEX = /^[A-Za-z0-9]+$/;
+// Server's orlu_blocks action ID regex; mirrors webapp's action ID regex.
+const ORLUACTION_ID_REGEX = /^[A-Za-z0-9]+$/;
 
 // Outer envelope cap on the raw query string. Per-key/per-value caps are
 // enforced server-side; this protects against crafted markdown that bloats
 // the click request.
 const MAX_PARAMS_LENGTH = 2048;
 
-const MMACTION_SCHEME_PREFIX = 'mmaction://';
+const ORLUACTION_SCHEME_PREFIX = 'orluaction://';
 
 // 15s client-side timeout. Server outgoing-integration timeout is up to 30s,
 // but the user shouldn't stare at a spinner that long.
@@ -39,12 +39,12 @@ type Props = {
 type ParsedHref = {actionId: string; query: Record<string, string>};
 
 const parseMmactionHref = (href: string): ParsedHref | null => {
-    if (!href.startsWith(MMACTION_SCHEME_PREFIX)) {
+    if (!href.startsWith(ORLUACTION_SCHEME_PREFIX)) {
         return null;
     }
-    const withoutScheme = href.slice(MMACTION_SCHEME_PREFIX.length);
+    const withoutScheme = href.slice(ORLUACTION_SCHEME_PREFIX.length);
     const actionId = withoutScheme.split(/[/?#]/, 1)[0];
-    if (!MMACTION_ID_REGEX.test(actionId)) {
+    if (!ORLUACTION_ID_REGEX.test(actionId)) {
         return null;
     }
     try {
@@ -90,7 +90,7 @@ const getStyleSheet = makeStyleSheetFromTheme((theme: Theme) => ({
     },
 }));
 
-const InlineActionButton = ({href, postId, baseTextStyle, children, mmBlocksActionCookie, integrationFormat = 'mm_block'}: Props) => {
+const InlineActionButton = ({href, postId, baseTextStyle, children, mmBlocksActionCookie, integrationFormat = 'orlu_block'}: Props) => {
     const theme = useTheme();
     const style = getStyleSheet(theme);
     const intl = useIntl();

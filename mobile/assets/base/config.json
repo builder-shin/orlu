@@ -1,6 +1,6 @@
 {
-    "AuthUrlScheme": "mmauth://",
-    "AuthUrlSchemeDev": "mmauthbeta://",
+    "AuthUrlScheme": "orluauth://",
+    "AuthUrlSchemeDev": "orluauthbeta://",
     "DefaultServerUrl": "https://orlu.beginbuddy.com",
     "DefaultServerName": "orlu",
     "TestServerUrl": "http://localhost:8065",

@@ -34,7 +34,7 @@ import java.util.Objects
 class ShareWorker(private val context: Context, workerParameters: WorkerParameters) : Worker(context, workerParameters) {
     companion object {
         private const val HEADER_X_ORLU_PREAUTH_SECRET = "X-Orlu-Preauth-Secret"
-        private const val HEADER_SESSION_ATTRIBUTES = "X-MM-Session-Attributes"
+        private const val HEADER_SESSION_ATTRIBUTES = "X-Orlu-Session-Attributes"
 
         var getSessionAttributesHeader: ((String) -> String?)? = null
     }
