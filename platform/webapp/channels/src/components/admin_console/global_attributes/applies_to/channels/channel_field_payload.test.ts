@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {DISPLAY_BANNER_TOP, DISPLAY_LABEL_HEADER, DISPLAY_LABEL_INFO} from 'mattermost-redux/constants/properties';
+import {DISPLAY_BANNER_TOP, DISPLAY_LABEL_HEADER, DISPLAY_LABEL_INFO} from '@orlu/redux/constants/properties';
 
 import {buildChannelFieldPatch, buildChannelFieldPayload, parseChannelFieldConfig} from './channel_field_payload';
 import type {ChannelDisplayLocation, ChannelResourceConfig} from './types';

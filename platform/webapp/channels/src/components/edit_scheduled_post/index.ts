@@ -5,17 +5,17 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {ScheduledPost} from '@mattermost/types/schedule_post';
+import type {ScheduledPost} from '@orlu/types/schedule_post';
 
-import {addMessageIntoHistory} from 'mattermost-redux/actions/posts';
-import {updateScheduledPost} from 'mattermost-redux/actions/scheduled_posts';
-import {Preferences, Permissions} from 'mattermost-redux/constants';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getBool} from 'mattermost-redux/selectors/entities/preferences';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId, isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
+import {addMessageIntoHistory} from '@orlu/redux/actions/posts';
+import {updateScheduledPost} from '@orlu/redux/actions/scheduled_posts';
+import {Preferences, Permissions} from '@orlu/redux/constants';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getBool} from '@orlu/redux/selectors/entities/preferences';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId, isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
 
 import {unsetEditingPost} from 'actions/post_actions';
 import {setGlobalItem} from 'actions/storage';

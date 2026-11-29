@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel, ChannelMembership, ChannelType} from '@mattermost/types/channels';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel, ChannelMembership, ChannelType} from '@orlu/types/channels';
+import type {UserProfile} from '@orlu/types/users';
 
 import {getRandomId} from '../../utils';
 

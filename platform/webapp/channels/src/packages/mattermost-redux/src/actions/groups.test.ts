@@ -3,11 +3,11 @@
 
 import nock from 'nock';
 
-import type {GetGroupsParams} from '@mattermost/types/groups';
-import {SyncableType} from '@mattermost/types/groups';
+import type {GetGroupsParams} from '@orlu/types/groups';
+import {SyncableType} from '@orlu/types/groups';
 
-import * as Actions from 'mattermost-redux/actions/groups';
-import {Client4} from 'mattermost-redux/client';
+import * as Actions from '@orlu/redux/actions/groups';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

@@ -4,9 +4,9 @@
 import PQueue from 'p-queue';
 import React from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import {loadProfilesForSidebar} from 'actions/user_actions';
 

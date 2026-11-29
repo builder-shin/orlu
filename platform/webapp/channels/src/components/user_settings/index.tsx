@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {PreferencesType} from '@mattermost/types/preferences';
-import type {UserProfile} from '@mattermost/types/users';
+import type {PreferencesType} from '@orlu/types/preferences';
+import type {UserProfile} from '@orlu/types/users';
 
 import AdvancedTab from './advanced';
 import DisplayTab from './display';

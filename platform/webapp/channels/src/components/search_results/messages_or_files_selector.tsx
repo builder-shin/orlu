@@ -5,7 +5,7 @@ import React, {useRef, type JSX} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {getMyTeams} from 'mattermost-redux/selectors/entities/teams';
+import {getMyTeams} from '@orlu/redux/selectors/entities/teams';
 
 import {getSearchTeam} from 'selectors/rhs';
 

@@ -4,9 +4,9 @@
 import React, {useState, type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {GenericModal} from '@mattermost/components';
+import {GenericModal} from '@orlu/components';
 
-import {getProfilesByIds} from 'mattermost-redux/actions/users';
+import {getProfilesByIds} from '@orlu/redux/actions/users';
 
 import {SyncedUserList} from './synced_user_list';
 

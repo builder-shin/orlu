@@ -6,12 +6,12 @@ import uniq from 'lodash/uniq';
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {Role} from '@mattermost/types/roles';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Role} from '@orlu/types/roles';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import Permissions from 'mattermost-redux/constants/permissions';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {Client4} from '@orlu/redux/client';
+import Permissions from '@orlu/redux/constants/permissions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import BlockableLink from 'components/admin_console/blockable_link';
 import SaveChangesPanel from 'components/admin_console/save_changes_panel';

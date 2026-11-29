@@ -5,7 +5,7 @@ import classNames from 'classnames';
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
+import {Button} from '@orlu/shared/components/button';
 
 import FilterList from './filter_list';
 

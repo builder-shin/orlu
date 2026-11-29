@@ -3,22 +3,22 @@
 
 import React from 'react';
 
-import type {Job} from '@mattermost/types/jobs';
+import type {Job} from '@orlu/types/jobs';
 
 import {renderWithContext, screen, waitFor, userEvent} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
 
 import JobDetailsModal from './job_details_modal';
 
-jest.mock('mattermost-redux/actions/channels', () => ({
+jest.mock('@orlu/redux/actions/channels', () => ({
     getChannel: jest.fn(() => () => Promise.resolve({data: null})),
 }));
 
-jest.mock('mattermost-redux/actions/teams', () => ({
+jest.mock('@orlu/redux/actions/teams', () => ({
     getTeam: jest.fn(() => () => Promise.resolve({data: null})),
 }));
 
-jest.mock('mattermost-redux/actions/jobs', () => ({
+jest.mock('@orlu/redux/actions/jobs', () => ({
     getJob: jest.fn(() => () => Promise.resolve({data: null})),
 }));
 

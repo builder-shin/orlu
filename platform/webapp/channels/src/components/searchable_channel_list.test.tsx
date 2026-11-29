@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
 import {SearchableChannelList} from 'components/searchable_channel_list';
 
@@ -13,8 +13,8 @@ import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 import {Filter} from './browse_channels/browse_channels';
 
 // Mock the compass-icons to make them identifiable in tests
-jest.mock('@mattermost/compass-icons/components', () => ({
-    ...jest.requireActual('@mattermost/compass-icons/components'),
+jest.mock('@orlu/compass-icons/components', () => ({
+    ...jest.requireActual('@orlu/compass-icons/components'),
     ArchiveOutlineIcon: (props: Record<string, unknown>) => (
         <svg
             data-testid='archiveOutlineIcon'

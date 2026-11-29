@@ -4,7 +4,7 @@
 import React from 'react';
 import type {HTMLAttributes} from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
 import {getChannelIconClassName} from 'utils/channel_utils';
 

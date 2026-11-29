@@ -4,7 +4,7 @@
 import React, {memo, useCallback, useMemo} from 'react';
 import type {ChangeEventHandler} from 'react';
 
-import type {MatrixConfig} from '@mattermost/types/apps';
+import type {MatrixConfig} from '@orlu/types/apps';
 
 type Props = {
     id: string;

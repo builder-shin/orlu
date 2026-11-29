@@ -7,9 +7,9 @@ import {defineMessage, FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import {useHistory} from 'react-router-dom';
 
-import {buttonClassNames} from '@mattermost/shared/components/button';
+import {buttonClassNames} from '@orlu/shared/components/button';
 
-import {getCloudCustomer, updateCloudCustomer, updateCloudCustomerAddress} from 'mattermost-redux/actions/cloud';
+import {getCloudCustomer, updateCloudCustomer, updateCloudCustomerAddress} from '@orlu/redux/actions/cloud';
 
 import {setNavigationBlocked} from 'actions/admin_actions';
 

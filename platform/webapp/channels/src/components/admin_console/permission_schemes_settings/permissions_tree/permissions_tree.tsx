@@ -4,11 +4,11 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {ClientConfig, ClientLicense} from '@mattermost/types/config';
-import type {Role} from '@mattermost/types/roles';
+import type {ClientConfig, ClientLicense} from '@orlu/types/config';
+import type {Role} from '@orlu/types/roles';
 
-import GeneralConstants from 'mattermost-redux/constants/general';
-import Permissions from 'mattermost-redux/constants/permissions';
+import GeneralConstants from '@orlu/redux/constants/general';
+import Permissions from '@orlu/redux/constants/permissions';
 
 import {isMinimumEnterpriseAdvancedLicense} from 'utils/license_utils';
 

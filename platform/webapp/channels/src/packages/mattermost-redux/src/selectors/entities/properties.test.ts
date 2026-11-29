@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
-import type {GlobalState} from '@mattermost/types/store';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
+import type {GlobalState} from '@orlu/types/store';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import deepFreeze from 'mattermost-redux/utils/deep_freeze';
+import deepFreeze from '@orlu/redux/utils/deep_freeze';
 
 import {
     getPropertyFieldsForObjectTypeAndGroup,

@@ -5,10 +5,10 @@ import React, {useEffect, useState, useCallback} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {InformationOutlineIcon} from '@mattermost/compass-icons/components';
+import {InformationOutlineIcon} from '@orlu/compass-icons/components';
 
-import {getCloudSubscription} from 'mattermost-redux/selectors/entities/cloud';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+import {getCloudSubscription} from '@orlu/redux/selectors/entities/cloud';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 import useOpenSalesLink from 'components/common/hooks/useOpenSalesLink';
 

@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Bot, BotPatch} from '@mattermost/types/bots';
+import type {Bot, BotPatch} from '@orlu/types/bots';
 
-import {BotTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
+import {BotTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
 
 import {bindClientFunc} from './helpers';
 

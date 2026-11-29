@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {CheckIcon, SyncIcon} from '@mattermost/compass-icons/components';
+import {CheckIcon, SyncIcon} from '@orlu/compass-icons/components';
 
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 

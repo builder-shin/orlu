@@ -4,10 +4,10 @@
 import React from 'react';
 import {FormattedList, FormattedMessage, useIntl} from 'react-intl';
 
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {UserProfile} from '@orlu/types/users';
 
-import {isPropertyFieldSyncedForAuthService} from 'mattermost-redux/utils/property_utils';
+import {isPropertyFieldSyncedForAuthService} from '@orlu/redux/utils/property_utils';
 
 import AssignmentGraphPicker from 'components/property_fields/hierarchical_value_menu/assignment_picker';
 import SettingItem from 'components/setting_item';

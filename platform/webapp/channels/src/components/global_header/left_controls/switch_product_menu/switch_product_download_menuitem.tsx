@@ -4,8 +4,8 @@
 import React, {useMemo} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {DownloadOutlineIcon} from '@mattermost/compass-icons/components';
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
+import {DownloadOutlineIcon} from '@orlu/compass-icons/components';
+import {isDesktopApp} from '@orlu/shared/utils/user_agent';
 
 import * as Menu from 'components/menu';
 

@@ -9,7 +9,7 @@ import {
     runSyncJob,
     verifyUserInChannel,
     updateUserAttributes,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 import type {CustomProfileAttribute} from '../../../channels/custom_profile_attributes/helpers';
 import {setupCustomProfileAttributeFields} from '../../../channels/custom_profile_attributes/helpers';

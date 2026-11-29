@@ -6,12 +6,12 @@ import type {ConnectedProps} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {updateChannelNotifyProps} from 'mattermost-redux/actions/channels';
-import {getMyCurrentChannelMembership} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {updateChannelNotifyProps} from '@orlu/redux/actions/channels';
+import {getMyCurrentChannelMembership} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 import {
     isCollapsedThreadsEnabled,
-} from 'mattermost-redux/selectors/entities/preferences';
+} from '@orlu/redux/selectors/entities/preferences';
 
 import type {GlobalState} from 'types/store/index';
 

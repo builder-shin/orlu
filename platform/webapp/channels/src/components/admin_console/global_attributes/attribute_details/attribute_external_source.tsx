@@ -7,9 +7,9 @@ import type {MessageDescriptor} from 'react-intl';
 import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {CloseCircleIcon, PencilOutlineIcon, RefreshIcon, SyncIcon} from '@mattermost/compass-icons/components';
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {CloseCircleIcon, PencilOutlineIcon, RefreshIcon, SyncIcon} from '@orlu/compass-icons/components';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import {openModal} from 'actions/views/modals';
 

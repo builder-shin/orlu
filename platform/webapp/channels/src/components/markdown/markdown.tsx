@@ -3,10 +3,10 @@
 
 import React from 'react';
 
-import type {PostActionIntegrationFormat} from '@mattermost/types/integration_actions';
-import type {PostImage, PostType} from '@mattermost/types/posts';
+import type {PostActionIntegrationFormat} from '@orlu/types/integration_actions';
+import type {PostImage, PostType} from '@orlu/types/posts';
 
-import type {HighlightWithoutNotificationKey} from 'mattermost-redux/selectors/entities/users';
+import type {HighlightWithoutNotificationKey} from '@orlu/redux/selectors/entities/users';
 
 import PostEditedIndicator from 'components/post_view/post_edited_indicator';
 

@@ -3,14 +3,14 @@
 
 import {defineMessage} from 'react-intl';
 
-import type {Group} from '@mattermost/types/groups';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Group} from '@orlu/types/groups';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {Filters} from 'mattermost-redux/selectors/entities/users';
-import {makeGetProfilesInChannel} from 'mattermost-redux/selectors/entities/users';
-import {makeAddLastViewAtToProfiles} from 'mattermost-redux/selectors/entities/utils';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {getSuggestionsSplitBy, getSuggestionsSplitByMultiple} from 'mattermost-redux/utils/user_utils';
+import type {Filters} from '@orlu/redux/selectors/entities/users';
+import {makeGetProfilesInChannel} from '@orlu/redux/selectors/entities/users';
+import {makeAddLastViewAtToProfiles} from '@orlu/redux/selectors/entities/utils';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {getSuggestionsSplitBy, getSuggestionsSplitByMultiple} from '@orlu/redux/utils/user_utils';
 
 import store from 'stores/redux_store';
 

@@ -4,7 +4,7 @@
 import React, {type JSX} from 'react';
 import {useSelector} from 'react-redux';
 
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 import MattermostLogo from 'components/common/svg_images_components/logo_dark_blue_svg';
 

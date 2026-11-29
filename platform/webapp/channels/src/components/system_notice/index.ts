@@ -5,16 +5,16 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {PreferenceType} from '@mattermost/types/preferences';
+import type {PreferenceType} from '@orlu/types/preferences';
 
-import {getStandardAnalytics} from 'mattermost-redux/actions/admin';
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {Permissions} from 'mattermost-redux/constants';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getCurrentChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {makeGetCategory} from 'mattermost-redux/selectors/entities/preferences';
-import {haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
+import {getStandardAnalytics} from '@orlu/redux/actions/admin';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {Permissions} from '@orlu/redux/constants';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getCurrentChannel} from '@orlu/redux/selectors/entities/channels';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {makeGetCategory} from '@orlu/redux/selectors/entities/preferences';
+import {haveISystemPermission} from '@orlu/redux/selectors/entities/roles';
 
 import {dismissNotice} from 'actions/views/notice';
 

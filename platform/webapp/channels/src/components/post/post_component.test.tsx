@@ -13,10 +13,10 @@ jest.mock('utils/channel_utils', () => ({
     )),
 }));
 
-import {PostPriority} from '@mattermost/types/posts';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import {PostPriority} from '@orlu/types/posts';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {Posts} from 'mattermost-redux/constants';
+import {Posts} from '@orlu/redux/constants';
 
 import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';

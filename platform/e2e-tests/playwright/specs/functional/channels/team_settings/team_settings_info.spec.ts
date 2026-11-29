@@ -7,7 +7,7 @@
  */
 
 import {getAsset} from '@/asset';
-import {ChannelsPage, expect, test} from '@mattermost/playwright-lib';
+import {ChannelsPage, expect, test} from '@orlu/playwright-lib';
 
 test.describe('Team Settings Modal - Info Tab', () => {
     /**

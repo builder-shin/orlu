@@ -4,9 +4,9 @@
 import {useMemo} from 'react';
 import {useSelector} from 'react-redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getLicense, isChannelAttributesEnabled, isPostAttributesEnabled} from 'mattermost-redux/selectors/entities/general';
+import {getLicense, isChannelAttributesEnabled, isPostAttributesEnabled} from '@orlu/redux/selectors/entities/general';
 
 import {isMinimumEnterpriseAdvancedLicense} from 'utils/license_utils';
 

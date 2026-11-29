@@ -4,13 +4,13 @@
 import {serializeError} from 'serialize-error';
 import type {ErrorObject} from 'serialize-error';
 
-import {LogLevel} from '@mattermost/types/client4';
-import type {ServerError} from '@mattermost/types/errors';
-import type {GlobalState} from '@mattermost/types/store';
+import {LogLevel} from '@orlu/types/client4';
+import type {ServerError} from '@orlu/types/errors';
+import type {GlobalState} from '@orlu/types/store';
 
-import {ErrorTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {ErrorTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 export function dismissError(index: number) {
     return {

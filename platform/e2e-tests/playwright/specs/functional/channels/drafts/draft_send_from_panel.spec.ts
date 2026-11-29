@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ChannelsPage} from '@mattermost/playwright-lib';
-import {expect, test} from '@mattermost/playwright-lib';
+import type {ChannelsPage} from '@orlu/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 // The LHS Drafts entry itself stays rendered for as long as the /drafts URL matches, so only
 // its count badge can show that the last draft is gone.

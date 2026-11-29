@@ -7,11 +7,11 @@ import {
     hasCustomPermissionsSchemesLicense,
     hasSharedChannelsLicense,
     test,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 /**
  * Minimal type for ensureConfirmedRemote. We use this instead of importing Client4 from
- * @mattermost/client so the helper only depends on the two methods it needs. The adminClient
+ * @orlu/client so the helper only depends on the two methods it needs. The adminClient
  * from pw.initSetup() is the full Client4 (from platform/client); no changes are made there.
  */
 type ClientWithRemotes = {

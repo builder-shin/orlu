@@ -7,7 +7,7 @@ import {preserveOffsetOnSource} from '@atlaskit/pragmatic-drag-and-drop/element/
 import {setCustomNativeDragPreview} from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
 import {useEffect, useState} from 'react';
 
-import type {PropertyFieldOption} from '@mattermost/types/properties';
+import type {PropertyFieldOption} from '@orlu/types/properties';
 
 import {useLatest} from 'hooks/useLatest';
 

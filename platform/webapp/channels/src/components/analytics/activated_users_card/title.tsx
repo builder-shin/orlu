@@ -4,8 +4,8 @@
 import React from 'react';
 import {defineMessage, defineMessages, useIntl} from 'react-intl';
 
-import {InformationOutlineIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {InformationOutlineIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 export const messages = defineMessages({
     totalUsers: {id: 'analytics.team.totalUsers', defaultMessage: 'Total Activated Users'},

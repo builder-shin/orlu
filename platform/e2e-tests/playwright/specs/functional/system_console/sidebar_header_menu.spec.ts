@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test, getAdminClient} from '@mattermost/playwright-lib';
-import type {PlaywrightExtended} from '@mattermost/playwright-lib';
+import {expect, test, getAdminClient} from '@orlu/playwright-lib';
+import type {PlaywrightExtended} from '@orlu/playwright-lib';
 
 // Teams here are created on the shared admin account, so track and delete them instead of letting
 // them inflate the team list of every later spec in the run.

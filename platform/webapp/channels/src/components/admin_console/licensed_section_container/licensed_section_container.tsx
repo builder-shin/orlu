@@ -5,9 +5,9 @@ import React from 'react';
 import type {MessageDescriptor} from 'react-intl';
 import {connect} from 'react-redux';
 
-import type {ClientLicense} from '@mattermost/types/config';
+import type {ClientLicense} from '@orlu/types/config';
 
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 import AdminSectionPanel from 'components/widgets/admin_console/admin_section_panel';
 

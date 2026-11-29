@@ -6,14 +6,14 @@ import {Modal} from 'react-bootstrap';
 import {FormattedMessage} from 'react-intl';
 import {Link} from 'react-router-dom';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {Role} from '@mattermost/types/roles';
-import type {UserProfile} from '@mattermost/types/users';
+import {Button} from '@orlu/shared/components/button';
+import type {Role} from '@orlu/types/roles';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import {General} from 'mattermost-redux/constants';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import * as UserUtils from 'mattermost-redux/utils/user_utils';
+import {Client4} from '@orlu/redux/client';
+import {General} from '@orlu/redux/constants';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import * as UserUtils from '@orlu/redux/utils/user_utils';
 
 import BotTag from 'components/widgets/tag/bot_tag';
 import Avatar from 'components/widgets/users/avatar';

@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {ClientError} from '@mattermost/client';
+import {ClientError} from '@orlu/client';
 
-import {UserTypes} from 'mattermost-redux/action_types';
-import {forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import {Client4} from 'mattermost-redux/client';
+import {UserTypes} from '@orlu/redux/action_types';
+import {forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import {Client4} from '@orlu/redux/client';
 
 import configureStore, {mockDispatch} from '../../test/test_store';
 

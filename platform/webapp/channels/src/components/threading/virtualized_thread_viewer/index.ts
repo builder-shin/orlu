@@ -3,12 +3,12 @@
 
 import {connect} from 'react-redux';
 
-import type {Post} from '@mattermost/types/posts';
+import type {Post} from '@orlu/types/posts';
 
-import {getDirectTeammate, isMyChannelAutotranslated} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/common';
-import {getPost} from 'mattermost-redux/selectors/entities/posts';
-import {isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
+import {getDirectTeammate, isMyChannelAutotranslated} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/common';
+import {getPost} from '@orlu/redux/selectors/entities/posts';
+import {isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
 
 import {measureRhsOpened} from 'actions/views/rhs';
 import {getIsMobileView} from 'selectors/views/browser';

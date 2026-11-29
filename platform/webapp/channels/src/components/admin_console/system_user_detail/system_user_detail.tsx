@@ -10,16 +10,16 @@ import type {IntlShape, WrappedComponentProps} from 'react-intl';
 import {FormattedMessage, defineMessage, injectIntl, useIntl} from 'react-intl';
 import type {RouteComponentProps} from 'react-router-dom';
 
-import {Button} from '@mattermost/shared/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {ServerError} from '@mattermost/types/errors';
-import {valueRefersToOptions} from '@mattermost/types/properties';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {Team, TeamMembership} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import {Button} from '@orlu/shared/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {ServerError} from '@orlu/types/errors';
+import {valueRefersToOptions} from '@orlu/types/properties';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {Team, TeamMembership} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {isEmail} from 'mattermost-redux/utils/helpers';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {isEmail} from '@orlu/redux/utils/helpers';
 
 import AdminUserCard from 'components/admin_console/admin_user_card/admin_user_card';
 import BlockableLink from 'components/admin_console/blockable_link';

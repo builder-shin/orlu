@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {FileSearchResultItem} from '@mattermost/types/files';
-import type {Post} from '@mattermost/types/posts';
+import type {FileSearchResultItem} from '@orlu/types/files';
+import type {Post} from '@orlu/types/posts';
 
-import {FileTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {FileTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {logError} from './errors';
 import {bindClientFunc, forceLogoutIfNecessary} from './helpers';

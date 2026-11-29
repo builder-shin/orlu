@@ -17,7 +17,7 @@ selectors/
 Selectors that return **new objects or arrays** must use `createSelector` from reselect:
 
 ```typescript
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
 
 // GOOD - memoized
 export const getVisibleChannels = createSelector(
@@ -54,7 +54,7 @@ function ChannelItem({channelId}: Props) {
 
 ## Usage Rules
 - Avoid cross-imports from reducers or store. Selectors should depend only on state shape and other selectors.
-- When tapping `mattermost-redux` selectors, re-export or compose them locally for clarity.
+- When tapping `@orlu/redux` selectors, re-export or compose them locally for clarity.
 - Document any selector that relies on specific state initialization (e.g., persisted drafts) in code comments.
 
 ## References

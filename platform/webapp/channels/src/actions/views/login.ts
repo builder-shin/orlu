@@ -3,13 +3,13 @@
 
 import {batchActions} from 'redux-batched-actions';
 
-import type {ServerError} from '@mattermost/types/errors';
-import type {UserProfile} from '@mattermost/types/users';
+import type {ServerError} from '@orlu/types/errors';
+import type {UserProfile} from '@orlu/types/users';
 
-import {UserTypes} from 'mattermost-redux/action_types';
-import {logError} from 'mattermost-redux/actions/errors';
-import {loadRolesIfNeeded} from 'mattermost-redux/actions/roles';
-import {Client4} from 'mattermost-redux/client';
+import {UserTypes} from '@orlu/redux/action_types';
+import {logError} from '@orlu/redux/actions/errors';
+import {loadRolesIfNeeded} from '@orlu/redux/actions/roles';
+import {Client4} from '@orlu/redux/client';
 
 import type {ActionFuncAsync, DispatchFunc} from 'types/store';
 

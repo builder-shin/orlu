@@ -30,9 +30,9 @@ workspaces=(
     platform/types
 )
 packages=(
-    @mattermost/client
-    @mattermost/shared
-    @mattermost/types
+    @orlu/client
+    @orlu/shared
+    @orlu/types
 )
 
 packages_json=$(printf '%s\n' "${packages[@]}" | jq -R . | jq -s .)

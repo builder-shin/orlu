@@ -5,7 +5,7 @@ import {combineReducers} from 'redux';
 import type {AnyAction, Reducer} from 'redux';
 import {enableBatching} from 'redux-batched-actions';
 
-import deepFreezeAndThrowOnMutation from 'mattermost-redux/utils/deep_freeze';
+import deepFreezeAndThrowOnMutation from '@orlu/redux/utils/deep_freeze';
 
 export function createReducer(...reducerSets: Array<Record<string, Reducer>>) {
     // Merge each dictionary of reducers into a single combined reducer

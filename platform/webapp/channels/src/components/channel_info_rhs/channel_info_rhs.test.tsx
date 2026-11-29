@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {Channel, ChannelStats} from '@mattermost/types/channels';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel, ChannelStats} from '@orlu/types/channels';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
 import {act, renderWithContext} from 'tests/react_testing_utils';
 import {ModalIdentifiers} from 'utils/constants';

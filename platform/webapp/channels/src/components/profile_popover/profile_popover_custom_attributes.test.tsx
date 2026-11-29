@@ -6,7 +6,7 @@ import React from 'react';
 import {Provider} from 'react-redux';
 import configureStore from 'redux-mock-store';
 
-import type {UserPropertyField, UserPropertyValueType} from '@mattermost/types/properties_user';
+import type {UserPropertyField, UserPropertyValueType} from '@orlu/types/properties_user';
 
 import {clearPropertyFieldOptionWalks, pageAllAccessControlFieldOptions} from 'components/property_fields/graph/page_all_access_control_field_options';
 import {clearGraphOptionNameCache} from 'components/property_fields/graph/use_graph_option_names';
@@ -17,7 +17,7 @@ import ProfilePopoverCustomAttributes from './profile_popover_custom_attributes'
 
 import {TestHelper} from '../../utils/test_helper';
 
-jest.mock('mattermost-redux/actions/users', () => ({
+jest.mock('@orlu/redux/actions/users', () => ({
     getCustomProfileAttributeValues: jest.fn().mockReturnValue({type: 'GET_CUSTOM_PROFILE_ATTRIBUTE_VALUES'}),
 }));
 

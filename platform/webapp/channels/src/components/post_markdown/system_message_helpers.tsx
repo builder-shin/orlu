@@ -5,14 +5,14 @@ import React from 'react';
 import type {ReactNode} from 'react';
 import {FormattedDate, FormattedMessage, FormattedTime, defineMessages} from 'react-intl';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
-import type {Team} from '@mattermost/types/teams';
-import {isStringArray} from '@mattermost/types/utilities';
+import type {Channel} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
+import type {Team} from '@orlu/types/teams';
+import {isStringArray} from '@orlu/types/utilities';
 
-import {General, Posts} from 'mattermost-redux/constants';
-import {isUserActivityProp} from 'mattermost-redux/utils/post_list';
-import {ensureNumber, ensureString, isPostEphemeral} from 'mattermost-redux/utils/post_utils';
+import {General, Posts} from '@orlu/redux/constants';
+import {isUserActivityProp} from '@orlu/redux/utils/post_list';
+import {ensureNumber, ensureString, isPostEphemeral} from '@orlu/redux/utils/post_utils';
 
 import Markdown from 'components/markdown';
 import CombinedSystemMessage from 'components/post_view/combined_system_message';

@@ -3,10 +3,10 @@
 
 import nock from 'nock';
 
-import type {Job} from '@mattermost/types/jobs';
+import type {Job} from '@orlu/types/jobs';
 
-import * as Actions from 'mattermost-redux/actions/jobs';
-import {Client4} from 'mattermost-redux/client';
+import * as Actions from '@orlu/redux/actions/jobs';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

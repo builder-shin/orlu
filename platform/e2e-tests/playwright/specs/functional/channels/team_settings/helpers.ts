@@ -3,9 +3,9 @@
 
 import type {Locator, Page} from '@playwright/test';
 import {expect} from '@playwright/test';
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 
-import {newTestPassword} from '@mattermost/playwright-lib';
+import {newTestPassword} from '@orlu/playwright-lib';
 
 export async function enableABACConfig(client: Client4) {
     await client.patchConfig({

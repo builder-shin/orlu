@@ -3,8 +3,8 @@
 
 import {useMemo} from 'react';
 
-import {DISPLAY_LABEL_HEADER, DISPLAY_LABEL_INFO} from 'mattermost-redux/constants/properties';
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
+import {DISPLAY_LABEL_HEADER, DISPLAY_LABEL_INFO} from '@orlu/redux/constants/properties';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
 
 import useResolvedChannelAttributes from './useResolvedChannelAttributes';
 

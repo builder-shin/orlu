@@ -6,13 +6,13 @@ import {Modal} from 'react-bootstrap';
 import type {IntlShape} from 'react-intl';
 import {injectIntl, FormattedMessage, defineMessage} from 'react-intl';
 
-import type {Role} from '@mattermost/types/roles';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Role} from '@orlu/types/roles';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import {filterProfiles} from 'mattermost-redux/selectors/entities/users';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {filterProfilesStartingWithTerm, profileListToMap, isGuest} from 'mattermost-redux/utils/user_utils';
+import {Client4} from '@orlu/redux/client';
+import {filterProfiles} from '@orlu/redux/selectors/entities/users';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {filterProfilesStartingWithTerm, profileListToMap, isGuest} from '@orlu/redux/utils/user_utils';
 
 import MultiSelect from 'components/multiselect/multiselect';
 import type {Value} from 'components/multiselect/multiselect';

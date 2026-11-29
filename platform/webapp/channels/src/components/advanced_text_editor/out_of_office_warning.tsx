@@ -5,7 +5,7 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import styled from 'styled-components';
 
-import {CancelIcon} from '@mattermost/compass-icons/components';
+import {CancelIcon} from '@orlu/compass-icons/components';
 
 const Container = styled.div`
     display: flex;

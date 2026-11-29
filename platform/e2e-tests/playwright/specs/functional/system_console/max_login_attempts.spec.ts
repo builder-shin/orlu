@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 test('should lock account after exceeding max login attempts and unlock via admin API', async ({pw}) => {
     // 1. Setup — create a test user and get admin client

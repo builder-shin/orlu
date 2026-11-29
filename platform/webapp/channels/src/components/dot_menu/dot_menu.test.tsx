@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {ChannelType} from '@mattermost/types/channels';
-import type {Post, PostType} from '@mattermost/types/posts';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {ChannelType} from '@orlu/types/channels';
+import type {Post, PostType} from '@orlu/types/posts';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 import {Locations} from 'utils/constants';

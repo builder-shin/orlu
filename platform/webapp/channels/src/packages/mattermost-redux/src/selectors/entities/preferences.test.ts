@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PreferencesType} from '@mattermost/types/preferences';
-import type {GlobalState} from '@mattermost/types/store';
+import type {PreferencesType} from '@orlu/types/preferences';
+import type {GlobalState} from '@orlu/types/store';
 
-import {General, Preferences} from 'mattermost-redux/constants';
-import * as Selectors from 'mattermost-redux/selectors/entities/preferences';
-import deepFreezeAndThrowOnMutation from 'mattermost-redux/utils/deep_freeze';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
-import * as ThemeUtils from 'mattermost-redux/utils/theme_utils';
+import {General, Preferences} from '@orlu/redux/constants';
+import * as Selectors from '@orlu/redux/selectors/entities/preferences';
+import deepFreezeAndThrowOnMutation from '@orlu/redux/utils/deep_freeze';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
+import * as ThemeUtils from '@orlu/redux/utils/theme_utils';
 
 import mergeObjects from '../../../test/merge_objects';
 

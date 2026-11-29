@@ -3,7 +3,7 @@
 
 import path from 'node:path';
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify that on a licensed server the Bookmarks Bar option is available in the channel menu with

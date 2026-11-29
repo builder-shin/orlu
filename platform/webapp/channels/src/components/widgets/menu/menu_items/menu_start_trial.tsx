@@ -6,7 +6,7 @@ import {useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 import styled from 'styled-components';
 
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 import {LicenseSkus} from 'utils/constants';
 

@@ -3,10 +3,10 @@
 
 import React from 'react';
 
-import * as UserAgent from '@mattermost/shared/utils/user_agent';
-import type {AutocompleteSuggestion} from '@mattermost/types/integrations';
+import * as UserAgent from '@orlu/shared/utils/user_agent';
+import type {AutocompleteSuggestion} from '@orlu/types/integrations';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {renderWithContext} from 'tests/react_testing_utils';
 

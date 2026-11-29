@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {AdminConfig, ClientLicense} from '@mattermost/types/config';
+import type {AdminConfig, ClientLicense} from '@orlu/types/config';
 
-import {RESOURCE_KEYS} from 'mattermost-redux/constants/permissions_sysconsole';
+import {RESOURCE_KEYS} from '@orlu/redux/constants/permissions_sysconsole';
 
 import Constants, {LicenseSkus} from 'utils/constants';
 

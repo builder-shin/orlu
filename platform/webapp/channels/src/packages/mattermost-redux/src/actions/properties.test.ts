@@ -3,11 +3,11 @@
 
 import nock from 'nock';
 
-import type {PropertyField} from '@mattermost/types/properties';
-import type {GlobalState} from '@mattermost/types/store';
+import type {PropertyField} from '@orlu/types/properties';
+import type {GlobalState} from '@orlu/types/store';
 
-import {fetchPropertyFields, patchPropertyField} from 'mattermost-redux/actions/properties';
-import {Client4} from 'mattermost-redux/client';
+import {fetchPropertyFields, patchPropertyField} from '@orlu/redux/actions/properties';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from 'packages/mattermost-redux/test/test_helper';
 import configureStore from 'packages/mattermost-redux/test/test_store';

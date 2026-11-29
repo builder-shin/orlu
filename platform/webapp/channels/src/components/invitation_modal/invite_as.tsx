@@ -5,10 +5,10 @@ import React, {useEffect} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 
-import {getPrevTrialLicense} from 'mattermost-redux/actions/admin';
-import {getSubscriptionProduct, checkHadPriorTrial} from 'mattermost-redux/selectors/entities/cloud';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
+import {getPrevTrialLicense} from '@orlu/redux/actions/admin';
+import {getSubscriptionProduct, checkHadPriorTrial} from '@orlu/redux/selectors/entities/cloud';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
 
 import {closeModal, openModal} from 'actions/views/modals';
 

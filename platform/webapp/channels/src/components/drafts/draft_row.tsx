@@ -7,22 +7,22 @@ import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import {useHistory} from 'react-router-dom';
 
-import type {ServerError} from '@mattermost/types/errors';
-import type {FileInfo} from '@mattermost/types/files';
-import {isRecurringScheduledPost} from '@mattermost/types/schedule_post';
-import type {SchedulingInfo, ScheduledPost} from '@mattermost/types/schedule_post';
-import type {UserProfile, UserStatus} from '@mattermost/types/users';
+import type {ServerError} from '@orlu/types/errors';
+import type {FileInfo} from '@orlu/types/files';
+import {isRecurringScheduledPost} from '@orlu/types/schedule_post';
+import type {SchedulingInfo, ScheduledPost} from '@orlu/types/schedule_post';
+import type {UserProfile, UserStatus} from '@orlu/types/users';
 
-import {getPost as getPostAction} from 'mattermost-redux/actions/posts';
-import {deleteScheduledPost, updateScheduledPost} from 'mattermost-redux/actions/scheduled_posts';
-import {Permissions} from 'mattermost-redux/constants';
-import {PostTypes} from 'mattermost-redux/constants/posts';
-import {isDeactivatedDirectChannel, makeGetChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getPost} from 'mattermost-redux/selectors/entities/posts';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {makeGetThreadOrSynthetic} from 'mattermost-redux/selectors/entities/threads';
+import {getPost as getPostAction} from '@orlu/redux/actions/posts';
+import {deleteScheduledPost, updateScheduledPost} from '@orlu/redux/actions/scheduled_posts';
+import {Permissions} from '@orlu/redux/constants';
+import {PostTypes} from '@orlu/redux/constants/posts';
+import {isDeactivatedDirectChannel, makeGetChannel} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getPost} from '@orlu/redux/selectors/entities/posts';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {makeGetThreadOrSynthetic} from '@orlu/redux/selectors/entities/threads';
 
 import type {SubmitPostReturnType} from 'actions/views/create_comment';
 import {removeDraft} from 'actions/views/drafts';

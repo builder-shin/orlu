@@ -3,10 +3,10 @@
 
 import nock from 'nock';
 
-import type {PostMetadata} from '@mattermost/types/posts';
+import type {PostMetadata} from '@orlu/types/posts';
 
-import * as Actions from 'mattermost-redux/actions/status_profile_polling';
-import {Client4} from 'mattermost-redux/client';
+import * as Actions from '@orlu/redux/actions/status_profile_polling';
+import {Client4} from '@orlu/redux/client';
 
 import {waitFor} from 'tests/react_testing_utils';
 

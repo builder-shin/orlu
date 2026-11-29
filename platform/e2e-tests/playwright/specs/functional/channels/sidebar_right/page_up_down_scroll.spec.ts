@@ -3,7 +3,7 @@
 
 import type {Page} from '@playwright/test';
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 test('should be able to scroll the RHS with page up and down', async ({pw}) => {
     const {user} = await pw.initSetup();

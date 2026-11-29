@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyChangePolicy, PropertyField, PropertyFieldOption} from '@mattermost/types/properties';
+import type {PropertyChangePolicy, PropertyField, PropertyFieldOption} from '@orlu/types/properties';
 
 // The identity sources a user attribute can be synced from, in the order the
 // server resolves them (model.GetPropertyFieldSyncSource). Each names the

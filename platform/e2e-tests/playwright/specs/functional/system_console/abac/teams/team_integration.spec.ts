@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 import type {Locator, Page} from '@playwright/test';
 
-import {expect, newTestPassword, test} from '@mattermost/playwright-lib';
+import {expect, newTestPassword, test} from '@orlu/playwright-lib';
 
 import {
     addAttributeRule,

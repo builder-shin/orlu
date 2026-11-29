@@ -3,9 +3,9 @@
 
 import * as ReactRedux from 'react-redux';
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {ACCESS_CONTROL_PROPERTY_GROUP} from 'mattermost-redux/constants/properties';
+import {ACCESS_CONTROL_PROPERTY_GROUP} from '@orlu/redux/constants/properties';
 
 import {
     CLASSIFICATIONS_CHANNEL_FIELD_NAME,

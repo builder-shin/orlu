@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
-import {getPropertyFieldLabel} from 'mattermost-redux/utils/property_utils';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
+import {getPropertyFieldLabel} from '@orlu/redux/utils/property_utils';
 
 // Keyed on the machine name, not the display name: display names are renameable
 // and translatable, and a rename must not silently empty a channel's banner.

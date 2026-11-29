@@ -3,13 +3,13 @@
 
 import nock from 'nock';
 
-import {CollapsedThreads} from '@mattermost/types/config';
+import {CollapsedThreads} from '@orlu/types/config';
 
-import {UserTypes} from 'mattermost-redux/action_types';
-import * as Actions from 'mattermost-redux/actions/preferences';
-import {loadMe} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import type {Theme} from 'mattermost-redux/selectors/entities/preferences';
+import {UserTypes} from '@orlu/redux/action_types';
+import * as Actions from '@orlu/redux/actions/preferences';
+import {loadMe} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import type {Theme} from '@orlu/redux/selectors/entities/preferences';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

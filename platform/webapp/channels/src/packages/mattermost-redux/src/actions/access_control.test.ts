@@ -3,11 +3,11 @@
 
 import nock from 'nock';
 
-import type {AccessControlPolicy} from '@mattermost/types/access_control';
+import type {AccessControlPolicy} from '@orlu/types/access_control';
 
-import {AdminTypes} from 'mattermost-redux/action_types';
-import * as AccessControlActions from 'mattermost-redux/actions/access_control';
-import {Client4} from 'mattermost-redux/client';
+import {AdminTypes} from '@orlu/redux/action_types';
+import * as AccessControlActions from '@orlu/redux/actions/access_control';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

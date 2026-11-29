@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import * as ThemeUtils from 'mattermost-redux/utils/theme_utils';
-import {getContrastingSimpleColor} from 'mattermost-redux/utils/theme_utils';
+import * as ThemeUtils from '@orlu/redux/utils/theme_utils';
+import {getContrastingSimpleColor} from '@orlu/redux/utils/theme_utils';
 
 import {Preferences} from '../constants';
 

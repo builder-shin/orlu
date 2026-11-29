@@ -4,11 +4,11 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {DockWindowIcon} from '@mattermost/compass-icons/components';
-import * as UserAgent from '@mattermost/shared/utils/user_agent';
-import type {AutocompleteSuggestion, CommandArgs} from '@mattermost/types/integrations';
+import {DockWindowIcon} from '@orlu/compass-icons/components';
+import * as UserAgent from '@orlu/shared/utils/user_agent';
+import type {AutocompleteSuggestion, CommandArgs} from '@orlu/types/integrations';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import usePrefixedIds from 'components/common/hooks/usePrefixedIds';
 

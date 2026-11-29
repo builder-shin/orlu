@@ -3,13 +3,13 @@
 
 import {batchActions} from 'redux-batched-actions';
 
-import type {AccessControlPoliciesResult, AccessControlPolicy, AccessControlPolicyActiveUpdate, AccessControlTestResult, PolicySimulationResponse, PolicySimulationByUsersParams} from '@mattermost/types/access_control';
-import type {ChannelSearchOpts, ChannelsWithTotalCount} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
+import type {AccessControlPoliciesResult, AccessControlPolicy, AccessControlPolicyActiveUpdate, AccessControlTestResult, PolicySimulationResponse, PolicySimulationByUsersParams} from '@orlu/types/access_control';
+import type {ChannelSearchOpts, ChannelsWithTotalCount} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
 
-import {AdminTypes, ChannelTypes, UserTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {AdminTypes, ChannelTypes, UserTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {bindClientFunc, forceLogoutIfNecessary} from './helpers';
 

@@ -6,10 +6,10 @@ import {FormattedMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 import {useHistory} from 'react-router-dom';
 
-import {WebhookIncomingIcon} from '@mattermost/compass-icons/components';
+import {WebhookIncomingIcon} from '@orlu/compass-icons/components';
 
-import {Permissions} from 'mattermost-redux/constants';
-import {haveICurrentTeamPermission, haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
+import {Permissions} from '@orlu/redux/constants';
+import {haveICurrentTeamPermission, haveISystemPermission} from '@orlu/redux/selectors/entities/roles';
 
 import * as Menu from 'components/menu';
 

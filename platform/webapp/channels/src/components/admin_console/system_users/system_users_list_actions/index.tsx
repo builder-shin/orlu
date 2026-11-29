@@ -5,17 +5,17 @@ import React, {useCallback, useMemo} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {ServerError} from '@mattermost/types/errors';
-import type {UserProfile} from '@mattermost/types/users';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {ServerError} from '@orlu/types/errors';
+import type {UserProfile} from '@orlu/types/users';
 
-import {updateUserActive} from 'mattermost-redux/actions/users';
-import {Permissions} from 'mattermost-redux/constants';
-import General from 'mattermost-redux/constants/general';
-import {getConfig} from 'mattermost-redux/selectors/entities/admin';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {haveISystemPermission} from 'mattermost-redux/selectors/entities/roles_helpers';
-import {isSystemAdmin, isGuest} from 'mattermost-redux/utils/user_utils';
+import {updateUserActive} from '@orlu/redux/actions/users';
+import {Permissions} from '@orlu/redux/constants';
+import General from '@orlu/redux/constants/general';
+import {getConfig} from '@orlu/redux/selectors/entities/admin';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {haveISystemPermission} from '@orlu/redux/selectors/entities/roles_helpers';
+import {isSystemAdmin, isGuest} from '@orlu/redux/utils/user_utils';
 
 import {adminResetMfa} from 'actions/admin_actions';
 import {openModal} from 'actions/views/modals';

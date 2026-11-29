@@ -5,17 +5,17 @@ import type {
     Channel,
     ChannelMessageCount,
     ServerChannel,
-} from '@mattermost/types/channels';
-import type {RelationOneToOne} from '@mattermost/types/utilities';
+} from '@orlu/types/channels';
+import type {RelationOneToOne} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
 import {
     AdminTypes,
     ChannelTypes,
     UserTypes,
     SchemeTypes,
-} from 'mattermost-redux/action_types';
-import {General} from 'mattermost-redux/constants';
+} from '@orlu/redux/action_types';
+import {General} from '@orlu/redux/constants';
 
 export default function messageCounts(state: RelationOneToOne<Channel, ChannelMessageCount> = {}, action: MMReduxAction): RelationOneToOne<Channel, ChannelMessageCount> {
     switch (action.type) {

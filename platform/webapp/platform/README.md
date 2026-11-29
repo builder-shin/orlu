@@ -1,4 +1,4 @@
-This folder contains a number of packages intended to be built and shipped separately on NPM as well as a few legacy packages for internal use only (`reselect` and `mattermost-redux`). The following documentation only applies to the newer packages and not to the legacy ones.
+This folder contains a number of packages intended to be built and shipped separately on NPM as well as a few legacy packages for internal use only (`reselect` and `@orlu/redux`). The following documentation only applies to the newer packages and not to the legacy ones.
 
 ### Importing a subpackage
 
@@ -6,8 +6,8 @@ Subpackages should be imported using their full name, both inside the web app an
 
 ```javascript
 // Correct
-import {Client4} from '@mattermost/client';
-import {UserProfile} from '@mattermost/types/users';
+import {Client4} from '@orlu/client';
+import {UserProfile} from '@orlu/types/users';
 
 // Incorrect
 import Client4 from 'packages/client/src/client4.ts';
@@ -58,8 +58,8 @@ To set up a new package:
         {
             "compilerOptions": {
                 "paths": {
-                    "@mattermost/apple": ["packages/apple/lib"], // import * as Apple from '@mattermost/apple';
-                    "@mattermost/banana/*": ["packages/banana/lib/*"], // import Yellow from    '@mattermost/banana/yellow';
+                    "@orlu/apple": ["packages/apple/lib"], // import * as Apple from '@orlu/apple';
+                    "@orlu/banana/*": ["packages/banana/lib/*"], // import Yellow from    '@orlu/banana/yellow';
                 }
             },
             "references": [
@@ -77,8 +77,8 @@ To set up a new package:
         {
             "jest": {
                 "moduleNameMapper": {
-                    "^@mattermost/(apple|client)$": "<rootDir>/packages/$1/src",
-                    "^@mattermost/(banana|types)/(.*)$": "<rootDir>/packages/$1/src/$2",
+                    "^@orlu/(apple|client)$": "<rootDir>/packages/$1/src",
+                    "^@orlu/(banana|types)/(.*)$": "<rootDir>/packages/$1/src/$2",
                 }
             }
         }
@@ -142,13 +142,13 @@ For full releases accompanying new versions of Mattermost:
 
     The packages have now been published! There's still a few remaining cleanup tasks to do though.
 
-1. Tag the commit for each package that has been updated. The tag name should be of the form `@mattermost/package-name@x.y.z`.
+1. Tag the commit for each package that has been updated. The tag name should be of the form `@orlu/package-name@x.y.z`.
 
 1. Push that commit and the corresponding tags up to GitHub
 
    ```sh
    git push release-x.y
-   git push origin @mattermost/apple@x.y.z @mattermost/banana@x.y.z
+   git push origin @orlu/apple@x.y.z @orlu/banana@x.y.z
    ```
 
 #### Publishing a pre-release version

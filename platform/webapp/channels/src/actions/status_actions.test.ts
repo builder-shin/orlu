@@ -3,23 +3,23 @@
 
 import cloneDeep from 'lodash/cloneDeep';
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import {addUserIdsForStatusFetchingPoll} from 'mattermost-redux/actions/status_profile_polling';
-import {getStatusesByIds} from 'mattermost-redux/actions/users';
-import {Preferences} from 'mattermost-redux/constants';
+import {addUserIdsForStatusFetchingPoll} from '@orlu/redux/actions/status_profile_polling';
+import {getStatusesByIds} from '@orlu/redux/actions/users';
+import {Preferences} from '@orlu/redux/constants';
 
 import * as Actions from 'actions/status_actions';
 
 import mockStore from 'tests/test_store';
 
-jest.mock('mattermost-redux/actions/users', () => ({
+jest.mock('@orlu/redux/actions/users', () => ({
     getStatusesByIds: jest.fn(() => {
         return {type: ''};
     }),
 }));
 
-jest.mock('mattermost-redux/actions/status_profile_polling', () => ({
+jest.mock('@orlu/redux/actions/status_profile_polling', () => ({
     addUserIdsForStatusFetchingPoll: jest.fn(() => {
         return {type: ''};
     }),

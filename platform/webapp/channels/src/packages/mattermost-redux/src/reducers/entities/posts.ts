@@ -10,20 +10,20 @@ import type {
     PostAcknowledgement,
     PostEmbed,
     PostPreviewMetadata,
-} from '@mattermost/types/posts';
-import type {Reaction} from '@mattermost/types/reactions';
-import type {UserProfile} from '@mattermost/types/users';
+} from '@orlu/types/posts';
+import type {Reaction} from '@orlu/types/reactions';
+import type {UserProfile} from '@orlu/types/users';
 import type {
     RelationOneToOne,
     IDMappedObjects,
     RelationOneToMany,
-} from '@mattermost/types/utilities';
+} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {ChannelTypes, PostTypes, UserTypes, ThreadTypes, CloudTypes, LimitsTypes, TeamTypes} from 'mattermost-redux/action_types';
-import {Posts} from 'mattermost-redux/constants';
-import {PostTypes as PostTypeConstants} from 'mattermost-redux/constants/posts';
-import {comparePosts, isPermalink, isPostEphemeral, shouldUpdatePost} from 'mattermost-redux/utils/post_utils';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {ChannelTypes, PostTypes, UserTypes, ThreadTypes, CloudTypes, LimitsTypes, TeamTypes} from '@orlu/redux/action_types';
+import {Posts} from '@orlu/redux/constants';
+import {PostTypes as PostTypeConstants} from '@orlu/redux/constants/posts';
+import {comparePosts, isPermalink, isPostEphemeral, shouldUpdatePost} from '@orlu/redux/utils/post_utils';
 
 export function removeUnneededMetadata(post: Post) {
     if (!post.metadata) {

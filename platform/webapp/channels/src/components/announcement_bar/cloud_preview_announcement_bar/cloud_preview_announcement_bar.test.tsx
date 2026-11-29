@@ -4,7 +4,7 @@
 import React from 'react';
 import * as reactRedux from 'react-redux';
 
-import type {Subscription} from '@mattermost/types/cloud';
+import type {Subscription} from '@orlu/types/cloud';
 
 import {renderWithContext} from 'tests/react_testing_utils';
 

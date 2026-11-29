@@ -6,19 +6,19 @@ import React, {useLayoutEffect, useRef, useState} from 'react';
 import {defineMessage, useIntl} from 'react-intl';
 import {connect, useSelector} from 'react-redux';
 
-import {Button} from '@mattermost/shared/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {Channel, ChannelMembership} from '@mattermost/types/channels';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
-import type {RelationOneToOne} from '@mattermost/types/utilities';
+import {Button} from '@orlu/shared/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {Channel, ChannelMembership} from '@orlu/types/channels';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
+import type {RelationOneToOne} from '@orlu/types/utilities';
 
-import {UserTypes} from 'mattermost-redux/action_types';
-import {fetchAllMyTeamsChannels, searchAllChannels} from 'mattermost-redux/actions/channels';
-import {logError} from 'mattermost-redux/actions/errors';
-import {Client4} from 'mattermost-redux/client';
-import {Preferences} from 'mattermost-redux/constants';
+import {UserTypes} from '@orlu/redux/action_types';
+import {fetchAllMyTeamsChannels, searchAllChannels} from '@orlu/redux/actions/channels';
+import {logError} from '@orlu/redux/actions/errors';
+import {Client4} from '@orlu/redux/client';
+import {Preferences} from '@orlu/redux/constants';
 import {
     getDirectAndGroupChannels,
     getGroupChannels,
@@ -30,27 +30,27 @@ import {
     getSortedAllTeamsUnreadChannels,
     getAllTeamsUnreadChannelIds,
     getMyPendingJoinRequestsByChannel,
-} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig, isDiscoverableChannelsEnabled} from 'mattermost-redux/selectors/entities/general';
-import {getMyPreferences, isGroupChannelManuallyVisible, isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
+} from '@orlu/redux/selectors/entities/channels';
+import {getConfig, isDiscoverableChannelsEnabled} from '@orlu/redux/selectors/entities/general';
+import {getMyPreferences, isGroupChannelManuallyVisible, isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
 import {
     getActiveTeamsList,
     getCurrentTeamId,
     getMyTeams,
     getTeam,
-} from 'mattermost-redux/selectors/entities/teams';
-import {getThreadCountsInCurrentTeam} from 'mattermost-redux/selectors/entities/threads';
+} from '@orlu/redux/selectors/entities/teams';
+import {getThreadCountsInCurrentTeam} from '@orlu/redux/selectors/entities/threads';
 import {
     getCurrentUserId,
     getUserIdsInChannels,
     getUser,
     makeSearchProfilesMatchingWithTerm,
     getStatusForUserId,
-} from 'mattermost-redux/selectors/entities/users';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {sortChannelsByTypeAndDisplayName, isChannelMuted} from 'mattermost-redux/utils/channel_utils';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
-import {isGuest} from 'mattermost-redux/utils/user_utils';
+} from '@orlu/redux/selectors/entities/users';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {sortChannelsByTypeAndDisplayName, isChannelMuted} from '@orlu/redux/utils/channel_utils';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
+import {isGuest} from '@orlu/redux/utils/user_utils';
 
 import {getPostDraft} from 'selectors/rhs';
 import globalStore from 'stores/redux_store';

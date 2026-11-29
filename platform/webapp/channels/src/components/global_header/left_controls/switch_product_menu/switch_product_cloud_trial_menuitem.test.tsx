@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {Product, Subscription} from '@mattermost/types/cloud';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {Product, Subscription} from '@orlu/types/cloud';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 import {CloudProducts} from 'utils/constants';

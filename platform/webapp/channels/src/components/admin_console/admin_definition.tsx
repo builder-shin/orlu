@@ -8,10 +8,10 @@ import {FormattedMessage, defineMessage, defineMessages} from 'react-intl';
 import {Link} from 'react-router-dom';
 import semver from 'semver';
 
-import {AccountMultipleOutlineIcon, ChartBarIcon, CogOutlineIcon, CreditCardOutlineIcon, FlaskOutlineIcon, FormatListBulletedIcon, ServerVariantIcon, ShieldOutlineIcon, SitemapIcon, TableLargeIcon} from '@mattermost/compass-icons/components';
+import {AccountMultipleOutlineIcon, ChartBarIcon, CogOutlineIcon, CreditCardOutlineIcon, FlaskOutlineIcon, FormatListBulletedIcon, ServerVariantIcon, ShieldOutlineIcon, SitemapIcon, TableLargeIcon} from '@orlu/compass-icons/components';
 
-import {Posts} from 'mattermost-redux/constants';
-import {RESOURCE_KEYS} from 'mattermost-redux/constants/permissions_sysconsole';
+import {Posts} from '@orlu/redux/constants';
+import {RESOURCE_KEYS} from '@orlu/redux/constants/permissions_sysconsole';
 
 import {
     getSamlMetadataFromIdp,
@@ -150,7 +150,7 @@ const SAML_SETTINGS_CANONICAL_ALGORITHM_C14N11 = 'Canonical1.1';
 //   - label (and label_default): which define the main text of the setting.
 //   - isDisabled: a function which receive current config, the state of the page and the license.
 //     Prefer depending on a parent bool setting (it.stateIsFalse('Parent.Key')) over repeating that
-//     parent's config/state checks; @mattermost/no-redundant-admin-config-deps enforces this.
+//     parent's config/state checks; @orlu/no-redundant-admin-config-deps enforces this.
 //   - isHidden: a function which receive current config, the state of the page and the license.
 //
 // Custom Widget (extends from Widget):

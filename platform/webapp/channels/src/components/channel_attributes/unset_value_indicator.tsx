@@ -4,8 +4,8 @@
 import React from 'react';
 import {defineMessage, useIntl} from 'react-intl';
 
-import {AlertCircleOutlineIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {AlertCircleOutlineIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import './unset_value_indicator.scss';
 

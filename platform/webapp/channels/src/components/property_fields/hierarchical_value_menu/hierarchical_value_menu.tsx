@@ -6,7 +6,7 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import {defineMessages, useIntl} from 'react-intl';
 
-import {ChevronDownIcon} from '@mattermost/compass-icons/components';
+import {ChevronDownIcon} from '@orlu/compass-icons/components';
 
 import * as Menu from 'components/menu';
 

@@ -9,9 +9,9 @@
 
 // Group: @channels @enterprise @system_console @group_mentions
 
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
-import type {Group} from '@mattermost/types/groups';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
+import type {Group} from '@orlu/types/groups';
 
 import {
     disablePermission,

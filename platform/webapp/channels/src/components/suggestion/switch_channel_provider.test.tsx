@@ -3,14 +3,14 @@
 
 import React from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
-import {CollapsedThreads} from '@mattermost/types/config';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel} from '@orlu/types/channels';
+import {CollapsedThreads} from '@orlu/types/config';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import {General, Preferences} from 'mattermost-redux/constants';
+import {Client4} from '@orlu/redux/client';
+import {General, Preferences} from '@orlu/redux/constants';
 
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 import mockStore from 'tests/test_store';
@@ -28,8 +28,8 @@ const latestPost = TestHelper.getPostMock({
     create_at: Date.now(),
 });
 
-jest.mock('mattermost-redux/client', () => {
-    const original = jest.requireActual('mattermost-redux/client');
+jest.mock('@orlu/redux/client', () => {
+    const original = jest.requireActual('@orlu/redux/client');
 
     return {
         ...original,
@@ -40,8 +40,8 @@ jest.mock('mattermost-redux/client', () => {
     };
 });
 
-jest.mock('mattermost-redux/actions/channels', () => ({
-    ...jest.requireActual('mattermost-redux/actions/channels'),
+jest.mock('@orlu/redux/actions/channels', () => ({
+    ...jest.requireActual('@orlu/redux/actions/channels'),
     searchAllChannels: () => jest.fn().mockResolvedValue(Promise.resolve({
         data: [{
             id: 'channel_other_user1',

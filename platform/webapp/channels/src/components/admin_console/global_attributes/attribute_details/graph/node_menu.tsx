@@ -9,7 +9,7 @@ import {
     SitemapIcon,
     SourceBranchIcon,
     TrashCanOutlineIcon,
-} from '@mattermost/compass-icons/components';
+} from '@orlu/compass-icons/components';
 
 import * as Menu from 'components/menu';
 import Input from 'components/widgets/inputs/input/input';

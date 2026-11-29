@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyFieldOption} from '@mattermost/types/properties';
+import type {PropertyFieldOption} from '@orlu/types/properties';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {GRAPH_MAX_OPTIONS} from './limits';
 

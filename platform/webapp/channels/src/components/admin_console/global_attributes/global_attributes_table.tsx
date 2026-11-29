@@ -9,20 +9,20 @@ import {FormattedList, FormattedMessage, defineMessages, useIntl} from 'react-in
 import {useDispatch, useSelector} from 'react-redux';
 import {Link} from 'react-router-dom';
 
-import type {ClientError} from '@mattermost/client';
-import {AlertOutlineIcon, DotsHorizontalIcon, EyeOutlineIcon, MenuVariantIcon, OpenInNewIcon, PencilOutlineIcon, PowerPlugOutlineIcon, SyncIcon, TrashCanOutlineIcon} from '@mattermost/compass-icons/components';
-import type IconProps from '@mattermost/compass-icons/components/props';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {FieldType, PropertyField, PropertyFieldOption} from '@mattermost/types/properties';
-import {valueRefersToOptions} from '@mattermost/types/properties';
-import type {PropertyFieldOwner} from '@mattermost/types/properties_user';
+import type {ClientError} from '@orlu/client';
+import {AlertOutlineIcon, DotsHorizontalIcon, EyeOutlineIcon, MenuVariantIcon, OpenInNewIcon, PencilOutlineIcon, PowerPlugOutlineIcon, SyncIcon, TrashCanOutlineIcon} from '@orlu/compass-icons/components';
+import type IconProps from '@orlu/compass-icons/components/props';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {FieldType, PropertyField, PropertyFieldOption} from '@orlu/types/properties';
+import {valueRefersToOptions} from '@orlu/types/properties';
+import type {PropertyFieldOwner} from '@orlu/types/properties_user';
 
-import PropertyTypes from 'mattermost-redux/action_types/properties';
-import {fetchPropertyFields} from 'mattermost-redux/actions/properties';
-import {getConfig as getAdminConfig} from 'mattermost-redux/selectors/entities/admin';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getPropertyGroupByName, getUnlinkedSystemFieldsForGroup, makeGetPropertyFieldsForObjectTypeAndGroup} from 'mattermost-redux/selectors/entities/properties';
-import {getPropertyFieldLabel, getPropertyFieldSyncSources, isPropertyFieldSynced} from 'mattermost-redux/utils/property_utils';
+import PropertyTypes from '@orlu/redux/action_types/properties';
+import {fetchPropertyFields} from '@orlu/redux/actions/properties';
+import {getConfig as getAdminConfig} from '@orlu/redux/selectors/entities/admin';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {getPropertyGroupByName, getUnlinkedSystemFieldsForGroup, makeGetPropertyFieldsForObjectTypeAndGroup} from '@orlu/redux/selectors/entities/properties';
+import {getPropertyFieldLabel, getPropertyFieldSyncSources, isPropertyFieldSynced} from '@orlu/redux/utils/property_utils';
 
 import {getIsMobileView} from 'selectors/views/browser';
 

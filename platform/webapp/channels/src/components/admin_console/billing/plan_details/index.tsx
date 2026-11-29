@@ -5,7 +5,7 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {getSubscriptionProduct, getCloudSubscription} from 'mattermost-redux/selectors/entities/cloud';
+import {getSubscriptionProduct, getCloudSubscription} from '@orlu/redux/selectors/entities/cloud';
 
 import useGetTotalUsersNoBots from 'components/common/hooks/useGetTotalUsersNoBots';
 

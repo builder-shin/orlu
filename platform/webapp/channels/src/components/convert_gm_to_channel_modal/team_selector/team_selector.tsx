@@ -5,7 +5,7 @@ import React, {useCallback, useState, type JSX} from 'react';
 import {useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import type {Team} from '@mattermost/types/teams';
+import type {Team} from '@orlu/types/teams';
 
 import {getCurrentLocale} from 'selectors/i18n';
 

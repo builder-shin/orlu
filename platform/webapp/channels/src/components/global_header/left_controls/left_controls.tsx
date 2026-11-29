@@ -3,7 +3,7 @@
 
 import React, {type JSX} from 'react';
 
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
+import {isDesktopApp} from '@orlu/shared/utils/user_agent';
 
 import HistoryButtons from './history_buttons';
 import {ProductHeading} from './product_branding';

@@ -5,8 +5,8 @@ import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {AccountMultipleOutlineIcon, AccountMultiplePlusOutlineIcon} from '@mattermost/compass-icons/components';
-import type {Channel} from '@mattermost/types/channels';
+import {AccountMultipleOutlineIcon, AccountMultiplePlusOutlineIcon} from '@orlu/compass-icons/components';
+import type {Channel} from '@orlu/types/channels';
 
 import {openModal} from 'actions/views/modals';
 

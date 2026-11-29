@@ -5,13 +5,13 @@ import React, {useCallback, useMemo, useRef, useState} from 'react';
 import {useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import type {ServerError} from '@mattermost/types/errors';
-import type {FileInfo} from '@mattermost/types/files';
+import type {ServerError} from '@orlu/types/errors';
+import type {FileInfo} from '@orlu/types/files';
 
-import Permissions from 'mattermost-redux/constants/permissions';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {sortFileInfos} from 'mattermost-redux/utils/file_utils';
+import Permissions from '@orlu/redux/constants/permissions';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {sortFileInfos} from '@orlu/redux/utils/file_utils';
 
 import {getCurrentLocale} from 'selectors/i18n';
 

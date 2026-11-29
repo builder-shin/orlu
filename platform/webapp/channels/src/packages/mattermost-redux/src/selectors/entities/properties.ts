@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField, PropertyFieldOption, PropertyGroup, PropertyValue} from '@mattermost/types/properties';
-import {supportsOptions} from '@mattermost/types/properties';
-import type {GlobalState} from '@mattermost/types/store';
+import type {PropertyField, PropertyFieldOption, PropertyGroup, PropertyValue} from '@orlu/types/properties';
+import {supportsOptions} from '@orlu/types/properties';
+import type {GlobalState} from '@orlu/types/store';
 
 import {
     ACCESS_CONTROL_PROPERTY_GROUP,
@@ -15,9 +15,9 @@ import {
     POST_OBJECT_TYPE,
     SYSTEM_TARGET_TYPE,
     USER_OBJECT_TYPE,
-} from 'mattermost-redux/constants/properties';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {isPropertyValueSet} from 'mattermost-redux/utils/property_utils';
+} from '@orlu/redux/constants/properties';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {isPropertyValueSet} from '@orlu/redux/utils/property_utils';
 
 // Field selectors
 

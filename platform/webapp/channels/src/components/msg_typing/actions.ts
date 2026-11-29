@@ -1,15 +1,15 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {WebSocketTypes} from 'mattermost-redux/action_types';
-import {getMissingProfilesByIds, getStatusesByIds} from 'mattermost-redux/actions/users';
-import {General, Preferences} from 'mattermost-redux/constants';
-import {getIsUserStatusesConfigEnabled} from 'mattermost-redux/selectors/entities/common';
-import {getConfig, isPerformanceDebuggingEnabled} from 'mattermost-redux/selectors/entities/general';
-import {getBool} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUserId, getStatusForUserId} from 'mattermost-redux/selectors/entities/users';
+import {WebSocketTypes} from '@orlu/redux/action_types';
+import {getMissingProfilesByIds, getStatusesByIds} from '@orlu/redux/actions/users';
+import {General, Preferences} from '@orlu/redux/constants';
+import {getIsUserStatusesConfigEnabled} from '@orlu/redux/selectors/entities/common';
+import {getConfig, isPerformanceDebuggingEnabled} from '@orlu/redux/selectors/entities/general';
+import {getBool} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUserId, getStatusForUserId} from '@orlu/redux/selectors/entities/users';
 
 import type {ActionFuncAsync, ThunkActionFunc} from 'types/store';
 

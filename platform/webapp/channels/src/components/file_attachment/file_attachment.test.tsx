@@ -4,8 +4,8 @@
 import {screen} from '@testing-library/react';
 import React from 'react';
 
-import type {GlobalState} from '@mattermost/types/store';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {GlobalState} from '@orlu/types/store';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {renderWithContext, userEvent} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
@@ -24,8 +24,8 @@ jest.mock('utils/utils', () => {
     };
 });
 
-jest.mock('mattermost-redux/utils/file_utils', () => {
-    const original = jest.requireActual('mattermost-redux/utils/file_utils');
+jest.mock('@orlu/redux/utils/file_utils', () => {
+    const original = jest.requireActual('@orlu/redux/utils/file_utils');
     return {
         ...original,
         getFileThumbnailUrl: (fileId: string) => fileId,

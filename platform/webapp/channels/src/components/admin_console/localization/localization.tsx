@@ -5,7 +5,7 @@ import React, {useCallback, useMemo, useState} from 'react';
 import {defineMessages, FormattedMessage} from 'react-intl';
 import styled from 'styled-components';
 
-import type {LocalizationSettings} from '@mattermost/types/config';
+import type {LocalizationSettings} from '@orlu/types/config';
 
 import DropdownSetting from 'components/admin_console/dropdown_setting';
 import MultiSelectSetting from 'components/admin_console/multiselect_settings';

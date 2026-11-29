@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 
-import {expect, getRandomId} from '@mattermost/playwright-lib';
-import type {PlaywrightExtended} from '@mattermost/playwright-lib';
+import {expect, getRandomId} from '@orlu/playwright-lib';
+import type {PlaywrightExtended} from '@orlu/playwright-lib';
 
 /**
  * Posts a message with a unique term, polls the search API until it's indexed, then asserts it's

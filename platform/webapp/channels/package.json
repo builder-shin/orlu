@@ -1,5 +1,5 @@
 {
-  "name": "mattermost-webapp",
+  "name": "orlu-webapp",
   "browser": {
     "./client/web_client.jsx": "./client/browser_web_client.jsx"
   },
@@ -14,14 +14,14 @@
     "@giphy/react-components": "10.1.0",
     "@guyplusplus/turndown-plugin-gfm": "1.0.7",
     "@hello-pangea/dnd": "18.0.1",
-    "@mattermost/client": "12.1.0",
-    "@mattermost/compass-ui": "0.1.0-alpha.15",
-    "@mattermost/desktop-api": "6.3.0-2",
-    "@mattermost/shared": "12.1.0",
-    "@mattermost/types": "12.1.0",
     "@mui/base": "5.0.0-beta.70",
     "@mui/material": "5.18.0",
     "@mui/styled-engine-sc": "5.14.12",
+    "@orlu/client": "12.1.0",
+    "@orlu/compass-ui": "0.1.0-alpha.15",
+    "@orlu/desktop-api": "file:../../../desktop/api-types",
+    "@orlu/shared": "12.1.0",
+    "@orlu/types": "12.1.0",
     "@redux-devtools/extension": "3.3.0",
     "@tanstack/react-table": "8.10.7",
     "@tiptap/extension-code-block-lowlight": "3.20.0",
@@ -110,7 +110,7 @@
   },
   "devDependencies": {
     "@deanwhillier/jest-matchmedia-mock": "1.2.0",
-    "@mattermost/eslint-plugin": "*",
+    "@orlu/eslint-plugin": "*",
     "@stylistic/stylelint-plugin": "3.1.2",
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "6.8.0",
@@ -172,7 +172,7 @@
     "yargs": "17.7.2"
   },
   "overrides": {
-    "@mattermost/desktop-api": {
+    "@orlu/desktop-api": {
       "typescript": "$typescript"
     }
   },

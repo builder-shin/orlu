@@ -3,11 +3,11 @@
 
 import nock from 'nock';
 
-import type {DialogSubmission, IncomingWebhook, IncomingWebhooksWithCount, OutgoingWebhook} from '@mattermost/types/integrations';
+import type {DialogSubmission, IncomingWebhook, IncomingWebhooksWithCount, OutgoingWebhook} from '@orlu/types/integrations';
 
-import * as Actions from 'mattermost-redux/actions/integrations';
-import * as TeamsActions from 'mattermost-redux/actions/teams';
-import {Client4} from 'mattermost-redux/client';
+import * as Actions from '@orlu/redux/actions/integrations';
+import * as TeamsActions from '@orlu/redux/actions/teams';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {clearPropertyFieldOptionWalks, pageAllAccessControlFieldOptions} from 'components/property_fields/graph/page_all_access_control_field_options';
 import {clearGraphOptionNameCache, commitGraphOptionNames} from 'components/property_fields/graph/use_graph_option_names';
@@ -13,7 +13,7 @@ import type {GlobalState} from 'types/store';
 
 import useChannelLabels from './useChannelLabels';
 
-jest.mock('mattermost-redux/actions/properties', () => ({
+jest.mock('@orlu/redux/actions/properties', () => ({
     fetchPropertyFields: jest.fn(() => () => Promise.resolve({data: []})),
 }));
 

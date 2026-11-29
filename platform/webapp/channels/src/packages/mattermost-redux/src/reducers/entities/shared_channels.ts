@@ -4,7 +4,7 @@
 import {combineReducers} from 'redux';
 import type {AnyAction} from 'redux';
 
-import type {RemoteClusterInfo} from '@mattermost/types/shared_channels';
+import type {RemoteClusterInfo} from '@orlu/types/shared_channels';
 
 import SharedChannelTypes from '../../action_types/shared_channels';
 

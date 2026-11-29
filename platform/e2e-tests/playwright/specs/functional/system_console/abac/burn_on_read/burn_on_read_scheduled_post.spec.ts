@@ -16,7 +16,7 @@
  * scheduled has to still send.
  */
 
-import {expect, test, getRandomId, licenseTier} from '@mattermost/playwright-lib';
+import {expect, test, getRandomId, licenseTier} from '@orlu/playwright-lib';
 
 import {createUserForABAC} from '../support';
 

@@ -2,9 +2,9 @@
 // See LICENSE.txt for license information.
 
 import {expect, type Page} from '@playwright/test';
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 
-import type {PlaywrightExtended} from '@mattermost/playwright-lib';
+import type {PlaywrightExtended} from '@orlu/playwright-lib';
 
 /**
  * Helpers for exercising resource.attributes.* (channel custom profile

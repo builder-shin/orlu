@@ -3,14 +3,14 @@
 
 import nock from 'nock';
 
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import {CategorySorting} from '@mattermost/types/channel_categories';
-import type {Channel} from '@mattermost/types/channels';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import {CategorySorting} from '@orlu/types/channel_categories';
+import type {Channel} from '@orlu/types/channels';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {Client4} from 'mattermost-redux/client';
-import {getAllCategoriesByIds, getCategory} from 'mattermost-redux/selectors/entities/channel_categories';
-import {isFavoriteChannel} from 'mattermost-redux/selectors/entities/channels';
+import {Client4} from '@orlu/redux/client';
+import {getAllCategoriesByIds, getCategory} from '@orlu/redux/selectors/entities/channel_categories';
+import {isFavoriteChannel} from '@orlu/redux/selectors/entities/channels';
 
 import * as Actions from './channel_categories';
 

@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {PropertyTypes} from 'mattermost-redux/action_types';
-import {fetchPropertyFields} from 'mattermost-redux/actions/properties';
+import {PropertyTypes} from '@orlu/redux/action_types';
+import {fetchPropertyFields} from '@orlu/redux/actions/properties';
 
 import {handlePropertyFieldCreatedOrUpdated} from 'actions/websocket_actions';
 
@@ -12,7 +12,7 @@ import {clearGraphOptionNameCache, commitGraphOptionNames, getGraphOptionNames} 
 
 import mockStore from 'tests/test_store';
 
-jest.mock('mattermost-redux/actions/properties', () => ({
+jest.mock('@orlu/redux/actions/properties', () => ({
     fetchPropertyFields: jest.fn(() => ({type: ''})),
 }));
 

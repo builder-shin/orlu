@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {AdminConfig} from '@mattermost/types/config';
+import type {AdminConfig} from '@orlu/types/config';
 
 import {PushSettings} from 'components/admin_console/push_settings';
 

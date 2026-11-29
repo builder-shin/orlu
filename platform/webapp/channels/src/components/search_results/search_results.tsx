@@ -6,14 +6,14 @@ import React, {useCallback, useEffect, useRef, useState, type JSX} from 'react';
 import {useIntl, FormattedMessage, defineMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import type {FileSearchResultItem as FileSearchResultItemType} from '@mattermost/types/files';
-import type {Post} from '@mattermost/types/posts';
+import type {FileSearchResultItem as FileSearchResultItemType} from '@orlu/types/files';
+import type {Post} from '@orlu/types/posts';
 
-import {debounce} from 'mattermost-redux/actions/helpers';
-import {getCurrentChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
-import {isDateLine, getDateForDateLine} from 'mattermost-redux/utils/post_list';
+import {debounce} from '@orlu/redux/actions/helpers';
+import {getCurrentChannel} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
+import {isDateLine, getDateForDateLine} from '@orlu/redux/utils/post_list';
 
 import {getSearchTeam} from 'selectors/rhs';
 

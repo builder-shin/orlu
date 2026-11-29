@@ -4,18 +4,18 @@
 import type {ComponentProps} from 'react';
 import React from 'react';
 
-import type {ChannelType} from '@mattermost/types/channels';
-import type {ClientResponse} from '@mattermost/types/client4';
-import type {Draft} from '@mattermost/types/drafts';
-import type {Post, PostType} from '@mattermost/types/posts';
-import type {ScheduledPost, SchedulingInfo} from '@mattermost/types/schedule_post';
-import type {UserProfile, UserStatus} from '@mattermost/types/users';
+import type {ChannelType} from '@orlu/types/channels';
+import type {ClientResponse} from '@orlu/types/client4';
+import type {Draft} from '@orlu/types/drafts';
+import type {Post, PostType} from '@orlu/types/posts';
+import type {ScheduledPost, SchedulingInfo} from '@orlu/types/schedule_post';
+import type {UserProfile, UserStatus} from '@orlu/types/users';
 
-import {deleteScheduledPost} from 'mattermost-redux/actions/scheduled_posts';
-import {Client4} from 'mattermost-redux/client';
-import {Preferences} from 'mattermost-redux/constants';
-import {PostTypes} from 'mattermost-redux/constants/posts';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {deleteScheduledPost} from '@orlu/redux/actions/scheduled_posts';
+import {Client4} from '@orlu/redux/client';
+import {Preferences} from '@orlu/redux/constants';
+import {PostTypes} from '@orlu/redux/constants/posts';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import {getDrafts as getDraftsForTeam} from 'actions/views/drafts';
 import {makeGetDrafts} from 'selectors/drafts';
@@ -69,20 +69,20 @@ jest.mock('components/edit_scheduled_post', () => () => <div>{'Edit Scheduled Po
 jest.mock('components/drafts/placeholder_scheduled_post_title/placeholder_scheduled_posts_title', () => () => (
     <div>{'Placeholder Scheduled Post Title'}</div>
 ));
-jest.mock('mattermost-redux/actions/posts', () => ({
-    ...jest.requireActual('mattermost-redux/actions/posts'),
+jest.mock('@orlu/redux/actions/posts', () => ({
+    ...jest.requireActual('@orlu/redux/actions/posts'),
     getPost: () => ({type: 'MOCK_GET_POST'}),
 }));
-jest.mock('mattermost-redux/actions/scheduled_posts', () => ({
-    ...jest.requireActual('mattermost-redux/actions/scheduled_posts'),
+jest.mock('@orlu/redux/actions/scheduled_posts', () => ({
+    ...jest.requireActual('@orlu/redux/actions/scheduled_posts'),
     deleteScheduledPost: jest.fn(() => ({type: 'MOCK_DELETE_SCHEDULED_POST'})),
     updateScheduledPost: jest.fn(() => ({type: 'MOCK_UPDATE_SCHEDULED_POST'})),
 }));
-jest.mock('mattermost-redux/selectors/entities/roles', () => ({
+jest.mock('@orlu/redux/selectors/entities/roles', () => ({
     haveIChannelPermission: () => true,
 }));
-jest.mock('mattermost-redux/selectors/entities/channels', () => ({
-    ...jest.requireActual('mattermost-redux/selectors/entities/channels'),
+jest.mock('@orlu/redux/selectors/entities/channels', () => ({
+    ...jest.requireActual('@orlu/redux/selectors/entities/channels'),
     isDeactivatedDirectChannel: () => false,
 }));
 

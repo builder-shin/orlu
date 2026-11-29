@@ -7,10 +7,10 @@ import {Modal} from 'react-bootstrap';
 import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 
-import {Button} from '@mattermost/shared/components/button';
+import {Button} from '@orlu/shared/components/button';
 
-import {getLicenseConfig} from 'mattermost-redux/actions/general';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/common';
+import {getLicenseConfig} from '@orlu/redux/actions/general';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/common';
 
 import {requestTrialLicense} from 'actions/admin_actions';
 import {validateBusinessEmail} from 'actions/cloud';

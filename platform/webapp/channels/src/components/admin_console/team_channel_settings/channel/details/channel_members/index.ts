@@ -5,16 +5,16 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {ChannelStats} from '@mattermost/types/channels';
-import type {UserProfile} from '@mattermost/types/users';
+import type {ChannelStats} from '@orlu/types/channels';
+import type {UserProfile} from '@orlu/types/users';
 
-import {getChannelStats} from 'mattermost-redux/actions/channels';
-import {getFilteredUsersStats} from 'mattermost-redux/actions/users';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getChannelMembersInChannels, getAllChannelStats, getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {makeGetProfilesInChannel, makeSearchProfilesInChannel, filterProfiles, getFilteredUsersStats as selectFilteredUsersStats} from 'mattermost-redux/selectors/entities/users';
-import {filterProfilesStartingWithTerm, profileListToMap} from 'mattermost-redux/utils/user_utils';
+import {getChannelStats} from '@orlu/redux/actions/channels';
+import {getFilteredUsersStats} from '@orlu/redux/actions/users';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getChannelMembersInChannels, getAllChannelStats, getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {makeGetProfilesInChannel, makeSearchProfilesInChannel, filterProfiles, getFilteredUsersStats as selectFilteredUsersStats} from '@orlu/redux/selectors/entities/users';
+import {filterProfilesStartingWithTerm, profileListToMap} from '@orlu/redux/utils/user_utils';
 
 import {loadProfilesAndReloadChannelMembers, searchProfilesAndChannelMembers} from 'actions/user_actions';
 import {setUserGridSearch, setUserGridFilters} from 'actions/views/search';

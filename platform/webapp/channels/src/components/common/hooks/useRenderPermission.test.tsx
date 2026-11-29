@@ -3,7 +3,7 @@
 
 import nock from 'nock';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {renderHookWithContext, waitFor} from 'tests/react_testing_utils';
 

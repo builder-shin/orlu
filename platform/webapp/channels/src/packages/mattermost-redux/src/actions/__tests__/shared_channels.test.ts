@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {RemoteClusterInfo} from '@mattermost/types/shared_channels';
+import type {RemoteClusterInfo} from '@orlu/types/shared_channels';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import SharedChannelTypes from '../../action_types/shared_channels';
 import {fetchChannelRemotes, receivedChannelRemotes} from '../shared_channels';
 
-jest.mock('mattermost-redux/client');
+jest.mock('@orlu/redux/client');
 
 describe('shared_channels actions', () => {
     test('receivedChannelRemotes should create the correct action', () => {

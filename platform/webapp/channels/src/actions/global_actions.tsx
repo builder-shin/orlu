@@ -3,28 +3,28 @@
 
 import {batchActions} from 'redux-batched-actions';
 
-import type {Channel, ChannelMembership} from '@mattermost/types/channels';
-import type {Post, PostType} from '@mattermost/types/posts';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel, ChannelMembership} from '@orlu/types/channels';
+import type {Post, PostType} from '@orlu/types/posts';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {ChannelTypes} from 'mattermost-redux/action_types';
+import {ChannelTypes} from '@orlu/redux/action_types';
 import {
     fetchChannelsAndMembers,
     getChannelByNameAndTeamName,
     getChannelStats,
     selectChannel,
-} from 'mattermost-redux/actions/channels';
-import {fetchTeamScheduledPosts} from 'mattermost-redux/actions/scheduled_posts';
-import {logout, loadMe} from 'mattermost-redux/actions/users';
-import {Preferences} from 'mattermost-redux/constants';
-import {getCurrentChannelStats, getCurrentChannelId, getMyChannelMember, getRedirectChannelNameForTeam, getChannelsNameMapInTeam, getDirectOrGroupChannelByName, getChannelMessageCount} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig, getFirstAdminSetupComplete, isPerformanceDebuggingEnabled} from 'mattermost-redux/selectors/entities/general';
-import {getBool, getIsOnboardingFlowEnabled, isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {isScheduledPostsEnabled} from 'mattermost-redux/selectors/entities/scheduled_posts';
-import {getCurrentTeamId, getMyTeams, getTeam, getMyTeamMember, getTeamMemberships, getActiveTeamsList} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUser, getCurrentUserId, isFirstAdmin} from 'mattermost-redux/selectors/entities/users';
-import {calculateUnreadCount} from 'mattermost-redux/utils/channel_utils';
+} from '@orlu/redux/actions/channels';
+import {fetchTeamScheduledPosts} from '@orlu/redux/actions/scheduled_posts';
+import {logout, loadMe} from '@orlu/redux/actions/users';
+import {Preferences} from '@orlu/redux/constants';
+import {getCurrentChannelStats, getCurrentChannelId, getMyChannelMember, getRedirectChannelNameForTeam, getChannelsNameMapInTeam, getDirectOrGroupChannelByName, getChannelMessageCount} from '@orlu/redux/selectors/entities/channels';
+import {getConfig, getFirstAdminSetupComplete, isPerformanceDebuggingEnabled} from '@orlu/redux/selectors/entities/general';
+import {getBool, getIsOnboardingFlowEnabled, isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {isScheduledPostsEnabled} from '@orlu/redux/selectors/entities/scheduled_posts';
+import {getCurrentTeamId, getMyTeams, getTeam, getMyTeamMember, getTeamMemberships, getActiveTeamsList} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUser, getCurrentUserId, isFirstAdmin} from '@orlu/redux/selectors/entities/users';
+import {calculateUnreadCount} from '@orlu/redux/utils/channel_utils';
 
 import {handleNewPost} from 'actions/post_actions';
 import {loadProfilesForSidebar} from 'actions/user_actions';

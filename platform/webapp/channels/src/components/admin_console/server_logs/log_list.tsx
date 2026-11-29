@@ -4,10 +4,10 @@
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {ArrowDownIcon, ArrowUpIcon} from '@mattermost/compass-icons/components';
-import {Button} from '@mattermost/shared/components/button';
-import type {LogFilter, LogLevelEnum, LogObject} from '@mattermost/types/admin';
-import type {ChannelSearchOpts} from '@mattermost/types/channels';
+import {ArrowDownIcon, ArrowUpIcon} from '@orlu/compass-icons/components';
+import {Button} from '@orlu/shared/components/button';
+import type {LogFilter, LogLevelEnum, LogObject} from '@orlu/types/admin';
+import type {ChannelSearchOpts} from '@orlu/types/channels';
 
 import DataGrid from 'components/admin_console/data_grid/data_grid';
 import type {Row, Column} from 'components/admin_console/data_grid/data_grid';

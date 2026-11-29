@@ -3,14 +3,14 @@
 
 import {batchActions} from 'redux-batched-actions';
 
-import type {FileSearchResults, FileSearchResultItem} from '@mattermost/types/files';
-import type {PostList, PostSearchResults} from '@mattermost/types/posts';
-import type {SearchParameter} from '@mattermost/types/search';
+import type {FileSearchResults, FileSearchResultItem} from '@orlu/types/files';
+import type {PostList, PostSearchResults} from '@orlu/types/posts';
+import type {SearchParameter} from '@orlu/types/search';
 
-import {SearchTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import type {ActionResult, ActionFuncAsync, ThunkActionFunc} from 'mattermost-redux/types/actions';
+import {SearchTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
+import type {ActionResult, ActionFuncAsync, ThunkActionFunc} from '@orlu/redux/types/actions';
 
 import {getChannel, getChannelAndMyMember, getChannelMembers} from './channels';
 import {logError} from './errors';

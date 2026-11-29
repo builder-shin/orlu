@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyChangePolicy} from '@mattermost/types/properties';
-import {ORDERED_PROPERTY_CHANGE_POLICIES, PROPERTY_CHANGE_POLICIES, isOrderedChangePolicy} from '@mattermost/types/properties';
+import type {PropertyChangePolicy} from '@orlu/types/properties';
+import {ORDERED_PROPERTY_CHANGE_POLICIES, PROPERTY_CHANGE_POLICIES, isOrderedChangePolicy} from '@orlu/types/properties';
 
-import {DISPLAY_BANNER_TOP, DISPLAY_LABEL_HEADER, DISPLAY_LABEL_INFO} from 'mattermost-redux/constants/properties';
+import {DISPLAY_BANNER_TOP, DISPLAY_LABEL_HEADER, DISPLAY_LABEL_INFO} from '@orlu/redux/constants/properties';
 
 // Known channel display actions the payload round-trips. display_banner_bottom is
 // still omitted: it validates server-side but the banner always renders at the top.
@@ -25,7 +25,7 @@ export const CHANNEL_DISPLAY_LOCATION_OPTIONS = [
 ] as const;
 
 // How a value may move once it is set. Channel Info enforces the same policy on
-// the same attrs key, so the union lives in @mattermost/types; these aliases keep
+// the same attrs key, so the union lives in @orlu/types; these aliases keep
 // the local import paths intact.
 export const CHANNEL_CHANGE_POLICIES = PROPERTY_CHANGE_POLICIES;
 

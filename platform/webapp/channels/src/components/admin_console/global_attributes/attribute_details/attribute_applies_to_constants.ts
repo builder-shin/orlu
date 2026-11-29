@@ -5,9 +5,9 @@ import type {ComponentType, ReactNode} from 'react';
 import type {MessageDescriptor} from 'react-intl';
 import {defineMessages} from 'react-intl';
 
-import {AccountOutlineIcon, MessageTextOutlineIcon, ProductChannelsIcon} from '@mattermost/compass-icons/components';
-import type IconProps from '@mattermost/compass-icons/components/props';
-import type {FieldVisibility} from '@mattermost/types/properties';
+import {AccountOutlineIcon, MessageTextOutlineIcon, ProductChannelsIcon} from '@orlu/compass-icons/components';
+import type IconProps from '@orlu/compass-icons/components/props';
+import type {FieldVisibility} from '@orlu/types/properties';
 
 import type {ExternalSource} from './external_source';
 

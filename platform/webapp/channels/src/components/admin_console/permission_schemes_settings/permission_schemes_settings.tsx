@@ -6,9 +6,9 @@ import {type MessageDescriptor} from 'react-intl';
 import {FormattedMessage, defineMessage, defineMessages} from 'react-intl';
 import type {RouteComponentProps} from 'react-router-dom';
 
-import type {Scheme, SchemeScope, SchemesState} from '@mattermost/types/schemes';
+import type {Scheme, SchemeScope, SchemesState} from '@orlu/types/schemes';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import LoadingScreen from 'components/loading_screen';
 import AdminHeader from 'components/widgets/admin_console/admin_header';

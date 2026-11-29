@@ -5,8 +5,8 @@ import {
     PostTypes,
     SearchTypes,
     UserTypes,
-} from 'mattermost-redux/action_types';
-import reducer from 'mattermost-redux/reducers/entities/search';
+} from '@orlu/redux/action_types';
+import reducer from '@orlu/redux/reducers/entities/search';
 
 type SearchState = ReturnType<typeof reducer>;
 

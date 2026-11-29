@@ -5,7 +5,7 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {Link} from 'react-router-dom';
 
-import {GenericModal} from '@mattermost/components';
+import {GenericModal} from '@orlu/components';
 
 export default function ReactionLimitReachedModal(props: {isAdmin: boolean; onExited: () => void}) {
     const body = props.isAdmin ? (

@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import * as Selectors from 'mattermost-redux/selectors/entities/groups';
-import deepFreezeAndThrowOnMutation from 'mattermost-redux/utils/deep_freeze';
+import * as Selectors from '@orlu/redux/selectors/entities/groups';
+import deepFreezeAndThrowOnMutation from '@orlu/redux/utils/deep_freeze';
 
 import TestHelper from '../../../test/test_helper';
 

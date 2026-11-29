@@ -3,10 +3,10 @@
 
 import nock from 'nock';
 
-import type {HealthFinding} from '@mattermost/types/health';
+import type {HealthFinding} from '@orlu/types/health';
 
-import * as Actions from 'mattermost-redux/actions/health';
-import {Client4} from 'mattermost-redux/client';
+import * as Actions from '@orlu/redux/actions/health';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

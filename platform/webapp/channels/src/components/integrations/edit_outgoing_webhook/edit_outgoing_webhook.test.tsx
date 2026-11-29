@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {ChannelType} from '@mattermost/types/channels';
-import type {OutgoingWebhook} from '@mattermost/types/integrations';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {ChannelType} from '@orlu/types/channels';
+import type {OutgoingWebhook} from '@orlu/types/integrations';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import EditOutgoingWebhook from 'components/integrations/edit_outgoing_webhook/edit_outgoing_webhook';
 

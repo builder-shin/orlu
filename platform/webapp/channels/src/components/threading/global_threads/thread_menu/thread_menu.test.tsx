@@ -4,7 +4,7 @@
 import React from 'react';
 import type {ComponentProps} from 'react';
 
-import {setThreadFollow, updateThreadRead, markLastPostInThreadAsUnread} from 'mattermost-redux/actions/threads';
+import {setThreadFollow, updateThreadRead, markLastPostInThreadAsUnread} from '@orlu/redux/actions/threads';
 
 import {
     flagPost as savePost,
@@ -20,7 +20,7 @@ import {copyToClipboard} from 'utils/utils';
 
 import ThreadMenu from '../thread_menu';
 
-jest.mock('mattermost-redux/actions/threads');
+jest.mock('@orlu/redux/actions/threads');
 jest.mock('actions/views/threads');
 jest.mock('actions/post_actions');
 jest.mock('utils/utils');

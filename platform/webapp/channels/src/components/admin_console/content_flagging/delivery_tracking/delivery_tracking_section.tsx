@@ -4,8 +4,8 @@
 import React, {useCallback} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import type {DeliveryTrackingConfig} from '@mattermost/types/delivery_tracking';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import type {DeliveryTrackingConfig} from '@orlu/types/delivery_tracking';
 
 import ChannelMultiSelector from 'components/admin_console/content_flagging/delivery_tracking/channel_multiselector';
 import {

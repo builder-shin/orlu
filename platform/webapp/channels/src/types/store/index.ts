@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {GlobalState as BaseGlobalState} from '@mattermost/types/store';
+import type {GlobalState as BaseGlobalState} from '@orlu/types/store';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
 // eslint-disable-next-line @typescript-eslint/no-restricted-imports
-import type * as MMReduxTypes from 'mattermost-redux/types/actions';
+import type * as MMReduxTypes from '@orlu/redux/types/actions';
 
 import type {StorageState} from './storage';
 import type {ViewsState} from './views';

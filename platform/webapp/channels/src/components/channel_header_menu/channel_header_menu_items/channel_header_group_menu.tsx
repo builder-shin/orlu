@@ -8,12 +8,12 @@ import {useSelector} from 'react-redux';
 import {
     ChevronRightIcon,
     CogOutlineIcon,
-} from '@mattermost/compass-icons/components';
-import type {Channel} from '@mattermost/types/channels';
-import type {UserProfile} from '@mattermost/types/users';
+} from '@orlu/compass-icons/components';
+import type {Channel} from '@orlu/types/channels';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Permissions} from 'mattermost-redux/constants';
-import {isGuest} from 'mattermost-redux/utils/user_utils';
+import {Permissions} from '@orlu/redux/constants';
+import {isGuest} from '@orlu/redux/utils/user_utils';
 
 import {canAccessChannelSettings} from 'selectors/views/channel_settings';
 

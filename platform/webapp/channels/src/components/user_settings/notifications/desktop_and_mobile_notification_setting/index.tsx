@@ -7,8 +7,8 @@ import {FormattedMessage, useIntl, defineMessage} from 'react-intl';
 import ReactSelect from 'react-select';
 import type {OnChangeValue, Options} from 'react-select';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import type {UserNotifyProps} from '@mattermost/types/users';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import type {UserNotifyProps} from '@orlu/types/users';
 
 import SettingItemMax from 'components/setting_item_max';
 import SettingItemMin from 'components/setting_item_min';

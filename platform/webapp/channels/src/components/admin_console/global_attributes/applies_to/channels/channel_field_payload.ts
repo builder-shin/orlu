@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField, PropertyPermissionLevel} from '@mattermost/types/properties';
+import type {PropertyField, PropertyPermissionLevel} from '@orlu/types/properties';
 
-import {getPropertyFieldChangePolicy, isPropertyFieldRequired} from 'mattermost-redux/utils/property_utils';
+import {getPropertyFieldChangePolicy, isPropertyFieldRequired} from '@orlu/redux/utils/property_utils';
 
 import type {ChannelDisplayLocation, ChannelResourceConfig} from './types';
 import {CHANNEL_DISPLAY_LOCATIONS} from './types';

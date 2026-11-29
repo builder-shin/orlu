@@ -5,12 +5,12 @@ import moment from 'moment';
 import {useEffect} from 'react';
 import {useSelector, useDispatch} from 'react-redux';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {getCloudSubscription} from 'mattermost-redux/selectors/entities/cloud';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/common';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {get as getPreference} from 'mattermost-redux/selectors/entities/preferences';
-import {isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {getCloudSubscription} from '@orlu/redux/selectors/entities/cloud';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/common';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {get as getPreference} from '@orlu/redux/selectors/entities/preferences';
+import {isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
 
 import {openModal, closeModal} from 'actions/views/modals';
 

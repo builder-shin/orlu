@@ -1,4 +1,4 @@
-# @mattermost/playwright-lib
+# @orlu/playwright-lib
 
 A comprehensive end-to-end testing library for Mattermost web, desktop and plugin applications using Playwright.
 
@@ -18,7 +18,7 @@ This library provides:
 ## Installation
 
 ```bash
-npm install @mattermost/playwright-lib
+npm install @orlu/playwright-lib
 ```
 
 ### Peer Dependencies
@@ -34,7 +34,7 @@ npm install @playwright/test@^1.55.0
 Basic example of logging in and posting a message:
 
 ```typescript
-import {test, expect} from '@mattermost/playwright-lib';
+import {test, expect} from '@orlu/playwright-lib';
 
 test('user can post message', async ({pw}) => {
     // # Create and login a new user
@@ -181,7 +181,7 @@ Tear a reused stack down explicitly with `npm run testcontainers:down` (from the
 The library includes built-in accessibility testing using [axe-core](https://github.com/dequelabs/axe-core):
 
 ```typescript
-import {test, expect} from '@mattermost/playwright-lib';
+import {test, expect} from '@orlu/playwright-lib';
 
 test('verify login page accessibility', async ({page, axe}) => {
     // # Navigate to login page
@@ -207,7 +207,7 @@ The axe-core integration:
 The library supports visual testing through [Playwright's built-in visual comparisons](https://playwright.dev/docs/test-snapshots) and [Percy](https://www.browserstack.com/percy) integration:
 
 ```typescript
-import {test, expect} from '@mattermost/playwright-lib';
+import {test, expect} from '@orlu/playwright-lib';
 
 test('verify channel header appearance', async ({pw, browserName, viewport}, testInfo) => {
     // # Setup and login
@@ -229,7 +229,7 @@ test('verify channel header appearance', async ({pw, browserName, viewport}, tes
 Mock and verify browser notifications:
 
 ```typescript
-import {test, expect} from '@mattermost/playwright-lib';
+import {test, expect} from '@orlu/playwright-lib';
 
 test('verify notification on mention', async ({pw}) => {
     // # Setup users and team

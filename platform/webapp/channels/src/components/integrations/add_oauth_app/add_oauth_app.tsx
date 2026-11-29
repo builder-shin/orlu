@@ -5,10 +5,10 @@ import React, {useState, type JSX} from 'react';
 import {defineMessages} from 'react-intl';
 import {useHistory} from 'react-router-dom';
 
-import type {OAuthApp} from '@mattermost/types/integrations';
-import type {Team} from '@mattermost/types/teams';
+import type {OAuthApp} from '@orlu/types/integrations';
+import type {Team} from '@orlu/types/teams';
 
-import type {ActionResult} from 'mattermost-redux/types/actions.js';
+import type {ActionResult} from '@orlu/redux/types/actions.js';
 
 import AbstractOAuthApp from '../abstract_oauth_app';
 

@@ -4,7 +4,7 @@
 import React from 'react';
 import {useHistory} from 'react-router-dom';
 
-import {CheckIcon, ProductChannelsIcon} from '@mattermost/compass-icons/components';
+import {CheckIcon, ProductChannelsIcon} from '@orlu/compass-icons/components';
 
 import * as Menu from 'components/menu';
 

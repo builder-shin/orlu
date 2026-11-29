@@ -6,8 +6,8 @@ import React, {useRef} from 'react';
 import {defineMessage, FormattedMessage, useIntl} from 'react-intl';
 import type {MessageDescriptor} from 'react-intl';
 
-import {HEALTH_FINDING_TABS} from 'mattermost-redux/utils/health_utils';
-import type {HealthFindingTab} from 'mattermost-redux/utils/health_utils';
+import {HEALTH_FINDING_TABS} from '@orlu/redux/utils/health_utils';
+import type {HealthFindingTab} from '@orlu/redux/utils/health_utils';
 
 import Constants from 'utils/constants';
 import {isKeyPressed} from 'utils/keyboard';

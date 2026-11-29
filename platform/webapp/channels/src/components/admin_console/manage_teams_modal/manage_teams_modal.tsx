@@ -5,12 +5,12 @@ import React, {useEffect, type JSX} from 'react';
 import {Modal} from 'react-bootstrap';
 import {FormattedMessage} from 'react-intl';
 
-import type {Team, TeamMembership} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Team, TeamMembership} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {isAdmin} from 'mattermost-redux/utils/user_utils';
+import {Client4} from '@orlu/redux/client';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {isAdmin} from '@orlu/redux/utils/user_utils';
 
 import LoadingScreen from 'components/loading_screen';
 import Avatar from 'components/widgets/users/avatar';

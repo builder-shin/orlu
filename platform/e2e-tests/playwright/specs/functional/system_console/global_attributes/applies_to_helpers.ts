@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
-import type {PropertyField} from '@mattermost/types/properties';
+import type {Client4} from '@orlu/client';
+import type {PropertyField} from '@orlu/types/properties';
 
-import type {SystemConsolePage} from '@mattermost/playwright-lib';
+import type {SystemConsolePage} from '@orlu/playwright-lib';
 
 const PROPERTY_GROUP = 'access_control';
 

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {logError, LogErrorBarMode} from 'mattermost-redux/actions/errors';
+import {logError, LogErrorBarMode} from '@orlu/redux/actions/errors';
 
 import store from 'stores/redux_store';
 
@@ -14,8 +14,8 @@ jest.mock('stores/redux_store', () => ({
     default: {dispatch: jest.fn()},
 }));
 
-jest.mock('mattermost-redux/actions/errors', () => ({
-    ...jest.requireActual('mattermost-redux/actions/errors'),
+jest.mock('@orlu/redux/actions/errors', () => ({
+    ...jest.requireActual('@orlu/redux/actions/errors'),
     logError: jest.fn(() => ({type: 'MOCK_LOG_ERROR'})),
 }));
 

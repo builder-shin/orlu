@@ -3,7 +3,7 @@
 
 import type {AnyAction} from 'redux';
 
-import {SearchTypes} from 'mattermost-redux/action_types';
+import {SearchTypes} from '@orlu/redux/action_types';
 
 import rhsReducer from 'reducers/views/rhs';
 

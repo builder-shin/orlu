@@ -4,11 +4,11 @@
 import type {ComponentProps} from 'react';
 import React from 'react';
 
-import type {GlobalState} from '@mattermost/types/store';
-import type {UserProfile} from '@mattermost/types/users';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {GlobalState} from '@orlu/types/store';
+import type {UserProfile} from '@orlu/types/users';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {Permissions} from 'mattermost-redux/constants';
+import {Permissions} from '@orlu/redux/constants';
 
 import {renderWithContext} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';

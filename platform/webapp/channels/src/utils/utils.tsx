@@ -11,41 +11,41 @@ import React from 'react';
 import type {LinkHTMLAttributes} from 'react';
 import type {MessageDescriptor} from 'react-intl';
 
-import {isFirefox, isSafari} from '@mattermost/shared/utils/user_agent';
-import type {Channel} from '@mattermost/types/channels';
-import type {Address} from '@mattermost/types/cloud';
-import type {FileInfo} from '@mattermost/types/files';
-import type {Group} from '@mattermost/types/groups';
-import type {GlobalState} from '@mattermost/types/store';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import {isFirefox, isSafari} from '@orlu/shared/utils/user_agent';
+import type {Channel} from '@orlu/types/channels';
+import type {Address} from '@orlu/types/cloud';
+import type {FileInfo} from '@orlu/types/files';
+import type {Group} from '@orlu/types/groups';
+import type {GlobalState} from '@orlu/types/store';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
 import {
     getChannel as getChannelAction,
     getChannelByNameAndTeamName,
     getChannelMember,
     joinChannel,
-} from 'mattermost-redux/actions/channels';
-import {getPost as getPostAction} from 'mattermost-redux/actions/posts';
-import {getTeamByName as getTeamByNameAction} from 'mattermost-redux/actions/teams';
-import {Client4} from 'mattermost-redux/client';
-import {Preferences} from 'mattermost-redux/constants';
+} from '@orlu/redux/actions/channels';
+import {getPost as getPostAction} from '@orlu/redux/actions/posts';
+import {getTeamByName as getTeamByNameAction} from '@orlu/redux/actions/teams';
+import {Client4} from '@orlu/redux/client';
+import {Preferences} from '@orlu/redux/constants';
 import {
     getChannel,
     getChannelsNameMapInTeam,
     getMyChannelMemberships,
-} from 'mattermost-redux/selectors/entities/channels';
-import {getPost} from 'mattermost-redux/selectors/entities/posts';
-import {getTeammateNameDisplaySetting, isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import type {Theme} from 'mattermost-redux/selectors/entities/preferences';
+} from '@orlu/redux/selectors/entities/channels';
+import {getPost} from '@orlu/redux/selectors/entities/posts';
+import {getTeammateNameDisplaySetting, isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import type {Theme} from '@orlu/redux/selectors/entities/preferences';
 import {
     getTeamByName,
     getTeamMemberships,
     isTeamSameWithCurrentTeam,
-} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUser, getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import {blendColors, changeOpacity} from 'mattermost-redux/utils/theme_utils';
-import {displayUsername} from 'mattermost-redux/utils/user_utils';
+} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUser, getCurrentUserId} from '@orlu/redux/selectors/entities/users';
+import {blendColors, changeOpacity} from '@orlu/redux/utils/theme_utils';
+import {displayUsername} from '@orlu/redux/utils/user_utils';
 
 import {searchForTerm} from 'actions/post_actions';
 import {addUserToTeam} from 'actions/team_actions';

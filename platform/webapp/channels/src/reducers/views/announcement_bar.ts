@@ -3,7 +3,7 @@
 
 import {combineReducers} from 'redux';
 
-import {UserTypes} from 'mattermost-redux/action_types';
+import {UserTypes} from '@orlu/redux/action_types';
 
 import {ActionTypes} from 'utils/constants';
 

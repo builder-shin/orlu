@@ -4,7 +4,7 @@
 import classNames from 'classnames';
 import React from 'react';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
+import {Radio} from '@orlu/compass-ui/components/radio';
 
 import Setting from './setting';
 

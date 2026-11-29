@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 
-import {duration, expect, wait} from '@mattermost/playwright-lib';
+import {duration, expect, wait} from '@orlu/playwright-lib';
 
 export async function runLdapSyncAndWait(adminClient: Client4) {
     const existingIds = new Set((await adminClient.getJobsByType('ldap_sync')).map((job) => job.id));

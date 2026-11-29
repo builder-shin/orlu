@@ -7,11 +7,11 @@ import {Modal} from 'react-bootstrap';
 import {FormattedMessage} from 'react-intl';
 import {Link} from 'react-router-dom';
 
-import {extractFilenameFromContentDisposition} from '@mattermost/client';
-import {Button} from '@mattermost/shared/components/button';
-import type {SupportPacketContent} from '@mattermost/types/admin';
+import {extractFilenameFromContentDisposition} from '@orlu/client';
+import {Button} from '@orlu/shared/components/button';
+import type {SupportPacketContent} from '@orlu/types/admin';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import AlertBanner from 'components/alert_banner';
 import LoadingSpinner from 'components/widgets/loading/loading_spinner';

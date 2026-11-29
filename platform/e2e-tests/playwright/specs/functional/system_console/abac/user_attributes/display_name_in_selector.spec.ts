@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {Client4} from '@orlu/client';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {expect, test, enableABAC, navigateToABACPage} from '@mattermost/playwright-lib';
+import {expect, test, enableABAC, navigateToABACPage} from '@orlu/playwright-lib';
 
 import type {CustomProfileAttribute} from '../../../channels/custom_profile_attributes/helpers';
 import {

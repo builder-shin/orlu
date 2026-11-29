@@ -9,7 +9,7 @@
  * console UI and then checks what a user sees, with no API seeding in between.
  */
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 import {configureChannelAttribute, deleteChannelFieldIfExists, findChannelField} from './applies_to_helpers';
 import {

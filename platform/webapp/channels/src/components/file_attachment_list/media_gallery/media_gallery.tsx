@@ -6,12 +6,12 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {DownloadOutlineIcon} from '@mattermost/compass-icons/components';
-import type {FileInfo} from '@mattermost/types/files';
+import {DownloadOutlineIcon} from '@orlu/compass-icons/components';
+import type {FileInfo} from '@orlu/types/files';
 
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getPost} from 'mattermost-redux/selectors/entities/posts';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getPost} from '@orlu/redux/selectors/entities/posts';
 
 import LoadingSpinner from 'components/widgets/loading/loading_spinner';
 

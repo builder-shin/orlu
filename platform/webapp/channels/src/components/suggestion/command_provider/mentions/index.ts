@@ -3,12 +3,12 @@
 
 import type {Store} from 'redux';
 
-import type {UserAutocomplete} from '@mattermost/types/autocomplete';
-import type {Channel} from '@mattermost/types/channels';
-import type {AutocompleteSuggestion} from '@mattermost/types/integrations';
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserAutocomplete} from '@orlu/types/autocomplete';
+import type {Channel} from '@orlu/types/channels';
+import type {AutocompleteSuggestion} from '@orlu/types/integrations';
+import type {UserProfile} from '@orlu/types/users';
 
-import {autocompleteChannels} from 'mattermost-redux/actions/channels';
+import {autocompleteChannels} from '@orlu/redux/actions/channels';
 
 import {autocompleteUsersInChannel} from 'actions/views/channel';
 

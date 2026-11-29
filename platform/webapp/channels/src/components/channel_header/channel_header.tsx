@@ -7,7 +7,7 @@ import type {MouseEvent, ReactNode, RefObject} from 'react';
 import {defineMessages, FormattedMessage, injectIntl} from 'react-intl';
 import type {WrappedComponentProps} from 'react-intl';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import ChannelAttributeLabels from 'components/channel_attributes/channel_attribute_labels';
 import {ChannelLabelSurface} from 'components/common/hooks/useChannelLabels';

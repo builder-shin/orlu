@@ -4,9 +4,9 @@
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {Group} from '@mattermost/types/groups';
-import type {UserProfile} from '@mattermost/types/users';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {Group} from '@orlu/types/groups';
+import type {UserProfile} from '@orlu/types/users';
 
 type ProfileWithGroups = Partial<UserProfile & {
     groups: Array<Partial<Group>>;

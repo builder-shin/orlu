@@ -5,14 +5,14 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {regenOAuthAppSecret, deleteOAuthApp} from 'mattermost-redux/actions/integrations';
-import {Permissions} from 'mattermost-redux/constants';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getOAuthApps} from 'mattermost-redux/selectors/entities/integrations';
-import {haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
+import {regenOAuthAppSecret, deleteOAuthApp} from '@orlu/redux/actions/integrations';
+import {Permissions} from '@orlu/redux/constants';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getOAuthApps} from '@orlu/redux/selectors/entities/integrations';
+import {haveISystemPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
 
 import {loadOAuthAppsAndProfiles} from 'actions/integration_actions';
 

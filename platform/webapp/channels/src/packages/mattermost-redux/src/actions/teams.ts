@@ -4,24 +4,24 @@
 import type {AnyAction} from 'redux';
 import {batchActions} from 'redux-batched-actions';
 
-import type {AccessControlAttributes} from '@mattermost/types/access_control';
-import type {ServerError} from '@mattermost/types/errors';
-import type {Team, TeamMembership, TeamMemberWithError, GetTeamMembersOpts, TeamsWithCount, TeamSearchOpts, NotPagedTeamSearchOpts, PagedTeamSearchOpts, MemberInviteProfile} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {AccessControlAttributes} from '@orlu/types/access_control';
+import type {ServerError} from '@orlu/types/errors';
+import type {Team, TeamMembership, TeamMemberWithError, GetTeamMembersOpts, TeamsWithCount, TeamSearchOpts, NotPagedTeamSearchOpts, PagedTeamSearchOpts, MemberInviteProfile} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {ChannelTypes, TeamTypes, UserTypes} from 'mattermost-redux/action_types';
-import {markMultipleChannelsAsRead, selectChannel} from 'mattermost-redux/actions/channels';
-import {logError} from 'mattermost-redux/actions/errors';
-import {bindClientFunc, forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import {loadRolesIfNeeded} from 'mattermost-redux/actions/roles';
-import {getProfilesByIds, getStatusesByIds} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import {General} from 'mattermost-redux/constants';
-import {getIsUserStatusesConfigEnabled} from 'mattermost-redux/selectors/entities/common';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import type {ActionResult, DispatchFunc, GetStateFunc, ActionFuncAsync} from 'mattermost-redux/types/actions';
-import EventEmitter from 'mattermost-redux/utils/event_emitter';
+import {ChannelTypes, TeamTypes, UserTypes} from '@orlu/redux/action_types';
+import {markMultipleChannelsAsRead, selectChannel} from '@orlu/redux/actions/channels';
+import {logError} from '@orlu/redux/actions/errors';
+import {bindClientFunc, forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import {loadRolesIfNeeded} from '@orlu/redux/actions/roles';
+import {getProfilesByIds, getStatusesByIds} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import {General} from '@orlu/redux/constants';
+import {getIsUserStatusesConfigEnabled} from '@orlu/redux/selectors/entities/common';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
+import type {ActionResult, DispatchFunc, GetStateFunc, ActionFuncAsync} from '@orlu/redux/types/actions';
+import EventEmitter from '@orlu/redux/utils/event_emitter';
 
 import {handleAllMarkedRead} from './threads';
 

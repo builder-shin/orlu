@@ -5,7 +5,7 @@ import React, {useCallback, useEffect, useRef, useState, type JSX} from 'react';
 import {Modal} from 'react-bootstrap';
 import {defineMessages, useIntl} from 'react-intl';
 
-import * as UserAgent from '@mattermost/shared/utils/user_agent';
+import * as UserAgent from '@orlu/shared/utils/user_agent';
 
 import useGetFeatureFlagValue from 'components/common/hooks/useGetFeatureFlagValue';
 import KeyboardShortcutSequence, {

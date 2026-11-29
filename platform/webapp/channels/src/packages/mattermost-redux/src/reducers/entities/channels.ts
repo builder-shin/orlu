@@ -15,20 +15,20 @@ import type {
     ChannelMemberCountsByGroup,
     ServerChannel,
     ChannelsState,
-} from '@mattermost/types/channels';
-import type {Group} from '@mattermost/types/groups';
-import type {Team} from '@mattermost/types/teams';
+} from '@orlu/types/channels';
+import type {Group} from '@orlu/types/groups';
+import type {Team} from '@orlu/types/teams';
 import type {
     RelationOneToManyUnique,
     RelationOneToOne,
     IDMappedObjects,
-} from '@mattermost/types/utilities';
+} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {AdminTypes, ChannelTypes, UserTypes, SchemeTypes, GroupTypes, PostTypes} from 'mattermost-redux/action_types';
-import {General} from 'mattermost-redux/constants';
-import {MarkUnread} from 'mattermost-redux/constants/channels';
-import {channelListToMap, splitRoles} from 'mattermost-redux/utils/channel_utils';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {AdminTypes, ChannelTypes, UserTypes, SchemeTypes, GroupTypes, PostTypes} from '@orlu/redux/action_types';
+import {General} from '@orlu/redux/constants';
+import {MarkUnread} from '@orlu/redux/constants/channels';
+import {channelListToMap, splitRoles} from '@orlu/redux/utils/channel_utils';
 
 import messageCounts from './channels/message_counts';
 

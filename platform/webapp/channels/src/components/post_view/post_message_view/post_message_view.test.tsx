@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {Post, PostType} from '@mattermost/types/posts';
+import type {Post, PostType} from '@orlu/types/posts';
 
-import {Posts} from 'mattermost-redux/constants';
+import {Posts} from '@orlu/redux/constants';
 
 import PostMessageView from 'components/post_view/post_message_view/post_message_view';
 

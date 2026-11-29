@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {DISPLAY_BANNER_TOP, DISPLAY_LABEL_HEADER, DISPLAY_LABEL_INFO} from 'mattermost-redux/constants/properties';
+import {DISPLAY_BANNER_TOP, DISPLAY_LABEL_HEADER, DISPLAY_LABEL_INFO} from '@orlu/redux/constants/properties';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 

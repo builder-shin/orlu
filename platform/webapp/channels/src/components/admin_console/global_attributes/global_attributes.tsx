@@ -4,8 +4,8 @@
 import React, {useCallback, useState} from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 
-import {MagnifyIcon, PlusIcon} from '@mattermost/compass-icons/components';
-import {Button} from '@mattermost/shared/components/button';
+import {MagnifyIcon, PlusIcon} from '@orlu/compass-icons/components';
+import {Button} from '@orlu/shared/components/button';
 
 import AdminHeader from 'components/widgets/admin_console/admin_header';
 import Input from 'components/widgets/inputs/input/input';

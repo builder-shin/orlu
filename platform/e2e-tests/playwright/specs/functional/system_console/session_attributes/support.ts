@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
-import type {PropertyField} from '@mattermost/types/properties';
+import type {Client4} from '@orlu/client';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {expect, test} from '@mattermost/playwright-lib';
-import type {PlaywrightExtended, SystemConsolePage} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
+import type {PlaywrightExtended, SystemConsolePage} from '@orlu/playwright-lib';
 
 export const SESSION_ATTRIBUTES_GROUP = 'session_attributes';
 export const SESSION_ATTRIBUTES_OBJECT_TYPE = 'session';

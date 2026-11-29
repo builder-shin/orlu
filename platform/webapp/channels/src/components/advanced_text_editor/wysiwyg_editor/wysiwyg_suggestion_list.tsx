@@ -6,19 +6,19 @@ import isEqual from 'lodash/isEqual';
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
-import type {Group} from '@mattermost/types/groups';
+import type {Channel} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
+import type {Group} from '@orlu/types/groups';
 
-import {addMessageIntoHistory} from 'mattermost-redux/actions/posts';
-import Permissions from 'mattermost-redux/constants/permissions';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getAssociatedGroupsForReference} from 'mattermost-redux/selectors/entities/groups';
-import {makeGetProfilesForThread} from 'mattermost-redux/selectors/entities/posts';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {addMessageIntoHistory} from '@orlu/redux/actions/posts';
+import Permissions from '@orlu/redux/constants/permissions';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getAssociatedGroupsForReference} from '@orlu/redux/selectors/entities/groups';
+import {makeGetProfilesForThread} from '@orlu/redux/selectors/entities/posts';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import {autocompleteChannels} from 'actions/channel_actions';
 import {autocompleteUsersInChannel} from 'actions/views/channel';

@@ -8,7 +8,7 @@ import {TestHelper} from 'utils/test_helper';
 
 import {FormattedOption, makeSelectedChannelOption} from './forward_post_channel_select';
 
-jest.mock('@mattermost/compass-icons/components', () => ({
+jest.mock('@orlu/compass-icons/components', () => ({
     ChevronDownIcon: () => <svg data-testid='chevron-down-icon'/>,
     GlobeIcon: () => <svg data-testid='globe-icon'/>,
     LockOutlineIcon: () => <svg data-testid='lock-outline-icon'/>,

@@ -5,12 +5,12 @@ import React from 'react';
 import {injectIntl} from 'react-intl';
 import type {IntlShape} from 'react-intl';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel} from '@orlu/types/channels';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {Client4} from '@orlu/redux/client';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import ProfilePicture from 'components/profile_picture';
 

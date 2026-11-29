@@ -6,8 +6,8 @@ import React, {type JSX} from 'react';
 import {useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {PlaylistCheckIcon, CloseIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {PlaylistCheckIcon, CloseIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import {isAnyModalOpen} from 'selectors/views/modals';
 

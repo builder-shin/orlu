@@ -5,13 +5,13 @@ import React, {forwardRef, useCallback, useEffect, useImperativeHandle, useMemo,
 import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {LockOutlineIcon, PlusIcon} from '@mattermost/compass-icons/components';
-import type {PropertyField, PropertyFieldOption, PropertyValue} from '@mattermost/types/properties';
-import {supportsOptions} from '@mattermost/types/properties';
+import {LockOutlineIcon, PlusIcon} from '@orlu/compass-icons/components';
+import type {PropertyField, PropertyFieldOption, PropertyValue} from '@orlu/types/properties';
+import {supportsOptions} from '@orlu/types/properties';
 
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
-import {resolveDisplayValue} from 'mattermost-redux/selectors/entities/properties';
-import {canMoveToOption, getPropertyFieldChangePolicy, getPropertyFieldLabel, isPropertyFieldRequired, isPropertyFieldSourceManaged, isPropertyValueSet} from 'mattermost-redux/utils/property_utils';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
+import {resolveDisplayValue} from '@orlu/redux/selectors/entities/properties';
+import {canMoveToOption, getPropertyFieldChangePolicy, getPropertyFieldLabel, isPropertyFieldRequired, isPropertyFieldSourceManaged, isPropertyValueSet} from '@orlu/redux/utils/property_utils';
 
 import useCanSetChannelAttributes from 'components/common/hooks/useCanSetChannelAttributes';
 import {selectChannelInfoAttributes} from 'components/common/hooks/useChannelInfoAttributes';

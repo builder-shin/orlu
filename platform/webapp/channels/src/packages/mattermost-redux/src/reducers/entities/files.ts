@@ -3,12 +3,12 @@
 
 import {combineReducers} from 'redux';
 
-import type {ChannelBookmark} from '@mattermost/types/channel_bookmarks';
-import type {FileInfo, FileSearchResultItem} from '@mattermost/types/files';
-import type {Post} from '@mattermost/types/posts';
+import type {ChannelBookmark} from '@orlu/types/channel_bookmarks';
+import type {FileInfo, FileSearchResultItem} from '@orlu/types/files';
+import type {Post} from '@orlu/types/posts';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {FileTypes, PostTypes, UserTypes, ChannelBookmarkTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {FileTypes, PostTypes, UserTypes, ChannelBookmarkTypes} from '@orlu/redux/action_types';
 
 export function files(state: Record<string, FileInfo> = {}, action: MMReduxAction) {
     switch (action.type) {

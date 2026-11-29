@@ -4,10 +4,10 @@
 import React, {useCallback, useMemo} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {ClientLicense} from '@mattermost/types/config';
-import type {Role} from '@mattermost/types/roles';
+import type {ClientLicense} from '@orlu/types/config';
+import type {Role} from '@orlu/types/roles';
 
-import Permissions from 'mattermost-redux/constants/permissions';
+import Permissions from '@orlu/redux/constants/permissions';
 
 import {isMinimumProfessionalLicense} from 'utils/license_utils';
 

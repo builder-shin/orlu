@@ -14,7 +14,7 @@ import {
     getAdminClient,
     TestBrowser,
     getRandomId,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 import type {CustomProfileAttribute} from '../../../channels/custom_profile_attributes/helpers';
 import {

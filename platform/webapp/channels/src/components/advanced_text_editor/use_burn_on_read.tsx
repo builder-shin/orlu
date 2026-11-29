@@ -4,10 +4,10 @@
 import React, {useCallback, useMemo} from 'react';
 import {useSelector} from 'react-redux';
 
-import {PostTypes} from 'mattermost-redux/constants/posts';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentUser, getUser} from 'mattermost-redux/selectors/entities/users';
-import {getDirectChannelName, getUserIdFromChannelName, isDirectChannel} from 'mattermost-redux/utils/channel_utils';
+import {PostTypes} from '@orlu/redux/constants/posts';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentUser, getUser} from '@orlu/redux/selectors/entities/users';
+import {getDirectChannelName, getUserIdFromChannelName, isDirectChannel} from '@orlu/redux/utils/channel_utils';
 
 import {
     isBurnOnReadEnabled,

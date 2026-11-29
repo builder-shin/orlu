@@ -1,25 +1,25 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ChannelBookmarkWithFileInfo, UpdateChannelBookmarkResponse} from '@mattermost/types/channel_bookmarks';
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import type {Channel, ChannelJoinRequest, ChannelMembership, ChannelType} from '@mattermost/types/channels';
-import type {Limits, Subscription} from '@mattermost/types/cloud';
-import type {ClientConfig, ClientLicense} from '@mattermost/types/config';
-import type {Draft} from '@mattermost/types/drafts';
-import type {CustomEmoji} from '@mattermost/types/emojis';
-import type {Group, GroupMember as GroupMemberType} from '@mattermost/types/groups';
-import type {OpenDialogRequest} from '@mattermost/types/integrations';
-import type {Job} from '@mattermost/types/jobs';
-import type {Post, PostAcknowledgement as PostAcknowledgementType} from '@mattermost/types/posts';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
-import type {Reaction} from '@mattermost/types/reactions';
-import type {Role} from '@mattermost/types/roles';
-import type {ScheduledPost as ScheduledPostType} from '@mattermost/types/schedule_post';
-import type {Team as TeamType, TeamMembership} from '@mattermost/types/teams';
-import type {UserThread} from '@mattermost/types/threads';
-import type {UserProfile, UserStatus} from '@mattermost/types/users';
+import type {ChannelBookmarkWithFileInfo, UpdateChannelBookmarkResponse} from '@orlu/types/channel_bookmarks';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import type {Channel, ChannelJoinRequest, ChannelMembership, ChannelType} from '@orlu/types/channels';
+import type {Limits, Subscription} from '@orlu/types/cloud';
+import type {ClientConfig, ClientLicense} from '@orlu/types/config';
+import type {Draft} from '@orlu/types/drafts';
+import type {CustomEmoji} from '@orlu/types/emojis';
+import type {Group, GroupMember as GroupMemberType} from '@orlu/types/groups';
+import type {OpenDialogRequest} from '@orlu/types/integrations';
+import type {Job} from '@orlu/types/jobs';
+import type {Post, PostAcknowledgement as PostAcknowledgementType} from '@orlu/types/posts';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
+import type {Reaction} from '@orlu/types/reactions';
+import type {Role} from '@orlu/types/roles';
+import type {ScheduledPost as ScheduledPostType} from '@orlu/types/schedule_post';
+import type {Team as TeamType, TeamMembership} from '@orlu/types/teams';
+import type {UserThread} from '@orlu/types/threads';
+import type {UserProfile, UserStatus} from '@orlu/types/users';
 
 import type {WebSocketEvents} from './websocket_events';
 import type {BaseWebSocketMessage, JsonEncodedValue} from './websocket_message';

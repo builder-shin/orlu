@@ -3,7 +3,7 @@
 
 import React, {type JSX} from 'react';
 
-import {ProductChannelsIcon} from '@mattermost/compass-icons/components';
+import {ProductChannelsIcon} from '@orlu/compass-icons/components';
 
 const ProductBranding = (): JSX.Element => {
     return (

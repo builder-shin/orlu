@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {GlobalState} from '@mattermost/types/store';
-import type {Team, TeamMembership} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {GlobalState} from '@orlu/types/store';
+import type {Team, TeamMembership} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {General} from 'mattermost-redux/constants';
-import * as Selectors from 'mattermost-redux/selectors/entities/teams';
-import deepFreezeAndThrowOnMutation from 'mattermost-redux/utils/deep_freeze';
+import {General} from '@orlu/redux/constants';
+import * as Selectors from '@orlu/redux/selectors/entities/teams';
+import deepFreezeAndThrowOnMutation from '@orlu/redux/utils/deep_freeze';
 
 import TestHelper from '../../../test/test_helper';
 

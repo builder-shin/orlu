@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {HealthFinding, HealthFindingList} from '@mattermost/types/health';
+import type {HealthFinding, HealthFindingList} from '@orlu/types/health';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {renderWithContext, screen, userEvent, within} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';

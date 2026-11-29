@@ -5,10 +5,10 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import {fetchRemoteClusterInfo} from 'mattermost-redux/actions/shared_channels';
-import {getCurrentUserId, getStatusForUserId} from 'mattermost-redux/selectors/entities/users';
+import {fetchRemoteClusterInfo} from '@orlu/redux/actions/shared_channels';
+import {getCurrentUserId, getStatusForUserId} from '@orlu/redux/selectors/entities/users';
 
 import type {GlobalState} from 'types/store';
 

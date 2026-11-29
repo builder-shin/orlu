@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {CollapsedThreads} from '@mattermost/types/config';
+import {CollapsedThreads} from '@orlu/types/config';
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify that the entire thread appears in the RHS and is scrollable

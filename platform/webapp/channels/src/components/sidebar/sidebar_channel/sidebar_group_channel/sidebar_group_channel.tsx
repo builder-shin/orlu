@@ -3,10 +3,10 @@
 
 import React, {memo, useCallback} from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {PreferenceType} from '@mattermost/types/preferences';
+import type {Channel} from '@orlu/types/channels';
+import type {PreferenceType} from '@orlu/types/preferences';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import SidebarChannelLink from 'components/sidebar/sidebar_channel/sidebar_channel_link';
 

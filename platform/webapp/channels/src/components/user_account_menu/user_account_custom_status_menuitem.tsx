@@ -7,11 +7,11 @@ import React from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {PulsatingDot} from '@mattermost/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import {type UserCustomStatus, CustomStatusDuration} from '@mattermost/types/users';
+import {PulsatingDot} from '@orlu/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import {type UserCustomStatus, CustomStatusDuration} from '@orlu/types/users';
 
-import {unsetCustomStatus} from 'mattermost-redux/actions/users';
+import {unsetCustomStatus} from '@orlu/redux/actions/users';
 
 import {showStatusDropdownPulsatingDot} from 'selectors/views/custom_status';
 

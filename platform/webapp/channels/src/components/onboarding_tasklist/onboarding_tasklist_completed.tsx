@@ -7,10 +7,10 @@ import {useSelector, useDispatch} from 'react-redux';
 import {CSSTransition} from 'react-transition-group';
 import styled from 'styled-components';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getPrevTrialLicense} from 'mattermost-redux/actions/admin';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+import {getPrevTrialLicense} from '@orlu/redux/actions/admin';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 import StartTrialBtn from 'components/learn_more_trial_modal/start_trial_btn';
 

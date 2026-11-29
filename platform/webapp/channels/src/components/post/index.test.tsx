@@ -4,9 +4,9 @@
 import nock from 'nock';
 import React from 'react';
 
-import {CollapsedThreads} from '@mattermost/types/config';
+import {CollapsedThreads} from '@orlu/types/config';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {renderWithContext, screen, waitFor} from 'tests/react_testing_utils';
 import {Locations} from 'utils/constants';

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test, type ChannelsPage} from '@mattermost/playwright-lib';
+import {expect, test, type ChannelsPage} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify a reply post can be marked unread from within an open RHS thread.

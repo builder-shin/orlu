@@ -4,10 +4,10 @@
 import React, {memo, useMemo} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {ChevronDownIcon} from '@mattermost/compass-icons/components';
-import type {UserProfile} from '@mattermost/types/users';
+import {ChevronDownIcon} from '@orlu/compass-icons/components';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import AdminNavbarDropdown from 'components/admin_console/admin_navbar_dropdown';
 import * as Menu from 'components/menu';

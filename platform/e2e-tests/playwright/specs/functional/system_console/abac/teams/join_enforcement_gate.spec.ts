@@ -7,7 +7,7 @@
  * @reference MM-69100
  */
 
-import {expect, newTestPassword, test} from '@mattermost/playwright-lib';
+import {expect, newTestPassword, test} from '@orlu/playwright-lib';
 
 import {
     createPrivateTeam,

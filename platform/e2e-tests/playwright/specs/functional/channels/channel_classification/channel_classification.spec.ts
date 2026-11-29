@@ -8,8 +8,8 @@
  * Prerequisites: Enterprise-tier license + ClassificationMarkings feature flag enabled.
  */
 
-import {expect, test, getAdminClient, licenseTier} from '@mattermost/playwright-lib';
-import type {PlaywrightExtended} from '@mattermost/playwright-lib';
+import {expect, test, getAdminClient, licenseTier} from '@orlu/playwright-lib';
+import type {PlaywrightExtended} from '@orlu/playwright-lib';
 
 import {TEST_LEVELS, setupClassificationWithChannelField, deleteClassificationFieldsIfExist} from './helpers';
 import type {ClassificationLevel} from './helpers';

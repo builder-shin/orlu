@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import {renderWithContext} from 'tests/react_testing_utils';
 import {CloudBanners, Preferences} from 'utils/constants';

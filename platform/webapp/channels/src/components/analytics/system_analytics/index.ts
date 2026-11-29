@@ -3,8 +3,8 @@
 
 import {connect} from 'react-redux';
 
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getServerLimits} from 'mattermost-redux/selectors/entities/limits';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getServerLimits} from '@orlu/redux/selectors/entities/limits';
 
 import type {GlobalState} from 'types/store';
 

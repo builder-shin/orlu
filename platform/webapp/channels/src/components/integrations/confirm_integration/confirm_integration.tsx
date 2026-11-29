@@ -5,11 +5,11 @@ import React, {useEffect, useRef, useState, type JSX} from 'react';
 import {defineMessages, FormattedMessage} from 'react-intl';
 import {Link, useHistory} from 'react-router-dom';
 
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {Bot} from '@mattermost/types/bots';
-import type {Command, IncomingWebhook, OAuthApp, OutgoingOAuthConnection, OutgoingWebhook} from '@mattermost/types/integrations';
-import type {Team} from '@mattermost/types/teams';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {Bot} from '@orlu/types/bots';
+import type {Command, IncomingWebhook, OAuthApp, OutgoingOAuthConnection, OutgoingWebhook} from '@orlu/types/integrations';
+import type {Team} from '@orlu/types/teams';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
 import BackstageHeader from 'components/backstage/components/backstage_header';
 import CopyText from 'components/copy_text';

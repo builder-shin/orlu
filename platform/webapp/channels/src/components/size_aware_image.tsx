@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-/* eslint-disable @mattermost/use-external-link */
+/* eslint-disable @orlu/use-external-link */
 
 import classNames from 'classnames';
 import React from 'react';
@@ -9,13 +9,13 @@ import type {CSSProperties, KeyboardEvent, MouseEvent, SyntheticEvent} from 'rea
 import {FormattedMessage, injectIntl} from 'react-intl';
 import type {WrappedComponentProps} from 'react-intl';
 
-import {DownloadOutlineIcon, LinkVariantIcon, CheckIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {FileInfo} from '@mattermost/types/files';
-import type {PostImage} from '@mattermost/types/posts';
+import {DownloadOutlineIcon, LinkVariantIcon, CheckIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {FileInfo} from '@orlu/types/files';
+import type {PostImage} from '@orlu/types/posts';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {getFileMiniPreviewUrl} from 'mattermost-redux/utils/file_utils';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {getFileMiniPreviewUrl} from '@orlu/redux/utils/file_utils';
 
 import LoadingImagePreview from 'components/loading_image_preview';
 

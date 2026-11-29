@@ -5,7 +5,7 @@ import React from 'react';
 import {useIntl} from 'react-intl';
 import styled from 'styled-components';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
 import ChannelInfoAttributes from 'components/channel_attributes/channel_info_attributes';
 import CopyButton from 'components/copy_button';

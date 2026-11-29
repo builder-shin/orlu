@@ -6,16 +6,16 @@ import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import ReactSelect, {type StylesConfig} from 'react-select';
 
-import {GenericModal} from '@mattermost/components';
-import type {ServerError} from '@mattermost/types/errors';
-import type {PostPreviewMetadata} from '@mattermost/types/posts';
+import {GenericModal} from '@orlu/components';
+import type {ServerError} from '@orlu/types/errors';
+import type {PostPreviewMetadata} from '@orlu/types/posts';
 
-import {getContentFlaggingConfig} from 'mattermost-redux/actions/content_flagging';
-import {Client4} from 'mattermost-redux/client';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {contentFlaggingConfig} from 'mattermost-redux/selectors/entities/content_flagging';
-import {getPost} from 'mattermost-redux/selectors/entities/posts';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
+import {getContentFlaggingConfig} from '@orlu/redux/actions/content_flagging';
+import {Client4} from '@orlu/redux/client';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {contentFlaggingConfig} from '@orlu/redux/selectors/entities/content_flagging';
+import {getPost} from '@orlu/redux/selectors/entities/posts';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
 
 import PostMessagePreview from 'components/post_view/post_message_preview';
 import type {TextboxElement} from 'components/textbox';

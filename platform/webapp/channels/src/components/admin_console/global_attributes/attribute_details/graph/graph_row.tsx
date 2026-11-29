@@ -14,9 +14,9 @@ import {
     PlusIcon,
     SitemapIcon,
     TrashCanOutlineIcon,
-} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {PropertyFieldOption} from '@mattermost/types/properties';
+} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {PropertyFieldOption} from '@orlu/types/properties';
 
 import * as Menu from 'components/menu';
 import {oxfordJoinNames} from 'components/property_fields/graph';

@@ -20,10 +20,10 @@ import type {
 } from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {GenericModal} from '@mattermost/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {GenericModal} from '@orlu/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
-import {getTheme} from 'mattermost-redux/selectors/entities/preferences';
+import {getTheme} from '@orlu/redux/selectors/entities/preferences';
 
 import {openModal, closeModal} from 'actions/views/modals';
 import {getIsMobileView} from 'selectors/views/browser';

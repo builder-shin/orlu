@@ -5,11 +5,11 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {editCommand, getCustomTeamCommands} from 'mattermost-redux/actions/integrations';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getCommands} from 'mattermost-redux/selectors/entities/integrations';
+import {editCommand, getCustomTeamCommands} from '@orlu/redux/actions/integrations';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getCommands} from '@orlu/redux/selectors/entities/integrations';
 
 import EditCommand from './edit_command';
 

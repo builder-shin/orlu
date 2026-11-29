@@ -5,10 +5,10 @@ import React from 'react';
 import type {JSX, ReactNode} from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import {isMac} from '@mattermost/shared/utils/user_agent';
-import type {PreferencesType, PreferenceType} from '@mattermost/types/preferences';
-import type {UserProfile} from '@mattermost/types/users';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import {isMac} from '@orlu/shared/utils/user_agent';
+import type {PreferencesType, PreferenceType} from '@orlu/types/preferences';
+import type {UserProfile} from '@orlu/types/users';
 
 import {emitUserLoggedOutEvent} from 'actions/global_actions';
 

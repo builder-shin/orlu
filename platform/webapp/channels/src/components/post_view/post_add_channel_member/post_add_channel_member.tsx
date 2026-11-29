@@ -4,8 +4,8 @@
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {Post} from '@mattermost/types/posts';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Post} from '@orlu/types/posts';
+import type {UserProfile} from '@orlu/types/users';
 
 import {sendAddToChannelEphemeralPost} from 'actions/global_actions';
 

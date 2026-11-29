@@ -4,10 +4,10 @@
 import React from 'react';
 import {useIntl} from 'react-intl';
 
-import type {ChannelMembership} from '@mattermost/types/channels';
-import type {Group} from '@mattermost/types/groups';
-import type {TeamMembership} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {ChannelMembership} from '@orlu/types/channels';
+import type {Group} from '@orlu/types/groups';
+import type {TeamMembership} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
 type ProfileWithGroups = Partial<UserProfile & {
     groups: Array<Partial<Group>>;

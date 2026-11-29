@@ -10,8 +10,8 @@
 // Stage: @prod
 // Group: @channels @bot_accounts
 
-import type {Bot} from '@mattermost/types/bots';
-import type {Team} from '@mattermost/types/teams';
+import type {Bot} from '@orlu/types/bots';
+import type {Team} from '@orlu/types/teams';
 
 import {createBotInteractive} from './helpers';
 

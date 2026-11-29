@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {Client4} from '@mattermost/client';
+import {Client4} from '@orlu/client';
 
-import {expect, test, testConfig} from '@mattermost/playwright-lib';
+import {expect, test, testConfig} from '@orlu/playwright-lib';
 
 /**
  * E2E coverage for the "Revoke non-compliant tokens" admin console control added in

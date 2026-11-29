@@ -3,9 +3,9 @@
 
 import type {AnyAction} from 'redux';
 
-import type {RequestStatusType} from '@mattermost/types/requests';
+import type {RequestStatusType} from '@orlu/types/requests';
 
-import {RequestStatus} from 'mattermost-redux/constants';
+import {RequestStatus} from '@orlu/redux/constants';
 
 export function initialRequestState(): RequestStatusType {
     return {

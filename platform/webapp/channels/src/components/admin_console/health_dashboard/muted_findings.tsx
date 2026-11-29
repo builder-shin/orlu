@@ -5,10 +5,10 @@ import React, {useEffect} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {InformationOutlineIcon} from '@mattermost/compass-icons/components';
-import type {HealthFinding} from '@mattermost/types/health';
+import {InformationOutlineIcon} from '@orlu/compass-icons/components';
+import type {HealthFinding} from '@orlu/types/health';
 
-import {getMissingProfilesByIds} from 'mattermost-redux/actions/users';
+import {getMissingProfilesByIds} from '@orlu/redux/actions/users';
 
 import {EmptyState} from './empty_state';
 import FindingGroups from './finding_groups';

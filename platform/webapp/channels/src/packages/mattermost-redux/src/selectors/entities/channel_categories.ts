@@ -3,29 +3,29 @@
 
 import shallowEquals from 'shallow-equals';
 
-import type {ChannelCategory, ChannelCategoryType} from '@mattermost/types/channel_categories';
-import {CategorySorting} from '@mattermost/types/channel_categories';
-import type {Channel, ChannelMembership, ChannelMessageCount} from '@mattermost/types/channels';
-import type {GlobalState} from '@mattermost/types/store';
-import type {UserProfile} from '@mattermost/types/users';
-import type {IDMappedObjects, RelationOneToOne} from '@mattermost/types/utilities';
+import type {ChannelCategory, ChannelCategoryType} from '@orlu/types/channel_categories';
+import {CategorySorting} from '@orlu/types/channel_categories';
+import type {Channel, ChannelMembership, ChannelMessageCount} from '@orlu/types/channels';
+import type {GlobalState} from '@orlu/types/store';
+import type {UserProfile} from '@orlu/types/users';
+import type {IDMappedObjects, RelationOneToOne} from '@orlu/types/utilities';
 
-import {General, Preferences} from 'mattermost-redux/constants';
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getChannel, getChannelMessageCounts, getCurrentChannelId, getMyChannelMemberships, makeGetChannelsForIds} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getCurrentUserLocale} from 'mattermost-redux/selectors/entities/i18n';
-import {getMyPreferences, getTeammateNameDisplaySetting, getVisibleDmGmLimit, isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {General, Preferences} from '@orlu/redux/constants';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getChannel, getChannelMessageCounts, getCurrentChannelId, getMyChannelMemberships, makeGetChannelsForIds} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getCurrentUserLocale} from '@orlu/redux/selectors/entities/i18n';
+import {getMyPreferences, getTeammateNameDisplaySetting, getVisibleDmGmLimit, isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 import {
     calculateUnreadCount,
     getUserIdFromChannelName,
     isChannelMuted,
-} from 'mattermost-redux/utils/channel_utils';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
-import {displayUsername} from 'mattermost-redux/utils/user_utils';
+} from '@orlu/redux/utils/channel_utils';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
+import {displayUsername} from '@orlu/redux/utils/user_utils';
 
 export function getAllCategoriesByIds(state: GlobalState) {
     return state.entities.channelCategories.byId;

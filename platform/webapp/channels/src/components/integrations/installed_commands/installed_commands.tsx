@@ -4,12 +4,12 @@
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {Command} from '@mattermost/types/integrations';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
-import type {RelationOneToOne} from '@mattermost/types/utilities';
+import type {Command} from '@orlu/types/integrations';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
+import type {RelationOneToOne} from '@orlu/types/utilities';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import BackstageList from 'components/backstage/components/backstage_list';
 

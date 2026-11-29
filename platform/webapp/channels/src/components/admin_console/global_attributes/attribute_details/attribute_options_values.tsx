@@ -6,8 +6,8 @@ import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {useIntl} from 'react-intl';
 import {css} from 'styled-components';
 
-import {CheckIcon, CloseCircleIcon} from '@mattermost/compass-icons/components';
-import type {PropertyFieldOption} from '@mattermost/types/properties';
+import {CheckIcon, CloseCircleIcon} from '@orlu/compass-icons/components';
+import type {PropertyFieldOption} from '@orlu/types/properties';
 
 import * as Menu from 'components/menu';
 import type {CustomMessageInputType} from 'components/widgets/inputs/input/input';

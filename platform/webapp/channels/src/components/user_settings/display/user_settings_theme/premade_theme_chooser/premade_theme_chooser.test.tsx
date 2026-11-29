@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import {Preferences} from 'mattermost-redux/constants';
+import {Preferences} from '@orlu/redux/constants';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 

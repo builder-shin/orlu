@@ -6,21 +6,21 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {Client4} from 'mattermost-redux/client';
-import {Preferences} from 'mattermost-redux/constants';
-import {getCloudSubscription as selectCloudSubscription, getSubscriptionProduct} from 'mattermost-redux/selectors/entities/cloud';
+import {Client4} from '@orlu/redux/client';
+import {Preferences} from '@orlu/redux/constants';
+import {getCloudSubscription as selectCloudSubscription, getSubscriptionProduct} from '@orlu/redux/selectors/entities/cloud';
 import {
     getConfig,
     getLicense,
-} from 'mattermost-redux/selectors/entities/general';
-import {get} from 'mattermost-redux/selectors/entities/preferences';
-import {getReportAProblemLink} from 'mattermost-redux/selectors/entities/report_a_problem';
+} from '@orlu/redux/selectors/entities/general';
+import {get} from '@orlu/redux/selectors/entities/preferences';
+import {getReportAProblemLink} from '@orlu/redux/selectors/entities/report_a_problem';
 import {
     getJoinableTeamIds,
     getCurrentTeam,
-} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentTimezone} from 'mattermost-redux/selectors/entities/timezone';
-import {getCurrentUser, getStatusForUserId} from 'mattermost-redux/selectors/entities/users';
+} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentTimezone} from '@orlu/redux/selectors/entities/timezone';
+import {getCurrentUser, getStatusForUserId} from '@orlu/redux/selectors/entities/users';
 
 import {openModal} from 'actions/views/modals';
 import {showMentions, showFlaggedPosts, closeRightHandSide, closeMenu as closeRhsMenu} from 'actions/views/rhs';

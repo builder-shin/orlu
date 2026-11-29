@@ -4,15 +4,15 @@
 import {connect} from 'react-redux';
 import type {ConnectedProps} from 'react-redux';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import {favoriteChannel, unfavoriteChannel, readMultipleChannels} from 'mattermost-redux/actions/channels';
-import Permissions from 'mattermost-redux/constants/permissions';
-import {isFavoriteChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getMyChannelMemberships, getCurrentUserId} from 'mattermost-redux/selectors/entities/common';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
-import {isChannelMuted} from 'mattermost-redux/utils/channel_utils';
+import {favoriteChannel, unfavoriteChannel, readMultipleChannels} from '@orlu/redux/actions/channels';
+import Permissions from '@orlu/redux/constants/permissions';
+import {isFavoriteChannel} from '@orlu/redux/selectors/entities/channels';
+import {getMyChannelMemberships, getCurrentUserId} from '@orlu/redux/selectors/entities/common';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
+import {isChannelMuted} from '@orlu/redux/utils/channel_utils';
 
 import {unmuteChannel, muteChannel} from 'actions/channel_actions';
 import {markMostRecentPostInChannelAsUnread} from 'actions/post_actions';

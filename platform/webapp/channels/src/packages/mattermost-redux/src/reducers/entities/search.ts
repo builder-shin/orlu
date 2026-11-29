@@ -3,12 +3,12 @@
 
 import {combineReducers} from 'redux';
 
-import type {Post} from '@mattermost/types/posts';
-import type {PreferenceType} from '@mattermost/types/preferences';
+import type {Post} from '@orlu/types/posts';
+import type {PreferenceType} from '@orlu/types/preferences';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {PostTypes, PreferenceTypes, SearchTypes, UserTypes} from 'mattermost-redux/action_types';
-import {Preferences} from 'mattermost-redux/constants';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {PostTypes, PreferenceTypes, SearchTypes, UserTypes} from '@orlu/redux/action_types';
+import {Preferences} from '@orlu/redux/constants';
 
 function results(state: string[] = [], action: MMReduxAction) {
     switch (action.type) {

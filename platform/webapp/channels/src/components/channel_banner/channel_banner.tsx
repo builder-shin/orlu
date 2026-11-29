@@ -5,13 +5,13 @@ import React, {useEffect, useMemo, useRef} from 'react';
 import {useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {ChannelBanner} from '@mattermost/types/channels';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {ChannelBanner} from '@orlu/types/channels';
 
-import {selectShowChannelBanner} from 'mattermost-redux/selectors/entities/channel_banner';
-import {getChannelBanner} from 'mattermost-redux/selectors/entities/channels';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getContrastingSimpleColor} from 'mattermost-redux/utils/theme_utils';
+import {selectShowChannelBanner} from '@orlu/redux/selectors/entities/channel_banner';
+import {getChannelBanner} from '@orlu/redux/selectors/entities/channels';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {getContrastingSimpleColor} from '@orlu/redux/utils/theme_utils';
 
 import {renderBannerTemplate} from 'components/channel_attributes/banner_template';
 import useChannelAttributes from 'components/common/hooks/useChannelAttributes';

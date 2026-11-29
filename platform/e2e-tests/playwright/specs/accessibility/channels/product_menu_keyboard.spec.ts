@@ -3,8 +3,8 @@
 
 import type {Page} from '@playwright/test';
 
-import type {ChannelsPage} from '@mattermost/playwright-lib';
-import {expect, test} from '@mattermost/playwright-lib';
+import type {ChannelsPage} from '@orlu/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 test('MM-55271 should be able to navigate the product menu with the keyboard after opening it with the mouse', async ({
     pw,

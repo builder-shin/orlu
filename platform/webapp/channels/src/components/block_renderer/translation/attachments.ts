@@ -11,8 +11,8 @@ import type {
     MmColumnSetBlock,
     MmContainerBlock,
     MmStaticSelectOption,
-} from '@mattermost/types/mm_blocks';
-import {ensureString} from '@mattermost/types/utilities';
+} from '@orlu/types/mm_blocks';
+import {ensureString} from '@orlu/types/utilities';
 
 import {isUrlSafe} from 'utils/url';
 

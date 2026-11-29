@@ -7,7 +7,7 @@ import {
     navigateToABACPage,
     verifyUserInChannel,
     verifyUserNotInChannel,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 import {
     createUserForABAC,

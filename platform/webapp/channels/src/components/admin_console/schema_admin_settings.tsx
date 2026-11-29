@@ -5,13 +5,13 @@ import React, {type JSX} from 'react';
 import {FormattedMessage, injectIntl} from 'react-intl';
 import type {IntlShape, MessageDescriptor, WrappedComponentProps} from 'react-intl';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {CloudState} from '@mattermost/types/cloud';
-import type {AdminConfig, ClientLicense, EnvironmentConfig} from '@mattermost/types/config';
-import type {Role} from '@mattermost/types/roles';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {CloudState} from '@orlu/types/cloud';
+import type {AdminConfig, ClientLicense, EnvironmentConfig} from '@orlu/types/config';
+import type {Role} from '@orlu/types/roles';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import BooleanSetting from 'components/admin_console/boolean_setting';
 import ColorSetting from 'components/admin_console/color_setting';

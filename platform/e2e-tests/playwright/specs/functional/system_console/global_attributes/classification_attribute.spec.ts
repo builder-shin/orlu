@@ -10,7 +10,7 @@
  * which is what these tests exercise.
  */
 
-import {expect, test, getAdminClient} from '@mattermost/playwright-lib';
+import {expect, test, getAdminClient} from '@orlu/playwright-lib';
 
 import {
     deleteClassificationFieldsIfExist,

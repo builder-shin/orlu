@@ -2,10 +2,10 @@
 // See LICENSE.txt for license information.
 
 import type {Page} from '@playwright/test';
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {ChannelsPage} from '@mattermost/playwright-lib';
-import {expect, test} from '@mattermost/playwright-lib';
+import type {ChannelsPage} from '@orlu/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 test('MM-63451 should be able to navigate the account settings menu with the keyboard after opening it with the mouse', async ({
     pw,

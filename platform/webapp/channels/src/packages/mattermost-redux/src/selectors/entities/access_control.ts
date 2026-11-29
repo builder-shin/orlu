@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel, ChannelWithTeamData, ChannelSearchOpts} from '@mattermost/types/channels';
-import type {AccessControlSettings} from '@mattermost/types/config';
-import type {GlobalState} from '@mattermost/types/store';
+import type {Channel, ChannelWithTeamData, ChannelSearchOpts} from '@orlu/types/channels';
+import type {AccessControlSettings} from '@orlu/types/config';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {filterChannelsMatchingTerm} from 'mattermost-redux/utils/channel_utils';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {filterChannelsMatchingTerm} from '@orlu/redux/utils/channel_utils';
 
 import {filterChannelList} from './channels';
 

@@ -5,9 +5,9 @@ import React, {useEffect, useRef} from 'react';
 import type {JSX} from 'react';
 import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 
-import {ChevronDownIcon} from '@mattermost/compass-icons/components';
-import {Button, buttonClassNames} from '@mattermost/shared/components/button';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import {ChevronDownIcon} from '@orlu/compass-icons/components';
+import {Button, buttonClassNames} from '@orlu/shared/components/button';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import * as Menu from 'components/menu';
 import {UserAttributeFields} from 'components/property_fields/user_attribute_fields';

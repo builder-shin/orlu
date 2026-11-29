@@ -4,9 +4,9 @@
 import classNames from 'classnames';
 import React from 'react';
 
-import {isMac} from '@mattermost/shared/utils/user_agent';
-import type {Channel} from '@mattermost/types/channels';
-import type {Team} from '@mattermost/types/teams';
+import {isMac} from '@orlu/shared/utils/user_agent';
+import type {Channel} from '@orlu/types/channels';
+import type {Team} from '@orlu/types/teams';
 
 import ChannelInfoRhs from 'components/channel_info_rhs';
 import ChannelMembersRhs from 'components/channel_members_rhs';

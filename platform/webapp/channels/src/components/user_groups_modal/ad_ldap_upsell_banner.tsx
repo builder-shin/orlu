@@ -6,13 +6,13 @@ import React, {memo, useEffect, useState, type JSX} from 'react';
 import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getPrevTrialLicense} from 'mattermost-redux/actions/admin';
-import {checkHadPriorTrial, isCurrentLicenseCloud, getSubscriptionProduct as selectSubscriptionProduct} from 'mattermost-redux/selectors/entities/cloud';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
-import {isAdmin} from 'mattermost-redux/utils/user_utils';
+import {getPrevTrialLicense} from '@orlu/redux/actions/admin';
+import {checkHadPriorTrial, isCurrentLicenseCloud, getSubscriptionProduct as selectSubscriptionProduct} from '@orlu/redux/selectors/entities/cloud';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
+import {isAdmin} from '@orlu/redux/utils/user_utils';
 
 import useOpenSalesLink from 'components/common/hooks/useOpenSalesLink';
 import StartTrialBtn from 'components/learn_more_trial_modal/start_trial_btn';

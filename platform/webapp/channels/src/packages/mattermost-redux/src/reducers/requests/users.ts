@@ -4,10 +4,10 @@
 import type {AnyAction} from 'redux';
 import {combineReducers} from 'redux';
 
-import type {RequestStatusType} from '@mattermost/types/requests';
+import type {RequestStatusType} from '@orlu/types/requests';
 
-import {UserTypes} from 'mattermost-redux/action_types';
-import {RequestStatus} from 'mattermost-redux/constants';
+import {UserTypes} from '@orlu/redux/action_types';
+import {RequestStatus} from '@orlu/redux/constants';
 
 import {handleRequest, initialRequestState} from './helpers';
 

@@ -6,8 +6,8 @@ import {FormattedMessage} from 'react-intl';
 import type {OnChangeValue} from 'react-select';
 import CreatableReactSelect from 'react-select/creatable';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import type {ContentFlaggingAdditionalSettings} from '@mattermost/types/config';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import type {ContentFlaggingAdditionalSettings} from '@orlu/types/config';
 
 import type {SystemConsoleCustomSettingChangeHandler} from 'components/admin_console/schema_admin_settings';
 import {CreatableReactSelectInput} from 'components/user_settings/notifications/user_settings_notifications';

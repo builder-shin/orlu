@@ -8,7 +8,7 @@ import {
     navigateToABACPage,
     verifyUserInChannel,
     verifyUserNotInChannel,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 import type {CustomProfileAttribute} from '../../../channels/custom_profile_attributes/helpers';
 import {setupCustomProfileAttributeFields} from '../../../channels/custom_profile_attributes/helpers';

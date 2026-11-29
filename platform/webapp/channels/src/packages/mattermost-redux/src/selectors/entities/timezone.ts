@@ -3,10 +3,10 @@
 
 import timezones from 'timezones.json';
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getTimezoneLabel, getUserCurrentTimezone} from 'mattermost-redux/utils/timezone_utils';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getTimezoneLabel, getUserCurrentTimezone} from '@orlu/redux/utils/timezone_utils';
 
 import {getCurrentUser} from './common';
 

@@ -4,9 +4,9 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Button, type ButtonEmphasis, type ButtonVariant} from '@mattermost/shared/components/button';
+import {Button, type ButtonEmphasis, type ButtonVariant} from '@orlu/shared/components/button';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import LoadingSpinner from 'components/widgets/loading/loading_spinner';
 

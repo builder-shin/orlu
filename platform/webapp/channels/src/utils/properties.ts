@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField} from '@mattermost/types/properties';
-import type {PropertyFieldOwner, UserPropertyField} from '@mattermost/types/properties_user';
+import type {PropertyField} from '@orlu/types/properties';
+import type {PropertyFieldOwner, UserPropertyField} from '@orlu/types/properties_user';
 
 /**
  * Returns the user-facing label for a CPA field.

@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {UserTypes} from 'mattermost-redux/action_types';
-import {getCustomProfileAttributeValues} from 'mattermost-redux/actions/users';
+import {UserTypes} from '@orlu/redux/action_types';
+import {getCustomProfileAttributeValues} from '@orlu/redux/actions/users';
 
 import {handleCustomAttributeValuesUpdated} from 'actions/websocket_actions';
 
@@ -12,8 +12,8 @@ const USER_ID = 'user_id_1';
 const FIELD_ID = 'field_id_1';
 const OTHER_FIELD_ID = 'field_id_2';
 
-jest.mock('mattermost-redux/actions/users', () => ({
-    ...jest.requireActual('mattermost-redux/actions/users'),
+jest.mock('@orlu/redux/actions/users', () => ({
+    ...jest.requireActual('@orlu/redux/actions/users'),
     getCustomProfileAttributeValues: jest.fn(() => ({type: ''})),
 }));
 

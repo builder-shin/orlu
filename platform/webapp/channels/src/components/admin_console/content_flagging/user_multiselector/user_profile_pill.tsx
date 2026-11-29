@@ -6,9 +6,9 @@ import React from 'react';
 import {useSelector} from 'react-redux';
 import type {SingleValueProps, MultiValueProps} from 'react-select';
 
-import type {Group} from '@mattermost/types/groups';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Group} from '@orlu/types/groups';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
 import CloseCircleSolidIcon from 'components/widgets/icons/close_circle_solid_icon';
 import Avatar from 'components/widgets/users/avatar/avatar';

@@ -5,15 +5,15 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {PostPreviewMetadata} from '@mattermost/types/posts';
+import type {PostPreviewMetadata} from '@orlu/types/posts';
 
-import {General} from 'mattermost-redux/constants';
-import {getDirectTeammate, isMyChannelAutotranslated} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig, getFeatureFlagValue, isPermissionPoliciesEnabled} from 'mattermost-redux/selectors/entities/general';
-import {getPost, isPostPriorityEnabled} from 'mattermost-redux/selectors/entities/posts';
-import {get} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentRelativeTeamUrl} from 'mattermost-redux/selectors/entities/teams';
-import {getUser, makeGetDisplayName} from 'mattermost-redux/selectors/entities/users';
+import {General} from '@orlu/redux/constants';
+import {getDirectTeammate, isMyChannelAutotranslated} from '@orlu/redux/selectors/entities/channels';
+import {getConfig, getFeatureFlagValue, isPermissionPoliciesEnabled} from '@orlu/redux/selectors/entities/general';
+import {getPost, isPostPriorityEnabled} from '@orlu/redux/selectors/entities/posts';
+import {get} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentRelativeTeamUrl} from '@orlu/redux/selectors/entities/teams';
+import {getUser, makeGetDisplayName} from '@orlu/redux/selectors/entities/users';
 
 import {toggleEmbedVisibility} from 'actions/post_actions';
 import {isEmbedVisible} from 'selectors/posts';

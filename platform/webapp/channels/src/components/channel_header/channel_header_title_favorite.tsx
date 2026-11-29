@@ -6,11 +6,11 @@ import React, {memo, useCallback, useRef} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
-import {favoriteChannel, unfavoriteChannel} from 'mattermost-redux/actions/channels';
-import {isChannelInManagedCategory} from 'mattermost-redux/selectors/entities/channel_categories';
-import {getCurrentChannel, isCurrentChannelFavorite} from 'mattermost-redux/selectors/entities/channels';
+import {favoriteChannel, unfavoriteChannel} from '@orlu/redux/actions/channels';
+import {isChannelInManagedCategory} from '@orlu/redux/selectors/entities/channel_categories';
+import {getCurrentChannel, isCurrentChannelFavorite} from '@orlu/redux/selectors/entities/channels';
 
 import type {A11yFocusEventDetail} from 'utils/constants';
 import {A11yCustomEventTypes} from 'utils/constants';

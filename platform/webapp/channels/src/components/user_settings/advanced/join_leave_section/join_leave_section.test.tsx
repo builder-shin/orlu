@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import {Preferences} from 'mattermost-redux/constants';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {Preferences} from '@orlu/redux/constants';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import JoinLeaveSection from 'components/user_settings/advanced/join_leave_section/join_leave_section';
 

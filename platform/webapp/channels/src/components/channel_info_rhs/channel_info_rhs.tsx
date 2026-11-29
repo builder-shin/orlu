@@ -5,11 +5,11 @@ import React, {memo} from 'react';
 import {FormattedMessage} from 'react-intl';
 import styled from 'styled-components';
 
-import type {Channel, ChannelStats} from '@mattermost/types/channels';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel, ChannelStats} from '@orlu/types/channels';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Permissions} from 'mattermost-redux/constants';
+import {Permissions} from '@orlu/redux/constants';
 
 import ChannelInviteModal from 'components/channel_invite_modal';
 import ChannelNotificationsModal from 'components/channel_notifications_modal';

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {HealthFinding} from '@mattermost/types/health';
+import type {HealthFinding} from '@orlu/types/health';
 
 import {
     compareHealthFindings,
@@ -47,7 +47,7 @@ function fingerprints(findings: HealthFinding[]) {
     return findings.map((finding) => finding.fingerprint);
 }
 
-describe('mattermost-redux/utils/health_utils', () => {
+describe('@orlu/redux/utils/health_utils', () => {
     describe('filterHealthFindingsByTab', () => {
         test('open is every firing and every unknown finding', () => {
             expect(fingerprints(filterHealthFindingsByTab(all, 'open', now))).toEqual(['critical', 'warning', 'info', 'unknownCritical', 'unknownWarning']);

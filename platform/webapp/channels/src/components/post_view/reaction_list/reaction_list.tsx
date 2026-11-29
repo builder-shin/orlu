@@ -3,11 +3,11 @@
 
 import React from 'react';
 
-import type {Emoji} from '@mattermost/types/emojis';
-import type {Post} from '@mattermost/types/posts';
-import type {Reaction as ReactionType} from '@mattermost/types/reactions';
+import type {Emoji} from '@orlu/types/emojis';
+import type {Post} from '@orlu/types/posts';
+import type {Reaction as ReactionType} from '@orlu/types/reactions';
 
-import {getEmojiName} from 'mattermost-redux/utils/emoji_utils';
+import {getEmojiName} from '@orlu/redux/utils/emoji_utils';
 
 import Reaction from 'components/post_view/reaction';
 

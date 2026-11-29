@@ -14,9 +14,9 @@ import {
     removeDataRetentionCustomPolicyTeams,
     addDataRetentionCustomPolicyChannels,
     removeDataRetentionCustomPolicyChannels,
-} from 'mattermost-redux/actions/admin';
-import {getDataRetentionCustomPolicy} from 'mattermost-redux/selectors/entities/admin';
-import {getTeamsInPolicy} from 'mattermost-redux/selectors/entities/teams';
+} from '@orlu/redux/actions/admin';
+import {getDataRetentionCustomPolicy} from '@orlu/redux/selectors/entities/admin';
+import {getTeamsInPolicy} from '@orlu/redux/selectors/entities/teams';
 
 import {setNavigationBlocked} from 'actions/admin_actions';
 

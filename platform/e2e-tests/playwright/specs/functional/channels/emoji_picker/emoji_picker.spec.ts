@@ -3,7 +3,7 @@
 
 import type {Locator} from '@playwright/test';
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify that using the emoji picker adds emojis to the correct place in the post textbox based on the

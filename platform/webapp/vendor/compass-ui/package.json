@@ -1,0 +1,519 @@
+{
+  "name": "@orlu/compass-ui",
+  "version": "0.1.0-alpha.15",
+  "private": true,
+  "description": "Compass design system UI components for Mattermost products",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mattermost/compass-design.git"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./components/*": {
+      "types": "./dist/components/*/index.d.ts",
+      "import": "./dist/components/*/index.js",
+      "require": "./dist/components/*/index.cjs"
+    },
+    "./hooks/*": {
+      "types": "./dist/hooks/*.d.ts",
+      "import": "./dist/hooks/*.js",
+      "require": "./dist/hooks/*.cjs"
+    },
+    "./illustrations/*": {
+      "types": "./dist/illustrations/*.d.ts",
+      "import": "./dist/illustrations/*.js",
+      "require": "./dist/illustrations/*.cjs"
+    },
+    "./utils/string": {
+      "types": "./dist/utils/string.d.ts",
+      "import": "./dist/utils/string.js",
+      "require": "./dist/utils/string.cjs"
+    },
+    "./styles": {
+      "import": "./dist/compass-ui.css",
+      "default": "./dist/compass-ui.css"
+    },
+    "./styles/standalone": {
+      "import": "./dist/compass-ui-standalone.css",
+      "default": "./dist/compass-ui-standalone.css"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "@orlu/compass-icons": "^0.1.63",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0",
+    "simplebar-react": "^3.3.2"
+  },
+  "typesVersions": {
+    ">=3.1": {
+      "components/*": [
+        "./dist/components/*/index.d.ts"
+      ],
+      "hooks/*": [
+        "./dist/hooks/*.d.ts"
+      ],
+      "illustrations/*": [
+        "./dist/illustrations/*.d.ts"
+      ],
+      "utils/string": [
+        "./dist/utils/string.d.ts"
+      ],
+      "components/action-button": [
+        "./dist/components/action-button/index.d.ts"
+      ],
+      "components/admin-console-header": [
+        "./dist/components/admin-console-header/index.d.ts"
+      ],
+      "components/admin-panel": [
+        "./dist/components/admin-panel/index.d.ts"
+      ],
+      "components/admin-panel-footer": [
+        "./dist/components/admin-panel-footer/index.d.ts"
+      ],
+      "components/admin-panel-header": [
+        "./dist/components/admin-panel-header/index.d.ts"
+      ],
+      "components/attachment-card": [
+        "./dist/components/attachment-card/index.d.ts"
+      ],
+      "components/button": [
+        "./dist/components/button/index.d.ts"
+      ],
+      "components/card-button": [
+        "./dist/components/card-button/index.d.ts"
+      ],
+      "components/channel-info-msg-header": [
+        "./dist/components/channel-info-msg-header/index.d.ts"
+      ],
+      "components/channel-sidebar-item": [
+        "./dist/components/channel-sidebar-item/index.d.ts"
+      ],
+      "components/checkbox": [
+        "./dist/components/checkbox/index.d.ts"
+      ],
+      "components/chip": [
+        "./dist/components/chip/index.d.ts"
+      ],
+      "components/combobox": [
+        "./dist/components/combobox/index.d.ts"
+      ],
+      "components/date-range-picker": [
+        "./dist/components/date-range-picker/index.d.ts"
+      ],
+      "components/divider": [
+        "./dist/components/divider/index.d.ts"
+      ],
+      "components/dropdown": [
+        "./dist/components/dropdown/index.d.ts"
+      ],
+      "components/emoji": [
+        "./dist/components/emoji/index.d.ts"
+      ],
+      "components/emoji-button": [
+        "./dist/components/emoji-button/index.d.ts"
+      ],
+      "components/emoji-popover": [
+        "./dist/components/emoji-popover/index.d.ts"
+      ],
+      "components/empty-state": [
+        "./dist/components/empty-state/index.d.ts"
+      ],
+      "components/error-message": [
+        "./dist/components/error-message/index.d.ts"
+      ],
+      "components/feature-discovery-panel": [
+        "./dist/components/feature-discovery-panel/index.d.ts"
+      ],
+      "components/global-banner": [
+        "./dist/components/global-banner/index.d.ts"
+      ],
+      "components/icon": [
+        "./dist/components/icon/index.d.ts"
+      ],
+      "components/icon-button": [
+        "./dist/components/icon-button/index.d.ts"
+      ],
+      "components/illustration": [
+        "./dist/components/illustration/index.d.ts"
+      ],
+      "components/image-preview": [
+        "./dist/components/image-preview/index.d.ts"
+      ],
+      "components/link-preview": [
+        "./dist/components/link-preview/index.d.ts"
+      ],
+      "components/mention-badge": [
+        "./dist/components/mention-badge/index.d.ts"
+      ],
+      "components/menu-group-heading": [
+        "./dist/components/menu-group-heading/index.d.ts"
+      ],
+      "components/menu-item": [
+        "./dist/components/menu-item/index.d.ts"
+      ],
+      "components/message-actions": [
+        "./dist/components/message-actions/index.d.ts"
+      ],
+      "components/message-header": [
+        "./dist/components/message-header/index.d.ts"
+      ],
+      "components/message-separator": [
+        "./dist/components/message-separator/index.d.ts"
+      ],
+      "components/modal": [
+        "./dist/components/modal/index.d.ts"
+      ],
+      "components/modal-footer": [
+        "./dist/components/modal-footer/index.d.ts"
+      ],
+      "components/modal-header": [
+        "./dist/components/modal-header/index.d.ts"
+      ],
+      "components/more-unreads-banner": [
+        "./dist/components/more-unreads-banner/index.d.ts"
+      ],
+      "components/new-message-banner": [
+        "./dist/components/new-message-banner/index.d.ts"
+      ],
+      "components/pagination-dots": [
+        "./dist/components/pagination-dots/index.d.ts"
+      ],
+      "components/permalink-preview": [
+        "./dist/components/permalink-preview/index.d.ts"
+      ],
+      "components/pinned-saved-indicators": [
+        "./dist/components/pinned-saved-indicators/index.d.ts"
+      ],
+      "components/popover-menu": [
+        "./dist/components/popover-menu/index.d.ts"
+      ],
+      "components/popover-notice": [
+        "./dist/components/popover-notice/index.d.ts"
+      ],
+      "components/profile-popover": [
+        "./dist/components/profile-popover/index.d.ts"
+      ],
+      "components/progress-bar": [
+        "./dist/components/progress-bar/index.d.ts"
+      ],
+      "components/radio": [
+        "./dist/components/radio/index.d.ts"
+      ],
+      "components/reaction-button": [
+        "./dist/components/reaction-button/index.d.ts"
+      ],
+      "components/reactions-row": [
+        "./dist/components/reactions-row/index.d.ts"
+      ],
+      "components/right-sidebar-header": [
+        "./dist/components/right-sidebar-header/index.d.ts"
+      ],
+      "components/scrollbar": [
+        "./dist/components/scrollbar/index.d.ts"
+      ],
+      "components/search-input": [
+        "./dist/components/search-input/index.d.ts"
+      ],
+      "components/search-tip-banner": [
+        "./dist/components/search-tip-banner/index.d.ts"
+      ],
+      "components/section-notice": [
+        "./dist/components/section-notice/index.d.ts"
+      ],
+      "components/select": [
+        "./dist/components/select/index.d.ts"
+      ],
+      "components/shortcut-tag": [
+        "./dist/components/shortcut-tag/index.d.ts"
+      ],
+      "components/spinner": [
+        "./dist/components/spinner/index.d.ts"
+      ],
+      "components/status-badge": [
+        "./dist/components/status-badge/index.d.ts"
+      ],
+      "components/switch": [
+        "./dist/components/switch/index.d.ts"
+      ],
+      "components/tabs": [
+        "./dist/components/tabs/index.d.ts"
+      ],
+      "components/tag": [
+        "./dist/components/tag/index.d.ts"
+      ],
+      "components/team-avatar": [
+        "./dist/components/team-avatar/index.d.ts"
+      ],
+      "components/text-area": [
+        "./dist/components/text-area/index.d.ts"
+      ],
+      "components/text-input": [
+        "./dist/components/text-input/index.d.ts"
+      ],
+      "components/thread-footer": [
+        "./dist/components/thread-footer/index.d.ts"
+      ],
+      "components/thread-list-item": [
+        "./dist/components/thread-list-item/index.d.ts"
+      ],
+      "components/toast": [
+        "./dist/components/toast/index.d.ts"
+      ],
+      "components/tooltip": [
+        "./dist/components/tooltip/index.d.ts"
+      ],
+      "components/tour-point": [
+        "./dist/components/tour-point/index.d.ts"
+      ],
+      "components/unread-badge": [
+        "./dist/components/unread-badge/index.d.ts"
+      ],
+      "components/user-avatar": [
+        "./dist/components/user-avatar/index.d.ts"
+      ],
+      "components/user-avatar-group": [
+        "./dist/components/user-avatar-group/index.d.ts"
+      ],
+      "hooks/use-anchored-popup-portal": [
+        "./dist/hooks/use-anchored-popup-portal.d.ts"
+      ],
+      "hooks/use-controllable": [
+        "./dist/hooks/use-controllable.d.ts"
+      ],
+      "hooks/use-exit-animation": [
+        "./dist/hooks/use-exit-animation.d.ts"
+      ],
+      "hooks/use-modal-focus": [
+        "./dist/hooks/use-modal-focus.d.ts"
+      ],
+      "hooks/use-outside-close": [
+        "./dist/hooks/use-outside-close.d.ts"
+      ],
+      "hooks/use-popover-transition": [
+        "./dist/hooks/use-popover-transition.d.ts"
+      ],
+      "illustrations/ai-copilot-intro": [
+        "./dist/illustrations/ai-copilot-intro.d.ts"
+      ],
+      "illustrations/alert": [
+        "./dist/illustrations/alert.d.ts"
+      ],
+      "illustrations/alert-on-sidebar-bg": [
+        "./dist/illustrations/alert-on-sidebar-bg.d.ts"
+      ],
+      "illustrations/archived-channel": [
+        "./dist/illustrations/archived-channel.d.ts"
+      ],
+      "illustrations/auto-translation": [
+        "./dist/illustrations/auto-translation.d.ts"
+      ],
+      "illustrations/banners": [
+        "./dist/illustrations/banners.d.ts"
+      ],
+      "illustrations/billing-history": [
+        "./dist/illustrations/billing-history.d.ts"
+      ],
+      "illustrations/blank-playbook": [
+        "./dist/illustrations/blank-playbook.d.ts"
+      ],
+      "illustrations/bot-accounts": [
+        "./dist/illustrations/bot-accounts.d.ts"
+      ],
+      "illustrations/browser-or-desktop": [
+        "./dist/illustrations/browser-or-desktop.d.ts"
+      ],
+      "illustrations/bug-bash": [
+        "./dist/illustrations/bug-bash.d.ts"
+      ],
+      "illustrations/calls": [
+        "./dist/illustrations/calls.d.ts"
+      ],
+      "illustrations/collaborate": [
+        "./dist/illustrations/collaborate.d.ts"
+      ],
+      "illustrations/compliance-exports": [
+        "./dist/illustrations/compliance-exports.d.ts"
+      ],
+      "illustrations/copilot-bot": [
+        "./dist/illustrations/copilot-bot.d.ts"
+      ],
+      "illustrations/custom-branding": [
+        "./dist/illustrations/custom-branding.d.ts"
+      ],
+      "illustrations/custom-terms": [
+        "./dist/illustrations/custom-terms.d.ts"
+      ],
+      "illustrations/customer-onboarding": [
+        "./dist/illustrations/customer-onboarding.d.ts"
+      ],
+      "illustrations/data-retention": [
+        "./dist/illustrations/data-retention.d.ts"
+      ],
+      "illustrations/drafts-empty": [
+        "./dist/illustrations/drafts-empty.d.ts"
+      ],
+      "illustrations/employee-onboarding": [
+        "./dist/illustrations/employee-onboarding.d.ts"
+      ],
+      "illustrations/feature-lifecycle": [
+        "./dist/illustrations/feature-lifecycle.d.ts"
+      ],
+      "illustrations/file-search-empty": [
+        "./dist/illustrations/file-search-empty.d.ts"
+      ],
+      "illustrations/globe": [
+        "./dist/illustrations/globe.d.ts"
+      ],
+      "illustrations/group": [
+        "./dist/illustrations/group.d.ts"
+      ],
+      "illustrations/groups": [
+        "./dist/illustrations/groups.d.ts"
+      ],
+      "illustrations/incident-resolution": [
+        "./dist/illustrations/incident-resolution.d.ts"
+      ],
+      "illustrations/incoming-webhook": [
+        "./dist/illustrations/incoming-webhook.d.ts"
+      ],
+      "illustrations/intune-mam": [
+        "./dist/illustrations/intune-mam.d.ts"
+      ],
+      "illustrations/learn-playbooks": [
+        "./dist/illustrations/learn-playbooks.d.ts"
+      ],
+      "illustrations/locked-messages": [
+        "./dist/illustrations/locked-messages.d.ts"
+      ],
+      "illustrations/mentions-empty": [
+        "./dist/illustrations/mentions-empty.d.ts"
+      ],
+      "illustrations/message-not-viewable": [
+        "./dist/illustrations/message-not-viewable.d.ts"
+      ],
+      "illustrations/message-search-empty": [
+        "./dist/illustrations/message-search-empty.d.ts"
+      ],
+      "illustrations/mfa": [
+        "./dist/illustrations/mfa.d.ts"
+      ],
+      "illustrations/mfa-complete": [
+        "./dist/illustrations/mfa-complete.d.ts"
+      ],
+      "illustrations/mobile-protection": [
+        "./dist/illustrations/mobile-protection.d.ts"
+      ],
+      "illustrations/mobile-security": [
+        "./dist/illustrations/mobile-security.d.ts"
+      ],
+      "illustrations/names": [
+        "./dist/illustrations/names.d.ts"
+      ],
+      "illustrations/new-password": [
+        "./dist/illustrations/new-password.d.ts"
+      ],
+      "illustrations/no-unreads-on-sidebar-bg": [
+        "./dist/illustrations/no-unreads-on-sidebar-bg.d.ts"
+      ],
+      "illustrations/office": [
+        "./dist/illustrations/office.d.ts"
+      ],
+      "illustrations/outgoing-webhook": [
+        "./dist/illustrations/outgoing-webhook.d.ts"
+      ],
+      "illustrations/pinned-empty": [
+        "./dist/illustrations/pinned-empty.d.ts"
+      ],
+      "illustrations/playbooks-empty": [
+        "./dist/illustrations/playbooks-empty.d.ts"
+      ],
+      "illustrations/private-channel-intro": [
+        "./dist/illustrations/private-channel-intro.d.ts"
+      ],
+      "illustrations/product-release": [
+        "./dist/illustrations/product-release.d.ts"
+      ],
+      "illustrations/public-channel-intro": [
+        "./dist/illustrations/public-channel-intro.d.ts"
+      ],
+      "illustrations/rating": [
+        "./dist/illustrations/rating.d.ts"
+      ],
+      "illustrations/rating-desktop": [
+        "./dist/illustrations/rating-desktop.d.ts"
+      ],
+      "illustrations/read-only": [
+        "./dist/illustrations/read-only.d.ts"
+      ],
+      "illustrations/reset-password": [
+        "./dist/illustrations/reset-password.d.ts"
+      ],
+      "illustrations/saved-empty": [
+        "./dist/illustrations/saved-empty.d.ts"
+      ],
+      "illustrations/scheduled-empty": [
+        "./dist/illustrations/scheduled-empty.d.ts"
+      ],
+      "illustrations/search": [
+        "./dist/illustrations/search.d.ts"
+      ],
+      "illustrations/server": [
+        "./dist/illustrations/server.d.ts"
+      ],
+      "illustrations/setup-system": [
+        "./dist/illustrations/setup-system.d.ts"
+      ],
+      "illustrations/site-error": [
+        "./dist/illustrations/site-error.d.ts"
+      ],
+      "illustrations/slash-commands": [
+        "./dist/illustrations/slash-commands.d.ts"
+      ],
+      "illustrations/success": [
+        "./dist/illustrations/success.d.ts"
+      ],
+      "illustrations/system-admins": [
+        "./dist/illustrations/system-admins.d.ts"
+      ],
+      "illustrations/threads-empty": [
+        "./dist/illustrations/threads-empty.d.ts"
+      ],
+      "illustrations/timer": [
+        "./dist/illustrations/timer.d.ts"
+      ],
+      "illustrations/tls-certificate": [
+        "./dist/illustrations/tls-certificate.d.ts"
+      ],
+      "illustrations/tools": [
+        "./dist/illustrations/tools.d.ts"
+      ],
+      "illustrations/town-square-channel-intro": [
+        "./dist/illustrations/town-square-channel-intro.d.ts"
+      ],
+      "illustrations/upload-license": [
+        "./dist/illustrations/upload-license.d.ts"
+      ],
+      "illustrations/verify-email": [
+        "./dist/illustrations/verify-email.d.ts"
+      ],
+      "*": [
+        "./dist/index.d.ts"
+      ]
+    }
+  }
+}

@@ -5,12 +5,12 @@ import React from 'react';
 import {FormattedDate, FormattedMessage, FormattedNumber, defineMessages} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {CheckCircleOutlineIcon} from '@mattermost/compass-icons/components';
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {Invoice, InvoiceLineItem, Product} from '@mattermost/types/cloud';
+import {CheckCircleOutlineIcon} from '@orlu/compass-icons/components';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {Invoice, InvoiceLineItem, Product} from '@orlu/types/cloud';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {openModal} from 'actions/views/modals';
 

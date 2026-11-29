@@ -4,11 +4,11 @@
 import React from 'react';
 import {FormattedMessage, injectIntl, type WrappedComponentProps} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {AnalyticsState} from '@mattermost/types/admin';
-import type {Channel} from '@mattermost/types/channels';
-import type {ClientConfig, ClientLicense} from '@mattermost/types/config';
-import type {PreferenceType} from '@mattermost/types/preferences';
+import {Button} from '@orlu/shared/components/button';
+import type {AnalyticsState} from '@orlu/types/admin';
+import type {Channel} from '@orlu/types/channels';
+import type {ClientConfig, ClientLicense} from '@orlu/types/config';
+import type {PreferenceType} from '@orlu/types/preferences';
 
 import type {Notice} from 'components/system_notice/types';
 import MattermostLogo from 'components/widgets/icons/mattermost_logo';

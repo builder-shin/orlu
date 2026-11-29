@@ -20,10 +20,10 @@ import type {ReactNode} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
-import {getPropertyFieldLabel} from 'mattermost-redux/utils/property_utils';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
+import {getPropertyFieldLabel} from '@orlu/redux/utils/property_utils';
 
 import {showChannelInfo} from 'actions/views/rhs';
 

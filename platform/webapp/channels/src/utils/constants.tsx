@@ -9,13 +9,13 @@ import githubCSS from 'highlight.js/styles/github.css';
 import monokaiCSS from 'highlight.js/styles/monokai.css';
 import {defineMessage, defineMessages} from 'react-intl';
 
-import type {LockProfileFieldsSetting} from '@mattermost/types/config';
-import {CustomStatusDuration} from '@mattermost/types/users';
+import type {LockProfileFieldsSetting} from '@orlu/types/config';
+import {CustomStatusDuration} from '@orlu/types/users';
 
-import {Preferences as ReduxPreferences} from 'mattermost-redux/constants';
-import Permissions from 'mattermost-redux/constants/permissions';
-import keyMirror from 'mattermost-redux/utils/key_mirror';
-import * as PostListUtils from 'mattermost-redux/utils/post_list';
+import {Preferences as ReduxPreferences} from '@orlu/redux/constants';
+import Permissions from '@orlu/redux/constants/permissions';
+import keyMirror from '@orlu/redux/utils/key_mirror';
+import * as PostListUtils from '@orlu/redux/utils/post_list';
 
 import audioIcon from 'images/icons/audio.svg';
 import codeIcon from 'images/icons/code.svg';
@@ -594,7 +594,7 @@ export const AppEvents = {
 };
 
 /**
- * @deprecated Use WebSocketEvents from @mattermost/client instead.
+ * @deprecated Use WebSocketEvents from @orlu/client instead.
  */
 export const SocketEvents = {
     THREAD_UPDATED: 'thread_updated',

@@ -5,22 +5,22 @@ import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {shallowEqual, useDispatch, useSelector} from 'react-redux';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {ChannelJoinRequest} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
-import type {UserProfile} from '@mattermost/types/users';
+import {Button} from '@orlu/shared/components/button';
+import type {ChannelJoinRequest} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
+import type {UserProfile} from '@orlu/types/users';
 
 import {
     countPendingChannelJoinRequests,
     getChannelJoinRequests,
     patchChannelJoinRequest,
-} from 'mattermost-redux/actions/channels';
-import {getProfilesByIds, ProfilesInChannelSortBy} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getTeammateNameDisplaySetting} from 'mattermost-redux/selectors/entities/preferences';
-import {getUser} from 'mattermost-redux/selectors/entities/users';
-import {displayUsername} from 'mattermost-redux/utils/user_utils';
+} from '@orlu/redux/actions/channels';
+import {getProfilesByIds, ProfilesInChannelSortBy} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getTeammateNameDisplaySetting} from '@orlu/redux/selectors/entities/preferences';
+import {getUser} from '@orlu/redux/selectors/entities/users';
+import {displayUsername} from '@orlu/redux/utils/user_utils';
 
 import {loadProfilesAndReloadChannelMembers} from 'actions/user_actions';
 

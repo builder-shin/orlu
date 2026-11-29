@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
 
 import {loadProfilesForSidebar} from 'actions/user_actions';
 

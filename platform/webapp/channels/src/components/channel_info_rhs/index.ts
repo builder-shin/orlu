@@ -5,15 +5,15 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {AnyAction, Dispatch} from 'redux';
 
-import {unfavoriteChannel, favoriteChannel, getChannelStats} from 'mattermost-redux/actions/channels';
-import {Permissions} from 'mattermost-redux/constants';
-import {isChannelInManagedCategory} from 'mattermost-redux/selectors/entities/channel_categories';
-import {getCurrentChannel, isCurrentChannelFavorite, isCurrentChannelMuted, isCurrentChannelArchived, getCurrentChannelStats} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/common';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
-import {getProfilesInCurrentChannel, getStatusForUserId, getUser} from 'mattermost-redux/selectors/entities/users';
-import {isGuest} from 'mattermost-redux/utils/user_utils';
+import {unfavoriteChannel, favoriteChannel, getChannelStats} from '@orlu/redux/actions/channels';
+import {Permissions} from '@orlu/redux/constants';
+import {isChannelInManagedCategory} from '@orlu/redux/selectors/entities/channel_categories';
+import {getCurrentChannel, isCurrentChannelFavorite, isCurrentChannelMuted, isCurrentChannelArchived, getCurrentChannelStats} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/common';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
+import {getProfilesInCurrentChannel, getStatusForUserId, getUser} from '@orlu/redux/selectors/entities/users';
+import {isGuest} from '@orlu/redux/utils/user_utils';
 
 import {muteChannel, unmuteChannel} from 'actions/channel_actions';
 import {openModal} from 'actions/views/modals';

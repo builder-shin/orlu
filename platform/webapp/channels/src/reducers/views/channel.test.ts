@@ -3,7 +3,7 @@
 
 import type {AnyAction} from 'redux';
 
-import {GeneralTypes, UserTypes, ChannelTypes} from 'mattermost-redux/action_types';
+import {GeneralTypes, UserTypes, ChannelTypes} from '@orlu/redux/action_types';
 
 import channelReducer from 'reducers/views/channel';
 

@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ServerLimits} from '@mattermost/types/limits';
-import type {GlobalState} from '@mattermost/types/store';
+import type {ServerLimits} from '@orlu/types/limits';
+import type {GlobalState} from '@orlu/types/store';
 
 export function getServerLimits(state: GlobalState): ServerLimits {
     return state.entities.limits.serverLimits;

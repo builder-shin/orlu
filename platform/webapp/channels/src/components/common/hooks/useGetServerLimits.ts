@@ -4,11 +4,11 @@
 import {useEffect, useMemo, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {ServerLimits} from '@mattermost/types/limits';
+import type {ServerLimits} from '@orlu/types/limits';
 
-import {getServerLimits as getServerLimitsAction} from 'mattermost-redux/actions/limits';
-import {getServerLimits as getServerLimitsSelector} from 'mattermost-redux/selectors/entities/limits';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {getServerLimits as getServerLimitsAction} from '@orlu/redux/actions/limits';
+import {getServerLimits as getServerLimitsSelector} from '@orlu/redux/selectors/entities/limits';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
 
 export default function useGetServerLimits(): [ServerLimits, boolean] {
     const isLoggedIn = Boolean(useSelector(getCurrentUser));

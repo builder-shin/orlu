@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect} from '@mattermost/playwright-lib';
+import {expect} from '@orlu/playwright-lib';
 
 export async function setupContentFlagging(
     adminClient: any,

@@ -5,12 +5,12 @@ import React, {useCallback, useState} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {UserProfile} from '@mattermost/types/users';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {UserProfile} from '@orlu/types/users';
 
-import {getFeatureFlagValue} from 'mattermost-redux/selectors/entities/general';
-import {get} from 'mattermost-redux/selectors/entities/preferences';
+import {getFeatureFlagValue} from '@orlu/redux/selectors/entities/general';
+import {get} from '@orlu/redux/selectors/entities/preferences';
 
 import SettingItem from 'components/setting_item';
 import SettingItemMax from 'components/setting_item_max';

@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {Client4} from '@mattermost/client';
-import type {Channel, ChannelType} from '@mattermost/types/channels';
-import type {AdminConfig, ClientLicense} from '@mattermost/types/config';
-import type {Post} from '@mattermost/types/posts';
-import type {UserProfile} from '@mattermost/types/users';
-import type {PartialExcept} from '@mattermost/types/utilities';
+import {Client4} from '@orlu/client';
+import type {Channel, ChannelType} from '@orlu/types/channels';
+import type {AdminConfig, ClientLicense} from '@orlu/types/config';
+import type {Post} from '@orlu/types/posts';
+import type {UserProfile} from '@orlu/types/users';
+import type {PartialExcept} from '@orlu/types/utilities';
 
 import {createRandomChannel} from './channel';
 import {guardConfigPatch} from './patch_config';

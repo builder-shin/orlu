@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test, PlaywrightClient4, testConfig} from '@mattermost/playwright-lib';
+import {expect, test, PlaywrightClient4, testConfig} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify that thread footer avatars with a broken image URL still render at correct

@@ -5,11 +5,11 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {fetchMyCategories} from 'mattermost-redux/actions/channel_categories';
-import Permissions from 'mattermost-redux/constants/permissions';
-import {isCustomGroupsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {haveICurrentChannelPermission, haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
+import {fetchMyCategories} from '@orlu/redux/actions/channel_categories';
+import Permissions from '@orlu/redux/constants/permissions';
+import {isCustomGroupsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {haveICurrentChannelPermission, haveISystemPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
 
 import {clearChannelSelection} from 'actions/views/channel_sidebar';
 import {closeModal, openModal} from 'actions/views/modals';

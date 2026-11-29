@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
-import type {UserThread} from '@mattermost/types/threads';
+import type {Channel} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
+import type {UserThread} from '@orlu/types/threads';
 
 import {fakeDate} from 'tests/helpers/date';
 import {renderWithContext, screen, waitFor} from 'tests/react_testing_utils';

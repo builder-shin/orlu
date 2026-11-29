@@ -10,7 +10,7 @@ import {
     includesAnAdminRole,
     applyRolesFilters,
     nameSuggestionsForUser,
-} from 'mattermost-redux/utils/user_utils';
+} from '@orlu/redux/utils/user_utils';
 
 import TestHelper from '../../test/test_helper';
 import {Preferences, General} from '../constants';

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {koreanTestPhrase, typeHangulWithIme} from '@mattermost/playwright-lib';
+import {koreanTestPhrase, typeHangulWithIme} from '@orlu/playwright-lib';
 
 import {expect, test} from './ai_bridge_fixture';
 

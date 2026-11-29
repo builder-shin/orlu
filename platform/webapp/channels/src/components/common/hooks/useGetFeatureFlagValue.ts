@@ -3,10 +3,10 @@
 
 import {useSelector} from 'react-redux';
 
-import type {FeatureFlags} from '@mattermost/types/config';
-import type {GlobalState} from '@mattermost/types/store';
+import type {FeatureFlags} from '@orlu/types/config';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getFeatureFlagValue} from 'mattermost-redux/selectors/entities/general';
+import {getFeatureFlagValue} from '@orlu/redux/selectors/entities/general';
 
 /**
  * Hook to get the value of a specific feature flag from the Redux store

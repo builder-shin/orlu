@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, setWysiwygUserPreference, test} from '@mattermost/playwright-lib';
+import {expect, setWysiwygUserPreference, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Clicking a user at-mention in the composer preview opens the profile popover

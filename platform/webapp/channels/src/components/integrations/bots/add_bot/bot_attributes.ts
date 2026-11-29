@@ -3,11 +3,11 @@
 
 import type {MessageDescriptor} from 'react-intl';
 
-import type {Bot} from '@mattermost/types/bots';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {Bot} from '@orlu/types/bots';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {General} from 'mattermost-redux/constants';
-import {isPropertyFieldRequired} from 'mattermost-redux/utils/property_utils';
+import {General} from '@orlu/redux/constants';
+import {isPropertyFieldRequired} from '@orlu/redux/utils/property_utils';
 
 import {BOT_CREATE_WARNINGS_PARAM, serializeBotCreateWarnings} from 'components/integrations/bots/bot_create_warnings';
 import type {BotCreateWarnings} from 'components/integrations/bots/bot_create_warnings';

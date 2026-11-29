@@ -5,9 +5,9 @@ import type {
     Loading,
     ProviderResults,
     SuggestionResults,
-} from '@mattermost/shared/types/global';
+} from '@orlu/shared/types/global';
 
-import deepFreezeAndThrowOnMutation from 'mattermost-redux/utils/deep_freeze';
+import deepFreezeAndThrowOnMutation from '@orlu/redux/utils/deep_freeze';
 
 export type {
     Loading,
@@ -15,7 +15,7 @@ export type {
     ProviderResultsGroup,
     SuggestionResults,
     SuggestionResultsUngrouped,
-} from '@mattermost/shared/types/global';
+} from '@orlu/shared/types/global';
 
 export function isItemLoaded<Item>(item: Item | Loading): item is Item {
     return !item || typeof item !== 'object' || !('loading' in item) || !item.loading;

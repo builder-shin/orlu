@@ -5,17 +5,17 @@ import React, {type JSX} from 'react';
 import {defineMessages, FormattedMessage, injectIntl} from 'react-intl';
 import type {WrappedComponentProps} from 'react-intl';
 
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {ChannelWithTeamData} from '@mattermost/types/channels';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {ChannelWithTeamData} from '@orlu/types/channels';
 import type {
     DataRetentionCustomPolicy,
     CreateDataRetentionCustomPolicy,
     PatchDataRetentionCustomPolicy,
-} from '@mattermost/types/data_retention';
-import type {Team} from '@mattermost/types/teams';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+} from '@orlu/types/data_retention';
+import type {Team} from '@orlu/types/teams';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import BlockableLink from 'components/admin_console/blockable_link';
 import ChannelList from 'components/admin_console/data_retention_settings/channel_list';

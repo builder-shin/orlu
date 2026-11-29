@@ -4,9 +4,9 @@
 import React from 'react';
 import * as redux from 'react-redux';
 
-import type {Subscription} from '@mattermost/types/cloud';
-import type {GlobalState} from '@mattermost/types/store';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {Subscription} from '@orlu/types/cloud';
+import type {GlobalState} from '@orlu/types/store';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 import {Constants} from 'utils/constants';

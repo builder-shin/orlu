@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import type {ContentFlaggingChannelRequestIdentifier, ContentFlaggingTeamRequestIdentifier} from 'mattermost-redux/actions/content_flagging';
-import {getFeatureFlagValue} from 'mattermost-redux/selectors/entities/general';
+import type {ContentFlaggingChannelRequestIdentifier, ContentFlaggingTeamRequestIdentifier} from '@orlu/redux/actions/content_flagging';
+import {getFeatureFlagValue} from '@orlu/redux/selectors/entities/general';
 
 export const contentFlaggingFeatureEnabled = (state: GlobalState): boolean => {
     const featureFlagEnabled = getFeatureFlagValue(state, 'ContentFlagging') === 'true';

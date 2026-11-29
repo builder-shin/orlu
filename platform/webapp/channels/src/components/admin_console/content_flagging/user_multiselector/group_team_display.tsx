@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import {LinkVariantIcon, AccountMultipleOutlineIcon} from '@mattermost/compass-icons/components';
-import type {Group} from '@mattermost/types/groups';
-import type {Team} from '@mattermost/types/teams';
+import {LinkVariantIcon, AccountMultipleOutlineIcon} from '@orlu/compass-icons/components';
+import type {Group} from '@orlu/types/groups';
+import type {Team} from '@orlu/types/teams';
 
 import './user_profile_pill.scss';
 

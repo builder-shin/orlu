@@ -4,19 +4,19 @@
 import React from 'react';
 import {useIntl} from 'react-intl';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import {logError} from 'mattermost-redux/actions/errors';
-import {Permissions} from 'mattermost-redux/constants';
+import {logError} from '@orlu/redux/actions/errors';
+import {Permissions} from '@orlu/redux/constants';
 import {
     getChannelsInCurrentTeam,
-} from 'mattermost-redux/selectors/entities/channels';
-import {getMyChannelMemberships} from 'mattermost-redux/selectors/entities/common';
-import {getCurrentUserLocale} from 'mattermost-redux/selectors/entities/i18n';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {sortChannelsByTypeAndDisplayName} from 'mattermost-redux/utils/channel_utils';
+} from '@orlu/redux/selectors/entities/channels';
+import {getMyChannelMemberships} from '@orlu/redux/selectors/entities/common';
+import {getCurrentUserLocale} from '@orlu/redux/selectors/entities/i18n';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {sortChannelsByTypeAndDisplayName} from '@orlu/redux/utils/channel_utils';
 
 import store from 'stores/redux_store';
 

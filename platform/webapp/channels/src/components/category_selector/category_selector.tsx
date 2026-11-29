@@ -9,10 +9,10 @@ import {components} from 'react-select';
 import type {ClearIndicatorProps, GroupBase, OptionProps, Options, OptionsOrGroups} from 'react-select';
 import CreatableSelect from 'react-select/creatable';
 
-import {FolderOutlineIcon, FolderPlusOutlineIcon} from '@mattermost/compass-icons/components';
-import type {GlobalState} from '@mattermost/types/store';
+import {FolderOutlineIcon, FolderPlusOutlineIcon} from '@orlu/compass-icons/components';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
 
 import './category_selector.scss';
 

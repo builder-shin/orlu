@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
@@ -14,9 +14,9 @@ import type {GlobalState} from 'types/store';
 
 import PostUserProfile from './user_profile';
 
-jest.mock('@mattermost/client', () => ({
-    ...jest.requireActual('@mattermost/client'),
-    Client4: class MockClient4 extends jest.requireActual('@mattermost/client').Client4 {
+jest.mock('@orlu/client', () => ({
+    ...jest.requireActual('@orlu/client'),
+    Client4: class MockClient4 extends jest.requireActual('@orlu/client').Client4 {
         getUserCustomProfileAttributesValues = jest.fn();
     },
 }));

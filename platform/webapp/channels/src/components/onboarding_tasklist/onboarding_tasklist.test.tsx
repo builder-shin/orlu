@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import {OnboardingTaskCategory, OnboardingTaskList} from 'components/onboarding_tasks';
 
@@ -11,8 +11,8 @@ import {renderWithContext, screen} from 'tests/react_testing_utils';
 
 import OnBoardingTaskList from './onboarding_tasklist';
 
-jest.mock('mattermost-redux/actions/admin', () => ({
-    ...jest.requireActual('mattermost-redux/actions/admin'),
+jest.mock('@orlu/redux/actions/admin', () => ({
+    ...jest.requireActual('@orlu/redux/actions/admin'),
     getPrevTrialLicense: jest.fn(() => ({type: 'MOCK_GET_PREV_TRIAL_LICENSE'})),
 }));
 

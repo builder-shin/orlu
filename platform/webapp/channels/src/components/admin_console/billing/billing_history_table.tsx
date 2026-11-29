@@ -5,9 +5,9 @@ import React, {useState, useEffect} from 'react';
 import {FormattedDate, FormattedMessage, FormattedNumber} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import type {Invoice} from '@mattermost/types/cloud';
+import type {Invoice} from '@orlu/types/cloud';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {openModal} from 'actions/views/modals';
 

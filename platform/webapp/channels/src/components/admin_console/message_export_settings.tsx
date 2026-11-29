@@ -6,8 +6,8 @@ import type {MessageDescriptor, WrappedComponentProps} from 'react-intl';
 import {FormattedMessage, defineMessage, defineMessages, injectIntl} from 'react-intl';
 import {Link} from 'react-router-dom';
 
-import type {AdminConfig} from '@mattermost/types/config';
-import type {Job} from '@mattermost/types/jobs';
+import type {AdminConfig} from '@orlu/types/config';
+import type {Job} from '@orlu/types/jobs';
 
 import {JobTypes, exportFormats} from 'utils/constants';
 

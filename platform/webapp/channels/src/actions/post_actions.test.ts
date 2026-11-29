@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {FileInfo, FilesState} from '@mattermost/types/files';
-import type {Post} from '@mattermost/types/posts';
+import type {FileInfo, FilesState} from '@orlu/types/files';
+import type {Post} from '@orlu/types/posts';
 
-import {ChannelTypes, SearchTypes} from 'mattermost-redux/action_types';
-import * as PostActions from 'mattermost-redux/actions/posts';
-import {Posts} from 'mattermost-redux/constants';
+import {ChannelTypes, SearchTypes} from '@orlu/redux/action_types';
+import * as PostActions from '@orlu/redux/actions/posts';
+import {Posts} from '@orlu/redux/constants';
 
 import * as Actions from 'actions/post_actions';
 
@@ -19,7 +19,7 @@ import type {GlobalState} from 'types/store';
 
 import {sendDesktopNotification} from './notification_actions';
 
-jest.mock('mattermost-redux/actions/posts', () => ({
+jest.mock('@orlu/redux/actions/posts', () => ({
     removeReaction: (...args: any[]) => ({type: 'MOCK_REMOVE_REACTION', args}),
     addReaction: (...args: any[]) => ({type: 'MOCK_ADD_REACTION', args}),
     createPost: (...args: any[]) => ({type: 'MOCK_CREATE_POST', args}),
@@ -50,7 +50,7 @@ jest.mock('actions/storage', () => {
     };
 });
 
-jest.mock('@mattermost/shared/utils/user_agent', () => ({
+jest.mock('@orlu/shared/utils/user_agent', () => ({
     isDesktopApp: jest.fn().mockReturnValue(false),
 }));
 

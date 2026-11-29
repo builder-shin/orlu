@@ -4,9 +4,9 @@
 import React, {type JSX} from 'react';
 import {FormattedMessage, defineMessage} from 'react-intl';
 
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {Channel} from '@mattermost/types/channels';
-import type {Group} from '@mattermost/types/groups';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {Channel} from '@orlu/types/channels';
+import type {Group} from '@orlu/types/groups';
 
 import AddGroupsToChannelModal from 'components/add_groups_to_channel_modal';
 import ToggleModalButton from 'components/toggle_modal_button';

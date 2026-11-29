@@ -6,14 +6,14 @@ import {defineMessage, FormattedMessage} from 'react-intl';
 import type {WrappedComponentProps} from 'react-intl';
 import type {RouteComponentProps} from 'react-router-dom';
 
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {ClientConfig, ClientLicense} from '@mattermost/types/config';
-import type {Role} from '@mattermost/types/roles';
-import type {Scheme, SchemePatch} from '@mattermost/types/schemes';
-import type {Team} from '@mattermost/types/teams';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {ClientConfig, ClientLicense} from '@orlu/types/config';
+import type {Role} from '@orlu/types/roles';
+import type {Scheme, SchemePatch} from '@orlu/types/schemes';
+import type {Team} from '@orlu/types/teams';
 
-import GeneralConstants from 'mattermost-redux/constants/general';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import GeneralConstants from '@orlu/redux/constants/general';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import BlockableLink from 'components/admin_console/blockable_link';
 import FormError from 'components/form_error';

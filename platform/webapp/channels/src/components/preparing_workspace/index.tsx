@@ -5,8 +5,8 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {checkIfTeamExists, createTeam, updateTeam} from 'mattermost-redux/actions/teams';
-import {getProfiles} from 'mattermost-redux/actions/users';
+import {checkIfTeamExists, createTeam, updateTeam} from '@orlu/redux/actions/teams';
+import {getProfiles} from '@orlu/redux/actions/users';
 
 import PreparingWorkspace from './preparing_workspace';
 

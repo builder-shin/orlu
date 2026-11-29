@@ -5,10 +5,10 @@ import React, {useCallback, useRef} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import styled from 'styled-components';
 
-import {ChevronDownIcon} from '@mattermost/compass-icons/components';
-import type {ChannelBookmark} from '@mattermost/types/channel_bookmarks';
-import type {Emoji} from '@mattermost/types/emojis';
-import type {FileInfo} from '@mattermost/types/files';
+import {ChevronDownIcon} from '@orlu/compass-icons/components';
+import type {ChannelBookmark} from '@orlu/types/channel_bookmarks';
+import type {Emoji} from '@orlu/types/emojis';
+import type {FileInfo} from '@orlu/types/files';
 
 import useEmojiPicker from 'components/emoji_picker/use_emoji_picker';
 import Input from 'components/widgets/inputs/input/input';

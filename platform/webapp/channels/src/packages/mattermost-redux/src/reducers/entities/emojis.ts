@@ -3,12 +3,12 @@
 
 import {combineReducers} from 'redux';
 
-import type {CustomEmoji} from '@mattermost/types/emojis';
-import type {Post} from '@mattermost/types/posts';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import type {CustomEmoji} from '@orlu/types/emojis';
+import type {Post} from '@orlu/types/posts';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {EmojiTypes, PostTypes, UserTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {EmojiTypes, PostTypes, UserTypes} from '@orlu/redux/action_types';
 
 export function customEmoji(state: IDMappedObjects<CustomEmoji> = {}, action: MMReduxAction): IDMappedObjects<CustomEmoji> {
     switch (action.type) {

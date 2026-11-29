@@ -5,8 +5,8 @@ import React, {useCallback, useState} from 'react';
 import {Modal} from 'react-bootstrap';
 import {FormattedMessage} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {UserProfile} from '@mattermost/types/users';
+import {Button} from '@orlu/shared/components/button';
+import type {UserProfile} from '@orlu/types/users';
 
 import GroupsUsers from './group/group_users';
 

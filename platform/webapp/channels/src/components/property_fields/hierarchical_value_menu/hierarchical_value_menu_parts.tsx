@@ -7,8 +7,8 @@ import type {ReactNode} from 'react';
 import type {MessageDescriptor} from 'react-intl';
 import {defineMessages, useIntl} from 'react-intl';
 
-import {AlertOutlineIcon} from '@mattermost/compass-icons/components';
-import {Button} from '@mattermost/shared/components/button';
+import {AlertOutlineIcon} from '@orlu/compass-icons/components';
+import {Button} from '@orlu/shared/components/button';
 
 import AttributeChip, {AttributeChipRemoveButton} from 'components/channel_attributes/attribute_chip';
 import Input from 'components/widgets/inputs/input/input';

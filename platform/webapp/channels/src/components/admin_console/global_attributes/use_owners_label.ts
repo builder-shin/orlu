@@ -3,8 +3,8 @@
 
 import {defineMessages, useIntl} from 'react-intl';
 
-import type {PropertyField} from '@mattermost/types/properties';
-import type {PropertyFieldOwner} from '@mattermost/types/properties_user';
+import type {PropertyField} from '@orlu/types/properties';
+import type {PropertyFieldOwner} from '@orlu/types/properties_user';
 
 export const NO_OWNERS: PropertyFieldOwner[] = [];
 

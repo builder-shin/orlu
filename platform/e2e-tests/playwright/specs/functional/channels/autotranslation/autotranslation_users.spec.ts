@@ -11,7 +11,7 @@ import {
     expect,
     test,
     setMockSourceLanguage,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 // Autotranslation tests involve real UI interactions with plugin state and can run
 // longer than the default 60 s in loaded CI.  Set per-test timeout to 2 minutes.

@@ -5,11 +5,11 @@ import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 import type {RouteComponentProps} from 'react-router';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {TermsOfService as ReduxTermsOfService} from '@mattermost/types/terms_of_service';
+import {Button} from '@orlu/shared/components/button';
+import type {TermsOfService as ReduxTermsOfService} from '@orlu/types/terms_of_service';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {memoizeResult} from 'mattermost-redux/utils/helpers';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {memoizeResult} from '@orlu/redux/utils/helpers';
 
 import * as GlobalActions from 'actions/global_actions';
 

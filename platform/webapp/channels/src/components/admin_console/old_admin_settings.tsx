@@ -4,9 +4,9 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {AdminConfig, EnvironmentConfig} from '@mattermost/types/config';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {AdminConfig, EnvironmentConfig} from '@orlu/types/config';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import FormError from 'components/form_error';
 import SaveButton from 'components/save_button';

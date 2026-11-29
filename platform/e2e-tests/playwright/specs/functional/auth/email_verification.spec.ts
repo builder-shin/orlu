@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, extractEmailLink, getRecentEmail, test} from '@mattermost/playwright-lib';
+import {expect, extractEmailLink, getRecentEmail, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify a user created while verification was off must verify after it is turned on.

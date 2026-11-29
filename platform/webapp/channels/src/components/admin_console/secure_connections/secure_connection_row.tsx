@@ -6,9 +6,9 @@ import {FormattedMessage, useIntl} from 'react-intl';
 import {Link, useHistory} from 'react-router-dom';
 import styled from 'styled-components';
 
-import {DotsHorizontalIcon, CodeTagsIcon, PencilOutlineIcon, TrashCanOutlineIcon} from '@mattermost/compass-icons/components';
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {RemoteCluster} from '@mattermost/types/remote_clusters';
+import {DotsHorizontalIcon, CodeTagsIcon, PencilOutlineIcon, TrashCanOutlineIcon} from '@orlu/compass-icons/components';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {RemoteCluster} from '@orlu/types/remote_clusters';
 
 import * as Menu from 'components/menu';
 

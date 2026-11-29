@@ -4,8 +4,8 @@
 import {fireEvent, screen} from '@testing-library/react';
 import React from 'react';
 
-import type {AdminConfig} from '@mattermost/types/config';
-import type {Job} from '@mattermost/types/jobs';
+import type {AdminConfig} from '@orlu/types/config';
+import type {Job} from '@orlu/types/jobs';
 
 import MessageExportSettingsDefault, {MessageExportSettings} from 'components/admin_console/message_export_settings';
 

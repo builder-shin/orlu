@@ -7,17 +7,17 @@ import type {MouseEvent, KeyboardEvent} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
-import {PostPriority} from '@mattermost/types/posts';
-import type {UserThread} from '@mattermost/types/threads';
+import type {Channel} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
+import {PostPriority} from '@orlu/types/posts';
+import type {UserThread} from '@orlu/types/threads';
 
-import {getChannel as fetchChannel} from 'mattermost-redux/actions/channels';
-import {markLastPostInThreadAsUnread, updateThreadRead} from 'mattermost-redux/actions/threads';
-import {getMissingProfilesByIds} from 'mattermost-redux/actions/users';
-import {Posts} from 'mattermost-redux/constants';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import {ensureString} from 'mattermost-redux/utils/post_utils';
+import {getChannel as fetchChannel} from '@orlu/redux/actions/channels';
+import {markLastPostInThreadAsUnread, updateThreadRead} from '@orlu/redux/actions/threads';
+import {getMissingProfilesByIds} from '@orlu/redux/actions/users';
+import {Posts} from '@orlu/redux/constants';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
+import {ensureString} from '@orlu/redux/utils/post_utils';
 
 import {manuallyMarkThreadAsUnread} from 'actions/views/threads';
 

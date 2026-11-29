@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import {Permissions} from 'mattermost-redux/constants';
+import {Permissions} from '@orlu/redux/constants';
 
 import type {GlobalState} from 'types/store';
 

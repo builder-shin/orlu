@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {Client4} from 'mattermost-redux/client';
-import {Posts, Preferences} from 'mattermost-redux/constants';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {Client4} from '@orlu/redux/client';
+import {Posts, Preferences} from '@orlu/redux/constants';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import {setGlobalItem} from 'actions/storage';
 
@@ -14,8 +14,8 @@ import type {PostDraft} from 'types/store/draft';
 
 import {removeDraft, setGlobalDraftSource, updateDraft} from './drafts';
 
-jest.mock('mattermost-redux/client', () => {
-    const original = jest.requireActual('mattermost-redux/client');
+jest.mock('@orlu/redux/client', () => {
+    const original = jest.requireActual('@orlu/redux/client');
 
     return {
         ...original,

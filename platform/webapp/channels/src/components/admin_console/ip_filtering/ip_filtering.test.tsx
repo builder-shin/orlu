@@ -6,10 +6,10 @@ import {IntlProvider} from 'react-intl';
 import {Provider} from 'react-redux';
 import {BrowserRouter as Router} from 'react-router-dom';
 
-import type {Installation} from '@mattermost/types/cloud';
-import type {AllowedIPRange, FetchIPResponse} from '@mattermost/types/config';
+import type {Installation} from '@orlu/types/cloud';
+import type {AllowedIPRange, FetchIPResponse} from '@orlu/types/config';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import configureStore from 'store';
 
@@ -19,7 +19,7 @@ import {fireEvent, render, screen, userEvent, waitFor} from 'tests/react_testing
 
 import IPFiltering from './index';
 
-jest.mock('mattermost-redux/client');
+jest.mock('@orlu/redux/client');
 
 describe('IPFiltering', () => {
     const ipFilters = [

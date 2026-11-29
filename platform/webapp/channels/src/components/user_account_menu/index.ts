@@ -6,11 +6,11 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {Client4} from 'mattermost-redux/client';
-import {Preferences} from 'mattermost-redux/constants';
-import {get} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentTimezone} from 'mattermost-redux/selectors/entities/timezone';
-import {getCurrentUser, getStatusForUserId} from 'mattermost-redux/selectors/entities/users';
+import {Client4} from '@orlu/redux/client';
+import {Preferences} from '@orlu/redux/constants';
+import {get} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentTimezone} from '@orlu/redux/selectors/entities/timezone';
+import {getCurrentUser, getStatusForUserId} from '@orlu/redux/selectors/entities/users';
 
 import {openModal} from 'actions/views/modals';
 import {makeGetCustomStatus, isCustomStatusExpired, isCustomStatusEnabled} from 'selectors/views/custom_status';

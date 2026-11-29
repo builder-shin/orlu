@@ -5,9 +5,9 @@ import classNames from 'classnames';
 import React, {useState, useMemo, useCallback} from 'react';
 import {useIntl} from 'react-intl';
 
-import {CheckIcon, ChevronDownIcon, CloseIcon} from '@mattermost/compass-icons/components';
-import type {PropertyFieldOption} from '@mattermost/types/properties';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import {CheckIcon, ChevronDownIcon, CloseIcon} from '@orlu/compass-icons/components';
+import type {PropertyFieldOption} from '@orlu/types/properties';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import * as Menu from 'components/menu';
 

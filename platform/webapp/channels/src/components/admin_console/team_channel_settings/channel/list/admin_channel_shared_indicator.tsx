@@ -4,8 +4,8 @@
 import React, {useEffect} from 'react';
 import {shallowEqual, useDispatch, useSelector} from 'react-redux';
 
-import {fetchChannelRemotes} from 'mattermost-redux/actions/shared_channels';
-import {getRemoteNamesForChannel} from 'mattermost-redux/selectors/entities/shared_channels';
+import {fetchChannelRemotes} from '@orlu/redux/actions/shared_channels';
+import {getRemoteNamesForChannel} from '@orlu/redux/selectors/entities/shared_channels';
 
 import SharedChannelIndicator from 'components/shared_channel_indicator';
 

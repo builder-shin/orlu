@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {PlaywrightExtended, SystemConsolePage} from '@mattermost/playwright-lib';
-import {expect, test} from '@mattermost/playwright-lib';
+import type {PlaywrightExtended, SystemConsolePage} from '@orlu/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 test(
     'MM-63378 System Manager without team access permissions cannot view team details',

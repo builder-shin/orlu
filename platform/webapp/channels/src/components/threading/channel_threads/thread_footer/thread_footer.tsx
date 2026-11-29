@@ -5,17 +5,17 @@ import React, {memo, useCallback, useEffect, useMemo} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {Post} from '@mattermost/types/posts';
-import type {UserThread} from '@mattermost/types/threads';
-import {threadIsSynthetic} from '@mattermost/types/threads';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {Post} from '@orlu/types/posts';
+import type {UserThread} from '@orlu/types/threads';
+import {threadIsSynthetic} from '@orlu/types/threads';
 
-import {setThreadFollow, getThread as fetchThread} from 'mattermost-redux/actions/threads';
-import {Posts} from 'mattermost-redux/constants';
-import {getPost} from 'mattermost-redux/selectors/entities/posts';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {makeGetThreadOrSynthetic} from 'mattermost-redux/selectors/entities/threads';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {setThreadFollow, getThread as fetchThread} from '@orlu/redux/actions/threads';
+import {Posts} from '@orlu/redux/constants';
+import {getPost} from '@orlu/redux/selectors/entities/posts';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {makeGetThreadOrSynthetic} from '@orlu/redux/selectors/entities/threads';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {selectPost} from 'actions/views/rhs';
 

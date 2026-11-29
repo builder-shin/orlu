@@ -4,18 +4,18 @@
 import {useEffect, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {PropertyField} from '@mattermost/types/properties';
-import type {GlobalState} from '@mattermost/types/store';
+import type {PropertyField} from '@orlu/types/properties';
+import type {GlobalState} from '@orlu/types/store';
 
-import {fetchPropertyFields} from 'mattermost-redux/actions/properties';
+import {fetchPropertyFields} from '@orlu/redux/actions/properties';
 import {
     ACCESS_CONTROL_PROPERTY_GROUP,
     CHANNEL_OBJECT_TYPE,
     SYSTEM_TARGET_ID,
     SYSTEM_TARGET_TYPE,
-} from 'mattermost-redux/constants/properties';
-import {getFeatureFlagValue, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getChannelAttributeFields} from 'mattermost-redux/selectors/entities/properties';
+} from '@orlu/redux/constants/properties';
+import {getFeatureFlagValue, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getChannelAttributeFields} from '@orlu/redux/selectors/entities/properties';
 
 import {isMinimumEnterpriseAdvancedLicense} from 'utils/license_utils';
 

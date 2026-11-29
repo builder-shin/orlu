@@ -4,11 +4,11 @@
 import type {MovementMode, DropResult} from '@hello-pangea/dnd';
 import React from 'react';
 
-import {CategorySorting} from '@mattermost/types/channel_categories';
-import type {ChannelType} from '@mattermost/types/channels';
-import type {TeamType} from '@mattermost/types/teams';
+import {CategorySorting} from '@orlu/types/channel_categories';
+import type {ChannelType} from '@orlu/types/channels';
+import type {TeamType} from '@orlu/types/teams';
 
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
 
 import {act, renderWithContext, screen} from 'tests/react_testing_utils';
 import {DraggingStates, DraggingStateTypes} from 'utils/constants';

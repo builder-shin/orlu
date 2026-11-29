@@ -1,5 +1,5 @@
 {
-  "name": "@mattermost/webapp",
+  "name": "@orlu/webapp",
   "private": true,
   "engines": {
     "node": "24.11.1",
@@ -24,7 +24,7 @@
     "check-external-links": "node scripts/check-external-links.mjs"
   },
   "dependencies": {
-    "@mattermost/compass-icons": "0.1.63",
+    "@orlu/compass-icons": "0.1.63",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-intl": "7.1.14",
@@ -107,6 +107,8 @@
     "platform/eslint-plugin",
     "platform/mattermost-redux",
     "platform/shared",
-    "platform/types"
+    "platform/types",
+    "vendor/compass-icons",
+    "vendor/compass-ui"
   ]
 }

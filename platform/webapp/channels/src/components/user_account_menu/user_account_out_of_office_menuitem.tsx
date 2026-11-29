@@ -5,10 +5,10 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {CancelIcon, CheckIcon} from '@mattermost/compass-icons/components';
-import type {UserProfile} from '@mattermost/types/users';
+import {CancelIcon, CheckIcon} from '@orlu/compass-icons/components';
+import type {UserProfile} from '@orlu/types/users';
 
-import {setStatus} from 'mattermost-redux/actions/users';
+import {setStatus} from '@orlu/redux/actions/users';
 
 import {openModal} from 'actions/views/modals';
 

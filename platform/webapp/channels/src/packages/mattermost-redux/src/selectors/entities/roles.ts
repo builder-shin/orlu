@@ -1,23 +1,23 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {GroupMembership, GroupPermissions} from '@mattermost/types/groups';
-import type {Role} from '@mattermost/types/roles';
-import type {GlobalState} from '@mattermost/types/store';
+import type {GroupMembership, GroupPermissions} from '@orlu/types/groups';
+import type {Role} from '@orlu/types/roles';
+import type {GlobalState} from '@orlu/types/store';
 
-import {General, Permissions} from 'mattermost-redux/constants';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getCurrentChannelId, getCurrentUserId} from 'mattermost-redux/selectors/entities/common';
-import type {PermissionsOptions} from 'mattermost-redux/selectors/entities/roles_helpers';
+import {General, Permissions} from '@orlu/redux/constants';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getCurrentChannelId, getCurrentUserId} from '@orlu/redux/selectors/entities/common';
+import type {PermissionsOptions} from '@orlu/redux/selectors/entities/roles_helpers';
 import {
     getMySystemPermissions as getMySystemPermissionsInternal,
     getMySystemRoles as getMySystemRolesInternal,
     getPermissionsForRoles,
     getRoles as getRolesInternal,
     haveISystemPermission as haveISystemPermissionInternal,
-} from 'mattermost-redux/selectors/entities/roles_helpers';
-import {getTeamMemberships, getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {isSyncableSource} from 'mattermost-redux/utils/group_utils';
+} from '@orlu/redux/selectors/entities/roles_helpers';
+import {getTeamMemberships, getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {isSyncableSource} from '@orlu/redux/utils/group_utils';
 
 // Re-define these types to ensure that these are typed correctly when mattermost-redux is published
 export const getMySystemPermissions: (state: GlobalState) => Set<string> = getMySystemPermissionsInternal;

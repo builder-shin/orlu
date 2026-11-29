@@ -10,7 +10,7 @@
  * AT-SC-07: Target languages multi-select is visible and usable.
  */
 
-import {expect, test, hasAutotranslationLicense} from '@mattermost/playwright-lib';
+import {expect, test, hasAutotranslationLicense} from '@orlu/playwright-lib';
 
 test.describe('System Console - Autotranslation (Localization)', () => {
     test(

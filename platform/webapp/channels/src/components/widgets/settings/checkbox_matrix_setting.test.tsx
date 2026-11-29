@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {MatrixConfig} from '@mattermost/types/apps';
+import type {MatrixConfig} from '@orlu/types/apps';
 
 import {render, screen, userEvent} from 'tests/react_testing_utils';
 

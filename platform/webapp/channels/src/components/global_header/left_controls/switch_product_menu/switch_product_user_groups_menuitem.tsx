@@ -5,11 +5,11 @@ import React from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {AccountMultipleOutlineIcon} from '@mattermost/compass-icons/components';
+import {AccountMultipleOutlineIcon} from '@orlu/compass-icons/components';
 
-import {getSubscriptionProduct} from 'mattermost-redux/selectors/entities/cloud';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {isCustomGroupsEnabled} from 'mattermost-redux/selectors/entities/preferences';
+import {getSubscriptionProduct} from '@orlu/redux/selectors/entities/cloud';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {isCustomGroupsEnabled} from '@orlu/redux/selectors/entities/preferences';
 
 import {openModal} from 'actions/views/modals';
 

@@ -9,7 +9,7 @@
 
 // Group: @channels @enterprise @ldap
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
 import ldapUsers from '@/fixtures/ldap_users.json';
 import * as TIMEOUTS from '@/fixtures/timeouts';

@@ -4,8 +4,8 @@
 import React from 'react';
 import {useSelector} from 'react-redux';
 
-import {isCurrentLicenseCloud} from 'mattermost-redux/selectors/entities/cloud';
-import {isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
+import {isCurrentLicenseCloud} from '@orlu/redux/selectors/entities/cloud';
+import {isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
 
 import AdminCloudEffects from './admin_cloud_effects';
 

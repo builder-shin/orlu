@@ -4,9 +4,9 @@
 import React from 'react';
 import type {ComponentProps} from 'react';
 
-import {isChrome, isFirefox} from '@mattermost/shared/utils/user_agent';
-import type {ChannelType} from '@mattermost/types/channels';
-import type {TeamType} from '@mattermost/types/teams';
+import {isChrome, isFirefox} from '@orlu/shared/utils/user_agent';
+import type {ChannelType} from '@orlu/types/channels';
+import type {TeamType} from '@orlu/types/teams';
 
 import UnreadsStatusHandler, {UnreadsStatusHandlerClass} from 'components/unreads_status_handler/unreads_status_handler';
 
@@ -16,8 +16,8 @@ import {TestHelper} from 'utils/test_helper';
 
 type Props = ComponentProps<typeof UnreadsStatusHandlerClass>;
 
-jest.mock('@mattermost/shared/utils/user_agent', () => {
-    const original = jest.requireActual('@mattermost/shared/utils/user_agent');
+jest.mock('@orlu/shared/utils/user_agent', () => {
+    const original = jest.requireActual('@orlu/shared/utils/user_agent');
     return {
         ...original,
         isFirefox: jest.fn().mockReturnValue(true),

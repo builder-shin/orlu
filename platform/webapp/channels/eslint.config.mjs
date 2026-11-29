@@ -5,7 +5,7 @@ import {defineConfig, globalIgnores} from 'eslint/config';
 import formatjsPlugin from 'eslint-plugin-formatjs';
 import noOnlyTestsPlugin from 'eslint-plugin-no-only-tests';
 
-import eslintPlugin from '@mattermost/eslint-plugin';
+import eslintPlugin from '@orlu/eslint-plugin';
 
 export default defineConfig([
     ...eslintPlugin.configs.react,
@@ -65,7 +65,7 @@ export default defineConfig([
                 'error',
                 {
                     paths: [{
-                        name: 'mattermost-redux/types/actions',
+                        name: '@orlu/redux/types/actions',
                         importNames: ['DispatchFunc', 'GetStateFunc', 'ActionFunc', 'ActionFuncAsync', 'ThunkActionFunc'],
                         message: 'Use the web app version of it from types/store',
                     }, {
@@ -73,7 +73,7 @@ export default defineConfig([
                         message: 'en.json is not shipped. English renders from the defaultMessage at each call site, so importing it only duplicates every English string in the bundle.',
                     }],
                     patterns: [{
-                        group: ['@mattermost/client/src/*', '@mattermost/components/src/*', '@mattermost/types/src/*'],
+                        group: ['@orlu/client/src/*', '@orlu/components/src/*', '@orlu/types/src/*'],
                         message: "Don't include the src folder when importing from packages in webapp/platform",
                     }],
                 },

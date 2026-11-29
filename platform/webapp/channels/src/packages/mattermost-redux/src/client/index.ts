@@ -5,7 +5,7 @@ import {
     Client4 as ClientClass4,
     DEFAULT_LIMIT_AFTER,
     DEFAULT_LIMIT_BEFORE,
-} from '@mattermost/client';
+} from '@orlu/client';
 
 const Client4 = new ClientClass4();
 

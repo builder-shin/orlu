@@ -4,26 +4,26 @@
 import {randomUUID} from 'crypto';
 import nock from 'nock';
 
-import {Client4} from '@mattermost/client';
-import type {Bot} from '@mattermost/types/bots';
-import type {Channel, ChannelNotifyProps, ChannelMembership} from '@mattermost/types/channels';
-import type {SystemEmoji, CustomEmoji} from '@mattermost/types/emojis';
-import type {FileInfo} from '@mattermost/types/files';
-import type {Group} from '@mattermost/types/groups';
-import type {Command, DialogElement, OAuthApp} from '@mattermost/types/integrations';
-import type {Post, PostMetadata} from '@mattermost/types/posts';
-import type {Reaction} from '@mattermost/types/reactions';
-import type {Role} from '@mattermost/types/roles';
-import type {Scheme} from '@mattermost/types/schemes';
-import type {Team, TeamMembership} from '@mattermost/types/teams';
-import type {UserThread} from '@mattermost/types/threads';
-import type {UserProfile, UserNotifyProps} from '@mattermost/types/users';
+import {Client4} from '@orlu/client';
+import type {Bot} from '@orlu/types/bots';
+import type {Channel, ChannelNotifyProps, ChannelMembership} from '@orlu/types/channels';
+import type {SystemEmoji, CustomEmoji} from '@orlu/types/emojis';
+import type {FileInfo} from '@orlu/types/files';
+import type {Group} from '@orlu/types/groups';
+import type {Command, DialogElement, OAuthApp} from '@orlu/types/integrations';
+import type {Post, PostMetadata} from '@orlu/types/posts';
+import type {Reaction} from '@orlu/types/reactions';
+import type {Role} from '@orlu/types/roles';
+import type {Scheme} from '@orlu/types/schemes';
+import type {Team, TeamMembership} from '@orlu/types/teams';
+import type {UserThread} from '@orlu/types/threads';
+import type {UserProfile, UserNotifyProps} from '@orlu/types/users';
 
 export const DEFAULT_SERVER = 'http://localhost:8065';
 const PASSWORD = 'password1';
 
-import General from 'mattermost-redux/constants/general';
-import {generateId} from 'mattermost-redux/utils/helpers';
+import General from '@orlu/redux/constants/general';
+import {generateId} from '@orlu/redux/utils/helpers';
 
 const {DEFAULT_LOCALE} = General;
 

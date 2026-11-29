@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {ClientLicense, ClientConfig} from '@mattermost/types/config';
+import type {ClientLicense, ClientConfig} from '@orlu/types/config';
 
 import withGetCloudSubscription from 'components/common/hocs/cloud/with_get_cloud_subscription';
 

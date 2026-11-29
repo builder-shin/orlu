@@ -5,9 +5,9 @@ import React, {useState} from 'react';
 import {Modal} from 'react-bootstrap';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {InformationOutlineIcon} from '@mattermost/compass-icons/components';
-import {Button} from '@mattermost/shared/components/button';
-import type {AllowedIPRange} from '@mattermost/types/config';
+import {InformationOutlineIcon} from '@orlu/compass-icons/components';
+import {Button} from '@orlu/shared/components/button';
+import type {AllowedIPRange} from '@orlu/types/config';
 
 import type {CustomMessageInputType} from 'components/widgets/inputs/input/input';
 import Input from 'components/widgets/inputs/input/input';

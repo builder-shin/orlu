@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {Bot} from '@mattermost/types/bots';
+import type {Bot} from '@orlu/types/bots';
 
 import {renderWithContext, screen, userEvent, waitFor, within} from 'tests/react_testing_utils';
 import {getHistory} from 'utils/browser_history';

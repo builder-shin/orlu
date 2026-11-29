@@ -9,9 +9,9 @@ const config = {
     testPathIgnorePatterns: ['/node_modules/', '/.rollup.cache/', '/dist/'],
     clearMocks: true,
     moduleNameMapper: {
-        '^@mattermost/(components)$': '<rootDir>/../platform/$1/src',
-        '^@mattermost/(client)$': '<rootDir>/../platform/$1/src',
-        '^@mattermost/(types)/(.*)$': '<rootDir>/../platform/$1/src/$2',
+        '^@orlu/(components)$': '<rootDir>/../platform/$1/src',
+        '^@orlu/(client)$': '<rootDir>/../platform/$1/src',
+        '^@orlu/(types)/(.*)$': '<rootDir>/../platform/$1/src/$2',
         '^.+\\.(css|scss)$': 'identity-obj-proxy',
     },
     moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx'],

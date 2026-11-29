@@ -13,13 +13,13 @@ import {
     GlobeIcon,
     LockOutlineIcon,
     MessageTextOutlineIcon,
-} from '@mattermost/compass-icons/components';
-import type {Channel} from '@mattermost/types/channels';
+} from '@orlu/compass-icons/components';
+import type {Channel} from '@orlu/types/channels';
 
-import {getDirectTeammate} from 'mattermost-redux/selectors/entities/channels';
-import {getMyTeams, getTeam} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId, getStatusForUserId, getUser} from 'mattermost-redux/selectors/entities/users';
-import {isGuest} from 'mattermost-redux/utils/user_utils';
+import {getDirectTeammate} from '@orlu/redux/selectors/entities/channels';
+import {getMyTeams, getTeam} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId, getStatusForUserId, getUser} from '@orlu/redux/selectors/entities/users';
+import {isGuest} from '@orlu/redux/utils/user_utils';
 
 import CustomStatusEmoji from 'components/custom_status/custom_status_emoji';
 import ProfilePicture from 'components/profile_picture';

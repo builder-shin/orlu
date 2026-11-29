@@ -6,15 +6,15 @@ import React, {useCallback, useEffect, useId, useState} from 'react';
 import {defineMessage, FormattedMessage} from 'react-intl';
 import type {MessageDescriptor} from 'react-intl';
 
-import {BellOffOutlineIcon} from '@mattermost/compass-icons/components';
-import type {HealthFinding, HealthFindingFilter, HealthFindingList} from '@mattermost/types/health';
+import {BellOffOutlineIcon} from '@orlu/compass-icons/components';
+import type {HealthFinding, HealthFindingFilter, HealthFindingList} from '@orlu/types/health';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 import {
     countHealthFindingsByTab,
     filterHealthFindingsByTab,
-} from 'mattermost-redux/utils/health_utils';
-import type {HealthFindingTab} from 'mattermost-redux/utils/health_utils';
+} from '@orlu/redux/utils/health_utils';
+import type {HealthFindingTab} from '@orlu/redux/utils/health_utils';
 
 import AlertBanner from 'components/alert_banner';
 import AdminHeader from 'components/widgets/admin_console/admin_header';

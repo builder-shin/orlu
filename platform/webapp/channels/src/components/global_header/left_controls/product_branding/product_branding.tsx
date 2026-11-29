@@ -4,7 +4,7 @@
 import React from 'react';
 import {useSelector} from 'react-redux';
 
-import {isFreeEdition as isFreeEditionSelector} from 'mattermost-redux/selectors/entities/general';
+import {isFreeEdition as isFreeEditionSelector} from '@orlu/redux/selectors/entities/general';
 
 import ProductBrandingFreeEdition from './product_branding_free_edition';
 import ProductBrandingLicensedEdition from './product_branding_licensed_edition';

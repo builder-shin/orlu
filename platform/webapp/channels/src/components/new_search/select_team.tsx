@@ -6,10 +6,10 @@ import React from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {CheckIcon, ChevronDownIcon, MagnifyIcon as SearchIcon} from '@mattermost/compass-icons/components';
+import {CheckIcon, ChevronDownIcon, MagnifyIcon as SearchIcon} from '@orlu/compass-icons/components';
 
-import {get} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentTeamId, getMyTeams} from 'mattermost-redux/selectors/entities/teams';
+import {get} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentTeamId, getMyTeams} from '@orlu/redux/selectors/entities/teams';
 
 import {getCurrentLocale} from 'selectors/i18n';
 

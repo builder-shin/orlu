@@ -3,9 +3,9 @@
 
 import {act} from '@testing-library/react';
 
-import type {RemoteClusterPatch} from '@mattermost/types/remote_clusters';
+import type {RemoteClusterPatch} from '@orlu/types/remote_clusters';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {renderHookWithContext} from 'tests/react_testing_utils';
 import {ModalIdentifiers} from 'utils/constants';

@@ -5,10 +5,10 @@ import React, {useState} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {Button} from '@mattermost/shared/components/button';
+import {Button} from '@orlu/shared/components/button';
 
-import {revokeSessionsForAllUsers} from 'mattermost-redux/actions/users';
-import {Permissions} from 'mattermost-redux/constants';
+import {revokeSessionsForAllUsers} from '@orlu/redux/actions/users';
+import {Permissions} from '@orlu/redux/constants';
 
 import {emitUserLoggedOutEvent} from 'actions/global_actions';
 

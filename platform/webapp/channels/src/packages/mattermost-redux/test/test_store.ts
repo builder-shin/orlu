@@ -3,10 +3,10 @@
 
 import type {AnyAction, Dispatch} from 'redux';
 
-import type {GlobalState} from '@mattermost/types/store';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {GlobalState} from '@orlu/types/store';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import configureStore from 'mattermost-redux/store';
+import configureStore from '@orlu/redux/store';
 
 export function makeInitialState<S extends GlobalState = GlobalState>(preloadedState?: DeepPartial<S>) {
     return testConfigureStore(preloadedState).getState();

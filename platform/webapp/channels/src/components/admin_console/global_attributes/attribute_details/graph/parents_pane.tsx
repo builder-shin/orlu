@@ -3,7 +3,7 @@
 
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 
-import type {PropertyFieldOption} from '@mattermost/types/properties';
+import type {PropertyFieldOption} from '@orlu/types/properties';
 
 import {buildSuggestions, enabledSuggestionNames} from './edge_candidates';
 import {EdgeList} from './edge_list';

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, koreanTestPhrase, test, typeHangulWithIme} from '@mattermost/playwright-lib';
+import {expect, koreanTestPhrase, test, typeHangulWithIme} from '@orlu/playwright-lib';
 
 test('Search box handles Korean IME correctly', async ({pw, browserName}) => {
     test.skip(browserName !== 'chromium', 'The API used to test this is only available in Chrome');

@@ -1,0 +1,2 @@
+"use strict";Object.defineProperties(exports,{__esModule:{value:!0},[Symbol.toStringTag]:{value:"Module"}});require('./AdminPanel.css');const e={"admin-panel":"_admin-panel_iwm08_2","admin-panel__collapse":"_admin-panel__collapse_iwm08_13","admin-panel__collapse--expanded":"_admin-panel__collapse--expanded_iwm08_18","admin-panel__collapse-inner":"_admin-panel__collapse-inner_iwm08_21","admin-panel__body":"_admin-panel__body_iwm08_25"};exports.default=e;
+//# sourceMappingURL=AdminPanel.module.scss.cjs.map

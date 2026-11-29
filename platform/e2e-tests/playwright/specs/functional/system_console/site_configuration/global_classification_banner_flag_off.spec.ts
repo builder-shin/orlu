@@ -6,7 +6,7 @@
  * Kept apart from global_classification_banner.spec.ts: a spec file must request one feature flag combination.
  */
 
-import {expect, test, licenseTier} from '@mattermost/playwright-lib';
+import {expect, test, licenseTier} from '@orlu/playwright-lib';
 
 const TOP_BANNER_SELECTOR = '[data-testid="global-classification-banner-top"]';
 const BOTTOM_BANNER_SELECTOR = '[data-testid="global-classification-banner-bottom"]';

@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {Channel, ChannelType} from '@mattermost/types/channels';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel, ChannelType} from '@orlu/types/channels';
+import type {UserProfile} from '@orlu/types/users';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 import {Constants} from 'utils/constants';

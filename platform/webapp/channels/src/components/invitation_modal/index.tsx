@@ -6,18 +6,18 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import {searchChannels as reduxSearchChannels} from 'mattermost-redux/actions/channels';
-import {regenerateTeamInviteId} from 'mattermost-redux/actions/teams';
-import {getProfiles, searchProfiles as reduxSearchProfiles} from 'mattermost-redux/actions/users';
-import {Permissions} from 'mattermost-redux/constants';
-import {getCurrentChannel, getChannelsInCurrentTeam, getChannelsNameMapInCurrentTeam} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {haveIChannelPermission, haveICurrentTeamPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeam, getCurrentTeamId, getTeam} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
-import {isAdmin} from 'mattermost-redux/utils/user_utils';
+import {searchChannels as reduxSearchChannels} from '@orlu/redux/actions/channels';
+import {regenerateTeamInviteId} from '@orlu/redux/actions/teams';
+import {getProfiles, searchProfiles as reduxSearchProfiles} from '@orlu/redux/actions/users';
+import {Permissions} from '@orlu/redux/constants';
+import {getCurrentChannel, getChannelsInCurrentTeam, getChannelsNameMapInCurrentTeam} from '@orlu/redux/selectors/entities/channels';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {haveIChannelPermission, haveICurrentTeamPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeam, getCurrentTeamId, getTeam} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
+import {isAdmin} from '@orlu/redux/utils/user_utils';
 
 import {
     sendMembersInvites,

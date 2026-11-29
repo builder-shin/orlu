@@ -8,10 +8,10 @@ import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import styled from 'styled-components';
 
-import {MagnifyIcon} from '@mattermost/compass-icons/components';
-import type {Group} from '@mattermost/types/groups';
+import {MagnifyIcon} from '@orlu/compass-icons/components';
+import type {Group} from '@orlu/types/groups';
 
-import {searchProfiles} from 'mattermost-redux/actions/users';
+import {searchProfiles} from '@orlu/redux/actions/users';
 
 import {openModal} from 'actions/views/modals';
 import {setPopoverSearchTerm} from 'actions/views/search';

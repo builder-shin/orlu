@@ -5,10 +5,10 @@ import React from 'react';
 import type {JSX, KeyboardEvent, MouseEvent} from 'react';
 import {useIntl} from 'react-intl';
 
-import {PencilOutlineIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {PencilOutlineIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
-import {getDateForTimezone} from 'mattermost-redux/utils/timezone_utils';
+import {getDateForTimezone} from '@orlu/redux/utils/timezone_utils';
 
 import Constants from 'utils/constants';
 import {isSameDay, isWithinLastWeek, isYesterday} from 'utils/datetime';

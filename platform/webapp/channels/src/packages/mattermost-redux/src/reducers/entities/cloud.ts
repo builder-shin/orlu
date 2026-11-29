@@ -3,10 +3,10 @@
 
 import {combineReducers} from 'redux';
 
-import type {Product, Subscription, CloudCustomer, Invoice, Limits} from '@mattermost/types/cloud';
+import type {Product, Subscription, CloudCustomer, Invoice, Limits} from '@orlu/types/cloud';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {CloudTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {CloudTypes} from '@orlu/redux/action_types';
 
 export function subscription(state: Subscription | null = null, action: MMReduxAction) {
     switch (action.type) {

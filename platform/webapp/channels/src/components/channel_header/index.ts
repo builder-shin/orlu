@@ -8,10 +8,10 @@ import type {Dispatch} from 'redux';
 
 import {
     updateChannelNotifyProps,
-} from 'mattermost-redux/actions/channels';
-import {getCustomEmojisInText} from 'mattermost-redux/actions/emojis';
-import {fetchChannelRemotes} from 'mattermost-redux/actions/shared_channels';
-import {General} from 'mattermost-redux/constants';
+} from '@orlu/redux/actions/channels';
+import {getCustomEmojisInText} from '@orlu/redux/actions/emojis';
+import {fetchChannelRemotes} from '@orlu/redux/actions/shared_channels';
+import {General} from '@orlu/redux/constants';
 import {
     canManageChannelJoinRequests,
     getCurrentChannel,
@@ -20,10 +20,10 @@ import {
     getCurrentChannelStats,
     isMyChannelAutotranslated,
     getPendingJoinRequestsCount,
-} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getRemoteNamesForChannel} from 'mattermost-redux/selectors/entities/shared_channels';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
+} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getRemoteNamesForChannel} from '@orlu/redux/selectors/entities/shared_channels';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
 import {
     displayLastActiveLabel,
     getCurrentUser,
@@ -31,8 +31,8 @@ import {
     getLastActivityForUserId,
     getUser,
     makeGetProfilesInChannel,
-} from 'mattermost-redux/selectors/entities/users';
-import {getUserIdFromChannelName} from 'mattermost-redux/utils/channel_utils';
+} from '@orlu/redux/selectors/entities/users';
+import {getUserIdFromChannelName} from '@orlu/redux/utils/channel_utils';
 
 import {
     showPinnedPosts,

@@ -4,12 +4,12 @@
 import React, {useEffect} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {supportsHierarchy} from '@mattermost/types/properties';
-import type {UserPropertyValueType} from '@mattermost/types/properties_user';
+import {supportsHierarchy} from '@orlu/types/properties';
+import type {UserPropertyValueType} from '@orlu/types/properties_user';
 
-import {getCustomProfileAttributeValues} from 'mattermost-redux/actions/users';
-import {getCustomProfileAttributes} from 'mattermost-redux/selectors/entities/general';
-import {getUser} from 'mattermost-redux/selectors/entities/users';
+import {getCustomProfileAttributeValues} from '@orlu/redux/actions/users';
+import {getCustomProfileAttributes} from '@orlu/redux/selectors/entities/general';
+import {getUser} from '@orlu/redux/selectors/entities/users';
 
 import {getUserPropertyFieldLabel} from 'utils/properties';
 

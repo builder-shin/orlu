@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ChannelCategoryType} from '@mattermost/types/channel_categories';
-import {CategorySorting} from '@mattermost/types/channel_categories';
-import type {GlobalState} from '@mattermost/types/store';
+import type {ChannelCategoryType} from '@orlu/types/channel_categories';
+import {CategorySorting} from '@orlu/types/channel_categories';
+import type {GlobalState} from '@orlu/types/store';
 
-import {General, Preferences} from 'mattermost-redux/constants';
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
-import {MarkUnread} from 'mattermost-redux/constants/channels';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {General, Preferences} from '@orlu/redux/constants';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
+import {MarkUnread} from '@orlu/redux/constants/channels';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import * as Selectors from './channel_categories';
 

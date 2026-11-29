@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 

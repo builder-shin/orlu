@@ -4,9 +4,9 @@
 import React from 'react';
 import {defineMessage, FormattedMessage} from 'react-intl';
 
-import type {Role} from '@mattermost/types/roles';
+import type {Role} from '@orlu/types/roles';
 
-import {memoizeResult} from 'mattermost-redux/utils/helpers';
+import {memoizeResult} from '@orlu/redux/utils/helpers';
 
 import AdminPanel from 'components/widgets/admin_console/admin_panel';
 

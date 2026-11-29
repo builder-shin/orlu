@@ -22,10 +22,10 @@
  * the same operator and value it started from.
  */
 
-import type {Client4} from '@mattermost/client';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Client4} from '@orlu/client';
+import type {UserProfile} from '@orlu/types/users';
 
-import {expect, getRandomId, test} from '@mattermost/playwright-lib';
+import {expect, getRandomId, test} from '@orlu/playwright-lib';
 
 import {
     createLinkedGraphHierarchy,

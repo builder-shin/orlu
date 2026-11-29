@@ -5,11 +5,11 @@ import React, {useCallback, useMemo} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import type {OnChangeValue} from 'react-select';
 
-import type {PropertyField, PropertyFieldOption} from '@mattermost/types/properties';
-import {isTextField, supportsHierarchy, supportsOptions} from '@mattermost/types/properties';
+import type {PropertyField, PropertyFieldOption} from '@orlu/types/properties';
+import {isTextField, supportsHierarchy, supportsOptions} from '@orlu/types/properties';
 
-import {PROPERTY_TEXT_VALUE_MAX_LENGTH} from 'mattermost-redux/constants/properties';
-import {getPropertyFieldLabel, isPropertyFieldRequired} from 'mattermost-redux/utils/property_utils';
+import {PROPERTY_TEXT_VALUE_MAX_LENGTH} from '@orlu/redux/constants/properties';
+import {getPropertyFieldLabel, isPropertyFieldRequired} from '@orlu/redux/utils/property_utils';
 
 import {ColorSwatch, LevelOptionLabel} from 'components/admin_console/classification_markings/classification_markings_styled';
 import DropdownInput from 'components/dropdown_input';

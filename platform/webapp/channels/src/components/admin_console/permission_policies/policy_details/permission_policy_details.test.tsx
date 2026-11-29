@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {AccessControlSettings} from '@mattermost/types/config';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {AccessControlSettings} from '@orlu/types/config';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import {useChannelAccessControlActions} from 'hooks/useChannelAccessControlActions';
 import {useEnabledSessionAttributeFields} from 'hooks/useEnabledSessionAttributeFields';

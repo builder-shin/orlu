@@ -5,19 +5,19 @@ import cloneDeep from 'lodash/cloneDeep';
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {AccessControlPolicy, AccessControlPolicyRule} from '@mattermost/types/access_control';
-import {getMembershipRule, buildRulesWithMembership, getAutoAddFromRules, autoAddModeForToggle} from '@mattermost/types/access_control';
-import type {Channel, ChannelModeration as ChannelPermissions, ChannelModerationPatch} from '@mattermost/types/channels';
-import {SyncableType} from '@mattermost/types/groups';
-import type {SyncablePatch, Group} from '@mattermost/types/groups';
-import type {JobTypeBase} from '@mattermost/types/jobs';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {Scheme} from '@mattermost/types/schemes';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {AccessControlPolicy, AccessControlPolicyRule} from '@orlu/types/access_control';
+import {getMembershipRule, buildRulesWithMembership, getAutoAddFromRules, autoAddModeForToggle} from '@orlu/types/access_control';
+import type {Channel, ChannelModeration as ChannelPermissions, ChannelModerationPatch} from '@orlu/types/channels';
+import {SyncableType} from '@orlu/types/groups';
+import type {SyncablePatch, Group} from '@orlu/types/groups';
+import type {JobTypeBase} from '@orlu/types/jobs';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {Scheme} from '@orlu/types/schemes';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Permissions} from 'mattermost-redux/constants';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {Permissions} from '@orlu/redux/constants';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import {excludeSessionAttributes} from 'components/admin_console/access_control/editors/shared';
 import BlockableLink from 'components/admin_console/blockable_link';

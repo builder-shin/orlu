@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 import type {Page} from '@playwright/test';
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import {duration, expect, type ChannelsPage, type PlaywrightExtended} from '@mattermost/playwright-lib';
+import {duration, expect, type ChannelsPage, type PlaywrightExtended} from '@orlu/playwright-lib';
 
 type DesktopNotificationLevel = 'all' | 'mention' | 'none';
 type NameFormat = 'username' | 'nickname_full_name' | 'full_name';

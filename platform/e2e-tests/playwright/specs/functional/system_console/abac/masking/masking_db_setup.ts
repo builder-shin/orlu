@@ -21,7 +21,7 @@
 
 import {Client} from 'pg';
 
-import {testConfig} from '@mattermost/playwright-lib';
+import {testConfig} from '@orlu/playwright-lib';
 
 async function runQuery<T = unknown>(sql: string, params: unknown[] = []): Promise<T[]> {
     const client = new Client({connectionString: testConfig.postgresUrl});

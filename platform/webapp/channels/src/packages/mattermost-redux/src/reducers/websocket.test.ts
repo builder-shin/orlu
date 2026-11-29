@@ -3,7 +3,7 @@
 
 import type {AnyAction} from 'redux';
 
-import {GeneralTypes} from 'mattermost-redux/action_types';
+import {GeneralTypes} from '@orlu/redux/action_types';
 
 import reducer from './websocket';
 

@@ -6,11 +6,11 @@ import {screen} from '@testing-library/react';
 import React from 'react';
 import type {ComponentProps} from 'react';
 
-import {CustomStatusDuration} from '@mattermost/types/users';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import {CustomStatusDuration} from '@orlu/types/users';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {Client4} from 'mattermost-redux/client';
-import {General, Permissions} from 'mattermost-redux/constants';
+import {Client4} from '@orlu/redux/client';
+import {General, Permissions} from '@orlu/redux/constants';
 
 import {act, renderWithContext} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
@@ -20,9 +20,9 @@ import type {GlobalState} from 'types/store';
 
 import ProfilePopover from './profile_popover';
 
-jest.mock('@mattermost/client', () => ({
-    ...jest.requireActual('@mattermost/client'),
-    Client4: class MockClient4 extends jest.requireActual('@mattermost/client').Client4 {
+jest.mock('@orlu/client', () => ({
+    ...jest.requireActual('@orlu/client'),
+    Client4: class MockClient4 extends jest.requireActual('@orlu/client').Client4 {
         getUserCustomProfileAttributesValues = jest.fn();
     },
 }));

@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {HealthFinding} from '@mattermost/types/health';
-import type {GlobalState} from '@mattermost/types/store';
+import type {HealthFinding} from '@orlu/types/health';
+import type {GlobalState} from '@orlu/types/store';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {compareHealthFindings, isHealthFindingMuted} from 'mattermost-redux/utils/health_utils';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {compareHealthFindings, isHealthFindingMuted} from '@orlu/redux/utils/health_utils';
 
 function getFindingsByFingerprint(state: GlobalState) {
     return state.entities.health.findings;

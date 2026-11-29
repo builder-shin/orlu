@@ -5,13 +5,13 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {addChannelMember} from 'mattermost-redux/actions/channels';
-import {removePost} from 'mattermost-redux/actions/posts';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getPost} from 'mattermost-redux/selectors/entities/posts';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {addChannelMember} from '@orlu/redux/actions/channels';
+import {removePost} from '@orlu/redux/actions/posts';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getPost} from '@orlu/redux/selectors/entities/posts';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
 
 import {isMembershipPolicyEnforced} from 'utils/channel_utils';
 

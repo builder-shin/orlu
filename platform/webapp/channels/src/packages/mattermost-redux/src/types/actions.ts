@@ -4,9 +4,9 @@
 import type {Action, Dispatch} from 'redux';
 import type {ThunkAction} from 'redux-thunk';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
 
 /**
  * These files extends Redux's Dispatch type and bindActionCreators function to support Thunk actions by default.

@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
 
 import {
     attributeToken,

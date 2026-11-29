@@ -3,8 +3,8 @@
 
 import nock from 'nock';
 
-import {logError, LogErrorBarMode, shouldShowErrorBar} from 'mattermost-redux/actions/errors';
-import {Client4} from 'mattermost-redux/client';
+import {logError, LogErrorBarMode, shouldShowErrorBar} from '@orlu/redux/actions/errors';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore, {makeInitialState} from '../../test/test_store';

@@ -5,12 +5,12 @@ import React from 'react';
 import type {ChangeEvent, ChangeEventHandler, JSX} from 'react';
 import {defineMessage, FormattedMessage} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {CustomEmoji} from '@mattermost/types/emojis';
+import {Button} from '@orlu/shared/components/button';
+import type {CustomEmoji} from '@orlu/types/emojis';
 
-import {deleteCustomEmoji} from 'mattermost-redux/actions/emojis';
-import {Emoji} from 'mattermost-redux/constants';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {deleteCustomEmoji} from '@orlu/redux/actions/emojis';
+import {Emoji} from '@orlu/redux/constants';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import EmojiListItem from 'components/emoji/emoji_list_item';
 import LoadingScreen from 'components/loading_screen';

@@ -3,9 +3,9 @@
 
 import {useEffect, useMemo, useState} from 'react';
 
-import {supportsHierarchy} from '@mattermost/types/properties';
+import {supportsHierarchy} from '@orlu/types/properties';
 
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
 
 import {asGraphFieldRef, asGraphValueIds} from 'components/property_fields/graph';
 import {assignmentFallbackLabels} from 'components/property_fields/graph/assignment_prefetch';

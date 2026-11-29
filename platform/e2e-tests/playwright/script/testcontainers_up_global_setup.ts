@@ -3,7 +3,7 @@
 
 import chalk from 'chalk';
 
-import {startStack, stopStack} from '@mattermost/playwright-lib';
+import {startStack, stopStack} from '@orlu/playwright-lib';
 
 // Deliberately skips baseGlobalSetup() (admin user bootstrap, sysadmin setup, plugin config):
 // `npm run testcontainers:up` is for bringing up a fresh, untouched server for poking around or

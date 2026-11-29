@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {IncomingWebhook, OutgoingWebhook, Command} from '@mattermost/types/integrations';
-import type {GlobalState} from '@mattermost/types/store';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import type {IncomingWebhook, OutgoingWebhook, Command} from '@orlu/types/integrations';
+import type {GlobalState} from '@orlu/types/store';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
 
 export function getIncomingHooks(state: GlobalState) {
     return state.entities.integrations.incomingHooks;

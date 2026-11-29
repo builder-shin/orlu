@@ -5,15 +5,15 @@ import cloneDeep from 'lodash/cloneDeep';
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {AccessControlPolicy, AccessControlPolicyRule} from '@mattermost/types/access_control';
-import {getMembershipRule, buildRulesWithMembership, combineMembershipExpressions, getAutoAddFromRules, autoAddModeForToggle} from '@mattermost/types/access_control';
-import {SyncableType} from '@mattermost/types/groups';
-import type {Group, SyncablePatch} from '@mattermost/types/groups';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {AccessControlPolicy, AccessControlPolicyRule} from '@orlu/types/access_control';
+import {getMembershipRule, buildRulesWithMembership, combineMembershipExpressions, getAutoAddFromRules, autoAddModeForToggle} from '@orlu/types/access_control';
+import {SyncableType} from '@orlu/types/groups';
+import type {Group, SyncablePatch} from '@orlu/types/groups';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import BlockableLink from 'components/admin_console/blockable_link';
 import ConfirmModal from 'components/confirm_modal';

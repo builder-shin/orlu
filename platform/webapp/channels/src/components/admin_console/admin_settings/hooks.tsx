@@ -4,11 +4,11 @@
 import {useCallback, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {AdminConfig} from '@mattermost/types/config';
+import type {AdminConfig} from '@orlu/types/config';
 
-import {patchConfig} from 'mattermost-redux/actions/admin';
-import {getConfig, getEnvironmentConfig} from 'mattermost-redux/selectors/entities/admin';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+import {patchConfig} from '@orlu/redux/actions/admin';
+import {getConfig, getEnvironmentConfig} from '@orlu/redux/selectors/entities/admin';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 import {setNavigationBlocked} from 'actions/admin_actions';
 

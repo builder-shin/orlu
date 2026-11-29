@@ -5,13 +5,13 @@ import React, {type JSX} from 'react';
 import {defineMessage, FormattedDate, FormattedMessage, FormattedTime, injectIntl} from 'react-intl';
 import type {WrappedComponentProps} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import {isMobile} from '@mattermost/shared/utils/user_agent';
-import type {ServerError} from '@mattermost/types/errors';
-import type {UserAccessToken, UserProfile} from '@mattermost/types/users';
+import {Button} from '@orlu/shared/components/button';
+import {isMobile} from '@orlu/shared/utils/user_agent';
+import type {ServerError} from '@orlu/types/errors';
+import type {UserAccessToken, UserProfile} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import * as UserUtils from 'mattermost-redux/utils/user_utils';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import * as UserUtils from '@orlu/redux/utils/user_utils';
 
 import type {ExpiryPreset} from 'components/common/token_expiry_picker/token_expiry';
 import {

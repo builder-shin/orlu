@@ -86,7 +86,7 @@ npm run show-report
 
 ### Key Components
 
-1. **`lib/` Directory**: Contains the shared library (`@mattermost/playwright-lib`) that provides:
+1. **`lib/` Directory**: Contains the shared library (`@orlu/playwright-lib`) that provides:
     - Page objects for Orlu UI pages
     - Component abstractions for UI elements
     - Test utilities and fixtures

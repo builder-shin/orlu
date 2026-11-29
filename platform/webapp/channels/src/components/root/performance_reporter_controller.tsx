@@ -4,7 +4,7 @@
 import {useEffect} from 'react';
 import {useStore} from 'react-redux';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import DesktopAppAPI from 'utils/desktop_api';
 import PerformanceReporter from 'utils/performance_telemetry/reporter';

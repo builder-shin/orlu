@@ -3,10 +3,10 @@
 
 import {connect} from 'react-redux';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import {getDirectTeammate} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {getDirectTeammate} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import type {GlobalState} from 'types/store';
 

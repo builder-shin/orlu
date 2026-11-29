@@ -3,7 +3,7 @@
 
 import {createIntl} from 'react-intl';
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
 import {findNameConflict, nameConflictText} from './name_conflict';
 

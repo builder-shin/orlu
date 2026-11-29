@@ -3,17 +3,17 @@
 
 import {batchActions} from 'redux-batched-actions';
 
-import type {OrderedChannelCategories, ChannelCategory} from '@mattermost/types/channel_categories';
-import {CategorySorting} from '@mattermost/types/channel_categories';
-import type {Channel} from '@mattermost/types/channels';
-import type {PropertyValuesUpdated} from '@mattermost/types/properties';
-import type {Team} from '@mattermost/types/teams';
+import type {OrderedChannelCategories, ChannelCategory} from '@orlu/types/channel_categories';
+import {CategorySorting} from '@orlu/types/channel_categories';
+import type {Channel} from '@orlu/types/channels';
+import type {PropertyValuesUpdated} from '@orlu/types/properties';
+import type {Team} from '@orlu/types/teams';
 
-import {ChannelCategoryTypes, ChannelTypes, PropertyTypes} from 'mattermost-redux/action_types';
-import {logError} from 'mattermost-redux/actions/errors';
-import {forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import {Client4} from 'mattermost-redux/client';
-import {CategoryTypes, ManagedCategoryPropertyFieldName, ManagedCategoryPropertyGroupName} from 'mattermost-redux/constants/channel_categories';
+import {ChannelCategoryTypes, ChannelTypes, PropertyTypes} from '@orlu/redux/action_types';
+import {logError} from '@orlu/redux/actions/errors';
+import {forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import {Client4} from '@orlu/redux/client';
+import {CategoryTypes, ManagedCategoryPropertyFieldName, ManagedCategoryPropertyGroupName} from '@orlu/redux/constants/channel_categories';
 import {
     areManagedCategoriesEnabled,
     getAllCategoriesByIds,
@@ -21,15 +21,15 @@ import {
     getCategoryInTeamByType,
     getCategoryInTeamWithChannel,
     getNonManagedCategoryOrderForTeam,
-} from 'mattermost-redux/selectors/entities/channel_categories';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getPropertyFieldById, getPropertyGroupById, getPropertyGroupByName} from 'mattermost-redux/selectors/entities/properties';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+} from '@orlu/redux/selectors/entities/channel_categories';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getPropertyFieldById, getPropertyGroupById, getPropertyGroupByName} from '@orlu/redux/selectors/entities/properties';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 import type {
     ActionFuncAsync,
     ThunkActionFunc,
-} from 'mattermost-redux/types/actions';
-import {insertMultipleWithoutDuplicates, insertWithoutDuplicates, removeItem} from 'mattermost-redux/utils/array_utils';
+} from '@orlu/redux/types/actions';
+import {insertMultipleWithoutDuplicates, insertWithoutDuplicates, removeItem} from '@orlu/redux/utils/array_utils';
 
 import {General} from '../constants';
 

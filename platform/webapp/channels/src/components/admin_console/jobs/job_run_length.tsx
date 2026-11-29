@@ -4,7 +4,7 @@
 import React, {type JSX} from 'react';
 import {useIntl} from 'react-intl';
 
-import type {Job} from '@mattermost/types/jobs';
+import type {Job} from '@orlu/types/jobs';
 
 import {JobStatuses} from 'utils/constants';
 

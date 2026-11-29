@@ -4,10 +4,10 @@
 import {act, screen, waitFor} from '@testing-library/react';
 import React from 'react';
 
-import type {PropertyField, PropertyFieldOption, PropertyValue} from '@mattermost/types/properties';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {PropertyField, PropertyFieldOption, PropertyValue} from '@orlu/types/properties';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import * as rhsActions from 'actions/views/rhs';
 
@@ -21,7 +21,7 @@ import type {GlobalState} from 'types/store';
 import ChannelAttributeLabels from './channel_attribute_labels';
 import {setChannelAttributeValue} from './set_channel_attribute_value';
 
-jest.mock('mattermost-redux/actions/properties', () => ({
+jest.mock('@orlu/redux/actions/properties', () => ({
     fetchPropertyFields: jest.fn(() => () => Promise.resolve({data: []})),
 }));
 

@@ -8,7 +8,7 @@ import type {RepeatDisabledReason} from 'utils/scheduled_post_repeat';
 
 import ScheduledPostCustomTimeModal from './scheduled_post_custom_time_modal';
 
-jest.mock('mattermost-redux/actions/preferences', () => ({
+jest.mock('@orlu/redux/actions/preferences', () => ({
     savePreferences: jest.fn(() => ({type: 'MOCK_SAVE_PREFERENCES'})),
 }));
 

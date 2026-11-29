@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ChannelMembership, ChannelNotifyProps, ChannelType} from '@mattermost/types/channels';
-import type {Post, PostType} from '@mattermost/types/posts';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {UserNotifyProps, UserProfile} from '@mattermost/types/users';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {ChannelMembership, ChannelNotifyProps, ChannelType} from '@orlu/types/channels';
+import type {Post, PostType} from '@orlu/types/posts';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {UserNotifyProps, UserProfile} from '@orlu/types/users';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {MarkUnread} from 'mattermost-redux/constants/channels';
+import {MarkUnread} from '@orlu/redux/constants/channels';
 
 import testConfigureStore from 'tests/test_store';
 import {getHistory} from 'utils/browser_history';

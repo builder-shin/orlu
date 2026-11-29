@@ -7,9 +7,9 @@ import {FormattedMessage, useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 import {matchPath, useLocation} from 'react-router-dom';
 
-import {GenericModal} from '@mattermost/components';
+import {GenericModal} from '@orlu/components';
 
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 import {isModalOpen} from 'selectors/views/modals';
 

@@ -5,7 +5,7 @@ import React from 'react';
 import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
 import type {IntlShape} from 'react-intl';
 
-import type {HealthFinding} from '@mattermost/types/health';
+import type {HealthFinding} from '@orlu/types/health';
 
 import RelativeTime from './relative_time';
 

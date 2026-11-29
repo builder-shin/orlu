@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@mattermost/playwright-lib';
-import type {ChannelsPage, PlaywrightExtended} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
+import type {ChannelsPage, PlaywrightExtended} from '@orlu/playwright-lib';
 
 test.describe('Mobile view schedule message menu', () => {
     // Shrink the window's width to trigger mobile view, where the menu renders as a modal

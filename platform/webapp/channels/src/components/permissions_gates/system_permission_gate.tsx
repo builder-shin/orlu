@@ -4,9 +4,9 @@
 import React from 'react';
 import {useSelector} from 'react-redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {haveISystemPermission} from 'mattermost-redux/selectors/entities/roles_helpers';
+import {haveISystemPermission} from '@orlu/redux/selectors/entities/roles_helpers';
 
 import Gate from './gate';
 

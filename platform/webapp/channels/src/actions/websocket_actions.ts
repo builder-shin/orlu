@@ -6,28 +6,28 @@
 import React from 'react';
 import {batchActions} from 'redux-batched-actions';
 
-import type {WebSocketMessage, WebSocketMessages} from '@mattermost/client';
-import {WebSocketEvents} from '@mattermost/client';
-import {AlertCircleOutlineIcon, InformationOutlineIcon} from '@mattermost/compass-icons/components';
-import type {ChannelBookmarkWithFileInfo, UpdateChannelBookmarkResponse} from '@mattermost/types/channel_bookmarks';
-import type {Channel, ChannelJoinRequest, ChannelMembership} from '@mattermost/types/channels';
-import type {Draft} from '@mattermost/types/drafts';
-import type {Emoji} from '@mattermost/types/emojis';
-import {FileDownloadTypes} from '@mattermost/types/files';
-import type {Group, GroupMember} from '@mattermost/types/groups';
-import type {OpenDialogRequest} from '@mattermost/types/integrations';
-import type {Job} from '@mattermost/types/jobs';
-import type {Post, PostAcknowledgement} from '@mattermost/types/posts';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import {supportsHierarchy, type PropertyValue} from '@mattermost/types/properties';
-import {SESSION_ATTRIBUTES_OBJECT_TYPE} from '@mattermost/types/properties_user';
-import type {Reaction} from '@mattermost/types/reactions';
-import type {Role} from '@mattermost/types/roles';
-import type {ScheduledPost} from '@mattermost/types/schedule_post';
-import type {Team, TeamMembership} from '@mattermost/types/teams';
-import type {UserThread} from '@mattermost/types/threads';
+import type {WebSocketMessage, WebSocketMessages} from '@orlu/client';
+import {WebSocketEvents} from '@orlu/client';
+import {AlertCircleOutlineIcon, InformationOutlineIcon} from '@orlu/compass-icons/components';
+import type {ChannelBookmarkWithFileInfo, UpdateChannelBookmarkResponse} from '@orlu/types/channel_bookmarks';
+import type {Channel, ChannelJoinRequest, ChannelMembership} from '@orlu/types/channels';
+import type {Draft} from '@orlu/types/drafts';
+import type {Emoji} from '@orlu/types/emojis';
+import {FileDownloadTypes} from '@orlu/types/files';
+import type {Group, GroupMember} from '@orlu/types/groups';
+import type {OpenDialogRequest} from '@orlu/types/integrations';
+import type {Job} from '@orlu/types/jobs';
+import type {Post, PostAcknowledgement} from '@orlu/types/posts';
+import type {PreferenceType} from '@orlu/types/preferences';
+import {supportsHierarchy, type PropertyValue} from '@orlu/types/properties';
+import {SESSION_ATTRIBUTES_OBJECT_TYPE} from '@orlu/types/properties_user';
+import type {Reaction} from '@orlu/types/reactions';
+import type {Role} from '@orlu/types/roles';
+import type {ScheduledPost} from '@orlu/types/schedule_post';
+import type {Team, TeamMembership} from '@orlu/types/teams';
+import type {UserThread} from '@orlu/types/threads';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
 import {
     ChannelTypes,
     EmojiTypes,
@@ -46,9 +46,9 @@ import {
     PropertyTypes,
     ScheduledPostTypes,
     ContentFlaggingTypes,
-} from 'mattermost-redux/action_types';
-import {getStandardAnalytics} from 'mattermost-redux/actions/admin';
-import {addChannelToInitialCategory, fetchMyCategories, handleManagedCategoryPropertyValuesUpdated, receivedCategoryOrder} from 'mattermost-redux/actions/channel_categories';
+} from '@orlu/redux/action_types';
+import {getStandardAnalytics} from '@orlu/redux/actions/admin';
+import {addChannelToInitialCategory, fetchMyCategories, handleManagedCategoryPropertyValuesUpdated, receivedCategoryOrder} from '@orlu/redux/actions/channel_categories';
 import {
     getChannelAndMyMember,
     getChannelMember,
@@ -59,12 +59,12 @@ import {
     fetchAllMyChannelMembers,
     fetchAllMyTeamsChannels,
     fetchChannelsAndMembers,
-} from 'mattermost-redux/actions/channels';
-import {clearErrors, logError} from 'mattermost-redux/actions/errors';
-import {setServerVersion, getClientConfig, getCustomProfileAttributeFields} from 'mattermost-redux/actions/general';
-import {getGroup as fetchGroup} from 'mattermost-redux/actions/groups';
-import {getJobsByType} from 'mattermost-redux/actions/jobs';
-import {getServerLimits} from 'mattermost-redux/actions/limits';
+} from '@orlu/redux/actions/channels';
+import {clearErrors, logError} from '@orlu/redux/actions/errors';
+import {setServerVersion, getClientConfig, getCustomProfileAttributeFields} from '@orlu/redux/actions/general';
+import {getGroup as fetchGroup} from '@orlu/redux/actions/groups';
+import {getJobsByType} from '@orlu/redux/actions/jobs';
+import {getServerLimits} from '@orlu/redux/actions/limits';
 import {
     getCustomEmojiForReaction,
     getPosts,
@@ -76,18 +76,18 @@ import {
     receivedPost,
     resetReloadPostsInChannel,
     resetReloadPostsInTranslatedChannels,
-} from 'mattermost-redux/actions/posts';
+} from '@orlu/redux/actions/posts';
 import {
     fetchPropertyFields,
     fetchPropertyValues,
     fetchSystemPropertyValues,
-} from 'mattermost-redux/actions/properties';
-import {invalidateRenderDecisionsForChannel, clearRenderDecisions} from 'mattermost-redux/actions/render_permissions';
-import {loadRolesIfNeeded} from 'mattermost-redux/actions/roles';
-import {fetchTeamScheduledPosts} from 'mattermost-redux/actions/scheduled_posts';
-import {fetchChannelRemotes} from 'mattermost-redux/actions/shared_channels';
-import {batchFetchStatusesProfilesGroupsFromPosts} from 'mattermost-redux/actions/status_profile_polling';
-import * as TeamActions from 'mattermost-redux/actions/teams';
+} from '@orlu/redux/actions/properties';
+import {invalidateRenderDecisionsForChannel, clearRenderDecisions} from '@orlu/redux/actions/render_permissions';
+import {loadRolesIfNeeded} from '@orlu/redux/actions/roles';
+import {fetchTeamScheduledPosts} from '@orlu/redux/actions/scheduled_posts';
+import {fetchChannelRemotes} from '@orlu/redux/actions/shared_channels';
+import {batchFetchStatusesProfilesGroupsFromPosts} from '@orlu/redux/actions/status_profile_polling';
+import * as TeamActions from '@orlu/redux/actions/teams';
 import {
     getThread as fetchThread,
     getCountsAndThreadsSince,
@@ -98,16 +98,16 @@ import {
     handleAllThreadsInChannelMarkedRead,
     updateThreadRead,
     decrementThreadCounts,
-} from 'mattermost-redux/actions/threads';
+} from '@orlu/redux/actions/threads';
 import {
     checkForModifiedUsers,
     getCustomProfileAttributeValues,
     getUser as loadUser,
-} from 'mattermost-redux/actions/users';
-import {removeNotVisibleUsers} from 'mattermost-redux/actions/websocket';
-import {Client4} from 'mattermost-redux/client';
-import {General, Permissions} from 'mattermost-redux/constants';
-import {ACCESS_CONTROL_PROPERTY_GROUP} from 'mattermost-redux/constants/properties';
+} from '@orlu/redux/actions/users';
+import {removeNotVisibleUsers} from '@orlu/redux/actions/websocket';
+import {Client4} from '@orlu/redux/client';
+import {General, Permissions} from '@orlu/redux/constants';
+import {ACCESS_CONTROL_PROPERTY_GROUP} from '@orlu/redux/constants/properties';
 import {
     getChannel,
     getChannelMembersInChannels,
@@ -116,15 +116,15 @@ import {
     getCurrentChannelId,
     getRedirectChannelNameForTeam,
     hasAutotranslationBecomeEnabled,
-} from 'mattermost-redux/selectors/entities/channels';
-import {getIsUserStatusesConfigEnabled} from 'mattermost-redux/selectors/entities/common';
-import {getConfig, getFeatureFlagValue, getLicense, isPermissionPoliciesEnabled} from 'mattermost-redux/selectors/entities/general';
-import {getGroup} from 'mattermost-redux/selectors/entities/groups';
-import {getPost, getMostRecentPostIdInChannel, getTeamIdFromPost} from 'mattermost-redux/selectors/entities/posts';
-import {isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getPropertyFieldById, getPropertyGroupById} from 'mattermost-redux/selectors/entities/properties';
-import {haveISystemPermission, haveITeamPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getScheduledPostTeamId, isScheduledPostsEnabled} from 'mattermost-redux/selectors/entities/scheduled_posts';
+} from '@orlu/redux/selectors/entities/channels';
+import {getIsUserStatusesConfigEnabled} from '@orlu/redux/selectors/entities/common';
+import {getConfig, getFeatureFlagValue, getLicense, isPermissionPoliciesEnabled} from '@orlu/redux/selectors/entities/general';
+import {getGroup} from '@orlu/redux/selectors/entities/groups';
+import {getPost, getMostRecentPostIdInChannel, getTeamIdFromPost} from '@orlu/redux/selectors/entities/posts';
+import {isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getPropertyFieldById, getPropertyGroupById} from '@orlu/redux/selectors/entities/properties';
+import {haveISystemPermission, haveITeamPermission} from '@orlu/redux/selectors/entities/roles';
+import {getScheduledPostTeamId, isScheduledPostsEnabled} from '@orlu/redux/selectors/entities/scheduled_posts';
 import {
     getTeamIdByChannelId,
     getMyTeams,
@@ -132,10 +132,10 @@ import {
     getCurrentTeamUrl,
     getTeam,
     getRelativeTeamUrl,
-} from 'mattermost-redux/selectors/entities/teams';
-import {getNewestThreadInTeam, getThread, getThreads} from 'mattermost-redux/selectors/entities/threads';
-import {getCurrentUser, getCurrentUserId, getUser, getIsManualStatusForUserId, isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
-import {isGuest} from 'mattermost-redux/utils/user_utils';
+} from '@orlu/redux/selectors/entities/teams';
+import {getNewestThreadInTeam, getThread, getThreads} from '@orlu/redux/selectors/entities/threads';
+import {getCurrentUser, getCurrentUserId, getUser, getIsManualStatusForUserId, isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
+import {isGuest} from '@orlu/redux/utils/user_utils';
 
 import {handlePostExpired} from 'actions/burn_on_read_deletion';
 import {handleBurnOnReadPostRevealed, handleBurnOnReadAllRevealed} from 'actions/burn_on_read_websocket';

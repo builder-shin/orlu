@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {UserProfile} from '@orlu/types/users';
 
 import {clearPropertyFieldOptionWalks, pageAllAccessControlFieldOptions} from 'components/property_fields/graph/page_all_access_control_field_options';
 import {clearGraphOptionNameCache} from 'components/property_fields/graph/use_graph_option_names';
@@ -23,9 +23,9 @@ jest.mock('components/property_fields/graph/page_all_access_control_field_option
 
 const mockPageAll = jest.mocked(pageAllAccessControlFieldOptions);
 
-jest.mock('@mattermost/client', () => ({
-    ...jest.requireActual('@mattermost/client'),
-    Client4: class MockClient4 extends jest.requireActual('@mattermost/client').Client4 {
+jest.mock('@orlu/client', () => ({
+    ...jest.requireActual('@orlu/client'),
+    Client4: class MockClient4 extends jest.requireActual('@orlu/client').Client4 {
         getUserCustomProfileAttributesValues = jest.fn();
     },
 }));

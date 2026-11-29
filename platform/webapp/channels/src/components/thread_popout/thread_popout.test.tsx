@@ -43,22 +43,22 @@ jest.mock('components/unreads_status_handler', () => ({
 }));
 
 // Mock only the essential Redux dependencies
-jest.mock('mattermost-redux/actions/channels', () => ({
+jest.mock('@orlu/redux/actions/channels', () => ({
     fetchChannelsAndMembers: jest.fn().mockReturnValue(() => ({type: 'FETCH_CHANNELS_AND_MEMBERS'})),
     selectChannel: jest.fn().mockReturnValue(() => ({type: 'SELECT_CHANNEL'})),
 }));
 
 const mockGetTeamByName = jest.fn().mockReturnValue(() => ({type: 'GET_TEAM_BY_NAME'}));
-jest.mock('mattermost-redux/actions/teams', () => ({
+jest.mock('@orlu/redux/actions/teams', () => ({
     selectTeam: jest.fn().mockReturnValue(() => ({type: 'SELECT_TEAM'})),
     getTeamByName: jest.fn((...args) => mockGetTeamByName(...args)),
 }));
 
-jest.mock('mattermost-redux/actions/threads', () => ({
+jest.mock('@orlu/redux/actions/threads', () => ({
     getThread: jest.fn().mockReturnValue(() => ({type: 'GET_THREAD'})),
 }));
 
-jest.mock('mattermost-redux/actions/users', () => ({
+jest.mock('@orlu/redux/actions/users', () => ({
     getProfiles: jest.fn().mockReturnValue(() => ({type: 'GET_PROFILES'})),
 }));
 

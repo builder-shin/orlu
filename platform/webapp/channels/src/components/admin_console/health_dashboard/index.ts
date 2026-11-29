@@ -5,8 +5,8 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {getHealthFindings, muteHealthFinding, unmuteHealthFinding} from 'mattermost-redux/actions/health';
-import {getFindings, getLastEvaluatedAt, getMutedFindings} from 'mattermost-redux/selectors/entities/health';
+import {getHealthFindings, muteHealthFinding, unmuteHealthFinding} from '@orlu/redux/actions/health';
+import {getFindings, getLastEvaluatedAt, getMutedFindings} from '@orlu/redux/selectors/entities/health';
 
 import type {GlobalState} from 'types/store';
 

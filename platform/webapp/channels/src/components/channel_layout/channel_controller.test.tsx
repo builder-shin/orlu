@@ -30,8 +30,8 @@ jest.mock('actions/status_actions', () => ({
     addVisibleUsersInCurrentChannelAndSelfToStatusPoll: jest.fn().mockImplementation(() => () => {}),
 }));
 
-jest.mock('mattermost-redux/selectors/entities/general', () => ({
-    ...jest.requireActual('mattermost-redux/selectors/entities/general') as typeof import('mattermost-redux/selectors/entities/general'),
+jest.mock('@orlu/redux/selectors/entities/general', () => ({
+    ...jest.requireActual('@orlu/redux/selectors/entities/general') as typeof import('@orlu/redux/selectors/entities/general'),
 }));
 
 jest.mock('selectors/views/browser', () => ({

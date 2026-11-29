@@ -5,9 +5,9 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {getJobsByType, createJob, cancelJob} from 'mattermost-redux/actions/jobs';
-import {getConfig} from 'mattermost-redux/selectors/entities/admin';
-import {makeGetJobsByType} from 'mattermost-redux/selectors/entities/jobs';
+import {getJobsByType, createJob, cancelJob} from '@orlu/redux/actions/jobs';
+import {getConfig} from '@orlu/redux/selectors/entities/admin';
+import {makeGetJobsByType} from '@orlu/redux/selectors/entities/jobs';
 
 import type {GlobalState} from 'types/store';
 

@@ -4,7 +4,7 @@
 import React, {type JSX} from 'react';
 import {useSelector} from 'react-redux';
 
-import {isCurrentUserGuestUser} from 'mattermost-redux/selectors/entities/users';
+import {isCurrentUserGuestUser} from '@orlu/redux/selectors/entities/users';
 
 import {
     OnboardingTourSteps,

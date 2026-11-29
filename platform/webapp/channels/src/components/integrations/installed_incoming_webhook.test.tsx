@@ -4,7 +4,7 @@
 import {screen} from '@testing-library/react';
 import React from 'react';
 
-import type {IncomingWebhook} from '@mattermost/types/integrations';
+import type {IncomingWebhook} from '@orlu/types/integrations';
 
 import InstalledIncomingWebhook from 'components/integrations/installed_incoming_webhook';
 

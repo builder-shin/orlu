@@ -3,11 +3,11 @@
 
 import {connect} from 'react-redux';
 
-import type {PreferencesType} from '@mattermost/types/preferences';
+import type {PreferencesType} from '@orlu/types/preferences';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {getVisibleDmGmLimit} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {getVisibleDmGmLimit} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import type {GlobalState} from 'types/store';
 

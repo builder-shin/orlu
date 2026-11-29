@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {isMinimumServerVersion, isEmail} from 'mattermost-redux/utils/helpers';
+import {isMinimumServerVersion, isEmail} from '@orlu/redux/utils/helpers';
 
 describe('Helpers', () => {
     it('isMinimumServerVersion', () => {

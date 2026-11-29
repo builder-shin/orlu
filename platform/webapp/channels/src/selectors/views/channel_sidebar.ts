@@ -1,28 +1,28 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import {CategorySorting} from '@mattermost/types/channel_categories';
-import type {Channel} from '@mattermost/types/channels';
-import type {RelationOneToOne} from '@mattermost/types/utilities';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import {CategorySorting} from '@orlu/types/channel_categories';
+import type {Channel} from '@orlu/types/channels';
+import type {RelationOneToOne} from '@orlu/types/utilities';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
 import {
     makeGetCategoriesForTeam,
     makeGetNonManagedCategoriesForTeam,
     makeGetChannelsByCategory,
     makeGetChannelIdsForCategory,
-} from 'mattermost-redux/selectors/entities/channel_categories';
+} from '@orlu/redux/selectors/entities/channel_categories';
 import {
     getAllChannels,
     getCurrentChannelId,
     getMyChannelMemberships,
     getUnreadChannelIds,
     sortUnreadChannels,
-} from 'mattermost-redux/selectors/entities/channels';
-import {shouldShowUnreadsCategory, isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {memoizeResult} from 'mattermost-redux/utils/helpers';
+} from '@orlu/redux/selectors/entities/channels';
+import {shouldShowUnreadsCategory, isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {memoizeResult} from '@orlu/redux/utils/helpers';
 
 import type {DraggingState, GlobalState} from 'types/store';
 

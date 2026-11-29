@@ -9,8 +9,8 @@ import type {
     MmContainerBlock,
     MmImageSize,
     MmStaticSelectOption,
-} from '@mattermost/types/mm_blocks';
-import {ensureString} from '@mattermost/types/utilities';
+} from '@orlu/types/mm_blocks';
+import {ensureString} from '@orlu/types/utilities';
 
 import {parseMmButtonStyle} from '../utils/button';
 

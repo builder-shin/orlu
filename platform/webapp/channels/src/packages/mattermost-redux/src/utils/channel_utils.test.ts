@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ChannelNotifyProps} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
-import type {UsersState} from '@mattermost/types/users';
+import type {ChannelNotifyProps} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
+import type {UsersState} from '@orlu/types/users';
 
 import {
     areChannelMentionsIgnored,
@@ -12,7 +12,7 @@ import {
     sortChannelsByDisplayName,
     sortChannelsByTypeListAndDisplayName,
     completeDirectGroupInfo,
-} from 'mattermost-redux/utils/channel_utils';
+} from '@orlu/redux/utils/channel_utils';
 
 import TestHelper from '../../test/test_helper';
 import {General, Users} from '../constants';

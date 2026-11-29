@@ -9,9 +9,9 @@
  */
 
 import type {Locator, Page} from '@playwright/test';
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 import {
     GLOBAL_ATTRIBUTES_ADMIN_PATH,

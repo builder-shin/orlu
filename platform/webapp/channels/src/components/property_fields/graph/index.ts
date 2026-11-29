@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField, PropertyFieldOption} from '@mattermost/types/properties';
+import type {PropertyField, PropertyFieldOption} from '@orlu/types/properties';
 
 import {GRAPH_MAX_DEPTH, GRAPH_MAX_SEARCH_ROWS} from './limits';
 import {expandOccurrences} from './occurrences';

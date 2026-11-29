@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {AppCallResponseType, AppFieldType} from '@mattermost/types/apps';
+import type {AppCallResponseType, AppFieldType} from '@orlu/types/apps';
 
 export const AppCallResponseTypes: {[name: string]: AppCallResponseType} = {
     OK: 'ok',

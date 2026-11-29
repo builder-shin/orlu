@@ -7,13 +7,13 @@ import React from 'react';
 import type {JSX, KeyboardEvent, MouseEvent} from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import {CategorySorting} from '@mattermost/types/channel_categories';
-import type {PreferenceType} from '@mattermost/types/preferences';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import {CategorySorting} from '@orlu/types/channel_categories';
+import type {PreferenceType} from '@orlu/types/preferences';
 
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
-import {localizeMessage} from 'mattermost-redux/utils/i18n_utils';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
+import {localizeMessage} from '@orlu/redux/utils/i18n_utils';
 
 import KeyboardShortcutSequence, {
     KEYBOARD_SHORTCUTS,

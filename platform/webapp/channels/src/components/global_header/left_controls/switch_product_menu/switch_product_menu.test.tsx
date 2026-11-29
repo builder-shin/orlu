@@ -4,7 +4,7 @@
 import React from 'react';
 import type {AnyAction} from 'redux';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 import {ActionTypes, ModalIdentifiers} from 'utils/constants';

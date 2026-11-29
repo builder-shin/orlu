@@ -5,11 +5,11 @@ import React, {useEffect} from 'react';
 import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {getPrevTrialLicense} from 'mattermost-redux/actions/admin';
-import {getCloudSubscription} from 'mattermost-redux/selectors/entities/cloud';
-import {getConfig, isCloudLicense} from 'mattermost-redux/selectors/entities/general';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
-import {isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
+import {getPrevTrialLicense} from '@orlu/redux/actions/admin';
+import {getCloudSubscription} from '@orlu/redux/selectors/entities/cloud';
+import {getConfig, isCloudLicense} from '@orlu/redux/selectors/entities/general';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
+import {isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
 
 import * as Menu from 'components/menu';
 

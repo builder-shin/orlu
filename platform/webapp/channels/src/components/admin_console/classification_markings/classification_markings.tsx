@@ -5,14 +5,14 @@ import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {ClientError} from '@mattermost/client';
-import {PlusIcon} from '@mattermost/compass-icons/components';
-import type {PropertyField} from '@mattermost/types/properties';
+import type {ClientError} from '@orlu/client';
+import {PlusIcon} from '@orlu/compass-icons/components';
+import type {PropertyField} from '@orlu/types/properties';
 
-import PropertyTypes from 'mattermost-redux/action_types/properties';
-import {DISPLAY_BANNER_TOP} from 'mattermost-redux/constants/properties';
-import {getAccessControlSettings} from 'mattermost-redux/selectors/entities/access_control';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import PropertyTypes from '@orlu/redux/action_types/properties';
+import {DISPLAY_BANNER_TOP} from '@orlu/redux/constants/properties';
+import {getAccessControlSettings} from '@orlu/redux/selectors/entities/access_control';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {setNavigationBlocked} from 'actions/admin_actions';
 

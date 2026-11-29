@@ -4,8 +4,8 @@
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {InvoiceLineItemType} from '@mattermost/types/cloud';
-import type {Invoice} from '@mattermost/types/cloud';
+import {InvoiceLineItemType} from '@orlu/types/cloud';
+import type {Invoice} from '@orlu/types/cloud';
 
 import {numberToFixedDynamic} from 'utils/utils';
 

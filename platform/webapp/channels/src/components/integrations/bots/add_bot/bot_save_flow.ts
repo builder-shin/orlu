@@ -4,10 +4,10 @@
 import {defineMessages} from 'react-intl';
 import type {MessageDescriptor} from 'react-intl';
 
-import type {Bot, BotPatch} from '@mattermost/types/bots';
-import type {UserAccessToken} from '@mattermost/types/users';
+import type {Bot, BotPatch} from '@orlu/types/bots';
+import type {UserAccessToken} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import {setPendingBotToken} from 'components/integrations/bots/bot_pending_token';
 

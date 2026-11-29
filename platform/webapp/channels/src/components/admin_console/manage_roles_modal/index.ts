@@ -5,10 +5,10 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {loadRolesIfNeeded} from 'mattermost-redux/actions/roles';
-import {updateUserRoles} from 'mattermost-redux/actions/users';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getRoles} from 'mattermost-redux/selectors/entities/roles_helpers';
+import {loadRolesIfNeeded} from '@orlu/redux/actions/roles';
+import {updateUserRoles} from '@orlu/redux/actions/users';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {getRoles} from '@orlu/redux/selectors/entities/roles_helpers';
 
 import {isLicensedForDelegatedAdministration} from 'utils/license_utils';
 

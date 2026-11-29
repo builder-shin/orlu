@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ServerError} from '@mattermost/types/errors';
+import type {ServerError} from '@orlu/types/errors';
 
-import {CloudTypes} from 'mattermost-redux/action_types';
-import {getCloudCustomer, getCloudProducts, getCloudSubscription, getInvoices} from 'mattermost-redux/actions/cloud';
-import {Client4} from 'mattermost-redux/client';
-import {getCloudErrors} from 'mattermost-redux/selectors/entities/cloud';
+import {CloudTypes} from '@orlu/redux/action_types';
+import {getCloudCustomer, getCloudProducts, getCloudSubscription, getInvoices} from '@orlu/redux/actions/cloud';
+import {Client4} from '@orlu/redux/client';
+import {getCloudErrors} from '@orlu/redux/selectors/entities/cloud';
 
 import type {ActionFunc, ThunkActionFunc} from 'types/store';
 

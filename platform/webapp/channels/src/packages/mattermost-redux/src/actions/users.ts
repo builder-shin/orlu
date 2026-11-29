@@ -6,28 +6,28 @@
 import type {AnyAction} from 'redux';
 import {batchActions} from 'redux-batched-actions';
 
-import type {UserAutocomplete} from '@mattermost/types/autocomplete';
-import type {Channel} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
-import type {UserProfile, UserStatus, GetFilteredUsersStatsOpts, UsersStats, UserCustomStatus, UserAccessToken, UserAuthUpdate} from '@mattermost/types/users';
+import type {UserAutocomplete} from '@orlu/types/autocomplete';
+import type {Channel} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
+import type {UserProfile, UserStatus, GetFilteredUsersStatsOpts, UsersStats, UserCustomStatus, UserAccessToken, UserAuthUpdate} from '@orlu/types/users';
 
-import {UserTypes, AdminTypes} from 'mattermost-redux/action_types';
-import {logError} from 'mattermost-redux/actions/errors';
-import {setServerVersion, getClientConfig, getLicenseConfig} from 'mattermost-redux/actions/general';
-import {bindClientFunc, forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import {getServerLimits} from 'mattermost-redux/actions/limits';
-import {getMyPreferences} from 'mattermost-redux/actions/preferences';
-import {loadRolesIfNeeded} from 'mattermost-redux/actions/roles';
-import {getMyTeams, getMyTeamMembers, getMyTeamUnreads} from 'mattermost-redux/actions/teams';
-import {Client4} from 'mattermost-redux/client';
-import {General} from 'mattermost-redux/constants';
-import {getIsUserStatusesConfigEnabled} from 'mattermost-redux/selectors/entities/common';
-import {getServerVersion} from 'mattermost-redux/selectors/entities/general';
-import {isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUserId, getUser as selectUser, getUsers, getUsersByUsername} from 'mattermost-redux/selectors/entities/users';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
-import {DelayedDataLoader} from 'mattermost-redux/utils/data_loader';
-import {isMinimumServerVersion} from 'mattermost-redux/utils/helpers';
+import {UserTypes, AdminTypes} from '@orlu/redux/action_types';
+import {logError} from '@orlu/redux/actions/errors';
+import {setServerVersion, getClientConfig, getLicenseConfig} from '@orlu/redux/actions/general';
+import {bindClientFunc, forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import {getServerLimits} from '@orlu/redux/actions/limits';
+import {getMyPreferences} from '@orlu/redux/actions/preferences';
+import {loadRolesIfNeeded} from '@orlu/redux/actions/roles';
+import {getMyTeams, getMyTeamMembers, getMyTeamUnreads} from '@orlu/redux/actions/teams';
+import {Client4} from '@orlu/redux/client';
+import {General} from '@orlu/redux/constants';
+import {getIsUserStatusesConfigEnabled} from '@orlu/redux/selectors/entities/common';
+import {getServerVersion} from '@orlu/redux/selectors/entities/general';
+import {isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUserId, getUser as selectUser, getUsers, getUsersByUsername} from '@orlu/redux/selectors/entities/users';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
+import {DelayedDataLoader} from '@orlu/redux/utils/data_loader';
+import {isMinimumServerVersion} from '@orlu/redux/utils/helpers';
 
 // Delay requests for missing profiles for up to 100ms to allow for simulataneous requests to be batched
 const missingProfilesWait = 100;

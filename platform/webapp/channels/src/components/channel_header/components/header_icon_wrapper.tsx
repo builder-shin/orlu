@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {ShortcutDefinition} from '@mattermost/shared/components/tooltip';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import type {ShortcutDefinition} from '@orlu/shared/components/tooltip';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 type Props = {
 

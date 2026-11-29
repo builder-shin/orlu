@@ -4,12 +4,12 @@
 import React, {useState, useEffect, useMemo, useCallback, type JSX} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {GenericModal} from '@mattermost/components';
-import {Button} from '@mattermost/shared/components/button';
-import type {AccessControlPolicy} from '@mattermost/types/access_control';
-import {getAutoAddFromRules} from '@mattermost/types/access_control';
+import {GenericModal} from '@orlu/components';
+import {Button} from '@orlu/shared/components/button';
+import type {AccessControlPolicy} from '@orlu/types/access_control';
+import {getAutoAddFromRules} from '@orlu/types/access_control';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import type {Row, Column} from 'components/admin_console/data_grid/data_grid';
 import DataGrid from 'components/admin_console/data_grid/data_grid';

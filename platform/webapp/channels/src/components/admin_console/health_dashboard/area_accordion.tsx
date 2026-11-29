@@ -5,10 +5,10 @@ import classNames from 'classnames';
 import React, {useId, useState} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {ChevronDownIcon} from '@mattermost/compass-icons/components';
-import type {HealthFinding} from '@mattermost/types/health';
+import {ChevronDownIcon} from '@orlu/compass-icons/components';
+import type {HealthFinding} from '@orlu/types/health';
 
-import {countHealthFindingsByTab, HEALTH_SEVERITIES} from 'mattermost-redux/utils/health_utils';
+import {countHealthFindingsByTab, HEALTH_SEVERITIES} from '@orlu/redux/utils/health_utils';
 
 import {AreaIcon, AreaLabel} from './area';
 import FindingRow from './finding_row';

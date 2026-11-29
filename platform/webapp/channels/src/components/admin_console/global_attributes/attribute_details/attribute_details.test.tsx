@@ -6,11 +6,11 @@ import {createMemoryHistory} from 'history';
 import React from 'react';
 import {Route} from 'react-router-dom';
 
-import {ClientError} from '@mattermost/client';
-import type {PropertyField} from '@mattermost/types/properties';
+import {ClientError} from '@orlu/client';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {Client4} from 'mattermost-redux/client';
-import {DISPLAY_LABEL_HEADER} from 'mattermost-redux/constants/properties';
+import {Client4} from '@orlu/redux/client';
+import {DISPLAY_LABEL_HEADER} from '@orlu/redux/constants/properties';
 
 import ModalController from 'components/modal_controller';
 

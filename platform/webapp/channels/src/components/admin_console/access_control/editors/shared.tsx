@@ -5,15 +5,15 @@ import React, {type JSX} from 'react';
 import {defineMessage, FormattedMessage} from 'react-intl';
 import type {MessageDescriptor} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {AccessControlTestResult} from '@mattermost/types/access_control';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import {isSessionAttributeField} from '@mattermost/types/properties_user';
+import {Button} from '@orlu/shared/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {AccessControlTestResult} from '@orlu/types/access_control';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import {isSessionAttributeField} from '@orlu/types/properties_user';
 
-import {searchUsersForExpression} from 'mattermost-redux/actions/access_control';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {isPropertyFieldSynced} from 'mattermost-redux/utils/property_utils';
+import {searchUsersForExpression} from '@orlu/redux/actions/access_control';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {isPropertyFieldSynced} from '@orlu/redux/utils/property_utils';
 
 import Markdown from 'components/markdown';
 

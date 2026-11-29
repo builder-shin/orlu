@@ -9,11 +9,11 @@ import type {MessageDescriptor} from 'react-intl';
 import {FormattedMessage, defineMessage} from 'react-intl';
 import type {Timezone} from 'timezones.json';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import type {PreferencesType, PreferenceType} from '@mattermost/types/preferences';
-import type {UserProfile, UserTimezone} from '@mattermost/types/users';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import type {PreferencesType, PreferenceType} from '@orlu/types/preferences';
+import type {UserProfile, UserTimezone} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import SettingItem from 'components/setting_item';
 import SettingItemMax from 'components/setting_item_max';

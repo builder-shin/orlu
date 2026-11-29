@@ -4,10 +4,10 @@
 import {useMemo} from 'react';
 import {useDispatch} from 'react-redux';
 
-import type {AccessControlVisualAST, AccessControlTestResult, AccessControlPolicy, AccessControlPolicyActiveUpdate, PolicySimulationResponse, PolicySimulationByUsersParams} from '@mattermost/types/access_control';
-import type {ChannelMembership} from '@mattermost/types/channels';
-import type {JobTypeBase} from '@mattermost/types/jobs';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {AccessControlVisualAST, AccessControlTestResult, AccessControlPolicy, AccessControlPolicyActiveUpdate, PolicySimulationResponse, PolicySimulationByUsersParams} from '@orlu/types/access_control';
+import type {ChannelMembership} from '@orlu/types/channels';
+import type {JobTypeBase} from '@orlu/types/jobs';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import {
     getAccessControlFields,
@@ -20,10 +20,10 @@ import {
     validateExpressionAgainstRequester,
     createAccessControlSyncJob,
     updateAccessControlPoliciesActive,
-} from 'mattermost-redux/actions/access_control';
-import {getChannelMembers} from 'mattermost-redux/actions/channels';
-import {createJob} from 'mattermost-redux/actions/jobs';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+} from '@orlu/redux/actions/access_control';
+import {getChannelMembers} from '@orlu/redux/actions/channels';
+import {createJob} from '@orlu/redux/actions/jobs';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 export interface ChannelAccessControlActions {
     getAccessControlFields: (after: string, limit: number, includeResourceFields?: boolean) => Promise<ActionResult<UserPropertyField[]>>;

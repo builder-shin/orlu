@@ -5,8 +5,8 @@ import fs from 'fs';
 
 import nock from 'nock';
 
-import * as Actions from 'mattermost-redux/actions/emojis';
-import {Client4} from 'mattermost-redux/client';
+import * as Actions from '@orlu/redux/actions/emojis';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

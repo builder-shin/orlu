@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {RenderDecisionIdentifier, RenderPermissionEntry} from '@mattermost/types/render_permissions';
-import type {GlobalState} from '@mattermost/types/store';
+import type {RenderDecisionIdentifier, RenderPermissionEntry} from '@orlu/types/render_permissions';
+import type {GlobalState} from '@orlu/types/store';
 
 // getRenderDecision returns the cached render-time decision for a single
 // resource/action, or undefined if none has been fetched yet.

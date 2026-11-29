@@ -6,9 +6,9 @@ import type {ChangeEvent, JSX} from 'react';
 import {defineMessage, FormattedMessage, type MessageDescriptor} from 'react-intl';
 import {Link} from 'react-router-dom';
 
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {Command} from '@mattermost/types/integrations';
-import type {Team} from '@mattermost/types/teams';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {Command} from '@orlu/types/integrations';
+import type {Team} from '@orlu/types/teams';
 
 import BackstageHeader from 'components/backstage/components/backstage_header';
 import FormError from 'components/form_error';

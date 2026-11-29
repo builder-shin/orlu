@@ -22,7 +22,7 @@
         "skipLibCheck": true,
         "tsBuildInfoFile": "tsconfig.tsbuildinfo",
         "paths": {
-            "mattermost-redux/*": ["../../channels/src/packages/mattermost-redux/src/*"]
+            "@orlu/redux/*": ["../../channels/src/packages/mattermost-redux/src/*"]
         }
     },
     "include": [

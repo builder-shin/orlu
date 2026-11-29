@@ -7,8 +7,8 @@ import {useDispatch, useSelector} from 'react-redux';
 
 import {
     CogOutlineIcon,
-} from '@mattermost/compass-icons/components';
-import type {Channel} from '@mattermost/types/channels';
+} from '@orlu/compass-icons/components';
+import type {Channel} from '@orlu/types/channels';
 
 import {openModal} from 'actions/views/modals';
 import {canAccessChannelSettings} from 'selectors/views/channel_settings';

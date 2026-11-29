@@ -9,13 +9,13 @@ import {CloudProducts} from 'utils/constants';
 
 import InviteAs, {InviteType} from './invite_as';
 
-jest.mock('mattermost-redux/selectors/entities/users', () => ({
-    ...jest.requireActual('mattermost-redux/selectors/entities/users') as typeof import('mattermost-redux/selectors/entities/users'),
+jest.mock('@orlu/redux/selectors/entities/users', () => ({
+    ...jest.requireActual('@orlu/redux/selectors/entities/users') as typeof import('@orlu/redux/selectors/entities/users'),
     isCurrentUserSystemAdmin: () => true,
 }));
 
-jest.mock('mattermost-redux/actions/admin', () => ({
-    ...jest.requireActual('mattermost-redux/actions/admin') as typeof import('mattermost-redux/actions/admin'),
+jest.mock('@orlu/redux/actions/admin', () => ({
+    ...jest.requireActual('@orlu/redux/actions/admin') as typeof import('@orlu/redux/actions/admin'),
     getPrevTrialLicense: () => ({type: 'MOCK_GET_PREV_TRIAL_LICENSE'}),
 }));
 

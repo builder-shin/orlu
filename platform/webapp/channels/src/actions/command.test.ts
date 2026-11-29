@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import * as UserAgent from '@mattermost/shared/utils/user_agent';
-import type {Channel} from '@mattermost/types/channels';
-import type {CommandArgs} from '@mattermost/types/integrations';
+import * as UserAgent from '@orlu/shared/utils/user_agent';
+import type {Channel} from '@orlu/types/channels';
+import type {CommandArgs} from '@orlu/types/integrations';
 
-import {IntegrationTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import * as Channels from 'mattermost-redux/selectors/entities/channels';
-import * as Teams from 'mattermost-redux/selectors/entities/teams';
+import {IntegrationTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import * as Channels from '@orlu/redux/selectors/entities/channels';
+import * as Teams from '@orlu/redux/selectors/entities/teams';
 
 import * as GlobalActions from 'actions/global_actions';
 
@@ -73,7 +73,7 @@ const initialState = {
 } as unknown as GlobalState;
 
 const isMobileMock = jest.mocked(UserAgent.isMobile);
-jest.mock('@mattermost/shared/utils/user_agent', () => ({
+jest.mock('@orlu/shared/utils/user_agent', () => ({
     isDesktopApp: jest.fn(),
     isMobile: jest.fn(),
 }));

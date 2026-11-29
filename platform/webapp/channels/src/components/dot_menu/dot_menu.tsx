@@ -25,11 +25,11 @@ import {
     ReplyOutlineIcon,
     TranslateIcon,
     TrashCanOutlineIcon,
-} from '@mattermost/compass-icons/components';
-import type {Post} from '@mattermost/types/posts';
-import type {UserThread} from '@mattermost/types/threads';
+} from '@orlu/compass-icons/components';
+import type {Post} from '@orlu/types/posts';
+import type {UserThread} from '@orlu/types/threads';
 
-import Permissions from 'mattermost-redux/constants/permissions';
+import Permissions from '@orlu/redux/constants/permissions';
 
 import {closeModal} from 'actions/views/modals';
 

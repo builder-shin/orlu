@@ -3,10 +3,10 @@
 
 import {connect} from 'react-redux';
 
-import type {FileInfo} from '@mattermost/types/files';
+import type {FileInfo} from '@orlu/types/files';
 
-import {getFile, isFileRejected} from 'mattermost-redux/selectors/entities/files';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {getFile, isFileRejected} from '@orlu/redux/selectors/entities/files';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import type {GlobalState} from 'types/store';
 

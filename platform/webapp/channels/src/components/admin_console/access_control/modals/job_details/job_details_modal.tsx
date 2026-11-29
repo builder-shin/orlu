@@ -5,16 +5,16 @@ import React, {useState, useEffect, type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {GenericModal} from '@mattermost/components';
-import type {Channel} from '@mattermost/types/channels';
-import type {Job} from '@mattermost/types/jobs';
-import type {Team} from '@mattermost/types/teams';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import {GenericModal} from '@orlu/components';
+import type {Channel} from '@orlu/types/channels';
+import type {Job} from '@orlu/types/jobs';
+import type {Team} from '@orlu/types/teams';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import * as ChannelActions from 'mattermost-redux/actions/channels';
-import {getJob} from 'mattermost-redux/actions/jobs';
-import {getTeam as fetchTeam} from 'mattermost-redux/actions/teams';
-import {getAllJobs} from 'mattermost-redux/selectors/entities/jobs';
+import * as ChannelActions from '@orlu/redux/actions/channels';
+import {getJob} from '@orlu/redux/actions/jobs';
+import {getTeam as fetchTeam} from '@orlu/redux/actions/teams';
+import {getAllJobs} from '@orlu/redux/selectors/entities/jobs';
 
 import AlertBanner from 'components/alert_banner';
 import CodeBlock from 'components/code_block/code_block';

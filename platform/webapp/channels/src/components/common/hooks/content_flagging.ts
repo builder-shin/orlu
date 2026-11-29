@@ -1,24 +1,24 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
-import type {Team} from '@mattermost/types/teams';
+import type {Channel} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
+import type {Team} from '@orlu/types/teams';
 
 import type {
     ContentFlaggingChannelRequestIdentifier,
     ContentFlaggingTeamRequestIdentifier,
-} from 'mattermost-redux/actions/content_flagging';
+} from '@orlu/redux/actions/content_flagging';
 import {
     loadContentFlaggingTeam,
     loadContentFlaggingChannel,
     loadFlaggedPost,
-} from 'mattermost-redux/actions/content_flagging';
+} from '@orlu/redux/actions/content_flagging';
 import {
     getContentFlaggingChannel,
     getContentFlaggingTeam,
     getFlaggedPost,
-} from 'mattermost-redux/selectors/entities/content_flagging';
+} from '@orlu/redux/selectors/entities/content_flagging';
 
 import {makeUseEntity} from 'components/common/hooks/useEntity';
 

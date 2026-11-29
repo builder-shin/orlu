@@ -5,13 +5,13 @@ import React, {useRef, useState, useEffect, useCallback, useMemo} from 'react';
 import {Modal} from 'react-bootstrap';
 import {defineMessage, FormattedMessage} from 'react-intl';
 
-import {useFocusTrap} from '@mattermost/components';
-import type {Group} from '@mattermost/types/groups';
-import {GroupSource} from '@mattermost/types/groups';
-import type {UserProfile} from '@mattermost/types/users';
+import {useFocusTrap} from '@orlu/components';
+import type {Group} from '@orlu/types/groups';
+import {GroupSource} from '@orlu/types/groups';
+import type {UserProfile} from '@orlu/types/users';
 
-import {debounce} from 'mattermost-redux/actions/helpers';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {debounce} from '@orlu/redux/actions/helpers';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import LoadingScreen from 'components/loading_screen';
 import NoResultsIndicator from 'components/no_results_indicator';

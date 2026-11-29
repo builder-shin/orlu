@@ -12,8 +12,8 @@ import type {
 } from 'redux';
 import {withExtraArgument as thunkWithExtraArgument} from 'redux-thunk';
 
-import type {GlobalState} from '@mattermost/types/store';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {GlobalState} from '@orlu/types/store';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {createReducer} from './helpers';
 import initialState from './initial_state';

@@ -7,10 +7,10 @@ import {FormattedMessage, injectIntl} from 'react-intl';
 import type {IntlShape} from 'react-intl';
 import {Link} from 'react-router-dom';
 
-import type {ClientConfig} from '@mattermost/types/config';
-import type {PreferenceType} from '@mattermost/types/preferences';
+import type {ClientConfig} from '@orlu/types/config';
+import type {PreferenceType} from '@orlu/types/preferences';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import PurchaseLink from 'components/announcement_bar/purchase_link/purchase_link';
 import ExternalLink from 'components/external_link';

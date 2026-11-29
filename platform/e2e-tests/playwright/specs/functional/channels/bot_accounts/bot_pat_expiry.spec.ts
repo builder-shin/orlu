@@ -3,7 +3,7 @@
 
 import type {Page} from '@playwright/test';
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 async function dismissWebpackOverlay(page: Page) {
     await page

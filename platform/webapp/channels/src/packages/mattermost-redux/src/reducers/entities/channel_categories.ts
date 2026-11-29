@@ -3,14 +3,14 @@
 
 import {combineReducers} from 'redux';
 
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import type {Channel} from '@mattermost/types/channels';
-import type {Team} from '@mattermost/types/teams';
-import type {IDMappedObjects, RelationOneToOne} from '@mattermost/types/utilities';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import type {Channel} from '@orlu/types/channels';
+import type {Team} from '@orlu/types/teams';
+import type {IDMappedObjects, RelationOneToOne} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {ChannelCategoryTypes, TeamTypes, UserTypes, ChannelTypes} from 'mattermost-redux/action_types';
-import {removeItem} from 'mattermost-redux/utils/array_utils';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {ChannelCategoryTypes, TeamTypes, UserTypes, ChannelTypes} from '@orlu/redux/action_types';
+import {removeItem} from '@orlu/redux/utils/array_utils';
 
 export function byId(state: IDMappedObjects<ChannelCategory> = {}, action: MMReduxAction) {
     switch (action.type) {

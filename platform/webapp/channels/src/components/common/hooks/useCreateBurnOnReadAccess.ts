@@ -3,9 +3,9 @@
 
 import {useSelector} from 'react-redux';
 
-import {ACCESS_CONTROL_ACTION_CREATE_BURN_ON_READ} from '@mattermost/types/access_control';
+import {ACCESS_CONTROL_ACTION_CREATE_BURN_ON_READ} from '@orlu/types/access_control';
 
-import {isPermissionPoliciesEnabled} from 'mattermost-redux/selectors/entities/general';
+import {isPermissionPoliciesEnabled} from '@orlu/redux/selectors/entities/general';
 
 import {useRenderPermission} from './useRenderPermission';
 

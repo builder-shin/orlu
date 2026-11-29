@@ -11,7 +11,7 @@ import {Provider} from 'react-redux';
 import {Router} from 'react-router-dom';
 import type {Reducer} from 'redux';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import configureStore from 'store';
 import globalStore from 'stores/redux_store';

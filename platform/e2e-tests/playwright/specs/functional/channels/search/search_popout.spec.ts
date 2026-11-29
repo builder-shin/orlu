@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 test('MM-65630-1 Search results should show popout button that opens results in a new window', async ({pw}) => {
     const {adminClient, user, team} = await pw.initSetup();

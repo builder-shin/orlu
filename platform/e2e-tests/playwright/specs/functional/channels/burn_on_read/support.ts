@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {PlaywrightClient4, PlaywrightExtended} from '@mattermost/playwright-lib';
+import type {PlaywrightClient4, PlaywrightExtended} from '@orlu/playwright-lib';
 
 export const BOR_TAG = '@burn_on_read';
 

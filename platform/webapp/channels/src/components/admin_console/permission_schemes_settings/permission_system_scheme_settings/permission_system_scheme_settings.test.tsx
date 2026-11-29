@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {Role} from '@mattermost/types/roles';
+import type {Role} from '@orlu/types/roles';
 
-import Permissions from 'mattermost-redux/constants/permissions';
+import Permissions from '@orlu/redux/constants/permissions';
 
 import {PermissionSystemSchemeSettings} from 'components/admin_console/permission_schemes_settings/permission_system_scheme_settings/permission_system_scheme_settings';
 

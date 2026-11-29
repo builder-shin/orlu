@@ -3,10 +3,10 @@
 
 import React from 'react';
 
-import {ClientError} from '@mattermost/client';
-import type {PropertyField} from '@mattermost/types/properties';
+import {ClientError} from '@orlu/client';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import ModalController from 'components/modal_controller';
 

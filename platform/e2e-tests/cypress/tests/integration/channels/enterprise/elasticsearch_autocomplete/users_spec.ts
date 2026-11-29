@@ -10,7 +10,7 @@
 // Stage: @prod
 // Group: @channels @enterprise @elasticsearch @autocomplete @not_cloud
 
-import type {Team} from '@mattermost/types/teams';
+import type {Team} from '@orlu/types/teams';
 
 import {doTestDMChannelSidebar, doTestUserChannelSection} from '../../autocomplete/common_test';
 import type {SimpleUser} from '../../autocomplete/helpers';

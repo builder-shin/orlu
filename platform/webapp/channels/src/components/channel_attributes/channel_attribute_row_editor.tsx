@@ -4,12 +4,12 @@
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {CheckIcon} from '@mattermost/compass-icons/components';
-import type {PropertyField, PropertyFieldOption} from '@mattermost/types/properties';
-import {supportsOptions} from '@mattermost/types/properties';
+import {CheckIcon} from '@orlu/compass-icons/components';
+import type {PropertyField, PropertyFieldOption} from '@orlu/types/properties';
+import {supportsOptions} from '@orlu/types/properties';
 
-import {PROPERTY_TEXT_VALUE_MAX_LENGTH} from 'mattermost-redux/constants/properties';
-import {canMoveToOption, getPropertyFieldChangePolicy, getPropertyFieldLabel, isPropertyValueSet} from 'mattermost-redux/utils/property_utils';
+import {PROPERTY_TEXT_VALUE_MAX_LENGTH} from '@orlu/redux/constants/properties';
+import {canMoveToOption, getPropertyFieldChangePolicy, getPropertyFieldLabel, isPropertyValueSet} from '@orlu/redux/utils/property_utils';
 
 import * as Menu from 'components/menu';
 import {asGraphFieldRef} from 'components/property_fields/graph';

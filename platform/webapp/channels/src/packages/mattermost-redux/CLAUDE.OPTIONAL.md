@@ -1,7 +1,7 @@
 # CLAUDE: `packages/mattermost-redux/`
 
 ## Purpose
-- Embedded copy of the `mattermost-redux` package for local development.
+- Embedded copy of the `@orlu/redux` package for local development.
 - Owns canonical Redux entities, actions, selectors, and request helpers shared across products (Channels, Boards, Playbooks).
 - Manages server-sourced data (`state.entities.*`) and API actions.
 
@@ -36,13 +36,13 @@ Import from mattermost-redux using the package alias:
 
 ```typescript
 // Actions
-import {getUser} from 'mattermost-redux/actions/users';
+import {getUser} from '@orlu/redux/actions/users';
 // Selectors
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
 // Constants
-import {General} from 'mattermost-redux/constants';
-// Types come from @mattermost/types
-import {UserProfile} from '@mattermost/types/users';
+import {General} from '@orlu/redux/constants';
+// Types come from @orlu/types
+import {UserProfile} from '@orlu/types/users';
 ```
 
 ## When to Edit

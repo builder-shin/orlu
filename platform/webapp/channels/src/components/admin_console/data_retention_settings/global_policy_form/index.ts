@@ -7,9 +7,9 @@ import type {Dispatch} from 'redux';
 
 import {
     patchConfig,
-} from 'mattermost-redux/actions/admin';
-import {getEnvironmentConfig} from 'mattermost-redux/selectors/entities/admin';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+} from '@orlu/redux/actions/admin';
+import {getEnvironmentConfig} from '@orlu/redux/selectors/entities/admin';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import {setNavigationBlocked} from 'actions/admin_actions';
 

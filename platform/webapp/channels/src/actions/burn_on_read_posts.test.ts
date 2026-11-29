@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {PostTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import {Posts} from 'mattermost-redux/constants';
+import {PostTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import {Posts} from '@orlu/redux/constants';
 
 import {revealBurnOnReadPost} from './burn_on_read_posts';
 
-jest.mock('mattermost-redux/client');
+jest.mock('@orlu/redux/client');
 
 describe('burn_on_read_posts actions', () => {
     const mockPost = {

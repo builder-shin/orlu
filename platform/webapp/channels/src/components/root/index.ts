@@ -8,10 +8,10 @@ import {withRouter} from 'react-router-dom';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {isCurrentLicenseCloud} from 'mattermost-redux/selectors/entities/cloud';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getTeam} from 'mattermost-redux/selectors/entities/teams';
-import {shouldShowTermsOfService, getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {isCurrentLicenseCloud} from '@orlu/redux/selectors/entities/cloud';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getTeam} from '@orlu/redux/selectors/entities/teams';
+import {shouldShowTermsOfService, getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {loadRecentlyUsedCustomEmojis, migrateRecentEmojis} from 'actions/emoji_actions';
 import {isDevModeEnabled} from 'selectors/general';

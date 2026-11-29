@@ -4,16 +4,16 @@
 import type {ConnectedProps} from 'react-redux';
 import {connect} from 'react-redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getCustomProfileAttributeFields} from 'mattermost-redux/actions/general';
-import {getUserPreferences} from 'mattermost-redux/actions/preferences';
-import {addUserToTeam} from 'mattermost-redux/actions/teams';
-import {updateUserActive, updateUserAuth, getUser, patchUser, updateUserMfa, getCustomProfileAttributeValues, saveCustomProfileAttribute, uploadProfileImage, setDefaultProfileImage} from 'mattermost-redux/actions/users';
-import {Permissions} from 'mattermost-redux/constants';
-import {getConfig, getCustomProfileAttributes, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {getCustomProfileAttributeFields} from '@orlu/redux/actions/general';
+import {getUserPreferences} from '@orlu/redux/actions/preferences';
+import {addUserToTeam} from '@orlu/redux/actions/teams';
+import {updateUserActive, updateUserAuth, getUser, patchUser, updateUserMfa, getCustomProfileAttributeValues, saveCustomProfileAttribute, uploadProfileImage, setDefaultProfileImage} from '@orlu/redux/actions/users';
+import {Permissions} from '@orlu/redux/constants';
+import {getConfig, getCustomProfileAttributes, getLicense} from '@orlu/redux/selectors/entities/general';
+import {haveISystemPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {setNavigationBlocked} from 'actions/admin_actions';
 import {openModal} from 'actions/views/modals';

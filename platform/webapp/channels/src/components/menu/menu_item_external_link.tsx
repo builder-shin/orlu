@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import {OpenInNewIcon} from '@mattermost/compass-icons/components';
+import {OpenInNewIcon} from '@orlu/compass-icons/components';
 
 import ExternalLink from 'components/external_link';
 

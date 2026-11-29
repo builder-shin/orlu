@@ -1,5 +1,5 @@
 {
-  "name": "@mattermost/components",
+  "name": "@orlu/components",
   "version": "12.1.0",
   "private": true,
   "module": "dist/index.esm.js",
@@ -41,8 +41,8 @@
   },
   "peerDependencies": {
     "@babel/runtime-corejs3": "^7.17.8",
-    "@mattermost/compass-icons": "0.1.63",
-    "@mattermost/shared": "12.1.0",
+    "@orlu/compass-icons": "0.1.63",
+    "@orlu/shared": "12.1.0",
     "classnames": "^2.3.1",
     "lodash": "^4.17.21",
     "react-intl": "*",

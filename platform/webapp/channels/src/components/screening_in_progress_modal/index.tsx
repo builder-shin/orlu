@@ -4,7 +4,7 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {GenericModal} from '@mattermost/components';
+import {GenericModal} from '@orlu/components';
 
 import {useControlScreeningInProgressModal} from 'components/common/hooks/useControlModal';
 import AccessProblemSVG from 'components/common/svg_images_components/access_problem_svg';

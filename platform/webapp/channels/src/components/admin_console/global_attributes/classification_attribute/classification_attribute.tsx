@@ -6,14 +6,14 @@ import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 import {Link} from 'react-router-dom';
 
-import type {ClientError} from '@mattermost/client';
-import {ChevronLeftIcon, OpenInNewIcon, SortAscendingIcon} from '@mattermost/compass-icons/components';
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {PropertyField, PropertyFieldOption} from '@mattermost/types/properties';
+import type {ClientError} from '@orlu/client';
+import {ChevronLeftIcon, OpenInNewIcon, SortAscendingIcon} from '@orlu/compass-icons/components';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {PropertyField, PropertyFieldOption} from '@orlu/types/properties';
 
-import {Client4} from 'mattermost-redux/client';
-import {ACCESS_CONTROL_PROPERTY_GROUP, CHANNEL_OBJECT_TYPE} from 'mattermost-redux/constants/properties';
-import {getContrastingSimpleColor} from 'mattermost-redux/utils/theme_utils';
+import {Client4} from '@orlu/redux/client';
+import {ACCESS_CONTROL_PROPERTY_GROUP, CHANNEL_OBJECT_TYPE} from '@orlu/redux/constants/properties';
+import {getContrastingSimpleColor} from '@orlu/redux/utils/theme_utils';
 
 import {setNavigationBlocked} from 'actions/admin_actions';
 

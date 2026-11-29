@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {SystemEmoji} from '@mattermost/types/emojis';
+import type {SystemEmoji} from '@orlu/types/emojis';
 
-import * as PreferenceActions from 'mattermost-redux/actions/preferences';
+import * as PreferenceActions from '@orlu/redux/actions/preferences';
 
 import * as EmojiActions from 'actions/emoji_actions';
 import {getRecentEmojisData, getEmojiMap} from 'selectors/emojis';
@@ -30,7 +30,7 @@ jest.mock('selectors/emojis', () => ({
     getEmojiMap: jest.fn(),
 }));
 
-jest.mock('mattermost-redux/actions/preferences', () => ({
+jest.mock('@orlu/redux/actions/preferences', () => ({
     savePreferences: (...args: unknown[]) => ({type: 'RECEIVED_PREFERENCES', args}),
 }));
 

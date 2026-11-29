@@ -4,10 +4,10 @@
 import React from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 
-import {AlertCircleOutlineIcon, AlertOutlineIcon} from '@mattermost/compass-icons/components';
-import type {Subscription} from '@mattermost/types/cloud';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {UserProfile} from '@mattermost/types/users';
+import {AlertCircleOutlineIcon, AlertOutlineIcon} from '@orlu/compass-icons/components';
+import type {Subscription} from '@orlu/types/cloud';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {UserProfile} from '@orlu/types/users';
 
 import type {UseOpenPricingModalReturn} from 'components/common/hooks/useOpenPricingModal';
 import useOpenPricingModal from 'components/common/hooks/useOpenPricingModal';

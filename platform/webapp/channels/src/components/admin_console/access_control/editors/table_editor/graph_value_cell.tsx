@@ -4,7 +4,7 @@
 import React from 'react';
 import {useIntl} from 'react-intl';
 
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import {PolicyHierarchicalValues} from 'components/property_fields/hierarchical_value_menu';
 

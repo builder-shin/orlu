@@ -4,12 +4,12 @@
 import type {ComponentProps} from 'react';
 import {connect} from 'react-redux';
 
-import {setThreadFollow} from 'mattermost-redux/actions/threads';
-import {getPost} from 'mattermost-redux/selectors/entities/posts';
-import {isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentTeam, getCurrentRelativeTeamUrl} from 'mattermost-redux/selectors/entities/teams';
-import {makeGetThreadOrSynthetic} from 'mattermost-redux/selectors/entities/threads';
-import {getCurrentUserId, getCurrentUserMentionKeys} from 'mattermost-redux/selectors/entities/users';
+import {setThreadFollow} from '@orlu/redux/actions/threads';
+import {getPost} from '@orlu/redux/selectors/entities/posts';
+import {isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentTeam, getCurrentRelativeTeamUrl} from '@orlu/redux/selectors/entities/teams';
+import {makeGetThreadOrSynthetic} from '@orlu/redux/selectors/entities/threads';
+import {getCurrentUserId, getCurrentUserMentionKeys} from '@orlu/redux/selectors/entities/users';
 
 import {
     setRhsExpanded,

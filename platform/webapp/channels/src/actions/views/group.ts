@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {GroupSearchParams} from '@mattermost/types/groups';
+import type {GroupSearchParams} from '@orlu/types/groups';
 
-import {searchGroups} from 'mattermost-redux/actions/groups';
-import Permissions from 'mattermost-redux/constants/permissions';
-import {searchAssociatedGroupsForReferenceLocal} from 'mattermost-redux/selectors/entities/groups';
-import {isCustomGroupsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
+import {searchGroups} from '@orlu/redux/actions/groups';
+import Permissions from '@orlu/redux/constants/permissions';
+import {searchAssociatedGroupsForReferenceLocal} from '@orlu/redux/selectors/entities/groups';
+import {isCustomGroupsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
 
 import type {ActionFuncAsync} from 'types/store';
 

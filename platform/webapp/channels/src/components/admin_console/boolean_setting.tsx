@@ -5,7 +5,7 @@ import React, {useCallback, useMemo} from 'react';
 import {FormattedMessage} from 'react-intl';
 import styled from 'styled-components';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
+import {Radio} from '@orlu/compass-ui/components/radio';
 
 import * as Utils from 'utils/utils';
 

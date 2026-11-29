@@ -3,10 +3,10 @@
 
 import {combineReducers} from 'redux';
 
-import type {Product} from '@mattermost/types/cloud';
+import type {Product} from '@orlu/types/cloud';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {HostedCustomerTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {HostedCustomerTypes} from '@orlu/redux/action_types';
 
 export interface SelfHostedProducts {
     products: Record<string, Product>;

@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ChannelBookmark, ChannelBookmarkCreate, ChannelBookmarkPatch} from '@mattermost/types/channel_bookmarks';
+import type {ChannelBookmark, ChannelBookmarkCreate, ChannelBookmarkPatch} from '@orlu/types/channel_bookmarks';
 
-import {ChannelBookmarkTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import {getChannelBookmark} from 'mattermost-redux/selectors/entities/channel_bookmarks';
-import type {ActionFuncAsync, DispatchFunc} from 'mattermost-redux/types/actions';
+import {ChannelBookmarkTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import {getChannelBookmark} from '@orlu/redux/selectors/entities/channel_bookmarks';
+import type {ActionFuncAsync, DispatchFunc} from '@orlu/redux/types/actions';
 
 import {logError} from './errors';
 import {forceLogoutIfNecessary} from './helpers';

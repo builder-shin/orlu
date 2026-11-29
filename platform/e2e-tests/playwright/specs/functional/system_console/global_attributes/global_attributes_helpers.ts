@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
-import type {PropertyField, PropertyFieldOptionPage} from '@mattermost/types/properties';
+import type {Client4} from '@orlu/client';
+import type {PropertyField, PropertyFieldOptionPage} from '@orlu/types/properties';
 
-import {getAdminClient, licenseTier, test} from '@mattermost/playwright-lib';
-import type {PlaywrightExtended} from '@mattermost/playwright-lib';
+import {getAdminClient, licenseTier, test} from '@orlu/playwright-lib';
+import type {PlaywrightExtended} from '@orlu/playwright-lib';
 
 export const GLOBAL_ATTRIBUTES_ADMIN_PATH = '/admin_console/system_attributes/manage_attributes';
 

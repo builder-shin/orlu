@@ -5,9 +5,9 @@ import fs from 'fs';
 
 import nock from 'nock';
 
-import {FileTypes} from 'mattermost-redux/action_types';
-import * as Actions from 'mattermost-redux/actions/files';
-import {Client4} from 'mattermost-redux/client';
+import {FileTypes} from '@orlu/redux/action_types';
+import * as Actions from '@orlu/redux/actions/files';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

@@ -7,8 +7,8 @@ import {renderWithContext, userEvent} from 'tests/react_testing_utils';
 
 import Completed from './onboarding_tasklist_completed';
 
-jest.mock('mattermost-redux/actions/admin', () => ({
-    ...jest.requireActual('mattermost-redux/actions/admin'),
+jest.mock('@orlu/redux/actions/admin', () => ({
+    ...jest.requireActual('@orlu/redux/actions/admin'),
     getPrevTrialLicense: () => ({type: 'MOCK_GET_PREV_TRIAL_LICENSE'}),
 }));
 

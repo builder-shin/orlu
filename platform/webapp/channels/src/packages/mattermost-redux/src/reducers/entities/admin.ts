@@ -3,20 +3,20 @@
 
 import {combineReducers} from 'redux';
 
-import type {AccessControlPolicy} from '@mattermost/types/access_control';
-import type {ClusterInfo, AnalyticsRow, AnalyticsState, AdminState} from '@mattermost/types/admin';
-import type {Audit} from '@mattermost/types/audits';
-import type {Compliance} from '@mattermost/types/compliance';
-import type {AdminConfig, EnvironmentConfig} from '@mattermost/types/config';
-import type {DataRetentionCustomPolicy} from '@mattermost/types/data_retention';
-import type {MixedUnlinkedGroupRedux} from '@mattermost/types/groups';
-import type {SamlCertificateStatus, SamlMetadataResponse} from '@mattermost/types/saml';
-import type {UserAccessToken, UserProfile} from '@mattermost/types/users';
-import type {RelationOneToOne, IDMappedObjects} from '@mattermost/types/utilities';
+import type {AccessControlPolicy} from '@orlu/types/access_control';
+import type {ClusterInfo, AnalyticsRow, AnalyticsState, AdminState} from '@orlu/types/admin';
+import type {Audit} from '@orlu/types/audits';
+import type {Compliance} from '@orlu/types/compliance';
+import type {AdminConfig, EnvironmentConfig} from '@orlu/types/config';
+import type {DataRetentionCustomPolicy} from '@orlu/types/data_retention';
+import type {MixedUnlinkedGroupRedux} from '@orlu/types/groups';
+import type {SamlCertificateStatus, SamlMetadataResponse} from '@orlu/types/saml';
+import type {UserAccessToken, UserProfile} from '@orlu/types/users';
+import type {RelationOneToOne, IDMappedObjects} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {AdminTypes, UserTypes} from 'mattermost-redux/action_types';
-import {Stats} from 'mattermost-redux/constants';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {AdminTypes, UserTypes} from '@orlu/redux/action_types';
+import {Stats} from '@orlu/redux/constants';
 
 function logs(state: string[] = [], action: MMReduxAction) {
     switch (action.type) {

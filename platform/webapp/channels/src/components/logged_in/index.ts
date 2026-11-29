@@ -5,12 +5,12 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {updateApproximateViewTime} from 'mattermost-redux/actions/channels';
-import {getCustomProfileAttributeFields} from 'mattermost-redux/actions/general';
-import {autoUpdateTimezone} from 'mattermost-redux/actions/timezone';
-import {getChannel, getCurrentChannelId, isManuallyUnread} from 'mattermost-redux/selectors/entities/channels';
-import {getLicense, getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getCurrentUser, shouldShowTermsOfService} from 'mattermost-redux/selectors/entities/users';
+import {updateApproximateViewTime} from '@orlu/redux/actions/channels';
+import {getCustomProfileAttributeFields} from '@orlu/redux/actions/general';
+import {autoUpdateTimezone} from '@orlu/redux/actions/timezone';
+import {getChannel, getCurrentChannelId, isManuallyUnread} from '@orlu/redux/selectors/entities/channels';
+import {getLicense, getConfig} from '@orlu/redux/selectors/entities/general';
+import {getCurrentUser, shouldShowTermsOfService} from '@orlu/redux/selectors/entities/users';
 
 import {getChannelURL} from 'selectors/urls';
 

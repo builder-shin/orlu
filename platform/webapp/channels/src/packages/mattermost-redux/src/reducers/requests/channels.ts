@@ -4,9 +4,9 @@
 import type {AnyAction} from 'redux';
 import {combineReducers} from 'redux';
 
-import type {RequestStatusType} from '@mattermost/types/requests';
+import type {RequestStatusType} from '@orlu/types/requests';
 
-import {ChannelTypes} from 'mattermost-redux/action_types';
+import {ChannelTypes} from '@orlu/redux/action_types';
 
 import {handleRequest, initialRequestState} from './helpers';
 

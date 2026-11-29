@@ -24,7 +24,7 @@ import {common, createLowlight} from 'lowlight';
 import React, {forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import {editLatestPost} from 'actions/views/create_comment';
 

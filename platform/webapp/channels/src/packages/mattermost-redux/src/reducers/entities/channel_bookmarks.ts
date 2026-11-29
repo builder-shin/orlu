@@ -3,12 +3,12 @@
 
 import {combineReducers} from 'redux';
 
-import type {ChannelBookmark, ChannelBookmarksState} from '@mattermost/types/channel_bookmarks';
-import type {Channel} from '@mattermost/types/channels';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import type {ChannelBookmark, ChannelBookmarksState} from '@orlu/types/channel_bookmarks';
+import type {Channel} from '@orlu/types/channels';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {ChannelBookmarkTypes, UserTypes, ChannelTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {ChannelBookmarkTypes, UserTypes, ChannelTypes} from '@orlu/redux/action_types';
 
 const toNewObj = <T extends {id: string}>(current: IDMappedObjects<T>, arr: T[]) => {
     return arr.reduce((acc, x) => {

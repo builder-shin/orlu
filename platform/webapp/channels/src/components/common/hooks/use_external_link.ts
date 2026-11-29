@@ -4,8 +4,8 @@
 import {useMemo} from 'react';
 import {useSelector} from 'react-redux';
 
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {getSiteURL} from 'utils/url';
 

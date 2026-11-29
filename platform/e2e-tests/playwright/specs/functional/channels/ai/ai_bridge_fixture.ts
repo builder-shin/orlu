@@ -13,10 +13,10 @@ import type {
     TestType,
 } from '@playwright/test';
 
-import type {ExtendedFixtures} from '@mattermost/playwright-lib';
-import {duration, test as base} from '@mattermost/playwright-lib';
+import type {ExtendedFixtures} from '@orlu/playwright-lib';
+import {duration, test as base} from '@orlu/playwright-lib';
 
-export {expect} from '@mattermost/playwright-lib';
+export {expect} from '@orlu/playwright-lib';
 
 // The server-side AI bridge mock is process-global: every test resets it and consumes from one shared
 // FIFO completion queue, so AI bridge tests running concurrently (PW_WORKERS > 1) clobber each other.

@@ -3,8 +3,8 @@
 
 import {combineReducers} from 'redux';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {LimitsTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {LimitsTypes} from '@orlu/redux/action_types';
 
 function serverLimits(state = {}, action: MMReduxAction) {
     switch (action.type) {

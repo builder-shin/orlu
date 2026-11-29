@@ -6,11 +6,11 @@ import {combineReducers} from 'redux';
 import type {
     ContentFlaggingConfig,
     ContentFlaggingState,
-} from '@mattermost/types/content_flagging';
-import type {NameMappedPropertyFields, PropertyValue} from '@mattermost/types/properties';
+} from '@orlu/types/content_flagging';
+import type {NameMappedPropertyFields, PropertyValue} from '@orlu/types/properties';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {ContentFlaggingTypes, UserTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {ContentFlaggingTypes, UserTypes} from '@orlu/redux/action_types';
 
 function parsePropertyValues(propertyValues: string): Array<PropertyValue<unknown>> | null {
     try {

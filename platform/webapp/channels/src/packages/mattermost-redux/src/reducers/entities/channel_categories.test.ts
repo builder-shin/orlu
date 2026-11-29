@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import type {DeepPartial, IDMappedObjects} from '@mattermost/types/utilities';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import type {DeepPartial, IDMappedObjects} from '@orlu/types/utilities';
 
-import {ChannelCategoryTypes, ChannelTypes, TeamTypes} from 'mattermost-redux/action_types';
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
+import {ChannelCategoryTypes, ChannelTypes, TeamTypes} from '@orlu/redux/action_types';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
 
 import * as Reducers from './channel_categories';
 

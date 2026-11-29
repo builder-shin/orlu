@@ -4,11 +4,11 @@
 import React, {useCallback, useRef, useState} from 'react';
 import {useIntl} from 'react-intl';
 
-import {GenericModal} from '@mattermost/components';
-import type {UserProfile} from '@mattermost/types/users';
+import {GenericModal} from '@orlu/components';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {isEmail} from 'mattermost-redux/utils/helpers';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {isEmail} from '@orlu/redux/utils/helpers';
 
 import Input from 'components/widgets/inputs/input/input';
 

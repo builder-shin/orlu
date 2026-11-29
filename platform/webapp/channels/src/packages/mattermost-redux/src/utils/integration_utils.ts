@@ -4,7 +4,7 @@
 import {parseISO, isValid, addDays, addWeeks, addMonths, addHours, addMinutes, addSeconds, startOfDay} from 'date-fns';
 import {defineMessage} from 'react-intl';
 
-import type {DialogElement} from '@mattermost/types/integrations';
+import type {DialogElement} from '@orlu/types/integrations';
 
 // Validation patterns for exact storage format matching
 const DATE_FORMAT_PATTERN = /^\d{4}-\d{2}-\d{2}$/; // YYYY-MM-DD

@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
-import type {ServerChannel} from '@mattermost/types/channels';
-import type {FileUploadResponse} from '@mattermost/types/files';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Client4} from '@orlu/client';
+import type {ServerChannel} from '@orlu/types/channels';
+import type {FileUploadResponse} from '@orlu/types/files';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {expect, test, getFileFromAsset, getBlobFromAsset} from '@mattermost/playwright-lib';
+import {expect, test, getFileFromAsset, getBlobFromAsset} from '@orlu/playwright-lib';
 
 import {FileUploadResponseSchema} from './schema';
 

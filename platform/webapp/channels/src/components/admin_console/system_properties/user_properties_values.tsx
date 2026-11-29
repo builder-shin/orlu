@@ -9,9 +9,9 @@ import {components} from 'react-select';
 import type {CreatableProps} from 'react-select/creatable';
 import CreatableSelect from 'react-select/creatable';
 
-import {SyncIcon, PowerPlugOutlineIcon} from '@mattermost/compass-icons/components';
-import {supportsOptions, valueRefersToOptions, type PropertyFieldOption} from '@mattermost/types/properties';
-import {type UserPropertyField} from '@mattermost/types/properties_user';
+import {SyncIcon, PowerPlugOutlineIcon} from '@orlu/compass-icons/components';
+import {supportsOptions, valueRefersToOptions, type PropertyFieldOption} from '@orlu/types/properties';
+import {type UserPropertyField} from '@orlu/types/properties_user';
 
 import {useIsFieldOrphaned} from 'components/common/hooks/use_field_orphaned';
 

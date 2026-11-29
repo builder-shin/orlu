@@ -5,8 +5,8 @@ import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 import type {IntlShape} from 'react-intl';
 
-import {CheckIcon, CodeBracketsIcon} from '@mattermost/compass-icons/components';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import {CheckIcon, CodeBracketsIcon} from '@orlu/compass-icons/components';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import * as Menu from 'components/menu';
 

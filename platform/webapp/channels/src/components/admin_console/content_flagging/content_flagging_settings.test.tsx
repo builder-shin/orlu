@@ -3,10 +3,10 @@
 
 import React from 'react';
 
-import type {ContentFlaggingSettings} from '@mattermost/types/config';
-import type {DeliveryTrackingConfig} from '@mattermost/types/delivery_tracking';
+import type {ContentFlaggingSettings} from '@orlu/types/config';
+import type {DeliveryTrackingConfig} from '@orlu/types/delivery_tracking';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 

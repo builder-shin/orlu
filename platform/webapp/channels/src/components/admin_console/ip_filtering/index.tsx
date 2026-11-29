@@ -5,8 +5,8 @@ import React, {useEffect, useState, type JSX} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {AlertOutlineIcon} from '@mattermost/compass-icons/components';
-import type {AllowedIPRange, FetchIPResponse} from '@mattermost/types/config';
+import {AlertOutlineIcon} from '@orlu/compass-icons/components';
+import type {AllowedIPRange, FetchIPResponse} from '@orlu/types/config';
 
 import {applyIPFilters, getCurrentIP, getIPFilters} from 'actions/admin_actions';
 import {getInstallation} from 'actions/cloud';

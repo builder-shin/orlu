@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {HealthFinding, HealthFindingFilter, HealthFindingList} from '@mattermost/types/health';
+import type {HealthFinding, HealthFindingFilter, HealthFindingList} from '@orlu/types/health';
 
-import {HealthTypes} from 'mattermost-redux/action_types';
-import {logError} from 'mattermost-redux/actions/errors';
-import {Client4} from 'mattermost-redux/client';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {HealthTypes} from '@orlu/redux/action_types';
+import {logError} from '@orlu/redux/actions/errors';
+import {Client4} from '@orlu/redux/client';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {bindClientFunc, forceLogoutIfNecessary} from './helpers';
 

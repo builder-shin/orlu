@@ -6,7 +6,7 @@
  * @reference MM-67326 — public and private channels can carry ABAC membership policies
  */
 
-import {ChannelsPage, expect, test} from '@mattermost/playwright-lib';
+import {ChannelsPage, expect, test} from '@orlu/playwright-lib';
 
 import {
     enableABACConfig,

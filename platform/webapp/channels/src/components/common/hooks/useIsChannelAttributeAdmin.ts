@@ -3,10 +3,10 @@
 
 import {useSelector} from 'react-redux';
 
-import {Permissions} from 'mattermost-redux/constants';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
+import {Permissions} from '@orlu/redux/constants';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
 
 import type {GlobalState} from 'types/store';
 

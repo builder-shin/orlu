@@ -9,7 +9,7 @@ import {
     getCloudProducts,
     getCloudSubscription,
     getSubscriptionProduct,
-} from 'mattermost-redux/selectors/entities/cloud';
+} from '@orlu/redux/selectors/entities/cloud';
 
 import useGetLimits from 'components/common/hooks/useGetLimits';
 import useGetUsage from 'components/common/hooks/useGetUsage';

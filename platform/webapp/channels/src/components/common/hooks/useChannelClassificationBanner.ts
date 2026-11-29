@@ -4,13 +4,13 @@
 import {useEffect, useMemo} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {ChannelBanner} from '@mattermost/types/channels';
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
-import type {GlobalState} from '@mattermost/types/store';
+import type {ChannelBanner} from '@orlu/types/channels';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
+import type {GlobalState} from '@orlu/types/store';
 
-import {PropertyTypes} from 'mattermost-redux/action_types';
-import {fetchPropertyFields} from 'mattermost-redux/actions/properties';
-import {Client4} from 'mattermost-redux/client';
+import {PropertyTypes} from '@orlu/redux/action_types';
+import {fetchPropertyFields} from '@orlu/redux/actions/properties';
+import {Client4} from '@orlu/redux/client';
 import {
     ACCESS_CONTROL_PROPERTY_GROUP,
     CHANNEL_OBJECT_TYPE,
@@ -18,11 +18,11 @@ import {
     DISPLAY_BANNER_TOP,
     SYSTEM_TARGET_ID,
     SYSTEM_TARGET_TYPE,
-} from 'mattermost-redux/constants/properties';
-import {getChannelBanner} from 'mattermost-redux/selectors/entities/channels';
-import {getFeatureFlagValue, getLicense} from 'mattermost-redux/selectors/entities/general';
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
-import {getChannelAttributeFields, getChannelBannerFields, getPropertyValueForTargetField, makeGetResolvedChannelAttributes} from 'mattermost-redux/selectors/entities/properties';
+} from '@orlu/redux/constants/properties';
+import {getChannelBanner} from '@orlu/redux/selectors/entities/channels';
+import {getFeatureFlagValue, getLicense} from '@orlu/redux/selectors/entities/general';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
+import {getChannelAttributeFields, getChannelBannerFields, getPropertyValueForTargetField, makeGetResolvedChannelAttributes} from '@orlu/redux/selectors/entities/properties';
 
 import {CLASSIFICATIONS_CHANNEL_FIELD_NAME, CLASSIFICATIONS_CHANNEL_OBJECT_TYPE} from 'components/admin_console/classification_markings/utils';
 import {hasAttributeToken, renderBannerTemplate} from 'components/channel_attributes/banner_template';

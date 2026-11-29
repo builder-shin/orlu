@@ -4,8 +4,8 @@
 import React, {useCallback, useState} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import type {ContentFlaggingReviewerSetting, TeamReviewerSetting} from '@mattermost/types/config';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import type {ContentFlaggingReviewerSetting, TeamReviewerSetting} from '@orlu/types/config';
 
 import CheckboxSetting from 'components/admin_console/checkbox_setting';
 import TeamReviewers

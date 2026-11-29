@@ -5,9 +5,9 @@ import React, {useCallback, useMemo, type JSX} from 'react';
 import {useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 
-import {GenericModal} from '@mattermost/components';
+import {GenericModal} from '@orlu/components';
 
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 import {closeModal} from 'actions/views/modals';
 

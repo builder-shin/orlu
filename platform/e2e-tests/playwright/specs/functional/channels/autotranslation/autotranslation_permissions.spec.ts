@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {SystemConsolePage} from '@mattermost/playwright-lib';
+import type {SystemConsolePage} from '@orlu/playwright-lib';
 import {
     enableAutotranslationConfig,
     disableAutotranslationConfig,
     hasAutotranslationLicense,
     expect,
     test,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 test(
     'permission exists; Channel Administrators have Manage Channel Auto Translation ON',

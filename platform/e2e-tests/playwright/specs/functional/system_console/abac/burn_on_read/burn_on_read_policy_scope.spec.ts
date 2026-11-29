@@ -16,7 +16,7 @@
  * UI path that produces a 403 anyway.
  */
 
-import {expect, test, getRandomId, licenseTier} from '@mattermost/playwright-lib';
+import {expect, test, getRandomId, licenseTier} from '@orlu/playwright-lib';
 
 import {createPrivateChannelForABAC, createUserForABAC} from '../support';
 

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {test, testConfig} from '@mattermost/playwright-lib';
+import {test, testConfig} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify an unenrolled user is sent to MFA setup when MFA is enabled and enforced.

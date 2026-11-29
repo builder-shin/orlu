@@ -7,11 +7,11 @@ import type {ReactNode} from 'react';
 import {useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 
-import type {UserThread, UserThreadSynthetic} from '@mattermost/types/threads';
+import type {UserThread, UserThreadSynthetic} from '@orlu/types/threads';
 
-import {setThreadFollow} from 'mattermost-redux/actions/threads';
-import {makeGetChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getPost, makeGetPostsForThread} from 'mattermost-redux/selectors/entities/posts';
+import {setThreadFollow} from '@orlu/redux/actions/threads';
+import {makeGetChannel} from '@orlu/redux/selectors/entities/channels';
+import {getPost, makeGetPostsForThread} from '@orlu/redux/selectors/entities/posts';
 
 import ChannelAttributeLabels from 'components/channel_attributes/channel_attribute_labels';
 import {ChannelLabelSurface} from 'components/common/hooks/useChannelLabels';

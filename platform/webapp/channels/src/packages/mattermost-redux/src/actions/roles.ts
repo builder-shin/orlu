@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Role} from '@mattermost/types/roles';
+import type {Role} from '@orlu/types/roles';
 
-import {RoleTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import {getRoles} from 'mattermost-redux/selectors/entities/roles_helpers';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {RoleTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import {getRoles} from '@orlu/redux/selectors/entities/roles_helpers';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {bindClientFunc} from './helpers';
 

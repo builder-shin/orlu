@@ -3,9 +3,9 @@
 
 import type {Dispatch} from 'redux';
 
-import {PropertyTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import {ACCESS_CONTROL_PROPERTY_GROUP, CHANNEL_OBJECT_TYPE} from 'mattermost-redux/constants/properties';
+import {PropertyTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import {ACCESS_CONTROL_PROPERTY_GROUP, CHANNEL_OBJECT_TYPE} from '@orlu/redux/constants/properties';
 
 export type ChannelAttributeValue = string | string[] | null;
 

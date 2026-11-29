@@ -6,7 +6,7 @@
  * Kept apart from classification_markings.spec.ts: a spec file must request one feature flag combination.
  */
 
-import {expect, test, licenseTier} from '@mattermost/playwright-lib';
+import {expect, test, licenseTier} from '@orlu/playwright-lib';
 
 import {CLASSIFICATION_MARKINGS_ADMIN_PATH} from './classification_markings_helpers';
 

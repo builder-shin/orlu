@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ActionSearchResponse, RenderDecisionIdentifier} from '@mattermost/types/render_permissions';
+import type {ActionSearchResponse, RenderDecisionIdentifier} from '@orlu/types/render_permissions';
 
-import {RenderPermissionTypes} from 'mattermost-redux/action_types';
-import {forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import {Client4} from 'mattermost-redux/client';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
-import {DelayedDataLoader} from 'mattermost-redux/utils/data_loader';
+import {RenderPermissionTypes} from '@orlu/redux/action_types';
+import {forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import {Client4} from '@orlu/redux/client';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
+import {DelayedDataLoader} from '@orlu/redux/utils/data_loader';
 
 // Ordering identity for fetches and invalidations, so the reducer can drop superseded completions.
 // A counter rather than Date.now(), which collides within a millisecond.

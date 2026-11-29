@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ServerChannel} from '@mattermost/types/channels';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {ServerChannel} from '@orlu/types/channels';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 import type {Page} from '@playwright/test';
-import type {Post} from '@mattermost/types/posts';
+import type {Post} from '@orlu/types/posts';
 
-import {expect, setupFileServer, test, testConfig} from '@mattermost/playwright-lib';
-import type {ChannelsPage, PlaywrightClient4} from '@mattermost/playwright-lib';
+import {expect, setupFileServer, test, testConfig} from '@orlu/playwright-lib';
+import type {ChannelsPage, PlaywrightClient4} from '@orlu/playwright-lib';
 
 import {watchPostListScroll, type PostListScrollWatcher} from './scroll_helpers';
 

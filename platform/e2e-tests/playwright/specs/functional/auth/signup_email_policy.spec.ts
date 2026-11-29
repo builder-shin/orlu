@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, getRecentEmail, test} from '@mattermost/playwright-lib';
+import {expect, getRecentEmail, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify signup without email verification lands on the team-join page.

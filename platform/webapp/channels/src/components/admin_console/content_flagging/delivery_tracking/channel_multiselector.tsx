@@ -7,10 +7,10 @@ import {useIntl} from 'react-intl';
 import type {MultiValue, MultiValueProps, OptionProps} from 'react-select';
 import AsyncSelect from 'react-select/async';
 
-import type {Channel, ChannelWithTeamData} from '@mattermost/types/channels';
+import type {Channel, ChannelWithTeamData} from '@orlu/types/channels';
 
-import {debounce} from 'mattermost-redux/actions/helpers';
-import {Client4} from 'mattermost-redux/client';
+import {debounce} from '@orlu/redux/actions/helpers';
+import {Client4} from '@orlu/redux/client';
 
 import ChannelIcon from 'components/channel_type_icon/channel_icon';
 import CloseCircleSolidIcon from 'components/widgets/icons/close_circle_solid_icon';

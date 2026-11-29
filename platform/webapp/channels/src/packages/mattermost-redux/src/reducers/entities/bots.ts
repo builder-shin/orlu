@@ -3,10 +3,10 @@
 
 import {combineReducers} from 'redux';
 
-import type {Bot} from '@mattermost/types/bots';
+import type {Bot} from '@orlu/types/bots';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {BotTypes, UserTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {BotTypes, UserTypes} from '@orlu/redux/action_types';
 
 function accounts(state: Record<string, Bot> = {}, action: MMReduxAction) {
     switch (action.type) {

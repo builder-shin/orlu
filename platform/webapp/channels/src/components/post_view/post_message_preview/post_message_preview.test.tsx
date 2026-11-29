@@ -3,11 +3,11 @@
 
 import React from 'react';
 
-import type {ChannelType} from '@mattermost/types/channels';
-import type {Post, PostEmbed} from '@mattermost/types/posts';
-import type {UserProfile} from '@mattermost/types/users';
+import type {ChannelType} from '@orlu/types/channels';
+import type {Post, PostEmbed} from '@orlu/types/posts';
+import type {UserProfile} from '@orlu/types/users';
 
-import {General} from 'mattermost-redux/constants';
+import {General} from '@orlu/redux/constants';
 
 import InteractiveMessages from 'components/post_view/interactive_messages';
 

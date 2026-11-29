@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 
-import {expect, getFileFromAsset, getRandomId} from '@mattermost/playwright-lib';
+import {expect, getFileFromAsset, getRandomId} from '@orlu/playwright-lib';
 
 /**
  * Uploads the shared test asset to the given team's town-square channel and downloads it back

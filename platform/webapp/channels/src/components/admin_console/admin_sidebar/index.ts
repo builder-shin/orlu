@@ -4,10 +4,10 @@
 import {connect} from 'react-redux';
 import type {ConnectedProps} from 'react-redux';
 
-import {getSubscriptionProduct} from 'mattermost-redux/selectors/entities/cloud';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getBool} from 'mattermost-redux/selectors/entities/preferences';
-import {isCurrentUserSystemAdmin, isFirstAdmin} from 'mattermost-redux/selectors/entities/users';
+import {getSubscriptionProduct} from '@orlu/redux/selectors/entities/cloud';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getBool} from '@orlu/redux/selectors/entities/preferences';
+import {isCurrentUserSystemAdmin, isFirstAdmin} from '@orlu/redux/selectors/entities/users';
 
 import {getAdminDefinition, getConsoleAccess} from 'selectors/admin_console';
 import {getNavigationBlocked} from 'selectors/views/admin';

@@ -3,9 +3,9 @@
 
 import {batchActions} from 'redux-batched-actions';
 
-import {UserTypes} from 'mattermost-redux/action_types';
-import {getCurrentUserId, getUsers} from 'mattermost-redux/selectors/entities/users';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {UserTypes} from '@orlu/redux/action_types';
+import {getCurrentUserId, getUsers} from '@orlu/redux/selectors/entities/users';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {getKnownUsers} from './users';
 

@@ -42,7 +42,7 @@ const base = {
         sourceType: 'module',
     },
     plugins: {
-        '@mattermost': {
+        '@orlu': {
             rules,
         },
         '@stylistic': stylisticPlugin,
@@ -51,9 +51,9 @@ const base = {
         import: importPlugin,
     },
     rules: {
-        '@mattermost/no-dispatch-getstate': 2,
-        '@mattermost/no-redundant-admin-config-deps': 2,
-        '@mattermost/use-external-link': 2,
+        '@orlu/no-dispatch-getstate': 2,
+        '@orlu/no-redundant-admin-config-deps': 2,
+        '@orlu/use-external-link': 2,
         '@stylistic/array-bracket-spacing': [
             2,
             'never',
@@ -383,12 +383,12 @@ const base = {
                 ],
                 pathGroups: [
                     {
-                        pattern: '@mattermost/**',
+                        pattern: '@orlu/!(redux){,/**}', // @orlu/redux는 아래 별도 그룹
                         group: 'external',
                         position: 'after',
                     },
                     {
-                        pattern: 'mattermost-redux/**',
+                        pattern: '@orlu/redux{,/**}',
                         group: 'external',
                         position: 'after',
                     },
@@ -498,7 +498,7 @@ const base = {
                     {
                         name: 'redux',
                         importNames: ['DeepPartial'],
-                        message: 'Use DeepPartial from @mattermost/types/utilities instead.',
+                        message: 'Use DeepPartial from @orlu/types/utilities instead.',
                     },
                     {
                         name: 'lodash',

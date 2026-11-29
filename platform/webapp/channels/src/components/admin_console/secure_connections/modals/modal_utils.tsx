@@ -4,13 +4,13 @@
 import {useState} from 'react';
 import {useDispatch} from 'react-redux';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {StatusOK} from '@mattermost/types/client4';
-import type {ServerError} from '@mattermost/types/errors';
-import type {RemoteClusterPatch, RemoteCluster, RemoteClusterAcceptInvite} from '@mattermost/types/remote_clusters';
-import type {PartialExcept} from '@mattermost/types/utilities';
+import type {Channel} from '@orlu/types/channels';
+import type {StatusOK} from '@orlu/types/client4';
+import type {ServerError} from '@orlu/types/errors';
+import type {RemoteClusterPatch, RemoteCluster, RemoteClusterAcceptInvite} from '@orlu/types/remote_clusters';
+import type {PartialExcept} from '@orlu/types/utilities';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {openModal} from 'actions/views/modals';
 

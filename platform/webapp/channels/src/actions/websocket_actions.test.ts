@@ -4,28 +4,28 @@
 import cloneDeep from 'lodash/cloneDeep';
 import type {IntlShape} from 'react-intl';
 
-import type {WebSocketMessage, WebSocketMessages} from '@mattermost/client';
-import {WebSocketEvents} from '@mattermost/client';
-import type {ChannelType} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {WebSocketMessage, WebSocketMessages} from '@orlu/client';
+import {WebSocketEvents} from '@orlu/client';
+import type {ChannelType} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {ChannelTypes, CloudTypes, JobTypes, PostTypes, RenderPermissionTypes, TeamTypes} from 'mattermost-redux/action_types';
-import {fetchMyCategories} from 'mattermost-redux/actions/channel_categories';
-import {fetchAllMyTeamsChannels, getChannelMember} from 'mattermost-redux/actions/channels';
-import {getCustomProfileAttributeFields} from 'mattermost-redux/actions/general';
-import {getGroup} from 'mattermost-redux/actions/groups';
-import {getJobsByType} from 'mattermost-redux/actions/jobs';
+import {ChannelTypes, CloudTypes, JobTypes, PostTypes, RenderPermissionTypes, TeamTypes} from '@orlu/redux/action_types';
+import {fetchMyCategories} from '@orlu/redux/actions/channel_categories';
+import {fetchAllMyTeamsChannels, getChannelMember} from '@orlu/redux/actions/channels';
+import {getCustomProfileAttributeFields} from '@orlu/redux/actions/general';
+import {getGroup} from '@orlu/redux/actions/groups';
+import {getJobsByType} from '@orlu/redux/actions/jobs';
 import {
     getPostThreads,
     getPostsAround,
     receivedNewPost,
-} from 'mattermost-redux/actions/posts';
-import {fetchChannelRemotes} from 'mattermost-redux/actions/shared_channels';
-import {batchFetchStatusesProfilesGroupsFromPosts} from 'mattermost-redux/actions/status_profile_polling';
-import {getUser} from 'mattermost-redux/actions/users';
-import {getCustomProfileAttributes} from 'mattermost-redux/selectors/entities/general';
-import {getStatusForUserId, getUser as stateUser} from 'mattermost-redux/selectors/entities/users';
+} from '@orlu/redux/actions/posts';
+import {fetchChannelRemotes} from '@orlu/redux/actions/shared_channels';
+import {batchFetchStatusesProfilesGroupsFromPosts} from '@orlu/redux/actions/status_profile_polling';
+import {getUser} from '@orlu/redux/actions/users';
+import {getCustomProfileAttributes} from '@orlu/redux/selectors/entities/general';
+import {getStatusForUserId, getUser as stateUser} from '@orlu/redux/selectors/entities/users';
 
 import {handleNewPost} from 'actions/post_actions';
 import {syncPostsInChannel} from 'actions/views/channel';
@@ -69,41 +69,41 @@ import {
     handleJobUpdated,
 } from './websocket_actions';
 
-jest.mock('mattermost-redux/actions/posts', () => ({
-    ...jest.requireActual('mattermost-redux/actions/posts'),
+jest.mock('@orlu/redux/actions/posts', () => ({
+    ...jest.requireActual('@orlu/redux/actions/posts'),
     getPostThreads: jest.fn(() => ({type: 'GET_THREADS_FOR_POSTS'})),
     getPostsAround: jest.fn(() => ({type: 'GET_POSTS_AROUND'})),
     getMentionsAndStatusesForPosts: jest.fn(),
     resetReloadPostsInChannel: jest.fn((channelId) => ({type: 'MOCK_RESET_POSTS', channelId})),
 }));
 
-jest.mock('mattermost-redux/actions/channel_categories', () => ({
-    ...jest.requireActual('mattermost-redux/actions/channel_categories'),
+jest.mock('@orlu/redux/actions/channel_categories', () => ({
+    ...jest.requireActual('@orlu/redux/actions/channel_categories'),
     fetchMyCategories: jest.fn(),
 }));
 
-jest.mock('mattermost-redux/actions/status_profile_polling', () => ({
-    ...jest.requireActual('mattermost-redux/actions/status_profile_polling'),
+jest.mock('@orlu/redux/actions/status_profile_polling', () => ({
+    ...jest.requireActual('@orlu/redux/actions/status_profile_polling'),
     batchFetchStatusesProfilesGroupsFromPosts: jest.fn(() => ({type: ''})),
 }));
 
-jest.mock('mattermost-redux/actions/general', () => ({
-    ...jest.requireActual('mattermost-redux/actions/general'),
+jest.mock('@orlu/redux/actions/general', () => ({
+    ...jest.requireActual('@orlu/redux/actions/general'),
     getCustomProfileAttributeFields: jest.fn(() => ({type: 'CUSTOM_PROFILE_ATTRIBUTE_FIELDS_RECEIVED'})),
 }));
 
-jest.mock('mattermost-redux/actions/groups', () => ({
-    ...jest.requireActual('mattermost-redux/actions/groups'),
+jest.mock('@orlu/redux/actions/groups', () => ({
+    ...jest.requireActual('@orlu/redux/actions/groups'),
     getGroup: jest.fn(() => ({type: 'RECEIVED_GROUP'})),
 }));
 
-jest.mock('mattermost-redux/actions/users', () => ({
+jest.mock('@orlu/redux/actions/users', () => ({
     getMissingProfilesByIds: jest.fn(() => ({type: 'GET_MISSING_PROFILES_BY_IDS'})),
     getStatusesByIds: jest.fn(() => ({type: 'GET_STATUSES_BY_IDS'})),
     getUser: jest.fn(() => ({type: 'GET_STATUSES_BY_IDS'})),
 }));
 
-jest.mock('mattermost-redux/actions/channels', () => ({
+jest.mock('@orlu/redux/actions/channels', () => ({
     getChannelStats: jest.fn(() => ({type: 'GET_CHANNEL_STATS'})),
     getChannelMember: jest.fn(() => ({type: 'GET_CHANNEL_MEMBER'})),
     fetchAllMyChannelMembers: jest.fn(() => ({type: 'FETCH_ALL_MY_CHANNEL_MEMBERS'})),
@@ -136,7 +136,7 @@ jest.mock('components/common/hooks/useAccessControlAttributes', () => ({
     invalidateAccessControlAttributesCache: jest.fn(),
 }));
 
-jest.mock('mattermost-redux/actions/shared_channels', () => ({
+jest.mock('@orlu/redux/actions/shared_channels', () => ({
     fetchChannelRemotes: jest.fn((channelId, forceRefresh) => ({
         type: 'MOCK_FETCH_CHANNEL_REMOTES',
         channelId,
@@ -144,7 +144,7 @@ jest.mock('mattermost-redux/actions/shared_channels', () => ({
     })),
 }));
 
-jest.mock('mattermost-redux/actions/jobs', () => ({
+jest.mock('@orlu/redux/actions/jobs', () => ({
     getJobsByType: jest.fn((jobType) => ({type: 'MOCK_GET_JOBS_BY_TYPE', jobType})),
 }));
 

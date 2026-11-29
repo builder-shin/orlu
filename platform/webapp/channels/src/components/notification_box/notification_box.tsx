@@ -4,7 +4,7 @@
 import React, {memo, type JSX} from 'react';
 import styled, {css} from 'styled-components';
 
-import {AlertOutlineIcon, CheckIcon, InformationOutlineIcon} from '@mattermost/compass-icons/components';
+import {AlertOutlineIcon, CheckIcon, InformationOutlineIcon} from '@orlu/compass-icons/components';
 
 type NotificationVariant = 'general' | 'info' | 'success' | 'warning' | 'danger';
 

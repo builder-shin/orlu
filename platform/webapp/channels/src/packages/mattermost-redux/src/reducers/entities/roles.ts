@@ -3,10 +3,10 @@
 
 import {combineReducers} from 'redux';
 
-import type {Role} from '@mattermost/types/roles';
+import type {Role} from '@orlu/types/roles';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {RoleTypes, UserTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {RoleTypes, UserTypes} from '@orlu/redux/action_types';
 
 function pending(state: Set<string> = new Set(), action: MMReduxAction) {
     switch (action.type) {

@@ -11,7 +11,7 @@ import {
     CheckboxMarkedIcon,
     ChevronDownIcon,
     ChevronRightIcon,
-} from '@mattermost/compass-icons/components';
+} from '@orlu/compass-icons/components';
 
 import * as Menu from 'components/menu';
 

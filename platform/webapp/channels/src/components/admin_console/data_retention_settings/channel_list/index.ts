@@ -5,13 +5,13 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {Channel, ChannelSearchOpts, ChannelWithTeamData} from '@mattermost/types/channels';
-import type {DataRetentionCustomPolicy} from '@mattermost/types/data_retention';
+import type {Channel, ChannelSearchOpts, ChannelWithTeamData} from '@orlu/types/channels';
+import type {DataRetentionCustomPolicy} from '@orlu/types/data_retention';
 
-import {getDataRetentionCustomPolicyChannels, searchDataRetentionCustomPolicyChannels as searchChannels} from 'mattermost-redux/actions/admin';
-import {getDataRetentionCustomPolicy} from 'mattermost-redux/selectors/entities/admin';
-import {filterChannelList, getChannelsInPolicy, searchChannelsInPolicy} from 'mattermost-redux/selectors/entities/channels';
-import {filterChannelsMatchingTerm, channelListToMap} from 'mattermost-redux/utils/channel_utils';
+import {getDataRetentionCustomPolicyChannels, searchDataRetentionCustomPolicyChannels as searchChannels} from '@orlu/redux/actions/admin';
+import {getDataRetentionCustomPolicy} from '@orlu/redux/selectors/entities/admin';
+import {filterChannelList, getChannelsInPolicy, searchChannelsInPolicy} from '@orlu/redux/selectors/entities/channels';
+import {filterChannelsMatchingTerm, channelListToMap} from '@orlu/redux/utils/channel_utils';
 
 import {setChannelListSearch, setChannelListFilters} from 'actions/views/search';
 

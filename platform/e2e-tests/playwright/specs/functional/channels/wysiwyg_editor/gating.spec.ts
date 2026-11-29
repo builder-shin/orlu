@@ -3,7 +3,7 @@
 
 // These tests only toggle the per-user preference; the server flag is enabled below.
 
-import {expect, setWysiwygUserPreference, test, WysiwygEditor} from '@mattermost/playwright-lib';
+import {expect, setWysiwygUserPreference, test, WysiwygEditor} from '@orlu/playwright-lib';
 
 const TAGS = {tag: ['@channels', '@wysiwyg_editor']};
 

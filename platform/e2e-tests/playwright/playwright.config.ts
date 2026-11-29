@@ -13,7 +13,7 @@ import {
     logUpgradeFromServerImage,
     logUpgradeToServerImage,
     testConfig,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 if (isUpgradeFromProjectSelected()) {
     assertUpgradeFromFreshStart();

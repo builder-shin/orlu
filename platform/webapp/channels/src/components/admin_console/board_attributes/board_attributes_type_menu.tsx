@@ -8,11 +8,11 @@ import type {MessageDescriptor} from 'react-intl';
 import {defineMessage, FormattedMessage, useIntl} from 'react-intl';
 import {css} from 'styled-components';
 
-import {AccountOutlineIcon, CalendarOutlineIcon, CheckIcon, ChevronDownCircleOutlineIcon, FormatListBulletedIcon, MenuVariantIcon} from '@mattermost/compass-icons/components';
-import type IconProps from '@mattermost/compass-icons/components/props';
-import type {FieldType} from '@mattermost/types/properties';
-import type {BoardsPropertyField} from '@mattermost/types/properties_board';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import {AccountOutlineIcon, CalendarOutlineIcon, CheckIcon, ChevronDownCircleOutlineIcon, FormatListBulletedIcon, MenuVariantIcon} from '@orlu/compass-icons/components';
+import type IconProps from '@orlu/compass-icons/components/props';
+import type {FieldType} from '@orlu/types/properties';
+import type {BoardsPropertyField} from '@orlu/types/properties_board';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
 import * as Menu from 'components/menu';
 

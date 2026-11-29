@@ -5,10 +5,10 @@ import classNames from 'classnames';
 import React, {useRef, useState, type JSX} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {AuthChangeResponse} from '@mattermost/types/users';
+import {Button} from '@orlu/shared/components/button';
+import type {AuthChangeResponse} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import LoginMfa from 'components/login/login_mfa';
 

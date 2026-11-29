@@ -1,24 +1,24 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {IncomingWebhook, OutgoingWebhook, Command, OAuthApp} from '@mattermost/types/integrations';
+import type {IncomingWebhook, OutgoingWebhook, Command, OAuthApp} from '@orlu/types/integrations';
 
-import {IntegrationTypes} from 'mattermost-redux/action_types';
-import * as IntegrationActions from 'mattermost-redux/actions/integrations';
-import {getProfilesByIds} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
+import {IntegrationTypes} from '@orlu/redux/action_types';
+import * as IntegrationActions from '@orlu/redux/actions/integrations';
+import {getProfilesByIds} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
 
 import * as Actions from 'actions/integration_actions';
 
 import mockStore from 'tests/test_store';
 
-jest.mock('mattermost-redux/actions/users', () => ({
+jest.mock('@orlu/redux/actions/users', () => ({
     getProfilesByIds: jest.fn(() => {
         return {type: ''};
     }),
 }));
 
-jest.mock('mattermost-redux/actions/integrations', () => ({
+jest.mock('@orlu/redux/actions/integrations', () => ({
     getIncomingHooks: jest.fn(() => {
         return {type: 'MOCK_GET_INCOMING_HOOKS', data: []};
     }),
@@ -37,13 +37,13 @@ jest.mock('mattermost-redux/actions/integrations', () => ({
     isIncomingWebhooksWithCount: jest.fn(() => false),
 }));
 
-jest.mock('mattermost-redux/client');
+jest.mock('@orlu/redux/client');
 
-jest.mock('mattermost-redux/actions/helpers', () => ({
+jest.mock('@orlu/redux/actions/helpers', () => ({
     forceLogoutIfNecessary: jest.fn(),
 }));
 
-jest.mock('mattermost-redux/actions/errors', () => ({
+jest.mock('@orlu/redux/actions/errors', () => ({
     logError: jest.fn(() => ({type: 'MOCK_LOG_ERROR'})),
 }));
 

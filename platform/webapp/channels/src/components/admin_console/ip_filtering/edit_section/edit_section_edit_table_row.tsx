@@ -7,9 +7,9 @@ import {useIntl} from 'react-intl';
 import {
     PencilOutlineIcon,
     TrashCanOutlineIcon,
-} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {AllowedIPRange} from '@mattermost/types/config';
+} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {AllowedIPRange} from '@orlu/types/config';
 
 type EditTableRowProps = {
     allowedIPRange: AllowedIPRange;

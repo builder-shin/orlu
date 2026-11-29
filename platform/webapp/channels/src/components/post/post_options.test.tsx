@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {SystemEmoji} from '@mattermost/types/emojis';
+import type {SystemEmoji} from '@orlu/types/emojis';
 
-import {Permissions} from 'mattermost-redux/constants';
+import {Permissions} from '@orlu/redux/constants';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 import {Locations} from 'utils/constants';

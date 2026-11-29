@@ -4,10 +4,10 @@
 import React from 'react';
 import {useSelector} from 'react-redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {haveITeamPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getMyTeams} from 'mattermost-redux/selectors/entities/teams';
+import {haveITeamPermission} from '@orlu/redux/selectors/entities/roles';
+import {getMyTeams} from '@orlu/redux/selectors/entities/teams';
 
 import Gate from './gate';
 

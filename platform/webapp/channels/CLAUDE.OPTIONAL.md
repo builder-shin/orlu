@@ -46,7 +46,7 @@ src/
 
 ## TypeScript Configuration
 - **Strict Mode**: TypeScript strict mode enabled with `strictNullChecks`
-- **Path Aliases**: Configured for `@mattermost/*` packages and `mattermost-redux/*`
+- **Path Aliases**: Configured for `@orlu/*` packages and `@orlu/redux/*`
 - **Composite Projects**: Uses TypeScript project references for workspace packages
 - **No Any**: Avoid `any` types; legacy code may have them but new code should be typed
 
@@ -57,7 +57,7 @@ src/
 ## Dependencies & UI Stack
 - React 18, Redux 5, React Router 5, React Intl, Floating UI, Compass Icons, Monaco.
 - Follow `webapp/STYLE_GUIDE.md → Dependencies & Packages` before introducing new libs.
-- `@mattermost/types`, `@mattermost/client`, and `platform/components` are first-party packages; import via full package names, not deep relative paths.
+- `@orlu/types`, `@orlu/client`, and `platform/components` are first-party packages; import via full package names, not deep relative paths.
 
 ## Common Gotchas
 - Postinstall builds platform packages—if TypeScript types feel stale, re-run `npm install` at repo root.
