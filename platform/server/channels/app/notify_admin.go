@@ -9,7 +9,6 @@ import (
 	"net/http"
 	"os"
 	"strconv"
-	"strings"
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
@@ -119,7 +118,6 @@ func (a *App) SendNotifyAdminPosts(rctx request.CTX, workspaceName string, curre
 
 	userBasedPaidFeatureData := a.groupNotifyAdminByUser(data)
 	featureBasedData := a.groupNotifyAdminByPaidFeature(data)
-	pluginBasedData := a.groupNotifyAdminByPlugin(data)
 
 	for _, admin := range sysadmins {
 		if len(userBasedPaidFeatureData) > 0 && len(featureBasedData) > 0 {
@@ -127,7 +125,7 @@ func (a *App) SendNotifyAdminPosts(rctx request.CTX, workspaceName string, curre
 		}
 	}
 
-	a.FinishSendAdminNotifyPost(rctx, trial, now, pluginBasedData)
+	a.FinishSendAdminNotifyPost(rctx, trial, now)
 	return nil
 }
 
@@ -218,7 +216,7 @@ func (a *App) CanNotifyAdmin(rctx request.CTX, trial bool) bool {
 	return timeDiff >= int64(daysToMillis)
 }
 
-func (a *App) FinishSendAdminNotifyPost(rctx request.CTX, trial bool, now int64, pluginBasedData map[string][]*model.NotifyAdminData) {
+func (a *App) FinishSendAdminNotifyPost(rctx request.CTX, trial bool, now int64) {
 	systemVarName := lastUpgradeNotificationTimeStamp
 	if trial {
 		systemVarName = lastTrialNotificationTimeStamp
@@ -228,21 +226,6 @@ func (a *App) FinishSendAdminNotifyPost(rctx request.CTX, trial bool, now int64,
 	sysVar := &model.System{Name: systemVarName, Value: val}
 	if err := a.Srv().Store().System().SaveOrUpdate(sysVar); err != nil {
 		rctx.Logger().Error("Unable to finish send admin notify post job", mlog.Err(err))
-	}
-
-	// All the requested features notifications are now sent in a post and can safely be removed except
-	// the plugin notify admin. We keep it as we do not want the same user to send the notification for the same plugin.
-	// We update the NotifyAdmin SentAt to keep track of it.
-	for pluginId := range pluginBasedData {
-		notifications := pluginBasedData[pluginId]
-		for _, notification := range notifications {
-			requiredFeature := notification.RequiredFeature
-			requiredPlan := notification.RequiredPlan
-			userId := notification.UserId
-			if err := a.Srv().Store().NotifyAdmin().Update(userId, requiredPlan, requiredFeature, now); err != nil {
-				rctx.Logger().Error("Unable to update SentAt for work template feature", mlog.Err(err))
-			}
-		}
 	}
 
 	if err := a.Srv().Store().NotifyAdmin().DeleteBefore(trial, now); err != nil {
@@ -261,23 +244,7 @@ func (a *App) groupNotifyAdminByUser(data []*model.NotifyAdminData) map[string][
 func (a *App) groupNotifyAdminByPaidFeature(data []*model.NotifyAdminData) map[model.MattermostFeature][]*model.NotifyAdminData {
 	myMap := make(map[model.MattermostFeature][]*model.NotifyAdminData)
 	for _, d := range data {
-		if strings.HasPrefix(string(d.RequiredFeature), string(model.PluginFeature)) {
-			continue
-		}
 		myMap[d.RequiredFeature] = append(myMap[d.RequiredFeature], d)
-	}
-	return myMap
-}
-
-func (a *App) groupNotifyAdminByPlugin(data []*model.NotifyAdminData) map[string][]*model.NotifyAdminData {
-	myMap := make(map[string][]*model.NotifyAdminData)
-	for _, d := range data {
-		if strings.HasPrefix(string(d.RequiredFeature), string(model.PluginFeature)) {
-			plugins := strings.SplitSeq(d.RequiredPlan, ",")
-			for plugin := range plugins {
-				myMap[plugin] = append(myMap[plugin], d)
-			}
-		}
 	}
 	return myMap
 }

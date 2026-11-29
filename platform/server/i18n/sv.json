@@ -176,38 +176,6 @@
     "translation": "Bot:en finns inte."
   },
   {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Saknar till-adress."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Saknar ärenderad på e-post."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Saknar HTML Body."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Det gick inte att få en publik länk till filen. Filen måste bifogad till ett inlägg som kan läsas."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Publika länkar har inaktiverats."
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Bot-användare kan inte skapa BOT:ar."
-  },
-  {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Kunde inte sätta användarstatus. Okänd användarstatus."
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Kunde inte hitta användaren. felaktiga sorteringsinställningar."
-  },
-  {
     "id": "oauth.gitlab.tos.error",
     "translation": "GitLab's användningsvillkor har uppdaterats. Gå till {{.URL}} för att acceptera dem och logga sedan in i orlu igen."
   },
@@ -722,10 +690,6 @@
   {
     "id": "model.command.is_valid.team_id.app_error",
     "translation": "Ogiltigt team-id."
-  },
-  {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Ogiltigt plugin-id."
   },
   {
     "id": "model.command.is_valid.method.app_error",
@@ -1504,30 +1468,6 @@
     "translation": "Kanalnotifieringar är avstängda i {{.ChannelName}}. {{.Mention}} triggade ingen notifiering."
   },
   {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Ogiltigt gammalt värde, bör inte sättas när operationen inte är atomisk."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Ogiltig plugin-id, måste vara längre än {{.Min}} tecken och som längst {{.Max}} tecken lång."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Ogiltig nyckel, måste vara längre än {{.Min}} tecken och som längst {{.Max}} tecken lång."
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Plugin för kommandot /{{.Command}} fungerar inte. Kontakta din systemadministratör"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "KOmmandot /{{.Command}} krashade {{.PluginId}} plugin. Kontakta din systemadministratör"
-  },
-  {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "Ett fel uppkom när detta kommando skulle utföras."
-  },
-  {
     "id": "model.outgoing_hook.username.app_error",
     "translation": "Ogiltigt användarnamn."
   },
@@ -1896,14 +1836,6 @@
     "translation": "Kan inte ladda upp data från mer än ett anrop."
   },
   {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Kunde inte ladda upp filen {{.Filename}}. Avvisad av plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Misslyckades att flytta filen."
-  },
-  {
     "id": "app.upload.get_for_user.app_error",
     "translation": "Kunde inte ta fram användarens uppladdningar."
   },
@@ -2226,130 +2158,6 @@
   {
     "id": "app.role.check_roles_exist.role_not_found",
     "translation": "Den tillhandahållna rollen finns inte"
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Kunde inte starta plugin-filen efter uppgradering."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Kunde inte ta bort plugin-filen."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Kunde inte ta bort plugin."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Plugin är inte installerat."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Kunde inte flytta tillägg från tillfällig katalog till slutlig katalog. Ett annat tillägg kanske använder samma katalognamn."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Kan inte modifiera saml-filer."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Misslyckades att rangera marketplace-plugins."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Kunde inte hitta signaturen till efterfrågade marknadsplats-plugin."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Kunde inte hitta efterfrågad plugin på marknadsplatsen."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Kunde inte avkoda anropet mot Marketplace-pluginet."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Marketplace har avaktiverats.Se detaljer i loggarna."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Misslyckades att hämta plugins från marketplace-servern."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Misslyckades att starta marketplace-klienten."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Kunde inte hitta manifest för uppackat plugin."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Plugin-version kunde inte tolkas."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "Tilläggs-ID:t måste ha minst {{.Min}} och max {{.Max}} tecken, och måste matcha uttrycket {{.Regex}}."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Misslyckades att installera marketplace plugin."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Kunde inte installera tillägg. Ett tillägg med samma ID är redan installerat och kunde inte tas bort."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Kunde inte installera tillägg. Ett tillägg med samma ID är redan installerat."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Kunde inte installera tillägg."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Kunde inte hämta plugin-status."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "Ett fel inträffade vid hämtning av publika nyckeln från katalogen."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Det gick inte hämta aktiva plugins."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Kunde inte hämta tilläggsstatus från klustret."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Det uppstod ett filsystemsfel."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Ett fel uppstod när plugin-paketet packades upp."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Tillägg har avaktiverats. Se detaljer i dina loggar."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "Ett fel uppstod när publika nyckeln skulle raderas."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Det gick inte att avaktivera plugin."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Fel när plugin-tillstånd skulle sparas i config."
-  },
-  {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "Konfigurationen för plugins i din config.json måste uppdateras manuellt när ReadOnlyConfig används och klustring är aktiverad."
   },
   {
     "id": "app.oauth.update_app.updating.app_error",
@@ -3880,58 +3688,6 @@
     "translation": "Kunde inte ta fram antal meddelanden."
   },
   {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Kunde inte spara eller uppdatera plugin-parametern."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Kunde inte lista alla plugin-parametrar."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Kunde inte hämta plugin-parametrar."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Kunde inte radera plugin-parameterns värde."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Ett fel uppstod när filen skulle sparas."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Ett fel uppstod vid läsning av filen."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Det går inte att generera plugin-paket."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Uppladdning av tillägg är avstängt."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Ett fel inträffade vid läsning av lokal pluginkatalog."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Ett fel inträffade vid läsning av pluginkatalogen."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Kunde inte spara plugin-signaturen på den konfigurerade platsen."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Kunde inte spara plugin-filen på den utpekade platsen."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Kunde inte avkoda base64-signaturen."
-  },
-  {
     "id": "app.channel.create_initial_sidebar_categories.internal_error",
     "translation": "Kunde inte skapa kategorierna i den initiala sidomenyn för användaren."
   },
@@ -4878,26 +4634,6 @@
   {
     "id": "api.post.check_for_out_of_channel_group_users.message.none",
     "translation": "@{{.GroupName}} har inga medlemmar i detta team"
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Kan ej verifiera plugin-signatur."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Fil saknas i anropets multipart/form."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Kunde inte öppna filen i anropets multipart/form."
-  },
-  {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "Tom filtabellen i anropets multipart/form."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "Ett fel inträffade när tillägget skulle laddas ner."
   },
   {
     "id": "api.outgoing_webhook.disabled.app_error",
@@ -6187,10 +5923,6 @@
   {
     "id": "api.roles.patch_roles.license.error",
     "translation": "Licensen ger inte tillgång till avancerade behörigheter."
-  },
-  {
-    "id": "api.restricted_system_admin",
-    "translation": "Denna åtgärd är förbjuden för en begränsad systemadministratör."
   },
   {
     "id": "api.reaction.save_reaction.user_id.app_error",
@@ -7583,14 +7315,6 @@
     "translation": "Du behöver ha behörigheten `{{.Permission}}` för att hantera delade kanaler."
   },
   {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Det gick inte att spara status för det första administratörsbesöket på marknadsplatsen från butiken."
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Det gick inte att hämta statusen för det första administratörsbesöket på marknadsplatsen från butiken."
-  },
-  {
     "id": "api.command_remote.displayname.help",
     "translation": "Visningsnamn för säker anslutning"
   },
@@ -7878,10 +7602,6 @@
     "translation": "Det gick inte att ta fram användarens antal trådar."
   },
   {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Kunde inte förlänga sessionens längd"
-  },
-  {
     "id": "api.templates.invite_body.title.reminder",
     "translation": "Påminnelse"
   },
@@ -7956,10 +7676,6 @@
   {
     "id": "app.system.get_onboarding_request.app_error",
     "translation": "Misslyckades att få status för slutförandet av onboarding."
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Den förpaketerade plugin-versionen kunde inte tolkas."
   },
   {
     "id": "app.member_count",
@@ -8084,18 +7800,6 @@
   {
     "id": "app.team.clear_cache.app_error",
     "translation": "Fel vid rensning av cache av teammedlemmar"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "Kommandot Marketplace stöds inte på din enhet."
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "marknadsplats"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "Besök Marketplace"
   },
   {
     "id": "api.command_help.success",
@@ -8338,10 +8042,6 @@
     "translation": "Felaktigt värde för bytes licensen laddas upp."
   },
   {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Hoppar över installationen av plugin {{.Id}} eftersom den befintliga versionen är samma eller nyare."
-  },
-  {
     "id": "api.license.request-trial.bad-request.business-email",
     "translation": "Felaktig företagsmejl för prova på-period"
   },
@@ -8444,10 +8144,6 @@
   {
     "id": "app.post_priority.delete_persistent_notification_post.app_error",
     "translation": "Kunde inte ta bort persistent notiferingspost"
-  },
-  {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Ett fel uppstod när plugin-hooken kördes när konfigurationen sparades."
   },
   {
     "id": "model.channel_member.is_valid.notify_props.app_error",
@@ -8676,10 +8372,6 @@
   {
     "id": "model.outgoing_oauth_connection.is_valid.update_at.error",
     "translation": "Update at måste vara en giltig tid."
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Misslyckades att tolka SiteURL subpath"
   },
   {
     "id": "model.outgoing_oauth_connection.is_valid.client_id.error",
@@ -9250,22 +8942,6 @@
     "translation": "Authentication Transfer är inte tillgänglig eftersom varken e-postinloggning eller inloggning med användarnamn är aktiverad."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Misslyckades att tolka begäran"
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Misslyckades med att återansluta plugin"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Saknar konfiguration för att återansluta plugin"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Saknat manifest"
-  },
-  {
     "id": "app.import.attachment.seek_file.error",
     "translation": "Fel vid sökning av fil: \"{{.FilePath}}\""
   },
@@ -9412,10 +9088,6 @@
   {
     "id": "api.user.login_with_desktop_token.not_oauth_or_saml_user.app_error",
     "translation": "Ditt konto är inte ett OAuth eller SAML-konto."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Storleken på uppladdat plugin överskrider gränsen. Denna gräns kan ändras i systemkonsolen via Fillagring > Maximal filstorlek"
   },
   {
     "id": "app.thread.get_threadmembers_for_export.app_error",
@@ -9676,10 +9348,6 @@
     }
   },
   {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Det gick inte att återställa läspositionen till början av pluginpaketet."
-  },
-  {
     "id": "app.scheduled_post.error_reason.channel_archived",
     "translation": "Kanalen är arkiverad"
   },
@@ -9904,10 +9572,6 @@
     "translation": "Det går inte att konvertera egenskapsfältet till ett attributfält för anpassad profil"
   },
   {
-    "id": "app.group.license_error",
-    "translation": "LDAP-licens krävs."
-  },
-  {
     "id": "model.access_policy.is_valid.imports.app_error",
     "translation": "Ogiltig import enligt policy."
   },
@@ -10040,10 +9704,6 @@
     "translation": "Policystyrda kanaler kan inte uppdateras."
   },
   {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "Ett fel inträffade i OnSamlLogin-anslutningen. Kontakta systemadministratören."
-  },
-  {
     "id": "app.group.user_not_found",
     "translation": "Fel vid uppdatering av grupp. Användaren med användarnamn \"{{.Username}}\" kunde inte hittas."
   },
@@ -10060,10 +9720,6 @@
     "translation": "Det gick inte att ta bort en policy för åtkomstkontroll."
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Det går inte att ta bort en policy för åtkomstkontroll."
-  },
-  {
     "id": "app.pap.get_channel_access_control_attributes.app_error",
     "translation": "Kunde inte hämta attribut för kanalen."
   },
@@ -10074,14 +9730,6 @@
   {
     "id": "app.pap.get_policy_attributes.app_error",
     "translation": "Det gick inte att få fram attribut för policyn."
-  },
-  {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Det går inte att skapa gruppmedlemskap som kan synkroniseras."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Det går inte att ta bort ogiltiga synkroniserbara gruppmedlemskap."
   },
   {
     "id": "app.pap.expression_to_visual_ast.app_error",
@@ -10480,10 +10128,6 @@
     "translation": "Ogiltigt tidsfält."
   },
   {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Tomt svar från AI."
-  },
-  {
     "id": "api.templates.guest_magic_link_body.footer.title",
     "translation": "Begärde du inte det här e-mailet?"
   },
@@ -10492,28 +10136,12 @@
     "translation": "Logga in till orlu"
   },
   {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Misslyckades med hämtningen av LLM-tjänster."
-  },
-  {
     "id": "api.file.get_file_info.app_error",
     "translation": "Hämtningen av fil-infon misslyckades."
   },
   {
     "id": "api.user.guest_magic_link.expired_token.app_error",
     "translation": "Den här inbjudningslänken har slutat gälla."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Samtalsbryggningen misslyckades."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Samtalsbryggningen misslyckades."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Ogiltig omskrivningsåtgärd."
   },
   {
     "id": "model.dcr.is_valid.unsupported_auth_method.app_error",
@@ -10528,10 +10156,6 @@
     "translation": "Pekar-version stöds inte."
   },
   {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Hämtningen av agenterna misslyckades."
-  },
-  {
     "id": "ent.push_proxy.generate.save_system.app_error",
     "translation": "Sparningen av auth-token misslyckades."
   },
@@ -10542,10 +10166,6 @@
   {
     "id": "api.oauth.authorization_server_metadata.disabled.app_error",
     "translation": "Tjänstleverantör för OAuth är avstängd."
-  },
-  {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Misslyckat anrop till AI-agenten."
   },
   {
     "id": "model.dcr.is_valid.client_uri_format.app_error",
@@ -10624,10 +10244,6 @@
     "translation": "Du har inte tillstånd att bränna det här inlägget. Du måste vara medlem i kanalen."
   },
   {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Hjälpfunktionen för brygg-testning är inaktiverad."
-  },
-  {
     "id": "web.error.unsupported_desktop_app.footer_about",
     "translation": "Om"
   },
@@ -10674,10 +10290,6 @@
   {
     "id": "model.translation.is_valid.type.app_error",
     "translation": "Ogiltig översättningstyp."
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Meddelande krävs"
   },
   {
     "id": "web.error.unsupported_desktop_app.download_button",
@@ -11008,26 +10620,6 @@
     "translation": "Ett felaktigt ID för flaggat meddelande angavs."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Plugin-hooken överskred tidsgränsen"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Filnedladdningen avvisades av en plugin"
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Nedladdning av filens förhandsvisning avvisades av en plugin"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Nedladdning av filens miniatyrbild avvisades av en plugin"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Nedladdning av publik fil avvisades av en plugin"
-  },
-  {
     "id": "api.file.test_connection_auth.app_error",
     "translation": "Det gick inte att autentisera mot fillagringens backend. Kontrollera dina autentiseringsuppgifter och autentiseringsinställningar."
   },
@@ -11086,14 +10678,6 @@
   {
     "id": "api.oauth.regenerate_secret.public_client.app_error",
     "translation": "invalid_request: Det går inte att generera om hemligheten för publika OAuth-klienter."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Ett fel uppstod vid kontroll av konfigurationen för plugin-katalogen."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Kan inte installera plugin: PluginSettings.Directory står i konflikt med ImportSettings.Directory."
   },
   {
     "id": "api.post.create_post.burn_on_read.app_error",
@@ -11280,34 +10864,6 @@
     "translation": "Du kan inte reagera på ett meddelande med bränn vid läsning."
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Denna funktion är inte aktiverad."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Du har inte behörighet att komma åt denna sammanfattning."
-  },
-  {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Du har inte behörighet att komma åt denna schemalagda sammanfattning."
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId krävs."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Fildata krävs."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo krävs."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name krävs."
-  },
-  {
     "id": "api.team.access_control.added.system_message",
     "translation": "Du har lagts till i teamet **{{.TeamName}}** eftersom du nu uppfyller dess medlemskapskrav."
   },
@@ -11398,14 +10954,6 @@
   {
     "id": "api.templates.user_access_token_rotated_subject",
     "translation": "[{{ .SiteName }}] Personligt åtkomst-token har genererats om"
-  },
-  {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "Ett fel uppstod vid kontroll av importkatalogens konfiguration."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Kan inte skapa importuppladdning: ImportSettings.Directory står i konflikt med PluginSettings.Directory."
   },
   {
     "id": "api.user.attach_device_id.invalid_device_id.app_error",
@@ -11560,50 +11108,6 @@
     "translation": "Misslyckades att hämta sessionsattributen."
   },
   {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Åtkomstkontrollen kunde inte utvärderas för den här resursen."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "Den agerande användaren är ogiltig eller finns inte."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "Åtgärden är inte en giltig åtgärd för åtkomstkontroll."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Ogiltig identifierare angavs till API:et för åtkomstkontroll."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Resurstypen är inte en giltig resurstyp för plugins åtkomstkontroll."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Policyn för åtkomstkontroll hittades inte."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "Det anropande pluginet äger inte den här resurstypen."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Det finns redan en policy för åtkomstkontroll av en annan typ med detta ID."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "Anropet till AI-agenten misslyckades."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Misslyckades att tolka AI-sammanfattningssvaret."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Ogiltig konfiguration för AI-bryggans testhjälpare."
-  },
-  {
     "id": "app.bot.update.internal_error",
     "translation": "Kunde inte uppdatera botten."
   },
@@ -11626,10 +11130,6 @@
   {
     "id": "app.burn_post.read_receipt.update.error",
     "translation": "Ett fel uppstod när läskvittot uppdaterades."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Tillägg av kanalmedlem avvisades av plugin: {{.Reason}}"
   },
   {
     "id": "app.channel.create_board_channel.boards_not_enabled.app_error",
@@ -11660,10 +11160,6 @@
     "translation": "Funktionen Docs är inte aktiverad."
   },
   {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Arkivering av kanalen avvisades av plugin: {{.Reason}}"
-  },
-  {
     "id": "app.channel.get_channels_by_team_with_unreads_and_with_mentions.app_error",
     "translation": "Kunde inte hämta kanaler med olästa meddelanden och omnämnanden."
   },
@@ -11688,10 +11184,6 @@
     "translation": "Spaces kan inte flyttas via den här slutpunkten."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Återställning av kanalen avvisades av plugin: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Kunde inte spara kanalmedlemmen."
   },
@@ -11712,36 +11204,8 @@
     "translation": "Kunde inte hämta kanalmedlemmar för avstämning av roller."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Pluginet {{.PluginID}} försökte ändra kanaltypen via ChannelWillBeUpdated; typändringar måste gå via den avsedda vägen för typändringar"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Kanaluppdatering avvisades av plugin: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Sekretessen för Spaces kan inte ändras via den här slutpunkten."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "Kanal-ID är inte en giltig kanalidentifierare."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Kunde inte registrera kanalvakten."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "Kanal-ID krävs för att registrera en kanalvakt."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Kunde inte avregistrera kanalvakten."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Kanal-ID krävs för att avregistrera en kanalvakt."
   },
   {
     "id": "app.command.validatecommandtriggeruniqueness.internal_error",
@@ -12210,10 +11674,6 @@
     "translation": "Misslyckades med att ange egenskapsvärden på trådsvaren för det flaggade meddelandet."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Utkastet avvisades av plugin: {{.Reason}}"
-  },
-  {
     "id": "app.export.generate_presigned_url.config.app_error",
     "translation": "Den här åtgärden kräver att ett dedikerat exportlager används."
   },
@@ -12366,10 +11826,6 @@
     "translation": "Kunde inte slå samman policyuttrycket med lagrade maskerade värden."
   },
   {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Kunde inte återställa rangordningsoperatorer i policyuttrycket."
-  },
-  {
     "id": "app.pap.save_policy.forbidden",
     "translation": "Du har inte behörighet att göra den här ändringen i policyn."
   },
@@ -12478,14 +11934,6 @@
     "translation": "Misslyckades med att utvärdera behörighetspolicy."
   },
   {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Åtgärden avvisades: hook-anropet till det ansvariga pluginet {{.PluginID}} misslyckades"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Åtgärden avvisades: ett plugin som krävs är inte aktivt"
-  },
-  {
     "id": "app.post.get_post.app_error",
     "translation": "Ett fel uppstod när innehållet i meddelandet med bränn vid läsning skulle hämtas."
   },
@@ -12500,10 +11948,6 @@
   {
     "id": "app.post.get_posts_for_view.app_error",
     "translation": "Kunde inte hämta meddelandena för vyn."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Misslyckades med att tolka omskrivningssvaret från AI."
   },
   {
     "id": "app.post_priority.get_for_post_with_context.app_error",
@@ -12782,86 +12226,6 @@
     "translation": "Egenskapsvärdet klarade inte valideringen."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Din organisations policy kräver {{.CooldownMinutes}} minuter mellan sammanfattningar. Du kan skapa en ny sammanfattning om {{.RetryAfterMinutes}} minuter."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Misslyckades med att kontrollera väntetidens status."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Misslyckades med att radera sammanfattningen."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Misslyckades med att radera sammanfattningens kanaler."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Misslyckades med att hämta sammanfattningen."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Misslyckades med att hämta kanalen."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Misslyckades med att hämta sammanfattningens kanaler."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Misslyckades med att kontrollera gränserna för sammanfattningar."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Misslyckades med att hämta tidsstämpeln för senaste visning."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Misslyckades med att hämta teamet."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Misslyckades med att hämta sammanfattningar."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Misslyckades med att markera sammanfattningen som läst."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Misslyckades med att markera sammanfattningarna som visade."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Din organisations policy begränsar sammanfattningar till {{.Limit}} kanaler. Du begärde {{.Requested}} kanaler."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Din organisations policy tillåter högst {{.Limit}} sammanfattningar per dag. Försök igen imorgon."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Ingen behörighet för sammanfattningen."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Misslyckades med att spara sammanfattningen."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Misslyckades med att spara sammanfattningens kanal."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Misslyckades med att kontrollera sammanfattningarnas meddelandeanvändning."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Misslyckades med att uppdatera sammanfattningen."
-  },
-  {
     "id": "app.reveal_post.cannot_reveal_own_post.app_error",
     "translation": "Du kan inte visa ditt eget meddelande med bränn vid läsning."
   },
@@ -12904,66 +12268,6 @@
   {
     "id": "app.scheduled_post.recurring_disabled.app_error",
     "translation": "Återkommande schemalagda meddelanden är avaktiverade på den här servern."
-  },
-  {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Schemalagt meddelande avvisades av plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Uppdatering av schemalagt meddelande avvisades av plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Kunde inte beräkna nästa körning av den schemalagda sammanfattningen."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Kunde inte skapa schemalagd sammanfattning."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Kunde inte radera schemalagd sammanfattning."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Kunde inte hämta schemalagd sammanfattning."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Kunde inte hämta olästa kanaler för den schemalagda sammanfattningen."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Kunde inte hämta schemalagda sammanfattningar."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Din organisations policy begränsar sammanfattningar till {{.Limit}} kanaler. Du begärde {{.Requested}} kanaler."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Din organisations policy tillåter högst {{.Limit}} schemalagda sammanfattningar. Radera en befintlig schemalagd sammanfattning innan du skapar en ny."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "En schemalagd sammanfattning måste innehålla minst en kanal."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Kunde inte pausa schemalagd sammanfattning."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Kunde inte återuppta schemalagd sammanfattning."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Kunde inte spara sammanfattningen för den schemalagda sammanfattningen."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Kunde inte uppdatera schemalagd sammanfattning."
   },
   {
     "id": "app.session.revoke_other_sessions.empty_device_id.app_error",
@@ -13028,14 +12332,6 @@
   {
     "id": "app.team.access_policies.validation_error.app_error",
     "translation": "Misslyckades med att validera policyreglerna."
-  },
-  {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Tillägg av teammedlem avvisades av plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "Användar-ID krävs"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -13338,10 +12634,6 @@
     "translation": "Regler med behörighetsåtgärder är endast tillåtna i kanalpolicyer."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Ogiltig policy för åtkomstkontroll: typen är inte en giltig resurstyp för plugins."
-  },
-  {
     "id": "model.access_policy.is_valid.roles.app_error",
     "translation": "Behörighetspolicyer måste tillämpas på exakt en roll."
   },
@@ -13532,34 +12824,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Ogiltigt intervall för synkroniseringsjobb för åtkomstkontroll. Måste vara minst 60 sekunder."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Ogiltigt värde för AI-sammanfattningens vilotid i minuter. Måste vara större än eller lika med 0."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Ogiltigt värde för maximalt antal kanaler per AI-sammanfattning. Måste vara större än eller lika med 1, eller -1 för obegränsat."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Ogiltigt värde för maximalt antal meddelanden per dag för AI-sammanfattning. Måste vara större än eller lika med 1, eller -1 för obegränsat."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Ogiltigt värde för maximalt antal meddelanden per AI-sammanfattning. Måste vara större än eller lika med 1, eller -1 för obegränsat."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Ogiltigt värde för maximalt antal AI-sammanfattningar per dag. Måste vara större än eller lika med 1, eller -1 för obegränsat."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Ogiltigt värde för maximalt antal schemalagda AI-sammanfattningar. Måste vara större än eller lika med 1, eller -1 för obegränsat."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Ogiltigt värde för maximalt antal token per AI-sammanfattning. Måste vara större än eller lika med 1, eller -1 för obegränsat."
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
@@ -13834,74 +13098,6 @@
     "translation": "Ogiltig upprepningstyp för schemalagt meddelande."
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Ogiltiga veckodagar för schemalagd sammanfattning."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Ingen giltig dag hittades för den schemalagda sammanfattningen."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Ogiltigt tidsformat för schemalagd sammanfattning."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Ogiltig tidszon för schemalagd sammanfattning."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "En schemalagd sammanfattning måste ha ett agent-ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Ogiltigt kanal-ID för schemalagd sammanfattning."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "En schemalagd sammanfattning måste innehålla minst en kanal när specifika kanaler används."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Ogiltigt kanalläge för schemalagd sammanfattning."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "De anpassade instruktionerna för den schemalagda sammanfattningen överskrider maxlängden."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Ogiltiga veckodagar för schemalagd sammanfattning."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "En schemalagd sammanfattning måste ha ett ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Ogiltig tid på dagen för schemalagd sammanfattning."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Ogiltig tidsperiod för schemalagd sammanfattning."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Ogiltig tidszon för schemalagd sammanfattning."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Titeln för en schemalagd sammanfattning kan inte vara tom."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Titeln för den schemalagda sammanfattningen överskrider maxlängden."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "En schemalagd sammanfattning måste ha ett användar-ID."
-  },
-  {
     "id": "model.translation.is_valid.lang.app_error",
     "translation": "Ogiltig språkkod. Använd en standardiserad ISO-kod som 'en', 'ja' eller 'fr'."
   },
@@ -13984,14 +13180,6 @@
   {
     "id": "model.view.is_valid.update_at.app_error",
     "translation": "Ogiltig uppdateringstid för vyn."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Ogiltiga mm_blocks_actions i pluginets meddelandeuppdatering."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Notify props kan inte anges för space-kanaler."
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14216,10 +13404,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "Det gick inte att läsa anroparens värde för graffältet."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Det här pluginet kräver tillägget {{.AddOn}}, som inte ingår i din licens."
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14572,10 +13756,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Licensinformationen är inte tillgänglig."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Listan över plugins är inte tillgänglig."
   },
   {
     "id": "health.reason.rule_panicked",

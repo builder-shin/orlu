@@ -228,7 +228,6 @@ func TestRecordPostDelivery(t *testing.T) {
 		require.Equal(t, th.BasicPost.Id, meta[model.PostDeliveryKeyPostID])
 		require.Equal(t, th.BasicPost.ChannelId, meta[model.PostDeliveryKeyChannelID])
 		require.Equal(t, model.DeliveryMechanismProduct, meta[model.PostDeliveryKeyMechanism])
-		require.NotContains(t, meta, model.PostDeliveryKeyPluginID)
 		require.NotContains(t, meta, model.PostDeliveryKeyViaPostID)
 	})
 
@@ -621,51 +620,6 @@ func TestMarkPostDeliveryForBroadcast(t *testing.T) {
 func TestRecordPostDeliveryToIntegrations(t *testing.T) {
 	th := setupDeliveryTracking(t)
 
-	t.Run("plugin delivery has no actor and carries plugin_id", func(t *testing.T) {
-		capture := startDeliveryAuditCapture(t, th)
-		th.App.RecordPostDeliveryToPlugin(th.Context, "com.example.plugin", th.BasicPost)
-
-		actorUserID, meta := capture.requireOne()
-		require.Empty(t, actorUserID)
-		require.Equal(t, "com.example.plugin", meta[model.PostDeliveryKeyPluginID])
-		require.Equal(t, model.DeliveryMechanismPlugin, meta[model.PostDeliveryKeyMechanism])
-	})
-
-	t.Run("plugin delivery is recorded even for the post author's own plugin post", func(t *testing.T) {
-		capture := startDeliveryAuditCapture(t, th)
-		th.App.RecordPostDeliveryToPlugins(th.Context, []string{"plugin.a", "plugin.b", ""}, th.BasicPost)
-
-		records := capture.records()
-		require.Len(t, records, 2)
-		require.Equal(t, "plugin.a", auditMeta(t, records[0], model.PostDeliveryKeyPluginID))
-		require.Equal(t, "plugin.b", auditMeta(t, records[1], model.PostDeliveryKeyPluginID))
-	})
-
-	t.Run("one record per post handed to a plugin", func(t *testing.T) {
-		capture := startDeliveryAuditCapture(t, th)
-		posts := []*model.Post{th.CreatePost(t, th.BasicChannel), th.CreatePost(t, th.BasicChannel)}
-
-		th.App.RecordPostsDeliveryToPlugin(th.Context, "com.example.plugin", posts)
-		require.Len(t, capture.records(), 2)
-	})
-
-	t.Run("plugin list delivery records posts absent from Order", func(t *testing.T) {
-		// Mirrors the RecordPostListDelivery case: the PluginAPI read wrappers hand over whole
-		// PostLists, whose Posts map carries out-of-window thread context with no Order entry.
-		capture := startDeliveryAuditCapture(t, th)
-		ordered := th.CreatePost(t, th.BasicChannel)
-		unordered := th.CreatePost(t, th.BasicChannel)
-
-		list := model.NewPostList()
-		list.AddPost(ordered)
-		list.AddOrder(ordered.Id)
-		list.AddPost(unordered) // deliberately no AddOrder
-
-		th.App.RecordPostListDeliveryToPlugin(th.Context, "com.example.plugin", list)
-
-		require.ElementsMatch(t, []string{ordered.Id, unordered.Id}, capture.postIDs())
-	})
-
 	t.Run("webhook delivery has no actor and carries webhook_id", func(t *testing.T) {
 		capture := startDeliveryAuditCapture(t, th)
 		th.App.RecordPostDeliveryToWebhook(th.Context, "hook-id", th.BasicPost)
@@ -676,13 +630,6 @@ func TestRecordPostDeliveryToIntegrations(t *testing.T) {
 		require.Equal(t, model.DeliveryMechanismOutgoingWebhook, meta[model.PostDeliveryKeyMechanism])
 	})
 
-	t.Run("empty integration ids emit nothing", func(t *testing.T) {
-		capture := startDeliveryAuditCapture(t, th)
-		th.App.RecordPostDeliveryToPlugin(th.Context, "", th.BasicPost)
-		th.App.RecordPostDeliveryToWebhook(th.Context, "", th.BasicPost)
-		th.App.RecordPostDeliveryToPlugins(th.Context, nil, th.BasicPost)
-		capture.requireNone()
-	})
 }
 
 // TestTriggerWebhookRecordsDeliveryOncePerHook drives the real outgoing webhook path: a hook

@@ -191,103 +191,6 @@ func TestUpdateConfig(t *testing.T) {
 		})
 	})
 
-	t.Run("Ensure PluginSettings.EnableUploads settings are protected", func(t *testing.T) {
-		t.Run("sysadmin", func(t *testing.T) {
-			oldEnableUploads := *th.App.Config().PluginSettings.EnableUploads
-			*cfg.PluginSettings.EnableUploads = !oldEnableUploads
-
-			cfg, _, err = th.SystemAdminClient.UpdateConfig(context.Background(), cfg)
-			require.NoError(t, err)
-			assert.Equal(t, oldEnableUploads, *cfg.PluginSettings.EnableUploads)
-			assert.Equal(t, oldEnableUploads, *th.App.Config().PluginSettings.EnableUploads)
-
-			cfg.PluginSettings.EnableUploads = nil
-			cfg, _, err = th.SystemAdminClient.UpdateConfig(context.Background(), cfg)
-			require.NoError(t, err)
-			assert.Equal(t, oldEnableUploads, *cfg.PluginSettings.EnableUploads)
-			assert.Equal(t, oldEnableUploads, *th.App.Config().PluginSettings.EnableUploads)
-		})
-
-		t.Run("local mode", func(t *testing.T) {
-			oldEnableUploads := *th.App.Config().PluginSettings.EnableUploads
-			*cfg.PluginSettings.EnableUploads = !oldEnableUploads
-
-			cfg, _, err = th.LocalClient.UpdateConfig(context.Background(), cfg)
-			require.NoError(t, err)
-			assert.NotEqual(t, oldEnableUploads, *cfg.PluginSettings.EnableUploads)
-			assert.NotEqual(t, oldEnableUploads, *th.App.Config().PluginSettings.EnableUploads)
-
-			cfg.PluginSettings.EnableUploads = nil
-			cfg, _, err = th.LocalClient.UpdateConfig(context.Background(), cfg)
-			require.NoError(t, err)
-			assert.Equal(t, oldEnableUploads, *cfg.PluginSettings.EnableUploads)
-			assert.Equal(t, oldEnableUploads, *th.App.Config().PluginSettings.EnableUploads)
-		})
-	})
-
-	t.Run("Should not be able to modify PluginSettings.SignaturePublicKeyFiles", func(t *testing.T) {
-		t.Run("sysadmin", func(t *testing.T) {
-			oldPublicKeys := th.App.Config().PluginSettings.SignaturePublicKeyFiles
-			cfg.PluginSettings.SignaturePublicKeyFiles = append(cfg.PluginSettings.SignaturePublicKeyFiles, "new_signature")
-
-			cfg, _, err = th.SystemAdminClient.UpdateConfig(context.Background(), cfg)
-			require.NoError(t, err)
-			assert.Equal(t, oldPublicKeys, cfg.PluginSettings.SignaturePublicKeyFiles)
-			assert.Equal(t, oldPublicKeys, th.App.Config().PluginSettings.SignaturePublicKeyFiles)
-
-			cfg.PluginSettings.SignaturePublicKeyFiles = nil
-			cfg, _, err = th.SystemAdminClient.UpdateConfig(context.Background(), cfg)
-			require.NoError(t, err)
-			assert.Equal(t, oldPublicKeys, cfg.PluginSettings.SignaturePublicKeyFiles)
-			assert.Equal(t, oldPublicKeys, th.App.Config().PluginSettings.SignaturePublicKeyFiles)
-		})
-
-		t.Run("local mode", func(t *testing.T) {
-			oldPublicKeys := th.App.Config().PluginSettings.SignaturePublicKeyFiles
-			cfg.PluginSettings.SignaturePublicKeyFiles = append(cfg.PluginSettings.SignaturePublicKeyFiles, "new_signature")
-
-			cfg, _, err = th.LocalClient.UpdateConfig(context.Background(), cfg)
-			require.NoError(t, err)
-			assert.NotEqual(t, oldPublicKeys, cfg.PluginSettings.SignaturePublicKeyFiles)
-			assert.NotEqual(t, oldPublicKeys, th.App.Config().PluginSettings.SignaturePublicKeyFiles)
-
-			cfg.PluginSettings.SignaturePublicKeyFiles = nil
-			cfg, _, err = th.LocalClient.UpdateConfig(context.Background(), cfg)
-			require.NoError(t, err)
-			assert.Equal(t, oldPublicKeys, cfg.PluginSettings.SignaturePublicKeyFiles)
-			assert.Equal(t, oldPublicKeys, th.App.Config().PluginSettings.SignaturePublicKeyFiles)
-		})
-	})
-
-	t.Run("Should not be able to modify PluginSettings.MarketplaceURL if EnableUploads is disabled", func(t *testing.T) {
-		oldURL := "hello.com"
-		newURL := "new.com"
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.PluginSettings.EnableUploads = false
-			*cfg.PluginSettings.MarketplaceURL = oldURL
-		})
-
-		cfg2 := th.App.Config().Clone()
-		*cfg2.PluginSettings.MarketplaceURL = newURL
-
-		cfg2, _, err = th.SystemAdminClient.UpdateConfig(context.Background(), cfg2)
-		require.NoError(t, err)
-		assert.Equal(t, oldURL, *cfg2.PluginSettings.MarketplaceURL)
-
-		// Allowing uploads
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.PluginSettings.EnableUploads = true
-			*cfg.PluginSettings.MarketplaceURL = oldURL
-		})
-
-		cfg2 = th.App.Config().Clone()
-		*cfg2.PluginSettings.MarketplaceURL = newURL
-
-		cfg2, _, err = th.SystemAdminClient.UpdateConfig(context.Background(), cfg2)
-		require.NoError(t, err)
-		assert.Equal(t, newURL, *cfg2.PluginSettings.MarketplaceURL)
-	})
-
 	t.Run("Should not be able to modify ComplianceSettings.Directory in cloud", func(t *testing.T) {
 		th.App.Srv().SetLicense(model.NewTestLicense("cloud"))
 		defer func() {
@@ -797,10 +700,7 @@ func TestPatchConfig(t *testing.T) {
 			assert.False(t, *oldConfig.PasswordSettings.Lowercase)
 			assert.NotEqual(t, 15, *oldConfig.PasswordSettings.MinimumLength)
 			assert.Equal(t, "DEBUG", *oldConfig.LogSettings.ConsoleLevel)
-			assert.True(t, oldConfig.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
 
-			states := make(map[string]*model.PluginState)
-			states["com.mattermost.nps"] = &model.PluginState{Enable: *new(false)}
 			config := model.Config{PasswordSettings: model.PasswordSettings{
 				Lowercase:     new(true),
 				MinimumLength: new(15),
@@ -809,9 +709,6 @@ func TestPatchConfig(t *testing.T) {
 			},
 				TeamSettings: model.TeamSettings{
 					ExperimentalDefaultChannels: []string{"another-channel"},
-				},
-				PluginSettings: model.PluginSettings{
-					PluginStates: states,
 				},
 			}
 
@@ -823,7 +720,6 @@ func TestPatchConfig(t *testing.T) {
 			assert.True(t, *updatedConfig.PasswordSettings.Lowercase)
 			assert.Equal(t, "INFO", *updatedConfig.LogSettings.ConsoleLevel)
 			assert.Equal(t, []string{"another-channel"}, updatedConfig.TeamSettings.ExperimentalDefaultChannels)
-			assert.False(t, updatedConfig.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
 			assert.Equal(t, "no-cache, no-store, must-revalidate", response.Header.Get("Cache-Control"))
 
 			// reset the config
@@ -840,22 +736,6 @@ func TestPatchConfig(t *testing.T) {
 			require.NoError(t, err)
 
 			assert.Equal(t, model.FakeSetting, *updatedConfig.SqlSettings.DataSource)
-		})
-
-		t.Run("not allowing to toggle enable uploads for plugin via api", func(t *testing.T) {
-			config := model.Config{PluginSettings: model.PluginSettings{
-				EnableUploads: new(true),
-			}}
-
-			updatedConfig, resp, err := client.PatchConfig(context.Background(), &config)
-			if client == th.LocalClient {
-				require.NoError(t, err)
-				CheckOKStatus(t, resp)
-				assert.Equal(t, true, *updatedConfig.PluginSettings.EnableUploads)
-			} else {
-				require.Error(t, err)
-				CheckForbiddenStatus(t, resp)
-			}
 		})
 
 		t.Run("not allowing to change import directory via api, unless local mode", func(t *testing.T) {
@@ -881,48 +761,6 @@ func TestPatchConfig(t *testing.T) {
 				})
 			}
 		})
-	})
-
-	t.Run("Should not be able to modify PluginSettings.MarketplaceURL if EnableUploads is disabled", func(t *testing.T) {
-		oldURL := "hello.com"
-		newURL := "new.com"
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.PluginSettings.EnableUploads = false
-			*cfg.PluginSettings.MarketplaceURL = oldURL
-		})
-
-		cfg := th.App.Config().Clone()
-		*cfg.PluginSettings.MarketplaceURL = newURL
-
-		_, _, err := th.SystemAdminClient.PatchConfig(context.Background(), cfg)
-		require.Error(t, err)
-
-		// Allowing uploads
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.PluginSettings.EnableUploads = true
-			*cfg.PluginSettings.MarketplaceURL = oldURL
-		})
-
-		cfg = th.App.Config().Clone()
-		*cfg.PluginSettings.MarketplaceURL = newURL
-
-		cfg, _, err = th.SystemAdminClient.PatchConfig(context.Background(), cfg)
-		require.NoError(t, err)
-		assert.Equal(t, newURL, *cfg.PluginSettings.MarketplaceURL)
-	})
-
-	t.Run("Should not be able to modify PluginSettings.SignaturePublicKeyFiles", func(t *testing.T) {
-		// Mirror the behavior of the full update endpoint (TestUpdateConfig):
-		// changes to this field are silently preserved, not rejected.
-		oldPublicKeys := th.App.Config().PluginSettings.SignaturePublicKeyFiles
-
-		cfg := th.App.Config().Clone()
-		cfg.PluginSettings.SignaturePublicKeyFiles = append(cfg.PluginSettings.SignaturePublicKeyFiles, "new_signature")
-
-		updatedConfig, _, err := th.SystemAdminClient.PatchConfig(context.Background(), cfg)
-		require.NoError(t, err)
-		assert.Equal(t, oldPublicKeys, updatedConfig.PluginSettings.SignaturePublicKeyFiles)
-		assert.Equal(t, oldPublicKeys, th.App.Config().PluginSettings.SignaturePublicKeyFiles)
 	})
 
 	t.Run("System Admin should not be able to clear Site URL", func(t *testing.T) {
@@ -963,125 +801,6 @@ func TestPatchConfig(t *testing.T) {
 		require.NoError(t, err)
 	})
 
-	t.Run("should preserve plugin configs when toggling plugin enable off then on", func(t *testing.T) {
-		// Have some plugin settings setup
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			cfg.PluginSettings.Enable = new(true)
-			cfg.PluginSettings.Plugins = map[string]map[string]any{
-				"com.example.oauth-plugin": {
-					"clientid":     "test-client-id",
-					"clientsecret": "test-client-secret",
-				},
-			}
-		})
-
-		// First PATCH: disable the plugin subsystem
-		disablePatch := &model.Config{}
-		disablePatch.PluginSettings.Enable = new(false)
-		disabledResponse, _, err := th.SystemAdminClient.PatchConfig(context.Background(), disablePatch)
-		require.NoError(t, err)
-		// The sanitized response returns an empty Plugins map when plugins are disabled
-		assert.Empty(t, disabledResponse.PluginSettings.Plugins)
-
-		// Second PATCH: re-enable plugins using the response from the first PATCH
-		disabledResponse.PluginSettings.Enable = new(true)
-		_, _, err = th.SystemAdminClient.PatchConfig(context.Background(), &model.Config{
-			PluginSettings: disabledResponse.PluginSettings,
-		})
-		require.NoError(t, err)
-
-		// Plugin configs must survive the round-trip unchanged
-		storedCfg := th.App.Config()
-		require.Contains(t, storedCfg.PluginSettings.Plugins, "com.example.oauth-plugin")
-		assert.Equal(t, "test-client-id", storedCfg.PluginSettings.Plugins["com.example.oauth-plugin"]["clientid"])
-	})
-
-	t.Run("local client should preserve plugin configs when toggling plugin enable off then on", func(t *testing.T) {
-		// Have some plugin settings setup
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			cfg.PluginSettings.Enable = new(true)
-			cfg.PluginSettings.Plugins = map[string]map[string]any{
-				"com.example.oauth-plugin": {
-					"clientid":     "test-client-id",
-					"clientsecret": "test-client-secret",
-				},
-			}
-		})
-
-		// First PATCH: disable the plugin subsystem
-		disablePatch := &model.Config{}
-		disablePatch.PluginSettings.Enable = new(false)
-		disabledResponse, _, err := th.LocalClient.PatchConfig(context.Background(), disablePatch)
-		require.NoError(t, err)
-		// The sanitized response returns an empty Plugins map when plugins are disabled
-		assert.Empty(t, disabledResponse.PluginSettings.Plugins)
-
-		// Second PATCH: re-enable plugins using the response from the first PATCH
-		disabledResponse.PluginSettings.Enable = new(true)
-		_, _, err = th.LocalClient.PatchConfig(context.Background(), &model.Config{
-			PluginSettings: disabledResponse.PluginSettings,
-		})
-		require.NoError(t, err)
-
-		// Plugin configs must survive the round-trip unchanged
-		storedCfg := th.App.Config()
-		require.Contains(t, storedCfg.PluginSettings.Plugins, "com.example.oauth-plugin")
-		assert.Equal(t, "test-client-id", storedCfg.PluginSettings.Plugins["com.example.oauth-plugin"]["clientid"])
-	})
-
-	t.Run("should preserve plugin configs absent from patch due to partial sync", func(t *testing.T) {
-		// Start with multiple plugins configured.
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			cfg.PluginSettings.Enable = new(true)
-			cfg.PluginSettings.Plugins = map[string]map[string]any{
-				"com.example.plugin-a": {"token": "token-a"},
-				"com.example.plugin-b": {"token": "token-b"},
-			}
-		})
-
-		// simulate a client receives a partial sanitized config with only plugin-a, and PATCHes it back. Plugin-b should survive.
-		patch := &model.Config{}
-		patch.PluginSettings.Enable = new(true)
-		patch.PluginSettings.Plugins = map[string]map[string]any{
-			"com.example.plugin-a": {"token": "token-a-updated"},
-		}
-		_, _, err := th.SystemAdminClient.PatchConfig(context.Background(), patch)
-		require.NoError(t, err)
-
-		// All plugin configs must survive; only the synced plugin was in the patch.
-		storedCfg := th.App.Config()
-		require.Contains(t, storedCfg.PluginSettings.Plugins, "com.example.plugin-a")
-		require.Contains(t, storedCfg.PluginSettings.Plugins, "com.example.plugin-b")
-		assert.Equal(t, "token-a-updated", storedCfg.PluginSettings.Plugins["com.example.plugin-a"]["token"])
-		assert.Equal(t, "token-b", storedCfg.PluginSettings.Plugins["com.example.plugin-b"]["token"])
-	})
-
-	t.Run("should preserve plugin configs absent from patch due to partial sync while using local client", func(t *testing.T) {
-		// Start with multiple plugins configured.
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			cfg.PluginSettings.Enable = new(true)
-			cfg.PluginSettings.Plugins = map[string]map[string]any{
-				"com.example.plugin-a": {"token": "token-a"},
-				"com.example.plugin-b": {"token": "token-b"},
-			}
-		})
-
-		// Simulate a client receives a partial sanitized config with only plugin-a, and PATCHes it back. Plugin-b should survive.
-		patch := &model.Config{}
-		patch.PluginSettings.Enable = new(true)
-		patch.PluginSettings.Plugins = map[string]map[string]any{
-			"com.example.plugin-a": {"token": "token-a-updated"},
-		}
-		_, _, err := th.LocalClient.PatchConfig(context.Background(), patch)
-		require.NoError(t, err)
-
-		// All plugin configs must survive; only the synced plugin was in the patch.
-		storedCfg := th.App.Config()
-		require.Contains(t, storedCfg.PluginSettings.Plugins, "com.example.plugin-a")
-		require.Contains(t, storedCfg.PluginSettings.Plugins, "com.example.plugin-b")
-		assert.Equal(t, "token-a-updated", storedCfg.PluginSettings.Plugins["com.example.plugin-a"]["token"])
-		assert.Equal(t, "token-b", storedCfg.PluginSettings.Plugins["com.example.plugin-b"]["token"])
-	})
 }
 
 func TestMigrateConfig(t *testing.T) {

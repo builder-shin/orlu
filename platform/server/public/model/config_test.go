@@ -6,7 +6,6 @@ package model
 import (
 	"encoding/json"
 	"fmt"
-	"maps"
 	"net/url"
 	"reflect"
 	"strings"
@@ -1348,62 +1347,10 @@ func TestConfigDefaultServiceSettingsExperimentalGroupUnreadChannels(t *testing.
 }
 
 func TestConfigDefaultNPSPluginState(t *testing.T) {
-	t.Run("should enable NPS plugin by default", func(t *testing.T) {
-		c1 := Config{}
-		c1.SetDefaults()
 
-		assert.True(t, c1.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
-	})
-
-	t.Run("should enable NPS plugin if diagnostics are enabled", func(t *testing.T) {
-		c1 := Config{
-			LogSettings: LogSettings{
-				EnableDiagnostics: new(true),
-			},
-		}
-
-		c1.SetDefaults()
-
-		assert.True(t, c1.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
-	})
-
-	t.Run("should not enable NPS plugin if diagnostics are disabled", func(t *testing.T) {
-		c1 := Config{
-			LogSettings: LogSettings{
-				EnableDiagnostics: new(false),
-			},
-		}
-
-		c1.SetDefaults()
-
-		assert.False(t, c1.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
-	})
-
-	t.Run("should not re-enable NPS plugin after it has been disabled", func(t *testing.T) {
-		c1 := Config{
-			PluginSettings: PluginSettings{
-				PluginStates: map[string]*PluginState{
-					"com.mattermost.nps": {
-						Enable: false,
-					},
-				},
-			},
-		}
-
-		c1.SetDefaults()
-
-		assert.False(t, c1.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
-	})
 }
 
 func TestConfigDefaultChannelExportPluginState(t *testing.T) {
-	t.Run("should not enable ChannelExport plugin by default", func(t *testing.T) {
-		BuildEnterpriseReady = "true"
-		c1 := Config{}
-		c1.SetDefaults()
-
-		assert.Nil(t, c1.PluginSettings.PluginStates["com.mattermost.plugin-channel-export"])
-	})
 }
 
 func TestTeamSettingsIsValidSiteNameEmpty(t *testing.T) {
@@ -2939,7 +2886,7 @@ func TestConfigSanitize(t *testing.T) {
 		QueryTimeLag:     new("QueryTimeLag"),
 	}}
 
-	c.Sanitize(nil, nil)
+	c.Sanitize(nil)
 
 	assert.Equal(t, FakeSetting, *c.LdapSettings.BindPassword)
 	assert.Equal(t, FakeSetting, *c.FileSettings.PublicLinkSalt)
@@ -2964,7 +2911,7 @@ func TestConfigSanitize(t *testing.T) {
 	t.Run("with default config", func(t *testing.T) {
 		c := Config{}
 		c.SetDefaults()
-		c.Sanitize(nil, nil)
+		c.Sanitize(nil)
 
 		assert.Len(t, c.SqlSettings.ReplicaLagSettings, 0)
 	})
@@ -2973,274 +2920,11 @@ func TestConfigSanitize(t *testing.T) {
 		c := Config{}
 		c.SetDefaults()
 		*c.SqlSettings.DataSource = "postgres://mmuser:mostest_password@localhost:5432/mattermost_test?sslmode=disable"
-		c.Sanitize(nil, &SanitizeOptions{PartiallyRedactDataSources: true})
+		c.Sanitize(&SanitizeOptions{PartiallyRedactDataSources: true})
 
 		expectedURL := "postgres://" + SanitizedPassword + ":" + SanitizedPassword + "@localhost:5432/mattermost_test?sslmode=disable"
 		assert.Equal(t, expectedURL, *c.SqlSettings.DataSource)
 	})
-}
-
-func TestPluginSettingsSanitize(t *testing.T) {
-	const (
-		pluginID1 = "plugin.id"
-		pluginID2 = "another.plugin"
-	)
-	settingsPlugin1 := map[string]any{
-		"someoldsettings": "some old value",
-		"somesetting":     "some value",
-		"secrettext":      "a secret",
-		"secretnumber":    123,
-	}
-
-	settingsPlugin2 := map[string]any{
-		"somesetting": 456,
-	}
-
-	for name, tc := range map[string]struct {
-		manifests []*Manifest
-		expected  map[string]map[string]any
-	}{
-		"nil list of manifests": {
-			manifests: nil,
-			expected:  map[string]map[string]any{},
-		},
-		"empty list of manifests": {
-			manifests: []*Manifest{},
-			expected:  map[string]map[string]any{},
-		},
-		"one plugin installed without settings schema": {
-			manifests: []*Manifest{
-				{
-					Id:             pluginID1,
-					SettingsSchema: nil,
-				},
-			},
-			expected: map[string]map[string]any{
-				pluginID1: {
-					"someoldsettings": "some old value",
-					"somesetting":     "some value",
-					"secrettext":      "a secret",
-					"secretnumber":    123,
-				},
-			},
-		},
-		"one plugin installed empty settings schema": {
-			manifests: []*Manifest{
-				{
-					Id:             pluginID1,
-					SettingsSchema: &PluginSettingsSchema{},
-				},
-			},
-			expected: map[string]map[string]any{
-				pluginID1: {
-					"someoldsettings": "some old value",
-					"somesetting":     "some value",
-					"secrettext":      "a secret",
-					"secretnumber":    123,
-				},
-			},
-		},
-		"one plugin installed empty settings list": {
-			manifests: []*Manifest{
-				{
-					Id: pluginID1,
-					SettingsSchema: &PluginSettingsSchema{
-						Settings: []*PluginSetting{},
-					},
-				},
-			},
-			expected: map[string]map[string]any{
-				pluginID1: {
-					"someoldsettings": "some old value",
-					"somesetting":     "some value",
-					"secrettext":      "a secret",
-					"secretnumber":    123,
-				},
-			},
-		},
-		"one plugin installed": {
-			manifests: []*Manifest{
-				{
-					Id: pluginID1,
-					SettingsSchema: &PluginSettingsSchema{
-						Settings: []*PluginSetting{
-							{
-								Key:    "somesetting",
-								Type:   "text",
-								Secret: false,
-							},
-							{
-								Key:    "secrettext",
-								Type:   "text",
-								Secret: true,
-							},
-							{
-								Key:    "secretnumber",
-								Type:   "number",
-								Secret: true,
-							},
-						},
-					},
-				},
-			},
-			expected: map[string]map[string]any{
-				pluginID1: {
-					"someoldsettings": "some old value",
-					"somesetting":     "some value",
-					"secrettext":      FakeSetting,
-					"secretnumber":    FakeSetting,
-				},
-			},
-		},
-		"two plugins installed": {
-			manifests: []*Manifest{
-				{
-					Id: pluginID1,
-					SettingsSchema: &PluginSettingsSchema{
-						Settings: []*PluginSetting{
-							{
-								Key:    "somesetting",
-								Type:   "text",
-								Secret: false,
-							},
-							{
-								Key:    "secrettext",
-								Type:   "text",
-								Secret: true,
-							},
-							{
-								Key:    "secretnumber",
-								Type:   "number",
-								Secret: true,
-							},
-						},
-					},
-				},
-				{
-					Id: pluginID2,
-					SettingsSchema: &PluginSettingsSchema{
-						Settings: []*PluginSetting{
-							{
-								Key:    "somesetting",
-								Type:   "number",
-								Secret: false,
-							},
-						},
-					},
-				},
-			},
-			expected: map[string]map[string]any{
-				pluginID1: {
-					"someoldsettings": "some old value",
-					"somesetting":     "some value",
-					"secrettext":      FakeSetting,
-					"secretnumber":    FakeSetting,
-				},
-				pluginID2: {
-					"somesetting": 456,
-				},
-			},
-		},
-		"secret settings in sections are sanitized": {
-			manifests: []*Manifest{
-				{
-					Id: pluginID1,
-					SettingsSchema: &PluginSettingsSchema{
-						Settings: []*PluginSetting{
-							{
-								Key:    "somesetting",
-								Type:   "text",
-								Secret: false,
-							},
-						},
-						Sections: []*PluginSettingsSection{
-							{
-								Key: "section1",
-								Settings: []*PluginSetting{
-									{
-										Key:    "secrettext",
-										Type:   "text",
-										Secret: true,
-									},
-									{
-										Key:    "secretnumber",
-										Type:   "number",
-										Secret: true,
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-			expected: map[string]map[string]any{
-				pluginID1: {
-					"someoldsettings": "some old value",
-					"somesetting":     "some value",
-					"secrettext":      FakeSetting,
-					"secretnumber":    FakeSetting,
-				},
-			},
-		},
-		"secret settings across multiple sections": {
-			manifests: []*Manifest{
-				{
-					Id: pluginID1,
-					SettingsSchema: &PluginSettingsSchema{
-						Sections: []*PluginSettingsSection{
-							{
-								Key: "section1",
-								Settings: []*PluginSetting{
-									{
-										Key:    "somesetting",
-										Type:   "text",
-										Secret: false,
-									},
-									{
-										Key:    "secrettext",
-										Type:   "text",
-										Secret: true,
-									},
-								},
-							},
-							{
-								Key: "section2",
-								Settings: []*PluginSetting{
-									{
-										Key:    "secretnumber",
-										Type:   "number",
-										Secret: true,
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-			expected: map[string]map[string]any{
-				pluginID1: {
-					"someoldsettings": "some old value",
-					"somesetting":     "some value",
-					"secrettext":      FakeSetting,
-					"secretnumber":    FakeSetting,
-				},
-			},
-		},
-	} {
-		t.Run(name, func(t *testing.T) {
-			c := PluginSettings{}
-			c.SetDefaults(*NewLogSettings())
-
-			c.Plugins[pluginID1] = make(map[string]any)
-			maps.Copy(c.Plugins[pluginID1], settingsPlugin1)
-			c.Plugins[pluginID2] = make(map[string]any)
-			maps.Copy(c.Plugins[pluginID2], settingsPlugin2)
-
-			c.Sanitize(tc.manifests)
-
-			assert.Equal(t, tc.expected, c.Plugins, name)
-		})
-	}
 }
 
 // sanitizeSentinelPrefix marks the obviously-fake credential values used by the
@@ -3692,7 +3376,7 @@ func TestConfigSanitizeDataSource(t *testing.T) {
 				},
 			}
 
-			cfg.Sanitize(nil, &SanitizeOptions{PartiallyRedactDataSources: tc.partiallyRedact})
+			cfg.Sanitize(&SanitizeOptions{PartiallyRedactDataSources: tc.partiallyRedact})
 
 			assert.Equal(t, tc.expected, *cfg.SqlSettings.DataSource)
 			assert.Equal(t, []string{tc.expected}, cfg.SqlSettings.DataSourceReplicas)
@@ -3735,7 +3419,7 @@ func TestConfigSanitizeDataSource(t *testing.T) {
 					{DataSource: NewPointer("postgres://mmuser:sentinel_pw_replicalag@localhost/mattermost")},
 				}
 
-				cfg.Sanitize(nil, &SanitizeOptions{PartiallyRedactDataSources: true})
+				cfg.Sanitize(&SanitizeOptions{PartiallyRedactDataSources: true})
 
 				assert.Equal(t, FakeSetting, *cfg.SqlSettings.DataSource)
 				assert.Equal(t, []string{FakeSetting}, cfg.SqlSettings.DataSourceReplicas)
@@ -3789,7 +3473,7 @@ func TestConfigSanitizeDataSource(t *testing.T) {
 					{DataSource: NewPointer(connectionURL("sentinel_pw_echo"))},
 				}
 
-				cfg.Sanitize(nil, &SanitizeOptions{PartiallyRedactDataSources: true})
+				cfg.Sanitize(&SanitizeOptions{PartiallyRedactDataSources: true})
 
 				assert.Equal(t, tc.expectedDataSource, *cfg.SqlSettings.DataSource)
 				assert.Equal(t, []string{tc.expectedReplica}, cfg.SqlSettings.DataSourceReplicas)
@@ -3830,7 +3514,7 @@ func TestConfigSanitizeDataSource(t *testing.T) {
 				cfg.SqlSettings.DataSource = NewPointer(tc.dataSource)
 
 				clone := cfg.Clone()
-				clone.Sanitize(nil, &SanitizeOptions{PartiallyRedactDataSources: true})
+				clone.Sanitize(&SanitizeOptions{PartiallyRedactDataSources: true})
 
 				assert.Equal(t, tc.expected, *clone.SqlSettings.DataSource)
 				assert.Equal(t, tc.dataSource, *cfg.SqlSettings.DataSource)
@@ -3897,7 +3581,7 @@ func TestConfigSanitizeDataSource(t *testing.T) {
 					{DataSource: NewPointer(tc.dataSource)},
 				}
 
-				cfg.Sanitize(nil, &SanitizeOptions{PartiallyRedactDataSources: true})
+				cfg.Sanitize(&SanitizeOptions{PartiallyRedactDataSources: true})
 
 				require.NoError(t, logger.Flush())
 				require.NotEmpty(t, buf.String())
@@ -3961,24 +3645,6 @@ func TestConfigToJSONFiltered(t *testing.T) {
 func TestConfigMarketplaceDefaults(t *testing.T) {
 	t.Parallel()
 
-	t.Run("no marketplace url", func(t *testing.T) {
-		c := Config{}
-		c.SetDefaults()
-
-		require.True(t, *c.PluginSettings.EnableMarketplace)
-		require.Equal(t, PluginSettingsDefaultMarketplaceURL, *c.PluginSettings.MarketplaceURL)
-	})
-
-	t.Run("custom marketplace url", func(t *testing.T) {
-		c := Config{}
-		c.SetDefaults()
-
-		*c.PluginSettings.MarketplaceURL = "https://marketplace.example.com"
-		c.SetDefaults()
-
-		require.True(t, *c.PluginSettings.EnableMarketplace)
-		require.Equal(t, "https://marketplace.example.com", *c.PluginSettings.MarketplaceURL)
-	})
 }
 
 func TestSetDefaultFeatureFlagBehaviour(t *testing.T) {
@@ -4160,69 +3826,11 @@ func TestConfigServiceSettingsIsValid(t *testing.T) {
 }
 
 func TestConfigDefaultCallsPluginState(t *testing.T) {
-	t.Run("should enable Calls plugin by default on self-hosted", func(t *testing.T) {
-		c1 := Config{}
-		c1.SetDefaults()
 
-		assert.True(t, c1.PluginSettings.PluginStates["com.mattermost.calls"].Enable)
-	})
-
-	t.Run("should enable Calls plugin by default on Cloud", func(t *testing.T) {
-		// t.Setenv prevents t.Parallel — env var has no config equivalent
-		t.Setenv("MM_CLOUD_INSTALLATION_ID", "test")
-		c1 := Config{}
-		c1.SetDefaults()
-
-		assert.True(t, c1.PluginSettings.PluginStates["com.mattermost.calls"].Enable)
-	})
-
-	t.Run("should not re-enable Calls plugin after it has been disabled", func(t *testing.T) {
-		c1 := Config{
-			PluginSettings: PluginSettings{
-				PluginStates: map[string]*PluginState{
-					"com.mattermost.calls": {
-						Enable: false,
-					},
-				},
-			},
-		}
-
-		c1.SetDefaults()
-		assert.False(t, c1.PluginSettings.PluginStates["com.mattermost.calls"].Enable)
-	})
 }
 
 func TestConfigDefaultAIPluginState(t *testing.T) {
-	t.Run("should enable AI plugin by default on self-hosted", func(t *testing.T) {
-		c1 := Config{}
-		c1.SetDefaults()
 
-		assert.True(t, c1.PluginSettings.PluginStates["mattermost-ai"].Enable)
-	})
-
-	t.Run("should enable AI plugin by default on Cloud", func(t *testing.T) {
-		// t.Setenv prevents t.Parallel — env var has no config equivalent
-		t.Setenv("MM_CLOUD_INSTALLATION_ID", "test")
-		c1 := Config{}
-		c1.SetDefaults()
-
-		assert.True(t, c1.PluginSettings.PluginStates["mattermost-ai"].Enable)
-	})
-
-	t.Run("should not re-enable AI plugin after it has been disabled", func(t *testing.T) {
-		c1 := Config{
-			PluginSettings: PluginSettings{
-				PluginStates: map[string]*PluginState{
-					"mattermost-ai": {
-						Enable: false,
-					},
-				},
-			},
-		}
-
-		c1.SetDefaults()
-		assert.False(t, c1.PluginSettings.PluginStates["mattermost-ai"].Enable)
-	})
 }
 
 func TestConfigGetMessageRetentionHours(t *testing.T) {
@@ -4664,7 +4272,7 @@ func TestFilterConfig(t *testing.T) {
 		require.NotEmpty(t, m)
 		require.Equal(t, dsn, m["SqlSettings"].(map[string]any)["DataSource"])
 
-		cfg.Sanitize(nil, nil)
+		cfg.Sanitize(nil)
 		m, err = FilterConfig(cfg, ConfigFilterOptions{
 			GetConfigOptions: GetConfigOptions{
 				RemoveDefaults: true,
@@ -4674,7 +4282,7 @@ func TestFilterConfig(t *testing.T) {
 		require.NotEmpty(t, m)
 		require.Equal(t, FakeSetting, m["SqlSettings"].(map[string]any)["DataSource"])
 
-		cfg.Sanitize(nil, nil)
+		cfg.Sanitize(nil)
 		m, err = FilterConfig(cfg, ConfigFilterOptions{
 			GetConfigOptions: GetConfigOptions{
 				RemoveDefaults: true,
@@ -4721,24 +4329,6 @@ func TestFilterConfig(t *testing.T) {
 		})
 		require.NoError(t, err)
 		require.Empty(t, m)
-	})
-
-	t.Run("should be able to handle float64 values", func(t *testing.T) {
-		cfg := &Config{}
-		cfg.SetDefaults()
-		cfg.PluginSettings.Plugins = map[string]map[string]any{
-			"com.mattermost.plugin-a": {
-				"setting": 1.0,
-			},
-		}
-
-		m, err := FilterConfig(cfg, ConfigFilterOptions{
-			GetConfigOptions: GetConfigOptions{
-				RemoveDefaults: true,
-			},
-		})
-		require.NoError(t, err)
-		require.Equal(t, 1.0, m["PluginSettings"].(map[string]any)["Plugins"].(map[string]any)["com.mattermost.plugin-a"].(map[string]any)["setting"])
 	})
 
 	t.Run("should be able to filter specific tag", func(t *testing.T) {

@@ -305,11 +305,6 @@
     "description": "Admin API error when the uploaded custom brand image exceeds the size limit."
   },
   {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Bridge test helper is disabled.",
-    "description": "API error returned when a testing-only AI bridge endpoint is called on a server without testing mode enabled; audience is developers/QA."
-  },
-  {
     "id": "api.back_to_app",
     "translation": "Back to {{.SiteName}}",
     "description": "Link label on the mobile login error page that returns the user to the app; {{.SiteName}} is the configured site name (e.g. 'Mattermost')."
@@ -1726,21 +1721,6 @@
     "description": "Display name of the /logout slash command in the slash command autocomplete list."
   },
   {
-    "id": "api.command_marketplace.desc",
-    "translation": "Open the Marketplace",
-    "description": "Autocomplete description for the /marketplace slash command, which opens the plugin Marketplace dialog."
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "marketplace",
-    "description": "Display name of the /marketplace slash command in the slash command autocomplete list."
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "The marketplace command is not supported on your device.",
-    "description": "Ephemeral error when the /marketplace slash command is run from a client (e.g. mobile) that cannot open the Marketplace dialog."
-  },
-  {
     "id": "api.command_me.desc",
     "translation": "Do an action",
     "description": "Autocomplete description for the /me slash command, which posts the message as a third-person action (e.g. '/me waves')."
@@ -2994,11 +2974,6 @@
     "description": "Internal API error during initial server onboarding when reading the 'first admin completed setup' flag from the database fails."
   },
   {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Error trying to retrieve the first admin visit marketplace status from the store.",
-    "description": "API error when reading from the database whether the first admin has already visited the plugin Marketplace."
-  },
-  {
     "id": "api.error_no_organization_name_provided_for_self_hosted_onboarding",
     "translation": "Error no organization name provided for self hosted onboarding.",
     "description": "API error during self-hosted onboarding when the request omits the organization name."
@@ -3007,11 +2982,6 @@
     "id": "api.error_set_first_admin_complete_setup",
     "translation": "Error trying to save first admin complete setup in the store.",
     "description": "Internal API error during initial server onboarding when saving the 'first admin completed setup' flag fails."
-  },
-  {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Error trying to save the first admin visit marketplace status in the store.",
-    "description": "API error when saving to the database the flag that the first admin has visited the plugin Marketplace."
   },
   {
     "id": "api.export.export_not_found.app_error",
@@ -3064,19 +3034,9 @@
     "description": "API error in the content-flagging review flow when the flagged post ID in the request does not match the file's post."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Plugin hook timed out",
-    "description": "API error returned when a plugin intercepting a file download took too long to respond; 'plugin hook' is a plugin extension point."
-  },
-  {
     "id": "api.file.get_file.public_invalid.app_error",
     "translation": "The public link does not appear to be valid.",
     "description": "Error shown when a public file link has a bad or expired signature; 'public link' is a shareable file URL."
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "File download rejected by plugin",
-    "description": "Error shown when an installed plugin blocks a file download; 'plugin' is a server extension."
   },
   {
     "id": "api.file.get_file_info.app_error",
@@ -3089,24 +3049,9 @@
     "description": "API error when a preview image is requested for a file that has none (e.g. a non-image file)."
   },
   {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "File preview download rejected by plugin",
-    "description": "Error shown when an installed plugin blocks downloading a file's preview image."
-  },
-  {
     "id": "api.file.get_file_thumbnail.no_thumbnail.app_error",
     "translation": "File doesn't have a thumbnail image.",
     "description": "API error when a thumbnail is requested for a file that has none (e.g. a non-image file)."
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "File thumbnail download rejected by plugin",
-    "description": "Error shown when an installed plugin blocks downloading a file's thumbnail image."
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Public file download rejected by plugin",
-    "description": "Error shown when an installed plugin blocks downloading a file through its public link."
   },
   {
     "id": "api.file.get_public_link.disabled.app_error",
@@ -3724,46 +3669,6 @@
     "description": "Generic API error returned when a request body sent to the server cannot be parsed; 'payload' is the request body, audience is API clients/developers."
   },
   {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "An error occurred while checking the plugin directory configuration.",
-    "description": "API error shown to a system admin when the server cannot verify the configured plugin directory during plugin installation."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Cannot install plugin: PluginSettings.Directory conflicts with ImportSettings.Directory.",
-    "description": "API error for system admins when plugin installation is blocked because two config settings point to conflicting directories; 'PluginSettings.Directory' and 'ImportSettings.Directory' are config setting names and must not be translated."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "An error occurred while downloading the plugin.",
-    "description": "API error shown to a system admin when downloading a plugin from a URL or the Marketplace fails."
-  },
-  {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "File array is empty in multipart/form request.",
-    "description": "API error when a plugin upload request's multipart form contains an empty file array; technical message aimed at admins/integrators."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Unable to open file in multipart/form request.",
-    "description": "API error when the server cannot open the plugin bundle file included in the multipart upload request."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Uploaded plugin size exceeds limit. This limit can be changed in the System Console via File Storage > Maximum File Size",
-    "description": "API error shown to a system admin when an uploaded plugin bundle exceeds the maximum file size; 'File Storage > Maximum File Size' is a System Console navigation path."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Missing file in multipart/form request.",
-    "description": "API error when a plugin upload request is missing the file part of the multipart form; technical message aimed at admins/integrators."
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Unable to verify plugin signature.",
-    "description": "Admin console error when a plugin's cryptographic signature cannot be verified during installation."
-  },
-  {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
     "translation": "You do not have permission to burn this post. You must be a member of the channel.",
     "description": "API error when a user tries to 'burn' (permanently destroy) a burn-on-read message in a channel they are not a member of; 'burn' refers to the burn-on-read feature."
@@ -3840,7 +3745,7 @@
   },
   {
     "id": "api.post.create_post.silent_notification.app_error",
-    "translation": "Only bot, webhook, OAuth app, and plugin posts can be delivered silently.",
+    "translation": "Only bot, webhook, and OAuth app posts can be delivered silently.",
     "description": "API error when a regular user tries to create a silent (no-notification) post, which is limited to integrations."
   },
   {
@@ -4440,16 +4345,6 @@
     "description": "API error when a user tries to add an emoji reaction on behalf of a different user."
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "This feature is not enabled.",
-    "description": "API error when the AI channel recap (summary digest) feature is not enabled on the server."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "You do not have permission to access this recap.",
-    "description": "API error when a user requests an AI-generated recap (channel activity summary) that belongs to another user."
-  },
-  {
     "id": "api.remote_cluster.accept_invitation_error",
     "translation": "Could not accept the remote cluster invitation",
     "description": "API error when accepting an invitation to connect with another Mattermost server (remote cluster) fails."
@@ -4540,11 +4435,6 @@
     "description": "API error shown to an admin when updating a secure connection to a URL already used by another connection."
   },
   {
-    "id": "api.restricted_system_admin",
-    "translation": "This action is forbidden to a restricted system admin.",
-    "description": "API error when a restricted system admin (an admin role with limited settings access) attempts an action outside their allowed scope."
-  },
-  {
     "id": "api.roles.get_multiple_by_name_too_many.request_error",
     "translation": "Unable to get that many roles by name. Only {{.MaxNames}} roles can be requested at once.",
     "description": "API error when a request asks for more roles by name than allowed at once; {{.MaxNames}} is the maximum number of role names per request."
@@ -4573,11 +4463,6 @@
     "id": "api.scheduled_posts.license_error",
     "translation": "Scheduled posts feature requires a license",
     "description": "API error when scheduled posts (messages scheduled to send later) are used on a server without the required license."
-  },
-  {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "You do not have permission to access this scheduled recap.",
-    "description": "API error when a user tries to access or modify a scheduled recap (recurring AI channel summary) belonging to another user."
   },
   {
     "id": "api.scheme.create_scheme.license.error",
@@ -4648,26 +4533,6 @@
     "id": "api.server.start_server.starting.critical",
     "translation": "Error starting server, err:%v",
     "description": "Critical log message when the HTTP server fails to start; %v is the underlying error. Seen by system admins in server logs."
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId is required.",
-    "description": "API validation error for shared-channel file sync when the file's CreatorId field is missing; 'FileInfo.CreatorId' is a struct field name, do not translate it."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "File data is required.",
-    "description": "API validation error for shared-channel file sync when the file's binary content is missing."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo is required.",
-    "description": "API validation error for shared-channel file sync when the FileInfo metadata object is missing; 'FileInfo' is a struct name, do not translate it."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name is required.",
-    "description": "API validation error for shared-channel file sync when the file name is missing; 'FileInfo.Name' is a struct field name, do not translate it."
   },
   {
     "id": "api.shared_channel.get_shared_channel_remotes_error",
@@ -5765,16 +5630,6 @@
     "description": "API error when the digital signature of the downloaded Enterprise Edition binary cannot be verified during the in-product upgrade; admin-facing."
   },
   {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "An error occurred while checking the import directory configuration.",
-    "description": "API error when the server cannot verify the configured import directory while creating an import file upload; admin-facing."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Cannot create import upload: ImportSettings.Directory conflicts with PluginSettings.Directory.",
-    "description": "API error when an import upload is blocked because two config settings point to conflicting directories; 'ImportSettings.Directory' and 'PluginSettings.Directory' are config setting names and must not be translated."
-  },
-  {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
     "translation": "Failed to upload file. Upload channel is not shared with remote.",
     "description": "API error when a remote Mattermost instance tries to upload a file into a channel that is not shared with it; 'remote' is the other instance."
@@ -5868,11 +5723,6 @@
     "id": "api.user.authorize_oauth_user.response.app_error",
     "translation": "Received invalid response from OAuth service provider.",
     "description": "SSO login error when the external OAuth provider's response cannot be parsed."
-  },
-  {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "An error occurred in the OnSamlLogin hook. Please contact your System Administrator.",
-    "description": "Login error shown when a plugin's OnSamlLogin hook fails during SAML sign-in; 'OnSamlLogin' is a code identifier."
   },
   {
     "id": "api.user.authorize_oauth_user.saml_response_too_long.app_error",
@@ -6760,11 +6610,6 @@
     "description": "Error sent over the WebSocket connection while the server is in high-load ('server busy') mode and rejecting non-critical requests."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Failed to parse request",
-    "description": "Error returned by a local-mode (mmctl) plugin reattach endpoint when the request body cannot be parsed; developer-facing."
-  },
-  {
     "id": "app.access_control.build_subject.get_subject.app_error",
     "translation": "Failed to retrieve the access control subject.",
     "description": "Internal error in attribute-based access control when loading the user's attribute data (the policy 'subject') fails."
@@ -6788,46 +6633,6 @@
     "id": "app.access_control.insufficient_permissions",
     "translation": "You do not have permission to manage this access control policy.",
     "description": "API error when the caller lacks permission to manage an attribute-based access control policy; admin-facing."
-  },
-  {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Access control could not be evaluated for this resource.",
-    "description": "API error (503) returned to a plugin when the Access Control / Policy Enforcement Point is not available to decide whether the requested resource may be accessed. The underlying reason is carried in the untranslated error detail."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "The acting user is invalid or does not exist.",
-    "description": "API error (400) returned to a plugin when the user ID it supplied as the actor for an access-control check is empty or does not resolve to an existing user."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "The action is not a valid access control action.",
-    "description": "API error (400) returned to a plugin when the action name passed to an access evaluation request is not one of the recognized access control actions. The rejected action name appears in the untranslated error detail."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Invalid identifier supplied to the access control API.",
-    "description": "API error (400) returned to a plugin when an ID argument (typically the access control policy ID) passed to the plugin access-control API is empty or malformed."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "The resource type is not a valid plugin access control resource type.",
-    "description": "API error (400) returned to a plugin when the resource type it passed to the plugin access-control API is not one of the supported plugin resource types."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Access control policy not found.",
-    "description": "API error (404) returned to a plugin when the access control policy it asked to fetch, update, or delete does not exist."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "The calling plugin does not own this resource type.",
-    "description": "API error (403) returned when a plugin tries to manage an access control resource type registered by a different plugin. The calling plugin ID appears in the untranslated error detail."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "An access control policy of a different type already exists for this ID.",
-    "description": "API error (400) returned when a plugin saves an access control policy whose ID is already used by a stored policy of another type. The stored type appears in the untranslated error detail."
   },
   {
     "id": "app.access_control_decision.subject_mismatch.app_error",
@@ -6898,41 +6703,6 @@
     "id": "app.admin.test_site_url.failure",
     "translation": "This is not a valid live URL",
     "description": "API error in the System Console when the Site URL being tested does not respond as a live Mattermost URL; admin-facing."
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Failed to get agents.",
-    "description": "API error when fetching the list of configured AI agents (bots backed by language models) fails; 'agents' are AI assistants."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Bridge call failed.",
-    "description": "Internal error when the server's call to the AI agents bridge (Agents plugin integration) fails while listing agents; technical."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Failed to get LLM services.",
-    "description": "API error when fetching the configured LLM (large language model) services for AI agents fails; admin audience."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Bridge call failed.",
-    "description": "Internal error when the server's call to the AI agents bridge fails while listing available AI services; technical."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "AI agent call failed.",
-    "description": "API error returned when the request to the AI agents service for a summarization (e.g. channel recap) fails."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Failed to parse AI summarization response.",
-    "description": "API error returned when the AI service's summarization response cannot be parsed into the expected structure."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Invalid configuration for AI bridge test helper.",
-    "description": "API error from a testing-only endpoint when the supplied AI bridge test configuration is malformed; audience is developers/QA."
   },
   {
     "id": "app.analytics.getanalytics.internal_error",
@@ -7048,11 +6818,6 @@
     "id": "app.channel.add_member.deleted_user.app_error",
     "translation": "Unable to add the user as a member of the channel.",
     "description": "API error returned when a user could not be added as a channel member (e.g. the account is deactivated)."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Adding channel member rejected by plugin: {{.Reason}}",
-    "description": "API error returned when a plugin blocks adding a member to a channel; {{.Reason}} is the explanation supplied by the plugin."
   },
   {
     "id": "app.channel.analytics_type_count.app_error",
@@ -7178,11 +6943,6 @@
     "id": "app.channel.delete.app_error",
     "translation": "Unable to delete the channel.",
     "description": "API error returned when archiving/deleting a channel fails due to a server error."
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Channel archive rejected by plugin: {{.Reason}}",
-    "description": "API error returned when a plugin blocks archiving a channel; {{.Reason}} is the explanation supplied by the plugin."
   },
   {
     "id": "app.channel.get.app_error",
@@ -7510,11 +7270,6 @@
     "description": "API error returned when unarchiving (restoring) an archived channel fails due to a server error."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Channel restore rejected by plugin: {{.Reason}}",
-    "description": "API error returned when a plugin blocks unarchiving (restoring) a channel; {{.Reason}} is the explanation supplied by the plugin."
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Unable to save channel member.",
     "description": "Internal error when saving a channel membership record to the database fails."
@@ -7570,16 +7325,6 @@
     "description": "Generic API error returned when saving channel changes to the database fails."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Plugin {{.PluginID}} attempted to mutate channel type via ChannelWillBeUpdated; type changes must go through the dedicated type-change path",
-    "description": "Developer-facing API error when a plugin illegally tries to change a channel's type (public/private) in the ChannelWillBeUpdated hook; {{.PluginID}} is the plugin's identifier and 'ChannelWillBeUpdated' is a hook name."
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Channel update rejected by plugin: {{.Reason}}",
-    "description": "API error returned when a plugin blocks a channel update; {{.Reason}} is the explanation supplied by the plugin."
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Spaces cannot have their privacy changed through this endpoint.",
     "description": "API error returned when trying to change a Space channel (Docs feature) between public and private through the regular privacy endpoint."
@@ -7608,31 +7353,6 @@
     "id": "app.channel.user_belongs_to_channels.app_error",
     "translation": "Unable to determine if the user belongs to a list of channels.",
     "description": "API error when checking whether a user is a member of any of a given list of channels fails."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "Channel ID is not a valid channel identifier.",
-    "description": "API validation error when a channel guard registration passes a malformed channel ID; a 'channel guard' lets a plugin veto channel operations."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Unable to register the channel guard.",
-    "description": "API error returned when a plugin's request to register a channel guard fails; 'channel guard' is a plugin hook that protects a channel."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "Channel ID is required to register a channel guard.",
-    "description": "API validation error when a channel guard registration is missing the channel ID."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Unable to unregister the channel guard.",
-    "description": "API error returned when removing a plugin's channel guard fails."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Channel ID is required to unregister a channel guard.",
-    "description": "API validation error when a channel guard removal request is missing the channel ID."
   },
   {
     "id": "app.channel_member_history.log_join_event.internal_error",
@@ -8491,11 +8211,6 @@
     "description": "API error returned when saving a message draft fails."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Draft rejected by plugin: {{.Reason}}",
-    "description": "API error returned when a plugin blocks saving a message draft; {{.Reason}} is the explanation supplied by the plugin."
-  },
-  {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "Unable to delete drafts for user.",
     "description": "Internal error when deleting a user's message drafts fails during permanent account deletion."
@@ -8756,19 +8471,9 @@
     "description": "API error shown when fetching the user's scheduled posts for a team fails; 'scheduled posts' are messages queued to send later."
   },
   {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Unable to create group syncable memberships.",
-    "description": "Internal error from the plugin API when creating team/channel memberships driven by LDAP group sync fails; 'syncable' refers to group-synced teams/channels."
-  },
-  {
     "id": "app.group.crud_permission",
     "translation": "Unable to perform operation for that source type.",
     "description": "API error when a create/update/delete operation is attempted on a group whose source type (e.g. LDAP-synced) forbids it."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Unable to delete invalid group syncable memberships.",
-    "description": "Internal error from the plugin API when removing group-sync memberships that are no longer valid fails."
   },
   {
     "id": "app.group.group_syncable_already_deleted",
@@ -8779,11 +8484,6 @@
     "id": "app.group.id.app_error",
     "translation": "invalid id property for group.",
     "description": "Validation error when a user group record has a malformed ID; developer-facing detail text."
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "LDAP license required.",
-    "description": "Error returned from the plugin API when a group operation requires an LDAP-enabled (Enterprise) license."
   },
   {
     "id": "app.group.no_rows",
@@ -10141,11 +9841,6 @@
     "description": "API error when deleting an attribute-based access control policy fails; admin-facing."
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Unable to delete access control policy.",
-    "description": "API error shown to system admins when deleting an attribute-based access control policy fails."
-  },
-  {
     "id": "app.pap.delete_policy.masked_values",
     "translation": "You cannot delete this policy because it contains attribute values you do not have permission to view.",
     "description": "API error when an admin cannot delete an access control policy because it references attribute values hidden (masked) from them by visibility rules."
@@ -10259,11 +9954,6 @@
     "id": "app.pap.query_expression.app_error",
     "translation": "Could not query for expression.",
     "description": "API error for admins when searching for users matching an access control policy expression fails."
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Could not restore ranked operators in policy expression.",
-    "description": "API error for admins when restoring rank-comparison operators in an access control policy expression fails; technical failure, not user mistake."
   },
   {
     "id": "app.pap.save_policy.app_error",
@@ -10419,261 +10109,6 @@
     "id": "app.pdp.access_evaluation.permission_policy.app_error",
     "translation": "Failed to evaluate permission policy.",
     "description": "Error when the server fails to evaluate a permission policy while checking a user's access."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "This plugin requires the {{.AddOn}} add-on, which your license does not include.",
-    "description": "Error shown to an admin trying to enable a plugin that requires a separately purchased license add-on. {{.AddOn}} is the add-on's internal name from the license; it is not translated."
-  },
-  {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "The plugin configuration in your config.json file must be updated manually when using ReadOnlyConfig with clustering enabled.",
-    "description": "Admin console error when enabling/disabling a plugin can't be saved automatically; 'ReadOnlyConfig' and 'config.json' are technical names to keep untranslated."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Error saving plugin state in config.",
-    "description": "Admin console error when persisting a plugin's enabled/disabled state to the server configuration fails."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Unable to deactivate plugin.",
-    "description": "Admin console error when deactivating (stopping) a plugin fails."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "An error occurred while deleting the public key.",
-    "description": "Admin console error when deleting a plugin-signing public key from the server fails."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Plugins have been disabled. Please check your logs for details.",
-    "description": "API error returned when plugin functionality is invoked while plugins are disabled server-wide; directs admins to the server logs."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "An error occurred extracting the plugin bundle.",
-    "description": "Admin console error when unpacking an uploaded plugin bundle archive fails."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Encountered filesystem error.",
-    "description": "Admin console error when a file-system operation during plugin install/removal fails."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Unable to get plugin statuses from the cluster.",
-    "description": "Admin console error when collecting plugin status from all servers in a high-availability cluster fails."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Unable to get active plugins.",
-    "description": "Internal API error when retrieving the list of active plugins fails."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "An error occurred while getting the public key from the store.",
-    "description": "Admin console error when reading a plugin-signing public key from storage fails."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Unable to get plugin statuses.",
-    "description": "API error when fetching the running/failed status of installed plugins fails; shown to admins."
-  },
-  {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Operation rejected: claiming plugin {{.PluginID}} hook call failed",
-    "description": "API error returned when an operation is cancelled because the plugin guarding it failed while being consulted; {{.PluginID}} is the plugin's identifier."
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Operation rejected: a required plugin is not active",
-    "description": "API error returned when an operation is cancelled because a plugin registered to guard it is not running."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Unable to install plugin.",
-    "description": "Admin console error when installing a plugin fails for a general reason."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Unable to install plugin. A plugin with the same ID is already installed.",
-    "description": "Admin console error when installing a plugin whose ID matches an already-installed plugin."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Unable to install plugin. A plugin with the same ID is already installed and failed to be removed.",
-    "description": "Admin console error when a conflicting already-installed plugin could not be removed during installation."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Failed to install marketplace plugin.",
-    "description": "Admin console error when installing a plugin from the marketplace fails."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "Plugin Id must be at least {{.Min}} characters, at most {{.Max}} characters and match {{.Regex}}.",
-    "description": "Admin console validation error for a plugin ID; {{.Min}}/{{.Max}} are character limits and {{.Regex}} is the required pattern."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Plugin version could not be parsed.",
-    "description": "Admin console error when a plugin's version string in its manifest cannot be parsed."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Unable to find manifest for extracted plugin.",
-    "description": "Admin console error when an extracted plugin bundle contains no manifest file; 'manifest' is the plugin.json descriptor."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Failed to create marketplace client.",
-    "description": "Admin console error when the server cannot create the HTTP client used to talk to the plugin marketplace."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Failed to get plugins from the marketplace server.",
-    "description": "Admin console error when fetching the plugin listing from the marketplace server fails."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Marketplace has been disabled. Please check your logs for details.",
-    "description": "API error shown when the plugin Marketplace feature is disabled on the server; directed at system admins."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Failed to decode the marketplace plugin request.",
-    "description": "API error when the JSON body of a Marketplace plugin install request cannot be parsed."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Could not find the requested marketplace plugin.",
-    "description": "Admin console error when the requested plugin does not exist in the plugin marketplace."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Could not find the requested marketplace plugin signature.",
-    "description": "Admin console error when the cryptographic signature for a marketplace plugin cannot be found."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Failed to marshal marketplace plugins.",
-    "description": "API error when the server fails to serialize the Marketplace plugin list to JSON; 'marshal' is a serialization term."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Can't modify saml files.",
-    "description": "Error when a plugin file-write targets SAML certificate files, which is forbidden; 'saml' refers to SAML authentication files."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Unable to move plugin from temporary directory to final destination. Another plugin may be using the same directory name.",
-    "description": "Admin console error when moving an extracted plugin into the plugins directory fails, often due to a directory name collision."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Plugin is not installed.",
-    "description": "Admin console error when an operation targets a plugin that isn't installed on the server."
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Failed to reattach plugin",
-    "description": "Internal error when reattaching to a running plugin process (local development feature) fails; developer-facing."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Unable to delete plugin.",
-    "description": "Admin console error when uninstalling/deleting a plugin fails."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Unable to remove plugin bundle from file store.",
-    "description": "Admin console error when deleting a plugin's bundle file from the file store fails."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Unable to restart plugin on upgrade.",
-    "description": "Admin console error when restarting a plugin after upgrading it fails."
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Unable to reset the read position to the start of the plugin bundle.",
-    "description": "Internal error when rewinding the plugin bundle file stream before re-reading it fails; admin/log-facing."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Unable to decode base64 signature.",
-    "description": "Admin console error when a plugin signature is not valid base64; 'base64' is an encoding name to keep untranslated."
-  },
-  {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Skipping installation of plugin {{.Id}} since existing version is equal or newer.",
-    "description": "Informational error/log for admins; {{.Id}} is the plugin's ID whose installation was skipped because the installed version is the same or newer."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Unable to store the plugin to the configured file store.",
-    "description": "Admin console error when uploading the plugin bundle to the configured file store fails."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Unable to store the plugin signature to the configured file store.",
-    "description": "Admin console error when uploading the plugin's signature file to the configured file store fails."
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Failed to parse SiteURL subpath",
-    "description": "Internal server error when the subpath portion of the configured SiteURL cannot be parsed; 'SiteURL' is a config setting name that should stay untranslated."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Error reading files from the plugins folder in the file store.",
-    "description": "Admin/log error when listing plugin files stored in the shared file store (used for cluster sync) fails."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Error reading local plugins folder.",
-    "description": "Admin/log error when reading the server's local plugins directory during plugin sync fails."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Plugins and/or plugin uploads have been disabled.",
-    "description": "API error shown to a system admin when plugin installation is attempted but plugins or plugin uploads are disabled in the server config."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Unable to generate plugin webapp bundle.",
-    "description": "Admin console error when preparing a plugin's web app (browser-side) bundle fails."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "An error occurred while reading the file.",
-    "description": "Internal error when reading a file during a plugin file-write operation fails."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "An error occurred while saving the file.",
-    "description": "Internal error when saving a file during a plugin file-write operation fails."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Could not delete plugin key value.",
-    "description": "API error when deleting a plugin's stored key-value entry fails; 'key value' refers to the plugin key-value data store."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Could not get plugin key value.",
-    "description": "API error when reading a plugin's stored key-value entry fails."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Unable to list all the plugin keys.",
-    "description": "API error when listing the keys in a plugin's key-value store fails."
-  },
-  {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Could not save or update plugin key value.",
-    "description": "API error when writing a plugin's key-value entry fails."
   },
   {
     "id": "app.post.analytics_posts_count.app_error",
@@ -10886,26 +10321,6 @@
     "description": "API error when the given ID is not an edit-history entry at all; shown when restoring a previous post version."
   },
   {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Failed to call AI agent.",
-    "description": "Error shown when the AI-assisted message rewrite feature fails to reach the AI agent."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Empty response from AI.",
-    "description": "Error shown when the AI-assisted message rewrite feature receives an empty response from the AI."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Invalid rewrite action.",
-    "description": "Error shown when an unsupported rewrite action (e.g. shorten, change tone) is requested from the AI message rewrite feature."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Failed to parse rewrite response from AI.",
-    "description": "Error shown when the AI message rewrite feature cannot parse the AI's response."
-  },
-  {
     "id": "app.post.save.app_error",
     "translation": "Unable to save the Post.",
     "description": "API error shown when saving a new post (chat message) to the database fails."
@@ -10994,11 +10409,6 @@
     "id": "app.preference.save.updating.app_error",
     "translation": "We encountered an error while updating preferences.",
     "description": "API error shown to end users when saving their preferences (settings) to the database fails."
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Prepackaged plugin version could not be parsed.",
-    "description": "Internal/log error when the version of a plugin prepackaged with the server cannot be parsed."
   },
   {
     "id": "app.property.access_denied.app_error",
@@ -11501,106 +10911,6 @@
     "description": "API error shown when a user tries to add an emoji reaction to a post that already has the maximum allowed number of reactions."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Your organization's policy requires {{.CooldownMinutes}} minutes between recaps. You can create another recap in {{.RetryAfterMinutes}} minutes.",
-    "description": "API error shown when a user requests an AI channel recap too soon after the previous one; {{.CooldownMinutes}} is the required wait between recaps and {{.RetryAfterMinutes}} is how long until they can try again. 'Recap' is an AI-generated summary of channel activity."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Failed to check cooldown status.",
-    "description": "API error returned when the server cannot verify whether the user's recap cooldown period has elapsed; 'recap' is an AI-generated channel summary."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Failed to delete recap.",
-    "description": "API error returned when deleting an AI channel recap fails."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Failed to delete recap channels.",
-    "description": "API error returned when deleting the channel entries associated with an AI recap fails."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Failed to get recap.",
-    "description": "API error returned when fetching an AI channel recap fails."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Failed to get channel.",
-    "description": "API error returned when the recap feature cannot load a channel referenced by a recap; 'channel' is a messaging channel."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Failed to get recap channels.",
-    "description": "API error returned when fetching the channels included in an AI recap fails."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Failed to check recap limits.",
-    "description": "API error returned when the server cannot check how many recaps the user has created today against the daily limit."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Failed to get last viewed timestamp.",
-    "description": "API error returned when the server cannot read when the user last viewed their recaps; timestamp lookup failure."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Failed to get team.",
-    "description": "API error returned when the recap feature cannot load the team a recap belongs to."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Failed to get recaps.",
-    "description": "API error returned when listing a user's AI channel recaps fails."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Failed to mark recap as read.",
-    "description": "API error returned when marking a single AI recap as read fails."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Failed to mark recaps as viewed.",
-    "description": "API error returned when marking the user's recaps as viewed fails; plural (all recaps)."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Your organization's policy limits recaps to {{.Limit}} channels. You requested {{.Requested}} channels.",
-    "description": "API error shown when a recap request includes more channels than the admin-configured limit; {{.Limit}} is the maximum allowed and {{.Requested}} is the number the user asked for."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Your organization's policy limits you to {{.Limit}} recaps per day. Please try again tomorrow.",
-    "description": "API error shown when the user has hit the admin-configured daily limit of AI recaps; {{.Limit}} is the maximum recaps per day."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "No permission for recap.",
-    "description": "API error shown when a user tries to access or modify an AI recap they do not own or lack permission for."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Failed to save recap.",
-    "description": "API error returned when persisting a new AI recap to the database fails."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Failed to save recap channel.",
-    "description": "API error returned when saving a channel entry belonging to an AI recap fails."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Failed to check recap post usage.",
-    "description": "API error returned when the server cannot total how many posts the user's recaps processed today for usage-limit checking."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Failed to update recap.",
-    "description": "API error returned when updating an existing AI recap fails."
-  },
-  {
     "id": "app.recover.delete.app_error",
     "translation": "Unable to delete token.",
     "description": "API error when deleting a one-time token (e.g. password recovery token) from the database fails."
@@ -11781,11 +11091,6 @@
     "description": "Admin-facing error when saving a configuration whose log or audit file path resolves outside the allowed logging root directory, or inside a directory the server manages such as the plugin, data, config or templates directory; the server logs name the offending path."
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "An error occurred running the plugin hook on configuration save.",
-    "description": "API error when a plugin's configuration-change hook fails while the server config is being saved; shown to admins."
-  },
-  {
     "id": "app.save_csv_chunk.write_error",
     "translation": "Failed to write CSV chunk.",
     "description": "Error from the report export job when writing an intermediate CSV chunk file to storage fails."
@@ -11892,84 +11197,9 @@
     "description": "API error (400) returned to an end user who tries to create or manage a repeating scheduled post while the recurring scheduled posts feature is turned off on the server."
   },
   {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Scheduled post rejected by plugin: {{.Reason}}",
-    "description": "API error shown when a server plugin blocks creation of a scheduled post; {{.Reason}} is the rejection message supplied by the plugin."
-  },
-  {
     "id": "app.scheduled_post.unknown_channel",
     "translation": "Unknown Channel",
     "description": "Placeholder used instead of the channel name in the failed-scheduled-post notification when the channel cannot be looked up."
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Scheduled post update rejected by plugin: {{.Reason}}",
-    "description": "API error shown when a server plugin blocks an edit to a scheduled post; {{.Reason}} is the rejection message supplied by the plugin."
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Unable to compute the next scheduled recap run.",
-    "description": "API error returned when calculating the next run time of a recurring scheduled recap fails; a 'scheduled recap' is a recurring AI channel summary."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Unable to create scheduled recap.",
-    "description": "API error returned when creating a scheduled (recurring) AI recap fails."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Unable to delete scheduled recap.",
-    "description": "API error returned when deleting a scheduled (recurring) AI recap fails."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Unable to get scheduled recap.",
-    "description": "API error returned when fetching a scheduled (recurring) AI recap fails."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Unable to get unread channels for scheduled recap.",
-    "description": "API error returned when the scheduled-recap job cannot determine which channels have unread messages to summarize."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Unable to get scheduled recaps.",
-    "description": "API error returned when listing a user's scheduled (recurring) AI recaps fails."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Your organization's policy limits recaps to {{.Limit}} channels. You requested {{.Requested}} channels.",
-    "description": "API error shown when a scheduled recap includes more channels than the admin-configured limit; {{.Limit}} is the maximum allowed and {{.Requested}} is the number the user asked for."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Your organization's policy limits you to {{.Limit}} scheduled recaps. Please delete an existing scheduled recap before creating a new one.",
-    "description": "API error shown when the user already has the maximum number of scheduled recaps; {{.Limit}} is that admin-configured maximum."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Scheduled recap must include at least one channel.",
-    "description": "API validation error shown when a user tries to create or save a scheduled recap without selecting any channels."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Unable to pause scheduled recap.",
-    "description": "API error returned when pausing a scheduled (recurring) AI recap fails; 'pause' is a verb."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Unable to resume scheduled recap.",
-    "description": "API error returned when resuming a paused scheduled AI recap fails; 'resume' is a verb."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Unable to save recap for scheduled recap.",
-    "description": "API error returned when the scheduled-recap job fails to save the recap it generated."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Unable to update scheduled recap.",
-    "description": "API error returned when updating a scheduled (recurring) AI recap fails."
   },
   {
     "id": "app.scheme.delete.app_error",
@@ -12015,11 +11245,6 @@
     "id": "app.session.analytics_session_count.app_error",
     "translation": "Unable to count the sessions.",
     "description": "Internal error when counting user sessions fails; used by System Console analytics and session expiry notifications."
-  },
-  {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Unable to extend session length",
-    "description": "Internal error from the plugin API when extending a login session's expiry time fails."
   },
   {
     "id": "app.session.get.app_error",
@@ -12342,11 +11567,6 @@
     "description": "API error when joining a team fails because the team reached its configured maximum number of users."
   },
   {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Adding team member rejected by plugin: {{.Reason}}",
-    "description": "API error when a server plugin blocks a user from joining a team; {{.Reason}} is the rejection message supplied by the plugin."
-  },
-  {
     "id": "app.team.join_user_to_team.save_member.app_error",
     "translation": "Unable to create the new team membership",
     "description": "API error when creating the database record for a new team membership fails."
@@ -12477,16 +11697,6 @@
     "description": "API error returned when marking all followed threads in the given channels as read fails; 'threads' are reply threads on posts."
   },
   {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Message is required",
-    "description": "API validation error when a toast (brief in-app popup notification) request omits the message text."
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "User ID is required",
-    "description": "API validation error when a toast (brief in-app popup notification) request omits the recipient user's ID."
-  },
-  {
     "id": "app.update_error",
     "translation": "update error",
     "description": "Low-level database error detail meaning an update query failed; terse developer-facing text."
@@ -12550,16 +11760,6 @@
     "id": "app.upload.get_for_user.app_error",
     "translation": "Failed to get uploads for user.",
     "description": "API error when listing a user's in-progress upload sessions fails; 'uploads' is a noun."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Failed to move file.",
-    "description": "API error when relocating an uploaded file in storage fails after plugin processing of the upload."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Unable to upload file {{.Filename}}. Rejected by plugin: {{.Reason}}",
-    "description": "API error shown when a server plugin rejects an uploaded file; {{.Filename}} is the file's name and {{.Reason}} is the rejection message supplied by the plugin."
   },
   {
     "id": "app.upload.upload_data.concurrent.app_error",
@@ -14332,11 +13532,6 @@
     "description": "Health dashboard reason shown when a health check could not run because the license details it inspects were not collected, so the check's status is unknown."
   },
   {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Plugin list unavailable.",
-    "description": "Health dashboard reason shown when a health check could not run because the plugin list it inspects was not collected, so the check's status is unknown."
-  },
-  {
     "id": "health.reason.rule_panicked",
     "translation": "The rule failed unexpectedly and could not be evaluated.",
     "description": "Health dashboard reason shown when a health check crashed while running, so its status is unknown."
@@ -14645,11 +13840,6 @@
     "id": "model.access_policy.is_valid.name.app_error",
     "translation": "Invalid name for the policy.",
     "description": "Validation error when an access control policy's name is missing or invalid."
-  },
-  {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Invalid access control policy: type is not a valid plugin resource type.",
-    "description": "Validation error (400) returned when an access control policy is saved with a type that is not a recognized plugin resource type. Surfaced to an admin or to the plugin that submitted the policy."
   },
   {
     "id": "model.access_policy.is_valid.revision.app_error",
@@ -15257,11 +14447,6 @@
     "description": "API validation error when saving a slash command whose HTTP request method is not GET or POST; 'Method' is the HTTP method field."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Invalid plugin id.",
-    "description": "API validation error when registering a slash command; the ID of the plugin that owns the command is malformed, or both a plugin ID and creator ID were set."
-  },
-  {
     "id": "model.command.is_valid.team_id.app_error",
     "translation": "Invalid team ID.",
     "description": "API validation error when saving a slash command whose team ID is malformed."
@@ -15385,41 +14570,6 @@
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Invalid access control sync job interval. Must be at least 60 seconds.",
     "description": "Configuration validation error shown to a system admin when the access control sync job interval setting is below the 60 second minimum. Blocks saving the configuration."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Invalid AI recap cooldown minutes. Must be greater than or equal to 0.",
-    "description": "Config validation error shown to system admins saving AI Recap settings; the cooldown between recaps, in minutes, must be zero or more."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Invalid AI recap max channels per recap. Must be greater than or equal to 1, or -1 for unlimited.",
-    "description": "Config validation error shown to system admins saving AI Recap settings; the limit on channels included in a single recap must be at least 1 or -1 for unlimited."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Invalid AI recap max posts per day. Must be greater than or equal to 1, or -1 for unlimited.",
-    "description": "Config validation error shown to system admins saving AI Recap settings; the daily limit on posts processed must be at least 1 or -1 for unlimited."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Invalid AI recap max posts per recap. Must be greater than or equal to 1, or -1 for unlimited.",
-    "description": "Config validation error shown to system admins saving AI Recap settings; the limit on posts summarized in one recap must be at least 1 or -1 for unlimited."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Invalid AI recap max recaps per day. Must be greater than or equal to 1, or -1 for unlimited.",
-    "description": "Config validation error shown to system admins saving AI Recap settings; the daily limit on recaps per user must be at least 1 or -1 for unlimited."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Invalid AI recap max scheduled recaps. Must be greater than or equal to 1, or -1 for unlimited.",
-    "description": "Config validation error shown to system admins saving AI Recap settings; the limit on scheduled recaps must be at least 1 or -1 for unlimited."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Invalid AI recap max tokens per recap. Must be greater than or equal to 1, or -1 for unlimited.",
-    "description": "Config validation error shown to system admins saving AI Recap settings; the LLM token budget per recap must be at least 1 or -1 for unlimited."
   },
   {
     "id": "model.config.is_valid.allow_cookies_for_subdomains.app_error",
@@ -17077,36 +16227,6 @@
     "description": "API error when an outgoing OAuth connection's last-update timestamp is unset; 'Update at' names the UpdateAt field."
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "An error occurred while trying to execute this command.",
-    "description": "Error shown to end users when a plugin-provided slash command fails while executing."
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "/{{.Command}} command crashed the {{.PluginId}} plugin. Please contact your system administrator",
-    "description": "Error shown to end users when a slash command crashes its plugin; {{.Command}} is the command name (after a literal /) and {{.PluginId}} the plugin's ID."
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Plugin for /{{.Command}} is not working. Please contact your system administrator",
-    "description": "Error shown to end users when the plugin backing a slash command is not working; {{.Command}} is the command name, rendered after a literal /."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Invalid key, must be more than {{.Min}} and at most {{.Max}} characters long.",
-    "description": "API error when a plugin key-value store entry's key has an invalid length; {{.Min}} and {{.Max}} are the character limits. Audience is plugin developers."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Invalid plugin ID, must be more than {{.Min}} and at most {{.Max}} characters long.",
-    "description": "API error when a plugin key-value store entry's plugin ID has an invalid length; {{.Min}} and {{.Max}} are the character limits. Audience is plugin developers."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Invalid old value, it shouldn't be set when the operation is not atomic.",
-    "description": "API error for plugin key-value store writes when an old (compare) value is supplied for a non-atomic operation; audience is plugin developers."
-  },
-  {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "Channel notifications are disabled in {{.ChannelName}}. The {{.Mention}} did not trigger any notifications.",
     "description": "Ephemeral system message to a poster; {{.ChannelName}} is the channel and {{.Mention}} is the mention used (e.g. @channel) that was suppressed by channel settings."
@@ -17365,91 +16485,6 @@
     "id": "model.scheduled_post.is_valid.scheduled_at.app_error",
     "translation": "Invalid scheduled at time.",
     "description": "API error when a scheduled post's scheduled send time is missing or invalid."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Invalid scheduled recap days of week.",
-    "description": "API error when computing the next delivery time of a scheduled recap (recurring AI-generated channel summary) and its configured weekdays are invalid."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "No valid day found for the scheduled recap.",
-    "description": "API error when no upcoming weekday matches a scheduled recap's recurrence settings; 'recap' is a recurring AI-generated channel summary."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Invalid scheduled recap time format.",
-    "description": "API error when a scheduled recap's delivery time-of-day string cannot be parsed."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Invalid scheduled recap timezone.",
-    "description": "API error when a scheduled recap's timezone identifier cannot be resolved while computing the next delivery time."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Scheduled recap must have an agent ID.",
-    "description": "API error when a scheduled recap lacks an agent ID; 'agent' is the AI bot that generates the recap."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Invalid scheduled recap channel ID.",
-    "description": "API error when a scheduled recap references a malformed channel ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Scheduled recap must include at least one channel when using specific channels.",
-    "description": "API error when a scheduled recap is set to summarize specific channels but the channel list is empty."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Invalid scheduled recap channel mode.",
-    "description": "API error when a scheduled recap's channel selection mode is not one of the supported values (e.g. all channels vs. specific channels)."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "Scheduled recap custom instructions exceed the maximum length.",
-    "description": "API error when the free-form custom instructions text given to the AI for a scheduled recap is too long."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Invalid scheduled recap days of week.",
-    "description": "API error when a scheduled recap's configured weekdays for delivery are invalid."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Scheduled recap must have an ID.",
-    "description": "API error when a scheduled recap record lacks an ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Invalid scheduled recap time of day.",
-    "description": "API error when a scheduled recap's configured delivery time of day is invalid."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Invalid scheduled recap time period.",
-    "description": "API error when a scheduled recap's summarized time period setting is not one of the supported values."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Invalid scheduled recap timezone.",
-    "description": "API error when a scheduled recap's timezone setting is invalid."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Scheduled recap title cannot be empty.",
-    "description": "API error when a scheduled recap is saved without a title."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Scheduled recap title exceeds the maximum length.",
-    "description": "API error when a scheduled recap's title is longer than allowed."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Scheduled recap must have a user ID.",
-    "description": "API error when a scheduled recap lacks the owning user's ID."
   },
   {
     "id": "model.scheme.is_valid.app_error",
@@ -17985,71 +17020,6 @@
     "id": "oauth.gitlab.tos.error",
     "translation": "GitLab's Terms of Service have updated. Please go to {{.URL}} to accept them and then try logging into orlu again.",
     "description": "Login error for GitLab SSO users who must accept GitLab's updated Terms of Service; {{.URL}} is the GitLab ToS page link. Keep 'GitLab' and 'Mattermost' as product names."
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Unable to get the users, invalid sorting criteria.",
-    "description": "Error returned to plugins when listing channel users is called with an unsupported sort option; developer-facing."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Invalid mm_blocks_actions in plugin post update.",
-    "description": "Error returned to plugins when a post update contains invalid 'mm_blocks_actions' data (interactive blocks); developer-facing, keep the property name untranslated."
-  },
-  {
-    "id": "plugin.api.update_post_with_options.invalid_file_creator.app_error",
-    "translation": "Invalid file creator.",
-    "description": "Error returned to plugins when UpdatePostWithOptions is called with a FileCreatorID that is not a valid Mattermost user id; developer-facing."
-  },
-  {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Unable to set the user status. Unknown user status.",
-    "description": "Error returned to plugins when setting a user's status to an unrecognized value (valid ones are online/away/dnd/offline); developer-facing."
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Bot user cannot create bot user.",
-    "description": "Error returned when a bot account calls the API to create another bot account, which is not allowed."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Notify props cannot be set on space channels.",
-    "description": "Error returned to plugins when trying to set notification properties on a 'space' type channel; 'space' is a channel type name."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Public links have been disabled.",
-    "description": "Error returned when requesting a public file link while the admin has disabled public links."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Unable to get public link for file. File must be attached to a post that can be read.",
-    "description": "Error returned when requesting a public link for a file that isn't attached to a readable post ('post' = chat message)."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Missing HTML Body.",
-    "description": "Error returned to plugins calling the send-email API without an HTML body; developer-facing."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Missing email subject.",
-    "description": "Error returned to plugins calling the send-email API without a subject line; developer-facing."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Missing TO address.",
-    "description": "Error returned to plugins calling the send-email API without a recipient (TO) address; developer-facing."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Missing manifest",
-    "description": "API error for the plugin reattach developer endpoint when the request lacks a plugin manifest; audience is plugin developers."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Missing plugin reattach config",
-    "description": "API error for the plugin reattach developer endpoint when the request lacks the reattach configuration; audience is plugin developers."
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",

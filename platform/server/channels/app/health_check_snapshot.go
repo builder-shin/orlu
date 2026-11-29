@@ -55,9 +55,6 @@ func (a *App) buildHealthSnapshotWithLatestVersionURL(rctx request.CTX, latestVe
 	snapshot.Jobs, err = a.getSupportPacketJobList(rctx)
 	sections[model.SectionJobs] = err
 
-	snapshot.Plugins, err = a.getPluginsList(rctx)
-	sections[model.SectionPlugins] = err
-
 	snapshot.Version.Current = model.CurrentVersion
 	// The Makefile stamps BuildDate with `date -u`; dev builds leave the zero time.
 	snapshot.Version.BuildDate, _ = time.Parse(time.UnixDate, model.BuildDate)

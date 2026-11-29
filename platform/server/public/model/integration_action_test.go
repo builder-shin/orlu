@@ -60,28 +60,6 @@ func TestPostAction_IsValid(t *testing.T) {
 			},
 			wantErr: "",
 		},
-		"valid button action with plugin path": {
-			action: &PostAction{
-				Id:   "validid",
-				Name: "Test Button",
-				Type: PostActionTypeButton,
-				Integration: &PostActionIntegration{
-					URL: "/plugins/myplugin/action",
-				},
-			},
-			wantErr: "",
-		},
-		"valid button action with relative plugin path": {
-			action: &PostAction{
-				Id:   "validid",
-				Name: "Test Button",
-				Type: PostActionTypeButton,
-				Integration: &PostActionIntegration{
-					URL: "plugins/myplugin/action",
-				},
-			},
-			wantErr: "",
-		},
 		"invalid integration URL": {
 			action: &PostAction{
 				Id:   "validid",
@@ -823,19 +801,6 @@ func TestOpenDialogRequestIsValid(t *testing.T) {
 		assert.NoError(t, err)
 	})
 
-	t.Run("should pass dynamic data_source with plugin URL", func(t *testing.T) {
-		request := getBaseOpenDialogRequest()
-		request.Dialog.Elements = append(request.Dialog.Elements, DialogElement{
-			DisplayName:   "Dynamic data_source",
-			Name:          "dynamic_field",
-			Type:          "select",
-			DataSource:    "dynamic",
-			DataSourceURL: "/plugins/myplugin/api/options",
-		})
-		err := request.IsValid()
-		assert.NoError(t, err)
-	})
-
 	t.Run("should fail dynamic data_source with static options", func(t *testing.T) {
 		request := getBaseOpenDialogRequest()
 		request.Dialog.Elements = append(request.Dialog.Elements, DialogElement{
@@ -864,10 +829,6 @@ func TestIsValidLookupURL(t *testing.T) {
 		},
 		"valid HTTP URL": {
 			url:      "http://example.com/api/lookup",
-			expected: true,
-		},
-		"valid plugin path": {
-			url:      "/plugins/myplugin/lookup",
 			expected: true,
 		},
 		"empty URL": {
@@ -1929,8 +1890,6 @@ func TestValidateMmBlocksActions(t *testing.T) {
 		p := &Post{}
 		p.AddProp(PostPropsMmBlocksActions, map[string]any{
 			"btn1": mmBlocksExternalEntry("http://example.com/hook", nil),
-			"btn2": mmBlocksExternalEntry("/plugins/myplugin/action", nil),
-			"btn3": mmBlocksExternalEntry("plugins/myplugin/action", nil),
 		})
 		ensureMmBlocksReferenceActions(p)
 		assert.NoError(t, ValidateMmBlocksActions(p))
@@ -2009,54 +1968,6 @@ func TestValidateMmBlocksActions(t *testing.T) {
 		assert.Contains(t, err.Error(), "non-empty URL")
 	})
 
-	t.Run("path traversal in /plugins/ URL is rejected", func(t *testing.T) {
-		// Defense-in-depth: a `..` segment in a /plugins/ URL can escape the
-		// plugin namespace at request time. Bot-authored mm_blocks specs are
-		// the origin point so we reject at save.
-		p := &Post{}
-		p.AddProp(PostPropsMmBlocksActions, map[string]any{
-			"btn1": mmBlocksExternalEntry("/plugins/../../../etc/passwd", nil),
-		})
-		ensureMmBlocksReferenceActions(p)
-		err := ValidateMmBlocksActions(p)
-		require.Error(t, err)
-		assert.Contains(t, err.Error(), "path traversal")
-	})
-
-	t.Run("trailing /.. in /plugins/ URL is rejected", func(t *testing.T) {
-		p := &Post{}
-		p.AddProp(PostPropsMmBlocksActions, map[string]any{
-			"btn1": mmBlocksExternalEntry("/plugins/myplugin/..", nil),
-		})
-		ensureMmBlocksReferenceActions(p)
-		err := ValidateMmBlocksActions(p)
-		require.Error(t, err)
-		assert.Contains(t, err.Error(), "path traversal")
-	})
-
-	t.Run("percent-encoded traversal in /plugins/ URL is rejected", func(t *testing.T) {
-		// doPluginRequest decodes the path via url.Parse before path.Clean,
-		// so an encoded "%2e%2e%2f" would otherwise route to a different
-		// plugin than the validator thinks it's protecting. Validator must
-		// decode symmetrically to catch this at save time.
-		for _, encoded := range []string{
-			"/plugins/innocent/%2e%2e%2f/target/handler",
-			"/plugins/innocent/%2E%2E%2F/target/handler",
-			"/plugins/innocent/..%2f/target/handler",
-			"/plugins/innocent/%2e%2e/",
-			"/plugins/innocent/%2e%2e",
-		} {
-			p := &Post{}
-			p.AddProp(PostPropsMmBlocksActions, map[string]any{
-				"btn1": mmBlocksExternalEntry(encoded, nil),
-			})
-			ensureMmBlocksReferenceActions(p)
-			err := ValidateMmBlocksActions(p)
-			require.Error(t, err, "url=%q must be rejected", encoded)
-			assert.Contains(t, err.Error(), "path traversal", "url=%q", encoded)
-		}
-	})
-
 	t.Run("entry missing type is rejected", func(t *testing.T) {
 		p := &Post{}
 		p.AddProp(PostPropsMmBlocksActions, map[string]any{
@@ -2108,15 +2019,6 @@ func TestValidateMmBlocksActions(t *testing.T) {
 		p := &Post{}
 		p.AddProp(PostPropsMmBlocksActions, map[string]any{
 			"btn1": mmBlocksExternalEntry("http://legit.com", nil),
-		})
-		ensureMmBlocksReferenceActions(p)
-		assert.NoError(t, ValidateMmBlocksActions(p))
-	})
-
-	t.Run("/plugins/ URL is accepted", func(t *testing.T) {
-		p := &Post{}
-		p.AddProp(PostPropsMmBlocksActions, map[string]any{
-			"btn1": mmBlocksExternalEntry("/plugins/foo", nil),
 		})
 		ensureMmBlocksReferenceActions(p)
 		assert.NoError(t, ValidateMmBlocksActions(p))

@@ -13,9 +13,6 @@ const (
 	AuditEventUpdateActiveStatus        = "updateActiveStatus"        // update active/inactive status of access control policy
 	AuditEventSetActiveStatus           = "setActiveStatus"           // set active/inactive status of multiple access control policies
 
-	AuditEventSavePluginAccessControlPolicy   = "savePluginAccessControlPolicy"   // create/update plugin-owned access control policy (activation implicit)
-	AuditEventDeletePluginAccessControlPolicy = "deletePluginAccessControlPolicy" // delete plugin-owned access control policy
-
 	AuditEventCreateTeamAccessPolicy   = "createTeamAccessPolicy"   // create team-scoped access control policy
 	AuditEventUpdateTeamAccessPolicy   = "updateTeamAccessPolicy"   // update team-scoped access control policy
 	AuditEventDeleteTeamAccessPolicy   = "deleteTeamAccessPolicy"   // delete team-scoped access control policy
@@ -315,18 +312,6 @@ const (
 
 )
 
-// Plugins
-const (
-	AuditEventDisablePlugin                       = "disablePlugin"                       // disable installed plugin
-	AuditEventEnablePlugin                        = "enablePlugin"                        // enable installed plugin
-	AuditEventGetFirstAdminVisitMarketplaceStatus = "getFirstAdminVisitMarketplaceStatus" // get first admin visit status
-	AuditEventInstallMarketplacePlugin            = "installMarketplacePlugin"            // install plugin from official marketplace
-	AuditEventInstallPluginFromURL                = "installPluginFromURL"                // install plugin from external URL
-	AuditEventRemovePlugin                        = "removePlugin"                        // delete plugin
-	AuditEventSetFirstAdminVisitMarketplaceStatus = "setFirstAdminVisitMarketplaceStatus" // set first admin visit status
-	AuditEventUploadPlugin                        = "uploadPlugin"                        // upload plugin file to server for installation
-)
-
 // Posts
 const (
 	AuditEventCreateEphemeralPost                = "createEphemeralPost"                // create ephemeral post
@@ -351,28 +336,6 @@ const (
 	AuditEventRevealPost                         = "revealPost"                         // reveal a post that was hidden due to burn on read
 	AuditEventBurnPost                           = "burnPost"                           // burn a post that was hidden due to burn on read
 	AuditEventWebsocketPost                      = "websocketPost"                      // post received via websocket
-)
-
-// Recaps
-const (
-	AuditEventCreateRecap        = "createRecap"        // create recap summarizing channel content
-	AuditEventGetRecap           = "getRecap"           // view a single recap
-	AuditEventGetRecaps          = "getRecaps"          // list user's recaps
-	AuditEventMarkRecapAsRead    = "markRecapAsRead"    // mark recap as read
-	AuditEventMarkRecapsAsViewed = "markRecapsAsViewed" // bulk mark user's finished recaps as viewed
-	AuditEventRegenerateRecap    = "regenerateRecap"    // regenerate recap with updated channel content
-	AuditEventDeleteRecap        = "deleteRecap"        // delete recap
-)
-
-// Scheduled Recaps
-const (
-	AuditEventCreateScheduledRecap = "createScheduledRecap" // create scheduled recap configuration
-	AuditEventGetScheduledRecap    = "getScheduledRecap"    // view a single scheduled recap
-	AuditEventGetScheduledRecaps   = "getScheduledRecaps"   // list user's scheduled recaps
-	AuditEventUpdateScheduledRecap = "updateScheduledRecap" // update scheduled recap configuration
-	AuditEventDeleteScheduledRecap = "deleteScheduledRecap" // delete scheduled recap
-	AuditEventPauseScheduledRecap  = "pauseScheduledRecap"  // pause scheduled recap execution
-	AuditEventResumeScheduledRecap = "resumeScheduledRecap" // resume paused scheduled recap
 )
 
 // Preferences

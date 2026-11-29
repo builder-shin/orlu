@@ -284,48 +284,6 @@ func TestSaveConfigLogPathEnforcement(t *testing.T) {
 		assert.Equal(t, "app.save_config.log_path_outside_root.app_error", appErr.Id)
 	})
 
-	t.Run("flag on rejects a target inside the active plugin directory", func(t *testing.T) {
-		ps := setup(t, true)
-
-		activePlugins := filepath.Join(root, "plugins")
-		cfg := ps.Config().Clone()
-		*cfg.PluginSettings.Directory = activePlugins
-		_, _, appErr := ps.SaveConfig(cfg, false)
-		require.Nil(t, appErr)
-
-		// the new config moves the plugin directory, but the active one is still in use until a restart
-		cfg = ps.Config().Clone()
-		*cfg.PluginSettings.Directory = filepath.Join(root, "moved")
-		cfg.LogSettings.AdvancedLoggingJSON = fileTargetIn(filepath.Join(activePlugins, "x", "plugin"))
-
-		_, _, appErr = ps.SaveConfig(cfg, false)
-		require.NotNil(t, appErr)
-		assert.Equal(t, "app.save_config.log_path_outside_root.app_error", appErr.Id)
-	})
-
-	t.Run("flag on rejects a target inside a plugin directory an earlier save moved away from", func(t *testing.T) {
-		ps := setup(t, true)
-
-		activePlugins := filepath.Join(root, "plugins")
-		cfg := ps.Config().Clone()
-		*cfg.PluginSettings.Directory = activePlugins
-		_, _, appErr := ps.SaveConfig(cfg, false)
-		require.Nil(t, appErr)
-
-		cfg = ps.Config().Clone()
-		*cfg.PluginSettings.Directory = filepath.Join(root, "moved")
-		_, _, appErr = ps.SaveConfig(cfg, false)
-		require.Nil(t, appErr)
-
-		// without a restart the first directory is still in use, though neither config names it
-		cfg = ps.Config().Clone()
-		cfg.LogSettings.AdvancedLoggingJSON = fileTargetIn(filepath.Join(activePlugins, "x", "plugin"))
-
-		_, _, appErr = ps.SaveConfig(cfg, false)
-		require.NotNil(t, appErr)
-		assert.Equal(t, "app.save_config.log_path_outside_root.app_error", appErr.Id)
-	})
-
 	t.Run("flag on rejects a target inside the loaded config file's directory", func(t *testing.T) {
 		configDir := filepath.Join(root, "custom-config")
 		require.NoError(t, os.MkdirAll(configDir, 0700))
@@ -376,19 +334,6 @@ func TestSaveConfigLogPathEnforcement(t *testing.T) {
 				assert.Equal(t, "app.save_config.log_path_outside_root.app_error", appErr.Id)
 			})
 		}
-	})
-
-	t.Run("flag on rejects a target inside the new plugin directory", func(t *testing.T) {
-		ps := setup(t, true)
-
-		newPlugins := filepath.Join(root, "new-plugins")
-		cfg := ps.Config().Clone()
-		*cfg.PluginSettings.Directory = newPlugins
-		cfg.LogSettings.AdvancedLoggingJSON = fileTargetIn(filepath.Join(newPlugins, "x", "plugin"))
-
-		_, _, appErr := ps.SaveConfig(cfg, false)
-		require.NotNil(t, appErr)
-		assert.Equal(t, "app.save_config.log_path_outside_root.app_error", appErr.Id)
 	})
 
 	t.Run("flag off persists the out-of-root target", func(t *testing.T) {

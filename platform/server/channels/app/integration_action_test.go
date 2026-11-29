@@ -825,128 +825,6 @@ func TestPostActionPropsRetainsIntegrationIdentity(t *testing.T) {
 	assert.Equal(t, "true", newPost.GetProp(model.PostPropsFromWebhook))
 }
 
-func TestSubmitInteractiveDialog(t *testing.T) {
-	mainHelper.Parallel(t)
-	th := Setup(t).InitBasic(t)
-
-	th.App.UpdateConfig(func(cfg *model.Config) {
-		*cfg.ServiceSettings.AllowedUntrustedInternalConnections = "localhost,127.0.0.1"
-	})
-
-	submit := model.SubmitDialogRequest{
-		UserId:     th.BasicUser.Id,
-		ChannelId:  th.BasicChannel.Id,
-		TeamId:     th.BasicTeam.Id,
-		CallbackId: "someid",
-		State:      "somestate",
-		Submission: map[string]any{
-			"name1": "value1",
-		},
-	}
-
-	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		var request model.SubmitDialogRequest
-		err := json.NewDecoder(r.Body).Decode(&request)
-		require.NoError(t, err)
-		assert.NotNil(t, request)
-
-		assert.Equal(t, request.URL, "")
-		assert.Equal(t, request.UserId, submit.UserId)
-		assert.Equal(t, request.ChannelId, submit.ChannelId)
-		assert.Equal(t, request.TeamId, submit.TeamId)
-		assert.Equal(t, request.CallbackId, submit.CallbackId)
-		assert.Equal(t, request.State, submit.State)
-		val, ok := request.Submission["name1"].(string)
-		require.True(t, ok)
-		assert.Equal(t, "value1", val)
-
-		resp := model.SubmitDialogResponse{
-			Error:  "some generic error",
-			Errors: map[string]string{"name1": "some error"},
-		}
-
-		b, err := json.Marshal(resp)
-		require.NoError(t, err)
-
-		_, err = w.Write(b)
-		require.NoError(t, err)
-	}))
-	defer ts.Close()
-
-	setupPluginAPITest(t,
-		`
-		package main
-
-		import (
-			"net/http"
-			"encoding/json"
-
-			"github.com/mattermost/mattermost/server/public/plugin"
-			"github.com/mattermost/mattermost/server/public/model"
-		)
-
-		type MyPlugin struct {
-			plugin.MattermostPlugin
-		}
-
-		func (p *MyPlugin) ServeHTTP(c *plugin.Context, w http.ResponseWriter, r *http.Request) {
-			errReply := "some error"
- 			if r.URL.Query().Get("abc") == "xyz" {
-				errReply = "some other error"
-			}
-			response := &model.SubmitDialogResponse{
-				Errors: map[string]string{"name1": errReply},
-			}
-			w.WriteHeader(http.StatusOK)
-			responseJSON, _ := json.Marshal(response)
-			_, _ = w.Write(responseJSON)
-		}
-
-		func main() {
-			plugin.ClientMain(&MyPlugin{})
-		}
-		`, `{"id": "myplugin", "server": {"executable": "backend.exe"}}`, "myplugin", th.App, th.Context)
-
-	hooks, err2 := th.App.GetPluginsEnvironment().HooksForPlugin("myplugin")
-	require.NoError(t, err2)
-	require.NotNil(t, hooks)
-
-	submit.URL = ts.URL
-
-	resp, err := th.App.SubmitInteractiveDialog(th.Context, submit)
-	assert.Nil(t, err)
-	require.NotNil(t, resp)
-	assert.Equal(t, "some generic error", resp.Error)
-	assert.Equal(t, "some error", resp.Errors["name1"])
-
-	submit.URL = ""
-	resp, err = th.App.SubmitInteractiveDialog(th.Context, submit)
-	assert.NotNil(t, err)
-	assert.Nil(t, resp)
-
-	th.App.UpdateConfig(func(cfg *model.Config) {
-		*cfg.ServiceSettings.AllowedUntrustedInternalConnections = ""
-		*cfg.ServiceSettings.SiteURL = ts.URL
-	})
-
-	submit.URL = "/notvalid/myplugin/myaction"
-	resp, err = th.App.SubmitInteractiveDialog(th.Context, submit)
-	assert.NotNil(t, err)
-	require.Nil(t, resp)
-
-	submit.URL = "/plugins/myplugin/myaction"
-	resp, err = th.App.SubmitInteractiveDialog(th.Context, submit)
-	assert.Nil(t, err)
-	require.NotNil(t, resp)
-	assert.Equal(t, "some error", resp.Errors["name1"])
-
-	submit.URL = "/plugins/myplugin/myaction?abc=xyz"
-	resp, err = th.App.SubmitInteractiveDialog(th.Context, submit)
-	assert.Nil(t, err)
-	require.NotNil(t, resp)
-	assert.Equal(t, "some other error", resp.Errors["name1"])
-}
-
 func TestPostActionRelativeURL(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t).InitBasic(t)
@@ -1160,203 +1038,6 @@ func TestPostActionRelativeURL(t *testing.T) {
 	})
 }
 
-func TestPostActionRelativePluginURL(t *testing.T) {
-	mainHelper.Parallel(t)
-	th := Setup(t).InitBasic(t)
-
-	setupPluginAPITest(t,
-		`
-		package main
-
-		import (
-			"net/http"
-			"encoding/json"
-
-			"github.com/mattermost/mattermost/server/public/plugin"
-			"github.com/mattermost/mattermost/server/public/model"
-		)
-
-		type MyPlugin struct {
-			plugin.MattermostPlugin
-		}
-
-		func (p *MyPlugin) 	ServeHTTP(c *plugin.Context, w http.ResponseWriter, r *http.Request) {
-			response := &model.PostActionIntegrationResponse{}
-			w.WriteHeader(http.StatusOK)
-			responseJSON, _ := json.Marshal(response)
-			_, _ = w.Write(responseJSON)
-		}
-
-		func main() {
-			plugin.ClientMain(&MyPlugin{})
-		}
-		`, `{"id": "myplugin", "server": {"executable": "backend.exe"}}`, "myplugin", th.App, th.Context)
-
-	hooks, err2 := th.App.GetPluginsEnvironment().HooksForPlugin("myplugin")
-	require.NoError(t, err2)
-	require.NotNil(t, hooks)
-
-	t.Run("invalid relative URL", func(t *testing.T) {
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.AllowedUntrustedInternalConnections = ""
-			*cfg.ServiceSettings.SiteURL = ""
-		})
-
-		interactivePost := model.Post{
-			Message:       "Interactive post",
-			ChannelId:     th.BasicChannel.Id,
-			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
-			UserId:        th.BasicUser.Id,
-			Props: model.StringInterface{
-				model.PostPropsAttachments: []*model.MessageAttachment{
-					{
-						Text: "hello",
-						Actions: []*model.PostAction{
-							{
-								Type: model.PostActionTypeButton,
-								Name: "action",
-								Integration: &model.PostActionIntegration{
-									URL: "/notaplugin/some/path",
-								},
-							},
-						},
-					},
-				},
-			},
-		}
-
-		post, _, err := th.App.CreatePostAsUser(th.Context, &interactivePost, "", true)
-		require.Nil(t, err)
-		attachments, ok := post.GetProp(model.PostPropsAttachments).([]*model.MessageAttachment)
-		require.True(t, ok)
-		require.NotEmpty(t, attachments[0].Actions)
-		require.NotEmpty(t, attachments[0].Actions[0].Id)
-
-		_, _, err = th.App.DoPostActionWithCookie(th.Context, post.Id, attachments[0].Actions[0].Id, th.BasicUser.Id, "", nil, nil, nil, "")
-		require.NotNil(t, err)
-	})
-
-	t.Run("valid relative URL", func(t *testing.T) {
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.AllowedUntrustedInternalConnections = ""
-			*cfg.ServiceSettings.SiteURL = ""
-		})
-
-		interactivePost := model.Post{
-			Message:       "Interactive post",
-			ChannelId:     th.BasicChannel.Id,
-			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
-			UserId:        th.BasicUser.Id,
-			Props: model.StringInterface{
-				model.PostPropsAttachments: []*model.MessageAttachment{
-					{
-						Text: "hello",
-						Actions: []*model.PostAction{
-							{
-								Type: model.PostActionTypeButton,
-								Name: "action",
-								Integration: &model.PostActionIntegration{
-									URL: "/plugins/myplugin/myaction",
-								},
-							},
-						},
-					},
-				},
-			},
-		}
-
-		post, _, err := th.App.CreatePostAsUser(th.Context, &interactivePost, "", true)
-		require.Nil(t, err)
-		attachments, ok := post.GetProp(model.PostPropsAttachments).([]*model.MessageAttachment)
-		require.True(t, ok)
-		require.NotEmpty(t, attachments[0].Actions)
-		require.NotEmpty(t, attachments[0].Actions[0].Id)
-
-		_, _, err = th.App.DoPostActionWithCookie(th.Context, post.Id, attachments[0].Actions[0].Id, th.BasicUser.Id, "", nil, nil, nil, "")
-		require.Nil(t, err)
-	})
-
-	t.Run("valid (but dirty) relative URL", func(t *testing.T) {
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.AllowedUntrustedInternalConnections = ""
-			*cfg.ServiceSettings.SiteURL = ""
-		})
-
-		interactivePost := model.Post{
-			Message:       "Interactive post",
-			ChannelId:     th.BasicChannel.Id,
-			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
-			UserId:        th.BasicUser.Id,
-			Props: model.StringInterface{
-				model.PostPropsAttachments: []*model.MessageAttachment{
-					{
-						Text: "hello",
-						Actions: []*model.PostAction{
-							{
-								Type: model.PostActionTypeButton,
-								Name: "action",
-								Integration: &model.PostActionIntegration{
-									URL: "//plugins/myplugin///myaction",
-								},
-							},
-						},
-					},
-				},
-			},
-		}
-
-		post, _, err := th.App.CreatePostAsUser(th.Context, &interactivePost, "", true)
-		require.Nil(t, err)
-		attachments, ok := post.GetProp(model.PostPropsAttachments).([]*model.MessageAttachment)
-		require.True(t, ok)
-		require.NotEmpty(t, attachments[0].Actions)
-		require.NotEmpty(t, attachments[0].Actions[0].Id)
-
-		_, _, err = th.App.DoPostActionWithCookie(th.Context, post.Id, attachments[0].Actions[0].Id, th.BasicUser.Id, "", nil, nil, nil, "")
-		require.Nil(t, err)
-	})
-
-	t.Run("valid relative URL and no leading slash", func(t *testing.T) {
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.AllowedUntrustedInternalConnections = ""
-			*cfg.ServiceSettings.SiteURL = ""
-		})
-
-		interactivePost := model.Post{
-			Message:       "Interactive post",
-			ChannelId:     th.BasicChannel.Id,
-			PendingPostId: model.NewId() + ":" + fmt.Sprint(model.GetMillis()),
-			UserId:        th.BasicUser.Id,
-			Props: model.StringInterface{
-				model.PostPropsAttachments: []*model.MessageAttachment{
-					{
-						Text: "hello",
-						Actions: []*model.PostAction{
-							{
-								Type: model.PostActionTypeButton,
-								Name: "action",
-								Integration: &model.PostActionIntegration{
-									URL: "plugins/myplugin/myaction",
-								},
-							},
-						},
-					},
-				},
-			},
-		}
-
-		post, _, err := th.App.CreatePostAsUser(th.Context, &interactivePost, "", true)
-		require.Nil(t, err)
-		attachments, ok := post.GetProp(model.PostPropsAttachments).([]*model.MessageAttachment)
-		require.True(t, ok)
-		require.NotEmpty(t, attachments[0].Actions)
-		require.NotEmpty(t, attachments[0].Actions[0].Id)
-
-		_, _, err = th.App.DoPostActionWithCookie(th.Context, post.Id, attachments[0].Actions[0].Id, th.BasicUser.Id, "", nil, nil, nil, "")
-		require.Nil(t, err)
-	})
-}
-
 func TestLookupInteractiveDialog(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t).InitBasic(t)
@@ -1491,61 +1172,6 @@ func TestLookupInteractiveDialog(t *testing.T) {
 		require.NotNil(t, err)
 		assert.Nil(t, resp)
 		assert.Contains(t, err.Error(), "Encountered an error decoding JSON response")
-	})
-
-	t.Run("should handle plugin lookup", func(t *testing.T) {
-		setupPluginAPITest(t,
-			`
-			package main
-
-			import (
-				"encoding/json"
-				"net/http"
-
-				"github.com/mattermost/mattermost/server/public/plugin"
-				"github.com/mattermost/mattermost/server/public/model"
-			)
-
-			type MyPlugin struct {
-				plugin.MattermostPlugin
-			}
-
-			func (p *MyPlugin) ServeHTTP(c *plugin.Context, w http.ResponseWriter, r *http.Request) {
-				var request model.SubmitDialogRequest
-				json.NewDecoder(r.Body).Decode(&request)
-
-				response := &model.LookupDialogResponse{
-					Items: []model.DialogSelectOption{
-						{Text: "Plugin Option 1", Value: "plugin_value1"},
-						{Text: "Plugin Option 2", Value: "plugin_value2"},
-					},
-				}
-				w.WriteHeader(http.StatusOK)
-				responseJSON, _ := json.Marshal(response)
-				w.Write(responseJSON)
-			}
-
-			func main() {
-				plugin.ClientMain(&MyPlugin{})
-			}
-			`, `{"id": "myplugin", "server": {"executable": "backend.exe"}}`, "myplugin", th.App, th.Context)
-
-		submit := model.SubmitDialogRequest{
-			URL:        "/plugins/myplugin/lookup",
-			CallbackId: "callbackid",
-			State:      "somestate",
-			UserId:     th.BasicUser.Id,
-			ChannelId:  th.BasicChannel.Id,
-			TeamId:     th.BasicTeam.Id,
-			Submission: map[string]any{"query": "test"},
-		}
-
-		resp, err := th.App.LookupInteractiveDialog(th.Context, submit)
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Len(t, resp.Items, 2)
-		assert.Equal(t, "Plugin Option 1", resp.Items[0].Text)
-		assert.Equal(t, "plugin_value1", resp.Items[0].Value)
 	})
 
 	t.Run("should fail on invalid URL", func(t *testing.T) {
@@ -1819,15 +1445,6 @@ func TestDoActionRequest(t *testing.T) {
 		assert.Contains(t, err.Error(), "unsupported protocol scheme")
 	})
 
-	t.Run("should handle plugin URL", func(t *testing.T) {
-		requestBody := []byte(`{"test": "data"}`)
-		resp, err := th.App.DoActionRequest(th.Context, "/plugins/myplugin/action", requestBody)
-		require.Nil(t, err) // Plugin URLs return HTTP response, not Go error
-		require.NotNil(t, resp)
-		assert.Equal(t, http.StatusNotFound, resp.StatusCode) // Plugin doesn't exist, returns 404
-		resp.Body.Close()
-	})
-
 	t.Run("should handle context timeout", func(t *testing.T) {
 		ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			time.Sleep(2 * time.Second)
@@ -1866,12 +1483,6 @@ func TestGetPostActionClient(t *testing.T) {
 		expectAuth bool
 	}{
 		{
-			name:       "same host with plugin path gets auth",
-			siteURL:    "http://localhost:8065",
-			requestURL: "http://localhost:8065/plugins/myplugin/action",
-			expectAuth: true,
-		},
-		{
 			name:       "same host with non-plugin path does not get auth",
 			siteURL:    "http://localhost:8065",
 			requestURL: "http://localhost:8065/api/v4/posts",
@@ -1890,23 +1501,10 @@ func TestGetPostActionClient(t *testing.T) {
 			expectAuth: false,
 		},
 		{
-			name:       "path traversal to reach plugins does not get auth",
-			siteURL:    "http://localhost:8065",
-			requestURL: "http://localhost:8065/api/../../plugins/myplugin",
-			expectAuth: true, // path.Clean normalizes to /plugins/myplugin
-		},
-		{
 			name:       "path traversal escaping plugins does not get auth",
 			siteURL:    "http://localhost:8065",
 			requestURL: "http://localhost:8065/plugins/../api/v4/posts",
 			expectAuth: false, // path.Clean normalizes to /api/v4/posts
-		},
-		{
-			name:       "subpath with plugin path gets auth",
-			siteURL:    "http://localhost:8065/mattermost",
-			subpath:    "/mattermost",
-			requestURL: "http://localhost:8065/mattermost/plugins/myplugin/action",
-			expectAuth: true,
 		},
 		{
 			name:       "subpath without subpath prefix does not get auth",
@@ -1983,19 +1581,6 @@ func TestGetPostActionClient(t *testing.T) {
 			client = th.App.getPostActionClient(th.Context, inURL, req)
 			assert.Equal(t, configuredTimeout, client.Timeout, "url: %s", rawURL)
 		}
-	})
-}
-
-func TestDoLocalRequest(t *testing.T) {
-	mainHelper.Parallel(t)
-	th := Setup(t).InitBasic(t)
-
-	t.Run("should delegate to doPluginRequest", func(t *testing.T) {
-		requestBody := []byte(`{"test": "data"}`)
-		resp, err := th.App.DoLocalRequest(th.Context, "/plugins/nonexistent/action", requestBody)
-		require.Nil(t, err) // DoLocalRequest returns HTTP response, not error
-		require.NotNil(t, resp)
-		assert.Equal(t, http.StatusNotFound, resp.StatusCode) // Plugin doesn't exist, returns 404
 	})
 }
 
@@ -2513,198 +2098,6 @@ func TestDoPostActionWithCookie(t *testing.T) {
 	})
 }
 
-func TestDoPluginRequest(t *testing.T) {
-	mainHelper.Parallel(t)
-	th := Setup(t)
-
-	th.App.UpdateConfig(func(cfg *model.Config) {
-		*cfg.ServiceSettings.AllowedUntrustedInternalConnections = "localhost,127.0.0.1"
-	})
-
-	setupPluginAPITest(t,
-		`
-		package main
-
-		import (
-			"net/http"
-			"reflect"
-			"slices"
-
-			"github.com/mattermost/mattermost/server/public/plugin"
-		)
-
-		type MyPlugin struct {
-			plugin.MattermostPlugin
-		}
-
-		func (p *MyPlugin) ServeHTTP(c *plugin.Context, w http.ResponseWriter, r *http.Request) {
-			q := r.URL.Query()
-			if q.Get("abc") != "xyz" {
-				w.WriteHeader(http.StatusInternalServerError)
-				_, _ = w.Write([]byte("could not find param abc=xyz"))
-				return
-			}
-
-			multiple := q["multiple"]
-			if len(multiple) != 3 {
-				w.WriteHeader(http.StatusInternalServerError)
-				_, _ = w.Write([]byte("param multiple should have 3 values"))
-				return
-			}
-			slices.Sort(multiple)
-			if !reflect.DeepEqual(multiple, []string{"1 first", "2 second", "3 third"}) {
-				w.WriteHeader(http.StatusInternalServerError)
-				_, _ = w.Write([]byte("param multiple not correct"))
-				return
-			}
-
-			w.WriteHeader(http.StatusOK)
-			_, _ = w.Write([]byte("OK"))
-		}
-
-		func main() {
-			plugin.ClientMain(&MyPlugin{})
-		}
-		`, `{"id": "myplugin", "server": {"executable": "backend.exe"}}`, "myplugin", th.App, th.Context)
-
-	hooks, err2 := th.App.GetPluginsEnvironment().HooksForPlugin("myplugin")
-	require.NoError(t, err2)
-	require.NotNil(t, hooks)
-
-	resp, err := th.App.doPluginRequest(th.Context, "GET", "/plugins/myplugin", nil, nil)
-	assert.Nil(t, err)
-	require.NotNil(t, resp)
-	body, _ := io.ReadAll(resp.Body)
-	assert.Equal(t, "could not find param abc=xyz", string(body))
-
-	resp, err = th.App.doPluginRequest(th.Context, "GET", "/plugins/myplugin?abc=xyz", nil, nil)
-	assert.Nil(t, err)
-	require.NotNil(t, resp)
-	body, _ = io.ReadAll(resp.Body)
-	assert.Equal(t, "param multiple should have 3 values", string(body))
-
-	resp, err = th.App.doPluginRequest(th.Context, "GET", "/plugins/myplugin",
-		url.Values{"abc": []string{"xyz"}, "multiple": []string{"1 first", "2 second", "3 third"}}, nil)
-	assert.Nil(t, err)
-	require.NotNil(t, resp)
-	body, _ = io.ReadAll(resp.Body)
-	assert.Equal(t, "OK", string(body))
-
-	resp, err = th.App.doPluginRequest(th.Context, "GET", "/plugins/myplugin?abc=xyz&multiple=1%20first",
-		url.Values{"multiple": []string{"2 second", "3 third"}}, nil)
-	assert.Nil(t, err)
-	require.NotNil(t, resp)
-	body, _ = io.ReadAll(resp.Body)
-	assert.Equal(t, "OK", string(body))
-
-	resp, err = th.App.doPluginRequest(th.Context, "GET", "/plugins/myplugin?abc=xyz&multiple=1%20first&multiple=3%20third",
-		url.Values{"multiple": []string{"2 second"}}, nil)
-	assert.Nil(t, err)
-	require.NotNil(t, resp)
-	body, _ = io.ReadAll(resp.Body)
-	assert.Equal(t, "OK", string(body))
-
-	resp, err = th.App.doPluginRequest(th.Context, "GET", "/plugins/myplugin?multiple=1%20first&multiple=3%20third",
-		url.Values{"multiple": []string{"2 second"}, "abc": []string{"xyz"}}, nil)
-	assert.Nil(t, err)
-	require.NotNil(t, resp)
-	body, _ = io.ReadAll(resp.Body)
-	assert.Equal(t, "OK", string(body))
-
-	resp, err = th.App.doPluginRequest(th.Context, "GET", "/plugins/myplugin?multiple=1%20first&multiple=3%20third",
-		url.Values{"multiple": []string{"4 fourth"}, "abc": []string{"xyz"}}, nil)
-	assert.Nil(t, err)
-	require.NotNil(t, resp)
-	body, _ = io.ReadAll(resp.Body)
-	assert.Equal(t, "param multiple not correct", string(body))
-
-	t.Run("should handle URLs with path traversals", func(t *testing.T) {
-		tests := []struct {
-			name      string
-			rawURL    string
-			expectErr bool
-			errDetail string
-		}{
-			{
-				name:      "path traversal to escape plugins directory",
-				rawURL:    "/plugins/../../../etc/passwd",
-				expectErr: true,
-				errDetail: "plugins not in path",
-			},
-			{
-				name:      "path traversal with encoded slashes",
-				rawURL:    "/plugins/..%2F..%2F..%2Fetc%2Fpasswd",
-				expectErr: true, // url.Parse decodes %2F, path.Clean normalizes traversal
-				errDetail: "plugins not in path",
-			},
-			{
-				name:      "double dot in plugin path",
-				rawURL:    "/plugins/../plugins/myplugin/action",
-				expectErr: false, // path.Clean normalizes this back to plugins/myplugin/action
-			},
-			{
-				name:      "path traversal without leading slash",
-				rawURL:    "plugins/../../../etc/passwd",
-				expectErr: true,
-				errDetail: "plugins not in path",
-			},
-			{
-				name:      "only plugins with no plugin ID",
-				rawURL:    "/plugins/",
-				expectErr: true,
-				errDetail: "Unable to find pluginId",
-			},
-			{
-				name:      "just plugins no trailing slash",
-				rawURL:    "/plugins",
-				expectErr: true,
-				errDetail: "Unable to find pluginId",
-			},
-			{
-				name:      "non-plugins path",
-				rawURL:    "/api/v4/users",
-				expectErr: true,
-				errDetail: "plugins not in path",
-			},
-			{
-				name:      "path traversal via dot segments after plugin ID",
-				rawURL:    "/plugins/myplugin/../../etc/passwd",
-				expectErr: true,
-				errDetail: "plugins not in path",
-			},
-			{
-				name:      "backslash traversal attempt",
-				rawURL:    "/plugins/myplugin/..\\..\\etc\\passwd",
-				expectErr: false, // backslashes are not path separators in URL paths; treated as literal
-			},
-			{
-				name:      "null byte injection attempt",
-				rawURL:    "/plugins/myplugin\x00/action",
-				expectErr: true, // url.Parse rejects URLs with null bytes
-			},
-		}
-
-		for _, tc := range tests {
-			t.Run(tc.name, func(t *testing.T) {
-				resp, appErr := th.App.doPluginRequest(th.Context, "GET", tc.rawURL, nil, nil)
-				if tc.expectErr {
-					require.NotNil(t, appErr, "expected error for URL: %s", tc.rawURL)
-					if tc.errDetail != "" {
-						assert.Contains(t, appErr.DetailedError, tc.errDetail)
-					}
-				} else {
-					// Should not return an app error from path validation;
-					// may still get a 404 if the plugin doesn't exist, which is fine.
-					assert.Nil(t, appErr, "unexpected error for URL: %s - %v", tc.rawURL, appErr)
-					if resp != nil {
-						resp.Body.Close()
-					}
-				}
-			})
-		}
-	})
-}
-
 func TestDoPostActionIntegrationFormatCollision(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t).InitBasic(t)
@@ -2878,47 +2271,6 @@ func TestMmBlocksActionsKeptForBotIntegration(t *testing.T) {
 	spec := stored.GetMmBlocksActionSpec("actiontwo")
 	require.NotNil(t, spec)
 	assert.Equal(t, "http://127.0.0.1/plugins/myplugin/doit", spec.URL)
-}
-
-// TestPluginAPICreatePostKeepsMmBlocksActions locks the contract that a
-// plugin creating a post via PluginAPI.CreatePost retains mm_blocks_actions.
-// Plugins are server-trusted code, but their static activation-time rctx
-// has an unmarked session — without pluginIntegrationCtx the strip in
-// CreatePost would delete the prop and clicks would 404 with
-// "invalid action id".
-func TestPluginAPICreatePostKeepsMmBlocksActions(t *testing.T) {
-	mainHelper.Parallel(t)
-	th := Setup(t).InitBasic(t)
-
-	botUser := setupBotInChannel(t, th)
-
-	manifest := &model.Manifest{Id: "com.mattermost.test-plugin"}
-	api := NewPluginAPI(th.App, th.Context, manifest)
-
-	post := &model.Post{
-		ChannelId: th.BasicChannel.Id,
-		UserId:    botUser.Id,
-		Message:   "issue tracker post",
-		Props: model.StringInterface{
-			model.PostPropsMmBlocksActions: buildMmBlocksActionsProp(
-				"triage",
-				"/plugins/com.mattermost.test-plugin/inline_action/triage",
-				map[string]any{"project": "Demo Project"},
-			),
-		},
-	}
-
-	created, appErr := api.CreatePost(post)
-	require.Nil(t, appErr)
-	require.NotNil(t, created.GetProp(model.PostPropsMmBlocksActions),
-		"plugin-created post must preserve mm_blocks_actions; the strip in CreatePost should not fire because PluginAPI marks the session as integration")
-
-	// Re-read from the store to confirm persistence (not just in-memory).
-	stored, nErr := th.App.Srv().Store().Post().GetSingle(th.Context, created.Id, false)
-	require.NoError(t, nErr)
-	spec := stored.GetMmBlocksActionSpec("triage")
-	require.NotNil(t, spec, "stored plugin post must resolve the action spec at click time")
-	assert.Equal(t, "/plugins/com.mattermost.test-plugin/inline_action/triage", spec.URL)
 }
 
 // TestMmBlocksActionsKeptForWebhookImpersonation verifies that an integration
@@ -3864,12 +3216,11 @@ func TestDoPostActionPluginResponseInvalidMmBlocksActionsRestored(t *testing.T) 
 	assert.Equal(t, "http://127.0.0.1/plugins/myplugin/orig", stored.GetMmBlocksActionSpec("orig").URL)
 }
 
-// TestPostActionRetainsFromBotAndFromPlugin verifies that from_bot and
-// from_plugin props are retained across a plugin-returned post update even
-// when the plugin's response.Props omits them. This matters because the
+// TestPostActionRetainsFromBot verifies that from_bot is retained across an
+// integration-returned post update even when the response.Props omits it. This matters because the
 // webapp's allowInlineActions gate is derived from these markers; losing
 // them on first update would hide every inline button on subsequent renders.
-func TestPostActionRetainsFromBotAndFromPlugin(t *testing.T) {
+func TestPostActionRetainsFromBot(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t).InitBasic(t)
 
@@ -3877,9 +3228,8 @@ func TestPostActionRetainsFromBotAndFromPlugin(t *testing.T) {
 		*cfg.ServiceSettings.AllowedUntrustedInternalConnections = "localhost,127.0.0.1"
 	})
 
-	// from_bot and from_plugin are now server-set: from_bot via user.IsBot,
-	// from_plugin via the FromPlugin CreatePostFlag. Forged client-supplied
-	// values would be stripped by SanitizeProps.
+	// from_bot is server-set via user.IsBot. Forged client-supplied values
+	// would be stripped by SanitizeProps.
 	botUser := setupBotInChannel(t, th)
 	intSeedCtx := th.Context.WithSession(&model.Session{UserId: botUser.Id, IsOAuth: true})
 
@@ -3909,8 +3259,7 @@ func TestPostActionRetainsFromBotAndFromPlugin(t *testing.T) {
 	}
 
 	post, _, appErr := th.App.CreatePostAsUserWithFlags(intSeedCtx, &interactivePost, "", model.CreatePostFlags{
-		SetOnline:  true,
-		FromPlugin: true,
+		SetOnline: true,
 	})
 	require.Nil(t, appErr)
 	attachments, ok := post.GetProp(model.PostPropsAttachments).([]*model.MessageAttachment)
@@ -3923,7 +3272,6 @@ func TestPostActionRetainsFromBotAndFromPlugin(t *testing.T) {
 	require.NoError(t, nErr)
 
 	assert.Equal(t, "true", stored.GetProp(model.PostPropsFromBot), "from_bot must be retained across plugin update response")
-	assert.Equal(t, "true", stored.GetProp(model.PostPropsFromPlugin), "from_plugin must be retained across plugin update response")
 	assert.Equal(t, "AA", stored.GetProp("A"), "plugin-supplied prop applied")
 }
 

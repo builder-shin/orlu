@@ -30,7 +30,6 @@ const (
 
 	SectionStats   WorkspaceSection = "stats"
 	SectionJobs    WorkspaceSection = "jobs"
-	SectionPlugins WorkspaceSection = "plugins"
 	SectionConfig  WorkspaceSection = "config"
 	SectionVersion WorkspaceSection = "version"
 )
@@ -63,7 +62,6 @@ func AllWorkspaceSections() []WorkspaceSection {
 	return []WorkspaceSection{
 		SectionStats,
 		SectionJobs,
-		SectionPlugins,
 		SectionConfig,
 		SectionVersion,
 	}

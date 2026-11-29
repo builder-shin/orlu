@@ -154,7 +154,6 @@ func (srv *JobServer) publishJobStatus(job *model.Job, status string) {
 		permission = model.PermissionReadLdapSyncJob
 	case
 		model.JobTypeMigrations,
-		model.JobTypePlugins,
 		model.JobTypeProductNotices,
 		model.JobTypeExpiryNotify,
 		model.JobTypeActiveUsers,

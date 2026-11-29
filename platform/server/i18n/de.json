@@ -1245,18 +1245,6 @@
     "translation": "Ausgehende Webhooks wurden vom Systemadministrator deaktiviert."
   },
   {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "Datei-Array ist leer in multipart/form-Anfrage."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Konnte Datei in multipart/form-Anfrage nicht öffnen."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Fehlende Datei in multipart/form-Anfrage."
-  },
-  {
     "id": "api.post.check_for_out_of_channel_mentions.message.multiple",
     "translation": "@{{.Usernames}} und @{{.LastUsername}} wurden erwähnt, haben aber keine Benachrichtigung erhalten, da diese keine Mitglieder des Kanals sind."
   },
@@ -1405,10 +1393,6 @@
   {
     "id": "api.reaction.save_reaction.user_id.app_error",
     "translation": "Du kannst keine Reaktion für den anderen Benutzer sichern."
-  },
-  {
-    "id": "api.restricted_system_admin",
-    "translation": "Diese Aktion ist Administratoren mit eingeschränkten Rechten nicht erlaubt."
   },
   {
     "id": "api.roles.patch_roles.license.error",
@@ -2703,78 +2687,6 @@
     "translation": "[{{ .SiteName }}] Benachrichtigung in {{ .TeamName}} am {{.Day}}.{{.Month}}.{{.Year}}"
   },
   {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "Die Plugin-Konfiguration in deiner config.json-Datei muss manuell aktualisiert werden, wenn ReadOnlyConfig mit aktiviertem Clustering verwendet wird."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Fehler beim Speichern des Plugin-Status in der Konfiguration."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Konnte Plugin nicht deaktivieren."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Plugins wurden deaktiviert. Bitte prüfe deine Logs für Details."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Ein Fehler ist beim Extrahieren des Plugins aufgetreten."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Ein Dateisystemfehler ist aufgetreten."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Konnte Plugin-Status vom Cluster nicht abrufen."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Konnte aktive Plugins nicht abrufen."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Konnte Plugin-Status-Zustände nicht setzen."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Konnte Plugin nicht installieren."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Konnte Plugin nicht installieren. Ein Plugin mit der selben ID ist bereits installiert."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Konnte Plugin nicht installieren. Eine Plugin mit der selben ID ist bereits installiert und konnte nicht entfernt werden."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "Plugin-Id muss aus mindestens {{.Min}} und maximal {{.Max}} Zeichen bestehen und zu {{.Regex}} passen."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Konnte Manifest des extrahierten Plugins nicht abrufen."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Konnte Plugin nicht vom temporären Verzeichnis zum Zielort bewegen. Ein anderes Plugin könnte den selben Verzeichnisnamen verwenden."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Plugin ist nicht installiert."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Konnte Plugin nicht löschen."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Plugins und/oder Plugin-Uploads wurden deaktiviert."
-  },
-  {
     "id": "app.role.check_roles_exist.role_not_found",
     "translation": "Die angegebene Rolle existiert nicht"
   },
@@ -3987,18 +3899,6 @@
     "translation": "Ungültiger Benutzername."
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "Es ist ein Fehler beim Versuch diesen Befehl auszuführen aufgetreten."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Ungültiger Schlüssel, er muss länger als {{.Min}} und kürzer als {{.Max}} Zeichen sein."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Ungültige Plugin-ID. Sie muss länger als {{.Min}} und kürzer als {{.Max}} Zeichen sein."
-  },
-  {
     "id": "model.post.is_valid.channel_id.app_error",
     "translation": "Ungültige Kanal-ID."
   },
@@ -4243,30 +4143,6 @@
     "translation": "Die Nutzungsbedingungen von GitLab haben sich geändert. Bitte gehe zu {{.URL}} um sie zu akzeptieren und versuche dann, dich erneut an orlu anzumelden."
   },
   {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Konnte Benutzerstatus nicht setzen. Unbekannter Benutzerstatus."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Öffentliche Links wurden deaktiviert."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Öffentlicher Link für Datei konnte nicht abgerufen werden. Datei muss an einen Beitrag angehängt sein, der gelesen werden kann."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Fehlender HTML-Body."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Fehlender E-Mail-Betreff."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Fehlende TO-Adresse."
-  },
-  {
     "id": "store.sql_bot.get.missing.app_error",
     "translation": "Bot existiert nicht."
   },
@@ -4503,14 +4379,6 @@
     "translation": "Hole dir den neuesten Chrome-Browser"
   },
   {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Bot kann keinen Bot-Benutzer erstellen."
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Konnte die Benutzer nicht finden, ungültige Sortierkriterien."
-  },
-  {
     "id": "model.user.is_valid.update_at.app_error",
     "translation": "Aktualisier am muss eine gültige Zeit sein."
   },
@@ -4565,10 +4433,6 @@
   {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "Kanalbenachrichtigungen sind in {{.ChannelName}} deaktiviert. {{.Mention}} hat keine Benachrichtigungen ausgelöst."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Ungültiger alter Wert; er sollte nicht gesetzt werden, wenn die Operation nicht atomar ist."
   },
   {
     "id": "model.guest.is_valid.emails.app_error",
@@ -4749,94 +4613,6 @@
   {
     "id": "app.team.invite_id.group_constrained.error",
     "translation": "Konnte einem gruppenbeschränkten Team durch Einladung nicht beitreten."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Es ist ein Fehler beim Speichern der Datei aufgetreten."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Es ist ein Fehler beim Lesen der Datei aufgetreten."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Konnte Plugin-Webapp-Bundle nicht generieren."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Fehler beim Lesen des lokalen Plugin-Ordners."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Fehler beim Lesen von Dateien aus dem Plugin-Ordner im Dateispeicher."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Konnte die Plugin-Signatur nicht im konfigurierten Dateispeicher abspeichern."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Konnte das Plugin nicht im konfigurierten Dateispeicher abspeichern."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Konnte base64-Signatur nicht dekodieren."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Konnte das Plugin kann beim Upgrade nicht neu starten."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Konnte Plugin-Bundle nicht aus dem Dateispeicher entfernen."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Saml-Dateien können nicht modifiziert werden."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Fehler beim Anordnen von Marktplatz-Plugins."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Die gesuchte Marktplatz-Plugin-Signatur konnte nicht gefunden werden."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Das gesuchte Marktplatz-Plugin konnte nicht gefunden werden."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Fehler bei der Entschlüsselung der Anforderung des Marktplatz-Plugins."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Marktplatz wurde deaktiviert. Bitte prüfe deine Logs für Details."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Fehler beim Abrufen der Plugins vom Marktplatz-Server."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Fehler beim Erstellen des Marktplatz-Clients."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Die Plugin-Version konnte nicht verarbeitet werden."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Fehler beim Installieren von Marktplatz-Plugin."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "Es ist ein Fehler beim Abrufen des öffentlichen Schlüssels aus dem Speicher aufgetreten."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "Es ist ein Fehler beim Löschen des öffentlichen Schlüssels aufgetreten."
   },
   {
     "id": "app.import.validate_user_teams_import_data.invalid_team_theme.error",
@@ -5169,14 +4945,6 @@
   {
     "id": "api.post.check_for_out_of_channel_group_users.message.none",
     "translation": "@{{.GroupName}} hat in diesem Team keine Mitglieder"
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Konnte Plugin-Signatur nicht verifizieren."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "Es ist ein Fehler beim Herunterladen des Plugins aufgetreten."
   },
   {
     "id": "api.license.remove_expired_license.failed.error",
@@ -5727,22 +5495,6 @@
     "translation": "Ein Fehler ist beim Abruf des Status aufgetreten."
   },
   {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Konnte Plugin-Key-Value nicht speichern oder aktualisieren."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Konnte nicht alle Plugin-Schlüssel aufzählen."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Konnte Plugin-Key-Value nicht abrufen."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Konnte Plugin-Key-Value nicht löschen."
-  },
-  {
     "id": "migrations.system.save.app_error",
     "translation": "Es trat ein Fehler beim Speichern der Systemeinstellung auf."
   },
@@ -6185,14 +5937,6 @@
   {
     "id": "api.channel.create_channel.direct_channel.team_restricted_error",
     "translation": "Zwischen diesen Nutzern kann keine Direktnachricht ausgetauscht werden, da sie nicht dem gleichen Team angehören."
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "Der /{{.Command}} Befehl hat das {{.PluginId}} Plugin zum Absturz gebracht. Bitte Kontaktiere deinen Systemadministrator"
-  },
-  {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Ungültige Plugin ID."
   },
   {
     "id": "ent.ldap.no.users.checkcertificate",
@@ -6665,14 +6409,6 @@
   {
     "id": "api.export.export_not_found.app_error",
     "translation": "Kann Exportdatei nicht finden."
-  },
-  {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Fehler beim Speichern des Status des ersten Administratorbesuchs im Store."
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Fehler beim Abruf des Status des ersten Administratorbesuchs des Marktplatzes aus dem Store."
   },
   {
     "id": "api.email_batching.send_batched_email_notification.title",
@@ -7458,14 +7194,6 @@
     "translation": "Konnte keine Daten aus mehr als einer Anfrage hochladen."
   },
   {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Konnte Datei {{.Filename}} nicht hochladen. Vom Plugin zurückgewiesen: {{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Konnte Datei nicht verschieben."
-  },
-  {
     "id": "app.upload.get_for_user.app_error",
     "translation": "Konnte Uploads für den Benutzer nicht holen."
   },
@@ -7580,10 +7308,6 @@
   {
     "id": "model.reaction.is_valid.update_at.app_error",
     "translation": "Aktualisierung am muss eine gültige Zeit sein."
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Plugin für /{{.Command}} funktioniert nicht. Bitte kontaktiere deinen Systemadministrator"
   },
   {
     "id": "model.config.is_valid.sql_conn_max_idle_time_milliseconds.app_error",
@@ -7890,10 +7614,6 @@
     "translation": "Erinnerung"
   },
   {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Kann Sitzungsdauer nicht verlängern"
-  },
-  {
     "id": "api.post.posts_by_ids.invalid_body.request_error",
     "translation": "Die Anzahl der erhaltenen Post IDs hat die maximale Größe von {{.MaxLength}} überschritten"
   },
@@ -7972,10 +7692,6 @@
   {
     "id": "api.team.invite_members.unable_to_send_email.app_error",
     "translation": "Fehler beim Senden der Email"
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Die vorgepackte Plugin-Version konnte nicht geparst werden."
   },
   {
     "id": "model.oauth.is_valid.mattermost_app_id.app_error",
@@ -8092,18 +7808,6 @@
   {
     "id": "app.team.clear_cache.app_error",
     "translation": "Fehler beim Löschen des Team Mitglieder Cache"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "Das Martkplatzkommando wird auf deinem Gerät nicht unterstützt."
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "Martkplatz"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "Öffne den Marktplatz"
   },
   {
     "id": "api.command_help.success",
@@ -8350,10 +8054,6 @@
     "translation": "Ungültiger Wert für Bytes beim Hochladen einer Lizenz."
   },
   {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Überspringe die Installation des Plugins {{.Id}}, da die vorhandene Version gleich oder neuer ist."
-  },
-  {
     "id": "api.post.post_priority.persistent_notification_validation_error.request_error",
     "translation": "Das Prüfen einer dauerhaften Benachrichtigung ist fehlgeschlagen."
   },
@@ -8484,10 +8184,6 @@
   {
     "id": "app.post_persistent_notification.delete_by_team.app_error",
     "translation": "Es ist nicht möglich, die dauerhaften Benachrichtigungen nach Team zu löschen."
-  },
-  {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Bei der Ausführung des Plugin-Hooks beim Speichern der Konfiguration ist ein Fehler aufgetreten."
   },
   {
     "id": "model.channel_member.is_valid.channel_auto_follow_threads_value.app_error",
@@ -8672,10 +8368,6 @@
   {
     "id": "api.templates.ip_filters_changed_footer.log_in_to_customer_portal",
     "translation": "Melde dich im Kundenportal an, um die IP-Filterung zurückzusetzen"
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "SiteURL-Unterpfad konnte nicht geparst werden"
   },
   {
     "id": "model.outgoing_oauth_connection.is_valid.audience.empty",
@@ -9274,22 +8966,6 @@
     "translation": "Die Authentifizierungsübertragung ist nicht verfügbar, da weder die Anmeldung per E-Mail noch die Anmeldung per Benutzername aktiviert ist."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Anfrage konnte nicht geparst werden"
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Plugin kann nicht wieder angehängt werden"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Fehlendes Manifest"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Fehlende Plugin reattach Konfiguration"
-  },
-  {
     "id": "model.user.is_valid.pwd_max_length.app_error",
     "translation": "Dein Passwort darf nicht mehr als 72 Zeichen enthalten."
   },
@@ -9460,10 +9136,6 @@
   {
     "id": "app.post.save.thread_membership.app_error",
     "translation": "Die Mitgliedschaft in der Unterhaltung kann für den Beitrag nicht gespeichert werden."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Die Größe des hochgeladenen Plugins überschreitet das Limit. Dieses Limit kann in der Systemkonsole über Dateispeicher > Maximale Dateigröße geändert werden"
   },
   {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
@@ -9716,10 +9388,6 @@
     "translation": "Nach der Deduplizierung eines Clients, der dieselbe Anfrage wiederholt hat, konnte der Beitrag nicht zwischengespeichert werden."
   },
   {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Die Leseposition kann nicht auf den Anfang des Plugin-Bündels zurückgesetzt werden."
-  },
-  {
     "id": "web.command_webhook.general.app_error",
     "translation": "Der Webhook-Befehl {{.hook_id}} konnte nicht verarbeitet werden."
   },
@@ -9888,10 +9556,6 @@
     "translation": "Entwürfe für Benutzer können nicht gelöscht werden."
   },
   {
-    "id": "app.group.license_error",
-    "translation": "LDAP-Lizenz erforderlich."
-  },
-  {
     "id": "model.config.is_valid.ldap_max_login_attempts.app_error",
     "translation": "Ungültige maximale Anmeldeversuche für LDAP-Einstellungen. Muss eine positive Zahl sein."
   },
@@ -10052,10 +9716,6 @@
     "translation": "Richtlinienerzwungene Kanäle können nicht aktualisiert werden."
   },
   {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "Beim OnSamlLogin-Hook ist ein Fehler aufgetreten. Bitte wende dich an deinen Systemadministrator."
-  },
-  {
     "id": "app.channel.get.app_error",
     "translation": "Kann den Kanal nicht holen."
   },
@@ -10078,10 +9738,6 @@
   {
     "id": "app.pap.delete_access_control_policy.app_error",
     "translation": "Die Zugriffskontrollrichtlinie konnte nicht gelöscht werden."
-  },
-  {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Die Zugriffskontrollrichtlinie kann nicht gelöscht werden."
   },
   {
     "id": "app.pap.expression_to_visual_ast.app_error",
@@ -10162,14 +9818,6 @@
   {
     "id": "model.config.is_valid.directory_whitespace.app_error",
     "translation": "Führendes oder nachgestelltes Leerzeichen für {{.Setting}} erkannt. Gefunden \"{{.Value}}\"."
-  },
-  {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Es ist nicht möglich, synchronisierbare Gruppenmitgliedschaften zu erstellen."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Es ist nicht möglich, ungültige synchronisierbare Gruppenmitgliedschaften zu löschen."
   },
   {
     "id": "app.import.validate_attachment_import_data.invalid_path.error",
@@ -10468,22 +10116,6 @@
     "translation": "Die Team-ID stimmt nicht mit der Team-ID des markierten Beitrags überein."
   },
   {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Agenten konnten nicht abgerufen werden."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Bridge-Aufruf fehlgeschlagen."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "LLM Dienste konnten nicht abgerufen werden."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Bridge-Aufruf fehlgeschlagen."
-  },
-  {
     "id": "api.command.move_command.creator_no_permission.app_error",
     "translation": "Keine Erlaubnis, den Befehl zu verschieben"
   },
@@ -10514,22 +10146,6 @@
   {
     "id": "api.post.fill_in_post_props.invalid_ai_generated_user.app_error",
     "translation": "Der KI-generierte Nutzer muss entweder der Ersteller des Beitrags oder ein Bot sein."
-  },
-  {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Der KI-Agent konnte nicht angerufen werden."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Leere Antwort von KI."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Ungültige Rewrite-Aktion."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Die Rewrite-Antwort von KI konnte nicht analysiert werden."
   },
   {
     "id": "ent.push_proxy.delete.app_error",
@@ -10988,76 +10604,8 @@
     "translation": "Geplante Nachricht kann nicht in das Nachrichtenformat konvertiert werden."
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Diese Funktion ist nicht aktiviert."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Du hast keine Erlaubnis, auf diese Zusammenfassung zuzugreifen."
-  },
-  {
     "id": "api.user.oauth_to_email.not_oauth_user.app_error",
     "translation": "Der Schalter kann nicht auf E-Mail-Authentifizierung umgestellt werden, da der Benutzer keine OAuth- oder SAML-Authentifizierung verwendet."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "Der Anruf des AI-Agenten ist fehlgeschlagen."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Die Antwort auf die AI-Zusammenfassung konnte nicht analysiert werden."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Das Löschen der Zusammenfassung ist fehlgeschlagen."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Zusammenfassungskanäle konnten nicht gelöscht werden."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Keine Zusammenfassung erhalten."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Der Kanal wurde nicht gefunden."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Zusammenfassungskanal nicht gefunden."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Der Zeitstempel der letzten Ansicht konnte nicht ermittelt werden."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Team konnte nicht gefunden werden."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Zusammenfassungen nicht gefunden."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Die Zusammenfassung konnte nicht als gelesen markiert werden."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Keine Erlaubnis für Zusammenfassungen."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Zusammenfassung konnte nicht gespeichert werden."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Zusammenfassungskanal konnte nicht gespeichert werden."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Zusammenfassung konnte nicht aktualisiert werden."
   },
   {
     "id": "ent.autotranslation.add_task.missing_object_id",
@@ -11288,36 +10836,8 @@
     "translation": "Der Benutzer ist ein System Gast, hat aber nicht in allen Kanälen eine Gastrolle. Anzahl der Gäste in den Kanälen: {{.ChannelGuestCount}}, Kanäle insgesamt: {{.TotalChannels}}."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Zeitüberschreitung vom Plugin-Hook"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Download von Dateien durch Plugin abgelehnt"
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Download der Datei-Vorschau per Plugin abgelehnt"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Download der Datei-Miniaturansichten durch Plugin abgelehnt"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Öffentlicher Datei Download durch Plugin abgelehnt"
-  },
-  {
     "id": "app.post_priority.get_for_post_with_context.app_error",
     "translation": "Nachrichtenpriorität für Beitrag mit Kontext kann nicht abgerufen werden"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Nachricht ist erforderlich"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "Benutzer-ID ist erforderlich"
   },
   {
     "id": "ent.autotranslation.add_task.worker_stopped",
@@ -11366,22 +10886,6 @@
   {
     "id": "api.data_spillage.error.user_not_reviewer",
     "translation": "Benutzer ist kein Inhaltsprüfer."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Bei der Überprüfung der Konfiguration des Plugin-Verzeichnisses ist ein Fehler aufgetreten."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Das Plugin kann nicht installiert werden: PluginSettings.Directory steht im Konflikt mit ImportSettings.Directory."
-  },
-  {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "Bei der Überprüfung der Konfiguration des Importverzeichnisses ist ein Fehler aufgetreten."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Hochladen von Importen kann nicht erstellt werden: ImportSettings.Directory steht im Konflikt mit PluginSettings.Directory."
   },
   {
     "id": "app.command.validatecommandtriggeruniqueness.internal_error",
@@ -11650,10 +11154,6 @@
   {
     "id": "api.admin.test_azure.missing_azure_field",
     "translation": "Eine Azure Blob Storage-Einstellung fehlt oder ist ungültig."
-  },
-  {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Bridge-Testhelfer ist deaktiviert."
   },
   {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
@@ -12000,26 +11500,6 @@
     "translation": "Vorlagenfelder können keine Werte haben."
   },
   {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Sie haben keine Berechtigung, auf diesen geplanten Rückblick zuzugreifen."
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId ist erforderlich."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Dateidaten sind erforderlich."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo ist erforderlich."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name ist erforderlich."
-  },
-  {
     "id": "api.team.access_control.added.system_message",
     "translation": "Sie wurden dem Team **{{.TeamName}}** hinzugefügt, da Sie jetzt dessen Mitgliedschaftsanforderungen erfüllen."
   },
@@ -12220,52 +11700,12 @@
     "translation": "Die Sitzungsattribute konnten nicht abgerufen werden."
   },
   {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Die Zugriffskontrolle konnte für diese Ressource nicht ausgewertet werden."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "Der handelnde Benutzer ist ungültig oder existiert nicht."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "Die Aktion ist keine gültige Zugriffskontrollaktion."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Der Zugriffskontroll-API wurde ein ungültiger Bezeichner übergeben."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Der Ressourcentyp ist kein gültiger Plugin-Ressourcentyp für die Zugriffskontrolle."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Zugriffskontrollrichtlinie nicht gefunden."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "Das aufrufende Plugin ist nicht Eigentümer dieses Ressourcentyps."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Für diese ID existiert bereits eine Zugriffskontrollrichtlinie eines anderen Typs."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Ungültige Konfiguration für den AI-Bridge-Testhelfer."
-  },
-  {
     "id": "app.bot.update.internal_error",
     "translation": "Konnte den Bot nicht aktualisieren."
   },
   {
     "id": "app.bot.update_bot_active.protected_bot.app_error",
     "translation": "Ein systemeigener Bot kann nicht deaktiviert werden."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Das Hinzufügen des Kanalmitglieds wurde durch ein Plugin abgelehnt: {{.Reason}}"
   },
   {
     "id": "app.channel.create_board_channel.boards_not_enabled.app_error",
@@ -12296,10 +11736,6 @@
     "translation": "Die Docs-Funktion ist nicht aktiviert."
   },
   {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Archivieren des Kanals durch Plugin abgelehnt: {{.Reason}}"
-  },
-  {
     "id": "app.channel.get_channels_by_team_with_unreads_and_with_mentions.app_error",
     "translation": "Kanäle mit ungelesenen Nachrichten und Erwähnungen konnten nicht abgerufen werden."
   },
@@ -12324,10 +11760,6 @@
     "translation": "Spaces können nicht über diesen Endpunkt verschoben werden."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Wiederherstellen des Kanals durch Plugin abgelehnt: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Kanalmitglied konnte nicht gespeichert werden."
   },
@@ -12348,36 +11780,8 @@
     "translation": "Kanalmitglieder für den Rollenabgleich konnten nicht abgerufen werden."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Plugin {{.PluginID}} hat versucht, den Kanaltyp über ChannelWillBeUpdated zu ändern; Typänderungen müssen über den dedizierten Pfad für Typänderungen erfolgen"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Kanalaktualisierung durch Plugin abgelehnt: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Die Sichtbarkeit von Spaces kann nicht über diesen Endpunkt geändert werden."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "Die Kanal-ID ist kein gültiger Kanalbezeichner."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Der Channel Guard konnte nicht registriert werden."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "Zur Registrierung eines Channel Guards ist eine Kanal-ID erforderlich."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Die Registrierung des Channel Guards konnte nicht aufgehoben werden."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Zum Aufheben der Registrierung eines Channel Guards ist eine Kanal-ID erforderlich."
   },
   {
     "id": "app.compile_csv_chunks.write_error",
@@ -12690,10 +12094,6 @@
     "translation": "Es konnte kein Eintrag im Archiv des Berichts zur markierten Nachricht erstellt werden."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Entwurf durch Plugin abgelehnt: {{.Reason}}"
-  },
-  {
     "id": "app.export.generate_presigned_url.config.app_error",
     "translation": "Für diese Aktion ist die Verwendung eines dedizierten Export-Speichers erforderlich."
   },
@@ -12822,10 +12222,6 @@
     "translation": "Der Richtlinienausdruck konnte nicht mit den gespeicherten maskierten Werten zusammengeführt werden."
   },
   {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Rangoperatoren im Richtlinienausdruck konnten nicht wiederhergestellt werden."
-  },
-  {
     "id": "app.pap.save_policy.forbidden",
     "translation": "Sie haben nicht die Berechtigung, diese Änderung an der Richtlinie vorzunehmen."
   },
@@ -12928,14 +12324,6 @@
   {
     "id": "app.pdp.access_evaluation.permission_policy.app_error",
     "translation": "Die Auswertung der Berechtigungsrichtlinie ist fehlgeschlagen."
-  },
-  {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Vorgang abgelehnt: Hook-Aufruf des beanspruchenden Plugins {{.PluginID}} ist fehlgeschlagen"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Vorgang abgelehnt: Ein erforderliches Plugin ist nicht aktiv"
   },
   {
     "id": "app.post.get_posts_for_view.app_error",
@@ -13218,96 +12606,8 @@
     "translation": "Der Eigenschaftswert hat die Validierung nicht bestanden."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Die Richtlinie Ihrer Organisation erfordert {{.CooldownMinutes}} Minuten zwischen Rückblicken. Sie können in {{.RetryAfterMinutes}} Minuten einen weiteren Rückblick erstellen."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Der Abklingzeit-Status konnte nicht geprüft werden."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Die Rückblick-Limits konnten nicht geprüft werden."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Die Rückblicke konnten nicht als angesehen markiert werden."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Die Richtlinie Ihrer Organisation begrenzt Rückblicke auf {{.Limit}} Kanäle. Sie haben {{.Requested}} Kanäle angefordert."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Die Richtlinie Ihrer Organisation erlaubt Ihnen {{.Limit}} Rückblicke pro Tag. Bitte versuchen Sie es morgen erneut."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Die Nachrichtennutzung der Rückblicke konnte nicht geprüft werden."
-  },
-  {
     "id": "app.scheduled_post.recurring_disabled.app_error",
     "translation": "Wiederkehrende geplante Nachrichten sind auf diesem Server deaktiviert."
-  },
-  {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Geplante Nachricht wurde vom Plugin abgelehnt: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Aktualisierung der geplanten Nachricht wurde vom Plugin abgelehnt: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Die nächste Ausführung des geplanten Rückblicks kann nicht berechnet werden."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Geplanter Rückblick kann nicht erstellt werden."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Geplanter Rückblick kann nicht gelöscht werden."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Geplanter Rückblick kann nicht abgerufen werden."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Ungelesene Kanäle für den geplanten Rückblick können nicht abgerufen werden."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Geplante Rückblicke können nicht abgerufen werden."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Die Richtlinie Ihrer Organisation begrenzt Rückblicke auf {{.Limit}} Kanäle. Sie haben {{.Requested}} Kanäle angefordert."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Die Richtlinie Ihrer Organisation erlaubt Ihnen {{.Limit}} geplante Rückblicke. Bitte löschen Sie einen bestehenden geplanten Rückblick, bevor Sie einen neuen erstellen."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Ein geplanter Rückblick muss mindestens einen Kanal enthalten."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Geplanter Rückblick kann nicht pausiert werden."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Geplanter Rückblick kann nicht fortgesetzt werden."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Rückblick für den geplanten Rückblick kann nicht gespeichert werden."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Geplanter Rückblick kann nicht aktualisiert werden."
   },
   {
     "id": "app.session.revoke_other_sessions.empty_device_id.app_error",
@@ -13368,10 +12668,6 @@
   {
     "id": "app.team.access_policies.validation_error.app_error",
     "translation": "Die Richtlinienregeln konnten nicht validiert werden."
-  },
-  {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Hinzufügen des Teammitglieds wurde vom Plugin abgelehnt: {{.Reason}}"
   },
   {
     "id": "app.upload.gen_file_info.invalid_filename.app_error",
@@ -13530,10 +12826,6 @@
     "translation": "Regeln mit Berechtigungsaktionen sind nur bei Kanalrichtlinien erlaubt."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Ungültige Zugriffskontrollrichtlinie: Der Typ ist kein gültiger Plugin-Ressourcentyp."
-  },
-  {
     "id": "model.access_policy.is_valid.roles.app_error",
     "translation": "Berechtigungsrichtlinien müssen auf genau eine Rolle angewendet werden."
   },
@@ -13676,34 +12968,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Ungültiges Intervall für den Zugriffskontroll-Synchronisierungsauftrag. Muss mindestens 60 Sekunden betragen."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Ungültige Abklingzeit in Minuten für den KI-Rückblick. Muss größer oder gleich 0 sein."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Ungültige maximale Anzahl an Kanälen pro KI-Rückblick. Muss größer oder gleich 1 sein, oder -1 für unbegrenzt."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Ungültige maximale Anzahl an Nachrichten pro Tag für den KI-Rückblick. Muss größer oder gleich 1 sein, oder -1 für unbegrenzt."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Ungültige maximale Anzahl an Nachrichten pro KI-Rückblick. Muss größer oder gleich 1 sein, oder -1 für unbegrenzt."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Ungültige maximale Anzahl an KI-Rückblicken pro Tag. Muss größer oder gleich 1 sein, oder -1 für unbegrenzt."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Ungültige maximale Anzahl an geplanten KI-Rückblicken. Muss größer oder gleich 1 sein, oder -1 für unbegrenzt."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Ungültige maximale Anzahl an Tokens pro KI-Rückblick. Muss größer oder gleich 1 sein, oder -1 für unbegrenzt."
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
@@ -13862,74 +13126,6 @@
     "translation": "Ungültiger Wiederholungstyp für geplante Nachricht."
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Ungültige Wochentage für den geplanten Rückblick."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Kein gültiger Tag für den geplanten Rückblick gefunden."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Ungültiges Zeitformat für den geplanten Rückblick."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Ungültige Zeitzone für den geplanten Rückblick."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Der geplante Rückblick muss eine Agenten-ID haben."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Ungültige Kanal-ID für den geplanten Rückblick."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Der geplante Rückblick muss mindestens einen Kanal enthalten, wenn bestimmte Kanäle verwendet werden."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Ungültiger Kanalmodus für den geplanten Rückblick."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "Die benutzerdefinierten Anweisungen des geplanten Rückblicks überschreiten die maximale Länge."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Ungültige Wochentage für den geplanten Rückblick."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Der geplante Rückblick muss eine ID haben."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Ungültige Uhrzeit für den geplanten Rückblick."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Ungültiger Zeitraum für den geplanten Rückblick."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Ungültige Zeitzone für den geplanten Rückblick."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Der Titel des geplanten Rückblicks darf nicht leer sein."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Der Titel des geplanten Rückblicks überschreitet die maximale Länge."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Der geplante Rückblick muss eine Benutzer-ID haben."
-  },
-  {
     "id": "model.user_access_token.is_valid.expires_at.app_error",
     "translation": "Ungültiger Wert für expires_at, muss 0 oder ein positiver Unix-Zeitstempel in Millisekunden sein."
   },
@@ -13996,14 +13192,6 @@
   {
     "id": "model.view.is_valid.update_at.app_error",
     "translation": "Ungültige Aktualisierungszeit der Ansicht."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Ungültige mm_blocks_actions in der Nachrichtenaktualisierung des Plugins."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Benachrichtigungseigenschaften können für Space-Kanäle nicht gesetzt werden."
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14216,10 +13404,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "Der Wert des Graph-Felds des anfragenden Benutzers konnte nicht gelesen werden."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Dieses Plugin erfordert das Add-on {{.AddOn}}, das in deiner Lizenz nicht enthalten ist."
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14572,10 +13756,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Lizenzdetails nicht verfügbar."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Plugin-Liste nicht verfügbar."
   },
   {
     "id": "health.reason.rule_panicked",

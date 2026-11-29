@@ -50,7 +50,6 @@ type ServerIface interface {
 }
 
 type AppIface interface {
-	OnSharedChannelsPing(rc *model.RemoteCluster) bool
 }
 
 // RemoteClusterServiceIFace is used to allow mocking where a remote cluster service is used (for testing).
@@ -288,9 +287,6 @@ func (rcs *Service) pingStart() {
 	rcs.pingDone = make(chan struct{})
 
 	if !rcs.disablePing {
-		// first ping all the plugin remotes immediately, synchronously.
-		rcs.pingAllNow(model.RemoteClusterQueryFilter{OnlyPlugins: true})
-
 		// start the async ping loop
 		rcs.pingLoop(rcs.pingDone)
 	}

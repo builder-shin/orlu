@@ -488,18 +488,6 @@ func (c *Context) RequireFilename() *Context {
 	return c
 }
 
-func (c *Context) RequirePluginId() *Context {
-	if c.Err != nil {
-		return c
-	}
-
-	if c.Params.PluginId == "" {
-		c.SetInvalidURLParam("plugin_id")
-	}
-
-	return c
-}
-
 func (c *Context) RequireReportId() *Context {
 	if c.Err != nil {
 		return c
@@ -805,28 +793,6 @@ func (c *Context) RequireContentReviewerId() *Context {
 
 	if !model.IsValidId(c.Params.ContentReviewerId) {
 		c.SetInvalidURLParam("content_reviewer_id")
-	}
-	return c
-}
-
-func (c *Context) RequireRecapId() *Context {
-	if c.Err != nil {
-		return c
-	}
-
-	if !model.IsValidId(c.Params.RecapId) {
-		c.SetInvalidURLParam("recap_id")
-	}
-	return c
-}
-
-func (c *Context) RequireScheduledRecapId() *Context {
-	if c.Err != nil {
-		return c
-	}
-
-	if !model.IsValidId(c.Params.ScheduledRecapId) {
-		c.SetInvalidURLParam("scheduled_recap_id")
 	}
 	return c
 }

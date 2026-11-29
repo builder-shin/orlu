@@ -53,7 +53,6 @@ type Store interface {
 	Job() JobStore
 	UserAccessToken() UserAccessTokenStore
 	ChannelMemberHistory() ChannelMemberHistoryStore
-	Plugin() PluginStore
 	TermsOfService() TermsOfServiceStore
 	ProductNotices() ProductNoticesStore
 	Group() GroupStore
@@ -61,7 +60,6 @@ type Store interface {
 	LinkMetadata() LinkMetadataStore
 	SharedChannel() SharedChannelStore
 	Draft() DraftStore
-	ChannelGuard() ChannelGuardStore
 	MarkSystemRanUnitTests()
 	Close()
 	LockToMaster()
@@ -102,8 +100,6 @@ type Store interface {
 	GetSchemaDefinition() (*model.SupportPacketDatabaseSchema, error)
 	ContentFlagging() ContentFlaggingStore
 	DeliveryTracking() DeliveryTrackingStore
-	Recap() RecapStore
-	ScheduledRecap() ScheduledRecapStore
 	ReadReceipt() ReadReceiptStore
 	TemporaryPost() TemporaryPostStore
 	ChannelJoinRequest() ChannelJoinRequestStore
@@ -611,11 +607,6 @@ type RemoteClusterStore interface {
 	Update(rc *model.RemoteCluster) (*model.RemoteCluster, error)
 	Delete(remoteClusterID string) (bool, error)
 	Get(remoteClusterID string, includeDeleted bool) (*model.RemoteCluster, error)
-	// Deprecated: GetByPluginID returns a single remote for the plugin. Only correct
-	// when the plugin has one registration. Use GetAllByPluginID instead.
-	GetByPluginID(pluginID string) (*model.RemoteCluster, error)
-	// GetAllByPluginID returns all remotes registered by the specified plugin.
-	GetAllByPluginID(pluginID string) ([]*model.RemoteCluster, error)
 	// GetBySiteURL returns the remote cluster with the given SiteURL, or an error if not found.
 	GetBySiteURL(siteURL string) (*model.RemoteCluster, error)
 	GetAll(offset, limit int, filter model.RemoteClusterQueryFilter) ([]*model.RemoteCluster, error)
@@ -891,18 +882,6 @@ type UserAccessTokenStore interface {
 	UpdateLastNotifiedAt(tokenID string, notifiedAt int64) error
 }
 
-type PluginStore interface {
-	SaveOrUpdate(keyVal *model.PluginKeyValue) (*model.PluginKeyValue, error)
-	CompareAndSet(keyVal *model.PluginKeyValue, oldValue []byte) (bool, error)
-	CompareAndDelete(keyVal *model.PluginKeyValue, oldValue []byte) (bool, error)
-	SetWithOptions(pluginID string, key string, value []byte, options model.PluginKVSetOptions) (bool, error)
-	Get(pluginID, key string) (*model.PluginKeyValue, error)
-	Delete(pluginID, key string) error
-	DeleteAllForPlugin(PluginID string) error
-	DeleteAllExpired() error
-	List(pluginID string, page, perPage int) ([]string, error)
-}
-
 type RoleStore interface {
 	Save(role *model.Role) (*model.Role, error)
 	// SavePreservingUnknownPermissions behaves like Save but tolerates and preserves
@@ -1117,21 +1096,6 @@ type PostPriorityStore interface {
 	GetForPosts(ids []string) ([]*model.PostPriority, error)
 	Save(priority *model.PostPriority) (*model.PostPriority, error)
 	Delete(postID string) error
-}
-
-// ChannelGuard is a single claim row asserting that a plugin has registered as a guard for a given
-// channel. Plugins may co-claim a channel; one row per (ChannelId, PluginId) pair.
-type ChannelGuard struct {
-	ChannelId string
-	PluginId  string
-	CreatedAt int64
-}
-
-type ChannelGuardStore interface {
-	Save(rctx request.CTX, guard *ChannelGuard) error
-	Delete(rctx request.CTX, channelID, pluginID string) (rowsAffected int64, err error)
-	GetForChannel(rctx request.CTX, channelID string) ([]*ChannelGuard, error)
-	GetAll(rctx request.CTX) ([]*ChannelGuard, error)
 }
 
 type DraftStore interface {
@@ -1508,62 +1472,4 @@ type ChannelJoinRequestStore interface {
 	GetForUser(userId string, opts model.GetChannelJoinRequestsOpts) ([]*model.ChannelJoinRequest, int64, error)
 	Update(req *model.ChannelJoinRequest) (*model.ChannelJoinRequest, error)
 	CountPending(channelId string) (int64, error)
-}
-
-type RecapStore interface {
-	SaveRecap(recap *model.Recap) (*model.Recap, error)
-	SaveRecapIfUnderDailyLimit(recap *model.Recap, since int64, limit int) (*model.Recap, error)
-	UpdateRecap(recap *model.Recap) (*model.Recap, error)
-	GetRecap(id string) (*model.Recap, error)
-	GetRecapsForUser(userId string, page, perPage int) ([]*model.Recap, error)
-	UpdateRecapStatus(id, status string) error
-	// MarkRecapSkipped flips a recap to the skipped status with the given reason.
-	// Skipped recaps are excluded from the daily-limit count, so this frees the slot
-	// for a recap that never ran (e.g. its processing job failed to enqueue).
-	MarkRecapSkipped(id, reason string) error
-	MarkRecapAsRead(id string) error
-	MarkRecapsAsViewed(userId string, statuses []string) ([]string, error)
-	DeleteRecap(id string) error
-	DeleteRecapChannels(recapId string) error
-	SaveRecapChannel(recapChannel *model.RecapChannel) error
-	GetRecapChannelsByRecapId(recapId string) ([]*model.RecapChannel, error)
-
-	// CountForUserSince returns count of recaps created by user since given timestamp.
-	// Used for daily limit enforcement (pass midnight timestamp in user timezone).
-	// Excludes skipped recaps, but includes soft-deleted recaps because they still
-	// consumed AI usage.
-	CountForUserSince(userId string, since int64) (int64, error)
-
-	// SumTotalMessageCountForUserSince returns the total number of posts processed
-	// by recaps created by user since given timestamp. Excludes skipped recaps, but
-	// includes soft-deleted recaps because they still consumed AI usage.
-	SumTotalMessageCountForUserSince(userId string, since int64) (int64, error)
-
-	// GetLastCompletedManualRecap returns the most recent completed manual recap for user.
-	// Manual recap = ScheduledRecapId is empty. Used for cooldown checking, including
-	// soft-deleted recaps so deleting a recap does not bypass cooldown.
-	// Returns nil, nil if no manual recap exists.
-	GetLastCompletedManualRecap(userId string) (*model.Recap, error)
-}
-
-type ScheduledRecapStore interface {
-	// CRUD operations
-	Save(scheduledRecap *model.ScheduledRecap) (*model.ScheduledRecap, error)
-	SaveIfUnderLimit(scheduledRecap *model.ScheduledRecap, limit int) (*model.ScheduledRecap, error)
-	Get(id string) (*model.ScheduledRecap, error)
-	Update(scheduledRecap *model.ScheduledRecap) (*model.ScheduledRecap, error)
-	Delete(id string) error // Soft delete (sets DeleteAt)
-
-	// Query operations
-	GetForUser(userId string, page, perPage int) ([]*model.ScheduledRecap, error)
-	GetDueBefore(timestamp int64, limit int) ([]*model.ScheduledRecap, error)
-
-	// CountForUser returns count of active (non-deleted, enabled) scheduled recaps for a user
-	// Used for max scheduled recaps limit enforcement
-	CountForUser(userId string) (int64, error)
-
-	// State updates (efficient single-field updates)
-	UpdateNextRunAt(id string, nextRunAt int64) error
-	MarkExecuted(id string, lastRunAt int64, nextRunAt int64) error
-	SetEnabled(id string, enabled bool) error
 }

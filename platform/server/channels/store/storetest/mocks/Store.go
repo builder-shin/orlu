@@ -160,26 +160,6 @@ func (_m *Store) ChannelBookmark() store.ChannelBookmarkStore {
 	return r0
 }
 
-// ChannelGuard provides a mock function with no fields
-func (_m *Store) ChannelGuard() store.ChannelGuardStore {
-	ret := _m.Called()
-
-	if len(ret) == 0 {
-		panic("no return value specified for ChannelGuard")
-	}
-
-	var r0 store.ChannelGuardStore
-	if rf, ok := ret.Get(0).(func() store.ChannelGuardStore); ok {
-		r0 = rf()
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(store.ChannelGuardStore)
-		}
-	}
-
-	return r0
-}
-
 // ChannelJoinRequest provides a mock function with no fields
 func (_m *Store) ChannelJoinRequest() store.ChannelJoinRequestStore {
 	ret := _m.Called()
@@ -854,26 +834,6 @@ func (_m *Store) OutgoingOAuthConnection() store.OutgoingOAuthConnectionStore {
 	return r0
 }
 
-// Plugin provides a mock function with no fields
-func (_m *Store) Plugin() store.PluginStore {
-	ret := _m.Called()
-
-	if len(ret) == 0 {
-		panic("no return value specified for Plugin")
-	}
-
-	var r0 store.PluginStore
-	if rf, ok := ret.Get(0).(func() store.PluginStore); ok {
-		r0 = rf()
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(store.PluginStore)
-		}
-	}
-
-	return r0
-}
-
 // Post provides a mock function with no fields
 func (_m *Store) Post() store.PostStore {
 	ret := _m.Called()
@@ -1094,26 +1054,6 @@ func (_m *Store) ReadReceipt() store.ReadReceiptStore {
 	return r0
 }
 
-// Recap provides a mock function with no fields
-func (_m *Store) Recap() store.RecapStore {
-	ret := _m.Called()
-
-	if len(ret) == 0 {
-		panic("no return value specified for Recap")
-	}
-
-	var r0 store.RecapStore
-	if rf, ok := ret.Get(0).(func() store.RecapStore); ok {
-		r0 = rf()
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(store.RecapStore)
-		}
-	}
-
-	return r0
-}
-
 // RecycleDBConnections provides a mock function with given fields: d
 func (_m *Store) RecycleDBConnections(d time.Duration) {
 	_m.Called(d)
@@ -1229,26 +1169,6 @@ func (_m *Store) ScheduledPost() store.ScheduledPostStore {
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(store.ScheduledPostStore)
-		}
-	}
-
-	return r0
-}
-
-// ScheduledRecap provides a mock function with no fields
-func (_m *Store) ScheduledRecap() store.ScheduledRecapStore {
-	ret := _m.Called()
-
-	if len(ret) == 0 {
-		panic("no return value specified for ScheduledRecap")
-	}
-
-	var r0 store.ScheduledRecapStore
-	if rf, ok := ret.Get(0).(func() store.ScheduledRecapStore); ok {
-		r0 = rf()
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(store.ScheduledRecapStore)
 		}
 	}
 

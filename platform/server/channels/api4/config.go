@@ -151,21 +151,8 @@ func updateConfig(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Do not allow plugin uploads to be toggled through the API
-	*cfg.PluginSettings.EnableUploads = *appCfg.PluginSettings.EnableUploads
-
-	// Do not allow certificates to be changed through the API
-	// This shallow-copies the slice header. So be careful if there are concurrent
-	// modifications to the slice.
-	cfg.PluginSettings.SignaturePublicKeyFiles = appCfg.PluginSettings.SignaturePublicKeyFiles
-
 	// Do not allow import directory to be changed through the API
 	*cfg.ImportSettings.Directory = *appCfg.ImportSettings.Directory
-
-	// Do not allow marketplace URL to be toggled through the API if EnableUploads are disabled.
-	if cfg.PluginSettings.EnableUploads != nil && !*appCfg.PluginSettings.EnableUploads {
-		*cfg.PluginSettings.MarketplaceURL = *appCfg.PluginSettings.MarketplaceURL
-	}
 
 	// There are some settings that cannot be changed in a cloud env
 	if c.App.Channels().License().IsCloud() {
@@ -302,30 +289,10 @@ func patchConfig(c *Context, w http.ResponseWriter, r *http.Request) {
 		return writeFilter(c, structField)
 	}
 
-	// Do not allow plugin uploads to be toggled through the API
-	if cfg.PluginSettings.EnableUploads != nil && *cfg.PluginSettings.EnableUploads != *appCfg.PluginSettings.EnableUploads {
-		c.Err = model.NewAppError("patchConfig", "api.config.update_config.not_allowed_security.app_error", map[string]any{"Name": "PluginSettings.EnableUploads"}, "", http.StatusForbidden)
-		return
-	}
-
-	// Do not allow certificates to be changed through the API. Mirror the full
-	// update endpoint by silently preserving the existing value rather than
-	// rejecting the request.
-	cfg.PluginSettings.SignaturePublicKeyFiles = appCfg.PluginSettings.SignaturePublicKeyFiles
-
 	// Do not allow import directory to be changed through the API
 	if cfg.ImportSettings.Directory != nil && *cfg.ImportSettings.Directory != *appCfg.ImportSettings.Directory {
 		c.Err = model.NewAppError("patchConfig", "api.config.update_config.not_allowed_security.app_error", map[string]any{"Name": "ImportSettings.Directory"}, "", http.StatusForbidden)
 		return
-	}
-
-	// Do not allow marketplace URL to be toggled if plugin uploads are disabled.
-	if cfg.PluginSettings.MarketplaceURL != nil && cfg.PluginSettings.EnableUploads != nil {
-		// Breaking it down to 2 conditions to make it simple.
-		if *cfg.PluginSettings.MarketplaceURL != *appCfg.PluginSettings.MarketplaceURL && !*cfg.PluginSettings.EnableUploads {
-			c.Err = model.NewAppError("patchConfig", "api.config.update_config.not_allowed_security.app_error", map[string]any{"Name": "PluginSettings.MarketplaceURL"}, "", http.StatusForbidden)
-			return
-		}
 	}
 
 	// There are some settings that cannot be changed in a cloud env
@@ -338,15 +305,6 @@ func patchConfig(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	if cfg.MessageExportSettings.EnableExport != nil {
 		c.App.HandleMessageExportConfig(cfg, appCfg)
-	}
-
-	// Preserve the existing configs for those not present in the patch.
-	if cfg.PluginSettings.Plugins != nil {
-		for id, storedSettings := range appCfg.PluginSettings.Plugins {
-			if _, present := cfg.PluginSettings.Plugins[id]; !present {
-				cfg.PluginSettings.Plugins[id] = storedSettings
-			}
-		}
 	}
 
 	updatedCfg, err := config.Merge(appCfg, cfg, &utils.MergeConfig{

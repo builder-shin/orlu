@@ -75,12 +75,6 @@ func (a *App) UpsertDraft(rctx request.CTX, draft *model.Draft, connectionID str
 		return nil, nil
 	}
 
-	var guardErr *model.AppError
-	draft, guardErr = a.runGuardedDraftWillBeUpserted(rctx, draft)
-	if guardErr != nil {
-		return nil, guardErr
-	}
-
 	dt, nErr := a.Srv().Store().Draft().Upsert(draft)
 	if nErr != nil {
 		return nil, model.NewAppError("CreateDraft", "app.draft.save.app_error", nil, "", http.StatusInternalServerError).Wrap(nErr)

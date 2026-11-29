@@ -17,7 +17,6 @@ const (
 	JobTypeElasticsearchPostAggregation  = "elasticsearch_post_aggregation"
 	JobTypeLdapSync                      = "ldap_sync"
 	JobTypeMigrations                    = "migrations"
-	JobTypePlugins                       = "plugins"
 	JobTypeExpiryNotify                  = "expiry_notify"
 	JobTypeProductNotices                = "product_notices"
 	JobTypeActiveUsers                   = "active_users"
@@ -33,7 +32,6 @@ const (
 	JobTypeUpgradeNotifyAdmin            = "upgrade_notify_admin"
 	JobTypeTrialNotifyAdmin              = "trial_notify_admin"
 	JobTypePostPersistentNotifications   = "post_persistent_notifications"
-	JobTypeInstallPluginNotifyAdmin      = "install_plugin_notify_admin"
 	JobTypeHostedPurchaseScreening       = "hosted_purchase_screening"
 	JobTypeS3PathMigration               = "s3_path_migration"
 	JobTypeCleanupDesktopTokens          = "cleanup_desktop_tokens"
@@ -46,8 +44,6 @@ const (
 	JobTypeAccessControlSync             = "access_control_sync"
 	JobTypeAccessControlTeamSync         = "access_control_team_sync"
 	JobTypePushProxyAuth                 = "push_proxy_auth"
-	JobTypeRecap                         = "recap"
-	JobTypeScheduledRecap                = "scheduled_recap"
 	JobTypeDeleteExpiredPosts            = "delete_expired_posts"
 	JobTypeAutoTranslationRecovery       = "autotranslation_recovery"
 	JobTypeCleanupExpiredAccessTokens    = "cleanup_expired_access_tokens"
@@ -69,7 +65,6 @@ var AllJobTypes = [...]string{
 	JobTypeElasticsearchPostAggregation,
 	JobTypeLdapSync,
 	JobTypeMigrations,
-	JobTypePlugins,
 	JobTypeExpiryNotify,
 	JobTypeProductNotices,
 	JobTypeActiveUsers,
@@ -86,7 +81,6 @@ var AllJobTypes = [...]string{
 	JobTypeNotifyExpiringAccessTokens,
 	JobTypeRefreshMaterializedViews,
 	JobTypeMobileSessionMetadata,
-	JobTypeScheduledRecap,
 }
 
 type Job struct {

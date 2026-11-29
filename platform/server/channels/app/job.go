@@ -246,7 +246,6 @@ func (a *App) SessionHasPermissionToCreateJob(session model.Session, job *model.
 		return a.SessionHasPermissionTo(session, model.PermissionCreateLdapSyncJob), model.PermissionCreateLdapSyncJob
 	case
 		model.JobTypeMigrations,
-		model.JobTypePlugins,
 		model.JobTypeProductNotices,
 		model.JobTypeExpiryNotify,
 		model.JobTypeActiveUsers,
@@ -331,7 +330,6 @@ func (a *App) SessionHasPermissionToManageJob(session model.Session, job *model.
 		permission = model.PermissionManageLdapSyncJob
 	case
 		model.JobTypeMigrations,
-		model.JobTypePlugins,
 		model.JobTypeProductNotices,
 		model.JobTypeExpiryNotify,
 		model.JobTypeActiveUsers,
@@ -380,7 +378,6 @@ func (a *App) SessionHasPermissionToReadJob(session model.Session, jobType strin
 		permission = model.PermissionReadLdapSyncJob
 	case
 		model.JobTypeMigrations,
-		model.JobTypePlugins,
 		model.JobTypeProductNotices,
 		model.JobTypeExpiryNotify,
 		model.JobTypeActiveUsers,

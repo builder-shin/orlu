@@ -263,12 +263,6 @@ const (
 
 	OutgoingIntegrationRequestsDefaultTimeout = 30
 
-	PluginSettingsDefaultDirectory          = "./plugins"
-	PluginSettingsDefaultClientDirectory    = "./client/plugins"
-	PluginSettingsDefaultEnableMarketplace  = true
-	PluginSettingsDefaultMarketplaceURL     = ""
-	PluginSettingsDefaultHookTimeoutSeconds = 30
-
 	ComplianceExportDirectoryFormat                = "compliance-export-2006-01-02-15h04m"
 	ComplianceExportPath                           = "export"
 	ComplianceExportPathCLI                        = "cli"
@@ -3649,150 +3643,6 @@ func (s *CloudSettings) SetDefaults() {
 	}
 }
 
-type PluginState struct {
-	Enable bool
-}
-
-type PluginSettings struct {
-	Enable                      *bool                     `access:"plugins,write_restrictable"`
-	EnableUploads               *bool                     `access:"plugins,write_restrictable,cloud_restrictable"`
-	AllowInsecureDownloadURL    *bool                     `access:"plugins,write_restrictable,cloud_restrictable"`
-	EnableHealthCheck           *bool                     `access:"plugins,write_restrictable,cloud_restrictable"`
-	Directory                   *string                   `access:"plugins,write_restrictable,cloud_restrictable"` // telemetry: none
-	ClientDirectory             *string                   `access:"plugins,write_restrictable,cloud_restrictable"` // telemetry: none
-	Plugins                     map[string]map[string]any `access:"plugins"`                                       // telemetry: none
-	PluginStates                map[string]*PluginState   `access:"plugins"`                                       // telemetry: none
-	EnableMarketplace           *bool                     `access:"plugins,write_restrictable,cloud_restrictable"`
-	EnableRemoteMarketplace     *bool                     `access:"plugins,write_restrictable,cloud_restrictable"`
-	AutomaticPrepackagedPlugins *bool                     `access:"plugins,write_restrictable,cloud_restrictable"`
-	RequirePluginSignature      *bool                     `access:"plugins,write_restrictable,cloud_restrictable"`
-	MarketplaceURL              *string                   `access:"plugins,write_restrictable,cloud_restrictable"`
-	SignaturePublicKeyFiles     []string                  `access:"plugins,write_restrictable,cloud_restrictable"`
-}
-
-func (s *PluginSettings) SetDefaults(ls LogSettings) {
-	if s.Enable == nil {
-		s.Enable = new(true)
-	}
-
-	if s.EnableUploads == nil {
-		s.EnableUploads = new(false)
-	}
-
-	if s.AllowInsecureDownloadURL == nil {
-		s.AllowInsecureDownloadURL = new(false)
-	}
-
-	if s.EnableHealthCheck == nil {
-		s.EnableHealthCheck = new(true)
-	}
-
-	if s.Directory == nil || *s.Directory == "" {
-		s.Directory = new(PluginSettingsDefaultDirectory)
-	}
-
-	if s.ClientDirectory == nil || *s.ClientDirectory == "" {
-		s.ClientDirectory = new(PluginSettingsDefaultClientDirectory)
-	}
-
-	if s.Plugins == nil {
-		s.Plugins = make(map[string]map[string]any)
-	}
-
-	if s.PluginStates == nil {
-		s.PluginStates = make(map[string]*PluginState)
-	}
-
-	if s.PluginStates[PluginIdNPS] == nil {
-		// Enable the NPS plugin by default if diagnostics are enabled
-		s.PluginStates[PluginIdNPS] = &PluginState{Enable: ls.EnableDiagnostics == nil || *ls.EnableDiagnostics}
-	}
-
-	if s.PluginStates[PluginIdCalls] == nil {
-		// Enable the calls plugin by default
-		s.PluginStates[PluginIdCalls] = &PluginState{Enable: true}
-	}
-
-	if s.PluginStates[PluginIdPlaybooks] == nil {
-		// Enable the playbooks plugin by default
-		s.PluginStates[PluginIdPlaybooks] = &PluginState{Enable: true}
-	}
-
-	if s.PluginStates[PluginIdAI] == nil {
-		// Enable the AI plugin by default
-		s.PluginStates[PluginIdAI] = &PluginState{Enable: true}
-	}
-
-	if s.EnableMarketplace == nil {
-		s.EnableMarketplace = new(PluginSettingsDefaultEnableMarketplace)
-	}
-
-	if s.EnableRemoteMarketplace == nil {
-		s.EnableRemoteMarketplace = new(false)
-	}
-
-	if s.AutomaticPrepackagedPlugins == nil {
-		s.AutomaticPrepackagedPlugins = new(true)
-	}
-
-	if s.MarketplaceURL == nil {
-		s.MarketplaceURL = new(PluginSettingsDefaultMarketplaceURL)
-	}
-
-	if s.RequirePluginSignature == nil {
-		s.RequirePluginSignature = new(false)
-	}
-
-	if s.SignaturePublicKeyFiles == nil {
-		s.SignaturePublicKeyFiles = []string{}
-	}
-}
-
-// Sanitize cleans up the plugin settings by removing any sensitive information.
-// It does so by checking if the setting is marked as secret in the plugin manifest.
-// If it is, the setting is replaced with a fake value.
-// If a plugin is no longer installed, no stored settings for that plugin are returned.
-// If the list of manifests in nil, i.e. plugins are disabled, all settings are sanitized.
-func (s *PluginSettings) Sanitize(pluginManifests []*Manifest) {
-	manifestMap := make(map[string]*Manifest, len(pluginManifests))
-
-	for _, manifest := range pluginManifests {
-		manifestMap[manifest.Id] = manifest
-	}
-
-	for id, settings := range s.Plugins {
-		manifest := manifestMap[id]
-
-		for key := range settings {
-			if manifest == nil {
-				// Don't return plugin settings for plugins that are not installed
-				delete(s.Plugins, id)
-				break
-			}
-			if manifest.SettingsSchema == nil {
-				// If the plugin doesn't define any settings, none of them can be secrets.
-				break
-			}
-
-			for _, definedSetting := range manifest.SettingsSchema.Settings {
-				if definedSetting.Secret && strings.EqualFold(definedSetting.Key, key) {
-					settings[key] = FakeSetting
-					break
-				}
-			}
-
-			for _, section := range manifest.SettingsSchema.Sections {
-				for _, definedSetting := range section.Settings {
-					if definedSetting.Secret && strings.EqualFold(definedSetting.Key, key) {
-						settings[key] = FakeSetting
-						break
-					}
-				}
-			}
-		}
-	}
-}
-
 type WranglerSettings struct {
 	PermittedWranglerRoles                   []string
 	AllowedEmailDomain                       []string
@@ -4306,7 +4156,6 @@ type Config struct {
 	MobileEphemeralModeSettings MobileEphemeralModeSettings
 	MessageExportSettings       MessageExportSettings
 	JobSettings                 JobSettings
-	PluginSettings              PluginSettings
 	DisplaySettings             DisplaySettings
 	GuestAccountsSettings       GuestAccountsSettings
 	ImageProxySettings          ImageProxySettings
@@ -4320,7 +4169,6 @@ type Config struct {
 	ContentFlaggingSettings     ContentFlaggingSettings
 	DeliveryTrackingSettings    DeliveryTrackingSettings
 	AutoTranslationSettings     AutoTranslationSettings
-	AIRecapSettings             AIRecapSettings
 }
 
 func (o *Config) Auditable() map[string]any {
@@ -4411,7 +4259,6 @@ func (o *Config) SetDefaults() {
 	o.ThemeSettings.SetDefaults()
 	o.CacheSettings.SetDefaults()
 	o.ClusterSettings.SetDefaults()
-	o.PluginSettings.SetDefaults(o.LogSettings)
 	o.AnalyticsSettings.SetDefaults()
 	o.ComplianceSettings.SetDefaults()
 	o.LocalizationSettings.SetDefaults()
@@ -4441,7 +4288,6 @@ func (o *Config) SetDefaults() {
 	o.AccessControlSettings.SetDefaults()
 	o.ContentFlaggingSettings.SetDefaults()
 	o.DeliveryTrackingSettings.SetDefaults()
-	o.AIRecapSettings.SetDefaults()
 }
 
 func (o *Config) IsValid() *AppError {
@@ -4603,10 +4449,6 @@ func (o *Config) IsValid() *AppError {
 	}
 
 	if appErr := o.DeliveryTrackingSettings.IsValid(); appErr != nil {
-		return appErr
-	}
-
-	if appErr := o.AIRecapSettings.IsValid(); appErr != nil {
 		return appErr
 	}
 
@@ -5603,9 +5445,8 @@ func (o *Config) GetSanitizeOptions() map[string]bool {
 // It replaces sensitive fields with [FakeSetting] or sanitizes them.
 //
 // Parameters:
-//   - pluginManifests: Plugin manifests for sanitizing plugin settings.
 //   - opts: Options for controlling sanitization behavior. If nil, defaults are used. See [SanitizeOptions].
-func (o *Config) Sanitize(pluginManifests []*Manifest, opts *SanitizeOptions) {
+func (o *Config) Sanitize(opts *SanitizeOptions) {
 	if opts == nil {
 		opts = &SanitizeOptions{}
 	}
@@ -5719,8 +5560,6 @@ func (o *Config) Sanitize(pluginManifests []*Manifest, opts *SanitizeOptions) {
 		*o.AutoTranslationSettings.LibreTranslate.APIKey != "" {
 		*o.AutoTranslationSettings.LibreTranslate.APIKey = FakeSetting
 	}
-
-	o.PluginSettings.Sanitize(pluginManifests)
 }
 
 // SanitizeDataSource redacts the username and password of a PostgreSQL connection URL

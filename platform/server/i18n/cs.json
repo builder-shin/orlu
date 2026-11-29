@@ -100,14 +100,6 @@
     "translation": "Došlo k chybě při hledání audit záznamů."
   },
   {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "K souboru nelze zajistit veřejný odkaz. Soubor musí být přiložen ke zprávě, která je čitelná aktuálnímu uživateli."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Vkládání veřejných odkazů není povoleno."
-  },
-  {
     "id": "oauth.gitlab.tos.error",
     "translation": "Podmínky služby GitLab byly aktualizovány. Přejděte na {{.URL}}, abyste je přijali, a poté se pokuste znovu přihlásit do Mattermostu."
   },
@@ -936,130 +928,6 @@
     "translation": "Role neexistuje"
   },
   {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Při ukládání souboru došlo k chybě."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Při čtení souboru došlo k chybě."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Nelze vytvořit zásuvný modul balíčku webové aplikace."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Podpora pro zásuvné moduly je vypnutá."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Chyba čtení ze složky místních zásuvných modulů."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Chyba čtení souboru z uložiště zásuvných modulů."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Nepodařilo se uložit podpis zásuvného modulu do nastaveného souborového úložiště."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Nelze uložit zásuvný modul do nastaveného úložiště."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Nepodařilo se rozluštit podpis v base64 formátu."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Po aktualizaci se nepodařilo restartovat zásuvný modul."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Nelze odebrat balíček zásuvného modulu z úložiště."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Nelze vymazat zásuvný modul."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Zásuvný modul není nainstalován."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Nepodařilo se přesunout zásuvný modul z dočasného do cílového adresáře. Zdá se, že stejný adresář už používá jiný modul."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "SAML soubory nelze upravovat."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Nepodařilo se připravit zásuvné moduly tržiště."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Nepodařilo se nalézt podpis požadovaného zásuvného modulu z tržiště."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Nepodařilo se nalézt požadovaný zásuvný modul na tržišti."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Nepodařilo se rozluštit požadavek na tržiště zásuvných modulů."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Tržiště je vypnuté. Podrobnosti najdete v logu."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Nepodařilo se získat zásuvné moduly ze serveru marketplace."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Nelze vytvořit klienta pro marketplace."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Nepodařilo se najít manifest zásuvného modulu."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Nepodařilo se načíst verzi zásuvného modulu."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "ID zásuvného modulu musí mít délku minimálně {{.Min}} a maximálně {{.Max}} znaků a vyhovovat regulárnímu výrazu {{.Regex}}."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Nepodařilo se nainstalovat zásuvný modul z marketplace."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Nepodařilo se nainstalovat zásuvný modul. Modul se stejným ID je již nainstalován a nepodařilo se ho odstranit."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Nepodařilo se nainstalovat zásuvný modul. Modul se stejným ID je již nainstalován."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Nepodařilo se nainstalovat zásuvný modul."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Nepodařilo se získat stavy zásuvných modulů."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "Došlo k chybě při získávání veřejného klíče z úložiště."
-  },
-  {
     "id": "store.sql_team.save_member.exists.app_error",
     "translation": "Člen týmu s daným ID již existuje."
   },
@@ -1090,42 +958,6 @@
   {
     "id": "app.emoji.delete.app_error",
     "translation": "Nelze smazat emoji."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Nelze získat aktivní zásuvné moduly."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Nepodařilo se získat stavy zásuvných modulů z clusteru."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Došlo k chybě souborového systému."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Při rozbalování balíčku se zásuvným modulem došlo k chybě."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Zásuvné moduly jsou vypnuté. Podrobnosti najdete v logu."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "Došlo k chybě při mazání veřejného klíče."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Nelze deaktivovat zásuvný modul."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Chyba při ukládání stavu zásuvného modulu v konfiguraci."
-  },
-  {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "Konfigurace zásuvných modulů ve vašem souboru config.json musí být upravena ručně pokud používáte ReadOnlyConfig s povoleným clustrováním."
   },
   {
     "id": "app.notification.subject.notification.full",
@@ -2936,10 +2768,6 @@
     "translation": "Vaše licence nepodporuje pokročilé oprávnění."
   },
   {
-    "id": "api.restricted_system_admin",
-    "translation": "Tato operace není k dispozici pro systémového správce s omezenými právy."
-  },
-  {
     "id": "api.reaction.save_reaction.user_id.app_error",
     "translation": "Nemůžete vložit reakci za jiného uživatele."
   },
@@ -3124,26 +2952,6 @@
   {
     "id": "api.post.check_for_out_of_channel_groups_mentions.message.multiple",
     "translation": "@{{.Usernames}} a @{{.LastUsername}} nebyli upozorněni na zmínku, protože nejsou členy tohoto kanálu. Nemohou být přidáni do kanálu, protože nejsou členy připojených skupin. Pro přidání členů do kanálu musejí být přidání do připojených skupin."
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Nelze ověřit podpis modulu."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Soubor v multipart/form požadavku nebyl nalezen."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Nelze otevřít soubor uvedený v multipart/form požadavku."
-  },
-  {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "V požadavku typu multipart/form je prázdné pole souborů."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "Při stahování modulu nastala chyba."
   },
   {
     "id": "model.config.is_valid.message_export.export_from.app_error",
@@ -5305,70 +5113,6 @@
     "translation": "Je nutné nastavit Link metadata URL."
   },
   {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Chybí adresa příjemce."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Chybí předmět emailu."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Chybí HTML obsah."
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Bot účet nemůže založit jiný bot účet."
-  },
-  {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Nelza nastavit stav uživatele. Neznámý stav."
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Nelze získat uživatele, chybná řídící kritéria."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Chybné ID zásuvného modulu, musí být dlouhé minimálně {{.Min}} a maximálně {{.Max}} znaků."
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Zásuvný modul pro /{{.Command}} nefunguje. Prosím kontaktujte správce"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "/{{.Command}} způsobil pád zásuvného modulu {{.PluginId}}. Prosím kontaktujte správce"
-  },
-  {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Nevalidní id zásuvného modulu."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Nelza nahrát soubor {{.Filename}}. Odmítnuto zásuvným modulem: {{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Přesun souboru selhal."
-  },
-  {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Nelze uložit hodnotu klíče zásuvného modulu."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Nelze získat seznam klíčů zásuvného modulu."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Nelze odstranit hodnotu klíče zásuvného modulu."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Nelze získat hodnotu klíče zásuvného modulu."
-  },
-  {
     "id": "api.context.local_origin_required.app_error",
     "translation": "Tento endpoint vyžaduje místní původ požadavku."
   },
@@ -5439,18 +5183,6 @@
   {
     "id": "model.outgoing_hook.is_valid.content_type.app_error",
     "translation": "Neplatná hodnota pro content_type."
-  },
-  {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "Při provádění tohoto příkazu nastala chyba."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Chybný klíč, jeho délka musí být minimálně {{.Min}} a maximálně {{.Max}} znaků."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Chybná původní hodnota, nesmí být zadána pokud není operace atomická."
   },
   {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
@@ -6477,18 +6209,6 @@
     "translation": "Pozvěte zabezpečená připojení pro komunikaci mezi instancemi orlu."
   },
   {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "Příkaz marketplace není na vašem zařízení podporován."
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "obchod"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "Otevřít obchod"
-  },
-  {
     "id": "api.cloud.teams_limit_reached.restore",
     "translation": "Tým nelze obnovit, protože bylo dosaženo limitu týmů"
   },
@@ -6871,10 +6591,6 @@
   {
     "id": "basic_security_check.url.too_long_error",
     "translation": "URL adresa je příliš dlouhá"
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Velikost nahraného pluginu překračuje limit. Tento limit lze změnit v systémové konzoli pod položkou Úložiště souborů > Maximální velikost souboru"
   },
   {
     "id": "api.channel.bookmark.channel_bookmark.license.error",
@@ -7469,10 +7185,6 @@
     "translation": "Nelze spočítat naléhavé příspěvky od daného data."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Nepodařilo se zpracovat požadavek"
-  },
-  {
     "id": "app.acknowledgement.save.save.app_error",
     "translation": "Nelze uložit potvrzení pro příspěvek."
   },
@@ -7761,10 +7473,6 @@
     "translation": "Nastavení Elasticsearch obsahuje nevyplněné hodnoty."
   },
   {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Chyba při pokusu o uložení stavu první návštěvy administrátora na marketplace do obchodu."
-  },
-  {
     "id": "api.getThreadsForUser.bad_params",
     "translation": "Parametry Před a Po pro getThreadsForUser jsou vzájemně neslučitelné"
   },
@@ -7807,10 +7515,6 @@
   {
     "id": "api.job.unable_to_create_job.incorrect_job_type",
     "translation": "Typ úlohy, kterou se pokoušíte vytvořit, je neplatný"
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Chyba při pokusu o získání stavu první návštěvy administrátora na marketplace z obchodu."
   },
   {
     "id": "api.license.add_license.copy.app_error",
@@ -7905,10 +7609,6 @@
     "translation": "{{.UsersNum}} členů pracovního prostoru {{.WorkspaceName}} požádalo o zahájení zkušební verze Enterprise pro přístup k: "
   },
   {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Nepodařilo se znovu připojit plugin"
-  },
-  {
     "id": "app.bot.update.app_error",
     "translation": "Nelze aktualizovat bota."
   },
@@ -7951,10 +7651,6 @@
   {
     "id": "app.import.custom_status.error",
     "translation": "Nelze nastavit vlastní stav."
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Nepodařilo se analyzovat subcestu SiteURL"
   },
   {
     "id": "app.notifications.send_test_message.errors.no_bot",
@@ -8249,10 +7945,6 @@
     "translation": "Nepodařilo se aktualizovat časový údaj o posledním přihlášení"
   },
   {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Přeskočeno instalování pluginu {{.Id}}, protože existující verze je stejná nebo novější."
-  },
-  {
     "id": "app.post.analytics_teams_count.app_error",
     "translation": "Nepodařilo se získat údaje o využití týmů"
   },
@@ -8271,10 +7963,6 @@
   {
     "id": "api.user.update_active.cannot_modify_status_when_user_is_managed_by_ldap.app_error",
     "translation": "Nemůžete upravit stav uživatele. Uživatel je spravován pomocí LDAP"
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Nepodařilo se resetovat pozici pro čtení na začátek balíčku pluginu."
   },
   {
     "id": "app.post.marshal.app_error",
@@ -8405,10 +8093,6 @@
     "translation": "Narazili jsme na chybu při mazání předvoleb."
   },
   {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Verzi předinstalovaného pluginu se nepodařilo analyzovat."
-  },
-  {
     "id": "app.preference.save.updating.app_error",
     "translation": "Narazili jsme na chybu při aktualizaci předvoleb."
   },
@@ -8521,10 +8205,6 @@
   {
     "id": "app.save_csv_chunk.write_error",
     "translation": "Nepodařilo se zapsat část CSV."
-  },
-  {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Nastala chyba při spuštění hooku pluginu při ukládání konfigurace."
   },
   {
     "id": "app.session.set_extra_session_prop.app_error",
@@ -8645,10 +8325,6 @@
   {
     "id": "app.team.get_member_count.app_error",
     "translation": "Nepodařilo se spočítat členy týmu."
-  },
-  {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Nepodařilo se prodloužit délku relace"
   },
   {
     "id": "app.session.get.app_error",
@@ -9667,10 +9343,6 @@
     "translation": "Aktualizovat musí být platný čas."
   },
   {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Chybí manifest"
-  },
-  {
     "id": "model.config.is_valid.saml_signature_algorithm.app_error",
     "translation": "Neplatný algoritmus podpisu."
   },
@@ -9729,10 +9401,6 @@
   {
     "id": "sharedchannel.permalink.not_found",
     "translation": "Tento příspěvek obsahuje trvalé odkazy na jiné kanály, které nemusí být viditelné pro uživatele na jiných serverech."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Chybí konfigurace opětovného připojení pluginu"
   },
   {
     "id": "model.draft.is_valid.create_at.app_error",
@@ -9913,10 +9581,6 @@
   {
     "id": "api.user.reset_password_failed_attempts.permissions.app_error",
     "translation": "Nemáte oprávnění aktualizovat tento zdroj."
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "Je vyžadována licence LDAP."
   },
   {
     "id": "ent.ldap.get_user_by_auth.app_error",
@@ -10107,10 +9771,6 @@
     "translation": "Nepodařilo se nahrát soubor. Kanál pro nahrávání není sdílen."
   },
   {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "Došlo k chybě v hooku OnSamlLogin. Kontaktujte, prosím, systémového administrátora."
-  },
-  {
     "id": "api.user.check_user_password.invalid_hash.app_error",
     "translation": "Formát zahashovaného hesla je neplatný a nelze jej zpracovat."
   },
@@ -10153,14 +9813,6 @@
   {
     "id": "app.cloud.preview_modal_data_parse_error",
     "translation": "Nepodařilo se zpracovat data pro náhledové okno"
-  },
-  {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Nelze vytvořit synchronizovaná členství."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Nelze smazat neplatná synchronizovaná členství."
   },
   {
     "id": "app.group.user_not_found",
@@ -10245,10 +9897,6 @@
   {
     "id": "app.pap.delete_access_control_policy.app_error",
     "translation": "Nepodařilo se odstranit pravidlo řízení přístupu."
-  },
-  {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Nelze odstranit pravidlo řízení přístupu."
   },
   {
     "id": "app.pap.expression_to_visual_ast.app_error",
@@ -10555,10 +10203,6 @@
     "translation": "Některé nastavení Azure Blob Storage chybí nebo je neplatné."
   },
   {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Testovací pomocník AI Bridge je zakázán."
-  },
-  {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
     "translation": "Nepodařilo se sestavit subjekt řízení přístupu pro uživatele."
   },
@@ -10847,26 +10491,6 @@
     "translation": "Nemáte potřebný přístup ke stažení tohoto souboru."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Vypršel časový limit háku pluginu"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Stažení souboru bylo odmítnuto pluginem"
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Stažení náhledu souboru bylo odmítnuto pluginem"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Stažení miniatury souboru bylo odmítnuto pluginem"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Stažení veřejného souboru bylo odmítnuto pluginem"
-  },
-  {
     "id": "api.file.test_connection_auth.app_error",
     "translation": "Nelze se ověřit vůči úložišti souborů. Zkontrolujte své přihlašovací údaje a nastavení ověřování."
   },
@@ -10909,14 +10533,6 @@
   {
     "id": "api.oauth.get_access_token.client_id_mismatch.app_error",
     "translation": "invalid_grant: Udělení tokenu nebylo vydáno tomuto klientovi."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Při kontrole konfigurace adresáře pluginů došlo k chybě."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Plugin nelze nainstalovat: PluginSettings.Directory je v konfliktu s ImportSettings.Directory."
   },
   {
     "id": "api.post.create_post.burn_on_read.abac_denied.app_error",
@@ -11139,34 +10755,6 @@
     "translation": "Na příspěvek se zničením po přečtení nelze reagovat."
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Tato funkce není povolena."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Nemáte oprávnění k přístupu k této rekapitulaci."
-  },
-  {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Nemáte oprávnění k přístupu k této naplánované rekapitulaci."
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId je povinné."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Data souboru jsou povinná."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo je povinné."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name je povinné."
-  },
-  {
     "id": "api.team.access_control.added.system_message",
     "translation": "Byli jste přidáni do týmu **{{.TeamName}}**, protože nyní splňujete jeho požadavky na členství."
   },
@@ -11269,14 +10857,6 @@
   {
     "id": "api.templates.user_access_token_rotated_subject",
     "translation": "[{{ .SiteName }}] Osobní přístupový token byl znovu vygenerován"
-  },
-  {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "Při kontrole konfigurace adresáře pro import došlo k chybě."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Nahrávání pro import nelze vytvořit: ImportSettings.Directory je v konfliktu s PluginSettings.Directory."
   },
   {
     "id": "api.user.attach_device_id.invalid_device_id.app_error",
@@ -11455,72 +11035,12 @@
     "translation": "Nepodařilo se načíst atributy relace."
   },
   {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Řízení přístupu pro tento prostředek nebylo možné vyhodnotit."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "Jednající uživatel je neplatný nebo neexistuje."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "Akce není platnou akcí řízení přístupu."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Do API řízení přístupu byl předán neplatný identifikátor."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Typ prostředku není platným typem prostředku řízení přístupu pro pluginy."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Zásada řízení přístupu nebyla nalezena."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "Volající plugin není vlastníkem tohoto typu prostředku."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Pro toto ID již existuje zásada řízení přístupu jiného typu."
-  },
-  {
     "id": "app.access_control_decision.subject_mismatch.app_error",
     "translation": "Subjekt neodpovídá uživateli ověřené relace."
   },
   {
     "id": "app.access_control_decision.unsupported_action.app_error",
     "translation": "Nepodporovaná akce pro rozhodnutí při vykreslování: {{.Action}}"
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Nepodařilo se načíst agenty."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Volání bridge se nezdařilo."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Nepodařilo se načíst služby LLM."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Volání bridge se nezdařilo."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "Volání agenta AI se nezdařilo."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Nepodařilo se zpracovat odpověď AI se shrnutím."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Neplatná konfigurace testovacího pomocníka AI Bridge."
   },
   {
     "id": "app.bot.createbot.reserved_username.app_error",
@@ -11555,10 +11075,6 @@
     "translation": "Při aktualizaci potvrzení o přečtení došlo k chybě."
   },
   {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Přidání člena kanálu bylo odmítnuto pluginem: {{.Reason}}"
-  },
-  {
     "id": "app.channel.create_board_channel.boards_not_enabled.app_error",
     "translation": "Funkce Integrated Boards není povolena."
   },
@@ -11585,10 +11101,6 @@
   {
     "id": "app.channel.create_channel.spaces_not_enabled.app_error",
     "translation": "Funkce Docs není povolena."
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Archivace kanálu byla odmítnuta pluginem: {{.Reason}}"
   },
   {
     "id": "app.channel.get_by_name.app_error",
@@ -11623,10 +11135,6 @@
     "translation": "Kanály typu Space nelze přesouvat přes tento koncový bod."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Obnovení kanálu bylo odmítnuto pluginem: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Člena kanálu nelze uložit."
   },
@@ -11647,36 +11155,8 @@
     "translation": "Nelze načíst členy kanálu pro sjednocení rolí."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Plugin {{.PluginID}} se pokusil změnit typ kanálu prostřednictvím ChannelWillBeUpdated; změny typu musí procházet vyhrazenou cestou pro změnu typu"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Aktualizace kanálu byla odmítnuta pluginem: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "U kanálů typu Space nelze přes tento koncový bod měnit soukromí."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "ID kanálu není platným identifikátorem kanálu."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Ochranu kanálu nelze zaregistrovat."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "K registraci ochrany kanálu je vyžadováno ID kanálu."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Registraci ochrany kanálu nelze zrušit."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Ke zrušení registrace ochrany kanálu je vyžadováno ID kanálu."
   },
   {
     "id": "app.command.validatecommandtriggeruniqueness.internal_error",
@@ -12177,10 +11657,6 @@
     "translation": "Nepodařilo se uložit nastavení auditního protokolování doručení příspěvků do databáze."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Koncept byl odmítnut pluginem: {{.Reason}}"
-  },
-  {
     "id": "app.export.channel_requires_team.error",
     "translation": "Při zadání názvu kanálu je nutné zadat také název týmu."
   },
@@ -12417,10 +11893,6 @@
     "translation": "Nepodařilo se sloučit výraz zásady s uloženými maskovanými hodnotami."
   },
   {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Nepodařilo se obnovit operátory pořadí ve výrazu zásady."
-  },
-  {
     "id": "app.pap.save_policy.forbidden",
     "translation": "Nemáte oprávnění provést tuto změnu zásady."
   },
@@ -12529,18 +12001,6 @@
     "translation": "Nepodařilo se vyhodnotit zásadu oprávnění."
   },
   {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Tento plugin vyžaduje doplněk {{.AddOn}}, který vaše licence nezahrnuje."
-  },
-  {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Operace byla odmítnuta: volání hooku strážícího pluginu {{.PluginID}} selhalo"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Operace byla odmítnuta: požadovaný plugin není aktivní"
-  },
-  {
     "id": "app.post.get_author_ids_for_channel.app_error",
     "translation": "Nelze získat ID autorů příspěvků pro kanál."
   },
@@ -12575,22 +12035,6 @@
   {
     "id": "app.post.property_values.value_bound_exceeded.app_error",
     "translation": "Počet hodnot atributů u těchto příspěvků překračuje podporovaný limit."
-  },
-  {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Volání agenta AI se nezdařilo."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Prázdná odpověď od AI."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Neplatná akce přepsání."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Nepodařilo se zpracovat odpověď AI na přepsání."
   },
   {
     "id": "app.post_priority.delete_for_post.app_error",
@@ -12949,86 +12393,6 @@
     "translation": "Nelze získat ID autorů reakcí pro kanál."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Zásady vaší organizace vyžadují mezi rekapitulacemi odstup {{.CooldownMinutes}} min. Další rekapitulaci můžete vytvořit za {{.RetryAfterMinutes}} min."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Nepodařilo se ověřit stav čekací doby."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Nepodařilo se smazat rekapitulaci."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Nepodařilo se smazat kanály rekapitulace."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Nepodařilo se načíst rekapitulaci."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Nepodařilo se načíst kanál."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Nepodařilo se načíst kanály rekapitulace."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Nepodařilo se ověřit limity rekapitulací."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Nepodařilo se načíst čas posledního zobrazení."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Nepodařilo se načíst tým."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Nepodařilo se načíst rekapitulace."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Nepodařilo se označit rekapitulaci jako přečtenou."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Nepodařilo se označit rekapitulace jako zobrazené."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Zásady vaší organizace omezují rekapitulace na {{.Limit}} kanálů. Požadovali jste {{.Requested}} kanálů."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Zásady vaší organizace vám povolují nejvýše {{.Limit}} rekapitulací denně. Zkuste to prosím znovu zítra."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "K rekapitulaci nemáte oprávnění."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Nepodařilo se uložit rekapitulaci."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Nepodařilo se uložit kanál rekapitulace."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Nepodařilo se ověřit využití příspěvků v rekapitulacích."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Nepodařilo se aktualizovat rekapitulaci."
-  },
-  {
     "id": "app.reveal_post.cannot_reveal_own_post.app_error",
     "translation": "Nemůžete odhalit svůj vlastní příspěvek se zničením po přečtení."
   },
@@ -13075,66 +12439,6 @@
   {
     "id": "app.scheduled_post.recurring_disabled.app_error",
     "translation": "Opakované naplánované příspěvky jsou na tomto serveru zakázány."
-  },
-  {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Naplánovaný příspěvek byl odmítnut pluginem: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Aktualizace naplánovaného příspěvku byla odmítnuta pluginem: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Nelze vypočítat další spuštění naplánované rekapitulace."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Nelze vytvořit naplánovanou rekapitulaci."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Nelze smazat naplánovanou rekapitulaci."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Nelze načíst naplánovanou rekapitulaci."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Nelze načíst nepřečtené kanály pro naplánovanou rekapitulaci."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Nelze načíst naplánované rekapitulace."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Zásady vaší organizace omezují rekapitulace na {{.Limit}} kanálů. Požadovali jste {{.Requested}} kanálů."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Zásady vaší organizace vám povolují nejvýše {{.Limit}} naplánovaných rekapitulací. Před vytvořením nové prosím některou existující naplánovanou rekapitulaci smažte."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Naplánovaná rekapitulace musí obsahovat alespoň jeden kanál."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Nelze pozastavit naplánovanou rekapitulaci."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Nelze obnovit naplánovanou rekapitulaci."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Nelze uložit rekapitulaci pro naplánovanou rekapitulaci."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Nelze aktualizovat naplánovanou rekapitulaci."
   },
   {
     "id": "app.session.revoke_other_sessions.empty_device_id.app_error",
@@ -13201,20 +12505,8 @@
     "translation": "Nepodařilo se ověřit pravidla zásady."
   },
   {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Přidání člena týmu bylo odmítnuto pluginem: {{.Reason}}"
-  },
-  {
     "id": "app.thread.get_follower_ids_for_channel.app_error",
     "translation": "Nelze získat ID sledujících vláken pro kanál."
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Zpráva je povinná"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "ID uživatele je povinné"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -13609,10 +12901,6 @@
     "translation": "Pravidla s akcemi oprávnění jsou povolena pouze u zásad kanálů."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Neplatná zásada řízení přístupu: typ není platným typem prostředku pluginu."
-  },
-  {
     "id": "model.access_policy.is_valid.roles.app_error",
     "translation": "Zásady oprávnění musí být uplatněny na právě jednu roli."
   },
@@ -13827,34 +13115,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Neplatný interval úlohy synchronizace řízení přístupu. Musí být alespoň 60 sekund."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Neplatný počet minut čekací doby mezi rekapitulacemi AI. Musí být větší nebo roven 0."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Neplatný maximální počet kanálů na rekapitulaci AI. Musí být větší nebo roven 1, nebo -1 pro neomezený počet."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Neplatný maximální počet příspěvků pro rekapitulace AI za den. Musí být větší nebo roven 1, nebo -1 pro neomezený počet."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Neplatný maximální počet příspěvků na rekapitulaci AI. Musí být větší nebo roven 1, nebo -1 pro neomezený počet."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Neplatný maximální počet rekapitulací AI za den. Musí být větší nebo roven 1, nebo -1 pro neomezený počet."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Neplatný maximální počet naplánovaných rekapitulací AI. Musí být větší nebo roven 1, nebo -1 pro neomezený počet."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Neplatný maximální počet tokenů na rekapitulaci AI. Musí být větší nebo roven 1, nebo -1 pro neomezený počet."
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
@@ -14281,74 +13541,6 @@
     "translation": "Neplatný typ opakování naplánovaného příspěvku."
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Neplatné dny v týdnu naplánované rekapitulace."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Pro naplánovanou rekapitulaci nebyl nalezen žádný platný den."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Neplatný formát času naplánované rekapitulace."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Neplatné časové pásmo naplánované rekapitulace."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Naplánovaná rekapitulace musí mít ID agenta."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Neplatné ID kanálu naplánované rekapitulace."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Při použití konkrétních kanálů musí naplánovaná rekapitulace obsahovat alespoň jeden kanál."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Neplatný režim výběru kanálů naplánované rekapitulace."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "Vlastní pokyny naplánované rekapitulace překračují maximální délku."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Neplatné dny v týdnu naplánované rekapitulace."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Naplánovaná rekapitulace musí mít ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Neplatná denní doba naplánované rekapitulace."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Neplatné časové období naplánované rekapitulace."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Neplatné časové pásmo naplánované rekapitulace."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Název naplánované rekapitulace nesmí být prázdný."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Název naplánované rekapitulace překračuje maximální délku."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Naplánovaná rekapitulace musí mít ID uživatele."
-  },
-  {
     "id": "model.translation.is_valid.lang.app_error",
     "translation": "Neplatný kód jazyka. Použijte standardní kód ISO, například 'en', 'ja' nebo 'fr'."
   },
@@ -14459,14 +13651,6 @@
   {
     "id": "model.view.is_valid.update_at.app_error",
     "translation": "Neplatný čas aktualizace pohledu."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Neplatná hodnota mm_blocks_actions v aktualizaci příspěvku pluginem."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "U kanálů typu space nelze nastavit vlastnosti oznámení."
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14595,10 +13779,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Podrobnosti licence nejsou dostupné."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Seznam pluginů není dostupný."
   },
   {
     "id": "health.reason.rule_panicked",

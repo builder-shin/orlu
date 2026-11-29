@@ -940,10 +940,6 @@
     "translation": "Trūksta Azure Blob Storage nustatymo arba jis netinkamas."
   },
   {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Tilto testavimo pagalbinė priemonė išjungta."
-  },
-  {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
     "translation": "Nepavyko sudaryti naudotojo prieigos kontrolės subjekto."
   },
@@ -1372,18 +1368,6 @@
   {
     "id": "api.command_logout.name",
     "translation": "atsijungti"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "Atverti Marketplace"
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "marketplace"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "Komanda marketplace jūsų įrenginyje nepalaikoma."
   },
   {
     "id": "api.command_me.desc",
@@ -2371,20 +2355,12 @@
     "translation": "Klaida bandant iš saugyklos gauti pirmojo administratoriaus sąrankos užbaigimo būseną."
   },
   {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Klaida bandant iš saugyklos gauti pirmojo administratoriaus apsilankymo Marketplace būseną."
-  },
-  {
     "id": "api.error_no_organization_name_provided_for_self_hosted_onboarding",
     "translation": "Klaida: savarankiškai talpinamo serverio pradiniam supažindinimui nenurodytas organizacijos pavadinimas."
   },
   {
     "id": "api.error_set_first_admin_complete_setup",
     "translation": "Klaida bandant saugykloje išsaugoti pirmojo administratoriaus sąrankos užbaigimo būseną."
-  },
-  {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Klaida bandant saugykloje išsaugoti pirmojo administratoriaus apsilankymo Marketplace būseną."
   },
   {
     "id": "api.export.export_not_found.app_error",
@@ -2423,16 +2399,8 @@
     "translation": "Nurodytas nesutampantis pažymėto pranešimo ID."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Baigėsi papildinio kablio laukimo laikas"
-  },
-  {
     "id": "api.file.get_file.public_invalid.app_error",
     "translation": "Viešoji nuoroda atrodo netinkama."
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Papildinys atmetė failo atsisiuntimą"
   },
   {
     "id": "api.file.get_file_info.app_error",
@@ -2443,20 +2411,8 @@
     "translation": "Failas neturi peržiūros paveikslėlio."
   },
   {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Papildinys atmetė failo peržiūros atsisiuntimą"
-  },
-  {
     "id": "api.file.get_file_thumbnail.no_thumbnail.app_error",
     "translation": "Failas neturi miniatiūros."
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Papildinys atmetė failo miniatiūros atsisiuntimą"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Papildinys atmetė viešojo failo atsisiuntimą"
   },
   {
     "id": "api.file.get_public_link.disabled.app_error",
@@ -2933,38 +2889,6 @@
   {
     "id": "api.payload.parse.error",
     "translation": "Analizuojant užklausos turinį įvyko klaida."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Tikrinant papildinių katalogo konfigūraciją įvyko klaida."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Nepavyko įdiegti papildinio: PluginSettings.Directory konfliktuoja su ImportSettings.Directory."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "Atsisiunčiant papildinį įvyko klaida."
-  },
-  {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "multipart/form užklausoje failų masyvas tuščias."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Nepavyko atverti failo multipart/form užklausoje."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Įkelto papildinio dydis viršija ribą. Šią ribą galima pakeisti Sistemos konsolėje: Failų saugykla > Didžiausias failo dydis"
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "multipart/form užklausoje trūksta failo."
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Nepavyko patikrinti papildinio parašo."
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -3513,14 +3437,6 @@
     "translation": "Negalite išsaugoti reakcijos kito naudotojo vardu."
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Ši funkcija neįjungta."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Neturite leidimo pasiekti šios santraukos."
-  },
-  {
     "id": "api.remote_cluster.accept_invitation_error",
     "translation": "Nepavyko priimti nuotolinio klasterio kvietimo"
   },
@@ -3593,10 +3509,6 @@
     "translation": "Saugus ryšys su tokiu pačiu URL jau egzistuoja."
   },
   {
-    "id": "api.restricted_system_admin",
-    "translation": "Šis veiksmas apribotam sistemos administratoriui draudžiamas."
-  },
-  {
     "id": "api.roles.get_multiple_by_name_too_many.request_error",
     "translation": "Nepavyko gauti tiek vaidmenų pagal pavadinimą. Vienu metu galima užklausti ne daugiau kaip {{.MaxNames}} vaidmenų."
   },
@@ -3619,10 +3531,6 @@
   {
     "id": "api.scheduled_posts.license_error",
     "translation": "Suplanuotų pranešimų funkcijai reikia licencijos"
-  },
-  {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Neturite leidimo pasiekti šios suplanuotos santraukos."
   },
   {
     "id": "api.scheme.create_scheme.license.error",
@@ -3679,22 +3587,6 @@
   {
     "id": "api.server.start_server.starting.critical",
     "translation": "Klaida paleidžiant serverį, klaida: %v"
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "Laukas FileInfo.CreatorId yra privalomas."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Failo duomenys yra privalomi."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo yra privalomas."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "Laukas FileInfo.Name yra privalomas."
   },
   {
     "id": "api.shared_channel.get_shared_channel_remotes_error",
@@ -4565,14 +4457,6 @@
     "translation": "orlu nepavyko atnaujinti į Enterprise Edition. Nepavyko patikrinti atsisiųsto dvejetainio failo skaitmeninio parašo."
   },
   {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "Tikrinant importo katalogo konfigūraciją įvyko klaida."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Nepavyksta sukurti importo įkėlimo: ImportSettings.Directory konfliktuoja su PluginSettings.Directory."
-  },
-  {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
     "translation": "Nepavyko įkelti failo. Įkėlimo kanalas nebendrinamas su nuotoliniu serveriu."
   },
@@ -4647,10 +4531,6 @@
   {
     "id": "api.user.authorize_oauth_user.response.app_error",
     "translation": "Iš OAuth paslaugų teikėjo gautas netinkamas atsakymas."
-  },
-  {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "OnSamlLogin kablyje įvyko klaida. Kreipkitės į sistemos administratorių."
   },
   {
     "id": "api.user.authorize_oauth_user.saml_response_too_long.app_error",
@@ -5349,10 +5229,6 @@
     "translation": "Serveris užimtas, nekritinės paslaugos laikinai nepasiekiamos."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Nepavyko išanalizuoti užklausos"
-  },
-  {
     "id": "app.access_control.build_subject.get_subject.app_error",
     "translation": "Nepavyko gauti prieigos kontrolės subjekto."
   },
@@ -5371,38 +5247,6 @@
   {
     "id": "app.access_control.insufficient_permissions",
     "translation": "Neturite leidimo valdyti šios prieigos kontrolės politikos."
-  },
-  {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Nepavyko įvertinti šio ištekliaus prieigos kontrolės."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "Veikiantis naudotojas netinkamas arba neegzistuoja."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "Veiksmas nėra tinkamas prieigos kontrolės veiksmas."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Prieigos kontrolės API pateiktas netinkamas identifikatorius."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Ištekliaus tipas nėra tinkamas papildinio prieigos kontrolės ištekliaus tipas."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Prieigos kontrolės politika nerasta."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "Iškviečiantis papildinys nėra šio ištekliaus tipo savininkas."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Su šiuo ID jau egzistuoja kito tipo prieigos kontrolės politika."
   },
   {
     "id": "app.access_control_decision.subject_mismatch.app_error",
@@ -5459,34 +5303,6 @@
   {
     "id": "app.admin.test_site_url.failure",
     "translation": "Tai nėra galiojantis veikiantis URL"
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Nepavyko gauti agentų."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Tilto iškvietimas nepavyko."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Nepavyko gauti LLM paslaugų."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Tilto iškvietimas nepavyko."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "DI agento iškvietimas nepavyko."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Nepavyko išanalizuoti DI apibendrinimo atsakymo."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Netinkama DI tilto testavimo pagalbinės priemonės konfigūracija."
   },
   {
     "id": "app.analytics.getanalytics.internal_error",
@@ -5575,10 +5391,6 @@
   {
     "id": "app.channel.add_member.deleted_user.app_error",
     "translation": "Nepavyksta pridėti naudotojo kaip kanalo nario."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Papildinys atmetė kanalo nario pridėjimą: {{.Reason}}"
   },
   {
     "id": "app.channel.analytics_type_count.app_error",
@@ -5679,10 +5491,6 @@
   {
     "id": "app.channel.delete.app_error",
     "translation": "Nepavyksta ištrinti kanalo."
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Papildinys atmetė kanalo archyvavimą: {{.Reason}}"
   },
   {
     "id": "app.channel.get.app_error",
@@ -5945,10 +5753,6 @@
     "translation": "Nepavyksta atkurti kanalo."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Papildinys atmetė kanalo atkūrimą: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Nepavyksta išsaugoti kanalo nario."
   },
@@ -5993,14 +5797,6 @@
     "translation": "Nepavyksta atnaujinti kanalo."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Papildinys {{.PluginID}} bandė pakeisti kanalo tipą per ChannelWillBeUpdated; tipo pakeitimai turi būti atliekami per tam skirtą tipo keitimo kelią"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Papildinys atmetė kanalo atnaujinimą: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Space tipo kanalų privatumo negalima keisti per šį galinį tašką."
   },
@@ -6023,26 +5819,6 @@
   {
     "id": "app.channel.user_belongs_to_channels.app_error",
     "translation": "Nepavyksta nustatyti, ar naudotojas priklauso kanalų sąrašui."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "Kanalo ID nėra tinkamas kanalo identifikatorius."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Nepavyksta užregistruoti kanalo apsaugos."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "Norint užregistruoti kanalo apsaugą, reikalingas kanalo ID."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Nepavyksta išregistruoti kanalo apsaugos."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Norint išregistruoti kanalo apsaugą, reikalingas kanalo ID."
   },
   {
     "id": "app.channel_member_history.log_join_event.internal_error",
@@ -6735,10 +6511,6 @@
     "translation": "Nepavyksta išsaugoti juodraščio."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Papildinys atmetė juodraštį: {{.Reason}}"
-  },
-  {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "Nepavyksta ištrinti naudotojo juodraščių."
   },
@@ -6947,16 +6719,8 @@
     "translation": "Gaunant suplanuotus pranešimus įvyko klaida."
   },
   {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Nepavyksta sukurti grupių sinchronizuojamų narysčių."
-  },
-  {
     "id": "app.group.crud_permission",
     "translation": "Nepavyksta atlikti operacijos šio šaltinio tipo grupei."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Nepavyksta ištrinti netinkamų grupių sinchronizuojamų narysčių."
   },
   {
     "id": "app.group.group_syncable_already_deleted",
@@ -6965,10 +6729,6 @@
   {
     "id": "app.group.id.app_error",
     "translation": "netinkama grupės id savybė."
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "Reikalinga LDAP licencija."
   },
   {
     "id": "app.group.no_rows",
@@ -8043,10 +7803,6 @@
     "translation": "Nepavyko ištrinti prieigos kontrolės politikos."
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Nepavyksta ištrinti prieigos kontrolės politikos."
-  },
-  {
     "id": "app.pap.delete_policy.masked_values",
     "translation": "Negalite ištrinti šios politikos, nes joje yra atributų reikšmių, kurių neturite leidimo peržiūrėti."
   },
@@ -8137,10 +7893,6 @@
   {
     "id": "app.pap.query_expression.app_error",
     "translation": "Nepavyko atlikti užklausos pagal išraišką."
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Nepavyko atkurti rango operatorių politikos išraiškoje."
   },
   {
     "id": "app.pap.save_policy.app_error",
@@ -8265,210 +8017,6 @@
   {
     "id": "app.pdp.access_evaluation.permission_policy.app_error",
     "translation": "Nepavyko įvertinti leidimų politikos."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Šiam papildiniui reikia priedo {{.AddOn}}, kurio jūsų licencija neapima."
-  },
-  {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "Kai naudojamas ReadOnlyConfig ir įjungtas klasterizavimas, papildinių konfigūraciją config.json faile reikia atnaujinti rankiniu būdu."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Klaida išsaugant papildinio būseną konfigūracijoje."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Nepavyksta išaktyvinti papildinio."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "Trinant viešąjį raktą įvyko klaida."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Papildiniai išjungti. Išsamesnės informacijos ieškokite žurnaluose."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Išpakuojant papildinio paketą įvyko klaida."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Įvyko failų sistemos klaida."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Nepavyksta gauti papildinių būsenų iš klasterio."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Nepavyksta gauti aktyvių papildinių."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "Gaunant viešąjį raktą iš saugyklos įvyko klaida."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Nepavyksta gauti papildinių būsenų."
-  },
-  {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Operacija atmesta: papildinio {{.PluginID}} kablio iškvietimas nepavyko"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Operacija atmesta: reikalingas papildinys neaktyvus"
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Nepavyksta įdiegti papildinio."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Nepavyksta įdiegti papildinio. Papildinys su tokiu pačiu ID jau įdiegtas."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Nepavyksta įdiegti papildinio. Papildinys su tokiu pačiu ID jau įdiegtas ir jo nepavyko pašalinti."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Nepavyko įdiegti Marketplace papildinio."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "Papildinio ID turi būti ne trumpesnis kaip {{.Min}} ir ne ilgesnis kaip {{.Max}} simbolių bei atitikti {{.Regex}}."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Nepavyko išanalizuoti papildinio versijos."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Nepavyksta rasti išpakuoto papildinio manifesto."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Nepavyko sukurti Marketplace kliento."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Nepavyko gauti papildinių iš Marketplace serverio."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Marketplace išjungtas. Išsamesnės informacijos ieškokite žurnaluose."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Nepavyko dekoduoti Marketplace papildinio užklausos."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Nepavyko rasti prašomo Marketplace papildinio."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Nepavyko rasti prašomo Marketplace papildinio parašo."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Nepavyko serializuoti Marketplace papildinių."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Negalima keisti SAML failų."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Nepavyksta perkelti papildinio iš laikinojo katalogo į galutinę vietą. Tokį patį katalogo pavadinimą gali naudoti kitas papildinys."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Papildinys neįdiegtas."
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Nepavyko iš naujo prijungti papildinio"
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Nepavyksta ištrinti papildinio."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Nepavyksta pašalinti papildinio paketo iš failų saugyklos."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Nepavyksta iš naujo paleisti papildinio po atnaujinimo."
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Nepavyksta grąžinti skaitymo pozicijos į papildinio paketo pradžią."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Nepavyksta dekoduoti base64 parašo."
-  },
-  {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Papildinio {{.Id}} diegimas praleidžiamas, nes įdiegta versija yra tokia pati arba naujesnė."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Nepavyksta išsaugoti papildinio sukonfigūruotoje failų saugykloje."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Nepavyksta išsaugoti papildinio parašo sukonfigūruotoje failų saugykloje."
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Nepavyko išanalizuoti SiteURL pokelio"
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Klaida skaitant failus iš papildinių aplanko failų saugykloje."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Klaida skaitant vietinį papildinių aplanką."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Papildiniai ir (arba) papildinių įkėlimas išjungti."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Nepavyksta sugeneruoti papildinio žiniatinklio programos paketo."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Skaitant failą įvyko klaida."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Išsaugant failą įvyko klaida."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Nepavyko ištrinti papildinio rakto ir reikšmės įrašo."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Nepavyko gauti papildinio rakto ir reikšmės įrašo."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Nepavyksta gauti visų papildinio raktų sąrašo."
-  },
-  {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Nepavyko išsaugoti arba atnaujinti papildinio rakto ir reikšmės įrašo."
   },
   {
     "id": "app.post.analytics_posts_count.app_error",
@@ -8639,22 +8187,6 @@
     "translation": "Pateiktas pranešimo istorijos ID neatitinka pranešimo istorijos įrašo."
   },
   {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Nepavyko iškviesti DI agento."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Tuščias DI atsakymas."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Netinkamas perrašymo veiksmas."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Nepavyko išanalizuoti DI perrašymo atsakymo."
-  },
-  {
     "id": "app.post.save.app_error",
     "translation": "Nepavyksta išsaugoti pranešimo."
   },
@@ -8725,10 +8257,6 @@
   {
     "id": "app.preference.save.updating.app_error",
     "translation": "Atnaujinant nuostatas įvyko klaida."
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Nepavyko išanalizuoti iš anksto supakuoto papildinio versijos."
   },
   {
     "id": "app.property.access_denied.app_error",
@@ -9099,86 +8627,6 @@
     "translation": "Pasiektas šio pranešimo reakcijų limitas."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Pagal jūsų organizacijos politiką tarp santraukų turi praeiti {{.CooldownMinutes}} min. Kitą santrauką galėsite sukurti po {{.RetryAfterMinutes}} min."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Nepavyko patikrinti laukimo laikotarpio būsenos."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Nepavyko ištrinti santraukos."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Nepavyko ištrinti santraukos kanalų."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Nepavyko gauti santraukos."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Nepavyko gauti kanalo."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Nepavyko gauti santraukos kanalų."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Nepavyko patikrinti santraukų limitų."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Nepavyko gauti paskutinės peržiūros laiko žymos."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Nepavyko gauti komandos."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Nepavyko gauti santraukų."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Nepavyko pažymėti santraukos kaip perskaitytos."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Nepavyko pažymėti santraukų kaip peržiūrėtų."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Pagal jūsų organizacijos politiką santraukoje gali būti ne daugiau kaip {{.Limit}} kanalų. Jūsų užklaustų kanalų skaičius: {{.Requested}}."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Pagal jūsų organizacijos politiką per dieną galite sukurti ne daugiau kaip {{.Limit}} santraukų. Bandykite dar kartą rytoj."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Neturite leidimo pasiekti santraukos."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Nepavyko išsaugoti santraukos."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Nepavyko išsaugoti santraukos kanalo."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Nepavyko patikrinti santraukų pranešimų naudojimo."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Nepavyko atnaujinti santraukos."
-  },
-  {
     "id": "app.recover.delete.app_error",
     "translation": "Nepavyksta ištrinti rakto."
   },
@@ -9319,10 +8767,6 @@
     "translation": "Išsaugant konfigūraciją įvyko klaida."
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Vykdant papildinio kablį išsaugant konfigūraciją įvyko klaida."
-  },
-  {
     "id": "app.save_csv_chunk.write_error",
     "translation": "Nepavyko įrašyti CSV dalies."
   },
@@ -9413,68 +8857,8 @@
     "translation": "Pasikartojantys suplanuoti pranešimai šiame serveryje išjungti."
   },
   {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Papildinys atmetė suplanuotą pranešimą: {{.Reason}}"
-  },
-  {
     "id": "app.scheduled_post.unknown_channel",
     "translation": "Nežinomas kanalas"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Papildinys atmetė suplanuoto pranešimo atnaujinimą: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Nepavyksta apskaičiuoti kito suplanuotos santraukos vykdymo laiko."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Nepavyksta sukurti suplanuotos santraukos."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Nepavyksta ištrinti suplanuotos santraukos."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Nepavyksta gauti suplanuotos santraukos."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Nepavyksta gauti suplanuotos santraukos neskaitytų kanalų."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Nepavyksta gauti suplanuotų santraukų."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Pagal jūsų organizacijos politiką santraukoje gali būti ne daugiau kaip {{.Limit}} kanalų. Jūsų užklaustų kanalų skaičius: {{.Requested}}."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Pagal jūsų organizacijos politiką galite turėti ne daugiau kaip {{.Limit}} suplanuotų santraukų. Prieš kurdami naują, ištrinkite esamą suplanuotą santrauką."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Suplanuotoje santraukoje turi būti bent vienas kanalas."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Nepavyksta pristabdyti suplanuotos santraukos."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Nepavyksta tęsti suplanuotos santraukos."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Nepavyksta išsaugoti suplanuotos santraukos sugeneruotos santraukos."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Nepavyksta atnaujinti suplanuotos santraukos."
   },
   {
     "id": "app.scheme.delete.app_error",
@@ -9511,10 +8895,6 @@
   {
     "id": "app.session.analytics_session_count.app_error",
     "translation": "Nepavyksta suskaičiuoti seansų."
-  },
-  {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Nepavyksta pratęsti seanso trukmės"
   },
   {
     "id": "app.session.get.app_error",
@@ -9773,10 +9153,6 @@
     "translation": "Ši komanda pasiekė didžiausią leidžiamą paskyrų skaičių. Kreipkitės į sistemos administratorių, kad padidintų limitą."
   },
   {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Papildinys atmetė komandos nario pridėjimą: {{.Reason}}"
-  },
-  {
     "id": "app.team.join_user_to_team.save_member.app_error",
     "translation": "Nepavyksta sukurti naujos komandos narystės"
   },
@@ -9881,14 +9257,6 @@
     "translation": "Nepavyksta pažymėti visų gijų kaip perskaitytų pagal kanalą"
   },
   {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Pranešimo tekstas privalomas"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "Naudotojo ID privalomas"
-  },
-  {
     "id": "app.update_error",
     "translation": "atnaujinimo klaida"
   },
@@ -9939,14 +9307,6 @@
   {
     "id": "app.upload.get_for_user.app_error",
     "translation": "Nepavyko gauti naudotojo įkėlimų."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Nepavyko perkelti failo."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Nepavyksta įkelti failo {{.Filename}}. Papildinys atmetė: {{.Reason}}"
   },
   {
     "id": "app.upload.upload_data.concurrent.app_error",
@@ -11533,10 +10893,6 @@
     "translation": "Netinkamas politikos pavadinimas."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Netinkama prieigos kontrolės politika: tipas nėra tinkamas papildinio ištekliaus tipas."
-  },
-  {
     "id": "model.access_policy.is_valid.revision.app_error",
     "translation": "Netinkama politikos versija."
   },
@@ -12021,10 +11377,6 @@
     "translation": "Netinkamas metodas."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Netinkamas papildinio ID."
-  },
-  {
     "id": "model.command.is_valid.team_id.app_error",
     "translation": "Netinkamas komandos ID."
   },
@@ -12123,34 +11475,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Netinkamas prieigos kontrolės sinchronizavimo užduoties intervalas. Turi būti bent 60 sekundžių."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Netinkamas DI santraukų laukimo laikotarpis minutėmis. Turi būti didesnis arba lygus 0."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Netinkamas didžiausias kanalų skaičius vienoje DI santraukoje. Turi būti didesnis arba lygus 1 arba -1 (neribota)."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Netinkamas didžiausias DI santraukų apdorojamų pranešimų skaičius per dieną. Turi būti didesnis arba lygus 1 arba -1 (neribota)."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Netinkamas didžiausias pranešimų skaičius vienoje DI santraukoje. Turi būti didesnis arba lygus 1 arba -1 (neribota)."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Netinkamas didžiausias DI santraukų skaičius per dieną. Turi būti didesnis arba lygus 1 arba -1 (neribota)."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Netinkamas didžiausias suplanuotų DI santraukų skaičius. Turi būti didesnis arba lygus 1 arba -1 (neribota)."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Netinkamas didžiausias žetonų skaičius vienoje DI santraukoje. Turi būti didesnis arba lygus 1 arba -1 (neribota)."
   },
   {
     "id": "model.config.is_valid.allow_cookies_for_subdomains.app_error",
@@ -13473,30 +12797,6 @@
     "translation": "Atnaujinimo laikas (UpdateAt) turi būti tinkama laiko reikšmė."
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "Bandant vykdyti šią komandą įvyko klaida."
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "Komanda /{{.Command}} sutrikdė papildinio {{.PluginId}} darbą. Kreipkitės į sistemos administratorių"
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Komandos /{{.Command}} papildinys neveikia. Kreipkitės į sistemos administratorių"
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Netinkamas raktas: jį turi sudaryti daugiau nei {{.Min}} ir ne daugiau kaip {{.Max}} simbolių."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Netinkamas papildinio ID: jį turi sudaryti daugiau nei {{.Min}} ir ne daugiau kaip {{.Max}} simbolių."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Netinkama senoji reikšmė: ji neturi būti nustatyta, kai operacija nėra atominė."
-  },
-  {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "Kanale {{.ChannelName}} kanalo pranešimai išjungti. Paminėjimas {{.Mention}} nesukėlė jokių pranešimų."
   },
@@ -13703,74 +13003,6 @@
   {
     "id": "model.scheduled_post.is_valid.scheduled_at.app_error",
     "translation": "Netinkamas suplanuoto išsiuntimo laikas."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Netinkamos suplanuotos santraukos savaitės dienos."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Suplanuotai santraukai nerasta tinkamos dienos."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Netinkamas suplanuotos santraukos laiko formatas."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Netinkama suplanuotos santraukos laiko juosta."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Suplanuota santrauka turi turėti agento ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Netinkamas suplanuotos santraukos kanalo ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Kai naudojami konkretūs kanalai, suplanuota santrauka turi apimti bent vieną kanalą."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Netinkamas suplanuotos santraukos kanalų režimas."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "Suplanuotos santraukos tinkintos instrukcijos viršija didžiausią leidžiamą ilgį."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Netinkamos suplanuotos santraukos savaitės dienos."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Suplanuota santrauka turi turėti ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Netinkamas suplanuotos santraukos paros laikas."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Netinkamas suplanuotos santraukos laikotarpis."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Netinkama suplanuotos santraukos laiko juosta."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Suplanuotos santraukos pavadinimas negali būti tuščias."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Suplanuotos santraukos pavadinimas viršija didžiausią leidžiamą ilgį."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Suplanuota santrauka turi turėti naudotojo ID."
   },
   {
     "id": "model.scheme.is_valid.app_error",
@@ -14201,54 +13433,6 @@
     "translation": "GitLab paslaugų teikimo sąlygos atnaujintos. Apsilankykite {{.URL}}, sutikite su jomis ir tada dar kartą bandykite prisijungti prie orlu."
   },
   {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Nepavyko gauti naudotojų: netinkami rikiavimo kriterijai."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Netinkami mm_blocks_actions papildinio pranešimo atnaujinime."
-  },
-  {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Nepavyko nustatyti naudotojo būsenos. Nežinoma naudotojo būsena."
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Roboto naudotojas negali kurti roboto naudotojo."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Pranešimų savybių (notify props) negalima nustatyti „space“ tipo kanalams."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Viešosios nuorodos išjungtos."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Nepavyko gauti viešosios failo nuorodos. Failas turi būti pridėtas prie pranešimo, kurį galima perskaityti."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Trūksta HTML turinio."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Trūksta el. laiško temos."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Trūksta gavėjo (TO) adreso."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Trūksta manifesto"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Trūksta papildinio pakartotinio prijungimo konfigūracijos"
-  },
-  {
     "id": "shared_channel.system_message.no_longer_shared",
     "translation": "Šis kanalas nebebendrinamas su {{.WorkspaceName}}."
   },
@@ -14591,10 +13775,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Licencijos informacija nepasiekiama."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Papildinių sąrašas nepasiekiamas."
   },
   {
     "id": "health.reason.rule_panicked",

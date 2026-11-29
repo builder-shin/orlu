@@ -19,7 +19,6 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
 	"github.com/mattermost/mattermost/server/v8/channels/store"
@@ -29,6 +28,7 @@ import (
 	eMocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
 	"github.com/mattermost/mattermost/server/v8/platform/services/imageproxy"
 	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine/mocks"
+	"github.com/stretchr/testify/mock"
 )
 
 func enableBoRFeature(th *TestHelper) {
@@ -72,134 +72,6 @@ func TestCreatePostDeduplicate(t *testing.T) {
 		require.Nil(t, err)
 		require.Equal(t, post.Id, duplicatePost.Id, "should have returned previously created post id")
 		require.Equal(t, "message", duplicatePost.Message)
-	})
-
-	t.Run("post rejected by plugin leaves cache ready for non-deduplicated try", func(t *testing.T) {
-		setupPluginAPITest(t, `
-			package main
-
-			import (
-				"github.com/mattermost/mattermost/server/public/plugin"
-				"github.com/mattermost/mattermost/server/public/model"
-			)
-
-			type MyPlugin struct {
-				plugin.MattermostPlugin
-				allow bool
-			}
-
-			func (p *MyPlugin) MessageWillBePosted(c *plugin.Context, post *model.Post) (*model.Post, string) {
-				if !p.allow {
-					p.allow = true
-					return nil, "rejected"
-				}
-
-				return nil, ""
-			}
-
-			func main() {
-				plugin.ClientMain(&MyPlugin{})
-			}
-		`, `{"id": "testrejectfirstpost", "server": {"executable": "backend.exe"}}`, "testrejectfirstpost", th.App, th.Context)
-
-		session := &model.Session{
-			UserId: th.BasicUser.Id,
-		}
-		session, err := th.App.CreateSession(th.Context, session)
-		require.Nil(t, err)
-
-		pendingPostId := makePendingPostId(th.BasicUser)
-
-		post, _, err := th.App.CreatePostAsUser(th.Context.WithSession(session), &model.Post{
-			UserId:        th.BasicUser.Id,
-			ChannelId:     th.BasicChannel.Id,
-			Message:       "message",
-			PendingPostId: pendingPostId,
-		}, session.Id, true)
-		require.NotNil(t, err)
-		require.Equal(t, "Post rejected by plugin. rejected", err.Id)
-		require.Nil(t, post)
-
-		duplicatePost, _, err := th.App.CreatePostAsUser(th.Context.WithSession(session), &model.Post{
-			UserId:        th.BasicUser.Id,
-			ChannelId:     th.BasicChannel.Id,
-			Message:       "message",
-			PendingPostId: pendingPostId,
-		}, session.Id, true)
-		require.Nil(t, err)
-		require.Equal(t, "message", duplicatePost.Message)
-	})
-
-	t.Run("slow posting after cache entry blocks duplicate request", func(t *testing.T) {
-		setupPluginAPITest(t, `
-			package main
-
-			import (
-				"github.com/mattermost/mattermost/server/public/plugin"
-				"github.com/mattermost/mattermost/server/public/model"
-				"time"
-			)
-
-			type MyPlugin struct {
-				plugin.MattermostPlugin
-				instant bool
-			}
-
-			func (p *MyPlugin) MessageWillBePosted(c *plugin.Context, post *model.Post) (*model.Post, string) {
-				if !p.instant {
-					p.instant = true
-					time.Sleep(3 * time.Second)
-				}
-
-				return nil, ""
-			}
-
-			func main() {
-				plugin.ClientMain(&MyPlugin{})
-			}
-		`, `{"id": "testdelayfirstpost", "server": {"executable": "backend.exe"}}`, "testdelayfirstpost", th.App, th.Context)
-
-		session := &model.Session{
-			UserId: th.BasicUser.Id,
-		}
-		session, err := th.App.CreateSession(th.Context, session)
-		require.Nil(t, err)
-
-		var post *model.Post
-		pendingPostId := makePendingPostId(th.BasicUser)
-
-		wg := sync.WaitGroup{}
-
-		// Launch a goroutine to make the first CreatePost call that will get delayed
-		// by the plugin above.
-		wg.Go(func() {
-			var appErr *model.AppError
-			post, _, appErr = th.App.CreatePostAsUser(th.Context.WithSession(session), &model.Post{
-				UserId:        th.BasicUser.Id,
-				ChannelId:     th.BasicChannel.Id,
-				Message:       "plugin delayed",
-				PendingPostId: pendingPostId,
-			}, session.Id, true)
-			require.Nil(t, appErr)
-			require.Equal(t, post.Message, "plugin delayed")
-		})
-
-		// Give the goroutine above a chance to start and get delayed by the plugin.
-		time.Sleep(2 * time.Second)
-
-		// Try creating a duplicate post
-		duplicatePost, _, err := th.App.CreatePostAsUser(th.Context.WithSession(session), &model.Post{
-			UserId:        th.BasicUser.Id,
-			ChannelId:     th.BasicChannel.Id,
-			Message:       "plugin delayed",
-			PendingPostId: pendingPostId,
-		}, session.Id, true)
-		require.NotNil(t, err)
-		require.Equal(t, "api.post.deduplicate_create_post.pending", err.Id)
-		require.Nil(t, duplicatePost)
-
-		// Wait for the first CreatePost to finish to ensure assertions are made.
-		wg.Wait()
 	})
 
 	t.Run("duplicate create post after cache expires is not idempotent", func(t *testing.T) {
@@ -503,148 +375,6 @@ func TestPostAttachPostToChildPost(t *testing.T) {
 
 	_, _, err = th.App.CreatePostAsUser(th.Context, &replyPost3, "", true)
 	assert.Nil(t, err)
-}
-
-func TestUpdatePostPluginHooks(t *testing.T) {
-	mainHelper.Parallel(t)
-	th := Setup(t).InitBasic(t)
-
-	t.Run("Should stop processing at first reject", func(t *testing.T) {
-		setupMultiPluginAPITest(t, []string{
-			`
-				package main
-
-				import (
-					"github.com/mattermost/mattermost/server/public/plugin"
-					"github.com/mattermost/mattermost/server/public/model"
-				)
-
-				type MyPlugin struct {
-					plugin.MattermostPlugin
-				}
-
-				func (p *MyPlugin) MessageWillBeUpdated(c *plugin.Context, newPost, oldPost *model.Post) (*model.Post, string) {
-					return nil, "rejected"
-				}
-
-				func main() {
-					plugin.ClientMain(&MyPlugin{})
-				}
-			`,
-			`
-				package main
-
-				import (
-					"github.com/mattermost/mattermost/server/public/plugin"
-					"github.com/mattermost/mattermost/server/public/model"
-				)
-
-				type MyPlugin struct {
-					plugin.MattermostPlugin
-				}
-
-				func (p *MyPlugin) MessageWillBeUpdated(c *plugin.Context, newPost, oldPost *model.Post) (*model.Post, string) {
-					if (newPost == nil) {
-						return nil, "nil post"
-					}
-					newPost.Message = newPost.Message + "fromplugin"
-					return newPost, ""
-				}
-
-				func main() {
-					plugin.ClientMain(&MyPlugin{})
-				}
-			`,
-		}, []string{
-			`{"id": "testrejectfirstpost", "server": {"executable": "backend.exe"}}`,
-			`{"id": "testupdatepost", "server": {"executable": "backend.exe"}}`,
-		}, []string{
-			"testrejectfirstpost", "testupdatepost",
-		}, true, th.App, th.Context)
-
-		pendingPostId := makePendingPostId(th.BasicUser)
-		post, _, err := th.App.CreatePostAsUser(th.Context, &model.Post{
-			UserId:        th.BasicUser.Id,
-			ChannelId:     th.BasicChannel.Id,
-			Message:       "message",
-			PendingPostId: pendingPostId,
-		}, "", true)
-		require.Nil(t, err)
-
-		post.Message = "new message"
-		updatedPost, _, err := th.App.UpdatePost(th.Context, post, nil)
-		require.Nil(t, updatedPost)
-		require.NotNil(t, err)
-		require.Equal(t, "Post rejected by plugin. rejected", err.Id)
-	})
-
-	t.Run("Should update", func(t *testing.T) {
-		setupMultiPluginAPITest(t, []string{
-			`
-				package main
-
-				import (
-					"github.com/mattermost/mattermost/server/public/plugin"
-					"github.com/mattermost/mattermost/server/public/model"
-				)
-
-				type MyPlugin struct {
-					plugin.MattermostPlugin
-				}
-
-				func (p *MyPlugin) MessageWillBeUpdated(c *plugin.Context, newPost, oldPost *model.Post) (*model.Post, string) {
-					newPost.Message = newPost.Message + " 1"
-					return newPost, ""
-				}
-
-				func main() {
-					plugin.ClientMain(&MyPlugin{})
-				}
-			`,
-			`
-				package main
-
-				import (
-					"github.com/mattermost/mattermost/server/public/plugin"
-					"github.com/mattermost/mattermost/server/public/model"
-				)
-
-				type MyPlugin struct {
-					plugin.MattermostPlugin
-				}
-
-				func (p *MyPlugin) MessageWillBeUpdated(c *plugin.Context, newPost, oldPost *model.Post) (*model.Post, string) {
-					newPost.Message = "2 " + newPost.Message
-					return newPost, ""
-				}
-
-				func main() {
-					plugin.ClientMain(&MyPlugin{})
-				}
-			`,
-		}, []string{
-			`{"id": "testaddone", "server": {"executable": "backend.exe"}}`,
-			`{"id": "testaddtwo", "server": {"executable": "backend.exe"}}`,
-		}, []string{
-			"testaddone", "testaddtwo",
-		}, true, th.App, th.Context)
-
-		pendingPostId := makePendingPostId(th.BasicUser)
-		post, _, err := th.App.CreatePostAsUser(th.Context, &model.Post{
-			UserId:        th.BasicUser.Id,
-			ChannelId:     th.BasicChannel.Id,
-			Message:       "message",
-			PendingPostId: pendingPostId,
-		}, "", true)
-		require.Nil(t, err)
-
-		post.Message = "new message"
-		updatedPost, isMemberForPreviews, err := th.App.UpdatePost(th.Context, post, nil)
-		require.True(t, isMemberForPreviews)
-		require.Nil(t, err)
-		require.NotNil(t, updatedPost)
-		require.Equal(t, "2 new message 1", updatedPost.Message)
-	})
 }
 
 func TestPostChannelMentions(t *testing.T) {
@@ -1711,10 +1441,9 @@ func TestCreatePost(t *testing.T) {
 		// it from receivedUpdatedPost, so preservation from oldPost is the only
 		// thing standing between "caller didn't touch this field" and
 		// "caller's edit silently erased the bot's identity." Uses
-		// FromIncomingWebhook to set up the fixture post with an override,
-		// since FromPlugin no longer re-injects one at create time (see "v12:
-		// override_* stripped for FromPlugin flag" below) — this test is about
-		// UpdatePost's preservation behavior, not about which flag created it.
+		// FromIncomingWebhook to set up the fixture post with an override —
+		// this test is about UpdatePost's preservation behavior, not about
+		// which flag created it.
 		mainHelper.Parallel(t)
 		th := Setup(t).InitBasic(t)
 
@@ -1804,20 +1533,6 @@ func TestCreatePost(t *testing.T) {
 		require.Nil(t, err)
 		require.True(t, createdPost.HasSilentNotification())
 		require.Equal(t, "true", createdPost.GetProp(model.PostPropsFromWebhook))
-	})
-
-	t.Run("should add silent notification prop for plugin posts", func(t *testing.T) {
-		mainHelper.Parallel(t)
-		th := Setup(t).InitBasic(t)
-
-		createdPost, _, err := th.App.CreatePost(th.Context, &model.Post{
-			ChannelId: th.BasicChannel.Id,
-			Message:   "plugin silent",
-			UserId:    th.BasicUser.Id,
-		}, th.BasicChannel, model.CreatePostFlags{SilentNotification: true, FromPlugin: true})
-		require.Nil(t, err)
-		require.True(t, createdPost.HasSilentNotification())
-		require.Equal(t, "true", createdPost.GetProp(model.PostPropsFromPlugin))
 	})
 
 	t.Run("should strip forged notification-policy props from human payload", func(t *testing.T) {
@@ -1960,38 +1675,6 @@ func TestCreatePost(t *testing.T) {
 
 		require.Nil(t, createdPost.GetProp(model.PostPropsOverrideUsername))
 		require.Nil(t, createdPost.GetProp(model.PostPropsOverrideIconURL))
-	})
-
-	t.Run("v12: override_* stripped for FromPlugin flag (no render path honors it)", func(t *testing.T) {
-		// Like bot/OAuth-authored posts, plugin-authored overrides are never
-		// re-injected: no render path (GetSenderName, user_profile.tsx,
-		// post_profile_picture.tsx, avatar.tsx, commented_on.tsx) checks
-		// from_plugin, only from_webhook. Re-injecting here would store an
-		// override that never displays anywhere, and plugins typically run as
-		// their own bot account with account-level identity already
-		// configured in System Console. from_plugin itself still gets set —
-		// it's used elsewhere (e.g. silent_notification authority) — only the
-		// display-identity re-injection is scoped out.
-		mainHelper.Parallel(t)
-		th := Setup(t).InitBasic(t)
-		th.AddUserToChannel(t, th.BasicUser, th.BasicChannel)
-
-		createdPost, _, err := th.App.CreatePost(th.Context, &model.Post{
-			ChannelId: th.BasicChannel.Id,
-			Message:   "plugin override",
-			UserId:    th.BasicUser.Id,
-		}, th.BasicChannel, model.CreatePostFlags{
-			FromPlugin:        true,
-			OverrideUsername:  "PluginBot",
-			OverrideIconURL:   "http://plugin/icon.png",
-			OverrideIconEmoji: ":plugin:",
-		})
-		require.Nil(t, err)
-
-		require.Equal(t, "true", createdPost.GetProp(model.PostPropsFromPlugin))
-		require.Nil(t, createdPost.GetProp(model.PostPropsOverrideUsername))
-		require.Nil(t, createdPost.GetProp(model.PostPropsOverrideIconURL))
-		require.Nil(t, createdPost.GetProp(model.PostPropsOverrideIconEmoji))
 	})
 
 	t.Run("v12: CreatePostFlags override values beat post.Props capture", func(t *testing.T) {
@@ -4805,213 +4488,6 @@ func TestGetPostIfAuthorized(t *testing.T) {
 		// User is authorized to get post
 		_, err, _ = th.App.GetPostIfAuthorized(th.Context, post.Id, session1, false)
 		require.Nil(t, err)
-	})
-}
-
-// MM-68140: thread context for rewrite must not be built from posts in channels the session cannot read.
-func TestBuildThreadContextForRewriteRequiresChannelReadAccess(t *testing.T) {
-	mainHelper.Parallel(t)
-	th := Setup(t).InitBasic(t)
-
-	t.Run("direct message between other users", func(t *testing.T) {
-		secretToken := "MM68140_SECRET_DM_THREAD_" + model.NewId()
-		dm := th.CreateDmChannel(t, th.BasicUser2)
-		root, _, err := th.App.CreatePost(th.Context, &model.Post{
-			UserId:    th.BasicUser.Id,
-			ChannelId: dm.Id,
-			Message:   secretToken,
-		}, dm, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		_, _, err = th.App.CreatePost(th.Context, &model.Post{
-			RootId:    root.Id,
-			UserId:    th.BasicUser2.Id,
-			ChannelId: dm.Id,
-			Message:   "reply only visible to DM participants",
-		}, dm, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		attacker := th.CreateUser(t)
-		session, err := th.App.CreateSession(th.Context, &model.Session{UserId: attacker.Id, Props: model.StringMap{}})
-		require.Nil(t, err)
-		ctx := th.Context.WithSession(session)
-
-		contextStr, appErr := th.App.buildThreadContextForRewrite(ctx, root.Id)
-
-		require.NotNil(t, appErr, "expected permission error when root_id is in a channel the user cannot read, got nil")
-		assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
-		assert.NotContains(t, contextStr, secretToken)
-	})
-
-	t.Run("private channel the user is not a member of", func(t *testing.T) {
-		secretToken := "MM68140_SECRET_PRIVATE_THREAD_" + model.NewId()
-		privateCh := th.CreatePrivateChannel(t, th.BasicTeam)
-		root, _, err := th.App.CreatePost(th.Context, &model.Post{
-			UserId:    th.BasicUser.Id,
-			ChannelId: privateCh.Id,
-			Message:   secretToken,
-		}, privateCh, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		session, err := th.App.CreateSession(th.Context, &model.Session{UserId: th.BasicUser2.Id, Props: model.StringMap{}})
-		require.Nil(t, err)
-		ctx := th.Context.WithSession(session)
-
-		contextStr, appErr := th.App.buildThreadContextForRewrite(ctx, root.Id)
-
-		require.NotNil(t, appErr)
-		assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
-		assert.NotContains(t, contextStr, secretToken)
-	})
-}
-
-// MM-68140: additional edge cases for thread context authorization and anchor resolution.
-func TestBuildThreadContextForRewriteEdgeCasesMM68140(t *testing.T) {
-	mainHelper.Parallel(t)
-	th := Setup(t).InitBasic(t)
-
-	t.Run("reply post id as root_id resolves thread and includes root message", func(t *testing.T) {
-		_, appErr := th.App.AddUserToChannel(th.Context, th.BasicUser2, th.BasicChannel, false)
-		require.Nil(t, appErr)
-
-		rootSecret := "MM68140_ROOT_VIA_REPLY_ANCHOR_" + model.NewId()
-		root, _, err := th.App.CreatePost(th.Context, &model.Post{
-			UserId:    th.BasicUser.Id,
-			ChannelId: th.BasicChannel.Id,
-			Message:   rootSecret,
-		}, th.BasicChannel, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		reply, _, err := th.App.CreatePost(th.Context, &model.Post{
-			RootId:    root.Id,
-			UserId:    th.BasicUser2.Id,
-			ChannelId: th.BasicChannel.Id,
-			Message:   "reply anchor",
-		}, th.BasicChannel, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		session, err := th.App.CreateSession(th.Context, &model.Session{UserId: th.BasicUser2.Id, Props: model.StringMap{}})
-		require.Nil(t, err)
-		ctx := th.Context.WithSession(session)
-
-		contextStr, appErr := th.App.buildThreadContextForRewrite(ctx, reply.Id)
-		require.Nil(t, appErr)
-		assert.Contains(t, contextStr, rootSecret)
-		assert.Contains(t, contextStr, "reply anchor")
-	})
-
-	t.Run("nonexistent post id returns not found", func(t *testing.T) {
-		session, err := th.App.CreateSession(th.Context, &model.Session{UserId: th.BasicUser.Id, Props: model.StringMap{}})
-		require.Nil(t, err)
-		ctx := th.Context.WithSession(session)
-
-		_, appErr := th.App.buildThreadContextForRewrite(ctx, model.NewId())
-		require.NotNil(t, appErr)
-		assert.Equal(t, http.StatusNotFound, appErr.StatusCode)
-	})
-
-	t.Run("soft-deleted anchor post returns not found", func(t *testing.T) {
-		root, _, err := th.App.CreatePost(th.Context, &model.Post{
-			UserId:    th.BasicUser.Id,
-			ChannelId: th.BasicChannel.Id,
-			Message:   "to be deleted",
-		}, th.BasicChannel, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		_, err = th.App.DeletePost(th.Context, root.Id, th.BasicUser.Id)
-		require.Nil(t, err)
-
-		session, err := th.App.CreateSession(th.Context, &model.Session{UserId: th.BasicUser.Id, Props: model.StringMap{}})
-		require.Nil(t, err)
-		ctx := th.Context.WithSession(session)
-
-		_, appErr := th.App.buildThreadContextForRewrite(ctx, root.Id)
-		require.NotNil(t, appErr)
-		assert.Equal(t, http.StatusNotFound, appErr.StatusCode)
-	})
-
-	t.Run("guest on team cannot use root_id for private channel they are not in", func(t *testing.T) {
-		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.GuestAccountsSettings.Enable = true
-		})
-
-		guest := th.CreateGuest(t)
-		_, _, appErr := th.App.AddUserToTeam(th.Context, th.BasicTeam.Id, guest.Id, "")
-		require.Nil(t, appErr)
-
-		privateCh := th.CreatePrivateChannel(t, th.BasicTeam)
-		secretToken := "MM68140_GUEST_PRIVATE_" + model.NewId()
-		root, _, err := th.App.CreatePost(th.Context, &model.Post{
-			UserId:    th.BasicUser.Id,
-			ChannelId: privateCh.Id,
-			Message:   secretToken,
-		}, privateCh, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		session, err := th.App.CreateSession(th.Context, &model.Session{UserId: guest.Id, Props: model.StringMap{}})
-		require.Nil(t, err)
-		ctx := th.Context.WithSession(session)
-
-		contextStr, appErr := th.App.buildThreadContextForRewrite(ctx, root.Id)
-		require.NotNil(t, appErr)
-		assert.Equal(t, http.StatusForbidden, appErr.StatusCode)
-		assert.NotContains(t, contextStr, secretToken)
-	})
-
-	t.Run("system admin may read thread context for DM they do not participate in", func(t *testing.T) {
-		dm := th.CreateDmChannel(t, th.BasicUser2)
-		secretToken := "MM68140_ADMIN_DM_THREAD_" + model.NewId()
-		root, _, err := th.App.CreatePost(th.Context, &model.Post{
-			UserId:    th.BasicUser.Id,
-			ChannelId: dm.Id,
-			Message:   secretToken,
-		}, dm, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		_, _, err = th.App.CreatePost(th.Context, &model.Post{
-			RootId:    root.Id,
-			UserId:    th.BasicUser2.Id,
-			ChannelId: dm.Id,
-			Message:   "dm reply",
-		}, dm, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		session, err := th.App.CreateSession(th.Context, &model.Session{UserId: th.SystemAdminUser.Id, Props: model.StringMap{}})
-		require.Nil(t, err)
-		ctx := th.Context.WithSession(session)
-
-		contextStr, appErr := th.App.buildThreadContextForRewrite(ctx, root.Id)
-		require.Nil(t, appErr)
-		assert.Contains(t, contextStr, secretToken)
-	})
-
-	t.Run("member can build context after channel is archived", func(t *testing.T) {
-		ch := th.CreateChannel(t, th.BasicTeam)
-		root, _, err := th.App.CreatePost(th.Context, &model.Post{
-			UserId:    th.BasicUser.Id,
-			ChannelId: ch.Id,
-			Message:   "MM68140_ARCHIVED_ROOT",
-		}, ch, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		_, _, err = th.App.CreatePost(th.Context, &model.Post{
-			RootId:    root.Id,
-			UserId:    th.BasicUser.Id,
-			ChannelId: ch.Id,
-			Message:   "reply in archived",
-		}, ch, model.CreatePostFlags{})
-		require.Nil(t, err)
-
-		appErr := th.App.DeleteChannel(th.Context, ch, th.SystemAdminUser.Id)
-		require.Nil(t, appErr)
-
-		session, err := th.App.CreateSession(th.Context, &model.Session{UserId: th.BasicUser.Id, Props: model.StringMap{}})
-		require.Nil(t, err)
-		ctx := th.Context.WithSession(session)
-
-		contextStr, appErr := th.App.buildThreadContextForRewrite(ctx, root.Id)
-		require.Nil(t, appErr)
-		assert.Contains(t, contextStr, "MM68140_ARCHIVED_ROOT")
 	})
 }
 

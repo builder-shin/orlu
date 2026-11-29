@@ -595,16 +595,6 @@ func getFile(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Run plugin hook before file download
-	rejectionReason := c.App.RunFileWillBeDownloadedHook(c.AppContext, fileInfo, c.AppContext.Session().UserId, r.Header.Get(model.ConnectionId), model.FileDownloadTypeFile)
-
-	if rejectionReason != "" {
-		w.Header().Set(model.HeaderRejectReason, rejectionReason)
-		c.Err = model.NewAppError("getFile", "api.file.get_file.rejected_by_plugin",
-			map[string]any{"Reason": rejectionReason}, "", http.StatusForbidden)
-		return
-	}
-
 	fileReader, err := c.App.FileReader(fileInfo.Path)
 
 	if err != nil {
@@ -655,16 +645,6 @@ func getFileThumbnail(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	if !c.App.HasPermissionToChannelAction(c.AppContext, c.AppContext.Session().UserId, c.AppContext.Session().Roles, info.ChannelId, model.AccessControlPolicyActionDownloadFileAttachment) {
 		c.Err = model.NewAppError("getFileThumbnail", "api.file.get_file.abac_denied.app_error", nil, "", http.StatusForbidden)
-		return
-	}
-
-	// Run plugin hook before file thumbnail download
-	rejectionReason := c.App.RunFileWillBeDownloadedHook(c.AppContext, info, c.AppContext.Session().UserId, r.Header.Get(model.ConnectionId), model.FileDownloadTypeThumbnail)
-
-	if rejectionReason != "" {
-		w.Header().Set(model.HeaderRejectReason, rejectionReason)
-		c.Err = model.NewAppError("getFileThumbnail", "api.file.get_file_thumbnail.rejected_by_plugin",
-			map[string]any{"Reason": rejectionReason}, "", http.StatusForbidden)
 		return
 	}
 
@@ -795,16 +775,6 @@ func getFilePreview(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Run plugin hook before file preview download
-	rejectionReason := c.App.RunFileWillBeDownloadedHook(c.AppContext, info, c.AppContext.Session().UserId, r.Header.Get(model.ConnectionId), model.FileDownloadTypePreview)
-
-	if rejectionReason != "" {
-		w.Header().Set(model.HeaderRejectReason, rejectionReason)
-		c.Err = model.NewAppError("getFilePreview", "api.file.get_file_preview.rejected_by_plugin",
-			map[string]any{"Reason": rejectionReason}, "", http.StatusForbidden)
-		return
-	}
-
 	fileReader, err := c.App.FileReader(info.PreviewPath)
 	if err != nil {
 		c.Err = err
@@ -899,17 +869,6 @@ func getPublicFile(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	if subtle.ConstantTimeCompare([]byte(hash), []byte(app.GeneratePublicLinkHash(info.Id, *c.App.Config().FileSettings.PublicLinkSalt))) != 1 {
 		c.Err = model.NewAppError("getPublicFile", "api.file.get_file.public_invalid.app_error", nil, "", http.StatusBadRequest)
-		utils.RenderWebAppError(c.App.Config(), w, r, c.Err, c.App.AsymmetricSigningKey())
-		return
-	}
-
-	// Run plugin hook before public file download (no user session for public files)
-	rejectionReason := c.App.RunFileWillBeDownloadedHook(c.AppContext, info, "", r.Header.Get(model.ConnectionId), model.FileDownloadTypePublic)
-
-	if rejectionReason != "" {
-		w.Header().Set(model.HeaderRejectReason, rejectionReason)
-		c.Err = model.NewAppError("getPublicFile", "api.file.get_public_file.rejected_by_plugin",
-			map[string]any{"Reason": rejectionReason}, "", http.StatusForbidden)
 		utils.RenderWebAppError(c.App.Config(), w, r, c.Err, c.App.AsymmetricSigningKey())
 		return
 	}

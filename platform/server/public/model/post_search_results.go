@@ -34,12 +34,6 @@ func (o *PostSearchResults) EncodeJSON(w io.Writer) error {
 	return json.NewEncoder(w).Encode(o)
 }
 
-func (o *PostSearchResults) ForPlugin() *PostSearchResults {
-	plCopy := *o
-	plCopy.PostList = plCopy.PostList.ForPlugin()
-	return &plCopy
-}
-
 func (o *PostSearchResults) Auditable() map[string]any {
 	var numResults int
 	var hasNext bool

@@ -42,12 +42,6 @@ func TestDesanitize(t *testing.T) {
 	actual.SqlSettings.DataSourceReplicas = append(actual.SqlSettings.DataSourceReplicas, "replica1")
 	actual.SqlSettings.DataSourceSearchReplicas = append(actual.SqlSettings.DataSourceSearchReplicas, "search_replica0")
 	actual.SqlSettings.DataSourceSearchReplicas = append(actual.SqlSettings.DataSourceSearchReplicas, "search_replica1")
-	actual.PluginSettings.Plugins = map[string]map[string]any{
-		"plugin1": {
-			"secret":    "value1",
-			"no_secret": "value2",
-		},
-	}
 
 	target := &model.Config{}
 	target.SetDefaults()
@@ -72,12 +66,6 @@ func TestDesanitize(t *testing.T) {
 	target.ServiceSettings.GiphySdkKey = model.NewPointer(model.FakeSetting)
 	target.SqlSettings.DataSourceReplicas = []string{model.FakeSetting, model.FakeSetting}
 	target.SqlSettings.DataSourceSearchReplicas = []string{model.FakeSetting, model.FakeSetting}
-	target.PluginSettings.Plugins = map[string]map[string]any{
-		"plugin1": {
-			"secret":    model.FakeSetting,
-			"no_secret": "value2",
-		},
-	}
 
 	actualClone := actual.Clone()
 	Desanitize(actual, target)
@@ -104,7 +92,6 @@ func TestDesanitize(t *testing.T) {
 	assert.Equal(t, actual.SqlSettings.DataSourceReplicas, target.SqlSettings.DataSourceReplicas)
 	assert.Equal(t, actual.SqlSettings.DataSourceSearchReplicas, target.SqlSettings.DataSourceSearchReplicas)
 	assert.Equal(t, actual.ServiceSettings.SplitKey, target.ServiceSettings.SplitKey)
-	assert.Equal(t, actual.PluginSettings.Plugins, target.PluginSettings.Plugins)
 }
 
 // TestDesanitizeRemovesAllFakeSettings verifies that every field masked by
@@ -118,7 +105,7 @@ func TestDesanitizeRemovesAllFakeSettings(t *testing.T) {
 	populateStrings(reflect.ValueOf(actual), "test-value")
 
 	sanitized := actual.Clone()
-	sanitized.Sanitize(nil, nil)
+	sanitized.Sanitize(nil)
 
 	Desanitize(actual, sanitized)
 
@@ -503,8 +490,6 @@ func TestFixMattermostServices(t *testing.T) {
 	cfg.SetDefaults()
 	*cfg.LogSettings.EnableDiagnostics = true
 	*cfg.ServiceSettings.EnableSecurityFixAlert = true
-	*cfg.PluginSettings.EnableRemoteMarketplace = true
-	*cfg.PluginSettings.MarketplaceURL = "https://api.integrations.mattermost.com"
 	*cfg.AnnouncementSettings.NoticesURL = "https://notices.mattermost.com/"
 	*cfg.CloudSettings.CWSURL = "https://customers.mattermost.com"
 	*cfg.SupportSettings.HelpLink = "https://mattermost.com/pl/help/"
@@ -519,8 +504,6 @@ func TestFixMattermostServices(t *testing.T) {
 
 	assert.False(t, *cfg.LogSettings.EnableDiagnostics)
 	assert.False(t, *cfg.ServiceSettings.EnableSecurityFixAlert)
-	assert.False(t, *cfg.PluginSettings.EnableRemoteMarketplace)
-	assert.Empty(t, *cfg.PluginSettings.MarketplaceURL)
 	assert.Empty(t, *cfg.AnnouncementSettings.NoticesURL)
 	assert.Empty(t, *cfg.CloudSettings.CWSURL)
 	assert.Empty(t, *cfg.SupportSettings.HelpLink)
@@ -531,10 +514,7 @@ func TestFixMattermostServices(t *testing.T) {
 	assert.Empty(t, *cfg.EmailSettings.PushNotificationServer)
 	assert.Equal(t, "https://notmattermost.com/apps", *cfg.NativeAppSettings.AppDownloadLink)
 
-	*cfg.PluginSettings.EnableRemoteMarketplace = true
-	*cfg.PluginSettings.MarketplaceURL = "https://marketplace.example.com"
 	fixMattermostServices(cfg)
-	assert.True(t, *cfg.PluginSettings.EnableRemoteMarketplace)
 	require.Nil(t, cfg.IsValid())
 }
 

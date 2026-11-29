@@ -220,10 +220,6 @@
     "translation": "Érvénytelen csapat azonosító."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Érvénytelen plugin azonosító."
-  },
-  {
     "id": "model.command.is_valid.method.app_error",
     "translation": "Érvénytelen módszer."
   },
@@ -968,178 +964,6 @@
     "translation": "Nem sikerült lekérni a bejegyzések számát."
   },
   {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Nem sikerült menteni vagy frissíteni a plugin kulcs értéket."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Nem sikerült listázni az összes plugin kulcsot."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Nem sikerült lekérni a plugin kulcs értéket."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Nem sikerült törölni a plugin kulcs értéket."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Hiba történt a fájl mentésekor."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Hiba történt a fájl olvasásakor."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Nem sikerült generálni plugin webapp csomagot."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "A pluginok és/vagy plugin feltöltések le lettek tiltva."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Hiba történt a helyi plugin könyvtár olvasása közben."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Hiba történt a fájlok plugin mappából olvasása közben a fájltárban."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Nme sikerült tárolni a plugin aláírást a beállított fájltárba."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Nme sikerült tárolni a plugint a beállított fájltárba."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Nem sikerült dekódolni a base64 aláírást."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Nem sikerült újraindítani a plugint a frissítésnél."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Nem sikerült eltávolítani a plugin csomagot a fájltárból."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Nem sikerült törölni a plugint."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Plugin nincs telepítve."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Nem lehet áthelyezni a plugint az átmeneti könyvtárból a cél helyre. Talán egy másik plugin használja ugyanazt a könyvtárt."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Nem lehet módosítani a saml fájlokat."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Nem található a kért piactér plugin aláírás."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Nem található a kért piactér plugin."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Nem sikerült dekódolni a piactér plugin kérést."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "A piactér le van tiltva. Kérjük ellenőrizze a naplókat a részletekért."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Nem sikerült lekérni a pluginokat a piactér szerverről."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Nem sikerült létrehozni a piactér klienst."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Nem található a kibontott plugin manifestje."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "A plugin verziót nem lehetett értelmezni."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "A plugin azonosító legalább {{.Min}} karakter, legfeljebb {{.Max}} karakter lehet és egyeznie kell {{.Regex}} mintára."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Nem sikerült telepíteni a piactér plugint."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Nem sikerült telepíteni a plugint. Egy plugin ugyanezzel az azonosítóval már telepítve van és nem sikerült eltávolítani."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Nem sikerült telepíteni a plugint. Egy plugin ugyanezzel az azonosítóval már telepítve van."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Nem sikerült telepíteni a plugint."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Nem sikerült lekérni a plugin állapotokat."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "Hiba történt a nyilvános kulcs tárból történő lekérése során."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Nem sikerült lekérni az aktív pluginokat."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Nem sikerült beolvasni a plugin állapotokat a fürtből."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Fájlrendszer hiba történt."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Hiba történt a plugin csomag kicsomagolásakor."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Pluginok letiltásra kerültek. Kérjük ellenőrizze a naplókat a részletekért."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "Hiba történt a nyilvános kulcs törlése közben."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Nem sikerült letiltani a bővitményt."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Hiba történt a bővítmény állapotának konfigurációba mentésekor."
-  },
-  {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "A config.json fájl bővítmény konfigurációját manuálisan kell frissíteni, ha fürtözés használata mellett használja a ReadOnlyConfig kapcsolót."
-  },
-  {
     "id": "app.oauth.update_app.updating.app_error",
     "translation": "Hiba történt az alkalmazás frissítése során."
   },
@@ -1378,30 +1202,6 @@
   {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "A csatorna értesítések le vannak tiltva a {{.ChannelName}} csatornában. A {{.Mention}} nem aktivált értesítést."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Érvénytelen régi érték, nem szabad beállítani, ha a művelet nem elemi."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Érvénytelen plugin azonosít, minimum {{.Min}} és legfeljebb {{.Max}} karakter hosszú lehet."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Érvénytelen kulcs, minimum {{.Min}} és maximum {{.Max}} karakter hosszú lehet."
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "A /{{.Command}} pluginja nem működik. Kérjük, lépjen kapcsolatba a rendszergazdával"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "/{{.Command}} paranccsal összeomlott a {{.PluginId}} plugin. Kérjük, lépjen kapcsolatba a rendszergazdával"
-  },
-  {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "Hiba történt ezen parancs végrehajtása közben."
   },
   {
     "id": "model.outgoing_hook.username.app_error",
@@ -2860,38 +2660,6 @@
     "translation": "Egy vagy több bejegyzést nem sikerült eljuttatni a {{.Remote}} távoli webhelyre, mert offline állapotban van. A bejegyzés(ek) akkor lesznek kézbesítve, amikor a webhely online."
   },
   {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Hiányzó TO cím."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Hiányzó e-mail tárgy."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Hiányzó HTML törzs."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Nem sikerült nyilvános linket lekérni a fájlhoz. A fájlt csatolni kell egy bejegyzéshez, amely olvasható."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Publikus linkek le vannak tiltva."
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Bot felhasználó nem hozhat létre bot felhasználót."
-  },
-  {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Nem lehet beállítani a felhasználói állapotot. Ismeretlen felhasználói állapot."
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Nem sikerült lekérni a felhasználókat, érvénytelen rendezési feltétel."
-  },
-  {
     "id": "oauth.gitlab.tos.error",
     "translation": "A GitLab Általános Szerződési Feltételei frissültek. Kérjük, látogassa meg a {{.URL}} webhelyet, hogy elfogadja őket, majd próbáljon meg újra bejelentkezni a Mattermost-ba."
   },
@@ -3534,14 +3302,6 @@
   {
     "id": "app.upload.upload_data.concurrent.app_error",
     "translation": "Nem sikerült feltölteni adatot egynél több kérésből."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Nem sikerült feltölteni a {{.Filename}} fájlt. Elutasítva plugin által: {{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Nem sikerült áthelyezni a fájlt."
   },
   {
     "id": "app.upload.get_for_user.app_error",
@@ -5204,10 +4964,6 @@
     "translation": "Az Ön licence nem támogatja a fejlett jogosultság kezelést."
   },
   {
-    "id": "api.restricted_system_admin",
-    "translation": "Ez a művelet meg van tagadva egy korlátozott rendszer adminisztrátornak."
-  },
-  {
     "id": "api.remote_cluster.update_not_unique.app_error",
     "translation": "Már létezik azonos URL-lel biztonságos kapcsolat."
   },
@@ -5434,14 +5190,6 @@
   {
     "id": "api.export.export_not_found.app_error",
     "translation": "Nem található export fájl."
-  },
-  {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Hiba történt a piactér első rendszergazdai látogatás állapotának mentése során."
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Hiba történt az első rendszergazda látogatás piactér állapot lekérésekor az áruházból."
   },
   {
     "id": "api.emoji.upload.open.app_error",
@@ -6685,26 +6433,6 @@
     "translation": "@{{.GroupName}} -nak nincsen egyetlen tagja sem ebben a csapatban"
   },
   {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Nem sikerült ellenőrizni a bővítmény aláírását."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Hiányzó fájl a többrészes/űrlap kérésben."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Nem lehet megnyitni a fájlt a többrészes/űrlap kérésben."
-  },
-  {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "A fájl tömb üres a többrészes/űrlap kérésben."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "Hiba történt a bővítmény letöltése közben."
-  },
-  {
     "id": "api.outgoing_webhook.disabled.app_error",
     "translation": "A kimenő webhookokat a rendszergazda letiltotta."
   },
@@ -7559,10 +7287,6 @@
     "translation": "Nem sikerült lekérni a közös csapat azonosítókat."
   },
   {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "A piactéri bővítményeket nem sikerült becsomagolni."
-  },
-  {
     "id": "app.notification.body.dm.time",
     "translation": "{{.Hour}}:{{.Minute}} {{.TimeZone}}"
   },
@@ -7763,10 +7487,6 @@
     "translation": "Emlékeztető"
   },
   {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Nem tudom megnövelni a munkamenet hosszát"
-  },
-  {
     "id": "api.post.posts_by_ids.invalid_body.request_error",
     "translation": "A kapott Bejegyzés Azonosítók száma meghaladja a maximális mennyiséget ({{.MaxLength}})"
   },
@@ -7845,10 +7565,6 @@
   {
     "id": "api.team.invite_members.unable_to_send_email.app_error",
     "translation": "Hiba az e-mail küldése során"
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Az előre becsomagolt plugin verzióját nem lehetett értelmezni."
   },
   {
     "id": "model.oauth.is_valid.mattermost_app_id.app_error",
@@ -7969,18 +7685,6 @@
   {
     "id": "api.command_help.success",
     "translation": "A orlu egy nyílt forráskódú platform a biztonságos kommunikációhoz, együttműködéshez és az eszközök és csapatok közötti munka összehangolásához.\nA orlu két kulcsfontosságú eszközt tartalmaz:\n\n**Csatornák** - Maradjon kapcsolatban csapatával 1:1 és csoportos üzenetküldéssel.\n**[Forgatókönyvek](/playbooks)** - Építsen és konfiguráljon megismételhető folyamatokat meghatározott és kiszámítható eredmények elérése érdekében.\n\n[Dokumentáció és útmutatók megtekintése]({{.HelpLink}})"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "Piactér megnyitása"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "A marketplace parancs nem támogatott az Ön eszközén."
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "marketplace"
   },
   {
     "id": "app.notify_admin.send_notification_post.app_error",
@@ -8189,10 +7893,6 @@
   {
     "id": "api.admin.test_azure.missing_azure_field",
     "translation": "Az egyik Azure Blob Storage beállítás hiányzik vagy érvénytelen."
-  },
-  {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "A bridge tesztsegéd le van tiltva."
   },
   {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
@@ -8687,28 +8387,8 @@
     "translation": "A megadott megjelölt bejegyzés azonosítója nem egyezik."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "A bővítmény hook időtúllépést szenvedett"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "A fájl letöltését egy bővítmény elutasította"
-  },
-  {
     "id": "api.file.get_file_info.app_error",
     "translation": "Nem sikerült lekérni a fájl adatait."
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "A fájl előnézetének letöltését egy bővítmény elutasította"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "A fájl miniatűrjének letöltését egy bővítmény elutasította"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "A nyilvános fájl letöltését egy bővítmény elutasította"
   },
   {
     "id": "api.file.test_connection_auth.app_error",
@@ -8833,18 +8513,6 @@
   {
     "id": "api.payload.parse.error",
     "translation": "Hiba történt a kérés törzsének feldolgozása során."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Hiba történt a bővítménykönyvtár beállításának ellenőrzése során."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Nem telepíthető a bővítmény: a PluginSettings.Directory ütközik az ImportSettings.Directory beállítással."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "A feltöltött bővítmény mérete meghaladja a korlátot. Ez a korlát a Rendszerkonzolban módosítható a Fájltárolás > Maximális fájlméret beállításnál"
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -9099,14 +8767,6 @@
     "translation": "Korlátozott közvetlen üzenetben nem lehet reagálni"
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Ez a funkció nincs engedélyezve."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Nincs jogosultsága az összefoglaló eléréséhez."
-  },
-  {
     "id": "api.remote_cluster.accept_invitation_error",
     "translation": "Nem sikerült elfogadni a távoli fürt meghívóját"
   },
@@ -9159,10 +8819,6 @@
     "translation": "Az időzített bejegyzések funkcióhoz licenc szükséges"
   },
   {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Nincs jogosultsága az időzített összefoglaló eléréséhez."
-  },
-  {
     "id": "api.server.cws.disabled",
     "translation": "A orlu ügyfélportállal való kapcsolatot a rendszergazda letiltotta."
   },
@@ -9173,22 +8829,6 @@
   {
     "id": "api.server.hosted_signup_unavailable.error",
     "translation": "A portál nem érhető el a saját üzemeltetésű regisztrációhoz."
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "A FileInfo.CreatorId megadása kötelező."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "A fájl adatainak megadása kötelező."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "A FileInfo megadása kötelező."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "A FileInfo.Name megadása kötelező."
   },
   {
     "id": "api.shared_channel.get_shared_channel_remotes_error",
@@ -9399,14 +9039,6 @@
     "translation": "[{{ .SiteName }}] Személyes hozzáférési token újragenerálva"
   },
   {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "Hiba történt az import könyvtár konfigurációjának ellenőrzésekor."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Nem hozható létre import feltöltés: az ImportSettings.Directory ütközik a PluginSettings.Directory beállítással."
-  },
-  {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
     "translation": "Nem sikerült feltölteni a fájlt. A feltöltési csatorna nincs megosztva a távoli szerverrel."
   },
@@ -9437,10 +9069,6 @@
   {
     "id": "api.user.auth_switch.not_available.login_disabled.app_error",
     "translation": "A hitelesítés átvitele nem érhető el, mivel sem az e-mailes, sem a felhasználónévvel történő bejelentkezés nincs engedélyezve."
-  },
-  {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "Hiba történt az OnSamlLogin hookban. Kérjük, forduljon a rendszergazdához."
   },
   {
     "id": "api.user.check_user_login_attempts.too_many_ldap.app_error",
@@ -9659,10 +9287,6 @@
     "translation": "Nem rendelhet webhookot a sajátjánál magasabb jogosultságokkal rendelkező felhasználóhoz."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Nem sikerült értelmezni a kérést"
-  },
-  {
     "id": "app.access_control.build_subject.get_subject.app_error",
     "translation": "Nem sikerült lekérni a hozzáférés-vezérlési alanyt."
   },
@@ -9681,38 +9305,6 @@
   {
     "id": "app.access_control.insufficient_permissions",
     "translation": "Nincs jogosultsága a hozzáférés-vezérlési szabályzat kezeléséhez."
-  },
-  {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "A hozzáférés-vezérlést nem sikerült kiértékelni ehhez az erőforráshoz."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "A műveletet végző felhasználó érvénytelen, vagy nem létezik."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "A művelet nem érvényes hozzáférés-vezérlési művelet."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Érvénytelen azonosítót kapott a hozzáférés-vezérlési API."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Az erőforrástípus nem érvényes bővítmény-hozzáférésvezérlési erőforrástípus."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "A hozzáférés-vezérlési szabályzat nem található."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "A hívó bővítmény nem tulajdonosa ennek az erőforrástípusnak."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Ehhez az azonosítóhoz már létezik egy másik típusú hozzáférés-vezérlési szabályzat."
   },
   {
     "id": "app.acknowledgement.batch_save.app_error",
@@ -9741,34 +9333,6 @@
   {
     "id": "app.acknowledgement.save.save.app_error",
     "translation": "Nem lehet menteni a bejegyzés visszaigazolását."
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Nem sikerült lekérni az ügynököket."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "A bridge hívás sikertelen."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Nem sikerült lekérni az LLM szolgáltatásokat."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "A bridge hívás sikertelen."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "Az AI ügynök hívása sikertelen."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Nem sikerült értelmezni az AI összegzési választ."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Érvénytelen konfiguráció az AI bridge teszt segédhez."
   },
   {
     "id": "app.bot.update.app_error",
@@ -9801,10 +9365,6 @@
   {
     "id": "app.channel.add_member.deleted_user.app_error",
     "translation": "Nem lehet hozzáadni a felhasználót a csatorna tagjaként."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "A csatornatag hozzáadását egy bővítmény elutasította: {{.Reason}}"
   },
   {
     "id": "app.channel.bookmark.delete.app_error",
@@ -9869,10 +9429,6 @@
   {
     "id": "app.channel.create_channel.spaces_not_enabled.app_error",
     "translation": "A Docs funkció nincs engedélyezve."
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "A csatorna archiválását egy bővítmény elutasította: {{.Reason}}"
   },
   {
     "id": "app.channel.get.app_error",
@@ -9967,10 +9523,6 @@
     "translation": "Nem lehet ennyi csatornatagot frissíteni. Egyszerre legfeljebb {{.Max}} csatornatag frissíthető."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "A csatorna visszaállítását egy bővítmény elutasította: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Nem sikerült menteni a csatornatagot."
   },
@@ -9991,14 +9543,6 @@
     "translation": "Nem sikerült lekérni a csatornatagokat a szerepkörök egyeztetéséhez."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "A(z) {{.PluginID}} bővítmény a ChannelWillBeUpdated hookon keresztül próbálta módosítani a csatorna típusát; a típusmódosításoknak a dedikált típusváltási folyamaton kell keresztülmenniük"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "A csatorna frissítését egy bővítmény elutasította: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "A Space-ek láthatósága nem módosítható ezen a végponton keresztül."
   },
@@ -10009,26 +9553,6 @@
   {
     "id": "app.channel.update_member.notify_props_limit_exceeded.app_error",
     "translation": "Nem sikerült frissíteni a csatorna tagot, az értesítési beállítások mérete túllépte a korlátot."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "A csatorna azonosítója nem érvényes csatorna-azonosító."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Nem sikerült regisztrálni a csatornavédelmet."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "A csatorna azonosítója szükséges a csatornavédelem regisztrálásához."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Nem sikerült megszüntetni a csatornavédelem regisztrációját."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "A csatorna azonosítója szükséges a csatornavédelem regisztrációjának megszüntetéséhez."
   },
   {
     "id": "app.cloud.preview_modal_bucket_url_not_configured",
@@ -10589,10 +10113,6 @@
     "translation": "Nem sikerült menteni a piszkozatot."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "A piszkozatot egy bővítmény elutasította: {{.Reason}}"
-  },
-  {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "Nem sikerült törölni a felhasználó piszkozatait."
   },
@@ -10675,18 +10195,6 @@
   {
     "id": "app.get_user_team_scheduled_posts.error",
     "translation": "Hiba történt az időzített bejegyzések lekérésekor."
-  },
-  {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Nem sikerült létrehozni a csoportszinkronizált tagságokat."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Nem sikerült törölni az érvénytelen csoportszinkronizált tagságokat."
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "LDAP licenc szükséges."
   },
   {
     "id": "app.group.user_not_found",
@@ -10953,10 +10461,6 @@
     "translation": "Nem sikerült törölni a hozzáférés-vezérlési szabályzatot."
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Nem sikerült törölni a hozzáférés-vezérlési szabályzatot."
-  },
-  {
     "id": "app.pap.delete_policy.masked_values",
     "translation": "Nem törölheti ezt a szabályzatot, mert olyan attribútumértékeket tartalmaz, amelyek megtekintésére nincs jogosultsága."
   },
@@ -11043,10 +10547,6 @@
   {
     "id": "app.pap.query_expression.app_error",
     "translation": "Nem sikerült lekérdezni a kifejezést."
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Nem sikerült visszaállítani a rangsoroló operátorokat a szabályzatkifejezésben."
   },
   {
     "id": "app.pap.save_policy.app_error",
@@ -11173,30 +10673,6 @@
     "translation": "Nem sikerült kiértékelni a jogosultsági szabályzatot."
   },
   {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Művelet elutasítva: a(z) {{.PluginID}} lefoglaló bővítmény hook hívása sikertelen volt"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Művelet elutasítva: egy szükséges bővítmény nem aktív"
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Nem sikerült újracsatlakozni a bővítményhez"
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Nem sikerült visszaállítani az olvasási pozíciót a bővítménycsomag elejére."
-  },
-  {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "A(z) {{.Id}} bővítmény telepítése kihagyva, mivel a meglévő verzió azonos vagy újabb."
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Nem sikerült értelmezni a SiteURL alútvonalát"
-  },
-  {
     "id": "app.post.create_post.shared_dm_or_gm.app_error",
     "translation": "Nem hozható létre a bejegyzés távoli felhasználókat tartalmazó közvetlen vagy csoportos üzenetben"
   },
@@ -11267,22 +10743,6 @@
   {
     "id": "app.post.restore_post_version.not_valid_post_history_item.app_error",
     "translation": "A megadott bejegyzés-előzmény azonosító nem felel meg egyetlen bejegyzés-előzmény elemnek sem."
-  },
-  {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Nem sikerült meghívni az AI-ügynököt."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Üres válasz érkezett az AI-tól."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Érvénytelen átírási művelet."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Nem sikerült feldolgozni az AI átírási válaszát."
   },
   {
     "id": "app.post.save.thread_membership.app_error",
@@ -11597,86 +11057,6 @@
     "translation": "Elérte a reakciók korlátját ennél a bejegyzésnél."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Szervezete szabályzata {{.CooldownMinutes}} perc várakozást ír elő az összefoglalók között. {{.RetryAfterMinutes}} perc múlva hozhat létre újabb összefoglalót."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Nem sikerült ellenőrizni a várakozási idő állapotát."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Nem sikerült törölni az összefoglalót."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Nem sikerült törölni az összefoglaló csatornáit."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Nem sikerült lekérni az összefoglalót."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Nem sikerült lekérni a csatornát."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Nem sikerült lekérni az összefoglaló csatornáit."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Nem sikerült ellenőrizni az összefoglalók korlátait."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Nem sikerült lekérni az utolsó megtekintés időbélyegét."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Nem sikerült lekérni a csapatot."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Nem sikerült lekérni az összefoglalókat."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Nem sikerült olvasottként megjelölni az összefoglalót."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Nem sikerült megtekintettként megjelölni az összefoglalókat."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Szervezete szabályzata {{.Limit}} csatornára korlátozza az összefoglalókat. Ön {{.Requested}} csatornát kért."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Szervezete szabályzata napi {{.Limit}} összefoglalóra korlátozza Önt. Kérjük, próbálja újra holnap."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Nincs jogosultsága az összefoglalóhoz."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Nem sikerült menteni az összefoglalót."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Nem sikerült menteni az összefoglaló csatornáját."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Nem sikerült ellenőrizni az összefoglalók bejegyzés-felhasználását."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Nem sikerült frissíteni az összefoglalót."
-  },
-  {
     "id": "app.report.date_range.all_time",
     "translation": "a teljes időszak"
   },
@@ -11773,10 +11153,6 @@
     "translation": "Hiba történt a szerepkör-frissítés közvetítése közben: ismeretlen séma hatókör."
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Hiba történt a bővítmény hook futtatásakor a konfiguráció mentése során."
-  },
-  {
     "id": "app.save_csv_chunk.write_error",
     "translation": "Nem sikerült kiírni a CSV-darabot."
   },
@@ -11863,68 +11239,8 @@
     "translation": "Az ismétlődő időzített bejegyzések le vannak tiltva ezen a szerveren."
   },
   {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Az időzített bejegyzést egy bővítmény elutasította: {{.Reason}}"
-  },
-  {
     "id": "app.scheduled_post.unknown_channel",
     "translation": "Ismeretlen csatorna"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Az időzített bejegyzés frissítését egy bővítmény elutasította: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Nem sikerült kiszámítani az ütemezett összefoglaló következő futtatását."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Nem sikerült létrehozni az ütemezett összefoglalót."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Nem sikerült törölni az ütemezett összefoglalót."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Nem sikerült lekérni az ütemezett összefoglalót."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Nem sikerült lekérni az olvasatlan csatornákat az ütemezett összefoglalóhoz."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Nem sikerült lekérni az ütemezett összefoglalókat."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Szervezete szabályzata {{.Limit}} csatornára korlátozza az összefoglalókat. Ön {{.Requested}} csatornát kért."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Szervezete szabályzata {{.Limit}} ütemezett összefoglalóra korlátozza Önt. Kérjük, töröljön egy meglévő ütemezett összefoglalót, mielőtt újat hozna létre."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Az ütemezett összefoglalónak legalább egy csatornát tartalmaznia kell."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Nem sikerült szüneteltetni az ütemezett összefoglalót."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Nem sikerült folytatni az ütemezett összefoglalót."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Nem sikerült menteni az összefoglalót az ütemezett összefoglalóhoz."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Nem sikerült frissíteni az ütemezett összefoglalót."
   },
   {
     "id": "app.scheme.get_all_page.app_error",
@@ -12015,24 +11331,12 @@
     "translation": "Nem sikerült érvényesíteni a szabályzat szabályait."
   },
   {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "A csapattag hozzáadását egy bővítmény elutasította: {{.Reason}}"
-  },
-  {
     "id": "app.thread.get_threadmembers_for_export.app_error",
     "translation": "Nem sikerült lekérni az üzenetszál tagjait az exporthoz."
   },
   {
     "id": "app.thread.mark_all_as_read_by_channels.app_error",
     "translation": "Nem sikerült az összes üzenetszálat olvasottként megjelölni csatornánként"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Az üzenet megadása kötelező"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "A felhasználó-azonosító megadása kötelező"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -12715,10 +12019,6 @@
     "translation": "Érvénytelen név a szabályzathoz."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Érvénytelen hozzáférés-vezérlési szabályzat: a típus nem érvényes bővítmény-erőforrástípus."
-  },
-  {
     "id": "model.access_policy.is_valid.revision.app_error",
     "translation": "Érvénytelen szabályzatrevízió."
   },
@@ -13025,34 +12325,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Érvénytelen hozzáférés-vezérlési szinkronizálási feladat időköz. Legalább 60 másodpercnek kell lennie."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Érvénytelen AI-összefoglaló várakozási idő (perc). Az értéknek 0-nak vagy nagyobbnak kell lennie."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Érvénytelen érték az AI-összefoglalónkénti csatornák maximális számánál. Legalább 1-nek kell lennie, vagy -1-nek a korlátlanhoz."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Érvénytelen érték az AI-összefoglalók napi bejegyzéskorlátjánál. Legalább 1-nek kell lennie, vagy -1-nek a korlátlanhoz."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Érvénytelen érték az AI-összefoglalónkénti bejegyzések maximális számánál. Legalább 1-nek kell lennie, vagy -1-nek a korlátlanhoz."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Érvénytelen érték a napi AI-összefoglalók maximális számánál. Legalább 1-nek kell lennie, vagy -1-nek a korlátlanhoz."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Érvénytelen érték az ütemezett AI-összefoglalók maximális számánál. Legalább 1-nek kell lennie, vagy -1-nek a korlátlanhoz."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Érvénytelen érték az AI-összefoglalónkénti tokenek maximális számánál. Legalább 1-nek kell lennie, vagy -1-nek a korlátlanhoz."
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
@@ -13695,74 +12967,6 @@
     "translation": "Érvénytelen időzítési időpont."
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Érvénytelenek az ütemezett összefoglaló heti napjai."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Nem található érvényes nap az ütemezett összefoglalóhoz."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Érvénytelen időformátum az ütemezett összefoglalónál."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Érvénytelen időzóna az ütemezett összefoglalónál."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Az ütemezett összefoglalónak rendelkeznie kell ügynökazonosítóval."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Érvénytelen csatornaazonosító az ütemezett összefoglalónál."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Az ütemezett összefoglalónak legalább egy csatornát tartalmaznia kell, ha adott csatornák vannak kiválasztva."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Érvénytelen csatornamód az ütemezett összefoglalónál."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "Az ütemezett összefoglaló egyéni utasításai meghaladják a maximális hosszt."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Érvénytelenek az ütemezett összefoglaló heti napjai."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Az ütemezett összefoglalónak rendelkeznie kell azonosítóval."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Érvénytelen napszak az ütemezett összefoglalónál."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Érvénytelen időszak az ütemezett összefoglalónál."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Érvénytelen időzóna az ütemezett összefoglalónál."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Az ütemezett összefoglaló címe nem lehet üres."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Az ütemezett összefoglaló címe meghaladja a maximális hosszt."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Az ütemezett összefoglalónak rendelkeznie kell felhasználó-azonosítóval."
-  },
-  {
     "id": "model.scheme.is_valid.app_error",
     "translation": "Érvénytelen séma."
   },
@@ -13905,22 +13109,6 @@
   {
     "id": "model.view.is_valid.update_at.app_error",
     "translation": "Érvénytelen frissítési idő a nézetnél."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Érvénytelen mm_blocks_actions a bővítmény bejegyzésfrissítésében."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Értesítési tulajdonságok (notify props) nem állíthatók be space típusú csatornákon."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Hiányzó manifest"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Hiányzó bővítmény-újracsatolási konfiguráció"
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14217,10 +13405,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "Nem sikerült beolvasni a kérelmező felhasználó gráfmezőértékét."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Ehhez a bővítményhez a(z) {{.AddOn}} kiegészítő szükséges, amelyet az Ön licence nem tartalmaz."
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14573,10 +13757,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "A licenc adatai nem érhetők el."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "A bővítménylista nem érhető el."
   },
   {
     "id": "health.reason.rule_panicked",

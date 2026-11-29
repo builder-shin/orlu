@@ -100,12 +100,10 @@ func generateSupportPacket(c *Context, w http.ResponseWriter, r *http.Request) {
 		includeLogs = false
 	}
 	supportPacketOptions := &model.SupportPacketOptions{
-		IncludeLogs:   includeLogs,
-		PluginPackets: r.Form["plugin_packets"],
+		IncludeLogs: includeLogs,
 	}
 
 	auditRec.AddMeta("include_logs", supportPacketOptions.IncludeLogs)
-	auditRec.AddMeta("plugin_packets", supportPacketOptions.PluginPackets)
 
 	// Checking to see if the server has a e10 or e20 license (this feature is only permitted for servers with licenses)
 	if c.App.Channels().License() == nil {
@@ -1085,7 +1083,6 @@ func completeOnboarding(c *Context, w http.ResponseWriter, r *http.Request) {
 		c.Err = model.NewAppError("completeOnboarding", "app.system.complete_onboarding_request.app_error", nil, "", http.StatusBadRequest).Wrap(err)
 		return
 	}
-	model.AddEventParameterToAuditRec(auditRec, "install_plugin", onboardingRequest.InstallPlugins)
 	model.AddEventParameterAuditableToAuditRec(auditRec, "onboarding_request", onboardingRequest)
 
 	appErr := c.App.CompleteOnboarding(c.AppContext, onboardingRequest)

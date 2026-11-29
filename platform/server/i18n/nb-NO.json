@@ -388,10 +388,6 @@
     "translation": "bli med"
   },
   {
-    "id": "api.command_marketplace.name",
-    "translation": "marketplace"
-  },
-  {
     "id": "api.command_logout.desc",
     "translation": "Logg av orlu"
   },
@@ -416,16 +412,8 @@
     "translation": "spark"
   },
   {
-    "id": "api.command_marketplace.desc",
-    "translation": "Åpne Marketplace"
-  },
-  {
     "id": "api.command_logout.name",
     "translation": "Logg av"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "Marketplace-kommandoen er ikke støttet på enheten din."
   },
   {
     "id": "api.command_msg.dm_fail.app_error",
@@ -679,10 +667,6 @@
   {
     "id": "api.admin.upload_brand_image.parse.app_error",
     "translation": "Kunne ikke tolke multipart-skjemaet."
-  },
-  {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Testhjelperen for bridge er deaktivert."
   },
   {
     "id": "api.channel.add_members.user_denied",
@@ -2489,20 +2473,12 @@
     "translation": "Feil under henting av «første administrator har fullført oppsettet» fra lageret."
   },
   {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Feil under henting av statusen for første administrators besøk i Marketplace fra lageret."
-  },
-  {
     "id": "api.error_no_organization_name_provided_for_self_hosted_onboarding",
     "translation": "Feil: Det ble ikke oppgitt noe organisasjonsnavn for onboarding av selvdriftet server."
   },
   {
     "id": "api.error_set_first_admin_complete_setup",
     "translation": "Feil under lagring av «første administrator har fullført oppsettet» i lageret."
-  },
-  {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Feil under lagring av statusen for første administrators besøk i Marketplace i lageret."
   },
   {
     "id": "api.export.export_not_found.app_error",
@@ -2541,16 +2517,8 @@
     "translation": "ID-en for det flaggede innlegget samsvarer ikke."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Tidsavbrudd for plugin-hook"
-  },
-  {
     "id": "api.file.get_file.public_invalid.app_error",
     "translation": "Den offentlige lenken ser ikke ut til å være gyldig."
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Filnedlastingen ble avvist av en plugin"
   },
   {
     "id": "api.file.get_file_info.app_error",
@@ -2561,20 +2529,8 @@
     "translation": "Filen har ikke noe forhåndsvisningsbilde."
   },
   {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Nedlasting av forhåndsvisning av filen ble avvist av en plugin"
-  },
-  {
     "id": "api.file.get_file_thumbnail.no_thumbnail.app_error",
     "translation": "Filen har ikke noe miniatyrbilde."
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Nedlasting av miniatyrbilde for filen ble avvist av en plugin"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Nedlasting av offentlig fil ble avvist av en plugin"
   },
   {
     "id": "api.file.get_public_link.disabled.app_error",
@@ -3051,38 +3007,6 @@
   {
     "id": "api.payload.parse.error",
     "translation": "Det oppstod en feil under tolkning av nyttelasten."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Det oppstod en feil under kontroll av konfigurasjonen for plugin-mappen."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Kan ikke installere plugin: PluginSettings.Directory er i konflikt med ImportSettings.Directory."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "Det oppstod en feil under nedlasting av pluginen."
-  },
-  {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "Filmatrisen er tom i multipart/form-forespørselen."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Kan ikke åpne filen i multipart/form-forespørselen."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Den opplastede pluginen overskrider størrelsesgrensen. Denne grensen kan endres i systemkonsollen under Fillagring > Maksimal filstørrelse"
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Fil mangler i multipart/form-forespørselen."
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Kan ikke verifisere plugin-signaturen."
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -3613,14 +3537,6 @@
     "translation": "Du kan ikke lagre en reaksjon på vegne av en annen bruker."
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Denne funksjonen er ikke aktivert."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Du har ikke tillatelse til å åpne denne oppsummeringen."
-  },
-  {
     "id": "api.remote_cluster.accept_invitation_error",
     "translation": "Kunne ikke godta invitasjonen fra den eksterne klyngen"
   },
@@ -3693,10 +3609,6 @@
     "translation": "Det finnes allerede en sikker tilkobling med samme URL."
   },
   {
-    "id": "api.restricted_system_admin",
-    "translation": "Denne handlingen er ikke tillatt for en begrenset systemadministrator."
-  },
-  {
     "id": "api.roles.get_multiple_by_name_too_many.request_error",
     "translation": "Kan ikke hente så mange roller etter navn. Bare {{.MaxNames}} roller kan forespørres om gangen."
   },
@@ -3719,10 +3631,6 @@
   {
     "id": "api.scheduled_posts.license_error",
     "translation": "Funksjonen for planlagte meldinger krever en lisens"
-  },
-  {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Du har ikke tillatelse til å åpne denne planlagte oppsummeringen."
   },
   {
     "id": "api.scheme.create_scheme.license.error",
@@ -3779,22 +3687,6 @@
   {
     "id": "api.server.start_server.starting.critical",
     "translation": "Feil ved oppstart av serveren, feil:%v"
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId er påkrevd."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Fildata er påkrevd."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo er påkrevd."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name er påkrevd."
   },
   {
     "id": "api.shared_channel.get_shared_channel_remotes_error",
@@ -4637,14 +4529,6 @@
     "translation": "orlu kunne ikke oppgradere til Enterprise Edition. Den digitale signaturen til den nedlastede binærfilen kunne ikke verifiseres."
   },
   {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "Det oppstod en feil under kontroll av konfigurasjonen for importmappen."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Kan ikke opprette importopplasting: ImportSettings.Directory er i konflikt med PluginSettings.Directory."
-  },
-  {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
     "translation": "Kunne ikke laste opp filen. Opplastingskanalen er ikke delt med den eksterne serveren."
   },
@@ -4719,10 +4603,6 @@
   {
     "id": "api.user.authorize_oauth_user.response.app_error",
     "translation": "Mottok ugyldig svar fra OAuth-tjenesteleverandøren."
-  },
-  {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "Det oppstod en feil i OnSamlLogin-hooken. Kontakt systemadministratoren din."
   },
   {
     "id": "api.user.authorize_oauth_user.saml_response_too_long.app_error",
@@ -5393,10 +5273,6 @@
     "translation": "Serveren er opptatt. Ikke-kritiske tjenester er midlertidig utilgjengelige."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Kunne ikke tolke forespørselen"
-  },
-  {
     "id": "app.access_control.build_subject.get_subject.app_error",
     "translation": "Kunne ikke hente tilgangskontrollsubjektet."
   },
@@ -5415,38 +5291,6 @@
   {
     "id": "app.access_control.insufficient_permissions",
     "translation": "Du har ikke tillatelse til å administrere denne policyen for tilgangskontroll."
-  },
-  {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Tilgangskontroll kunne ikke evalueres for denne ressursen."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "Den handlende brukeren er ugyldig eller finnes ikke."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "Handlingen er ikke en gyldig tilgangskontrollhandling."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Ugyldig identifikator oppgitt til tilgangskontroll-API-et."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Ressurstypen er ikke en gyldig ressurstype for tilgangskontroll via plugin."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Fant ikke policyen for tilgangskontroll."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "Pluginen som kaller, eier ikke denne ressurstypen."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Det finnes allerede en policy for tilgangskontroll av en annen type med denne ID-en."
   },
   {
     "id": "app.access_control_decision.subject_mismatch.app_error",
@@ -5503,34 +5347,6 @@
   {
     "id": "app.admin.test_site_url.failure",
     "translation": "Dette er ikke en gyldig aktiv URL"
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Kunne ikke hente agenter."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Bridge-kallet mislyktes."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Kunne ikke hente LLM-tjenester."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Bridge-kallet mislyktes."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "Kallet til KI-agenten mislyktes."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Kunne ikke tolke svaret fra KI-oppsummeringen."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Ugyldig konfigurasjon for testhjelperen for KI-bridge."
   },
   {
     "id": "app.analytics.getanalytics.internal_error",
@@ -5619,10 +5435,6 @@
   {
     "id": "app.channel.add_member.deleted_user.app_error",
     "translation": "Kan ikke legge til brukeren som medlem av kanalen."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Tillegging av kanalmedlem ble avvist av plugin: {{.Reason}}"
   },
   {
     "id": "app.channel.analytics_type_count.app_error",
@@ -5723,10 +5535,6 @@
   {
     "id": "app.channel.delete.app_error",
     "translation": "Kan ikke slette kanalen."
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Arkivering av kanalen ble avvist av plugin: {{.Reason}}"
   },
   {
     "id": "app.channel.get.app_error",
@@ -5973,10 +5781,6 @@
     "translation": "Vi kunne ikke tilbakestille kanalskjemaene."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Gjenoppretting av kanalen ble avvist av plugin: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Kan ikke lagre kanalmedlemmet."
   },
@@ -6021,14 +5825,6 @@
     "translation": "Kan ikke oppdatere kanalen."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Pluginen {{.PluginID}} forsøkte å endre kanaltypen via ChannelWillBeUpdated; typeendringer må gå gjennom den dedikerte banen for typeendring"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Oppdatering av kanalen ble avvist av plugin: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Personvernet til Spaces kan ikke endres via dette endepunktet."
   },
@@ -6051,26 +5847,6 @@
   {
     "id": "app.channel.user_belongs_to_channels.app_error",
     "translation": "Kan ikke avgjøre om brukeren tilhører en liste over kanaler."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "Kanal-ID-en er ikke en gyldig kanalidentifikator."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Kan ikke registrere kanalvakten."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "Kanal-ID er påkrevd for å registrere en kanalvakt."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Kan ikke avregistrere kanalvakten."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Kanal-ID er påkrevd for å avregistrere en kanalvakt."
   },
   {
     "id": "app.channel_member_history.log_join_event.internal_error",
@@ -6759,10 +6535,6 @@
     "translation": "Kan ikke lagre utkastet."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Utkastet ble avvist av plugin: {{.Reason}}"
-  },
-  {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "Kan ikke slette utkastene for brukeren."
   },
@@ -6971,16 +6743,8 @@
     "translation": "Det oppstod en feil under henting av planlagte meldinger."
   },
   {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Kan ikke opprette gruppesynkroniserte medlemskap."
-  },
-  {
     "id": "app.group.crud_permission",
     "translation": "Kan ikke utføre operasjonen for denne kildetypen."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Kan ikke slette ugyldige gruppesynkroniserte medlemskap."
   },
   {
     "id": "app.group.group_syncable_already_deleted",
@@ -6989,10 +6753,6 @@
   {
     "id": "app.group.id.app_error",
     "translation": "ugyldig ID-egenskap for gruppen."
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "LDAP-lisens kreves."
   },
   {
     "id": "app.group.no_rows",
@@ -8067,10 +7827,6 @@
     "translation": "Kunne ikke slette policyen for tilgangskontroll."
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Kan ikke slette policyen for tilgangskontroll."
-  },
-  {
     "id": "app.pap.delete_policy.masked_values",
     "translation": "Du kan ikke slette denne policyen fordi den inneholder attributtverdier du ikke har tillatelse til å se."
   },
@@ -8161,10 +7917,6 @@
   {
     "id": "app.pap.query_expression.app_error",
     "translation": "Kunne ikke kjøre spørring for uttrykket."
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Kunne ikke gjenopprette rangeringsoperatorene i policyuttrykket."
   },
   {
     "id": "app.pap.save_policy.app_error",
@@ -8289,210 +8041,6 @@
   {
     "id": "app.pdp.access_evaluation.permission_policy.app_error",
     "translation": "Kunne ikke evaluere tillatelsespolicyen."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Denne pluginen krever tillegget {{.AddOn}}, som ikke er inkludert i lisensen din."
-  },
-  {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "Plugin-konfigurasjonen i config.json-filen må oppdateres manuelt når ReadOnlyConfig brukes med klynging aktivert."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Feil ved lagring av plugin-tilstanden i konfigurasjonen."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Kan ikke deaktivere pluginen."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "Det oppstod en feil under sletting av den offentlige nøkkelen."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Plugins er deaktivert. Sjekk loggene for detaljer."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Det oppstod en feil under utpakking av plugin-pakken."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Det oppstod en filsystemfeil."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Kan ikke hente plugin-statuser fra klyngen."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Kan ikke hente aktive plugins."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "Det oppstod en feil under henting av den offentlige nøkkelen fra lageret."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Kan ikke hente plugin-statuser."
-  },
-  {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Operasjonen ble avvist: hook-kallet til pluginen {{.PluginID}} som gjør krav på den, mislyktes"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Operasjonen ble avvist: en påkrevd plugin er ikke aktiv"
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Kan ikke installere pluginen."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Kan ikke installere pluginen. En plugin med samme ID er allerede installert."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Kan ikke installere pluginen. En plugin med samme ID er allerede installert og kunne ikke fjernes."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Kunne ikke installere pluginen fra Marketplace."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "Plugin-ID-en må være på minst {{.Min}} tegn og høyst {{.Max}} tegn, og samsvare med {{.Regex}}."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Plugin-versjonen kunne ikke tolkes."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Fant ikke manifestet for den utpakkede pluginen."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Kunne ikke opprette Marketplace-klienten."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Kunne ikke hente plugins fra Marketplace-serveren."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Marketplace er deaktivert. Sjekk loggene for detaljer."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Kunne ikke dekode forespørselen om Marketplace-plugin."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Fant ikke den forespurte pluginen i Marketplace."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Fant ikke signaturen til den forespurte pluginen i Marketplace."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Kunne ikke serialisere Marketplace-pluginene."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Kan ikke endre SAML-filer."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Kan ikke flytte pluginen fra den midlertidige mappen til endelig plassering. En annen plugin bruker kanskje samme mappenavn."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Pluginen er ikke installert."
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Kunne ikke koble til pluginen på nytt"
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Kan ikke slette pluginen."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Kan ikke fjerne plugin-pakken fra fillageret."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Kan ikke starte pluginen på nytt ved oppgradering."
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Kan ikke tilbakestille leseposisjonen til starten av plugin-pakken."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Kan ikke dekode base64-signaturen."
-  },
-  {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Hopper over installasjon av pluginen {{.Id}} fordi den eksisterende versjonen er lik eller nyere."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Kan ikke lagre pluginen i det konfigurerte fillageret."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Kan ikke lagre plugin-signaturen i det konfigurerte fillageret."
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Kunne ikke tolke underbanen i SiteURL"
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Feil ved lesing av filer fra plugin-mappen i fillageret."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Feil ved lesing av den lokale plugin-mappen."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Plugins og/eller opplasting av plugins er deaktivert."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Kan ikke generere webapp-pakken for pluginen."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Det oppstod en feil under lesing av filen."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Det oppstod en feil under lagring av filen."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Kunne ikke slette nøkkelverdien for pluginen."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Kunne ikke hente nøkkelverdien for pluginen."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Kan ikke liste opp alle nøklene for pluginen."
-  },
-  {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Kunne ikke lagre eller oppdatere nøkkelverdien for pluginen."
   },
   {
     "id": "app.post.analytics_posts_count.app_error",
@@ -8659,22 +8207,6 @@
     "translation": "Den oppgitte historikk-ID-en tilhører ikke noe historikkelement for innlegg."
   },
   {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Kunne ikke kalle KI-agenten."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Tomt svar fra KI-en."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Ugyldig omskrivingshandling."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Kunne ikke tolke omskrivingssvaret fra KI-en."
-  },
-  {
     "id": "app.post.save.app_error",
     "translation": "Kan ikke lagre innlegget."
   },
@@ -8745,10 +8277,6 @@
   {
     "id": "app.preference.save.updating.app_error",
     "translation": "Det oppstod en feil under oppdatering av innstillinger."
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Versjonen til den forhåndspakkede pluginen kunne ikke tolkes."
   },
   {
     "id": "app.property.access_denied.app_error",
@@ -9119,86 +8647,6 @@
     "translation": "Grensen for antall reaksjoner er nådd for dette innlegget."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Organisasjonens policy krever {{.CooldownMinutes}} minutter mellom oppsummeringer. Du kan opprette en ny oppsummering om {{.RetryAfterMinutes}} minutter."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Kunne ikke kontrollere ventetidsstatusen."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Kunne ikke slette oppsummeringen."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Kunne ikke slette kanalene for oppsummeringen."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Kunne ikke hente oppsummeringen."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Kunne ikke hente kanalen."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Kunne ikke hente kanalene for oppsummeringen."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Kunne ikke kontrollere grensene for oppsummeringer."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Kunne ikke hente tidspunktet for siste visning."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Kunne ikke hente teamet."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Kunne ikke hente oppsummeringene."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Kunne ikke merke oppsummeringen som lest."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Kunne ikke merke oppsummeringene som vist."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Organisasjonens policy begrenser oppsummeringer til {{.Limit}} kanaler. Du ba om {{.Requested}} kanaler."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Organisasjonens policy begrenser deg til {{.Limit}} oppsummeringer per dag. Prøv igjen i morgen."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Ingen tillatelse til oppsummeringen."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Kunne ikke lagre oppsummeringen."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Kunne ikke lagre kanalen for oppsummeringen."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Kunne ikke kontrollere innleggsbruken for oppsummeringer."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Kunne ikke oppdatere oppsummeringen."
-  },
-  {
     "id": "app.recover.delete.app_error",
     "translation": "Kan ikke slette tokenet."
   },
@@ -9339,10 +8787,6 @@
     "translation": "Det oppstod en feil under lagring av konfigurasjonen."
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Det oppstod en feil under kjøring av plugin-hooken ved lagring av konfigurasjonen."
-  },
-  {
     "id": "app.save_csv_chunk.write_error",
     "translation": "Kunne ikke skrive CSV-delen."
   },
@@ -9399,66 +8843,6 @@
     "translation": "Gjentakende planlagte meldinger er deaktivert på denne serveren."
   },
   {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Den planlagte meldingen ble avvist av en plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Oppdateringen av den planlagte meldingen ble avvist av en plugin: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Kan ikke beregne neste kjøring av den planlagte oppsummeringen."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Kan ikke opprette den planlagte oppsummeringen."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Kan ikke slette den planlagte oppsummeringen."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Kan ikke hente den planlagte oppsummeringen."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Kan ikke hente uleste kanaler for den planlagte oppsummeringen."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Kan ikke hente de planlagte oppsummeringene."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Organisasjonens policy begrenser oppsummeringer til {{.Limit}} kanaler. Du ba om {{.Requested}} kanaler."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Organisasjonens policy begrenser deg til {{.Limit}} planlagte oppsummeringer. Slett en eksisterende planlagt oppsummering før du oppretter en ny."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "En planlagt oppsummering må inneholde minst én kanal."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Kan ikke sette den planlagte oppsummeringen på pause."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Kan ikke gjenoppta den planlagte oppsummeringen."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Kan ikke lagre oppsummeringen for den planlagte oppsummeringen."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Kan ikke oppdatere den planlagte oppsummeringen."
-  },
-  {
     "id": "app.scheme.delete.app_error",
     "translation": "Kan ikke slette dette skjemaet."
   },
@@ -9493,10 +8877,6 @@
   {
     "id": "app.session.analytics_session_count.app_error",
     "translation": "Kan ikke telle sesjonene."
-  },
-  {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Kan ikke forlenge sesjonens varighet"
   },
   {
     "id": "app.session.get.app_error",
@@ -9755,10 +9135,6 @@
     "translation": "Dette teamet har nådd maksimalt antall tillatte kontoer. Kontakt systemadministratoren for å få satt en høyere grense."
   },
   {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Tillegging av teammedlem ble avvist av en plugin: {{.Reason}}"
-  },
-  {
     "id": "app.team.join_user_to_team.save_member.app_error",
     "translation": "Kan ikke opprette det nye teammedlemskapet"
   },
@@ -9863,14 +9239,6 @@
     "translation": "Kan ikke merke alle tråder som lest etter kanal"
   },
   {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Melding er påkrevd"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "Bruker-ID er påkrevd"
-  },
-  {
     "id": "app.update_error",
     "translation": "feil ved oppdatering"
   },
@@ -9921,14 +9289,6 @@
   {
     "id": "app.upload.get_for_user.app_error",
     "translation": "Kunne ikke hente opplastingene for brukeren."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Kunne ikke flytte filen."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Kan ikke laste opp filen {{.Filename}}. Avvist av en plugin: {{.Reason}}"
   },
   {
     "id": "app.upload.upload_data.concurrent.app_error",
@@ -11515,10 +10875,6 @@
     "translation": "Ugyldig navn for policyen."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Ugyldig policy for tilgangskontroll: typen er ikke en gyldig plugin-ressurstype."
-  },
-  {
     "id": "model.access_policy.is_valid.revision.app_error",
     "translation": "Ugyldig policyrevisjon."
   },
@@ -12003,10 +11359,6 @@
     "translation": "Ugyldig metode (Method)."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Ugyldig plugin-ID."
-  },
-  {
     "id": "model.command.is_valid.team_id.app_error",
     "translation": "Ugyldig team-ID."
   },
@@ -12105,34 +11457,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Ugyldig intervall for synkroniseringsjobben for tilgangskontroll. Må være minst 60 sekunder."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Ugyldig antall minutter nedkjølingstid for KI-oppsummering. Må være større enn eller lik 0."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Ugyldig maksimalt antall kanaler per KI-oppsummering. Må være større enn eller lik 1, eller -1 for ubegrenset."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Ugyldig maksimalt antall innlegg per dag for KI-oppsummering. Må være større enn eller lik 1, eller -1 for ubegrenset."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Ugyldig maksimalt antall innlegg per KI-oppsummering. Må være større enn eller lik 1, eller -1 for ubegrenset."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Ugyldig maksimalt antall KI-oppsummeringer per dag. Må være større enn eller lik 1, eller -1 for ubegrenset."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Ugyldig maksimalt antall planlagte KI-oppsummeringer. Må være større enn eller lik 1, eller -1 for ubegrenset."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Ugyldig maksimalt antall tokener per KI-oppsummering. Må være større enn eller lik 1, eller -1 for ubegrenset."
   },
   {
     "id": "model.config.is_valid.allow_cookies_for_subdomains.app_error",
@@ -13455,30 +12779,6 @@
     "translation": "Oppdateringstidspunktet (UpdateAt) må være et gyldig tidspunkt."
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "Det oppstod en feil under kjøring av denne kommandoen."
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "Kommandoen /{{.Command}} fikk pluginen {{.PluginId}} til å krasje. Kontakt systemadministratoren din"
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Pluginen for /{{.Command}} fungerer ikke. Kontakt systemadministratoren din"
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Ugyldig nøkkel, må være lengre enn {{.Min}} og høyst {{.Max}} tegn lang."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Ugyldig plugin-ID, må være lengre enn {{.Min}} og høyst {{.Max}} tegn lang."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Ugyldig gammel verdi, den skal ikke være satt når operasjonen ikke er atomisk."
-  },
-  {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "Kanalvarsler er deaktivert i {{.ChannelName}}. Omtalen {{.Mention}} utløste ingen varsler."
   },
@@ -13685,74 +12985,6 @@
   {
     "id": "model.scheduled_post.is_valid.scheduled_at.app_error",
     "translation": "Ugyldig planlagt sendetidspunkt."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Ugyldige ukedager for planlagt oppsummering."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Fant ingen gyldig dag for den planlagte oppsummeringen."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Ugyldig tidsformat for planlagt oppsummering."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Ugyldig tidssone for planlagt oppsummering."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "En planlagt oppsummering må ha en agent-ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Ugyldig kanal-ID for planlagt oppsummering."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "En planlagt oppsummering må inneholde minst én kanal når bestemte kanaler brukes."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Ugyldig kanalmodus for planlagt oppsummering."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "De egendefinerte instruksjonene for den planlagte oppsummeringen overskrider maksimal lengde."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Ugyldige ukedager for planlagt oppsummering."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "En planlagt oppsummering må ha en ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Ugyldig klokkeslett for planlagt oppsummering."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Ugyldig tidsperiode for planlagt oppsummering."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Ugyldig tidssone for planlagt oppsummering."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Tittelen på den planlagte oppsummeringen kan ikke være tom."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Tittelen på den planlagte oppsummeringen overskrider maksimal lengde."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "En planlagt oppsummering må ha en bruker-ID."
   },
   {
     "id": "model.scheme.is_valid.app_error",
@@ -14183,54 +13415,6 @@
     "translation": "GitLabs vilkår for bruk er oppdatert. Gå til {{.URL}} for å godta dem, og prøv deretter å logge inn på orlu igjen."
   },
   {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Kunne ikke hente brukerne, ugyldige sorteringskriterier."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Ugyldig mm_blocks_actions i innleggsoppdatering fra plugin."
-  },
-  {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Kunne ikke sette brukerstatusen. Ukjent brukerstatus."
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "En botbruker kan ikke opprette en botbruker."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Varslingsegenskaper (notify props) kan ikke settes på space-kanaler."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Offentlige lenker er deaktivert."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Kunne ikke hente offentlig lenke for filen. Filen må være vedlagt et innlegg som kan leses."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "HTML-innhold mangler."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "E-postemne mangler."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Mottakeradresse (TO) mangler."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Manifest mangler"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Konfigurasjon for ny tilkobling av plugin mangler"
-  },
-  {
     "id": "shared_channel.system_message.no_longer_shared",
     "translation": "Denne kanalen deles ikke lenger med {{.WorkspaceName}}."
   },
@@ -14573,10 +13757,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Lisensdetaljene er utilgjengelige."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Plugin-listen er utilgjengelig."
   },
   {
     "id": "health.reason.rule_panicked",
