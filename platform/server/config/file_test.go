@@ -331,11 +331,11 @@ func TestFileStoreGetEnvironmentOverrides(t *testing.T) {
 		require.NoError(t, err)
 		defer fs.Close()
 
-		assert.Equal(t, false, *fs.Get().PluginSettings.EnableUploads)
+		assert.Equal(t, false, *fs.Get().ServiceSettings.EnableDeveloper)
 		assert.Empty(t, fs.GetEnvironmentOverrides())
 
-		os.Setenv("MM_PLUGINSETTINGS_ENABLEUPLOADS", "true")
-		defer os.Unsetenv("MM_PLUGINSETTINGS_ENABLEUPLOADS")
+		os.Setenv("MM_SERVICESETTINGS_ENABLEDEVELOPER", "true")
+		defer os.Unsetenv("MM_SERVICESETTINGS_ENABLEDEVELOPER")
 
 		fsInner, err = NewFileStore(path, false)
 		require.NoError(t, err)
@@ -343,8 +343,8 @@ func TestFileStoreGetEnvironmentOverrides(t *testing.T) {
 		require.NoError(t, err)
 		defer fs.Close()
 
-		assert.Equal(t, true, *fs.Get().PluginSettings.EnableUploads)
-		assert.Equal(t, map[string]any{"PluginSettings": map[string]any{"EnableUploads": true}}, fs.GetEnvironmentOverrides())
+		assert.Equal(t, true, *fs.Get().ServiceSettings.EnableDeveloper)
+		assert.Equal(t, map[string]any{"ServiceSettings": map[string]any{"EnableDeveloper": true}}, fs.GetEnvironmentOverrides())
 	})
 
 	t.Run("get override for an int variable", func(t *testing.T) {
@@ -725,8 +725,8 @@ func TestFileStoreLoad(t *testing.T) {
 		path, tearDown := setupConfigFile(t, minimalConfig)
 		defer tearDown()
 
-		os.Setenv("MM_PLUGINSETTINGS_ENABLEUPLOADS", "true")
-		defer os.Unsetenv("MM_PLUGINSETTINGS_ENABLEUPLOADS")
+		os.Setenv("MM_SERVICESETTINGS_ENABLEDEVELOPER", "true")
+		defer os.Unsetenv("MM_SERVICESETTINGS_ENABLEDEVELOPER")
 
 		fsInner, err := NewFileStore(path, false)
 		require.NoError(t, err)
@@ -734,16 +734,16 @@ func TestFileStoreLoad(t *testing.T) {
 		require.NoError(t, err)
 		defer fs.Close()
 
-		assert.Equal(t, true, *fs.Get().PluginSettings.EnableUploads)
+		assert.Equal(t, true, *fs.Get().ServiceSettings.EnableDeveloper)
 
 		_, _, err = fs.Set(fs.Get())
 		require.NoError(t, err)
 
-		assert.Equal(t, true, *fs.Get().PluginSettings.EnableUploads)
-		assert.Equal(t, map[string]any{"PluginSettings": map[string]any{"EnableUploads": true}}, fs.GetEnvironmentOverrides())
+		assert.Equal(t, true, *fs.Get().ServiceSettings.EnableDeveloper)
+		assert.Equal(t, map[string]any{"ServiceSettings": map[string]any{"EnableDeveloper": true}}, fs.GetEnvironmentOverrides())
 		// check that on disk config does not include overwritten variable
 		actualConfig := getActualFileConfig(t, path)
-		assert.Equal(t, false, *actualConfig.PluginSettings.EnableUploads)
+		assert.Equal(t, false, *actualConfig.ServiceSettings.EnableDeveloper)
 	})
 
 	t.Run("do not persist environment variables - int", func(t *testing.T) {

@@ -1,7 +1,6 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import CallsWidgetWindow from 'app/callsWidgetWindow';
 import MainWindow from 'app/mainWindow/mainWindow';
 import MessageModal from 'app/mainWindow/modals/messageModal';
 import ModalManager from 'app/mainWindow/modals/modalManager';
@@ -35,11 +34,6 @@ jest.mock('app/mainWindow/modals/messageModal', () => ({
 
 jest.mock('app/mainWindow/modals/modalManager', () => ({
     removeModal: jest.fn(),
-}));
-
-jest.mock('app/callsWidgetWindow', () => ({
-    isCallsWidget: jest.fn(),
-    mainViewId: 'mainViewId',
 }));
 
 jest.mock('app/serverHub', () => ({
@@ -382,7 +376,6 @@ describe('app/navigationManager', () => {
         };
 
         beforeEach(() => {
-            CallsWidgetWindow.isCallsWidget.mockReturnValue(false);
             WebContentsManager.getViewByWebContentsId.mockReturnValue(mockView);
             ServerManager.getServer.mockReturnValue(mockServer);
             ViewManager.isPrimaryView.mockReturnValue(false);
@@ -562,85 +555,6 @@ describe('app/navigationManager', () => {
             // Should not call any sendToRenderer or updateHistoryButton
             expect(mockView.sendToRenderer).not.toHaveBeenCalled();
             expect(mockView.updateHistoryButton).not.toHaveBeenCalled();
-        });
-
-        it('should use calls widget parent view id when calls widget is pushing browser history', () => {
-            const mockCallsWidgetView = {
-                id: 'calls-main-view',
-                webContentsId: 2,
-                serverId: 'server-1',
-                sendToRenderer: jest.fn(),
-                updateHistoryButton: jest.fn(),
-            };
-
-            CallsWidgetWindow.isCallsWidget.mockReturnValue(true);
-            WebContentsManager.getView.mockReturnValue(mockCallsWidgetView);
-            WebContentsManager.getViewByWebContentsId.mockReturnValue(null);
-
-            navigationManager.handleBrowserHistoryPush({sender: {id: 1}}, '/team/channel');
-
-            expect(WebContentsManager.getView).toHaveBeenCalledWith('mainViewId');
-            expect(WebContentsManager.getViewByWebContentsId).not.toHaveBeenCalled();
-            expect(mockCallsWidgetView.sendToRenderer).toHaveBeenCalledWith(BROWSER_HISTORY_PUSH, '/team/channel');
-            expect(mockCallsWidgetView.updateHistoryButton).toHaveBeenCalled();
-        });
-
-        it('should focus main window and switch to the correcttab when calls widget is pushing browser history', () => {
-            const mockCallsWidgetView = {
-                id: 'calls-main-view',
-                webContentsId: 2,
-                serverId: 'server-1',
-                sendToRenderer: jest.fn(),
-                updateHistoryButton: jest.fn(),
-            };
-            const mockMainWindow = {
-                isFocused: jest.fn().mockReturnValue(false),
-                focus: jest.fn(),
-            };
-
-            CallsWidgetWindow.isCallsWidget.mockReturnValue(true);
-            WebContentsManager.getView.mockReturnValue(mockCallsWidgetView);
-            WebContentsManager.getViewByWebContentsId.mockReturnValue(null);
-            ViewManager.getView.mockReturnValue({id: 'calls-main-view', type: ViewType.TAB});
-            MainWindow.get.mockReturnValue(mockMainWindow);
-
-            navigationManager.handleBrowserHistoryPush({sender: {id: 1}}, '/team/channel');
-
-            expect(ViewManager.getView).toHaveBeenCalledWith('calls-main-view');
-            expect(MainWindow.get).toHaveBeenCalled();
-            expect(mockMainWindow.isFocused).toHaveBeenCalled();
-            expect(mockMainWindow.focus).toHaveBeenCalled();
-            expect(TabManager.switchToTab).toHaveBeenCalledWith('calls-main-view');
-        });
-
-        it('should show popout window when calls widget view type is WINDOW', () => {
-            const mockCallsWidgetView = {
-                id: 'calls-main-view',
-                webContentsId: 2,
-                serverId: 'server-1',
-                sendToRenderer: jest.fn(),
-                updateHistoryButton: jest.fn(),
-            };
-            const mockBrowserWindow = {
-                show: jest.fn(),
-            };
-            const mockPopoutWindow = {
-                browserWindow: mockBrowserWindow,
-            };
-
-            CallsWidgetWindow.isCallsWidget.mockReturnValue(true);
-            WebContentsManager.getView.mockReturnValue(mockCallsWidgetView);
-            WebContentsManager.getViewByWebContentsId.mockReturnValue(null);
-            ViewManager.getView.mockReturnValue({id: 'calls-main-view', type: ViewType.WINDOW});
-            PopoutManager.getWindow.mockReturnValue(mockPopoutWindow);
-
-            navigationManager.handleBrowserHistoryPush({sender: {id: 1}}, '/team/channel');
-
-            expect(ViewManager.getView).toHaveBeenCalledWith('calls-main-view');
-            expect(PopoutManager.getWindow).toHaveBeenCalledWith('calls-main-view');
-            expect(mockBrowserWindow.show).toHaveBeenCalled();
-            expect(mockCallsWidgetView.sendToRenderer).toHaveBeenCalledWith(BROWSER_HISTORY_PUSH, '/team/channel');
-            expect(mockCallsWidgetView.updateHistoryButton).toHaveBeenCalled();
         });
     });
 });

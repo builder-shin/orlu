@@ -61,7 +61,6 @@ export type OwnProps = {
     /**
      * Whether or not to place the LinkTooltip component inside links
      */
-    hasPluginTooltips?: boolean;
 
     channelId?: string;
 
@@ -99,7 +98,6 @@ function Markdown({
     highlightKeys,
     imageProps,
     channelId,
-    hasPluginTooltips,
     postType,
     emojiMap,
     allowInlineActions,
@@ -141,7 +139,6 @@ function Markdown({
     return messageHtmlToComponent(htmlFormattedText, {
         imageProps,
         imagesMetadata,
-        hasPluginTooltips,
         postId,
         channelId,
         postType,

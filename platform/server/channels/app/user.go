@@ -19,7 +19,6 @@ import (
 	"golang.org/x/sync/errgroup"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
@@ -416,14 +415,6 @@ func (a *App) createUserOrGuest(rctx request.CTX, user *model.User, guest bool) 
 	message := model.NewWebSocketEvent(model.WebsocketEventNewUser, "", "", "", nil, "")
 	message.Add("user_id", ruser.Id)
 	a.Publish(message)
-
-	pluginContext := pluginContext(rctx)
-	a.Srv().Go(func() {
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.UserHasBeenCreated(pluginContext, ruser)
-			return true
-		}, plugin.UserHasBeenCreatedID)
-	})
 
 	userLimits, limitErr := a.GetServerLimits(true)
 	if limitErr != nil {
@@ -1279,13 +1270,6 @@ func (a *App) UpdateActive(rctx request.CTX, user *model.User, active bool) (*mo
 	a.sendUpdatedUserEvent(ruser)
 
 	if !active && user.DeleteAt != 0 {
-		a.Srv().Go(func() {
-			pluginContext := pluginContext(rctx)
-			a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-				hooks.UserHasBeenDeactivated(pluginContext, user)
-				return true
-			}, plugin.UserHasBeenDeactivatedID)
-		})
 	}
 
 	if active {

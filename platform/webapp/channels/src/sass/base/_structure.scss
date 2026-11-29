@@ -114,15 +114,15 @@ body.app__body #root {
     overflow: hidden;
     min-height: 100%;
 
-    --columns: min-content minmax(385px, 1fr) min-content;
+    --columns: min-content minmax(385px, 1fr);
     grid-template:
-        "classification-banner classification-banner classification-banner" min-content
-        "announcement announcement announcement" min-content
-        "admin-announcement admin-announcement admin-announcement" min-content
-        "header header header" min-content
-        "team-sidebar main app-sidebar"
-        "classification-banner-bottom classification-banner-bottom classification-banner-bottom" min-content
-        "footer footer footer" min-content / var(--columns);
+        "classification-banner classification-banner" min-content
+        "announcement announcement" min-content
+        "admin-announcement admin-announcement" min-content
+        "header header" min-content
+        "team-sidebar main"
+        "classification-banner-bottom classification-banner-bottom" min-content
+        "footer footer" min-content / var(--columns);
 
     > :only-child {
         grid-area: main;
@@ -194,17 +194,6 @@ body.app__body #root {
                 "header" min-content
                 "main";
         }
-
-        &:has(#playbooks-backstageRoot) {
-            margin: 0;
-            border-radius: 0;
-        }
-    }
-
-    &:has(.app-bar) {
-        .main-wrapper {
-            margin-right: 0;
-        }
     }
 
     &:has(.team-sidebar) {
@@ -217,13 +206,8 @@ body.app__body #root {
         grid-area: lhs;
     }
 
-    #channel_view,
-    .product-wrapper {
+    #channel_view {
         grid-area: center;
-    }
-
-    .product-wrapper {
-        overflow: auto;
     }
 
     .sidebar--right--width-holder {
@@ -240,10 +224,6 @@ body.app__body #root {
         }
     }
 
-    .app-bar {
-        grid-area: app-sidebar;
-    }
-
     &:not(.console__root) {
         @media screen and (max-width: 768px) {
             padding-bottom: 0;
@@ -257,8 +237,7 @@ body.app__body #root {
                 "main" auto
                 "classification-banner-bottom" min-content
                 "footer" min-content / auto;
-            .team-sidebar,
-            .app-bar {
+            .team-sidebar {
                 grid-area: main;
             }
 
@@ -274,7 +253,6 @@ body.app__body #root {
 
                 #channel_view,
                 #SidebarContainer,
-                .product-wrapper,
                 #sidebar-right {
                     grid-area: main;
                     border-radius: 0;
@@ -303,7 +281,7 @@ body.app__body #root {
                 border-radius: var(--radius-l);
             }
 
-            --columns: min-content 1fr min-content;
+            --columns: min-content 1fr;
         }
 
         #sidebar-right {

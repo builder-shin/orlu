@@ -6,10 +6,6 @@ import React from 'react';
 import type {ShortcutDefinition} from '@mattermost/shared/components/tooltip';
 import {WithTooltip} from '@mattermost/shared/components/tooltip';
 
-import NewChannelWithBoardTourTip from 'components/app_bar/new_channel_with_board_tour_tip';
-
-import {suitePluginIds} from 'utils/constants';
-
 type Props = {
 
     /**
@@ -25,7 +21,6 @@ type Props = {
     tooltip: string;
     tooltipShortcut?: ShortcutDefinition;
     isRhsOpen?: boolean;
-    pluginId?: string;
 };
 
 const HeaderIconWrapper = (props: Props) => {
@@ -38,35 +33,24 @@ const HeaderIconWrapper = (props: Props) => {
         tooltip: tooltipText,
         tooltipShortcut,
         isRhsOpen,
-        pluginId,
     } = props;
-
-    const boardsEnabled = pluginId === suitePluginIds.focalboard;
 
     const ariaLabelText = ariaLabelOverride ?? tooltipText;
 
     return (
-        <>
-            <WithTooltip
-                title={isRhsOpen ? '' : tooltipText}
-                shortcut={tooltipShortcut}
+        <WithTooltip
+            title={isRhsOpen ? '' : tooltipText}
+            shortcut={tooltipShortcut}
+        >
+            <button
+                id={buttonId}
+                aria-label={ariaLabelText}
+                className={buttonClass || 'channel-header__icon'}
+                onClick={onClick}
             >
-                <button
-                    id={buttonId}
-                    aria-label={ariaLabelText}
-                    className={buttonClass || 'channel-header__icon'}
-                    onClick={onClick}
-                >
-                    {children}
-                </button>
-            </WithTooltip>
-            {boardsEnabled &&
-                <NewChannelWithBoardTourTip
-                    pulsatingDotPlacement={'start'}
-                    pulsatingDotTranslate={{x: 0, y: -22}}
-                />
-            }
-        </>
+                {children}
+            </button>
+        </WithTooltip>
     );
 };
 

@@ -17,7 +17,6 @@ import {getMembershipForEntities} from 'actions/views/profile_popover';
 import {getSelectedPost} from 'selectors/rhs';
 import {getIsMobileView} from 'selectors/views/browser';
 
-import Pluggable from 'plugins/pluggable';
 import {getHistory} from 'utils/browser_history';
 import {A11yCustomEventTypes, UserStatuses} from 'utils/constants';
 import type {A11yFocusEventDetail} from 'utils/constants';
@@ -40,7 +39,6 @@ import ProfilePopoverTitle from './profile_popover_title';
 
 import './profile_popover.scss';
 
-const PLUGGABLE_COMPONENT_NAME_PROFILE_POPOVER = 'PopoverUserAttributes';
 export interface Props {
     userId: string;
     src: string;
@@ -189,15 +187,6 @@ const ProfilePopover = ({
                     haveOverrideProp={haveOverrideProp}
                     isBot={user.is_bot}
                 />
-                <div className='user-profile-popover-pluggables'>
-                    <Pluggable
-                        pluggableName={PLUGGABLE_COMPONENT_NAME_PROFILE_POPOVER}
-                        user={user}
-                        hide={hide}
-                        status={hideStatus ? null : status}
-                        fromWebhook={fromWebhook}
-                    />
-                </div>
 
                 {showCustomProfileAttributes && (
                     <ProfilePopoverCustomAttributes userID={userId}/>
@@ -237,19 +226,12 @@ const ProfilePopover = ({
                 />
                 <ProfilePopoverOtherUserRow
                     currentUserId={currentUserId}
-                    fullname={fullname}
                     handleCloseModals={handleCloseModals}
                     handleShowDirectChannel={handleShowDirectChannel}
                     haveOverrideProp={haveOverrideProp}
                     returnFocus={handleReturnFocus}
                     user={user}
                     hide={hide}
-                />
-                <Pluggable
-                    pluggableName='PopoverUserActions'
-                    user={user}
-                    hide={hide}
-                    status={hideStatus ? null : status}
                 />
             </div>
         </div>

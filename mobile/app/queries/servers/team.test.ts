@@ -109,10 +109,6 @@ const BASE_USER = {
         user_id: undefined,
         push_threads: undefined,
         email_threads: undefined,
-        calls_desktop_sound: 'true',
-        calls_notification_sound: '',
-        calls_mobile_sound: '',
-        calls_mobile_notification_sound: '',
     },
 };
 

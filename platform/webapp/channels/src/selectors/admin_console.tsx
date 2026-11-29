@@ -1,8 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import cloneDeep from 'lodash/cloneDeep';
-
 import Permissions from 'mattermost-redux/constants/permissions';
 import {ResourceToSysConsolePermissionsTable, RESOURCE_KEYS} from 'mattermost-redux/constants/permissions_sysconsole';
 import {createSelector} from 'mattermost-redux/selectors/create_selector';
@@ -11,28 +9,9 @@ import {getMySystemPermissions, haveISystemPermission} from 'mattermost-redux/se
 
 import AdminDefinition from 'components/admin_console/admin_definition';
 
-import type {GlobalState} from 'types/store';
-
 import {isEnterpriseLicense} from '../utils/license_utils';
 
-export const getAdminDefinition = createSelector(
-    'getAdminDefinition',
-    () => AdminDefinition,
-    (state: GlobalState) => state.plugins.adminConsoleReducers,
-    (adminDefinition, reducers) => {
-        let result = cloneDeep(AdminDefinition);
-        for (const reducer of Object.values(reducers)) {
-            result = reducer(result);
-        }
-        return result;
-    },
-);
-
-export const getAdminConsoleCustomComponents = (state: GlobalState, pluginId: string) =>
-    state.plugins.adminConsoleCustomComponents[pluginId] || {};
-
-export const getAdminConsoleCustomSections = (state: GlobalState, pluginId: string) =>
-    state.plugins.adminConsoleCustomSections[pluginId] || {};
+export const getAdminDefinition = () => AdminDefinition;
 
 export const getConsoleAccess = createSelector(
     'getConsoleAccess',

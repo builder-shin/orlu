@@ -3,7 +3,6 @@
 
 import deepEqual from 'fast-deep-equal';
 import React from 'react';
-import type {ReactNode} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {Link} from 'react-router-dom';
 
@@ -19,17 +18,14 @@ import PostProfilePicture from 'components/post_profile_picture';
 import RhsCardHeader from 'components/rhs_card_header';
 import UserProfile from 'components/user_profile';
 
-import PluggableErrorBoundary from 'plugins/pluggable/error_boundary';
 import Constants from 'utils/constants';
 import DelayedAction from 'utils/delayed_action';
 
-import type {PostPluginComponent} from 'types/store/plugins';
 import type {RhsState} from 'types/store/rhs';
 
 type Props = {
     isMobileView: boolean;
     selected?: Post;
-    pluginPostCardTypes?: Record<string, PostPluginComponent>;
     previousRhsState?: RhsState;
     enablePostUsernameOverride?: boolean;
     teamUrl?: string;
@@ -41,10 +37,6 @@ type State = {
 
 export default class RhsCard extends React.Component<Props, State> {
     scrollStopAction: DelayedAction;
-
-    static defaultProps = {
-        pluginPostCardTypes: {},
-    };
 
     constructor(props: Props) {
         super(props);
@@ -93,26 +85,13 @@ export default class RhsCard extends React.Component<Props, State> {
             return (<div/>);
         }
 
-        const {selected, pluginPostCardTypes, teamUrl} = this.props;
-        const postType = selected.type;
-        let content: ReactNode = null;
-        if (pluginPostCardTypes && Object.hasOwn(pluginPostCardTypes, postType)) {
-            const PluginComponent = pluginPostCardTypes[postType].component;
-            content = (
-                <PluggableErrorBoundary pluginId={pluginPostCardTypes[postType].pluginId}>
-                    <PluginComponent post={selected}/>
-                </PluggableErrorBoundary>
-            );
-        }
-
-        if (!content) {
-            const message = ensureString(selected.props?.card);
-            content = (
-                <div className='info-card'>
-                    <Markdown message={message}/>
-                </div>
-            );
-        }
+        const {selected, teamUrl} = this.props;
+        const message = ensureString(selected.props?.card);
+        const content = (
+            <div className='info-card'>
+                <Markdown message={message}/>
+            </div>
+        );
 
         let user = (
             <UserProfile

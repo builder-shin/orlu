@@ -119,44 +119,6 @@
         }
     }
 
-    .channel-header_plugin-dropdown {
-        min-width: 200px;
-        max-width: 300px;
-        padding: 0;
-
-        .icon {
-            width: 20px;
-            height: 20px;
-            margin-right: 8px;
-            color: rgba(var(--center-channel-color-rgb), 0.64);
-            fill: rgba(var(--center-channel-color-rgb), 0.64);
-            font-size: 1.6rem;
-            text-align: center;
-
-            svg,
-            img {
-                width: 16px;
-                height: 16px;
-            }
-        }
-
-        a {
-            padding: 10px 16px;
-            border-left: 3px solid transparent;
-            background: rgba(var(--sidebar-text-rgb), 0.08);
-
-            &:hover {
-                .fa {
-                    opacity: 1;
-                }
-
-                svg {
-                    opacity: 1;
-                }
-            }
-        }
-    }
-
     .move--left & {
         .icon--hidden {
             display: none;
@@ -575,8 +537,6 @@
                 }
             }
         }
-
-
 
         .custom-emoji__wrapper {
             display: flex;

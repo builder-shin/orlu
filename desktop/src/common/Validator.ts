@@ -420,23 +420,6 @@ export const popoutViewPropsSchema = Joi.object({
     isRHS: Joi.boolean(),
 }).unknown(true);
 
-export const joinCallOptsSchema = Joi.object({
-    callID: Joi.string().required(),
-    title: Joi.string().allow('').required(),
-    rootID: Joi.string().allow('').required(),
-    channelURL: Joi.string().required(),
-    startingCall: Joi.boolean(),
-});
-
-export const desktopSourcesOptsSchema = Joi.object({
-    types: Joi.array().items(Joi.string().valid('screen', 'window')).required(),
-    thumbnailSize: Joi.object({
-        height: Joi.number().integer().min(0).max(4096).required(),
-        width: Joi.number().integer().min(0).max(4096).required(),
-    }),
-    fetchWindowIcons: Joi.boolean(),
-});
-
 export const sessionAttributeFieldSchema = Joi.object({
     name: Joi.string().required(),
     type: Joi.string().required(),

@@ -5,7 +5,6 @@ import classNames from 'classnames';
 import React from 'react';
 import {FormattedList, FormattedMessage, defineMessages, useIntl} from 'react-intl';
 import type {MessageDescriptor} from 'react-intl';
-import {useSelector} from 'react-redux';
 import ReactSelect from 'react-select';
 
 import {SyncIcon, PowerPlugOutlineIcon, CheckIcon, ChevronDownIcon} from '@mattermost/compass-icons/components';
@@ -16,16 +15,12 @@ import {getInputTypeFromValueType} from 'mattermost-redux/utils/helpers';
 import {getPropertyFieldSyncSources} from 'mattermost-redux/utils/property_utils';
 import type {PropertySyncSource} from 'mattermost-redux/utils/property_utils';
 
-import {getPluginDisplayName} from 'selectors/plugins';
-
 import RankBadge from 'components/admin_console/system_properties/rank_badge';
 import * as Menu from 'components/menu';
 import {asGraphValueIds} from 'components/property_fields/graph';
 import {AssignmentGraphPicker} from 'components/property_fields/hierarchical_value_menu';
 
 import {getUserPropertyFieldLabel} from 'utils/properties';
-
-import type {GlobalState} from 'types/store';
 
 import {canEditUserAttribute, isAdminManagedLocked} from './user_attribute_utils';
 import type {UserAttributeValue} from './user_attribute_utils';
@@ -164,16 +159,6 @@ const CPARankSelect: React.FC<CPARankSelectProps> = ({fieldId, options, value, o
     );
 };
 
-// Private component to get plugin display name
-type PluginDisplayNameProps = {
-    pluginId?: string;
-};
-
-const PluginDisplayName: React.FC<PluginDisplayNameProps> = ({pluginId}) => {
-    const displayName = useSelector((state: GlobalState) => getPluginDisplayName(state, pluginId));
-    return <>{displayName}</>;
-};
-
 const syncSourceChipMessages: Record<PropertySyncSource, MessageDescriptor> = defineMessages({
     ldap: {id: 'admin.userManagement.userDetail.ldap', defaultMessage: 'AD/LDAP: {propertyName}'},
     saml: {id: 'admin.userManagement.userDetail.saml', defaultMessage: 'SAML: {propertyName}'},
@@ -188,7 +173,6 @@ type CpaFieldManagementIndicatorProps = {
 };
 
 const CpaFieldManagementIndicator: React.FC<CpaFieldManagementIndicatorProps> = ({field, omitLocksField, adminManagedLocked}) => {
-    const pluginsById = useSelector((state: GlobalState) => state.plugins?.plugins ?? {});
     const owners = field.attrs?.owners ?? [];
     const syncSources = getPropertyFieldSyncSources(field);
     const hasSyncedSources = syncSources.length > 0 || owners.length > 0;
@@ -196,7 +180,7 @@ const CpaFieldManagementIndicator: React.FC<CpaFieldManagementIndicatorProps> = 
 
     if (hasSyncedSources) {
         const ownerPills = owners.map((owner, idx) => {
-            const provenance = owner.type === 'plugin' ? (pluginsById[owner.id]?.name || owner.id) : owner.id;
+            const provenance = owner.id;
             const key = `${field.name}-owner-${owner.type}-${owner.id}-${idx}`;
 
             let content: React.ReactNode;
@@ -262,7 +246,7 @@ const CpaFieldManagementIndicator: React.FC<CpaFieldManagementIndicatorProps> = 
                         id='admin.userManagement.userDetail.managedByPlugin'
                         defaultMessage='Managed by plugin: {pluginId}'
                         values={{
-                            pluginId: <PluginDisplayName pluginId={field.attrs?.source_plugin_id}/>,
+                            pluginId: field.attrs?.source_plugin_id,
                         }}
                     />
                 </span>

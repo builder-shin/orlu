@@ -54,7 +54,6 @@ export type Actions = {
     setDraft: (name: string, value: PostDraft | null) => void;
     unsetEditingPost: () => void;
     scrollPostListToBottom: () => void;
-    runMessageWillBeUpdatedHooks: (newPost: Partial<Post>, oldPost: Post) => Promise<ActionResult>;
     updateScheduledPost: (scheduledPost: ScheduledPost, connectionId: string) => Promise<ActionResult>;
 };
 
@@ -274,19 +273,11 @@ const EditPost = ({editingPost, actions, canEditPost, config, channelId, draft, 
             return;
         }
 
-        let updatedPost = {
+        const updatedPost = {
             message: editText,
             id: editingPost.postId,
             channel_id: editingPost.post.channel_id,
         };
-
-        const hookResult = await actions.runMessageWillBeUpdatedHooks(updatedPost, editingPost.post);
-        if (hookResult.error && hookResult.error.message) {
-            setPostError(<>{hookResult.error.message}</>);
-            return;
-        }
-
-        updatedPost = hookResult.data;
 
         if (postError) {
             setErrorClass('animation--highlight');
@@ -336,19 +327,11 @@ const EditPost = ({editingPost, actions, canEditPost, config, channelId, draft, 
 
         const post = scheduledPostToPost(scheduledPost);
 
-        let updatedPost = {
+        const updatedPost = {
             message: editText,
             id: scheduledPost.id,
             channel_id: scheduledPost?.channel_id,
         };
-
-        const hookResult = await actions.runMessageWillBeUpdatedHooks(updatedPost, post);
-        if (hookResult.error && hookResult.error.message) {
-            setPostError(<>{hookResult.error.message}</>);
-            return;
-        }
-
-        updatedPost = hookResult.data;
 
         if (postError) {
             setErrorClass('animation--highlight');

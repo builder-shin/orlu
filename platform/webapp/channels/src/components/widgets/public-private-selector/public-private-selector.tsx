@@ -17,13 +17,6 @@ import {Constants} from 'utils/constants';
 
 import './public-private-selector.scss';
 
-export type PluginOptionButtonProps = {
-    id: string;
-    label: React.ReactNode;
-    description: React.ReactNode;
-    icon: React.ReactNode;
-};
-
 type BigButtonSelectorProps = {
     id: string;
     title: string | React.ReactNode;
@@ -111,7 +104,6 @@ type PublicPrivateSelectorProps = {
     className?: string;
     publicButtonProps?: ButtonSelectorProps;
     privateButtonProps?: ButtonSelectorProps;
-    pluginOptions?: PluginOptionButtonProps[];
     onChange: (selected: string) => void;
 };
 
@@ -138,7 +130,6 @@ const PublicPrivateSelector = ({
         disabled: disabledPrivate,
         locked: lockedPrivate,
     } = {} as ButtonSelectorProps,
-    pluginOptions,
     onChange,
 }: PublicPrivateSelectorProps) => {
     const {formatMessage} = useIntl();
@@ -191,19 +182,6 @@ const PublicPrivateSelector = ({
                 locked={lockedPrivate}
                 onClick={handleOnClick}
             />
-            {pluginOptions?.map((option) => (
-                <BigButtonSelector
-                    key={option.id}
-                    id={option.id}
-                    title={option.label}
-                    description={option.description}
-                    iconSVG={({className: cls}) => <span className={cls}>{option.icon}</span>}
-                    selected={selected === option.id}
-                    disabled={false}
-                    locked={false}
-                    onClick={handleOnClick}
-                />
-            ))}
         </div>
     );
 };

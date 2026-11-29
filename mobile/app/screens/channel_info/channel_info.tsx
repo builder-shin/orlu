@@ -8,15 +8,13 @@ import {type Edge, SafeAreaView} from 'react-native-safe-area-context';
 import ChannelActions from '@components/channel_actions';
 import ChannelBookmarks from '@components/channel_bookmarks';
 import ChannelInfoAttributes from '@components/channel_info_attributes';
-import {General, Screens} from '@constants';
-import {useServerUrl} from '@context/server';
+import {Screens} from '@constants';
 import {useTheme} from '@context/theme';
 import useAndroidHardwareBackHandler from '@hooks/android_back_handler';
 import {navigateBack} from '@screens/navigation';
 import {isTypeDMorGM} from '@utils/channel';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 
-import ChannelInfoAppBindings from './app_bindings';
 import DestructiveOptions from './destructive_options';
 import Extra from './extra';
 import Options from './options';
@@ -26,9 +24,6 @@ type Props = {
     canAddBookmarks: boolean;
     channelId: string;
     isBookmarksEnabled: boolean;
-    isCallsEnabledInChannel: boolean;
-    isPlaybooksEnabled: boolean;
-    groupCallsAllowed: boolean;
     canManageMembers: boolean;
     isCRTEnabled: boolean;
     type?: ChannelType;
@@ -59,9 +54,6 @@ const ChannelInfo = ({
     canManageMembers,
     channelId,
     isBookmarksEnabled,
-    isCallsEnabledInChannel,
-    isPlaybooksEnabled,
-    groupCallsAllowed,
     isCRTEnabled,
     type,
     hasChannelSettingsActions,
@@ -69,15 +61,7 @@ const ChannelInfo = ({
     channelDisplayName,
 }: Props) => {
     const theme = useTheme();
-    const serverUrl = useServerUrl();
     const styles = getStyleSheet(theme);
-
-    // NOTE: isCallsEnabledInChannel will be true/false (not undefined) based on explicit state + the DefaultEnabled system setting
-    //   which comes from observeIsCallsEnabledInChannel
-    let callsAvailable = isCallsEnabledInChannel;
-    if (!groupCallsAllowed && type !== General.DM_CHANNEL) {
-        callsAvailable = false;
-    }
 
     // Assigning attributes to a conversation is later Smart Markings work, so a
     // DM or GM has nothing to show here.
@@ -116,8 +100,6 @@ const ChannelInfo = ({
                     <ChannelActions
                         channelId={channelId}
                         inModal={true}
-                        dismissChannelInfo={onPressed}
-                        callsEnabled={callsAvailable}
                         testID='channel_info.channel_actions'
                     />
                     {!isDMorGM && <ChannelInfoAttributes channelId={channelId}/>}
@@ -126,20 +108,13 @@ const ChannelInfo = ({
                     <Options
                         channelId={channelId}
                         type={type}
-                        callsEnabled={isCallsEnabledInChannel}
                         canManageMembers={canManageMembers}
                         isCRTEnabled={isCRTEnabled}
-                        isPlaybooksEnabled={isPlaybooksEnabled}
                         hasChannelSettingsActions={hasChannelSettingsActions}
                         isAutotranslationEnabledForThisChannel={isAutotranslationEnabledForThisChannel}
                         channelDisplayName={channelDisplayName}
                     />
                     <View style={styles.separator}/>
-                    <ChannelInfoAppBindings
-                        channelId={channelId}
-                        serverUrl={serverUrl}
-                        dismissChannelInfo={onPressed}
-                    />
                     <DestructiveOptions
                         channelId={channelId}
                     />

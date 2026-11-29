@@ -30,12 +30,12 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
 	"github.com/mattermost/mattermost/server/v8/channels/app"
 	"github.com/mattermost/mattermost/server/v8/channels/store"
 	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
 	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
 	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/stretchr/testify/mock"
 )
 
 var testDir = ""
@@ -311,14 +311,14 @@ func TestUploadFiles(t *testing.T) {
 		// Upload a bunch of files, mixed images and non-images
 		{
 			title:                    "Happy",
-			names:                    []string{"test.png", "testgif.gif", "testplugin.tar.gz", "test-search.md", "test.tiff"},
+			names:                    []string{"test.png", "testgif.gif", "Fake_Team_Import.tar.gz", "test-search.md", "test.tiff"},
 			expectedCreatorId:        th.BasicUser.Id,
 			expectedImageMiniPreview: []bool{true, true, false, false, true},
 		},
 		// Upload a bunch of files, with clientIds
 		{
 			title:                    "Happy client_ids",
-			names:                    []string{"test.png", "testgif.gif", "testplugin.tar.gz", "test-search.md", "test.tiff"},
+			names:                    []string{"test.png", "testgif.gif", "Fake_Team_Import.tar.gz", "test-search.md", "test.tiff"},
 			clientIds:                []string{"1", "2", "3", "4", "5"},
 			expectedImageMiniPreview: []bool{true, true, false, false, true},
 			expectedCreatorId:        th.BasicUser.Id,
@@ -565,7 +565,7 @@ func TestUploadFiles(t *testing.T) {
 			// successfully, without a ClientId
 			title:                    "Error too few client_ids",
 			skipSimplePost:           true,
-			names:                    []string{"test.png", "testplugin.tar.gz", "test-search.md"},
+			names:                    []string{"test.png", "Fake_Team_Import.tar.gz", "test-search.md"},
 			clientIds:                []string{"1", "4"},
 			expectedImageMiniPreview: []bool{true, false, false},
 			skipSuccessValidation:    true,

@@ -56,7 +56,7 @@ export function isCustomProtocol(url: URL) {
 
 // Subframes only guard against custom protocols launching external handlers; loopback/private
 // access is handled by the session request filter (main/security/localNetworkAccess). Allowing
-// http(s) here keeps ordinary embeds (YouTube, plugin iframes) working.
+// http(s) here keeps ordinary embeds (YouTube) working.
 const ALLOWED_SUBFRAME_PROTOCOLS = new Set(['http:', 'https:']);
 
 // Protocol-less document URLs for programmatic and srcdoc iframes.

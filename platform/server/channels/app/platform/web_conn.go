@@ -14,7 +14,6 @@ import (
 	"os"
 	"slices"
 	"strconv"
-	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -23,7 +22,6 @@ import (
 	"github.com/vmihailenco/msgpack/v5"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
@@ -49,17 +47,9 @@ const (
 	reconnectLossless = "lossless"
 )
 
-const websocketMessagePluginPrefix = "custom_"
-
 // UnsetPresenceIndicator is the value that gets set initially for active channel/
 // thread/team. This is done to differentiate it from an explicitly set empty value.
 const UnsetPresenceIndicator = "<>"
-
-type pluginWSPostedHook struct {
-	connectionID string
-	userID       string
-	req          *model.WebSocketRequest
-}
 
 type WebConnConfig struct {
 	WebSocket         *websocket.Conn
@@ -71,8 +61,6 @@ type WebConnConfig struct {
 	ReuseCount        int
 	OriginClient      string
 	PostedAck         bool
-	RemoteAddress     string
-	XForwardedFor     string
 	DisconnectErrCode string
 
 	// These aren't necessary to be exported to api layer.
@@ -89,7 +77,6 @@ type WebConn struct {
 	sessionExpiresAt  int64 // This should stay at the top for 64-bit alignment of 64-bit words accessed atomically
 	Platform          *PlatformService
 	Suite             SuiteIFace
-	HookRunner        HookRunner
 	WebSocket         *websocket.Conn
 	T                 i18n.TranslateFunc
 	Locale            string
@@ -126,10 +113,6 @@ type WebConn struct {
 
 	// The client type behind the connection (i.e. web, desktop or mobile)
 	originClient string
-	// The remote address from the original HTTP Upgrade request
-	remoteAddress string
-	// The X-Forwarded-For HTTP header value from the origina HTTP Upgrade request
-	xForwardedFor string
 
 	activeChannelID                 atomic.Value
 	activeTeamID                    atomic.Value
@@ -138,7 +121,6 @@ type WebConn struct {
 
 	endWritePump chan struct{}
 	pumpFinished chan struct{}
-	pluginPosted chan pluginWSPostedHook
 
 	// These counters are to suppress spammy websocket.slow
 	// and websocket.full logs which happen continuously, if they
@@ -197,7 +179,7 @@ func (ps *PlatformService) PopulateWebConnConfig(s *model.Session, cfg *WebConnC
 }
 
 // NewWebConn returns a new WebConn instance.
-func (ps *PlatformService) NewWebConn(cfg *WebConnConfig, suite SuiteIFace, runner HookRunner) *WebConn {
+func (ps *PlatformService) NewWebConn(cfg *WebConnConfig, suite SuiteIFace) *WebConn {
 	userID := cfg.Session.UserId
 	session := cfg.Session
 	if cfg.Session.UserId != "" {
@@ -237,7 +219,6 @@ func (ps *PlatformService) NewWebConn(cfg *WebConnConfig, suite SuiteIFace, runn
 	wc := &WebConn{
 		Platform:           ps,
 		Suite:              suite,
-		HookRunner:         runner,
 		send:               cfg.activeQueue,
 		deadQueue:          cfg.deadQueue,
 		deadQueuePointer:   cfg.deadQueuePointer,
@@ -252,12 +233,9 @@ func (ps *PlatformService) NewWebConn(cfg *WebConnConfig, suite SuiteIFace, runn
 		reuseCount:         cfg.ReuseCount,
 		endWritePump:       make(chan struct{}),
 		pumpFinished:       make(chan struct{}),
-		pluginPosted:       make(chan pluginWSPostedHook, 10),
 		lastLogTimeSlow:    time.Now(),
 		lastLogTimeFull:    time.Now(),
 		originClient:       cfg.OriginClient,
-		remoteAddress:      cfg.RemoteAddress,
-		xForwardedFor:      cfg.XForwardedFor,
 	}
 	wc.Active.Store(cfg.Active)
 
@@ -272,25 +250,7 @@ func (ps *PlatformService) NewWebConn(cfg *WebConnConfig, suite SuiteIFace, runn
 	wc.SetActiveRHSThreadChannelID(UnsetPresenceIndicator)
 	wc.SetActiveThreadViewThreadChannelID(UnsetPresenceIndicator)
 
-	ps.Go(func() {
-		runner.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.OnWebSocketConnect(wc.GetConnectionID(), userID)
-			return true
-		}, plugin.OnWebSocketConnectID)
-	})
-
 	return wc
-}
-
-func (wc *WebConn) pluginPostedConsumer(wg *sync.WaitGroup) {
-	defer wg.Done()
-
-	for msg := range wc.pluginPosted {
-		wc.HookRunner.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.WebSocketMessageHasBeenPosted(msg.connectionID, msg.userID, msg.req)
-			return true
-		}, plugin.WebSocketMessageHasBeenPostedID)
-	}
 }
 
 // Close closes the WebConn.
@@ -411,23 +371,11 @@ func (wc *WebConn) Pump() {
 		wc.writePump()
 	})
 
-	wg.Add(1)
-	go wc.pluginPostedConsumer(&wg)
-
 	wc.readPump()
 	close(wc.endWritePump)
-	close(wc.pluginPosted)
 	wg.Wait()
 	wc.Platform.HubUnregister(wc)
 	close(wc.pumpFinished)
-
-	userID := wc.UserId
-	wc.Platform.Go(func() {
-		wc.HookRunner.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.OnWebSocketDisconnect(wc.GetConnectionID(), userID)
-			return true
-		}, plugin.OnWebSocketDisconnectID)
-	})
 }
 
 func (wc *WebConn) readPump() {
@@ -487,29 +435,7 @@ func (wc *WebConn) readPump() {
 			return
 		}
 
-		// Messages which actions are prefixed with the plugin prefix
-		// should only be dispatched to the plugins
-		if !strings.HasPrefix(req.Action, websocketMessagePluginPrefix) {
-			wc.Platform.WebSocketRouter.ServeWebSocket(wc, &req)
-		}
-
-		clonedReq, err := req.Clone()
-		if err != nil {
-			wc.logSocketErr("websocket.cloneRequest", err)
-			continue
-		}
-
-		if session := wc.GetSession(); session != nil {
-			clonedReq.Session.Id = session.Id
-		}
-
-		if clonedReq.Data == nil {
-			clonedReq.Data = map[string]any{}
-		}
-		clonedReq.Data[model.WebSocketRemoteAddr] = wc.remoteAddress
-		clonedReq.Data[model.WebSocketXForwardedFor] = wc.xForwardedFor
-
-		wc.pluginPosted <- pluginWSPostedHook{wc.GetConnectionID(), wc.UserId, clonedReq}
+		wc.Platform.WebSocketRouter.ServeWebSocket(wc, &req)
 	}
 }
 

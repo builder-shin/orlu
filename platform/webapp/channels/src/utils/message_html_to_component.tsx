@@ -2,7 +2,6 @@
 // See LICENSE.txt for license information.
 
 import {Parser, ProcessNodeDefinitions} from 'html-to-react';
-import type {AllHTMLAttributes} from 'react';
 import React from 'react';
 
 import type {PostActionIntegrationFormat} from '@mattermost/types/integration_actions';
@@ -16,14 +15,12 @@ import LatexInline from 'components/latex_inline';
 import MarkdownImage from 'components/markdown_image';
 import MarkdownListOrdered from 'components/markdown_list_ordered';
 import MarkdownPhoneLink from 'components/markdown_phone_link';
-import PluginLinkTooltip from 'components/plugin_link_tooltip';
 import PostEmoji from 'components/post_emoji';
 import PostEditedIndicator from 'components/post_view/post_edited_indicator';
 
 export type Options = Partial<{
     postId: string;
     editedAt: number;
-    hasPluginTooltips: boolean;
     mentions: boolean;
     mentionHighlight: boolean;
     disableGroupHighlight: boolean;
@@ -69,7 +66,6 @@ type ProcessingInstruction = {
  * - imageProps - If specified, any extra props that should be passed into the image component.
  * - latex - If specified, latex is replaced with the LatexBlock component. Defaults to true.
  * - imagesMetadata - the dimensions of the image as retrieved from post.metadata.images.
- * - hasPluginTooltips - If specified, the LinkTooltip component is placed inside links. Defaults to false.
  * - channelId = If specified, to be passed along to ProfilePopover via AtMention
  */
 export default function messageHtmlToComponent(html: string, options: Options = {}) {
@@ -170,7 +166,6 @@ export default function messageHtmlToComponent(html: string, options: Options = 
                 title={node.attribs.title}
                 target={node.attribs.target}
                 rel={node.attribs.rel}
-                hasPluginTooltips={options.hasPluginTooltips}
             >
                 {children}
             </MarkdownPhoneLink>
@@ -198,20 +193,6 @@ export default function messageHtmlToComponent(html: string, options: Options = 
                     {children}
                 </InlineActionButton>
             ),
-        });
-    }
-
-    if (options.hasPluginTooltips) {
-        processingInstructions.push({
-            replaceChildren: false,
-            shouldProcessNode: (node: any) => node.type === 'tag' && node.name === 'a' && node.attribs.href,
-            processNode: (node: any, children: any) => {
-                return (
-                    <PluginLinkTooltip nodeAttributes={convertPropsToReactStandard(node.attribs)}>
-                        {children}
-                    </PluginLinkTooltip>
-                );
-            },
         });
     }
 
@@ -339,34 +320,4 @@ export default function messageHtmlToComponent(html: string, options: Options = 
     });
 
     return parser.parseWithInstructions(html, isValidNode, processingInstructions);
-}
-
-/**
- * This function converts HTML attributes to React-specific props.
- * For example, it changes 'class' to 'className'. Note that this function
- * is not exhaustive and may not cover all HTML attributes. Add more cases as needed.
- */
-export function convertPropsToReactStandard(propsToConvert: AllHTMLAttributes<HTMLElement>): Record<string, unknown> {
-    const newProps: Record<string, unknown> = {};
-
-    for (const [key, value] of Object.entries(propsToConvert)) {
-        switch (key) {
-        case 'class':
-            newProps.className = value;
-            break;
-        case 'for':
-            newProps.htmlFor = value;
-            break;
-        case 'tabindex':
-            newProps.tabIndex = value;
-            break;
-        case 'readonly':
-            newProps.readOnly = value;
-            break;
-        default:
-            newProps[key] = value;
-        }
-    }
-
-    return newProps;
 }

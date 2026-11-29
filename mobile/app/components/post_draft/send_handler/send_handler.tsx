@@ -120,7 +120,6 @@ export default function SendHandler({
         membersCount,
         userIsOutOfOffice,
         currentUserId,
-        channelType,
         postPriority,
         clearDraft,
         onPostCreated,

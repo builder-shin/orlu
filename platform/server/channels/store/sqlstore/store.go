@@ -88,7 +88,6 @@ type SqlStoreStores struct {
 	reaction                   store.ReactionStore
 	job                        store.JobStore
 	userAccessToken            store.UserAccessTokenStore
-	plugin                     store.PluginStore
 	channelMemberHistory       store.ChannelMemberHistoryStore
 	role                       store.RoleStore
 	scheme                     store.SchemeStore
@@ -105,7 +104,6 @@ type SqlStoreStores struct {
 	postPersistentNotification store.PostPersistentNotificationStore
 	desktopTokens              store.DesktopTokensStore
 	channelBookmarks           store.ChannelBookmarkStore
-	channelGuard               store.ChannelGuardStore
 	scheduledPost              store.ScheduledPostStore
 	view                       store.ViewStore
 	propertyGroup              store.PropertyGroupStore
@@ -117,8 +115,6 @@ type SqlStoreStores struct {
 	autotranslation            store.AutoTranslationStore
 	ContentFlagging            store.ContentFlaggingStore
 	deliveryTracking           store.DeliveryTrackingStore
-	recap                      store.RecapStore
-	scheduledRecap             store.ScheduledRecapStore
 	readReceipt                store.ReadReceiptStore
 	temporaryPost              store.TemporaryPostStore
 	channelJoinRequest         store.ChannelJoinRequestStore
@@ -284,7 +280,6 @@ func New(settings model.SqlSettings, logger mlog.LoggerIFace, metrics einterface
 	store.stores.job = newSqlJobStore(store)
 	store.stores.userAccessToken = newSqlUserAccessTokenStore(store)
 	store.stores.channelMemberHistory = newSqlChannelMemberHistoryStore(store)
-	store.stores.plugin = newSqlPluginStore(store)
 	store.stores.TermsOfService = newSqlTermsOfServiceStore(store, metrics)
 	store.stores.UserTermsOfService = newSqlUserTermsOfServiceStore(store)
 	store.stores.linkMetadata = newSqlLinkMetadataStore(store)
@@ -301,7 +296,6 @@ func New(settings model.SqlSettings, logger mlog.LoggerIFace, metrics einterface
 	store.stores.postPersistentNotification = newSqlPostPersistentNotificationStore(store)
 	store.stores.desktopTokens = newSqlDesktopTokensStore(store, metrics)
 	store.stores.channelBookmarks = newSqlChannelBookmarkStore(store)
-	store.stores.channelGuard = newSqlChannelGuardStore(store)
 	store.stores.scheduledPost = newScheduledPostStore(store)
 	store.stores.view = newSqlViewStore(store)
 	store.stores.propertyGroup = newPropertyGroupStore(store)
@@ -313,8 +307,6 @@ func New(settings model.SqlSettings, logger mlog.LoggerIFace, metrics einterface
 	store.stores.autotranslation = newSqlAutoTranslationStore(store)
 	store.stores.ContentFlagging = newContentFlaggingStore(store)
 	store.stores.deliveryTracking = newSqlDeliveryTrackingStore(store)
-	store.stores.recap = newSqlRecapStore(store)
-	store.stores.scheduledRecap = newSqlScheduledRecapStore(store)
 	store.stores.readReceipt = newSqlReadReceiptStore(store, metrics)
 	store.stores.temporaryPost = newSqlTemporaryPostStore(store, metrics)
 	store.stores.channelJoinRequest = newSqlChannelJoinRequestStore(store)
@@ -860,10 +852,6 @@ func (ss *SqlStore) ChannelMemberHistory() store.ChannelMemberHistoryStore {
 	return ss.stores.channelMemberHistory
 }
 
-func (ss *SqlStore) Plugin() store.PluginStore {
-	return ss.stores.plugin
-}
-
 func (ss *SqlStore) Thread() store.ThreadStore {
 	return ss.stores.thread
 }
@@ -928,10 +916,6 @@ func (ss *SqlStore) ChannelBookmark() store.ChannelBookmarkStore {
 	return ss.stores.channelBookmarks
 }
 
-func (ss *SqlStore) ChannelGuard() store.ChannelGuardStore {
-	return ss.stores.channelGuard
-}
-
 func (ss *SqlStore) View() store.ViewStore {
 	return ss.stores.view
 }
@@ -962,14 +946,6 @@ func (ss *SqlStore) SessionAttribute() store.SessionAttributeStore {
 
 func (ss *SqlStore) AutoTranslation() store.AutoTranslationStore {
 	return ss.stores.autotranslation
-}
-
-func (ss *SqlStore) Recap() store.RecapStore {
-	return ss.stores.recap
-}
-
-func (ss *SqlStore) ScheduledRecap() store.ScheduledRecapStore {
-	return ss.stores.scheduledRecap
 }
 
 func (ss *SqlStore) ReadReceipt() store.ReadReceiptStore {

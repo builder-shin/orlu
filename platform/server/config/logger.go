@@ -34,10 +34,9 @@ const (
 
 // Directory names the server looks up by name to find the directories it manages.
 const (
-	prepackagedPluginsDir = "prepackaged_plugins"
-	templatesDir          = "templates"
-	fontsDir              = "fonts"
-	i18nDir               = "i18n"
+	templatesDir = "templates"
+	fontsDir     = "fonts"
+	i18nDir      = "i18n"
 )
 
 type fileLocationFunc func(string) string
@@ -318,7 +317,7 @@ func resolveLogFilePath(filePath string, loggingRoot string) (string, error) {
 // logging root or inside a server-managed directory and the server is not configured to reject it.
 const LogPathInvalidWarning = "Log file path in logging config is outside the logging root directory or inside a directory the server manages. " +
 	"Set the EnforceLogPathRoot feature flag to reject this configuration now; enforcement will become the default in a future release. " +
-	"To fix, set the MM_LOG_PATH environment variable to a parent directory containing all log paths, and move log files into the logging root but outside the plugin, data, export, compliance, config, executable, client, templates, fonts and translations directories."
+	"To fix, set the MM_LOG_PATH environment variable to a parent directory containing all log paths, and move log files into the logging root but outside the data, export, compliance, config, executable, client, templates, fonts and translations directories."
 
 // IsLogPathEnforcementEnabled reports whether a log path outside the logging root should be
 // treated as fatal rather than merely logged. Nil-safe: cfg may carry no feature flags at all.
@@ -454,14 +453,12 @@ func isWithinDir(path, dir string) bool {
 
 // ConfigurableManagedDirs returns the managed directories that cfg sets. A caller passes those of
 // every configuration applied since startup to ValidateLogPaths, because a change such as
-// PluginSettings.Directory applies only after a restart.
+// FileSettings.Directory applies only after a restart.
 func ConfigurableManagedDirs(cfg *model.Config) []string {
 	if cfg == nil {
 		return nil
 	}
 	return []string{
-		model.SafeDereference(cfg.PluginSettings.Directory),
-		model.SafeDereference(cfg.PluginSettings.ClientDirectory),
 		model.SafeDereference(cfg.FileSettings.Directory),
 		model.SafeDereference(cfg.FileSettings.ExportDirectory),
 		model.SafeDereference(cfg.ComplianceSettings.Directory),
@@ -477,7 +474,6 @@ func managedDirs(cfg *model.Config, activeDirs []string) []string {
 		configDir(),
 		executableDir(),
 		foundDir(fileutils.FindDir(model.ClientDir)),
-		foundDir(fileutils.FindDir(prepackagedPluginsDir)),
 		foundDir(fileutils.FindDir(templatesDir)),
 		foundDir(fileutils.FindDir(fontsDir)),
 		foundDir(fileutils.FindDirRelBinary(i18nDir)),

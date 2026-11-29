@@ -6,7 +6,6 @@ import type {DeepPartial} from '@mattermost/types/utilities';
 import {Permissions} from 'mattermost-redux/constants';
 
 import type {GlobalState} from 'types/store';
-import type {ChannelSettingsTabComponent} from 'types/store/plugins';
 
 import {canAccessChannelSettings} from './channel_settings';
 
@@ -17,18 +16,6 @@ describe('Selectors.Views.ChannelSettings', () => {
     const privateChannelId = 'private_channel1';
     const dmChannelId = 'dm_channel1';
     const gmChannelId = 'gm_channel1';
-    const DummyChannelSettingsTab = () => null;
-
-    function createPluginTab(shouldRender = jest.fn(() => true)): ChannelSettingsTabComponent {
-        return {
-            id: 'plugin-tab',
-            pluginId: 'plugin-id',
-            kind: 'custom',
-            uiName: 'Plugin Tab',
-            shouldRender,
-            component: DummyChannelSettingsTab,
-        };
-    }
 
     function getBaseState(): GlobalState {
         const state: DeepPartial<GlobalState> = {
@@ -91,9 +78,6 @@ describe('Selectors.Views.ChannelSettings', () => {
                         },
                     },
                 },
-            },
-            plugins: {
-                channelSettingsTabs: [],
             },
         };
         return state as GlobalState;
@@ -223,45 +207,6 @@ describe('Selectors.Views.ChannelSettings', () => {
             state.entities.general.config.RestrictDMAndGMAutotranslation = 'true';
             const result = canAccessChannelSettings(state, gmChannelId);
             expect(result).toBe(false);
-        });
-    });
-
-    describe('plugin-driven access', () => {
-        it('returns true when a visible plugin tab exists and built-in public-channel permissions are all false', () => {
-            const state = getBaseState();
-            state.plugins.channelSettingsTabs = [createPluginTab(jest.fn(() => true))];
-
-            expect(canAccessChannelSettings(state, channelId)).toBe(true);
-        });
-
-        it('returns true for a default channel when only a visible plugin tab exists', () => {
-            const state = getBaseState();
-            state.plugins.channelSettingsTabs = [createPluginTab(jest.fn(() => true))];
-
-            expect(canAccessChannelSettings(state, defaultChannelId)).toBe(true);
-        });
-
-        it('returns true for a DM channel when built-in auto-translation access is false but a visible plugin tab exists', () => {
-            const state = getBaseState();
-            state.entities.general.config.EnableAutoTranslation = 'false';
-            state.plugins.channelSettingsTabs = [createPluginTab(jest.fn(() => true))];
-
-            expect(canAccessChannelSettings(state, dmChannelId)).toBe(true);
-        });
-
-        it('returns true for a GM channel when built-in auto-translation access is false but a visible plugin tab exists', () => {
-            const state = getBaseState();
-            state.entities.general.config.EnableAutoTranslation = 'false';
-            state.plugins.channelSettingsTabs = [createPluginTab(jest.fn(() => true))];
-
-            expect(canAccessChannelSettings(state, gmChannelId)).toBe(true);
-        });
-
-        it('returns false when plugin tabs are hidden and built-in access is absent', () => {
-            const state = getBaseState();
-            state.plugins.channelSettingsTabs = [createPluginTab(jest.fn(() => false))];
-
-            expect(canAccessChannelSettings(state, channelId)).toBe(false);
         });
     });
 

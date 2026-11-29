@@ -12,7 +12,6 @@ import type {Group} from '@mattermost/types/groups';
 
 import {addMessageIntoHistory} from 'mattermost-redux/actions/posts';
 import Permissions from 'mattermost-redux/constants/permissions';
-import {getDefaultAgent} from 'mattermost-redux/selectors/entities/agents';
 import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
 import {getAssociatedGroupsForReference} from 'mattermost-redux/selectors/entities/groups';
 import {makeGetProfilesForThread} from 'mattermost-redux/selectors/entities/posts';
@@ -152,7 +151,6 @@ const WysiwygSuggestionList = ({editor, channelId, rootId, onSubmit}: Props) => 
     const currentTeamId = useSelector(getCurrentTeamId);
     const license = useSelector(getLicense);
     const config = useSelector(getConfig);
-    const defaultAgent = useSelector(getDefaultAgent);
 
     const useGroupMentions = license?.IsLicensed === 'true' && license?.LDAPGroups === 'true';
     const autocompleteGroups = useSelector((state: GlobalState) => {
@@ -183,7 +181,6 @@ const WysiwygSuggestionList = ({editor, channelId, rootId, onSubmit}: Props) => 
                 autocompleteGroups,
                 searchAssociatedGroupsForReference: (prefix: string) => dispatch(searchAssociatedGroupsForReference(prefix, currentTeamId, channelId)) as Promise<ActionResult<Group[]>>,
                 priorityProfiles,
-                defaultAgent,
             }),
             new ChannelMentionProvider(
                 (term: string, success: (channels: Channel[]) => void, error: (err: ServerError) => void) => dispatch(autocompleteChannels(term, success, error)),
@@ -191,7 +188,7 @@ const WysiwygSuggestionList = ({editor, channelId, rootId, onSubmit}: Props) => 
             ),
             new EmoticonProvider(),
         ];
-    }, [dispatch, currentUserId, channelId, rootId, currentTeamId, autocompleteGroups, priorityProfiles, defaultAgent, delayChannelAutocomplete]);
+    }, [dispatch, currentUserId, channelId, rootId, currentTeamId, autocompleteGroups, priorityProfiles, delayChannelAutocomplete]);
 
     const handleReceivedSuggestions = useCallback((suggestions: ProviderResults) => {
         const normalized = normalizeResultsFromProvider(suggestions);

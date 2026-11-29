@@ -3,23 +3,13 @@
 
 import SnackBarStore from '@store/snackbar_store';
 
-import {showBoRPostErrorSnackbar, showPlaybookErrorSnackbar} from './index';
+import {showBoRPostErrorSnackbar} from './index';
 
 jest.mock('@store/snackbar_store', () => ({
     show: jest.fn(),
 }));
 
 describe('snack bar', () => {
-    describe('showPlaybookErrorSnackbar', () => {
-        it('should show snackbar', () => {
-            showPlaybookErrorSnackbar();
-
-            expect(SnackBarStore.show).toHaveBeenCalledWith({
-                barType: 'PLAYBOOK_ERROR',
-            });
-        });
-    });
-
     describe('showBoRPostErrorSnackbar', () => {
         it('should show snackbar', () => {
             showBoRPostErrorSnackbar();

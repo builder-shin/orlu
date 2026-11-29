@@ -6,9 +6,7 @@ import React from 'react';
 import {of as of$} from 'rxjs';
 import {switchMap, distinctUntilChanged} from 'rxjs/operators';
 
-import {observeChannelsWithCalls} from '@calls/state';
 import {General} from '@constants';
-import {withServerUrl} from '@context/server';
 import {observeIsMutedSetting, observeMyChannel, queryChannelMembers} from '@queries/servers/channel';
 import {queryDraft} from '@queries/servers/drafts';
 import {observeCurrentChannelId, observeCurrentUserId} from '@queries/servers/system';
@@ -22,7 +20,6 @@ import type ChannelModel from '@typings/database/models/servers/channel';
 type EnhanceProps = WithDatabaseArgs & {
     channel: ChannelModel | Channel;
     showTeamName?: boolean;
-    serverUrl?: string;
     shouldHighlightActive?: boolean;
     shouldHighlightState?: boolean;
 }
@@ -30,7 +27,6 @@ type EnhanceProps = WithDatabaseArgs & {
 const enhance = withObservables(['channel', 'showTeamName', 'shouldHighlightActive', 'shouldHighlightState'], ({
     channel,
     database,
-    serverUrl,
     showTeamName = false,
     shouldHighlightActive = false,
     shouldHighlightState = false,
@@ -101,11 +97,6 @@ const enhance = withObservables(['channel', 'showTeamName', 'shouldHighlightActi
             distinctUntilChanged(),
         ) : of$(0);
 
-    const hasCall = observeChannelsWithCalls(serverUrl || '').pipe(
-        switchMap((calls) => of$(Boolean(calls[channel.id]))),
-        distinctUntilChanged(),
-    );
-
     return {
         channel: 'observe' in channel ? channel.observe() : of$(channel),
         currentUserId,
@@ -117,8 +108,7 @@ const enhance = withObservables(['channel', 'showTeamName', 'shouldHighlightActi
         mentionsCount,
         urgentMentionCount,
         teamDisplayName,
-        hasCall,
     };
 });
 
-export default React.memo(withDatabase(withServerUrl(enhance(ChannelItem))));
+export default React.memo(withDatabase(enhance(ChannelItem)));

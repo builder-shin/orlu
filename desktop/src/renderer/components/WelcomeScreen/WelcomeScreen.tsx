@@ -9,7 +9,6 @@ import {MODAL_TRANSITION_TIMEOUT} from 'common/utils/constants';
 import Carousel from 'renderer/components/Carousel';
 import Header from 'renderer/components/Header';
 import BackgroundImage from 'renderer/components/Images/background';
-import CallsImage from 'renderer/components/Images/calls';
 import CollaborateImage from 'renderer/components/Images/collaborate';
 import ThreadsEmptyImage from 'renderer/components/Images/threads-empty';
 import ToolsImage from 'renderer/components/Images/tools';
@@ -69,24 +68,6 @@ function WelcomeScreen({
             ),
             image: (
                 <CollaborateImage/>
-            ),
-        },
-        {
-            key: 'calls',
-            title: (
-                <FormattedMessage
-                    id='renderer.components.welcomeScreen.slides.calls.title'
-                    defaultMessage='Start secure calls instantly'
-                />
-            ),
-            subtitle: (
-                <FormattedMessage
-                    id='renderer.components.welcomeScreen.slides.calls.subtitle'
-                    defaultMessage='Seamlessly move from chat to audio calls and screen sharing without switching tools or losing context.'
-                />
-            ),
-            image: (
-                <CallsImage/>
             ),
         },
         {

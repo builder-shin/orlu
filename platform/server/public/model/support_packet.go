@@ -13,7 +13,6 @@ const (
 	SupportPacketConfigFileName      = "sanitized_config.json"
 	SupportPacketStatsFileName       = "stats.yaml"
 	SupportPacketJobsFileName        = "jobs.yaml"
-	SupportPacketPluginsFileName     = "plugins.json"
 )
 
 // SupportPacketDiagnostics reports one node's diagnostics. A nil pointer field was not collected, which is not the same as zero.
@@ -202,13 +201,6 @@ type SupportPacketConfig struct {
 	FeatureFlags FeatureFlags `json:"FeatureFlags"`
 }
 
-// SupportPacketPluginList contains the list of enabled and disabled plugins.
-// It is included in the Support Packet.
-type SupportPacketPluginList struct {
-	Enabled  []Manifest `json:"enabled"`
-	Disabled []Manifest `json:"disabled"`
-}
-
 // SupportPacketDatabaseSchema contains the database schema information.
 // It is included in the Support Packet.
 type SupportPacketDatabaseSchema struct {
@@ -246,8 +238,7 @@ type FileData struct {
 }
 
 type SupportPacketOptions struct {
-	IncludeLogs   bool     // IncludeLogs is the option to include server logs
-	PluginPackets []string // PluginPackets is a list of pluginids to call hooks
+	IncludeLogs bool // IncludeLogs is the option to include server logs
 	// CPUProfileDuration lets programmatic callers (e.g. tests) override how long to sample
 	// the CPU profile for. It is not exposed via the HTTP API.
 	// nil leaves the server default in place; 0 skips CPU profile generation entirely.

@@ -18,7 +18,7 @@ func TestConfigStringAndDataSourceFakeSettingGuard(t *testing.T) {
 		cfg := &model.Config{}
 		cfg.SqlSettings.DriverName = new("mysql")
 		cfg.SqlSettings.DataSource = new("mysql://mmuser:secret@tcp(db.example.com:3306)/mattermost")
-		cfg.Sanitize(nil, &model.SanitizeOptions{PartiallyRedactDataSources: true})
+		cfg.Sanitize(&model.SanitizeOptions{PartiallyRedactDataSources: true})
 
 		snapshot := &Snapshot{
 			Config:   &model.SupportPacketConfig{Config: cfg},
@@ -36,7 +36,7 @@ func TestConfigStringAndDataSourceFakeSettingGuard(t *testing.T) {
 		cfg := &model.Config{}
 		cfg.SqlSettings.DriverName = new(model.DatabaseDriverPostgres)
 		cfg.SqlSettings.DataSource = new("postgres://mmuser:secret@db.example.com:5432/mattermost?sslmode=disable&connect_timeout=10")
-		cfg.Sanitize(nil, &model.SanitizeOptions{PartiallyRedactDataSources: true})
+		cfg.Sanitize(&model.SanitizeOptions{PartiallyRedactDataSources: true})
 
 		snapshot := &Snapshot{
 			Config:   &model.SupportPacketConfig{Config: cfg},
@@ -73,7 +73,6 @@ func TestAccessorsReturnFalseWhenSectionAbsent(t *testing.T) {
 	snapshot := &Snapshot{
 		Config:   &model.SupportPacketConfig{Config: cfg},
 		Jobs:     &model.SupportPacketJobList{},
-		Plugins:  &model.SupportPacketPluginList{},
 		Sections: map[model.WorkspaceSection]error{},
 	}
 
@@ -86,8 +85,6 @@ func TestAccessorsReturnFalseWhenSectionAbsent(t *testing.T) {
 	_, ok = snapshot.DataSource()
 	require.False(t, ok)
 	_, ok = snapshot.JobsFor(model.JobTypeLdapSync)
-	require.False(t, ok)
-	_, ok = snapshot.PluginEnabled("com.mattermost.calls")
 	require.False(t, ok)
 }
 
@@ -137,37 +134,6 @@ func TestLicenseFeature(t *testing.T) {
 		value, ok := s.LicenseFeature(ldap)
 		require.True(t, ok)
 		require.False(t, value)
-	})
-}
-
-func TestPluginEnabled(t *testing.T) {
-	t.Parallel()
-
-	newSnapshot := func() *Snapshot {
-		return &Snapshot{
-			Sections: map[model.WorkspaceSection]error{model.SectionPlugins: nil},
-			Plugins: &model.SupportPacketPluginList{
-				Enabled:  []model.Manifest{{Id: "com.enabled"}},
-				Disabled: []model.Manifest{{Id: "com.disabled"}},
-			},
-		}
-	}
-
-	t.Run("enabled plugin", func(t *testing.T) {
-		enabled, ok := newSnapshot().PluginEnabled("com.enabled")
-		require.True(t, ok)
-		require.True(t, enabled)
-	})
-
-	t.Run("disabled plugin", func(t *testing.T) {
-		enabled, ok := newSnapshot().PluginEnabled("com.disabled")
-		require.True(t, ok)
-		require.False(t, enabled)
-	})
-
-	t.Run("unknown plugin", func(t *testing.T) {
-		_, ok := newSnapshot().PluginEnabled("com.unknown")
-		require.False(t, ok)
 	})
 }
 

@@ -21,7 +21,6 @@ import {getMyTeams, getTeam} from 'mattermost-redux/selectors/entities/teams';
 import {getCurrentUserId, getStatusForUserId, getUser} from 'mattermost-redux/selectors/entities/users';
 import {isGuest} from 'mattermost-redux/utils/user_utils';
 
-import {compassIconForName, useChannelIconOverrideName} from 'components/channel_type_icon';
 import CustomStatusEmoji from 'components/custom_status/custom_status_emoji';
 import ProfilePicture from 'components/profile_picture';
 import SharedChannelIndicator from 'components/shared_channel_indicator';
@@ -68,7 +67,6 @@ export const FormattedOption = (props: ChannelOption & {className: string; isSin
     const isPartOfOnlyOneTeam = useSelector((state: GlobalState) => getMyTeams(state).length === 1);
 
     const channelIsArchived = details.delete_at > 0;
-    const overrideName = useChannelIconOverrideName(details.id ? details : undefined);
 
     let icon;
     const iconProps = {
@@ -76,17 +74,13 @@ export const FormattedOption = (props: ChannelOption & {className: string; isSin
         color: 'rgba(var(--center-channel-color-rgb), 0.75)',
     };
 
-    const OverrideIcon = overrideName ? compassIconForName(overrideName) : null;
-
     if (channelIsArchived) {
-        const ArchiveIcon = OverrideIcon ?? getArchiveIconComponent(details.type);
+        const ArchiveIcon = getArchiveIconComponent(details.type);
         icon = <ArchiveIcon {...iconProps}/>;
     } else if (details.type === Constants.OPEN_CHANNEL) {
-        const OpenIcon = OverrideIcon ?? GlobeIcon;
-        icon = <OpenIcon {...iconProps}/>;
+        icon = <GlobeIcon {...iconProps}/>;
     } else if (details.type === Constants.PRIVATE_CHANNEL) {
-        const PrivateIcon = OverrideIcon ?? LockOutlineIcon;
-        icon = <PrivateIcon {...iconProps}/>;
+        icon = <LockOutlineIcon {...iconProps}/>;
     } else if (details.type === Constants.THREADS) {
         icon = <MessageTextOutlineIcon {...iconProps}/>;
     } else if (details.type === Constants.GM_CHANNEL) {

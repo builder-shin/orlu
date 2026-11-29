@@ -8,9 +8,9 @@ import (
 	"strconv"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
 	"github.com/mattermost/mattermost/server/v8/channels/store"
 	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
+	"github.com/stretchr/testify/mock"
 )
 
 type TestStore struct {
@@ -144,15 +144,9 @@ func GetMockStoreForSetupFunctions() *mocks.Store {
 	oAuthStore := mocks.OAuthStore{}
 	groupStore := mocks.GroupStore{}
 
-	pluginStore := mocks.PluginStore{}
-	pluginStore.On("List", mock.Anything, mock.Anything, mock.Anything).Return([]string{}, nil)
-
 	propertyGroupStore := mocks.PropertyGroupStore{}
 	propertyFieldStore := mocks.PropertyFieldStore{}
 	propertyValueStore := mocks.PropertyValueStore{}
-
-	channelGuardStore := mocks.ChannelGuardStore{}
-	channelGuardStore.On("GetAll", mock.Anything).Return([]*store.ChannelGuard{}, nil)
 
 	groupsByName := map[string]*model.PropertyGroup{}
 
@@ -229,11 +223,9 @@ func GetMockStoreForSetupFunctions() *mocks.Store {
 	mockStore.On("OAuth").Return(&oAuthStore)
 	mockStore.On("Group").Return(&groupStore)
 	mockStore.On("GetDBSchemaVersion").Return(1, nil)
-	mockStore.On("Plugin").Return(&pluginStore)
 	mockStore.On("PropertyGroup").Return(&propertyGroupStore)
 	mockStore.On("PropertyField").Return(&propertyFieldStore)
 	mockStore.On("PropertyValue").Return(&propertyValueStore)
-	mockStore.On("ChannelGuard").Return(&channelGuardStore)
 	mockStore.On("LockToMaster").Return()
 	mockStore.On("UnlockFromMaster").Return()
 

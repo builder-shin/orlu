@@ -5,7 +5,6 @@ package app
 
 import (
 	"path/filepath"
-	"slices"
 	"sync"
 
 	"github.com/goccy/go-yaml"
@@ -13,7 +12,6 @@ import (
 	"github.com/pkg/errors"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
 	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
@@ -32,9 +30,6 @@ func (a *App) GenerateSupportPacket(rctx request.CTX, options *model.SupportPack
 		},
 		"permissions": func(rctx request.CTX) (*model.FileData, error) {
 			return supportPacketPermissionsFile(a.getSupportPacketPermissionsInfo(rctx))
-		},
-		"plugins": func(rctx request.CTX) (*model.FileData, error) {
-			return supportPacketPluginsFile(a.getPluginsList(rctx))
 		},
 		"schema": a.getSupportPacketDatabaseSchema,
 	}
@@ -110,31 +105,6 @@ func (a *App) GenerateSupportPacket(rctx request.CTX, options *model.SupportPack
 
 	wg.Wait()
 
-	pluginContext := pluginContext(rctx)
-	a.ch.RunMultiHook(func(hooks plugin.Hooks, manifest *model.Manifest) bool {
-		// If the plugin defined the support_packet prop it means there is a UI element to include it in the support packet.
-		// Check if the plugin is in the list of plugins to include in the Support Packet.
-		if _, ok := manifest.Props["support_packet"]; ok {
-			if !slices.Contains(options.PluginPackets, manifest.Id) {
-				return true
-			}
-		}
-
-		// Otherwise, just call the hook as the plugin decided to always include it in the Support Packet.
-		pluginData, err := hooks.GenerateSupportData(pluginContext)
-		if err != nil {
-			rctx.Logger().Warn("Failed to generate plugin file for Support Packet", mlog.String("plugin", manifest.Id), mlog.Err(err))
-			warnings = multierror.Append(warnings, err)
-			return true
-		}
-
-		for _, data := range pluginData {
-			fileDatas = append(fileDatas, *data)
-		}
-
-		return true
-	}, plugin.GenerateSupportDataID)
-
 	// Adding a warning.txt file to the fileDatas if any warning
 	if warnings != nil {
 		fileDatas = append(fileDatas, model.FileData{
@@ -160,10 +130,6 @@ func supportPacketJobsFile(j *model.SupportPacketJobList, err error) (*model.Fil
 
 func supportPacketPermissionsFile(p *model.SupportPacketPermissionInfo, err error) (*model.FileData, error) {
 	return platform.YAMLFile("permissions.yaml", p, err)
-}
-
-func supportPacketPluginsFile(p *model.SupportPacketPluginList, err error) (*model.FileData, error) {
-	return platform.JSONFile(model.SupportPacketPluginsFileName, p, err)
 }
 
 func (a *App) getSupportPacketStats(rctx request.CTX) (*model.SupportPacketStats, error) {
@@ -314,24 +280,6 @@ func (a *App) getSupportPacketPermissionsInfo(_ request.CTX) (*model.SupportPack
 	permissions.Roles = roles
 
 	return &permissions, rErr.ErrorOrNil()
-}
-
-func (a *App) getPluginsList(_ request.CTX) (*model.SupportPacketPluginList, error) {
-	// Getting the plugins installed on the server, prettify it, and then add them to the file data array
-	plugins, appErr := a.GetPlugins()
-	if appErr != nil {
-		return nil, errors.Wrap(appErr, "failed to get plugin list for Support Packet")
-	}
-
-	var pluginList model.SupportPacketPluginList
-	for _, p := range plugins.Active {
-		pluginList.Enabled = append(pluginList.Enabled, p.Manifest)
-	}
-	for _, p := range plugins.Inactive {
-		pluginList.Disabled = append(pluginList.Disabled, p.Manifest)
-	}
-
-	return &pluginList, nil
 }
 
 func (a *App) getSupportPacketMetadata(_ request.CTX) (*model.PacketMetadata, error) {

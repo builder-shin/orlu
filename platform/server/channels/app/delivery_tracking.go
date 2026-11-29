@@ -46,7 +46,7 @@ func (a *App) shouldTrackChannel(rctx request.CTX, channelID string) bool {
 }
 
 // emitDeliveryRecord writes one postDelivered record. actorUserID is the recipient, and is empty
-// for plugin and outgoing webhook deliveries, which have no human recipient.
+// for outgoing webhook deliveries, which have no human recipient.
 func (a *App) emitDeliveryRecord(actorUserID string, meta map[string]any) {
 	if a.Srv() == nil || a.Srv().Audit == nil {
 		return
@@ -68,26 +68,12 @@ func deliveryMeta(post *model.Post, mechanism string) map[string]any {
 	}
 }
 
-func (a *App) emitPluginDeliveryRecord(pluginID string, post *model.Post) {
-	meta := deliveryMeta(post, model.DeliveryMechanismPlugin)
-	meta[model.PostDeliveryKeyPluginID] = pluginID
-	a.emitDeliveryRecord("", meta)
-}
-
 func (a *App) recordPostDelivery(rctx request.CTX, userID string, post *model.Post, mechanism string) {
 	if userID == "" || !shouldTrackPost(post) || post.UserId == userID || !a.shouldTrackChannel(rctx, post.ChannelId) {
 		return
 	}
 
 	a.emitDeliveryRecord(userID, deliveryMeta(post, mechanism))
-}
-
-func (a *App) recordPostDeliveryToPlugin(rctx request.CTX, pluginID string, post *model.Post) {
-	if !shouldTrackPost(post) || !a.shouldTrackChannel(rctx, post.ChannelId) {
-		return
-	}
-
-	a.emitPluginDeliveryRecord(pluginID, post)
 }
 
 // RecordPostDelivery, RecordPostsDelivery and RecordPostListDelivery record that a post's content
@@ -184,48 +170,6 @@ func (a *App) RecordPushDelivery(rctx request.CTX, userID string, msg *model.Pus
 		UserId:    msg.SenderId,
 		Type:      msg.PostType,
 	}, model.DeliveryMechanismPush)
-}
-
-func (a *App) RecordPostDeliveryToPlugin(rctx request.CTX, pluginID string, post *model.Post) {
-	if !a.deliveryTrackingEnabled() || pluginID == "" {
-		return
-	}
-
-	a.recordPostDeliveryToPlugin(rctx, pluginID, post)
-}
-
-func (a *App) RecordPostDeliveryToPlugins(rctx request.CTX, pluginIDs []string, post *model.Post) {
-	if !a.deliveryTrackingEnabled() || len(pluginIDs) == 0 || !shouldTrackPost(post) ||
-		!a.shouldTrackChannel(rctx, post.ChannelId) {
-		return
-	}
-
-	for _, pluginID := range pluginIDs {
-		if pluginID == "" {
-			continue
-		}
-		a.emitPluginDeliveryRecord(pluginID, post)
-	}
-}
-
-func (a *App) RecordPostsDeliveryToPlugin(rctx request.CTX, pluginID string, posts []*model.Post) {
-	if !a.deliveryTrackingEnabled() || pluginID == "" {
-		return
-	}
-
-	for _, post := range posts {
-		a.recordPostDeliveryToPlugin(rctx, pluginID, post)
-	}
-}
-
-func (a *App) RecordPostListDeliveryToPlugin(rctx request.CTX, pluginID string, list *model.PostList) {
-	if !a.deliveryTrackingEnabled() || pluginID == "" || list == nil {
-		return
-	}
-
-	for _, post := range list.Posts {
-		a.recordPostDeliveryToPlugin(rctx, pluginID, post)
-	}
 }
 
 func (a *App) RecordPostDeliveryToWebhook(rctx request.CTX, webhookID string, post *model.Post) {

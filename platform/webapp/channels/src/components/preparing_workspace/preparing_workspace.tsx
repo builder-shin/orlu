@@ -30,13 +30,11 @@ import InviteMembers from './invite_members';
 import InviteMembersIllustration from './invite_members_illustration';
 import LaunchingWorkspace, {START_TRANSITIONING_OUT} from './launching_workspace';
 import Organization from './organization';
-import Plugins from './plugins';
 import Progress from './progress';
 import {
     WizardSteps,
     Animations,
     emptyForm,
-    PLUGIN_NAME_TO_ID_MAP,
 } from './steps';
 import type {
     WizardStep,
@@ -93,7 +91,6 @@ const PreparingWorkspace = ({
     const team = currentTeam || myTeams?.[0];
 
     const config = useSelector(getConfig);
-    const pluginsEnabled = config.PluginsEnabled === 'true';
     const showOnMountTimeout = useRef<NodeJS.Timeout>(undefined);
     const configSiteUrl = config.SiteURL;
     const isConfigSiteUrlDefault = Boolean(config.SiteURL && config.SiteURL === Constants.DEFAULT_SITE_URL);
@@ -101,7 +98,6 @@ const PreparingWorkspace = ({
 
     const stepOrder = [
         isSelfHosted && WizardSteps.Organization,
-        pluginsEnabled && WizardSteps.Plugins,
         WizardSteps.InviteMembers,
         WizardSteps.LaunchingWorkspace,
     ].filter((x) => Boolean(x)) as WizardStep[];
@@ -126,23 +122,6 @@ const PreparingWorkspace = ({
             applyTheme(currentTheme);
         };
     }, []);
-
-    useEffect(() => {
-        if (!pluginsEnabled) {
-            if (!form.plugins.skipped) {
-                setForm({
-                    ...form,
-                    plugins: {
-                        skipped: false,
-                    },
-                });
-            }
-            if (currentStep === WizardSteps.Plugins) {
-                const mostRecentStepIndex = stepOrder.indexOf(mostRecentStep);
-                setStepHistory([mostRecentStep, stepOrder[Math.max(mostRecentStepIndex - 1, 0)]]);
-            }
-        }
-    }, [pluginsEnabled, currentStep, mostRecentStep]);
 
     const [showFirstPage, setShowFirstPage] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
@@ -220,28 +199,15 @@ const PreparingWorkspace = ({
             }
         }
 
-        // send plugins
-        const {skipped: skippedPlugins, ...pluginChoices} = form.plugins;
-        let pluginsToSetup: string[] = [];
-
-        if (!skippedPlugins) {
-            pluginsToSetup = Object.entries(pluginChoices).reduce(
-                (acc: string[], [k, v]): string[] => (v ? [...acc, PLUGIN_NAME_TO_ID_MAP[k as keyof Omit<Form['plugins'], 'skipped'>]] : acc), [],
-            );
-        }
-
-        // This endpoint sets setup complete state, so we need to make this request
-        // even if admin skipped submitting plugins.
         const completeSetupRequest = {
             organization: form.organization,
-            install_plugins: pluginsToSetup,
         };
 
         try {
             await Client4.completeSetup(completeSetupRequest);
             dispatch({type: GeneralTypes.FIRST_ADMIN_COMPLETE_SETUP_RECEIVED, data: true});
         } catch {
-            redirectWithError(WizardSteps.Plugins, genericSubmitError);
+            redirectWithError(WizardSteps.InviteMembers, genericSubmitError);
             return;
         }
 
@@ -305,19 +271,6 @@ const PreparingWorkspace = ({
         }
         setStepHistory([currentStep, stepOrder[stepIndex - 1]]);
     }, [currentStep]);
-
-    const skipPlugins = useCallback((skipped: boolean) => {
-        if (skipped === form.plugins.skipped) {
-            return;
-        }
-        setForm({
-            ...form,
-            plugins: {
-                ...form.plugins,
-                skipped,
-            },
-        });
-    }, [form]);
 
     const skipTeamMembers = useCallback((skipped: boolean) => {
         if (skipped === form.teamMembers.skipped) {
@@ -406,30 +359,6 @@ const PreparingWorkspace = ({
                     updateTeam={updateTeam}
                 />
 
-                <Plugins
-                    previous={previous}
-                    next={() => {
-                        makeNext(WizardSteps.Plugins)();
-                        skipPlugins(false);
-                    }}
-                    skip={() => {
-                        makeNext(WizardSteps.Plugins)();
-                        skipPlugins(true);
-                    }}
-                    options={form.plugins}
-                    setOption={(option: keyof Form['plugins']) => {
-                        setForm({
-                            ...form,
-                            plugins: {
-                                ...form.plugins,
-                                [option]: !form.plugins[option],
-                            },
-                        });
-                    }}
-                    show={shouldShowPage(WizardSteps.Plugins)}
-                    transitionDirection={getTransitionDirection(WizardSteps.Plugins)}
-                    className='child-page'
-                />
                 <InviteMembers
                     next={() => {
                         skipTeamMembers(false);

@@ -82,26 +82,4 @@ describe('components/post_view/AddMembersButton', () => {
 
         expect(screen.queryByText('Add people')).toBeInTheDocument();
     });
-
-    test('should match snapshot, setHeader and pluginButtons', () => {
-        const PLUGIN_TEXT = 'Create a board plugin';
-        const pluginButtons = (
-            <button>
-                {PLUGIN_TEXT}
-            </button>
-        );
-
-        const props = {
-            totalUsers: 100,
-            usersLimit: 10,
-            channel,
-            pluginButtons,
-        };
-        renderWithContext(
-            <AddMembersButton {...props}/>,
-            initialState,
-        );
-
-        expect(screen.queryByText(PLUGIN_TEXT)).toBeInTheDocument();
-    });
 });

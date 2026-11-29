@@ -9,7 +9,6 @@ import {act, render} from 'tests/react_testing_utils';
 import Constants from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
 import * as Utils from 'utils/utils';
-import {generateId} from 'utils/utils';
 
 jest.mock('react-bootstrap', () => {
     const Modal = ({children, show}: {children: React.ReactNode; show: boolean}) => (show ? <div>{children}</div> : null);
@@ -375,30 +374,6 @@ describe('components/FilePreviewModal', () => {
         });
         expect(Object.keys(ref.current?.state.loaded || {})).toHaveLength(3);
         expect(Object.keys(ref.current?.state.progress || {})).toHaveLength(3);
-    });
-
-    test('should match snapshot when plugin overrides the preview component', () => {
-        const pluginFilePreviewComponents = [{
-            id: generateId(),
-            pluginId: 'file-preview',
-            override: () => true,
-            component: () => <div>{'Preview'}</div>,
-        }];
-        const props = {...baseProps, pluginFilePreviewComponents};
-        const {container} = renderModal(props);
-        expect(container).toMatchSnapshot();
-    });
-
-    test('should fall back to default preview if plugin does not need to override preview component', () => {
-        const pluginFilePreviewComponents = [{
-            id: generateId(),
-            pluginId: 'file-preview',
-            override: () => false,
-            component: () => <div>{'Preview'}</div>,
-        }];
-        const props = {...baseProps, pluginFilePreviewComponents};
-        const {container} = renderModal(props);
-        expect(container).toMatchSnapshot();
     });
 });
 

@@ -35,26 +35,6 @@ export const permissionRolesStrings: Record<string, Record<string, MessageDescri
             defaultMessage: 'Convert private channels to public',
         },
     }),
-    manage_own_agent: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.manage_own_agent.name',
-            defaultMessage: 'Manage own AI agents',
-        },
-        description: {
-            id: 'admin.permissions.permission.manage_own_agent.description',
-            defaultMessage: 'Create and manage your own AI agents.',
-        },
-    }),
-    manage_others_agent: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.manage_others_agent.name',
-            defaultMessage: 'Manage others\' AI agents',
-        },
-        description: {
-            id: 'admin.permissions.permission.manage_others_agent.description',
-            defaultMessage: 'Create and manage AI agents for other users.',
-        },
-    }),
     create_direct_channel: defineMessages({
         name: {
             id: 'admin.permissions.permission.create_direct_channel.name',
@@ -583,96 +563,6 @@ export const permissionRolesStrings: Record<string, Record<string, MessageDescri
         description: {
             id: 'admin.permissions.permission.manage_secure_connections.description',
             defaultMessage: 'Create, remove and view secure connections for shared channels',
-        },
-    }),
-    playbook_public_create: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.playbook_public_create.name',
-            defaultMessage: 'Create Public Playbook',
-        },
-        description: {
-            id: 'admin.permissions.permission.playbook_public_create.description',
-            defaultMessage: 'Create new public playbooks.',
-        },
-    }),
-    playbook_public_manage_properties: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.playbook_public_manage_properties.name',
-            defaultMessage: 'Manage Playbook Configurations',
-        },
-        description: {
-            id: 'admin.permissions.permission.playbook_public_manage_properties.description',
-            defaultMessage: 'Prescribe checklists, actions, and templates.',
-        },
-    }),
-    playbook_public_manage_members: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.playbook_public_manage_members.name',
-            defaultMessage: 'Manage Playbook Members',
-        },
-        description: {
-            id: 'admin.permissions.permission.playbook_public_manage_members.description',
-            defaultMessage: 'Add and remove public playbook members (including playbook admins).',
-        },
-    }),
-    playbook_public_make_private: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.playbook_public_make_private.name',
-            defaultMessage: 'Convert Playbooks',
-        },
-        description: {
-            id: 'admin.permissions.permission.playbook_public_make_private.description',
-            defaultMessage: 'Convert public playbooks to private.',
-        },
-    }),
-    playbook_private_create: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.playbook_private_create.name',
-            defaultMessage: 'Create Private Playbook',
-        },
-        description: {
-            id: 'admin.permissions.permission.playbook_private_create.description',
-            defaultMessage: 'Create new private playbooks.',
-        },
-    }),
-    playbook_private_manage_properties: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.playbook_private_manage_properties.name',
-            defaultMessage: 'Manage Playbook Configurations',
-        },
-        description: {
-            id: 'admin.permissions.permission.playbook_private_manage_properties.description',
-            defaultMessage: 'Prescribe checklists, actions, and templates.',
-        },
-    }),
-    playbook_private_manage_members: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.playbook_private_manage_members.name',
-            defaultMessage: 'Manage Playbook Members',
-        },
-        description: {
-            id: 'admin.permissions.permission.playbook_private_manage_members.description',
-            defaultMessage: 'Add and remove private playbook members (including playbook admins).',
-        },
-    }),
-    playbook_private_make_public: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.playbook_private_make_public.name',
-            defaultMessage: 'Convert Playbooks',
-        },
-        description: {
-            id: 'admin.permissions.permission.playbook_private_make_public.description',
-            defaultMessage: 'Convert private playbooks to public.',
-        },
-    }),
-    run_create: defineMessages({
-        name: {
-            id: 'admin.permissions.permission.run_create.name',
-            defaultMessage: 'Create Runs',
-        },
-        description: {
-            id: 'admin.permissions.permission.run_create.description',
-            defaultMessage: 'Run playbooks.',
         },
     }),
     create_custom_group: defineMessages({

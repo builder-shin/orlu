@@ -56,7 +56,6 @@ func BenchmarkDiff(b *testing.B) {
 		baseCfg.ServiceSettings.SiteURL = new("http://localhost")
 		baseCfg.ServiceSettings.ReadTimeout = new(300)
 		baseCfg.SqlSettings.QueryTimeout = new(0)
-		actualCfg.PluginSettings.EnableUploads = nil
 		actualCfg.TeamSettings.MaxChannelsPerTeam = new(int64(100000))
 		actualCfg.FeatureFlags = nil
 		actualCfg.SqlSettings.DataSourceReplicas = []string{
@@ -108,7 +107,7 @@ func TestDiffSanitized(t *testing.T) {
 					Path: "",
 					BaseVal: func() model.Config {
 						cfg := defaultConfigGen()
-						cfg.Sanitize(nil, nil)
+						cfg.Sanitize(nil)
 						return *cfg
 					}(),
 					ActualVal: model.Config{},
@@ -126,7 +125,7 @@ func TestDiffSanitized(t *testing.T) {
 					BaseVal: model.Config{},
 					ActualVal: func() model.Config {
 						cfg := defaultConfigGen()
-						cfg.Sanitize(nil, nil)
+						cfg.Sanitize(nil)
 						return *cfg
 					}(),
 				},
@@ -480,27 +479,6 @@ func TestDiffSanitized(t *testing.T) {
 			},
 			"",
 		},
-		{
-			"plugin config",
-			defaultConfigGen(),
-			func() *model.Config {
-				cfg := defaultConfigGen()
-				cfg.PluginSettings.Plugins = map[string]map[string]any{
-					"com.mattermost.newplugin": {
-						"key": true,
-					},
-				}
-				return cfg
-			}(),
-			ConfigDiffs{
-				{
-					Path:      "PluginSettings.Plugins",
-					BaseVal:   model.FakeSetting,
-					ActualVal: model.FakeSetting,
-				},
-			},
-			"",
-		},
 	}
 
 	for _, tc := range tcs {
@@ -613,12 +591,12 @@ func TestDiff(t *testing.T) {
 			defaultConfigGen(),
 			func() *model.Config {
 				cfg := defaultConfigGen()
-				cfg.PluginSettings.Enable = new(!*cfg.PluginSettings.Enable)
+				cfg.ServiceSettings.EnableCommands = new(!*cfg.ServiceSettings.EnableCommands)
 				return cfg
 			}(),
 			ConfigDiffs{
 				{
-					Path:      "PluginSettings.Enable",
+					Path:      "ServiceSettings.EnableCommands",
 					BaseVal:   true,
 					ActualVal: false,
 				},
@@ -630,13 +608,13 @@ func TestDiff(t *testing.T) {
 			defaultConfigGen(),
 			func() *model.Config {
 				cfg := defaultConfigGen()
-				cfg.PluginSettings.Enable = nil
+				cfg.ServiceSettings.EnableCommands = nil
 				return cfg
 			}(),
 			ConfigDiffs{
 				{
-					Path:    "PluginSettings.Enable",
-					BaseVal: defaultConfigGen().PluginSettings.Enable,
+					Path:    "ServiceSettings.EnableCommands",
+					BaseVal: defaultConfigGen().ServiceSettings.EnableCommands,
 					ActualVal: func() *bool {
 						return nil
 					}(),
@@ -758,160 +736,6 @@ func TestDiff(t *testing.T) {
 					},
 					ActualVal: func() []string {
 						return nil
-					}(),
-				},
-			},
-			"",
-		},
-		{
-			"map change",
-			defaultConfigGen(),
-			func() *model.Config {
-				cfg := defaultConfigGen()
-				cfg.PluginSettings.PluginStates["com.mattermost.nps"] = &model.PluginState{
-					Enable: !cfg.PluginSettings.PluginStates["com.mattermost.nps"].Enable,
-				}
-				return cfg
-			}(),
-			ConfigDiffs{
-				{
-					Path:    "PluginSettings.PluginStates",
-					BaseVal: defaultConfigGen().PluginSettings.PluginStates,
-					ActualVal: map[string]*model.PluginState{
-						"com.mattermost.nps": {
-							Enable: !defaultConfigGen().PluginSettings.PluginStates["com.mattermost.nps"].Enable,
-						},
-						"com.mattermost.calls": {
-							Enable: true,
-						},
-						"mattermost-ai": {
-							Enable: true,
-						},
-						"playbooks": {
-							Enable: true,
-						},
-					},
-				},
-			},
-			"",
-		},
-		{
-			"map addition",
-			defaultConfigGen(),
-			func() *model.Config {
-				cfg := defaultConfigGen()
-				cfg.PluginSettings.PluginStates["com.mattermost.newplugin"] = &model.PluginState{
-					Enable: true,
-				}
-				return cfg
-			}(),
-			ConfigDiffs{
-				{
-					Path:    "PluginSettings.PluginStates",
-					BaseVal: defaultConfigGen().PluginSettings.PluginStates,
-					ActualVal: map[string]*model.PluginState{
-						"com.mattermost.nps": {
-							Enable: defaultConfigGen().PluginSettings.PluginStates["com.mattermost.nps"].Enable,
-						},
-						"com.mattermost.newplugin": {
-							Enable: true,
-						},
-						"com.mattermost.calls": {
-							Enable: true,
-						},
-						"mattermost-ai": {
-							Enable: true,
-						},
-						"playbooks": {
-							Enable: true,
-						},
-					},
-				},
-			},
-			"",
-		},
-		{
-			"map deletion",
-			defaultConfigGen(),
-			func() *model.Config {
-				cfg := defaultConfigGen()
-				delete(cfg.PluginSettings.PluginStates, "com.mattermost.nps")
-				return cfg
-			}(),
-			ConfigDiffs{
-				{
-					Path:    "PluginSettings.PluginStates",
-					BaseVal: defaultConfigGen().PluginSettings.PluginStates,
-					ActualVal: map[string]*model.PluginState{
-						"com.mattermost.calls": {
-							Enable: true,
-						},
-						"mattermost-ai": {
-							Enable: true,
-						},
-						"playbooks": {
-							Enable: true,
-						},
-					},
-				},
-			},
-			"",
-		},
-		{
-			"map nil",
-			defaultConfigGen(),
-			func() *model.Config {
-				cfg := defaultConfigGen()
-				cfg.PluginSettings.PluginStates = nil
-				return cfg
-			}(),
-			ConfigDiffs{
-				{
-					Path:    "PluginSettings.PluginStates",
-					BaseVal: defaultConfigGen().PluginSettings.PluginStates,
-					ActualVal: func() map[string]*model.PluginState {
-						return nil
-					}(),
-				},
-			},
-			"",
-		},
-		{
-			"map type change",
-			func() *model.Config {
-				cfg := defaultConfigGen()
-				cfg.PluginSettings.Plugins = map[string]map[string]any{
-					"com.mattermost.newplugin": {
-						"key": true,
-					},
-				}
-				return cfg
-			}(),
-			func() *model.Config {
-				cfg := defaultConfigGen()
-				cfg.PluginSettings.Plugins = map[string]map[string]any{
-					"com.mattermost.newplugin": {
-						"key": "string",
-					},
-				}
-				return cfg
-			}(),
-			ConfigDiffs{
-				{
-					Path: "PluginSettings.Plugins",
-					BaseVal: func() any {
-						return map[string]map[string]any{
-							"com.mattermost.newplugin": {
-								"key": true,
-							},
-						}
-					}(),
-					ActualVal: func() any {
-						return map[string]map[string]any{
-							"com.mattermost.newplugin": {
-								"key": "string",
-							},
-						}
 					}(),
 				},
 			},

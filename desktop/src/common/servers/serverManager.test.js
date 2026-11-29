@@ -58,8 +58,6 @@ describe('common/servers/serverManager', () => {
             serverManager.updateRemoteInfo('server-1', {
                 siteURL: 'http://server-1.com',
                 serverVersion: '6.0.0',
-                hasPlaybooks: false,
-                hasFocalboard: false,
             });
 
             expect(serverManager.persistServers).not.toHaveBeenCalled();
@@ -69,8 +67,6 @@ describe('common/servers/serverManager', () => {
             serverManager.updateRemoteInfo('server-1', {
                 siteURL: 'http://server-2.com',
                 serverVersion: '6.0.0',
-                hasPlaybooks: true,
-                hasFocalboard: true,
             }, true);
 
             expect(serverManager.servers.get('server-1').url.toString()).toBe('http://server-2.com/');
@@ -80,8 +76,6 @@ describe('common/servers/serverManager', () => {
             serverManager.updateRemoteInfo('server-1', {
                 siteURL: 'http://server-2.com',
                 serverVersion: '6.0.0',
-                hasPlaybooks: true,
-                hasFocalboard: true,
             }, false);
 
             expect(serverManager.servers.get('server-1').url.toString()).toBe('http://server-1.com/');
@@ -92,8 +86,6 @@ describe('common/servers/serverManager', () => {
             expect(() => serverManager.updateRemoteInfo('server-1', {
                 siteURL: 'not-a-url',
                 serverVersion: '6.0.0',
-                hasPlaybooks: true,
-                hasFocalboard: true,
             }, true)).not.toThrow();
 
             expect(serverManager.servers.get('server-1').url.toString()).toBe('http://server-1.com/');

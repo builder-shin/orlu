@@ -120,14 +120,6 @@ func Desanitize(actual, target *model.Config) {
 		*target.AutoTranslationSettings.LibreTranslate.APIKey == model.FakeSetting {
 		target.AutoTranslationSettings.LibreTranslate.APIKey = actual.AutoTranslationSettings.LibreTranslate.APIKey
 	}
-
-	for id, settings := range target.PluginSettings.Plugins {
-		for k, v := range settings {
-			if v == model.FakeSetting {
-				settings[k] = actual.PluginSettings.Plugins[id][k]
-			}
-		}
-	}
 }
 
 // fixConfig patches invalid or missing data in the configuration.
@@ -165,15 +157,12 @@ func fixMattermostServices(cfg *model.Config) {
 	for _, link := range []*string{
 		ss.TermsOfServiceLink, ss.PrivacyPolicyLink, ss.AboutLink, ss.HelpLink, ss.ReportAProblemLink,
 		cfg.NativeAppSettings.AppDownloadLink, cfg.NativeAppSettings.AndroidAppDownloadLink, cfg.NativeAppSettings.IosAppDownloadLink,
-		cfg.EmailSettings.PushNotificationServer, cfg.PluginSettings.MarketplaceURL, cfg.AnnouncementSettings.NoticesURL,
+		cfg.EmailSettings.PushNotificationServer, cfg.AnnouncementSettings.NoticesURL,
 		cfg.CloudSettings.CWSURL, cfg.CloudSettings.CWSAPIURL,
 	} {
 		if u, err := url.Parse(*link); err == nil && isMattermostHost(u.Hostname()) {
 			*link = ""
 		}
-	}
-	if *cfg.PluginSettings.MarketplaceURL == "" {
-		*cfg.PluginSettings.EnableRemoteMarketplace = false
 	}
 	for _, addr := range []*string{ss.SupportEmail, ss.ReportAProblemMail} {
 		if _, domain, ok := strings.Cut(*addr, "@"); ok && isMattermostHost(domain) {

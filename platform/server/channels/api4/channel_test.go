@@ -20,11 +20,11 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
 	"github.com/mattermost/mattermost/server/v8/channels/app"
 	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
 	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
 	einterfacesmocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/stretchr/testify/mock"
 )
 
 func TestCreateChannel(t *testing.T) {
@@ -7477,11 +7477,6 @@ func TestGetChannelModerations(t *testing.T) {
 
 		mockStore := mocks.Store{}
 
-		// Playbooks DB job requires a plugin mock
-		pluginStore := mocks.PluginStore{}
-		pluginStore.On("List", mock.Anything, mock.Anything, mock.Anything).Return([]string{}, nil)
-		mockStore.On("Plugin").Return(&pluginStore)
-
 		mockSchemeStore := mocks.SchemeStore{}
 		mockSchemeStore.On("Get", mock.Anything).Return(scheme, nil)
 		mockStore.On("Scheme").Return(&mockSchemeStore)
@@ -7715,11 +7710,6 @@ func TestPatchChannelModerations(t *testing.T) {
 		t.Cleanup(func() { th.App.Srv().SetStore(originalStore) })
 
 		mockStore := mocks.Store{}
-
-		// Playbooks DB job requires a plugin mock
-		pluginStore := mocks.PluginStore{}
-		pluginStore.On("List", mock.Anything, mock.Anything, mock.Anything).Return([]string{}, nil)
-		mockStore.On("Plugin").Return(&pluginStore)
 
 		mockSchemeStore := mocks.SchemeStore{}
 		mockSchemeStore.On("Get", mock.Anything).Return(scheme, nil)

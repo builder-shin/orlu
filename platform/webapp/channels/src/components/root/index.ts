@@ -16,15 +16,12 @@ import {shouldShowTermsOfService, getCurrentUserId} from 'mattermost-redux/selec
 import {loadRecentlyUsedCustomEmojis, migrateRecentEmojis} from 'actions/emoji_actions';
 import {isDevModeEnabled} from 'selectors/general';
 import {getShowLaunchingWorkspace} from 'selectors/onboarding';
-import {shouldShowAppBar} from 'selectors/plugins';
 import {
     getIsRhsExpanded,
     getIsRhsOpen,
     getRhsState,
 } from 'selectors/rhs';
 import LocalStorageStore from 'stores/local_storage_store';
-
-import {initializeProducts} from 'plugins/products';
 
 import type {GlobalState} from 'types/store/index';
 
@@ -38,8 +35,6 @@ import Root from './root';
 function mapStateToProps(state: GlobalState) {
     const config = getConfig(state);
     const showTermsOfService = shouldShowTermsOfService(state);
-    const plugins = state.plugins.components.CustomRouteComponent;
-    const products = state.plugins.components.Product;
     const userId = getCurrentUserId(state);
 
     const teamId = LocalStorageStore.getPreviousTeamId(userId);
@@ -60,13 +55,10 @@ function mapStateToProps(state: GlobalState) {
         enableDesktopLandingPage: config.EnableDesktopLandingPage === 'true',
         permalinkRedirectTeamName: permalinkRedirectTeam ? permalinkRedirectTeam.name : '',
         showTermsOfService,
-        plugins,
-        products,
         showLaunchingWorkspace: getShowLaunchingWorkspace(state),
         rhsIsExpanded: getIsRhsExpanded(state),
         rhsIsOpen: getIsRhsOpen(state),
         rhsState: getRhsState(state),
-        shouldShowAppBar: shouldShowAppBar(state),
         isCloud: isCurrentLicenseCloud(state),
         isDevModeEnabled: isDevModeEnabled(state),
     };
@@ -78,7 +70,6 @@ function mapDispatchToProps(dispatch: Dispatch) {
             loadConfigAndMe,
             loadRecentlyUsedCustomEmojis,
             migrateRecentEmojis,
-            initializeProducts,
             handleLoginLogoutSignal,
             redirectToOnboardingOrDefaultTeam,
         }, dispatch),

@@ -424,21 +424,6 @@ describe('components/admin_console/SchemaAdminSettings', () => {
         expect(text.indexOf('Section Setting')).toBeLessThan(text.indexOf('Schema footer'));
     });
 
-    test('should render page not found', () => {
-        const props = {
-            ...DefaultProps,
-            config,
-            environmentConfig,
-            schema: null,
-            patchConfig: jest.fn(),
-        };
-
-        renderWithContext(<SchemaAdminSettings {...props}/>);
-
-        // Verify the "Plugin Not Found" message is rendered
-        expect(screen.getByText('Plugin Not Found')).toBeInTheDocument();
-    });
-
     test('should not try to validate when a setting does not contain a key', () => {
         const mockValidate = jest.fn(() => {
             return new ValidationResult(true, '');

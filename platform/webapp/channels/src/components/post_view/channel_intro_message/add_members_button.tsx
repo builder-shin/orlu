@@ -27,10 +27,9 @@ export interface AddMembersButtonProps {
     totalUsers?: number;
     usersLimit: number;
     channel: Channel;
-    pluginButtons?: React.ReactNode;
 }
 
-const AddMembersButton: React.FC<AddMembersButtonProps> = ({totalUsers, usersLimit, channel, pluginButtons}: AddMembersButtonProps) => {
+const AddMembersButton: React.FC<AddMembersButtonProps> = ({totalUsers, usersLimit, channel}: AddMembersButtonProps) => {
     const currentTeamId = useSelector(getCurrentTeamId);
 
     if (!totalUsers) {
@@ -45,49 +44,43 @@ const AddMembersButton: React.FC<AddMembersButtonProps> = ({totalUsers, usersLim
             permissions={[Permissions.ADD_USER_TO_TEAM, Permissions.INVITE_GUEST]}
         >
             {inviteUsers ? (
-                <LessThanMaxFreeUsers
-                    pluginButtons={pluginButtons}
-                />
+                <LessThanMaxFreeUsers/>
             ) : (
                 <MoreThanMaxFreeUsers
                     channel={channel}
-                    pluginButtons={pluginButtons}
                 />
             )}
         </TeamPermissionGate>
     );
 };
 
-const LessThanMaxFreeUsers = ({pluginButtons}: {pluginButtons: React.ReactNode}) => {
+const LessThanMaxFreeUsers = () => {
     const {formatMessage} = useIntl();
 
     return (
-        <>
-            {pluginButtons}
-            <div className='LessThanMaxFreeUsers'>
-                <ToggleModalButton
-                    id='introTextInvite'
-                    className={buttonClassNames({emphasis: 'primary', size: 'sm'})}
-                    modalId={ModalIdentifiers.INVITATION}
-                    dialogType={InvitationModal}
-                    dialogProps={{focusOriginElement: 'browseOrAddChannelMenuButton'}}
-                >
-                    <i
-                        className='icon-email-plus-outline'
-                        title={formatMessage({id: 'generic_icons.add', defaultMessage: 'Add Icon'})}
-                        aria-hidden='true'
-                    />
-                    <FormattedMessage
-                        id='intro_messages.inviteOthersToWorkspace.button'
-                        defaultMessage='Invite others to the workspace'
-                    />
-                </ToggleModalButton>
-            </div>
-        </>
+        <div className='LessThanMaxFreeUsers'>
+            <ToggleModalButton
+                id='introTextInvite'
+                className={buttonClassNames({emphasis: 'primary', size: 'sm'})}
+                modalId={ModalIdentifiers.INVITATION}
+                dialogType={InvitationModal}
+                dialogProps={{focusOriginElement: 'browseOrAddChannelMenuButton'}}
+            >
+                <i
+                    className='icon-email-plus-outline'
+                    title={formatMessage({id: 'generic_icons.add', defaultMessage: 'Add Icon'})}
+                    aria-hidden='true'
+                />
+                <FormattedMessage
+                    id='intro_messages.inviteOthersToWorkspace.button'
+                    defaultMessage='Invite others to the workspace'
+                />
+            </ToggleModalButton>
+        </div>
     );
 };
 
-const MoreThanMaxFreeUsers = ({channel, pluginButtons}: {channel: Channel; pluginButtons: React.ReactNode}) => {
+const MoreThanMaxFreeUsers = ({channel}: {channel: Channel}) => {
     const {formatMessage} = useIntl();
 
     const modalId = channel.group_constrained ? ModalIdentifiers.ADD_GROUPS_TO_CHANNEL : ModalIdentifiers.CHANNEL_INVITE;
@@ -130,7 +123,6 @@ const MoreThanMaxFreeUsers = ({channel, pluginButtons}: {channel: Channel; plugi
                     </ToggleModalButton>
                 </ChannelPermissionGate>
             </div>
-            {pluginButtons}
         </div>
     );
 };

@@ -2,14 +2,9 @@
 // See LICENSE.txt for license information.
 
 import {defineMessages, useIntl} from 'react-intl';
-import {shallowEqual, useSelector} from 'react-redux';
 
 import type {PropertyField} from '@mattermost/types/properties';
 import type {PropertyFieldOwner} from '@mattermost/types/properties_user';
-
-import {getPluginDisplayName} from 'selectors/plugins';
-
-import type {GlobalState} from 'types/store';
 
 export const NO_OWNERS: PropertyFieldOwner[] = [];
 
@@ -26,9 +21,7 @@ const messages = defineMessages({
 // Empty when there are no owners.
 export function useOwnersLabel(owners: PropertyFieldOwner[], {withScopes = false} = {}): string {
     const {formatList, formatMessage} = useIntl();
-    const names = useSelector((state: GlobalState) => owners.map((owner) => {
-        return owner.type === 'plugin' ? getPluginDisplayName(state, owner.id) : owner.id;
-    }), shallowEqual);
+    const names = owners.map((owner) => owner.id);
 
     const labels = withScopes ? names.map((name, i) => {
         const scopes = owners[i].scopes;

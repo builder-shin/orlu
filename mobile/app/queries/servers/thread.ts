@@ -7,7 +7,6 @@ import {map, switchMap, distinctUntilChanged} from 'rxjs/operators';
 
 import {Config, General} from '@constants';
 import {MM_TABLES} from '@constants/database';
-import {PostTypes} from '@constants/post';
 import {processIsCRTAllowed, processIsCRTEnabled} from '@utils/thread';
 
 import {observeChannel} from './channel';
@@ -126,7 +125,7 @@ export const prepareThreadsFromReceivedPosts = async (operator: ServerDataOperat
     let processedThreads: Set<string> | undefined;
 
     posts.forEach((post: Post) => {
-        if (!post.root_id && ['', PostTypes.CUSTOM_CALLS].includes(post.type)) {
+        if (!post.root_id && post.type === '') {
             threads.push({
                 id: post.id,
                 participants: post.participants,

@@ -8,10 +8,6 @@ import {TestHelper} from 'utils/test_helper';
 
 import SearchChannelSuggestion from './search_channel_suggestion';
 
-function makeState(overrides: any[] = []) {
-    return {plugins: {components: {ChannelIconOverride: overrides}}} as any;
-}
-
 describe('components/suggestion/search_channel_suggestion', () => {
     const baseProps = {
         id: 'test-suggestion',
@@ -28,7 +24,6 @@ describe('components/suggestion/search_channel_suggestion', () => {
     test('should match snapshot', () => {
         const {container} = renderWithContext(
             <SearchChannelSuggestion {...baseProps}/>,
-            makeState(),
         );
 
         expect(container).toMatchSnapshot();
@@ -38,7 +33,6 @@ describe('components/suggestion/search_channel_suggestion', () => {
         const props = {...baseProps, isSelection: false};
         const {container} = renderWithContext(
             <SearchChannelSuggestion {...props}/>,
-            makeState(),
         );
 
         expect(container).toMatchSnapshot();
@@ -48,7 +42,6 @@ describe('components/suggestion/search_channel_suggestion', () => {
         const props = {...baseProps, isSelection: true};
         const {container} = renderWithContext(
             <SearchChannelSuggestion {...props}/>,
-            makeState(),
         );
 
         expect(container).toMatchSnapshot();
@@ -59,7 +52,6 @@ describe('components/suggestion/search_channel_suggestion', () => {
         const props = {...baseProps, item: mockChannel, isSelection: true};
         const {container} = renderWithContext(
             <SearchChannelSuggestion {...props}/>,
-            makeState(),
         );
 
         expect(container).toMatchSnapshot();
@@ -70,7 +62,6 @@ describe('components/suggestion/search_channel_suggestion', () => {
         const props = {...baseProps, item: mockChannel, isSelection: true};
         const {container} = renderWithContext(
             <SearchChannelSuggestion {...props}/>,
-            makeState(),
         );
 
         expect(container).toMatchSnapshot();
@@ -81,7 +72,6 @@ describe('components/suggestion/search_channel_suggestion', () => {
         const props = {...baseProps, item: mockChannel, isSelection: true};
         const {container} = renderWithContext(
             <SearchChannelSuggestion {...props}/>,
-            makeState(),
         );
 
         expect(container).toMatchSnapshot();
@@ -92,31 +82,16 @@ describe('components/suggestion/search_channel_suggestion', () => {
         const props = {...baseProps, item: mockChannel, isSelection: true};
         const {container} = renderWithContext(
             <SearchChannelSuggestion {...props}/>,
-            makeState(),
         );
 
         expect(container).toMatchSnapshot();
     });
 
-    test('should render override icon for open channel when matcher matches', () => {
+    test('should render globe icon for open channel', () => {
         const mockChannel = TestHelper.getChannelMock({type: 'O'});
         const props = {...baseProps, item: mockChannel};
         const {container} = renderWithContext(
             <SearchChannelSuggestion {...props}/>,
-            makeState([{id: '1', pluginId: 'mbe', matcher: () => true, iconName: 'shield-outline'}]),
-        );
-
-        const icon = container.querySelector('i');
-        expect(icon).toHaveClass('icon', 'icon-shield-outline');
-        expect(icon).not.toHaveClass('icon-globe');
-    });
-
-    test('should render fallback icon for open channel when matcher returns false', () => {
-        const mockChannel = TestHelper.getChannelMock({type: 'O'});
-        const props = {...baseProps, item: mockChannel};
-        const {container} = renderWithContext(
-            <SearchChannelSuggestion {...props}/>,
-            makeState([{id: '1', pluginId: 'mbe', matcher: () => false, iconName: 'shield-outline'}]),
         );
 
         const icon = container.querySelector('i');

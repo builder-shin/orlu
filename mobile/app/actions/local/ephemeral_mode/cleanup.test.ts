@@ -4,7 +4,6 @@
 import {enqueueAuditEvent} from '@actions/local/ephemeral_mode/audit_queue';
 import * as LocalPost from '@actions/local/post';
 import {flushAuditQueue} from '@actions/remote/ephemeral_mode';
-import {AGENTS_TABLES} from '@agents/constants/database';
 import {Screens} from '@constants';
 import {MM_TABLES, SYSTEM_IDENTIFIERS} from '@constants/database';
 import {EphemeralModeAuditEventKind} from '@constants/ephemeral_mode';
@@ -12,11 +11,9 @@ import {AUTO_CACHE_CLEANUP_PROTECTION_BUFFER} from '@constants/post';
 import {SNACK_BAR_TYPE} from '@constants/snack_bar';
 import DatabaseManager from '@database/manager';
 import EphemeralModeManager from '@managers/ephemeral_mode_manager';
-import {PLAYBOOK_TABLES} from '@playbooks/constants/database';
 import {getCurrentChannelId} from '@queries/servers/system';
 import EphemeralStore from '@store/ephemeral_store';
 import {NavigationStore} from '@store/navigation_store';
-import TestHelper from '@test/test_helper';
 import {logError} from '@utils/log';
 import {showSnackBar} from '@utils/snack_bar';
 
@@ -27,8 +24,6 @@ import type {Database} from '@nozbe/watermelondb';
 import type PostsInChannelModel from '@typings/database/models/servers/posts_in_channel';
 
 const {SERVER: {POST, POSTS_IN_CHANNEL}} = MM_TABLES;
-const {AI_THREAD} = AGENTS_TABLES;
-const {PLAYBOOK_RUN, PLAYBOOK_CHECKLIST, PLAYBOOK_CHECKLIST_ITEM} = PLAYBOOK_TABLES;
 
 jest.mock('@managers/ephemeral_mode_manager', () => ({
     __esModule: true,
@@ -45,7 +40,6 @@ jest.mock('@store/ephemeral_store', () => ({
         getCurrentChannelOldestVisibleCreateAt: jest.fn(),
         getCurrentThreadId: jest.fn(),
         getCurrentFileViewerPostId: jest.fn(),
-        getCurrentPlaybookRunId: jest.fn(),
     },
 }));
 
@@ -79,8 +73,6 @@ const NOW = 100_000_000;
 const CUTOFF = NOW - (86_400 * 1000); // 13_600_000
 const OLD = 1_000_000; // below CUTOFF
 const RECENT = NOW; // above CUTOFF
-
-const PLAYBOOK_SEED = {processChildren: true, keepFinishedRuns: true, prepareRecordsOnly: false} as const;
 
 let database: Database;
 let operator: ServerDataOperator;
@@ -118,21 +110,6 @@ async function writePost(id: string, channelId: string, createAt: number): Promi
     });
 }
 
-async function writePlaybookRun(id: string, createAt: number): Promise<void> {
-    await database.write(async () => {
-        const run = await database.get(PLAYBOOK_RUN).create((r: any) => {
-            r._raw.id = id;
-            r.createAt = createAt;
-        });
-        const checklist = await database.get(PLAYBOOK_CHECKLIST).create((r: any) => {
-            r.runId = run.id;
-        });
-        await database.get(PLAYBOOK_CHECKLIST_ITEM).create((r: any) => {
-            r.checklistId = checklist.id;
-        });
-    });
-}
-
 describe('autoCacheCleanup', () => {
     beforeEach(async () => {
         jest.clearAllMocks();
@@ -145,7 +122,6 @@ describe('autoCacheCleanup', () => {
         jest.mocked(EphemeralStore.getCurrentChannelOldestVisibleCreateAt).mockReturnValue(0);
         jest.mocked(EphemeralStore.getCurrentThreadId).mockReturnValue('');
         jest.mocked(EphemeralStore.getCurrentFileViewerPostId).mockReturnValue('');
-        jest.mocked(EphemeralStore.getCurrentPlaybookRunId).mockReturnValue('');
         jest.mocked(getCurrentChannelId).mockResolvedValue('');
         jest.mocked(LocalPost.deletePostsInChannelsByCutoff).mockResolvedValue({error: undefined, deletedCount: 0});
     });
@@ -448,26 +424,6 @@ describe('autoCacheCleanup', () => {
         });
     });
 
-    it('enqueues a cleanup event with the playbookRunsDeleted count of runs removed, not their cascaded checklist rows', async () => {
-        await operator.handlePlaybookRun({
-            runs: [
-                TestHelper.fakePlaybookRun({id: 'run-old-1', create_at: OLD, checklists: [TestHelper.fakePlaybookChecklist('run-old-1', {})]}),
-                TestHelper.fakePlaybookRun({id: 'run-old-2', create_at: OLD, checklists: [TestHelper.fakePlaybookChecklist('run-old-2', {})]}),
-                TestHelper.fakePlaybookRun({id: 'run-recent', create_at: RECENT, checklists: [TestHelper.fakePlaybookChecklist('run-recent', {})]}),
-            ],
-            ...PLAYBOOK_SEED,
-        });
-
-        await autoCacheCleanup(SERVER_URL);
-
-        expect(enqueueAuditEvent).toHaveBeenCalledWith(SERVER_URL, {
-            kind: EphemeralModeAuditEventKind.Cleanup,
-            postsDeleted: 0,
-            playbookRunsDeleted: 2,
-            occurredAt: NOW,
-        });
-    });
-
     it('logs the error and does not flush when enqueueAuditEvent rejects', async () => {
         jest.mocked(enqueueAuditEvent).mockRejectedValueOnce(new Error('queue write failed'));
 
@@ -543,135 +499,6 @@ describe('autoCacheCleanup', () => {
         expect(enqueueAuditEvent).toHaveBeenCalledWith(SERVER_URL, {
             kind: EphemeralModeAuditEventKind.Cleanup,
             postsDeleted: 2,
-            playbookRunsDeleted: 0,
-            occurredAt: NOW,
-            errorReason: 'cleanup failed before completion',
-        });
-    });
-
-    it('should delete AI threads older than the cutoff and keeps newer ones', async () => {
-        await operator.handleAIThreads({
-            threads: [
-                TestHelper.fakeAiThread({id: 'ai-old', update_at: OLD}),
-                TestHelper.fakeAiThread({id: 'ai-recent', update_at: RECENT}),
-            ],
-            prepareRecordsOnly: false,
-        });
-
-        await autoCacheCleanup(SERVER_URL);
-
-        const ids = (await database.get(AI_THREAD).query().fetch()).map((r) => r.id);
-        expect(ids).toEqual(['ai-recent']);
-    });
-
-    it('should spare the currently-viewed AI thread on the active server even when it is stale', async () => {
-        jest.spyOn(DatabaseManager, 'getActiveServerUrl').mockResolvedValue(SERVER_URL);
-        jest.mocked(EphemeralStore.getCurrentThreadId).mockReturnValue('open-ai-thread');
-        await operator.handleAIThreads({
-            threads: [
-                TestHelper.fakeAiThread({id: 'open-ai-thread', update_at: OLD}),
-                TestHelper.fakeAiThread({id: 'other', update_at: OLD}),
-            ],
-            prepareRecordsOnly: false,
-        });
-
-        await autoCacheCleanup(SERVER_URL);
-
-        const ids = (await database.get(AI_THREAD).query().fetch()).map((r) => r.id);
-        expect(ids).toEqual(['open-ai-thread']);
-    });
-
-    it('should delete all stale AI threads on a non-active server regardless of the viewed thread id', async () => {
-        jest.mocked(EphemeralStore.getCurrentThreadId).mockReturnValue('open-ai-thread');
-        await operator.handleAIThreads({
-            threads: [TestHelper.fakeAiThread({id: 'open-ai-thread', update_at: OLD})],
-            prepareRecordsOnly: false,
-        });
-
-        await autoCacheCleanup(SERVER_URL);
-
-        const ids = (await database.get(AI_THREAD).query().fetch()).map((r) => r.id);
-        expect(ids).toEqual([]);
-    });
-
-    it('should delete playbook runs created before the cutoff and keeps newer ones', async () => {
-        await operator.handlePlaybookRun({
-            runs: [
-                TestHelper.fakePlaybookRun({id: 'run-old', create_at: OLD, checklists: [TestHelper.fakePlaybookChecklist('run-old', {})]}),
-                TestHelper.fakePlaybookRun({id: 'run-recent', create_at: RECENT, checklists: [TestHelper.fakePlaybookChecklist('run-recent', {})]}),
-            ],
-            ...PLAYBOOK_SEED,
-        });
-
-        await autoCacheCleanup(SERVER_URL);
-
-        const ids = (await database.get(PLAYBOOK_RUN).query().fetch()).map((r) => r.id);
-        expect(ids).toEqual(['run-recent']);
-    });
-
-    it('should spare the currently-viewed playbook run on the active server even when it is stale', async () => {
-        jest.spyOn(DatabaseManager, 'getActiveServerUrl').mockResolvedValue(SERVER_URL);
-        jest.mocked(EphemeralStore.getCurrentPlaybookRunId).mockReturnValue('open-run');
-        await operator.handlePlaybookRun({
-            runs: [
-                TestHelper.fakePlaybookRun({id: 'open-run', create_at: OLD, checklists: [TestHelper.fakePlaybookChecklist('open-run', {})]}),
-                TestHelper.fakePlaybookRun({id: 'other-run', create_at: OLD, checklists: [TestHelper.fakePlaybookChecklist('other-run', {})]}),
-            ],
-            ...PLAYBOOK_SEED,
-        });
-
-        await autoCacheCleanup(SERVER_URL);
-
-        const ids = (await database.get(PLAYBOOK_RUN).query().fetch()).map((r) => r.id);
-        expect(ids).toEqual(['open-run']);
-    });
-
-    it('should delete all stale playbook runs on a non-active server regardless of the viewed run id', async () => {
-        jest.mocked(EphemeralStore.getCurrentPlaybookRunId).mockReturnValue('open-run');
-        await operator.handlePlaybookRun({
-            runs: [TestHelper.fakePlaybookRun({id: 'open-run', create_at: OLD, checklists: [TestHelper.fakePlaybookChecklist('open-run', {})]})],
-            ...PLAYBOOK_SEED,
-        });
-
-        await autoCacheCleanup(SERVER_URL);
-
-        const ids = (await database.get(PLAYBOOK_RUN).query().fetch()).map((r) => r.id);
-        expect(ids).toEqual([]);
-    });
-
-    it('should cascade deletion of a stale run to its checklists and checklist items', async () => {
-        await operator.handlePlaybookRun({
-            runs: [TestHelper.fakePlaybookRun({id: 'run-old', create_at: OLD, checklists: [TestHelper.fakePlaybookChecklist('run-old', {})]})],
-            ...PLAYBOOK_SEED,
-        });
-
-        await autoCacheCleanup(SERVER_URL);
-
-        const checklists = await database.get(PLAYBOOK_CHECKLIST).query().fetch();
-        const items = await database.get(PLAYBOOK_CHECKLIST_ITEM).query().fetch();
-        expect(checklists.length).toBe(0);
-        expect(items.length).toBe(0);
-    });
-
-    it('reports the postsDeleted count already collected, and playbookRunsDeleted: 0, when playbook-run cleanup fails afterward', async () => {
-        const unprotectedChannelId = 'ch-unprotected-partial';
-        await writePiC(unprotectedChannelId);
-        jest.mocked(LocalPost.deletePostsInChannelsByCutoff).mockResolvedValueOnce({error: undefined, deletedCount: 4});
-        await writePlaybookRun('run-partial-fail', OLD);
-
-        jest.spyOn(operator, 'batchRecords').mockImplementation(async (_records, description) => {
-            if (description === 'cleanupPlaybookRuns') {
-                throw new Error('playbook batch failed');
-            }
-        });
-
-        const result = await autoCacheCleanup(SERVER_URL);
-
-        expect(logError).toHaveBeenCalledWith('autoCacheCleanup', 'playbook batch failed');
-        expect(result).toEqual({error: new Error('playbook batch failed')});
-        expect(enqueueAuditEvent).toHaveBeenCalledWith(SERVER_URL, {
-            kind: EphemeralModeAuditEventKind.Cleanup,
-            postsDeleted: 4,
             playbookRunsDeleted: 0,
             occurredAt: NOW,
             errorReason: 'cleanup failed before completion',

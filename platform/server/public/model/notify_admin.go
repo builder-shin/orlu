@@ -7,7 +7,6 @@ import (
 	"database/sql"
 	"fmt"
 	"net/http"
-	"strings"
 )
 
 type MattermostFeature string
@@ -23,7 +22,6 @@ const (
 	PaidFeatureAllProfessionalfeatures      = MattermostFeature("mattermost.feature.all_professional")
 	PaidFeatureAllEnterprisefeatures        = MattermostFeature("mattermost.feature.all_enterprise")
 	UpgradeDowngradedWorkspace              = MattermostFeature("mattermost.feature.upgrade_downgraded_workspace")
-	PluginFeature                           = MattermostFeature("mattermost.feature.plugin")
 	PaidFeatureHighlightWithoutNotification = MattermostFeature("mattermost.feature.highlight_without_notification")
 )
 
@@ -63,9 +61,6 @@ type NotifyAdminData struct {
 }
 
 func (nad *NotifyAdminData) IsValid() *AppError {
-	if strings.HasPrefix(string(nad.RequiredFeature), string(PluginFeature)) {
-		return nil
-	}
 	if _, planOk := validSKUs[nad.RequiredPlan]; !planOk {
 		return NewAppError("NotifyAdmin.IsValid", fmt.Sprintf("Invalid plan, %s provided", nad.RequiredPlan), nil, "", http.StatusBadRequest)
 	}

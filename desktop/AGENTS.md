@@ -12,7 +12,7 @@ Repository: https://github.com/mattermost/desktop
 
 - **Main process**: Node.js process with access to Electron APIs and the OS. Composed of three source directories:
   - `src/main/` — Electron integrations: OS-level functionality (notifications, auto-launch, downloads), security, and app lifecycle. Entry point: `src/main/app/index.ts` → `initialize()`.
-  - `src/app/` — High-level app modules: windows, tabs, modals, menus, and Calls integration.
+  - `src/app/` — High-level app modules: windows, tabs, modals, and menus.
   - `src/common/` — Shared modules: configuration, server/view management, logging, IPC constants, utilities.
 - **Renderer processes** (`src/renderer/`): Chromium instances for the app's internal UI (top bar, settings, modals). React-based.
 - **External views**: Each Mattermost server runs in its own `WebContentsView`, loading the web app directly from that server.
@@ -225,7 +225,7 @@ ipcMain.on(DO_SOMETHING, ipcValidate(
 ));
 ```
 
-Reuse the shared schema exports (`themeSchema`, `joinCallOptsSchema`, etc.) from `common/Validator` for complex payloads; add new exports there rather than declaring schemas in the handler module. Handlers whose arguments are entirely main-process-internal don't need a wrapper.
+Reuse the shared schema exports (`themeSchema`, `popoutViewPropsSchema`, etc.) from `common/Validator` for complex payloads; add new exports there rather than declaring schemas in the handler module. Handlers whose arguments are entirely main-process-internal don't need a wrapper.
 
 ### Event-driven communication
 
@@ -272,7 +272,6 @@ Open Settings (`Ctrl/Cmd+,`) → switch logging to **Debug** → reproduce → *
 |---|---|
 | Web App (current server) | **View → Developer Tools for Current Server** |
 | Main Window wrapper | **View → Developer Tools for Application Wrapper** |
-| Calls Widget (while active) | **View → Developer Tools for Calls Widget** |
 | Modals | Run with `MM_DEBUG_MODALS=true` |
 
 ### Troubleshooting sequence

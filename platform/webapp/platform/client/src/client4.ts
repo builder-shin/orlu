@@ -5,8 +5,6 @@
 
 import type {AccessControlPolicy, CELExpressionError, AccessControlTestResult, AccessControlPoliciesResult, AccessControlPolicyChannelsResult, AccessControlVisualAST, AccessControlAttributes, AccessControlPolicyActiveUpdate, PolicySimulationResponse, PolicySimulationByUsersParams} from '@mattermost/types/access_control';
 import type {ClusterInfo, AnalyticsRow, SchemaMigration, LogFilterQuery} from '@mattermost/types/admin';
-import type {Agent, LLMService} from '@mattermost/types/agents';
-import type {AppBinding, AppCallRequest, AppCallResponse} from '@mattermost/types/apps';
 import type {Audit} from '@mattermost/types/audits';
 import type {UserAutocomplete, AutocompleteSuggestion} from '@mattermost/types/autocomplete';
 import type {Bot, BotPatch} from '@mattermost/types/bots';
@@ -105,24 +103,13 @@ import type {
 } from '@mattermost/types/integrations';
 import type {Job, JobType, JobTypeBase} from '@mattermost/types/jobs';
 import type {ServerLimits} from '@mattermost/types/limits';
-import type {
-    MarketplaceApp,
-    MarketplacePlugin,
-} from '@mattermost/types/marketplace';
 import type {MfaSecret} from '@mattermost/types/mfa';
-import type {
-    ClientPluginManifest,
-    PluginManifest,
-    PluginsResponse,
-    PluginStatus,
-} from '@mattermost/types/plugins';
 import type {Post, PostList, PostSearchResults, PostsUsageResponse, TeamsUsageResponse, PaginatedPostList, FilesUsageResponse, PostAcknowledgement, PostAnalytics, PostInfo} from '@mattermost/types/posts';
 import type {PreferenceType} from '@mattermost/types/preferences';
 import type {ProductNotices} from '@mattermost/types/product_notices';
 import type {NameMappedPropertyFields, PropertyField, PropertyFieldOptionPage, PropertyValue} from '@mattermost/types/properties';
 import type {UserPropertyField, UserPropertyFieldPatch} from '@mattermost/types/properties_user';
 import type {Reaction} from '@mattermost/types/reactions';
-import type {Recap, CreateRecapRequest, ScheduledRecap, ScheduledRecapInput, RecapLimitStatus} from '@mattermost/types/recaps';
 import type {RemoteCluster, RemoteClusterAcceptInvite, RemoteClusterPatch, RemoteClusterWithPassword} from '@mattermost/types/remote_clusters';
 import type {ActionSearchRequest, ActionSearchResponse} from '@mattermost/types/render_permissions';
 import type {UserReport, UserReportFilter, UserReportOptions} from '@mattermost/types/reports';
@@ -285,10 +272,6 @@ export default class Client4 {
 
     getBaseRoute() {
         return `${this.url}${this.urlVersion}`;
-    }
-
-    getAppsProxyRoute() {
-        return `${this.url}/plugins/com.mattermost.apps`;
     }
 
     getUsersRoute() {
@@ -481,34 +464,6 @@ export default class Client4 {
 
     getJobsRoute() {
         return `${this.getBaseRoute()}/jobs`;
-    }
-
-    getRecapsRoute() {
-        return `${this.getBaseRoute()}/recaps`;
-    }
-
-    getScheduledRecapsRoute() {
-        return `${this.getBaseRoute()}/scheduled_recaps`;
-    }
-
-    getPluginsRoute() {
-        return `${this.getBaseRoute()}/plugins`;
-    }
-
-    getAgentsRoute() {
-        return `${this.getBaseRoute()}/agents`;
-    }
-
-    getLLMServicesRoute() {
-        return `${this.getBaseRoute()}/llmservices`;
-    }
-
-    getPluginRoute(pluginId: string) {
-        return `${this.getPluginsRoute()}/${pluginId}`;
-    }
-
-    getPluginsMarketplaceRoute() {
-        return `${this.getPluginsRoute()}/marketplace`;
     }
 
     getRolesRoute() {
@@ -3130,20 +3085,6 @@ export default class Client4 {
         );
     };
 
-    setFirstAdminVisitMarketplaceStatus = async () => {
-        return this.doFetch<StatusOK>(
-            `${this.getPluginsRoute()}/marketplace/first_admin_visit`,
-            {method: 'post', body: JSON.stringify({first_admin_visit_marketplace_status: true})},
-        );
-    };
-
-    getFirstAdminVisitMarketplaceStatus = async () => {
-        return this.doFetch<SystemSetting>(
-            `${this.getPluginsRoute()}/marketplace/first_admin_visit`,
-            {method: 'get'},
-        );
-    };
-
     getFirstAdminSetupComplete = async () => {
         return this.doFetch<SystemSetting>(
             `${this.getSystemRoute()}/onboarding/complete`,
@@ -3346,20 +3287,6 @@ export default class Client4 {
     getOAuthApps = (page = 0, perPage = PER_PAGE_DEFAULT) => {
         return this.doFetch<OAuthApp[]>(
             `${this.getOAuthAppsRoute()}${buildQueryString({page, per_page: perPage})}`,
-            {method: 'get'},
-        );
-    };
-
-    getAppsOAuthAppIDs = () => {
-        return this.doFetch<string[]>(
-            `${this.getAppsProxyRoute()}/api/v1/oauth-app-ids`,
-            {method: 'get'},
-        );
-    };
-
-    getAppsBotIDs = () => {
-        return this.doFetch<string[]>(
-            `${this.getAppsProxyRoute()}/api/v1/bot-ids`,
             {method: 'get'},
         );
     };
@@ -3676,113 +3603,6 @@ export default class Client4 {
         );
     };
 
-    // Recaps Routes
-    createRecap = (request: CreateRecapRequest) => {
-        return this.doFetch<Recap>(
-            `${this.getRecapsRoute()}`,
-            {method: 'post', body: JSON.stringify(request)},
-        );
-    };
-
-    getRecaps = (page = 0, perPage = PER_PAGE_DEFAULT) => {
-        return this.doFetch<Recap[]>(
-            `${this.getRecapsRoute()}${buildQueryString({page, per_page: perPage})}`,
-            {method: 'get'},
-        );
-    };
-
-    getRecap = (recapId: string) => {
-        return this.doFetch<Recap>(
-            `${this.getRecapsRoute()}/${recapId}`,
-            {method: 'get'},
-        );
-    };
-
-    markRecapAsRead = (recapId: string) => {
-        return this.doFetch<Recap>(
-            `${this.getRecapsRoute()}/${recapId}/read`,
-            {method: 'post'},
-        );
-    };
-
-    markRecapsAsViewed = () => {
-        return this.doFetch<{recap_ids: string[]}>(
-            `${this.getRecapsRoute()}/mark_viewed`,
-            {method: 'post'},
-        );
-    };
-
-    regenerateRecap = (recapId: string) => {
-        return this.doFetch<Recap>(
-            `${this.getRecapsRoute()}/${recapId}/regenerate`,
-            {method: 'post'},
-        );
-    };
-
-    deleteRecap = (recapId: string) => {
-        return this.doFetch<StatusOK>(
-            `${this.getRecapsRoute()}/${recapId}`,
-            {method: 'delete'},
-        );
-    };
-
-    getRecapLimitStatus = () => {
-        return this.doFetch<RecapLimitStatus>(
-            `${this.getRecapsRoute()}/limit_status`,
-            {method: 'get'},
-        );
-    };
-
-    // Scheduled Recaps Routes
-    createScheduledRecap = (input: ScheduledRecapInput) => {
-        return this.doFetch<ScheduledRecap>(
-            `${this.getScheduledRecapsRoute()}`,
-            {method: 'post', body: JSON.stringify(input)},
-        );
-    };
-
-    getScheduledRecaps = (page = 0, perPage = PER_PAGE_DEFAULT) => {
-        return this.doFetch<ScheduledRecap[]>(
-            `${this.getScheduledRecapsRoute()}${buildQueryString({page, per_page: perPage})}`,
-            {method: 'get'},
-        );
-    };
-
-    getScheduledRecap = (id: string) => {
-        return this.doFetch<ScheduledRecap>(
-            `${this.getScheduledRecapsRoute()}/${id}`,
-            {method: 'get'},
-        );
-    };
-
-    updateScheduledRecap = (id: string, input: ScheduledRecapInput) => {
-        return this.doFetch<ScheduledRecap>(
-            `${this.getScheduledRecapsRoute()}/${id}`,
-            {method: 'put', body: JSON.stringify(input)},
-        );
-    };
-
-    deleteScheduledRecap = (id: string) => {
-        return this.doFetch<void>(
-            `${this.getScheduledRecapsRoute()}/${id}`,
-            {method: 'delete'},
-        );
-    };
-
-    pauseScheduledRecap = (id: string) => {
-        return this.doFetch<ScheduledRecap>(
-            `${this.getScheduledRecapsRoute()}/${id}/pause`,
-            {method: 'post'},
-        );
-    };
-
-    resumeScheduledRecap = (id: string) => {
-        return this.doFetch<ScheduledRecap>(
-            `${this.getScheduledRecapsRoute()}/${id}/resume`,
-            {method: 'post'},
-        );
-    };
-
     // Admin Routes
 
     getLogs = (logFilter: LogFilterQuery) => {
@@ -3831,28 +3651,6 @@ export default class Client4 {
         return this.doFetch<StatusOK>(
             `${this.getBaseRoute()}/config/reload`,
             {method: 'post'},
-        );
-    };
-
-    // Agent Routes
-    getAgents = () => {
-        return this.doFetch<Agent[]>(
-            `${this.getAgentsRoute()}`,
-            {method: 'get'},
-        );
-    };
-
-    getAgentsStatus = () => {
-        return this.doFetch<{available: boolean; reason?: string}>(
-            `${this.getAgentsRoute()}/status`,
-            {method: 'get'},
-        );
-    };
-
-    getLLMServices = () => {
-        return this.doFetch<LLMService[]>(
-            `${this.getBaseRoute()}/llmservices`,
-            {method: 'get'},
         );
     };
 
@@ -4311,105 +4109,6 @@ export default class Client4 {
         );
     };
 
-    // Plugin Routes
-
-    uploadPlugin = async (fileData: File, force = false) => {
-        const formData = new FormData();
-        if (force) {
-            formData.append('force', 'true');
-        }
-        formData.append('plugin', fileData);
-
-        const request: any = {
-            method: 'post',
-            body: formData,
-        };
-
-        return this.doFetch<PluginManifest>(
-            this.getPluginsRoute(),
-            request,
-        );
-    };
-
-    installPluginFromUrl = (pluginDownloadUrl: string, force = false) => {
-        const queryParams = {plugin_download_url: pluginDownloadUrl, force};
-
-        return this.doFetch<PluginManifest>(
-            `${this.getPluginsRoute()}/install_from_url${buildQueryString(queryParams)}`,
-            {method: 'post'},
-        );
-    };
-
-    getPlugins = () => {
-        return this.doFetch<PluginsResponse>(
-            this.getPluginsRoute(),
-            {method: 'get'},
-        );
-    };
-
-    getRemoteMarketplacePlugins = (filter: string) => {
-        return this.doFetch<MarketplacePlugin[]>(
-            `${this.getPluginsMarketplaceRoute()}${buildQueryString({filter: filter || '', remote_only: true})}`,
-            {method: 'get'},
-        );
-    };
-
-    getMarketplacePlugins = (filter: string, localOnly = false) => {
-        return this.doFetch<MarketplacePlugin[]>(
-            `${this.getPluginsMarketplaceRoute()}${buildQueryString({filter: filter || '', local_only: localOnly})}`,
-            {method: 'get'},
-        );
-    };
-
-    installMarketplacePlugin = (id: string) => {
-        return this.doFetch<MarketplacePlugin>(
-            `${this.getPluginsMarketplaceRoute()}`,
-            {method: 'post', body: JSON.stringify({id})},
-        );
-    };
-
-    getMarketplaceApps = (filter: string) => {
-        return this.doFetch<MarketplaceApp[]>(
-            `${this.getAppsProxyRoute()}/api/v1/marketplace${buildQueryString({filter: filter || ''})}`,
-            {method: 'get'},
-        );
-    };
-
-    getPluginStatuses = () => {
-        return this.doFetch<PluginStatus[]>(
-            `${this.getPluginsRoute()}/statuses`,
-            {method: 'get'},
-        );
-    };
-
-    removePlugin = (pluginId: string) => {
-        return this.doFetch<StatusOK>(
-            this.getPluginRoute(pluginId),
-            {method: 'delete'},
-        );
-    };
-
-    getWebappPlugins = () => {
-        return this.doFetch<ClientPluginManifest[]>(
-            `${this.getPluginsRoute()}/webapp`,
-            {method: 'get'},
-        );
-    };
-
-    enablePlugin = (pluginId: string) => {
-        return this.doFetch<StatusOK>(
-            `${this.getPluginRoute(pluginId)}/enable`,
-            {method: 'post'},
-        );
-    };
-
-    disablePlugin = (pluginId: string) => {
-        return this.doFetch<StatusOK>(
-            `${this.getPluginRoute(pluginId)}/disable`,
-            {method: 'post'},
-        );
-    };
-
     // Groups
     linkGroupSyncable = (groupID: string, syncableID: string, syncableType: string, patch: Partial<SyncablePatch>) => {
         return this.doFetch<GroupSyncable>(
@@ -4515,34 +4214,6 @@ export default class Client4 {
     searchGroups = (params: GroupSearchParams) => {
         return this.doFetch<Group[]>(
             `${this.getGroupsRoute()}${buildQueryString(params)}`,
-            {method: 'get'},
-        );
-    };
-
-    executeAppCall = async (call: AppCallRequest, trackAsSubmit: boolean) => {
-        const callCopy: AppCallRequest = {
-            ...call,
-            context: {
-                ...call.context,
-                track_as_submit: trackAsSubmit,
-                user_agent: 'webapp',
-            },
-        };
-        return this.doFetch<AppCallResponse>(
-            `${this.getAppsProxyRoute()}/api/v1/call`,
-            {method: 'post', body: JSON.stringify(callCopy)},
-        );
-    };
-
-    getAppsBindings = async (channelID: string, teamID: string) => {
-        const params = {
-            channel_id: channelID,
-            team_id: teamID,
-            user_agent: 'webapp',
-        };
-
-        return this.doFetch<AppBinding[]>(
-            `${this.getAppsProxyRoute()}/api/v1/bindings${buildQueryString(params)}`,
             {method: 'get'},
         );
     };
@@ -4881,33 +4552,6 @@ export default class Client4 {
             `${this.getSystemRoute()}/schema/version`,
             {method: 'get'},
         );
-    };
-
-    getCallsChannelState = (channelId: string) => {
-        return this.doFetch<{enabled: boolean; id: string}>(
-            `${this.url}/plugins/${'com.mattermost.calls'}/${channelId}`,
-            {method: 'get'},
-        );
-    };
-
-    getAIRewrittenMessage = (agentId: string, message: string, action?: string, customPrompt?: string, rootId?: string) => {
-        const body: {agent_id: string; message: string; action?: string; custom_prompt?: string; root_id?: string} = {
-            agent_id: agentId,
-            message,
-        };
-        if (action) {
-            body.action = action;
-        }
-        if (customPrompt) {
-            body.custom_prompt = customPrompt;
-        }
-        if (rootId) {
-            body.root_id = rootId;
-        }
-        return this.doFetch<{rewritten_text: string; changes_made: string[]}>(
-            `${this.getPostsRoute()}/rewrite`,
-            {method: 'post', body: JSON.stringify(body)},
-        ).then((response) => response.rewritten_text);
     };
 
     // Client Helpers

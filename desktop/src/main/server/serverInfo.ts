@@ -40,10 +40,6 @@ export class ServerInfo {
 
     fetchRemoteInfo = async () => {
         await this.fetchConfigData();
-        await this.getRemoteInfo<Array<{id: string; version: string}>>(
-            this.onGetPlugins,
-            parseURL(`${this.server.url}/api/v4/plugins/webapp`),
-        );
         await this.getRemoteInfo<{SkuShortName: string}>(
             this.onGetLicense,
             parseURL(`${this.server.url}/api/v4/license/client?format=old`),
@@ -95,17 +91,10 @@ export class ServerInfo {
         this.remoteInfo.sessionAttributesEnabled = data.FeatureFlagSessionAttributes === 'true';
         this.remoteInfo.siteURL = data.SiteURL;
         this.remoteInfo.siteName = data.SiteName;
-        this.remoteInfo.hasFocalboard = this.remoteInfo.hasFocalboard || data.BuildBoards === 'true';
     };
 
     private onGetLicense = (data: {SkuShortName: string}) => {
         this.remoteInfo.licenseSku = data.SkuShortName;
-    };
-
-    private onGetPlugins = (data: Array<{id: string; version: string}>) => {
-        this.remoteInfo.hasFocalboard = this.remoteInfo.hasFocalboard || data.some((plugin) => plugin.id === 'focalboard');
-        this.remoteInfo.hasPlaybooks = data.some((plugin) => plugin.id === 'playbooks');
-        this.remoteInfo.hasUserSurvey = data.some((plugin) => plugin.id === 'com.mattermost.nps');
     };
 
     private onGetSessionAttributesManifest = (data: SAField[]) => {

@@ -493,7 +493,6 @@ describe('deletePostsInChannelsByCutoff', () => {
                 r.isUnread = false;
                 r.roles = '';
                 r.viewedAt = 0;
-                r.lastPlaybookRunsFetchAt = 0;
                 r.autotranslationDisabled = false;
             });
         });

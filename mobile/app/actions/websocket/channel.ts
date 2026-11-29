@@ -13,9 +13,6 @@ import {fetchPostsForChannel} from '@actions/remote/post';
 import {fetchRolesIfNeeded} from '@actions/remote/role';
 import {fetchUsersByIds, updateUsersNoLongerVisible} from '@actions/remote/user';
 import {invalidateRedactionForChannelMembership} from '@actions/websocket/access_control';
-import {loadCallForChannel, leaveCall} from '@calls/actions/calls';
-import {userLeftChannelErr, userRemovedFromChannelErr} from '@calls/errors';
-import {getCurrentCall} from '@calls/state';
 import {Events, General} from '@constants';
 import DatabaseManager from '@database/manager';
 import {deleteChannelMembership, getChannelById, getMyChannel, prepareMyChannelsForTeam, getCurrentChannel} from '@queries/servers/channel';
@@ -353,8 +350,6 @@ export async function handleUserAddedToChannelEvent(serverUrl: string, msg: any)
                     models.push(...prepared);
                 }
             }
-
-            loadCallForChannel(serverUrl, channelId);
         } else {
             const addedUser = await getUserById(database, userId);
             if (!addedUser) {
@@ -394,9 +389,6 @@ export async function handleUserRemovedFromChannelEvent(serverUrl: string, msg: 
         const channelId = msg.data.channel_id || msg.broadcast.channel_id;
 
         if (EphemeralStore.isLeavingChannel(channelId)) {
-            if (getCurrentCall()?.channelId === channelId) {
-                leaveCall(userLeftChannelErr);
-            }
             return;
         }
 
@@ -426,10 +418,6 @@ export async function handleUserRemovedFromChannelEvent(serverUrl: string, msg: 
             }
 
             await removeCurrentUserFromChannel(serverUrl, channelId);
-
-            if (getCurrentCall()?.channelId === channelId) {
-                leaveCall(userRemovedFromChannelErr);
-            }
         } else {
             const {models: deleteMemberModels} = await deleteChannelMembership(operator, userId, channelId, true);
             if (deleteMemberModels) {

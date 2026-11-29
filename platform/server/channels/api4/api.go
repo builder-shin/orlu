@@ -68,9 +68,6 @@ type Routes struct {
 	Uploads *mux.Router // 'api/v4/uploads'
 	Upload  *mux.Router // 'api/v4/uploads/{upload_id:[A-Za-z0-9]+}'
 
-	Plugins *mux.Router // 'api/v4/plugins'
-	Plugin  *mux.Router // 'api/v4/plugins/{plugin_id:[A-Za-z0-9\\_\\-\\.]+}'
-
 	PublicFile *mux.Router // '/files/{file_id:[A-Za-z0-9]+}/public'
 
 	Commands *mux.Router // 'api/v4/commands'
@@ -105,11 +102,6 @@ type Routes struct {
 	System *mux.Router // 'api/v4/system'
 
 	Jobs *mux.Router // 'api/v4/jobs'
-
-	Recaps *mux.Router // 'api/v4/recaps'
-
-	ScheduledRecaps *mux.Router // 'api/v4/scheduled_recaps'
-	ScheduledRecap  *mux.Router // 'api/v4/scheduled_recaps/{scheduled_recap_id:[A-Za-z0-9]+}'
 
 	Preferences *mux.Router // 'api/v4/users/{user_id:[A-Za-z0-9]+}/preferences'
 
@@ -177,9 +169,6 @@ type Routes struct {
 	DeliveryTracking *mux.Router // 'api/v4/delivery_tracking'
 
 	HealthFindings *mux.Router // 'api/v4/health/findings'
-
-	Agents      *mux.Router // 'api/v4/agents'
-	LLMServices *mux.Router // 'api/v4/llmservices'
 
 	Boards *mux.Router // 'api/v4/boards'
 
@@ -256,9 +245,6 @@ func Init(srv *app.Server) (*API, error) {
 	api.BaseRoutes.Uploads = api.BaseRoutes.APIRoot.PathPrefix("/uploads").Subrouter()
 	api.BaseRoutes.Upload = api.BaseRoutes.Uploads.PathPrefix("/{upload_id:[A-Za-z0-9]+}").Subrouter()
 
-	api.BaseRoutes.Plugins = api.BaseRoutes.APIRoot.PathPrefix("/plugins").Subrouter()
-	api.BaseRoutes.Plugin = api.BaseRoutes.Plugins.PathPrefix("/{plugin_id:[A-Za-z0-9\\_\\-\\.]+}").Subrouter()
-
 	api.BaseRoutes.Commands = api.BaseRoutes.APIRoot.PathPrefix("/commands").Subrouter()
 	api.BaseRoutes.Command = api.BaseRoutes.Commands.PathPrefix("/{command_id:[A-Za-z0-9]+}").Subrouter()
 
@@ -284,9 +270,6 @@ func Init(srv *app.Server) (*API, error) {
 	api.BaseRoutes.Public = api.BaseRoutes.APIRoot.PathPrefix("/public").Subrouter()
 	api.BaseRoutes.Reactions = api.BaseRoutes.APIRoot.PathPrefix("/reactions").Subrouter()
 	api.BaseRoutes.Jobs = api.BaseRoutes.APIRoot.PathPrefix("/jobs").Subrouter()
-	api.BaseRoutes.Recaps = api.BaseRoutes.APIRoot.PathPrefix("/recaps").Subrouter()
-	api.BaseRoutes.ScheduledRecaps = api.BaseRoutes.APIRoot.PathPrefix("/scheduled_recaps").Subrouter()
-	api.BaseRoutes.ScheduledRecap = api.BaseRoutes.ScheduledRecaps.PathPrefix("/{scheduled_recap_id:[A-Za-z0-9]+}").Subrouter()
 	api.BaseRoutes.Elasticsearch = api.BaseRoutes.APIRoot.PathPrefix("/elasticsearch").Subrouter()
 	api.BaseRoutes.DataRetention = api.BaseRoutes.APIRoot.PathPrefix("/data_retention").Subrouter()
 	api.BaseRoutes.EphemeralMode = api.BaseRoutes.APIRoot.PathPrefix("/ephemeral_mode").Subrouter()
@@ -351,9 +334,6 @@ func Init(srv *app.Server) (*API, error) {
 
 	api.BaseRoutes.HealthFindings = api.BaseRoutes.APIRoot.PathPrefix("/health/findings").Subrouter()
 
-	api.BaseRoutes.Agents = api.BaseRoutes.APIRoot.PathPrefix("/agents").Subrouter()
-	api.BaseRoutes.LLMServices = api.BaseRoutes.APIRoot.PathPrefix("/llmservices").Subrouter()
-
 	api.BaseRoutes.Boards = api.BaseRoutes.APIRoot.PathPrefix("/boards").Subrouter()
 
 	api.BaseRoutes.Properties = api.BaseRoutes.APIRoot.PathPrefix("/properties").Subrouter()
@@ -372,7 +352,6 @@ func Init(srv *app.Server) (*API, error) {
 	api.InitFile()
 	api.InitUpload()
 	api.InitSystem()
-	api.InitAIBridgeTestHelper()
 	api.InitLicense()
 	api.InitConfig()
 	api.InitWebhook()
@@ -386,15 +365,12 @@ func Init(srv *app.Server) (*API, error) {
 	api.InitEphemeralMode()
 	api.InitBrand()
 	api.InitJob()
-	api.InitRecap()
-	api.InitScheduledRecap()
 	api.InitCommand()
 	api.InitStatus()
 	api.InitWebSocket()
 	api.InitEmoji()
 	api.InitOAuth()
 	api.InitReaction()
-	api.InitPlugin()
 	api.InitRole()
 	api.InitScheme()
 	api.InitImage()
@@ -425,7 +401,6 @@ func Init(srv *app.Server) (*API, error) {
 	api.InitContentFlagging()
 	api.InitDeliveryTracking()
 	api.InitHealthDashboard()
-	api.InitAgents()
 	api.InitProperties()
 
 	// If we allow testing then listen for manual testing URL hits
@@ -472,9 +447,6 @@ func InitLocal(srv *app.Server) *API {
 	api.BaseRoutes.ChannelMembers = api.BaseRoutes.Channel.PathPrefix("/members").Subrouter()
 	api.BaseRoutes.ChannelMember = api.BaseRoutes.ChannelMembers.PathPrefix("/{user_id:[A-Za-z0-9]+}").Subrouter()
 	api.BaseRoutes.ChannelMembersForUser = api.BaseRoutes.User.PathPrefix("/teams/{team_id:[A-Za-z0-9]+}/channels/members").Subrouter()
-
-	api.BaseRoutes.Plugins = api.BaseRoutes.APIRoot.PathPrefix("/plugins").Subrouter()
-	api.BaseRoutes.Plugin = api.BaseRoutes.Plugins.PathPrefix("/{plugin_id:[A-Za-z0-9\\_\\-\\.]+}").Subrouter()
 
 	api.BaseRoutes.Commands = api.BaseRoutes.APIRoot.PathPrefix("/commands").Subrouter()
 	api.BaseRoutes.Command = api.BaseRoutes.Commands.PathPrefix("/{command_id:[A-Za-z0-9]+}").Subrouter()
@@ -525,7 +497,6 @@ func InitLocal(srv *app.Server) *API {
 	api.InitChannelLocal()
 	api.InitConfigLocal()
 	api.InitWebhookLocal()
-	api.InitPluginLocal()
 	api.InitCommandLocal()
 	api.InitLicenseLocal()
 	api.InitBotLocal()

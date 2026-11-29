@@ -4,12 +4,9 @@
 // NOTE : To implement migration, please follow this document
 // https://nozbe.github.io/WatermelonDB/Advanced/Migrations.html
 
-import {BOARDS_TABLES} from '@boards/constants/database';
 import {addColumns, createTable, schemaMigrations, unsafeExecuteSql} from '@nozbe/watermelondb/Schema/migrations';
 
-import {AGENTS_TABLES} from '@agents/constants/database';
 import {MM_TABLES} from '@constants/database';
-import {PLAYBOOK_TABLES} from '@playbooks/constants/database';
 
 const {
     CHANNEL,
@@ -26,11 +23,24 @@ const {
     SCHEDULED_POST,
 } = MM_TABLES.SERVER;
 
-const {PLAYBOOK_RUN, PLAYBOOK_CHECKLIST, PLAYBOOK_CHECKLIST_ITEM, PLAYBOOK_RUN_ATTRIBUTE, PLAYBOOK_RUN_ATTRIBUTE_VALUE} = PLAYBOOK_TABLES;
-const {AI_BOT, AI_THREAD} = AGENTS_TABLES;
-const {BOARD_VIEW} = BOARDS_TABLES;
+// 삭제된 플러그인 제품(플레이북·에이전트·보드) 테이블 이름, 이전 마이그레이션과 v24 삭제에 사용
+const PLAYBOOK_RUN = 'PlaybookRun';
+const PLAYBOOK_CHECKLIST = 'PlaybookChecklist';
+const PLAYBOOK_CHECKLIST_ITEM = 'PlaybookChecklistItem';
+const PLAYBOOK_RUN_ATTRIBUTE = 'PlaybookRunAttribute';
+const PLAYBOOK_RUN_ATTRIBUTE_VALUE = 'PlaybookRunAttributeValue';
+const AI_BOT = 'AiBot';
+const AI_THREAD = 'AiThread';
+const BOARD_VIEW = 'BoardView';
 
 export default schemaMigrations({migrations: [
+    {
+        toVersion: 24,
+        steps: [
+            ...[PLAYBOOK_RUN, PLAYBOOK_CHECKLIST, PLAYBOOK_CHECKLIST_ITEM, PLAYBOOK_RUN_ATTRIBUTE, PLAYBOOK_RUN_ATTRIBUTE_VALUE, AI_BOT, AI_THREAD, BOARD_VIEW].
+                map((table) => unsafeExecuteSql(`DROP TABLE IF EXISTS ${table};`)),
+        ],
+    },
     {
         toVersion: 23,
         steps: [

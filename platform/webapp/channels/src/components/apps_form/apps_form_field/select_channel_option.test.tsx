@@ -42,44 +42,23 @@ function makeOptionProps(channel: Channel): OptionProps<Channel> {
 }
 
 describe('SelectChannelOption', () => {
-    const overrideState = (overrides: any[]) => ({
-        plugins: {components: {ChannelIconOverride: overrides}},
-    } as any);
-
-    it('renders fallback globe icon for open channel when matcher returns false', () => {
+    it('renders globe icon for open channel', () => {
         const channel = TestHelper.getChannelMock({id: 'ch-1', type: 'O', delete_at: 0});
 
         const {container} = renderWithContext(
             <SelectChannelOption {...makeOptionProps(channel)}/>,
-            overrideState([{id: '1', pluginId: 'p', matcher: () => false, iconName: 'shield-outline'}]),
         );
 
         const icon = container.querySelector('.select-option-icon i');
         expect(icon).toBeInTheDocument();
         expect(icon).toHaveClass('icon-globe');
-        expect(icon).not.toHaveClass('icon-shield-outline');
     });
 
-    it('renders override icon-shield-outline when matcher matches', () => {
-        const channel = TestHelper.getChannelMock({id: 'ch-1', type: 'O', delete_at: 0});
-
-        const {container} = renderWithContext(
-            <SelectChannelOption {...makeOptionProps(channel)}/>,
-            overrideState([{id: '1', pluginId: 'p', matcher: () => true, iconName: 'shield-outline'}]),
-        );
-
-        const icon = container.querySelector('.select-option-icon i');
-        expect(icon).toBeInTheDocument();
-        expect(icon).toHaveClass('icon-shield-outline');
-        expect(icon).not.toHaveClass('icon-globe');
-    });
-
-    it('renders lock icon for private channel when no override', () => {
+    it('renders lock icon for private channel', () => {
         const channel = TestHelper.getChannelMock({id: 'ch-1', type: 'P', delete_at: 0});
 
         const {container} = renderWithContext(
             <SelectChannelOption {...makeOptionProps(channel)}/>,
-            overrideState([]),
         );
 
         const icon = container.querySelector('.select-option-icon i');

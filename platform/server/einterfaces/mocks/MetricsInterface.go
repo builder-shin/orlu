@@ -512,31 +512,6 @@ func (_m *MetricsInterface) ObserveMobileClientTeamSwitchDuration(platform strin
 	_m.Called(platform, elapsed)
 }
 
-// ObservePluginAPIDuration provides a mock function with given fields: pluginID, apiName, success, elapsed
-func (_m *MetricsInterface) ObservePluginAPIDuration(pluginID string, apiName string, success bool, elapsed float64) {
-	_m.Called(pluginID, apiName, success, elapsed)
-}
-
-// ObservePluginHookDuration provides a mock function with given fields: pluginID, hookName, success, elapsed
-func (_m *MetricsInterface) ObservePluginHookDuration(pluginID string, hookName string, success bool, elapsed float64) {
-	_m.Called(pluginID, hookName, success, elapsed)
-}
-
-// ObservePluginMultiHookDuration provides a mock function with given fields: elapsed
-func (_m *MetricsInterface) ObservePluginMultiHookDuration(elapsed float64) {
-	_m.Called(elapsed)
-}
-
-// ObservePluginMultiHookIterationDuration provides a mock function with given fields: pluginID, elapsed
-func (_m *MetricsInterface) ObservePluginMultiHookIterationDuration(pluginID string, elapsed float64) {
-	_m.Called(pluginID, elapsed)
-}
-
-// ObservePluginWebappPerf provides a mock function with given fields: platform, agent, pluginID, pluginMetricLabel, elapsed
-func (_m *MetricsInterface) ObservePluginWebappPerf(platform string, agent string, pluginID string, pluginMetricLabel string, elapsed float64) {
-	_m.Called(platform, agent, pluginID, pluginMetricLabel, elapsed)
-}
-
 // ObservePostsSearchDuration provides a mock function with given fields: elapsed
 func (_m *MetricsInterface) ObservePostsSearchDuration(elapsed float64) {
 	_m.Called(elapsed)

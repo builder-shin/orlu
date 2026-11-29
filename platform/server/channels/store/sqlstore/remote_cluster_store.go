@@ -196,45 +196,6 @@ func (s sqlRemoteClusterStore) Get(remoteId string, includeDeleted bool) (*model
 	return &rc, nil
 }
 
-// Deprecated: GetByPluginID returns a single remote for the plugin. Only correct
-// when the plugin has one registration. Use GetAllByPluginID instead.
-func (s sqlRemoteClusterStore) GetByPluginID(pluginID string) (*model.RemoteCluster, error) {
-	query := s.getQueryBuilder().
-		Select(remoteClusterFields("")...).
-		From("RemoteClusters").
-		Where(sq.Eq{"PluginID": pluginID})
-
-	queryString, args, err := query.ToSql()
-	if err != nil {
-		return nil, errors.Wrap(err, "remote_cluster_get_by_pluginid_tosql")
-	}
-
-	var rc model.RemoteCluster
-	if err := s.GetReplica().Get(&rc, queryString, args...); err != nil {
-		return nil, errors.Wrap(err, "failed to find RemoteCluster by plugin_id")
-	}
-	return &rc, nil
-}
-
-func (s sqlRemoteClusterStore) GetAllByPluginID(pluginID string) ([]*model.RemoteCluster, error) {
-	query := s.getQueryBuilder().
-		Select(remoteClusterFields("")...).
-		From("RemoteClusters").
-		Where(sq.Eq{"PluginID": pluginID}).
-		Where(sq.Eq{"DeleteAt": 0})
-
-	queryString, args, err := query.ToSql()
-	if err != nil {
-		return nil, errors.Wrap(err, "remote_cluster_get_all_by_pluginid_tosql")
-	}
-
-	var list []*model.RemoteCluster
-	if err := s.GetReplica().Select(&list, queryString, args...); err != nil {
-		return nil, errors.Wrap(err, "failed to find RemoteClusters by plugin_id")
-	}
-	return list, nil
-}
-
 func (s sqlRemoteClusterStore) GetBySiteURL(siteURL string) (*model.RemoteCluster, error) {
 	query := s.getQueryBuilder().
 		Select(remoteClusterFields("")...).

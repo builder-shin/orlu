@@ -541,38 +541,3 @@ type SyncResponse struct {
 
 	MembershipErrors []string `json:"membership_errors,omitempty" xml:"MembershipErrors>Error,omitempty"`
 }
-
-// RegisterPluginOpts is passed by plugins to the `RegisterPluginForSharedChannels` plugin API
-// to provide options for registering as a shared channels remote.
-type RegisterPluginOpts struct {
-	Displayname  string // a displayname used in status reports
-	PluginID     string // id of this plugin registering
-	CreatorID    string // id of the user/bot registering
-	AutoShareDMs bool   // when true, all DMs are automatically shared to this remote
-	AutoInvited  bool   // when true, the plugin is automatically invited and sync'd with all shared channels.
-
-	// SiteURL identifies the remote endpoint for this secure connection. Stored directly as
-	// RemoteCluster.SiteURL. Must be unique across all remote clusters (enforced by the DB
-	// unique index on (SiteURL, RemoteTeamId)).
-	// When empty, defaults to "plugin_<PluginID>" for backward compatibility with single-remote
-	// plugins. When non-empty, the SiteURL must not already be in use by a different plugin or
-	// a server-to-server remote.
-	// Calling RegisterPluginForSharedChannels again with the same SiteURL returns the existing
-	// remoteID and preserves sync cursors (idempotent re-registration).
-	// A plugin registers multiple remotes by calling this method multiple times with different
-	// SiteURLs.
-	// Examples: "nats://nats:4222", "https://matrix.org"
-	SiteURL string
-}
-
-// GetOptionFlags returns a Bitmask of option flags as specified by the boolean options.
-func (po RegisterPluginOpts) GetOptionFlags() Bitmask {
-	var flags Bitmask
-	if po.AutoShareDMs {
-		flags |= BitflagOptionAutoShareDMs
-	}
-	if po.AutoInvited {
-		flags |= BitflagOptionAutoInvited
-	}
-	return flags
-}

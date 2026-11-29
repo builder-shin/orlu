@@ -8,9 +8,6 @@ import styled from 'styled-components';
 
 import {getConfig} from 'mattermost-redux/selectors/entities/general';
 
-import {getSearchButtons} from 'selectors/plugins';
-
-import ErrorBoundary from 'plugins/pluggable/error_boundary';
 import {canSearchFiles} from 'utils/file_utils';
 
 import type {GlobalState} from 'types/store';
@@ -57,7 +54,6 @@ const SearchTypeSelector = ({searchType, setSearchType}: Props) => {
     const setMessagesSearchType = useCallback(() => setSearchType('messages'), [setSearchType]);
     const setFilesSearchType = useCallback(() => setSearchType('files'), [setSearchType]);
 
-    const searchPluginButtons = useSelector(getSearchButtons);
     const showFiles = useSelector((state: GlobalState) => canSearchFiles(getConfig(state)));
 
     return (
@@ -86,21 +82,6 @@ const SearchTypeSelector = ({searchType, setSearchType}: Props) => {
                     />
                 </SearchTypeItem>
             )}
-            {searchPluginButtons.map(({component, pluginId}: any) => {
-                const Component = component as React.ComponentType;
-                return (
-                    <SearchTypeItem
-                        key={pluginId}
-                        selected={searchType === pluginId}
-                        onClick={() => setSearchType(pluginId)}
-                        role='radio'
-                    >
-                        <ErrorBoundary pluginId={pluginId}>
-                            <Component/>
-                        </ErrorBoundary>
-                    </SearchTypeItem>
-                );
-            })}
         </SearchTypeSelectorContainer>
     );
 };

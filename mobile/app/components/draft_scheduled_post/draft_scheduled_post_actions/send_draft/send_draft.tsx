@@ -148,7 +148,6 @@ const SendDraft: React.FC<Props> = ({
         membersCount,
         userIsOutOfOffice,
         currentUserId,
-        channelType,
         postPriority,
         isFromDraftView: true,
         canPost,

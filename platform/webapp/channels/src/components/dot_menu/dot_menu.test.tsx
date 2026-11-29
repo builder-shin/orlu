@@ -176,7 +176,6 @@ describe('components/dot_menu/DotMenu', () => {
         handleCommentClick: jest.fn(),
         handleDropdownOpened: jest.fn(),
         enableEmojiPicker: true,
-        components: {},
         channelIsArchived: false,
         currentTeamUrl: '',
         actions: {

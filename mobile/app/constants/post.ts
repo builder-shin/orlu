@@ -34,11 +34,6 @@ export const PostTypes = {
     ADD_BOT_TEAMS_CHANNELS: 'add_bot_teams_channels',
 
     SYSTEM_AUTO_RESPONDER: 'system_auto_responder',
-    CUSTOM_CALLS: 'custom_calls',
-    CUSTOM_CALLS_RECORDING: 'custom_calls_recording',
-
-    CUSTOM_LLMBOT: 'custom_llmbot',
-    CUSTOM_LLM_POSTBACK: 'custom_llm_postback',
 
     BURN_ON_READ: 'burn_on_read',
 } as const;

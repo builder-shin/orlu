@@ -13,7 +13,6 @@ import ContextMenu from 'main/contextMenu';
 import LocalNetworkAccessManager from 'main/security/localNetworkAccess';
 import {openExternalSafely} from 'main/utils';
 
-import PluginsPopUpsManager from './pluginsPopUps';
 import {WebContentsEventManager} from './webContentEvents';
 import {generateHandleConsoleMessage, showInvalidLinkModal} from './webContentEventsCommon';
 
@@ -35,15 +34,9 @@ jest.mock('app/mainWindow/mainWindow', () => ({
     get: jest.fn(),
 }));
 jest.mock('main/security/allowProtocolDialog', () => ({}));
-jest.mock('app/callsWidgetWindow', () => ({}));
 jest.mock('common/views/viewManager', () => ({
     getViewByWebContentsId: jest.fn(),
     handleDeepLink: jest.fn(),
-}));
-
-jest.mock('app/views/pluginsPopUps', () => ({
-    handleNewWindow: jest.fn(() => ({action: 'allow'})),
-    generateHandleCreateWindow: jest.fn(() => jest.fn()),
 }));
 
 jest.mock('main/security/localNetworkAccess', () => ({
@@ -123,11 +116,6 @@ describe('main/views/webContentsEvents', () => {
 
         it('should allow navigation when protocol is mailto', () => {
             willNavigate(event, 'mailto:test@mattermost.com');
-            expect(event.preventDefault).not.toBeCalled();
-        });
-
-        it('should allow navigation when it isChannelExportUrl', () => {
-            willNavigate(event, 'http://server-1.com/plugins/com.mattermost.plugin-channel-export/api/v1/export');
             expect(event.preventDefault).not.toBeCalled();
         });
 
@@ -299,11 +287,6 @@ describe('main/views/webContentsEvents', () => {
             expect(newWindow({url: 'devtools://aaaaaa.com'})).toStrictEqual({action: 'allow'});
         });
 
-        it('should defer about:blank to PluginsPopUpsManager', () => {
-            expect(newWindow({url: 'about:blank'})).toStrictEqual({action: 'allow'});
-            expect(PluginsPopUpsManager.handleNewWindow).toHaveBeenCalledWith(1, {url: 'about:blank'});
-        });
-
         it('should divert to allowProtocolDialog for custom protocols that are not orlu or http', () => {
             const url = 'spotify:album:2OZbaW9tgO62ndm375lFZr';
             expect(newWindow({url})).toStrictEqual({action: 'deny'});
@@ -455,15 +438,10 @@ describe('main/views/webContentsEvents', () => {
             expect(newWindow({url: 'http://server-1.com/myplugin/login'})).toStrictEqual({action: 'deny'});
         });
 
-        it('should open popup window for plugins', () => {
-            expect(newWindow({url: 'http://server-1.com/plugins/myplugin/login'})).toStrictEqual({action: 'deny'});
-            expect(webContentsEventManager.popupWindow).toBeTruthy();
-            expect(jest.mocked(LocalNetworkAccessManager.registerWebContents)).toHaveBeenCalled();
-        });
-
         it('should open popup window for managed resources', () => {
             expect(newWindow({url: 'http://server-1.com/trusted/login'})).toStrictEqual({action: 'deny'});
             expect(webContentsEventManager.popupWindow).toBeTruthy();
+            expect(jest.mocked(LocalNetworkAccessManager.registerWebContents)).toHaveBeenCalled();
         });
 
         it('should open external URIs in browser', () => {
@@ -489,7 +467,7 @@ describe('main/views/webContentsEvents', () => {
             };
             BrowserWindow.mockImplementation(() => mockPopup);
 
-            newWindow({url: 'http://server-1.com/plugins/myplugin/login'});
+            newWindow({url: 'http://server-1.com/trusted/login'});
 
             expect(webContentsEventManager.popupWindow).toBeTruthy();
             expect(webContentsEventManager.popupWindow.contextMenu).toBe(mockContextMenu);

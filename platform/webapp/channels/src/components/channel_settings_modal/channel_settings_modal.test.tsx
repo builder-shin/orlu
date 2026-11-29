@@ -7,12 +7,10 @@ import type {DeepPartial} from '@mattermost/types/utilities';
 
 import {General} from 'mattermost-redux/constants';
 
-import {act, renderWithContext, screen, waitFor, userEvent} from 'tests/react_testing_utils';
+import {renderWithContext, screen, waitFor, userEvent} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
 
-import type {ChannelSettingsTabBodyProps} from 'types/plugins/channel_settings';
 import type {GlobalState} from 'types/store';
-import type {ChannelSettingsSchemaTabComponent, ChannelSettingsTabComponent} from 'types/store/plugins';
 
 import ChannelSettingsModal from './channel_settings_modal';
 
@@ -21,11 +19,7 @@ let mockPrivateChannelPermission = true;
 let mockPublicChannelPermission = true;
 let mockManageChannelAccessRulesPermission = false;
 let mockManageSharedChannelsPermission = false;
-const mockGetBasePath = jest.fn(() => '');
 const mockSettingsSidebar = jest.fn();
-const mockChannelSettingsPluginTab = jest.fn();
-const pluginSaveMocks = new Map<string, jest.Mock<Promise<void>, []>>();
-const pluginResetMocks = new Map<string, jest.Mock<void, []>>();
 
 // Mock the channel banner selector
 jest.mock('mattermost-redux/selectors/entities/channel_banner', () => ({
@@ -61,11 +55,6 @@ jest.mock('mattermost-redux/selectors/entities/roles', () => ({
 // Mock the general selectors
 jest.mock('selectors/general', () => ({
     isChannelAccessControlEnabled: jest.fn().mockReturnValue(true),
-    getBasePath: () => mockGetBasePath(),
-}));
-
-jest.mock('utils/url', () => ({
-    isValidUrl: jest.fn((url = '') => (/^https?:\/\//i).test(url)),
 }));
 
 // Mock child components to provide controlled testing interfaces
@@ -165,26 +154,20 @@ type TabType = {
 jest.mock('components/settings_sidebar', () => {
     return function MockSettingsSidebar({
         tabs,
-        pluginTabs = [],
         activeTab,
         updateTab,
     }: {
         tabs: TabType[];
-        pluginTabs?: TabType[];
         activeTab: string;
         updateTab: (tab: string) => void;
     }): JSX.Element {
         mockSettingsSidebar({
             tabs,
-            pluginTabs,
             activeTab,
             updateTab,
         });
 
-        const visibleTabs = [
-            ...tabs.filter((tab) => tab.display !== false),
-            ...pluginTabs.filter((tab) => tab.display !== false),
-        ];
+        const visibleTabs = tabs.filter((tab) => tab.display !== false);
 
         return (
             <div data-testid='settings-sidebar'>
@@ -215,72 +198,7 @@ describe('ChannelSettingsModal', () => {
         focusOriginElement: 'button1',
     };
 
-    function getPluginSaveMock(registrationId: string) {
-        let save = pluginSaveMocks.get(registrationId);
-        if (!save) {
-            save = jest.fn(async () => {});
-            pluginSaveMocks.set(registrationId, save);
-        }
-        return save;
-    }
-
-    function getPluginResetMock(registrationId: string) {
-        let reset = pluginResetMocks.get(registrationId);
-        if (!reset) {
-            reset = jest.fn();
-            pluginResetMocks.set(registrationId, reset);
-        }
-        return reset;
-    }
-
-    function createPluginComponent(registrationId: string, registerHandlersFlag = true) {
-        return function TestChannelSettingsPluginTab({
-            channel,
-            setUnsaved,
-            registerHandlers,
-        }: ChannelSettingsTabBodyProps) {
-            React.useEffect(() => {
-                if (!registerHandlersFlag || !registerHandlers) {
-                    return undefined;
-                }
-
-                registerHandlers({
-                    save: getPluginSaveMock(registrationId),
-                    reset: getPluginResetMock(registrationId),
-                });
-                return () => registerHandlers(null);
-            }, [registerHandlers]);
-
-            mockChannelSettingsPluginTab({
-                registrationId,
-                channel,
-                setUnsaved,
-                registerHandlers,
-            });
-
-            return (
-                <div
-                    data-testid='channel-settings-pluggable'
-                    data-plugin-registration-id={registrationId}
-                    data-channel-id={channel.id}
-                    data-has-set-unsaved={String(Boolean(setUnsaved))}
-                    data-has-register-handlers={String(Boolean(registerHandlers))}
-                >
-                    {'Plugin Tab Content'}
-                    {setUnsaved && (
-                        <button
-                            data-testid='pluggable-set-unsaved-changes'
-                            onClick={() => setUnsaved(true)}
-                        >
-                            {'Set Plugin Unsaved Changes'}
-                        </button>
-                    )}
-                </div>
-            );
-        };
-    }
-
-    function makeTestState(pluginRegistrations: ChannelSettingsTabComponent[] = []): GlobalState {
+    function makeTestState(): GlobalState {
         const state: DeepPartial<GlobalState> = {
             entities: {
                 channels: {
@@ -301,61 +219,8 @@ describe('ChannelSettingsModal', () => {
                     config: {},
                 },
             },
-            plugins: {
-                channelSettingsTabs: pluginRegistrations,
-            },
         };
         return state as GlobalState;
-    }
-
-    function makePluginTabRegistration(overrides: Partial<ChannelSettingsTabComponent> = {}, registerHandlersFlag = true): ChannelSettingsTabComponent {
-        const registrationId = overrides.id ?? 'plugin-tab-1';
-
-        return {
-            id: registrationId,
-            pluginId: 'plugin-id',
-            kind: 'custom',
-            uiName: 'Plugin Tab',
-            icon: 'icon-plugin-tab',
-            shouldRender: jest.fn(() => true),
-            component: createPluginComponent(registrationId, registerHandlersFlag),
-            ...overrides,
-        } as ChannelSettingsTabComponent;
-    }
-
-    function makeSchemaTabRegistration(onSave: jest.Mock, overrides: Partial<ChannelSettingsSchemaTabComponent> = {}): ChannelSettingsSchemaTabComponent {
-        const registrationId = overrides.id ?? 'schema-tab-1';
-
-        return {
-            id: registrationId,
-            pluginId: 'plugin-id',
-            kind: 'schema',
-            uiName: 'Schema Tab',
-            icon: 'icon-schema-tab',
-            shouldRender: jest.fn(() => true),
-            schema: {
-                uiName: 'Schema Tab',
-                sections: [
-                    {
-                        title: 'Appearance',
-                        settings: [
-                            {
-                                name: 'color',
-                                title: 'Color',
-                                type: 'radio',
-                                default: 'red',
-                                options: [
-                                    {value: 'red', text: 'Red'},
-                                    {value: 'blue', text: 'Blue'},
-                                ],
-                            },
-                        ],
-                    },
-                ],
-                onSave,
-            },
-            ...overrides,
-        };
     }
 
     function getLatestSettingsSidebarProps() {
@@ -367,11 +232,7 @@ describe('ChannelSettingsModal', () => {
         mockPublicChannelPermission = true;
         mockManageChannelAccessRulesPermission = false; // Default to no access rules permission
         mockManageSharedChannelsPermission = false;
-        mockGetBasePath.mockReturnValue('');
-        mockChannelSettingsPluginTab.mockClear();
         mockSettingsSidebar.mockClear();
-        pluginSaveMocks.clear();
-        pluginResetMocks.clear();
         baseProps.onExited.mockClear();
     });
 
@@ -783,45 +644,7 @@ describe('ChannelSettingsModal', () => {
         });
     });
 
-    describe('plugin tab wiring', () => {
-        it('renders registered plugin tabs', async () => {
-            const registration = makePluginTabRegistration();
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('settings-sidebar')).toBeInTheDocument();
-            });
-
-            expect(screen.getByRole('tab', {name: /plugin tab/i})).toBeInTheDocument();
-        });
-
-        it('does not render plugin tabs whose shouldRender returns false', async () => {
-            const registration = makePluginTabRegistration({shouldRender: jest.fn(() => false)});
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('settings-sidebar')).toBeInTheDocument();
-            });
-
-            expect(screen.queryByRole('tab', {name: /plugin tab/i})).not.toBeInTheDocument();
-        });
-
-        it('prefixes root-relative plugin icon paths with the base path', async () => {
-            mockGetBasePath.mockReturnValue('/subpath');
-            const registration = makePluginTabRegistration({icon: '/plugins/test/public/icon.svg'});
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByRole('tab', {name: /plugin tab/i})).toBeInTheDocument();
-            });
-
-            const sidebarProps = getLatestSettingsSidebarProps();
-            expect(sidebarProps.pluginTabs[0].icon).toEqual({url: '/subpath/plugins/test/public/icon.svg'});
-        });
-
+    describe('settings sidebar wiring', () => {
         it('does not mark Archive Channel as a new group break', async () => {
             renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState());
 
@@ -834,226 +657,6 @@ describe('ChannelSettingsModal', () => {
 
             expect(archiveTab).toBeDefined();
             expect(archiveTab?.newGroup).toBeUndefined();
-        });
-
-        it('renders plugin content through Pluggable when a plugin tab is clicked', async () => {
-            const registration = makePluginTabRegistration();
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByRole('tab', {name: /plugin tab/i})).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByRole('tab', {name: /plugin tab/i}));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('channel-settings-pluggable')).toBeInTheDocument();
-            });
-
-            expect(screen.getByTestId('channel-settings-pluggable')).toHaveAttribute('data-plugin-registration-id', registration.id);
-            expect(screen.getByTestId('channel-settings-pluggable')).toHaveAttribute('data-channel-id', channelId);
-        });
-
-        it('passes unsaved-change props through to the selected plugin tab', async () => {
-            const registration = makePluginTabRegistration();
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByRole('tab', {name: /plugin tab/i})).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByRole('tab', {name: /plugin tab/i}));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('channel-settings-pluggable')).toBeInTheDocument();
-            });
-
-            expect(screen.getByTestId('channel-settings-pluggable')).toHaveAttribute('data-has-set-unsaved', 'true');
-            expect(screen.getByTestId('channel-settings-pluggable')).toHaveAttribute('data-has-register-handlers', 'true');
-
-            await userEvent.click(screen.getByTestId('pluggable-set-unsaved-changes'));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByRole('tab', {name: /info/i}));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeDisabled();
-            });
-        });
-
-        it('clears plugin save handlers before switching between plugin tabs', async () => {
-            const firstRegistration = makePluginTabRegistration({id: 'plugin-tab-1', uiName: 'Plugin Tab 1'});
-            const secondRegistration = makePluginTabRegistration({id: 'plugin-tab-2', uiName: 'Plugin Tab 2'}, false);
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([firstRegistration, secondRegistration]));
-
-            await waitFor(() => {
-                expect(screen.getByRole('tab', {name: /plugin tab 1/i})).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByRole('tab', {name: /plugin tab 1/i}));
-            await waitFor(() => {
-                expect(screen.getByTestId('channel-settings-pluggable')).toHaveAttribute('data-plugin-registration-id', 'plugin-tab-1');
-            });
-
-            await userEvent.click(screen.getByRole('tab', {name: /plugin tab 2/i}));
-            await waitFor(() => {
-                expect(screen.getByTestId('channel-settings-pluggable')).toHaveAttribute('data-plugin-registration-id', 'plugin-tab-2');
-            });
-
-            await userEvent.click(screen.getByTestId('pluggable-set-unsaved-changes'));
-            await waitFor(() => {
-                expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByTestId('SaveChangesPanel__save-btn'));
-
-            expect(getPluginSaveMock('plugin-tab-1')).not.toHaveBeenCalled();
-        });
-
-        it('resets the close warning latch when plugin changes are reset', async () => {
-            const registration = makePluginTabRegistration();
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByRole('tab', {name: /plugin tab/i})).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByRole('tab', {name: /plugin tab/i}));
-            await userEvent.click(screen.getByTestId('pluggable-set-unsaved-changes'));
-
-            const closeButton = screen.getByLabelText(/close/i);
-            await userEvent.click(closeButton);
-            await waitFor(() => {
-                expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeDisabled();
-            });
-
-            await userEvent.click(screen.getByTestId('SaveChangesPanel__cancel-btn'));
-            expect(getPluginResetMock(registration.id)).toHaveBeenCalled();
-
-            await userEvent.click(screen.getByTestId('pluggable-set-unsaved-changes'));
-            await userEvent.click(closeButton);
-
-            await waitFor(() => {
-                expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeDisabled();
-            });
-            expect(baseProps.onExited).not.toHaveBeenCalled();
-        });
-
-        it('clears dirty state and resets the close warning latch after successful plugin save', async () => {
-            jest.useFakeTimers();
-            const user = userEvent.setup({advanceTimers: jest.advanceTimersByTime});
-            const registration = makePluginTabRegistration();
-
-            try {
-                renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-                await waitFor(() => {
-                    expect(screen.getByRole('tab', {name: /plugin tab/i})).toBeInTheDocument();
-                });
-
-                await user.click(screen.getByRole('tab', {name: /plugin tab/i}));
-                await user.click(screen.getByTestId('pluggable-set-unsaved-changes'));
-
-                const closeButton = screen.getByLabelText(/close/i);
-                await user.click(closeButton);
-                await waitFor(() => {
-                    expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeDisabled();
-                });
-
-                act(() => {
-                    jest.advanceTimersByTime(3000);
-                });
-
-                await user.click(screen.getByTestId('SaveChangesPanel__save-btn'));
-
-                await waitFor(() => {
-                    expect(screen.queryByTestId('SaveChangesPanel__save-btn')).not.toBeInTheDocument();
-                });
-                expect(getPluginSaveMock(registration.id)).toHaveBeenCalled();
-
-                await user.click(screen.getByTestId('pluggable-set-unsaved-changes'));
-                await user.click(closeButton);
-
-                await waitFor(() => {
-                    expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeDisabled();
-                });
-                expect(baseProps.onExited).not.toHaveBeenCalled();
-            } finally {
-                jest.useRealTimers();
-            }
-        });
-
-        it('leaves dirty state and close warning latch unchanged when plugin save fails', async () => {
-            jest.useFakeTimers();
-            const user = userEvent.setup({advanceTimers: jest.advanceTimersByTime});
-            const registration = makePluginTabRegistration();
-            getPluginSaveMock(registration.id).mockRejectedValueOnce(new Error('save failed'));
-
-            try {
-                renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-                await waitFor(() => {
-                    expect(screen.getByRole('tab', {name: /plugin tab/i})).toBeInTheDocument();
-                });
-
-                await user.click(screen.getByRole('tab', {name: /plugin tab/i}));
-                await user.click(screen.getByTestId('pluggable-set-unsaved-changes'));
-
-                const closeButton = screen.getByLabelText(/close/i);
-                await user.click(closeButton);
-                await waitFor(() => {
-                    expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeDisabled();
-                });
-
-                act(() => {
-                    jest.advanceTimersByTime(3000);
-                });
-
-                await user.click(screen.getByTestId('SaveChangesPanel__save-btn'));
-
-                await waitFor(() => {
-                    expect(getPluginSaveMock(registration.id)).toHaveBeenCalled();
-                });
-                expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeInTheDocument();
-
-                await user.click(closeButton);
-                act(() => {
-                    jest.runOnlyPendingTimers();
-                });
-
-                await waitFor(() => {
-                    expect(baseProps.onExited).toHaveBeenCalled();
-                });
-            } finally {
-                jest.useRealTimers();
-            }
-        });
-
-        it('does not switch to a plugin tab while unsaved changes are present', async () => {
-            const registration = makePluginTabRegistration();
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('info-tab')).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByTestId('set-unsaved-changes'));
-            await userEvent.click(screen.getByRole('tab', {name: /plugin tab/i}));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('warning-panel')).toBeInTheDocument();
-            });
-
-            expect(screen.queryByTestId('channel-settings-pluggable')).not.toBeInTheDocument();
-            expect(screen.getByTestId('info-tab')).toBeInTheDocument();
         });
     });
 
@@ -1081,110 +684,6 @@ describe('ChannelSettingsModal', () => {
             expect(await screen.findByTestId('permissions-policy-tab-switch-error')).toBeInTheDocument();
             expect(screen.queryByTestId('info-tab')).not.toBeInTheDocument();
             expect(screen.getByTestId('permissions-policy-tab')).toBeInTheDocument();
-        });
-    });
-
-    describe('schema tab wiring', () => {
-        it('renders declarative schema controls without a save bar until changed', async () => {
-            const onSave = jest.fn(async () => {});
-            const registration = makeSchemaTabRegistration(onSave);
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByRole('tab', {name: /schema tab/i})).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByRole('tab', {name: /schema tab/i}));
-
-            await waitFor(() => {
-                expect(screen.getByText('Appearance')).toBeInTheDocument();
-            });
-
-            expect(screen.getByRole('radio', {name: 'Red'})).toBeChecked();
-            expect(screen.getByRole('radio', {name: 'Blue'})).not.toBeChecked();
-            expect(screen.queryByTestId('SaveChangesPanel__save-btn')).not.toBeInTheDocument();
-        });
-
-        it('collects values and calls onSave, then clears the save bar', async () => {
-            const onSave = jest.fn(async () => {});
-            const registration = makeSchemaTabRegistration(onSave);
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByRole('tab', {name: /schema tab/i})).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByRole('tab', {name: /schema tab/i}));
-            await userEvent.click(screen.getByRole('radio', {name: 'Blue'}));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByTestId('SaveChangesPanel__save-btn'));
-
-            await waitFor(() => {
-                expect(onSave).toHaveBeenCalledWith({color: 'blue'}, expect.objectContaining({id: channelId}));
-            });
-
-            await waitFor(() => {
-                expect(screen.queryByTestId('SaveChangesPanel__save-btn')).not.toBeInTheDocument();
-            });
-        });
-
-        it('restores the original selection on reset', async () => {
-            const onSave = jest.fn(async () => {});
-            const registration = makeSchemaTabRegistration(onSave);
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByRole('tab', {name: /schema tab/i})).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByRole('tab', {name: /schema tab/i}));
-            await userEvent.click(screen.getByRole('radio', {name: 'Blue'}));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('SaveChangesPanel__cancel-btn')).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByTestId('SaveChangesPanel__cancel-btn'));
-
-            await waitFor(() => {
-                expect(screen.getByRole('radio', {name: 'Red'})).toBeChecked();
-            });
-
-            expect(onSave).not.toHaveBeenCalled();
-            expect(screen.queryByTestId('SaveChangesPanel__save-btn')).not.toBeInTheDocument();
-        });
-
-        it('keeps the tab dirty when onSave rejects', async () => {
-            const onSave = jest.fn().mockRejectedValue(new Error('save failed'));
-            const registration = makeSchemaTabRegistration(onSave);
-
-            renderWithContext(<ChannelSettingsModal {...baseProps}/>, makeTestState([registration]));
-
-            await waitFor(() => {
-                expect(screen.getByRole('tab', {name: /schema tab/i})).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByRole('tab', {name: /schema tab/i}));
-            await userEvent.click(screen.getByRole('radio', {name: 'Blue'}));
-
-            await waitFor(() => {
-                expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeInTheDocument();
-            });
-
-            await userEvent.click(screen.getByTestId('SaveChangesPanel__save-btn'));
-
-            await waitFor(() => {
-                expect(onSave).toHaveBeenCalled();
-            });
-
-            expect(screen.getByTestId('SaveChangesPanel__save-btn')).toBeInTheDocument();
         });
     });
 

@@ -272,30 +272,6 @@
     "translation": "اعلان های کانال در {{.ChannelName}} غیرفعال هستند. {{.Mention}} هیچ اعلانی ایجاد نکرد."
   },
   {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "مقدار قدیمی نامعتبر است ، هنگامی که عملیات اتمی نیست ، نباید تنظیم شود."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "شناسه افزونه نامعتبر ، باید بیش از {{.Min}} و حداکثر {{.Max}} نویسه باشد."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "کلید نامعتبر ، باید بیش از {{.Min}} و حداکثر {{.Max}} نویسه باشد."
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "افزونه برای /{{.Command}} کار نمی کند. لطفا با سرپرست سیستم خود تماس بگیرید"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "دستور /{{.Command}} افزونه {{.PluginId}} را خراب کرد. لطفا با سرپرست سیستم خود تماس بگیرید"
-  },
-  {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "هنگام اجرای این دستور خطایی روی داد."
-  },
-  {
     "id": "model.outgoing_hook.username.app_error",
     "translation": "نام کاربری نامعتبر است."
   },
@@ -932,10 +908,6 @@
     "translation": "شناسه تیم نامعتبر است."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "شناسه افزونه نامعتبر است."
-  },
-  {
     "id": "model.command.is_valid.method.app_error",
     "translation": "روش نامعتبر است."
   },
@@ -1182,38 +1154,6 @@
   {
     "id": "sharedchannel.cannot_deliver_post",
     "translation": "یک یا چند پست به سایت راه دور {{.Remote}} تحویل داده نشد زیرا آفلاین است. پست(ها) زمانی که سایت آنلاین باشد تحویل داده می شود."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "آدرس TO موجود نیست."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "موضوع ایمیل موجود نیست."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "بدنه HTML موجود نیست."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "دریافت پیوند عمومی برای پرونده امکان پذیر نیست. پرونده باید به پستی که قابل خواندن است پیوست شود."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "پیوندهای عمومی غیرفعال شده است."
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "کاربر ربات نمی تواند کاربر ربات ایجاد کند."
-  },
-  {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "تنظیم وضعیت کاربر امکان پذیر نیست. وضعیت کاربر ناشناخته"
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "معیارهای مرتب سازی نامعتبر است."
   },
   {
     "id": "model.websocket_client.connect_fail.app_error",
@@ -3324,10 +3264,6 @@
     "translation": "در پیدا کردن جلسه خطایی روی داد."
   },
   {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "امکان افزایش طول جلسه وجود ندارد"
-  },
-  {
     "id": "app.session.analytics_session_count.app_error",
     "translation": "شمارش جلسات امکان پذیر نیست."
   },
@@ -3526,182 +3462,6 @@
   {
     "id": "app.post.analytics_posts_count.app_error",
     "translation": "شمارش پست ممکن نیست."
-  },
-  {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "مقدار کلید افزونه ذخیره یا به روزرسانی نمی شود."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "لیست کلیدهای پلاگین امکان پذیر نیست."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "مقدار کلید افزونه دریافت نشد."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "مقدار کلید افزونه حذف نشد."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "هنگام ذخیره پرونده خطایی روی داد."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "هنگام خواندن پرونده خطایی روی داد."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "بسته نرم افزاری webapp تولید نمی شود."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "افزونه ها و / یا آپلودهای پلاگین غیرفعال شده اند."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "خطا در خواندن پوشه پلاگین های محلی."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "خطا در خواندن پرونده ها از پوشه پلاگین ها در ذخیره فایل."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "امضای افزونه در ذخیره فایل پیکربندی ذخیره نمی شود."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "ذخیره پلاگین در فروشگاه پرونده پیکربندی شده امکان پذیر نیست."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "رمزگشایی امضای base64 امکان پذیر نیست."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "هنگام ارتقا ، پلاگین مجدداً راه اندازی نمی شود."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "بسته پلاگین از فروشگاه پرونده حذف نمی شود."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "حذف افزونه امکان پذیر نیست."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "پلاگین نصب نشده است."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "انتقال پلاگین از دایرکتوری موقت به مقصد نهایی امکان پذیر نیست. پلاگین دیگری ممکن است از همان نام دایرکتوری استفاده کند."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "نمی توان فایلهای مشابه را اصلاح کرد."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "افزونه های بازار مارشال انجام نشد."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "امضای افزونه موردنظر در بازار یافت نشد."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Cپلاگین درخواستی بازار پیدا نشد."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "رمزگشایی درخواست پلاگین بازار انجام نشد."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "بازار غیرفعال شده است. لطفا برای اطلاعات بیشتر گزارش های خود را بررسی کنید."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "دریافت پلاگین از سرور بازار انجام نشد."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "مشتری بازارایجاد نشد."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "مانیفست برای پلاگین استخراج شده یافت نشد."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "نسخه پلاگین تجزیه نمی شود."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "شناسه پلاگین باید حداقل {{.Min}} نویسه باشد ، حداکثر {{.Max}} نویسه باشد و با {{.Regex}} مطابقت داشته باشد."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "پلاگین Marketplace نصب نشد."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "نصب افزونه امکان پذیر نیست. افزونه ای با همان شناسه از قبل نصب شده و حذف نمی شود."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "نصب افزونه امکان پذیر نیست. افزونه ای با همان شناسه از قبل نصب شده است."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "نصب افزونه امکان پذیر نیست."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "دریافت وضعیت پلاگین امکان پذیر نیست."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "هنگام دریافت کلید عمومی از فروشگاه خطایی روی داد."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "دریافت افزونه های فعال امکان پذیر نیست."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "دریافت وضعیت پلاگین از خوشه امکان پذیر نیست."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "خطای سیستم پرونده روبرو شد."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "هنگام استخراج بسته پلاگین خطایی روی داد."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "افزونه ها غیرفعال شده اند. لطفا برای اطلاعات بیشتر گزارش های خود را بررسی کنید."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "هنگام حذف کلید عمومی خطایی روی داد."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "غیرفعال کردن افزونه امکان پذیر نیست."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "خطا در ذخیره حالت پلاگین در پیکربندی."
-  },
-  {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "هنگام استفاده از پیکربندی فقط خواندنی با خوشه بندی فعال ، باید پیکربندی افزونه در پرونده config.json شما به روز شود."
   },
   {
     "id": "app.oauth.update_app.updating.app_error",
@@ -4588,14 +4348,6 @@
     "translation": "بارگیری داده های بیش از یک درخواست امکان پذیر نیست."
   },
   {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "بارگذاری پرونده {{.Filename}} امکان پذیر نیست. با افزونه رد شد: {{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "پرونده منتقل نشد."
-  },
-  {
     "id": "app.upload.get_for_user.app_error",
     "translation": "بارگیری برای کاربر انجام نشد."
   },
@@ -5276,10 +5028,6 @@
     "translation": "مجوز شما از مجوزهای پیشرفته پشتیبانی نمی کند."
   },
   {
-    "id": "api.restricted_system_admin",
-    "translation": "این عمل برای مدیر سیستم محدود شده است."
-  },
-  {
     "id": "api.remote_cluster.update_not_unique.app_error",
     "translation": "ارتباط ایمن با همان URL از قبل وجود دارد."
   },
@@ -5540,26 +5288,6 @@
   {
     "id": "api.post.check_for_out_of_channel_group_users.message.none",
     "translation": "@{{.GroupName}} عضوی در این تیم ندارد"
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "تأیید امضای افزونه امکان پذیر نیست."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "پرونده در درخواست چند بخشی/فرم وجود ندارد."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "پرونده در درخواست چند بخشی / فرم باز نمی شود."
-  },
-  {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "آرایه پرونده در درخواست چندتایی / فرم خالی است."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "هنگام بارگیری افزونه خطایی روی داد."
   },
   {
     "id": "api.outgoing_webhook.disabled.app_error",
@@ -6040,14 +5768,6 @@
   {
     "id": "api.export.export_not_found.app_error",
     "translation": "فایل صادراتی پیدا نشد."
-  },
-  {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "خطا در تلاش برای ذخیره اولین وضعیت بازدید مدیر از بازار در فروشگاه."
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "خطا در بازیابی اولین وضعیت بازدید مدیر از بازار از فروشگاه."
   },
   {
     "id": "api.emoji.upload.open.app_error",
@@ -7792,10 +7512,6 @@
     "translation": "یکی از تنظیمات Azure Blob Storage وجود ندارد یا نامعتبر است."
   },
   {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "ابزار آزمایشی Bridge غیرفعال است."
-  },
-  {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
     "translation": "ساخت موضوع کنترل دسترسی برای کاربر ناموفق بود."
   },
@@ -8163,18 +7879,6 @@
     "translation": "زمانی که {{.FirstUser}} و {{.Others}} نفر دیگر عضو تیم **{{.Team}}** شوند، می‌توانید آن‌ها را به این کانال اضافه کنید."
   },
   {
-    "id": "api.command_marketplace.desc",
-    "translation": "باز کردن بازار"
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "بازار"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "دستور بازار (marketplace) در دستگاه شما پشتیبانی نمی‌شود."
-  },
-  {
     "id": "api.command_mobile_logs.cross_user_unavailable.app_error",
     "translation": "تغییر تنظیمات گزارش موبایل برای آن کاربر امکان‌پذیر نیست."
   },
@@ -8463,28 +8167,8 @@
     "translation": "شناسه پست گزارش‌شدهٔ نامنطبق مشخص شده است."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "مهلت هوک افزونه به پایان رسید"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "دانلود فایل توسط افزونه رد شد"
-  },
-  {
     "id": "api.file.get_file_info.app_error",
     "translation": "دریافت اطلاعات فایل ناموفق بود."
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "دانلود پیش‌نمایش فایل توسط افزونه رد شد"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "دانلود تصویر بندانگشتی فایل توسط افزونه رد شد"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "دانلود فایل عمومی توسط افزونه رد شد"
   },
   {
     "id": "api.file.test_connection_auth.app_error",
@@ -8625,18 +8309,6 @@
   {
     "id": "api.payload.parse.error",
     "translation": "هنگام تجزیه payload خطایی روی داد."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "هنگام بررسی پیکربندی دایرکتوری افزونه خطایی روی داد."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "نصب افزونه امکان‌پذیر نیست: PluginSettings.Directory با ImportSettings.Directory در تعارض است."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "اندازه افزونه بارگذاری‌شده از حد مجاز بیشتر است. این حد را می‌توان در کنسول سیستم از مسیر File Storage > Maximum File Size تغییر داد"
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -8915,14 +8587,6 @@
     "translation": "نمی‌توان در پیام مستقیم محدودشده واکنش نشان داد"
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "این قابلیت فعال نیست."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "شما مجوز دسترسی به این جمع‌بندی را ندارید."
-  },
-  {
     "id": "api.remote_cluster.accept_invitation_error",
     "translation": "پذیرش دعوت‌نامه کلاستر راه دور ممکن نشد"
   },
@@ -8975,10 +8639,6 @@
     "translation": "قابلیت پیام‌های زمان‌بندی‌شده به مجوز نیاز دارد"
   },
   {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "شما مجوز دسترسی به این جمع‌بندی زمان‌بندی‌شده را ندارید."
-  },
-  {
     "id": "api.server.cws.disabled",
     "translation": "تعامل با پورتال مشتریان orlu توسط مدیر سیستم غیرفعال شده است."
   },
@@ -8989,22 +8649,6 @@
   {
     "id": "api.server.hosted_signup_unavailable.error",
     "translation": "پورتال برای ثبت‌نام self-hosted در دسترس نیست."
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId الزامی است."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "داده فایل الزامی است."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo الزامی است."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name الزامی است."
   },
   {
     "id": "api.shared_channel.get_shared_channel_remotes_error",
@@ -9247,14 +8891,6 @@
     "translation": "[{{ .SiteName }}] توکن دسترسی شخصی بازتولید شد"
   },
   {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "هنگام بررسی پیکربندی پوشه واردسازی خطایی روی داد."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "ایجاد بارگذاری واردسازی امکان‌پذیر نیست: ImportSettings.Directory با PluginSettings.Directory تداخل دارد."
-  },
-  {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
     "translation": "بارگذاری فایل ناموفق بود. کانال بارگذاری با نمونه راه دور به اشتراک گذاشته نشده است."
   },
@@ -9285,10 +8921,6 @@
   {
     "id": "api.user.auth_switch.not_available.login_disabled.app_error",
     "translation": "انتقال احراز هویت در دسترس نیست زیرا نه ورود با ایمیل و نه ورود با نام کاربری فعال است."
-  },
-  {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "خطایی در هوک OnSamlLogin روی داد. لطفاً با مدیر سیستم خود تماس بگیرید."
   },
   {
     "id": "api.user.authorize_oauth_user.saml_response_too_long.app_error",
@@ -9515,10 +9147,6 @@
     "translation": "نمی‌توانید وب‌هوک را به کاربری با امتیازات بالاتر از خودتان اختصاص دهید."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "تجزیه درخواست ناموفق بود"
-  },
-  {
     "id": "app.access_control.build_subject.get_subject.app_error",
     "translation": "بازیابی موضوع کنترل دسترسی ناموفق بود."
   },
@@ -9537,38 +9165,6 @@
   {
     "id": "app.access_control.insufficient_permissions",
     "translation": "شما مجوز مدیریت این سیاست کنترل دسترسی را ندارید."
-  },
-  {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "ارزیابی کنترل دسترسی برای این منبع ممکن نشد."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "کاربر عمل‌کننده نامعتبر است یا وجود ندارد."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "این اقدام یک اقدام معتبر کنترل دسترسی نیست."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "شناسه نامعتبری به API کنترل دسترسی داده شده است."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "نوع منبع، یک نوع منبع معتبر کنترل دسترسی افزونه نیست."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "سیاست کنترل دسترسی پیدا نشد."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "افزونه فراخوان، مالک این نوع منبع نیست."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "برای این شناسه، سیاست کنترل دسترسی‌ای از نوعی دیگر از قبل وجود دارد."
   },
   {
     "id": "app.acknowledgement.batch_save.app_error",
@@ -9597,34 +9193,6 @@
   {
     "id": "app.acknowledgement.save.save.app_error",
     "translation": "ذخیره تأییدیه برای پست امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "دریافت عامل‌ها ناموفق بود."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "فراخوانی Bridge ناموفق بود."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "دریافت سرویس‌های LLM ناموفق بود."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "فراخوانی Bridge ناموفق بود."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "فراخوانی عامل هوش مصنوعی ناموفق بود."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "تجزیه پاسخ خلاصه‌سازی هوش مصنوعی ناموفق بود."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "پیکربندی نامعتبر برای ابزار آزمایشی bridge هوش مصنوعی."
   },
   {
     "id": "app.bot.update.app_error",
@@ -9657,10 +9225,6 @@
   {
     "id": "app.channel.add_member.deleted_user.app_error",
     "translation": "افزودن کاربر به‌عنوان عضو کانال امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "افزودن عضو کانال توسط افزونه رد شد: {{.Reason}}"
   },
   {
     "id": "app.channel.bookmark.delete.app_error",
@@ -9725,10 +9289,6 @@
   {
     "id": "app.channel.create_channel.spaces_not_enabled.app_error",
     "translation": "ویژگی Docs فعال نیست."
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "بایگانی کانال توسط افزونه رد شد: {{.Reason}}"
   },
   {
     "id": "app.channel.get.app_error",
@@ -9827,10 +9387,6 @@
     "translation": "به‌روزرسانی این تعداد عضو کانال امکان‌پذیر نیست. در هر بار فقط {{.Max}} عضو کانال را می‌توان به‌روزرسانی کرد."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "بازیابی کانال توسط افزونه رد شد: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "ذخیره عضو کانال امکان‌پذیر نیست."
   },
@@ -9851,14 +9407,6 @@
     "translation": "دریافت اعضای کانال برای تطبیق نقش‌ها امکان‌پذیر نیست."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "افزونه {{.PluginID}} تلاش کرد نوع کانال را از طریق ChannelWillBeUpdated تغییر دهد؛ تغییرات نوع باید از مسیر اختصاصی تغییر نوع انجام شود"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "به‌روزرسانی کانال توسط افزونه رد شد: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "حریم خصوصی کانال‌های Space را نمی‌توان از طریق این نقطه پایانی تغییر داد."
   },
@@ -9869,26 +9417,6 @@
   {
     "id": "app.channel.update_member.notify_props_limit_exceeded.app_error",
     "translation": "به‌روزرسانی عضو کانال امکان‌پذیر نیست؛ اندازه تنظیمات اعلان از حد مجاز فراتر رفته است."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "شناسه کانال یک شناسه معتبر کانال نیست."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "ثبت محافظ کانال امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "برای ثبت محافظ کانال، شناسه کانال الزامی است."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "لغو ثبت محافظ کانال امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "برای لغو ثبت محافظ کانال، شناسه کانال الزامی است."
   },
   {
     "id": "app.cloud.preview_modal_bucket_url_not_configured",
@@ -10453,10 +9981,6 @@
     "translation": "ذخیره پیش‌نویس امکان‌پذیر نیست."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "پیش‌نویس توسط افزونه رد شد: {{.Reason}}"
-  },
-  {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "حذف پیش‌نویس‌های کاربر امکان‌پذیر نیست."
   },
@@ -10545,20 +10069,8 @@
     "translation": "هنگام واکشی پیام‌های زمان‌بندی‌شده خطایی رخ داد."
   },
   {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "ایجاد عضویت‌های همگام‌سازی‌شونده گروه امکان‌پذیر نیست."
-  },
-  {
     "id": "app.group.crud_permission",
     "translation": "انجام عملیات برای آن نوع منبع امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "حذف عضویت‌های همگام‌سازی‌شونده نامعتبر گروه امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "مجوز LDAP لازم است."
   },
   {
     "id": "app.group.user_not_found",
@@ -10849,10 +10361,6 @@
     "translation": "حذف سیاست کنترل دسترسی ممکن نشد."
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "حذف سیاست کنترل دسترسی امکان‌پذیر نیست."
-  },
-  {
     "id": "app.pap.delete_policy.masked_values",
     "translation": "نمی‌توانید این سیاست را حذف کنید زیرا حاوی مقادیر ویژگی‌ای است که مجوز مشاهده آن‌ها را ندارید."
   },
@@ -10939,10 +10447,6 @@
   {
     "id": "app.pap.query_expression.app_error",
     "translation": "اجرای پرس‌وجو برای عبارت ممکن نشد."
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "بازگرداندن عملگرهای رتبه‌ای در عبارت سیاست ممکن نشد."
   },
   {
     "id": "app.pap.save_policy.app_error",
@@ -11069,30 +10573,6 @@
     "translation": "ارزیابی سیاست مجوز ناموفق بود."
   },
   {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "عملیات رد شد: فراخوانی hook افزونه {{.PluginID}} ناموفق بود"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "عملیات رد شد: یک افزونه موردنیاز فعال نیست"
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "اتصال دوباره به افزونه ناموفق بود"
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "بازنشانی موقعیت خواندن به ابتدای بسته افزونه امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "نصب افزونه {{.Id}} نادیده گرفته شد زیرا نسخه موجود برابر یا جدیدتر است."
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "تجزیه زیرمسیر SiteURL ناموفق بود"
-  },
-  {
     "id": "app.post.analytics_teams_count.app_error",
     "translation": "دریافت میزان استفاده تیم‌ها امکان‌پذیر نیست"
   },
@@ -11173,22 +10653,6 @@
     "translation": "شناسه تاریخچه پست ارائه‌شده با یک مورد تاریخچه پست مطابقت ندارد."
   },
   {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "فراخوانی عامل هوش مصنوعی ناموفق بود."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "پاسخ خالی از هوش مصنوعی."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "اقدام بازنویسی نامعتبر است."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "تجزیه پاسخ بازنویسی از هوش مصنوعی ناموفق بود."
-  },
-  {
     "id": "app.post.save.thread_membership.app_error",
     "translation": "ذخیره عضویت موضوع برای پست امکان‌پذیر نیست."
   },
@@ -11219,10 +10683,6 @@
   {
     "id": "app.post_reminder_dm",
     "translation": "سلام، این یادآور شما درباره این پیام از @{{.Username}} است: {{.SiteURL}}/{{.TeamName}}/pl/{{.PostId}}"
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "نسخه افزونه ازپیش‌بسته‌بندی‌شده قابل تجزیه نیست."
   },
   {
     "id": "app.property.access_denied.app_error",
@@ -11509,86 +10969,6 @@
     "translation": "برای این پست به حد مجاز واکنش‌ها رسیده‌اید."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "سیاست سازمان شما {{.CooldownMinutes}} دقیقه فاصله بین جمع‌بندی‌ها را الزامی می‌کند. می‌توانید {{.RetryAfterMinutes}} دقیقه دیگر جمع‌بندی دیگری ایجاد کنید."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "بررسی وضعیت زمان انتظار ناموفق بود."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "حذف جمع‌بندی ناموفق بود."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "حذف کانال‌های جمع‌بندی ناموفق بود."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "دریافت جمع‌بندی ناموفق بود."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "دریافت کانال ناموفق بود."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "دریافت کانال‌های جمع‌بندی ناموفق بود."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "بررسی محدودیت‌های جمع‌بندی ناموفق بود."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "دریافت زمان آخرین بازدید ناموفق بود."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "دریافت تیم ناموفق بود."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "دریافت جمع‌بندی‌ها ناموفق بود."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "علامت‌گذاری جمع‌بندی به‌عنوان خوانده‌شده ناموفق بود."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "علامت‌گذاری جمع‌بندی‌ها به‌عنوان بازدیدشده ناموفق بود."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "سیاست سازمان شما جمع‌بندی‌ها را به {{.Limit}} کانال محدود می‌کند. شما {{.Requested}} کانال درخواست کردید."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "سیاست سازمان شما، شما را به {{.Limit}} جمع‌بندی در روز محدود می‌کند. لطفاً فردا دوباره تلاش کنید."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "مجوزی برای جمع‌بندی وجود ندارد."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "ذخیره جمع‌بندی ناموفق بود."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "ذخیره کانال جمع‌بندی ناموفق بود."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "بررسی میزان استفاده از پست در جمع‌بندی ناموفق بود."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "به‌روزرسانی جمع‌بندی ناموفق بود."
-  },
-  {
     "id": "app.report.date_range.all_time",
     "translation": "تمام مدت"
   },
@@ -11685,10 +11065,6 @@
     "translation": "هنگام پخش به‌روزرسانی نقش خطایی روی داد: دامنه طرح ناشناخته است."
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "هنگام اجرای hook افزونه در زمان ذخیره پیکربندی خطایی روی داد."
-  },
-  {
     "id": "app.save_csv_chunk.write_error",
     "translation": "نوشتن قطعه CSV ناموفق بود."
   },
@@ -11775,68 +11151,8 @@
     "translation": "پیام‌های زمان‌بندی‌شده تکرارشونده روی این سرور غیرفعال هستند."
   },
   {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "پیام زمان‌بندی‌شده توسط افزونه رد شد: {{.Reason}}"
-  },
-  {
     "id": "app.scheduled_post.unknown_channel",
     "translation": "کانال ناشناخته"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "به‌روزرسانی پیام زمان‌بندی‌شده توسط افزونه رد شد: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "محاسبه اجرای بعدی جمع‌بندی زمان‌بندی‌شده امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "ایجاد جمع‌بندی زمان‌بندی‌شده امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "حذف جمع‌بندی زمان‌بندی‌شده امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "دریافت جمع‌بندی زمان‌بندی‌شده امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "دریافت کانال‌های خوانده‌نشده برای جمع‌بندی زمان‌بندی‌شده امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "دریافت جمع‌بندی‌های زمان‌بندی‌شده امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "سیاست سازمان شما جمع‌بندی‌ها را به {{.Limit}} کانال محدود می‌کند. شما {{.Requested}} کانال درخواست کردید."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "سیاست سازمان شما، شما را به {{.Limit}} جمع‌بندی زمان‌بندی‌شده محدود می‌کند. لطفاً پیش از ایجاد مورد جدید، یکی از جمع‌بندی‌های زمان‌بندی‌شده موجود را حذف کنید."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "جمع‌بندی زمان‌بندی‌شده باید حداقل شامل یک کانال باشد."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "توقف موقت جمع‌بندی زمان‌بندی‌شده امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "ازسرگیری جمع‌بندی زمان‌بندی‌شده امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "ذخیره جمع‌بندی برای جمع‌بندی زمان‌بندی‌شده امکان‌پذیر نیست."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "به‌روزرسانی جمع‌بندی زمان‌بندی‌شده امکان‌پذیر نیست."
   },
   {
     "id": "app.scheme.get_all_page.app_error",
@@ -11943,10 +11259,6 @@
     "translation": "خطا در پاک کردن حافظه نهان اعضای تیم"
   },
   {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "افزودن عضو تیم توسط افزونه رد شد: {{.Reason}}"
-  },
-  {
     "id": "app.teams.analytics_teams_count.app_error",
     "translation": "دریافت تعداد تیم‌ها امکان‌پذیر نیست"
   },
@@ -11957,14 +11269,6 @@
   {
     "id": "app.thread.mark_all_as_read_by_channels.app_error",
     "translation": "علامت‌گذاری همه موضوع‌ها به‌عنوان خوانده‌شده بر اساس کانال امکان‌پذیر نیست"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "پیام الزامی است"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "شناسه کاربر الزامی است"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -12671,10 +11975,6 @@
     "translation": "نام خط‌مشی نامعتبر است."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "سیاست کنترل دسترسی نامعتبر است: نوع، یک نوع منبع معتبر افزونه نیست."
-  },
-  {
     "id": "model.access_policy.is_valid.revision.app_error",
     "translation": "بازبینی خط‌مشی نامعتبر است."
   },
@@ -12985,34 +12285,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "بازه کار همگام‌سازی کنترل دسترسی نامعتبر است. باید دست‌کم 60 ثانیه باشد."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "مقدار دقایق فاصله بین جمع‌بندی‌های هوش مصنوعی نامعتبر است. باید بزرگ‌تر یا مساوی 0 باشد."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "حداکثر تعداد کانال در هر جمع‌بندی هوش مصنوعی نامعتبر است. باید بزرگ‌تر یا مساوی 1، یا برای نامحدود -1 باشد."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "حداکثر تعداد پست در روز برای جمع‌بندی هوش مصنوعی نامعتبر است. باید بزرگ‌تر یا مساوی 1، یا برای نامحدود -1 باشد."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "حداکثر تعداد پست در هر جمع‌بندی هوش مصنوعی نامعتبر است. باید بزرگ‌تر یا مساوی 1، یا برای نامحدود -1 باشد."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "حداکثر تعداد جمع‌بندی هوش مصنوعی در روز نامعتبر است. باید بزرگ‌تر یا مساوی 1، یا برای نامحدود -1 باشد."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "حداکثر تعداد جمع‌بندی‌های زمان‌بندی‌شده هوش مصنوعی نامعتبر است. باید بزرگ‌تر یا مساوی 1، یا برای نامحدود -1 باشد."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "حداکثر تعداد توکن در هر جمع‌بندی هوش مصنوعی نامعتبر است. باید بزرگ‌تر یا مساوی 1، یا برای نامحدود -1 باشد."
   },
   {
     "id": "model.config.is_valid.amazons3_timeout.app_error",
@@ -13687,74 +12959,6 @@
     "translation": "زمان زمان‌بندی نامعتبر است."
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "روزهای هفته جمع‌بندی زمان‌بندی‌شده نامعتبر است."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "هیچ روز معتبری برای جمع‌بندی زمان‌بندی‌شده یافت نشد."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "قالب زمان جمع‌بندی زمان‌بندی‌شده نامعتبر است."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "منطقه زمانی جمع‌بندی زمان‌بندی‌شده نامعتبر است."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "جمع‌بندی زمان‌بندی‌شده باید شناسه عامل داشته باشد."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "شناسه کانال جمع‌بندی زمان‌بندی‌شده نامعتبر است."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "وقتی از کانال‌های مشخص استفاده می‌شود، جمع‌بندی زمان‌بندی‌شده باید دست‌کم یک کانال داشته باشد."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "حالت کانال جمع‌بندی زمان‌بندی‌شده نامعتبر است."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "دستورالعمل‌های سفارشی جمع‌بندی زمان‌بندی‌شده از حداکثر طول مجاز بیشتر است."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "روزهای هفته جمع‌بندی زمان‌بندی‌شده نامعتبر است."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "جمع‌بندی زمان‌بندی‌شده باید شناسه داشته باشد."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "زمان روز جمع‌بندی زمان‌بندی‌شده نامعتبر است."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "بازه زمانی جمع‌بندی زمان‌بندی‌شده نامعتبر است."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "منطقه زمانی جمع‌بندی زمان‌بندی‌شده نامعتبر است."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "عنوان جمع‌بندی زمان‌بندی‌شده نمی‌تواند خالی باشد."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "عنوان جمع‌بندی زمان‌بندی‌شده از حداکثر طول مجاز بیشتر است."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "جمع‌بندی زمان‌بندی‌شده باید شناسه کاربر داشته باشد."
-  },
-  {
     "id": "model.scheme.is_valid.app_error",
     "translation": "طرح نامعتبر است."
   },
@@ -13901,22 +13105,6 @@
   {
     "id": "oauth.gitlab.tos.error",
     "translation": "شرایط خدمات GitLab به‌روز شده است. لطفاً برای پذیرش آنها به {{.URL}} بروید و سپس دوباره سعی کنید وارد orlu شوید."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "مقدار mm_blocks_actions در به‌روزرسانی پست افزونه نامعتبر است."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "ویژگی‌های اعلان را نمی‌توان روی کانال‌های space تنظیم کرد."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "مانیفست موجود نیست"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "پیکربندی اتصال مجدد افزونه موجود نیست"
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14213,10 +13401,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "خواندن مقدار فیلد گراف درخواست‌کننده ممکن نشد."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "این افزونه به افزودنی {{.AddOn}} نیاز دارد که مجوز شما آن را شامل نمی‌شود."
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14569,10 +13753,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "جزئیات مجوز در دسترس نیست."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "فهرست افزونه‌ها در دسترس نیست."
   },
   {
     "id": "health.reason.rule_panicked",

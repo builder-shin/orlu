@@ -160,9 +160,6 @@ describe('components/channel_settings_modal/ChannelSettingsAccessRulesTab', () =
                 currentTeamId: 'team_id',
             },
         },
-        plugins: {
-            components: {},
-        },
     };
 
     beforeEach(() => {

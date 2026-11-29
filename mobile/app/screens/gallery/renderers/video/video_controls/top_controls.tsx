@@ -15,15 +15,12 @@ import {useLightboxSharedValues} from '@screens/gallery/lightbox_swipeout/contex
 import {measureViewInWindow} from '@utils/gallery';
 
 import {useViewPosition} from './context';
-import {SpeedIcon, SubtitlesIcon} from './icons';
+import {SpeedIcon} from './icons';
 
 import type {VideoControlAction} from './types';
 
 interface TopControlsProps extends VideoControlAction {
-    captionsEnabled?: boolean;
-    hasCaptions?: boolean;
     isFullscreen: boolean;
-    onCaptionsToggle?: () => void;
     onFullscreen: () => void;
     onShowSpeedMenu: (value?: boolean) => void;
 }
@@ -64,11 +61,8 @@ const getStyles = (isLandscape: boolean) => {
 };
 
 const TopControls: React.FC<TopControlsProps> = ({
-    captionsEnabled,
-    hasCaptions,
     handleControlAction,
     isFullscreen,
-    onCaptionsToggle,
     onFullscreen,
     onShowSpeedMenu,
 }) => {
@@ -83,10 +77,6 @@ const TopControls: React.FC<TopControlsProps> = ({
     const toggleFullscreen = useCallback(() => {
         handleControlAction('fullscreen', onFullscreen);
     }, [handleControlAction, onFullscreen]);
-
-    const toggleCaptions = useCallback(() => {
-        handleControlAction('captions', onCaptionsToggle);
-    }, [handleControlAction, onCaptionsToggle]);
 
     const toggleSpeedMenu = useCallback(() => {
         handleControlAction('speed', onShowSpeedMenu);
@@ -145,19 +135,6 @@ const TopControls: React.FC<TopControlsProps> = ({
 
             <SafeAreaView edges={rightControlsEdges}>
                 <View style={styles.rightControls}>
-                    {hasCaptions && (
-                        <Pressable
-                            style={styles.button}
-                            onPress={toggleCaptions}
-                        >
-                            <SubtitlesIcon
-                                size={24}
-                                color='white'
-                                selected={captionsEnabled}
-                            />
-                        </Pressable>
-                    )}
-
                     <Pressable
                         style={styles.button}
                         onPress={toggleSpeedMenu}

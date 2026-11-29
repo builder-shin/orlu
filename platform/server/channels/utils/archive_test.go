@@ -94,7 +94,7 @@ func TestUnzipToPath(t *testing.T) {
 	defer os.RemoveAll(dir)
 
 	t.Run("invalid archive", func(t *testing.T) {
-		file, err := os.Open(testDir + "/testplugin.tar.gz")
+		file, err := os.Open(testDir + "/Fake_Team_Import.tar.gz")
 		require.NoError(t, err)
 		defer file.Close()
 

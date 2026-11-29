@@ -786,7 +786,7 @@ describe('components/post_list/post/body/content/permalink_preview/PermalinkPrev
                     post: TestHelper.fakePost({
                         id: 'system-post-123',
                         user_id: 'user-123',
-                        type: 'custom_llmbot',
+                        type: 'custom_example' as PostType,
                         message: originalMessage,
                         create_at: 1234567890000,
                         edit_at: 0,

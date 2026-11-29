@@ -152,7 +152,6 @@ function PostDraft({
             isSearch={isSearch}
             shouldDirectlyReact={!Boolean(files?.length)}
             availableSpace={animatedAutocompleteAvailableSpace}
-            serverUrl={serverUrl}
             usePortal={true}
             portalName={portalName}
         />

@@ -271,7 +271,7 @@ func (p *PostAction) IsValid() error {
 		if p.Integration.URL == "" {
 			multiErr = multierror.Append(multiErr, fmt.Errorf("action must have an integration URL"))
 		}
-		if !(strings.HasPrefix(p.Integration.URL, "/plugins/") || strings.HasPrefix(p.Integration.URL, "plugins/") || IsValidHTTPURL(p.Integration.URL)) {
+		if !IsValidHTTPURL(p.Integration.URL) {
 			multiErr = multierror.Append(multiErr, fmt.Errorf("action must have an valid integration URL"))
 		}
 	}
@@ -417,7 +417,6 @@ func (o *PostActionOptions) IsValid() error {
 
 type PostActionIntegration struct {
 	// URL is the endpoint that the action will be sent to.
-	// It can be a relative path to a plugin.
 	URL     string         `json:"url,omitempty"`
 	Context map[string]any `json:"context,omitempty"`
 }
@@ -1434,7 +1433,7 @@ func ValidateMmBlocksActions(o *Post) error {
 
 // ValidateActionQuery bounds the size of user-supplied per-click query
 // parameters so a crafted post cannot trigger unbounded memory use in the
-// plugin-request path.
+// action-request path.
 func ValidateActionQuery(q map[string]string) error {
 	if len(q) > MaxActionQueryEntries {
 		return fmt.Errorf("query exceeds maximum of %d entries", MaxActionQueryEntries)
@@ -1454,16 +1453,10 @@ func validateIntegrationURL(rawURL string) error {
 	if rawURL == "" {
 		return fmt.Errorf("must have a non-empty URL")
 	}
-	if !(strings.HasPrefix(rawURL, "/plugins/") || strings.HasPrefix(rawURL, "plugins/") || IsValidHTTPURL(rawURL)) {
+	if !IsValidHTTPURL(rawURL) {
 		return fmt.Errorf("must have a valid integration URL")
 	}
-	// Reject path-traversal segments. /plugins/ URLs are routed by the
-	// local server, so a `..` segment can escape the plugin namespace and
-	// hit unrelated server routes. url.Parse decodes percent-encoded path
-	// bytes into u.Path, which is the same single decode pass that
-	// doPluginRequest performs at dispatch — so encoded forms like
-	// %2e%2e%2f are caught here symmetrically with how the router would
-	// resolve them.
+	// Reject path-traversal segments; url.Parse decodes percent-encoded forms like %2e%2e%2f.
 	u, parseErr := url.Parse(rawURL)
 	if parseErr != nil {
 		return fmt.Errorf("must have a valid integration URL: %w", parseErr)
@@ -1642,15 +1635,5 @@ func IsValidLookupURL(url string) bool {
 		return false
 	}
 
-	// Allow plugin paths that start with /plugins/
-	if strings.HasPrefix(url, "/plugins/") {
-		// Additional validation for plugin paths - ensure no path traversal
-		if strings.Contains(url, "..") || strings.Contains(url, "//") {
-			return false
-		}
-		return true
-	}
-
-	// For external URLs, use the same basic validation as other models
 	return IsValidHTTPURL(url)
 }

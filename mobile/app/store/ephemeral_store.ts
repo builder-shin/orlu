@@ -48,7 +48,6 @@ class EphemeralStoreSingleton {
     private currentThreadId = '';
     private currentChannelOldestVisibleCreateAt: number | undefined = undefined;
     private currentFileViewerPostId = '';
-    private currentPlaybookRunId = '';
     private notificationTapped = false;
     private enablingCRT = false;
 
@@ -56,11 +55,6 @@ class EphemeralStoreSingleton {
     // launch will be called) but the notification callbacks are registered. This is used
     // so the notification is processed only once (preferably on launch).
     private processingNotification = '';
-
-    // This is used to track the channels that have their playbooks synced with the server.
-    // This is used to avoid fetching the playbooks for the same channel multiple times.
-    // It is cleared any time the connection with the server is lost.
-    private channelPlaybooksSynced: {[serverUrl: string]: Set<string>} = {};
 
     private managedCategoryPropertyIds: {[serverUrl: string]: {groupId: string; fieldId: string} | undefined} = {};
 
@@ -382,12 +376,6 @@ class EphemeralStoreSingleton {
         this.currentFileViewerPostId = '';
     };
 
-    // Protects the viewed playbook run from rolling cache eviction.
-    getCurrentPlaybookRunId = () => this.currentPlaybookRunId;
-    setCurrentPlaybookRunId = (id: string) => {
-        this.currentPlaybookRunId = id;
-    };
-
     // Ephemeral control when (un)archiving a channel locally
     addSwitchingToChannel = (channelId: string) => {
         this.switchingToChannel.add(channelId);
@@ -455,25 +443,6 @@ class EphemeralStoreSingleton {
 
     isUnacknowledgingPost = (postId: string) => {
         return this.unacknowledgingPost.has(postId);
-    };
-
-    getChannelPlaybooksSynced = (serverUrl: string, channelId: string) => {
-        return this.channelPlaybooksSynced[serverUrl]?.has(channelId) ?? false;
-    };
-
-    setChannelPlaybooksSynced = (serverUrl: string, channelId: string) => {
-        if (!this.channelPlaybooksSynced[serverUrl]) {
-            this.channelPlaybooksSynced[serverUrl] = new Set();
-        }
-        this.channelPlaybooksSynced[serverUrl]?.add(channelId);
-    };
-
-    unsetChannelPlaybooksSynced = (serverUrl: string, channelId: string) => {
-        this.channelPlaybooksSynced[serverUrl]?.delete(channelId);
-    };
-
-    clearChannelPlaybooksSynced = (serverUrl: string) => {
-        delete this.channelPlaybooksSynced[serverUrl];
     };
 
     observeTheme = () => {

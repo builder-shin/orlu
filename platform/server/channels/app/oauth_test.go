@@ -20,12 +20,12 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
 	"github.com/mattermost/mattermost/server/v8/channels/store"
 	"github.com/mattermost/mattermost/server/v8/einterfaces"
 	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/stretchr/testify/mock"
 )
 
 func TestGetOAuthAccessTokenForImplicitFlow(t *testing.T) {
@@ -361,7 +361,7 @@ func TestOAuthDeleteAppInvalidatesWebConnSessions(t *testing.T) {
 			TFunc:        i18n.IdentityTfunc(),
 			Locale:       "en",
 			ConnectionID: model.NewId(),
-		}, th.App, th.App.Channels())
+		}, th.App)
 		require.NoError(t, ps.HubRegister(wc))
 		go wc.Pump()
 		t.Cleanup(wc.Close)

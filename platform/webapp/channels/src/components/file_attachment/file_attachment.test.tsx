@@ -58,7 +58,6 @@ describe('FileAttachment', () => {
         canDownloadFiles: true,
         enableSVGs: false,
         enablePublicLink: false,
-        pluginMenuItems: [],
         currentChannel: TestHelper.getChannelMock(),
         isFileRejected: false,
         handleFileDropdownOpened: jest.fn(() => null),

@@ -8,11 +8,6 @@ import {type StyleProp, View, type ViewStyle, TouchableHighlight, type LayoutCha
 import {removePost} from '@actions/local/post';
 import {showPermalink} from '@actions/remote/permalink';
 import {fetchAndSwitchToThread} from '@actions/remote/thread';
-import AgentMentionReminderPost from '@agents/components/agent_mention_reminder_post';
-import AgentPost from '@agents/components/agent_post';
-import {isAgentMentionReminderPost, isAgentPost} from '@agents/utils';
-import CallsCustomMessage from '@calls/components/calls_custom_message';
-import {isCallsCustomMessage} from '@calls/utils';
 import UnrevealedBurnOnReadPost from '@components/post_list/post/burn_on_read/unrevealed';
 import SystemAvatar from '@components/system_avatar';
 import SystemHeader from '@components/system_header';
@@ -50,7 +45,6 @@ import type {SearchPattern} from '@typings/global/markdown';
 import type {AvailableScreens} from '@typings/screens/navigation';
 
 type PostProps = {
-    appsEnabled: boolean;
     mmBlocksEnabled: boolean;
     author?: UserModel;
     canDelete: boolean;
@@ -129,7 +123,6 @@ const getStyleSheet = makeStyleSheetFromTheme((theme: Theme) => {
 });
 
 const Post = ({
-    appsEnabled,
     mmBlocksEnabled,
     author,
     canDelete,
@@ -180,12 +173,9 @@ const Post = ({
     const isPendingOrFailed = isPostPendingOrFailed(post);
     const isFailed = isPostFailed(post);
     const isSystemPost = isSystemMessage(post);
-    const isCallsPost = isCallsCustomMessage(post);
     const borPost = isBoRPost(post);
     const isUnrevealedPost = isUnrevealedBoRPost(post);
     const isOwnPost = Boolean(currentUser && post.userId === currentUser.id);
-    const isAgentPostType = isAgentPost(post);
-    const isAgentMentionReminderPostType = isAgentMentionReminderPost(post);
     const hasBeenDeleted = (post.deleteAt !== 0);
     const isWebHook = isFromWebhook(post);
     const showEphemeralAuthor = isEphemeral && Boolean(post.userId);
@@ -382,39 +372,13 @@ const Post = ({
                 post={post}
             />
         );
-    } else if (isCallsPost && !hasBeenDeleted) {
-        body = (
-            <CallsCustomMessage
-                serverUrl={serverUrl}
-                post={post}
-
-                // Note: the below are provided by the index, but typescript seems to be having problems.
-                otherParticipants={false}
-                isAdmin={false}
-                isHost={false}
-                joiningChannelId={null}
-            />
-        );
     } else if (isUnrevealedPost && !isOwnPost) {
         body = (
             <UnrevealedBurnOnReadPost post={post}/>
         );
-    } else if (isAgentMentionReminderPostType && !hasBeenDeleted) {
-        body = (
-            <AgentMentionReminderPost post={post}/>
-        );
-    } else if (isAgentPostType && !hasBeenDeleted) {
-        body = (
-            <AgentPost
-                post={post}
-                currentUserId={currentUser?.id}
-                location={location}
-            />
-        );
     } else {
         body = (
             <Body
-                appsEnabled={appsEnabled}
                 mmBlocksEnabled={mmBlocksEnabled}
                 filesInfo={filesInfo}
                 hasReactions={hasReactions}

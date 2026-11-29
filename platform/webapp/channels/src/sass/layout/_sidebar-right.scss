@@ -324,8 +324,6 @@
 @media screen and (min-width: 769px) {
     // adjust RHS position and height
     #sidebar-right {
-        // If this is changed, the interaction with the App Bar icons must be tested
-        //(see .app-bar__icon in components/app_bar/app_bar.scss)
         z-index: 20;
         box-shadow: var(--elevation-2);
 

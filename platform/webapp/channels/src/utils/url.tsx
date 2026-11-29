@@ -252,8 +252,7 @@ export function shouldOpenInNewTab(url: string, siteURL?: string, managedResourc
 
     const unhandledPaths = [
 
-        // Paths managed by plugins and public file links aren't handled by the web app
-        'plugins',
+        // Public file links aren't handled by the web app
         'files',
 
         // Internal help pages should always open in a new tab

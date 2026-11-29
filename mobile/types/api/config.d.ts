@@ -127,7 +127,6 @@ interface ClientConfig {
     ExperimentalTownSquareIsReadOnly: string;
     ExperimentalViewArchivedChannels: string;
     ExtendSessionLengthWithActivity: string;
-    FeatureFlagAppsEnabled?: string;
     FeatureFlagChannelAttributes?: string;
     FeatureFlagClassificationMarkings?: string;
     FeatureFlagCollapsedThreads?: string;
@@ -184,7 +183,6 @@ interface ClientConfig {
     PasswordRequireNumber: string;
     PasswordRequireSymbol: string;
     PasswordRequireUppercase: string;
-    PluginsEnabled: string;
     PostEditTimeLimit: string;
     PostPriority: string;
     PostAcknowledgements: string;

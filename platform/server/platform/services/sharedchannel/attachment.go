@@ -42,10 +42,6 @@ func (scs *Service) sendAttachmentForRemote(fi *model.FileInfo, post *model.Post
 		return fmt.Errorf("cannot update remote cluster for remote id %s; Remote Cluster Service not enabled", rc.RemoteId)
 	}
 
-	if rc.IsPlugin() {
-		return scs.sendAttachmentToPlugin(fi, post, rc)
-	}
-
 	us := &model.UploadSession{
 		Id:        model.NewId(),
 		Type:      model.UploadTypeAttachment,
@@ -139,14 +135,6 @@ func (scs *Service) sendAttachmentForRemote(fi *model.FileInfo, post *model.Post
 			mlog.String("upload_id", usResp.Id),
 		)
 	})
-}
-
-// sendAttachmentToPlugin asynchronously sends a file attachment to a remote cluster.
-func (scs *Service) sendAttachmentToPlugin(fi *model.FileInfo, post *model.Post, rc *model.RemoteCluster) error {
-	if err := scs.app.OnSharedChannelsAttachmentSyncMsg(fi, post, rc); err != nil {
-		return fmt.Errorf("cannot send attachment to plugin %s: %w", rc.PluginID, err)
-	}
-	return scs.saveSharedAttachment(fi, rc)
 }
 
 // saveSharedAttachment saves the attachment in SharedChannelAttachments table.

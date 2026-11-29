@@ -7,9 +7,6 @@ import {Platform} from 'react-native';
 import {removePushDisabledInServerAcknowledged, removePushSigningKey} from '@actions/app/global';
 import {pruneAuditQueueOnSessionEnd} from '@actions/local/ephemeral_mode/audit_queue';
 import {clearRedactionInvalidations} from '@actions/websocket/access_control';
-import {clearConversationCacheForServer} from '@agents/actions/remote/conversation';
-import loopInStore from '@agents/store/loop_in_store';
-import streamingStore from '@agents/store/streaming_store';
 import {SYSTEM_IDENTIFIERS} from '@constants/database';
 import DatabaseManager from '@database/manager';
 import {resetMomentLocale} from '@i18n';
@@ -169,12 +166,6 @@ export const terminateSession = async (serverUrl: string, removeServer: boolean)
     // Post ids are not namespaced by server, so leaving the last viewable items behind would
     // let a stale entry read as "on screen" for whatever list mounts next.
     EphemeralStore.clearViewableItems();
-
-    // Drop ephemeral agents caches for this server only; other connected
-    // servers must keep their cached conversations and in-flight streams.
-    clearConversationCacheForServer(serverUrl);
-    streamingStore.removeServer(serverUrl);
-    loopInStore.removeServer(serverUrl);
 
     // Remove push disabled acknowledgment (non-critical)
     if (removeServer) {

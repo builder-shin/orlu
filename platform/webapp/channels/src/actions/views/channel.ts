@@ -59,7 +59,6 @@ import LocalStorageStore from 'stores/local_storage_store';
 import {getHistory} from 'utils/browser_history';
 import {isArchivedChannel} from 'utils/channel_utils';
 import {Constants, ActionTypes, EventTypes, PostRequestTypes} from 'utils/constants';
-import {stopTryNotificationRing} from 'utils/notification_sounds';
 import {isChannelPopoutWindow} from 'utils/popouts/popout_windows';
 
 import type {ActionFuncAsync, ThunkActionFunc} from 'types/store';
@@ -557,9 +556,6 @@ export function deleteChannel(channelId: string): ActionFuncAsync<boolean> {
         if (selectedPostId && !selectedPost.exists) {
             dispatch(closeRightHandSide());
         }
-
-        // Stop notification sounds
-        stopTryNotificationRing();
 
         return {data: true};
     };

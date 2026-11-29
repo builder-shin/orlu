@@ -17,7 +17,6 @@ import PostListRow from 'components/post_view/post_list_row';
 import ScrollToBottomArrows from 'components/post_view/scroll_to_bottom_arrows';
 import ToastWrapper from 'components/toast_wrapper';
 
-import Pluggable from 'plugins/pluggable';
 import Constants, {PostListRowListIds, EventTypes, PostRequestTypes} from 'utils/constants';
 import DelayedAction from 'utils/delayed_action';
 import {isChannelPopoutWindow} from 'utils/popouts/popout_windows';
@@ -353,7 +352,6 @@ export default class PostList extends React.PureComponent<Props, State> {
                     isLastPost={isLastPost}
                     loadingNewerPosts={this.props.loadingNewerPosts}
                     loadingOlderPosts={this.props.loadingOlderPosts}
-                    channelId={this.props.channelId}
                     isChannelAutotranslated={this.props.isChannelAutotranslated}
                 />
             </div>
@@ -692,8 +690,6 @@ export default class PostList extends React.PureComponent<Props, State> {
                                 {({height, width}) => (
                                     <>
                                         <div>
-                                            <Pluggable pluggableName='ChannelToast'/>
-
                                             {this.renderToasts(width)}
                                         </div>
 

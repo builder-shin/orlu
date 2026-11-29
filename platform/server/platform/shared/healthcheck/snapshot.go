@@ -17,7 +17,6 @@ type Snapshot struct {
 	License *model.License
 	Stats   *model.SupportPacketStats
 	Jobs    *model.SupportPacketJobList
-	Plugins *model.SupportPacketPluginList
 
 	nodes []*NodeSnapshot
 

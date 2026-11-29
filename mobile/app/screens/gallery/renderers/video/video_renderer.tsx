@@ -9,10 +9,9 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import Video, {SelectedTrackType, type OnPlaybackStateChangedData, type ReactVideoPoster, type ReactVideoSource, type VideoRef} from 'react-native-video';
+import Video, {type OnPlaybackStateChangedData, type ReactVideoPoster, type ReactVideoSource, type VideoRef} from 'react-native-video';
 
 import {updateLocalFilePath} from '@actions/local/file';
-import {getTranscriptionUri, hasCaptions} from '@calls/utils';
 import {Events} from '@constants';
 import {ANDROID_VIDEO_INSET, GALLERY_FOOTER_HEIGHT, VIDEO_INSET} from '@constants/gallery';
 import {useServerUrl} from '@context/server';
@@ -51,7 +50,6 @@ const VideoRenderer = ({canDownloadFiles, enableSecureFilePreview, height, index
     const {bottom} = useSafeAreaInsets();
     const serverUrl = useServerUrl();
     const videoRef = useRef<VideoRef | undefined>(undefined);
-    const [captionsEnabled, setCaptionsEnabled] = useState(true);
     const [paused, setPaused] = useState(!(initialIndex === index));
     const [videoReady, setVideoReady] = useState(false);
     const [videoUri, setVideoUri] = useState(item.uri);
@@ -72,8 +70,7 @@ const VideoRenderer = ({canDownloadFiles, enableSecureFilePreview, height, index
 
     const headerAndFooterHiddenValue = useStateFromSharedValue(headerAndFooterHidden, false);
 
-    const {tracks, selected} = useMemo(() => getTranscriptionUri(serverUrl, item.postProps), [serverUrl, item.postProps]);
-    const source: ReactVideoSource = useMemo(() => ({uri: videoUri, textTracks: tracks}), [videoUri, tracks]);
+    const source: ReactVideoSource = useMemo(() => ({uri: videoUri}), [videoUri]);
     const poster: ReactVideoPoster = useMemo(() => ({
         source: {uri: item.posterUri},
         resizeMode: 'contain',
@@ -94,7 +91,6 @@ const VideoRenderer = ({canDownloadFiles, enableSecureFilePreview, height, index
         }
         return 30;
     }, [duration]);
-    const videoHasCaptions = useMemo(() => hasCaptions(item.postProps), [item.postProps]);
 
     const onDownloadSuccess = useCallback((path: string) => {
         setVideoUri(path);
@@ -176,10 +172,6 @@ const VideoRenderer = ({canDownloadFiles, enableSecureFilePreview, height, index
         StatusBar.setHidden(!headerAndFooterHiddenValue, 'slide');
     }, [headerAndFooterHiddenValue, hideHeaderAndFooter]);
 
-    const onCaptionsPress = useCallback(() => {
-        setCaptionsEnabled((prev) => !prev);
-    }, []);
-
     const setGalleryAction = useCallback((action: GalleryAction) => {
         DeviceEventEmitter.emit(Events.GALLERY_ACTIONS, action);
         if (action === 'none') {
@@ -193,14 +185,6 @@ const VideoRenderer = ({canDownloadFiles, enableSecureFilePreview, height, index
             height: '100%',
         };
     }, [dimensionsStyle]);
-
-    const subtitleStyle = useMemo(() => ({
-        subtitlesFollowVideo: true,
-        fontSize: width > height ? 14 : 12,
-        paddingBottom: ANDROID_VIDEO_INSET + (width > height ? VIDEO_INSET : 0),
-        paddingRight: 4,
-        paddingLeft: 4,
-    }), [width, height]);
 
     useEffect(() => {
         if (initialIndex === index && videoReady) {
@@ -262,8 +246,6 @@ const VideoRenderer = ({canDownloadFiles, enableSecureFilePreview, height, index
                     onReadyForDisplay={onReadyForDisplay}
                     onEnd={onEnd}
                     resizeMode='none'
-                    selectedTextTrack={captionsEnabled ? selected : {type: SelectedTrackType.DISABLED, value: ''}}
-                    subtitleStyle={subtitleStyle}
                     playWhenInactive={true}
                 />
                 <VideoControls
@@ -280,9 +262,6 @@ const VideoRenderer = ({canDownloadFiles, enableSecureFilePreview, height, index
                     onForward={onForward}
                     onSpeedChange={onRateChange}
                     onFullscreen={onFullscreenToggle}
-                    onCaptionsToggle={onCaptionsPress}
-                    hasCaptions={videoHasCaptions}
-                    captionsEnabled={selected.type !== SelectedTrackType.DISABLED && captionsEnabled}
                     seekSeconds={seekSeconds}
                     setShowCustomControls={setShowCustomControls}
                 />

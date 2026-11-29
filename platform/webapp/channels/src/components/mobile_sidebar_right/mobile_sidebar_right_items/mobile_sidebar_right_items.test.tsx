@@ -28,7 +28,6 @@ describe('MobileSidebarRightItems', () => {
         helpLink: undefined,
         reportAProblemLink: '',
         moreTeamsToJoin: false,
-        pluginMenuItems: [],
         isMentionSearch: false,
         usageDeltaTeams: 0,
         siteName: 'site-name',
@@ -135,26 +134,6 @@ describe('MobileSidebarRightItems', () => {
     test('should show create team option with proper permissions', () => {
         renderWithContext(<MobileSidebarRightItems {...defaultProps}/>, defaultState);
         expect(screen.getByText('Create a Team')).toBeInTheDocument();
-    });
-
-    test('should show plugins when provided', () => {
-        const pluginMenuItems = [
-            {
-                id: 'plugin-1',
-                pluginId: 'plugin-1',
-                mobileIcon: <i className='fa fa-anchor'/>,
-                action: jest.fn(),
-                text: 'Plugin Item 1',
-            },
-        ];
-        renderWithContext(
-            <MobileSidebarRightItems
-                {...defaultProps}
-                pluginMenuItems={pluginMenuItems}
-            />,
-            defaultState,
-        );
-        expect(screen.getByText('Plugin Item 1')).toBeInTheDocument();
     });
 
     test('should show help link when provided', () => {

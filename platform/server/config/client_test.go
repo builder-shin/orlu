@@ -118,34 +118,6 @@ func TestGetClientConfig(t *testing.T) {
 			nil,
 		},
 		{
-			"default marketplace",
-			&model.Config{
-				PluginSettings: model.PluginSettings{
-					MarketplaceURL: model.NewPointer(model.PluginSettingsDefaultMarketplaceURL),
-				},
-			},
-			"tag1",
-			nil,
-			map[string]string{
-				"IsDefaultMarketplace": "true",
-			},
-			nil,
-		},
-		{
-			"non-default marketplace",
-			&model.Config{
-				PluginSettings: model.PluginSettings{
-					MarketplaceURL: new("http://example.com"),
-				},
-			},
-			"tag1",
-			nil,
-			map[string]string{
-				"IsDefaultMarketplace": "false",
-			},
-			nil,
-		},
-		{
 			"enable ShowFullName prop",
 			&model.Config{
 				PrivacySettings: model.PrivacySettings{

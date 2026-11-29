@@ -77,11 +77,11 @@ describe('SnackBarStore', () => {
 
     it('should replace existing snackbar with new one', () => {
         const firstConfig: ShowSnackBarArgs = {
-            barType: 'AGENT_TOOL_APPROVAL_ERROR',
+            barType: 'INFO_COPIED',
         };
 
         const secondConfig: ShowSnackBarArgs = {
-            barType: 'AGENT_STOP_ERROR',
+            barType: 'LINK_COPIED',
         };
 
         SnackBarStore.show(firstConfig);

@@ -14,8 +14,6 @@ import {
     isCollapsedThreadsEnabledForUser,
 } from 'mattermost-redux/selectors/entities/preferences';
 
-import {isCallsEnabled, isCallsRingingEnabledOnServer} from 'selectors/calls';
-
 import {isEnterpriseOrCloudOrSKUStarterFree} from 'utils/license_utils';
 
 import type {GlobalState} from 'types/store';
@@ -48,7 +46,6 @@ const mapStateToProps = (state: GlobalState, props: OwnProps) => {
         sendPushNotifications,
         enableAutoResponder,
         isCollapsedThreadsEnabled: props.adminMode && props.userPreferences ? isCollapsedThreadsEnabledForUser(state, props.userPreferences) : isCollapsedThreadsEnabled(state),
-        isCallsRingingEnabled: isCallsEnabled(state, '0.17.0') && isCallsRingingEnabledOnServer(state),
         isEnterpriseOrCloudOrSKUStarterFree: isEnterpriseOrCloudOrSKUStarterFree(license, subscriptionProduct, isEnterpriseReady),
         isEnterpriseReady,
     };

@@ -8,8 +8,6 @@ import {FormattedMessage} from 'react-intl';
 import {PhoneIcon} from '@mattermost/compass-icons/components';
 import {WithTooltip} from '@mattermost/shared/components/tooltip';
 
-import PluginLinkTooltip from 'components/plugin_link_tooltip';
-
 import './markdown_phone_link.scss';
 
 const TEL_PREFIX = 'tel:';
@@ -21,7 +19,6 @@ type Props = {
     title?: string;
     target?: string;
     rel?: string;
-    hasPluginTooltips?: boolean;
 };
 
 export default function MarkdownPhoneLink(props: Props) {
@@ -42,15 +39,6 @@ export default function MarkdownPhoneLink(props: Props) {
             <span>{stripTelPrefixFromAutolink(props.href, props.children)}</span>
         </>
     );
-
-    // PluginLinkTooltip renders its own anchor, so it replaces ours instead of wrapping it.
-    if (props.hasPluginTooltips) {
-        return (
-            <PluginLinkTooltip nodeAttributes={anchorProps}>
-                {content}
-            </PluginLinkTooltip>
-        );
-    }
 
     return (
         <WithTooltip

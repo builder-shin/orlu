@@ -1,7 +1,6 @@
 // Copyright (c) 2016-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import CallsWidgetWindow from 'app/callsWidgetWindow';
 import MainWindow from 'app/mainWindow/mainWindow';
 import TabManager from 'app/tabs/tabManager';
 import WebContentsManager from 'app/views/webContentsManager';
@@ -16,13 +15,6 @@ import createViewMenu from './view';
 
 jest.mock('main/i18nManager', () => ({
     localizeMessage: jest.fn(),
-}));
-
-jest.mock('app/callsWidgetWindow', () => ({
-    isOpen: jest.fn(),
-    isPopoutOpen: jest.fn(),
-    openDevTools: jest.fn(),
-    openPopoutDevTools: jest.fn(),
 }));
 
 jest.mock('app/mainWindow/mainWindow', () => ({
@@ -83,8 +75,6 @@ describe('app/menus/appMenu/view', () => {
         ServerManager.getServer.mockReturnValue(mockServer);
         WebContentsManager.getFocusedView.mockReturnValue(mockView);
         TabManager.getCurrentActiveTabView.mockReturnValue(mockView);
-        CallsWidgetWindow.isOpen.mockReturnValue(false);
-        CallsWidgetWindow.isPopoutOpen.mockReturnValue(false);
         DeveloperMode.enabled.mockReturnValue(false);
         downloadsManager.hasDownloads.mockReturnValue(false);
     });
@@ -115,64 +105,6 @@ describe('app/menus/appMenu/view', () => {
             expect(devToolsSubMenu.submenu.length).toBe(2);
             expect(devToolsSubMenu.submenu[0].label).toBe('Developer Tools for Main Window');
             expect(devToolsSubMenu.submenu[1].label).toBe('Developer Tools for Current Tab');
-        });
-
-        it('should not show menu item if widget window is not open', () => {
-            localizeMessage.mockImplementation((id) => {
-                if (id === 'main.menus.app.view.devToolsCurrentCallWidget') {
-                    return 'Developer Tools for Call Widget';
-                }
-                return id;
-            });
-
-            CallsWidgetWindow.isOpen.mockReturnValue(false);
-            const menu = createViewMenu();
-            const devToolsSubMenu = menu.submenu.find((item) => item.label === 'main.menus.app.view.devToolsSubMenu');
-            expect(devToolsSubMenu).not.toBe(undefined);
-
-            const menuItem = devToolsSubMenu.submenu.find((item) => item.label === 'main.menus.app.view.devToolsCurrentCallWidget');
-            expect(menuItem).toBe(undefined);
-        });
-
-        it('should show menu item if widget window is open', () => {
-            localizeMessage.mockImplementation((id) => {
-                if (id === 'main.menus.app.view.devToolsSubMenu') {
-                    return 'Developer Tools';
-                }
-                if (id === 'main.menus.app.view.devToolsCurrentCallWidget') {
-                    return 'Developer Tools for Call Widget';
-                }
-                return id;
-            });
-
-            CallsWidgetWindow.isOpen.mockReturnValue(true);
-            const menu = createViewMenu();
-            const devToolsSubMenu = menu.submenu.find((item) => item.label === 'Developer Tools');
-            expect(devToolsSubMenu).not.toBe(undefined);
-
-            const menuItem = devToolsSubMenu.submenu.find((item) => item.label === 'Developer Tools for Call Widget');
-            expect(menuItem).not.toBe(undefined);
-        });
-
-        it('should show additional menu item if widget popout is open', () => {
-            localizeMessage.mockImplementation((id) => {
-                if (id === 'main.menus.app.view.devToolsSubMenu') {
-                    return 'Developer Tools';
-                }
-                if (id === 'main.menus.app.view.devToolsCurrentCallWidgetPopout') {
-                    return 'Developer Tools for Call Widget Popout';
-                }
-                return id;
-            });
-
-            CallsWidgetWindow.isOpen.mockReturnValue(true);
-            CallsWidgetWindow.isPopoutOpen.mockReturnValue(true);
-            const menu = createViewMenu();
-            const devToolsSubMenu = menu.submenu.find((item) => item.label === 'Developer Tools');
-            expect(devToolsSubMenu).not.toBe(undefined);
-
-            const menuItem = devToolsSubMenu.submenu.find((item) => item.label === 'Developer Tools for Call Widget Popout');
-            expect(menuItem).not.toBe(undefined);
         });
 
         it('should call MainWindow.get().webContents.openDevTools when main window dev tools is clicked', () => {
@@ -222,47 +154,6 @@ describe('app/menus/appMenu/view', () => {
             const currentTabDevTools = devToolsSubMenu.submenu.find((item) => item.label === 'Developer Tools for Current Tab');
             currentTabDevTools.click();
             expect(mockView.openDevTools).toHaveBeenCalled();
-        });
-
-        it('should call CallsWidgetWindow.openDevTools when call widget dev tools is clicked', () => {
-            CallsWidgetWindow.isOpen.mockReturnValue(true);
-
-            localizeMessage.mockImplementation((id) => {
-                if (id === 'main.menus.app.view.devToolsSubMenu') {
-                    return 'Developer Tools';
-                }
-                if (id === 'main.menus.app.view.devToolsCurrentCallWidget') {
-                    return 'Developer Tools for Call Widget';
-                }
-                return id;
-            });
-
-            const menu = createViewMenu();
-            const devToolsSubMenu = menu.submenu.find((item) => item.label === 'Developer Tools');
-            const callWidgetDevTools = devToolsSubMenu.submenu.find((item) => item.label === 'Developer Tools for Call Widget');
-            callWidgetDevTools.click();
-            expect(CallsWidgetWindow.openDevTools).toHaveBeenCalled();
-        });
-
-        it('should call CallsWidgetWindow.openPopoutDevTools when call widget popout dev tools is clicked', () => {
-            CallsWidgetWindow.isOpen.mockReturnValue(true);
-            CallsWidgetWindow.isPopoutOpen.mockReturnValue(true);
-
-            localizeMessage.mockImplementation((id) => {
-                if (id === 'main.menus.app.view.devToolsSubMenu') {
-                    return 'Developer Tools';
-                }
-                if (id === 'main.menus.app.view.devToolsCurrentCallWidgetPopout') {
-                    return 'Developer Tools for Call Widget Popout';
-                }
-                return id;
-            });
-
-            const menu = createViewMenu();
-            const devToolsSubMenu = menu.submenu.find((item) => item.label === 'Developer Tools');
-            const callWidgetPopoutDevTools = devToolsSubMenu.submenu.find((item) => item.label === 'Developer Tools for Call Widget Popout');
-            callWidgetPopoutDevTools.click();
-            expect(CallsWidgetWindow.openPopoutDevTools).toHaveBeenCalled();
         });
 
         it('should reload view with currentURL when reload menu item is clicked', () => {

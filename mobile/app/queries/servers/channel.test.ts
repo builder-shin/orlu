@@ -351,7 +351,7 @@ describe('prepareDeleteChannel', () => {
     });
 
     it('should prepare models for deletion', async () => {
-        const unsetSpy = jest.spyOn(EphemeralStore, 'unsetChannelPlaybooksSynced');
+        const unsetSpy = jest.spyOn(EphemeralStore, 'unsetChannelAttributeValuesSynced');
 
         const membershipModel = TestHelper.fakeMyChannelModel({prepareDestroyPermanently: jest.fn().mockReturnValue({id: 'membership'})});
         const infoModel = TestHelper.fakeChannelInfoModel({prepareDestroyPermanently: jest.fn().mockReturnValue({id: 'info'})});
@@ -367,16 +367,6 @@ describe('prepareDeleteChannel', () => {
         const bookmarkModels = [
             TestHelper.fakeChannelBookmarkModel({id: 'bookmark1', prepareDestroyPermanently: jest.fn().mockReturnValue({id: 'bookmark'})}),
         ];
-        const playbookRunModels = [
-            TestHelper.fakePlaybookRunModel({
-                id: 'playbookRun',
-                prepareDestroyWithRelations: jest.fn().mockResolvedValue([
-                    TestHelper.fakePlaybookRunModel({
-                        id: 'playbookRun',
-                    }),
-                ]),
-            }),
-        ];
 
         jest.mocked(channel.membership.fetch).mockResolvedValue(membershipModel);
         jest.mocked(channel.info.fetch).mockResolvedValue(infoModel);
@@ -386,7 +376,6 @@ describe('prepareDeleteChannel', () => {
         jest.mocked(channel.postsInChannel.fetch).mockResolvedValue(postsInChannelModels);
         jest.mocked(channel.posts.fetch).mockResolvedValue(postModels);
         jest.mocked(channel.bookmarks.fetch).mockResolvedValue(bookmarkModels);
-        jest.mocked(channel.playbookRuns.fetch).mockResolvedValue(playbookRunModels);
 
         const result = await prepareDeleteChannel(serverUrl, channel);
 
@@ -400,7 +389,6 @@ describe('prepareDeleteChannel', () => {
             {id: 'postsInChannel'},
             {id: 'post'},
             {id: 'bookmark'},
-            expect.objectContaining({id: 'playbookRun'}),
         ]);
         expect(channel.prepareDestroyPermanently).toHaveBeenCalled();
         expect(channel.membership.fetch).toHaveBeenCalled();
@@ -411,10 +399,8 @@ describe('prepareDeleteChannel', () => {
         expect(channel.postsInChannel.fetch).toHaveBeenCalled();
         expect(channel.posts.fetch).toHaveBeenCalled();
         expect(channel.bookmarks.fetch).toHaveBeenCalled();
-        expect(channel.playbookRuns.fetch).toHaveBeenCalled();
-        expect(playbookRunModels[0].prepareDestroyWithRelations).toHaveBeenCalled();
 
-        // Should have cleared the playbooks synced
+        // Should have cleared the attribute values synced
         expect(unsetSpy).toHaveBeenCalledWith(serverUrl, channel.id);
     });
 

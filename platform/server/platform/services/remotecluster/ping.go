@@ -5,7 +5,6 @@ package remotecluster
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"time"
 
@@ -22,7 +21,6 @@ func (rcs *Service) PingNow(rc *model.RemoteCluster) {
 		rcs.server.Log().LogM(mlog.MlvlRemoteClusterServiceWarn, "Remote cluster ping failed",
 			mlog.String("remote", rc.DisplayName),
 			mlog.String("remote_id", rc.RemoteId),
-			mlog.String("plugin_id", rc.PluginID),
 			mlog.Err(pingErr),
 		)
 	}
@@ -117,36 +115,26 @@ func (rcs *Service) pingEmitter(pingChan <-chan *model.RemoteCluster, done <-cha
 	}
 }
 
-var ErrPluginPingFail = errors.New("plugin ping failed")
-
 // pingRemote make a synchronous ping to a remote cluster. Return is error if ping is
 // unsuccessful and nil on success.
 func (rcs *Service) pingRemote(rc *model.RemoteCluster) error {
 	ping := model.RemoteClusterPing{}
 
-	if rc.IsPlugin() {
-		ping.SentAt = model.GetMillis()
-		if ok := rcs.app.OnSharedChannelsPing(rc); !ok {
-			return ErrPluginPingFail
-		}
-		ping.RecvAt = model.GetMillis()
-	} else {
-		frame, err := makePingFrame(rc)
-		if err != nil {
-			return err
-		}
-		url := fmt.Sprintf("%s/%s", rc.SiteURL, PingURL)
+	frame, err := makePingFrame(rc)
+	if err != nil {
+		return err
+	}
+	url := fmt.Sprintf("%s/%s", rc.SiteURL, PingURL)
 
-		resp, err := rcs.sendFrameToRemote(PingTimeout, rc, frame, url)
-		if err != nil {
-			return err
-		}
-		rc.LastPingAt = model.GetMillis()
+	resp, err := rcs.sendFrameToRemote(PingTimeout, rc, frame, url)
+	if err != nil {
+		return err
+	}
+	rc.LastPingAt = model.GetMillis()
 
-		err = json.Unmarshal(resp, &ping)
-		if err != nil {
-			return err
-		}
+	err = json.Unmarshal(resp, &ping)
+	if err != nil {
+		return err
 	}
 
 	if err := rcs.server.GetStore().RemoteCluster().SetLastPingAt(rc.RemoteId); err != nil {
@@ -170,7 +158,6 @@ func (rcs *Service) pingRemote(rc *model.RemoteCluster) error {
 	rcs.server.Log().Log(mlog.LvlRemoteClusterServiceDebug, "Remote cluster ping",
 		mlog.String("remote", rc.DisplayName),
 		mlog.String("remote_id", rc.RemoteId),
-		mlog.String("plugin_id", rc.PluginID),
 		mlog.Int("sent_at", ping.SentAt),
 		mlog.Int("recv_at", ping.RecvAt),
 		mlog.Int("diff", ping.RecvAt-ping.SentAt),

@@ -16,7 +16,7 @@ describe('admin_console/system_role_permissions', () => {
         updatePermissions: jest.fn(),
         permissionsToUpdate: {
             environment: readAccess,
-            plugins: writeAccess,
+            integrations: writeAccess,
             site: writeAccess,
         },
         role: TestHelper.getRoleMock(),
@@ -61,7 +61,7 @@ describe('admin_console/system_role_permissions', () => {
                 {...props}
                 permissionsToUpdate={{
                     environment: writeAccess,
-                    plugins: readAccess,
+                    integrations: readAccess,
                 }}
             />,
         );

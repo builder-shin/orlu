@@ -57,10 +57,6 @@ const messages = defineMessages({
         defaultMessage: 'Push Notifications',
         id: 'notification_settings.mobile',
     },
-    call_notifications: {
-        defaultMessage: 'Call Notifications',
-        id: 'notification_settings.calls',
-    },
     email: {
         defaultMessage: 'Email',
         id: 'notification_settings.email',
@@ -139,12 +135,6 @@ export const NotificationsOptionConfig: Record<string, SettingConfigDetails> = {
         id: messages.push_notifications.id,
         icon: 'cellphone',
         testID: messages.push_notifications.id,
-    },
-    call_notification: {
-        defaultMessage: messages.call_notifications.defaultMessage,
-        id: messages.call_notifications.id,
-        icon: 'phone-in-talk',
-        testID: messages.call_notifications.id,
     },
     email: {
         defaultMessage: messages.email.defaultMessage,

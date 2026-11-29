@@ -7,8 +7,6 @@ import type {CommandArgs} from '@mattermost/types/integrations';
 
 import {IntegrationTypes} from 'mattermost-redux/action_types';
 import {Client4} from 'mattermost-redux/client';
-import {Permissions} from 'mattermost-redux/constants';
-import {AppCallResponseTypes} from 'mattermost-redux/constants/apps';
 import * as Channels from 'mattermost-redux/selectors/entities/channels';
 import * as Teams from 'mattermost-redux/selectors/entities/teams';
 
@@ -29,13 +27,6 @@ const currentTeamId = '321';
 const currentUserId = 'user123';
 const initialState = {
     entities: {
-        admin: {
-            pluginStatuses: {
-                'com.mattermost.apps': {
-                    state: 2,
-                },
-            },
-        },
         posts: {
             posts: {
                 root_id: {id: 'root_id', channel_id: '123'},
@@ -50,15 +41,6 @@ const initialState = {
         preferences: {
             myPreferences: {},
         },
-        roles: {
-            roles: {
-                custom_role: {
-                    permissions: [
-                        Permissions.SYSCONSOLE_WRITE_PLUGINS,
-                    ],
-                },
-            },
-        },
         teams: {
             currentTeamId,
         },
@@ -66,7 +48,6 @@ const initialState = {
             currentUserId,
             profiles: {
                 user123: {
-                    roles: 'custom_role',
                     timezone: {
                         useAutomaticTimezone: true,
                         automaticTimezone: '',
@@ -74,56 +55,6 @@ const initialState = {
                     },
                 },
             },
-        },
-        apps: {
-            main: {
-                bindings: [
-                    {
-                        location: '/command',
-                        bindings: [
-                            {
-                                location: '/command/appid',
-                                app_id: 'appid',
-                                label: 'appid',
-                                bindings: [
-                                    {
-                                        location: '/command/appid/custom',
-                                        app_id: 'appid',
-                                        label: 'custom',
-                                        description: 'Run the command.',
-                                        form: {
-                                            submit: {
-                                                path: 'https://someserver.com/command',
-                                            },
-                                            fields: [
-                                                {
-                                                    name: 'key1',
-                                                    label: 'key1',
-                                                    type: 'text',
-                                                    position: 1,
-                                                },
-                                                {
-                                                    name: 'key2',
-                                                    label: 'key2',
-                                                    type: 'static_select',
-                                                    options: [
-                                                        {
-                                                            label: 'Value 2',
-                                                            value: 'value2',
-                                                        },
-                                                    ],
-                                                },
-                                            ],
-                                        },
-                                    },
-                                ],
-                            },
-                        ],
-                    },
-                ],
-                forms: {},
-            },
-            pluginEnabled: true,
         },
         general: {
             config: {
@@ -309,141 +240,6 @@ describe('executeCommand', () => {
             const result = await store.dispatch(executeCommand('/leave', {} as CommandArgs));
             expect(store.getActions()[0].data).toEqual([{category: 'group_channel_show', name: 'channelId', user_id: 'user123', value: 'false'}]);
 
-            expect(result.data).toBeDefined();
-        });
-    });
-
-    describe('marketplace command', () => {
-        test('it is a local command, it should not call the server', async () => {
-            const state = {
-                ...initialState,
-                entities: {
-                    ...initialState.entities,
-                    general: {
-                        ...initialState.entities.general,
-                        config: {
-                            ...initialState.entities.general.config,
-                            EnableMarketplace: 'true',
-                            PluginsEnabled: 'true',
-                        },
-                    },
-                },
-            };
-
-            store = await mockStore(state);
-
-            Client4.executeCommand = jest.fn().mockResolvedValue({});
-            const result = await store.dispatch(executeCommand('/marketplace', [] as unknown as CommandArgs));
-
-            // Make sure the server was not called
-            expect(Client4.executeCommand).not.toHaveBeenCalled();
-
-            // Make sure we opened the modal
-            const actionDispatch = store.getActions()[0];
-            expect(actionDispatch).toMatchObject({
-                type: ActionTypes.MODAL_OPEN,
-                modalId: ModalIdentifiers.PLUGIN_MARKETPLACE,
-            });
-            expect(result.data).toBeDefined();
-        });
-
-        test('should show error when marketpace is not enabled', async () => {
-            const state = {
-                ...initialState,
-                entities: {
-                    ...initialState.entities,
-                    general: {
-                        ...initialState.entities.general,
-                        config: {
-                            ...initialState.entities.general.config,
-                            EnableMarketplace: 'false',
-                            PluginsEnabled: 'false',
-                        },
-                    },
-                },
-            };
-
-            store = await mockStore(state);
-            const res = await store.dispatch(executeCommand('/marketplace', [] as unknown as CommandArgs));
-            expect(res.error).not.toBeUndefined();
-        });
-
-        test('should show error when user does not have permission', async () => {
-            const state = {
-                ...initialState,
-                entities: {
-                    ...initialState.entities,
-                    general: {
-                        ...initialState.entities.general,
-                        config: {
-                            ...initialState.entities.general.config,
-                            EnableMarketplace: 'true',
-                            PluginsEnabled: 'true',
-                        },
-                    },
-                    roles: {
-                        ...initialState.entities.roles,
-                        roles: {
-                            ...initialState.entities.roles.roles,
-                            custom_role: {
-                                permissions: [],
-                            },
-                        },
-                    },
-                },
-            };
-
-            store = await mockStore(state);
-            const res = await store.dispatch(executeCommand('/marketplace', [] as unknown as CommandArgs));
-            expect(res.error).not.toBeUndefined();
-        });
-    });
-
-    describe('app command', () => {
-        test('should call executeAppCall', async () => {
-            const state = {
-                ...initialState,
-                entities: {
-                    ...initialState.entities,
-                    general: {
-                        ...initialState.entities.general,
-                        config: {
-                            ...initialState.entities.general.config,
-                            FeatureFlagAppsEnabled: 'true',
-                        },
-                    },
-                },
-            };
-            store = await mockStore(state);
-            const f = Client4.executeAppCall;
-            const mocked = jest.fn().mockResolvedValue(Promise.resolve({
-                type: AppCallResponseTypes.OK,
-                markdown: 'Success',
-            }));
-            Client4.executeAppCall = mocked;
-
-            const result = await store.dispatch(executeCommand('/appid custom value1 --key2 value2', {channel_id: '123'}));
-            Client4.executeAppCall = f;
-
-            expect(mocked).toHaveBeenCalledWith({
-                context: {
-                    app_id: 'appid',
-                    channel_id: '123',
-                    location: '/command/appid/custom',
-                    root_id: '',
-                    team_id: '456',
-                    track_as_submit: true,
-                },
-                raw_command: '/appid custom value1 --key2 value2',
-                path: 'https://someserver.com/command',
-                values: {
-                    key1: 'value1',
-                    key2: {label: 'Value 2', value: 'value2'},
-                },
-                expand: {},
-                query: undefined,
-                selected_field: undefined,
-            }, true);
             expect(result.data).toBeDefined();
         });
     });

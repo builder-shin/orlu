@@ -5,7 +5,6 @@ package app
 
 import (
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/request"
 	"github.com/mattermost/mattermost/server/v8/channels/store/sqlstore"
 )
@@ -36,16 +35,4 @@ func requestContextWithCallerIDAndOptions(rctx request.CTX, callerID string, opt
 	ctx := model.WithCallerID(rctx.Context(), callerID)
 	ctx = model.WithPropertyRequestOptions(ctx, options)
 	return rctx.WithContext(ctx)
-}
-
-func pluginContext(rctx request.CTX) *plugin.Context {
-	context := &plugin.Context{
-		RequestId:      rctx.RequestId(),
-		SessionId:      rctx.Session().Id,
-		IPAddress:      rctx.IPAddress(),
-		AcceptLanguage: rctx.AcceptLanguage(),
-		UserAgent:      rctx.UserAgent(),
-		ConnectionId:   rctx.ConnectionId(),
-	}
-	return context
 }

@@ -112,7 +112,6 @@ function makeMapStateToProps() {
 
         return {
             channelIsArchived: isArchivedChannel(channel),
-            components: state.plugins.components,
             postEditTimeLimit: config.PostEditTimeLimit,
             isLicensed: license.IsLicensed === 'true',
             teamId: getCurrentTeamId(state),

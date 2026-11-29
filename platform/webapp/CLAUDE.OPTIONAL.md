@@ -96,7 +96,7 @@ import Client4 from '../platform/client/src/client4.ts';
 ## Nested CLAUDE Files
 
 - Channels workspace: `channels/CLAUDE.md`, `channels/src/CLAUDE.md`.
-- Channels source subfolders: `components/`, `actions/`, `selectors/`, `reducers/`, `store/`, `sass/`, `i18n/`, `tests/`, `utils/`, `types/`, `plugins/`, `packages/mattermost-redux/`.
+- Channels source subfolders: `components/`, `actions/`, `selectors/`, `reducers/`, `store/`, `sass/`, `i18n/`, `tests/`, `utils/`, `types/`, `packages/mattermost-redux/`.
 - Platform packages: `platform/CLAUDE.md`, plus `platform/client/`, `platform/components/`, `platform/shared/`, `platform/types/`.
 - Tooling: `scripts/CLAUDE.md`.
 

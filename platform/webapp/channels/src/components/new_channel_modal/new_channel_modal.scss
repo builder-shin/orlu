@@ -200,22 +200,6 @@
     }
 }
 
-#new-channel-with-board-tooltip {
-    span {
-        display: block;
-        width: 100%;
-        text-align: left !important;
-    }
-
-    .title {
-        font-weight: 800;
-    }
-
-    .description {
-        font-weight: 500;
-    }
-}
-
 @media screen and (max-width: 640px) {
     .app__body {
         &.announcement-bar--fixed {

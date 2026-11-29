@@ -16,7 +16,6 @@ import (
 	"github.com/mattermost/mattermost/server/v8/platform/services/sharedchannel"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
@@ -360,14 +359,6 @@ func (a *App) CreateChannel(rctx request.CTX, channel *model.Channel, addMember 
 		return sc, nil
 	}
 
-	a.Srv().Go(func() {
-		pluginContext := pluginContext(rctx)
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.ChannelHasBeenCreated(pluginContext, sc)
-			return true
-		}, plugin.ChannelHasBeenCreatedID)
-	})
-
 	return sc, nil
 }
 
@@ -664,14 +655,6 @@ func (a *App) getOrCreateDirectChannelWithUser(rctx request.CTX, user, otherUser
 func (a *App) handleCreationEvent(rctx request.CTX, userID, otherUserID string, channel *model.Channel) {
 	a.Srv().Platform().InvalidateChannelCacheForUser(userID)
 	a.Srv().Platform().InvalidateChannelCacheForUser(otherUserID)
-
-	a.Srv().Go(func() {
-		pluginContext := pluginContext(rctx)
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.ChannelHasBeenCreated(pluginContext, channel)
-			return true
-		}, plugin.ChannelHasBeenCreatedID)
-	})
 
 	message := model.NewWebSocketEvent(model.WebsocketEventDirectAdded, "", channel.Id, "", nil, "")
 	message.Add("creator_id", userID)
@@ -993,14 +976,6 @@ func (a *App) createGroupChannel(rctx request.CTX, userIDs []string, creatorID s
 		}
 	}
 
-	a.Srv().Go(func() {
-		pluginContext := pluginContext(rctx)
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.ChannelHasBeenCreated(pluginContext, channel)
-			return true
-		}, plugin.ChannelHasBeenCreatedID)
-	})
-
 	return channel, nil
 }
 
@@ -1092,12 +1067,6 @@ func (a *App) UpdateChannel(rctx request.CTX, channel *model.Channel) (*model.Ch
 					"api.channel.update_channel.policy_enforced_type_conversion.app_error",
 					nil, "channel has an active ABAC policy; remove the policy before converting between public and private", http.StatusBadRequest)
 			}
-		}
-
-		var channelErr *model.AppError
-		channel, channelErr = a.runGuardedChannelWillBeUpdated(rctx, channel, oldChannel)
-		if channelErr != nil {
-			return nil, channelErr
 		}
 	}
 
@@ -1277,13 +1246,6 @@ func (a *App) postChannelPrivacyMessage(rctx request.CTX, user *model.User, chan
 func (a *App) RestoreChannel(rctx request.CTX, channel *model.Channel, userID string) (*model.Channel, *model.AppError) {
 	if channel.DeleteAt == 0 {
 		return nil, model.NewAppError("restoreChannel", "api.channel.restore_channel.restored.app_error", nil, "", http.StatusBadRequest)
-	}
-
-	// Space backing channels are internal; plugin ChannelWillBeRestored hooks are skipped.
-	if !channel.IsSpace() {
-		if appErr := a.runGuardedChannelWillBeRestored(rctx, channel); appErr != nil {
-			return nil, appErr
-		}
 	}
 
 	if err := a.Srv().Store().Channel().Restore(channel.Id, model.GetMillis()); err != nil {
@@ -2038,21 +2000,6 @@ func (a *App) DeleteChannel(rctx request.CTX, channel *model.Channel, userID str
 		return err
 	}
 
-	// Space backing channels are internal; plugin ChannelWillBeArchived hooks are skipped.
-	if !channel.IsSpace() {
-		var archiveRejectionReason string
-		pluginContext := pluginContext(rctx)
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			archiveRejectionReason = hooks.ChannelWillBeArchived(pluginContext, channel)
-			return archiveRejectionReason == ""
-		}, plugin.ChannelWillBeArchivedID)
-
-		if archiveRejectionReason != "" {
-			return model.NewAppError("DeleteChannel", "app.channel.delete_channel.rejected_by_plugin",
-				map[string]any{"Reason": archiveRejectionReason}, "", http.StatusBadRequest)
-		}
-	}
-
 	deleteAt := model.GetMillis()
 
 	if err := a.Srv().Store().Channel().Delete(channel.Id, deleteAt); err != nil {
@@ -2212,14 +2159,6 @@ func (a *App) addUserToChannel(rctx request.CTX, user *model.User, channel *mode
 		}
 	}
 
-	var channelMemberErr *model.AppError
-	if !channel.IsSpace() {
-		newMember, channelMemberErr = a.runGuardedChannelMemberWillBeAdded(rctx, channel.Id, newMember)
-		if channelMemberErr != nil {
-			return nil, channelMemberErr
-		}
-	}
-
 	newMember, nErr = a.Srv().Store().Channel().SaveMember(rctx, newMember)
 	if nErr != nil {
 		return nil, model.NewAppError("AddUserToChannel", "api.channel.add_user.to.channel.failed.app_error", nil,
@@ -2335,14 +2274,6 @@ func (a *App) AddChannelMember(rctx request.CTX, userID string, channel *model.C
 	if channel.IsSpace() {
 		return cm, nil
 	}
-
-	a.Srv().Go(func() {
-		pluginContext := pluginContext(rctx)
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.UserHasJoinedChannel(pluginContext, cm, userRequestor)
-			return true
-		}, plugin.UserHasJoinedChannelID)
-	})
 
 	if opts.UserRequestorID == "" || userID == opts.UserRequestorID {
 		if err := a.postJoinChannelMessage(rctx, user, channel); err != nil {
@@ -3051,18 +2982,9 @@ func (a *App) JoinChannel(rctx request.CTX, channel *model.Channel, userID strin
 		return model.NewAppError("JoinChannel", "api.channel.join_channel.permissions.app_error", nil, "", http.StatusBadRequest)
 	}
 
-	cm, err := a.AddUserToChannel(rctx, user, channel, false)
-	if err != nil {
+	if _, err := a.AddUserToChannel(rctx, user, channel, false); err != nil {
 		return err
 	}
-
-	a.Srv().Go(func() {
-		pluginContext := pluginContext(rctx)
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.UserHasJoinedChannel(pluginContext, cm, nil)
-			return true
-		}, plugin.UserHasJoinedChannelID)
-	})
 
 	if err := a.postJoinChannelMessage(rctx, user, channel); err != nil {
 		return err
@@ -3323,8 +3245,7 @@ func (a *App) removeUserFromChannel(rctx request.CTX, userIDToRemove string, rem
 		}
 	}
 
-	cm, err := a.GetChannelMember(rctx, channel.Id, userIDToRemove)
-	if err != nil {
+	if _, err := a.GetChannelMember(rctx, channel.Id, userIDToRemove); err != nil {
 		return err
 	}
 
@@ -3369,23 +3290,10 @@ func (a *App) removeUserFromChannel(rctx request.CTX, userIDToRemove string, rem
 	a.Srv().Store().AutoTranslation().InvalidateUserAutoTranslation(userIDToRemove, channel.Id)
 	a.Srv().Store().AutoTranslation().InvalidateUserLocaleCache(userIDToRemove)
 
-	// Space backing channels are internal: skip the user_removed chat events and plugin hook.
+	// Space backing channels are internal: skip the user_removed chat events.
 	if channel.IsSpace() {
 		return nil
 	}
-
-	var actorUser *model.User
-	if removerUserId != "" {
-		actorUser, _ = a.GetUser(rctx, removerUserId)
-	}
-
-	a.Srv().Go(func() {
-		pluginContext := pluginContext(rctx)
-		a.ch.RunMultiHook(func(hooks plugin.Hooks, _ *model.Manifest) bool {
-			hooks.UserHasLeftChannel(pluginContext, cm, actorUser)
-			return true
-		}, plugin.UserHasLeftChannelID)
-	})
 
 	message := model.NewWebSocketEvent(model.WebsocketEventUserRemoved, "", channel.Id, "", nil, "")
 	message.Add("user_id", userIDToRemove)

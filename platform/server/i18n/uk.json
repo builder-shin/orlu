@@ -1224,18 +1224,6 @@
     "translation": "Вихідні веб-хуки відключені системним адміністратором."
   },
   {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "Масив файлів порожній у запиті multipart/form."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Не вдалося відкрити файл у запиті multipart/form."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Відсутній файл у запиті multipart/form."
-  },
-  {
     "id": "api.post.check_for_out_of_channel_mentions.message.multiple",
     "translation": "@{{.Usernames}} та @{{.LastUsername}} не були сповіщені про цю згадку, оскільки їх немає в каналі."
   },
@@ -1370,10 +1358,6 @@
   {
     "id": "api.reaction.save_reaction.user_id.app_error",
     "translation": "Ви не можете зберегти реакцію для іншого користувача."
-  },
-  {
-    "id": "api.restricted_system_admin",
-    "translation": "Ця дія заборонена системним адміністраторам з обмеженими правами."
   },
   {
     "id": "api.roles.patch_roles.license.error",
@@ -2668,78 +2652,6 @@
     "translation": "[{{ .SiteName }}] Сповіщення в {{ .TeamName}} від {{.Day}} {{.Month}} {{.Year}}"
   },
   {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "Конфігурацію плагіна у вашому файлі config.json необхідно оновлювати вручну при використанні ReadOnlyConfig з увімкненою кластеризацією."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Помилка збереження стану плагіна у конфігурації."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Не вдалося деактивувати плагін."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Плагіни були вимкнені. Будь ласка, перевірте свої логи для деталей."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Виникла помилка під час розпакування комплекту плагінів."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Виникла помилка файлової системи."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Не вдається отримати статуси плагінів від кластера."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Не вдалося отримати активні плагіни."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Не вдалося отримати статуси плагінів."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Не вдалося встановити плагін."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Не вдалося встановити плагін. Плагін з таким самим ідентифікатором вже встановлено."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Не вдалося встановити плагін. Плагін з таким самим ідентифікатором вже встановлено і його не вдалося видалити."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "Ідентифікатор плагіна має містити щонайменше {{.Min}} символів, щонайбільше {{.Max}} символів і відповідати {{.Regex}}."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Не вдалося знайти маніфест для витягнутого плагіна."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Не вдалося перемістити плагін з тимчасового каталогу до кінцевого місця призначення. Можливо, інший плагін використовує той самий каталог."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Плагін не встановлено."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Не вдалося видалити плагін."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Плагіни та/або завантаження плагінів вимкнено."
-  },
-  {
     "id": "app.role.check_roles_exist.role_not_found",
     "translation": "Надана роль не існує"
   },
@@ -3952,18 +3864,6 @@
     "translation": "Невірне ім'я користувача."
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "При спробі виконати цю команду сталася помилка."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Неправильний ключ, повинен мати довжину більше {{.Min}} і не менше {{.Max}} символів."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Неправильний ідентифікатор плагіна, повинен бути довшим за {{.Min}} і не більше {{.Max}} символів."
-  },
-  {
     "id": "model.post.is_valid.channel_id.app_error",
     "translation": "Неправильний ідентифікатор каналу."
   },
@@ -4208,30 +4108,6 @@
     "translation": "Умови використання GitLab оновилися. Будь ласка, перейдіть за посиланням {{.URL}}, щоб прийняти їх, а потім спробуйте увійти до orlu ще раз."
   },
   {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Не вдалося встановити статус користувача. Невідомий статус користувача."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Публічні посилання відключені."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Не вдалося отримати публічне посилання на файл. Файл має бути прикріплений до допису, який можна прочитати поточним користувачем."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Відсутнє тіло HTML."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Відсутня тема листа."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Відсутня адреса адресата."
-  },
-  {
     "id": "store.sql_bot.get.missing.app_error",
     "translation": "Бота не існує."
   },
@@ -4424,14 +4300,6 @@
     "translation": "Отримайте останню версію браузера Chrome"
   },
   {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Користувач бота не може створити іншого користувача бота."
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Неможливо отримати користувачів, невірні критерії сортування."
-  },
-  {
     "id": "model.user.is_valid.update_at.app_error",
     "translation": "Час для оновлення має бути дійсним."
   },
@@ -4486,10 +4354,6 @@
   {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "Сповіщення каналів вимкнено у {{.ChannelName}}. {{.Mention}} не викликав жодних сповіщень."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Невірне старе значення, воно не повинно бути встановлене, коли операція не є атомарною."
   },
   {
     "id": "model.guest.is_valid.emails.app_error",
@@ -4670,94 +4534,6 @@
   {
     "id": "app.team.invite_id.group_constrained.error",
     "translation": "Не вдалося приєднатися до команди з обмеженням групи за запрошенням."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Виникла помилка під час збереження файлу."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Виникла помилка під час читання файлу."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Не вдалося згенерувати пакет веб-додатків плагіна."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Помилка читання локальної папки плагінів."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Помилка читання файлів з теки плагінів у файловому сховищі."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Не вдалося зберегти підпис плагіна в налаштованому сховищі файлів."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Не вдалося зберегти плагін до налаштованого файлового сховища."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Не вдалося розшифрувати підпис у форматі base64."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Не вдається перезапустити плагін після оновлення."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Не вдається видалити пакет плагінів з файлового сховища."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Не вдалось модифікувати saml-файли."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Не вдалося впорядкувати плагіни Магазину плагінів."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Не вдалося знайти запитуваний підпис плагіна із Магазина плагінів."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Не вдалося знайти запитуваний плагін із Магазину плагінів."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Не вдалося розшифрувати запит на плагін із маркетплейсу."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Магазин плагінів було вимкнено. Будь ласка, перевірте свої журнали для отримання детальної інформації."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Не вдалося отримати плагіни з сервера Магазину плагінів."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Не вдалося створити Магазин плагінів клієнта."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Версію плагіна не вдалося проаналізувати."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Не вдалося встановити плагін з магазину плагінів."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "Виникла помилка при отриманні відкритого ключа зі сховища."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "Виникла помилка при видаленні відкритого ключа."
   },
   {
     "id": "app.import.validate_user_teams_import_data.invalid_team_theme.error",
@@ -5094,14 +4870,6 @@
   {
     "id": "api.post.check_for_out_of_channel_group_users.message.none",
     "translation": "@{{.GroupName}} не має учасників у цій команді"
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Не вдалося перевірити підпис плагіна."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "Під час завантаження плагіна сталася помилка."
   },
   {
     "id": "api.license.remove_expired_license.failed.error",
@@ -5684,22 +5452,6 @@
     "translation": "Виникла помилка при отриманні статусу."
   },
   {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Не вдалося зберегти або оновити значення ключа плагіна."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Не вдалось перерахувати всі ключі плагіна."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Не вдалося отримати значення ключа плагіна."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Не вдалося видалити значення ключа плагіна."
-  },
-  {
     "id": "migrations.system.save.app_error",
     "translation": "Виникла помилка при збереженні властивості системи."
   },
@@ -6280,18 +6032,6 @@
     "translation": "Прийняти запрошення від зовнішнього екземпляра orlu"
   },
   {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "Команда marketplace не підтримується на вашому пристрої."
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "магазин плагінів"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "Відкрийте Маркетплейс"
-  },
-  {
     "id": "api.command_help.success",
     "translation": "orlu – це платформа з відкритим вихідним кодом для безпечного спілкування, співробітництва та організації роботи між командами з використанням різноманітних інструментів.\norlu складається з трьох ключових інструментів:\n\n**Channels** - залишайтеся на зв’язку зі своєю командою за допомогою індивідуальних і групових повідомлень.\n**[Playbooks](/playbooks)** - створіть і налаштуйте повторювані процеси для досягнення конкретних і передбачуваних результатів.\n\n[Переглянути документацію та посібники]({{.HelpLink}})"
   },
@@ -6640,10 +6380,6 @@
     "translation": "Помилка: не вказано назву організації для самостійного налаштування."
   },
   {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Помилка при спробі отримати з магазину статус першого візиту адміністратора на маркетплейс."
-  },
-  {
     "id": "api.command_remote.invite_summary",
     "translation": "Надішліть запрошення, зашифроване за допомогою AES 256-біт, адміністратору зовнішньої системи orlu разом із паролем. Для прийняття запрошення він використає слеш-команду `{{.Command}}`.\n\n```\n{{.Invitation}}\n```\n\n**Перевірте, що ваш orlu доступний через захищене з'єднання за адресою** {{.SiteURL}}"
   },
@@ -6876,10 +6612,6 @@
     "translation": "Неможливо отримати таку кількість смайликів за іменем. За один раз можна запросити лише {{.MaxNames}} емодзі."
   },
   {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Помилка під час спроби зберегти статус першого відвідування ринку адміністратором у магазині."
-  },
-  {
     "id": "api.export.export_not_found.app_error",
     "translation": "Не вдалося знайти файл експорту."
   },
@@ -7074,10 +6806,6 @@
   {
     "id": "api.job.status.invalid",
     "translation": "Встановлено невірний статус"
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Розмір завантаженого плагіна перевищує ліміт. Цей ліміт можна змінити в системній консолі через Сховище файлів > Максимальний розмір файлу"
   },
   {
     "id": "api.getThreadsForUser.bad_params",
@@ -7968,10 +7696,6 @@
     "translation": "Тільки системні адміністратори можуть встановлювати вже хешовані паролі."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Не вдалося розібрати запит"
-  },
-  {
     "id": "api.user.upload_profile_user.login_provider_attribute_set.app_error",
     "translation": "Зображення профілю має бути встановлене користувачем."
   },
@@ -8204,10 +7928,6 @@
     "translation": "Не вдається зберегти дані сповіщення."
   },
   {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Помилка при розборі підшляху SiteURL"
-  },
-  {
     "id": "app.post.search.app_error",
     "translation": "Помилка пошуку в дописах"
   },
@@ -8242,10 +7962,6 @@
   {
     "id": "app.import.import_line.null_role.error",
     "translation": "Рядок даних імпорту має тип \"role\", але об'єкт ролі дорівнює нулю."
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Не вдалося повторно приєднати плагін"
   },
   {
     "id": "app.post.analytics_teams_count.app_error",
@@ -8356,10 +8072,6 @@
     "translation": "Не вдається видалити дані oauth."
   },
   {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Пропуск встановлення плагіна {{.Id}}, оскільки наявна версія є ідентичною вже встановленої або новішою."
-  },
-  {
     "id": "app.post.cloud.get.app_error",
     "translation": "Неможливо отримати допис, оскільки він перевищив ліміт плану хмари."
   },
@@ -8442,10 +8154,6 @@
   {
     "id": "app.report.send_report_to_user.failed_to_save",
     "translation": "Не вдалося зберегти інформацію про файл."
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Готову версію плагіна не вдалося проаналізувати."
   },
   {
     "id": "app.import.import_user_teams.save_members.error",
@@ -8684,16 +8392,8 @@
     "translation": "Ви почали експорт даних користувачів за {{.DateRange}}. Коли експорт буде завершено, CSV-файл буде надіслано вам у приватному повідомленні."
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Виникла помилка під час запуску хука плагіна при збереженні конфігурації."
-  },
-  {
     "id": "app.save_csv_chunk.write_error",
     "translation": "Не вдалося записати CSV-фрагмент."
-  },
-  {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Неможливо збільшити тривалість сеансу"
   },
   {
     "id": "app.system.get_onboarding_request.app_error",
@@ -8820,10 +8520,6 @@
     "translation": "помилка оновлення"
   },
   {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Не вдалося завантажити файл {{.Filename}}. Відхилено плагіном: {{.Reason}}"
-  },
-  {
     "id": "app.upload.upload_data.concurrent.app_error",
     "translation": "Неможливо завантажити дані з декількох запитів."
   },
@@ -8834,10 +8530,6 @@
   {
     "id": "app.upload.get_for_user.app_error",
     "translation": "Не вдалося отримати завантаження для користувача."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Не вдалося перемістити файл."
   },
   {
     "id": "app.user.analytics_get_inactive_users_count.app_error",
@@ -9320,10 +9012,6 @@
     "translation": "Ролі учасників каналу перевищують допустиму довжину в {{.Limit}} символів."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Неправильний ідентифікатор плагіна."
-  },
-  {
     "id": "model.config.is_valid.collapsed_threads.autofollow.app_error",
     "translation": "ThreadAutoFollow має бути увімкнено (true), щоб дозволити налаштування CollapsedThreads"
   },
@@ -9472,10 +9160,6 @@
     "translation": "Невірне поле UserId для сесії."
   },
   {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Відсутній маніфест"
-  },
-  {
     "id": "app.post.marshal.app_error",
     "translation": "Не вдалося записати допис у формат для передачі."
   },
@@ -9512,10 +9196,6 @@
     "translation": "Неправильний Ідентифікатор допису."
   },
   {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "Команда /{{.Command}} призвела до аварійного завершення роботи плагіна {{.PluginId}}. Зверніться до системного адміністратора"
-  },
-  {
     "id": "model.user.pre_save.password_too_long.app_error",
     "translation": "Ваш пароль повинен містити не більше 72 символів."
   },
@@ -9534,10 +9214,6 @@
   {
     "id": "store.sql_command.update.missing.app_error",
     "translation": "Команди не існує."
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Плагін для /{{.Command}} не працює. Зверніться до вашого системного адміністратора"
   },
   {
     "id": "model.reporting_base_options.is_valid.bad_date_range",
@@ -9598,10 +9274,6 @@
   {
     "id": "model.preference.is_valid.limit_visible_dms_gms.app_error",
     "translation": "Невірне значення для параметра limit_visible_dms_gms."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Відсутня конфігурація повторного підключення плагіна"
   },
   {
     "id": "store.sql_team.save_team.existing.app_error",
@@ -9670,10 +9342,6 @@
   {
     "id": "model.config.is_valid.storage_class.app_error",
     "translation": "Неправильний клас сховища {{.Value}}."
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Не вдалося скинути позицію читання на початок пакета плагіна."
   },
   {
     "id": "web.command_webhook.general.app_error",
@@ -9842,10 +9510,6 @@
   {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "Неможливо видалити чернетки для користувача."
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "Потрібна ліцензія LDAP."
   },
   {
     "id": "app.user.reset_password_failed_attempts.app_error",
@@ -10024,10 +9688,6 @@
     "translation": "Канали, для яких застосовано політику, не можуть бути оновлені."
   },
   {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "Виникла помилка в хуку OnSamlLogin. Будь ласка, зверніться до вашого системного адміністратора."
-  },
-  {
     "id": "api.ldap.invalid_test_type.app_error",
     "translation": "Неправильний тип тесту: {{.TestType}}"
   },
@@ -10070,10 +9730,6 @@
   {
     "id": "api.admin.test_azure.missing_azure_field",
     "translation": "Налаштування Azure Blob Storage відсутнє або недійсне."
-  },
-  {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Тестовий помічник Bridge вимкнено."
   },
   {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
@@ -10395,28 +10051,8 @@
     "translation": "Вказано невідповідний ідентифікатор позначеного допису."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Час очікування хука плагіна вичерпано"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Завантаження файлу відхилено плагіном"
-  },
-  {
     "id": "api.file.get_file_info.app_error",
     "translation": "Не вдалося отримати інформацію про файл."
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Завантаження попереднього перегляду файлу відхилено плагіном"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Завантаження мініатюри файлу відхилено плагіном"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Завантаження публічного файлу відхилено плагіном"
   },
   {
     "id": "api.file.test_connection_auth.app_error",
@@ -10489,14 +10125,6 @@
   {
     "id": "api.oauth.regenerate_secret.public_client.app_error",
     "translation": "invalid_request: Неможливо повторно згенерувати секрет для публічних OAuth-клієнтів."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Виникла помилка під час перевірки конфігурації каталогу плагінів."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Неможливо встановити плагін: PluginSettings.Directory конфліктує з ImportSettings.Directory."
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -10741,36 +10369,8 @@
     "translation": "Неможливо реагувати в обмеженому приватному повідомленні"
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Цю функцію не ввімкнено."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Ви не маєте дозволу на доступ до цього підсумку."
-  },
-  {
     "id": "api.remote_cluster.import_not_allowed.app_error",
     "translation": "Імпорт віддаленого кластера не дозволено"
-  },
-  {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Ви не маєте дозволу на доступ до цього запланованого підсумку."
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId є обов'язковим."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Дані файлу є обов'язковими."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo є обов'язковим."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name є обов'язковим."
   },
   {
     "id": "api.team.access_control.added.system_message",
@@ -10875,14 +10475,6 @@
   {
     "id": "api.templates.user_access_token_rotated_subject",
     "translation": "[{{ .SiteName }}] Персональний токен доступу повторно згенеровано"
-  },
-  {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "Виникла помилка під час перевірки конфігурації каталогу імпорту."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Неможливо створити завантаження імпорту: ImportSettings.Directory конфліктує з PluginSettings.Directory."
   },
   {
     "id": "api.user.attach_device_id.invalid_device_id.app_error",
@@ -11069,38 +10661,6 @@
     "translation": "Ви не маєте дозволу на керування цією політикою контролю доступу."
   },
   {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Не вдалося оцінити контроль доступу для цього ресурсу."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "Користувач, який виконує дію, недійсний або не існує."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "Ця дія не є припустимою дією контролю доступу."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "До API контролю доступу передано недійсний ідентифікатор."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Цей тип ресурсу не є припустимим типом ресурсу контролю доступу для плагінів."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Політику контролю доступу не знайдено."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "Плагін, який здійснює виклик, не володіє цим типом ресурсу."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Для цього ідентифікатора вже існує політика контролю доступу іншого типу."
-  },
-  {
     "id": "app.acknowledgement.batch_save.app_error",
     "translation": "Не вдалося зберегти пакет об'єктів підтвердження"
   },
@@ -11111,34 +10671,6 @@
   {
     "id": "app.acknowledgement.save.missing_post.app_error",
     "translation": "Неможливо зберегти підтвердження для відсутнього допису"
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Не вдалося отримати агентів."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Не вдалося виконати виклик до Bridge."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Не вдалося отримати служби LLM."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Не вдалося виконати виклик до Bridge."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "Не вдалося виконати виклик до ШІ-агента."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Не вдалося розібрати відповідь ШІ щодо підсумовування."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Недійсна конфігурація тестового помічника Bridge."
   },
   {
     "id": "app.bot.update.internal_error",
@@ -11163,10 +10695,6 @@
   {
     "id": "app.burn_post.read_receipt.update.error",
     "translation": "Виникла помилка під час оновлення підтвердження прочитання."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Додавання учасника каналу відхилено плагіном: {{.Reason}}"
   },
   {
     "id": "app.channel.create_board_channel.boards_not_enabled.app_error",
@@ -11195,10 +10723,6 @@
   {
     "id": "app.channel.create_channel.spaces_not_enabled.app_error",
     "translation": "Функцію Docs не ввімкнено."
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Архівування каналу відхилено плагіном: {{.Reason}}"
   },
   {
     "id": "app.channel.get.app_error",
@@ -11233,10 +10757,6 @@
     "translation": "Простори не можна переміщувати через цю кінцеву точку."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Відновлення каналу відхилено плагіном: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Не вдалося зберегти учасника каналу."
   },
@@ -11257,36 +10777,8 @@
     "translation": "Не вдалося отримати учасників каналу для узгодження ролей."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Плагін {{.PluginID}} спробував змінити тип каналу через ChannelWillBeUpdated; зміни типу мають виконуватися через спеціальний механізм зміни типу"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Оновлення каналу відхилено плагіном: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Приватність просторів не можна змінювати через цю кінцеву точку."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "Ідентифікатор каналу не є дійсним ідентифікатором каналу."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Не вдалося зареєструвати захист каналу."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "Для реєстрації захисту каналу потрібен ідентифікатор каналу."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Не вдалося скасувати реєстрацію захисту каналу."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Для скасування реєстрації захисту каналу потрібен ідентифікатор каналу."
   },
   {
     "id": "app.cloud.preview_modal_bucket_url_not_configured",
@@ -11771,10 +11263,6 @@
     "translation": "Не вдалося встановити значення властивостей для відповідей обговорення позначеного допису."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Чернетку відхилено плагіном: {{.Reason}}"
-  },
-  {
     "id": "app.export.generate_presigned_url.config.app_error",
     "translation": "Ця дія потребує використання виділеного сховища експорту."
   },
@@ -11805,14 +11293,6 @@
   {
     "id": "app.file_info.remove_file.app_error",
     "translation": "Не вдалося видалити файл із файлового сховища."
-  },
-  {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Не вдалося створити синхронізовані членства групи."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Не вдалося видалити недійсні синхронізовані членства групи."
   },
   {
     "id": "app.group.user_not_found",
@@ -11983,10 +11463,6 @@
     "translation": "Не вдалося видалити політику контролю доступу."
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Неможливо видалити політику контролю доступу."
-  },
-  {
     "id": "app.pap.delete_policy.masked_values",
     "translation": "Ви не можете видалити цю політику, оскільки вона містить значення атрибутів, які ви не маєте дозволу переглядати."
   },
@@ -12073,10 +11549,6 @@
   {
     "id": "app.pap.query_expression.app_error",
     "translation": "Не вдалося виконати запит за виразом."
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Не вдалося відновити рангові оператори у виразі політики."
   },
   {
     "id": "app.pap.save_policy.app_error",
@@ -12203,14 +11675,6 @@
     "translation": "Не вдалося оцінити політику дозволів."
   },
   {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Операцію відхилено: не вдалося викликати хук плагіна {{.PluginID}}, який контролює операцію"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Операцію відхилено: необхідний плагін не активний"
-  },
-  {
     "id": "app.post.get_post.app_error",
     "translation": "Сталася помилка під час отримання вмісту допису, що зникає після прочитання."
   },
@@ -12229,22 +11693,6 @@
   {
     "id": "app.post.get_posts_for_view.app_error",
     "translation": "Не вдалося отримати дописи для перегляду."
-  },
-  {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Не вдалося викликати ШІ-агента."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Порожня відповідь від ШІ."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Недійсна дія переписування."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Не вдалося розібрати відповідь ШІ щодо переписування."
   },
   {
     "id": "app.post_priority.delete_for_post.app_error",
@@ -12531,86 +11979,6 @@
     "translation": "Значення властивості не пройшло перевірку."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Політика вашої організації вимагає {{.CooldownMinutes}} хвилин між підсумками. Ви зможете створити наступний підсумок через {{.RetryAfterMinutes}} хвилин."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Не вдалося перевірити статус періоду очікування."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Не вдалося видалити підсумок."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Не вдалося видалити канали підсумку."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Не вдалося отримати підсумок."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Не вдалося отримати канал."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Не вдалося отримати канали підсумку."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Не вдалося перевірити ліміти підсумків."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Не вдалося отримати мітку часу останнього перегляду."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Не вдалося отримати команду."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Не вдалося отримати підсумки."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Не вдалося позначити підсумок як прочитаний."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Не вдалося позначити підсумки як переглянуті."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Політика вашої організації обмежує підсумки до {{.Limit}} каналів. Ви запросили {{.Requested}} каналів."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Політика вашої організації дозволяє не більше {{.Limit}} підсумків на день. Будь ласка, спробуйте знову завтра."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Немає дозволу на підсумок."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Не вдалося зберегти підсумок."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Не вдалося зберегти канал підсумку."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Не вдалося перевірити використання дописів для підсумків."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Не вдалося оновити підсумок."
-  },
-  {
     "id": "app.reveal_post.cannot_reveal_own_post.app_error",
     "translation": "Ви не можете відкрити власний допис, що зникає після прочитання."
   },
@@ -12675,66 +12043,6 @@
   {
     "id": "app.scheduled_post.recurring_disabled.app_error",
     "translation": "Повторювані заплановані дописи вимкнено на цьому сервері."
-  },
-  {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Запланований допис відхилено плагіном: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Оновлення запланованого допису відхилено плагіном: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Не вдалося обчислити наступний запуск запланованого підсумку."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Не вдалося створити запланований підсумок."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Не вдалося видалити запланований підсумок."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Не вдалося отримати запланований підсумок."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Не вдалося отримати канали з непрочитаним для запланованого підсумку."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Не вдалося отримати заплановані підсумки."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Політика вашої організації обмежує підсумки до {{.Limit}} каналів. Ви запросили {{.Requested}} каналів."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Політика вашої організації дозволяє не більше {{.Limit}} запланованих підсумків. Будь ласка, видаліть існуючий запланований підсумок, перш ніж створювати новий."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Запланований підсумок має включати принаймні один канал."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Не вдалося призупинити запланований підсумок."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Не вдалося відновити запланований підсумок."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Не вдалося зберегти підсумок для запланованого підсумку."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Не вдалося оновити запланований підсумок."
   },
   {
     "id": "app.session.revoke_other_sessions.empty_device_id.app_error",
@@ -12803,18 +12111,6 @@
   {
     "id": "app.team.access_policies.validation_error.app_error",
     "translation": "Не вдалося перевірити правила політики."
-  },
-  {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Додавання учасника команди відхилено плагіном: {{.Reason}}"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Потрібно вказати повідомлення"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "Потрібно вказати ідентифікатор користувача"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -13213,10 +12509,6 @@
     "translation": "Правила з діями дозволів допускаються лише в політиках каналів."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Некоректна політика контролю доступу: тип не є припустимим типом ресурсу плагіна."
-  },
-  {
     "id": "model.access_policy.is_valid.roles.app_error",
     "translation": "Політики дозволів мають застосовуватися рівно до однієї ролі."
   },
@@ -13419,34 +12711,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Некоректний інтервал завдання синхронізації контролю доступу. Має становити щонайменше 60 секунд."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Недійсне значення хвилин очікування між підсумками ШІ. Має бути більшим або рівним 0."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Недійсне значення максимальної кількості каналів на підсумок ШІ. Має бути більшим або рівним 1, або -1 для необмеженої кількості."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Недійсне значення максимальної кількості дописів на день для підсумків ШІ. Має бути більшим або рівним 1, або -1 для необмеженої кількості."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Недійсне значення максимальної кількості дописів на підсумок ШІ. Має бути більшим або рівним 1, або -1 для необмеженої кількості."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Недійсне значення максимальної кількості підсумків ШІ на день. Має бути більшим або рівним 1, або -1 для необмеженої кількості."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Недійсне значення максимальної кількості запланованих підсумків ШІ. Має бути більшим або рівним 1, або -1 для необмеженої кількості."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Недійсне значення максимальної кількості токенів на підсумок ШІ. Має бути більшим або рівним 1, або -1 для необмеженої кількості."
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
@@ -13801,74 +13065,6 @@
     "translation": "Некоректний тип повторення для запланованого допису."
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Недійсні дні тижня для запланованого підсумку."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Не знайдено дійсного дня для запланованого підсумку."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Недійсний формат часу запланованого підсумку."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Недійсний часовий пояс запланованого підсумку."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Запланований підсумок повинен мати ідентифікатор агента."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Недійсний ідентифікатор каналу запланованого підсумку."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Запланований підсумок повинен включати принаймні один канал у разі використання конкретних каналів."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Недійсний режим каналів запланованого підсумку."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "Користувацькі інструкції запланованого підсумку перевищують максимальну довжину."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Недійсні дні тижня для запланованого підсумку."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Запланований підсумок повинен мати ідентифікатор."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Недійсний час доби запланованого підсумку."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Недійсний часовий період запланованого підсумку."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Недійсний часовий пояс запланованого підсумку."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Заголовок запланованого підсумку не може бути порожнім."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Заголовок запланованого підсумку перевищує максимальну довжину."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Запланований підсумок повинен мати ідентифікатор користувача."
-  },
-  {
     "id": "model.translation.is_valid.lang.app_error",
     "translation": "Недійсний код мови. Використовуйте стандартний код ISO, наприклад 'en', 'ja' або 'fr'."
   },
@@ -13975,14 +13171,6 @@
   {
     "id": "model.view.is_valid.update_at.app_error",
     "translation": "Недійсний час оновлення подання."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Недійсні mm_blocks_actions в оновленні допису плагіна."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Notify props не можна встановлювати для каналів типу space."
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14231,10 +13419,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "Не вдалося прочитати значення поля типу graph користувача, який надіслав запит."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Цей плагін потребує доповнення {{.AddOn}}, яке не входить до вашої ліцензії."
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14587,10 +13771,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Відомості про ліцензію недоступні."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Список плагінів недоступний."
   },
   {
     "id": "health.reason.rule_panicked",

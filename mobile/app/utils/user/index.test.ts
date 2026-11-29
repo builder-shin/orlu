@@ -6,7 +6,6 @@
 import {Alert} from 'react-native';
 
 import {Preferences} from '@constants';
-import {Ringtone} from '@constants/calls';
 import TestHelper from '@test/test_helper';
 
 import {
@@ -498,10 +497,6 @@ describe('getNotificationProps', () => {
             push_status: 'online',
             push_threads: 'all',
             email_threads: 'all',
-            calls_desktop_sound: 'true',
-            calls_notification_sound: Ringtone.Calm,
-            calls_mobile_sound: '',
-            calls_mobile_notification_sound: '',
         });
     });
 });

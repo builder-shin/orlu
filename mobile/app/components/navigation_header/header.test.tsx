@@ -46,7 +46,7 @@ describe('Header', () => {
         const props = getBaseProps();
         props.rightButtons = [
             {
-                id: 'playbooks',
+                id: 'test',
                 iconName: 'playlist-check',
                 count: 123,
                 onPress: jest.fn(),
@@ -60,7 +60,7 @@ describe('Header', () => {
 
         props.rightButtons = [
             {
-                id: 'playbooks',
+                id: 'test',
                 iconName: 'playlist-check',
                 count: undefined,
                 onPress: jest.fn(),

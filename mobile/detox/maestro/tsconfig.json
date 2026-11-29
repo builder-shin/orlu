@@ -11,6 +11,5 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["node"]
   },
-  "include": ["fixtures/**/*.ts", "lib/**/*.ts"],
-  "exclude": ["fixtures/calls_seed.ts"]
+  "include": ["fixtures/**/*.ts", "lib/**/*.ts"]
 }

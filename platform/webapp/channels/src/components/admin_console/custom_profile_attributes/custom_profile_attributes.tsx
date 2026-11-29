@@ -17,8 +17,6 @@ import type {UserPropertyField, UserPropertyFieldType} from '@mattermost/types/p
 import {Client4} from 'mattermost-redux/client';
 import {getCustomProfileAttributes} from 'mattermost-redux/selectors/entities/general';
 
-import {getPluginDisplayName} from 'selectors/plugins';
-
 import {conflictingExternalSources, externalSourceLinksFromField, externalSourceMessages} from 'components/admin_console/global_attributes/attribute_details/external_source';
 import type {ExternalSource} from 'components/admin_console/global_attributes/attribute_details/external_source';
 import {GLOBAL_ATTRIBUTES_GROUP_NAME, GLOBAL_ATTRIBUTES_OBJECT_TYPE} from 'components/admin_console/global_attributes/constants';
@@ -39,16 +37,13 @@ type PluginManagedFieldHelpTextProps = {
     pluginId?: string;
 };
 
-const PluginManagedFieldHelpText = ({pluginId}: PluginManagedFieldHelpTextProps) => {
-    const pluginDisplayName = useSelector((state: GlobalState) => getPluginDisplayName(state, pluginId));
-    return (
-        <FormattedMessage
-            id='admin.customProfileAttributes.managedByPlugin'
-            defaultMessage='This field is managed by the {pluginId} plugin and cannot be edited.'
-            values={{pluginId: pluginDisplayName}}
-        />
-    );
-};
+const PluginManagedFieldHelpText = ({pluginId}: PluginManagedFieldHelpTextProps) => (
+    <FormattedMessage
+        id='admin.customProfileAttributes.managedByPlugin'
+        defaultMessage='This field is managed by the {pluginId} plugin and cannot be edited.'
+        values={{pluginId}}
+    />
+);
 
 const AttributeHelpText = ({attributeKey, attributeName, attributeType}: AttributeHelpTextProps) => (
     <div className='help-text-container'>

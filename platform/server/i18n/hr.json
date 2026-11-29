@@ -1124,10 +1124,6 @@
     "translation": "Postavka za Azure Blob Storage nedostaje ili nije valjana."
   },
   {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Pomoćnik za testiranje mosta je isključen."
-  },
-  {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
     "translation": "Izgradnja subjekta kontrole pristupa za korisnika nije uspjela."
   },
@@ -1862,18 +1858,6 @@
   {
     "id": "api.command_leave.fail.app_error",
     "translation": "Dogodila se greška pri napuštanju kanala."
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "Otvori Marketplace"
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "marketplace"
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "Naredba marketplace nije podržana na tvom uređaju."
   },
   {
     "id": "api.command_me.desc",
@@ -2788,20 +2772,12 @@
     "translation": "Greška pri dohvaćanju oznake da je prvi administrator dovršio postavljanje iz spremišta."
   },
   {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Greška pri dohvaćanju stanja posjeta prvog administratora Marketplaceu iz spremišta."
-  },
-  {
     "id": "api.error_no_organization_name_provided_for_self_hosted_onboarding",
     "translation": "Greška: nije navedeno ime organizacije za uvođenje na vlastitom serveru."
   },
   {
     "id": "api.error_set_first_admin_complete_setup",
     "translation": "Greška pri spremanju oznake da je prvi administrator dovršio postavljanje u spremište."
-  },
-  {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Greška pri spremanju stanja posjeta prvog administratora Marketplaceu u spremište."
   },
   {
     "id": "api.export.export_not_found.app_error",
@@ -2840,16 +2816,8 @@
     "translation": "Navedeni ID označene objave se ne podudara."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Isteklo je vrijeme čekanja na kuku dodatka"
-  },
-  {
     "id": "api.file.get_file.public_invalid.app_error",
     "translation": "Čini se da javna poveznica nije valjana."
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Dodatak je odbio preuzimanje datoteke"
   },
   {
     "id": "api.file.get_file_info.app_error",
@@ -2858,18 +2826,6 @@
   {
     "id": "api.file.get_file_preview.no_preview.app_error",
     "translation": "Datoteka nema sliku pregleda."
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Dodatak je odbio preuzimanje pregleda datoteke"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Dodatak je odbio preuzimanje minijature datoteke"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Dodatak je odbio preuzimanje javne datoteke"
   },
   {
     "id": "api.file.get_public_link.disabled.app_error",
@@ -3314,38 +3270,6 @@
   {
     "id": "api.payload.parse.error",
     "translation": "Došlo je do greške pri obradi sadržaja zahtjeva."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Došlo je do greške pri provjeri konfiguracije direktorija dodataka."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Nije moguće instalirati dodatak: PluginSettings.Directory je u sukobu s ImportSettings.Directory."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "Došlo je do greške pri preuzimanju dodatka."
-  },
-  {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "Niz datoteka u multipart/form zahtjevu je prazan."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Nije moguće otvoriti datoteku u multipart/form zahtjevu."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Veličina prenesenog dodatka premašuje ograničenje. Ograničenje se može promijeniti u Konzoli sustava pod Pohrana datoteka > Najveća veličina datoteke"
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Nedostaje datoteka u multipart/form zahtjevu."
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Nije moguće provjeriti potpis dodatka."
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -3876,14 +3800,6 @@
     "translation": "Ne možeš spremiti reakciju za drugog korisnika."
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Ova značajka nije uključena."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Nemaš dozvolu za pristup ovom sažetku."
-  },
-  {
     "id": "api.remote_cluster.accept_invitation_error",
     "translation": "Nije moguće prihvatiti pozivnicu udaljenog klastera"
   },
@@ -3956,10 +3872,6 @@
     "translation": "Sigurna veza s istim URL-om već postoji."
   },
   {
-    "id": "api.restricted_system_admin",
-    "translation": "Ova radnja nije dopuštena ograničenom administratoru sustava."
-  },
-  {
     "id": "api.roles.get_multiple_by_name_too_many.request_error",
     "translation": "Nije moguće dohvatiti toliko uloga po imenu. Odjednom se može zatražiti najviše {{.MaxNames}} uloga."
   },
@@ -3982,10 +3894,6 @@
   {
     "id": "api.scheduled_posts.license_error",
     "translation": "Značajka zakazanih poruka zahtijeva licencu"
-  },
-  {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Nemaš dozvolu za pristup ovom zakazanom sažetku."
   },
   {
     "id": "api.scheme.create_scheme.license.error",
@@ -4042,22 +3950,6 @@
   {
     "id": "api.server.start_server.starting.critical",
     "translation": "Greška pri pokretanju servera, err:%v"
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId je obavezan."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Podaci datoteke su obavezni."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo je obavezan."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name je obavezan."
   },
   {
     "id": "api.shared_channel.get_shared_channel_remotes_error",
@@ -4788,14 +4680,6 @@
     "translation": "orlu nije uspio nadograditi na Enterprise Edition. Nije bilo moguće provjeriti digitalni potpis preuzete binarne datoteke."
   },
   {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "Došlo je do greške pri provjeri konfiguracije direktorija za uvoz."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Nije moguće stvoriti prijenos za uvoz: ImportSettings.Directory je u sukobu s PluginSettings.Directory."
-  },
-  {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
     "translation": "Prijenos datoteke nije uspio. Kanal za prijenos ne dijeli se s udaljenim serverom."
   },
@@ -4866,10 +4750,6 @@
   {
     "id": "api.user.authorize_oauth_user.missing.app_error",
     "translation": "Nedostaje pristupni token."
-  },
-  {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "Došlo je do greške u kuki OnSamlLogin. Obrati se administratoru sustava."
   },
   {
     "id": "api.user.authorize_oauth_user.saml_response_too_long.app_error",
@@ -5532,10 +5412,6 @@
     "translation": "Server je zauzet, usluge koje nisu kritične privremeno su nedostupne."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Raščlanjivanje zahtjeva nije uspjelo"
-  },
-  {
     "id": "app.access_control.build_subject.get_subject.app_error",
     "translation": "Dohvaćanje subjekta kontrole pristupa nije uspjelo."
   },
@@ -5554,38 +5430,6 @@
   {
     "id": "app.access_control.insufficient_permissions",
     "translation": "Nemaš dozvolu za upravljanje ovim pravilom kontrole pristupa."
-  },
-  {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Kontrolu pristupa za ovaj resurs nije bilo moguće procijeniti."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "Korisnik koji izvodi radnju nije valjan ili ne postoji."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "Radnja nije valjana radnja kontrole pristupa."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "API-ju kontrole pristupa proslijeđen je neispravan identifikator."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Vrsta resursa nije valjana vrsta resursa kontrole pristupa za dodatke."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Pravilo kontrole pristupa nije pronađeno."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "Dodatak koji poziva nije vlasnik ove vrste resursa."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "Za ovaj ID već postoji pravilo kontrole pristupa druge vrste."
   },
   {
     "id": "app.access_control_decision.subject_mismatch.app_error",
@@ -5618,34 +5462,6 @@
   {
     "id": "app.admin.test_site_url.failure",
     "translation": "Ovo nije valjani aktivni URL"
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Dohvaćanje agenata nije uspjelo."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Poziv mosta nije uspio."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Dohvaćanje LLM usluga nije uspjelo."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Poziv mosta nije uspio."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "Poziv AI agenta nije uspio."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Raščlanjivanje odgovora AI sažimanja nije uspjelo."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Neispravna konfiguracija za pomoćni alat za testiranje AI mosta."
   },
   {
     "id": "app.analytics.getanalytics.internal_error",
@@ -5734,10 +5550,6 @@
   {
     "id": "app.channel.add_member.deleted_user.app_error",
     "translation": "Nije moguće dodati korisnika kao člana kanala."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Dodatak je odbio dodavanje člana kanala: {{.Reason}}"
   },
   {
     "id": "app.channel.analytics_type_count.app_error",
@@ -5838,10 +5650,6 @@
   {
     "id": "app.channel.delete.app_error",
     "translation": "Nije moguće izbrisati kanal."
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Dodatak je odbio arhiviranje kanala: {{.Reason}}"
   },
   {
     "id": "app.channel.get.app_error",
@@ -6104,10 +5912,6 @@
     "translation": "Nije moguće vratiti kanal."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Dodatak je odbio vraćanje kanala iz arhive: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Nije moguće spremiti člana kanala."
   },
@@ -6152,14 +5956,6 @@
     "translation": "Nije moguće ažurirati kanal."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Dodatak {{.PluginID}} pokušao je promijeniti vrstu kanala putem ChannelWillBeUpdated; promjene vrste moraju ići namjenskim putem za promjenu vrste"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Dodatak je odbio ažuriranje kanala: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Privatnost prostora ne može se mijenjati putem ove krajnje točke."
   },
@@ -6182,26 +5978,6 @@
   {
     "id": "app.channel.user_belongs_to_channels.app_error",
     "translation": "Nije moguće utvrditi pripada li korisnik popisu kanala."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "ID kanala nije valjani identifikator kanala."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Nije moguće registrirati zaštitu kanala."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "Za registraciju zaštite kanala obavezan je ID kanala."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Nije moguće ukloniti registraciju zaštite kanala."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Za uklanjanje registracije zaštite kanala obavezan je ID kanala."
   },
   {
     "id": "app.channel_member_history.log_join_event.internal_error",
@@ -6892,10 +6668,6 @@
     "translation": "Nije moguće spremiti skicu."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Dodatak je odbio skicu: {{.Reason}}"
-  },
-  {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "Nije moguće izbrisati skice korisnika."
   },
@@ -7104,16 +6876,8 @@
     "translation": "Došlo je do greške pri dohvaćanju zakazanih poruka."
   },
   {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Nije moguće stvoriti članstva sinkronizirana s grupom."
-  },
-  {
     "id": "app.group.crud_permission",
     "translation": "Nije moguće izvršiti radnju za tu vrstu izvora."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Nije moguće izbrisati nevaljana članstva sinkronizirana s grupom."
   },
   {
     "id": "app.group.group_syncable_already_deleted",
@@ -7122,10 +6886,6 @@
   {
     "id": "app.group.id.app_error",
     "translation": "nevaljano svojstvo id za grupu."
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "Potrebna je LDAP licenca."
   },
   {
     "id": "app.group.no_rows",
@@ -8108,10 +7868,6 @@
     "translation": "Nije moguće izbrisati politiku kontrole pristupa."
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Nije moguće izbrisati politiku kontrole pristupa."
-  },
-  {
     "id": "app.pap.delete_policy.masked_values",
     "translation": "Ne možeš izbrisati ovu politiku jer sadrži vrijednosti atributa koje nemaš dozvolu vidjeti."
   },
@@ -8202,10 +7958,6 @@
   {
     "id": "app.pap.query_expression.app_error",
     "translation": "Nije moguće izvršiti upit za izraz."
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Nije moguće vratiti operatore rangiranja u izrazu politike."
   },
   {
     "id": "app.pap.save_policy.app_error",
@@ -8330,210 +8082,6 @@
   {
     "id": "app.pdp.access_evaluation.permission_policy.app_error",
     "translation": "Procjena politike dozvola nije uspjela."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Ovaj dodatak zahtijeva dodatni modul {{.AddOn}}, koji tvoja licenca ne uključuje."
-  },
-  {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "Konfiguracija dodataka u tvojoj datoteci config.json mora se ručno ažurirati kad se koristi ReadOnlyConfig s uključenim klasteriranjem."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Greška pri spremanju stanja dodatka u konfiguraciju."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Nije moguće deaktivirati dodatak."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "Došlo je do greške pri brisanju javnog ključa."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Dodaci su isključeni. Pojedinosti potraži u zapisnicima."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Došlo je do greške pri raspakiravanju paketa dodatka."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Došlo je do greške datotečnog sustava."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Nije moguće dohvatiti stanja dodataka iz klastera."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Nije moguće dohvatiti aktivne dodatke."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "Došlo je do greške pri dohvaćanju javnog ključa iz spremišta."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Nije moguće dohvatiti stanja dodataka."
-  },
-  {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Radnja je odbijena: poziv kuke dodatka {{.PluginID}} koji je preuzeo radnju nije uspio"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Radnja je odbijena: potrebni dodatak nije aktivan"
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Nije moguće instalirati dodatak."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Nije moguće instalirati dodatak. Dodatak s istim ID-om već je instaliran."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Nije moguće instalirati dodatak. Dodatak s istim ID-om već je instaliran i nije ga bilo moguće ukloniti."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Instaliranje dodatka iz Marketplacea nije uspjelo."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "ID dodatka mora imati najmanje {{.Min}} znakova, najviše {{.Max}} znakova i odgovarati izrazu {{.Regex}}."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Nije moguće raščlaniti verziju dodatka."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Nije moguće pronaći manifest raspakiranog dodatka."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Stvaranje klijenta za Marketplace nije uspjelo."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Dohvaćanje dodataka s Marketplace servera nije uspjelo."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Marketplace je isključen. Pojedinosti potraži u zapisnicima."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Dekodiranje zahtjeva za dodatak iz Marketplacea nije uspjelo."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Nije moguće pronaći traženi dodatak u Marketplaceu."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Nije moguće pronaći potpis traženog dodatka iz Marketplacea."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Serijalizacija dodataka iz Marketplacea nije uspjela."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Nije moguće mijenjati SAML datoteke."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Nije moguće premjestiti dodatak iz privremene mape na konačno odredište. Možda drugi dodatak koristi isto ime mape."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Dodatak nije instaliran."
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Ponovno povezivanje s dodatkom nije uspjelo"
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Nije moguće izbrisati dodatak."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Nije moguće ukloniti paket dodatka iz spremišta datoteka."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Nije moguće ponovno pokrenuti dodatak nakon nadogradnje."
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Nije moguće vratiti položaj čitanja na početak paketa dodatka."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Nije moguće dekodirati base64 potpis."
-  },
-  {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Instalacija dodatka {{.Id}} se preskače jer je postojeća verzija jednaka ili novija."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Nije moguće pohraniti dodatak u konfigurirano spremište datoteka."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Nije moguće pohraniti potpis dodatka u konfigurirano spremište datoteka."
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Raščlanjivanje podputanje postavke SiteURL nije uspjelo"
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Greška pri čitanju datoteka iz mape dodataka u spremištu datoteka."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Greška pri čitanju lokalne mape dodataka."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Dodaci i/ili prijenos dodataka su isključeni."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Nije moguće generirati paket web aplikacije dodatka."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Došlo je do greške pri čitanju datoteke."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Došlo je do greške pri spremanju datoteke."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Nije moguće izbrisati vrijednost ključa dodatka."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Nije moguće dohvatiti vrijednost ključa dodatka."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Nije moguće izlistati sve ključeve dodatka."
-  },
-  {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Nije moguće spremiti ili ažurirati vrijednost ključa dodatka."
   },
   {
     "id": "app.post.analytics_posts_count.app_error",
@@ -8704,22 +8252,6 @@
     "translation": "Navedeni ID povijesti objave ne odgovara stavci povijesti objave."
   },
   {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Poziv AI agenta nije uspio."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Prazan odgovor od AI-ja."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Neispravna radnja preoblikovanja."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Raščlanjivanje odgovora AI-ja na preoblikovanje nije uspjelo."
-  },
-  {
     "id": "app.post.save.app_error",
     "translation": "Nije moguće spremiti objavu."
   },
@@ -8790,10 +8322,6 @@
   {
     "id": "app.preference.save.updating.app_error",
     "translation": "Došlo je do greške pri ažuriranju postavki."
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Nije moguće raščlaniti verziju unaprijed zapakiranog dodatka."
   },
   {
     "id": "app.property.access_denied.app_error",
@@ -9164,86 +8692,6 @@
     "translation": "Dosegnuto je ograničenje broja reakcija za ovu objavu."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Politika tvoje organizacije zahtijeva razmak od {{.CooldownMinutes}} minuta između sažetaka. Novi sažetak možeš stvoriti za {{.RetryAfterMinutes}} minuta."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Provjera stanja razdoblja čekanja nije uspjela."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Brisanje sažetka nije uspjelo."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Brisanje kanala sažetka nije uspjelo."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Dohvaćanje sažetka nije uspjelo."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Dohvaćanje kanala nije uspjelo."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Dohvaćanje kanala sažetka nije uspjelo."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Provjera ograničenja sažetaka nije uspjela."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Dohvaćanje vremena zadnjeg pregleda nije uspjelo."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Dohvaćanje tima nije uspjelo."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Dohvaćanje sažetaka nije uspjelo."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Označavanje sažetka kao pročitanog nije uspjelo."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Označavanje sažetaka kao pregledanih nije uspjelo."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Politika tvoje organizacije ograničava sažetke na {{.Limit}} kanala. Zatražio/la si {{.Requested}} kanala."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Politika tvoje organizacije ograničava te na {{.Limit}} sažetaka dnevno. Pokušaj ponovo sutra."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Nemaš dozvolu za ovaj sažetak."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Spremanje sažetka nije uspjelo."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Spremanje kanala sažetka nije uspjelo."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Provjera iskorištenosti objava za sažetke nije uspjela."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Ažuriranje sažetka nije uspjelo."
-  },
-  {
     "id": "app.recover.delete.app_error",
     "translation": "Nije moguće izbrisati token."
   },
@@ -9384,10 +8832,6 @@
     "translation": "Došlo je do greške pri spremanju konfiguracije."
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Došlo je do greške pri izvršavanju kuke dodatka pri spremanju konfiguracije."
-  },
-  {
     "id": "app.save_csv_chunk.write_error",
     "translation": "Zapisivanje CSV dijela nije uspjelo."
   },
@@ -9476,68 +8920,8 @@
     "translation": "Ponavljajuće zakazane poruke isključene su na ovom serveru."
   },
   {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Dodatak je odbio zakazanu poruku: {{.Reason}}"
-  },
-  {
     "id": "app.scheduled_post.unknown_channel",
     "translation": "Nepoznati kanal"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Dodatak je odbio ažuriranje zakazane poruke: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Nije moguće izračunati sljedeće izvođenje zakazanog sažetka."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Nije moguće stvoriti zakazani sažetak."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Nije moguće izbrisati zakazani sažetak."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Nije moguće dohvatiti zakazani sažetak."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Nije moguće dohvatiti nepročitane kanale za zakazani sažetak."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Nije moguće dohvatiti zakazane sažetke."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Politika tvoje organizacije ograničava sažetke na {{.Limit}} kanala. Zatražio/la si {{.Requested}} kanala."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Politika tvoje organizacije ograničava te na {{.Limit}} zakazanih sažetaka. Izbriši postojeći zakazani sažetak prije stvaranja novog."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Zakazani sažetak mora uključivati barem jedan kanal."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Nije moguće pauzirati zakazani sažetak."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Nije moguće nastaviti zakazani sažetak."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Nije moguće spremiti sažetak za zakazani sažetak."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Nije moguće ažurirati zakazani sažetak."
   },
   {
     "id": "app.scheme.delete.app_error",
@@ -9574,10 +8958,6 @@
   {
     "id": "app.session.analytics_session_count.app_error",
     "translation": "Nije moguće prebrojati sesije."
-  },
-  {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Nije moguće produljiti trajanje sesije"
   },
   {
     "id": "app.session.get.app_error",
@@ -9832,10 +9212,6 @@
     "translation": "Ovaj je tim dosegnuo najveći dopušteni broj računa. Obrati se administratoru sustava da poveća ograničenje."
   },
   {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Dodatak je odbio dodavanje člana tima: {{.Reason}}"
-  },
-  {
     "id": "app.team.join_user_to_team.save_member.app_error",
     "translation": "Nije moguće stvoriti novo članstvo u timu"
   },
@@ -9940,14 +9316,6 @@
     "translation": "Nije moguće označiti sve niti kao pročitane prema kanalu"
   },
   {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Poruka je obavezna"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "ID korisnika je obavezan"
-  },
-  {
     "id": "app.update_error",
     "translation": "greška pri ažuriranju"
   },
@@ -9998,14 +9366,6 @@
   {
     "id": "app.upload.get_for_user.app_error",
     "translation": "Dohvaćanje prijenosa korisnika nije uspjelo."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Premještanje datoteke nije uspjelo."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Nije moguće prenijeti datoteku {{.Filename}}. Dodatak ju je odbio: {{.Reason}}"
   },
   {
     "id": "app.upload.upload_data.concurrent.app_error",
@@ -11580,10 +10940,6 @@
     "translation": "Neispravno ime pravila."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Neispravno pravilo kontrole pristupa: vrsta nije valjana vrsta resursa dodatka."
-  },
-  {
     "id": "model.access_policy.is_valid.revision.app_error",
     "translation": "Neispravna revizija pravila."
   },
@@ -12068,10 +11424,6 @@
     "translation": "Neispravna metoda (Method)."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Neispravan ID dodatka."
-  },
-  {
     "id": "model.command.is_valid.team_id.app_error",
     "translation": "Neispravan ID tima."
   },
@@ -12170,34 +11522,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Neispravan interval zadatka sinkronizacije kontrole pristupa. Mora iznositi najmanje 60 sekundi."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Neispravan broj minuta razdoblja mirovanja AI sažetaka. Mora biti veći od ili jednak 0."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Neispravan najveći broj kanala po AI sažetku. Mora biti veći od ili jednak 1, ili -1 za neograničeno."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Neispravan najveći broj objava dnevno za AI sažetke. Mora biti veći od ili jednak 1, ili -1 za neograničeno."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Neispravan najveći broj objava po AI sažetku. Mora biti veći od ili jednak 1, ili -1 za neograničeno."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Neispravan najveći broj AI sažetaka dnevno. Mora biti veći od ili jednak 1, ili -1 za neograničeno."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Neispravan najveći broj zakazanih AI sažetaka. Mora biti veći od ili jednak 1, ili -1 za neograničeno."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Neispravan najveći broj tokena po AI sažetku. Mora biti veći od ili jednak 1, ili -1 za neograničeno."
   },
   {
     "id": "model.config.is_valid.allow_cookies_for_subdomains.app_error",
@@ -13520,30 +12844,6 @@
     "translation": "Vrijeme ažuriranja mora biti valjano."
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "Došlo je do greške pri pokušaju izvršavanja ove naredbe."
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "Naredba /{{.Command}} srušila je dodatak {{.PluginId}}. Obrati se administratoru sustava"
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Dodatak za /{{.Command}} ne radi. Obrati se administratoru sustava"
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Neispravan ključ, mora biti dulji od {{.Min}} i imati najviše {{.Max}} znakova."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Neispravan ID dodatka, mora biti dulji od {{.Min}} i imati najviše {{.Max}} znakova."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Neispravna stara vrijednost, ne smije biti postavljena kad operacija nije atomarna."
-  },
-  {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "Obavijesti kanala isključene su u {{.ChannelName}}. Spominjanje {{.Mention}} nije pokrenulo nijednu obavijest."
   },
@@ -13750,74 +13050,6 @@
   {
     "id": "model.scheduled_post.is_valid.scheduled_at.app_error",
     "translation": "Neispravno vrijeme zakazivanja."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Neispravni dani u tjednu zakazanog sažetka."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Nije pronađen valjani dan za zakazani sažetak."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Neispravan format vremena zakazanog sažetka."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Neispravna vremenska zona zakazanog sažetka."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Zakazani sažetak mora imati ID agenta."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Neispravan ID kanala zakazanog sažetka."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Zakazani sažetak mora uključivati najmanje jedan kanal kad se koriste određeni kanali."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Neispravan način odabira kanala zakazanog sažetka."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "Prilagođene upute zakazanog sažetka premašuju najveću duljinu."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Neispravni dani u tjednu zakazanog sažetka."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Zakazani sažetak mora imati ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Neispravno doba dana zakazanog sažetka."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Neispravno vremensko razdoblje zakazanog sažetka."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Neispravna vremenska zona zakazanog sažetka."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Naslov zakazanog sažetka ne može biti prazan."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Naslov zakazanog sažetka premašuje najveću duljinu."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Zakazani sažetak mora imati ID korisnika."
   },
   {
     "id": "model.scheme.is_valid.app_error",
@@ -14248,54 +13480,6 @@
     "translation": "GitLabovi uvjeti korištenja su ažurirani. Otvori {{.URL}} da ih prihvatiš, a zatim se ponovno pokušaj prijaviti u orlu."
   },
   {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Nije moguće dohvatiti korisnike, neispravan kriterij sortiranja."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Neispravan mm_blocks_actions u ažuriranju objave iz dodatka."
-  },
-  {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Nije moguće postaviti stanje korisnika. Nepoznato stanje korisnika."
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Bot korisnik ne može stvoriti bot korisnika."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Postavke obavijesti (notify props) ne mogu se postaviti na kanalima vrste space."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Javne poveznice su isključene."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Nije moguće dohvatiti javnu poveznicu za datoteku. Datoteka mora biti priložena objavi koju je moguće čitati."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Nedostaje HTML tijelo poruke."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Nedostaje predmet e-maila."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Nedostaje adresa primatelja (TO)."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Nedostaje manifest"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Nedostaje konfiguracija za ponovno povezivanje dodatka"
-  },
-  {
     "id": "shared_channel.system_message.no_longer_shared",
     "translation": "Ovaj kanal više se ne dijeli s {{.WorkspaceName}}."
   },
@@ -14582,10 +13766,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Pojedinosti licence nisu dostupne."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Popis dodataka nije dostupan."
   },
   {
     "id": "health.reason.rule_panicked",

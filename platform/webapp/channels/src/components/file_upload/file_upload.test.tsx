@@ -11,8 +11,6 @@ import {General} from 'mattermost-redux/constants';
 import {renderWithContext, act} from 'tests/react_testing_utils';
 import {clearFileInput} from 'utils/utils';
 
-import type {FilesWillUploadHook} from 'types/store/plugins';
-
 import FileUpload, {type FileUpload as FileUploadClass} from './file_upload';
 
 const generatedIdRegex = /[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}/;
@@ -70,8 +68,6 @@ describe('components/FileUpload', () => {
         maxFileSize: MaxFileSize,
         canUploadFiles: true,
         rootId: 'root_id',
-        pluginFileUploadMethods: [],
-        pluginFilesWillUploadHooks: [],
         centerChannelPostBeingEdited: false,
         rhsPostBeingEdited: false,
         actions: {
@@ -151,7 +147,7 @@ describe('components/FileUpload', () => {
         expect(instance.handleLocalFileUploaded).toHaveBeenCalled();
     });
 
-    test('should match state and call handleMaxUploadReached or props.onClick on handleLocalFileUploaded', () => {
+    test('should call handleMaxUploadReached or props.onClick on handleLocalFileUploaded', () => {
         const ref = React.createRef<FileUploadClass>();
         const {rerender} = renderWithContext(
             <FileUpload
@@ -168,17 +164,12 @@ describe('components/FileUpload', () => {
 
         // allow file upload
         act(() => {
-            instance.setState({menuOpen: true});
             instance.handleLocalFileUploaded(evt);
         });
         expect(baseProps.onClick).toHaveBeenCalledTimes(1);
         expect(instance.handleMaxUploadReached).not.toHaveBeenCalled();
-        expect(instance.state.menuOpen).toEqual(false);
 
         // not allow file upload, max limit has been reached
-        act(() => {
-            instance.setState({menuOpen: true});
-        });
         rerender(
             <FileUpload
                 {...baseProps}
@@ -192,7 +183,6 @@ describe('components/FileUpload', () => {
         expect(baseProps.onClick).toHaveBeenCalledTimes(1);
         expect(instance.handleMaxUploadReached).toHaveBeenCalledTimes(1);
         expect(instance.handleMaxUploadReached).toHaveBeenCalledWith(evt);
-        expect(instance.state.menuOpen).toEqual(false);
     });
 
     test('should props.onFileUpload when fileUploadSuccess is called', () => {
@@ -259,7 +249,7 @@ describe('components/FileUpload', () => {
 
         const instance = ref.current!;
         jest.spyOn(instance, 'containsEventTarget').mockReturnValue(true);
-        const spy = jest.spyOn(instance, 'checkPluginHooksAndUploadFiles');
+        const spy = jest.spyOn(instance, 'sortAndUploadFiles');
 
         document.dispatchEvent(event);
         expect(event.preventDefault).toHaveBeenCalled();
@@ -306,7 +296,7 @@ describe('components/FileUpload', () => {
         );
 
         const instance = ref.current!;
-        instance.checkPluginHooksAndUploadFiles(files);
+        instance.sortAndUploadFiles(files);
 
         expect(uploadFile).toHaveBeenCalledTimes(2);
 
@@ -334,7 +324,7 @@ describe('components/FileUpload', () => {
         );
 
         const instance = ref.current!;
-        instance.checkPluginHooksAndUploadFiles(files);
+        instance.sortAndUploadFiles(files);
 
         expect(uploadFile).not.toHaveBeenCalled();
 
@@ -358,7 +348,7 @@ describe('components/FileUpload', () => {
         );
 
         const instance = ref.current!;
-        instance.checkPluginHooksAndUploadFiles(files);
+        instance.sortAndUploadFiles(files);
 
         expect(uploadFile).not.toHaveBeenCalled();
 
@@ -380,7 +370,7 @@ describe('components/FileUpload', () => {
         );
 
         const instance = ref.current!;
-        instance.checkPluginHooksAndUploadFiles(files);
+        instance.sortAndUploadFiles(files);
 
         expect(uploadFile).not.toHaveBeenCalled();
 
@@ -484,28 +474,6 @@ describe('components/FileUpload', () => {
             expect(container.querySelector('#fileUploadButton')).toBeNull();
         });
 
-        test('keeps the attachment control rendered and disabled when plugins register upload methods', () => {
-            const pluginMethod = {
-                id: 'pluginmethodid',
-                pluginId: 'pluginid',
-                text: 'Upload from somewhere',
-                action: jest.fn(),
-                icon: <i/>,
-            };
-
-            const {container} = renderWithContext(
-                <FileUpload
-                    {...baseProps}
-                    pluginFileUploadMethods={[pluginMethod]}
-                    disabledByPolicy={true}
-                />,
-            );
-
-            const button = container.querySelector('#fileUploadButton');
-            expect(button).toBeVisible();
-            expect(button).toHaveAttribute('aria-disabled', 'true');
-        });
-
         test('blocks the drop path, not only the button', () => {
             const ref = React.createRef<FileUploadClass>();
             renderWithContext(
@@ -542,65 +510,12 @@ describe('components/FileUpload', () => {
 
             const instance = ref.current!;
             jest.spyOn(instance, 'containsEventTarget').mockReturnValue(true);
-            const spy = jest.spyOn(instance, 'checkPluginHooksAndUploadFiles');
+            const spy = jest.spyOn(instance, 'sortAndUploadFiles');
 
             document.dispatchEvent(event);
 
             expect(spy).not.toHaveBeenCalled();
             expect(baseProps.onUploadError).toHaveBeenCalledWith('File uploads are restricted in this channel');
         });
-    });
-
-    test('FilesWillUploadHook - should reject all files', () => {
-        const pluginHook = () => {
-            return {files: null};
-        };
-        const props = {...baseProps, pluginFilesWillUploadHooks: [{hook: pluginHook} as unknown as FilesWillUploadHook]};
-        const files = [{name: 'file1.pdf'} as File, {name: 'file2.jpg'} as File];
-
-        const ref = React.createRef<FileUploadClass>();
-        renderWithContext(
-            <FileUpload
-                {...props}
-                ref={ref}
-            />,
-        );
-
-        const instance = ref.current!;
-        instance.checkPluginHooksAndUploadFiles(files);
-
-        expect(uploadFile).toHaveBeenCalledTimes(0);
-
-        expect(baseProps.onUploadStart).toHaveBeenCalledTimes(0);
-
-        expect(baseProps.onUploadError).toHaveBeenCalledTimes(1);
-        expect(baseProps.onUploadError).toHaveBeenCalledWith(null);
-    });
-
-    test('FilesWillUploadHook - should reject one file and allow one file', () => {
-        const pluginHook = (files: File[]) => {
-            return {files: files.filter((f) => f.name === 'file1.pdf')};
-        };
-        const props = {...baseProps, pluginFilesWillUploadHooks: [{hook: pluginHook} as unknown as FilesWillUploadHook]};
-        const files = [{name: 'file1.pdf'} as File, {name: 'file2.jpg'} as File];
-
-        const ref = React.createRef<FileUploadClass>();
-        renderWithContext(
-            <FileUpload
-                {...props}
-                ref={ref}
-            />,
-        );
-
-        const instance = ref.current!;
-        instance.checkPluginHooksAndUploadFiles(files);
-
-        expect(uploadFile).toHaveBeenCalledTimes(1);
-
-        expect(baseProps.onUploadStart).toHaveBeenCalledTimes(1);
-        expect(baseProps.onUploadStart).toHaveBeenCalledWith([expect.stringMatching(generatedIdRegex)], props.channelId);
-
-        expect(baseProps.onUploadError).toHaveBeenCalledTimes(1);
-        expect(baseProps.onUploadError).toHaveBeenCalledWith(null);
     });
 });

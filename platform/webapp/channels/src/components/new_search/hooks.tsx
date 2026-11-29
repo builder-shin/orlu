@@ -33,10 +33,6 @@ export const useSearchSuggestions = (searchType: string, searchTerms: string, se
 
     useEffect(() => {
         setResults(emptyResults());
-        if (searchType !== '' && searchType !== 'messages' && searchType !== 'files') {
-            return;
-        }
-
         const partialSearchTerms = searchTerms.slice(0, caretPosition);
         if (searchTerms.length > caretPosition && searchTerms[caretPosition] !== ' ') {
             return;

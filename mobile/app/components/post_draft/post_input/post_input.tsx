@@ -8,14 +8,12 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {defineMessage, type IntlShape, useIntl} from 'react-intl';
 import {
     Alert, AppState, type AppStateStatus, DeviceEventEmitter,
-    Platform, type TextInputSelectionChangeEvent,
+    Platform, type TextInputSelectionChangeEvent, View,
 } from 'react-native';
 import {useAnimatedKeyboard} from 'react-native-keyboard-controller';
-import Animated, {cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming} from 'react-native-reanimated';
 
 import {updateDraftMessage} from '@actions/local/draft';
 import {userTyping} from '@actions/websocket/users';
-import {useRewrite} from '@agents/hooks';
 import {Events, Screens} from '@constants';
 import {useKeyboardState} from '@context/keyboard_state';
 import {useServerUrl} from '@context/server';
@@ -159,7 +157,6 @@ export default function PostInput({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [registerPostInputCallbacks]);
 
-    const {isProcessing} = useRewrite();
     const lastTypingEventSent = useRef(0);
 
     const lastNativeValue = useRef('');
@@ -172,28 +169,6 @@ export default function PostInput({
     const pasteInputStyle = useMemo(() => {
         return {...style.input, maxHeight};
     }, [maxHeight, style.input]);
-
-    // Pulsing animation for when AI rewrite is processing
-    const pulseOpacity = useSharedValue(1);
-    const pulsingAnimatedStyle = useAnimatedStyle(() => ({
-        opacity: pulseOpacity.value,
-    }));
-
-    useEffect(() => {
-        if (isProcessing) {
-            pulseOpacity.value = withRepeat(
-                withTiming(0.5, {duration: 400, easing: Easing.inOut(Easing.ease)}),
-                -1,
-                true,
-            );
-        } else {
-            pulseOpacity.value = withTiming(1, {duration: 200});
-        }
-
-        return () => {
-            cancelAnimation(pulseOpacity);
-        };
-    }, [isProcessing, pulseOpacity]);
 
     const onBlur = useCallback(() => {
         handleDraftUpdate({
@@ -379,7 +354,7 @@ export default function PostInput({
     useHardwareKeyboardEvents(events);
 
     return (
-        <Animated.View style={pulsingAnimatedStyle}>
+        <View>
             <PasteableTextInput
                 allowFontScaling={true}
                 disableCopyPaste={disableCopyAndPaste}
@@ -404,6 +379,6 @@ export default function PostInput({
                 autoCapitalize='sentences'
                 nativeID={testID}
             />
-        </Animated.View>
+        </View>
     );
 }

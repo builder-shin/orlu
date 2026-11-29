@@ -1,18 +1,11 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import AGENTS_SCREENS from '@agents/constants/screens';
-import PLAYBOOKS_SCREENS from '@playbooks/constants/screens';
-
 const ABOUT = 'about';
 const ACCOUNT = 'account';
-const APPS_FORM = 'apps_form';
 const BOTTOM_SHEET = '(bottom_sheet)';
 const GENERIC_BOTTOM_SHEET = 'generic_bottom_sheet';
 const BROWSE_CHANNELS = '(browse_channels)';
-const CALL = 'call';
-const CALL_PARTICIPANTS = 'call_participants';
-const CALL_HOST_CONTROLS = 'call_host_controls';
 const CHANNEL = 'channel';
 const CHANNEL_ADD_MEMBERS = 'channel_add_members';
 const CHANNEL_BOOKMARK = 'channel_bookmark';
@@ -78,7 +71,6 @@ const SETTINGS_NOTIFICATION_AUTO_RESPONDER = 'settings_notification_auto_respond
 const SETTINGS_NOTIFICATION_EMAIL = 'settings_notification_email';
 const SETTINGS_NOTIFICATION_MENTION = 'settings_notification_mention';
 const SETTINGS_NOTIFICATION_PUSH = 'settings_notification_push';
-const SETTINGS_NOTIFICATION_CALL = 'settings_notification_call';
 const SSO = 'sso';
 const TABLE = 'table';
 const MM_BLOCKS_CONTENT = 'mm_blocks_content';
@@ -92,12 +84,8 @@ const SHOW_TRANSLATION = 'show_translation';
 export default {
     ABOUT,
     ACCOUNT,
-    APPS_FORM,
     BOTTOM_SHEET,
     BROWSE_CHANNELS,
-    CALL,
-    CALL_PARTICIPANTS,
-    CALL_HOST_CONTROLS,
     CHANNEL,
     CHANNEL_ADD_MEMBERS,
     CHANNEL_BOOKMARK,
@@ -165,7 +153,6 @@ export default {
     SETTINGS_NOTIFICATION_EMAIL,
     SETTINGS_NOTIFICATION_MENTION,
     SETTINGS_NOTIFICATION_PUSH,
-    SETTINGS_NOTIFICATION_CALL,
     SSO,
     TABLE,
     MM_BLOCKS_CONTENT,
@@ -175,8 +162,6 @@ export default {
     THREAD_OPTIONS,
     USER_PROFILE,
     SHOW_TRANSLATION,
-    ...PLAYBOOKS_SCREENS,
-    ...AGENTS_SCREENS,
 } as const;
 
 export const MODAL_SCREENS = new Set<string>([
@@ -203,8 +188,6 @@ export const MODAL_SCREENS = new Set<string>([
 
 export const SCREENS_AS_BOTTOM_SHEET = new Set<string>([
     BOTTOM_SHEET,
-    CALL_PARTICIPANTS,
-    CALL_HOST_CONTROLS,
     DRAFT_SCHEDULED_POST_OPTIONS,
     EMOJI_PICKER,
     GALLERY,
@@ -216,8 +199,6 @@ export const SCREENS_AS_BOTTOM_SHEET = new Set<string>([
     TERMS_OF_SERVICE,
     THREAD_OPTIONS,
     USER_PROFILE,
-    AGENTS_SCREENS.AGENTS_REWRITE_OPTIONS,
-    AGENTS_SCREENS.AGENTS_SELECTOR,
 ]);
 
 // Screens that have been migrated to Expo Router

@@ -54,7 +54,7 @@ describe('onboarding tasks manager', () => {
         },
     };
 
-    it('Places all the elements (6 ignoring plugins) when user is first admin or admin', () => {
+    it('Places all the elements (6) when user is first admin or admin', () => {
         renderWithContext(
             <WrapperComponent/>,
             initialState,

@@ -14,7 +14,7 @@ import (
 const (
 	BotDisplayNameMaxRunes = UserFirstNameMaxRunes
 	BotDescriptionMaxRunes = 1024
-	BotCreatorIdMaxRunes   = KeyValuePluginIdMaxRunes // UserId or PluginId
+	BotCreatorIdMaxRunes   = 190 // UserId or PluginId
 	BotSystemBotUsername   = "system-bot"
 )
 

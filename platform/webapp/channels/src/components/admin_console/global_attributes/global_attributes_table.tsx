@@ -24,7 +24,6 @@ import {getLicense} from 'mattermost-redux/selectors/entities/general';
 import {getPropertyGroupByName, getUnlinkedSystemFieldsForGroup, makeGetPropertyFieldsForObjectTypeAndGroup} from 'mattermost-redux/selectors/entities/properties';
 import {getPropertyFieldLabel, getPropertyFieldSyncSources, isPropertyFieldSynced} from 'mattermost-redux/utils/property_utils';
 
-import {getPluginDisplayName} from 'selectors/plugins';
 import {getIsMobileView} from 'selectors/views/browser';
 
 import {
@@ -34,7 +33,7 @@ import {
     CLASSIFICATIONS_TEMPLATE_OBJECT_TYPE,
 } from 'components/admin_console/classification_markings/utils';
 import AlertBanner from 'components/alert_banner';
-import {useInstalledPluginIds, useIsFieldOrphaned, usePluginInventoryLoaded} from 'components/common/hooks/use_field_orphaned';
+import {NO_INSTALLED_PLUGIN_IDS, useIsFieldOrphaned} from 'components/common/hooks/use_field_orphaned';
 import LoadingScreen from 'components/loading_screen';
 import * as Menu from 'components/menu';
 import LoadingSpinner from 'components/widgets/loading/loading_spinner';
@@ -166,7 +165,6 @@ function SourceCell({field, isClassificationRow, owners}: ClassificationAwareCel
     const {formatMessage} = useIntl();
     const ownersLabel = useOwnersLabel(owners);
     const pluginId = field.attrs?.source_plugin_id as string | undefined;
-    const pluginDisplayName = useSelector((state: GlobalState) => getPluginDisplayName(state, pluginId));
 
     const kind = getSourceKind(field);
     const syncSources = getPropertyFieldSyncSources(field);
@@ -180,7 +178,7 @@ function SourceCell({field, isClassificationRow, owners}: ClassificationAwareCel
         content = (
             <>
                 <PowerPlugOutlineIcon size={16}/>
-                {pluginDisplayName}
+                {pluginId}
             </>
         );
     } else if (owners.length > 0 || syncSources.length > 0) {
@@ -329,44 +327,36 @@ type ActionsCellProps = ClassificationAwareCellProps & {
     isMobileView: boolean;
     owners: PropertyFieldOwner[];
     resourcesLoaded: boolean;
-    pluginInventoryLoaded: boolean;
     disabled: boolean;
     onDeleteError: (message: string | null) => void;
     onDeleteModalExited: () => void;
 };
 
-function ActionsCell({field, isClassificationRow, isMobileView, owners, resourcesLoaded, pluginInventoryLoaded, disabled, onDeleteError, onDeleteModalExited}: ActionsCellProps) {
+function ActionsCell({field, isClassificationRow, isMobileView, owners, resourcesLoaded, disabled, onDeleteError, onDeleteModalExited}: ActionsCellProps) {
     const {formatMessage} = useIntl();
     const dispatch = useDispatch();
     const promptDelete = useGlobalAttributeFieldDelete();
     const menuId = `global-attribute-actions-${field.id}`;
 
-    // A plugin-owned field is server-protected only while its plugin is installed,
-    // so the item stays disabled with a reason rather than offering a dead action.
-    // Once the plugin is uninstalled the server allows the delete (see
-    // checkFieldDeleteAccess in server/channels/app/properties/access_control.go) —
-    // that is how an admin cleans up what the plugin left behind.
-    // Not short-circuited into the hook call, which has to run unconditionally.
-    const fieldLooksOrphaned = useIsFieldOrphaned(field);
+    // 플러그인 시스템이 없어 플러그인 소유 필드는 모두 남은 데이터이며 서버가 삭제를 허용한다
+    // (server/channels/app/properties/access_control.go의 checkFieldDeleteAccess 참고).
+    const isOrphaned = useIsFieldOrphaned(field);
     const isPluginOwned = getSourceKind(field) === 'plugin';
-    const isOrphaned = pluginInventoryLoaded && fieldLooksOrphaned;
-    const isPluginManaged = isPluginOwned && !isOrphaned;
 
     // Deleting an attribute deletes its owned Users field, so an owned attribute
-    // is deletable only once every owner is an uninstalled plugin. Until the
-    // Users fields and plugin inventory settle, ownership is not known yet.
-    const installedPluginIds = useInstalledPluginIds();
+    // is deletable only once every owner is a plugin (all of which are gone).
+    // Until the Users fields settle, ownership is not known yet.
     const ownersLabel = useOwnersLabel(owners);
     const isOwned = owners.length > 0;
-    const ownersGone = pluginInventoryLoaded && allOwnersAreUninstalledPlugins(owners, installedPluginIds);
+    const ownersGone = allOwnersAreUninstalledPlugins(owners, NO_INSTALLED_PLUGIN_IDS);
     const isResolving = !resourcesLoaded && field.object_type === GLOBAL_ATTRIBUTES_OBJECT_TYPE;
     const isOwnerManaged = isOwned && !ownersGone;
 
     // Page-level read-only (non-sysadmin via schema isDisabled) and plugin-owned
     // fields both open the details page as view-only; Delete stays off for those
-    // plus still-installed plugin-managed or owner-managed rows.
+    // plus owner-managed rows.
     const isViewOnly = disabled || isPluginOwned;
-    const isDeleteDisabled = disabled || isPluginManaged || isResolving || isOwnerManaged;
+    const isDeleteDisabled = disabled || isResolving || isOwnerManaged;
 
     let orphanInfo: {ownerPluginIds: string[]} | {sourcePluginId?: string} | undefined;
     if (isOwned) {
@@ -451,8 +441,7 @@ function ActionsCell({field, isClassificationRow, isMobileView, owners, resource
                 labels={(
                     <>
                         <span><FormattedMessage {...actionsLabels.delete}/></span>
-                        {isPluginManaged && <span><FormattedMessage {...actionsLabels.pluginManaged}/></span>}
-                        {!isPluginManaged && isOwnerManaged && (
+                        {isOwnerManaged && (
                             <span>
                                 <FormattedMessage
                                     {...actionsLabels.ownerManaged}
@@ -662,28 +651,6 @@ export default function GlobalAttributesTable({searchQuery = '', disabled = fals
         return byFieldId;
     }, [allRows, fields, resourcesLoaded, suppressedScopes, userLinkedFields]);
 
-    // The Source column resolves plugin-created and plugin-owned rows to a plugin
-    // display name, but server-only plugins are absent from the webapp manifest
-    // registry — their names live in the admin plugin statuses, which nothing else
-    // on this page loads. Fetched once, and only when such a row is actually present.
-    const hasPluginOwnedFields = useMemo(() => allRows.some((field) => (
-        Boolean(field.attrs?.source_plugin_id) || ownersFor(field).some((owner) => owner.type === 'plugin')
-    )), [allRows, ownersFor]);
-
-    // Whether the plugin inventory is known yet. This gates the orphan check
-    // rather than the Source column, which degrades harmlessly to the plugin ID:
-    // an inventory that has not arrived is indistinguishable from one where
-    // nothing is installed, and isFieldOrphaned reads the latter as "every
-    // plugin-owned field is orphaned". Acting on that would briefly offer Delete
-    // on a still-protected field, behind a dialog wrongly claiming the plugin was
-    // uninstalled -- and the server would then refuse it anyway. Settled rather
-    // than resolved: a failed fetch still leaves the inventory as good as it will
-    // get, and staying false forever would strand genuine leftovers as
-    // undeletable.
-    const pluginInventoryLoaded = usePluginInventoryLoaded(hasPluginOwnedFields);
-    const pluginInventoryLoadedRef = useRef(pluginInventoryLoaded);
-    pluginInventoryLoadedRef.current = pluginInventoryLoaded;
-
     const handleDeleteModalExited = useCallback(() => setDeleteModalExited(true), []);
 
     // The banner sits above the table, so a delete triggered from a row further
@@ -826,7 +793,6 @@ export default function GlobalAttributesTable({searchQuery = '', disabled = fals
                             isMobileView={isMobileView}
                             owners={ownersFor(row.original)}
                             resourcesLoaded={resourcesLoaded}
-                            pluginInventoryLoaded={pluginInventoryLoadedRef.current}
                             disabled={disabled}
                             onDeleteError={setDeleteError}
                             onDeleteModalExited={handleDeleteModalExited}
@@ -971,7 +937,6 @@ export const actionsLabels = defineMessages({
     edit: {id: 'admin.global_attributes.table.actions.edit', defaultMessage: 'Edit attribute'},
     view: {id: 'admin.global_attributes.table.actions.view', defaultMessage: 'View attribute'},
     delete: {id: 'admin.global_attributes.table.actions.delete', defaultMessage: 'Delete attribute'},
-    pluginManaged: {id: 'admin.global_attributes.table.actions.plugin_managed', defaultMessage: 'Plugin-managed'},
     ownerManaged: {id: 'admin.global_attributes.table.actions.owner_managed', defaultMessage: 'Managed by {owners}'},
     deleteErrorHasDependents: {
         id: 'admin.global_attributes.confirm.delete.error.has_dependents',

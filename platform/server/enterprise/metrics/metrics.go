@@ -28,7 +28,6 @@ const (
 	MetricsSubsystemPosts              = "post"
 	MetricsSubsystemDB                 = "db"
 	MetricsSubsystemAPI                = "api"
-	MetricsSubsystemPlugin             = "plugin"
 	MetricsSubsystemHTTP               = "http"
 	MetricsSubsystemCluster            = "cluster"
 	MetricsSubsystemLogin              = "login"
@@ -170,11 +169,6 @@ type MetricsInterfaceImpl struct {
 	SearchChannelIndexCounter  prometheus.Counter
 	ActiveUsers                prometheus.Gauge
 
-	PluginHookTimeHistogram            *prometheus.HistogramVec
-	PluginMultiHookTimeHistogram       *prometheus.HistogramVec
-	PluginMultiHookServerTimeHistogram prometheus.Histogram
-	PluginAPITimeHistogram             *prometheus.HistogramVec
-
 	LoggerQueueGauge      *DynamicGauge
 	LoggerLoggedCounters  *DynamicCounter
 	LoggerErrorCounters   *DynamicCounter
@@ -239,8 +233,6 @@ type MetricsInterfaceImpl struct {
 
 	DesktopClientCPUUsage    *prometheus.HistogramVec
 	DesktopClientMemoryUsage *prometheus.HistogramVec
-
-	PluginWebappPerf *prometheus.HistogramVec
 
 	AccessControlExpressionCompileDuration prometheus.Histogram
 	AccessControlEvaluateDuration          prometheus.Histogram
@@ -555,9 +547,6 @@ func New(ps *platform.PlatformService, driver, dataSource string) *MetricsInterf
 		model.ClusterEventInvalidateCacheForUserPropertyValuesEpoch,
 		model.ClusterEventInvalidateCacheForUserAttributes,
 		model.ClusterEventClearSessionCacheForAllUsers,
-		model.ClusterEventInstallPlugin,
-		model.ClusterEventRemovePlugin,
-		model.ClusterEventPluginEvent,
 		model.ClusterEventInvalidateCacheForTermsOfService,
 		model.ClusterEventBusyStateChanged,
 	} {
@@ -910,51 +899,6 @@ func New(ps *platform.PlatformService, driver, dataSource string) *MetricsInterf
 		ConstLabels: additionalLabels,
 	})
 	m.Registry.MustRegister(m.SearchChannelIndexCounter)
-
-	// Plugin Subsystem
-
-	m.PluginHookTimeHistogram = prometheus.NewHistogramVec(
-		withLabels(prometheus.HistogramOpts{
-			Namespace: MetricsNamespace,
-			Subsystem: MetricsSubsystemPlugin,
-			Name:      "hook_time",
-			Help:      "Time to execute plugin hook handler in seconds.",
-		}),
-		[]string{"plugin_id", "hook_name", "success"},
-	)
-	m.Registry.MustRegister(m.PluginHookTimeHistogram)
-
-	m.PluginMultiHookTimeHistogram = prometheus.NewHistogramVec(
-		withLabels(prometheus.HistogramOpts{
-			Namespace: MetricsNamespace,
-			Subsystem: MetricsSubsystemPlugin,
-			Name:      "multi_hook_time",
-			Help:      "Time to execute multiple plugin hook handler in seconds.",
-		}),
-		[]string{"plugin_id"},
-	)
-	m.Registry.MustRegister(m.PluginMultiHookTimeHistogram)
-
-	m.PluginMultiHookServerTimeHistogram = prometheus.NewHistogram(
-		withLabels(prometheus.HistogramOpts{
-			Namespace: MetricsNamespace,
-			Subsystem: MetricsSubsystemPlugin,
-			Name:      "multi_hook_server_time",
-			Help:      "Time for the server to execute multiple plugin hook handlers in seconds.",
-		}),
-	)
-	m.Registry.MustRegister(m.PluginMultiHookServerTimeHistogram)
-
-	m.PluginAPITimeHistogram = prometheus.NewHistogramVec(
-		withLabels(prometheus.HistogramOpts{
-			Namespace: MetricsNamespace,
-			Subsystem: MetricsSubsystemPlugin,
-			Name:      "api_time",
-			Help:      "Time to execute plugin API handlers in seconds.",
-		}),
-		[]string{"plugin_id", "api_name", "success"},
-	)
-	m.Registry.MustRegister(m.PluginAPITimeHistogram)
 
 	// Logging subsystem
 
@@ -1441,18 +1385,6 @@ func New(ps *platform.PlatformService, driver, dataSource string) *MetricsInterf
 		[]string{"platform", "agent", "user_id"},
 	)
 	m.Registry.MustRegister(m.ClientGlobalThreadsLoadDuration)
-
-	// Plugin webapp performance metrics
-	m.PluginWebappPerf = prometheus.NewHistogramVec(
-		withLabels(prometheus.HistogramOpts{
-			Namespace: MetricsNamespace,
-			Subsystem: MetricsSubsystemPlugin,
-			Name:      "webapp_perf",
-			Help:      "Plugin webapp performance measurements",
-		}),
-		[]string{"platform", "agent", "plugin_id", "plugin_metric_label"},
-	)
-	m.Registry.MustRegister(m.PluginWebappPerf)
 
 	m.MobileClientLoadDuration = prometheus.NewHistogramVec(
 		withLabels(prometheus.HistogramOpts{
@@ -2057,22 +1989,6 @@ func (mi *MetricsInterfaceImpl) IncrementChannelIndexCounter() {
 	mi.SearchChannelIndexCounter.Inc()
 }
 
-func (mi *MetricsInterfaceImpl) ObservePluginHookDuration(pluginID, hookName string, success bool, elapsed float64) {
-	mi.PluginHookTimeHistogram.With(prometheus.Labels{"plugin_id": pluginID, "hook_name": hookName, "success": strconv.FormatBool(success)}).Observe(elapsed)
-}
-
-func (mi *MetricsInterfaceImpl) ObservePluginMultiHookIterationDuration(pluginID string, elapsed float64) {
-	mi.PluginMultiHookTimeHistogram.With(prometheus.Labels{"plugin_id": pluginID}).Observe(elapsed)
-}
-
-func (mi *MetricsInterfaceImpl) ObservePluginMultiHookDuration(elapsed float64) {
-	mi.PluginMultiHookServerTimeHistogram.Observe(elapsed)
-}
-
-func (mi *MetricsInterfaceImpl) ObservePluginAPIDuration(pluginID, apiName string, success bool, elapsed float64) {
-	mi.PluginAPITimeHistogram.With(prometheus.Labels{"plugin_id": pluginID, "api_name": apiName, "success": strconv.FormatBool(success)}).Observe(elapsed)
-}
-
 func (mi *MetricsInterfaceImpl) GetLoggerMetricsCollector() mlog.MetricsCollector {
 	return &LoggerMetricsCollector{
 		queueGauge:      mi.LoggerQueueGauge,
@@ -2291,15 +2207,6 @@ func (mi *MetricsInterfaceImpl) ObserveClientRHSLoadDuration(platform, agent, us
 func (mi *MetricsInterfaceImpl) ObserveGlobalThreadsLoadDuration(platform, agent, userID string, elapsed float64) {
 	effectiveUserID := mi.getEffectiveUserID(userID)
 	mi.ClientGlobalThreadsLoadDuration.With(prometheus.Labels{"platform": platform, "agent": agent, "user_id": effectiveUserID}).Observe(elapsed)
-}
-
-func (mi *MetricsInterfaceImpl) ObservePluginWebappPerf(platform, agent, pluginID, pluginMetricLabel string, elapsed float64) {
-	mi.PluginWebappPerf.With(prometheus.Labels{
-		"platform":            platform,
-		"agent":               agent,
-		"plugin_id":           pluginID,
-		"plugin_metric_label": pluginMetricLabel,
-	}).Observe(elapsed)
 }
 
 func (mi *MetricsInterfaceImpl) ObserveDesktopCpuUsage(platform, version, process string, usage float64) {

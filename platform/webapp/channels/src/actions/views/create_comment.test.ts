@@ -1,7 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {CommandArgs} from '@mattermost/types/integrations';
 import type {DeepPartial} from '@mattermost/types/utilities';
 
 import {
@@ -10,7 +9,6 @@ import {
 import {Posts} from 'mattermost-redux/constants';
 
 import {executeCommand} from 'actions/command';
-import * as HookActions from 'actions/hooks';
 import * as PostActions from 'actions/post_actions';
 import {
     onSubmit,
@@ -53,11 +51,6 @@ jest.mock('actions/command', () => ({
 
 jest.mock('actions/global_actions', () => ({
     emitUserCommentedEvent: jest.fn(),
-}));
-
-jest.mock('actions/hooks', () => ({
-    runMessageWillBePostedHooks: jest.fn((post) => () => ({data: post})),
-    runSlashCommandWillBePostedHooks: jest.fn((message, args) => () => ({data: {message, args}})),
 }));
 
 jest.mock('actions/post_actions', () => ({
@@ -202,7 +195,6 @@ describe('rhs view actions', () => {
         test('it call PostActions.createPost with post', async () => {
             await store.dispatch(submitPost(channelId, rootId, draft));
 
-            expect(HookActions.runMessageWillBePostedHooks).toHaveBeenCalled();
             expect(PostActions.createPost).toHaveBeenCalled();
 
             expect(lastCall(jest.mocked(PostActions.createPost).mock.calls)[0]).toEqual(
@@ -210,15 +202,6 @@ describe('rhs view actions', () => {
             );
 
             expect(lastCall(jest.mocked(PostActions.createPost).mock.calls)[1]).toBe(draft.fileInfos);
-        });
-
-        test('it does not call PostActions.createPost when hooks fail', async () => {
-            jest.mocked(HookActions.runMessageWillBePostedHooks).mockImplementation(() => async () => ({error: {message: 'An error occurred'}}));
-
-            await store.dispatch(submitPost(channelId, rootId, draft));
-
-            expect(HookActions.runMessageWillBePostedHooks).toHaveBeenCalled();
-            expect(PostActions.createPost).not.toHaveBeenCalled();
         });
     });
 
@@ -234,7 +217,6 @@ describe('rhs view actions', () => {
         test('it calls executeCommand', async () => {
             await store.dispatch(submitCommand(channelId, rootId, draft));
 
-            expect(HookActions.runSlashCommandWillBePostedHooks).toHaveBeenCalled();
             expect(executeCommand).toHaveBeenCalled();
 
             // First argument
@@ -242,25 +224,6 @@ describe('rhs view actions', () => {
 
             // Second argument
             expect(lastCall(jest.mocked(executeCommand).mock.calls)[1]).toEqual(args);
-        });
-
-        test('it does not call executeComaand when hooks fail', async () => {
-            jest.mocked(HookActions.runSlashCommandWillBePostedHooks).mockImplementation(() => async () => ({error: {message: 'An error occurred'}}));
-
-            await store.dispatch(submitCommand(channelId, rootId, draft));
-
-            expect(HookActions.runSlashCommandWillBePostedHooks).toHaveBeenCalled();
-            expect(executeCommand).not.toHaveBeenCalled();
-        });
-
-        test('it should not error in case of an empty response', async () => {
-            jest.mocked(HookActions.runSlashCommandWillBePostedHooks).mockImplementation(() => async () => ({data: {} as {message: string; args: CommandArgs}}));
-
-            const res = await store.dispatch(submitCommand(channelId, rootId, draft));
-            expect(res).toStrictEqual({});
-
-            expect(HookActions.runSlashCommandWillBePostedHooks).toHaveBeenCalled();
-            expect(executeCommand).not.toHaveBeenCalled();
         });
 
         test('it calls submitPost on error.sendMessage', async () => {
@@ -300,11 +263,6 @@ describe('rhs view actions', () => {
         });
 
         test('it submits a command when message is /away', async () => {
-            // jest.config.js sets clearMocks, which clears calls but not implementations, so the
-            // empty-response override from the submitCommand suite above would otherwise leak here
-            // and make submitCommand return before dispatching executeCommand.
-            jest.mocked(HookActions.runSlashCommandWillBePostedHooks).mockImplementation((message, args) => async () => ({data: {message, args}}));
-
             await store.dispatch(onSubmit(channelId, rootId, makeDraft({
                 message: '/away',
                 fileInfos: [],

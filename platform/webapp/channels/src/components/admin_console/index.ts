@@ -30,7 +30,7 @@ import AdminConsole from './admin_console';
 function mapStateToProps(state: GlobalState) {
     const generalConfig = getGeneralConfig(state);
     const buildEnterpriseReady = generalConfig.BuildEnterpriseReady === 'true';
-    const adminDefinition = getAdminDefinition(state);
+    const adminDefinition = getAdminDefinition();
     const teamId = LocalStorageStore.getPreviousTeamId(getCurrentUserId(state));
     const team = getTeam(state, teamId || '');
     const unauthorizedRoute = team ? `/${team.name}/channels/${General.DEFAULT_CHANNEL}` : '/';

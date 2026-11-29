@@ -2,12 +2,11 @@
 // See LICENSE.txt for license information.
 
 import React from 'react';
-import type {AnchorHTMLAttributes} from 'react';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 import Constants from 'utils/constants';
 import EmojiMap from 'utils/emoji_map';
-import messageHtmlToComponent, {convertPropsToReactStandard} from 'utils/message_html_to_component';
+import messageHtmlToComponent from 'utils/message_html_to_component';
 import * as TextFormatting from 'utils/text_formatting';
 
 const emptyEmojiMap = new EmojiMap(new Map());
@@ -62,19 +61,11 @@ const myFunction = () => {
         expect(container).toMatchSnapshot();
     });
 
-    test('link without enabled tooltip plugins', () => {
+    test('link', () => {
         const input = 'lorem ipsum www.dolor.com sit amet';
         const html = TextFormatting.formatText(input, {}, emptyEmojiMap);
 
         const {container} = renderWithContext(<>{messageHtmlToComponent(html)}</>);
-        expect(container).toMatchSnapshot();
-    });
-
-    test('link with enabled a tooltip plugin', () => {
-        const input = 'lorem ipsum www.dolor.com sit amet';
-        const html = TextFormatting.formatText(input, {}, emptyEmojiMap);
-
-        const {container} = renderWithContext(<>{messageHtmlToComponent(html, {hasPluginTooltips: true})}</>);
         expect(container).toMatchSnapshot();
     });
 
@@ -83,7 +74,6 @@ const myFunction = () => {
         const html = TextFormatting.formatText('![Mattermost](/images/icon.png) and a [link](link)', options, emptyEmojiMap);
 
         const component = messageHtmlToComponent(html, {
-            hasPluginTooltips: false,
             postId: 'post_id',
             postType: Constants.PostTypes.HEADER_CHANGE,
         });
@@ -100,7 +90,6 @@ const myFunction = () => {
         const html = TextFormatting.formatText('[![Mattermost](images/icon.png)](images/icon.png)', options, emptyEmojiMap);
 
         const component = messageHtmlToComponent(html, {
-            hasPluginTooltips: false,
             postId: 'post_id',
             postType: Constants.PostTypes.HEADER_CHANGE,
         });
@@ -263,19 +252,6 @@ const myFunction = () => {
             expect(container).toHaveTextContent('Call me at +34600517276.');
         });
 
-        test('should render a single phone link anchor when plugin tooltips are enabled', () => {
-            const input = 'Call [+34600517276](tel:+34600517276)';
-            const html = TextFormatting.formatText(input, {}, emptyEmojiMap);
-
-            const {container} = renderWithContext(<>{messageHtmlToComponent(html, {hasPluginTooltips: true})}</>);
-
-            const links = container.querySelectorAll('a');
-            expect(links).toHaveLength(1);
-            expect(links[0]).toHaveClass('markdown-phone-link');
-            expect(links[0]).toHaveAttribute('href', 'tel:+34600517276');
-            expect(links[0].querySelector('svg')).toBeInTheDocument();
-        });
-
         test('should not render other links using MarkdownPhoneLink', () => {
             const input = '[example](https://example.com)';
             const html = TextFormatting.formatText(input, {}, emptyEmojiMap);
@@ -372,60 +348,5 @@ describe('messageHtmlToComponent — mmaction:// → InlineActionButton', () => 
 
         expect(container.querySelector('button.InlineActionButton')).toBeNull();
         expect(container.querySelector('a[href="https://example.com"]')).not.toBeNull();
-    });
-});
-
-describe('convertPropsToReactStandard', () => {
-    test('converts class to className', () => {
-        const inputProps = {class: 'button-class'} as AnchorHTMLAttributes<HTMLAnchorElement>;
-        const expected = {className: 'button-class'};
-
-        expect(convertPropsToReactStandard(inputProps)).toEqual(expected);
-    });
-
-    test('converts for to htmlFor', () => {
-        const inputProps = {for: 'input-id'} as AnchorHTMLAttributes<HTMLAnchorElement>;
-        const expected = {htmlFor: 'input-id'};
-
-        expect(convertPropsToReactStandard(inputProps)).toEqual(expected);
-    });
-
-    test('converts tabindex to tabIndex', () => {
-        const inputProps = {tabindex: '0'} as AnchorHTMLAttributes<HTMLAnchorElement>;
-        const expected = {tabIndex: '0'};
-
-        expect(convertPropsToReactStandard(inputProps)).toEqual(expected);
-    });
-
-    test('converts readonly to readOnly', () => {
-        const inputProps = {readonly: true} as AnchorHTMLAttributes<HTMLAnchorElement>;
-        const expected = {readOnly: true};
-
-        expect(convertPropsToReactStandard(inputProps)).toEqual(expected);
-    });
-
-    test('keeps other properties unchanged', () => {
-        const inputProps = {id: 'unique-id', type: 'text'} as AnchorHTMLAttributes<HTMLAnchorElement>;
-        const expected = {id: 'unique-id', type: 'text'};
-
-        expect(convertPropsToReactStandard(inputProps)).toEqual(expected);
-    });
-
-    test('handles multiple conversions and keeps other properties', () => {
-        const inputProps = {
-            class: 'button-class',
-            for: 'input-id',
-            tabindex: '0',
-            readonly: true,
-            id: 'unique-id',
-        };
-        const expected = {
-            className: 'button-class',
-            htmlFor: 'input-id',
-            tabIndex: '0',
-            readOnly: true,
-            id: 'unique-id',
-        };
-        expect(convertPropsToReactStandard(inputProps)).toEqual(expected);
     });
 });

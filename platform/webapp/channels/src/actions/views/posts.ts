@@ -23,8 +23,6 @@ import {getTimestamp} from 'utils/utils';
 
 import type {ActionFuncAsync} from 'types/store';
 
-import {runMessageWillBePostedHooks} from '../hooks';
-
 export function editPost(post: Post): ActionFuncAsync<Post> {
     return async (dispatch) => {
         const result = await dispatch(PostActions.editPost(post));
@@ -60,7 +58,7 @@ export function forwardPost(post: Post, channel: Channel, message = ''): ActionF
         const useCustomGroupMentions = isCustomGroupsEnabled(state) && haveICurrentChannelPermission(state, Permissions.USE_GROUP_MENTIONS);
         const groupsWithAllowReference = useLDAPGroupMentions || useCustomGroupMentions ? getAssociatedGroupsForReferenceByMention(state, currentTeam.id, channelId) : null;
 
-        let newPost = {} as Post;
+        const newPost = {} as Post;
 
         newPost.channel_id = channelId;
 
@@ -81,14 +79,6 @@ export function forwardPost(post: Post, channel: Channel, message = ''): ActionF
         if (!useLDAPGroupMentions && !useCustomGroupMentions && groupsMentionedInText(newPost.message, groupsWithAllowReference)) {
             newPost.props.disable_group_highlight = true;
         }
-
-        const hookResult = await dispatch(runMessageWillBePostedHooks(newPost));
-
-        if (hookResult.error) {
-            return hookResult as PostActions.CreatePostReturnType;
-        }
-
-        newPost = hookResult.data!;
 
         return dispatch(PostActions.createPost(newPost, []));
     };

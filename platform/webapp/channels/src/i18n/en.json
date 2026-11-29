@@ -5331,14 +5331,6 @@
     "defaultMessage": "Delay Channel Autocomplete:",
     "description": "Admin console setting label (toggle) on the Experimental Features page delaying the channel-link autocomplete."
   },
-  "admin.experimental.disableAppBar.desc": {
-    "defaultMessage": "When false, all integrations move from the channel header to the Apps Bar. Channel header plugin icons that haven't explicitly registered an Apps Bar icon will be moved to the Apps Bar which may result in rendering issues.",
-    "description": "Admin console help text for the Apps Bar toggle on the Experimental Features page; 'Apps Bar' is the name of a UI surface."
-  },
-  "admin.experimental.disableAppBar.title": {
-    "defaultMessage": "Disable Apps Bar:",
-    "description": "Admin console setting label (toggle) on the Experimental Features page that disables the Apps Bar."
-  },
   "admin.experimental.disableRefetchingOnBrowserFocus.desc": {
     "defaultMessage": "When true, orlu will not refetch channels and channel members when the browser regains focus. This may result in improved performance for users with many channels and channel members.",
     "description": "Admin console help text for the browser-refocus refetching toggle on the Experimental Features page."
@@ -5891,10 +5883,6 @@
     "defaultMessage": "This resource cannot be changed — this attribute was managed by a plugin that's no longer installed.",
     "description": "Tooltip on a locked Applies-to resource in the attribute details page in System Console > System Attributes > Attribute Management whose managing plugin is no longer installed."
   },
-  "admin.global_attributes.attribute_details.applies_to.locked_plugin_tooltip": {
-    "defaultMessage": "This resource cannot be changed — this attribute is managed by a plugin.",
-    "description": "Tooltip on a locked Applies-to resource in the attribute details page in System Console > System Attributes > Attribute Management, explaining a plugin manages the attribute."
-  },
   "admin.global_attributes.attribute_details.applies_to.locked_single_resource_tooltip": {
     "defaultMessage": "This resource cannot be changed — this attribute applies to only one resource.",
     "description": "Tooltip on the disabled row in an attribute's 'Applies to' list (System Console > Attribute Management > attribute details), explaining that the only resource type (e.g. Users) cannot be removed or changed because it is the attribute's sole one."
@@ -6359,26 +6347,6 @@
     "defaultMessage": "Managed by {owners}",
     "description": "Note at the top of the attribute details page in System Console > Attribute Management, naming the integrations that own the attribute and set its user values. {owners} is a localized list of the integrations that own the attribute (for example \"SCIM and svc-sync\")."
   },
-  "admin.global_attributes.attribute_details.owners_source.settings_link": {
-    "defaultMessage": "{pluginName} settings",
-    "description": "Link next to the \"Managed by\" note on the attribute details page in System Console > Attribute Management that opens the owning plugin's settings page. {pluginName} is the plugin's display name."
-  },
-  "admin.global_attributes.attribute_details.plugin_source.helper_text": {
-    "defaultMessage": "Name, type, and values are owned by the plugin and are read-only here.",
-    "description": "Helper text in the attribute details page in System Console > System Attributes > Attribute Management for a plugin-owned attribute, explaining which fields are read-only."
-  },
-  "admin.global_attributes.attribute_details.plugin_source.managed_by": {
-    "defaultMessage": "Managed by {pluginName}",
-    "description": "Label in the attribute details page in System Console > System Attributes > Attribute Management naming the plugin that owns the attribute."
-  },
-  "admin.global_attributes.attribute_details.plugin_source.managed_by_orphaned": {
-    "defaultMessage": "Managed by {pluginName} (no longer installed)",
-    "description": "Label in the attribute details page in System Console > System Attributes > Attribute Management naming the plugin that owned the attribute, where that plugin is no longer installed."
-  },
-  "admin.global_attributes.attribute_details.plugin_source.settings_link": {
-    "defaultMessage": "Plugin settings",
-    "description": "Link in the attribute details page in System Console > System Attributes > Attribute Management to the settings page of the plugin that owns the attribute."
-  },
   "admin.global_attributes.attribute_details.save": {
     "defaultMessage": "Save",
     "description": "Label of the Save button in the save bar of the attribute detail page. Verb."
@@ -6483,10 +6451,6 @@
     "defaultMessage": "Type: {value}. Locked because this attribute is managed by {owners}.",
     "description": "Screen-reader label for the locked Type field on the attribute details page in System Console > Attribute Management, for an attribute owned by integrations. {value} is the current type. {owners} is a localized list of the integrations that own the attribute (for example \"SCIM and svc-sync\")."
   },
-  "admin.global_attributes.attribute_details.type.field_locked_plugin_aria_label": {
-    "defaultMessage": "Type: {value}. Locked because this attribute is managed by a plugin.",
-    "description": "Screen-reader label for the locked Type field in the attribute details page in System Console > System Attributes > Attribute Management for an attribute a plugin manages. {value} is the current type."
-  },
   "admin.global_attributes.attribute_details.type.field_locked_plugin_orphaned_aria_label": {
     "defaultMessage": "Type: {value}. Locked because this attribute was managed by a plugin that's no longer installed.",
     "description": "Screen-reader label for the locked Type field in the attribute details page in System Console > System Attributes > Attribute Management whose managing plugin is no longer installed. {value} is the current type."
@@ -6514,10 +6478,6 @@
   "admin.global_attributes.attribute_details.type.locked_plugin_orphaned_tooltip": {
     "defaultMessage": "Type cannot be changed — this attribute was managed by a plugin that's no longer installed.",
     "description": "Tooltip on the locked Type field in the attribute details page in System Console > System Attributes > Attribute Management whose managing plugin is no longer installed."
-  },
-  "admin.global_attributes.attribute_details.type.locked_plugin_tooltip": {
-    "defaultMessage": "Type cannot be changed — this attribute is managed by a plugin.",
-    "description": "Tooltip on the locked Type field in the attribute details page in System Console > System Attributes > Attribute Management for an attribute a plugin manages."
   },
   "admin.global_attributes.attribute_details.type.menu_label": {
     "defaultMessage": "Select type",
@@ -6563,10 +6523,6 @@
     "defaultMessage": "Name cannot be changed — this attribute is managed by {owners}.",
     "description": "Tooltip on the locked unique name field on the attribute details page in System Console > Attribute Management, for an attribute owned by integrations. {owners} is a localized list of the integrations that own the attribute (for example \"SCIM and svc-sync\")."
   },
-  "admin.global_attributes.attribute_details.unique_name.locked_plugin_aria_label": {
-    "defaultMessage": "Edit unique name. Locked because this attribute is managed by a plugin.",
-    "description": "Screen-reader label for the locked name field in the attribute details page in System Console > System Attributes > Attribute Management for an attribute a plugin manages."
-  },
   "admin.global_attributes.attribute_details.unique_name.locked_plugin_orphaned_aria_label": {
     "defaultMessage": "Edit unique name. Locked because this attribute was managed by a plugin that's no longer installed.",
     "description": "Screen-reader label for the locked name field in the attribute details page in System Console > System Attributes > Attribute Management whose managing plugin is no longer installed."
@@ -6574,10 +6530,6 @@
   "admin.global_attributes.attribute_details.unique_name.locked_plugin_orphaned_tooltip": {
     "defaultMessage": "Name cannot be changed — this attribute was managed by a plugin that's no longer installed.",
     "description": "Tooltip on the locked name field in the attribute details page in System Console > System Attributes > Attribute Management whose managing plugin is no longer installed."
-  },
-  "admin.global_attributes.attribute_details.unique_name.locked_plugin_tooltip": {
-    "defaultMessage": "Name cannot be changed — this attribute is managed by a plugin.",
-    "description": "Tooltip on the locked name field in the attribute details page in System Console > System Attributes > Attribute Management for an attribute a plugin manages."
   },
   "admin.global_attributes.attribute_details.unique_name.prefix": {
     "defaultMessage": "Unique name:",
@@ -6730,10 +6682,6 @@
   "admin.global_attributes.table.actions.owner_managed": {
     "defaultMessage": "Managed by {owners}",
     "description": "Secondary label next to the disabled Delete item in the attributes table row menu, explaining that integrations own the attribute so it cannot be deleted here. {owners} is a localized list of the integrations that own the attribute (for example \"SCIM and svc-sync\")."
-  },
-  "admin.global_attributes.table.actions.plugin_managed": {
-    "defaultMessage": "Plugin-managed",
-    "description": "Secondary label next to the disabled Delete item in the attributes table row menu, explaining that the attribute is owned by an installed plugin and cannot be removed here."
   },
   "admin.global_attributes.table.actions.tooltip": {
     "defaultMessage": "More actions",
@@ -9991,14 +9939,6 @@
     "defaultMessage": "Integrations & Customizations",
     "description": "Name of the permission group in the scheme editor covering integration management (OAuth, webhooks, slash commands, emoji)."
   },
-  "admin.permissions.group.manage_agents.description": {
-    "defaultMessage": "Manage own and others' AI agents.",
-    "description": "Description of the Manage AI Agents permission group in the scheme editor; 'agents' are AI assistant bots."
-  },
-  "admin.permissions.group.manage_agents.name": {
-    "defaultMessage": "Manage AI Agents",
-    "description": "Name of the permission group in the scheme editor covering management of AI agents (AI assistant bots)."
-  },
   "admin.permissions.group.manage_incoming_webhooks.description": {
     "defaultMessage": "Manage own and others' incoming webhooks.",
     "description": "Description of the Manage Incoming Webhooks permission in the scheme editor's integrations group."
@@ -10071,22 +10011,6 @@
     "defaultMessage": "Manage Slash Commands",
     "description": "Name of a permission in the scheme editor's integrations group; slash commands are typed commands like /away."
   },
-  "admin.permissions.group.playbook_private.description": {
-    "defaultMessage": "Manage private playbooks.",
-    "description": "Description of the Manage Private Playbooks permission group in the scheme editor; 'playbooks' are Mattermost Playbooks workflow templates."
-  },
-  "admin.permissions.group.playbook_private.name": {
-    "defaultMessage": "Manage Private Playbooks",
-    "description": "Name of the permission group in the scheme editor covering private playbooks (Mattermost Playbooks workflow templates)."
-  },
-  "admin.permissions.group.playbook_public.description": {
-    "defaultMessage": "Manage public playbooks.",
-    "description": "Description of the Manage Public Playbooks permission group in the scheme editor; 'playbooks' are Mattermost Playbooks workflow templates."
-  },
-  "admin.permissions.group.playbook_public.name": {
-    "defaultMessage": "Manage Public Playbooks",
-    "description": "Name of the permission group in the scheme editor covering public playbooks (Mattermost Playbooks workflow templates)."
-  },
   "admin.permissions.group.posts.description": {
     "defaultMessage": "Write, edit and delete posts.",
     "description": "Description of the Manage Posts permission group in the scheme editor; 'posts' are messages."
@@ -10118,14 +10042,6 @@
   "admin.permissions.group.reactions.name": {
     "defaultMessage": "Post Reactions",
     "description": "Name of the permission group in the scheme editor for adding emoji reactions; 'Post' is a noun (message)."
-  },
-  "admin.permissions.group.runs.description": {
-    "defaultMessage": "Manage runs.",
-    "description": "Description of the Manage Runs permission group in the scheme editor; 'runs' (noun) are active executions of a playbook in Mattermost Playbooks."
-  },
-  "admin.permissions.group.runs.name": {
-    "defaultMessage": "Manage Runs",
-    "description": "Name of the permission group in the scheme editor covering playbook runs; 'Runs' is a noun (active playbook executions)."
   },
   "admin.permissions.group.send_invites.description": {
     "defaultMessage": "Add team members, send email invites and share team invite link.",
@@ -10439,14 +10355,6 @@
     "defaultMessage": "Manage OAuth Applications",
     "description": "Row label for the permission to manage OAuth 2.0 applications, in the System Console permission scheme editor."
   },
-  "admin.permissions.permission.manage_others_agent.description": {
-    "defaultMessage": "Create and manage AI agents for other users.",
-    "description": "Description text for the permission to create and manage AI agents on behalf of other users, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.manage_others_agent.name": {
-    "defaultMessage": "Manage others' AI agents",
-    "description": "Row label for the permission to manage other users' AI agents, in the System Console permission scheme editor."
-  },
   "admin.permissions.permission.manage_others_incoming_webhooks.description": {
     "defaultMessage": "Create, edit, and delete incoming webhooks owned by other users.",
     "description": "Description text for the permission to manage incoming webhooks owned by other users, in the System Console permission scheme editor."
@@ -10486,14 +10394,6 @@
   "admin.permissions.permission.manage_outgoing_webhooks.name": {
     "defaultMessage": "Manage Others'",
     "description": "Compact row label under the 'Outgoing Webhooks' heading in the permission scheme editor; the possessive refers to webhooks owned by other users."
-  },
-  "admin.permissions.permission.manage_own_agent.description": {
-    "defaultMessage": "Create and manage your own AI agents.",
-    "description": "Description text for the permission to create and manage one's own AI agents, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.manage_own_agent.name": {
-    "defaultMessage": "Manage own AI agents",
-    "description": "Row label for the permission to manage one's own AI agents, in the System Console permission scheme editor."
   },
   "admin.permissions.permission.manage_own_incoming_webhooks.description": {
     "defaultMessage": "Create, edit, and delete your own incoming webhooks.",
@@ -10639,70 +10539,6 @@
     "defaultMessage": "Permanent delete user",
     "description": "Row label for the permission to permanently delete a user account, in the System Console permission scheme editor."
   },
-  "admin.permissions.permission.playbook_private_create.description": {
-    "defaultMessage": "Create new private playbooks.",
-    "description": "Description text for the permission to create private playbooks (Playbooks feature: reusable checklist-based process templates), in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_private_create.name": {
-    "defaultMessage": "Create Private Playbook",
-    "description": "Row label for the permission to create private playbooks, in the System Console permission scheme editor; 'Playbook' is the Mattermost Playbooks feature."
-  },
-  "admin.permissions.permission.playbook_private_make_public.description": {
-    "defaultMessage": "Convert private playbooks to public.",
-    "description": "Description text for the permission to convert a private playbook to public, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_private_make_public.name": {
-    "defaultMessage": "Convert Playbooks",
-    "description": "Row label for the permission to convert private playbooks to public; shown under the private playbooks section, so direction (private-to-public) comes from context."
-  },
-  "admin.permissions.permission.playbook_private_manage_members.description": {
-    "defaultMessage": "Add and remove private playbook members (including playbook admins).",
-    "description": "Description text for the permission to add/remove members of private playbooks, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_private_manage_members.name": {
-    "defaultMessage": "Manage Playbook Members",
-    "description": "Row label for the permission to manage private playbook membership, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_private_manage_properties.description": {
-    "defaultMessage": "Prescribe checklists, actions, and templates.",
-    "description": "Description text for the permission to edit private playbook configuration (checklists, automated actions, templates), in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_private_manage_properties.name": {
-    "defaultMessage": "Manage Playbook Configurations",
-    "description": "Row label for the permission to edit private playbook configuration, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_public_create.description": {
-    "defaultMessage": "Create new public playbooks.",
-    "description": "Description text for the permission to create public playbooks, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_public_create.name": {
-    "defaultMessage": "Create Public Playbook",
-    "description": "Row label for the permission to create public playbooks, in the System Console permission scheme editor; 'Playbook' is the Mattermost Playbooks feature."
-  },
-  "admin.permissions.permission.playbook_public_make_private.description": {
-    "defaultMessage": "Convert public playbooks to private.",
-    "description": "Description text for the permission to convert a public playbook to private, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_public_make_private.name": {
-    "defaultMessage": "Convert Playbooks",
-    "description": "Row label for the permission to convert public playbooks to private; shown under the public playbooks section, so direction (public-to-private) comes from context."
-  },
-  "admin.permissions.permission.playbook_public_manage_members.description": {
-    "defaultMessage": "Add and remove public playbook members (including playbook admins).",
-    "description": "Description text for the permission to add/remove members of public playbooks, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_public_manage_members.name": {
-    "defaultMessage": "Manage Playbook Members",
-    "description": "Row label for the permission to manage public playbook membership, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_public_manage_properties.description": {
-    "defaultMessage": "Prescribe checklists, actions, and templates.",
-    "description": "Description text for the permission to edit public playbook configuration (checklists, automated actions, templates), in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.playbook_public_manage_properties.name": {
-    "defaultMessage": "Manage Playbook Configurations",
-    "description": "Row label for the permission to edit public playbook configuration, in the System Console permission scheme editor."
-  },
   "admin.permissions.permission.read_channel.description": {
     "defaultMessage": "Read channel",
     "description": "Description text for the permission to read (view) a channel's contents, in the System Console permission scheme editor; 'Read' is a verb."
@@ -10742,14 +10578,6 @@
   "admin.permissions.permission.revoke_user_access_token.name": {
     "defaultMessage": "Revoke user access token",
     "description": "Row label for the permission to revoke users' personal access tokens, in the System Console permission scheme editor."
-  },
-  "admin.permissions.permission.run_create.description": {
-    "defaultMessage": "Run playbooks.",
-    "description": "Description text for the permission to start playbook runs, in the System Console permission scheme editor; 'Run' here is a verb (execute a playbook)."
-  },
-  "admin.permissions.permission.run_create.name": {
-    "defaultMessage": "Create Runs",
-    "description": "Row label for the permission to start playbook runs, in the System Console permission scheme editor; 'Runs' is a noun (executions of a playbook)."
   },
   "admin.permissions.permission.upload_file.description": {
     "defaultMessage": "Upload file",
@@ -11135,14 +10963,6 @@
     "defaultMessage": "Integrations",
     "description": "Name of the 'Integrations' System Console section in the admin role privileges list."
   },
-  "admin.permissions.sysconsole_section_plugins.description": {
-    "defaultMessage": "Review installed plugins and their configuration.",
-    "description": "Description of the 'Plugins' System Console section, shown when configuring an admin role's access to that section."
-  },
-  "admin.permissions.sysconsole_section_plugins.name": {
-    "defaultMessage": "Plugins",
-    "description": "Name of the 'Plugins' System Console section in the admin role privileges list."
-  },
   "admin.permissions.sysconsole_section_reporting_server_logs.name": {
     "defaultMessage": "Server Logs",
     "description": "Name of the 'Server Logs' reporting subsection in the admin role privileges list."
@@ -11355,14 +11175,6 @@
     "defaultMessage": "Configure the default permissions for Team Admins, Channel Admins and other members. This scheme is inherited by all teams unless a Team Override Scheme is applied in specific teams.",
     "description": "Introductory banner text at the top of the System Scheme permissions editor page; <link> wraps a documentation link about Team Override Schemes."
   },
-  "admin.permissions.systemScheme.playbookAdmin": {
-    "defaultMessage": "Playbook Administrators",
-    "description": "Section header on the System Scheme permissions editor page for playbook administrator permissions; 'Playbook' is the Mattermost Playbooks feature."
-  },
-  "admin.permissions.systemScheme.playbookAdminSubtitle": {
-    "defaultMessage": "Permissions granted to administrators of a playbook.",
-    "description": "Section description under the Playbook Administrators header on the System Scheme permissions editor page."
-  },
   "admin.permissions.systemScheme.resetDefaultsButton": {
     "defaultMessage": "Reset to Defaults",
     "description": "Button on the System Scheme permissions editor page that resets all permission selections to defaults; opens a confirmation modal."
@@ -11483,369 +11295,9 @@
     "defaultMessage": "Select teams to override permissions",
     "description": "Section header on the Team Override Scheme editor page above the list of teams the scheme applies to."
   },
-  "admin.plugin.actions.menu.aria_label": {
-    "defaultMessage": "Plugin actions",
-    "description": "Screen-reader label for the per-plugin actions menu button in System Console > Plugin Management."
-  },
-  "admin.plugin.actions.menu.tooltip": {
-    "defaultMessage": "More plugin actions",
-    "description": "Tooltip on the per-plugin actions menu button in System Console > Plugin Management."
-  },
-  "admin.plugin.addOn.notLicensed": {
-    "defaultMessage": "Not included in your license",
-    "description": "Replaces the Enable/Disable button for a plugin in System Console > Plugins > Plugin Management when the plugin is a paid add-on that the current license does not cover."
-  },
-  "admin.plugin.addOn.notLicensedWarning": {
-    "defaultMessage": "This plugin is a licensed add-on. Your license does not include it, so it cannot be enabled. Contact your orlu account team to purchase it.",
-    "description": "Warning banner shown instead of the settings on a plugin's System Console settings page when the plugin is a licensed add-on that the current license does not include."
-  },
-  "admin.plugin.backToPlugins": {
-    "defaultMessage": "Go back to the Plugins",
-    "description": "Link on the plugin-not-found error page in the System Console; navigates back to the Plugin Management page."
-  },
-  "admin.plugin.cluster_instance": {
-    "defaultMessage": "Cluster Instance",
-    "description": "Column header in the per-plugin status table in System Console > Plugin Management, listing each server node in a high-availability cluster."
-  },
-  "admin.plugin.customSection.pluginDisabledWarning": {
-    "defaultMessage": "In order to view this section, enable the plugin.",
-    "description": "Warning banner on a plugin's admin settings page shown in place of a custom section when the plugin is disabled."
-  },
-  "admin.plugin.customSections.pluginDisabledWarning": {
-    "defaultMessage": "In order to view and configure plugin settings, enable the plugin.",
-    "description": "Warning banner on a plugin's admin settings page when all of its settings are custom sections and the plugin is disabled."
-  },
-  "admin.plugin.customSetting.pluginDisabledWarning": {
-    "defaultMessage": "In order to view this setting, enable the plugin.",
-    "description": "Warning banner replacing a single custom plugin setting when the plugin is disabled."
-  },
-  "admin.plugin.disable": {
-    "defaultMessage": "Disable",
-    "description": "Button/link label on an installed plugin entry in System Console > Plugin Management; disables (deactivates) the plugin."
-  },
-  "admin.plugin.disable_plugin.button": {
-    "defaultMessage": "Disable plugin",
-    "description": "Menu item in System Console > Plugin Management that disables an enabled plugin."
-  },
-  "admin.plugin.disabled.toggle": {
-    "defaultMessage": "Disabled",
-    "description": "State label on a plugin's toggle in System Console > Plugin Management when the plugin is not running."
-  },
-  "admin.plugin.disabling": {
-    "defaultMessage": "Disabling...",
-    "description": "Transient in-progress label shown in place of the Disable button while a plugin is being disabled; ellipsis indicates ongoing action."
-  },
-  "admin.plugin.disabling.toggle": {
-    "defaultMessage": "Disabling",
-    "description": "Transient state label on a plugin's toggle in System Console > Plugin Management while the plugin shuts down."
-  },
-  "admin.plugin.enable": {
-    "defaultMessage": "Enable",
-    "description": "Link/button label in the System Console plugin management list that enables an installed plugin; paired with an 'Enabling...' in-progress state."
-  },
-  "admin.plugin.enable_plugin.button": {
-    "defaultMessage": "Enable plugin",
-    "description": "Menu item in System Console > Plugin Management that enables a disabled plugin."
-  },
-  "admin.plugin.enabled.toggle": {
-    "defaultMessage": "Enabled",
-    "description": "State label on a plugin's toggle in System Console > Plugin Management when the plugin is running."
-  },
-  "admin.plugin.enabling": {
-    "defaultMessage": "Enabling...",
-    "description": "Transient in-progress label shown in place of the Enable button while a plugin is being enabled; ellipsis indicates ongoing action."
-  },
-  "admin.plugin.enabling.toggle": {
-    "defaultMessage": "Enabling",
-    "description": "Transient state label on a plugin's toggle in System Console > Plugin Management while the plugin starts up."
-  },
-  "admin.plugin.error.activate": {
-    "defaultMessage": "Unable to upload the plugin. It may conflict with another plugin on your server.",
-    "description": "Error message shown to the system admin in Plugin Management when an uploaded plugin fails to activate."
-  },
-  "admin.plugin.error.extract": {
-    "defaultMessage": "Encountered an error when extracting the plugin. Review your plugin file content and try again.",
-    "description": "Error message shown to the system admin in Plugin Management when the uploaded plugin archive cannot be extracted."
-  },
-  "admin.plugin.installedDesc": {
-    "defaultMessage": "Installed plugins on your orlu server.",
-    "description": "Help text under the 'Installed Plugins' section in System Console > Plugin Management."
-  },
-  "admin.plugin.installedTitle": {
-    "defaultMessage": "Installed Plugins: ",
-    "description": "Setting label for the installed plugins list in System Console > Plugin Management; note the trailing colon and space before the list."
-  },
-  "admin.plugin.management.title": {
-    "defaultMessage": "Plugin Management",
-    "description": "Page title of the Plugin Management page in the System Console."
-  },
-  "admin.plugin.more_about.button": {
-    "defaultMessage": "More about this plugin",
-    "description": "Menu item in System Console > Plugin Management that opens details about a plugin."
-  },
-  "admin.plugin.multiple_versions_warning": {
-    "defaultMessage": "There are multiple versions of this plugin installed across your cluster. Re-install this plugin to ensure it works consistently.",
-    "description": "Warning shown on a plugin entry in Plugin Management when different server nodes in a cluster are running different versions of the plugin."
-  },
-  "admin.plugin.no_plugins": {
-    "defaultMessage": "No installed plugins.",
-    "description": "Empty-state text in System Console > Plugin Management when no plugins are installed."
-  },
-  "admin.plugin.remove": {
-    "defaultMessage": "Remove",
-    "description": "Button/link label on an installed plugin entry in Plugin Management; uninstalls the plugin from the server."
-  },
-  "admin.plugin.remove_modal.desc": {
-    "defaultMessage": "Are you sure you would like to remove the plugin?",
-    "description": "Body of the confirmation modal shown when a system admin removes an installed plugin."
-  },
-  "admin.plugin.remove_modal.overwrite": {
-    "defaultMessage": "Remove",
-    "description": "Confirmation button (verb) in the modal for removing an installed plugin."
-  },
-  "admin.plugin.remove_modal.title": {
-    "defaultMessage": "Remove plugin?",
-    "description": "Title of the confirmation modal for removing an installed plugin."
-  },
-  "admin.plugin.removing": {
-    "defaultMessage": "Removing...",
-    "description": "Transient in-progress label shown in place of the Remove button while a plugin is being uninstalled; ellipsis indicates ongoing action."
-  },
-  "admin.plugin.settingsButton": {
-    "defaultMessage": "Settings",
-    "description": "Link label on an installed plugin entry in Plugin Management that navigates to that plugin's settings page in the System Console."
-  },
-  "admin.plugin.state": {
-    "defaultMessage": "State",
-    "description": "Column header in the per-plugin cluster status table in Plugin Management; shows the plugin's running state (Running, Not running, etc.)."
-  },
-  "admin.plugin.state.failed_to_start": {
-    "defaultMessage": "Failed to start",
-    "description": "Plugin status label shown in System Console Plugin Management for a plugin that failed to start; compact space."
-  },
-  "admin.plugin.state.failed_to_start.check_logs": {
-    "defaultMessage": "Check your system logs for errors.",
-    "description": "Sentence appended to the failed-to-start plugin status description advising the admin to check server logs."
-  },
-  "admin.plugin.state.failed_to_start.description": {
-    "defaultMessage": "This plugin failed to start. {error}",
-    "description": "Status description in System Console Plugin Management for a plugin that failed to start; {error} is the error message returned by the plugin."
-  },
-  "admin.plugin.state.failed_to_stay_running": {
-    "defaultMessage": "Crashing",
-    "description": "Plugin status label in System Console Plugin Management for a plugin that crashed repeatedly; compact space, present-participle 'Crashing'."
-  },
-  "admin.plugin.state.failed_to_stay_running.description": {
-    "defaultMessage": "This plugin crashed multiple times and is no longer running. Check your system logs for errors.",
-    "description": "Status description in System Console Plugin Management for a plugin that crashed repeatedly and stopped."
-  },
-  "admin.plugin.state.not_running": {
-    "defaultMessage": "Not running",
-    "description": "Plugin status label in System Console Plugin Management for a plugin that is disabled/not running; compact space."
-  },
-  "admin.plugin.state.not_running.description": {
-    "defaultMessage": "This plugin is not enabled.",
-    "description": "Status description in System Console Plugin Management for a plugin that is not enabled."
-  },
-  "admin.plugin.state.running": {
-    "defaultMessage": "Running",
-    "description": "Plugin status label in System Console Plugin Management for a running plugin; compact space."
-  },
-  "admin.plugin.state.running.description": {
-    "defaultMessage": "This plugin is running.",
-    "description": "Status description in System Console Plugin Management for a plugin that is currently running."
-  },
-  "admin.plugin.state.starting": {
-    "defaultMessage": "Starting",
-    "description": "Plugin status label in System Console Plugin Management while a plugin is starting up; compact space."
-  },
-  "admin.plugin.state.starting.description": {
-    "defaultMessage": "This plugin is starting.",
-    "description": "Status description in System Console Plugin Management for a plugin that is in the process of starting."
-  },
-  "admin.plugin.state.stopping": {
-    "defaultMessage": "Stopping",
-    "description": "Plugin status label in System Console Plugin Management while a plugin is shutting down; compact space."
-  },
-  "admin.plugin.state.stopping.description": {
-    "defaultMessage": "This plugin is stopping.",
-    "description": "Status description in System Console Plugin Management for a plugin that is in the process of stopping."
-  },
-  "admin.plugin.state.unknown": {
-    "defaultMessage": "Unknown",
-    "description": "Plugin status label in System Console Plugin Management when the plugin's state cannot be determined; compact space."
-  },
-  "admin.plugin.uninstall_plugin.button": {
-    "defaultMessage": "Uninstall plugin",
-    "description": "Menu item in System Console > Plugin Management that removes a plugin from the server."
-  },
-  "admin.plugin.upload.disabled_permission": {
-    "defaultMessage": "You need permission to manage plugins before uploading a plugin.",
-    "description": "Explanation shown next to the disabled plugin upload control in System Console > Plugins > Plugin Management when the current admin lacks the permission to manage plugins."
-  },
-  "admin.plugin.upload.disabled_plugins": {
-    "defaultMessage": "Enable plugins before uploading a plugin.",
-    "description": "Explanation shown next to the disabled plugin upload control in System Console > Plugins > Plugin Management when the plugin framework itself is turned off. Imperative, addressed to the admin."
-  },
-  "admin.plugin.upload.disabled_signature_required": {
-    "defaultMessage": "Plugin signatures are required. Install plugins through Marketplace instead.",
-    "description": "Explanation shown next to the disabled plugin upload control in System Console > Plugins > Plugin Management when the server requires signed plugins. \"Marketplace\" is the in-product Plugin Marketplace."
-  },
-  "admin.plugin.upload.disabled_uploads": {
-    "defaultMessage": "Plugin uploads are disabled. Enable plugin uploads in config.json before uploading a plugin.",
-    "description": "Explanation shown next to the disabled plugin upload control in System Console > Plugins > Plugin Management when uploads are turned off in the server config. \"config.json\" is a filename and must stay as-is."
-  },
-  "admin.plugin.upload.dropzone_title": {
-    "defaultMessage": "Click or drop plugin bundle to upload",
-    "description": "Default label inside the plugin upload drop zone in System Console > Plugins > Plugin Management, before a file is chosen. \"plugin bundle\" is the .tar.gz plugin archive."
-  },
-  "admin.plugin.upload.overwrite_review.downgrade": {
-    "defaultMessage": "This upload downgrades the existing plugin. Downgrades can remove fixes or features.",
-    "description": "Message in the plugin overwrite review panel when the uploaded plugin is older than the installed one."
-  },
-  "admin.plugin.upload.overwrite_review.overwrite": {
-    "defaultMessage": "Overwrite",
-    "description": "Confirm button in the plugin overwrite review panel; replaces the installed plugin with the uploaded one."
-  },
-  "admin.plugin.upload.overwrite_review.plugin": {
-    "defaultMessage": "Plugin",
-    "description": "Column or field label naming the plugin in the plugin overwrite review panel."
-  },
-  "admin.plugin.upload.overwrite_review.same": {
-    "defaultMessage": "This upload has the same version as the existing plugin.",
-    "description": "Message in the plugin overwrite review panel when the uploaded plugin has the same version as the installed one."
-  },
-  "admin.plugin.upload.overwrite_review.title": {
-    "defaultMessage": "Review plugin overwrite",
-    "description": "Title of the panel shown in System Console > Plugin Management when an upload would overwrite an already-installed plugin."
-  },
-  "admin.plugin.upload.overwrite_review.unknown": {
-    "defaultMessage": "Review the uploaded plugin before overwriting the existing installation. The server could not compare these plugin versions.",
-    "description": "Message in the plugin overwrite review panel when the two plugin versions could not be compared."
-  },
-  "admin.plugin.upload.overwrite_review.upgrade": {
-    "defaultMessage": "This upload upgrades the existing plugin.",
-    "description": "Message in the plugin overwrite review panel when the uploaded plugin is newer than the installed one."
-  },
-  "admin.plugin.upload.overwrite_review.version_change": {
-    "defaultMessage": "Version change",
-    "description": "Field label in the plugin overwrite review panel showing the version move from installed to uploaded."
-  },
-  "admin.plugin.upload.overwrite_review.version_unknown": {
-    "defaultMessage": "Unknown",
-    "description": "Placeholder in the plugin overwrite review panel where a plugin version could not be determined."
-  },
-  "admin.plugin.upload.progress": {
-    "defaultMessage": "Plugin upload progress",
-    "description": "Accessible name for the progress bar shown while a plugin bundle is being uploaded in System Console > Plugins > Plugin Management. Never shown visually."
-  },
-  "admin.plugin.upload.selected_file": {
-    "defaultMessage": "Selected: {fileName}",
-    "description": "Label inside the plugin upload drop zone after the admin picks a file but before uploading. {fileName} is the chosen file's name."
-  },
-  "admin.plugin.upload.success": {
-    "defaultMessage": "Successfully uploaded plugin: {pluginName}",
-    "description": "Confirmation message shown after a plugin bundle is uploaded for the first time in System Console > Plugins > Plugin Management. {pluginName} is the plugin's display name."
-  },
-  "admin.plugin.upload.success_downgraded": {
-    "defaultMessage": "Successfully downgraded plugin: {pluginName} ({previousVersion} → {version})",
-    "description": "Confirmation message after overwriting an installed plugin with an older build. {pluginName} is the plugin's display name; {previousVersion} and {version} are version strings; the arrow is a literal character."
-  },
-  "admin.plugin.upload.success_same": {
-    "defaultMessage": "Successfully replaced plugin: {pluginName} (same version {version})",
-    "description": "Confirmation message after overwriting an installed plugin with a bundle carrying the same version number. {pluginName} is the plugin's display name; {version} is the version string."
-  },
-  "admin.plugin.upload.success_updated": {
-    "defaultMessage": "Successfully updated plugin: {pluginName}",
-    "description": "Confirmation message after overwriting an installed plugin when the version numbers could not be compared. {pluginName} is the plugin's display name."
-  },
-  "admin.plugin.upload.success_upgraded": {
-    "defaultMessage": "Successfully upgraded plugin: {pluginName} ({previousVersion} → {version})",
-    "description": "Confirmation message after overwriting an installed plugin with a newer build. {pluginName} is the plugin's display name; {previousVersion} and {version} are version strings; the arrow is a literal character."
-  },
-  "admin.plugin.uploadAndPluginDisabledDesc": {
-    "defaultMessage": "To enable plugins, set <strong>Enable Plugins</strong> to true.",
-    "description": "Help text under the plugin upload control in System Console when plugins are disabled entirely; <strong> wraps the setting name and <link> wraps a documentation link."
-  },
-  "admin.plugin.uploadDesc": {
-    "defaultMessage": "Upload a plugin for your orlu server.",
-    "description": "Help text under the Upload Plugin control in System Console Plugin Management; <link> wraps a documentation link."
-  },
-  "admin.plugin.uploadDisabledDesc": {
-    "defaultMessage": "Enable plugin uploads in config.json.",
-    "description": "Help text under the plugin upload control in System Console when plugin uploads are disabled; config.json is the server configuration file (do not translate); <link> wraps a documentation link."
-  },
   "admin.plugin.uploading": {
     "defaultMessage": "Uploading...",
     "description": "Button label shown while a plugin file upload is in progress; ellipsis indicates ongoing action."
-  },
-  "admin.plugin.uploading_file": {
-    "defaultMessage": "Uploading {fileName}",
-    "description": "Label inside the plugin upload drop zone while the upload is in progress. {fileName} is the file being uploaded, or a literal \"...\" if unknown."
-  },
-  "admin.plugin.uploadTitle": {
-    "defaultMessage": "Upload Plugin: ",
-    "description": "Setting label (with trailing space, followed by the file chooser) for uploading a plugin in System Console Plugin Management."
-  },
-  "admin.plugin.version_title": {
-    "defaultMessage": "Version",
-    "description": "Column header/label in Plugin Management showing a plugin's version number; compact space."
-  },
-  "admin.plugins.pluginManagement": {
-    "defaultMessage": "Plugin Management",
-    "description": "Sidebar item and page title of the System Console > Plugins > Plugin Management page."
-  },
-  "admin.plugins.settings.automaticPrepackagedPlugins": {
-    "defaultMessage": "Enable Automatic Prepackaged Plugins:",
-    "description": "Setting label in System Console > Plugin Management for the toggle that automatically enables plugins prepackaged with the server; ends with a colon."
-  },
-  "admin.plugins.settings.automaticPrepackagedPluginsDesc": {
-    "defaultMessage": "When true, automatically installs any prepackaged plugin found to be enabled in the server configuration.",
-    "description": "Help text for the Enable Automatic Prepackaged Plugins setting in System Console Plugin Management."
-  },
-  "admin.plugins.settings.enable": {
-    "defaultMessage": "Enable Plugins: ",
-    "description": "Setting label in System Console > Plugin Management for the toggle that enables the plugin framework; note the trailing colon and space."
-  },
-  "admin.plugins.settings.enableDesc": {
-    "defaultMessage": "When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.",
-    "description": "Help text for the Enable Plugins setting in System Console Plugin Management; <link> wraps a documentation link."
-  },
-  "admin.plugins.settings.enableMarketplace": {
-    "defaultMessage": "Enable Marketplace:",
-    "description": "Setting label (with trailing colon) in System Console Plugin Management for enabling the plugin Marketplace."
-  },
-  "admin.plugins.settings.enableMarketplaceDesc": {
-    "defaultMessage": "When true, enables System Administrators to install plugins from the marketplace.",
-    "description": "Help text for the Enable Marketplace setting in System Console Plugin Management; <link> wraps a link to the plugin marketplace."
-  },
-  "admin.plugins.settings.enableRemoteMarketplace": {
-    "defaultMessage": "Enable Remote Marketplace:",
-    "description": "Setting label (with trailing colon) in System Console Plugin Management for fetching plugins from a remote marketplace server."
-  },
-  "admin.plugins.settings.enableRemoteMarketplaceDesc": {
-    "defaultMessage": "When true, marketplace fetches latest plugins from the configured Marketplace URL.",
-    "description": "Help text for the Enable Remote Marketplace setting in System Console Plugin Management."
-  },
-  "admin.plugins.settings.marketplaceUrl": {
-    "defaultMessage": "Marketplace URL:",
-    "description": "Setting label in System Console > Plugin Management for the text field holding the plugin Marketplace endpoint URL; ends with a colon."
-  },
-  "admin.plugins.settings.marketplaceUrlDesc": {
-    "defaultMessage": "URL of the marketplace server.",
-    "description": "Help text for the Marketplace URL setting in System Console Plugin Management."
-  },
-  "admin.plugins.settings.marketplaceUrlDesc.empty": {
-    "defaultMessage": " Marketplace URL is a required field.",
-    "description": "Error/help text (with leading space, concatenated after other text) shown when the required Marketplace URL setting is left blank in the System Console."
-  },
-  "admin.plugins.settings.requirePluginSignature": {
-    "defaultMessage": "Require Plugin Signature:",
-    "description": "Setting label in System Console > Plugin Management for the toggle requiring plugins to have a valid signature; ends with a colon."
-  },
-  "admin.plugins.settings.requirePluginSignatureDesc": {
-    "defaultMessage": "When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.",
-    "description": "Help text for the Require Plugin Signature setting in System Console Plugin Management; <link> wraps a documentation link."
   },
   "admin.posts.burnOnRead.duration.10min": {
     "defaultMessage": "10 minutes",
@@ -12166,102 +11618,6 @@
   "admin.rate.varyByUserDescription": {
     "defaultMessage": "When true, rate limit API access by user authentication token.",
     "description": "Help text for the Vary rate limit by user setting on the System Console Rate Limiting page."
-  },
-  "admin.recaps.cooldownMinutes.desc": {
-    "defaultMessage": "Minimum time in minutes between recap generations for each user. Set to 0 to disable cooldown.",
-    "description": "Admin console help text for the AI Recaps cooldown setting; 'recap' is an AI-generated summary of channel messages."
-  },
-  "admin.recaps.cooldownMinutes.minValue": {
-    "defaultMessage": "Cooldown must be 0 or greater",
-    "description": "Validation error shown under the cooldown input on the AI Recaps admin page when the admin enters a negative number."
-  },
-  "admin.recaps.cooldownMinutes.placeholder": {
-    "defaultMessage": "E.g.: \"60\"",
-    "description": "Placeholder text showing an example numeric value (minutes) for the recap cooldown input."
-  },
-  "admin.recaps.cooldownMinutes.title": {
-    "defaultMessage": "Cooldown Between Recaps (minutes):",
-    "description": "Admin console label for a numeric setting: minimum minutes between AI recap generations per user; ends with a colon."
-  },
-  "admin.recaps.enable.desc": {
-    "defaultMessage": "When enabled, users can create and schedule AI recaps subject to the configured limits.",
-    "description": "Admin console help text for the toggle that enables the AI Recaps feature; 'recaps' are AI-generated channel summaries."
-  },
-  "admin.recaps.enable.title": {
-    "defaultMessage": "Enable AI Recaps:",
-    "description": "Admin console label for the true/false setting enabling the AI Recaps feature; ends with a colon before the radio buttons."
-  },
-  "admin.recaps.maxChannelsPerRecap.desc": {
-    "defaultMessage": "Maximum number of channels that can be included in a single recap.",
-    "description": "Admin console help text for the setting limiting how many channels one AI recap can cover."
-  },
-  "admin.recaps.maxChannelsPerRecap.title": {
-    "defaultMessage": "Maximum Channels Per Recap:",
-    "description": "Admin console label for a numeric limit setting on the AI Recaps page; ends with a colon."
-  },
-  "admin.recaps.maxPostsPerDay.desc": {
-    "defaultMessage": "Maximum total posts that can be processed for recaps per user per day.",
-    "description": "Admin console help text for the daily per-user post-processing limit for AI recaps; 'posts' are chat messages (noun)."
-  },
-  "admin.recaps.maxPostsPerDay.title": {
-    "defaultMessage": "Maximum Posts Per Day:",
-    "description": "Admin console label for a numeric limit setting on the AI Recaps page (posts processed per user per day); ends with a colon."
-  },
-  "admin.recaps.maxPostsPerRecap.desc": {
-    "defaultMessage": "Maximum number of posts to include when generating a recap.",
-    "description": "Admin console help text for the setting limiting how many posts (messages) are summarized in one AI recap."
-  },
-  "admin.recaps.maxPostsPerRecap.title": {
-    "defaultMessage": "Maximum Posts Per Recap:",
-    "description": "Admin console label for a numeric limit setting on the AI Recaps page; 'Posts' are chat messages; ends with a colon."
-  },
-  "admin.recaps.maxRecapsPerDay.desc": {
-    "defaultMessage": "Maximum number of recaps a user can generate per day. Resets at midnight in the user's timezone.",
-    "description": "Admin console help text for the daily per-user AI recap generation limit."
-  },
-  "admin.recaps.maxRecapsPerDay.title": {
-    "defaultMessage": "Maximum Recaps Per Day:",
-    "description": "Admin console label for a numeric limit setting on the AI Recaps page; ends with a colon."
-  },
-  "admin.recaps.maxScheduledRecaps.desc": {
-    "defaultMessage": "Maximum number of scheduled recaps a user can have active at once.",
-    "description": "Admin console help text for the setting limiting how many scheduled (recurring) AI recaps a user may have."
-  },
-  "admin.recaps.maxScheduledRecaps.title": {
-    "defaultMessage": "Maximum Scheduled Recaps:",
-    "description": "Admin console label for a numeric limit setting on the AI Recaps page; ends with a colon."
-  },
-  "admin.recaps.maxTokensPerRecap.desc": {
-    "defaultMessage": "Maximum estimated token count for LLM context when generating a recap.",
-    "description": "Admin console help text for the setting capping LLM context size per recap; 'token' is an AI/LLM text unit, not an authentication token."
-  },
-  "admin.recaps.maxTokensPerRecap.title": {
-    "defaultMessage": "Maximum Tokens Per Recap:",
-    "description": "Admin console label for a numeric limit setting on the AI Recaps page; 'Tokens' are LLM text units; ends with a colon."
-  },
-  "admin.recaps.sections.content.description": {
-    "defaultMessage": "Control how much content can be included in each recap.",
-    "description": "Section description under the 'Content Limits' heading on the System Console AI Recaps page."
-  },
-  "admin.recaps.sections.content.title": {
-    "defaultMessage": "Content Limits",
-    "description": "Section heading on the System Console AI Recaps page grouping per-recap content size limits."
-  },
-  "admin.recaps.sections.quota.description": {
-    "defaultMessage": "Control how many recaps users can create.",
-    "description": "Section description under the 'Quota Limits' heading on the System Console AI Recaps page."
-  },
-  "admin.recaps.sections.quota.title": {
-    "defaultMessage": "Quota Limits",
-    "description": "Section heading on the System Console AI Recaps page grouping per-user recap count limits."
-  },
-  "admin.recaps.sections.time.description": {
-    "defaultMessage": "Control timing between recap requests.",
-    "description": "Section description under the 'Time Limits' heading on the System Console AI Recaps page."
-  },
-  "admin.recaps.sections.time.title": {
-    "defaultMessage": "Time Limits",
-    "description": "Section heading on the System Console AI Recaps page grouping cooldown/timing settings."
   },
   "admin.recycle.button": {
     "defaultMessage": "Recycle Database Connections",
@@ -13967,10 +13323,6 @@
     "defaultMessage": "Permissions",
     "description": "Navigation item in the System Console sidebar under User Management; opens the permission schemes page; compact space."
   },
-  "admin.sidebar.plugins": {
-    "defaultMessage": "Plugins",
-    "description": "Category heading in the System Console left navigation sidebar, grouping plugin management pages; compact space."
-  },
   "admin.sidebar.posts": {
     "defaultMessage": "Posts",
     "description": "Navigation item in the System Console sidebar under Site Configuration; opens the message/post settings page; 'Posts' are chat messages (noun); compact space."
@@ -13986,10 +13338,6 @@
   "admin.sidebar.rateLimiting": {
     "defaultMessage": "Rate Limiting",
     "description": "Navigation item in the System Console sidebar under Environment; opens the API rate limiting settings page; compact space."
-  },
-  "admin.sidebar.recaps": {
-    "defaultMessage": "Recaps",
-    "description": "Navigation item in the System Console sidebar under Site Configuration; opens the AI Recaps (AI-generated channel summaries) settings page; compact space."
   },
   "admin.sidebar.reporting": {
     "defaultMessage": "Reporting",
@@ -14103,29 +13451,9 @@
     "defaultMessage": "On",
     "description": "Option label in the auto-translation on/off dropdown on the System Console Localization page; compact space."
   },
-  "admin.site.localization.autoTranslationAgentsError": {
-    "defaultMessage": "An unknown error occurred while checking the Agents plugin status.",
-    "description": "Error message on the System Console Localization page when the status check of the Agents plugin (Mattermost AI plugin) fails."
-  },
   "admin.site.localization.autoTranslationInfo": {
     "defaultMessage": "Channel admins must also enable auto-translation for each channel where they want to use it.",
     "description": "Informational note under the auto-translation setting on the System Console Localization page, telling admins that channel admins must also opt in per channel."
-  },
-  "admin.site.localization.autoTranslationLLMConfigNote": {
-    "defaultMessage": "LLMs must first be configured in the Agents plugin.",
-    "description": "Note under the AI Service setting on the System Console Localization page; LLM means large language model, 'Agents' is the Mattermost AI plugin name."
-  },
-  "admin.site.localization.autoTranslationLLMServiceTitle": {
-    "defaultMessage": "AI Service",
-    "description": "Setting label on the System Console Localization page for choosing the AI service used for auto-translation."
-  },
-  "admin.site.localization.autoTranslationLLMServiceUnavailable": {
-    "defaultMessage": "The selected AI service is no longer available in the Agents plugin. Select an available service and save.",
-    "description": "Error shown under the AI Service setting on the System Console Localization page when the saved auto-translation service no longer exists in the Agents plugin."
-  },
-  "admin.site.localization.autoTranslationLLMServiceUnavailableOption": {
-    "defaultMessage": "Unavailable service ({serviceId})",
-    "description": "Dropdown option on the System Console Localization page representing the saved auto-translation AI service that no longer exists; {serviceId} is the saved service ID."
   },
   "admin.site.localization.autoTranslationProviderDescription": {
     "defaultMessage": "<strong>NOTE:</strong> If using external translation services (e.g., cloud-based LLMs), message data may be processed outside your environment.",
@@ -14179,10 +13507,6 @@
     "defaultMessage": "Auto-translation",
     "description": "Setting label on the System Console Localization page for enabling automatic message translation."
   },
-  "admin.site.localization.goToAgentsConfig": {
-    "defaultMessage": "Go to Agents plugin config",
-    "description": "Link/button text on the System Console Localization page navigating to the Agents plugin (Mattermost AI plugin) configuration page."
-  },
   "admin.site.localization.languages.description": {
     "defaultMessage": "Choose which languages should be the defaults",
     "description": "Section description on the System Console Localization page above the default language settings."
@@ -14222,10 +13546,6 @@
   "admin.site.public_links": {
     "defaultMessage": "Public Links",
     "description": "Page title of the System Console public file links settings page."
-  },
-  "admin.site.recaps": {
-    "defaultMessage": "Recaps",
-    "description": "Page title of the System Console AI Recaps settings page ('recaps' are AI-generated channel summaries)."
   },
   "admin.site.usersAndTeams": {
     "defaultMessage": "Users and Teams",
@@ -16447,30 +15767,6 @@
     "defaultMessage": "Text must be at least {minLength} characters.",
     "description": "Validation error under a text editor when input is too short; {minLength} is the required minimum characters."
   },
-  "agent.buttonAriaLabel": {
-    "defaultMessage": "Agent selector",
-    "description": "Accessible label (aria-label) of the dropdown button for choosing an AI agent/bot."
-  },
-  "agent.chooseBot": {
-    "defaultMessage": "CHOOSE A BOT",
-    "description": "All-caps header at the top of the AI agent dropdown menu listing available bots."
-  },
-  "agent.default": {
-    "defaultMessage": "default",
-    "description": "Suffix appended in parentheses after a bot's name in the AI agent dropdown to mark the default bot, e.g. 'Copilot (default)'."
-  },
-  "agent.generateWith": {
-    "defaultMessage": "GENERATE WITH:",
-    "description": "All-caps label (ends with a colon) shown before the AI agent dropdown, indicating which bot will generate the content."
-  },
-  "agent.menuAriaLabel": {
-    "defaultMessage": "Select agent",
-    "description": "Accessible label (aria-label) of the AI agent dropdown menu itself."
-  },
-  "agent.selectBot": {
-    "defaultMessage": "Select a bot",
-    "description": "Fallback text on the AI agent dropdown button when no bot is selected yet."
-  },
   "alert_banner.tooltipCloseBtn": {
     "defaultMessage": "Close",
     "description": "Accessibility label for the X button that dismisses an alert banner."
@@ -16827,34 +16123,6 @@
     "defaultMessage": "{removedUsername} was removed from the team.",
     "description": "System message posted when a user is removed from the team; {removedUsername} is the removed user's name."
   },
-  "app_bar.marketplace": {
-    "defaultMessage": "App Marketplace",
-    "description": "Tooltip/label for the App Marketplace icon in the App Bar (right-hand icon column); opens the plugin/app marketplace."
-  },
-  "app.agents.bridge.not_available.plugin_env_not_initialized": {
-    "defaultMessage": "Plugin environment is not initialized.",
-    "description": "Error message shown when the AI Agents feature is unavailable because the server's plugin environment has not been initialized; developer/admin oriented."
-  },
-  "app.agents.bridge.not_available.plugin_not_active": {
-    "defaultMessage": "orlu Agents plugin is not active.",
-    "description": "Error message shown when the AI Agents feature is unavailable because the Mattermost Agents plugin is not enabled; 'Mattermost Agents' is a product name."
-  },
-  "app.agents.bridge.not_available.plugin_not_registered": {
-    "defaultMessage": "orlu Agents plugin is not registered.",
-    "description": "Error message shown when the AI Agents feature is unavailable because the Mattermost Agents plugin is not registered with the server."
-  },
-  "app.agents.bridge.not_available.plugin_version_parse_failed": {
-    "defaultMessage": "Failed to parse AI plugin version.",
-    "description": "Error message shown when the installed AI plugin's version string could not be parsed."
-  },
-  "app.agents.bridge.not_available.plugin_version_too_old": {
-    "defaultMessage": "orlu Agents plugin version is too old. Please update to the latest version.",
-    "description": "Error message shown when the installed Mattermost Agents plugin version is below the required minimum; asks the user to update it."
-  },
-  "app.agents.bridge.unavailable_reason": {
-    "defaultMessage": "orlu Agents plugin is unavailable.",
-    "description": "Generic fallback error shown when the Mattermost Agents plugin cannot be used and no more specific reason applies."
-  },
   "app.channel.post_update_channel_purpose_message.removed": {
     "defaultMessage": "{username} removed the channel purpose (was: {old})",
     "description": "System message posted when the channel purpose is removed; {username} is who removed it and {old} is the previous purpose text."
@@ -16907,38 +16175,6 @@
     "defaultMessage": "Times in {timezone}",
     "description": "Hint below a date-time field in an apps form telling the user which timezone applies; {timezone} is the timezone name."
   },
-  "apps.error": {
-    "defaultMessage": "Error: {error}",
-    "description": "Generic error wrapper for responses from the Apps framework (interactive integrations); {error} is the error detail text returned by the app or server."
-  },
-  "apps.error.command.field_missing": {
-    "defaultMessage": "Required fields missing: `{fieldName}`.",
-    "description": "Error shown when executing an App slash command with required fields left blank; {fieldName} is the field's name; backticks render as code formatting."
-  },
-  "apps.error.command.same_channel": {
-    "defaultMessage": "Channel repeated for field `{fieldName}`: `{option}`.",
-    "description": "Error shown when the same channel is given twice for a multi-value App slash command field; {fieldName} is the field name and {option} the repeated value; backticks render as code."
-  },
-  "apps.error.command.same_option": {
-    "defaultMessage": "Option repeated for field `{fieldName}`: `{option}`.",
-    "description": "Error shown when the same option is given twice for a multi-value App slash command field; {fieldName} is the field name and {option} the repeated value; backticks render as code."
-  },
-  "apps.error.command.same_user": {
-    "defaultMessage": "User repeated for field `{fieldName}`: `{option}`.",
-    "description": "Error shown when the same user is given twice for a multi-value App slash command field; {fieldName} is the field name and {option} the repeated value; backticks render as code."
-  },
-  "apps.error.command.unknown_channel": {
-    "defaultMessage": "Unknown channel for field `{fieldName}`: `{option}`.",
-    "description": "Error shown when an App slash command field references a channel that does not exist; {fieldName} is the field name and {option} the entered value; backticks render as code."
-  },
-  "apps.error.command.unknown_option": {
-    "defaultMessage": "Unknown option for field `{fieldName}`: `{option}`.",
-    "description": "Error shown when an App slash command field is given a value not in its allowed options; {fieldName} is the field name and {option} the entered value; backticks render as code."
-  },
-  "apps.error.command.unknown_user": {
-    "defaultMessage": "Unknown user for field `{fieldName}`: `{option}`.",
-    "description": "Error shown when an App slash command field references a user that does not exist; {fieldName} is the field name and {option} the entered value; backticks render as code."
-  },
   "apps.error.form.no_form": {
     "defaultMessage": "`form` is not defined.",
     "description": "Error shown when an App's response is missing its form definition; `form` is an API field name (do not translate); shown to users but aimed at app developers."
@@ -16975,118 +16211,6 @@
     "defaultMessage": "There has been an error updating the modal. Contact the app developer. Details: {details}",
     "description": "Error shown when updating an App modal fails; {details} is the error detail from the app; audience includes app developers."
   },
-  "apps.error.lookup.error_preparing_request": {
-    "defaultMessage": "Error preparing lookup request: {errorMessage}",
-    "description": "Error shown when building a dynamic-lookup request for an App form field fails; {errorMessage} is the underlying error text."
-  },
-  "apps.error.malformed_binding": {
-    "defaultMessage": "This binding is not properly formed. Contact the App developer.",
-    "description": "Error shown when an App's UI binding definition is invalid; 'binding' is an Apps framework term and 'App' means an installed Mattermost App."
-  },
-  "apps.error.parser": {
-    "defaultMessage": "Parsing error: {error}",
-    "description": "Generic parsing error prefix for App slash command input; {error} is the specific parser error message."
-  },
-  "apps.error.parser.empty_value": {
-    "defaultMessage": "Empty values are not allowed",
-    "description": "App slash command parser error shown when a field value is empty."
-  },
-  "apps.error.parser.execute_non_leaf": {
-    "defaultMessage": "You must select a subcommand.",
-    "description": "App slash command error shown when the user runs a command that has subcommands without choosing one; 'subcommand' is a nested command."
-  },
-  "apps.error.parser.missing_binding": {
-    "defaultMessage": "Missing command bindings.",
-    "description": "App slash command error shown when the command's binding definitions cannot be found; 'binding' is an Apps framework term."
-  },
-  "apps.error.parser.missing_field_value": {
-    "defaultMessage": "Field value is missing.",
-    "description": "App slash command parser error shown when a flag or field is given without a value."
-  },
-  "apps.error.parser.missing_list_end": {
-    "defaultMessage": "Expected list closing token.",
-    "description": "App slash command parser error shown when a list value is not closed with its closing bracket; 'token' is a parser symbol."
-  },
-  "apps.error.parser.missing_quote": {
-    "defaultMessage": "Matching double quote expected before end of input.",
-    "description": "App slash command parser error shown when a double-quoted value is not closed before the input ends."
-  },
-  "apps.error.parser.missing_source": {
-    "defaultMessage": "Form has neither submit nor source.",
-    "description": "App form validation error shown when a form defines neither a submit call nor a source; 'submit' and 'source' are API field names."
-  },
-  "apps.error.parser.missing_submit": {
-    "defaultMessage": "No submit call in binding or form.",
-    "description": "App slash command error shown when neither the binding nor its form defines a submit call; 'binding', 'form' and 'submit' are Apps framework terms."
-  },
-  "apps.error.parser.missing_tick": {
-    "defaultMessage": "Matching tick quote expected before end of input.",
-    "description": "App slash command parser error shown when a backtick-quoted value is not closed before the input ends; 'tick quote' is the ` character."
-  },
-  "apps.error.parser.multiple_equal": {
-    "defaultMessage": "Multiple `=` signs are not allowed.",
-    "description": "App slash command parser error shown when a flag assignment contains more than one = sign; backticks render as code."
-  },
-  "apps.error.parser.no_argument_pos_x": {
-    "defaultMessage": "Unable to identify argument.",
-    "description": "App slash command parser error shown when a token in the input cannot be matched to any command argument."
-  },
-  "apps.error.parser.no_bindings": {
-    "defaultMessage": "No command bindings.",
-    "description": "App slash command error shown when no command bindings are available on the server; 'binding' is an Apps framework term."
-  },
-  "apps.error.parser.no_form": {
-    "defaultMessage": "No form found.",
-    "description": "App slash command error shown when the matched command has no form definition to collect its arguments."
-  },
-  "apps.error.parser.no_match": {
-    "defaultMessage": "`{command}`: No matching command found in this workspace.",
-    "description": "Error shown when the typed slash command matches no installed App command; {command} is the text the user typed; backticks render as code; 'workspace' is the Mattermost server."
-  },
-  "apps.error.parser.no_slash_start": {
-    "defaultMessage": "Command must start with a `/`.",
-    "description": "App slash command parser error shown when the input does not begin with the / character; backticks render as code."
-  },
-  "apps.error.parser.unexpected_character": {
-    "defaultMessage": "Unexpected character.",
-    "description": "App slash command parser error shown when an invalid character is encountered in the input."
-  },
-  "apps.error.parser.unexpected_comma": {
-    "defaultMessage": "Unexpected comma.",
-    "description": "App slash command parser error shown when a comma appears in an invalid position."
-  },
-  "apps.error.parser.unexpected_error": {
-    "defaultMessage": "Unexpected error.",
-    "description": "Fallback App slash command parser error for unclassified failures."
-  },
-  "apps.error.parser.unexpected_flag": {
-    "defaultMessage": "Command does not accept flag `{flagName}`.",
-    "description": "App slash command parser error shown when the user supplies a flag the command does not define; {flagName} is the flag's name; backticks render as code."
-  },
-  "apps.error.parser.unexpected_squared_bracket": {
-    "defaultMessage": "Unexpected list opening.",
-    "description": "App slash command parser error shown when a list opening bracket appears where a list is not allowed."
-  },
-  "apps.error.parser.unexpected_state": {
-    "defaultMessage": "Unreachable: Unexpected state in matchBinding: `{state}`.",
-    "description": "Internal 'should never happen' App slash command parser error; {state} is the internal parser state name; aimed at developers."
-  },
-  "apps.error.parser.unexpected_whitespace": {
-    "defaultMessage": "Unreachable: Unexpected whitespace.",
-    "description": "Internal 'should never happen' App slash command parser error about whitespace handling; aimed at developers."
-  },
-  "apps.error.responses.form.no_form": {
-    "defaultMessage": "Response type is `form`, but no form was included in response.",
-    "description": "Error shown when an App responds with type 'form' but includes no form data; `form` is an API value (do not translate); aimed at app developers."
-  },
-  "apps.error.responses.navigate.no_url": {
-    "defaultMessage": "Response type is `navigate`, but no url was included in response.",
-    "description": "Error shown when an App responds with type 'navigate' but includes no URL; `navigate` is an API value (do not translate); aimed at app developers."
-  },
-  "apps.error.responses.unexpected_error": {
-    "defaultMessage": "Received an unexpected error.",
-    "description": "Generic error shown when an App call returns an unexpected error with no details."
-  },
   "apps.error.responses.unexpected_type": {
     "defaultMessage": "App response type was not expected. Response type: {type}",
     "description": "Error shown when an App returns a response type that is not valid in the current context; {type} is the response type identifier."
@@ -17102,26 +16226,6 @@
   "apps.error.unknown": {
     "defaultMessage": "Unknown error occurred.",
     "description": "Generic fallback error message for App (Apps framework) failures with no further detail."
-  },
-  "apps.suggestion.dynamic.error": {
-    "defaultMessage": "Dynamic select error",
-    "description": "Hint row in the slash command autocomplete when fetching dynamic options from an app failed; followed by the error detail."
-  },
-  "apps.suggestion.errors.parser_error": {
-    "defaultMessage": "Parsing error",
-    "description": "Hint row in the slash command autocomplete when the typed command could not be parsed; followed by the error detail."
-  },
-  "apps.suggestion.no_dynamic": {
-    "defaultMessage": "No data was returned for dynamic suggestions",
-    "description": "Description row in the slash command autocomplete when an app returned no dynamic suggestion data."
-  },
-  "apps.suggestion.no_static": {
-    "defaultMessage": "No matching options.",
-    "description": "Hint row in the slash command autocomplete when no predefined options match the typed text."
-  },
-  "apps.suggestion.no_suggestion": {
-    "defaultMessage": "No matching suggestions.",
-    "description": "Hint row in the slash command autocomplete when nothing matches the typed command."
   },
   "attachment.footerIconAltText": {
     "defaultMessage": "Attachment footer icon",
@@ -17660,7 +16764,7 @@
     "description": "Confirmation text after a bot account is created; {botname} is the bot's name (bold via <strong>) and <link> wraps a documentation link."
   },
   "bots.manage.description": {
-    "defaultMessage": "Use bot accounts to integrate with orlu through plugins or the API",
+    "defaultMessage": "Use bot accounts to integrate with orlu through the API",
     "description": "Short description under the Bot Accounts tile on the team Integrations landing page."
   },
   "bots.manage.edit": {
@@ -17696,7 +16800,7 @@
     "description": "Page header/breadcrumb link for the Bot Accounts section of the team Integrations backstage."
   },
   "bots.manage.help1": {
-    "defaultMessage": "Use Bot Accounts to integrate with orlu through plugins or the API. Bot accounts are available to everyone on your server. ",
+    "defaultMessage": "Use Bot Accounts to integrate with orlu through the API. Bot accounts are available to everyone on your server. ",
     "description": "Help text at the top of the Bot Accounts page; {botAccounts} is replaced by a documentation link labeled 'Bot Accounts'. Keep the trailing space, the next sentence is concatenated after it."
   },
   "bots.manage.load_error.full": {
@@ -17711,17 +16815,9 @@
     "defaultMessage": "Search Bot Accounts",
     "description": "Placeholder text of the search box on the Bot Accounts page."
   },
-  "bots.managed_by.app": {
-    "defaultMessage": "Managed by Apps Framework",
-    "description": "Metadata line on a bot account row indicating the bot is owned by the Apps Framework; 'Apps Framework' is a Mattermost feature name."
-  },
   "bots.managed_by.plugin": {
     "defaultMessage": "Managed by plugin {pluginId}",
     "description": "Metadata line on a bot account row; {pluginId} is the machine-readable ID of the plugin that owns the bot."
-  },
-  "bots.managed_by.plugin_named": {
-    "defaultMessage": "Managed by {pluginName} plugin",
-    "description": "Note on a bot's row in the bot accounts list indicating a plugin controls it; {pluginName} is the plugin's display name."
   },
   "bots.managed_by.system": {
     "defaultMessage": "Managed by orlu",
@@ -17818,34 +16914,6 @@
   "burn_on_read.tour_tip.try_it_out": {
     "defaultMessage": "Try it out",
     "description": "Button in the burn-on-read onboarding tour tip that enables burn-on-read for the current draft."
-  },
-  "call_button.menuAriaLabel": {
-    "defaultMessage": "Call type selector",
-    "description": "Accessibility label for the dropdown in the channel header used to pick which call plugin/type to start."
-  },
-  "call_button.start_call": {
-    "defaultMessage": "Start call",
-    "description": "Label on the channel header button that opens a menu of ways to call the other user in a DM: a Mattermost call or a phone call."
-  },
-  "call_options.aria_label": {
-    "defaultMessage": "Call options",
-    "description": "Accessible label for the call button, and the menu it opens, offering ways to call a user from a DM channel header or their profile popover."
-  },
-  "call_options.audio": {
-    "defaultMessage": "Start an Audio Call",
-    "description": "Call options menu item that starts a voice call through the Mattermost Calls plugin."
-  },
-  "call_options.audio_sub": {
-    "defaultMessage": "orlu Call",
-    "description": "Secondary line under the call options menu item that starts an audio call, naming it as a call made within Mattermost rather than a phone call."
-  },
-  "call_options.phone": {
-    "defaultMessage": "Call {label}",
-    "description": "Call options menu item that phones the user on one of their numbers; {label} is the name of the profile attribute holding the number, such as \"Mobile\" or \"Work phone\"."
-  },
-  "call_options.phone_sub": {
-    "defaultMessage": "{number} • Phone call",
-    "description": "Secondary line under a call options menu item that phones the user; {number} is the phone number that will be dialed."
   },
   "carousel.nextButton": {
     "defaultMessage": "Next",
@@ -18827,21 +17895,9 @@
     "defaultMessage": "Channel classification",
     "description": "Label of the toggle that enables security classification for the new channel in the 'Create channel' dialog."
   },
-  "channel_modal.create_board.tooltip_description": {
-    "defaultMessage": "Use any of our templates to manage your tasks or start from scratch with your own!",
-    "description": "Body of a tooltip in the 'Create channel' dialog promoting the option to also create a (Boards) kanban board with the channel."
-  },
-  "channel_modal.create_board.tooltip_title": {
-    "defaultMessage": "Manage your tasks with a board",
-    "description": "Title of a tooltip in the 'Create channel' dialog promoting the option to also create a (Boards) kanban board with the channel."
-  },
   "channel_modal.createNew": {
     "defaultMessage": "Create channel",
     "description": "Confirm button label in the 'Create channel' dialog that creates the channel."
-  },
-  "channel_modal.creating": {
-    "defaultMessage": "Creating...",
-    "description": "Text shown on the create button of the 'Create channel' dialog while the channel is being created."
   },
   "channel_modal.error.generic": {
     "defaultMessage": "Something went wrong. Please try again.",
@@ -19482,10 +18538,6 @@
   "channel_settings.permissions_policy.system_banner": {
     "defaultMessage": "System-wide permission policies may also influence access decisions for this channel.",
     "description": "Informational banner in the Channel Settings modal's permissions tab, reminding channel admins that global policies also apply."
-  },
-  "channel_settings.plugin_schema_tab.loading": {
-    "defaultMessage": "Loading…",
-    "description": "Loading indicator text shown while a plugin-provided tab of the Channel Settings modal is being fetched."
   },
   "channel_settings.policy_enforced.cannot_change_channel_type": {
     "defaultMessage": "This channel has a membership policy applied. Remove the policy before changing between public and private.",
@@ -21351,14 +20403,6 @@
     "defaultMessage": "orlu Needs Your Help",
     "description": "Title of the error page shown when the OAuth/SSO login response is missing the authorization code; deliberately informal."
   },
-  "error.plugin_not_found.desc": {
-    "defaultMessage": "The plugin you are looking for does not exist.",
-    "description": "Description on the error page shown when a system admin opens a settings page for a plugin that does not exist."
-  },
-  "error.plugin_not_found.title": {
-    "defaultMessage": "Plugin Not Found",
-    "description": "Title of the error page shown when a system admin opens a settings page for a plugin that does not exist."
-  },
   "error.team_not_found.message": {
     "defaultMessage": "The team you're requesting is private or does not exist. Please contact your Administrator for an invitation.",
     "description": "Body text of the full-page error screen shown when a user navigates to a team they cannot access."
@@ -21598,10 +20642,6 @@
   "file_upload.limited": {
     "defaultMessage": "Uploads limited to {count, number} files maximum. Please use additional posts for more files.",
     "description": "Error shown when attaching more files than allowed on a single post; {count} is the maximum number of files."
-  },
-  "file_upload.menuAriaLabel": {
-    "defaultMessage": "Upload type selector",
-    "description": "Accessibility label for the menu that lets the user choose where to upload files from (computer or plugin-provided sources)."
   },
   "file_upload.pasted": {
     "defaultMessage": "Image Pasted at ",
@@ -21915,10 +20955,6 @@
     "defaultMessage": "Breadcrumb Icon",
     "description": "Accessible title of the small arrow icon separating breadcrumb items in backstage (integrations/emoji) page headers."
   },
-  "generic_icons.call": {
-    "defaultMessage": "Call icon",
-    "description": "Accessibility title for the phone/call icon on the channel header call button."
-  },
   "generic_icons.channel_files": {
     "defaultMessage": "Channel Files Icon",
     "description": "Accessible label (aria-label) of a decorative illustration shown in the empty state of the channel files list."
@@ -22039,14 +21075,6 @@
     "defaultMessage": "Pin Icon",
     "description": "Accessible label (aria-label/title) of the pin icon used for pinned posts UI and empty-state illustrations."
   },
-  "generic_icons.plugin": {
-    "defaultMessage": "Plugin Icon",
-    "description": "Accessibility title for the generic plugin icon, e.g. on plugin buttons in the channel header."
-  },
-  "generic_icons.plugins": {
-    "defaultMessage": "Plugins",
-    "description": "Tooltip and accessibility label for the plugins icon button in the channel header."
-  },
   "generic_icons.preview": {
     "defaultMessage": "Eye Icon",
     "description": "Accessibility label for the eye icon on the message preview toggle button."
@@ -22102,14 +21130,6 @@
   "generic_modal.confirm": {
     "defaultMessage": "Confirm",
     "description": "Default confirm button label of the shared generic modal component used across the app."
-  },
-  "generic_modal.next": {
-    "defaultMessage": "Next",
-    "description": "Confirm button label used to advance to the next step in multi-step modals such as the AI recap creation modal."
-  },
-  "generic_modal.previous": {
-    "defaultMessage": "Previous",
-    "description": "Button label returning to the previous step in multi-step modals such as the AI recap creation modal."
   },
   "generic.close": {
     "defaultMessage": "Close",
@@ -22262,10 +21282,6 @@
   "globalHeader.productSwitcherMenu.integrationsMenuItem.label": {
     "defaultMessage": "Integrations",
     "description": "Menu item in the product menu at the top left of the global header. It opens the team's Integrations page (webhooks, slash commands, bots). Plural noun."
-  },
-  "globalHeader.productSwitcherMenu.marketplaceMenuItem.label": {
-    "defaultMessage": "App Marketplace",
-    "description": "Menu item in the product menu at the top left of the global header, shown only to admins who can manage plugins. It opens the plugin Marketplace dialog. Product feature name."
   },
   "globalHeader.productSwitcherMenu.menuButtonLabel": {
     "defaultMessage": "Open product menu",
@@ -23038,10 +22054,6 @@
   "installed_integrations.edit": {
     "defaultMessage": "Edit",
     "description": "Link label (verb) on an integration row in the Integrations lists; opens the edit page for that integration."
-  },
-  "installed_integrations.fromApp": {
-    "defaultMessage": "Managed by Apps Framework",
-    "description": "Metadata line on an OAuth app row indicating the app is owned by the Apps Framework; 'Apps Framework' is a Mattermost feature name."
   },
   "installed_integrations.hideSecret": {
     "defaultMessage": "Hide Secret",
@@ -24455,86 +23467,6 @@
     "defaultMessage": "Click to call {phoneNumber}",
     "description": "Tooltip shown when hovering a phone number link in a message."
   },
-  "marketplace_command.disabled": {
-    "defaultMessage": "The marketplace is disabled. Please contact your System Administrator for details.",
-    "description": "Error returned when a user runs the /marketplace slash command but the marketplace feature is turned off."
-  },
-  "marketplace_command.no_permission": {
-    "defaultMessage": "You do not have the appropriate permissions to access the marketplace.",
-    "description": "Error returned when a user runs the /marketplace slash command without permission to access the marketplace."
-  },
-  "marketplace_modal_list.no_plugins_filter": {
-    "defaultMessage": "No results for \"{filter}\"",
-    "description": "Empty-state text in the App Marketplace when the search filter matches nothing; {filter} is the user's search text."
-  },
-  "marketplace_modal.app_error": {
-    "defaultMessage": "Error connecting to the marketplace server. Please check your settings in the <linkConsole>System Console</linkConsole>.",
-    "description": "Error banner in the App Marketplace dialog when the marketplace server cannot be reached; <linkConsole> wraps a link to the System Console settings, audience is admins."
-  },
-  "marketplace_modal.installing": {
-    "defaultMessage": "Installing...",
-    "description": "Text on a marketplace item's install button while the plugin or app is being installed."
-  },
-  "marketplace_modal.list.configure": {
-    "defaultMessage": "Configure",
-    "description": "Link on an installed marketplace plugin that opens its settings page in the System Console."
-  },
-  "marketplace_modal.list.install": {
-    "defaultMessage": "Install",
-    "description": "Button label on a marketplace item that installs the plugin or app; audience is admins."
-  },
-  "marketplace_modal.list.installed": {
-    "defaultMessage": "Installed",
-    "description": "Status label on a marketplace entry indicating the plugin/app is already installed; compact."
-  },
-  "marketplace_modal.list.try_again": {
-    "defaultMessage": "Try Again",
-    "description": "Button label on a marketplace item to retry after a failed installation."
-  },
-  "marketplace_modal.list.update": {
-    "defaultMessage": "Update",
-    "description": "Button label on a marketplace plugin item that upgrades it to a newer version."
-  },
-  "marketplace_modal.list.update_available": {
-    "defaultMessage": "Update available:",
-    "description": "Label preceding the new version number on a marketplace plugin entry that has an update; the colon is followed by the version."
-  },
-  "marketplace_modal.list.update_confirmation.confirm_button": {
-    "defaultMessage": "Update",
-    "description": "Confirm button of the plugin update confirmation dialog; 'Update' is a verb, compact."
-  },
-  "marketplace_modal.list.update_confirmation.message.current": {
-    "defaultMessage": "You currently have {installedVersion} installed.",
-    "description": "Sentence in the plugin update confirmation dialog; {installedVersion} is the currently installed version number."
-  },
-  "marketplace_modal.list.update_confirmation.message.current_with_release_notes": {
-    "defaultMessage": "You currently have {installedVersion} installed. View the <a>release notes</a> to learn about the changes included in this update.",
-    "description": "Variant of the current-version sentence in the plugin update confirmation when release notes exist; the <a> tag wraps 'release notes' as a link."
-  },
-  "marketplace_modal.list.update_confirmation.message.intro": {
-    "defaultMessage": "Are you sure you want to update the {name} plugin to {version}?",
-    "description": "Opening question of the plugin update confirmation dialog; {name} is the plugin name and {version} the target version."
-  },
-  "marketplace_modal.list.update_confirmation.message.warning_major_version": {
-    "defaultMessage": "This update may contain breaking changes.",
-    "description": "Warning sentence in the plugin update confirmation shown when updating across a major version."
-  },
-  "marketplace_modal.list.update_confirmation.message.warning_major_version_with_release_notes": {
-    "defaultMessage": "This update may contain breaking changes. Consult the <a>release notes</a> before upgrading.",
-    "description": "Major-version warning variant with release notes available; the <a> tag wraps 'release notes' as a link."
-  },
-  "marketplace_modal.list.update_confirmation.title": {
-    "defaultMessage": "Confirm Plugin Update",
-    "description": "Title of the confirmation dialog shown before updating a plugin from the marketplace."
-  },
-  "marketplace_modal.no_plugins": {
-    "defaultMessage": "No plugins found",
-    "description": "Empty-state text in the App Marketplace dialog when no plugins are available."
-  },
-  "marketplace_modal.title": {
-    "defaultMessage": "App Marketplace",
-    "description": "Title of the dialog where admins browse and install plugins and apps."
-  },
   "media_gallery.count_label": {
     "defaultMessage": "{count, plural, one {# item} other {# items}}",
     "description": "Plural label showing how many attachments are in a post's media gallery; 'item' refers to an image or video file; compact space."
@@ -25267,14 +24199,6 @@
     "defaultMessage": "Open in new window",
     "description": "Tooltip and accessibility label of the button that opens the current panel in a separate popped-out window."
   },
-  "newChannelWithBoard.tutorialTip.description": {
-    "defaultMessage": "The board you just created can be quickly accessed by clicking on the Boards icon in the App bar. You can view the boards that are linked to this channel in the right-hand sidebar and open one in full view.",
-    "description": "Body of the onboarding tour tip pointing at the Boards icon in the App Bar after a channel is created with a linked board."
-  },
-  "newChannelWithBoard.tutorialTip.title": {
-    "defaultMessage": "Access linked boards from the App Bar",
-    "description": "Title of the onboarding tour tip pointing at the Boards icon in the App Bar after creating a channel with a board."
-  },
   "next_steps_view.welcomeToMattermost": {
     "defaultMessage": "Welcome to orlu",
     "description": "Title of the onboarding task list panel greeting new users; 'Mattermost' is the product name."
@@ -25531,53 +24455,9 @@
     "defaultMessage": "What’s the name of your organization?",
     "description": "Title question on the organization-name step of the workspace setup wizard."
   },
-  "onboarding_wizard.plugins.github": {
-    "defaultMessage": "GitHub",
-    "description": "Product name on a selectable tool card in the setup wizard's plugin selection step; usually left untranslated."
-  },
-  "onboarding_wizard.plugins.github.tooltip": {
-    "defaultMessage": "Subscribe to repositories, stay up to date with reviews, assignments",
-    "description": "Tooltip describing the GitHub plugin on the onboarding wizard's plugins step."
-  },
-  "onboarding_wizard.plugins.gitlab": {
-    "defaultMessage": "GitLab",
-    "description": "Product name on a selectable tool card in the setup wizard's plugin selection step; usually left untranslated."
-  },
-  "onboarding_wizard.plugins.gitlab.tooltip": {
-    "defaultMessage": "Subscribe to repositories, stay up-to-date with reviews, assignments and more",
-    "description": "Tooltip describing the GitLab plugin on the onboarding wizard's plugins step."
-  },
-  "onboarding_wizard.plugins.jira": {
-    "defaultMessage": "Jira",
-    "description": "Product name on a selectable tool card in the setup wizard's plugin selection step; usually left untranslated."
-  },
-  "onboarding_wizard.plugins.jira.tooltip": {
-    "defaultMessage": "Create Jira tickets from messages in orlu, get notified of important updates in Jira",
-    "description": "Tooltip describing the Jira plugin on the onboarding wizard's plugins step."
-  },
-  "onboarding_wizard.plugins.zoom": {
-    "defaultMessage": "Zoom",
-    "description": "Product name on a selectable tool card in the setup wizard's plugin selection step; usually left untranslated."
-  },
-  "onboarding_wizard.plugins.zoom.tooltip": {
-    "defaultMessage": "Start Zoom audio and video conferencing calls in orlu with a single click",
-    "description": "Tooltip describing the Zoom plugin on the onboarding wizard's plugins step."
-  },
   "onboarding_wizard.previous": {
     "defaultMessage": "Previous",
     "description": "Back navigation link in the workspace setup wizard returning to the previous step."
-  },
-  "onboarding_wizard.self_hosted_plugins.description": {
-    "defaultMessage": "Choose the tools you work with, and we'll add them to your workspace. Additional set up may be needed later.",
-    "description": "Description text on the plugin selection step of the workspace setup wizard, explaining that chosen tools will be installed."
-  },
-  "onboarding_wizard.self_hosted_plugins.title": {
-    "defaultMessage": "What tools do you use?",
-    "description": "Title question on the plugin selection step of the workspace setup wizard."
-  },
-  "onboarding_wizard.skip-button": {
-    "defaultMessage": "Skip",
-    "description": "Button on the plugin selection step of the setup wizard that advances without installing any tools."
   },
   "onboarding_wizard.submit_error.generic": {
     "defaultMessage": "Something went wrong. Please try again.",
@@ -25871,18 +24751,6 @@
     "defaultMessage": "Too many recipients",
     "description": "Title of the dialog shown when a persistent-notification message mentions more recipients than allowed."
   },
-  "pluggable.errorOccurred": {
-    "defaultMessage": "An error occurred in the {pluginId} plugin.",
-    "description": "Error message rendered in place of a plugin's UI component that crashed; {pluginId} is the plugin's identifier."
-  },
-  "pluggable.errorRefresh": {
-    "defaultMessage": "Refresh?",
-    "description": "Clickable text after a plugin UI error offering to reload the component; phrased as a question."
-  },
-  "pluginsMenu.more_actions": {
-    "defaultMessage": "More actions",
-    "description": "Submenu label in the channel dropdown menu grouping actions registered by plugins."
-  },
   "popout_menu_item.openInNewWindow": {
     "defaultMessage": "Open in new window",
     "description": "Menu item that opens the current view in a separate popped-out window."
@@ -25967,38 +24835,6 @@
     "defaultMessage": "Update your status",
     "description": "Inline button next to the current user's name on their own post, prompting them to set a custom status; shown when no status is set."
   },
-  "post_info.actions.noActions.first_line": {
-    "defaultMessage": "No Actions currently",
-    "description": "First line of the empty-state popover for the message Actions menu; continues into a second line, so the sentence is split across two strings."
-  },
-  "post_info.actions.noActions.second_line": {
-    "defaultMessage": "configured for this server",
-    "description": "Second line of the empty-state popover for the message Actions menu; completes the sentence started in the first line."
-  },
-  "post_info.actions.tooltip.actions": {
-    "defaultMessage": "Actions",
-    "description": "Accessibility label for the message Actions menu button; lowercased when read; compact."
-  },
-  "post_info.actions.tutorialTip": {
-    "defaultMessage": "Message actions that are provided\nthrough apps, integrations or plugins\nhave moved to this menu item.",
-    "description": "Body of the onboarding tutorial tooltip pointing at the message Actions menu; \\n sequences are line breaks."
-  },
-  "post_info.actions.tutorialTip.title": {
-    "defaultMessage": "Actions for messages",
-    "description": "Title of the tutorial tip pointing at the message Actions menu (actions provided by apps/integrations)."
-  },
-  "post_info.actions.visitMarketplace": {
-    "defaultMessage": "Visit the Marketplace",
-    "description": "Button in the empty message-Actions popover linking to the App Marketplace."
-  },
-  "post_info.ai_generated.by_user": {
-    "defaultMessage": "Message posted by @{username}",
-    "description": "Tooltip on the AI-generated indicator of a message, identifying who posted it; {username} is that user's username preceded by @."
-  },
-  "post_info.ai_generated.self": {
-    "defaultMessage": "AI-generated",
-    "description": "Small badge label on messages produced by an AI agent; compact space."
-  },
   "post_info.auto_responder": {
     "defaultMessage": "AUTOMATIC REPLY",
     "description": "Tag displayed next to the sender's name on automatic out-of-office reply messages; rendered in a small badge, uppercase in English."
@@ -26054,10 +24890,6 @@
   "post_info.info.view_additional_info": {
     "defaultMessage": "View additional info",
     "description": "Tooltip/accessibility label of the info icon on a post that opens additional post details."
-  },
-  "post_info.marketplace": {
-    "defaultMessage": "App Marketplace",
-    "description": "Menu item in the message Actions menu that opens the App Marketplace."
   },
   "post_info.menuAriaLabel": {
     "defaultMessage": "Post extra options",
@@ -26142,10 +24974,6 @@
   "post_info.system": {
     "defaultMessage": "System",
     "description": "Sender name displayed for messages generated by the system rather than a user."
-  },
-  "post_info.tooltip.actions": {
-    "defaultMessage": "Message actions",
-    "description": "Tooltip on the message Actions menu button; compact space."
   },
   "post_info.tooltip.add_reactions": {
     "defaultMessage": "Add Reaction",
@@ -26483,10 +25311,6 @@
     "defaultMessage": "Want to upgrade? ",
     "description": "Lead-in text before the 'notify your admin' button in upsell prompts, shown to non-admin users on a workspace that could upgrade its plan; ends with a space because the button text follows inline."
   },
-  "product_menu_item.open_in_new_tab": {
-    "defaultMessage": "Open in new tab",
-    "description": "Tooltip/accessibility label on external product links in the product switcher menu indicating they open in a new browser tab."
-  },
   "profile_popover.aria_label.with_username": {
     "defaultMessage": "{userName}'s profile popover",
     "description": "Accessible label of the profile popover dialog; {userName} is the viewed user's username."
@@ -26811,522 +25635,6 @@
     "defaultMessage": "You",
     "description": "Pronoun substituted for the current user's own name in the reaction tooltip's list of who reacted; subject position."
   },
-  "recaps.actionItems": {
-    "defaultMessage": "Action items:",
-    "description": "Section heading inside a per-channel card of an AI-generated recap, introducing the list of action items extracted from the conversation."
-  },
-  "recaps.addRecap": {
-    "defaultMessage": "Add a recap",
-    "description": "Button label that opens the modal to create a new AI-generated recap of channel activity; 'recap' is a noun."
-  },
-  "recaps.addRecap.cooldownTooltip": {
-    "defaultMessage": "Available again at {time}",
-    "description": "Disabled-state tooltip on the create-recap button during a cooldown period; {time} is the formatted time it becomes available; recaps are AI-generated message summaries."
-  },
-  "recaps.addRecap.disabled": {
-    "defaultMessage": "Agents Bridge is not enabled",
-    "description": "Disabled-state tooltip on the create-recap button when the AI feature is off; 'Agents Bridge' is a feature name and should not be translated."
-  },
-  "recaps.addRecap.limitReachedTooltip": {
-    "defaultMessage": "Daily limit reached. Resets at {time}",
-    "description": "Disabled-state tooltip on the create-recap button when the daily recap limit is used up; {time} is the formatted reset time."
-  },
-  "recaps.channelMenu.ariaLabel": {
-    "defaultMessage": "Options for {channelName}",
-    "description": "Accessible label of the options menu button on a channel card inside an AI recap; {channelName} is the channel's display name."
-  },
-  "recaps.cooldown.hoursMinutes": {
-    "defaultMessage": "~{hours}h {minutes}m",
-    "description": "Compact approximate countdown until recap creation is available again; {hours} and {minutes} are numbers; '~', 'h' and 'm' mean approximately, hours, minutes."
-  },
-  "recaps.cooldown.minutes": {
-    "defaultMessage": "~{minutes}m",
-    "description": "Compact approximate countdown in minutes until recap creation is available again; {minutes} is a number."
-  },
-  "recaps.days.abbrev.friday": {
-    "defaultMessage": "Fri",
-    "description": "Three-letter weekday abbreviation used in the schedule summary of a scheduled AI recap (e.g. 'Mon, Fri at 9:00'); compact space."
-  },
-  "recaps.days.abbrev.monday": {
-    "defaultMessage": "Mon",
-    "description": "Three-letter weekday abbreviation used in the schedule summary of a scheduled AI recap; compact space."
-  },
-  "recaps.days.abbrev.saturday": {
-    "defaultMessage": "Sat",
-    "description": "Three-letter weekday abbreviation used in the schedule summary of a scheduled AI recap; compact space."
-  },
-  "recaps.days.abbrev.sunday": {
-    "defaultMessage": "Sun",
-    "description": "Three-letter weekday abbreviation used in the schedule summary of a scheduled AI recap; compact space."
-  },
-  "recaps.days.abbrev.thursday": {
-    "defaultMessage": "Thu",
-    "description": "Three-letter weekday abbreviation used in the schedule summary of a scheduled AI recap; compact space."
-  },
-  "recaps.days.abbrev.tuesday": {
-    "defaultMessage": "Tue",
-    "description": "Three-letter weekday abbreviation used in the schedule summary of a scheduled AI recap; compact space."
-  },
-  "recaps.days.abbrev.wednesday": {
-    "defaultMessage": "Wed",
-    "description": "Three-letter weekday abbreviation used in the schedule summary of a scheduled AI recap; compact space."
-  },
-  "recaps.days.friday": {
-    "defaultMessage": "Friday",
-    "description": "Full weekday name used as the accessible label of a day toggle button in the recap schedule picker."
-  },
-  "recaps.days.monday": {
-    "defaultMessage": "Monday",
-    "description": "Full weekday name used as the accessible label of a day toggle button in the recap schedule picker."
-  },
-  "recaps.days.saturday": {
-    "defaultMessage": "Saturday",
-    "description": "Full weekday name used as the accessible label of a day toggle button in the recap schedule picker."
-  },
-  "recaps.days.short.friday": {
-    "defaultMessage": "F",
-    "description": "One-or-two-letter weekday initial shown on the round day toggle buttons in the recap schedule picker; extremely compact space."
-  },
-  "recaps.days.short.monday": {
-    "defaultMessage": "M",
-    "description": "One-or-two-letter weekday initial shown on the round day toggle buttons in the recap schedule picker; extremely compact space."
-  },
-  "recaps.days.short.saturday": {
-    "defaultMessage": "Sa",
-    "description": "One-or-two-letter weekday initial shown on the round day toggle buttons in the recap schedule picker; extremely compact space."
-  },
-  "recaps.days.short.sunday": {
-    "defaultMessage": "Su",
-    "description": "One-or-two-letter weekday initial shown on the round day toggle buttons in the recap schedule picker; extremely compact space."
-  },
-  "recaps.days.short.thursday": {
-    "defaultMessage": "Th",
-    "description": "One-or-two-letter weekday initial shown on the round day toggle buttons in the recap schedule picker; extremely compact space."
-  },
-  "recaps.days.short.tuesday": {
-    "defaultMessage": "T",
-    "description": "One-or-two-letter weekday initial shown on the round day toggle buttons in the recap schedule picker; extremely compact space."
-  },
-  "recaps.days.short.wednesday": {
-    "defaultMessage": "W",
-    "description": "One-or-two-letter weekday initial shown on the round day toggle buttons in the recap schedule picker; extremely compact space."
-  },
-  "recaps.days.sunday": {
-    "defaultMessage": "Sunday",
-    "description": "Full weekday name used as the accessible label of a day toggle button in the recap schedule picker."
-  },
-  "recaps.days.thursday": {
-    "defaultMessage": "Thursday",
-    "description": "Full weekday name used as the accessible label of a day toggle button in the recap schedule picker."
-  },
-  "recaps.days.tuesday": {
-    "defaultMessage": "Tuesday",
-    "description": "Full weekday name used as the accessible label of a day toggle button in the recap schedule picker."
-  },
-  "recaps.days.wednesday": {
-    "defaultMessage": "Wednesday",
-    "description": "Full weekday name used as the accessible label of a day toggle button in the recap schedule picker."
-  },
-  "recaps.defaultAgent": {
-    "defaultMessage": "Copilot",
-    "description": "Fallback AI agent name used in 'Generated by {agentName}' on a recap when the agent's name is unknown; product name, usually untranslated."
-  },
-  "recaps.delete.confirm.button": {
-    "defaultMessage": "Delete",
-    "description": "Confirm button of the delete-recap confirmation dialog; destructive action."
-  },
-  "recaps.delete.confirm.message": {
-    "defaultMessage": "Are you sure you want to delete <strong>{title}</strong>? This action cannot be undone.",
-    "description": "Body of the delete-recap confirmation dialog; {title} is the recap's title and <strong> tags render it bold."
-  },
-  "recaps.delete.confirm.title": {
-    "defaultMessage": "Delete recap?",
-    "description": "Title of the confirmation dialog asked before deleting an AI-generated recap."
-  },
-  "recaps.emptyState.description": {
-    "defaultMessage": "You don't have any recaps yet. Create one to get started.",
-    "description": "Empty-state description in the Recaps list when the user has no recaps in the current tab."
-  },
-  "recaps.emptyState.title": {
-    "defaultMessage": "You're all caught up",
-    "description": "Empty-state title in the Recaps list when there are no unread recaps."
-  },
-  "recaps.generatedBy": {
-    "defaultMessage": "Generated by {agentName}",
-    "description": "Attribution line on an AI-generated recap; {agentName} is the name of the AI agent that produced it."
-  },
-  "recaps.highlights": {
-    "defaultMessage": "Highlights",
-    "description": "Section heading inside a per-channel card of an AI-generated recap, introducing the key discussion highlights."
-  },
-  "recaps.markRead": {
-    "defaultMessage": "Mark read",
-    "description": "Small button on an unread recap that marks the whole recap as read; compact space."
-  },
-  "recaps.menu.ariaLabel": {
-    "defaultMessage": "Options for {title}",
-    "description": "Accessible label of the options menu button on a recap or scheduled recap item; {title} is the recap's title."
-  },
-  "recaps.menu.markAllChannelsRead": {
-    "defaultMessage": "Mark all channels as read",
-    "description": "Menu item on a recap that marks every channel covered by the recap as read."
-  },
-  "recaps.menu.markChannelRead": {
-    "defaultMessage": "Mark this channel as read",
-    "description": "Menu item on a recap's channel card that marks that channel's messages as read."
-  },
-  "recaps.menu.openChannel": {
-    "defaultMessage": "Open channel",
-    "description": "Menu item on a recap's channel card that navigates to the channel itself."
-  },
-  "recaps.menu.regenerateRecap": {
-    "defaultMessage": "Regenerate this recap",
-    "description": "Menu item on a recap that requests the AI to generate the recap again."
-  },
-  "recaps.messageCount": {
-    "defaultMessage": "Recapped {count} {count, plural, one {message} other {messages}}",
-    "description": "Caption on a recap showing how many messages it summarized; {count} is the message count; 'Recapped' means summarized."
-  },
-  "recaps.modal.additionalInstructions": {
-    "defaultMessage": "Additional instructions for {agentName}",
-    "description": "Label above the free-text prompt field in the recap scheduling step; {agentName} is the AI bot's display name."
-  },
-  "recaps.modal.allChannels": {
-    "defaultMessage": "ALL CHANNELS",
-    "description": "All-caps group header in the channel picker of the AI recap creation modal, above channels that are not in the recommended group."
-  },
-  "recaps.modal.allUnreads": {
-    "defaultMessage": "Recap all my unreads",
-    "description": "Title of the recap-type option card that summarizes all unread messages across channels; 'Recap' is a verb here."
-  },
-  "recaps.modal.allUnreadsDesc": {
-    "defaultMessage": "Create a recap of all unread messages across your channels.",
-    "description": "Description of the 'Recap all my unreads' option card in the create recap modal; a recap is an AI-generated summary."
-  },
-  "recaps.modal.atWhatTime": {
-    "defaultMessage": "At what time?",
-    "description": "Label above the time-of-day dropdown in the recap scheduling step."
-  },
-  "recaps.modal.createSchedule": {
-    "defaultMessage": "Create schedule",
-    "description": "Confirm button on the final step of the AI recap modal when creating a new recurring recap schedule."
-  },
-  "recaps.modal.customInstructionsPlaceholder": {
-    "defaultMessage": "Add any specific instructions for the AI...",
-    "description": "Placeholder of the free-text field where users add extra instructions for the AI generating the recap."
-  },
-  "recaps.modal.error.createFailed": {
-    "defaultMessage": "Failed to create recap. Please try again.",
-    "description": "Error message in the AI recap modal when creating an immediate (run-once) recap fails."
-  },
-  "recaps.modal.error.noBot": {
-    "defaultMessage": "Please select an AI agent.",
-    "description": "Validation error in the AI recap modal when no AI agent/bot has been selected."
-  },
-  "recaps.modal.error.noChannels": {
-    "defaultMessage": "Please select at least one channel.",
-    "description": "Validation error in the AI recap modal when the user submits without selecting any channels."
-  },
-  "recaps.modal.error.noDays": {
-    "defaultMessage": "Please select at least one day.",
-    "description": "Validation error in the AI recap modal when scheduling without selecting any weekday."
-  },
-  "recaps.modal.error.noTime": {
-    "defaultMessage": "Please select a time.",
-    "description": "Validation error in the AI recap modal when scheduling without picking a time of day."
-  },
-  "recaps.modal.error.scheduleFailed": {
-    "defaultMessage": "Failed to save scheduled recap. Please try again.",
-    "description": "Error message in the AI recap modal when saving a scheduled recap fails."
-  },
-  "recaps.modal.nameLabel": {
-    "defaultMessage": "Give your recap a name",
-    "description": "Form label above the recap name input in the AI recap creation modal."
-  },
-  "recaps.modal.namePlaceholder": {
-    "defaultMessage": "Give your recap a name",
-    "description": "Placeholder of the recap name input in the AI recap creation modal; same wording as its label."
-  },
-  "recaps.modal.nameRequired": {
-    "defaultMessage": "This field is required",
-    "description": "Inline validation error under the recap name input when it is left empty."
-  },
-  "recaps.modal.nextRunPreview": {
-    "defaultMessage": "Next recap: {preview}",
-    "description": "Helper text under the schedule inputs; {preview} is a formatted date/time of the next scheduled recap run."
-  },
-  "recaps.modal.noChannels": {
-    "defaultMessage": "No channels found",
-    "description": "Empty-state text in the AI recap modal's channel picker when the search matches no channels."
-  },
-  "recaps.modal.recommended": {
-    "defaultMessage": "RECOMMENDED",
-    "description": "All-caps group header in the AI recap modal's channel picker above suggested channels."
-  },
-  "recaps.modal.runOnce": {
-    "defaultMessage": "Run once",
-    "description": "Toggle label in the AI recap modal choosing an immediate one-time recap instead of a recurring schedule."
-  },
-  "recaps.modal.runOnceDescription": {
-    "defaultMessage": "Create an immediate recap without scheduling",
-    "description": "Description next to the run-once toggle in the create recap modal, for generating an immediate recap instead of a scheduled one."
-  },
-  "recaps.modal.runOnceDisabledHint": {
-    "defaultMessage": "You have no unread messages to recap right now. Schedule this recap to run in the future instead.",
-    "description": "Tooltip hint on the disabled run-once toggle in the create recap modal when the user has no unread messages."
-  },
-  "recaps.modal.runOnceDisabledTitle": {
-    "defaultMessage": "No unread messages",
-    "description": "Tooltip title on the disabled run-once toggle in the create recap modal; compact."
-  },
-  "recaps.modal.saveChanges": {
-    "defaultMessage": "Save changes",
-    "description": "Confirm button on the final step of the AI recap modal when editing an existing scheduled recap."
-  },
-  "recaps.modal.searchChannels": {
-    "defaultMessage": "Search and select channels",
-    "description": "Placeholder of the channel search input in the create recap modal."
-  },
-  "recaps.modal.selectChannels": {
-    "defaultMessage": "Select the channels you want to include",
-    "description": "Form label above the channel picker in the AI recap creation modal."
-  },
-  "recaps.modal.selectDaysRequired": {
-    "defaultMessage": "Please select at least one day",
-    "description": "Inline validation error under the weekday selector in the recap scheduling step."
-  },
-  "recaps.modal.selectedChannels": {
-    "defaultMessage": "Recap selected channels",
-    "description": "Title of the recap-type option card that summarizes only channels the user picks; 'Recap' is a verb here."
-  },
-  "recaps.modal.selectedChannelsDesc": {
-    "defaultMessage": "Choose the channels you would like included in your recap",
-    "description": "Description of the 'Recap selected channels' option card in the create recap modal."
-  },
-  "recaps.modal.selectTime": {
-    "defaultMessage": "Select time",
-    "description": "Legend/label of the time-of-day dropdown in the recap scheduling step."
-  },
-  "recaps.modal.selectTimePeriod": {
-    "defaultMessage": "Select a time period for your recap to cover",
-    "description": "Label above the time period selector in the recap scheduling step; the period is the range of messages the recap covers."
-  },
-  "recaps.modal.selectTimeRequired": {
-    "defaultMessage": "Please select a time",
-    "description": "Validation error in the recap scheduling step when no time of day has been selected."
-  },
-  "recaps.modal.startRecap": {
-    "defaultMessage": "Start recap",
-    "description": "Confirm button on the final step of the AI recap modal when generating a one-off recap immediately; 'recap' is a noun."
-  },
-  "recaps.modal.summaryTitle": {
-    "defaultMessage": "The following channels will be included in your recap",
-    "description": "Label above the read-only list of chosen channels on the summary step of the AI recap creation modal."
-  },
-  "recaps.modal.timePeriod": {
-    "defaultMessage": "Time period to cover",
-    "description": "Legend/label of the dropdown choosing how far back the scheduled recap should cover (e.g. last 24 hours)."
-  },
-  "recaps.modal.title": {
-    "defaultMessage": "Set up your recap",
-    "description": "Header of the modal for creating an AI-generated recap of channel activity."
-  },
-  "recaps.modal.titleEdit": {
-    "defaultMessage": "Edit your recap",
-    "description": "Header of the recap modal when editing an existing recap ('recap' is a noun, an AI summary)."
-  },
-  "recaps.modal.typeLabel": {
-    "defaultMessage": "What type of recap would you like?",
-    "description": "Form label above the recap-type option cards (selected channels vs all unreads) in the AI recap modal."
-  },
-  "recaps.modal.whichDays": {
-    "defaultMessage": "On which days should your recap run?",
-    "description": "Label above the weekday selector asking which days the scheduled recap should run."
-  },
-  "recaps.nextRun.dateAt": {
-    "defaultMessage": "{date} at {time}",
-    "description": "Pattern for a scheduled recap's next execution when it is more than a week away; {date} is a formatted date and {time} a clock time."
-  },
-  "recaps.nextRun.dayAt": {
-    "defaultMessage": "{day} at {time}",
-    "description": "Pattern for a scheduled recap's next execution within the coming week; {day} is a weekday name and {time} a clock time."
-  },
-  "recaps.nextRun.today": {
-    "defaultMessage": "Today at {time}",
-    "description": "Next-execution text for a scheduled recap running later today; {time} is a clock time."
-  },
-  "recaps.nextRun.tomorrow": {
-    "defaultMessage": "Tomorrow at {time}",
-    "description": "Next-execution text for a scheduled recap running the next day; {time} is a clock time."
-  },
-  "recaps.placeholder.createRecap": {
-    "defaultMessage": "Create a recap",
-    "description": "Call-to-action button on the empty Recaps screen that starts creating a new AI recap; 'recap' is a noun (summary digest)."
-  },
-  "recaps.placeholder.description": {
-    "defaultMessage": "Recaps help you get caught up quickly on discussions that are most important to you with a summarized report.",
-    "description": "Description on the empty Recaps screen explaining what AI recaps are."
-  },
-  "recaps.placeholder.title": {
-    "defaultMessage": "Set up your recap",
-    "description": "Title of the empty Recaps screen prompting the user to configure their first recap."
-  },
-  "recaps.processing.message": {
-    "defaultMessage": "We're working on your recap. Check back shortly",
-    "description": "Status text shown on a recap card while the AI is still generating the recap content."
-  },
-  "recaps.processing.subtitle": {
-    "defaultMessage": "Recap created. You'll receive a summary shortly",
-    "description": "Subtitle confirming a recap request was created and the summary is being generated."
-  },
-  "recaps.readTab": {
-    "defaultMessage": "Read",
-    "description": "Tab label in the Recaps view filtering to recaps the user has already read; compact space."
-  },
-  "recaps.scheduled.days.everyday": {
-    "defaultMessage": "Every day",
-    "description": "Compact summary of a recap schedule that runs on all seven days; inserted as {days} in '{days} at {time}'."
-  },
-  "recaps.scheduled.days.weekdays": {
-    "defaultMessage": "Weekdays",
-    "description": "Compact summary of a recap schedule that runs Monday through Friday; inserted as {days} in '{days} at {time}'."
-  },
-  "recaps.scheduled.days.weekend": {
-    "defaultMessage": "Weekends",
-    "description": "Compact summary of a recap schedule that runs Saturday and Sunday; inserted as {days} in '{days} at {time}'."
-  },
-  "recaps.scheduled.delete.button": {
-    "defaultMessage": "Delete",
-    "description": "Confirm button of the delete-scheduled-recap confirmation dialog; destructive action."
-  },
-  "recaps.scheduled.delete.message": {
-    "defaultMessage": "Are you sure you want to delete <strong>{title}</strong>? This scheduled recap will stop running.",
-    "description": "Body of the delete-scheduled-recap confirmation dialog; {title} is the schedule's title and <strong> tags render it bold."
-  },
-  "recaps.scheduled.delete.title": {
-    "defaultMessage": "Delete scheduled recap?",
-    "description": "Title of the confirmation dialog asked before deleting a recurring scheduled recap."
-  },
-  "recaps.scheduled.emptyState.cta": {
-    "defaultMessage": "Create a recap",
-    "description": "Call-to-action button on the empty scheduled-recaps tab that starts creating a recap; 'recap' is a noun."
-  },
-  "recaps.scheduled.emptyState.description": {
-    "defaultMessage": "Copilot recaps help you get caught up quickly on discussions that are most important to you with a summarized report.",
-    "description": "Empty-state description on the scheduled-recaps tab; 'Copilot' is the AI assistant product name."
-  },
-  "recaps.scheduled.emptyState.title": {
-    "defaultMessage": "Set up your first recap",
-    "description": "Empty-state title on the scheduled-recaps tab prompting the user to create their first recap."
-  },
-  "recaps.scheduled.lastRun": {
-    "defaultMessage": "Last run: {date}",
-    "description": "Caption on a scheduled recap item; {date} is the formatted date/time the recap last ran; 'run' is a verb (executed)."
-  },
-  "recaps.scheduled.menu.delete": {
-    "defaultMessage": "Delete",
-    "description": "Menu item on a scheduled recap that deletes the schedule."
-  },
-  "recaps.scheduled.menu.edit": {
-    "defaultMessage": "Edit",
-    "description": "Menu item on a scheduled recap that opens it for editing."
-  },
-  "recaps.scheduled.neverRun": {
-    "defaultMessage": "Never run",
-    "description": "Caption on a scheduled recap item that has not executed yet; 'run' is a verb."
-  },
-  "recaps.scheduled.nextRun": {
-    "defaultMessage": "Next: {date}",
-    "description": "Caption on a scheduled recap item; {date} is the formatted date/time of the next execution; compact space."
-  },
-  "recaps.scheduled.runCount": {
-    "defaultMessage": "{count} {count, plural, one {run} other {runs}}",
-    "description": "Caption on a scheduled recap item showing how many times it has executed; {count} is the number; 'run' is a noun (execution)."
-  },
-  "recaps.scheduled.scheduleFormat": {
-    "defaultMessage": "{days} at {time}",
-    "description": "Pattern summarizing a recap schedule; {days} is a day list or preset like 'Weekdays' and {time} a clock time."
-  },
-  "recaps.scheduled.tab": {
-    "defaultMessage": "Scheduled",
-    "description": "Tab label in the Recaps view listing recurring scheduled recaps; compact space."
-  },
-  "recaps.scheduled.toggle.active": {
-    "defaultMessage": "Active - click to pause",
-    "description": "Tooltip/accessible label of the pause toggle on a scheduled recap that is currently running on schedule."
-  },
-  "recaps.scheduled.toggle.paused": {
-    "defaultMessage": "Paused - click to resume",
-    "description": "Tooltip/accessible label of the pause toggle on a scheduled recap that is currently paused."
-  },
-  "recaps.sidebarLink": {
-    "defaultMessage": "Recaps",
-    "description": "Item in the channel sidebar that opens the Recaps view; plural noun; compact space."
-  },
-  "recaps.sidebarLink.failedTooltip": {
-    "defaultMessage": "One or more recaps failed",
-    "description": "Tooltip on the Recaps link in the sidebar when at least one recap failed to generate."
-  },
-  "recaps.status.failed": {
-    "defaultMessage": "Failed",
-    "description": "Status badge on a recap whose AI generation failed; compact space."
-  },
-  "recaps.timePeriod.last24h": {
-    "defaultMessage": "Last 24 hours",
-    "description": "Dropdown option for the recap coverage period: the 24 hours before each run."
-  },
-  "recaps.timePeriod.lastWeek": {
-    "defaultMessage": "Last 7 days",
-    "description": "Dropdown option for the recap coverage period: the 7 days before each run."
-  },
-  "recaps.timePeriod.sinceLastRead": {
-    "defaultMessage": "Since last read",
-    "description": "Dropdown option for the recap coverage period: messages since the user last read each channel."
-  },
-  "recaps.title": {
-    "defaultMessage": "Recaps",
-    "description": "Page title of the Recaps view listing AI-generated conversation summaries; plural noun."
-  },
-  "recaps.unreadTab": {
-    "defaultMessage": "Unread",
-    "description": "Tab label in the Recaps view filtering to recaps the user has not read yet; compact space."
-  },
-  "recaps.usageBadge.ariaLabel": {
-    "defaultMessage": "Daily recap usage: {used} of {limit}",
-    "description": "Accessible label of the badge showing daily recap quota usage; {used} is recaps used and {limit} the daily maximum."
-  },
-  "recaps.usageBadge.popover.approachingLimit": {
-    "defaultMessage": "Approaching daily limit",
-    "description": "Warning line in the recap usage popover when the user is close to their daily recap quota."
-  },
-  "recaps.usageBadge.popover.cooldown": {
-    "defaultMessage": "Available again in {relative} ({time})",
-    "description": "Line in the recap usage popover during a cooldown; {relative} is a countdown like '~30m' and {time} the exact clock time it becomes available."
-  },
-  "recaps.usageBadge.popover.limitReached": {
-    "defaultMessage": "Daily limit reached. Resets at {time}.",
-    "description": "Line in the recap usage popover when the daily quota is used up; {time} is the clock time the quota resets."
-  },
-  "recaps.usageBadge.popover.resetTime": {
-    "defaultMessage": "Resets at {time}",
-    "description": "Line in the recap usage popover; {time} is the clock time the daily recap quota resets."
-  },
-  "recaps.usageBadge.popover.title": {
-    "defaultMessage": "Daily recap usage",
-    "description": "Title of the popover showing the user's daily recap quota usage."
-  },
-  "recaps.usageBadge.popover.unlimited": {
-    "defaultMessage": "{used} recaps today (no limit)",
-    "description": "Usage line in the recap popover when no daily quota applies; {used} is the number of recaps created today."
-  },
-  "recaps.usageBadge.popover.usage": {
-    "defaultMessage": "{used} of {limit} recaps used today",
-    "description": "Usage line in the recap popover; {used} is recaps created today and {limit} the daily maximum."
-  },
-  "recaps.usageBadge.unlimited": {
-    "defaultMessage": "unlimited",
-    "description": "Word shown in place of a numeric quota on the recap usage badge when there is no daily limit; lowercase, compact space."
-  },
   "remove_flag_post_confirm_modal.optional_comment.title": {
     "defaultMessage": "Comment (optional)",
     "description": "Label above the comment field in the keep/remove quarantined message modal when a comment is not mandatory."
@@ -27494,10 +25802,6 @@
   "rhs_header.expandSidebarTooltip.icon": {
     "defaultMessage": "Expand Sidebar Icon",
     "description": "Accessibility label for the expand icon in the right-hand sidebar header; not visible text."
-  },
-  "rhs_plugin_popout.title": {
-    "defaultMessage": "{pluginDisplayName} - {serverName}",
-    "description": "Browser window title of a plugin panel popped out of the right-hand sidebar into its own window; {pluginDisplayName} is the plugin's name and {serverName} the site name."
   },
   "rhs_root.mobile.add_reaction": {
     "defaultMessage": "Add Reaction",
@@ -28138,74 +26442,6 @@
   "shortcuts.browser.newline": {
     "defaultMessage": "Create a new line:\tShift|Enter",
     "description": "Keyboard shortcut entry for inserting a line break in the message box; description before the tab, keys after it separated by '|'. Keep the tab and pipes; do not translate key names."
-  },
-  "shortcuts.calls.expanded.header": {
-    "defaultMessage": "Expanded view (pop-out window)",
-    "description": "Subsection heading in the keyboard shortcuts modal for call shortcuts available in the expanded pop-out call window."
-  },
-  "shortcuts.calls.global.header": {
-    "defaultMessage": "Global",
-    "description": "Subsection heading in the keyboard shortcuts modal for call shortcuts that work anywhere in the app."
-  },
-  "shortcuts.calls.header": {
-    "defaultMessage": "Calls",
-    "description": "Section heading in the keyboard shortcuts modal for the Calls feature; 'Calls' is the voice/video call feature name."
-  },
-  "shortcuts.calls.join_call": {
-    "defaultMessage": "Join call in current channel:\tCtrl|Alt|S",
-    "description": "Keyboard shortcut entry for joining a call; description before the tab, keys after it separated by '|'. Keep the tab and pipes; do not translate key names."
-  },
-  "shortcuts.calls.join_call.mac": {
-    "defaultMessage": "Join call in current channel:\t⌘|⌥|S",
-    "description": "Keyboard shortcuts modal entry (macOS) for joining a call in the current channel; keep the tab and '|' separators between key names."
-  },
-  "shortcuts.calls.leave_call": {
-    "defaultMessage": "Leave current call:\tCtrl|Shift|L",
-    "description": "Keyboard shortcut entry for leaving the current call; description before the tab, keys after it separated by '|'. Keep the tab and pipes; do not translate key names."
-  },
-  "shortcuts.calls.leave_call.mac": {
-    "defaultMessage": "Leave current call:\t⌘|Shift|L",
-    "description": "Keyboard shortcuts modal entry (macOS) for leaving the current call; keep the tab and '|' separators between key names."
-  },
-  "shortcuts.calls.mute_toggle": {
-    "defaultMessage": "Mute or unmute:\tCtrl|Shift|Space",
-    "description": "Keyboard shortcut entry for toggling the microphone in a call; description before the tab, keys after it separated by '|'. Keep the tab and pipes; do not translate key names."
-  },
-  "shortcuts.calls.mute_toggle.mac": {
-    "defaultMessage": "Mute or unmute:\t⌘|Shift|Space",
-    "description": "Keyboard shortcuts modal entry (macOS) for muting/unmuting during a call; keep the tab and '|' separators between key names."
-  },
-  "shortcuts.calls.participants_list_toggle": {
-    "defaultMessage": "Show or hide participants list:\tAlt|P\tCtrl|Shift|P",
-    "description": "Keyboard shortcut entry for toggling the call participants list; two alternative combinations separated by tabs, keys within each separated by '|'. Keep tabs and pipes; do not translate key names."
-  },
-  "shortcuts.calls.participants_list_toggle.mac": {
-    "defaultMessage": "Show or hide participants list:\t⌥|P\t⌘|Shift|P",
-    "description": "Keyboard shortcuts modal entry (macOS) for toggling the call participants list; two alternative key sequences separated by tabs; keep tabs and '|' separators."
-  },
-  "shortcuts.calls.push_to_talk": {
-    "defaultMessage": "Hold to unmute (push to talk):\tSpace",
-    "description": "Keyboard shortcut entry for push-to-talk in a call (hold Space to temporarily unmute); description before the tab, key after it. Keep the tab; do not translate the key name."
-  },
-  "shortcuts.calls.raise_hand_toggle": {
-    "defaultMessage": "Raise or lower hand:\tCtrl|Shift|Y",
-    "description": "Keyboard shortcut entry for raising or lowering your hand in a call; description before the tab, keys after it separated by '|'. Keep the tab and pipes; do not translate key names."
-  },
-  "shortcuts.calls.raise_hand_toggle.mac": {
-    "defaultMessage": "Raise or lower hand:\t⌘|Shift|Y",
-    "description": "Keyboard shortcuts modal entry (macOS) for raising/lowering your hand during a call; keep the tab and '|' separators between key names."
-  },
-  "shortcuts.calls.share_screen_toggle": {
-    "defaultMessage": "Share or unshare the screen:\tCtrl|Shift|E",
-    "description": "Keyboard shortcut entry for starting or stopping screen sharing in a call; description before the tab, keys after it separated by '|'. Keep the tab and pipes; do not translate key names."
-  },
-  "shortcuts.calls.share_screen_toggle.mac": {
-    "defaultMessage": "Share or unshare the screen:\t⌘|Shift|E",
-    "description": "Keyboard shortcuts modal entry (macOS) for starting/stopping screen sharing in a call; keep the tab and '|' separators between key names."
-  },
-  "shortcuts.calls.widget.header": {
-    "defaultMessage": "Call widget",
-    "description": "Subsection heading in the keyboard shortcuts modal for shortcuts in the small floating call widget."
   },
   "shortcuts.files.header": {
     "defaultMessage": "Files",
@@ -29235,10 +27471,6 @@
     "defaultMessage": "{member_count} {member_count, plural, one {member} other {members}}",
     "description": "Member count tag next to a user group in the @-mention autocomplete; {member_count} is the number of group members; compact space."
   },
-  "suggestion.mention.agents": {
-    "defaultMessage": "Agents",
-    "description": "Group header in the @-mention autocomplete listing AI agent accounts."
-  },
   "suggestion.mention.all": {
     "defaultMessage": "Notifies everyone in this channel",
     "description": "Description shown next to the @all option in the @-mention autocomplete explaining what it does."
@@ -29406,10 +27638,6 @@
   "system_policy_indicator.unknown_policy": {
     "defaultMessage": "Unknown Policy",
     "description": "Fallback name shown in the policy list when an access control policy has neither a name nor an ID."
-  },
-  "tag.default.agent": {
-    "defaultMessage": "AGENT",
-    "description": "Uppercase tag displayed next to AI agent accounts' names; very compact space."
   },
   "tag.default.beta": {
     "defaultMessage": "BETA",
@@ -29939,78 +28167,6 @@
     "defaultMessage": "strike",
     "description": "Sample word in the markdown formatting hint below the message textbox; rendered with strikethrough between literal '~~' characters to demonstrate the syntax."
   },
-  "texteditor.ai_actions": {
-    "defaultMessage": "AI Actions",
-    "description": "Accessibility label and tooltip of the AI Actions button in the message editor toolbar; opens a menu of AI writing tools."
-  },
-  "texteditor.ai_actions.menu": {
-    "defaultMessage": "AI Actions",
-    "description": "Accessibility label for the AI Actions menu in the message editor toolbar; not visible text."
-  },
-  "texteditor.rewrite": {
-    "defaultMessage": "Rewrite",
-    "description": "Menu item in the AI Actions menu of the message editor; 'Rewrite' is a verb, opening AI options to rewrite the draft."
-  },
-  "texteditor.rewrite.create": {
-    "defaultMessage": "Create a new message...",
-    "description": "Placeholder in the AI rewrite prompt input when the message box is empty, inviting the user to ask the AI to draft a new message."
-  },
-  "texteditor.rewrite.discard": {
-    "defaultMessage": "Discard",
-    "description": "Button in the AI rewrite UI that discards the AI-generated text and restores the user's original message; verb, compact."
-  },
-  "texteditor.rewrite.elaborate": {
-    "defaultMessage": "Elaborate",
-    "description": "Option in the AI rewrite menu asking the AI to expand the drafted message with more detail; verb, compact menu item."
-  },
-  "texteditor.rewrite.fixSpelling": {
-    "defaultMessage": "Fix spelling and grammar",
-    "description": "Option in the AI rewrite menu asking the AI to correct spelling and grammar in the drafted message; verb phrase, compact menu item."
-  },
-  "texteditor.rewrite.improveWriting": {
-    "defaultMessage": "Improve writing",
-    "description": "Option in the AI rewrite menu asking the AI to improve the drafted message's writing quality; verb phrase, compact menu item."
-  },
-  "texteditor.rewrite.menu": {
-    "defaultMessage": "Rewrite Options",
-    "description": "Accessibility label for the AI rewrite options menu in the message editor; not visible text."
-  },
-  "texteditor.rewrite.nextPrompt": {
-    "defaultMessage": "What would you like AI to do next?",
-    "description": "Placeholder in the AI rewrite input of the message editor after a rewrite finishes, prompting the user for a follow-up instruction to the AI."
-  },
-  "texteditor.rewrite.placeholder.rewriting": {
-    "defaultMessage": "Rewriting...",
-    "description": "Placeholder in the AI rewrite prompt input of the message editor while the AI is generating a rewrite; ellipsis indicates ongoing work."
-  },
-  "texteditor.rewrite.prompt": {
-    "defaultMessage": "Ask AI to edit message...",
-    "description": "Placeholder in the AI rewrite prompt input of the message editor, inviting the user to type an instruction for the AI; 'edit' is a verb."
-  },
-  "texteditor.rewrite.regenerate": {
-    "defaultMessage": "Regenerate",
-    "description": "Button label in the AI rewrite menu of the message editor; asks the AI to produce the rewritten text again."
-  },
-  "texteditor.rewrite.rewriting": {
-    "defaultMessage": "Rewriting",
-    "description": "Status label shown in the AI rewrite menu while the AI is generating rewritten message text; displayed next to a loading indicator."
-  },
-  "texteditor.rewrite.shorten": {
-    "defaultMessage": "Shorten",
-    "description": "Menu item in the AI rewrite menu of the message editor; asks the AI to make the drafted message shorter. Verb."
-  },
-  "texteditor.rewrite.simplify": {
-    "defaultMessage": "Simplify",
-    "description": "Menu item in the AI rewrite menu of the message editor; asks the AI to simplify the drafted message. Verb."
-  },
-  "texteditor.rewrite.stopGenerating": {
-    "defaultMessage": "Stop generating",
-    "description": "Button label in the AI rewrite menu; cancels the in-progress AI text generation."
-  },
-  "texteditor.rewrite.summarize": {
-    "defaultMessage": "Summarize",
-    "description": "Menu item in the AI rewrite menu of the message editor; asks the AI to summarize the drafted message. Verb."
-  },
   "thread_popout.title": {
     "defaultMessage": "Thread - {channelName} - {teamName} - {serverName}",
     "description": "Window title for a thread popped out into its own window; {channelName}, {teamName}, and {serverName} are the channel, team, and server display names."
@@ -30230,18 +28386,6 @@
   "trial_benefits.modal.onlyVisibleToAdmins": {
     "defaultMessage": "Only visible to admins",
     "description": "Small note in the trial benefits modal indicating the modal content is only shown to system admins."
-  },
-  "trial_benefits.modal.playbooksButton": {
-    "defaultMessage": "Open Playbooks",
-    "description": "Button on the Playbooks slide of the trial benefits modal; opens the Playbooks product. 'Playbooks' is a product name, do not translate."
-  },
-  "trial_benefits.modal.playbooksDescription": {
-    "defaultMessage": "Create private playbooks, manage granular permissions schemes, and track custom metrics with a dedicated dashboard.",
-    "description": "Carousel slide description in the trial benefits modal about paid Playbooks features."
-  },
-  "trial_benefits.modal.playbooksTitle": {
-    "defaultMessage": "Playbooks get superpowers",
-    "description": "Carousel slide title in the trial benefits modal; 'Playbooks' is a product name, 'get superpowers' is playful marketing tone."
   },
   "trial_benefits.modal.systemConsoleDescription": {
     "defaultMessage": "Assign customizable admin roles to give designated users read and/or write access to select sections of System Console.",
@@ -30599,14 +28743,6 @@
     "defaultMessage": "Add to a Channel",
     "description": "Menu option in a user's profile popover that opens a dialog to add that user to a channel."
   },
-  "user_profile.call.ongoing": {
-    "defaultMessage": "Call with {user} is ongoing",
-    "description": "Tooltip on the disabled call button in a user's profile popover when a call with that user is already in progress; {user} is their display name."
-  },
-  "user_profile.call.start": {
-    "defaultMessage": "Start Call",
-    "description": "Tooltip/label of the button in a user's profile popover that starts a voice call with them."
-  },
   "user_profile.close": {
     "defaultMessage": "Close user profile popover",
     "description": "Accessible label of the X button that closes the user profile popover."
@@ -30738,10 +28874,6 @@
   "user.settings.advance.onForCode": {
     "defaultMessage": "On only for code blocks starting with ```",
     "description": "Radio option and collapsed-row status in Settings > Advanced for the 'Send Messages on Ctrl/Cmd+Enter' setting; the triple backticks are the literal Markdown code-block delimiter and must be kept."
-  },
-  "user.settings.advance.performance.disableClientPlugins": {
-    "defaultMessage": "Disable Client-side Plugins",
-    "description": "Checkbox label in the Performance Debugging section of Settings > Advanced."
   },
   "user.settings.advance.performance.disableTypingMessages": {
     "defaultMessage": "Disable \"User is typing...\" messages",
@@ -31731,33 +29863,13 @@
     "defaultMessage": "Desktop and mobile notifications",
     "description": "Title of the 'Desktop and mobile notifications' section in Settings > Notifications."
   },
-  "user.settings.notifications.desktopNotificationSound.hasDesktopAndCallsSound": {
-    "defaultMessage": "\"{desktopSound}\" for messages, \"{callsSound}\" for calls",
-    "description": "Collapsed summary of the notification sounds setting; {desktopSound} and {callsSound} are the selected sound names (e.g. 'Bing', 'Calm')."
-  },
-  "user.settings.notifications.desktopNotificationSound.hasDesktopAndNoCallsSound": {
-    "defaultMessage": "\"{desktopSound}\" for messages, no sound for calls",
-    "description": "Collapsed summary of the notification sounds setting; {desktopSound} is the selected message sound name, calls have sound disabled."
-  },
   "user.settings.notifications.desktopNotificationSound.hasDesktopSound": {
     "defaultMessage": "\"{desktopSound}\" for messages",
     "description": "Collapsed summary of the notification sounds setting when only a message sound is configured; {desktopSound} is the sound name."
   },
-  "user.settings.notifications.desktopNotificationSound.incomingCallSound": {
-    "defaultMessage": "Incoming call sound",
-    "description": "Checkbox label enabling a ringing sound for incoming calls, next to a sound-selection dropdown."
-  },
   "user.settings.notifications.desktopNotificationSound.messageNotificationSound": {
     "defaultMessage": "Message notification sound",
     "description": "Checkbox label enabling a sound for message notifications, next to a sound-selection dropdown."
-  },
-  "user.settings.notifications.desktopNotificationSound.noDesktopAndhasCallsSound": {
-    "defaultMessage": "No sound for messages, \"{callsSound}\" for calls",
-    "description": "Collapsed summary of the notification sounds setting; message sound off, {callsSound} is the selected call ring sound name."
-  },
-  "user.settings.notifications.desktopNotificationSound.noDesktopAndNoCallsSound": {
-    "defaultMessage": "No sound",
-    "description": "Collapsed summary of the notification sounds setting when both message and call sounds are turned off."
   },
   "user.settings.notifications.desktopNotificationSound.noDesktopSound": {
     "defaultMessage": "No sound",
@@ -31771,14 +29883,6 @@
     "defaultMessage": "Bing",
     "description": "Name of a notification sound in the sound selection dropdowns; evocative sound name, translate loosely or keep as-is."
   },
-  "user.settings.notifications.desktopNotificationSound.soundCalm": {
-    "defaultMessage": "Calm",
-    "description": "Name of a notification sound in the sound selection dropdowns; evocative sound name, translate loosely or keep as-is."
-  },
-  "user.settings.notifications.desktopNotificationSound.soundCheerful": {
-    "defaultMessage": "Cheerful",
-    "description": "Name of a notification sound in the sound selection dropdowns; evocative sound name, translate loosely or keep as-is."
-  },
   "user.settings.notifications.desktopNotificationSound.soundCrackle": {
     "defaultMessage": "Crackle",
     "description": "Name of a notification sound in the sound selection dropdowns; evocative sound name, translate loosely or keep as-is."
@@ -31786,10 +29890,6 @@
   "user.settings.notifications.desktopNotificationSound.soundDown": {
     "defaultMessage": "Down",
     "description": "Name of a notification sound in the sound selection dropdowns; evocative sound name (a descending tone), translate loosely or keep as-is."
-  },
-  "user.settings.notifications.desktopNotificationSound.soundDynamic": {
-    "defaultMessage": "Dynamic",
-    "description": "Name of an incoming call ring sound in the call sound dropdown; evocative sound name, translate loosely or keep as-is."
   },
   "user.settings.notifications.desktopNotificationSound.soundHello": {
     "defaultMessage": "Hello",
@@ -31805,10 +29905,6 @@
   },
   "user.settings.notifications.desktopNotificationSound.soundUpstairs": {
     "defaultMessage": "Upstairs",
-    "description": "Name of a notification sound in the sound selection dropdowns; evocative sound name, translate loosely or keep as-is."
-  },
-  "user.settings.notifications.desktopNotificationSound.soundUrgent": {
-    "defaultMessage": "Urgent",
     "description": "Name of a notification sound in the sound selection dropdowns; evocative sound name, translate loosely or keep as-is."
   },
   "user.settings.notifications.desktopNotificationSounds.title": {
@@ -31950,10 +30046,6 @@
   "user.settings.notifications.title": {
     "defaultMessage": "Notification settings",
     "description": "Header of the Notifications tab in the user Settings modal."
-  },
-  "user.settings.plugins.title": {
-    "defaultMessage": "{pluginName} Settings",
-    "description": "Header of a plugin-provided settings tab in the user Settings modal; {pluginName} is the plugin's display name."
   },
   "user.settings.profile.icon": {
     "defaultMessage": "Profile Settings Icon",
@@ -32671,10 +30763,6 @@
     "defaultMessage": "Manage {userDisplayName}'s Settings",
     "description": "Title of the settings modal (and its confirmation dialog) when an admin manages another user's settings; {userDisplayName} is that user's display name, and the string uses English possessive ('s)."
   },
-  "userSettingsModal.pluginPreferences.header": {
-    "defaultMessage": "PLUGIN PREFERENCES",
-    "description": "All-caps section header in the settings modal sidebar grouping tabs added by plugins."
-  },
   "version_bar.new": {
     "defaultMessage": "A new version of orlu is available.",
     "description": "Announcement banner shown when a newer version of the web app has been deployed on the server."
@@ -32722,10 +30810,6 @@
   "view_user_group_modal.memberCount": {
     "defaultMessage": "{member_count} {member_count, plural, one {Member} other {Members}}",
     "description": "Member count shown under the group name in the user group modal; {member_count} is the number of members and drives the plural."
-  },
-  "view_user_group_modal.pluginSynced": {
-    "defaultMessage": "Plugin SYNCED",
-    "description": "Uppercase tag in the user group modal header indicating the group's membership is managed by a plugin; compact space."
   },
   "web.footer.about": {
     "defaultMessage": "About",
@@ -33002,10 +31086,6 @@
   "wysiwyg.link.save_hint": {
     "defaultMessage": "↵ ENTER to save",
     "description": "Compact hint in the link editing popover telling the user to press Enter to save; the ↵ symbol precedes 'ENTER'."
-  },
-  "yourcomputer": {
-    "defaultMessage": "Your computer",
-    "description": "Menu item in the upload source menu for choosing files from the local device, as opposed to plugin-provided sources."
   },
   "youtube_video.play_button.aria_label": {
     "defaultMessage": "Play video",

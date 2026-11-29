@@ -67,8 +67,7 @@ const GlobalThreads = () => {
         if (!(
             rhsState === RHSStates.MENTION ||
             rhsState === RHSStates.SEARCH ||
-            rhsState === RHSStates.FLAG ||
-            rhsState === RHSStates.PLUGIN)
+            rhsState === RHSStates.FLAG)
         ) {
             dispatch(suppressRHS);
         }

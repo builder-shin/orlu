@@ -1242,18 +1242,6 @@
     "translation": "外寄 Webhook 已被系統管理員停用。"
   },
   {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "在 multipart/form 要求中的檔案陣列為空。"
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "無法開啟 multipart/form 要求中的檔案。"
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "multipart/form 要求缺少檔案。"
-  },
-  {
     "id": "api.post.check_for_out_of_channel_mentions.message.multiple",
     "translation": "無法傳送通知給 @{{.Usernames}} 與 @{{.LastUsername}}，因為他們並未加入此頻道。"
   },
@@ -1400,10 +1388,6 @@
   {
     "id": "api.reaction.save_reaction.user_id.app_error",
     "translation": "無法為其他使用者儲存互動。"
-  },
-  {
-    "id": "api.restricted_system_admin",
-    "translation": "受限的系統管理員無法執行此動作。"
   },
   {
     "id": "api.roles.patch_roles.license.error",
@@ -2698,78 +2682,6 @@
     "translation": "[{{ .SiteName }}] 來自 {{ .TeamName}} 的通知，發於 {{.Year}} 年 {{.Month}} {{.Day}} 日"
   },
   {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "當在啟用叢集且使用 ReadOnlyConfig 時，必須手動更新 config.json 檔案當中的擴充程式設定。"
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "儲存擴充程式狀態於設定時錯誤。"
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "無法停用擴充程式。"
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "擴充程式已停用。詳情請見紀錄檔。"
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "解壓縮擴充程式時遇到錯誤。"
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "遇到檔案系統錯誤。"
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "無法從叢集取得擴充程式狀態。"
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "無法取得啟用的擴充程式。"
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "無法取得擴充程式狀態。"
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "無法安裝擴充程式。"
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "無法安裝擴充程式。已安裝了相同 ID 的擴充程式。"
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "無法安裝擴充程式。已安裝相同 ID 的擴充程式且無法移除。"
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "擴充程式 ID 至少需 {{.Min}} 字元，最多可為 {{.Max}} 且符合 {{.Regex}}。"
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "已解開的擴充程式中找不到資訊清單。"
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "無法將擴充程式從暫存目錄移動到最終目的地。可能是因為有其他的擴充程式使用同樣的目錄名稱。"
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "擴充程式尚未安裝。"
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "無法刪除擴充程式。"
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "擴充程式及/或擴充程式上傳已被停用。"
-  },
-  {
     "id": "app.role.check_roles_exist.role_not_found",
     "translation": "提供的角色不存在"
   },
@@ -3922,18 +3834,6 @@
     "translation": "使用者名稱無效。"
   },
   {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "執行此命令時發生錯誤。"
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "鍵值無效，長度必須介於 {{.Min}} 與 {{.Max}} 字元長之間。"
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "擴充程式 ID 無效，長度必須介於 {{.Min}} 與 {{.Max}} 字元長之間。"
-  },
-  {
     "id": "model.post.is_valid.channel_id.app_error",
     "translation": "頻道 ID 無效。"
   },
@@ -4178,30 +4078,6 @@
     "translation": "GitLab 的服務使用條款有更新。請前往 {{.URL}} 接受新條款後重新嘗試登入 orlu。"
   },
   {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "無法設定使用者狀態。未知的使用者狀態。"
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "公開連結已停用。"
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "無法取得檔案公開連結。檔案必須附加在可以被目前使用者讀取的訊息。"
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "缺少 HTML Body。"
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "缺少郵件主旨。"
-  },
-  {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "缺少收件人位址。"
-  },
-  {
     "id": "store.sql_bot.get.missing.app_error",
     "translation": "機器人不存在。"
   },
@@ -4374,14 +4250,6 @@
     "translation": "取得最新的 Chrome 瀏覽器"
   },
   {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "機器人帳號不能建立機器人帳號。"
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "無法取得使用者，排序條件無效。"
-  },
-  {
     "id": "model.user.is_valid.update_at.app_error",
     "translation": "更新時間必須為有效的時間。"
   },
@@ -4436,10 +4304,6 @@
   {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "{{.ChannelName}} 的頻道通知已被停用。{{.Mention}} 沒有觸發任何通知。"
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "舊值無效，當操作必須全部一同完成時，應設定此值。"
   },
   {
     "id": "model.guest.is_valid.emails.app_error",
@@ -4592,94 +4456,6 @@
   {
     "id": "app.team.invite_id.group_constrained.error",
     "translation": "無法由邀請加入群組限制團隊。"
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "儲存檔案時發生錯誤。"
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "讀取檔案時發生錯誤。"
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "無法產生擴充程式的網頁應用程式套件。"
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "讀取本機擴充程式資料夾失敗。"
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "從檔案儲存空間的擴充程式資料夾讀取檔案失敗。"
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "無法將擴充程式簽章儲存至設定的檔案儲存空間。"
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "無法將擴充程式儲存至設定的檔案儲存空間。"
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "無法解碼 base64 簽章。"
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "升級時無法重新啟動擴充程式。"
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "無法從檔案儲存空間移除擴充程式。"
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "無法修改 saml 檔案。"
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "無法封送處理市集擴充程式。"
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "找不到請求的市集擴充程式簽名。"
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "找不到請求的市集擴充程式。"
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "無法解碼市集擴充程式請求。"
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "市集已被停用。詳情請見紀錄檔。"
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "無法從市集伺服器取得擴充程式。"
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "無法建立市集用戶端。"
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "無法解析擴充程式版本。"
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "無法安裝市集擴充程式。"
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "從儲存空間取得公鑰時發生錯誤。"
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "刪除公鑰檔案時發生錯誤。"
   },
   {
     "id": "app.import.validate_user_teams_import_data.invalid_team_theme.error",
@@ -5004,14 +4780,6 @@
   {
     "id": "api.post.check_for_out_of_channel_group_users.message.none",
     "translation": "@{{.GroupName}} 在此團隊沒有成員"
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "無法驗證擴充程式簽章。"
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "下載擴充程式時發生錯誤。"
   },
   {
     "id": "api.license.remove_expired_license.failed.error",
@@ -5706,22 +5474,6 @@
     "translation": "嘗試取得狀態時遇到錯誤。"
   },
   {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "無法儲存或更新擴充程式鍵值。"
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "無法列出擴充程式鍵值。"
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "無法取得擴充程式鍵值。"
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "無法刪除擴充程式鍵值。"
-  },
-  {
     "id": "migrations.system.save.app_error",
     "translation": "儲存系統屬性時遇到錯誤。"
   },
@@ -5924,10 +5676,6 @@
   {
     "id": "model.search_params_list.is_valid.include_deleted_channels.app_error",
     "translation": "所有的 IncludeDeletedChannels 參數必須有同樣的值。"
-  },
-  {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "擴充程式 ID 無效。"
   },
   {
     "id": "ent.ldap.do_login.x509.app_error",
@@ -6790,10 +6538,6 @@
     "translation": "無法更新驗證電子信箱欄位。"
   },
   {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "/{{.Command}} 的擴充程式無法運作。請聯絡您的系統管理員"
-  },
-  {
     "id": "app.notification.body.mention.title",
     "translation": "{{.SenderName}} 在訊息中提及您"
   },
@@ -6934,10 +6678,6 @@
     "translation": "無法刪除使用者的反應。"
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "儲存組態時執行擴充程式 hook 程式發生錯誤。"
-  },
-  {
     "id": "app.system.complete_onboarding_request.no_first_user",
     "translation": "只能由系統管理員完成導引流程。"
   },
@@ -7000,10 +6740,6 @@
   {
     "id": "api.context.invitation_expired.error",
     "translation": "邀請已過期。"
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "嘗試從儲存空間取得首個管理員造訪市集狀態時發生錯誤。"
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -7148,10 +6884,6 @@
   {
     "id": "app.job.get_all_jobs_by_type_and_status.app_error",
     "translation": "無法依類型及狀態取得所有工作。"
-  },
-  {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "由於現有版本相同或更新，跳過安裝擴充程式 {{.Id}}。"
   },
   {
     "id": "app.usage.get_storage_usage.app_error",
@@ -7366,18 +7098,6 @@
     "translation": "無法產生預先簽章網址。"
   },
   {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "您的裝置不支援市集命令。"
-  },
-  {
-    "id": "api.command_marketplace.desc",
-    "translation": "開啟市集"
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "市集"
-  },
-  {
     "id": "api.command_remote.accept.help",
     "translation": "從外部的 orlu 個體接受邀請"
   },
@@ -7524,10 +7244,6 @@
   {
     "id": "api.error_get_first_admin_complete_setup",
     "translation": "嘗試從儲存空間取得首個完成的管理者設定時發生錯誤。"
-  },
-  {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "嘗試將管理員首次造訪市集狀態儲存至儲存空間時發生錯誤。"
   },
   {
     "id": "api.error_set_first_admin_complete_setup",
@@ -7950,10 +7666,6 @@
     "translation": "想要變更您的通知設定嗎？"
   },
   {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "無法解析 SiteURL 子路徑"
-  },
-  {
     "id": "app.post.cloud.get.app_error",
     "translation": "因超過雲端方案限制，無法取得訊息。"
   },
@@ -7984,10 +7696,6 @@
   {
     "id": "app.post_reminder_dm",
     "translation": "哈囉，提醒您來自 @{{.Username}} 的這則訊息：{{.SiteURL}}/{{.TeamName}}/pl/{{.PostId}}"
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "無法解析預先打包的擴充程式版本。"
   },
   {
     "id": "app.reaction.save.save.too_many_reactions",
@@ -8024,14 +7732,6 @@
   {
     "id": "app.update_error",
     "translation": "更新錯誤"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "無法移動檔案。"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "無法上傳檔案 {{.Filename}}。由擴充程式拒絕：{{.Reason}}"
   },
   {
     "id": "app.upload.upload_data.gen_info.app_error",
@@ -8340,10 +8040,6 @@
   {
     "id": "model.outgoing_oauth_connection.is_valid.audience.error",
     "translation": "Audience 網址無效：{{ .Url }}"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "/{{.Command}} 命令使 {{.PluginId}} 擴充程式發生錯誤。請聯絡您的系統管理員"
   },
   {
     "id": "api.templates.questions_footer.title",
@@ -8766,10 +8462,6 @@
     "translation": "無法取得團隊使用量"
   },
   {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "無法延長工作階段"
-  },
-  {
     "id": "app.user.analytics_daily_active_users.app_error",
     "translation": "無法取得請求期間的活躍使用者。"
   },
@@ -8894,10 +8586,6 @@
     "translation": "無法更新工作狀態。設置了無效的狀態"
   },
   {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "上傳的擴充程式大小超出限制。這個限制可於「系統主控台 > 儲存空間 > 檔案大小限制」中變更"
-  },
-  {
     "id": "app.import.import_direct_channel.no_members.error",
     "translation": "該私人訊息沒有成員"
   },
@@ -8974,24 +8662,12 @@
     "translation": "取得私人訊息成員失敗"
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "解析請求失敗"
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "重新連結擴充應用失敗"
-  },
-  {
     "id": "app.report.date_range.all_time",
     "translation": "所有時間"
   },
   {
     "id": "app.report.start_users_batch_export.started_export",
     "translation": "您已開始匯出 {{.DateRange}} 的使用者資料。當匯出完成後，CSV 檔案將會通過此私人訊息傳送給您。"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "找不到資訊清單"
   },
   {
     "id": "api.user.update_password.password_hash.app_error",
@@ -9008,10 +8684,6 @@
   {
     "id": "model.user.pre_save.password_too_long.app_error",
     "translation": "您的密碼必須不得超過 72 個字元。"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "照不到擴充程式重新連線設定"
   },
   {
     "id": "api.user.create_user.user_limits.exceeded",
@@ -9514,10 +9186,6 @@
     "translation": "有一項 Azure Blob Storage 設定缺少或無效。"
   },
   {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "橋接測試輔助程式已停用。"
-  },
-  {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
     "translation": "無法為使用者建立存取控制主體。"
   },
@@ -9854,28 +9522,8 @@
     "translation": "指定的檢舉訊息 ID 不符。"
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "擴充程式掛鉤逾時"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "擴充程式拒絕了檔案下載"
-  },
-  {
     "id": "api.file.get_file_info.app_error",
     "translation": "無法取得檔案資訊。"
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "擴充程式拒絕了檔案預覽下載"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "擴充程式拒絕了檔案縮圖下載"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "擴充程式拒絕了公開檔案下載"
   },
   {
     "id": "api.file.test_connection_auth.app_error",
@@ -9964,14 +9612,6 @@
   {
     "id": "api.oauth.regenerate_secret.public_client.app_error",
     "translation": "invalid_request：無法為公開 OAuth 用戶端重新產生密鑰。"
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "檢查擴充程式目錄組態時發生錯誤。"
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "無法安裝擴充程式：PluginSettings.Directory 與 ImportSettings.Directory 衝突。"
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -10202,36 +9842,8 @@
     "translation": "無法在受限制的私人訊息中作出反應"
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "此功能尚未啟用。"
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "您沒有存取此重點回顧的權限。"
-  },
-  {
     "id": "api.remote_cluster.import_not_allowed.app_error",
     "translation": "不允許匯入遠端叢集"
-  },
-  {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "您沒有存取此排程重點回顧的權限。"
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId 為必填。"
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "檔案資料為必填。"
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo 為必填。"
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name 為必填。"
   },
   {
     "id": "api.team.access_control.added.system_message",
@@ -10362,14 +9974,6 @@
     "translation": "[{{ .SiteName }}] 個人存取 Token 已重新產生"
   },
   {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "檢查匯入目錄組態時發生錯誤。"
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "無法建立匯入上傳：ImportSettings.Directory 與 PluginSettings.Directory 衝突。"
-  },
-  {
     "id": "api.upload.invalid_type_for_shared_channel.app_error",
     "translation": "上傳檔案失敗。上傳頻道未與遠端共享。"
   },
@@ -10380,10 +9984,6 @@
   {
     "id": "api.user.attach_device_id.invalid_voip_device_id.app_error",
     "translation": "VoIP 裝置 ID 無效。"
-  },
-  {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "OnSamlLogin 掛鉤發生錯誤。請聯絡您的系統管理員。"
   },
   {
     "id": "api.user.check_user_login_attempts.too_many_ldap.app_error",
@@ -10582,38 +10182,6 @@
     "translation": "您沒有管理此存取控制政策的權限。"
   },
   {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "無法為此資源評估存取控制。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "執行動作的使用者無效或不存在。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "此動作不是有效的存取控制動作。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "提供給存取控制 API 的識別碼無效。"
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "此資源類型不是有效的擴充程式存取控制資源類型。"
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "找不到存取控制政策。"
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "呼叫端擴充程式並未擁有此資源類型。"
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "此 ID 已存在其他類型的存取控制政策。"
-  },
-  {
     "id": "app.acknowledgement.batch_save.app_error",
     "translation": "無法儲存這批已讀回條物件"
   },
@@ -10624,34 +10192,6 @@
   {
     "id": "app.acknowledgement.save.missing_post.app_error",
     "translation": "無法儲存不存在訊息的已讀回條"
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "無法取得代理。"
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "橋接呼叫失敗。"
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "無法取得 LLM 服務。"
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "橋接呼叫失敗。"
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "AI 代理呼叫失敗。"
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "解析 AI 摘要回應失敗。"
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "AI 橋接測試輔助程式的組態無效。"
   },
   {
     "id": "app.bot.update.internal_error",
@@ -10676,10 +10216,6 @@
   {
     "id": "app.burn_post.read_receipt.update.error",
     "translation": "更新已讀回條時發生錯誤。"
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "擴充程式拒絕新增頻道成員：{{.Reason}}"
   },
   {
     "id": "app.channel.create_board_channel.boards_not_enabled.app_error",
@@ -10708,10 +10244,6 @@
   {
     "id": "app.channel.create_channel.spaces_not_enabled.app_error",
     "translation": "尚未啟用 Docs 功能。"
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "頻道封存遭擴充程式拒絕：{{.Reason}}"
   },
   {
     "id": "app.channel.get.app_error",
@@ -10754,10 +10286,6 @@
     "translation": "Space 無法透過此端點移動。"
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "頻道復原遭擴充程式拒絕：{{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "無法儲存頻道成員。"
   },
@@ -10778,36 +10306,8 @@
     "translation": "無法取得頻道成員以進行地位核對。"
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "擴充程式 {{.PluginID}} 嘗試透過 ChannelWillBeUpdated 變更頻道類型；類型變更必須透過專用的類型變更流程進行"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "頻道更新遭擴充程式拒絕：{{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Space 無法透過此端點變更隱私設定。"
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "頻道 ID 不是有效的頻道識別碼。"
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "無法註冊頻道防護。"
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "註冊頻道防護時必須提供頻道 ID。"
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "無法取消註冊頻道防護。"
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "取消註冊頻道防護時必須提供頻道 ID。"
   },
   {
     "id": "app.cloud.preview_modal_bucket_url_not_configured",
@@ -11290,10 +10790,6 @@
     "translation": "為被檢舉訊息的討論串回覆設定屬性值失敗。"
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "草稿遭擴充程式拒絕：{{.Reason}}"
-  },
-  {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "無法刪除使用者的草稿。"
   },
@@ -11356,18 +10852,6 @@
   {
     "id": "app.file_info.undelete_for_post_ids.app_error",
     "translation": "還原訊息的檔案附件失敗。"
-  },
-  {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "無法建立群組同步成員資格。"
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "無法刪除無效的群組同步成員資格。"
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "需要 LDAP 授權。"
   },
   {
     "id": "app.group.user_not_found",
@@ -11566,10 +11050,6 @@
     "translation": "無法刪除存取控制政策。"
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "無法刪除存取控制政策。"
-  },
-  {
     "id": "app.pap.delete_policy.masked_values",
     "translation": "您無法刪除此政策，因為其中包含您沒有權限檢視的屬性值。"
   },
@@ -11656,10 +11136,6 @@
   {
     "id": "app.pap.query_expression.app_error",
     "translation": "無法查詢運算式。"
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "無法還原政策運算式中的等級運算子。"
   },
   {
     "id": "app.pap.save_policy.app_error",
@@ -11786,18 +11262,6 @@
     "translation": "評估權限政策失敗。"
   },
   {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "操作遭拒：防護此操作的擴充程式 {{.PluginID}} 的掛勾呼叫失敗"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "操作遭拒：所需的擴充程式未啟用"
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "無法將讀取位置重設至擴充程式套件的開頭。"
-  },
-  {
     "id": "app.post.get_post.app_error",
     "translation": "擷取閱後即焚訊息內容時發生錯誤。"
   },
@@ -11832,22 +11296,6 @@
   {
     "id": "app.post.restore_post_version.not_valid_post_history_item.app_error",
     "translation": "提供的訊息歷史 ID 不對應任何訊息歷史項目。"
-  },
-  {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "呼叫 AI 代理失敗。"
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "AI 的回應為空。"
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "無效的重寫動作。"
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "解析 AI 的重寫回應失敗。"
   },
   {
     "id": "app.post_priority.delete_for_post.app_error",
@@ -12134,86 +11582,6 @@
     "translation": "屬性值未通過驗證。"
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "貴組織的政策要求重點回顧之間須間隔 {{.CooldownMinutes}} 分鐘。您可以在 {{.RetryAfterMinutes}} 分鐘後建立另一個重點回顧。"
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "檢查冷卻狀態失敗。"
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "刪除重點回顧失敗。"
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "刪除重點回顧頻道失敗。"
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "取得重點回顧失敗。"
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "取得頻道失敗。"
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "取得重點回顧頻道失敗。"
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "檢查重點回顧限制失敗。"
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "取得最後檢視時間戳失敗。"
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "取得團隊失敗。"
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "取得重點回顧失敗。"
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "無法將重點回顧標示為已讀。"
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "無法將重點回顧標記為已檢視。"
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "貴組織的政策將重點回顧限制為 {{.Limit}} 個頻道。您要求了 {{.Requested}} 個頻道。"
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "貴組織的政策限制您每天最多 {{.Limit}} 次重點回顧。請明天再試。"
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "沒有重點回顧的權限。"
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "無法儲存重點回顧。"
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "無法儲存重點回顧頻道。"
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "無法檢查重點回顧的訊息用量。"
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "無法更新重點回顧。"
-  },
-  {
     "id": "app.reveal_post.cannot_reveal_own_post.app_error",
     "translation": "您無法揭示自己的閱後即焚訊息。"
   },
@@ -12326,68 +11694,8 @@
     "translation": "此伺服器已停用重複的排程訊息。"
   },
   {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "排程訊息遭擴充程式拒絕：{{.Reason}}"
-  },
-  {
     "id": "app.scheduled_post.unknown_channel",
     "translation": "未知頻道"
-  },
-  {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "排程訊息更新遭擴充程式拒絕：{{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "無法計算下一次排程重點回顧的執行時間。"
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "無法建立排程重點回顧。"
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "無法刪除排程重點回顧。"
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "無法取得排程重點回顧。"
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "無法取得排程重點回顧的未讀頻道。"
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "無法取得排程重點回顧清單。"
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "貴組織的政策將重點回顧限制為 {{.Limit}} 個頻道。您要求了 {{.Requested}} 個頻道。"
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "貴組織的政策限制您最多 {{.Limit}} 個排程重點回顧。請先刪除現有的排程重點回顧，再建立新的。"
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "排程重點回顧必須至少包含一個頻道。"
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "無法暫停排程重點回顧。"
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "無法恢復排程重點回顧。"
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "無法為排程重點回顧儲存重點回顧。"
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "無法更新排程重點回顧。"
   },
   {
     "id": "app.session.revoke_other_sessions.empty_device_id.app_error",
@@ -12464,18 +11772,6 @@
   {
     "id": "app.team.access_policies.validation_error.app_error",
     "translation": "驗證政策規則失敗。"
-  },
-  {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "新增團隊成員遭擴充程式拒絕：{{.Reason}}"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "訊息為必填"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "使用者 ID 為必填"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -13034,10 +12330,6 @@
     "translation": "政策的名稱無效。"
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "存取控制政策無效：類型不是有效的擴充程式資源類型。"
-  },
-  {
     "id": "model.access_policy.is_valid.revision.app_error",
     "translation": "政策修訂版本無效。"
   },
@@ -13276,34 +12568,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "存取控制同步工作間隔無效。必須至少為 60 秒。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "AI 重點回顧冷卻分鐘數無效。必須大於或等於 0。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "AI 重點回顧每次回顧的頻道數上限無效。必須大於或等於 1，或設為 -1 表示無限制。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "AI 重點回顧每日訊息數上限無效。必須大於或等於 1，或設為 -1 表示無限制。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "AI 重點回顧每次回顧的訊息數上限無效。必須大於或等於 1，或設為 -1 表示無限制。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "AI 重點回顧每日回顧次數上限無效。必須大於或等於 1，或設為 -1 表示無限制。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "AI 重點回顧排程回顧數上限無效。必須大於或等於 1，或設為 -1 表示無限制。"
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "AI 重點回顧每次回顧的 token 數上限無效。必須大於或等於 1，或設為 -1 表示無限制。"
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
@@ -13730,74 +12994,6 @@
     "translation": "排程訊息的重複類型無效。"
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "排程重點回顧的星期幾設定無效。"
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "找不到排程重點回顧的有效日期。"
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "排程重點回顧的時間格式無效。"
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "排程重點回顧的時區無效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "排程重點回顧必須有代理 ID。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "排程重點回顧的頻道 ID 無效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "使用特定頻道時，排程重點回顧必須至少包含一個頻道。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "排程重點回顧的頻道模式無效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "排程重點回顧的自訂指示超過最大長度。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "排程重點回顧的星期幾設定無效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "排程重點回顧必須有 ID。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "排程重點回顧的每日時間無效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "排程重點回顧的時間週期無效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "排程重點回顧的時區無效。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "排程重點回顧的標題不得為空白。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "排程重點回顧的標題超過最大長度。"
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "排程重點回顧必須有使用者 ID。"
-  },
-  {
     "id": "model.translation.is_valid.lang.app_error",
     "translation": "語言代碼無效。請使用標準 ISO 代碼，例如 'en'、'ja' 或 'fr'。"
   },
@@ -13904,14 +13100,6 @@
   {
     "id": "model.view.is_valid.update_at.app_error",
     "translation": "檢視的更新時間無效。"
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "擴充程式訊息更新中的 mm_blocks_actions 無效。"
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "space 頻道無法設定通知屬性。"
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14204,10 +13392,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "無法讀取呼叫者的圖形欄位值。"
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "此擴充程式需要 {{.AddOn}} 附加元件，但您的授權未包含此元件。"
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14560,10 +13744,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "無法取得授權詳細資料。"
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "無法取得擴充程式清單。"
   },
   {
     "id": "health.reason.rule_panicked",

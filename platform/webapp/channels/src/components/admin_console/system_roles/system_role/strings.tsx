@@ -334,16 +334,6 @@ export const sectionStrings: Record<string, Record<string, MessageDescriptor>> =
             defaultMessage: 'Guest Access',
         },
     }),
-    plugins: defineMessages({
-        name: {
-            id: 'admin.permissions.sysconsole_section_plugins.name',
-            defaultMessage: 'Plugins',
-        },
-        description: {
-            id: 'admin.permissions.sysconsole_section_plugins.description',
-            defaultMessage: 'Review installed plugins and their configuration.',
-        },
-    }),
     integrations: defineMessages({
         name: {
             id: 'admin.permissions.sysconsole_section_integrations.name',

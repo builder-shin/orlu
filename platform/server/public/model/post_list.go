@@ -56,14 +56,6 @@ func (o *PostList) Clone() *PostList {
 	}
 }
 
-func (o *PostList) ForPlugin() *PostList {
-	plCopy := o.Clone()
-	for k, p := range plCopy.Posts {
-		plCopy.Posts[k] = p.ForPlugin()
-	}
-	return plCopy
-}
-
 func (o *PostList) ToSlice() []*Post {
 	var posts []*Post
 

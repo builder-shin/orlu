@@ -156,38 +156,6 @@
     "translation": "Бота не съществува."
   },
   {
-    "id": "plugin_api.send_mail.missing_to",
-    "translation": "Липсващ адрес в 'До'."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_subject",
-    "translation": "Липсва тема на ел.поща."
-  },
-  {
-    "id": "plugin_api.send_mail.missing_htmlbody",
-    "translation": "Липсва HTML тяло."
-  },
-  {
-    "id": "plugin_api.get_file_link.no_post.app_error",
-    "translation": "Не може да се получи публична връзка за файл. Файлът трябва да бъде прикачен към публикация, която може да бъде прочетена."
-  },
-  {
-    "id": "plugin_api.get_file_link.disabled.app_error",
-    "translation": "Публичните връзки са деактивирани."
-  },
-  {
-    "id": "plugin_api.bot_cant_create_bot",
-    "translation": "Бот потребител не може да създаде друг бот потребител."
-  },
-  {
-    "id": "plugin.api.update_user_status.bad_status",
-    "translation": "Не може да се зададе състоянието на потребителя. Неизвестно състояние на потребителя."
-  },
-  {
-    "id": "plugin.api.get_users_in_channel",
-    "translation": "Невъзможно е да се получат потребителите, невалидни критерии за сортиране."
-  },
-  {
     "id": "model.websocket_client.connect_fail.app_error",
     "translation": "Не може да се свърже с WebSocket сървъра."
   },
@@ -908,10 +876,6 @@
     "translation": "Невалиден ID на екип."
   },
   {
-    "id": "model.command.is_valid.plugin_id.app_error",
-    "translation": "Невалиден id на приставка."
-  },
-  {
     "id": "model.command.is_valid.method.app_error",
     "translation": "Невалиден метод."
   },
@@ -1414,30 +1378,6 @@
   {
     "id": "model.post.channel_notifications_disabled_in_channel.message",
     "translation": "Известията за канали са забранени в {{.ChannelName}}. {{.Mention}} не задейства известия."
-  },
-  {
-    "id": "model.plugin_kvset_options.is_valid.old_value.app_error",
-    "translation": "Невалидна стара стойност, тя не трябва да се задава, когато операцията не е неделима."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.plugin_id.app_error",
-    "translation": "Невалиден ID на приставка, трябва да е повече от {{.Min}} и максимум {{.Max}} знака."
-  },
-  {
-    "id": "model.plugin_key_value.is_valid.key.app_error",
-    "translation": "Невалиден ключ, трябва да е повече от {{.Min}} и максимум {{.Max}} знака."
-  },
-  {
-    "id": "model.plugin_command_error.error.app_error",
-    "translation": "Приставката за /{{.Command}} не работи. Моля, свържете се със системния си администратор"
-  },
-  {
-    "id": "model.plugin_command_crash.error.app_error",
-    "translation": "/{{.Command}} командата срива приставката {{.PluginId}}. Моля, свържете се със системния си администратор"
-  },
-  {
-    "id": "model.plugin_command.error.app_error",
-    "translation": "При опита за изпълнение на тази команда възникна грешка."
   },
   {
     "id": "model.outgoing_hook.username.app_error",
@@ -2236,182 +2176,6 @@
     "translation": "Броят на публикациите не може да се получи."
   },
   {
-    "id": "app.plugin_store.save.app_error",
-    "translation": "Не можа да се запази или обнови стойността на ключа на приставката."
-  },
-  {
-    "id": "app.plugin_store.list.app_error",
-    "translation": "Невъзможно е да се изредят всички ключове за приставки."
-  },
-  {
-    "id": "app.plugin_store.get.app_error",
-    "translation": "Стойността на ключа за приставката не можа да бъде получена."
-  },
-  {
-    "id": "app.plugin_store.delete.app_error",
-    "translation": "Стойността на ключа за приставката не може да бъде изтрита."
-  },
-  {
-    "id": "app.plugin.write_file.saving.app_error",
-    "translation": "Възникна грешка при запазването на файла."
-  },
-  {
-    "id": "app.plugin.write_file.read.app_error",
-    "translation": "Възникна грешка при четене на файла."
-  },
-  {
-    "id": "app.plugin.webapp_bundle.app_error",
-    "translation": "Не може да се генерира Webapp пакет с приставки."
-  },
-  {
-    "id": "app.plugin.upload_disabled.app_error",
-    "translation": "Приставките и/или качването на приставки е забранено."
-  },
-  {
-    "id": "app.plugin.sync.read_local_folder.app_error",
-    "translation": "Грешка при четене на локална папка с приставки."
-  },
-  {
-    "id": "app.plugin.sync.list_filestore.app_error",
-    "translation": "Грешка при четене на файлове от папката с приставки в хранилището за файлове."
-  },
-  {
-    "id": "app.plugin.store_signature.app_error",
-    "translation": "Подписът на приставката не може да се запази в конфигурираното хранилище за файлове."
-  },
-  {
-    "id": "app.plugin.store_bundle.app_error",
-    "translation": "Не може да се съхрани приставката в конфигурираното хранилище за файлове."
-  },
-  {
-    "id": "app.plugin.signature_decode.app_error",
-    "translation": "Не може да се декодира base64 подпис."
-  },
-  {
-    "id": "app.plugin.restart.app_error",
-    "translation": "Не може да се рестартира приставката при надстройка."
-  },
-  {
-    "id": "app.plugin.remove_bundle.app_error",
-    "translation": "Не може да се премахне пакета приставки от хранилището за файлове."
-  },
-  {
-    "id": "app.plugin.remove.app_error",
-    "translation": "Приставката не може да бъде изтрита."
-  },
-  {
-    "id": "app.plugin.not_installed.app_error",
-    "translation": "Приставката не е инсталирана."
-  },
-  {
-    "id": "app.plugin.mvdir.app_error",
-    "translation": "Не може да се премести приставка от временна директория до крайното местоназначение. Друга приставка може да използва същото име на директория."
-  },
-  {
-    "id": "app.plugin.modify_saml.app_error",
-    "translation": "Не мога да променя saml файлове."
-  },
-  {
-    "id": "app.plugin.marshal.app_error",
-    "translation": "Неуспешно организиране на приставките в пазара."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.signature_not_found.app_error",
-    "translation": "Не може да се намери исканият подпис на плъгин от пазара."
-  },
-  {
-    "id": "app.plugin.marketplace_plugins.not_found.app_error",
-    "translation": "Не може да се намери заявеният плъгин за пазара."
-  },
-  {
-    "id": "app.plugin.marketplace_plugin_request.app_error",
-    "translation": "Неуспешно декодиране на заявката за плъгин на пазара."
-  },
-  {
-    "id": "app.plugin.marketplace_disabled.app_error",
-    "translation": "Пазарът е забранен. Моля, проверете вашите дневници за подробности."
-  },
-  {
-    "id": "app.plugin.marketplace_client.failed_to_fetch",
-    "translation": "Неуспешно получаване на приставки от сървъра на пазара."
-  },
-  {
-    "id": "app.plugin.marketplace_client.app_error",
-    "translation": "Неуспешно създаване на клиент за пазара."
-  },
-  {
-    "id": "app.plugin.manifest.app_error",
-    "translation": "Не може да се намери манифест за извлечена приставка."
-  },
-  {
-    "id": "app.plugin.invalid_version.app_error",
-    "translation": "Версията на приставката не можа да бъде анализирана."
-  },
-  {
-    "id": "app.plugin.invalid_id.app_error",
-    "translation": "Идентификационният номер на приставката трябва да бъде най-малко {{.Min}} символа, най-много {{.Max}} символа и съответства на {{.Regex}}."
-  },
-  {
-    "id": "app.plugin.install_marketplace_plugin.app_error",
-    "translation": "Неуспешно инсталиране на приставка от пазара."
-  },
-  {
-    "id": "app.plugin.install_id_failed_remove.app_error",
-    "translation": "Не може да се инсталира приставката. Приставка със същия идентификатор вече е инсталирана и не можа да бъде премахната."
-  },
-  {
-    "id": "app.plugin.install_id.app_error",
-    "translation": "Не може да се инсталира приставката. Приставка със същия идентификационен номер вече е инсталирана."
-  },
-  {
-    "id": "app.plugin.install.app_error",
-    "translation": "Не може да се инсталира приставка."
-  },
-  {
-    "id": "app.plugin.get_statuses.app_error",
-    "translation": "Състоянията на приставките не могат да се получат."
-  },
-  {
-    "id": "app.plugin.get_public_key.get_file.app_error",
-    "translation": "При получаването на публичния ключ от хранилището възникна грешка."
-  },
-  {
-    "id": "app.plugin.get_plugins.app_error",
-    "translation": "Не могат да се получат активните приставки."
-  },
-  {
-    "id": "app.plugin.get_cluster_plugin_statuses.app_error",
-    "translation": "Не могат да се получат статусите на приставки от клъстера."
-  },
-  {
-    "id": "app.plugin.filesystem.app_error",
-    "translation": "Възникна грешка във файловата система."
-  },
-  {
-    "id": "app.plugin.extract.app_error",
-    "translation": "Възникна грешка при извличането на пакета с приставката."
-  },
-  {
-    "id": "app.plugin.disabled.app_error",
-    "translation": "Приставките са забранени. Моля, проверете вашите дневници за подробности."
-  },
-  {
-    "id": "app.plugin.delete_public_key.delete.app_error",
-    "translation": "При изтриването на публичния ключ възникна грешка."
-  },
-  {
-    "id": "app.plugin.deactivate.app_error",
-    "translation": "Приставката не може да се деактивира."
-  },
-  {
-    "id": "app.plugin.config.app_error",
-    "translation": "Грешка при запазване на състоянието на приставката в конфиг."
-  },
-  {
-    "id": "app.plugin.cluster.save_config.app_error",
-    "translation": "Конфигурацията на приставката във вашия config.json файл трябва да се обнови ръчно, когато използвате ReadOnlyConfig с активирана клъстеризация."
-  },
-  {
     "id": "app.oauth.update_app.updating.app_error",
     "translation": "Срещнахме грешка при актуализиране на приложението."
   },
@@ -3102,14 +2866,6 @@
   {
     "id": "app.upload.upload_data.concurrent.app_error",
     "translation": "Данните от повече от една заявка не могат да бъдат качени."
-  },
-  {
-    "id": "app.upload.run_plugins_hook.rejected",
-    "translation": "Не може да се качи файла {{.Filename}}. Отхвърлен от приставката: {{.Reason}}"
-  },
-  {
-    "id": "app.upload.run_plugins_hook.move_fail",
-    "translation": "Неуспешно преместване на файл."
   },
   {
     "id": "app.upload.get_for_user.app_error",
@@ -3804,26 +3560,6 @@
   {
     "id": "api.post.check_for_out_of_channel_group_users.message.none",
     "translation": "@{{.GroupName}} няма членове от този екип"
-  },
-  {
-    "id": "api.plugin.verify_plugin.app_error",
-    "translation": "Не може да се провери подписа на приставката."
-  },
-  {
-    "id": "api.plugin.upload.no_file.app_error",
-    "translation": "Липсващ файл в multipart/form заявката."
-  },
-  {
-    "id": "api.plugin.upload.file.app_error",
-    "translation": "Не може да се отвори файл в multipart/form заявката."
-  },
-  {
-    "id": "api.plugin.upload.array.app_error",
-    "translation": "Файловият масив е празен в multipart/form заявката."
-  },
-  {
-    "id": "api.plugin.install.download_failed.app_error",
-    "translation": "При изтеглянето на приставката възникна грешка."
   },
   {
     "id": "api.outgoing_webhook.disabled.app_error",
@@ -5864,10 +5600,6 @@
     "translation": "Вашият лиценз не поддържа разширени права."
   },
   {
-    "id": "api.restricted_system_admin",
-    "translation": "Това действие е забранено за ограничен системен администратор."
-  },
-  {
     "id": "api.reaction.save_reaction.user_id.app_error",
     "translation": "Не можете да запазите реакцията за друг потребител."
   },
@@ -7376,14 +7108,6 @@
     "translation": "Типовете задачи в задачата, която се опитвате да извлечете не съдържат права"
   },
   {
-    "id": "api.error_set_first_admin_visit_marketplace_status",
-    "translation": "Грешка при опит за запис в хранилището статуса първо администраторско посещение на пазара ."
-  },
-  {
-    "id": "api.error_get_first_admin_visit_marketplace_status",
-    "translation": "Грешка при опит за извличане от хранилището статуса първо администраторско посещение на пазара ."
-  },
-  {
     "id": "api.email_batching.send_batched_email_notification.time",
     "translation": "{{.Hour}}:{{.Minute}} {{.TimeZone}}"
   },
@@ -7784,14 +7508,6 @@
     "translation": "{{.FirstUser}} и {{.Others}} други вече са в канала."
   },
   {
-    "id": "api.command_marketplace.desc",
-    "translation": "Отвори пазара"
-  },
-  {
-    "id": "api.command_marketplace.name",
-    "translation": "пазар"
-  },
-  {
     "id": "api.command_invite.channel_constrained_user_denied",
     "translation": "Този канал се управлява от групи. Този потребител не е част от група, която е свързана с този канал."
   },
@@ -7806,10 +7522,6 @@
   {
     "id": "api.config.reload_config.app_error",
     "translation": "Неуспешно презареждане на конфигурацията."
-  },
-  {
-    "id": "api.command_marketplace.unsupported.app_error",
-    "translation": "Командата marketplace не се поддържа от вашето устройство."
   },
   {
     "id": "api.command_remote.confirm_invitation.error",
@@ -7970,10 +7682,6 @@
   {
     "id": "api.admin.test_azure.missing_azure_field",
     "translation": "Настройка на Azure Blob Storage липсва или е невалидна."
-  },
-  {
-    "id": "api.ai_bridge_test_helper.disabled.app_error",
-    "translation": "Помощникът за тестване на моста е деактивиран."
   },
   {
     "id": "api.channel.add_user.to.channel.abac_subject_build_failed.app_error",
@@ -8359,28 +8067,8 @@
     "translation": "Посочен е несъответстващ ИН на сигнализирана публикация."
   },
   {
-    "id": "api.file.get_file.plugin_hook_timeout",
-    "translation": "Времето за изчакване на приставката изтече"
-  },
-  {
-    "id": "api.file.get_file.rejected_by_plugin",
-    "translation": "Изтеглянето на файла е отхвърлено от приставка"
-  },
-  {
     "id": "api.file.get_file_info.app_error",
     "translation": "Неуспешно получаване на информация за файла."
-  },
-  {
-    "id": "api.file.get_file_preview.rejected_by_plugin",
-    "translation": "Изтеглянето на предварителния преглед на файла е отхвърлено от приставка"
-  },
-  {
-    "id": "api.file.get_file_thumbnail.rejected_by_plugin",
-    "translation": "Изтеглянето на миниатюрата на файла е отхвърлено от приставка"
-  },
-  {
-    "id": "api.file.get_public_file.rejected_by_plugin",
-    "translation": "Изтеглянето на публичния файл е отхвърлено от приставка"
   },
   {
     "id": "api.file.test_connection_auth.app_error",
@@ -8521,18 +8209,6 @@
   {
     "id": "api.payload.parse.error",
     "translation": "Възникна грешка при обработката на съдържанието на заявката."
-  },
-  {
-    "id": "api.plugin.install.check_directory.app_error",
-    "translation": "Възникна грешка при проверката на конфигурацията на директорията за приставки."
-  },
-  {
-    "id": "api.plugin.install.directory_conflict.app_error",
-    "translation": "Приставката не може да бъде инсталирана: PluginSettings.Directory е в конфликт с ImportSettings.Directory."
-  },
-  {
-    "id": "api.plugin.upload.file_too_large.app_error",
-    "translation": "Размерът на качената приставка надвишава ограничението. Това ограничение може да бъде променено в Системната конзола чрез Файлово хранилище > Максимален размер на файловете"
   },
   {
     "id": "api.post.burn_post.user_not_in_channel.app_error",
@@ -8831,14 +8507,6 @@
     "translation": "Не може да се реагира в ограничено директно съобщение"
   },
   {
-    "id": "api.recap.disabled.app_error",
-    "translation": "Тази функция не е активирана."
-  },
-  {
-    "id": "api.recap.permission_denied",
-    "translation": "Нямате право на достъп до това обобщение."
-  },
-  {
     "id": "api.remote_cluster.accept_invitation_error",
     "translation": "Поканата за отдалечен клъстер не можа да бъде приета"
   },
@@ -8891,10 +8559,6 @@
     "translation": "Функцията за планирани публикации изисква лиценз"
   },
   {
-    "id": "api.scheduled_recap.permission_denied",
-    "translation": "Нямате право на достъп до това планирано обобщение."
-  },
-  {
     "id": "api.server.cws.disabled",
     "translation": "Взаимодействията с клиентския портал на orlu са деактивирани от системния администратор."
   },
@@ -8905,22 +8569,6 @@
   {
     "id": "api.server.hosted_signup_unavailable.error",
     "translation": "Порталът не е достъпен за регистрация при самостоятелно хостване."
-  },
-  {
-    "id": "api.shared_channel.attachment.creator_id_required.app_error",
-    "translation": "FileInfo.CreatorId е задължително."
-  },
-  {
-    "id": "api.shared_channel.attachment.data_required.app_error",
-    "translation": "Данните на файла са задължителни."
-  },
-  {
-    "id": "api.shared_channel.attachment.file_info_required.app_error",
-    "translation": "FileInfo е задължително."
-  },
-  {
-    "id": "api.shared_channel.attachment.filename_required.app_error",
-    "translation": "FileInfo.Name е задължително."
   },
   {
     "id": "api.shared_channel.get_shared_channel_remotes_error",
@@ -9171,14 +8819,6 @@
     "translation": "Неуспешен unmarshal."
   },
   {
-    "id": "api.upload.create.check_directory.app_error",
-    "translation": "Възникна грешка при проверката на конфигурацията на директорията за импортиране."
-  },
-  {
-    "id": "api.upload.create.directory_conflict.app_error",
-    "translation": "Не може да се създаде качване за импортиране: ImportSettings.Directory е в конфликт с PluginSettings.Directory."
-  },
-  {
     "id": "api.upload.create.upload_channel_not_shared_with_remote.app_error",
     "translation": "Неуспешно качване на файл. Каналът за качване не е споделен с отдалечения сървър."
   },
@@ -9209,10 +8849,6 @@
   {
     "id": "api.user.auth_switch.not_available.login_disabled.app_error",
     "translation": "Прехвърлянето на удостоверяване не е налично, тъй като не е активирано нито влизане с ел.поща, нито влизане с потребителско име."
-  },
-  {
-    "id": "api.user.authorize_oauth_user.saml_hook_error.app_error",
-    "translation": "Възникна грешка в куката OnSamlLogin. Моля, свържете се със системния администратор."
   },
   {
     "id": "api.user.authorize_oauth_user.saml_response_too_long.app_error",
@@ -9443,10 +9079,6 @@
     "translation": "Не можете да зададете webhook на потребител с по-високи привилегии от вашите."
   },
   {
-    "id": "api4.plugin.reattachPlugin.invalid_request",
-    "translation": "Неуспешно анализиране на заявката"
-  },
-  {
     "id": "app.access_control.build_subject.get_subject.app_error",
     "translation": "Неуспешно извличане на субекта за контрол на достъпа."
   },
@@ -9465,38 +9097,6 @@
   {
     "id": "app.access_control.insufficient_permissions",
     "translation": "Нямате право да управлявате тази политика за контрол на достъпа."
-  },
-  {
-    "id": "app.access_control.plugin.evaluation_unavailable.app_error",
-    "translation": "Контролът на достъпа не можа да бъде оценен за този ресурс."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_acting_user.app_error",
-    "translation": "Действащият потребител е невалиден или не съществува."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_action.app_error",
-    "translation": "Действието не е валидно действие за контрол на достъпа."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_id.app_error",
-    "translation": "Предоставен е невалиден идентификатор на API за контрол на достъпа."
-  },
-  {
-    "id": "app.access_control.plugin.invalid_resource_type.app_error",
-    "translation": "Типът на ресурса не е валиден тип ресурс за контрол на достъпа на приставка."
-  },
-  {
-    "id": "app.access_control.plugin.policy_not_found.app_error",
-    "translation": "Политиката за контрол на достъпа не е намерена."
-  },
-  {
-    "id": "app.access_control.plugin.resource_type_forbidden.app_error",
-    "translation": "Извикващата приставка не притежава този тип ресурс."
-  },
-  {
-    "id": "app.access_control.plugin.type_conflict.app_error",
-    "translation": "За този идентификатор вече съществува политика за контрол на достъпа от друг тип."
   },
   {
     "id": "app.acknowledgement.batch_save.app_error",
@@ -9525,34 +9125,6 @@
   {
     "id": "app.acknowledgement.save.save.app_error",
     "translation": "Не може да се запази потвърждение за публикацията."
-  },
-  {
-    "id": "app.agents.get_agents.app_error",
-    "translation": "Неуспешно получаване на агентите."
-  },
-  {
-    "id": "app.agents.get_agents.bridge_call_failed",
-    "translation": "Неуспешно извикване на моста."
-  },
-  {
-    "id": "app.agents.get_services.app_error",
-    "translation": "Неуспешно получаване на LLM услугите."
-  },
-  {
-    "id": "app.agents.get_services.bridge_call_failed",
-    "translation": "Неуспешно извикване на моста."
-  },
-  {
-    "id": "app.ai.summarize.agent_call_failed",
-    "translation": "Неуспешно извикване на AI агента."
-  },
-  {
-    "id": "app.ai.summarize.parse_failed",
-    "translation": "Неуспешно анализиране на отговора за AI обобщение."
-  },
-  {
-    "id": "app.ai_bridge_test_helper.invalid_config",
-    "translation": "Невалидна конфигурация за помощника за тестване на AI моста."
   },
   {
     "id": "app.bot.update.app_error",
@@ -9585,10 +9157,6 @@
   {
     "id": "app.channel.add_member.deleted_user.app_error",
     "translation": "Потребителят не може да бъде добавен като член на канала."
-  },
-  {
-    "id": "app.channel.add_user.to.channel.rejected_by_plugin",
-    "translation": "Добавянето на член на канала е отхвърлено от приставка: {{.Reason}}"
   },
   {
     "id": "app.channel.bookmark.delete.app_error",
@@ -9653,10 +9221,6 @@
   {
     "id": "app.channel.create_channel.spaces_not_enabled.app_error",
     "translation": "Функцията Docs не е активирана."
-  },
-  {
-    "id": "app.channel.delete_channel.rejected_by_plugin",
-    "translation": "Архивирането на канала е отхвърлено от приставка: {{.Reason}}"
   },
   {
     "id": "app.channel.get.app_error",
@@ -9755,10 +9319,6 @@
     "translation": "Не могат да бъдат актуализирани толкова много членове на канала. Наведнъж могат да бъдат актуализирани само {{.Max}} членове на канала."
   },
   {
-    "id": "app.channel.restore_channel.rejected_by_plugin",
-    "translation": "Възстановяването на канала е отхвърлено от приставка: {{.Reason}}"
-  },
-  {
     "id": "app.channel.save_member.app_error",
     "translation": "Членът на канала не може да бъде запазен."
   },
@@ -9779,14 +9339,6 @@
     "translation": "Членовете на канала не могат да бъдат получени за съгласуване на ролите."
   },
   {
-    "id": "app.channel.update_channel.plugin_type_mutation.app_error",
-    "translation": "Приставката {{.PluginID}} се опита да промени типа на канала чрез ChannelWillBeUpdated; промените на типа трябва да минават през специалния път за промяна на типа"
-  },
-  {
-    "id": "app.channel.update_channel.rejected_by_plugin",
-    "translation": "Актуализацията на канала е отхвърлена от приставка: {{.Reason}}"
-  },
-  {
     "id": "app.channel.update_channel_privacy.space.app_error",
     "translation": "Поверителността на пространствата не може да бъде променяна чрез тази крайна точка."
   },
@@ -9797,26 +9349,6 @@
   {
     "id": "app.channel.update_member.notify_props_limit_exceeded.app_error",
     "translation": "Членът на канала не може да бъде актуализиран – превишен е лимитът за размера на настройките за известяване."
-  },
-  {
-    "id": "app.channel_guard.invalid_channel.app_error",
-    "translation": "ID на канала не е валиден идентификатор на канал."
-  },
-  {
-    "id": "app.channel_guard.register.app_error",
-    "translation": "Защитата на канала не може да бъде регистрирана."
-  },
-  {
-    "id": "app.channel_guard.register.empty_channel.app_error",
-    "translation": "Изисква се ID на канал, за да се регистрира защита на канала."
-  },
-  {
-    "id": "app.channel_guard.unregister.app_error",
-    "translation": "Регистрацията на защитата на канала не може да бъде премахната."
-  },
-  {
-    "id": "app.channel_guard.unregister.empty_channel.app_error",
-    "translation": "Изисква се ID на канал, за да се премахне регистрацията на защита на канала."
   },
   {
     "id": "app.cloud.preview_modal_bucket_url_not_configured",
@@ -10381,10 +9913,6 @@
     "translation": "Черновата не може да бъде запазена."
   },
   {
-    "id": "app.draft.upsert.rejected_by_plugin",
-    "translation": "Черновата е отхвърлена от приставка: {{.Reason}}"
-  },
-  {
     "id": "app.drafts.permanent_delete_by_user.app_error",
     "translation": "Черновите на потребителя не могат да бъдат изтрити."
   },
@@ -10473,20 +10001,8 @@
     "translation": "Възникна грешка при извличането на планираните публикации."
   },
   {
-    "id": "app.group.create_syncable_memberships.error",
-    "translation": "Синхронизируемите членства на групата не могат да бъдат създадени."
-  },
-  {
     "id": "app.group.crud_permission",
     "translation": "Операцията не може да бъде извършена за този тип източник."
-  },
-  {
-    "id": "app.group.delete_invalid_syncable_memberships.error",
-    "translation": "Невалидните синхронизируеми членства на групата не могат да бъдат изтрити."
-  },
-  {
-    "id": "app.group.license_error",
-    "translation": "Изисква се LDAP лиценз."
   },
   {
     "id": "app.group.user_not_found",
@@ -10797,10 +10313,6 @@
     "translation": "Политиката за контрол на достъпа не можа да бъде изтрита."
   },
   {
-    "id": "app.pap.delete_policy.app_error",
-    "translation": "Политиката за контрол на достъпа не може да бъде изтрита."
-  },
-  {
     "id": "app.pap.delete_policy.masked_values",
     "translation": "Не можете да изтриете тази политика, защото тя съдържа стойности на атрибути, които нямате право да преглеждате."
   },
@@ -10887,10 +10399,6 @@
   {
     "id": "app.pap.query_expression.app_error",
     "translation": "Заявката за израза не можа да бъде изпълнена."
-  },
-  {
-    "id": "app.pap.rehydrate_rank.app_error",
-    "translation": "Ранговите оператори в израза на политиката не можаха да бъдат възстановени."
   },
   {
     "id": "app.pap.save_policy.app_error",
@@ -11017,30 +10525,6 @@
     "translation": "Неуспешно оценяване на политиката за права."
   },
   {
-    "id": "app.plugin.guard_hook_failed.app_error",
-    "translation": "Операцията е отхвърлена: неуспешно извикване на кука на приставката {{.PluginID}}, която я защитава"
-  },
-  {
-    "id": "app.plugin.inactive_guard.app_error",
-    "translation": "Операцията е отхвърлена: необходима приставка не е активна"
-  },
-  {
-    "id": "app.plugin.reattach.app_error",
-    "translation": "Неуспешно повторно прикачване на приставката"
-  },
-  {
-    "id": "app.plugin.seek.app_error",
-    "translation": "Позицията за четене не може да бъде върната в началото на пакета на приставката."
-  },
-  {
-    "id": "app.plugin.skip_installation.app_error",
-    "translation": "Инсталирането на приставката {{.Id}} се пропуска, тъй като съществуващата версия е същата или по-нова."
-  },
-  {
-    "id": "app.plugin.subpath_parse.app_error",
-    "translation": "Неуспешен анализ на подпътя на SiteURL"
-  },
-  {
     "id": "app.post.analytics_teams_count.app_error",
     "translation": "Използването на екипите не може да бъде получено"
   },
@@ -11125,22 +10609,6 @@
     "translation": "Предоставеното ID от историята на публикацията не съответства на елемент от историята на публикации."
   },
   {
-    "id": "app.post.rewrite.agent_call_failed",
-    "translation": "Неуспешно извикване на AI агента."
-  },
-  {
-    "id": "app.post.rewrite.empty_response",
-    "translation": "Празен отговор от AI."
-  },
-  {
-    "id": "app.post.rewrite.invalid_action",
-    "translation": "Невалидно действие за пренаписване."
-  },
-  {
-    "id": "app.post.rewrite.parse_response_failed",
-    "translation": "Неуспешен анализ на отговора за пренаписване от AI."
-  },
-  {
     "id": "app.post.save.thread_membership.app_error",
     "translation": "Членството в разговора за публикацията не може да бъде запазено."
   },
@@ -11171,10 +10639,6 @@
   {
     "id": "app.post_reminder_dm",
     "translation": "Здравейте, ето Вашето напомняне за това съобщение от @{{.Username}}: {{.SiteURL}}/{{.TeamName}}/pl/{{.PostId}}"
-  },
-  {
-    "id": "app.prepackaged-plugin.invalid_version.app_error",
-    "translation": "Версията на предварително пакетираната приставка не може да бъде анализирана."
   },
   {
     "id": "app.property.access_denied.app_error",
@@ -11461,86 +10925,6 @@
     "translation": "Достигнат е лимитът на реакциите за тази публикация."
   },
   {
-    "id": "app.recap.cooldown_active.app_error",
-    "translation": "Политиката на Вашата организация изисква {{.CooldownMinutes}} минути между обобщенията. Можете да създадете ново обобщение след {{.RetryAfterMinutes}} минути."
-  },
-  {
-    "id": "app.recap.cooldown_check_failed.app_error",
-    "translation": "Неуспешна проверка на състоянието на периода на изчакване."
-  },
-  {
-    "id": "app.recap.delete.app_error",
-    "translation": "Неуспешно изтриване на обобщението."
-  },
-  {
-    "id": "app.recap.delete_channels.app_error",
-    "translation": "Неуспешно изтриване на каналите на обобщението."
-  },
-  {
-    "id": "app.recap.get.app_error",
-    "translation": "Неуспешно получаване на обобщението."
-  },
-  {
-    "id": "app.recap.get_channel.app_error",
-    "translation": "Неуспешно получаване на канала."
-  },
-  {
-    "id": "app.recap.get_channels.app_error",
-    "translation": "Неуспешно получаване на каналите на обобщението."
-  },
-  {
-    "id": "app.recap.get_daily_count.app_error",
-    "translation": "Неуспешна проверка на лимитите за обобщения."
-  },
-  {
-    "id": "app.recap.get_last_viewed.app_error",
-    "translation": "Неуспешно получаване на времевия отпечатък на последното преглеждане."
-  },
-  {
-    "id": "app.recap.get_team.app_error",
-    "translation": "Неуспешно получаване на екипа."
-  },
-  {
-    "id": "app.recap.list.app_error",
-    "translation": "Неуспешно получаване на обобщенията."
-  },
-  {
-    "id": "app.recap.mark_read.app_error",
-    "translation": "Неуспешно отбелязване на обобщението като прочетено."
-  },
-  {
-    "id": "app.recap.mark_viewed.app_error",
-    "translation": "Неуспешно отбелязване на обобщенията като прегледани."
-  },
-  {
-    "id": "app.recap.max_channels_exceeded.app_error",
-    "translation": "Политиката на Вашата организация ограничава обобщенията до {{.Limit}} канала. Вие заявихте {{.Requested}} канала."
-  },
-  {
-    "id": "app.recap.max_recaps_reached.app_error",
-    "translation": "Политиката на Вашата организация Ви ограничава до {{.Limit}} обобщения на ден. Моля, опитайте отново утре."
-  },
-  {
-    "id": "app.recap.permission_denied",
-    "translation": "Нямате право за това обобщение."
-  },
-  {
-    "id": "app.recap.save.app_error",
-    "translation": "Неуспешно запазване на обобщението."
-  },
-  {
-    "id": "app.recap.save_channel.app_error",
-    "translation": "Неуспешно запазване на канал на обобщението."
-  },
-  {
-    "id": "app.recap.sum_daily_posts.app_error",
-    "translation": "Неуспешна проверка на използваните публикации за обобщения."
-  },
-  {
-    "id": "app.recap.update.app_error",
-    "translation": "Неуспешно актуализиране на обобщението."
-  },
-  {
     "id": "app.report.date_range.all_time",
     "translation": "цялото време"
   },
@@ -11641,10 +11025,6 @@
     "translation": "Възникна грешка при излъчването на актуализацията на ролята: неизвестен обхват на схемата."
   },
   {
-    "id": "app.save_config.plugin_hook_error",
-    "translation": "Възникна грешка при изпълнението на куката на приставката при запазване на конфигурацията."
-  },
-  {
     "id": "app.save_csv_chunk.write_error",
     "translation": "Неуспешен запис на CSV сегмент."
   },
@@ -11731,76 +11111,12 @@
     "translation": "Повтарящите се планирани публикации са забранени на този сървър."
   },
   {
-    "id": "app.scheduled_post.save.rejected_by_plugin",
-    "translation": "Планираната публикация беше отхвърлена от приставка: {{.Reason}}"
-  },
-  {
     "id": "app.scheduled_post.unknown_channel",
     "translation": "Неизвестен канал"
   },
   {
-    "id": "app.scheduled_post.update.rejected_by_plugin",
-    "translation": "Актуализацията на планираната публикация беше отхвърлена от приставка: {{.Reason}}"
-  },
-  {
-    "id": "app.scheduled_recap.compute_next_run.app_error",
-    "translation": "Следващото изпълнение на планираното обобщение не може да бъде изчислено."
-  },
-  {
-    "id": "app.scheduled_recap.create.app_error",
-    "translation": "Планираното обобщение не може да бъде създадено."
-  },
-  {
-    "id": "app.scheduled_recap.delete.app_error",
-    "translation": "Планираното обобщение не може да бъде изтрито."
-  },
-  {
-    "id": "app.scheduled_recap.get.app_error",
-    "translation": "Планираното обобщение не може да бъде получено."
-  },
-  {
-    "id": "app.scheduled_recap.get_unreads.app_error",
-    "translation": "Каналите с непрочетени съобщения за планираното обобщение не могат да бъдат получени."
-  },
-  {
-    "id": "app.scheduled_recap.list.app_error",
-    "translation": "Планираните обобщения не могат да бъдат получени."
-  },
-  {
-    "id": "app.scheduled_recap.max_channels_exceeded.app_error",
-    "translation": "Политиката на Вашата организация ограничава обобщенията до {{.Limit}} канала. Вие заявихте {{.Requested}} канала."
-  },
-  {
-    "id": "app.scheduled_recap.max_scheduled_reached.app_error",
-    "translation": "Политиката на Вашата организация Ви ограничава до {{.Limit}} планирани обобщения. Моля, изтрийте съществуващо планирано обобщение, преди да създадете ново."
-  },
-  {
-    "id": "app.scheduled_recap.no_channels.app_error",
-    "translation": "Планираното обобщение трябва да включва поне един канал."
-  },
-  {
-    "id": "app.scheduled_recap.pause.app_error",
-    "translation": "Планираното обобщение не може да бъде поставено на пауза."
-  },
-  {
-    "id": "app.scheduled_recap.resume.app_error",
-    "translation": "Планираното обобщение не може да бъде възобновено."
-  },
-  {
-    "id": "app.scheduled_recap.save_recap.app_error",
-    "translation": "Обобщението за планираното обобщение не може да бъде запазено."
-  },
-  {
-    "id": "app.scheduled_recap.update.app_error",
-    "translation": "Планираното обобщение не може да бъде актуализирано."
-  },
-  {
     "id": "app.scheme.get_all_page.app_error",
     "translation": "Страницата със схеми не може да бъде получена."
-  },
-  {
-    "id": "app.session.extend_session_expiry.app_error",
-    "translation": "Продължителността на сесията не може да бъде удължена"
   },
   {
     "id": "app.session.get_lru_sessions.app_error",
@@ -11903,10 +11219,6 @@
     "translation": "Грешка при изчистването на кеша на членовете на екипа"
   },
   {
-    "id": "app.team.join_user_to_team.rejected_by_plugin",
-    "translation": "Добавянето на член на екипа беше отхвърлено от приставка: {{.Reason}}"
-  },
-  {
     "id": "app.teams.analytics_teams_count.app_error",
     "translation": "Броят на екипите не може да бъде получен"
   },
@@ -11917,14 +11229,6 @@
   {
     "id": "app.thread.mark_all_as_read_by_channels.app_error",
     "translation": "Всички разговори не могат да бъдат отбелязани като прочетени по канал"
-  },
-  {
-    "id": "app.toast.send_toast_message.message.app_error",
-    "translation": "Съобщението е задължително"
-  },
-  {
-    "id": "app.toast.send_toast_message.user_id.app_error",
-    "translation": "Идентификаторът на потребителя е задължителен"
   },
   {
     "id": "app.update_scheduled_post.convert_to_post.error",
@@ -12643,10 +11947,6 @@
     "translation": "Невалидно име за политиката."
   },
   {
-    "id": "model.access_policy.is_valid.plugin_type.app_error",
-    "translation": "Невалидна политика за контрол на достъпа: типът не е валиден тип ресурс на приставка."
-  },
-  {
     "id": "model.access_policy.is_valid.revision.app_error",
     "translation": "Невалидна ревизия на политиката."
   },
@@ -12961,34 +12261,6 @@
   {
     "id": "model.config.is_valid.access_control_sync_interval.app_error",
     "translation": "Невалиден интервал на задачата за синхронизация на контрола на достъпа. Трябва да бъде поне 60 секунди."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.cooldown_minutes.app_error",
-    "translation": "Невалидна стойност за минутите на изчакване между AI обобщенията. Трябва да бъде по-голяма или равна на 0."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_channels_per_recap.app_error",
-    "translation": "Невалиден максимален брой канали в едно AI обобщение. Трябва да бъде по-голям или равен на 1, или -1 за неограничен."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_day.app_error",
-    "translation": "Невалиден максимален брой публикации на ден за AI обобщения. Трябва да бъде по-голям или равен на 1, или -1 за неограничен."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_posts_per_recap.app_error",
-    "translation": "Невалиден максимален брой публикации в едно AI обобщение. Трябва да бъде по-голям или равен на 1, или -1 за неограничен."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_recaps_per_day.app_error",
-    "translation": "Невалиден максимален брой AI обобщения на ден. Трябва да бъде по-голям или равен на 1, или -1 за неограничен."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_scheduled_recaps.app_error",
-    "translation": "Невалиден максимален брой планирани AI обобщения. Трябва да бъде по-голям или равен на 1, или -1 за неограничен."
-  },
-  {
-    "id": "model.config.is_valid.ai_recap.max_tokens_per_recap.app_error",
-    "translation": "Невалиден максимален брой токени за едно AI обобщение. Трябва да бъде по-голям или равен на 1, или -1 за неограничен."
   },
   {
     "id": "model.config.is_valid.amazons3_timeout.app_error",
@@ -13667,74 +12939,6 @@
     "translation": "Невалидно време на планиране."
   },
   {
-    "id": "model.scheduled_recap.compute_next_run.days_of_week.app_error",
-    "translation": "Невалидни дни от седмицата за планираното обобщение."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.no_valid_day.app_error",
-    "translation": "Не е намерен валиден ден за планираното обобщение."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.time_format.app_error",
-    "translation": "Невалиден формат на часа за планираното обобщение."
-  },
-  {
-    "id": "model.scheduled_recap.compute_next_run.timezone.app_error",
-    "translation": "Невалидна часова зона за планираното обобщение."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.agent_id.app_error",
-    "translation": "Планираното обобщение трябва да има ID на агент."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_id.app_error",
-    "translation": "Невалиден ID на канал за планираното обобщение."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_ids_empty.app_error",
-    "translation": "Планираното обобщение трябва да включва поне един канал, когато се използват конкретни канали."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.channel_mode.app_error",
-    "translation": "Невалиден режим на каналите за планираното обобщение."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.custom_instructions_length.app_error",
-    "translation": "Персонализираните инструкции на планираното обобщение надвишават максималната дължина."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.days_of_week.app_error",
-    "translation": "Невалидни дни от седмицата за планираното обобщение."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.id.app_error",
-    "translation": "Планираното обобщение трябва да има ID."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_of_day.app_error",
-    "translation": "Невалиден час от деня за планираното обобщение."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.time_period.app_error",
-    "translation": "Невалиден времеви период за планираното обобщение."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.timezone.app_error",
-    "translation": "Невалидна часова зона за планираното обобщение."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_empty.app_error",
-    "translation": "Заглавието на планираното обобщение не може да бъде празно."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.title_length.app_error",
-    "translation": "Заглавието на планираното обобщение надвишава максималната дължина."
-  },
-  {
-    "id": "model.scheduled_recap.is_valid.user_id.app_error",
-    "translation": "Планираното обобщение трябва да има ID на потребител."
-  },
-  {
     "id": "model.scheme.is_valid.app_error",
     "translation": "Невалидна схема."
   },
@@ -13905,22 +13109,6 @@
   {
     "id": "oauth.gitlab.tos.error",
     "translation": "Общите условия на GitLab са актуализирани. Моля, отидете на {{.URL}}, за да ги приемете, и след това опитайте да влезете в orlu отново."
-  },
-  {
-    "id": "plugin.api.update_post.mm_blocks_actions.app_error",
-    "translation": "Невалидни mm_blocks_actions при актуализация на публикация от приставка."
-  },
-  {
-    "id": "plugin_api.channel.space_notify_props.app_error",
-    "translation": "Notify props не могат да бъдат задавани на канали тип space."
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.manifest.app_error",
-    "translation": "Липсва манифест"
-  },
-  {
-    "id": "plugin_reattach_request.is_valid.plugin_reattach_config.app_error",
-    "translation": "Липсва конфигурация за повторно прикачване на приставката"
   },
   {
     "id": "shared_channel.system_message.no_longer_shared",
@@ -14217,10 +13405,6 @@
   {
     "id": "app.pap.masking.graph_value_unmarshal.app_error",
     "translation": "Стойността на графовото поле на извикващия потребител не можа да бъде прочетена."
-  },
-  {
-    "id": "app.plugin.addon_not_licensed.app_error",
-    "translation": "Тази приставка изисква добавката {{.AddOn}}, която не е включена във вашия лиценз."
   },
   {
     "id": "app.post.get_author_ids_for_channel.app_error",
@@ -14573,10 +13757,6 @@
   {
     "id": "health.reason.license_unavailable",
     "translation": "Данните за лиценза не са налични."
-  },
-  {
-    "id": "health.reason.plugins_unavailable",
-    "translation": "Списъкът с приставки не е наличен."
   },
   {
     "id": "health.reason.rule_panicked",

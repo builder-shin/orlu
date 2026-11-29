@@ -158,7 +158,7 @@ func TestReadSnapshotFields(t *testing.T) {
 	assert.Nil(t, s.License)
 	assert.False(t, s.Deployment.IsCloud)
 
-	for _, section := range []model.WorkspaceSection{model.SectionConfig, model.SectionStats, model.SectionJobs, model.SectionPlugins} {
+	for _, section := range []model.WorkspaceSection{model.SectionConfig, model.SectionStats, model.SectionJobs} {
 		assert.True(t, s.Has(section), "section %q", section)
 	}
 	present, _ := s.SectionErr(model.SectionVersion)
@@ -171,10 +171,6 @@ func TestReadSnapshotFields(t *testing.T) {
 	users, ok := s.Stat(func(stats *model.SupportPacketStats) *int64 { return stats.RegisteredUsers })
 	require.True(t, ok)
 	assert.Equal(t, int64(312), users)
-
-	enabled, ok := s.PluginEnabled("com.mattermost.calls")
-	require.True(t, ok)
-	assert.True(t, enabled)
 
 	jobs, ok := s.JobsFor(model.JobTypeDataRetention)
 	require.True(t, ok)
@@ -360,13 +356,13 @@ func TestReadUnparsableNodeDiagnostics(t *testing.T) {
 
 func TestReadGenerationErrors(t *testing.T) {
 	files := fixtureFiles(t, "standalone")
-	files[model.SupportPacketErrorFile] = []byte("1 error occurred:\n\t* failed to get plugin list for Support Packet\n\n")
+	files[model.SupportPacketErrorFile] = []byte("1 error occurred:\n\t* failed to get post count\n\n")
 
 	p := readFiles(t, files)
 
 	require.Len(t, p.Warnings, 1)
-	assert.Equal(t, "The server reported errors while generating the packet, so some data may be missing: 1 error occurred:\n\t* failed to get plugin list for Support Packet", p.Warnings[0])
-	assert.True(t, p.Snapshot.Has(model.SectionPlugins))
+	assert.Equal(t, "The server reported errors while generating the packet, so some data may be missing: 1 error occurred:\n\t* failed to get post count", p.Warnings[0])
+	assert.True(t, p.Snapshot.Has(model.SectionConfig))
 }
 
 func TestReadInvalidPackets(t *testing.T) {
@@ -536,9 +532,6 @@ func TestFixturesMatchTheModel(t *testing.T) {
 		},
 		model.SupportPacketJobsFileName: func(data []byte) error {
 			return strictYAML(data, &model.SupportPacketJobList{})
-		},
-		model.SupportPacketPluginsFileName: func(data []byte) error {
-			return strictJSON(data, &model.SupportPacketPluginList{})
 		},
 		model.PacketMetadataFileName: func(data []byte) error {
 			return strictYAML(data, &model.PacketMetadata{})

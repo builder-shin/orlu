@@ -692,8 +692,8 @@ func TestManagedDirs(t *testing.T) {
 	newCfg := func(plugins, client, data string) *model.Config {
 		cfg := &model.Config{}
 		cfg.SetDefaults()
-		cfg.PluginSettings.Directory = new(plugins)
-		cfg.PluginSettings.ClientDirectory = new(client)
+		cfg.FileSettings.ExportDirectory = new(plugins)
+		cfg.ComplianceSettings.Directory = new(client)
 		cfg.FileSettings.Directory = new(data)
 		return cfg
 	}
@@ -769,7 +769,7 @@ func TestValidateLogPathsManagedDirs(t *testing.T) {
 		cfg.LogSettings.EnableFile = new(true)
 		cfg.LogSettings.FileLocation = new(logDir)
 		cfg.ExperimentalAuditSettings.FileEnabled = new(false)
-		cfg.PluginSettings.Directory = new(plugins)
+		cfg.FileSettings.Directory = new(plugins)
 		return cfg
 	}
 

@@ -18,10 +18,6 @@ function makeChannel(partial: Partial<Channel> = {}): Channel {
     } as Channel;
 }
 
-function makeState(overrides: any[] = []) {
-    return {plugins: {components: {ChannelIconOverride: overrides}}} as any;
-}
-
 const baseIcon = <i className='icon icon-globe'/>;
 
 describe('components/sidebar/sidebar_channel/sidebar_channel_icon', () => {
@@ -60,31 +56,5 @@ describe('components/sidebar/sidebar_channel/sidebar_channel_icon', () => {
 
         expect(container.querySelector('.icon-archive-lock-outline')).toBeInTheDocument();
         expect(container.querySelector('.icon-archive-outline')).not.toBeInTheDocument();
-    });
-
-    test('should render override icon for archived channel when matcher matches', () => {
-        const {container} = renderWithContext(
-            <SidebarChannelIcon
-                channel={makeChannel({type: 'O', delete_at: 1})}
-                icon={baseIcon}
-            />,
-            makeState([{id: '1', pluginId: 'mbe', matcher: () => true, iconName: 'shield-outline'}]),
-        );
-
-        const icon = container.querySelector('i');
-        expect(icon).toHaveClass('icon', 'icon-shield-outline');
-        expect(container.querySelector('.icon-archive-outline')).not.toBeInTheDocument();
-    });
-
-    test('should render archive fallback for archived channel when matcher returns false', () => {
-        const {container} = renderWithContext(
-            <SidebarChannelIcon
-                channel={makeChannel({type: 'O', delete_at: 1})}
-                icon={baseIcon}
-            />,
-            makeState([{id: '1', pluginId: 'mbe', matcher: () => false, iconName: 'shield-outline'}]),
-        );
-
-        expect(container.querySelector('.icon-archive-outline')).toBeInTheDocument();
     });
 });

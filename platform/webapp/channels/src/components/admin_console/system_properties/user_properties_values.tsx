@@ -4,7 +4,6 @@
 import type {FocusEventHandler, KeyboardEventHandler} from 'react';
 import React, {useMemo} from 'react';
 import {FormattedList, FormattedMessage, useIntl} from 'react-intl';
-import {useSelector} from 'react-redux';
 import type {GroupBase} from 'react-select';
 import {components} from 'react-select';
 import type {CreatableProps} from 'react-select/creatable';
@@ -14,14 +13,10 @@ import {SyncIcon, PowerPlugOutlineIcon} from '@mattermost/compass-icons/componen
 import {supportsOptions, valueRefersToOptions, type PropertyFieldOption} from '@mattermost/types/properties';
 import {type UserPropertyField} from '@mattermost/types/properties_user';
 
-import {getPluginDisplayName} from 'selectors/plugins';
-
 import {useIsFieldOrphaned} from 'components/common/hooks/use_field_orphaned';
 
 import Constants from 'utils/constants';
 import {isKeyPressed} from 'utils/keyboard';
-
-import type {GlobalState} from 'types/store';
 
 import {DangerText} from './controls';
 import './user_properties_values.scss';
@@ -44,8 +39,7 @@ const UserPropertyValues = ({
     autoFocus,
 }: Props) => {
     const {formatMessage} = useIntl();
-    const pluginDisplayName = useSelector((state: GlobalState) => getPluginDisplayName(state, field.attrs?.source_plugin_id));
-    const pluginsById = useSelector((state: GlobalState) => state.plugins?.plugins ?? {});
+    const pluginDisplayName = field.attrs?.source_plugin_id;
     const isOrphaned = useIsFieldOrphaned(field);
 
     const [query, setQuery] = React.useState('');
@@ -110,7 +104,7 @@ const UserPropertyValues = ({
     let syncedBadge: React.ReactNode = null;
     if (hasLdapSaml || hasOwners) {
         const ownerPills = owners.map((owner, idx) => {
-            const provenance = owner.type === 'plugin' ? (pluginsById[owner.id]?.name || owner.id) : owner.id;
+            const provenance = owner.id;
             const key = `${field.name}-owner-${owner.type}-${owner.id}-${idx}`;
 
             let content: React.ReactNode;

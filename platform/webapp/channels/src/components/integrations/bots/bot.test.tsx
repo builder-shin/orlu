@@ -46,7 +46,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={actions}
-                fromApp={false}
                 maxLifetimeDays={0}
             />,
         );
@@ -61,27 +60,6 @@ describe('components/integrations/bots/Bot', () => {
         expect(screen.queryByText(/^Enable$/)).not.toBeInTheDocument();
     });
 
-    it('plugin-managed bot shows the managing plugin display name', () => {
-        const bot = UtilsTestHelper.getBotMock({user_id: '1', owner_id: 'com.mattermost.calls'});
-        const user = UtilsTestHelper.getUserMock({id: bot.user_id});
-        renderWithContext(
-            <Bot
-                bot={bot}
-                user={user}
-                owner={undefined}
-                pluginDisplayName='Calls'
-                accessTokens={{}}
-                team={team}
-                actions={actions}
-                fromApp={false}
-                maxLifetimeDays={0}
-            />,
-        );
-
-        expect(screen.getByText('Managed by Calls plugin')).toBeInTheDocument();
-        expect(screen.queryByText('Managed by plugin com.mattermost.calls')).not.toBeInTheDocument();
-    });
-
     it('plugin-managed bot without a known plugin id falls back to a generic label', () => {
         const bot = UtilsTestHelper.getBotMock({user_id: '1', owner_id: ''});
         const user = UtilsTestHelper.getUserMock({id: bot.user_id});
@@ -93,7 +71,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={actions}
-                fromApp={false}
                 maxLifetimeDays={0}
             />,
         );
@@ -103,52 +80,6 @@ describe('components/integrations/bots/Bot', () => {
         expect(screen.queryByText('Edit')).not.toBeInTheDocument();
         expect(screen.queryByText(/^Disable$/)).not.toBeInTheDocument();
         expect(screen.queryByText(/^Enable$/)).not.toBeInTheDocument();
-    });
-
-    it('app bot', () => {
-        const bot = UtilsTestHelper.getBotMock({user_id: '1'});
-        const user = UtilsTestHelper.getUserMock({id: bot.user_id});
-        renderWithContext(
-            <Bot
-                bot={bot}
-                user={user}
-                owner={undefined}
-                accessTokens={{}}
-                team={team}
-                actions={actions}
-                fromApp={true}
-                maxLifetimeDays={0}
-            />,
-        );
-
-        expect(screen.getByText(/\(@\)/)).toBeInTheDocument();
-        expect(screen.getByText('Managed by Apps Framework')).toBeInTheDocument();
-
-        // if bot managed by app framework, ability to edit from UI is retained
-        expect(screen.getByText('Create New Token')).toBeInTheDocument();
-        expect(screen.getByText('Edit')).toBeInTheDocument();
-        expect(screen.getByText('Disable')).toBeInTheDocument();
-        expect(screen.queryByText(/^Enable$/)).not.toBeInTheDocument();
-    });
-
-    it('app bot takes precedence over a plugin owner id', () => {
-        const bot = UtilsTestHelper.getBotMock({user_id: '1', owner_id: 'com.mattermost.calls'});
-        const user = UtilsTestHelper.getUserMock({id: bot.user_id});
-        renderWithContext(
-            <Bot
-                bot={bot}
-                user={user}
-                owner={undefined}
-                accessTokens={{}}
-                team={team}
-                actions={actions}
-                fromApp={true}
-                maxLifetimeDays={0}
-            />,
-        );
-
-        expect(screen.getByText('Managed by Apps Framework')).toBeInTheDocument();
-        expect(screen.queryByText(/Managed by plugin/)).not.toBeInTheDocument();
     });
 
     it('disabled plugin bot keeps the plugin id and only offers Enable', () => {
@@ -163,7 +94,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={actions}
-                fromApp={false}
                 maxLifetimeDays={0}
             />,
         );
@@ -187,7 +117,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={actions}
-                fromApp={false}
                 maxLifetimeDays={0}
             />,
         );
@@ -212,7 +141,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={actions}
-                fromApp={false}
                 maxLifetimeDays={0}
             />,
         );
@@ -245,7 +173,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={actions}
-                fromApp={false}
                 maxLifetimeDays={30}
             />,
         );
@@ -269,7 +196,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={actions}
-                fromApp={false}
                 maxLifetimeDays={0}
             />,
         );
@@ -299,7 +225,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={{...actions, createUserAccessToken}}
-                fromApp={false}
                 maxLifetimeDays={0}
             />,
         );
@@ -326,7 +251,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={{...actions, createUserAccessToken}}
-                fromApp={false}
                 maxLifetimeDays={30}
             />,
         );
@@ -353,7 +277,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={actions}
-                fromApp={false}
                 maxLifetimeDays={7}
             />,
         );
@@ -363,33 +286,6 @@ describe('components/integrations/bots/Bot', () => {
         expect(screen.queryByText('30 days')).not.toBeInTheDocument();
         expect(screen.queryByText('90 days')).not.toBeInTheDocument();
         expect(screen.queryByText('1 year')).not.toBeInTheDocument();
-    });
-
-    it('preserves the Apps-owned bot token creation UX under a maximum lifetime policy', async () => {
-        const bot = UtilsTestHelper.getBotMock({user_id: '1', owner_id: 'com.mattermost.apps'});
-        const user = UtilsTestHelper.getUserMock({id: bot.user_id});
-        const createUserAccessToken = jest.fn().mockResolvedValue({data: UtilsTestHelper.getUserAccessTokenMock({id: 't1', token: 'secret'})});
-
-        renderWithContext(
-            <Bot
-                bot={bot}
-                user={user}
-                owner={undefined}
-                accessTokens={{}}
-                team={team}
-                actions={{...actions, createUserAccessToken}}
-                fromApp={true}
-                maxLifetimeDays={30}
-            />,
-        );
-
-        fireEvent.click(screen.getByText('Create New Token'));
-        expect(screen.queryByText('No expiry')).not.toBeInTheDocument();
-        expect(screen.queryByText('Tokens can be valid for up to 30 days.')).not.toBeInTheDocument();
-        fireEvent.change(screen.getByLabelText('Token Description:'), {target: {value: 'app token'}});
-        fireEvent.click(screen.getByText('Save'));
-
-        await waitFor(() => expect(createUserAccessToken).toHaveBeenCalledWith(bot.user_id, 'app token', undefined));
     });
 
     it('displays user-owned bot token expiry and status states', () => {
@@ -411,7 +307,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={accessTokens}
                 team={team}
                 actions={actions}
-                fromApp={false}
                 maxLifetimeDays={0}
             />,
         );
@@ -440,7 +335,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={accessTokens}
                 team={team}
                 actions={{...actions, rotateUserAccessToken}}
-                fromApp={false}
                 maxLifetimeDays={30}
             />,
         );
@@ -468,7 +362,6 @@ describe('components/integrations/bots/Bot', () => {
                 accessTokens={{}}
                 team={team}
                 actions={{...actions, createUserAccessToken}}
-                fromApp={false}
                 maxLifetimeDays={0}
             />,
         );

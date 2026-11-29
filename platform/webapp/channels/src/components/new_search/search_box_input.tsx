@@ -77,14 +77,9 @@ type Props = React.AriaAttributes & {
 
 const SearchInput = forwardRef<HTMLInputElement, Props>(({searchTerms, searchType, setSearchTerms, onKeyDown, focus, ...otherProps}, inputRef) => {
     const intl = useIntl();
-    let searchPlaceholder = intl.formatMessage({id: 'search_bar.search', defaultMessage: 'Search'});
-
-    if (searchType === 'messages' || searchType === '') {
-        searchPlaceholder = intl.formatMessage({id: 'search_bar.search_messages', defaultMessage: 'Search messages'});
-    }
-    if (searchType === 'files') {
-        searchPlaceholder = intl.formatMessage({id: 'search_bar.search_files', defaultMessage: 'Search files'});
-    }
+    const searchPlaceholder = searchType === 'files' ?
+        intl.formatMessage({id: 'search_bar.search_files', defaultMessage: 'Search files'}) :
+        intl.formatMessage({id: 'search_bar.search_messages', defaultMessage: 'Search messages'});
 
     const dispatch = useDispatch();
 

@@ -5,7 +5,6 @@ import deepFreeze from 'mattermost-redux/utils/deep_freeze';
 
 export const WizardSteps = {
     Organization: 'Organization',
-    Plugins: 'Plugins',
     InviteMembers: 'InviteMembers',
     LaunchingWorkspace: 'LaunchingWorkspace',
 } as const;
@@ -39,35 +38,11 @@ export function mapAnimationReasonToClass(classPrefix: string, animationReason: 
     }
 }
 
-type PluginNameMap = {
-    [Key in keyof Omit<Form['plugins'], 'skipped'>]: string
-};
-export const PLUGIN_NAME_TO_ID_MAP: PluginNameMap = {
-    github: 'github',
-    gitlab: 'com.github.manland.mattermost-plugin-gitlab',
-    jira: 'jira',
-    zoom: 'zoom',
-} as const;
-
 export type Form = {
     organization?: string;
     url?: string;
     urlSkipped: boolean;
     inferredProtocol: 'http' | 'https' | null;
-    useCase: {
-        boards: boolean;
-        playbooks: boolean;
-        channels: boolean;
-    };
-    plugins: {
-        github: boolean;
-        gitlab: boolean;
-        jira: boolean;
-        zoom: boolean;
-
-        // set if user clicks skip for now
-        skipped: boolean;
-    };
     channel: {
         name: string;
         skipped: boolean;
@@ -83,20 +58,6 @@ export const emptyForm = deepFreeze({
     organization: '',
     inferredProtocol: null,
     urlSkipped: false,
-    useCase: {
-        boards: false,
-        playbooks: false,
-        channels: false,
-    },
-    plugins: {
-        github: false,
-        gitlab: false,
-        jira: false,
-        zoom: false,
-
-        // set if user clicks skip for now
-        skipped: false,
-    },
     channel: {
         name: '',
         skipped: false,

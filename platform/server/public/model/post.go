@@ -423,7 +423,6 @@ type CreatePostFlags struct {
 	ForceNotification   bool
 	SilentNotification  bool
 	FromIncomingWebhook bool
-	FromPlugin          bool
 	// AllowMmBlocksActions permits props.mm_blocks_actions on create. Set only
 	// by CreateWebhookPost — from_webhook is user-forgeable on the REST API.
 	AllowMmBlocksActions bool
@@ -432,7 +431,7 @@ type CreatePostFlags struct {
 	// (incoming webhooks, slash commands). SanitizeProps strips the matching
 	// post.Props keys by default so clients cannot forge them; the CreatePost
 	// handler re-injects these values onto the saved post only when
-	// FromIncomingWebhook is set — not for FromPlugin, bot, or OAuth-app
+	// FromIncomingWebhook is set — not for bot or OAuth-app
 	// authors, since no render path honors an override for those (see the
 	// reinjection block in CreatePost).
 	OverrideUsername   string
@@ -650,8 +649,8 @@ func (o *Post) SanitizeProps() {
 	// The from_* identity markers (from_webhook, from_bot, from_oauth_app,
 	// from_plugin) are stripped here so a regular client cannot forge them;
 	// trusted integration entry points re-set from_bot/from_oauth_app/
-	// from_plugin/from_webhook directly in app.CreatePost based on user/session
-	// type or the FromIncomingWebhook/FromPlugin flag (see isIntegrationPostAuthor
+	// from_webhook directly in app.CreatePost based on user/session
+	// type or the FromIncomingWebhook flag (see isIntegrationPostAuthor
 	// and the reinjection block in CreatePost).
 	//
 	// The display-identity overrides (override_username, override_icon_url,
@@ -1486,15 +1485,6 @@ func (o *Post) ToNilIfInvalid() *Post {
 	return o
 }
 
-func (o *Post) ForPlugin() *Post {
-	p := o.Clone()
-	p.Metadata = nil
-	if p.Type == fmt.Sprintf("%sup_notification", PostCustomTypePrefix) {
-		p.DelProp("requested_features")
-	}
-	return p
-}
-
 func (o *Post) GetPreviewPost() *PreviewPost {
 	if o.Metadata == nil {
 		return nil
@@ -1657,33 +1647,6 @@ type ReportPostOptions struct {
 	ExcludeSystemPosts bool   `json:"exclude_system_posts,omitempty"` // Exclude all system posts (any type starting with "system_")
 	IncludeMetadata    bool   `json:"include_metadata,omitempty"`     // Include file info, reactions, etc.
 }
-type RewriteAction string
-
-const (
-	RewriteActionCustom         RewriteAction = "custom"
-	RewriteActionShorten        RewriteAction = "shorten"
-	RewriteActionElaborate      RewriteAction = "elaborate"
-	RewriteActionImproveWriting RewriteAction = "improve_writing"
-	RewriteActionFixSpelling    RewriteAction = "fix_spelling"
-	RewriteActionSimplify       RewriteAction = "simplify"
-	RewriteActionSummarize      RewriteAction = "summarize"
-)
-
-type RewriteRequest struct {
-	AgentID      string        `json:"agent_id"`
-	Message      string        `json:"message"`
-	Action       RewriteAction `json:"action"`
-	CustomPrompt string        `json:"custom_prompt,omitempty"`
-	RootID       string        `json:"root_id,omitempty"`
-}
-
-type RewriteResponse struct {
-	RewrittenText string `json:"rewritten_text"`
-}
-
-const RewriteSystemPrompt = `You are a JSON API that rewrites text. Your response must be valid JSON only.
-Return this exact format: {"rewritten_text":"content"}.
-Do not use markdown, code blocks, or any formatting. Start with { and end with }.`
 
 // ReportPostOptionsCursor contains cursor information for pagination.
 // The cursor is an opaque base64-encoded string that encodes all pagination state.

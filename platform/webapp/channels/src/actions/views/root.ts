@@ -3,48 +3,14 @@
 
 import {Client4} from 'mattermost-redux/client';
 
-import {getCurrentLocale, getTranslations} from 'selectors/i18n';
-
 import {ActionTypes} from 'utils/constants';
 
-import type {ActionFuncAsync, ThunkActionFunc} from 'types/store';
+import type {ActionFuncAsync} from 'types/store';
 import type {Translations} from 'types/store/i18n';
-
-const pluginTranslationSources: Record<string, TranslationPluginFunction> = {};
-
-export type TranslationPluginFunction = (locale: string) => Translations;
-
-export function registerPluginTranslationsSource(pluginId: string, sourceFunction: TranslationPluginFunction): ThunkActionFunc<void> {
-    pluginTranslationSources[pluginId] = sourceFunction;
-    return (dispatch, getState) => {
-        const state = getState();
-        const locale = getCurrentLocale(state);
-        const immutableTranslations = getTranslations(state, locale);
-        const translations = {};
-        Object.assign(translations, immutableTranslations);
-        if (immutableTranslations) {
-            Object.assign(translations, sourceFunction(locale));
-            dispatch({
-                type: ActionTypes.RECEIVED_TRANSLATIONS,
-                data: {
-                    locale,
-                    translations,
-                },
-            });
-        }
-    };
-}
-
-export function unregisterPluginTranslationsSource(pluginId: string) {
-    Reflect.deleteProperty(pluginTranslationSources, pluginId);
-}
 
 export function loadTranslations(locale: string, url: string): ActionFuncAsync {
     return async (dispatch) => {
         const translations: Translations = {};
-        Object.values(pluginTranslationSources).forEach((pluginFunc) => {
-            Object.assign(translations, pluginFunc(locale));
-        });
 
         // Need to go to the server for languages other than English
         if (locale !== 'en') {

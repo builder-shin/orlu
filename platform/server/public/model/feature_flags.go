@@ -85,12 +85,6 @@ type FeatureFlags struct {
 	// Enable burn-on-read messages that automatically delete after viewing
 	BurnOnRead bool
 
-	// FEATURE_FLAG_REMOVAL: EnableAIPluginBridge
-	EnableAIPluginBridge bool
-
-	// FEATURE_FLAG_REMOVAL: EnableAIRecaps - Remove this when GA is released
-	EnableAIRecaps bool
-
 	// FEATURE_FLAG_REMOVAL: IntegratedBoards - Remove this when GA is released
 	// Enable the Integrated Boards feature within Mattermost channels
 	IntegratedBoards bool
@@ -101,9 +95,6 @@ type FeatureFlags struct {
 
 	// Enable LIKE-based CJK (Chinese, Japanese, Korean) search for PostgreSQL
 	CJKSearch bool
-
-	// Collect plugin metrics and serve them on the /metrics endpoint
-	AggregatePluginMetrics bool
 
 	// ManagedChannelCategories enables server-side managed sidebar category enforcement (Enterprise).
 	ManagedChannelCategories bool
@@ -165,10 +156,6 @@ type FeatureFlags struct {
 	// being unreachable.
 	ClusterGracefulDrain bool
 
-	// Enable verifying plugin signatures against the MFI public key, in addition to the
-	// existing hard-coded Mattermost public key and any admin-configured public keys.
-	EnableMFIPluginSignaturePublicKey bool
-
 	// FEATURE_FLAG_REMOVAL: RecurringScheduledPosts - Remove this when the feature is GA.
 	RecurringScheduledPosts bool
 
@@ -226,18 +213,11 @@ func (f *FeatureFlags) SetDefaults() {
 
 	f.BurnOnRead = true
 
-	// FEATURE_FLAG_REMOVAL: EnableAIPluginBridge - Remove this default when MVP is to be released
-	f.EnableAIPluginBridge = false
-
-	f.EnableAIRecaps = false
-
 	f.IntegratedBoards = false
 
 	f.EnableDocs = false
 
 	f.CJKSearch = true
-
-	f.AggregatePluginMetrics = false
 
 	f.ManagedChannelCategories = false
 
@@ -258,8 +238,6 @@ func (f *FeatureFlags) SetDefaults() {
 	f.ChannelAttributesRequired = false
 
 	f.MmBlocksEnabled = true
-
-	f.EnableMFIPluginSignaturePublicKey = true
 
 	f.RecurringScheduledPosts = false
 

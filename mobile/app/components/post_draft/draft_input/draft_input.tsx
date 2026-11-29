@@ -8,7 +8,6 @@ import {useAnimatedReaction} from 'react-native-reanimated';
 import {type Edge, SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
 import {scheduleOnRN} from 'react-native-worklets';
 
-import RewritingIndicator from '@agents/components/rewriting_indicator';
 import {Screens} from '@constants';
 import {useKeyboardState} from '@context/keyboard_state';
 import {useServerUrl} from '@context/server';
@@ -224,7 +223,6 @@ function DraftInput({
 
     return (
         <>
-            <RewritingIndicator/>
             <Typing
                 channelId={channelId}
                 rootId={rootId}

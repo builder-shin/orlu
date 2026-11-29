@@ -8,12 +8,7 @@ import {
     handleBoRPostRevealedEvent,
 } from '@actions/websocket/burn_on_read';
 import * as scheduledPost from '@actions/websocket/scheduled_post';
-import {checkIsAgentsPluginEnabled} from '@agents/actions/remote/agents_status';
-import {handleAgentConversationUpdated, handleAgentPostUpdate} from '@agents/actions/websocket';
-import {handleAgentsEvents} from '@agents/actions/websocket/events';
-import * as calls from '@calls/connection/websocket_event_handlers';
 import {WebsocketEvents} from '@constants';
-import {handlePlaybookEvents} from '@playbooks/actions/websocket/events';
 
 import {handleChannelAccessControlUpdatedEvent, handlePermissionPolicyUpdatedEvent, handleRedactionForPropertyFieldChanged, handleRedactionForPropertyValuesUpdated} from './access_control';
 import * as category from './category';
@@ -180,8 +175,6 @@ export async function handleWebSocketEvent(serverUrl: string, msg: WebSocketMess
         case WebsocketEvents.OPEN_DIALOG:
             handleOpenDialogEvent(serverUrl, msg);
             break;
-        case WebsocketEvents.APPS_FRAMEWORK_REFRESH_BINDINGS:
-            break;
 
         case WebsocketEvents.THREAD_UPDATED:
             handleThreadUpdatedEvent(serverUrl, msg);
@@ -193,76 +186,6 @@ export async function handleWebSocketEvent(serverUrl: string, msg: WebSocketMess
             handleThreadFollowChangedEvent(serverUrl, msg);
             break;
 
-        // Calls ws events:
-        case WebsocketEvents.CALLS_CHANNEL_ENABLED:
-            calls.handleCallChannelEnabled(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_CHANNEL_DISABLED:
-            calls.handleCallChannelDisabled(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_USER_JOINED:
-            calls.handleCallUserJoined(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_USER_LEFT:
-            calls.handleCallUserLeft(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_USER_MUTED:
-            calls.handleCallUserMuted(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_USER_UNMUTED:
-            calls.handleCallUserUnmuted(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_USER_VOICE_ON:
-            calls.handleCallUserVoiceOn(msg);
-            break;
-        case WebsocketEvents.CALLS_USER_VOICE_OFF:
-            calls.handleCallUserVoiceOff(msg);
-            break;
-        case WebsocketEvents.CALLS_CALL_START:
-            calls.handleCallStarted(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_SCREEN_ON:
-            calls.handleCallScreenOn(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_SCREEN_OFF:
-            calls.handleCallScreenOff(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_USER_RAISE_HAND:
-            calls.handleCallUserRaiseHand(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_USER_UNRAISE_HAND:
-            calls.handleCallUserUnraiseHand(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_CALL_END:
-            calls.handleCallEnded(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_USER_REACTED:
-            calls.handleCallUserReacted(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_JOB_STATE:
-            calls.handleCallJobState(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_HOST_CHANGED:
-            calls.handleCallHostChanged(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_USER_DISMISSED_NOTIFICATION:
-            calls.handleUserDismissedNotification(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_CAPTION:
-            calls.handleCallCaption(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_HOST_MUTE:
-            calls.handleHostMute(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_HOST_LOWER_HAND:
-            calls.handleHostLowerHand(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_HOST_REMOVED:
-            calls.handleHostRemoved(serverUrl, msg);
-            break;
-        case WebsocketEvents.CALLS_CALL_STATE:
-            calls.handleCallState(serverUrl, msg);
-            break;
         case WebsocketEvents.GROUP_RECEIVED:
             group.handleGroupReceivedEvent(serverUrl, msg);
             break;
@@ -281,13 +204,6 @@ export async function handleWebSocketEvent(serverUrl: string, msg: WebSocketMess
         case WebsocketEvents.GROUP_ASSOCIATED_TO_CHANNEL:
             break;
         case WebsocketEvents.GROUP_DISSOCIATED_TO_CHANNEL:
-            break;
-
-        // Plugins
-        case WebsocketEvents.PLUGIN_STATUSES_CHANGED:
-        case WebsocketEvents.PLUGIN_ENABLED:
-        case WebsocketEvents.PLUGIN_DISABLED:
-            checkIsAgentsPluginEnabled(serverUrl);
             break;
 
         // bookmarks
@@ -350,16 +266,6 @@ export async function handleWebSocketEvent(serverUrl: string, msg: WebSocketMess
             handleChannelAccessControlUpdatedEvent(serverUrl, msg);
             break;
 
-        // Agents
-        case WebsocketEvents.AGENTS_POST_UPDATE:
-        case WebsocketEvents.AGENTS_TOOL_CALL_STATUS:
-            handleAgentPostUpdate(serverUrl, msg);
-            break;
-
-        case WebsocketEvents.AGENTS_CONVERSATION_UPDATED:
-            handleAgentConversationUpdated(serverUrl, msg);
-            break;
-
         // Burn on Read Events
         case WebsocketEvents.BOR_POST_REVEALED:
             handleBoRPostRevealedEvent(serverUrl, msg);
@@ -387,6 +293,4 @@ export async function handleWebSocketEvent(serverUrl: string, msg: WebSocketMess
 
             break;
     }
-    handlePlaybookEvents(serverUrl, msg);
-    handleAgentsEvents(serverUrl, msg);
 }
