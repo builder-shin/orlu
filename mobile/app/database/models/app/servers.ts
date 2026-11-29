@@ -24,7 +24,7 @@ export default class ServersModel extends Model implements ServersModelInterface
     /** display_name : The server display name */
     @field('display_name') displayName!: string;
 
-    /** url : The online address for the Mattermost server */
+    /** url : The online address for the orlu server */
     @field('url') url!: string;
 
     /** last_active_at: The last time this server was active */

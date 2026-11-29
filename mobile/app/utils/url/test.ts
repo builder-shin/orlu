@@ -13,37 +13,37 @@ import * as UrlUtils from '@utils/url';
 describe('UrlUtils', () => {
     describe('isImageLink', () => {
         it('not an image link', () => {
-            const link = 'https://mattermost.com/index.html';
+            const link = 'https://example.com/index.html';
             expect(UrlUtils.isImageLink(link)).toEqual(false);
         });
 
         it('a png link', () => {
-            const link = 'https://mattermost.com/image.png';
+            const link = 'https://example.com/image.png';
             expect(UrlUtils.isImageLink(link)).toEqual(true);
         });
 
         it('a jpg link', () => {
-            const link = 'https://mattermost.com/assets/image.jpeg';
+            const link = 'https://example.com/assets/image.jpeg';
             expect(UrlUtils.isImageLink(link)).toEqual(true);
         });
 
         it('a jpeg link', () => {
-            const link = 'https://mattermost.com/logo.jpeg';
+            const link = 'https://example.com/logo.jpeg';
             expect(UrlUtils.isImageLink(link)).toEqual(true);
         });
 
         it('a bmp link', () => {
-            const link = 'https://images.mattermost.com/foo/bar/asdf.bmp';
+            const link = 'https://images.example.com/foo/bar/asdf.bmp';
             expect(UrlUtils.isImageLink(link)).toEqual(true);
         });
 
         it('a gif link', () => {
-            const link = 'https://mattermost.com/jif.gif';
+            const link = 'https://example.com/jif.gif';
             expect(UrlUtils.isImageLink(link)).toEqual(true);
         });
 
         it('a link with a query parameter', () => {
-            const link = 'https://mattermost.com/image.png?hash=foobar';
+            const link = 'https://example.com/image.png?hash=foobar';
             expect(UrlUtils.isImageLink(link)).toEqual(true);
         });
     });
@@ -397,7 +397,7 @@ describe('UrlUtils', () => {
             {
                 name: 'should not match url',
                 input: {
-                    url: 'https://github.com/mattermost/mattermost-mobile/issues/new',
+                    url: 'https://github.com/builder-shin/orlu/issues/new',
                     serverURL: SERVER_WITH_SUBPATH,
                     siteURL: SERVER_WITH_SUBPATH,
                 },

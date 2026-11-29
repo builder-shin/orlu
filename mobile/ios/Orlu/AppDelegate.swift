@@ -13,14 +13,6 @@ import UIKit
 import UserNotifications
 import os.log
 
-#if canImport(MSAL)
-import MSAL
-#endif
-
-#if canImport(mattermost_intune)
-import mattermost_intune
-#endif
-
 private let notificationClearAction = "clear"
 private let notificationSessionAction = "session"
 private let notificationTestAction = "test"
@@ -80,11 +72,6 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
         GekidouWrapper.default.configureTurboLogForGekidou()
         GekidouWrapper.default.registerSessionAttributesOutboundHeader()
 
-        #if canImport(mattermost_intune)
-        // Initialize Intune MAM delegates BEFORE React Native
-        IntuneAccess.initializeIntuneDelegates()
-        #endif
-
         OrientationManager.shared.delegate = self
 
         // Clear keychain on first run in case of reinstallation
@@ -116,11 +103,6 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
         let result = super.application(application, didFinishLaunchingWithOptions: launchOptions)
 
         os_log("Orlu started!!")
-
-        #if canImport(mattermost_intune)
-        // Restore enrollments if needed (silent, non-blocking)
-        IntuneAccess.checkAndRestoreEnrollmentOnLaunch()
-        #endif
 
         return result
     }
@@ -205,9 +187,6 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
         open url: URL,
         options: [UIApplication.OpenURLOptionsKey: Any] = [:]
     ) -> Bool {
-        if handleMSALURL(url) {
-            return true
-        }
         return RCTLinkingManager.application(app, open: url, options: options)
     }
 
@@ -217,21 +196,7 @@ class AppDelegate: ExpoAppDelegate, OrientationLockable {
         sourceApplication: String?,
         annotation: Any
     ) -> Bool {
-        if handleMSALURL(url) {
-            return true
-        }
         return RCTLinkingManager.application(application, open: url, sourceApplication: sourceApplication, annotation: annotation)
-    }
-
-    private func handleMSALURL(_ url: URL) -> Bool {
-        #if canImport(MSAL)
-        if let bundleId = Bundle.main.bundleIdentifier,
-           url.absoluteString.hasPrefix("msauth.\(bundleId)") {
-            TurboLogger.write(level: .info, message: "[Intune] MSAL URL handled")
-            return MSALPublicClientApplication.handleMSALResponse(url, sourceApplication: nil)
-        }
-        #endif
-        return false
     }
 
     override func application(

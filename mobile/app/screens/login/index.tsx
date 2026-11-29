@@ -14,7 +14,6 @@ import {useIsTablet} from '@hooks/device';
 import {useDefaultHeaderHeight} from '@hooks/header';
 import {useScreenTransitionAnimation} from '@hooks/screen_transition_animation';
 import {usePreventDoubleTap} from '@hooks/utils';
-import IntuneManager from '@managers/intune_manager';
 import Background from '@screens/background';
 import {navigateBack, navigateToScreen} from '@screens/navigation';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
@@ -231,8 +230,6 @@ const LoginOptions = ({
                             ssoOnly={!hasLoginForm}
                             ssoOptions={ssoOptions}
                             theme={theme}
-                            isIntuneEnabled={IntuneManager.isIntuneEnabledForConfigAndLicense(config, license)}
-                            intuneAuthService={config.IntuneAuthService}
                         />
                         }
                     </View>

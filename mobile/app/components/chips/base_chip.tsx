@@ -171,7 +171,7 @@ export default function BaseChip({
         );
     }
 
-    // https://mattermost.atlassian.net/browse/MM-63814?focusedCommentId=178584
+    // MM-63814
     const useFadeOut = showAnimation && Platform.OS !== 'android';
     return (
         <Animated.View

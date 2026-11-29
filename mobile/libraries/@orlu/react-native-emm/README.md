@@ -1,1 +1,1 @@
-https://github.com/mattermost/react-native-emm 의 npm 배포본 2.0.1을 가져와 패키지 이름을 @orlu로 바꾼 사본입니다.
+Mattermost의 `react-native-emm` 저장소에서 npm 배포본 2.0.1을 가져와 패키지 이름을 @orlu로 바꾼 사본입니다.

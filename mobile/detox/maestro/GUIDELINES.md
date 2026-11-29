@@ -137,7 +137,7 @@ Inline step comments should explain **why a wait or branch exists** in test term
 
 ## 3. Maestro platform rules
 
-These align with [Maestro docs](https://docs.maestro.dev/) and lessons from Mattermost mobile CI.
+These align with [Maestro docs](https://docs.maestro.dev/) and lessons from mobile CI.
 
 ### Selectors
 
@@ -148,7 +148,7 @@ These align with [Maestro docs](https://docs.maestro.dev/) and lessons from Matt
   1. **iOS `FloatingTextInput` fields.** The component passes its testID to the container, not to the inner `TextInput`, so on iOS neither the field nor its value is queryable by `id:` — only the rendered label is. Hence `text: "Enter Server URL"` / `text: "Display Name"` in `subflows/server/` **on iOS only**. Android exposes these fields normally and **must** use `id:` (`server_form.server_url.input`, `server_form.server_display_name.input`). CI 33915931136: Android `tapOn: text: Display Name` failed 10/10 flows. The inline validation error *is* addressable: `<testID>.error` (see `app/components/floating_input/floating_input_container.tsx`).
   2. **System (SpringBoard / Android framework) alert buttons** — `Allow`, `Okay`, `Not now`, `No thanks`. These are OS-owned views with no app testID and cannot be given one. Keep them `optional: true`; do not substitute `point:`, which is more brittle than the label.
 - Verify hierarchy before authoring: `maestro --device <id> hierarchy`
-- `text:` is a **full-string regex**, so a prefix or fragment matches nothing — silently under `optional: true`. `text: "mattermost.com"` does not match the title "Mattermost | Collaboration Platform…". Match the whole string or use a regex that spans it, and beware labels assembled from server config (the login placeholder gains an "AD/LDAP Username" segment only when LDAP is enabled).
+- `text:` is a **full-string regex**, so a prefix or fragment matches nothing — silently under `optional: true`. `text: "example.com"` does not match the title "Example Domain". Match the whole string or use a regex that spans it, and beware labels assembled from server config (the login placeholder gains an "AD/LDAP Username" segment only when LDAP is enabled).
 
 testIDs follow `component.subcomponent.element`:
 
@@ -269,7 +269,7 @@ curl -sS -X PUT \
 
 ### Cross-platform notes
 
-- **iOS share extension** (deferred branch `rf-split/maestro-ios-deferred-flows`): Maestro must be attached to the host app (Safari/Photos) before the share sheet opens; share target label is **Mattermost**, not **Mattermost Beta**.
+- **iOS share extension** (deferred branch `rf-split/maestro-ios-deferred-flows`): Maestro must be attached to the host app (Safari/Photos) before the share sheet opens; share target label is **orlu**, not **orlu Beta**.
 - **Android Chrome**: Fresh emulators show first-run / ads interstitials — use `subflows/browser/dismiss_chrome_interstitial.yml` or CI Chrome pre-warm (see `create_android_emulator.sh`).
 - **Android port forwarding**: `adb reverse tcp:8065 tcp:8065` when using localhost URLs.
 - **iOS timezone**: `xcrun simctl spawn $SIMULATOR_ID launchctl setenv TZ "America/New_York"` (Xcode 26 removed `simctl timezone`).

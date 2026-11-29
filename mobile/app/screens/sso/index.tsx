@@ -2,14 +2,12 @@
 // See LICENSE.txt for license information.
 
 import React, {useCallback, useState} from 'react';
-import {useIntl} from 'react-intl';
-import {Platform, StyleSheet, View} from 'react-native';
+import {StyleSheet, View} from 'react-native';
 import Animated from 'react-native-reanimated';
 import {SafeAreaView} from 'react-native-safe-area-context';
 
-import {nativeEntraLogin, ssoLogin, ssoLoginWithCodeExchange} from '@actions/remote/session';
+import {ssoLogin, ssoLoginWithCodeExchange} from '@actions/remote/session';
 import {Screens, Sso} from '@constants';
-import License from '@constants/license';
 import useAndroidHardwareBackHandler from '@hooks/android_back_handler';
 import {useScreenTransitionAnimation} from '@hooks/screen_transition_animation';
 import {getPreauthSecret} from '@init/credentials';
@@ -17,12 +15,9 @@ import Background from '@screens/background';
 import {navigateBack, navigateToScreen} from '@screens/navigation';
 import EphemeralStore from '@store/ephemeral_store';
 import {getFullErrorMessage, isErrorWithUrl} from '@utils/errors';
-import {isMinimumLicenseTier} from '@utils/helpers';
-import {getIntuneErrorMessage} from '@utils/intune_errors';
 
 import SSOAuthentication from './sso_authentication';
 import SSOAuthenticationWithExternalBrowser from './sso_authentication_with_external_browser';
-import SSOIntune from './sso_intune';
 
 import type {LaunchProps} from '@typings/launch';
 
@@ -45,10 +40,9 @@ const styles = StyleSheet.create({
 
 const SSO = ({
     isModal, config, extra,
-    launchError, launchType, license, serverDisplayName,
+    launchError, launchType, serverDisplayName,
     serverUrl, ssoType, theme,
 }: SSOProps) => {
-    const intl = useIntl();
     const [loginError, setLoginError] = useState<string>('');
 
     // Validate serverUrl is provided
@@ -61,12 +55,6 @@ const SSO = ({
     }
 
     let loginUrl = '';
-    let shouldUseNativeEntra = false;
-
-    shouldUseNativeEntra = Platform.OS === 'ios' &&
-            config.IntuneMAMEnabled === 'true' && config.IntuneAuthService?.toLocaleLowerCase() === ssoType.toLocaleLowerCase() &&
-            Boolean(config.IntuneScope) &&
-            isMinimumLicenseTier(license, License.SKU_SHORT_NAME.EnterpriseAdvanced);
 
     switch (ssoType) {
         case Sso.GOOGLE: {
@@ -93,16 +81,9 @@ const SSO = ({
             break;
     }
 
-    const onLoadEndError = useCallback((e: unknown, isEntraLogin = false) => {
+    const onLoadEndError = useCallback((e: unknown) => {
         if (typeof e === 'string') {
             setLoginError(e);
-            return;
-        }
-
-        // For Entra login errors, use intune error mapping
-        if (isEntraLogin) {
-            const errorMessage = getIntuneErrorMessage(e, intl);
-            setLoginError(errorMessage);
             return;
         }
 
@@ -111,28 +92,12 @@ const SSO = ({
             errorMessage += `\nURL: ${e.url}`;
         }
         setLoginError(errorMessage);
-    }, [intl]);
+    }, []);
 
     const goToHome = useCallback((error?: unknown) => {
         const hasError = launchError || Boolean(error);
         navigateToScreen(Screens.HOME, {extra, launchError: hasError, launchType, serverUrl}, true);
     }, [extra, launchError, launchType, serverUrl]);
-
-    const doEntraLogin = useCallback(async () => {
-        const result = await nativeEntraLogin(
-            serverUrl,
-            serverDisplayName,
-            config.DiagnosticId!,
-            config.IntuneScope!,
-        );
-
-        if (result?.error && result.failed) {
-            onLoadEndError(result.error, true);
-            return false;
-        }
-        goToHome();
-        return true;
-    }, [serverUrl, serverDisplayName, config.DiagnosticId, config.IntuneScope, goToHome, onLoadEndError]);
 
     const doSSOLogin = useCallback(async (bearerToken: string, csrfToken: string) => {
         // Add-server keeps the candidate in EphemeralStore until a session exists; re-login
@@ -182,17 +147,7 @@ const SSO = ({
 
     let authentication;
 
-    // Don't show web SSO if native Entra login is in progress or should be used
-    if (shouldUseNativeEntra) {
-        authentication = (
-            <SSOIntune
-                doEntraLogin={doEntraLogin}
-                loginError={loginError}
-                setLoginError={setLoginError}
-                theme={theme}
-            />
-        );
-    } else if (config.MobileExternalBrowser === 'true') {
+    if (config.MobileExternalBrowser === 'true') {
         authentication = (
             <SSOAuthenticationWithExternalBrowser
                 {...props}

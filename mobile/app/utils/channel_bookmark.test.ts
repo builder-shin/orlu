@@ -5,14 +5,14 @@ import {BOOKMARK_DISPLAY_NAME_MAX_LENGTH, limitBookmarkDisplayName} from './chan
 
 describe('limitBookmarkDisplayName', () => {
     it('keeps a name within the limit as is', () => {
-        expect(limitBookmarkDisplayName('Mattermost')).toBe('Mattermost');
+        expect(limitBookmarkDisplayName('Orlu')).toBe('Orlu');
         const exact = 'a'.repeat(BOOKMARK_DISPLAY_NAME_MAX_LENGTH);
         expect(limitBookmarkDisplayName(exact)).toBe(exact);
     });
 
     it('cuts a page title longer than the server allows', () => {
-        // mattermost.com's title, 93 characters; saving it failed with "Could not save bookmark."
-        const title = 'Mattermost | Operational and AI Sovereignty for Critical Infrastructure and National Security';
+        // A 93-character page title; saving it failed with "Could not save bookmark."
+        const title = 'Example | Operational and AI Sovereignty for Critical Infrastructure and National Security';
         const limited = limitBookmarkDisplayName(title);
         expect(limited).toBe(title.slice(0, BOOKMARK_DISPLAY_NAME_MAX_LENGTH));
         expect(limited).toHaveLength(BOOKMARK_DISPLAY_NAME_MAX_LENGTH);

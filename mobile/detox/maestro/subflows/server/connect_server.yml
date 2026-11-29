@@ -1,4 +1,4 @@
-# Sub-flow: Connect to Mattermost server (server form step only).
+# Sub-flow: Connect to orlu server (server form step only).
 # Called by login.yml when the server form is visible (no server registered yet).
 # Usage: - runFlow: ../../subflows/server/connect_server.yml
 # Requires: SITE_1_URL env var

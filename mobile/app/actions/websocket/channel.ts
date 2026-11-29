@@ -353,7 +353,7 @@ export async function handleUserAddedToChannelEvent(serverUrl: string, msg: any)
         } else {
             const addedUser = await getUserById(database, userId);
             if (!addedUser) {
-                // TODO Potential improvement https://mattermost.atlassian.net/browse/MM-40581
+                // TODO Potential improvement MM-40581
                 const {users} = await fetchUsersByIds(serverUrl, [userId], true);
                 models.push(...await operator.handleUsers({users, prepareRecordsOnly: true}));
             }

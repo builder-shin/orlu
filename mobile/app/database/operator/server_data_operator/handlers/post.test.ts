@@ -67,7 +67,7 @@ describe('*** Operator: Post Handlers tests ***', () => {
                 file_ids: ['f1oxe5rtepfs7n3zifb4sso7po'],
                 metadata: {
                     images: {
-                        'https://community-release.mattermost.com/api/v4/image?url=https%3A%2F%2Favatars1.githubusercontent.com%2Fu%2F6913320%3Fs%3D400%26v%3D4': {
+                        'https://community-release.example.com/api/v4/image?url=https%3A%2F%2Favatars1.githubusercontent.com%2Fu%2F6913320%3Fs%3D400%26v%3D4': {
                             width: 400,
                             height: 400,
                             format: 'png',
@@ -85,12 +85,12 @@ describe('*** Operator: Post Handlers tests ***', () => {
                     embeds: [
                         {
                             type: 'opengraph',
-                            url: 'https://github.com/mickmister/mattermost-plugin-default-theme',
+                            url: 'https://github.com/example/plugin-default-theme',
                             data: {
                                 type: 'object',
-                                url: 'https://github.com/mickmister/mattermost-plugin-default-theme',
-                                title: 'mickmister/mattermost-plugin-default-theme',
-                                description: 'Contribute to mickmister/mattermost-plugin-default-theme development by creating an account on GitHub.',
+                                url: 'https://github.com/example/plugin-default-theme',
+                                title: 'example/plugin-default-theme',
+                                description: 'Contribute to example/plugin-default-theme development by creating an account on GitHub.',
                                 determiner: '',
                                 site_name: 'GitHub',
                                 locale: '',
@@ -98,7 +98,7 @@ describe('*** Operator: Post Handlers tests ***', () => {
                                 images: [
                                     {
                                         url: '',
-                                        secure_url: 'https://community-release.mattermost.com/api/v4/image?url=https%3A%2F%2Favatars1.githubusercontent.com%2Fu%2F6913320%3Fs%3D400%26v%3D4',
+                                        secure_url: 'https://community-release.example.com/api/v4/image?url=https%3A%2F%2Favatars1.githubusercontent.com%2Fu%2F6913320%3Fs%3D400%26v%3D4',
                                         type: '',
                                         width: 0,
                                         height: 0,

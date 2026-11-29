@@ -20,7 +20,7 @@ import type UserModel from '@typings/database/models/servers/user';
 const {CHANNEL, DRAFT, FILE, POST, POSTS_IN_THREAD, REACTION, THREAD, USER} = MM_TABLES.SERVER;
 
 /**
- * The Post model is the building block of communication in the Mattermost app.
+ * The Post model is the building block of communication in the orlu app.
  */
 export default class PostModel extends Model implements PostModelInterface {
     /** table (name) : Post */
@@ -73,7 +73,7 @@ export default class PostModel extends Model implements PostModelInterface {
     @field('message') message!: string;
 
     /** messageSource : will contain the message as submitted by the user if Message has been modified
-	by Mattermost for presentation (e.g if an image proxy is being used). It should be used to
+	by the server for presentation (e.g if an image proxy is being used). It should be used to
 	populate edit boxes if present. */
     @field('message_source') messageSource!: string;
 

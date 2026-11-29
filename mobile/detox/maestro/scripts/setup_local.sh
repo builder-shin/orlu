@@ -13,7 +13,7 @@
 # Usage:
 #   export ADMIN_USERNAME=admin
 #   export ADMIN_PASSWORD=<the admin password Matterwick printed>
-#   export SITE_URL=https://mobile-pr-9754-site-1-g1msm5fe.test.mattermost.cloud
+#   export SITE_URL=https://mobile-pr-9754-site-1-g1msm5fe.orlu.example.com
 #   ./detox/maestro/scripts/setup_local.sh
 #   source detox/maestro/.maestro-test-env.sh
 #   ~/.maestro/bin/maestro test detox/maestro/flows/calls/start_call.yml
@@ -21,7 +21,7 @@
 # What this script does:
 #   1. node detox/provision_server.js $SITE_URL
 #      -- activates the trial Enterprise license
-#      -- installs com.mattermost.calls + mattermost-ai plugins
+#      -- installs com.orlu.calls + orlu-ai plugins
 #      -- sets EnableChannelBookmarks, Calls DefaultEnabled,
 #         ExperimentalViewArchivedChannels, EnableSharedChannels,
 #         FeatureFlags.CustomProfileAttributes, EnableBotAccountCreation,
@@ -40,7 +40,7 @@
 set -euo pipefail
 
 # --- Validate required env vars ---
-: "${SITE_URL:?Set SITE_URL=https://mobile-pr-XXXX-site-N-XXXX.test.mattermost.cloud}"
+: "${SITE_URL:?Set SITE_URL=https://mobile-pr-XXXX-site-N-XXXX.orlu.example.com}"
 : "${ADMIN_USERNAME:?Set ADMIN_USERNAME (e.g. admin)}"
 : "${ADMIN_PASSWORD:?Set ADMIN_PASSWORD (printed by Matterwick on the PR)}"
 

@@ -16,7 +16,7 @@ import IntegrationsManager from '@managers/integrations_manager';
 
 import SlashSuggestionItem from './slash_suggestion_item';
 
-// TODO: Remove when all below commands have been implemented https://mattermost.atlassian.net/browse/MM-43478
+// TODO: Remove when all below commands have been implemented MM-43478
 const COMMANDS_TO_IMPLEMENT_LATER = ['collapse', 'expand', 'logout'];
 const NON_MOBILE_COMMANDS = ['shortcuts', 'search', 'settings'];
 

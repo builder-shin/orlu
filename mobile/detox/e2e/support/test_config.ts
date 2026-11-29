@@ -27,7 +27,7 @@ export const hasThreeDistinctServers = hasSecondServer &&
     siteThreeUrl !== siteOneUrl &&
     siteThreeUrl !== siteTwoUrl;
 export const smtpUrl = process.env.SMTP_URL || 'http://127.0.0.1:9001';
-export const adminEmail = process.env.ADMIN_EMAIL || 'sysadmin@sample.orlu.com';
+export const adminEmail = process.env.ADMIN_EMAIL || 'sysadmin@sample.example.com';
 export const adminUsername = process.env.ADMIN_USERNAME || 'sysadmin';
 export const adminPassword = process.env.ADMIN_PASSWORD || 'Sys@dmin-sample1';
 export const ldapServer = process.env.LDAP_SERVER || '127.0.0.1';

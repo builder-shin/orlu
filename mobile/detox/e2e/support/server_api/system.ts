@@ -12,7 +12,6 @@ import {apiUploadFile, getResponseFromError} from './common';
 
 // ****************************************************************
 // System
-// See https://api.orlu.com/#tag/system
 //
 
 /* eslint-disable no-console */
@@ -48,7 +47,6 @@ export const apiCheckSystemHealth = async (baseUrl: string): Promise<any> => {
 
 /**
  * Send a test email.
- * See https://api.orlu.com/#operation/TestEmail
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns response on success or {error, status} on error
  */
@@ -62,7 +60,6 @@ export const apiEmailTest = async (baseUrl: string): Promise<any> => {
 
 /**
  * Get client license.
- * See https://api.orlu.com/#operation/GetClientLicense
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns {license} on success or {error, status} on error
  */
@@ -155,7 +152,6 @@ export const waitForClientConfigFlag = async (
 
 /**
  * Get configuration.
- * See https://api.orlu.com/#operation/GetConfig
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns {config} on success or {error, status} on error
  */
@@ -171,7 +167,6 @@ export const apiGetConfig = async (baseUrl: string): Promise<any> => {
 
 /**
  * Update server configuration.
- * See https://api.orlu.com/#operation/UpdateConfig
  * @param {string} baseUrl - the base server URL
  * @param {Object} newConfig - partial configuration object to merge with current config
  * @return {Object} returns {config} on success or {error, status} on error
@@ -209,7 +204,6 @@ export const apiReplaceConfig = async (baseUrl: string, config: any): Promise<an
 
 /**
  * Patch server configuration (partial update; server merges with current config).
- * See https://api.orlu.com/#operation/PatchConfig
  * @param {string} baseUrl - the base server URL
  * @param {Object} patchConfig - partial configuration object (same struct keys as server Config)
  * @return {Object} returns {config} on success or {error, status} on error
@@ -258,7 +252,6 @@ export const apiEnableFeatureFlags = async (baseUrl: string, names: string[]): P
 
 /**
  * Get remote clusters (connected workspaces).
- * See https://api.orlu.com/#tag/remote_cluster
  * Requires system admin. Use before tests that need "no connected workspaces" (e.g. TC-MOB-03).
  * @param {string} baseUrl - the base server URL
  * @param {Object} options - optional query (only_confirmed, etc.)
@@ -286,7 +279,6 @@ export const apiGetRemoteClusters = async (
 
 /**
  * Delete a remote cluster.
- * See https://api.orlu.com/#tag/remote_cluster
  * Requires system admin.
  * @param {string} baseUrl - the base server URL
  * @param {string} remoteId - the remote cluster id
@@ -322,7 +314,6 @@ export const apiDeleteAllRemoteClusters = async (baseUrl: string): Promise<void>
 
 /**
  * Create a remote cluster (connected workspace). Requires system admin.
- * See https://api.orlu.com/#tag/remote_cluster
  */
 export const apiCreateRemoteCluster = async (
     baseUrl: string,
@@ -413,7 +404,6 @@ export const shouldHavePluginUploadEnabled = async (baseUrl: string): Promise<vo
 
 /**
  * Ping server status.
- * See https://api.orlu.com/#operation/GetPing
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns {data} on success or {error, status} on error
  */
@@ -483,7 +473,6 @@ export const apiRequireSMTPServer = async (baseUrl: string) => {
 
 /**
  * Upload server license with file expected at "/detox/e2e/support/fixtures/orlu-license.txt"
- * See https://api.orlu.com/#operation/UploadLicenseFile
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns response on success or {error, status} on error
  */
@@ -496,7 +485,6 @@ export const apiUploadLicense = async (baseUrl: string): Promise<any> => {
 // Keeping code commented out as reference; remove this function if trial licensing is never needed.
 // /**
 //  * Request a trial Enterprise license from the Orlu license server.
-//  * See https://api.orlu.com/#operation/RequestTrialLicense
 //  * @param {string} baseUrl - the base server URL
 //  * @return {Object} returns response on success or {error, status} on error
 //  */
@@ -507,7 +495,7 @@ export const apiUploadLicense = async (baseUrl: string): Promise<any> => {
 //             terms_accepted: true,
 //             receive_emails_accepted: true,
 //             contact_name: 'E2E Test',
-//             contact_email: 'admin@example.orlu.com',
+//             contact_email: 'admin@orlu.example.com',
 //             company_name: 'Orlu E2E',
 //             company_country: 'US',
 //             company_size: 'ONE_TO_50',

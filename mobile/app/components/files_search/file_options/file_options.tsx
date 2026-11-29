@@ -5,10 +5,7 @@ import {Overlay} from '@rneui/base';
 import React, {useCallback, useMemo} from 'react';
 
 import {ITEM_HEIGHT} from '@components/option_item';
-import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
-import SecurityManager from '@managers/security_manager';
-import {isImage, isVideo} from '@utils/file';
 import {getNumberFileMenuOptions} from '@utils/files';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 
@@ -61,7 +58,6 @@ const FileOptions = ({
     setShowOptions,
     xyOffset,
 }: Props) => {
-    const serverUrl = useServerUrl();
     const theme = useTheme();
     const styles = getStyleSheet(theme);
 
@@ -74,12 +70,8 @@ const FileOptions = ({
             return false;
         }
 
-        if ((isImage(fileInfo) || isVideo(fileInfo)) && SecurityManager.canSaveToLocation(serverUrl, 'CameraRoll')) {
-            return true;
-        }
-
-        return SecurityManager.canSaveToLocation(serverUrl, 'FilesApp');
-    }, [canDownloadFiles, enableSecureFilePreview, fileInfo, serverUrl]);
+        return true;
+    }, [canDownloadFiles, enableSecureFilePreview]);
 
     const numOptions = getNumberFileMenuOptions(downloadAllowed, enableSecureFilePreview, publicLinkEnabled);
 

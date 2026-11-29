@@ -9,7 +9,6 @@ import {getResponseFromError} from './common';
 
 // ****************************************************************
 // Teams
-// See https://api.orlu.com/#tag/teams
 //
 // Exported API function should have the following:
 // - documented using JSDoc
@@ -21,7 +20,6 @@ import {getResponseFromError} from './common';
 
 /**
  * Add user to team.
- * See https://api.orlu.com/#operation/AddTeamMember
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - The ID of user to add into the team
  * @param {string} teamId - The team ID
@@ -42,7 +40,6 @@ export const apiAddUserToTeam = async (baseUrl: string, userId: string, teamId: 
 
 /**
  * Create a team.
- * See https://api.orlu.com/#operation/CreateTeam
  * @param {string} baseUrl - the base server URL
  * @param {string} option.type - 'O' (default) for open, 'I' for invite only
  * @param {string} option.prefix - prefix to name and display name
@@ -64,7 +61,6 @@ export const apiCreateTeam = async (baseUrl: string, {type = 'O', prefix = 'team
 
 /**
  * Delete a team.
- * See https://api.orlu.com/#operation/SoftDeleteTeam
  * @param {string} baseUrl - the base server URL
  * @param {string} teamId - The team ID
  * @return {Object} returns {status} on success or {error, status} on error
@@ -100,7 +96,6 @@ export const apiDeleteTeams = async (baseUrl: string, teams: any[] = []) => {
 
 /**
  * Remove user from team.
- * See https://api.orlu.com/#operation/RemoveTeamMember
  * @param {string} baseUrl - the base server URL
  * @param {string} teamId - The team ID
  * @param {string} userId - The user ID to be removed from team
@@ -120,7 +115,6 @@ export const apiDeleteUserFromTeam = async (baseUrl: string, teamId: string, use
 
 /**
  * Get teams.
- * See https://api.orlu.com/#operation/GetAllTeams
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns {teams} on success or {error, status} on error
  */
@@ -136,7 +130,6 @@ export const apiGetTeams = async (baseUrl: string): Promise<any> => {
 
 /**
  * Get teams for user.
- * See https://api.orlu.com/#operation/GetTeamsForUser
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - The user ID
  * @return {Object} returns {teams} on success or {error, status} on error
@@ -153,7 +146,6 @@ export const apiGetTeamsForUser = async (baseUrl: string, userId = 'me'): Promis
 
 /**
  * Patch a team.
- * See https://api.orlu.com/#operation/PatchTeam
  * @param {string} baseUrl - the base server URL
  * @param {string} teamId - The team ID
  * @param {string} patch.display_name - Display name
@@ -213,7 +205,6 @@ export const generateRandomTeam = (type: string, prefix: string) => {
  * Update a team member's explicit roles (promote to team admin or demote to member).
  * Uses the /roles endpoint which sets the roles string directly — this is what
  * the mobile app reads via myTeam.roles in observePermissionForTeam.
- * See https://api.orlu.com/#operation/UpdateTeamMemberRoles
  * @param {string} baseUrl - the base server URL
  * @param {string} teamId - The team ID
  * @param {string} userId - The user ID

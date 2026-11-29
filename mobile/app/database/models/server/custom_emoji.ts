@@ -10,7 +10,7 @@ import type CustomEmojiModelInterface from '@typings/database/models/servers/cus
 
 const {CUSTOM_EMOJI} = MM_TABLES.SERVER;
 
-/**  The CustomEmoji model describes all the custom emojis used in the Mattermost app */
+/**  The CustomEmoji model describes all the custom emojis used in the orlu app */
 export default class CustomEmojiModel extends Model implements CustomEmojiModelInterface {
     /** table (name) : CustomEmoji */
     static table = CUSTOM_EMOJI;

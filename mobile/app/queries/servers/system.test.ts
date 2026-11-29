@@ -444,12 +444,12 @@ describe('system query functions', () => {
 
     it('getConfig returns all config as object', async () => {
         await operator.handleConfigs({
-            configs: [{id: 'SiteName', value: 'MyMattermost'}, {id: 'Version', value: '7.0.0'}],
+            configs: [{id: 'SiteName', value: 'MyOrlu'}, {id: 'Version', value: '7.0.0'}],
             configsToDelete: [],
             prepareRecordsOnly: false,
         });
         const config = await getConfig(database);
-        expect(config.SiteName).toBe('MyMattermost');
+        expect(config.SiteName).toBe('MyOrlu');
         expect(config.Version).toBe('7.0.0');
     });
 

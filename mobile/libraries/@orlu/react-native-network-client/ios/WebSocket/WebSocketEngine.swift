@@ -58,7 +58,7 @@ class WebSocketEngine: SessionDelegate, Engine {
                 completion?()
             })
         default:
-            os_log("Mattermost: WebSocket write operation opcode %@ is not supported",
+            os_log("NetworkClient: WebSocket write operation opcode %@ is not supported",
                    log: .default,
                    type: .info,
                    opcode.rawValue
@@ -77,7 +77,7 @@ class WebSocketEngine: SessionDelegate, Engine {
                 case .data(let data):
                     self?.broadcast(event: .binary(data))
                 @unknown default:
-                    os_log("Mattermost: WebSocket read operation is not of type string or data",
+                    os_log("NetworkClient: WebSocket read operation is not of type string or data",
                            log: .default,
                            type: .info
                     )

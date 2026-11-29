@@ -3,7 +3,7 @@
 /* eslint-disable no-process-env -- CI utility script */
 
 /**
- * Post a Mobile E2E / CMT rollup to a Mattermost incoming webhook.
+ * Post a Mobile E2E / CMT rollup to a chat incoming webhook.
  *
  * Expected job names (gh_job_name / tsio-shard-name):
  *   PR/Main: detox-ios, detox-android, detox-ipad, maestro-ios-e2e, maestro-android-e2e
@@ -414,7 +414,7 @@ function formatMetaLine(compositeIdentity) {
     const parts = [];
 
     if (compositeIdentity.gh_pr_number) {
-        const repo = compositeIdentity.repository || 'mattermost/mattermost-mobile';
+        const repo = compositeIdentity.repository || 'builder-shin/orlu';
         parts.push(`**PR:** [#${compositeIdentity.gh_pr_number}](https://github.com/${repo}/pull/${compositeIdentity.gh_pr_number})`);
     }
     if (branch) {
@@ -658,15 +658,14 @@ async function fetchFailuresFromConsolidated(baseUrl, compositeIdentity, groupDe
  * @param {string} params.text
  * @param {string} [params.username]
  */
-async function postMattermostWebhook({core, webhookUrl, text, username = 'Mobile E2E'}) {
+async function postWebhook({core, webhookUrl, text, username = 'Mobile E2E'}) {
     if (!webhookUrl) {
-        core.info('MATTERMOST webhook URL not set — skipping E2E channel notify');
+        core.info('Webhook URL not set — skipping E2E channel notify');
         return;
     }
 
     const body = {
         username,
-        icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon.png',
         text,
     };
 
@@ -679,12 +678,12 @@ async function postMattermostWebhook({core, webhookUrl, text, username = 'Mobile
         },
         async (res) => {
             if (!res.ok) {
-                throw new Error(`Mattermost webhook failed: ${res.status} ${await res.text()}`);
+                throw new Error(`Webhook failed: ${res.status} ${await res.text()}`);
             }
             await res.text();
         },
     );
-    core.info('Posted E2E summary to Mattermost channel');
+    core.info('Posted E2E summary to chat channel');
 }
 
 /**
@@ -733,9 +732,9 @@ async function notifyCmtChannel({
             hasFailures,
         });
 
-        await postMattermostWebhook({core, webhookUrl: resolvedWebhook, text});
+        await postWebhook({core, webhookUrl: resolvedWebhook, text});
     } catch (error) {
-        core.warning(`E2E Mattermost notify failed: ${error.message}`);
+        core.warning(`E2E chat notify failed: ${error.message}`);
     }
 }
 
@@ -752,6 +751,6 @@ module.exports = {
     failuresFromConsolidated,
     fetchFailuresFromConsolidated,
     fetchPerJobCountsFromConsolidated,
-    postMattermostWebhook,
+    postWebhook,
     notifyCmtChannel,
 };

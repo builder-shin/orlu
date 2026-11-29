@@ -17,7 +17,7 @@ DEVICE_B_UDID="${DEVICE_B_UDID:?Error: DEVICE_B_UDID is required}"
 SITE_1_URL="${SITE_1_URL:?Error: SITE_1_URL is required}"
 MAESTRO_APP_ID="${MAESTRO_APP_ID:-com.orlu.rnbeta}"
 # Lowercase alphanumeric only: doubles as the channel display name AND URL name,
-# so Device B can query for it without predicting Mattermost's slug transformation.
+# so Device B can query for it without predicting orlu's slug transformation.
 SYNC_TOKEN="${SYNC_TOKEN:-$(LC_ALL=C tr -dc a-z0-9 </dev/urandom | head -c 8)}"
 if ! [[ "$SYNC_TOKEN" =~ ^[a-z0-9]+$ ]]; then
   echo "Error: SYNC_TOKEN must contain only lowercase letters and digits" >&2

@@ -358,7 +358,7 @@ lane :upload_file_to_s3 do |options|
     if options[:file]&.start_with?('Orlu-simulator-') && options[:file]&.end_with?('.app.zip')
       pretext = '#### New iOS build for VM/Simulator'
       msg = "Download link: #{links.first}"
-      send_message_to_mattermost({
+      send_message_to_webhook({
                                       :version_number => version_number,
                                       :build_number => build_number,
                                       :pretext => pretext,
@@ -382,17 +382,9 @@ lane :github do
     version = android_get_version_name(gradle_file: './android/app/build.gradle')
     build = android_get_version_code(gradle_file: './android/app/build.gradle')
     changelog = File.read("metadata/changelog")
-    android = [
-      "    * [Mattermost arm64-v8a](https://releases.mattermost.com/mattermost-mobile/#{version}/#{build}/Mattermost-arm64-v8a.apk)",
-      "    * [Mattermost armeabi-v7a](https://releases.mattermost.com/mattermost-mobile/#{version}/#{build}/Mattermost-armeabi-v7a.apk)",
-      "    * [Mattermost x86](https://releases.mattermost.com/mattermost-mobile/#{version}/#{build}/Mattermost-x86.apk)",
-      "    * [Mattermost x86_64](https://releases.mattermost.com/mattermost-mobile/#{version}/#{build}/Mattermost-x86_64.apk)",
-    ]
-    changelog.concat("* Android\n#{android.join("\n")}\n")
-    changelog.concat("* iOS\n    * [Mattermost](https://releases.mattermost.com/mattermost-mobile/#{version}/#{build}/Mattermost.ipa)")
 
     github_release = set_github_release(
-      repository_name: "mattermost/mattermost-mobile",
+      repository_name: ENV["GITHUB_REPOSITORY"] || "builder-shin/orlu",
       api_token: ENV["GITHUB_TOKEN"],
       name: "Mobile Version #{version}",
       tag_name: tag,
@@ -607,58 +599,6 @@ platform :ios do
 
     ########################
 
-    # Configure Intune
-    intune_enabled = ENV['INTUNE_ENABLED'] == 'true' || ENV['INTUNE_ENABLED'] == '1'
-    if intune_enabled
-      intune_client_id = ENV['INTUNE_CLIENT_ID']
-      intune_redirect_uri = "msauth.#{app_bundle_id}://auth"
-
-      update_info_plist(
-          xcodeproj: './ios/Orlu.xcodeproj',
-          plist_path: 'Orlu/Info.plist',
-          block: proc do |plist|
-            urlScheme = plist["CFBundleURLTypes"].find{|scheme| scheme["CFBundleURLName"] == "com.orlu"}
-            urlScheme[:CFBundleURLSchemes] = [
-              app_scheme,
-              app_auth_scheme,
-              "msauth.#{app_bundle_id}",
-              "#{app_scheme}-intunemam",
-              "#{app_auth_scheme}-intunemam", 
-              "msauth.com.microsoft.intunemam",
-              "msauth.com.microsoft.intunemam-intunemam"
-            ]
-
-            plist["IntuneMAMSettings"] = {
-              "AppGroupIdentifiers" => [ENV['IOS_APP_GROUP'] || 'group.com.orlu.rnbeta'],
-              "MAMTelemetryDisabled" => true,
-              "MultiIdentity" => true,
-              "ADALLogOverrideDisabled" => true,
-              "HooksAlwaysEnabled" => true,
-              "ADALClientId" => intune_client_id,
-              "ADALRedirectUri" => intune_redirect_uri,
-              "MaxFileProtectionLevel" => "NSFileProtectionCompleteUntilFirstUserAuthentication"
-            }
-
-            plist["LSApplicationQueriesSchemes"] = [
-              "scmx", "smsec", "microsoft-edge-http", "microsoft-edge-http-intunemam",
-              "lookoutwork-ase", "mvisionmobile", "skycure", "companyportal", "lacoonsecurity",
-              "intunemam-mtd", "msauthv2", "wandera", "betteractiveshield", "msauthv3",
-              "microsoft-edge-https", "microsoft-edge-https-intunemam"
-            ]
-          end
-      )
-
-      update_keychain_access_groups(
-          entitlements_file: './ios/Orlu/Orlu.entitlements',
-          identifiers: [
-            keychain_group,
-            "$(AppIdentifierPrefix)com.microsoft.intune.mam",
-            "$(AppIdentifierPrefix)com.microsoft.adalcache",
-            "$(AppIdentifierPrefix)#{app_bundle_id}.intunemam"
-          ],
-      )
-    end
-
     # Sync the provisioning profiles using match
     if ENV['SYNC_PROVISIONING_PROFILES'] == 'true'
       if !ENV['MATCH_PASSWORD'].nil? && !ENV['MATCH_PASSWORD'].empty?
@@ -724,7 +664,7 @@ platform :ios do
   error do |lane, exception|
     version = get_version_number(xcodeproj: './ios/Orlu.xcodeproj', target: 'Orlu')
     build_number = get_build_number(xcodeproj: './ios/Orlu.xcodeproj')
-    send_message_to_mattermost({
+    send_message_to_webhook({
                                    :version_number => version,
                                    :build_number => build_number,
                                    :pretext => '',
@@ -972,7 +912,7 @@ platform :android do
         gradle_file: './android/app/build.gradle'
     )
 
-   send_message_to_mattermost({
+   send_message_to_webhook({
                                   :version_number => version_number,
                                   :build_number => build_number,
                                   :pretext => '',
@@ -1076,9 +1016,9 @@ def save_json_as_file(json_path, json)
   end
 end
 
-def send_message_to_mattermost(options)
+def send_message_to_webhook(options)
   unless ENV['ORLU_WEBHOOK_URL'].nil? || ENV['ORLU_WEBHOOK_URL'].empty?
-    mattermost(
+    notify_webhook(
         pretext: options[:pretext],
         message: options[:msg],
         default_payloads: options[:default_payloads],
@@ -1160,7 +1100,7 @@ def submit_to_testflight(ipa_path)
   public_link = "https://#{ENV['AWS_BUCKET_DNS_NAME']}/#{s3_folder}/#{filename}"
 
 
-  # Send a build message to Mattermost
+  # Send a build message to the chat webhook
   pretext = '#### New iOS released ready to be published'
   msg = "Release has been cut and is on TestFlight ready to be published.\nDownload link: #{public_link}"
 
@@ -1169,7 +1109,7 @@ def submit_to_testflight(ipa_path)
     msg = "Sign up as a beta tester [here](https://testflight.apple.com/join/Q7Rx7K9P).\nDownload link: #{public_link}"
   end
 
-  send_message_to_mattermost({
+  send_message_to_webhook({
                                  :version_number => version_number,
                                  :build_number => build_number,
                                  :pretext => pretext,
@@ -1219,7 +1159,7 @@ def submit_to_google_play(file_path)
   public_path = "https://#{ENV['AWS_BUCKET_DNS_NAME']}/#{s3_folder}"
   links = (filenames.map { |f| "* #{public_path}/#{f}"}).join("\n")
 
-  # Send a build message to Mattermost
+  # Send a build message to the chat webhook
   pretext = '#### New Android released ready to be published'
   msg = "Release has been cut and is on the Beta track ready to be published.\nDownload links:\n#{links}"
 
@@ -1228,7 +1168,7 @@ def submit_to_google_play(file_path)
     msg = "Sign up as a beta tester [here](https://play.google.com/apps/testing/com.orlu.rnbeta).\nDownload links:\n#{links}"
   end
 
-  send_message_to_mattermost({
+  send_message_to_webhook({
                                  :version_number => version_number,
                                  :build_number => build_number,
                                  :pretext => pretext,
@@ -1249,11 +1189,11 @@ def qa_build_message(options)
     os_type = options[:os_type]
 
     if os_type == 'android'
-      msg = "QA build [#{abbreviated_commit_hash}](https://github.com/mattermost/mattermost-mobile/commit/#{abbreviated_commit_hash}) — [Android APK Link](#{install_url})"
-      mattermost(message: msg, username: 'Fastlane', icon_url: 'https://lh3.ggpht.com/XL0CrI8skkxnboGct-duyg-bZ_MxJDTrjczyjdU8OP2PM1dmj7SP4jL1K8JQeMIB3AM=w300')
+      msg = "QA build [#{abbreviated_commit_hash}](https://github.com/#{ENV['GITHUB_REPOSITORY'] || 'builder-shin/orlu'}/commit/#{abbreviated_commit_hash}) — [Android APK Link](#{install_url})"
+      notify_webhook(message: msg, username: 'Fastlane', icon_url: 'https://lh3.ggpht.com/XL0CrI8skkxnboGct-duyg-bZ_MxJDTrjczyjdU8OP2PM1dmj7SP4jL1K8JQeMIB3AM=w300')
     elsif os_type == 'ios'
-      msg = "QA build [#{abbreviated_commit_hash}](https://github.com/mattermost/mattermost-mobile/commit/#{abbreviated_commit_hash}) — [iOS pList Link](#{install_url})"
-      mattermost(message: msg, username: 'Fastlane', icon_url: 'https://support.apple.com/library/content/dam/edam/applecare/images/en_US/iOS/move-to-ios-icon.png')
+      msg = "QA build [#{abbreviated_commit_hash}](https://github.com/#{ENV['GITHUB_REPOSITORY'] || 'builder-shin/orlu'}/commit/#{abbreviated_commit_hash}) — [iOS pList Link](#{install_url})"
+      notify_webhook(message: msg, username: 'Fastlane', icon_url: 'https://support.apple.com/library/content/dam/edam/applecare/images/en_US/iOS/move-to-ios-icon.png')
     end
   else
     UI.success("PR Built for #{os_type}: #{install_url}")

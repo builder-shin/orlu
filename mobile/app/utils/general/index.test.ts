@@ -176,16 +176,16 @@ describe('getContrastingSimpleColor', () => {
 
     // Test for more realistic use cases
     it('should return appropriate contrast colors for common UI colors', () => {
-        // Mattermost denim blue
+        // Denim theme blue
         expect(getContrastingSimpleColor('#1e325c')).toBe('#FFFFFF');
 
-        // Mattermost Onyx grey
+        // Onyx theme grey
         expect(getContrastingSimpleColor('#202228')).toBe('#FFFFFF');
 
-        // Mattermost Indigo blue
+        // Indigo theme blue
         expect(getContrastingSimpleColor('#151e32')).toBe('#FFFFFF');
 
-        // Mattermost quartz white
+        // Quartz theme white
         expect(getContrastingSimpleColor('#f4f4f6')).toBe('#000000');
     });
 });

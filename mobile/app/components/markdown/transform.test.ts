@@ -3359,35 +3359,35 @@ describe('Components.Markdown.transform', () => {
         });
 
         describe('with server subpaths', () => {
-            const serverUrlWithSubpath = 'http://localhost:8066/mattermost';
+            const serverUrlWithSubpath = 'http://localhost:8066/orlu';
 
             it('should handle server URLs with subpaths', () => {
                 const result = parseCitationUrl(
-                    `http://localhost:8066/mattermost/team/pl/${validPostId1}?view=citation`,
+                    `http://localhost:8066/orlu/team/pl/${validPostId1}?view=citation`,
                     serverUrlWithSubpath,
                 );
                 expect(result).toEqual({
                     entityType: 'POST',
                     entityId: validPostId1,
-                    linkUrl: `http://localhost:8066/mattermost/team/pl/${validPostId1}?view=citation`,
+                    linkUrl: `http://localhost:8066/orlu/team/pl/${validPostId1}?view=citation`,
                 });
             });
 
             it('should handle channel URLs with subpaths', () => {
                 const result = parseCitationUrl(
-                    'http://localhost:8066/mattermost/team/channels/general?view=citation',
+                    'http://localhost:8066/orlu/team/channels/general?view=citation',
                     serverUrlWithSubpath,
                 );
                 expect(result).toEqual({
                     entityType: 'CHANNEL',
                     entityId: 'general',
-                    linkUrl: 'http://localhost:8066/mattermost/team/channels/general?view=citation',
+                    linkUrl: 'http://localhost:8066/orlu/team/channels/general?view=citation',
                 });
             });
 
             it('should return null for team-only URLs with subpaths (not a supported citation entity)', () => {
                 const result = parseCitationUrl(
-                    'http://localhost:8066/mattermost/myteam?view=citation',
+                    'http://localhost:8066/orlu/myteam?view=citation',
                     serverUrlWithSubpath,
                 );
                 expect(result).toBeNull();
@@ -3408,7 +3408,7 @@ describe('Components.Markdown.transform', () => {
             const serverUrl = 'http://localhost:8066';
 
             it('should reject external URLs that mimic internal link structure', () => {
-                // External server with same path structure as a Mattermost permalink
+                // External server with same path structure as an orlu permalink
                 const result = parseCitationUrl(
                     `http://evil-site.com/team/pl/${validPostId1}?view=citation`,
                     serverUrl,
@@ -3428,7 +3428,7 @@ describe('Components.Markdown.transform', () => {
             it('should reject URLs with matching path but different protocol handling', () => {
                 // Same structure but on a different server entirely
                 const result = parseCitationUrl(
-                    'http://mattermost-lookalike.com/team/channels/general?view=citation',
+                    'http://orlu-lookalike.com/team/channels/general?view=citation',
                     serverUrl,
                 );
                 expect(result).toBeNull();

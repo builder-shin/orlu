@@ -4,8 +4,8 @@
 
 // Posts one GitHub commit status from a TSIO report group (poll + display URL).
 
-const PRODUCTION_URL = 'https://test-io.test.mattermost.com';
-const STAGING_URL = 'https://staging-test-io.test.mattermost.com';
+const PRODUCTION_URL = 'https://test-io.test.orlu.com';
+const STAGING_URL = 'https://staging-test-io.test.orlu.com';
 const OVERRIDE_LABEL = 'E2E/Override';
 const TERMINAL_STATUSES = ['completed', 'incomplete'];
 const DEFAULT_POLL_ATTEMPTS = 12;
@@ -205,7 +205,7 @@ async function reportTsioStatus(options) {
         failOnTestFailures = true,
         pollAttempts = DEFAULT_POLL_ATTEMPTS,
         useStaging = false,
-        audience = 'mattermost-test-system-io',
+        audience = 'orlu-test-system-io',
         baseUrl: baseUrlOverride,
 
         // Per-job finalize leaves this false so N platform legs do not spam the channel.
@@ -367,7 +367,7 @@ async function reportTsioStatus(options) {
             }
         }
     } catch (error) {
-        console.warn(`E2E Mattermost notify setup failed: ${error.message}`);
+        console.warn(`E2E chat notify setup failed: ${error.message}`);
     }
 
     // Under override the commit status is green; failing the step too would only
@@ -387,40 +387,40 @@ function selfTest() {
     };
 
     const url = buildDisplayReportUrl(PRODUCTION_URL, {
-        repository: 'mattermost/mattermost-mobile',
+        repository: 'builder-shin/orlu',
         commit_sha: 'abc1234deadbeef',
         branch: 'feature-branch',
         name: 'mobile-pr',
         run_group: 'mobile-pr',
     });
-    assert(url === 'https://test-io.test.mattermost.com/reports/mattermost-mobile/feature-branch/abc1234/mobile-pr', `display URL: ${url}`);
+    assert(url === 'https://test-io.test.orlu.com/reports/orlu/feature-branch/abc1234/mobile-pr', `display URL: ${url}`);
 
     const urlSlashBranch = buildDisplayReportUrl(PRODUCTION_URL, {
-        repository: 'mattermost/mattermost-mobile',
+        repository: 'builder-shin/orlu',
         commit_sha: 'abc1234deadbeef',
         branch: 'feat/tsio-mobile-reporting',
         name: 'mobile-pr',
         run_group: 'mobile-pr',
     });
-    assert(urlSlashBranch === 'https://test-io.test.mattermost.com/reports/mattermost-mobile/feat~tsio-mobile-reporting/abc1234/mobile-pr', `slash branch URL: ${urlSlashBranch}`);
+    assert(urlSlashBranch === 'https://test-io.test.orlu.com/reports/orlu/feat~tsio-mobile-reporting/abc1234/mobile-pr', `slash branch URL: ${urlSlashBranch}`);
 
     const urlMain = buildDisplayReportUrl(PRODUCTION_URL, {
-        repository: 'mattermost/mattermost-mobile',
+        repository: 'builder-shin/orlu',
         commit_sha: 'def5678',
         branch: 'refs/heads/main',
         name: 'mobile-main',
         run_group: 'mobile-main',
     });
-    assert(urlMain === 'https://test-io.test.mattermost.com/reports/mattermost-mobile/main/def5678/mobile-main', `main URL: ${urlMain}`);
+    assert(urlMain === 'https://test-io.test.orlu.com/reports/orlu/main/def5678/mobile-main', `main URL: ${urlMain}`);
 
     const cmtUrl = buildDisplayReportUrl(PRODUCTION_URL, {
-        repository: 'mattermost/mattermost-mobile',
+        repository: 'builder-shin/orlu',
         commit_sha: '111aaaa',
         branch: 'release-2.40',
         name: 'mobile-release',
         run_group: 'mobile-release',
     });
-    assert(cmtUrl === 'https://test-io.test.mattermost.com/reports/mattermost-mobile/release-2.40/111aaaa/mobile-release', `cmt URL: ${cmtUrl}`);
+    assert(cmtUrl === 'https://test-io.test.orlu.com/reports/orlu/release-2.40/111aaaa/mobile-release', `cmt URL: ${cmtUrl}`);
 
     let r = decideStatus({status: 'completed', test_stats: {passed: 10, failed: 0, skipped: 1}}, true);
     assert(r.state === 'success', 'clean run -> success');
@@ -431,7 +431,7 @@ function selfTest() {
     r = decideStatus({status: 'in_progress', test_stats: {passed: 3, failed: 0}}, true);
     assert(r.timed_out === true && r.state === 'success', 'timeout fail-open upstream ok');
 
-    const display = 'https://test-io.test.mattermost.com/reports/mattermost-mobile/main/abc1234/mobile-pr';
+    const display = 'https://test-io.test.orlu.com/reports/orlu/main/abc1234/mobile-pr';
     const actions = 'https://github.com/o/r/actions/runs/99';
     assert(
         decideTargetUrl('success', true, display, 'gid-1', actions, {failed: 0, reportStatus: 'completed'}) ===
@@ -505,7 +505,7 @@ async function main() {
             failOnTestFailures,
             pollAttempts,
             useStaging: args['use-staging'] === 'true',
-            audience: args.audience || 'mattermost-test-system-io',
+            audience: args.audience || 'orlu-test-system-io',
             baseUrl: args['base-url'],
             channelNotify: args['channel-notify'] === 'true',
         });

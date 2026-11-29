@@ -150,7 +150,7 @@ export async function fetchChannelMemberships(serverUrl: string, channelId: stri
     const {users = []} = await fetchProfilesInChannel(serverUrl, channelId, undefined, options, fetchOnly);
     const userIds = users.map((u) => u.id);
 
-    // MM-49896 https://mattermost.atlassian.net/browse/MM-49896
+    // MM-49896 MM-49896
     // We are not sure the getChannelMembers API returns the same members
     // from getProfilesInChannel.  This guarantees a 1:1 match of the
     // user IDs
@@ -1505,7 +1505,7 @@ export const handleKickFromChannel = async (serverUrl: string, channelId: string
                 } else {
                     await setCurrentTeamAndChannelId(operator, teamId, channelId);
                 }
-            } // TODO else jump to "join a channel" screen https://mattermost.atlassian.net/browse/MM-41051
+            } // TODO else jump to "join a channel" screen MM-41051
         } else {
             await setCurrentChannelId(operator, '');
         }

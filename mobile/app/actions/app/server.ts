@@ -33,7 +33,6 @@ export async function switchToServer(serverUrl: string, callback?: () => void) {
             DatabaseManager.setActiveServerDatabase(server.url, {
                 skipJailbreakCheck: true,
                 skipBiometricCheck: true,
-                skipMAMEnrollmentCheck: false,
                 forceSwitch: false,
             });
             WebsocketManager.initializeClient(server.url, 'Server Switch');

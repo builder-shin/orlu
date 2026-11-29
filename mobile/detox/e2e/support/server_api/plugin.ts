@@ -15,7 +15,6 @@ import {apiUploadFile, getResponseFromError} from './common';
 
 // ****************************************************************
 // Plugins
-// https://api.orlu.com/#tag/plugins
 //
 // Exported API function should have the following:
 // - documented using JSDoc
@@ -95,7 +94,6 @@ export const apiDisableNonPrepackagedPlugins = async (baseUrl: string): Promise<
 
 /**
  * Disable plugin.
- * See https://api.orlu.com/#operation/DisablePlugin
  * @param {string} baseUrl - the base server URL
  * @param {string} pluginId - the plugin ID
  * @return {Object} returns response on success or {error, status} on error
@@ -110,7 +108,6 @@ export const apiDisablePluginById = async (baseUrl: string, pluginId: string): P
 
 /**
  * Enable plugin.
- * See https://api.orlu.com/#operation/EnablePlugin
  * @param {string} baseUrl - the base server URL
  * @param {string} pluginId - the plugin ID
  * @return {Object} returns response on success or {error, status} on error
@@ -125,7 +122,6 @@ export const apiEnablePluginById = async (baseUrl: string, pluginId: string): Pr
 
 /**
  * Get plugins.
- * See https://api.orlu.com/#operation/GetPlugins
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns {plugins} on success or {error, status} on error
  */
@@ -141,7 +137,6 @@ export const apiGetAllPlugins = async (baseUrl: string): Promise<any> => {
 
 /**
  * Install plugin from URL.
- * See https://api.orlu.com/#operation/InstallPluginFromUrl
  * @param {string} baseUrl - the base server URL
  * @param {string} pluginDownloadUrl - URL used to download the plugin
  * @param {string} force - Set to 'true' to overwrite a previously installed plugin with the same ID, if any
@@ -159,7 +154,6 @@ export const apiInstallPluginFromUrl = async (baseUrl: string, pluginDownloadUrl
 
 /**
  * Remove plugin.
- * See https://api.orlu.com/#operation/RemovePlugin
  * @param {string} baseUrl - the base server URL
  * @param {string} pluginId - the plugin ID
  * @return {Object} returns response on success or {error, status} on error
@@ -174,7 +168,6 @@ export const apiRemovePluginById = async (baseUrl: string, pluginId: string): Pr
 
 /**
  * Upload plugin.
- * See https://api.orlu.com/#operation/UploadPlugin
  * @param {string} baseUrl - the base server URL
  * @param {string} filename - the filename of plugin to be uploaded
  * @param {boolean} force - overwrite an existing plugin install
@@ -302,7 +295,6 @@ export const apiUploadAndEnablePlugin = async (options: {
 
 /**
  * Install a plugin from the Marketplace.
- * See https://api.orlu.com/#operation/InstallMarketplacePlugin
  * @param {string} baseUrl - the base server URL
  * @param {string} pluginId - the plugin ID to install from Marketplace
  * @return {Object} returns {plugin} on success or {error, status} on error

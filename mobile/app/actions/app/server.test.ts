@@ -81,7 +81,6 @@ describe('switchToServer', () => {
         const options = {
             skipJailbreakCheck: true,
             skipBiometricCheck: true,
-            skipMAMEnrollmentCheck: false,
             forceSwitch: false,
         };
 

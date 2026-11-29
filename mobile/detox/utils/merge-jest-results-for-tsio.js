@@ -7,7 +7,7 @@
  * expects (`testFilePath` + nested `testResults`), not Jest CLI's
  * (`name` + `assertionResults`).
  *
- * See mattermost-test-system-io extractDetox().
+ * See the test-system-io extractDetox().
  */
 
 const fs = require('fs');

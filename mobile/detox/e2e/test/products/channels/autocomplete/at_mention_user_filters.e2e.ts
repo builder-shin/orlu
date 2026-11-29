@@ -95,7 +95,7 @@ describe('Autocomplete - At-Mention User Filters', () => {
         const nickname = `nick${nicknameId}`;
         const {user: nicknameUser} = await User.apiCreateUser(siteOneUrl, {
             user: {
-                email: `nickuser${nicknameId}@sample.mattermost.com`,
+                email: `nickuser${nicknameId}@sample.example.com`,
                 username: `nickuser${nicknameId}`,
                 password: `P${nicknameId}!Test1234`,
                 first_name: `FN${nicknameId}`,

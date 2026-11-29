@@ -12,7 +12,7 @@ import type {Query, Relation, Model} from '@nozbe/watermelondb';
 import type {Associations} from '@nozbe/watermelondb/Model';
 
 /**
- * The Post model is the building block of communication in the Mattermost app.
+ * The Post model is the building block of communication in the orlu app.
  */
 declare class PostModel extends Model {
     /** table (name) : Post */
@@ -43,7 +43,7 @@ declare class PostModel extends Model {
     message: string;
 
     /** messageSource : will contain the message as submitted by the user if Message has been modified
-	by Mattermost for presentation (e.g if an image proxy is being used). It should be used to
+	by the server for presentation (e.g if an image proxy is being used). It should be used to
 	populate edit boxes if present. */
     messageSource: string;
 

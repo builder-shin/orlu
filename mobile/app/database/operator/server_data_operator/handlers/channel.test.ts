@@ -37,7 +37,7 @@ describe('*** Operator: Channel Handlers tests ***', () => {
                 display_name: '',
                 extra_update_at: 0,
                 group_constrained: null,
-                header: '(https://mattermost',
+                header: '(https://example',
                 id: 'kjlw9j1ttnxwig7tnqgebg7dtipno',
                 last_post_at: 1617311494451,
                 name: 'gh781zkzkhh357b4bejephjz5u8daw__9ciscaqbrpd6d8s68k76xb9bte',

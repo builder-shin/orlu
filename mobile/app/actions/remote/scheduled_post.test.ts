@@ -25,7 +25,7 @@ jest.mock('@actions/remote/session', () => ({
 const serverUrl = 'baseHandler.test.com';
 let operator: ServerDataOperator;
 
-const user1 = {id: 'userid1', username: 'user1', email: 'user1@mattermost.com', roles: ''} as UserProfile;
+const user1 = {id: 'userid1', username: 'user1', email: 'user1@example.com', roles: ''} as UserProfile;
 const scheduledPost: ScheduledPost = {
     id: 'scheduledPostId1',
     root_id: '',

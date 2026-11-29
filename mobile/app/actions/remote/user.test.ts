@@ -55,12 +55,12 @@ const team: Team = {
     name: 'team1',
 } as Team;
 
-const user1 = {id: 'userid1', username: 'user1', email: 'user1@mattermost.com', roles: ''} as UserProfile;
-const user2 = {id: 'userid2', username: 'user2', email: 'user2@mattermost.com', roles: ''} as UserProfile;
+const user1 = {id: 'userid1', username: 'user1', email: 'user1@example.com', roles: ''} as UserProfile;
+const user2 = {id: 'userid2', username: 'user2', email: 'user2@example.com', roles: ''} as UserProfile;
 
 const mockClient = {
     getRequestHeaders: jest.fn(() => ({})),
-    getMe: jest.fn(() => ({id: 'userid1', username: 'user1', email: 'user1@mattermost.com', roles: ''})),
+    getMe: jest.fn(() => ({id: 'userid1', username: 'user1', email: 'user1@example.com', roles: ''})),
     getStatus: jest.fn((id: string) => ({user_id: id === 'me' ? 'userid1' : id, status: 'online'})),
     getProfilesInChannel: jest.fn(() => ([user1, user2])),
     getProfilesInGroupChannels: jest.fn((ids: string[]) => {

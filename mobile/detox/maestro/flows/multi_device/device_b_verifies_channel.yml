@@ -26,7 +26,7 @@ appId: ${MAESTRO_APP_ID}
 # # Log in as the shared test user
 - runFlow: ../../subflows/auth/login.yml
 
-# # Poll the Mattermost API until the channel created by Device A appears.
+# # Poll the orlu API until the channel created by Device A appears.
 # This ensures Device B does not assert before the channel is synced.
 - runScript: ../../fixtures/poll_for_channel.ts
 

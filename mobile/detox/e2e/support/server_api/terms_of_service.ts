@@ -7,12 +7,10 @@ import System from './system';
 
 // ****************************************************************
 // Terms of Service
-// See https://api.orlu.com/#tag/terms-of-service
 // ****************************************************************
 
 /**
  * Create custom terms of service.
- * See https://api.orlu.com/#operation/CreateTermsOfService
  * @param {string} baseUrl - the base server URL
  * @param {string} text - markdown/plain terms body
  * @return {Object} returns {terms} on success or {error, status} on error

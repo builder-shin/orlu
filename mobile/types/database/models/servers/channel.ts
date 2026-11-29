@@ -15,7 +15,7 @@ import type {Query, Relation, Model} from '@nozbe/watermelondb';
 import type {Associations} from '@nozbe/watermelondb/Model';
 
 /**
- * The Channel model represents a channel in the Mattermost app.
+ * The Channel model represents a channel in the orlu app.
  */
 declare class ChannelModel extends Model {
     /** table (name) : Channel */

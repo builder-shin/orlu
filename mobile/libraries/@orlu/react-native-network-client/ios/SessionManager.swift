@@ -29,7 +29,7 @@ public class SessionManager: NSObject {
                     } else {
                         certificates[certDomain] = [certificate]
                     }
-                    os_log("Mattermost: loaded certificate %{public}@ for domain %{public}@",
+                    os_log("NetworkClient: loaded certificate %{public}@ for domain %{public}@",
                            log: .default,
                            type: .info,
                            cert.lastPathComponent, certDomain
@@ -52,7 +52,7 @@ public class SessionManager: NSObject {
             return ServerTrustManager(allHostsMustBeEvaluated: true, evaluators: evaluators)
         } catch {
             os_log(
-                "Mattermost: Error loading pinned certificates -- %{public}@",
+                "NetworkClient: Error loading pinned certificates -- %{public}@",
                 log: .default,
                 type: .error,
                 String(describing: error)

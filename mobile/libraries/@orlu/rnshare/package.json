@@ -1,7 +1,7 @@
 {
   "name": "@orlu/rnshare",
   "version": "0.0.0",
-  "description": "Mattermost Share extension for android",
+  "description": "orlu Share extension for android",
   "main": "src/index",
   "codegenConfig": {
     "name": "OrluShareSpec",

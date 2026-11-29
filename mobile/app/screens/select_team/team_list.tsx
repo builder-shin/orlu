@@ -61,7 +61,7 @@ function TeamList({
                 <Text style={styles.title}>{intl.formatMessage({id: 'select_team.title', defaultMessage: 'Select a team'})}</Text>
                 <Text style={styles.description}>{intl.formatMessage({id: 'select_team.description', defaultMessage: 'You are not yet a member of any teams. Select one below to get started.'})}</Text>
             </View>
-            {/* {canCreateTeam && ( // TODO https://mattermost.atlassian.net/browse/MM-43622
+            {/* {canCreateTeam && ( // TODO MM-43622
                 <>
                     <AddTeamItem/>
                     <View style={styles.separator}/>

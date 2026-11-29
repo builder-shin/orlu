@@ -24,7 +24,7 @@ const LOGIN_RETRY_DELAY_MS = 15000;
 
 /** Keep CI logs readable when the cloud portal returns HTML instead of JSON. */
 function summarizeBody(body: string): string {
-    if (/cloud\/inactive/i.test(body) || /Mattermost captcha challenge/i.test(body)) {
+    if (/cloud\/inactive/i.test(body) || /captcha challenge/i.test(body)) {
         return '(HTML from inactive/captcha portal — test server is not serving the API)';
     }
     if (/<!DOCTYPE|<html/i.test(body)) {
@@ -245,8 +245,8 @@ async function ensureEnterpriseLicense(adminToken: string): Promise<void> {
             terms_accepted: true,
             receive_emails_accepted: true,
             contact_name: 'E2E Test',
-            contact_email: 'admin@example.mattermost.com',
-            company_name: 'Mattermost E2E',
+            contact_email: 'admin@orlu.example.com',
+            company_name: 'Orlu E2E',
             company_country: 'US',
             company_size: 'ONE_TO_50',
         }, adminToken);

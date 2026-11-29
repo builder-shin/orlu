@@ -110,7 +110,7 @@ describe('Channels - Channel Bookmarks Permissions', () => {
         // Create while the regular user's WebSocket is connected. Creating this in
         // beforeAll lost the event when logout destroyed the first user's database.
         const {bookmark, error} = await ChannelBookmark.apiCreateChannelBookmarkLink(
-            siteOneUrl, channelT5615.id, 'Permission Test Bookmark', 'https://orlu.com',
+            siteOneUrl, channelT5615.id, 'Permission Test Bookmark', 'https://example.com',
         );
         if (error || !bookmark?.id) {
             throw new Error(`[MM-T5615_1] Failed to create permission bookmark: ${JSON.stringify(error)}`);
@@ -173,7 +173,7 @@ describe('Channels - Channel Bookmarks Permissions', () => {
         // Create while the admin user's WebSocket is connected so channel info has
         // both the new channel and bookmark before archiving.
         const {bookmark, error} = await ChannelBookmark.apiCreateChannelBookmarkLink(
-            siteOneUrl, channelT5725.id, 'Archive Test Bookmark', 'https://orlu.com',
+            siteOneUrl, channelT5725.id, 'Archive Test Bookmark', 'https://example.com',
         );
         if (error || !bookmark?.id) {
             throw new Error(`[MM-T5725_1] Failed to create archive bookmark: ${JSON.stringify(error)}`);

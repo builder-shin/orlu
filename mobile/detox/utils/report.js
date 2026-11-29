@@ -318,12 +318,9 @@ function generateTestReport(summary, isUploadedToS3, reportLink, environment, te
 
         return {
             username: 'Mobile Detox Test',
-            icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
             attachments: [{
                 color: testResult.color,
                 author_name: 'Mobile End-to-end Testing',
-                author_icon: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
-                author_link: 'https://www.mattermost.com',
                 title,
                 fields: [
                     {
@@ -355,12 +352,9 @@ function generateTestReport(summary, isUploadedToS3, reportLink, environment, te
 
     return {
         username: 'Mobile Detox Test',
-        icon_url: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
         attachments: [{
             color: testResult.color,
             author_name: 'Mobile End-to-end Testing',
-            author_icon: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
-            author_link: 'https://www.mattermost.com/',
             title,
             text: `${quickSummary} | ${(stats.duration / (60 * 1000)).toFixed(4)} mins ${testCycleLink}\n${envValue}`,
         }],
@@ -383,9 +377,6 @@ function generateTitle() {
 
     const platform = IOS === 'true' ? 'iOS' : 'Android';
     const lane = `${platform} Build`;
-    const appExtension = IOS === 'true' ? 'ipa' : 'apk';
-    const appFileName = `Mattermost_Beta.${appExtension}`;
-    const appBuildType = 'mattermost-mobile-beta';
     const s3Folder = `${platform.toLocaleLowerCase()}/${REPORT_PATH}`;
     const appFilePath = IOS === 'true' ? 'Orlu-simulator-x86_64.app.zip' : 'android/app/build/outputs/apk/release/app-release.apk';
     let buildLink = '';
@@ -399,7 +390,7 @@ function generateTitle() {
             break;
         case 'RELEASE':
             if (RELEASE_VERSION && RELEASE_BUILD_NUMBER) {
-                buildLink = ` with [${RELEASE_VERSION}:${RELEASE_BUILD_NUMBER}](https://releases.mattermost.com/${appBuildType}/${RELEASE_VERSION}/${RELEASE_BUILD_NUMBER}/${appFileName})`;
+                buildLink = ` with ${RELEASE_VERSION}:${RELEASE_BUILD_NUMBER}`;
             }
 
             if (RELEASE_DATE) {

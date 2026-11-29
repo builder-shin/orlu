@@ -94,7 +94,7 @@ describe('Server Utils', () => {
             const theme = Preferences.THEMES.denim;
             const serverUrl = 'https://server.com';
             const displayName = 'Server';
-            const deepLinkProps = {type: 'channel', url: 'https://mattermost.com'} as DeepLinkWithData;
+            const deepLinkProps = {type: 'channel', url: 'https://example.com'} as DeepLinkWithData;
 
             await addNewServer(theme, serverUrl, displayName, deepLinkProps);
 

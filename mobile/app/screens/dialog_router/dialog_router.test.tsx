@@ -44,7 +44,7 @@ function renderWithIntl(ui: React.ReactElement) {
 }
 
 describe('DialogRouter', () => {
-    const mockServerUrl = 'https://test.mattermost.com';
+    const mockServerUrl = 'https://test.example.com';
     const mockConfig: InteractiveDialogConfig = {
         app_id: 'test-app',
         dialog: {

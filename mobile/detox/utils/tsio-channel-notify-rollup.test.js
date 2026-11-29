@@ -13,10 +13,10 @@ const {
     collectFailures,
 } = require('./tsio-channel-notify-rollup');
 
-const BASE_URL = 'https://test-io.test.mattermost.com';
+const BASE_URL = 'https://test-io.test.orlu.com';
 
 const identityFor = (job) => ({
-    repository: 'mattermost/mattermost-mobile',
+    repository: 'builder-shin/orlu',
     branch: 'refs/heads/main',
     commit_sha: 'a1b2c3d4e5f6',
     gh_run_id: '30424009936',

@@ -462,7 +462,7 @@ jobs:
           # and handleReport() emailed instead of opening the browser.
           echo "==> Patching SupportSettings.ReportAProblemType=link on ${SITE_1_URL}"
           bash detox/maestro/scripts/apply_client_config_value.sh \
-            "${SITE_1_URL}" "$ADMIN_TOKEN" '{"SupportSettings":{"ReportAProblemType":"link","ReportAProblemLink":"https://orlu.com/pl/report_a_problem_licensed"}}' \
+            "${SITE_1_URL}" "$ADMIN_TOKEN" '{"SupportSettings":{"ReportAProblemType":"link","ReportAProblemLink":"https://example.com/pl/report_a_problem_licensed"}}' \
             ReportAProblemType link || {
               rc=$?
               # 3 = this installation forbids the write (run 34452126763 proved it is set by an
@@ -1172,7 +1172,7 @@ jobs:
           # and handleReport() emailed instead of opening the browser.
           echo "==> Patching SupportSettings.ReportAProblemType=link on ${SITE_1_URL}"
           bash detox/maestro/scripts/apply_client_config_value.sh \
-            "${SITE_1_URL}" "$ADMIN_TOKEN" '{"SupportSettings":{"ReportAProblemType":"link","ReportAProblemLink":"https://orlu.com/pl/report_a_problem_licensed"}}' \
+            "${SITE_1_URL}" "$ADMIN_TOKEN" '{"SupportSettings":{"ReportAProblemType":"link","ReportAProblemLink":"https://example.com/pl/report_a_problem_licensed"}}' \
             ReportAProblemType link || {
               rc=$?
               # 3 = this installation forbids the write (run 34452126763 proved it is set by an

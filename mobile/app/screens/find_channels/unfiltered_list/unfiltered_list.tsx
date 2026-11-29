@@ -90,7 +90,7 @@ const UnfilteredList = ({close, keyboardHeight, recentChannels, showTeamName, te
     return (
         <Animated.View
             entering={FadeInDown.duration(200)}
-            exiting={Platform.select({ios: FadeOutUp.duration(100)}) /* https://mattermost.atlassian.net/browse/MM-63814?focusedCommentId=178584 */}
+            exiting={Platform.select({ios: FadeOutUp.duration(100)}) /* MM-63814 */}
             style={[style.flex, sectionListStyle]}
         >
             <SectionList

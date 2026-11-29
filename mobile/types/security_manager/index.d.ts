@@ -4,6 +4,5 @@
 interface ActiveServerOptions {
     skipJailbreakCheck?: boolean;
     skipBiometricCheck?: boolean;
-    skipMAMEnrollmentCheck?: boolean;
     forceSwitch?: boolean;
 }

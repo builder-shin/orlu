@@ -1,4 +1,4 @@
-# Sub-flow (iOS only): connect to the Mattermost server from the server form.
+# Sub-flow (iOS only): connect to the orlu server from the server form.
 # Called by login.yml when the server form is visible on iOS. Android keeps
 # connect_server.yml unchanged — it connects cleanly (9/9 flows, CI 30466684108) and is
 # deliberately left untouched.

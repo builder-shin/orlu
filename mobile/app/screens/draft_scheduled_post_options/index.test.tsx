@@ -68,7 +68,7 @@ describe('DraftScheduledPostOptions', () => {
     });
 
     afterAll(async () => {
-        await DatabaseManager.destroyServerDatabase('https://appv1.mattermost.com');
+        await DatabaseManager.destroyServerDatabase('https://appv1.example.com');
     });
 
     it('renders draft options correctly', () => {

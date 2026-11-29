@@ -98,10 +98,6 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Changing this switches the iOS build path. Bump CACHE_VERSION in
-  # .github/actions/compute-e2e-build-fingerprint/action.yml or cached
-  # binaries built under the previous INTUNE setting will be served.
-  INTUNE_ENABLED: 'false'
   DETOX_AWS_S3_BUCKET: "orlu-detox-report"
 
 jobs:
@@ -476,9 +472,6 @@ jobs:
       - name: Prepare iOS Build
         if: env.SKIP_BUILD != 'true'
         uses: ./.github/actions/prepare-ios-build
-        with:
-          intune-enabled: ${{ env.INTUNE_ENABLED }}
-          intune-ssh-private-key: ${{ secrets.MM_MOBILE_INTUNE_DEPLOY_KEY }}
 
       - name: Set .env with RUNNING_E2E=true
         if: env.SKIP_BUILD != 'true'

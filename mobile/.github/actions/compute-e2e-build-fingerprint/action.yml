@@ -21,7 +21,6 @@ runs:
         # Manual escape hatch for build inputs that are NOT in the git tree and so
         # cannot be fingerprinted from it. BUMP THIS when any of these change:
         #   - the build runner image / label (macos-26, ubuntu-latest-8-cores) or Xcode
-        #   - INTUNE_ENABLED in e2e-detox-pr.yml (switches the whole iOS build path)
         #   - the build commands inside e2e-detox-pr.yml itself
         # Mirror comments live next to those knobs in e2e-detox-pr.yml.
         # Bumping invalidates every cached binary, so the next run of each platform
@@ -40,7 +39,7 @@ runs:
         # so including it would invalidate every cache entry on unrelated edits.
         # Changes to what the build actually does land in the actions/fastlane
         # paths in paths.json — bump CACHE_VERSION when the workflow's build
-        # commands or runner/INTUNE knobs change.
+        # commands or runner knobs change.
         set -eu
         PATHS_JSON="${GITHUB_ACTION_PATH}/paths.json"
         PATHS_JS="${GITHUB_ACTION_PATH}/paths.js"

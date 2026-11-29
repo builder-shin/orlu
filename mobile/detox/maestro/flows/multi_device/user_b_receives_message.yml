@@ -25,7 +25,7 @@ appId: ${MAESTRO_APP_ID}
 - runFlow: ../../subflows/auth/login.yml
 - runFlow: ../../subflows/navigation/navigate_to_channel.yml
 
-# # Poll the Mattermost API until the message from Device A appears
+# # Poll the orlu API until the message from Device A appears
 # This ensures Device B does not assert before the message is delivered
 - runScript: ../../fixtures/poll_for_message.ts
 

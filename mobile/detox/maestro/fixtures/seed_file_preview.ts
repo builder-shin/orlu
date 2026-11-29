@@ -19,7 +19,7 @@ const ADMIN_PASSWORD = required('ADMIN_PASSWORD');
 const DETOX_FIXTURES = path.join(__dirname, '../../e2e/support/fixtures');
 
 // Minimal valid MP4: ftyp box (24 bytes) + free box (8 bytes).
-// The 'ftyp isom' magic causes Mattermost server to return video/mp4 MIME type.
+// The 'ftyp isom' magic causes orlu server to return video/mp4 MIME type.
 function createMp4Stub(): Buffer {
     return concatBuffers([
         Buffer.from([0x00, 0x00, 0x00, 0x18]), // ftyp box size = 24
@@ -34,7 +34,7 @@ function createMp4Stub(): Buffer {
 }
 
 // Minimal valid ZIP: end-of-central-directory record (22 bytes).
-// PK\x05\x06 magic → Mattermost returns application/zip MIME type.
+// PK\x05\x06 magic → orlu returns application/zip MIME type.
 // application/zip is NOT in SUPPORTED_DOCS_FORMAT so the app renders a generic file card.
 function createZipStub(): Buffer {
     return concatBuffers([
@@ -51,7 +51,7 @@ interface Fixture {
     description: string;
 }
 
-// Files to upload — one per rendering category in the Mattermost mobile app.
+// Files to upload — one per rendering category in the orlu mobile app.
 const FIXTURES: Fixture[] = [
     {
         key: 'IMAGE',

@@ -1,5 +1,5 @@
 {
-  "name": "Mattermost Mobile PR babysitter",
+  "name": "Orlu Mobile PR babysitter",
   "user": "ubuntu",
   "build": {
     "dockerfile": "Dockerfile"

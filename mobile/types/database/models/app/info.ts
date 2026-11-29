@@ -5,7 +5,7 @@ import type {Model} from '@nozbe/watermelondb';
 
 /**
  * The App model will hold information - such as the version number, build number and creation date -
- * for the Mattermost mobile app.
+ * for the orlu mobile app.
  */
 declare class InfoModel extends Model {
     /** table (name) : app */

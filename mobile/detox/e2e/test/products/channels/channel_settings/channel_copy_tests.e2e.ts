@@ -122,7 +122,7 @@ describe('Channel Settings - Copy Tests', () => {
     });
 
     it('MM-T869_1 - should show Copy URL option when long-pressing a URL in the channel header', async () => {
-        const headerUrl = 'https://mattermost.com';
+        const headerUrl = 'https://example.com';
         const {channel: channelWithHeaderUrl} = await Channel.apiCreateChannel(siteOneUrl, {
             teamId: testTeam.id,
             type: 'O',

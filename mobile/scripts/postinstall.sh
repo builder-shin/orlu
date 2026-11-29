@@ -2,13 +2,8 @@
 set -euo pipefail
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
-  if [ "${INTUNE_ENABLED:-}" = "1" ]; then
-    echo "🔐 INTUNE_ENABLED detected"
-    npm run intune:init
-  else
-    echo "Getting Cocoapods dependencies"
-    npm run pod-install
-  fi
+  echo "Getting Cocoapods dependencies"
+  npm run pod-install
 fi
 
 COMPASS_ICONS="node_modules/@orlu/compass-icons/font/compass-icons.ttf"

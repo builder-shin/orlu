@@ -32,7 +32,7 @@ describe('*** CHANNEL Prepare Records Test ***', () => {
                     type: 'D',
                     display_name: '',
                     name: 'jui1zkzkhh357b4bejephjz5u8daw__9ciscaqbrpd6d8s68k76xb9bte',
-                    header: 'https://mattermost)',
+                    header: 'https://example)',
                     purpose: '',
                     last_post_at: 1617311494451,
                     total_msg_count: 585,

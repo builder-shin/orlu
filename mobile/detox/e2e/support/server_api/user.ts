@@ -24,7 +24,6 @@ export const apiAdminLogin = (baseUrl: string): any => {
 
 /**
  * Create a user.
- * See https://api.orlu.com/#operation/CreateUser
  * @param {string} baseUrl - the base server URL
  * @param {string} option.prefix - prefix to email and username
  * @param {Object} option.user - user object to be created
@@ -58,7 +57,6 @@ export const apiCreateUser = async (baseUrl: string, {prefix = 'user', user = nu
 
 /**
  * Deactivate a user account.
- * See https://api.orlu.com/#operation/DeleteUser
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - the user ID
  * @return {Object} returns {status} on success or {error, status} on error
@@ -75,7 +73,6 @@ export const apiDeactivateUser = async (baseUrl: string, userId: string): Promis
 
 /**
  * Demote a user to a guest.
- * See https://api.orlu.com/#operation/DemoteUserToGuest
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - the user ID
  * @return {Object} returns {status} on success or {error, status} on error
@@ -101,7 +98,6 @@ export const apiGetMe = (baseUrl: string): any => {
 
 /**
  * Get a user by ID.
- * See https://api.orlu.com/#operation/GetUser
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - the user ID
  * @return {Object} returns {user} on success or {error, status} on error
@@ -118,7 +114,6 @@ export const apiGetUserById = async (baseUrl: string, userId: string): Promise<a
 
 /**
  * Get a user by username.
- * See https://api.orlu.com/#operation/GetUserByUsername
  * @param {string} baseUrl - the base server URL
  * @param {string} username - the username
  * @return {Object} returns {user} on success or {error, status} on error
@@ -135,7 +130,6 @@ export const apiGetUserByUsername = async (baseUrl: string, username: string): P
 
 /**
  * Login to Orlu server.
- * See https://api.orlu.com/#operation/Login
  * @param {string} baseUrl - the base server URL
  * @param {string} user.username - username of a user
  * @param {string} user.password - password of a user
@@ -171,7 +165,6 @@ export const apiLogin = async (baseUrl: string, user: any): Promise<any> => {
 
 /**
  * Logout from the Orlu server.
- * See https://api.orlu.com/#operation/Logout
  * @param {string} baseUrl - the base server URL
  * @return {Object} returns {status} on success
  */
@@ -193,7 +186,6 @@ export const apiPatchMe = (baseUrl: string, userData: string): any => {
 
 /**
  * Patch a user.
- * See https://api.orlu.com/#operation/PatchUser
  * Note: UserPatch does not include roles; use apiUpdateUserRoles to change roles.
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - the user ID
@@ -215,7 +207,6 @@ export const apiPatchUser = async (baseUrl: string, userId: string, userData: an
 
 /**
  * Update a user's roles.
- * See https://api.orlu.com/#operation/UpdateUserRoles
  * Roles must be a space-separated string (e.g. 'system_user system_admin').
  * Caller must have PermissionManageRoles (e.g. system admin).
  * @param {string} baseUrl - the base server URL
@@ -238,7 +229,6 @@ export const apiUpdateUserRoles = async (baseUrl: string, userId: string, roles:
 
 /**
  * Update user active status.
- * See https://api.orlu.com/#operation/UpdateUserActive
  * @param {string} baseUrl - the base server URL
  * @param {string} userId - the user ID
  * @param {boolean} active - use true to set the user active, false for inactive
@@ -267,7 +257,6 @@ type AutocompleteUsersResult = {
 
 /**
  * Autocomplete users in a team/channel.
- * See https://api.orlu.com/#operation/AutocompleteUsers
  * @param {string} baseUrl - the base server URL
  * @param {string} option.teamId - team ID
  * @param {string} option.channelId - channel ID (populates out_of_channel)
@@ -339,7 +328,7 @@ export const generateRandomUser = ({prefix = 'user', randomIdLength = 6} = {}) =
     const randomId = getRandomId(randomIdLength);
 
     return {
-        email: `${prefix}${randomId}@sample.orlu.com`,
+        email: `${prefix}${randomId}@sample.example.com`,
         username: `${prefix}${randomId}`,
 
         // 16-char password satisfies FIPS minimum length on cloud test servers.

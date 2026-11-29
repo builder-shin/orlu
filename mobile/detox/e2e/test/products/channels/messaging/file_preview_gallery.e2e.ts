@@ -266,7 +266,7 @@ describe('Messaging - File Preview Gallery', () => {
     it('MM-T344_1 - should render image inline for a message with image attachment (message attachment)', async () => {
         // # Post a message with a message attachment containing an image_url via API
         // This simulates a bot/webhook post with an inline image attachment
-        const imageUrl = 'https://orlu.com/wp-content/uploads/2022/02/icon_WS.png';
+        const imageUrl = 'https://example.com/wp-content/uploads/2022/02/icon_WS.png';
         const {post} = await Post.apiCreatePost(siteOneUrl, {
             channelId: testChannel.id,
             message: 'Message with image attachment',

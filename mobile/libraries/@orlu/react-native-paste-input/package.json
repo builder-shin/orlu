@@ -33,13 +33,9 @@
     "paste",
     "text-input"
   ],
-  "repository": "https://github.com/mattermost/react-native-paste-input",
-  "author": "Elias Nahum <nahumhbl@gmail.com> (https://github.com/mattermost)",
+  "author": "Elias Nahum <nahumhbl@gmail.com>",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/mattermost/react-native-paste-input/issues"
-  },
-  "homepage": "https://github.com/mattermost/react-native-paste-input#readme",
+  "homepage": "#readme",
   "peerDependencies": {
     "react": "*",
     "react-native": ">=0.76.0"

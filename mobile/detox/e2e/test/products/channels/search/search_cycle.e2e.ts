@@ -174,7 +174,7 @@ describe('Search - Search Cycle', () => {
         // # Create a new user with known first name, last name, and nickname
         const randomId = getRandomId();
         const newUser = {
-            email: `findme${randomId}@sample.mattermost.com`,
+            email: `findme${randomId}@sample.example.com`,
             username: `findme${randomId}`,
             password: `P${randomId}!1234`,
             first_name: `First${randomId}`,

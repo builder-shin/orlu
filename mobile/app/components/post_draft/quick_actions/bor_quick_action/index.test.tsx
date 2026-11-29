@@ -15,7 +15,7 @@ import BoRQuickAction from './index';
 import type ServerDataOperator from '@database/operator/server_data_operator';
 import type {Database} from '@nozbe/watermelondb';
 
-const SERVER_URL = 'https://appv1.mattermost.com';
+const SERVER_URL = 'https://appv1.example.com';
 
 // this is needed to when using the useServerUrl hook
 jest.mock('@context/server', () => ({

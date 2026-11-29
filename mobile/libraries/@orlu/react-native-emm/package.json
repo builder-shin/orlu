@@ -32,13 +32,9 @@
     "android",
     "emm"
   ],
-  "repository": "https://github.com/mattermost/react-native-emm",
-  "author": "Mattermost <nahumhbl@gmail.com> (https://github.com/mattermost)",
+  "author": "Orlu, Inc.",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/mattermost/react-native-emm/issues"
-  },
-  "homepage": "https://github.com/mattermost/react-native-emm#readme",
+  "homepage": "#readme",
   "peerDependencies": {
     "react": "*",
     "react-native": "*"

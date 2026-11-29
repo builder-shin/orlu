@@ -16,7 +16,7 @@ const {
 describe('failed-jest-specs', () => {
     it('should key absolute Jest paths to the same spec as the matrix entry', () => {
         assert.equal(
-            specKey('/home/runner/work/mattermost-mobile/mattermost-mobile/detox/e2e/test/channels/channel_bookmarks.e2e.ts'),
+            specKey('/home/runner/work/orlu/orlu/detox/e2e/test/channels/channel_bookmarks.e2e.ts'),
             'detox/e2e/test/channels/channel_bookmarks.e2e.ts',
         );
         assert.equal(

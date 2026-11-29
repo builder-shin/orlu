@@ -69,7 +69,7 @@ jest.mock('expo-router', () => ({
     useNavigation: jest.fn(() => mockNavigation),
 }));
 
-const SERVER_URL = 'https://appv1.mattermost.com';
+const SERVER_URL = 'https://appv1.example.com';
 
 describe('RescheduledDraft', () => {
     let database: Database;

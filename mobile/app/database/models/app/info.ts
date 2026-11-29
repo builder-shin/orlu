@@ -12,7 +12,7 @@ const {INFO} = MM_TABLES.APP;
 
 /**
  * The App model will hold information - such as the version number, build number and creation date -
- * for the Mattermost mobile app.
+ * for the orlu mobile app.
  */
 export default class InfoModel extends Model implements InfoModelInterface {
     /** table (name) : info */

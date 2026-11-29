@@ -37,7 +37,7 @@ const RE_EMOTICON: Record<string, RegExp> = {
     broken_heart: /(^|\s)(<\/3|&lt;&#x2F;3)(?=$|\s)/g, // </3
 };
 
-// TODO This only check for named emojis: https://mattermost.atlassian.net/browse/MM-41505
+// TODO This only check for named emojis: MM-41505
 const RE_REACTION = /^(\+|-):([^:\s]+):\s*$/;
 
 const MAX_JUMBO_EMOJIS = 8;
