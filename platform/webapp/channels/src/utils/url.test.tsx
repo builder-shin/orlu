@@ -6,6 +6,7 @@ import {
     getSiteURL,
     getSiteURLFromWindowObject,
     isPermalinkURL,
+    shouldOpenInNewTab,
     validateChannelUrl,
 } from 'utils/url';
 
@@ -132,5 +133,12 @@ describe('Utils.URL', () => {
         ])('is permalink for %s should return %s', (url, expected) => {
             expect(isPermalinkURL(url)).toBe(expected);
         });
+    });
+
+    test('server-served download links should open outside the web app router', () => {
+        const siteURL = 'https://orlu.example.com';
+        expect(shouldOpenInNewTab(`${siteURL}/static/download.html`, siteURL)).toBe(true);
+        expect(shouldOpenInNewTab(`${siteURL}/download/desktop/win`, siteURL)).toBe(true);
+        expect(shouldOpenInNewTab(`${siteURL}/team/channels/town-square`, siteURL)).toBe(false);
     });
 });

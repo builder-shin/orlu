@@ -12,6 +12,7 @@ import {
     isInternalURL,
     isCallsPopOutURL,
     isTrustedURL,
+    isTeamUrl,
 } from 'common/utils/url';
 
 describe('common/utils/url', () => {
@@ -251,6 +252,16 @@ describe('common/utils/url', () => {
         it('should not identify other url', () => {
             const adminURL = new URL('http://mattermost.com/some/other/path');
             expect(isUrlType('url-type', serverURL, adminURL)).toBe(false);
+        });
+    });
+
+    describe('isTeamUrl', () => {
+        const serverURL = new URL('http://mattermost.com');
+
+        it('should not treat download page and installer links as team urls', () => {
+            expect(isTeamUrl(serverURL, new URL('http://mattermost.com/static/download.html'))).toBe(false);
+            expect(isTeamUrl(serverURL, new URL('http://mattermost.com/download/desktop/win'))).toBe(false);
+            expect(isTeamUrl(serverURL, new URL('http://mattermost.com/team/channels/town-square'))).toBe(true);
         });
     });
 

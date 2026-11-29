@@ -261,6 +261,10 @@ export function shouldOpenInNewTab(url: string, siteURL?: string, managedResourc
 
         // Bundled documentation is served by the server, not the web app's router
         '_documentation',
+
+        // orlu 다운로드 페이지(/static/download.html)와 설치 파일 경로도 서버가 직접 응답한다
+        'static',
+        'download',
     ];
 
     // Paths managed by another service shouldn't be handled by the web app either
