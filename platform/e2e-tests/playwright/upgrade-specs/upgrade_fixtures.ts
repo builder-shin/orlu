@@ -331,12 +331,12 @@ export type UpgradeLicenseBaseline = {
 };
 
 /**
- * MM_LICENSE at container boot sets an in-memory license only (LoadLicense env path).
+ * ORLU_LICENSE at container boot sets an in-memory license only (LoadLicense env path).
  * Persist it to Postgres as well so license state is dual-sourced (env + DB) across the swap.
- * upgrade-swap-to keeps the same host MM_LICENSE as upgrade-from; upgrade-to compares baseline.
+ * upgrade-swap-to keeps the same host ORLU_LICENSE as upgrade-from; upgrade-to compares baseline.
  */
 export async function persistUpgradeLicenseFromEnv(client: Client4): Promise<void> {
-    const licenseKey = process.env.MM_LICENSE?.trim();
+    const licenseKey = process.env.ORLU_LICENSE?.trim();
     if (!licenseKey) {
         return;
     }

@@ -343,7 +343,7 @@ async function initializeModuleFederation() {
     }
 
     const moduleFederationPluginOptions = {
-        name: 'mattermost_webapp',
+        name: 'orlu_webapp',
         shared: [
 
             // Shared modules will be made available to other containers (ie products and plugins using module federation).

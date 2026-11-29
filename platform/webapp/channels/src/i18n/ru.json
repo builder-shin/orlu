@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Требовать неизменность идентификатора устройства",
   "admin.accesscontrol.session_attributes": "Атрибуты сеанса",
   "admin.accesscontrol.title": "Доступ на основе атрибутов",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Если включено, атрибут **TLS device ID** заполняется из заголовка запроса `X-Mattermost-Session-Attribute-Device-Id`, что позволяет обратному прокси-серверу с взаимным TLS подтверждать подлинность устройства, которую клиент не может подделать. **Примечание:** идентификатор устройства принимается из заголовка запроса, поэтому все клиенты должны подключаться к orlu через прокси-сервер, который устанавливает этот заголовок и удаляет его из входящих запросов.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Если включено, атрибут **TLS device ID** заполняется из заголовка запроса `X-Orlu-Session-Attribute-Device-Id`, что позволяет обратному прокси-серверу с взаимным TLS подтверждать подлинность устройства, которую клиент не может подделать. **Примечание:** идентификатор устройства принимается из заголовка запроса, поэтому все клиенты должны подключаться к orlu через прокси-сервер, который устанавливает этот заголовок и удаляет его из входящих запросов.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Доверять заголовку идентификации устройства от прокси-сервера",
   "admin.accesscontrol.user_properties.link.label": "Атрибуты пользователя",
   "admin.accessibility.add_users_to_role": "Добавить пользователей в роль",

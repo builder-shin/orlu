@@ -400,7 +400,7 @@ function ldapGroups(state: Record<string, MixedUnlinkedGroupRedux> = {}, action:
         if (nextState[action.data]) {
             nextState[action.data] = {
                 ...nextState[action.data],
-                mattermost_group_id: undefined,
+                orlu_group_id: undefined,
                 has_syncables: undefined,
                 failed: false,
             };

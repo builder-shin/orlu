@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Eszközazonosító egyezésének kikényszerítése",
   "admin.accesscontrol.session_attributes": "Munkamenet-attribútumok",
   "admin.accesscontrol.title": "Attribútumalapú hozzáférés",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Ha engedélyezve van, a **TLS device ID** attribútum értéke az `X-Mattermost-Session-Attribute-Device-Id` kérésfejlécből származik, így a kölcsönös TLS-t végző fordított proxy olyan eszközazonosságot állapíthat meg, amelyet a kliens nem tud meghamisítani. **Megjegyzés:** Az eszközazonosságot a rendszer a kérésfejlécből fogadja el, ezért minden kliensnek olyan proxyn keresztül kell a Mattermosthoz csatlakoznia, amely beállítja ezt a fejlécet, és eltávolítja a bejövő kérésekből.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Ha engedélyezve van, a **TLS device ID** attribútum értéke az `X-Orlu-Session-Attribute-Device-Id` kérésfejlécből származik, így a kölcsönös TLS-t végző fordított proxy olyan eszközazonosságot állapíthat meg, amelyet a kliens nem tud meghamisítani. **Megjegyzés:** Az eszközazonosságot a rendszer a kérésfejlécből fogadja el, ezért minden kliensnek olyan proxyn keresztül kell a Mattermosthoz csatlakoznia, amely beállítja ezt a fejlécet, és eltávolítja a bejövő kérésekből.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "A proxy eszközazonosság-fejlécének megbízhatónak tekintése",
   "admin.accesscontrol.user_properties.link.label": "Attribútumkezelés",
   "admin.accessibility.add_users_to_role": "Felhasználók hozzáadása a szerepkörhöz",

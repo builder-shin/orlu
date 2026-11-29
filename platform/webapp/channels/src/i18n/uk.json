@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Забезпечувати узгодженість ідентифікатора пристрою",
   "admin.accesscontrol.session_attributes": "Атрибути сесії",
   "admin.accesscontrol.title": "Доступ на основі атрибутів",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Якщо ввімкнено, атрибут **TLS device ID** заповнюється із заголовка запиту `X-Mattermost-Session-Attribute-Device-Id`, що дозволяє зворотному проксі, який виконує взаємний TLS, засвідчувати ідентичність пристрою, яку клієнт не може підробити. **Примітка:** ідентичність пристрою приймається із заголовка запиту, тому всі клієнти мають підключатися до orlu через проксі, який встановлює цей заголовок і видаляє його з вхідних запитів.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Якщо ввімкнено, атрибут **TLS device ID** заповнюється із заголовка запиту `X-Orlu-Session-Attribute-Device-Id`, що дозволяє зворотному проксі, який виконує взаємний TLS, засвідчувати ідентичність пристрою, яку клієнт не може підробити. **Примітка:** ідентичність пристрою приймається із заголовка запиту, тому всі клієнти мають підключатися до orlu через проксі, який встановлює цей заголовок і видаляє його з вхідних запитів.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Довіряти заголовку ідентичності пристрою від проксі",
   "admin.accesscontrol.user_properties.link.label": "Керування атрибутами",
   "admin.accessibility.add_users_to_role": "Додати користувачів до ролі",

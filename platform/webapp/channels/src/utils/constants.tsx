@@ -516,15 +516,15 @@ export const SelfHostedProducts = {
 };
 
 export const OrluFeatures = {
-    GUEST_ACCOUNTS: 'mattermost.feature.guest_accounts',
-    CUSTOM_USER_GROUPS: 'mattermost.feature.custom_user_groups',
-    CREATE_MULTIPLE_TEAMS: 'mattermost.feature.create_multiple_teams',
-    UNLIMITED_MESSAGES: 'mattermost.feature.unlimited_messages',
-    UNLIMITED_FILE_STORAGE: 'mattermost.feature.unlimited_file_storage',
-    ALL_PROFESSIONAL_FEATURES: 'mattermost.feature.all_professional',
-    ALL_ENTERPRISE_FEATURES: 'mattermost.feature.all_enterprise',
-    UPGRADE_DOWNGRADED_WORKSPACE: 'mattermost.feature.upgrade_downgraded_workspace',
-    HIGHLIGHT_WITHOUT_NOTIFICATION: 'mattermost.feature.highlight_without_notification',
+    GUEST_ACCOUNTS: 'orlu.feature.guest_accounts',
+    CUSTOM_USER_GROUPS: 'orlu.feature.custom_user_groups',
+    CREATE_MULTIPLE_TEAMS: 'orlu.feature.create_multiple_teams',
+    UNLIMITED_MESSAGES: 'orlu.feature.unlimited_messages',
+    UNLIMITED_FILE_STORAGE: 'orlu.feature.unlimited_file_storage',
+    ALL_PROFESSIONAL_FEATURES: 'orlu.feature.all_professional',
+    ALL_ENTERPRISE_FEATURES: 'orlu.feature.all_enterprise',
+    UPGRADE_DOWNGRADED_WORKSPACE: 'orlu.feature.upgrade_downgraded_workspace',
+    HIGHLIGHT_WITHOUT_NOTIFICATION: 'orlu.feature.highlight_without_notification',
 };
 
 export enum LicenseSkus {
@@ -784,7 +784,7 @@ export const StoragePrefixes = {
 };
 
 export const LandingPreferenceTypes = {
-    ORLUAPP: 'mattermostapp',
+    ORLUAPP: 'orluapp',
     BROWSER: 'browser',
 };
 
@@ -899,7 +899,7 @@ export const FileTypes = {
     PATCH: 'patch',
     SVG: 'svg',
     OTHER: 'other',
-    LICENSE_EXTENSION: '.mattermost-license',
+    LICENSE_EXTENSION: '.orlu-license',
 };
 
 export const HttpHeaders = {

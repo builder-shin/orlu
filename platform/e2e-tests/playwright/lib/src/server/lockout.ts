@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {runMmctlLocal} from '../containers/mmctl_container';
+import {runOrluctlLocal} from '../containers/orluctl_container';
 
 import {testConfig} from '@/test_config';
 
@@ -9,11 +9,11 @@ type LockoutFix = {
     reason: string;
     risk: string;
     settings: Record<string, string>;
-    /** Applies only if `mmctl --local config get <key>` returns `value`; the error id is not specific. */
+    /** Applies only if `orluctl --local config get <key>` returns `value`; the error id is not specific. */
     onlyIf?: {key: string; value: string};
 };
 
-/** Settings that lock the admin out, keyed by the server error id they cause, with the mmctl --local fix. */
+/** Settings that lock the admin out, keyed by the server error id they cause, with the orluctl --local fix. */
 const LOCKOUT_FIXES: Record<string, LockoutFix> = {
     // Login: unverified email.
     'api.user.login.not_verified.app_error': {
@@ -84,7 +84,7 @@ export async function clearAdminLockout(error: unknown): Promise<boolean> {
         if (!testConfig.orluContainerId || testConfig.adminUsername.includes('@')) {
             return false;
         }
-        const current = await runMmctlLocal(['config', 'get', fix.onlyIf.key]);
+        const current = await runOrluctlLocal(['config', 'get', fix.onlyIf.key]);
         if (current.exitCode !== 0 || current.output.trim() !== fix.onlyIf.value) {
             return false;
         }
@@ -92,13 +92,13 @@ export async function clearAdminLockout(error: unknown): Promise<boolean> {
 
     if (!testConfig.orluContainerId) {
         throw new Error(
-            `Admin is locked out: ${fix.reason}, and there is no server container to run mmctl --local in. ` +
+            `Admin is locked out: ${fix.reason}, and there is no server container to run orluctl --local in. ` +
                 `Turn off ${Object.keys(fix.settings).join(', ')} manually.`,
         );
     }
 
     for (const [key, value] of Object.entries(fix.settings)) {
-        const result = await runMmctlLocal(['config', 'set', key, value]);
+        const result = await runOrluctlLocal(['config', 'set', key, value]);
         if (result.exitCode !== 0) {
             throw new Error(`Admin is locked out (${fix.reason}) and setting ${key} failed: ${result.output}`);
         }

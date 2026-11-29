@@ -34,7 +34,7 @@ import {testConfig} from '@/test_config';
 import {wait} from '@/util';
 
 // Env this container computes itself from the stack Testcontainers just built. Must win over any
-// stray testConfig.serverEnv (MM_ENV) or bootEnvOverrides entry to avoid breaking the server's own
+// stray testConfig.serverEnv (ORLU_ENV) or bootEnvOverrides entry to avoid breaking the server's own
 // connectivity. Does not configure additional services (LDAP/Keycloak/etc.) — each spec enables
 // those itself via pw.ensure<Service>().
 export function resolveOrluBootEnv(extraEnv: Record<string, string> = {}): Record<string, string> {
@@ -42,7 +42,7 @@ export function resolveOrluBootEnv(extraEnv: Record<string, string> = {}): Recor
         ...SERVER_ENV_BASELINE,
         // testConfig.subpathMode boots directly on the subpath; serverEnv/extraEnv can still
         // override this explicitly.
-        ...(testConfig.subpathMode ? {MM_SERVICESETTINGS_SITEURL: testConfig.subpathSiteURL} : {}),
+        ...(testConfig.subpathMode ? {ORLU_SERVICESETTINGS_SITEURL: testConfig.subpathSiteURL} : {}),
         ...testConfig.serverEnv,
         ...extraEnv,
         ...structuralEnv(),
@@ -56,16 +56,16 @@ function structuralEnv(): Record<string, string> {
         // Config lives in Postgres (DatabaseStore) rather than /orlu/config/config.json, so
         // it survives restartOrluContainer() and the upgrade swap instead of being reset to
         // the image's shipped defaults.
-        MM_CONFIG: POSTGRES_DSN,
-        MM_SQLSETTINGS_DRIVERNAME: 'postgres',
-        MM_SQLSETTINGS_DATASOURCE: POSTGRES_DSN,
-        MM_EMAILSETTINGS_SMTPSERVER: INBUCKET_ALIAS,
-        MM_EMAILSETTINGS_SMTPPORT: String(INBUCKET_SMTP_PORT),
-        ...(process.env.MM_LICENSE ? {MM_LICENSE: process.env.MM_LICENSE} : {}),
+        ORLU_CONFIG: POSTGRES_DSN,
+        ORLU_SQLSETTINGS_DRIVERNAME: 'postgres',
+        ORLU_SQLSETTINGS_DATASOURCE: POSTGRES_DSN,
+        ORLU_EMAILSETTINGS_SMTPSERVER: INBUCKET_ALIAS,
+        ORLU_EMAILSETTINGS_SMTPPORT: String(INBUCKET_SMTP_PORT),
+        ...(process.env.ORLU_LICENSE ? {ORLU_LICENSE: process.env.ORLU_LICENSE} : {}),
         // Replaces the baseline for this key: appends mock file-server hosts (host.docker.internal
         // and the bridge gateway IP, set by startStack() once the network is up).
-        MM_SERVICESETTINGS_ALLOWEDUNTRUSTEDINTERNALCONNECTIONS: [
-            SERVER_ENV_BASELINE.MM_SERVICESETTINGS_ALLOWEDUNTRUSTEDINTERNALCONNECTIONS,
+        ORLU_SERVICESETTINGS_ALLOWEDUNTRUSTEDINTERNALCONNECTIONS: [
+            SERVER_ENV_BASELINE.ORLU_SERVICESETTINGS_ALLOWEDUNTRUSTEDINTERNALCONNECTIONS,
             'host.docker.internal',
             testConfig.testcontainersNetworkGatewayIp,
         ]

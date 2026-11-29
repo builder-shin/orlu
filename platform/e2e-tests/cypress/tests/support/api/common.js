@@ -43,8 +43,8 @@ function formRequest(method, url, formData, successStatus) {
     const xhr = new XMLHttpRequest();
     xhr.open(method, url, false);
     let cookies = '';
-    cy.getCookie('MMCSRF', {log: false}).then((token) => {
-        //get MMCSRF cookie value
+    cy.getCookie('ORLUCSRF', {log: false}).then((token) => {
+        //get ORLUCSRF cookie value
         const csrfToken = token.value;
         cy.getCookies({log: false}).then((cookieValues) => {
             //prepare cookie string

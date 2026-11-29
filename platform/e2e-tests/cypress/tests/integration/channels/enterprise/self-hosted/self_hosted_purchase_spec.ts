@@ -14,7 +14,7 @@
 
 // To run this locally, the necessary test setup is:
 // * Ensure on latest mattermost-webapp, mattermost-server, enterprise
-// * Ensure MM_SERVICESETTINGS_ENABLEDEVELOPER=false in server shell
+// * Ensure ORLU_SERVICESETTINGS_ENABLEDEVELOPER=false in server shell
 // * Ensure CloudSettings.CWSURL is set to https://portal.test.cloud.mattermost.com
 // * Ensure CloudSettings.CWSAPIURL is set to https://portal.internal.test.cloud.mattermost.com
 // * Change mattermost-server utils/license.go to test public key

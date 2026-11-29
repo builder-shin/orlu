@@ -125,10 +125,10 @@ test.describe.serial('upgrade-to baseline', {tag: ['@upgrade-to']}, () => {
         await assertUpgradePlaybooksMatches(adminClient, baseline);
     });
 
-    test('mmctl talks to the upgraded server', async ({pw}) => {
-        // * Verify mmctl still works against the upgraded server, including unlicensed team runs
-        const mmctlResult = await pw.runMmctl(['version']);
-        expect(mmctlResult.exitCode).toBe(0);
+    test('orluctl talks to the upgraded server', async ({pw}) => {
+        // * Verify orluctl still works against the upgraded server, including unlicensed team runs
+        const orluctlResult = await pw.runOrluctl(['version']);
+        expect(orluctlResult.exitCode).toBe(0);
     });
 
     test('demo plugin matches baseline', async ({pw}) => {

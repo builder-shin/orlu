@@ -38,7 +38,7 @@ export async function ensureElasticsearch(): Promise<void> {
     }
 
     try {
-        const env = {MM_ELASTICSEARCHSETTINGS_BACKEND: 'elasticsearch'};
+        const env = {ORLU_ELASTICSEARCHSETTINGS_BACKEND: 'elasticsearch'};
         if (!bootEnvMatches(env)) {
             await restartOrluContainer(env);
         }

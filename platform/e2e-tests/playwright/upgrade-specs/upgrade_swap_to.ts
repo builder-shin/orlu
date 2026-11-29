@@ -13,7 +13,7 @@ setup('swap to to-image', async ({pw}) => {
     const baseline = readUpgradeBaseline();
 
     try {
-        // # Swap to the to-image with the same boot env as upgrade-from (including host MM_LICENSE).
+        // # Swap to the to-image with the same boot env as upgrade-from (including host ORLU_LICENSE).
         // Plugin enablement is not forced via env — baseline compare in upgrade-to covers that.
         await pw.upgradeServerImage(toImage);
 

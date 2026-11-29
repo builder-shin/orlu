@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Impor consistência do ID do dispositivo",
   "admin.accesscontrol.session_attributes": "Atributos de Sessão",
   "admin.accesscontrol.title": "Acesso Baseado em Atributos",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Quando ativado, o atributo **TLS device ID** é preenchido a partir do cabeçalho de requisição `X-Mattermost-Session-Attribute-Device-Id`, permitindo que um proxy reverso que faz TLS mútuo declare uma identidade de dispositivo que o cliente não pode forjar. **Observação:** a identidade do dispositivo é aceita a partir do cabeçalho da requisição, portanto todos os clientes devem se conectar ao orlu por meio de um proxy que o defina e o remova das requisições recebidas.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Quando ativado, o atributo **TLS device ID** é preenchido a partir do cabeçalho de requisição `X-Orlu-Session-Attribute-Device-Id`, permitindo que um proxy reverso que faz TLS mútuo declare uma identidade de dispositivo que o cliente não pode forjar. **Observação:** a identidade do dispositivo é aceita a partir do cabeçalho da requisição, portanto todos os clientes devem se conectar ao orlu por meio de um proxy que o defina e o remova das requisições recebidas.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Confiar no cabeçalho de identidade de dispositivo do proxy",
   "admin.accesscontrol.user_properties.link.label": "Gerenciamento de Atributos",
   "admin.accessibility.add_users_to_role": "Adicionar usuários à função",

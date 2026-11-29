@@ -20,7 +20,7 @@ different files could race: they never do within a job.
 
 `pw.ensureFeatureFlag(flagName, value)` / `pw.ensureFeatureFlag({flagA: true,
 flagB: false})` (`lib/src/server/feature_flags.ts`) restarts the Testcontainers
-server with the given `MM_FEATUREFLAGS_*` env vars when it isn't already
+server with the given `ORLU_FEATUREFLAGS_*` env vars when it isn't already
 running with them. Feature flags can't be changed via `patchConfig` on a
 running server, so a restart is the only way to flip one.
 
@@ -51,7 +51,7 @@ The server is ready once `/api/v4/system/ping` answers; the permissions migratio
 (`lib/src/server/migrations.ts`) is not waited for at boot. Scheme endpoints
 (`createScheme`, `updateTeamScheme`, ...) return 501 until it finishes, so a spec
 that calls them runs `await pw.ensurePhase2MigrationCompleted()` first. It starts
-the migration through `mmctl --local` instead of waiting for the server's 60s
+the migration through `orluctl --local` instead of waiting for the server's 60s
 scheduler.
 
 ## Licensing

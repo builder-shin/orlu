@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Užtikrinti įrenginio ID pastovumą",
   "admin.accesscontrol.session_attributes": "Seanso atributai",
   "admin.accesscontrol.title": "Atributais pagrįsta prieiga",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Kai įjungta, atributas **TLS įrenginio ID** užpildomas iš užklausos antraštės `X-Mattermost-Session-Attribute-Device-Id`, todėl abipusį TLS atliekantis atvirkštinis tarpinis serveris gali patvirtinti įrenginio tapatybę, kurios klientas negali suklastoti. **Pastaba:** įrenginio tapatybė priimama iš užklausos antraštės, todėl visi klientai prie orlu turi jungtis per tarpinį serverį, kuris ją nustato ir pašalina iš gaunamų užklausų.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Kai įjungta, atributas **TLS įrenginio ID** užpildomas iš užklausos antraštės `X-Orlu-Session-Attribute-Device-Id`, todėl abipusį TLS atliekantis atvirkštinis tarpinis serveris gali patvirtinti įrenginio tapatybę, kurios klientas negali suklastoti. **Pastaba:** įrenginio tapatybė priimama iš užklausos antraštės, todėl visi klientai prie orlu turi jungtis per tarpinį serverį, kuris ją nustato ir pašalina iš gaunamų užklausų.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Pasitikėti tarpinio serverio įrenginio tapatybės antrašte",
   "admin.accesscontrol.user_properties.link.label": "Atributų tvarkymas",
   "admin.accessibility.add_users_to_role": "Pridėti naudotojus prie vaidmens",

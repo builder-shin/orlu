@@ -140,7 +140,7 @@ Tests can be configured through environment variables:
 - `PW_TESTCONTAINERS_SERVICES` - Comma-separated additional services to start, e.g. `minio,openldap` (default: `minio,openldap,keycloak,elasticsearch`; set to an empty string to start none)
 - `PW_TESTCONTAINERS_REUSE` - Reuse containers across repeated local runs instead of recreating them; tear down explicitly with `npm run testcontainers:down` (default: true)
 - `SERVER_IMAGE` - Orlu server image `testcontainers` mode starts (default: `orludevelopment/orlu-enterprise-edition:master`)
-- `MM_ENV` - Comma-separated `KEY=VALUE` server config overrides for `testcontainers` mode (default: none)
+- `ORLU_ENV` - Comma-separated `KEY=VALUE` server config overrides for `testcontainers` mode (default: none)
 
 ## Server Setup
 

@@ -39,16 +39,16 @@ function readTestcontainersNetworkName() {
 }
 
 const SENSITIVE_BOOT_ENV_KEYS = new Set([
-    'MM_LICENSE',
-    'MM_FILESETTINGS_AMAZONS3SECRETACCESSKEY',
-    'MM_FILESETTINGS_AZUREACCESSKEY',
+    'ORLU_LICENSE',
+    'ORLU_FILESETTINGS_AMAZONS3SECRETACCESSKEY',
+    'ORLU_FILESETTINGS_AZUREACCESSKEY',
 ]);
 
 function redactBootEnvValue(key, value) {
     if (SENSITIVE_BOOT_ENV_KEYS.has(key)) {
         return '***';
     }
-    if (key === 'MM_SQLSETTINGS_DATASOURCE') {
+    if (key === 'ORLU_SQLSETTINGS_DATASOURCE') {
         return value.replace(/:([^:@/]+)@/, ':***@');
     }
     return value;

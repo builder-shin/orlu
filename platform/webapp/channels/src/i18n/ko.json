@@ -517,7 +517,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "기기 ID 일관성 강제",
   "admin.accesscontrol.session_attributes": "세션 속성",
   "admin.accesscontrol.title": "속성 기반 액세스",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "사용으로 설정하면 **TLS device ID** 속성을 `X-Mattermost-Session-Attribute-Device-Id` 요청 헤더에서 가져옵니다. 상호 TLS를 처리하는 리버스 프록시가 클라이언트가 위조할 수 없는 기기 ID를 전달할 수 있습니다. **참고:** 기기 ID를 요청 헤더에서 그대로 받으므로, 모든 클라이언트는 이 헤더를 설정하고 들어오는 요청에서는 제거하는 프록시를 거쳐 orlu에 접속해야 합니다.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "사용으로 설정하면 **TLS device ID** 속성을 `X-Orlu-Session-Attribute-Device-Id` 요청 헤더에서 가져옵니다. 상호 TLS를 처리하는 리버스 프록시가 클라이언트가 위조할 수 없는 기기 ID를 전달할 수 있습니다. **참고:** 기기 ID를 요청 헤더에서 그대로 받으므로, 모든 클라이언트는 이 헤더를 설정하고 들어오는 요청에서는 제거하는 프록시를 거쳐 orlu에 접속해야 합니다.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "프록시 기기 ID 헤더 신뢰",
   "admin.accesscontrol.user_properties.link.label": "속성 관리",
   "admin.accessibility.add_users_to_role": "역할에 사용자 추가",

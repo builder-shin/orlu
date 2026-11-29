@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Kräv konsekvent enhets-ID",
   "admin.accesscontrol.session_attributes": "Sessionsattribut",
   "admin.accesscontrol.title": "Attributbaserad åtkomst",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "När detta är aktiverat fylls attributet **TLS device ID** i från förfrågningshuvudet `X-Mattermost-Session-Attribute-Device-Id`, vilket låter en omvänd proxy som utför ömsesidig TLS intyga en enhetsidentitet som klienten inte kan förfalska. **Obs!** Enhetsidentiteten accepteras från förfrågningshuvudet, så alla klienter måste ansluta till orlu via en proxy som sätter det och tar bort det från inkommande förfrågningar.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "När detta är aktiverat fylls attributet **TLS device ID** i från förfrågningshuvudet `X-Orlu-Session-Attribute-Device-Id`, vilket låter en omvänd proxy som utför ömsesidig TLS intyga en enhetsidentitet som klienten inte kan förfalska. **Obs!** Enhetsidentiteten accepteras från förfrågningshuvudet, så alla klienter måste ansluta till orlu via en proxy som sätter det och tar bort det från inkommande förfrågningar.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Lita på proxyns huvud för enhetsidentitet",
   "admin.accesscontrol.user_properties.link.label": "Användarattributer",
   "admin.accessibility.add_users_to_role": "Lägg till användare i rollen",

@@ -66,10 +66,10 @@ jobs:
           wait-on: http://localhost:8065
           working-directory: e2e/cypress
         env:
-          MM_LOGSETTINGS_ENABLECONSOLE: false
-          MM_LOGSETTINGS_FILELEVEL: debug
-          MM_SQLSETTINGS_DATASOURCE: postgres://mmuser:mostest_password@localhost/postgres?sslmode=disable&connect_timeout=10&binary_parameters=yes
-          MM_TEAMSETTINGS_ENABLEOPENSERVER: true
+          ORLU_LOGSETTINGS_ENABLECONSOLE: false
+          ORLU_LOGSETTINGS_FILELEVEL: debug
+          ORLU_SQLSETTINGS_DATASOURCE: postgres://mmuser:mostest_password@localhost/postgres?sslmode=disable&connect_timeout=10&binary_parameters=yes
+          ORLU_TEAMSETTINGS_ENABLEOPENSERVER: true
       - name: Upload Cypress logs
         if: ${{ always() }}
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0

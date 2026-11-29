@@ -15,10 +15,10 @@ Edge:
     Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/46.0.2486.0 Safari/537.36 Edge/13.10586
 
 Desktop App:
-    Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Mattermost/1.2.1 Chrome/49.0.2623.75 Electron/0.37.8 Safari/537.36
+    Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Orlu/1.2.1 Chrome/49.0.2623.75 Electron/0.37.8 Safari/537.36
     Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/46.0.2486.0 Safari/537.36 Edge/13.10586
-    Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_0) AppleWebKit/537.36 (KHTML, like Gecko) Mattermost/3.4.1 Chrome/53.0.2785.113 Electron/1.4.2 Safari/537.36
-    Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Mattermost/3.4.1 Chrome/51.0.2704.106 Electron/1.2.8 Safari/537.36
+    Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_0) AppleWebKit/537.36 (KHTML, like Gecko) Orlu/3.4.1 Chrome/53.0.2785.113 Electron/1.4.2 Safari/537.36
+    Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Orlu/3.4.1 Chrome/51.0.2704.106 Electron/1.2.8 Safari/537.36
 
 Android App:
     Mozilla/5.0 (Linux; U; Android 4.1.1; en-gb; Build/KLP) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30
@@ -78,9 +78,8 @@ export function isEdge(): boolean {
     return userAgent().indexOf('Edg') !== -1 && userAgent().indexOf('Edge') === -1;
 }
 
-// orlu 데스크톱 앱은 "Orlu/<버전>"을 보낸다. 이름을 바꾸기 전에 설치한 앱은 "Mattermost/<버전>"을 보내므로 둘 다 받는다.
 export function isDesktopApp(): boolean {
-    return (userAgent().indexOf('Orlu/') !== -1 || userAgent().indexOf('Mattermost') !== -1) && userAgent().indexOf('Electron') !== -1;
+    return userAgent().indexOf('Orlu/') !== -1 && userAgent().indexOf('Electron') !== -1;
 }
 
 export function isMacApp(): boolean {
@@ -101,7 +100,7 @@ export function isLinux(): boolean {
 
 export function getDesktopVersion(): string {
     // use if the value window.desktop.version is not set yet
-    const regex = /(?:Orlu|Mattermost)\/(\d+\.\d+\.\d+)/gm;
+    const regex = /Orlu\/(\d+\.\d+\.\d+)/gm;
     const match = regex.exec(window.navigator.appVersion)?.[1] || '';
     return match;
 }

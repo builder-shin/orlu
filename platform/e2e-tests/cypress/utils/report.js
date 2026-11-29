@@ -125,7 +125,7 @@ function generateTestReport(summary, isUploadedToS3, reportLink, environment, te
     const {
         FULL_REPORT,
         TEST_CYCLE_LINK_PREFIX,
-        MM_ENV,
+        ORLU_ENV,
         SERVER_TYPE,
         BUILD_ID,
         AUTOMATION_DASHBOARD_FRONTEND_URL,
@@ -172,11 +172,11 @@ function generateTestReport(summary, isUploadedToS3, reportLink, environment, te
         }
 
         let serverEnvField;
-        if (MM_ENV) {
+        if (ORLU_ENV) {
             serverEnvField = {
                 short: false,
                 title: 'Test Server Override',
-                value: MM_ENV,
+                value: ORLU_ENV,
             };
         }
 
@@ -247,7 +247,7 @@ function generateTestReport(summary, isUploadedToS3, reportLink, environment, te
             author_icon: 'https://mattermost.com/wp-content/uploads/2022/02/icon_WS.png',
             author_link: 'https://www.mattermost.com/',
             title,
-            text: `${quickSummary} | ${statsDuration} ${testCycleLink} ${automationDashboardField}\n${runnerEnvValue}${SERVER_TYPE ? '\nTest server: ' + SERVER_TYPE : ''}${rollingReleaseFromField}${MM_ENV ? '\nTest server override: ' + MM_ENV : ''}`,
+            text: `${quickSummary} | ${statsDuration} ${testCycleLink} ${automationDashboardField}\n${runnerEnvValue}${SERVER_TYPE ? '\nTest server: ' + SERVER_TYPE : ''}${rollingReleaseFromField}${ORLU_ENV ? '\nTest server override: ' + ORLU_ENV : ''}`,
         }],
     };
 }
@@ -255,16 +255,16 @@ function generateTestReport(summary, isUploadedToS3, reportLink, environment, te
 function generateTitle() {
     const {
         BRANCH,
-        MM_DOCKER_IMAGE,
-        MM_DOCKER_TAG,
+        ORLU_DOCKER_IMAGE,
+        ORLU_DOCKER_TAG,
         PULL_REQUEST,
         RELEASE_DATE,
         TYPE,
     } = process.env;
 
     let dockerImageLink = '';
-    if (MM_DOCKER_IMAGE && MM_DOCKER_TAG) {
-        dockerImageLink = ` with [${MM_DOCKER_IMAGE}:${MM_DOCKER_TAG}](https://hub.docker.com/r/mattermostdevelopment/${MM_DOCKER_IMAGE}/tags?name=${MM_DOCKER_TAG})`;
+    if (ORLU_DOCKER_IMAGE && ORLU_DOCKER_TAG) {
+        dockerImageLink = ` with [${ORLU_DOCKER_IMAGE}:${ORLU_DOCKER_TAG}](https://hub.docker.com/r/mattermostdevelopment/${ORLU_DOCKER_IMAGE}/tags?name=${ORLU_DOCKER_TAG})`;
     }
 
     let releaseDate = '';

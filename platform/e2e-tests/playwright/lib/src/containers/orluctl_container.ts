@@ -13,23 +13,23 @@ import {testConfig} from '@/test_config';
 
 const execFileAsync = promisify(execFile);
 
-const MMCTL_ENTRYPOINT = '/orlu/bin/mmctl';
-const MMCTL_CONFIG_DIR = '/tmp/mmctl-xdg';
-const MMCTL_CREDENTIALS_NAME = 'e2e';
+const ORLUCTL_ENTRYPOINT = '/orlu/bin/orluctl';
+const ORLUCTL_CONFIG_DIR = '/tmp/orluctl-xdg';
+const ORLUCTL_CREDENTIALS_NAME = 'e2e';
 
-export type MmctlResult = {
+export type OrluctlResult = {
     exitCode: number;
     output: string;
 };
 
-// Matches the Credentials/CredentialsList shape mmctl reads (server/cmd/mmctl/commands/auth_utils.go).
-// Written directly instead of via `mmctl auth login`, since that needs a password file and this
+// Matches the Credentials/CredentialsList shape orluctl reads (server/cmd/orluctl/commands/auth_utils.go).
+// Written directly instead of via `orluctl auth login`, since that needs a password file and this
 // image has no shell to create one. AuthMethod "T" treats authToken as a plain bearer token, which
-// mmctl reads into Client4.AuthToken.
+// orluctl reads into Client4.AuthToken.
 function buildCredentialsFileContent(username: string, authToken: string): string {
     const credentialsList = {
-        [MMCTL_CREDENTIALS_NAME]: {
-            name: MMCTL_CREDENTIALS_NAME,
+        [ORLUCTL_CREDENTIALS_NAME]: {
+            name: ORLUCTL_CREDENTIALS_NAME,
             username,
             authToken,
             authMethod: 'T',
@@ -48,7 +48,7 @@ async function streamToString(stream: NodeJS.ReadableStream): Promise<string> {
     return Buffer.concat(chunks).toString('utf-8');
 }
 
-// Wait.forOneShotStartup() throws on any non-zero exit code, but a non-zero exit from mmctl is a
+// Wait.forOneShotStartup() throws on any non-zero exit code, but a non-zero exit from orluctl is a
 // meaningful result to inspect, not a startup failure. This strategy ignores the exit code;
 // completion is awaited afterward via `docker wait`.
 class NoOpWaitStrategy implements WaitStrategy {
@@ -73,20 +73,20 @@ class NoOpWaitStrategy implements WaitStrategy {
 }
 
 async function waitForExitCode(containerId: string): Promise<number> {
-    // Bounded so a hung mmctl command can't stall cleanup indefinitely.
+    // Bounded so a hung orluctl command can't stall cleanup indefinitely.
     const {stdout} = await execFileAsync('docker', ['wait', containerId], {timeout: 60_000});
     return parseInt(stdout.trim(), 10);
 }
 
 /**
- * Runs a single mmctl command in its own throwaway container built from the server image, acting
+ * Runs a single orluctl command in its own throwaway container built from the server image, acting
  * as a real remote client rather than the `--local` unix-socket mode used for the server's healthcheck.
  *
  * Joins the network by name (withNetworkMode), not via getNetwork() — this runs in the Playwright
  * worker process, a different OS process from the one that created the network, so getNetwork()'s
  * in-process cache would create a second, unrelated network instead of finding the real one.
  */
-export async function runMmctl(args: string[], username: string, authToken: string): Promise<MmctlResult> {
+export async function runOrluctl(args: string[], username: string, authToken: string): Promise<OrluctlResult> {
     if (!testConfig.testcontainersNetworkName) {
         throw new Error(
             'No Testcontainers network name available (PW_TESTCONTAINERS_NETWORK_NAME) — is PW_USE_TESTCONTAINERS=true?',
@@ -97,14 +97,14 @@ export async function runMmctl(args: string[], username: string, authToken: stri
         .withPlatform('linux/amd64') // The published server images are amd64-only.
         .withNetworkMode(testConfig.testcontainersNetworkName)
         .withLabels(TESTCONTAINERS_LABELS)
-        .withEnvironment({XDG_CONFIG_HOME: MMCTL_CONFIG_DIR})
+        .withEnvironment({XDG_CONFIG_HOME: ORLUCTL_CONFIG_DIR})
         .withCopyContentToContainer([
             {
                 content: buildCredentialsFileContent(username, authToken),
-                target: `${MMCTL_CONFIG_DIR}/mmctl/config`,
+                target: `${ORLUCTL_CONFIG_DIR}/orluctl/config`,
             },
         ])
-        .withEntrypoint([MMCTL_ENTRYPOINT])
+        .withEntrypoint([ORLUCTL_ENTRYPOINT])
         .withCommand(args)
         .withWaitStrategy(new NoOpWaitStrategy())
         .withStartupTimeout(60_000)
@@ -120,18 +120,18 @@ export async function runMmctl(args: string[], username: string, authToken: stri
 }
 
 /**
- * Runs mmctl inside the already-running server container over its `--local` unix socket
- * (enabled by SERVER_ENV_BASELINE's MM_SERVICESETTINGS_ENABLELOCALMODE).
+ * Runs orluctl inside the already-running server container over its `--local` unix socket
+ * (enabled by SERVER_ENV_BASELINE's ORLU_SERVICESETTINGS_ENABLELOCALMODE).
  *
- * Unlike runMmctl(), this needs no admin session, which makes it the only way to change server
+ * Unlike runOrluctl(), this needs no admin session, which makes it the only way to change server
  * config before global setup creates the first user.
  */
-export async function runMmctlLocal(args: string[]): Promise<MmctlResult> {
+export async function runOrluctlLocal(args: string[]): Promise<OrluctlResult> {
     if (!testConfig.orluContainerId) {
-        throw new Error('No running Orlu container to exec mmctl --local in.');
+        throw new Error('No running Orlu container to exec orluctl --local in.');
     }
 
-    const execArgs = ['exec', testConfig.orluContainerId, MMCTL_ENTRYPOINT, '--local', ...args];
+    const execArgs = ['exec', testConfig.orluContainerId, ORLUCTL_ENTRYPOINT, '--local', ...args];
     try {
         const {stdout, stderr} = await execFileAsync('docker', execArgs, {timeout: 60_000});
         return {exitCode: 0, output: `${stdout}${stderr}`};

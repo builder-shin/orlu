@@ -45,7 +45,7 @@ import {
     ensureKeycloakOpenId,
     ensureLocalFile,
     ensureMinio,
-    ensureMmctl,
+    ensureOrluctl,
     ensureOpenldap,
     ensureOpensearch,
     ensurePostgresSearch,
@@ -76,7 +76,7 @@ import {
     resetRoles,
     restorePendingConfigPatches,
     rewriteCompletion,
-    runMmctl,
+    runOrluctl,
     samlServerConfig,
     saveUpgradePhaseLogs,
     setDefaultOnboardingPreferences,
@@ -228,7 +228,7 @@ export class PlaywrightExtended {
     readonly ensureKeycloakOpenId;
     readonly ensureLocalFile;
     readonly ensureMinio;
-    readonly ensureMmctl;
+    readonly ensureOrluctl;
     readonly ensureOpenldap;
     readonly ensureOpensearch;
     readonly ensurePostgresSearch;
@@ -247,7 +247,7 @@ export class PlaywrightExtended {
     readonly listMinioObjectKeys;
     readonly openidServerConfig;
     readonly opensearchServerConfig;
-    readonly runMmctl;
+    readonly runOrluctl;
     readonly samlServerConfig;
     readonly setKeycloakUserAttributes;
     readonly suspendKeycloakUser;
@@ -359,7 +359,7 @@ export class PlaywrightExtended {
         this.ensureKeycloakOpenId = ensureKeycloakOpenId;
         this.ensureLocalFile = ensureLocalFile;
         this.ensureMinio = ensureMinio;
-        this.ensureMmctl = ensureMmctl;
+        this.ensureOrluctl = ensureOrluctl;
         this.ensureOpenldap = ensureOpenldap;
         this.ensureOpensearch = ensureOpensearch;
         this.ensurePostgresSearch = ensurePostgresSearch;
@@ -378,7 +378,7 @@ export class PlaywrightExtended {
         this.listMinioObjectKeys = listMinioObjectKeys;
         this.openidServerConfig = openidServerConfig;
         this.opensearchServerConfig = opensearchServerConfig;
-        this.runMmctl = runMmctl;
+        this.runOrluctl = runOrluctl;
         this.samlServerConfig = samlServerConfig;
         this.setKeycloakUserAttributes = setKeycloakUserAttributes;
         this.suspendKeycloakUser = suspendKeycloakUser;

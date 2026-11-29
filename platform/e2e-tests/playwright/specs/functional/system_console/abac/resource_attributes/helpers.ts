@@ -14,7 +14,7 @@ import type {PlaywrightExtended} from '@orlu/playwright-lib';
  * so a spec can exercise the resource side without also driving the policy
  * editor UI.
  *
- * The server under test must run with MM_FEATUREFLAGS_RESOURCEATTRIBUTESINPOLICIES
+ * The server under test must run with ORLU_FEATUREFLAGS_RESOURCEATTRIBUTESINPOLICIES
  * set: the feature is flag-gated, and a feature flag cannot be turned on through
  * the config API (the config store restores flags on write), so no amount of
  * patchConfig in a spec substitutes for the environment variable. Both CI paths

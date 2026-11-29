@@ -73,7 +73,7 @@ describe('loadConfigAndMe', () => {
             },
         });
 
-        document.cookie = 'MMUSERID=userid';
+        document.cookie = 'ORLUUSERID=userid';
         localStorage.setItem('was_logged_in', 'true');
 
         await testStore.dispatch(loadConfigAndMe());

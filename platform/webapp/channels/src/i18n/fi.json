@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Pakota laitetunnuksen johdonmukaisuus",
   "admin.accesscontrol.session_attributes": "Istunnon attribuutit",
   "admin.accesscontrol.title": "Attribuuttipohjainen pääsy",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Kun käytössä, **TLS-laitetunnus**-attribuutti täytetään pyynnön otsakkeesta `X-Mattermost-Session-Attribute-Device-Id`, jolloin molemminpuolista TLS:ää käyttävä käänteinen välityspalvelin voi vahvistaa laiteidentiteetin, jota asiakas ei voi väärentää. **Huomautus:** Laiteidentiteetti hyväksytään pyynnön otsakkeesta, joten kaikkien asiakkaiden on muodostettava yhteys Mattermostiin sellaisen välityspalvelimen kautta, joka asettaa otsakkeen ja poistaa sen saapuvista pyynnöistä.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Kun käytössä, **TLS-laitetunnus**-attribuutti täytetään pyynnön otsakkeesta `X-Orlu-Session-Attribute-Device-Id`, jolloin molemminpuolista TLS:ää käyttävä käänteinen välityspalvelin voi vahvistaa laiteidentiteetin, jota asiakas ei voi väärentää. **Huomautus:** Laiteidentiteetti hyväksytään pyynnön otsakkeesta, joten kaikkien asiakkaiden on muodostettava yhteys Mattermostiin sellaisen välityspalvelimen kautta, joka asettaa otsakkeen ja poistaa sen saapuvista pyynnöistä.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Luota välityspalvelimen laiteidentiteettiotsakkeeseen",
   "admin.accesscontrol.user_properties.link.label": "Attribuuttien hallinta",
   "admin.accessibility.add_users_to_role": "Lisää käyttäjiä rooliin",

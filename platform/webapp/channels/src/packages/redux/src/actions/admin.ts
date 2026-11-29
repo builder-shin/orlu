@@ -286,7 +286,7 @@ export function linkLdapGroup(key: string): ActionFuncAsync {
             data: {
                 primary_key: key,
                 name: data.display_name,
-                mattermost_group_id: data.id,
+                orlu_group_id: data.id,
                 has_syncables: false,
             },
         });

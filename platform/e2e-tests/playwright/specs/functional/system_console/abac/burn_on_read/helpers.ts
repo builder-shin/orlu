@@ -23,7 +23,7 @@ import {
  *
  * FeatureFlags cannot be changed on a running server — with no Split key configured the
  * config store's readOnlyFF handling reverts a FeatureFlags patch before it is persisted,
- * so /config/patch returns 200 and changes nothing. Only a boot-time MM_FEATUREFLAGS_*
+ * so /config/patch returns 200 and changes nothing. Only a boot-time ORLU_FEATUREFLAGS_*
  * env var takes effect.
  *
  * ensureFeatureFlag already covers both modes: in testcontainers mode it restarts the

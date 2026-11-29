@@ -7,7 +7,7 @@ const dayjs = require('dayjs');
 const duration = require('dayjs/plugin/duration');
 dayjs.extend(duration);
 
-const {TYPE, SERVER_TYPE, BRANCH, PULL_REQUEST, BUILD_ID, MM_ENV, MM_DOCKER_IMAGE, MM_DOCKER_TAG, RELEASE_DATE} =
+const {TYPE, SERVER_TYPE, BRANCH, PULL_REQUEST, BUILD_ID, ORLU_ENV, ORLU_DOCKER_IMAGE, ORLU_DOCKER_TAG, RELEASE_DATE} =
     process.env;
 
 const resultsFile = 'results/reporter/results.json';
@@ -22,8 +22,8 @@ const playwrightDuration = dayjs.duration(results.stats.duration, 'millisecond')
 function generateTitle() {
     let dockerImageLink = '';
     let releaseDate = '';
-    if (MM_DOCKER_IMAGE && MM_DOCKER_TAG) {
-        dockerImageLink = ` with [${MM_DOCKER_IMAGE}:${MM_DOCKER_TAG}](https://hub.docker.com/r/orludevelopment/${MM_DOCKER_IMAGE}/tags?name=${MM_DOCKER_TAG})`;
+    if (ORLU_DOCKER_IMAGE && ORLU_DOCKER_TAG) {
+        dockerImageLink = ` with [${ORLU_DOCKER_IMAGE}:${ORLU_DOCKER_TAG}](https://hub.docker.com/r/orludevelopment/${ORLU_DOCKER_IMAGE}/tags?name=${ORLU_DOCKER_TAG})`;
     }
     if (RELEASE_DATE) {
         releaseDate = ` for ${RELEASE_DATE}`;
@@ -72,7 +72,7 @@ function generateWebhookBody() {
 
     const summaryField = `${passRate.toFixed(2)}% (${summary.passed}/${totalSpecs}) | ${playwrightDuration} | playwright@${playwrightVersion}`;
     const serverTypeField = SERVER_TYPE ? '\nTest server: ' + SERVER_TYPE : '';
-    const mmEnvField = MM_ENV ? '\nTest server override: ' + MM_ENV : '';
+    const mmEnvField = ORLU_ENV ? '\nTest server override: ' + ORLU_ENV : '';
     const rollingReleaseMatchRegex = BUILD_ID?.match(/-rolling(?<version>[^-]+)-/);
     const rollingReleaseFrom = rollingReleaseMatchRegex?.groups?.version;
     const rollingReleaseFromField = rollingReleaseFrom ? `\nRolling release upgrade from: ${rollingReleaseFrom}` : '';

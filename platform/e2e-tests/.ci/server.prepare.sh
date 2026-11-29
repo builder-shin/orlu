@@ -11,13 +11,13 @@ for SETTING in \
   PluginSettings.AutomaticPrepackagedPlugins=true; do
   mme2e_log "Configuring parameter: $SETTING"
   # shellcheck disable=SC2046
-  ${MME2E_DC_SERVER} exec -T -- server mmctl --local config set $(tr '=' ' ' <<<$SETTING)
+  ${MME2E_DC_SERVER} exec -T -- server orluctl --local config set $(tr '=' ' ' <<<$SETTING)
 done
-if [ -n "${MM_LICENSE:-}" ]; then
+if [ -n "${ORLU_LICENSE:-}" ]; then
   # We prefer uploading the license here, instead of setting the env var for the server
   # This is to retain the flexibility of being able to remove it programmatically, if the tests require it
   mme2e_log "Uploading license to server"
-  ${MME2E_DC_SERVER} exec -T -- server mmctl --local license upload-string "$MM_LICENSE"
+  ${MME2E_DC_SERVER} exec -T -- server orluctl --local license upload-string "$ORLU_LICENSE"
 fi
 
 # if [ "$TEST" = "cypress" ]; then
@@ -66,7 +66,7 @@ for SERVICE in $ENABLED_DOCKER_SERVICES; do
     ;;
   minio)
     mme2e_log "Configuring the $SERVICE container"
-    ${MME2E_DC_SERVER} exec -T -- minio sh -c 'mkdir -p /data/mattermost-test'
+    ${MME2E_DC_SERVER} exec -T -- minio sh -c 'mkdir -p /data/orlu-test'
     ;;
   esac
 done

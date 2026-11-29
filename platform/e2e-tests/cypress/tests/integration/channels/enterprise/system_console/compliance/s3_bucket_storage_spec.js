@@ -10,8 +10,8 @@
 // Group: @channels @enterprise @system_console @compliance_export @not_cloud
 
 // Requires "mattermost-minio" docker instance to be accessible at http://localhost:9000
-// and a bucket named "mattermost-test". Bucket can be created manually in the UI or by:
-// ``docker exec mattermost-minio sh -c 'mkdir -p /data/mattermost-test'``
+// and a bucket named "orlu-test". Bucket can be created manually in the UI or by:
+// ``docker exec mattermost-minio sh -c 'mkdir -p /data/orlu-test'``
 
 import {gotoTeamAndPostImage} from './helpers';
 

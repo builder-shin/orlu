@@ -525,7 +525,7 @@
   "admin.accesscontrol.enforceDeviceIdConsistency.title": "Appliquer la cohérence de l'identifiant d'appareil",
   "admin.accesscontrol.session_attributes": "Attributs de session",
   "admin.accesscontrol.title": "Accès basé sur les attributs",
-  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Si activé, l'attribut **TLS device ID** est renseigné à partir de l'en-tête de requête `X-Mattermost-Session-Attribute-Device-Id`, ce qui permet à un proxy inverse effectuant une authentification TLS mutuelle d'affirmer une identité d'appareil que le client ne peut pas falsifier. **Remarque :** l'identité de l'appareil est acceptée depuis l'en-tête de requête ; tous les clients doivent donc se connecter à orlu via un proxy qui définit cet en-tête et le supprime des requêtes entrantes.",
+  "admin.accesscontrol.trustProxyDeviceIdentityHeader.desc": "Si activé, l'attribut **TLS device ID** est renseigné à partir de l'en-tête de requête `X-Orlu-Session-Attribute-Device-Id`, ce qui permet à un proxy inverse effectuant une authentification TLS mutuelle d'affirmer une identité d'appareil que le client ne peut pas falsifier. **Remarque :** l'identité de l'appareil est acceptée depuis l'en-tête de requête ; tous les clients doivent donc se connecter à orlu via un proxy qui définit cet en-tête et le supprime des requêtes entrantes.",
   "admin.accesscontrol.trustProxyDeviceIdentityHeader.title": "Faire confiance à l'en-tête d'identité d'appareil du proxy",
   "admin.accesscontrol.user_properties.link.label": "Gestion des attributs",
   "admin.accessibility.add_users_to_role": "Ajouter des utilisateurs au rôle",

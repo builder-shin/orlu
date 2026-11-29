@@ -48,7 +48,7 @@ export async function ensureFeatureFlag(
         }
 
         const env = Object.fromEntries(
-            mismatched.map(([flagName, flagValue]) => [`MM_FEATUREFLAGS_${flagName.toUpperCase()}`, String(flagValue)]),
+            mismatched.map(([flagName, flagValue]) => [`ORLU_FEATUREFLAGS_${flagName.toUpperCase()}`, String(flagValue)]),
         );
         let verifyClient = adminClient;
         if (!bootEnvMatches(env)) {
