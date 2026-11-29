@@ -58,7 +58,6 @@ describe('components/ChannelHeaderMenu/ChannelHeaderDirectMenu', () => {
         isMuted: false,
         isMobile: false,
         isFavorite: false,
-        pluginItems: [],
         isChannelBookmarksEnabled: false,
         isChannelAutotranslated: false,
     };

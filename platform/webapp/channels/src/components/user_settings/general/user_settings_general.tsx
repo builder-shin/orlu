@@ -6,7 +6,6 @@
 import React, {PureComponent, type JSX} from 'react';
 import {defineMessage, defineMessages, FormattedDate, FormattedMessage, FormattedList, injectIntl} from 'react-intl';
 import type {IntlShape} from 'react-intl';
-import {useSelector} from 'react-redux';
 import type {OnChangeValue, ActionMeta, StylesConfig} from 'react-select';
 import ReactSelect from 'react-select';
 
@@ -21,8 +20,6 @@ import type {ActionResult} from 'mattermost-redux/types/actions';
 import {isEmail} from 'mattermost-redux/utils/helpers';
 import {isPropertyFieldSyncedForAuthService} from 'mattermost-redux/utils/property_utils';
 
-import {getPluginDisplayName} from 'selectors/plugins';
-
 import {asGraphValueIds} from 'components/property_fields/graph';
 import GraphProfileAttribute from 'components/property_fields/graph/graph_profile_attribute';
 import SettingItem from 'components/setting_item';
@@ -35,8 +32,6 @@ import {AnnouncementBarMessages, AnnouncementBarTypes, AcceptedProfileImageTypes
 import {getUserPropertyFieldLabel} from 'utils/properties';
 import {validHttpUrl} from 'utils/url';
 import * as Utils from 'utils/utils';
-
-import type {GlobalState} from 'types/store';
 
 import SettingDesktopHeader from '../headers/setting_desktop_header';
 import SettingMobileHeader from '../headers/setting_mobile_header';
@@ -199,16 +194,6 @@ type State = {
     serverError?: string;
     emailError?: string;
     customAttributeValues: Record<string, string | string[]>;
-};
-
-// Private component to get plugin display name
-type PluginDisplayNameProps = {
-    pluginId?: string;
-};
-
-const PluginDisplayName: React.FC<PluginDisplayNameProps> = ({pluginId}) => {
-    const displayName = useSelector((state: GlobalState) => getPluginDisplayName(state, pluginId));
-    return <>{displayName}</>;
 };
 
 export class UserSettingsGeneralTab extends PureComponent<Props, State> {
@@ -1640,8 +1625,7 @@ export class UserSettingsGeneralTab extends PureComponent<Props, State> {
                                 id='user.settings.general.field_managed_by_plugin'
                                 defaultMessage='This field is managed by a plugin and cannot be edited.'
                             />
-                            {' ('}<PluginDisplayName pluginId={attribute.attrs?.source_plugin_id}/>{')'}
-
+                            {' ('}{attribute.attrs?.source_plugin_id}{')'}
                         </span>
                     );
                 } else if (isAdminManaged) {

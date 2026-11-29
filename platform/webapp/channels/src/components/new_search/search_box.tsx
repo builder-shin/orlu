@@ -297,13 +297,9 @@ const SearchBox = forwardRef(
                 />
                 <SearchSuggestions
                     id='searchBoxSuggestions'
-                    searchType={searchType}
-                    searchTeam={searchTeam}
-                    searchTerms={searchTerms}
                     results={results}
                     selectedTerm={selectedTerm}
                     setSelectedTerm={setSelectedTerm}
-                    onSearch={onSearch}
                     onSuggestionSelected={updateSearchValue}
                 />
                 <SearchBoxHints

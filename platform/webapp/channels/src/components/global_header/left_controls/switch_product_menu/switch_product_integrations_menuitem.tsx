@@ -16,7 +16,6 @@ import * as Menu from 'components/menu';
 import type {GlobalState} from 'types/store';
 
 interface Props {
-    isChannelsProductActive: boolean;
     haveEnabledIncomingWebhooks: boolean;
     haveEnabledOutgoingWebhooks: boolean;
     haveEnabledSlashCommands: boolean;
@@ -61,10 +60,6 @@ export default function ProductSwitcherIntegrationsMenuItem(props: Props) {
         (props.haveEnabledSlashCommands && (havePermissionToManageSlashCommands || havePermissionToManageOwnSlashCommands)) ||
         (props.haveEnabledOAuthServiceProvider && havePermissionToManageOAuth) ||
         havePermissionToManageSomeBots;
-
-    if (!props.isChannelsProductActive) {
-        return null;
-    }
 
     if (!canVisitIntegrationsPage) {
         return null;

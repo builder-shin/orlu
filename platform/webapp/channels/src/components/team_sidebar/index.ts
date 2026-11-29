@@ -3,7 +3,6 @@
 
 import {connect} from 'react-redux';
 import type {ConnectedProps} from 'react-redux';
-import {withRouter} from 'react-router-dom';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
@@ -35,7 +34,6 @@ function mapStateToProps(state: GlobalState) {
     const experimentalPrimaryTeam: string | undefined = config.ExperimentalPrimaryTeam;
     const joinableTeams: string[] = getJoinableTeamIds(state);
     const moreTeamsToJoin: boolean = joinableTeams && joinableTeams.length > 0;
-    const products = state.plugins.components.Product || [];
 
     const [unreadTeamsSet, mentionsInTeamMap, teamHasUrgentMap] = getTeamsUnreadStatuses(state);
 
@@ -47,7 +45,6 @@ function mapStateToProps(state: GlobalState) {
         locale: getCurrentLocale(state),
         moreTeamsToJoin,
         userTeamsOrderPreference: get(state, Preferences.TEAMS_ORDER, '', ''),
-        products,
         unreadTeamsSet,
         mentionsInTeamMap,
         teamHasUrgentMap,
@@ -68,4 +65,4 @@ const connector = connect(mapStateToProps, mapDispatchToProps);
 
 export type PropsFromRedux = ConnectedProps<typeof connector>;
 
-export default withRouter(connector(TeamSidebar));
+export default connector(TeamSidebar);

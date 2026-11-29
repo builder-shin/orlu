@@ -111,7 +111,7 @@ exports[`components/post_view/post_list_row should render new messages line 1`] 
   <div
     data-testid="new-message-separator"
   >
-    NewMessageSeparator: start-of-new-messages-1553106600000
+    NewMessageSeparator
   </div>
 </div>
 `;

@@ -80,8 +80,6 @@ export default class CommercialSupportModal extends React.PureComponent<Props, S
         this.state.packetContents.forEach((content) => {
             if (content.id === 'basic.server.logs') {
                 url.searchParams.set('basic_server_logs', String(content.selected));
-            } else if (!content.mandatory && content.selected) {
-                url.searchParams.append('plugin_packets', content.id);
             }
         });
         return url.toString();

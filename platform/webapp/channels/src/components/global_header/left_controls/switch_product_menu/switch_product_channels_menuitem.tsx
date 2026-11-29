@@ -8,11 +8,7 @@ import {CheckIcon, ProductChannelsIcon} from '@mattermost/compass-icons/componen
 
 import * as Menu from 'components/menu';
 
-interface Props extends Menu.FirstMenuItemProps {
-    isChannelsProductActive: boolean;
-}
-
-export default function ProductChannelsMenuItem({isChannelsProductActive, ...firstMenuItemProps}: Props) {
+export default function ProductChannelsMenuItem(firstMenuItemProps: Menu.FirstMenuItemProps) {
     const history = useHistory();
 
     function handleClick() {
@@ -33,7 +29,7 @@ export default function ProductChannelsMenuItem({isChannelsProductActive, ...fir
                     {'Channels'}
                 </span>
             )}
-            trailingElements={isChannelsProductActive && (
+            trailingElements={(
                 <CheckIcon
                     size={18}
                     aria-hidden='true'

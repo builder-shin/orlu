@@ -21,7 +21,7 @@
 
 ## References
 - `webapp/STYLE_GUIDE.md → Redux & Data Fetching` (state organization, persistence guidance).
-- Example middleware: `websocket_actions.jsx` wiring, `plugins` middleware from `channels/src/plugins`.
+- Example middleware: `websocket_actions.jsx` wiring.
 
 
 

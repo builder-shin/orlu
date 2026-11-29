@@ -36,7 +36,7 @@ jest.mock('components/post_view/date_separator', () => ({
 
 jest.mock('components/post_view/new_message_separator/new_message_separator', () => ({
     __esModule: true,
-    default: (props: any) => <div data-testid='new-message-separator'>{`NewMessageSeparator: ${props.separatorId}`}</div>,
+    default: () => <div data-testid='new-message-separator'>{'NewMessageSeparator'}</div>,
 }));
 
 jest.mock('components/center_message_lock', () => ({
@@ -64,8 +64,6 @@ describe('components/post_view/post_list_row', () => {
         usage: {} as CloudUsage,
         post: TestHelper.getPostMock({id: 'post_id_1'}),
         currentUserId: 'user_id_1',
-        newMessagesSeparatorActions: [],
-        channelId: 'channel_id_1',
         isChannelAutotranslated: false,
     };
 

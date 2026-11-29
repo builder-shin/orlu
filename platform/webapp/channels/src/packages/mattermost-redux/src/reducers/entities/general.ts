@@ -80,16 +80,6 @@ function serverVersion(state = '', action: MMReduxAction) {
     }
 }
 
-function firstAdminVisitMarketplaceStatus(state = false, action: MMReduxAction) {
-    switch (action.type) {
-    case GeneralTypes.FIRST_ADMIN_VISIT_MARKETPLACE_STATUS_RECEIVED:
-        return action.data;
-
-    default:
-        return state;
-    }
-}
-
 function firstAdminCompleteSetup(state = false, action: MMReduxAction) {
     switch (action.type) {
     case GeneralTypes.FIRST_ADMIN_COMPLETE_SETUP_RECEIVED:
@@ -122,7 +112,6 @@ export default combineReducers({
     license,
     customProfileAttributes,
     serverVersion,
-    firstAdminVisitMarketplaceStatus,
     firstAdminCompleteSetup,
     cwsAvailability,
 });

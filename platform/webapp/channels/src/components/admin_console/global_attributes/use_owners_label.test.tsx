@@ -10,21 +10,11 @@ import {getFieldOwners, useOwnersLabel} from './use_owners_label';
 const owner = (id: string, type: PropertyFieldOwner['type'] = 'plugin'): PropertyFieldOwner => ({id, type, scopes: []});
 
 describe('useOwnersLabel', () => {
-    const label = (owners: PropertyFieldOwner[], state = {}) => {
-        return renderHookWithContext(() => useOwnersLabel(owners), state).result.current;
+    const label = (owners: PropertyFieldOwner[]) => {
+        return renderHookWithContext(() => useOwnersLabel(owners)).result.current;
     };
 
-    it('uses the webapp manifest name for a plugin owner', () => {
-        const state = {plugins: {plugins: {scim: {name: 'SCIM'}}}};
-        expect(label([owner('scim')], state)).toBe('SCIM');
-    });
-
-    it('uses the admin plugin status name for a server-only plugin owner', () => {
-        const state = {entities: {admin: {pluginStatuses: {scim: {name: 'SCIM Sync'}}}}};
-        expect(label([owner('scim')], state)).toBe('SCIM Sync');
-    });
-
-    it('falls back to the plugin ID when no name is known', () => {
+    it('uses the ID of a plugin owner', () => {
         expect(label([owner('scim')])).toBe('scim');
     });
 
@@ -33,15 +23,13 @@ describe('useOwnersLabel', () => {
     });
 
     it('lists every owner in stored order', () => {
-        const state = {plugins: {plugins: {scim: {name: 'SCIM'}}}};
-        expect(label([owner('scim'), owner('svc-sync', 'service')], state)).toBe('SCIM and svc-sync');
+        expect(label([owner('scim'), owner('svc-sync', 'service')])).toBe('scim and svc-sync');
     });
 
     it('appends scopes only when asked', () => {
-        const state = {plugins: {plugins: {scim: {name: 'SCIM'}}}};
         const owners = [{...owner('scim'), scopes: ['local', 'okta']}, owner('svc-sync', 'service')];
-        expect(label(owners, state)).toBe('SCIM and svc-sync');
-        expect(renderHookWithContext(() => useOwnersLabel(owners, {withScopes: true}), state).result.current).toBe('SCIM: local, okta and svc-sync');
+        expect(label(owners)).toBe('scim and svc-sync');
+        expect(renderHookWithContext(() => useOwnersLabel(owners, {withScopes: true})).result.current).toBe('scim: local, okta and svc-sync');
     });
 
     it('is empty without owners', () => {

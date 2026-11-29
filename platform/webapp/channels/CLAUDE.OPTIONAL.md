@@ -25,7 +25,6 @@ src/
 ├── sass/           # Global SCSS styles and theme variables
 ├── types/          # TypeScript type definitions specific to the web app
 ├── store/          # Redux store configuration with redux-persist
-├── plugins/        # Plugin integration points
 ├── packages/
 │   └── mattermost-redux/  # Core Redux layer (actions, reducers, selectors)
 ├── entry.tsx       # Application entry point
@@ -52,10 +51,8 @@ src/
 - **No Any**: Avoid `any` types; legacy code may have them but new code should be typed
 
 ## Module Federation Notes
-- Use `channels/src/module_registry.ts` to register async chunks; never import plugin remotes synchronously.
+- Use `channels/src/module_registry.ts` to register async chunks.
 - Exposed modules must stay backward compatible; document any break in `webapp/README.md`.
-- When adding a new remote, coordinate with server config (see `webpack.config.js` → `remotes`).
-- Prefer wrapping plugin surfaces in adapter components so that federated boundaries remain stable.
 
 ## Dependencies & UI Stack
 - React 18, Redux 5, React Router 5, React Intl, Floating UI, Compass Icons, Monaco.

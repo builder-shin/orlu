@@ -7,7 +7,6 @@ import classNames from 'classnames';
 import React from 'react';
 import {injectIntl, FormattedMessage} from 'react-intl';
 import type {WrappedComponentProps} from 'react-intl';
-import type {RouteComponentProps} from 'react-router-dom';
 
 import type {Team} from '@mattermost/types/teams';
 
@@ -18,29 +17,14 @@ import SystemPermissionGate from 'components/permissions_gates/system_permission
 import TeamButton from 'components/team_sidebar/components/team_button';
 
 import WebSocketClient from 'client/web_websocket_client';
-import Pluggable from 'plugins/pluggable';
 import {Constants} from 'utils/constants';
 import * as Keyboard from 'utils/keyboard';
-import {getCurrentProduct, getTeamScopedProductURL, isTeamScopedProduct} from 'utils/products';
 import {filterAndSortTeamsByDisplayName} from 'utils/team_utils';
 import * as Utils from 'utils/utils';
 
-import type {ProductComponent} from 'types/store/plugins';
-
 import type {PropsFromRedux} from './index';
 
-// The URL to switch to for a team: a team-scoped product keeps you in the product on the new
-// team; otherwise it's the team's channels.
-export function getTeamSwitchURL(currentProduct: ProductComponent | null, teamName: string): string {
-    if (currentProduct && isTeamScopedProduct(currentProduct)) {
-        return getTeamScopedProductURL(currentProduct.baseURL, teamName);
-    }
-    return `/${teamName}`;
-}
-
-export interface Props extends PropsFromRedux, WrappedComponentProps {
-    location: RouteComponentProps['location'];
-}
+export type Props = PropsFromRedux & WrappedComponentProps;
 
 type State = {
     showOrder: boolean;
@@ -57,13 +41,8 @@ export class TeamSidebar extends React.PureComponent<Props, State> {
         };
     }
 
-    // Switch to `team`, respecting the current product. Team-scoped products and Channels carry the
-    // team in the URL, so navigate there; global products (e.g. Boards) aren't URL-tied to a team,
-    // so dispatch selectTeam without navigating. Used by both the click and keyboard switch paths.
     switchTeamTo = (team: Team) => {
-        const currentProduct = getCurrentProduct(this.props.products, this.props.location.pathname);
-        const switchByTeam = currentProduct !== null && !isTeamScopedProduct(currentProduct);
-        this.props.actions.switchTeam(getTeamSwitchURL(currentProduct, team.name), switchByTeam ? team : undefined);
+        this.props.actions.switchTeam(`/${team.name}`);
     };
 
     switchToPrevOrNextTeam = (e: KeyboardEvent, currentTeamId: string, teams: Team[]) => {
@@ -207,19 +186,13 @@ export class TeamSidebar extends React.PureComponent<Props, State> {
         }
         root!.classList.add('multi-teams');
 
-        const plugins = [];
         const sortedTeams = filterAndSortTeamsByDisplayName(this.props.myTeams, this.props.locale, this.props.userTeamsOrderPreference);
-
-        const currentProduct = getCurrentProduct(this.props.products, this.props.location.pathname);
-        if (currentProduct && !currentProduct.showTeamSidebar) {
-            return null;
-        }
 
         const teams = sortedTeams.map((team: Team, index: number) => {
             return (
                 <TeamButton
                     key={'switch_team_' + team.name}
-                    url={getTeamSwitchURL(currentProduct, team.name)}
+                    url={`/${team.name}`}
                     tip={team.display_name}
                     active={team.id === this.props.currentTeamId}
                     displayName={team.display_name}
@@ -233,7 +206,6 @@ export class TeamSidebar extends React.PureComponent<Props, State> {
                     isDraggable={true}
                     teamId={team.id}
                     teamIndex={index}
-                    isInProduct={Boolean(currentProduct)}
                 />
             );
         });
@@ -294,19 +266,6 @@ export class TeamSidebar extends React.PureComponent<Props, State> {
             );
         }
 
-        // Disable team sidebar pluggables in products until proper support can be provided.
-        const isNonChannelsProduct = !currentProduct;
-        if (isNonChannelsProduct) {
-            plugins.push(
-                <div
-                    key='team-sidebar-bottom-plugin'
-                    className='team-sidebar-bottom-plugin is-empty'
-                >
-                    <Pluggable pluggableName='BottomTeamSidebar'/>
-                </div>,
-            );
-        }
-
         return (
             <div
                 className={classNames('team-sidebar', {'move--right': this.props.isOpen})}
@@ -341,7 +300,6 @@ export class TeamSidebar extends React.PureComponent<Props, State> {
                         {joinableTeams}
                     </div>
                 </Scrollbars>
-                {plugins}
             </div>
         );
     }

@@ -6,7 +6,6 @@ import React from 'react';
 import type {ChangeEvent, ElementType, FocusEvent, JSX, KeyboardEvent, MouseEvent} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {Agent} from '@mattermost/types/agents';
 import type {Channel} from '@mattermost/types/channels';
 import type {Group} from '@mattermost/types/groups';
 import type {UserProfile} from '@mattermost/types/users';
@@ -17,7 +16,6 @@ import AutosizeTextarea from 'components/autosize_textarea';
 import PostMarkdown from 'components/post_markdown';
 import AtMentionProvider from 'components/suggestion/at_mention_provider';
 import ChannelMentionProvider from 'components/suggestion/channel_mention_provider';
-import AppCommandProvider from 'components/suggestion/command_provider/app_provider';
 import CommandProvider from 'components/suggestion/command_provider/command_provider';
 import EmoticonProvider from 'components/suggestion/emoticon_provider';
 import type Provider from 'components/suggestion/provider';
@@ -65,13 +63,11 @@ export type Props = {
         autocompleteUsersInChannel: (prefix: string, channelId: string) => Promise<ActionResult>;
         autocompleteChannels: (term: string, success: (channels: Channel[]) => void, error: () => void) => Promise<ActionResult>;
         searchAssociatedGroupsForReference: (prefix: string, teamId: string, channelId: string) => Promise<ActionResult>;
-        fetchAgents: () => Promise<ActionResult>;
     };
     useChannelMentions: boolean;
     inputComponent?: ElementType;
     openWhenEmpty?: boolean;
     priorityProfiles?: UserProfile[];
-    defaultAgent?: Agent;
     hasLabels?: boolean;
     hasError?: boolean;
 };
@@ -96,14 +92,6 @@ export default class Textbox extends React.PureComponent<Props> {
 
         this.suggestionProviders = [];
 
-        if (props.supportsCommands) {
-            this.suggestionProviders.push(new AppCommandProvider({
-                teamId: this.props.currentTeamId,
-                channelId: this.props.channelId,
-                rootId: this.props.rootId,
-            }));
-        }
-
         this.suggestionProviders.push(
             new AtMentionProvider({
                 currentUserId: this.props.currentUserId,
@@ -113,7 +101,6 @@ export default class Textbox extends React.PureComponent<Props> {
                 autocompleteGroups: this.props.autocompleteGroups,
                 searchAssociatedGroupsForReference: (prefix: string) => this.props.actions.searchAssociatedGroupsForReference(prefix, this.props.currentTeamId, this.props.channelId),
                 priorityProfiles: this.props.priorityProfiles,
-                defaultAgent: this.props.defaultAgent,
             }),
             new ChannelMentionProvider(props.actions.autocompleteChannels, props.delayChannelAutocomplete),
             new EmoticonProvider(),
@@ -133,12 +120,6 @@ export default class Textbox extends React.PureComponent<Props> {
         this.preview = React.createRef();
     }
 
-    componentDidMount() {
-        // Fetch agents once when the component mounts to populate Redux store
-        // This ensures defaultAgent is available for @ mention suggestions
-        this.props.actions.fetchAgents();
-    }
-
     handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         this.props.onChange(e);
     };
@@ -149,8 +130,7 @@ export default class Textbox extends React.PureComponent<Props> {
             this.props.autocompleteGroups !== prevProps.autocompleteGroups ||
             this.props.useChannelMentions !== prevProps.useChannelMentions ||
             this.props.currentTeamId !== prevProps.currentTeamId ||
-            this.props.priorityProfiles !== prevProps.priorityProfiles ||
-            this.props.defaultAgent !== prevProps.defaultAgent) {
+            this.props.priorityProfiles !== prevProps.priorityProfiles) {
             // Update channel id for AtMentionProvider.
             for (const provider of this.suggestionProviders) {
                 if (provider instanceof AtMentionProvider) {
@@ -162,7 +142,6 @@ export default class Textbox extends React.PureComponent<Props> {
                         autocompleteGroups: this.props.autocompleteGroups,
                         searchAssociatedGroupsForReference: (prefix: string) => this.props.actions.searchAssociatedGroupsForReference(prefix, this.props.currentTeamId, this.props.channelId),
                         priorityProfiles: this.props.priorityProfiles,
-                        defaultAgent: this.props.defaultAgent,
                     });
                 }
             }
@@ -171,16 +150,9 @@ export default class Textbox extends React.PureComponent<Props> {
         if (this.props.channelId !== prevProps.channelId ||
             this.props.currentTeamId !== prevProps.currentTeamId ||
             this.props.rootId !== prevProps.rootId) {
-            // Update channel id for CommandProvider and AppCommandProvider.
+            // Update channel id for CommandProvider.
             for (const provider of this.suggestionProviders) {
                 if (provider instanceof CommandProvider) {
-                    provider.setProps({
-                        teamId: this.props.currentTeamId,
-                        channelId: this.props.channelId,
-                        rootId: this.props.rootId,
-                    });
-                }
-                if (provider instanceof AppCommandProvider) {
                     provider.setProps({
                         teamId: this.props.currentTeamId,
                         channelId: this.props.channelId,

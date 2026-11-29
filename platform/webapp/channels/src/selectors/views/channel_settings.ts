@@ -5,15 +5,13 @@ import {Permissions} from 'mattermost-redux/constants';
 import {getConfig} from 'mattermost-redux/selectors/entities/general';
 import {haveIChannelPermission, haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
 
-import {getChannelSettingsTabs} from 'selectors/plugins';
-
 import Constants from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
 
 /**
  * Selector to determine if a user has access to any tab in the channel settings modal
- * Returns true if the user has permission to access at least one built-in tab or visible plugin tab
+ * Returns true if the user has permission to access at least one tab
  * Note: This does not check license requirements - those should be handled by the calling component
  */
 export function canAccessChannelSettings(state: GlobalState, channelId: string): boolean {
@@ -26,15 +24,13 @@ export function canAccessChannelSettings(state: GlobalState, channelId: string):
     const isDMAndGMAutotranslationRestricted = config?.RestrictDMAndGMAutotranslation === 'true';
     const isAutoTranslationEnabled = config?.EnableAutoTranslation === 'true';
     const isSharedChannelsEnabled = config?.ExperimentalSharedChannels === 'true';
-    const hasVisiblePluginTabs = getChannelSettingsTabs(state).some((registration) => registration.shouldRender?.(state, channel) ?? true);
     const isDM = channel.type === Constants.DM_CHANNEL;
     const isGM = channel.type === Constants.GM_CHANNEL;
 
     // For DM and GM: allow Channel Settings when auto-translation is enabled and
-    // DM/GM restriction is disabled, or when a plugin contributes a visible tab.
+    // DM/GM restriction is disabled.
     if (isDM || isGM) {
-        const builtInDmGmAccess = isAutoTranslationEnabled && !isDMAndGMAutotranslationRestricted;
-        return builtInDmGmAccess || hasVisiblePluginTabs;
+        return isAutoTranslationEnabled && !isDMAndGMAutotranslationRestricted;
     }
 
     const isPrivate = channel.type === Constants.PRIVATE_CHANNEL;
@@ -87,5 +83,5 @@ export function canAccessChannelSettings(state: GlobalState, channelId: string):
     );
 
     // User can access channel settings if they have permission for at least one tab
-    return hasInfoPermission || hasBannerPermission || hasTranslationPermission || hasSharedChannelsPermission || hasArchivePermission || hasVisiblePluginTabs;
+    return hasInfoPermission || hasBannerPermission || hasTranslationPermission || hasSharedChannelsPermission || hasArchivePermission;
 }

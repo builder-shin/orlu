@@ -202,11 +202,6 @@ describe('notification_actions', () => {
                         isSidebarOpen: true,
                     },
                 },
-                plugins: {
-                    components: {
-                        DesktopNotificationHooks: [],
-                    },
-                },
             } as unknown as GlobalState;
         });
 

@@ -17,7 +17,7 @@ const baseProps: Props = {
     text: 'setting header',
 };
 
-describe('plugin tab', () => {
+describe('setting mobile header', () => {
     it('calls closeModal on hitting close', async () => {
         renderWithContext(<SettingMobileHeader {...baseProps}/>);
         await userEvent.click(screen.getByText('×'));

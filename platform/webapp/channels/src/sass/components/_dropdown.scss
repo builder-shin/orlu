@@ -8,15 +8,6 @@
         min-width: 125px;
     }
 
-    .dropdown-item__plugin {
-        display: flex;
-        justify-content: center;
-
-        &:empty {
-            display: none;
-        }
-    }
-
     > li {
         > a {
             color: inherit;

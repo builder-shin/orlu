@@ -3,10 +3,7 @@
 
 import {connect} from 'react-redux';
 import type {ConnectedProps} from 'react-redux';
-import {bindActionCreators} from 'redux';
-import type {Dispatch} from 'redux';
 
-import {getPlugins} from 'mattermost-redux/actions/admin';
 import {getSubscriptionProduct} from 'mattermost-redux/selectors/entities/cloud';
 import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
 import {getBool} from 'mattermost-redux/selectors/entities/preferences';
@@ -27,7 +24,7 @@ function mapStateToProps(state: GlobalState) {
     const config = getConfig(state);
     const buildEnterpriseReady = config.BuildEnterpriseReady === 'true';
     const siteName = config.SiteName;
-    const adminDefinition = getAdminDefinition(state);
+    const adminDefinition = getAdminDefinition();
     const consoleAccess = getConsoleAccess(state);
     const taskListStatus = getBool(state, OnboardingTaskCategory, OnboardingTaskList.ONBOARDING_TASK_LIST_SHOW);
     const isUserFirstAdmin = isFirstAdmin(state);
@@ -38,7 +35,6 @@ function mapStateToProps(state: GlobalState) {
     return {
         license,
         config: state.entities.admin.config,
-        plugins: state.entities.admin.plugins,
         navigationBlocked: getNavigationBlocked(state),
         buildEnterpriseReady,
         siteName,
@@ -51,15 +47,7 @@ function mapStateToProps(state: GlobalState) {
     };
 }
 
-function mapDispatchToProps(dispatch: Dispatch) {
-    return {
-        actions: bindActionCreators({
-            getPlugins,
-        }, dispatch),
-    };
-}
-
-const connector = connect(mapStateToProps, mapDispatchToProps);
+const connector = connect(mapStateToProps, {});
 
 export type PropsFromRedux = ConnectedProps<typeof connector>;
 

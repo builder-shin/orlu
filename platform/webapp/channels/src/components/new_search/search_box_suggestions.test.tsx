@@ -26,23 +26,9 @@ const TestProviderResultComponent = ({item, term, matchedPretext, isSelection, o
     );
 };
 
-const TestPluginProviderComponent = ({searchTerms, onChangeSearch, onRunSearch}: any) => {
-    return (
-        <div>
-            <span>{'Plugin suggestion'}</span>
-            <span>{searchTerms}</span>
-            <span onClick={() => onChangeSearch('test', 't')}>{'onChangeSearch'}</span>
-            <span onClick={() => onRunSearch(searchTerms)}>{'onRunSearch'}</span>
-        </div>
-    );
-};
-
 describe('components/new_search/SearchBoxSuggestions', () => {
     const baseProps = {
         id: 'test-search-suggestions',
-        searchType: 'messages',
-        searchTerms: '',
-        searchTeam: 'teamId',
         selectedTerm: '',
         setSelectedTerm: jest.fn(),
         results: {
@@ -51,7 +37,6 @@ describe('components/new_search/SearchBoxSuggestions', () => {
             items: [{username: 'test-username1'}, {username: 'test-username2'}],
             components: [TestProviderResultComponent, TestProviderResultComponent],
         },
-        onSearch: jest.fn(),
         onSuggestionSelected: jest.fn(),
     };
 
@@ -70,7 +55,7 @@ describe('components/new_search/SearchBoxSuggestions', () => {
     });
 
     test('should call the onSuggestionSelected on click with matchedPretext and previous text', async () => {
-        const props = {...baseProps, searchTerms: 'something from:test-user', results: {...baseProps.results, matchedPretext: 'test-user'}};
+        const props = {...baseProps, results: {...baseProps.results, matchedPretext: 'test-user'}};
         renderWithContext(<SearchBoxSuggestions {...props}/>);
         await userEvent.click(screen.getByText('test-username1'));
         expect(baseProps.onSuggestionSelected).toHaveBeenCalledWith('test-username1', 'test-user');
@@ -86,57 +71,5 @@ describe('components/new_search/SearchBoxSuggestions', () => {
 
         fireEvent.mouseMove(screen.getByText('test-username1'));
         expect(baseProps.setSelectedTerm).toHaveBeenCalledWith('user1');
-    });
-
-    test('should not show the plugin suggestions without license', () => {
-        const props = {...baseProps, searchType: 'test-id', searchTerms: 'test-search-terms'};
-        renderWithContext(
-            <SearchBoxSuggestions {...props}/>,
-            {
-                plugins: {components: {SearchSuggestions: [{component: TestPluginProviderComponent as React.ComponentType, pluginId: 'test-id'}]}},
-                entities: {general: {license: {IsLicensed: 'false'}}},
-            },
-        );
-        expect(screen.queryByText('Plugin suggestion')).not.toBeInTheDocument();
-        expect(screen.queryByText('test-search-terms')).not.toBeInTheDocument();
-    });
-
-    test('should show the plugin suggestions', () => {
-        const props = {...baseProps, searchType: 'test-id', searchTerms: 'test-search-terms'};
-        renderWithContext(
-            <SearchBoxSuggestions {...props}/>,
-            {
-                plugins: {components: {SearchSuggestions: [{component: TestPluginProviderComponent as React.ComponentType, pluginId: 'test-id'}]}},
-                entities: {general: {license: {IsLicensed: 'true'}}},
-            },
-        );
-        expect(screen.getByText('Plugin suggestion')).toBeInTheDocument();
-        expect(screen.getByText('test-search-terms')).toBeInTheDocument();
-    });
-
-    test('should call the onSuggestionSelected on plugin search change', () => {
-        const props = {...baseProps, searchType: 'test-id', searchTerms: 'something from:t'};
-        renderWithContext(
-            <SearchBoxSuggestions {...props}/>,
-            {
-                plugins: {components: {SearchSuggestions: [{component: TestPluginProviderComponent as React.ComponentType, pluginId: 'test-id'}]}},
-                entities: {general: {license: {IsLicensed: 'true'}}},
-            },
-        );
-        screen.getByText('onChangeSearch').click();
-        expect(baseProps.onSuggestionSelected).toHaveBeenCalledWith('test', 't');
-    });
-
-    test('should run search whenver onRunSearch is executed', () => {
-        const props = {...baseProps, searchType: 'test-id', searchTerms: 'something from:t'};
-        renderWithContext(
-            <SearchBoxSuggestions {...props}/>,
-            {
-                plugins: {components: {SearchSuggestions: [{component: TestPluginProviderComponent as React.ComponentType, pluginId: 'test-id'}]}},
-                entities: {general: {license: {IsLicensed: 'true'}}},
-            },
-        );
-        screen.getByText('onRunSearch').click();
-        expect(baseProps.onSearch).toHaveBeenCalledWith('test-id', 'teamId', 'something from:t');
     });
 });

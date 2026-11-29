@@ -13,7 +13,6 @@ import drafts from './drafts';
 import emoji from './emoji';
 import i18n from './i18n';
 import lhs from './lhs';
-import marketplace from './marketplace';
 import modals from './modals';
 import notice from './notice';
 import onboardingTasks from './onboarding_tasks';
@@ -43,7 +42,6 @@ export default combineReducers({
     system,
     channelSelectorModal,
     settings,
-    marketplace,
     channelSidebar,
     onboardingTasks,
     threads,

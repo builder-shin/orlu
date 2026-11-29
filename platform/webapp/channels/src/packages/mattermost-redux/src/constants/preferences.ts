@@ -4,7 +4,6 @@
 import type {Theme, ThemeKey} from 'mattermost-redux/selectors/entities/preferences';
 
 const Preferences = {
-    APP_BAR: 'app_bar',
     CATEGORY_CHANNEL_OPEN_TIME: 'channel_open_time',
     CATEGORY_CHANNEL_APPROXIMATE_VIEW_TIME: 'channel_approximate_view_time',
     CATEGORY_DIRECT_CHANNEL_SHOW: 'direct_channel_show',
@@ -64,7 +63,6 @@ const Preferences = {
     HAS_SEEN_MARK_ALL_READ_FEATURE: 'mark_all_read_seen',
 
     CATEGORY_PERFORMANCE_DEBUGGING: 'performance_debugging',
-    NAME_DISABLE_CLIENT_PLUGINS: 'disable_client_plugins',
     NAME_DISABLE_TYPING_MESSAGES: 'disable_typing_messages',
 
     UNREAD_SCROLL_POSITION: 'unread_scroll_position',
@@ -73,8 +71,6 @@ const Preferences = {
 
     CATEGORY_UPGRADE_CLOUD: 'upgrade_cloud',
     SYSTEM_CONSOLE_LIMIT_REACHED: 'system_console_limit_reached',
-
-    NEW_CHANNEL_WITH_BOARD_TOUR_SHOWED: 'channel_with_board_tip_showed',
 
     CATEGORY_ONBOARDING: 'category_onboarding',
 

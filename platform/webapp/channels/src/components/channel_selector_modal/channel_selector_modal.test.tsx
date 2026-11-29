@@ -201,7 +201,7 @@ describe('components/ChannelSelectorModal', () => {
         expect(container).toMatchSnapshot();
     });
 
-    test('renders fallback channel icon when matcher returns false', () => {
+    test('renders the channel icon for an open channel', () => {
         const openChannel: ChannelWithTeamData = Object.assign(
             TestHelper.getChannelWithTeamDataMock({id: 'ch-open', type: 'O', delete_at: 0}),
         );
@@ -211,7 +211,6 @@ describe('components/ChannelSelectorModal', () => {
                 {...defaultProps}
                 ref={ref}
             />,
-            {plugins: {components: {ChannelIconOverride: [{id: '1', pluginId: 'p', matcher: () => false, iconName: 'shield-outline'}]}}} as any,
         );
         act(() => {
             ref.current!.setState({channels: [openChannel], loadingChannels: false});
@@ -220,7 +219,6 @@ describe('components/ChannelSelectorModal', () => {
         const icon = document.body.querySelector('.channel-info-block i');
         expect(icon).toBeInTheDocument();
         expect(icon).toHaveClass('icon-globe');
-        expect(icon).not.toHaveClass('icon-shield-outline');
     });
 
     test('does not render channel icon for DM channels', () => {
@@ -240,27 +238,5 @@ describe('components/ChannelSelectorModal', () => {
 
         const icon = document.body.querySelector('.channel-info-block i');
         expect(icon).toBeNull();
-    });
-
-    test('renders override icon-shield-outline when matcher matches', () => {
-        const openChannel: ChannelWithTeamData = Object.assign(
-            TestHelper.getChannelWithTeamDataMock({id: 'ch-open', type: 'O', delete_at: 0}),
-        );
-        const ref = React.createRef<InstanceType<typeof ChannelSelectorModal>>();
-        renderWithContext(
-            <ChannelSelectorModal
-                {...defaultProps}
-                ref={ref}
-            />,
-            {plugins: {components: {ChannelIconOverride: [{id: '1', pluginId: 'p', matcher: () => true, iconName: 'shield-outline'}]}}} as any,
-        );
-        act(() => {
-            ref.current!.setState({channels: [openChannel], loadingChannels: false});
-        });
-
-        const icon = document.body.querySelector('.channel-info-block i');
-        expect(icon).toBeInTheDocument();
-        expect(icon).toHaveClass('icon-shield-outline');
-        expect(icon).not.toHaveClass('icon-globe');
     });
 });

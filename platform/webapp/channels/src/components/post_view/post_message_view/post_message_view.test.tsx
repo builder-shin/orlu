@@ -6,11 +6,9 @@ import React from 'react';
 import type {Post, PostType} from '@mattermost/types/posts';
 
 import {Posts} from 'mattermost-redux/constants';
-import type {Theme} from 'mattermost-redux/selectors/entities/preferences';
 
 import PostMessageView from 'components/post_view/post_message_view/post_message_view';
 
-import {testPluginComponentErrorHandling} from 'tests/helpers/plugin_error_handling';
 import {act, renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 
 jest.mock('components/properties_card_view/propertyValueRenderer/post_preview_property_renderer/post_preview_property_renderer', () => {
@@ -19,10 +17,6 @@ jest.mock('components/properties_card_view/propertyValueRenderer/post_preview_pr
 
 jest.mock('components/post_markdown', () => {
     return jest.fn((props: any) => <div data-testid='post-markdown'>{props.message}</div>);
-});
-
-jest.mock('plugins/pluggable', () => {
-    return jest.fn(() => <div data-testid='pluggable-mock'/>);
 });
 
 /** ShowMore uses scrollHeight > maxHeight; jsdom reports scrollHeight as 0, so overflow never triggers without this. */
@@ -55,8 +49,6 @@ describe('components/post_view/PostAttachment', () => {
         isRHS: false,
         isRHSOpen: false,
         isRHSExpanded: false,
-        theme: {} as Theme,
-        pluginPostTypes: {},
         currentRelativeTeamUrl: 'dummy_team_url',
         isChannelAutotranslated: false,
         userLanguage: 'en',
@@ -201,17 +193,5 @@ describe('components/post_view/PostAttachment', () => {
 
         // Should not cause additional re-render since height is 0
         expect(PostMarkdown.mock.calls.length).toEqual(callCountAfterFirst);
-    });
-
-    testPluginComponentErrorHandling((pluginComponent) => {
-        renderWithContext(
-            <PostMessageView
-                {...baseProps}
-                post={{...post, type: 'custom_plugin_type' as PostType}}
-                pluginPostTypes={{
-                    custom_plugin_type: pluginComponent as any,
-                }}
-            />,
-        );
     });
 });

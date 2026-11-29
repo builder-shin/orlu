@@ -19,7 +19,6 @@ describe('components/channel_header/components/UserGuideDropdown', () => {
         actions: {
             openModal: jest.fn(),
         },
-        pluginMenuItems: [],
         isFirstAdmin: false,
         onboardingFlowEnabled: false,
     };
@@ -32,20 +31,6 @@ describe('components/channel_header/components/UserGuideDropdown', () => {
     test('should match snapshot', () => {
         const {container} = renderWithContext(
             <UserGuideDropdown {...baseProps}/>,
-        );
-
-        expect(container).toMatchSnapshot();
-    });
-
-    test('should match snapshot when have plugin menu items', () => {
-        const props = {
-            ...baseProps,
-            pluginMenuItems: [{id: 'testId', pluginId: 'testPluginId', text: 'Test Item', action: () => {}},
-            ],
-        };
-
-        const {container} = renderWithContext(
-            <UserGuideDropdown {...props}/>,
         );
 
         expect(container).toMatchSnapshot();
@@ -71,23 +56,6 @@ describe('components/channel_header/components/UserGuideDropdown', () => {
         const shortcutsItem = screen.getByText('Keyboard shortcuts');
         await userEvent.click(shortcutsItem);
         expect(baseProps.actions.openModal).toHaveBeenCalled();
-    });
-
-    test('should have plugin menu items appended to the menu', () => {
-        const props = {
-            ...baseProps,
-            pluginMenuItems: [{id: 'testId', pluginId: 'testPluginId', text: 'Test Plugin Item', action: () => {}},
-            ],
-        };
-
-        renderWithContext(
-            <UserGuideDropdown {...props}/>,
-        );
-
-        openMenu();
-
-        // pluginMenuItems are appended, so our entry must be the last one.
-        expect(screen.getByText('Test Plugin Item')).toBeInTheDocument();
     });
 
     test('should only render Report a Problem link when its value is non-empty', () => {

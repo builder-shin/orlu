@@ -31,12 +31,6 @@ describe('components/new_search/SearchBoxInput', () => {
         expect(screen.getByPlaceholderText('Search files')).toBeInTheDocument();
     });
 
-    test('should show the right placeholder for plugins', () => {
-        const props = {...baseProps, searchType: 'plugin-id'};
-        renderWithContext(<SearchBoxInput {...props}/>);
-        expect(screen.getByPlaceholderText('Search')).toBeInTheDocument();
-    });
-
     test('should show the right value when the searchTerms are set', () => {
         const props = {...baseProps, searchTerms: 'test-value'};
         renderWithContext(<SearchBoxInput {...props}/>);

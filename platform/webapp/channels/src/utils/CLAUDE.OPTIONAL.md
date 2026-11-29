@@ -10,7 +10,6 @@ utils/
 ├── *.ts                    # General utilities
 ├── markdown/               # Markdown parsing and rendering utilities
 ├── performance_telemetry/  # Performance monitoring
-├── plugins/                # Plugin-related utilities
 ├── popouts/                # Window popout utilities
 └── use_websocket/          # WebSocket React hooks
 ```

@@ -41,7 +41,6 @@ import {
     GeneralTypes,
     IntegrationTypes,
     PreferenceTypes,
-    AppsTypes,
     CloudTypes,
     ChannelBookmarkTypes,
     PropertyTypes,
@@ -49,7 +48,6 @@ import {
     ContentFlaggingTypes,
 } from 'mattermost-redux/action_types';
 import {getStandardAnalytics} from 'mattermost-redux/actions/admin';
-import {fetchAppBindings, fetchRHSAppsBindings} from 'mattermost-redux/actions/apps';
 import {addChannelToInitialCategory, fetchMyCategories, handleManagedCategoryPropertyValuesUpdated, receivedCategoryOrder} from 'mattermost-redux/actions/channel_categories';
 import {
     getChannelAndMyMember,
@@ -84,7 +82,6 @@ import {
     fetchPropertyValues,
     fetchSystemPropertyValues,
 } from 'mattermost-redux/actions/properties';
-import {getRecap} from 'mattermost-redux/actions/recaps';
 import {invalidateRenderDecisionsForChannel, clearRenderDecisions} from 'mattermost-redux/actions/render_permissions';
 import {loadRolesIfNeeded} from 'mattermost-redux/actions/roles';
 import {fetchTeamScheduledPosts} from 'mattermost-redux/actions/scheduled_posts';
@@ -111,7 +108,6 @@ import {removeNotVisibleUsers} from 'mattermost-redux/actions/websocket';
 import {Client4} from 'mattermost-redux/client';
 import {General, Permissions} from 'mattermost-redux/constants';
 import {ACCESS_CONTROL_PROPERTY_GROUP} from 'mattermost-redux/constants/properties';
-import {appsEnabled} from 'mattermost-redux/selectors/entities/apps';
 import {
     getChannel,
     getChannelMembersInChannels,
@@ -161,7 +157,7 @@ import {closeRightHandSide} from 'actions/views/rhs';
 import {resetWsErrorCount} from 'actions/views/system';
 import {updateThreadLastOpened} from 'actions/views/threads';
 import {getCurrentLocale} from 'selectors/i18n';
-import {getSelectedChannelId, getSelectedPost} from 'selectors/rhs';
+import {getSelectedChannelId} from 'selectors/rhs';
 import {isThreadOpen, isThreadManuallyUnread} from 'selectors/views/threads';
 import store from 'stores/redux_store';
 
@@ -178,9 +174,8 @@ import {clearGraphOptionNamesForField, commitGraphOptionNames} from 'components/
 import RemovedFromChannelModal from 'components/removed_from_channel_modal';
 
 import WebSocketClient from 'client/web_websocket_client';
-import {loadPlugin, loadPluginsIfNecessary, removePlugin} from 'plugins';
 import {getHistory} from 'utils/browser_history';
-import {ActionTypes, Constants, AnnouncementBarMessages, JobStatuses, SocketEvents, UserStatuses, ModalIdentifiers, PageLoadContext} from 'utils/constants';
+import {ActionTypes, Constants, AnnouncementBarMessages, JobStatuses, UserStatuses, ModalIdentifiers, PageLoadContext} from 'utils/constants';
 import DesktopApp from 'utils/desktop_api';
 import {getIntl} from 'utils/i18n';
 import {MAX_OPEN_DIALOGS, getOpenDialogCount} from 'utils/interactive_dialog';
@@ -197,8 +192,6 @@ const dispatch = store.dispatch;
 const getState = store.getState;
 
 const MAX_WEBSOCKET_FAILS = 7;
-
-const pluginEventHandlers: Record<string, Record<string, (msg: WebSocketMessages.Unknown) => void>> = {};
 
 export function initialize() {
     if (!window.WebSocket) {
@@ -262,16 +255,6 @@ export function close() {
     WebSocketClient.removeCloseListener(handleClose);
 }
 
-const pluginReconnectHandlers: Record<string, () => void> = {};
-
-export function registerPluginReconnectHandler(pluginId: string, handler: () => void) {
-    pluginReconnectHandlers[pluginId] = handler;
-}
-
-export function unregisterPluginReconnectHandler(pluginId: string) {
-    Reflect.deleteProperty(pluginReconnectHandlers, pluginId);
-}
-
 function restart() {
     reconnect();
 
@@ -297,10 +280,6 @@ export function reconnect() {
         const currentChannelId = getCurrentChannelId(state);
         const mostRecentId = getMostRecentPostIdInChannel(state, currentChannelId);
         const mostRecentPost = mostRecentId && getPost(state, mostRecentId);
-
-        if (appsEnabled(state)) {
-            dispatch(handleRefreshAppsBindings());
-        }
 
         dispatch(fetchAllMyTeamsChannels());
         if (isScheduledPostsEnabled(state)) {
@@ -341,14 +320,6 @@ export function reconnect() {
         WebSocketClient.updateActiveChannel(currentChannelId);
         WebSocketClient.updateActiveTeam(currentTeamId);
     }
-
-    loadPluginsIfNecessary();
-
-    Object.values(pluginReconnectHandlers).forEach((handler) => {
-        if (handler && typeof handler === 'function') {
-            handler();
-        }
-    });
 
     // Refresh custom profile attributes on reconnect
     if (isEnterpriseLicense(getLicense(state))) {
@@ -396,26 +367,6 @@ function syncThreads(teamId: string, userId: string) {
         return;
     }
     dispatch(getCountsAndThreadsSince(userId, teamId, newestThread.last_reply_at));
-}
-
-export function registerPluginWebSocketEvent(pluginId: string, event: string, action: (msg: WebSocketMessages.Unknown) => void) {
-    if (!pluginEventHandlers[pluginId]) {
-        pluginEventHandlers[pluginId] = {};
-    }
-    pluginEventHandlers[pluginId][event] = action;
-}
-
-export function unregisterPluginWebSocketEvent(pluginId: string, event: string) {
-    const events = pluginEventHandlers[pluginId];
-    if (!events) {
-        return;
-    }
-
-    Reflect.deleteProperty(events, event);
-}
-
-export function unregisterAllPluginWebSocketEvents(pluginId: string) {
-    Reflect.deleteProperty(pluginEventHandlers, pluginId);
 }
 
 function handleFirstConnect() {
@@ -632,14 +583,6 @@ export function handleEvent(msg: WebSocketMessage) {
         handleMultipleChannelsViewedEvent(msg);
         break;
 
-    case WebSocketEvents.PluginEnabled:
-        handlePluginEnabled(msg);
-        break;
-
-    case WebSocketEvents.PluginDisabled:
-        handlePluginDisabled(msg);
-        break;
-
     case WebSocketEvents.UserRoleUpdated:
         handleUserRoleUpdated(msg);
         break;
@@ -724,9 +667,6 @@ export function handleEvent(msg: WebSocketMessage) {
     case WebSocketEvents.CloudSubscriptionChanged:
         dispatch(handleCloudSubscriptionChanged(msg));
         break;
-    case WebSocketEvents.FirstAdminVisitMarketplaceStatusReceived:
-        handleFirstAdminVisitMarketplaceStatusReceivedEvent(msg);
-        break;
     case WebSocketEvents.ThreadFollowChanged:
         dispatch(handleThreadFollowChanged(msg));
         break;
@@ -735,15 +675,6 @@ export function handleEvent(msg: WebSocketMessage) {
         break;
     case WebSocketEvents.ThreadUpdated:
         dispatch(handleThreadUpdated(msg));
-        break;
-    case SocketEvents.APPS_FRAMEWORK_REFRESH_BINDINGS:
-        dispatch(handleRefreshAppsBindings());
-        break;
-    case SocketEvents.APPS_FRAMEWORK_PLUGIN_ENABLED:
-        dispatch(handleAppsPluginEnabled());
-        break;
-    case SocketEvents.APPS_FRAMEWORK_PLUGIN_DISABLED:
-        dispatch(handleAppsPluginDisabled());
         break;
     case WebSocketEvents.PostAcknowledgementAdded:
         dispatch(handlePostAcknowledgementAdded(msg));
@@ -791,9 +722,6 @@ export function handleEvent(msg: WebSocketMessage) {
     case WebSocketEvents.JobUpdated:
         dispatch(handleJobUpdated(msg as WebSocketMessages.JobUpdated));
         break;
-    case WebSocketEvents.RecapUpdated:
-        dispatch(handleRecapUpdated(msg));
-        break;
     case WebSocketEvents.FileDownloadRejected:
         dispatch(handleFileDownloadRejected(msg));
         break;
@@ -805,16 +733,6 @@ export function handleEvent(msg: WebSocketMessage) {
         break;
     default:
     }
-
-    Object.values(pluginEventHandlers).forEach((pluginEvents) => {
-        if (!pluginEvents) {
-            return;
-        }
-
-        if (Object.hasOwn(pluginEvents, msg.event) && typeof pluginEvents[msg.event] === 'function') {
-            pluginEvents[msg.event](msg);
-        }
-    });
 }
 
 // The server publishes shared_channel_remote_updated from the onInvite callback after a remote
@@ -1936,20 +1854,6 @@ function handleMultipleChannelsViewedEvent(msg: WebSocketMessages.MultipleChanne
     }
 }
 
-export function handlePluginEnabled(msg: WebSocketMessages.Plugin) {
-    const manifest = msg.data.manifest;
-    dispatch({type: ActionTypes.RECEIVED_WEBAPP_PLUGIN, data: manifest});
-
-    loadPlugin(manifest).catch((error) => {
-        console.error(error.message); //eslint-disable-line no-console
-    });
-}
-
-export function handlePluginDisabled(msg: WebSocketMessages.Plugin) {
-    const manifest = msg.data.manifest;
-    removePlugin(manifest);
-}
-
 function handleUserRoleUpdated(msg: WebSocketMessages.UserRoleUpdated) {
     const user = store.getState().entities.users.profiles[msg.data.user_id];
 
@@ -2241,56 +2145,6 @@ export function handleCloudSubscriptionChanged(msg: WebSocketMessages.CloudSubsc
         }
         return {data: true};
     };
-}
-
-function handleRefreshAppsBindings(): ThunkActionFunc<void> {
-    return (doDispatch, doGetState) => {
-        const state = doGetState();
-
-        doDispatch(fetchAppBindings(getCurrentChannelId(state)));
-
-        const siteURL = state.entities.general.config.SiteURL;
-        const currentURL = window.location.href;
-        let threadIdentifier;
-        if (siteURL && currentURL.startsWith(siteURL)) {
-            const parts = currentURL.substr(siteURL.length + (siteURL.endsWith('/') ? 0 : 1)).split('/');
-            if (parts.length === 3 && parts[1] === 'threads') {
-                threadIdentifier = parts[2];
-            }
-        }
-        const rhsPost = getSelectedPost(state);
-        let selectedThread;
-        if (threadIdentifier) {
-            selectedThread = getThread(state, threadIdentifier);
-        }
-        const rootID = threadIdentifier || rhsPost?.id;
-        const channelID = selectedThread?.post?.channel_id || rhsPost?.channel_id;
-        if (!rootID) {
-            return {data: true};
-        }
-
-        doDispatch(fetchRHSAppsBindings(channelID));
-        return {data: true};
-    };
-}
-
-export function handleAppsPluginEnabled() {
-    dispatch(handleRefreshAppsBindings());
-
-    return {
-        type: AppsTypes.APPS_PLUGIN_ENABLED,
-    };
-}
-
-export function handleAppsPluginDisabled() {
-    return {
-        type: AppsTypes.APPS_PLUGIN_DISABLED,
-    };
-}
-
-function handleFirstAdminVisitMarketplaceStatusReceivedEvent(msg: WebSocketMessages.FirstAdminVisitMarketplaceStatusReceived) {
-    const receivedData = JSON.parse(msg.data.firstAdminVisitMarketplaceStatus) as boolean;
-    store.dispatch({type: GeneralTypes.FIRST_ADMIN_VISIT_MARKETPLACE_STATUS_RECEIVED, data: receivedData});
 }
 
 function handleThreadReadChanged(msg: WebSocketMessages.ThreadReadChanged): ThunkActionFunc<void> {
@@ -2642,15 +2496,6 @@ export function handleJobUpdated(msg: WebSocketMessages.JobUpdated): ThunkAction
         if (terminalJobStatuses.has(job.status)) {
             dispatch(getJobsByType(job.type));
         }
-    };
-}
-
-export function handleRecapUpdated(msg: WebSocketMessages.RecapUpdated): ThunkActionFunc<void> {
-    const recapId = msg.data.recap_id;
-
-    return async (doDispatch) => {
-        // Fetch the updated recap and dispatch to Redux
-        doDispatch(getRecap(recapId));
     };
 }
 

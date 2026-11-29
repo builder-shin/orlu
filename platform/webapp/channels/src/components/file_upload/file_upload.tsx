@@ -4,7 +4,7 @@
 import classNames from 'classnames';
 import React, {PureComponent} from 'react';
 import type {ChangeEvent, DragEvent, MouseEvent, TouchEvent, RefObject} from 'react';
-import {defineMessages, FormattedMessage, injectIntl} from 'react-intl';
+import {defineMessages, injectIntl} from 'react-intl';
 import type {IntlShape} from 'react-intl';
 
 import {PaperclipIcon} from '@mattermost/compass-icons/components';
@@ -21,8 +21,6 @@ import {
     DropOverlayIdRHS,
 } from 'components/file_upload_overlay/file_upload_overlay';
 import KeyboardShortcutSequence, {KEYBOARD_SHORTCUTS} from 'components/keyboard_shortcuts/keyboard_shortcuts_sequence';
-import Menu from 'components/widgets/menu/menu';
-import MenuWrapper from 'components/widgets/menu/menu_wrapper';
 
 import Constants from 'utils/constants';
 import DelayedAction from 'utils/delayed_action';
@@ -37,8 +35,6 @@ import {
     localizeMessage,
     isTextDroppableEvent,
 } from 'utils/utils';
-
-import type {FilesWillUploadHook, FileUploadMethodAction} from 'types/store/plugins';
 
 const holders = defineMessages({
     limited: {
@@ -68,13 +64,6 @@ const holders = defineMessages({
 });
 
 const OVERLAY_TIMEOUT = 500;
-
-const customStyles = {
-    left: 'inherit',
-    right: 0,
-    bottom: '100%',
-    top: 'auto',
-};
 
 export type TextEditorLocationType = 'post' | 'comment' | 'thread' | 'edit_post';
 
@@ -148,12 +137,6 @@ export type Props = {
     disabledByPolicy?: boolean;
 
     /**
-     * Plugin file upload methods to be added
-     */
-    pluginFileUploadMethods: FileUploadMethodAction[];
-    pluginFilesWillUploadHooks: FilesWillUploadHook[];
-
-    /**
      * Function called when xhr fires progress event.
      */
     onUploadProgress: (filePreviewInfo: FilePreviewInfo) => void;
@@ -172,23 +155,16 @@ export type Props = {
 
 type State = {
     requests: Record<string, XMLHttpRequest>;
-    menuOpen: boolean;
 };
 
 export class FileUpload extends PureComponent<Props, State> {
     fileInput: RefObject<HTMLInputElement | null>;
     unbindDragsterEvents?: () => void;
 
-    static defaultProps = {
-        pluginFileUploadMethods: [],
-        pluginFilesWillUploadHooks: [],
-    };
-
     constructor(props: Props) {
         super(props);
         this.state = {
             requests: {},
-            menuOpen: false,
         };
         this.fileInput = React.createRef();
     }
@@ -270,31 +246,13 @@ export class FileUpload extends PureComponent<Props, State> {
         this.props.onUploadError(err, clientId, channelId, currentRootId);
     };
 
-    pluginUploadFiles = (files: File[]) => {
-        // clear any existing errors
-        this.props.onUploadError(null);
-        this.uploadFiles(files);
-    };
-
-    checkPluginHooksAndUploadFiles = (files: FileList | File[]) => {
+    sortAndUploadFiles = (files: FileList | File[]) => {
         // clear any existing errors
         this.props.onUploadError(null);
 
-        let sortedFiles = Array.from(files).sort((a, b) => a.name.localeCompare(b.name, this.props.locale, {numeric: true}));
+        const sortedFiles = Array.from(files).sort((a, b) => a.name.localeCompare(b.name, this.props.locale, {numeric: true}));
 
-        const willUploadHooks = this.props.pluginFilesWillUploadHooks;
-        for (const h of willUploadHooks) {
-            const result = h.hook?.(sortedFiles, this.pluginUploadFiles);
-
-            // Display an error message if there is one but don't reject the upload
-            if (result?.message) {
-                this.props.onUploadError(result.message);
-            }
-
-            sortedFiles = result?.files || [];
-        }
-
-        if (sortedFiles && sortedFiles.length) {
+        if (sortedFiles.length) {
             this.uploadFiles(sortedFiles);
         }
     };
@@ -371,7 +329,7 @@ export class FileUpload extends PureComponent<Props, State> {
 
     handleChange = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files.length > 0) {
-            this.checkPluginHooksAndUploadFiles(e.target.files);
+            this.sortAndUploadFiles(e.target.files);
 
             clearFileInput(e.target);
         }
@@ -421,7 +379,7 @@ export class FileUpload extends PureComponent<Props, State> {
         }
 
         if (files.length) {
-            this.checkPluginHooksAndUploadFiles(files);
+            this.sortAndUploadFiles(files);
         }
 
         this.props.onFileUploadChange();
@@ -551,7 +509,7 @@ export class FileUpload extends PureComponent<Props, State> {
                 // so we do that here because we want to only paste the files from the clipboard and not other content.
                 e.preventDefault();
 
-                this.checkPluginHooksAndUploadFiles(fileList);
+                this.sortAndUploadFiles(fileList);
                 this.props.onFileUploadChange();
             }
         }
@@ -613,7 +571,6 @@ export class FileUpload extends PureComponent<Props, State> {
         } else {
             this.handleMaxUploadReached(e);
         }
-        this.setState({menuOpen: false});
     };
 
     simulateInputClick = (e: MouseEvent<HTMLButtonElement | HTMLAnchorElement> | TouchEvent) => {
@@ -673,11 +630,9 @@ export class FileUpload extends PureComponent<Props, State> {
             </WithTooltip>
         );
 
-        // No entry points for a denied user: a menu of plugin sources that would each be rejected
-        // is worse than one control that says why.
         if (disabledByPolicy) {
             bodyAction = <div>{attachmentButton()}</div>;
-        } else if (this.props.pluginFileUploadMethods.length === 0) {
+        } else {
             bodyAction = (
                 <div>
                     {attachmentButton(this.simulateInputClick)}
@@ -691,68 +646,6 @@ export class FileUpload extends PureComponent<Props, State> {
                         onClick={this.handleLocalFileUploaded}
                         multiple={true}
                     />
-                </div>
-            );
-        } else {
-            const pluginFileUploadMethods = this.props.pluginFileUploadMethods.map((item) => {
-                return (
-                    <li
-                        key={item.pluginId + '_fileuploadpluginmenuitem'}
-                        onClick={() => {
-                            if (item.action) {
-                                item.action(this.checkPluginHooksAndUploadFiles);
-                            }
-                            this.setState({menuOpen: false});
-                        }}
-                    >
-                        <a href='#'>
-                            <span className='mr-2'>
-                                {item.icon}
-                            </span>
-                            {item.text}
-                        </a>
-                    </li>
-                );
-            });
-            bodyAction = (
-                <div>
-                    <input
-                        tabIndex={-1}
-                        aria-label={formatMessage(holders.uploadFile)}
-                        ref={this.fileInput}
-                        type='file'
-                        className='file-attachment-menu-item-input'
-                        onChange={this.handleChange}
-                        onClick={this.handleLocalFileUploaded}
-                        multiple={true}
-                    />
-                    <MenuWrapper>
-                        {attachmentButton()}
-                        <Menu
-                            id='fileUploadOptions'
-                            openLeft={true}
-                            openUp={true}
-                            ariaLabel={formatMessage({id: 'file_upload.menuAriaLabel', defaultMessage: 'Upload type selector'})}
-                            customStyles={customStyles}
-                        >
-                            <li>
-                                <a
-                                    href='#'
-                                    onClick={this.simulateInputClick}
-                                    onTouchEnd={this.simulateInputClick}
-                                >
-                                    <span className='mr-2'>
-                                        <i className='fa fa-laptop'/>
-                                    </span>
-                                    <FormattedMessage
-                                        id='yourcomputer'
-                                        defaultMessage='Your computer'
-                                    />
-                                </a>
-                            </li>
-                            {pluginFileUploadMethods}
-                        </Menu>
-                    </MenuWrapper>
                 </div>
             );
         }

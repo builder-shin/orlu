@@ -3,14 +3,11 @@
 
 import React from 'react';
 import {FormattedList, FormattedMessage, useIntl} from 'react-intl';
-import {useSelector} from 'react-redux';
 
 import type {UserPropertyField} from '@mattermost/types/properties_user';
 import type {UserProfile} from '@mattermost/types/users';
 
 import {isPropertyFieldSyncedForAuthService} from 'mattermost-redux/utils/property_utils';
-
-import {getPluginDisplayName} from 'selectors/plugins';
 
 import AssignmentGraphPicker from 'components/property_fields/hierarchical_value_menu/assignment_picker';
 import SettingItem from 'components/setting_item';
@@ -18,20 +15,9 @@ import SettingItemMax from 'components/setting_item_max';
 
 import {getUserPropertyFieldLabel} from 'utils/properties';
 
-import type {GlobalState} from 'types/store';
-
 import {useGraphOptionNames} from './use_graph_option_names';
 
 import {asGraphValueIds} from '.';
-
-type PluginDisplayNameProps = {
-    pluginId?: string;
-};
-
-const PluginDisplayName: React.FC<PluginDisplayNameProps> = ({pluginId}) => {
-    const displayName = useSelector((state: GlobalState) => getPluginDisplayName(state, pluginId));
-    return <>{displayName}</>;
-};
 
 export type GraphProfileAttributeProps = {
     attribute: UserPropertyField;
@@ -106,7 +92,7 @@ export default function GraphProfileAttribute({
                         id='user.settings.general.field_managed_by_plugin'
                         defaultMessage='This field is managed by a plugin and cannot be edited.'
                     />
-                    {' ('}<PluginDisplayName pluginId={attribute.attrs?.source_plugin_id}/>{')'}
+                    {' ('}{attribute.attrs?.source_plugin_id}{')'}
                 </span>
             );
         } else if (isAdminManaged) {

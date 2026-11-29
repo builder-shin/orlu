@@ -25,7 +25,6 @@ describe('components/user_settings/display/UserSettingsDisplay', () => {
         isCollapsedThreadsEnabled: true,
         sendPushNotifications: false,
         enableAutoResponder: false,
-        isCallsRingingEnabled: false,
         intl: {} as IntlShape,
         isEnterpriseOrCloudOrSKUStarterFree: false,
         isEnterpriseReady: true,

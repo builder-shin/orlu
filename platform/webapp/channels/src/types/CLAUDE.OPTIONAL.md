@@ -6,7 +6,7 @@
 
 ## Structure
 - `store/` – canonical Redux store typings; update when reducers change.
-- `plugins/`, `apps.ts`, `actions.ts` – domain-specific interfaces.
+- `apps.ts`, `actions.ts` – domain-specific interfaces.
 - `external/` – ambient declarations for libraries without published types.
 
 ## Guidelines

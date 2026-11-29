@@ -8,7 +8,7 @@ import {FormattedMessage, defineMessage, defineMessages} from 'react-intl';
 import {Link} from 'react-router-dom';
 import semver from 'semver';
 
-import {AccountMultipleOutlineIcon, ChartBarIcon, CogOutlineIcon, CreditCardOutlineIcon, FlaskOutlineIcon, FormatListBulletedIcon, PowerPlugOutlineIcon, ServerVariantIcon, ShieldOutlineIcon, SitemapIcon, TableLargeIcon} from '@mattermost/compass-icons/components';
+import {AccountMultipleOutlineIcon, ChartBarIcon, CogOutlineIcon, CreditCardOutlineIcon, FlaskOutlineIcon, FormatListBulletedIcon, ServerVariantIcon, ShieldOutlineIcon, SitemapIcon, TableLargeIcon} from '@mattermost/compass-icons/components';
 
 import {Posts} from 'mattermost-redux/constants';
 import {RESOURCE_KEYS} from 'mattermost-redux/constants/permissions_sysconsole';
@@ -31,9 +31,7 @@ import {
 } from 'actions/admin_actions';
 
 import ContentFlaggingSettings, {searchableStrings as dataSpillageSearchableStrings} from 'components/admin_console/content_flagging/content_flagging_settings';
-import CustomPluginSettings from 'components/admin_console/custom_plugin_settings';
 import CustomProfileAttributes from 'components/admin_console/custom_profile_attributes/custom_profile_attributes';
-import PluginManagement from 'components/admin_console/plugin_management';
 import SystemAnalytics from 'components/analytics/system_analytics';
 import {searchableStrings as systemAnalyticsSearchableStrings} from 'components/analytics/system_analytics/system_analytics';
 import TeamAnalytics from 'components/analytics/team_analytics';
@@ -93,7 +91,6 @@ import PermissionSchemesSettings from './permission_schemes_settings';
 import {searchableStrings as PermissionSchemeSearchableStrings} from './permission_schemes_settings/permission_schemes_settings';
 import PermissionSystemSchemeSettings from './permission_schemes_settings/permission_system_scheme_settings';
 import PermissionTeamSchemeSettings from './permission_schemes_settings/permission_team_scheme_settings';
-import {searchableStrings as pluginManagementSearchableStrings} from './plugin_management/plugin_management';
 import PushNotificationsSettings, {searchableStrings as pushSearchableStrings} from './push_settings';
 import RevokeNonCompliantTokensButton from './revoke_non_compliant_tokens_button';
 import SecureConnections, {searchableStrings as secureConnectionsSearchableStrings} from './secure_connections';
@@ -112,7 +109,6 @@ import ChannelDetails from './team_channel_settings/channel/details';
 import TeamSettings from './team_channel_settings/team';
 import TeamDetails from './team_channel_settings/team/details';
 import type {AdminDefinition as AdminDefinitionType} from './types';
-import UnlimitedNumberSetting from './unlimited_number_setting';
 import UserAttributesRedirect from './user_attributes_redirect';
 import ValidationResult from './validation';
 
@@ -3579,132 +3575,6 @@ const AdminDefinition: AdminDefinitionType = {
                     ],
                 },
             },
-            recaps: {
-                url: 'site_config/recaps',
-                title: defineMessage({id: 'admin.sidebar.recaps', defaultMessage: 'Recaps'}),
-                isHidden: it.any(
-                    it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.SITE.AI_RECAPS)),
-                    it.configIsFalse('FeatureFlags', 'EnableAIRecaps'),
-                ),
-                schema: {
-                    id: 'RecapSettings',
-                    name: defineMessage({id: 'admin.site.recaps', defaultMessage: 'Recaps'}),
-                    sections: [
-                        {
-                            key: 'AIRecapSettings.Global',
-                            title: '',
-                            settings: [
-                                {
-                                    type: 'bool',
-                                    key: 'AIRecapSettings.Enable',
-                                    label: defineMessage({id: 'admin.recaps.enable.title', defaultMessage: 'Enable AI Recaps:'}),
-                                    help_text: defineMessage({id: 'admin.recaps.enable.desc', defaultMessage: 'When enabled, users can create and schedule AI recaps subject to the configured limits.'}),
-                                    isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.AI_RECAPS)),
-                                },
-                            ],
-                        },
-                        {
-                            key: 'AIRecapSettings.QuotaLimits',
-                            title: defineMessage({id: 'admin.recaps.sections.quota.title', defaultMessage: 'Quota Limits'}),
-                            description: defineMessage({id: 'admin.recaps.sections.quota.description', defaultMessage: 'Control how many recaps users can create.'}),
-                            settings: [
-                                {
-                                    type: 'custom',
-                                    key: 'AIRecapSettings.DefaultLimits.MaxScheduledRecaps',
-                                    component: UnlimitedNumberSetting,
-                                    label: defineMessage({id: 'admin.recaps.maxScheduledRecaps.title', defaultMessage: 'Maximum Scheduled Recaps:'}),
-                                    help_text: defineMessage({id: 'admin.recaps.maxScheduledRecaps.desc', defaultMessage: 'Maximum number of scheduled recaps a user can have active at once.'}),
-                                    isDisabled: it.any(
-                                        it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.AI_RECAPS)),
-                                        it.stateIsFalse('AIRecapSettings.Enable'),
-                                    ),
-                                },
-                                {
-                                    type: 'custom',
-                                    key: 'AIRecapSettings.DefaultLimits.MaxRecapsPerDay',
-                                    component: UnlimitedNumberSetting,
-                                    label: defineMessage({id: 'admin.recaps.maxRecapsPerDay.title', defaultMessage: 'Maximum Recaps Per Day:'}),
-                                    help_text: defineMessage({id: 'admin.recaps.maxRecapsPerDay.desc', defaultMessage: 'Maximum number of recaps a user can generate per day. Resets at midnight in the user\'s timezone.'}),
-                                    isDisabled: it.any(
-                                        it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.AI_RECAPS)),
-                                        it.stateIsFalse('AIRecapSettings.Enable'),
-                                    ),
-                                },
-                                {
-                                    type: 'custom',
-                                    key: 'AIRecapSettings.DefaultLimits.MaxPostsPerDay',
-                                    component: UnlimitedNumberSetting,
-                                    label: defineMessage({id: 'admin.recaps.maxPostsPerDay.title', defaultMessage: 'Maximum Posts Per Day:'}),
-                                    help_text: defineMessage({id: 'admin.recaps.maxPostsPerDay.desc', defaultMessage: 'Maximum total posts that can be processed for recaps per user per day.'}),
-                                    isDisabled: it.any(
-                                        it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.AI_RECAPS)),
-                                        it.stateIsFalse('AIRecapSettings.Enable'),
-                                    ),
-                                },
-                            ],
-                        },
-                        {
-                            key: 'AIRecapSettings.ContentLimits',
-                            title: defineMessage({id: 'admin.recaps.sections.content.title', defaultMessage: 'Content Limits'}),
-                            description: defineMessage({id: 'admin.recaps.sections.content.description', defaultMessage: 'Control how much content can be included in each recap.'}),
-                            settings: [
-                                {
-                                    type: 'custom',
-                                    key: 'AIRecapSettings.DefaultLimits.MaxChannelsPerRecap',
-                                    component: UnlimitedNumberSetting,
-                                    label: defineMessage({id: 'admin.recaps.maxChannelsPerRecap.title', defaultMessage: 'Maximum Channels Per Recap:'}),
-                                    help_text: defineMessage({id: 'admin.recaps.maxChannelsPerRecap.desc', defaultMessage: 'Maximum number of channels that can be included in a single recap.'}),
-                                    isDisabled: it.any(
-                                        it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.AI_RECAPS)),
-                                        it.stateIsFalse('AIRecapSettings.Enable'),
-                                    ),
-                                },
-                                {
-                                    type: 'custom',
-                                    key: 'AIRecapSettings.DefaultLimits.MaxPostsPerRecap',
-                                    component: UnlimitedNumberSetting,
-                                    label: defineMessage({id: 'admin.recaps.maxPostsPerRecap.title', defaultMessage: 'Maximum Posts Per Recap:'}),
-                                    help_text: defineMessage({id: 'admin.recaps.maxPostsPerRecap.desc', defaultMessage: 'Maximum number of posts to include when generating a recap.'}),
-                                    isDisabled: it.any(
-                                        it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.AI_RECAPS)),
-                                        it.stateIsFalse('AIRecapSettings.Enable'),
-                                    ),
-                                },
-                                {
-                                    type: 'custom',
-                                    key: 'AIRecapSettings.DefaultLimits.MaxTokensPerRecap',
-                                    component: UnlimitedNumberSetting,
-                                    label: defineMessage({id: 'admin.recaps.maxTokensPerRecap.title', defaultMessage: 'Maximum Tokens Per Recap:'}),
-                                    help_text: defineMessage({id: 'admin.recaps.maxTokensPerRecap.desc', defaultMessage: 'Maximum estimated token count for LLM context when generating a recap.'}),
-                                    isDisabled: it.any(
-                                        it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.AI_RECAPS)),
-                                        it.stateIsFalse('AIRecapSettings.Enable'),
-                                    ),
-                                },
-                            ],
-                        },
-                        {
-                            key: 'AIRecapSettings.TimeLimits',
-                            title: defineMessage({id: 'admin.recaps.sections.time.title', defaultMessage: 'Time Limits'}),
-                            description: defineMessage({id: 'admin.recaps.sections.time.description', defaultMessage: 'Control timing between recap requests.'}),
-                            settings: [
-                                {
-                                    type: 'number',
-                                    key: 'AIRecapSettings.DefaultLimits.CooldownMinutes',
-                                    label: defineMessage({id: 'admin.recaps.cooldownMinutes.title', defaultMessage: 'Cooldown Between Recaps (minutes):'}),
-                                    help_text: defineMessage({id: 'admin.recaps.cooldownMinutes.desc', defaultMessage: 'Minimum time in minutes between recap generations for each user. Set to 0 to disable cooldown.'}),
-                                    placeholder: defineMessage({id: 'admin.recaps.cooldownMinutes.placeholder', defaultMessage: 'E.g.: "60"'}),
-                                    isDisabled: it.any(
-                                        it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.AI_RECAPS)),
-                                        it.stateIsFalse('AIRecapSettings.Enable'),
-                                    ),
-                                    validate: validators.minValue(0, defineMessage({id: 'admin.recaps.cooldownMinutes.minValue', defaultMessage: 'Cooldown must be 0 or greater'})),
-                                },
-                            ],
-                        },
-                    ],
-                },
-            },
             content_flagging: {
                 url: 'site_config/data_spillage',
                 title: defineMessage({id: 'admin.sidebar.dataSpillage', defaultMessage: 'Data Spillage Handling'}),
@@ -5318,37 +5188,6 @@ const AdminDefinition: AdminDefinitionType = {
             },
         },
     },
-    plugins: {
-        icon: (
-            <PowerPlugOutlineIcon
-                size={14}
-                color={'currentColor'}
-            />
-        ),
-        sectionTitle: defineMessage({id: 'admin.sidebar.plugins', defaultMessage: 'Plugins'}),
-        id: 'plugins',
-        isHidden: it.not(it.userHasReadPermissionOnResource('plugins')),
-        subsections: {
-            plugin_management: {
-                url: 'plugins/plugin_management',
-                title: defineMessage({id: 'admin.plugins.pluginManagement', defaultMessage: 'Plugin Management'}),
-                searchableStrings: pluginManagementSearchableStrings,
-                isDisabled: it.not(it.userHasWritePermissionOnResource('plugins')),
-                schema: {
-                    id: 'PluginManagementSettings',
-                    component: PluginManagement,
-                },
-            },
-            custom: {
-                url: 'plugins/plugin_:plugin_id',
-                isDisabled: it.not(it.userHasWritePermissionOnResource('plugins')),
-                schema: {
-                    id: 'CustomPluginSettings',
-                    component: CustomPluginSettings,
-                },
-            },
-        },
-    },
     integrations: {
         icon: (
             <SitemapIcon
@@ -5939,15 +5778,6 @@ const AdminDefinition: AdminDefinitionType = {
                             help_text: defineMessage({id: 'admin.experimental.experimentalPrimaryTeam.desc', defaultMessage: 'The primary team of which users on the server are members. When a primary team is set, the options to join other teams or leave the primary team are disabled.'}),
                             help_text_markdown: true,
                             placeholder: defineMessage({id: 'admin.experimental.experimentalPrimaryTeam.example', defaultMessage: 'E.g.: "teamname"'}),
-                            isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.EXPERIMENTAL.FEATURES)),
-                        },
-                        {
-                            type: 'bool',
-                            key: 'ExperimentalSettings.DisableAppBar',
-                            label: defineMessage({id: 'admin.experimental.disableAppBar.title', defaultMessage: 'Disable Apps Bar:'}),
-                            help_text: defineMessage({id: 'admin.experimental.disableAppBar.desc', defaultMessage: 'When false, all integrations move from the channel header to the Apps Bar. Channel header plugin icons that haven\'t explicitly registered an Apps Bar icon will be moved to the Apps Bar which may result in rendering issues.'}),
-                            help_text_markdown: true,
-                            isHidden: it.licensedForFeature('Cloud'),
                             isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.EXPERIMENTAL.FEATURES)),
                         },
                         {

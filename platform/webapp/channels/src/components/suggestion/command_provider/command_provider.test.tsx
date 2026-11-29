@@ -83,45 +83,6 @@ describe('CommandProvider', () => {
 
             Client4.getCommandAutocompleteSuggestionsList = f;
         });
-
-        test('should use the app command parser', async () => {
-            const f = Client4.getCommandAutocompleteSuggestionsList;
-
-            const mockFunc = jest.fn().mockResolvedValue([{
-                Suggestion: 'issue',
-                Complete: 'jira issue',
-                Hint: 'hint',
-                IconData: 'icon_data',
-                Description: 'description',
-                type: 'commands',
-            }]);
-            Client4.getCommandAutocompleteSuggestionsList = mockFunc;
-
-            const provider = new CommandProvider({
-                teamId: 'current_team',
-                channelId: 'current_channel',
-                rootId: 'current_root',
-            });
-
-            const callback = jest.fn();
-            provider.handlePretextChanged('/jira issue', callback);
-            await mockFunc();
-
-            const expected = {
-                matchedPretext: '/jira issue',
-                groups: [commandsGroup([{
-                    Complete: '/jira issue',
-                    Suggestion: '/issue',
-                    Hint: 'hint',
-                    IconData: 'icon_data',
-                    Description: 'description',
-                    type: 'commands',
-                }])],
-            };
-            expect(callback).toHaveBeenCalledWith(expected);
-
-            Client4.getCommandAutocompleteSuggestionsList = f;
-        });
     });
 });
 

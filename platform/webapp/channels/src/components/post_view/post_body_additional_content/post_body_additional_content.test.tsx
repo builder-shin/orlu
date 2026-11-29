@@ -5,14 +5,12 @@ import React from 'react';
 
 import type {
     Post,
-    PostEmbed,
     PostImage,
     PostMetadata,
 } from '@mattermost/types/posts';
 
 import {getEmbedFromMetadata} from 'mattermost-redux/utils/post_utils';
 
-import {testPluginComponentErrorHandling} from 'tests/helpers/plugin_error_handling';
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 
 import PostBodyAdditionalContent from './post_body_additional_content';
@@ -67,11 +65,6 @@ jest.mock('components/post_view/post_message_preview', () => ({
     )),
 }));
 
-jest.mock('client/web_websocket_client', () => ({
-    __esModule: true,
-    default: {},
-}));
-
 describe('PostBodyAdditionalContent', () => {
     const baseProps: Props = {
         children: <span>{'some children'}</span>,
@@ -88,7 +81,6 @@ describe('PostBodyAdditionalContent', () => {
         actions: {
             toggleEmbedVisibility: jest.fn(),
         },
-        appsEnabled: false,
         mmBlocksEnabled: false,
     };
 
@@ -287,105 +279,6 @@ describe('PostBodyAdditionalContent', () => {
         });
     });
 
-    describe('with a normal link', () => {
-        const mp3Url = 'https://example.com/song.mp3';
-
-        const EmbedMP3 = () => <div data-testid='embed-mp3'/>;
-
-        const linkBaseProps = {
-            ...baseProps,
-            post: {
-                ...baseProps.post,
-                message: mp3Url,
-                metadata: {
-                    embeds: [{
-                        type: 'link',
-                        url: mp3Url,
-                    }],
-                } as PostMetadata,
-            },
-        };
-
-        test("Should render nothing if the registered plugins don't match", () => {
-            const props = {
-                ...linkBaseProps,
-                pluginPostWillRenderEmbedComponents: [
-                    {
-                        id: '',
-                        pluginId: '',
-                        match: () => false,
-                        toggleable: true,
-                        component: EmbedMP3,
-                    },
-                ],
-            };
-
-            const {container} = renderWithContext(<PostBodyAdditionalContent {...props}/>);
-            expect(screen.queryByTestId('embed-mp3')).not.toBeInTheDocument();
-            expect(container).toMatchSnapshot();
-        });
-
-        test('Should render the plugin component if it matches and is toggeable', () => {
-            const props = {
-                ...linkBaseProps,
-                pluginPostWillRenderEmbedComponents: [
-                    {
-                        id: '',
-                        pluginId: '',
-                        match: ({url}: PostEmbed) => url === mp3Url,
-                        toggleable: true,
-                        component: EmbedMP3,
-                    },
-                ],
-            };
-
-            const {container} = renderWithContext(<PostBodyAdditionalContent {...props}/>);
-            expect(screen.getByTestId('embed-mp3')).toBeInTheDocument();
-            expect(container.querySelector('button.post__embed-visibility')).toBeInTheDocument();
-            expect(container).toMatchSnapshot();
-        });
-
-        test('Should render the plugin component if it matches and is not toggeable', () => {
-            const props = {
-                ...linkBaseProps,
-                pluginPostWillRenderEmbedComponents: [
-                    {
-                        id: '',
-                        pluginId: '',
-                        match: ({url}: PostEmbed) => url === mp3Url,
-                        toggleable: false,
-                        component: EmbedMP3,
-                    },
-                ],
-            };
-
-            const {container} = renderWithContext(<PostBodyAdditionalContent {...props}/>);
-            expect(screen.getByTestId('embed-mp3')).toBeInTheDocument();
-            expect(container.querySelector('button.post__embed-visibility')).not.toBeInTheDocument();
-            expect(container).toMatchSnapshot();
-        });
-
-        test('Should render nothing if the plugin matches but isEmbedVisible is false', () => {
-            const props = {
-                ...linkBaseProps,
-                pluginPostWillRenderEmbedComponents: [
-                    {
-                        id: '',
-                        pluginId: '',
-                        match: ({url}: PostEmbed) => url === mp3Url,
-                        toggleable: false,
-                        component: EmbedMP3,
-                    },
-                ],
-                isEmbedVisible: false,
-            };
-
-            const {container} = renderWithContext(<PostBodyAdditionalContent {...props}/>);
-            expect(screen.queryByTestId('embed-mp3')).not.toBeInTheDocument();
-            expect(container).toMatchSnapshot();
-        });
-    });
-
     test.each([
         ['en', 'Toggle Embed Visibility'],
         ['pt-BR', 'Alternar visibilidade do conteúdo incorporado'],
@@ -493,31 +386,5 @@ describe('PostBodyAdditionalContent', () => {
             const {container} = renderWithContext(<PostBodyAdditionalContent {...props}/>);
             expect(container).toMatchSnapshot();
         });
-    });
-
-    testPluginComponentErrorHandling((pluginComponent) => {
-        const linkUrl = 'https://example.com/song.mp3';
-
-        renderWithContext(
-            <PostBodyAdditionalContent
-                {...baseProps}
-                post={{
-                    ...baseProps.post,
-                    message: linkUrl,
-                    metadata: {
-                        embeds: [{
-                            type: 'link',
-                            url: linkUrl,
-                        }],
-                    } as PostMetadata,
-                }}
-                isEmbedVisible={true}
-                pluginPostWillRenderEmbedComponents={[{
-                    ...pluginComponent,
-                    match: ({url}: PostEmbed) => url === linkUrl,
-                    toggleable: false,
-                }]}
-            />,
-        );
     });
 });

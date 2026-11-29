@@ -846,7 +846,7 @@ describe('dialog_conversion', () => {
                     type: 'select',
                     display_name: 'Dynamic Field',
                     data_source: 'dynamic',
-                    data_source_url: '/plugins/myplugin/lookup',
+                    data_source_url: 'https://example.com/lookup',
                     optional: false,
                 } as DialogElement,
             ];
@@ -865,7 +865,7 @@ describe('dialog_conversion', () => {
             expect(errors).toHaveLength(0);
             expect(form.fields).toHaveLength(1);
             expect(form.fields?.[0].type).toBe('dynamic_select');
-            expect(form.fields?.[0].lookup?.path).toBe('/plugins/myplugin/lookup');
+            expect(form.fields?.[0].lookup?.path).toBe('https://example.com/lookup');
         });
 
         it('should convert dynamic select element without data_source_url', () => {

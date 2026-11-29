@@ -4,19 +4,8 @@
 import React from 'react';
 
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
-import {RootHtmlPortalId} from 'utils/constants';
 
 import MarkdownPhoneLink from './index';
-
-class TestLinkTooltip extends React.PureComponent<{href: string}> {
-    render() {
-        if (this.props.href.startsWith('tel:')) {
-            return <div>{'Phone tooltip'}</div>;
-        }
-
-        return null;
-    }
-}
 
 describe('MarkdownPhoneLink', () => {
     test('should render the link with a phone icon and the label text', () => {
@@ -59,41 +48,5 @@ describe('MarkdownPhoneLink', () => {
         await waitFor(() => {
             expect(screen.getByText('Click to call +34600517276')).toBeVisible();
         });
-    });
-
-    test('should show plugin link tooltips on a single link when hasPluginTooltips is set', async () => {
-        const state = {
-            plugins: {
-                components: {
-                    LinkTooltip: [{id: 'test', pluginId: 'example.test', component: TestLinkTooltip}],
-                },
-            },
-        };
-
-        const {container} = renderWithContext(
-            <>
-                <MarkdownPhoneLink
-                    href='tel:+34600517276'
-                    className='theme markdown__link'
-                    hasPluginTooltips={true}
-                >
-                    {'+34600517276'}
-                </MarkdownPhoneLink>
-                <div id={RootHtmlPortalId}/>
-            </>,
-            state,
-        );
-
-        const links = container.querySelectorAll('a');
-        expect(links).toHaveLength(1);
-        expect(links[0]).toHaveAttribute('href', 'tel:+34600517276');
-        expect(links[0]).toHaveClass('markdown-phone-link', 'theme', 'markdown__link');
-        expect(links[0].querySelector('svg')).toBeInTheDocument();
-
-        await userEvent.hover(screen.getByText('+34600517276'));
-        await waitFor(() => {
-            expect(screen.queryByText('Phone tooltip')).toBeVisible();
-        });
-        expect(screen.queryByText(/Click to call/)).not.toBeInTheDocument();
     });
 });

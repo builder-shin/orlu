@@ -61,24 +61,9 @@ describe('ProductSwitcherIntegrationsMenuItem', () => {
         jest.clearAllMocks();
     });
 
-    test('should not show when channels product is not active', () => {
-        renderWithContext(
-            <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={false}
-                haveEnabledIncomingWebhooks={true}
-                haveEnabledOutgoingWebhooks={true}
-                haveEnabledSlashCommands={true}
-                haveEnabledOAuthServiceProvider={true}
-            />,
-        );
-
-        expect(screen.queryByText('Integrations')).not.toBeInTheDocument();
-    });
-
     test('should not show when integrations are enabled but user cannot manage any integrations', () => {
         renderWithContext(
             <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={true}
                 haveEnabledIncomingWebhooks={true}
                 haveEnabledOutgoingWebhooks={true}
                 haveEnabledSlashCommands={true}
@@ -122,7 +107,6 @@ describe('ProductSwitcherIntegrationsMenuItem', () => {
     test('should show when only incoming webhooks are enabled', () => {
         renderWithContext(
             <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={true}
                 {...noIntegrationsEnabled}
                 haveEnabledIncomingWebhooks={true}
             />,
@@ -135,7 +119,6 @@ describe('ProductSwitcherIntegrationsMenuItem', () => {
     test('should show when only outgoing webhooks are enabled', () => {
         renderWithContext(
             <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={true}
                 {...noIntegrationsEnabled}
                 haveEnabledOutgoingWebhooks={true}
             />,
@@ -148,7 +131,6 @@ describe('ProductSwitcherIntegrationsMenuItem', () => {
     test('should show when only slash commands are enabled', () => {
         renderWithContext(
             <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={true}
                 {...noIntegrationsEnabled}
                 haveEnabledSlashCommands={true}
             />,
@@ -161,7 +143,6 @@ describe('ProductSwitcherIntegrationsMenuItem', () => {
     test('should show when only the OAuth service provider is enabled', () => {
         renderWithContext(
             <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={true}
                 {...noIntegrationsEnabled}
                 haveEnabledOAuthServiceProvider={true}
             />,
@@ -174,7 +155,6 @@ describe('ProductSwitcherIntegrationsMenuItem', () => {
     test('should show when the user can manage bots even with no integration enabled', () => {
         renderWithContext(
             <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={true}
                 {...noIntegrationsEnabled}
             />,
             getStateWithPermissions([], [Permissions.MANAGE_BOTS]),
@@ -186,7 +166,6 @@ describe('ProductSwitcherIntegrationsMenuItem', () => {
     test('should show when the user can manage only their own integrations', () => {
         renderWithContext(
             <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={true}
                 {...noIntegrationsEnabled}
                 haveEnabledIncomingWebhooks={true}
             />,
@@ -199,7 +178,6 @@ describe('ProductSwitcherIntegrationsMenuItem', () => {
     test('should not show when the enabled integration and the granted permission are for different integrations', () => {
         renderWithContext(
             <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={true}
                 {...noIntegrationsEnabled}
                 haveEnabledIncomingWebhooks={true}
             />,
@@ -225,7 +203,6 @@ describe('ProductSwitcherIntegrationsMenuItem', () => {
 
         renderWithContext(
             <ProductSwitcherIntegrationsMenuItem
-                isChannelsProductActive={true}
                 haveEnabledIncomingWebhooks={true}
                 haveEnabledOutgoingWebhooks={false}
                 haveEnabledSlashCommands={false}

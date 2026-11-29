@@ -7,7 +7,6 @@ import type {MouseEvent} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
 import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {Channel} from '@mattermost/types/channels';
 import type {Emoji} from '@mattermost/types/emojis';
 import type {Post} from '@mattermost/types/posts';
 import type {Team} from '@mattermost/types/teams';
@@ -19,7 +18,6 @@ import {
     isPostPendingOrFailed} from 'mattermost-redux/utils/post_utils';
 
 import BurnOnReadConfirmationModal from 'components/burn_on_read_confirmation_modal';
-import {compassIconForName, useChannelIconOverrideName} from 'components/channel_type_icon';
 import AutoHeightSwitcher, {AutoHeightSlots} from 'components/common/auto_height_switcher';
 import EditPost from 'components/edit_post';
 import FileAttachmentListContainer from 'components/file_attachment_list';
@@ -27,7 +25,6 @@ import MessageWithAdditionalContent from 'components/message_with_additional_con
 import PriorityLabel from 'components/post_priority/post_priority_label';
 import PostProfilePicture from 'components/post_profile_picture';
 import PostAcknowledgements from 'components/post_view/acknowledgements';
-import AiGeneratedIndicator from 'components/post_view/ai_generated_indicator/ai_generated_indicator';
 import BurnOnReadBadge from 'components/post_view/burn_on_read_badge';
 import BurnOnReadConcealedPlaceholder from 'components/post_view/burn_on_read_concealed_placeholder';
 import BurnOnReadTimerChip from 'components/post_view/burn_on_read_timer_chip';
@@ -45,7 +42,6 @@ import type {Props as TimestampProps} from 'components/timestamp/timestamp';
 import InfoSmallIcon from 'components/widgets/icons/info_small_icon';
 
 import {createBurnOnReadDeleteModalHandlers} from 'hooks/useBurnOnReadDeleteModal';
-import Pluggable from 'plugins/pluggable';
 import {getHistory} from 'utils/browser_history';
 import {getArchiveIconComponent} from 'utils/channel_utils';
 import Constants, {A11yCustomEventTypes, AppEvents, Locations, PostTypes, ModalIdentifiers} from 'utils/constants';
@@ -56,7 +52,6 @@ import * as PostUtils from 'utils/post_utils';
 import {makeIsEligibleForClick} from 'utils/utils';
 
 import type {ModalData} from 'types/actions';
-import type {PostActionComponent, PostPluginComponent} from 'types/store/plugins';
 
 import {withPostErrorBoundary} from './post_error_boundary';
 import PostHeaderTranslateIcon from './post_header_translate_icon';
@@ -77,7 +72,6 @@ export type Props = {
     enableEmojiPicker?: boolean;
     enablePostUsernameOverride?: boolean;
     isReadOnly?: boolean;
-    pluginPostTypes?: {[postType: string]: PostPluginComponent};
     channelIsArchived?: boolean;
     isConsecutivePost?: boolean;
     isLastPost?: boolean;
@@ -133,32 +127,20 @@ export type Props = {
     isPostPriorityEnabled: boolean;
     isCardOpen?: boolean;
     canDelete?: boolean;
-    pluginActions: PostActionComponent[];
     isChannelAutotranslated: boolean;
     shouldDisplayBurnOnReadConcealed?: boolean;
     burnOnReadDurationMinutes: number;
     burnOnReadSkipConfirmation?: boolean;
     preventClickInteraction?: boolean;
     permissionPoliciesEnabled: boolean;
-    channel?: Channel;
 };
 
 const preventInteractionStyle: React.CSSProperties = {pointerEvents: 'none'};
 
-type ArchivedChannelIconProps = {channel?: Channel; channelType?: string};
-const ArchivedChannelIcon = ({channel, channelType}: ArchivedChannelIconProps) => {
+type ArchivedChannelIconProps = {channelType?: string};
+const ArchivedChannelIcon = ({channelType}: ArchivedChannelIconProps) => {
     const {formatMessage} = useIntl();
-    const overrideName = useChannelIconOverrideName(channel);
-    const OverrideIcon = overrideName ? compassIconForName(overrideName) : null;
-    const IconComponent = OverrideIcon ?? getArchiveIconComponent(channelType);
-
-    if (OverrideIcon) {
-        return (
-            <span className='search-channel__archived'>
-                <IconComponent className='svg-text-color'/>
-            </span>
-        );
-    }
+    const IconComponent = getArchiveIconComponent(channelType);
 
     return (
         <WithTooltip
@@ -589,12 +571,6 @@ function PostComponent(props: Props) {
         hover ||
         props.location !== Locations.CENTER;
 
-    // For a consecutive non-compact post the host renders the timestamp in narrow
-    // style, which CSS reflows out of `badges-wrapper` onto the post body's left
-    // margin. In that case a registered post-header component would be visually
-    // orphaned, so suppress it — it stays paired with the timestamp anchor in
-    // `badges-wrapper`.
-    const showPostHeaderBadge = showTimestamp && (!props.isConsecutivePost || props.compactDisplay);
     if (!hideProfilePicture && hideProfileCase) {
         profilePic = (
             <PostProfilePicture
@@ -654,7 +630,6 @@ function PostComponent(props: Props) {
             <MessageWithAdditionalContent
                 post={post}
                 isEmbedVisible={props.isEmbedVisible}
-                pluginPostTypes={props.pluginPostTypes}
                 isRHS={isRHS}
                 compactDisplay={props.compactDisplay}
                 isChannelAutotranslated={props.isChannelAutotranslated}
@@ -799,7 +774,6 @@ function PostComponent(props: Props) {
                         }
                         {props.channelIsArchived &&
                         <ArchivedChannelIcon
-                            channel={props.channel}
                             channelType={props.channelType}
                         />
                         }
@@ -846,23 +820,9 @@ function PostComponent(props: Props) {
                                         timestampProps={{...props.timestampProps, style: props.isConsecutivePost && !props.compactDisplay ? 'narrow' : undefined}}
                                     />
                                 }
-                                {showPostHeaderBadge && (
-                                    <Pluggable
-                                        pluggableName='PostHeader'
-                                        post={post}
-                                    />
-                                )}
                                 {priority}
                                 {burnOnReadBadge}
                                 {burnOnReadTimerChip}
-                                {PostUtils.hasAiGeneratedMetadata(post) &&
-                                    ((!props.compactDisplay) || (props.compactDisplay && isRHS)) && (
-                                    <AiGeneratedIndicator
-                                        userId={post.props.ai_generated_by as string}
-                                        username={post.props.ai_generated_by_username as string}
-                                        postAuthorId={post.user_id}
-                                    />
-                                )}
                                 {!isModal && !props.isConsecutivePost && props.isChannelAutotranslated && (
                                     <PostHeaderTranslateIcon
                                         postId={post.id}

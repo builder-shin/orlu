@@ -6,7 +6,6 @@ import React from 'react';
 
 import {isMac} from '@mattermost/shared/utils/user_agent';
 import type {Channel} from '@mattermost/types/channels';
-import type {ProductIdentifier} from '@mattermost/types/products';
 import type {Team} from '@mattermost/types/teams';
 
 import ChannelInfoRhs from 'components/channel_info_rhs';
@@ -20,7 +19,6 @@ import RhsCard from 'components/rhs_card';
 import RhsThread from 'components/rhs_thread';
 import Search from 'components/search/index';
 
-import RhsPlugin from 'plugins/rhs_plugin';
 import a11yController from 'utils/a11y_controller_instance';
 import {focusElement, getFirstFocusableChild} from 'utils/a11y_utils';
 import Constants from 'utils/constants';
@@ -34,7 +32,6 @@ export type Props = {
     channel?: Channel;
     team?: Team;
     teamId: Team['id'];
-    productId: ProductIdentifier;
     postRightVisible: boolean;
     postCardVisible: boolean;
     searchVisible: boolean;
@@ -42,7 +39,6 @@ export type Props = {
     isChannelFiles: boolean;
     isChannelInfo: boolean;
     isChannelMembers: boolean;
-    isPluginView: boolean;
     isPostEditHistory: boolean;
     previousRhsState: RhsState;
     rhsChannel?: Channel;
@@ -226,11 +222,8 @@ export default class SidebarRight extends React.PureComponent<Props, State> {
             this.props.actions.setRhsExpanded(false);
         }
 
-        // close when changing products or teams
-        if (
-            (prevProps.teamId && this.props.teamId !== prevProps.teamId) ||
-            this.props.productId !== prevProps.productId
-        ) {
+        // close when changing teams
+        if (prevProps.teamId && this.props.teamId !== prevProps.teamId) {
             this.props.actions.closeRightHandSide();
         }
 
@@ -243,8 +236,7 @@ export default class SidebarRight extends React.PureComponent<Props, State> {
             e.target && // has target
             document.getElementById('root')?.contains(e.target as Element) &&//  within Root
             !this.sidebarRight.current?.contains(e.target as Element) && // not within RHS
-            !document.getElementById('global-header')?.contains(e.target as Element) && // not within Global Header
-            !document.querySelector('.app-bar')?.contains(e.target as Element) // not within App Bar
+            !document.getElementById('global-header')?.contains(e.target as Element) // not within Global Header
         ) {
             this.props.actions.setRhsExpanded(false);
         }
@@ -268,7 +260,6 @@ export default class SidebarRight extends React.PureComponent<Props, State> {
             postCardVisible,
             previousRhsState,
             searchVisible,
-            isPluginView,
             isOpen,
             isChannelInfo,
             isChannelMembers,
@@ -298,8 +289,6 @@ export default class SidebarRight extends React.PureComponent<Props, State> {
             );
         } else if (postCardVisible) {
             content = <RhsCard previousRhsState={previousRhsState}/>;
-        } else if (isPluginView) {
-            content = <RhsPlugin/>;
         } else if (isChannelInfo) {
             currentChannelNeeded = true;
             content = <ChannelInfoRhs/>;
@@ -318,7 +307,7 @@ export default class SidebarRight extends React.PureComponent<Props, State> {
 
         const channelDisplayName = rhsChannel ? rhsChannel.display_name : '';
 
-        const isSidebarRightExpanded = (postRightVisible || postCardVisible || isPluginView || searchVisible || isPostEditHistory) && isExpanded;
+        const isSidebarRightExpanded = (postRightVisible || postCardVisible || searchVisible || isPostEditHistory) && isExpanded;
         const containerClassName = classNames('sidebar--right', 'move--left is-open', {
             'sidebar--right--expanded expanded': isSidebarRightExpanded,
         });

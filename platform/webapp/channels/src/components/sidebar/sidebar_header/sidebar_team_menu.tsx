@@ -27,7 +27,6 @@ import {haveISystemPermission} from 'mattermost-redux/selectors/entities/roles_h
 import {getJoinableTeamIds} from 'mattermost-redux/selectors/entities/teams';
 
 import {openModal} from 'actions/views/modals';
-import {getMainMenuPluginComponents} from 'selectors/plugins';
 
 import AddGroupsToTeamModal from 'components/add_groups_to_team_modal';
 import useGetUsageDeltas from 'components/common/hooks/useGetUsageDeltas';
@@ -114,7 +113,6 @@ export default function SidebarTeamMenu(props: Props) {
                     isCloud={isCloud}
                 />
             )}
-            <PluginMenuItems/>
         </Menu.Container>
     );
 }
@@ -454,36 +452,4 @@ function RestrictedIndicatorForCreateTeam({isFreeTrial}: {isFreeTrial: boolean})
             })}
         />
     );
-}
-
-function PluginMenuItems() {
-    const pluginInMainMenu = useSelector(getMainMenuPluginComponents);
-
-    if (pluginInMainMenu.length > 0) {
-        const pluginMenuItems = pluginInMainMenu.map((plugin) => {
-            function handleClick() {
-                if (plugin.action) {
-                    plugin.action();
-                }
-            }
-
-            return (
-                <Menu.Item
-                    id={`${plugin.id}_pluginmenuitem`}
-                    key={plugin.id}
-                    onClick={handleClick}
-                    labels={<span>{plugin.text}</span>}
-                />
-            );
-        });
-
-        return (
-            <>
-                <Menu.Separator/>
-                {pluginMenuItems}
-            </>
-        );
-    }
-
-    return null;
 }

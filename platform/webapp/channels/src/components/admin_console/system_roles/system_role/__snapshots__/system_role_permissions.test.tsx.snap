@@ -439,61 +439,6 @@ exports[`admin_console/system_role_permissions should match snapshot 1`] = `
       </div>
       <div
         class="PermissionRow"
-        data-testid="permissionRow_plugins"
-      >
-        <div
-          class="PermissionSection"
-          data-testid="permission_section_plugins"
-        >
-          <div
-            class="PermissionSectionText"
-          >
-            <div
-              class="PermissionSectionText_title"
-              data-testid="permissionSection-title"
-            >
-              Plugins
-            </div>
-            <div
-              class="PermissionSection_description"
-              data-testid="permissionSection-description"
-            >
-              Review installed plugins and their configuration.
-            </div>
-          </div>
-          <div
-            class="PermissionSectionDropdown"
-          >
-            <div
-              class="MenuWrapper "
-            >
-              <button
-                aria-expanded="true"
-                class="PermissionSectionDropdownButton dropdown-toggle theme"
-                id="systemRolePermissionDropdownplugins"
-                type="button"
-              >
-                <div
-                  class="PermissionSectionDropdownButton_text"
-                  data-testid="permissionDropdownButton-text"
-                >
-                  Can edit
-                </div>
-                <div
-                  class="PermissionSectionDropdownButton_icon"
-                >
-                  <i
-                    class="fa fa-angle-down"
-                    title="Dropdown Icon"
-                  />
-                </div>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="PermissionRow"
         data-testid="permissionRow_integrations"
       >
         <div
@@ -1002,61 +947,6 @@ exports[`admin_console/system_role_permissions should match snapshot with isLice
           </div>
         </div>
         <div />
-      </div>
-      <div
-        class="PermissionRow"
-        data-testid="permissionRow_plugins"
-      >
-        <div
-          class="PermissionSection"
-          data-testid="permission_section_plugins"
-        >
-          <div
-            class="PermissionSectionText"
-          >
-            <div
-              class="PermissionSectionText_title"
-              data-testid="permissionSection-title"
-            >
-              Plugins
-            </div>
-            <div
-              class="PermissionSection_description"
-              data-testid="permissionSection-description"
-            >
-              Review installed plugins and their configuration.
-            </div>
-          </div>
-          <div
-            class="PermissionSectionDropdown"
-          >
-            <div
-              class="MenuWrapper "
-            >
-              <button
-                aria-expanded="true"
-                class="PermissionSectionDropdownButton dropdown-toggle theme"
-                id="systemRolePermissionDropdownplugins"
-                type="button"
-              >
-                <div
-                  class="PermissionSectionDropdownButton_text"
-                  data-testid="permissionDropdownButton-text"
-                >
-                  Can edit
-                </div>
-                <div
-                  class="PermissionSectionDropdownButton_icon"
-                >
-                  <i
-                    class="fa fa-angle-down"
-                    title="Dropdown Icon"
-                  />
-                </div>
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
       <div
         class="PermissionRow"

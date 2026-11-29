@@ -92,7 +92,6 @@ export type WebSocketMessage = (
     Messages.GuestsDeactivated |
     Messages.LicenseChanged |
     Messages.CloudSubscriptionChanged |
-    Messages.FirstAdminVisitMarketplaceStatusReceived |
     Messages.HostedCustomerSignupProgressUpdated |
 
     Messages.CPAFieldCreated |
@@ -103,14 +102,11 @@ export type WebSocketMessage = (
     Messages.ContentFlaggingReportValueUpdated |
 
     Messages.JobUpdated |
-    Messages.RecapUpdated |
 
     Messages.FileDownloadRejected |
     Messages.FileUploadRejected |
     Messages.ShowToast |
 
-    Messages.Plugin |
-    Messages.PluginStatusesChanged |
     Messages.OpenDialog |
 
     BaseWebSocketMessage<WebSocketEvents.PresenceIndicator, unknown> |

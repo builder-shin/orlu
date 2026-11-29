@@ -5,7 +5,7 @@ import {act} from '@testing-library/react';
 import type {ComponentProps} from 'react';
 import React from 'react';
 
-import type {Post, PostType} from '@mattermost/types/posts';
+import type {PostType} from '@mattermost/types/posts';
 
 import {Client4} from 'mattermost-redux/client';
 import {Posts} from 'mattermost-redux/constants';
@@ -30,7 +30,6 @@ const mockedClient4 = jest.mocked(Client4);
 describe('components/PostMarkdown', () => {
     const baseProps: ComponentProps<typeof PostMarkdown> = {
         imageProps: {} as Record<string, unknown>,
-        pluginHooks: [],
         message: 'message',
         post: TestHelper.getPostMock(),
         mentionKeys: [{key: 'a'}, {key: 'b'}, {key: 'c'}],
@@ -41,7 +40,6 @@ describe('components/PostMarkdown', () => {
         isMilitaryTime: false,
         timezone: '',
         highlightKeys: [],
-        hasPluginTooltips: false,
         isUserCanManageMembers: false,
         isEnterpriseOrCloudOrSKUStarterFree: true,
         isEnterpriseReady: false,
@@ -253,80 +251,6 @@ describe('components/PostMarkdown', () => {
         expect(testLink[1]).toHaveAttribute('data-channel-mention-team', 'test');
         expect(testLink[1]).toHaveAttribute('href', '/test/channels/test');
         expect(screen.getAllByRole('link')[1]).toHaveClass('mention-link');
-    });
-
-    test('plugin hooks can build upon other hook message updates', () => {
-        const props: ComponentProps<typeof PostMarkdown> = {
-            ...baseProps,
-            message: 'world',
-            post: TestHelper.getPostMock({
-                message: 'world',
-                props: {
-                    channel_mentions: {
-                        test: {
-                            display_name: 'Test',
-                        },
-                    },
-                },
-            }),
-            pluginHooks: [
-                {
-                    id: 'some id',
-                    pluginId: 'some plugin',
-                    hook: (post: Post, updatedMessage: string) => {
-                        return 'hello ' + updatedMessage;
-                    },
-                },
-                {
-                    id: 'different id',
-                    pluginId: 'different plugin',
-                    hook: (post: Post, updatedMessage: string) => {
-                        return updatedMessage + '!';
-                    },
-                },
-            ],
-        };
-        renderWithContext(<PostMarkdown {...props}/>, state);
-        expect(screen.queryByText('world', {exact: true})).not.toBeInTheDocument();
-
-        // hook message
-        expect(screen.getByText('hello world!')).toBeInTheDocument();
-    });
-
-    test('plugin hooks can overwrite other hooks messages', () => {
-        const props: ComponentProps<typeof PostMarkdown> = {
-            ...baseProps,
-            message: 'world',
-            post: TestHelper.getPostMock({
-                message: 'world',
-                props: {
-                    channel_mentions: {
-                        test: {
-                            display_name: 'Test',
-                        },
-                    },
-                },
-            }),
-            pluginHooks: [
-                {
-                    id: 'some id',
-                    pluginId: 'some plugin',
-                    hook: (post: Post) => {
-                        return 'hello ' + post.message;
-                    },
-                },
-                {
-                    id: 'different id',
-                    pluginId: 'different plugin',
-                    hook: (post: Post) => {
-                        return post.message + '!';
-                    },
-                },
-            ],
-        };
-        renderWithContext(<PostMarkdown {...props}/>, state);
-        expect(screen.queryByText('world', {exact: true})).not.toBeInTheDocument();
-        expect(screen.queryByText('world!', {exact: true})).toBeInTheDocument();
     });
 
     test('should render data spillage card', async () => {

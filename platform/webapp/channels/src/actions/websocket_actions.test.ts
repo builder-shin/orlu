@@ -3,7 +3,6 @@
 
 import cloneDeep from 'lodash/cloneDeep';
 import type {IntlShape} from 'react-intl';
-import type {AnyAction} from 'redux';
 
 import type {WebSocketMessage, WebSocketMessages} from '@mattermost/client';
 import {WebSocketEvents} from '@mattermost/client';
@@ -54,16 +53,12 @@ import {
     handleFileUploadRejected,
     handleNewPostEvent,
     handleNewPostEvents,
-    handlePluginEnabled,
-    handlePluginDisabled,
     handlePostEditEvent,
     handlePostUnreadEvent,
     handleUserAddedEvent,
     handleUserRemovedEvent,
     handleLeaveTeamEvent,
     reconnect,
-    handleAppsPluginEnabled,
-    handleAppsPluginDisabled,
     handleCloudSubscriptionChanged,
     handleGroupAddedMemberEvent,
     handleStatusChangedEvent,
@@ -136,11 +131,6 @@ jest.mock('actions/views/channel', () => ({
     loadUnreads: jest.fn((channelId) => ({type: 'MOCK_LOAD_UNREADS', channelId})),
 }));
 
-jest.mock('plugins', () => ({
-    ...jest.requireActual('plugins'),
-    loadPluginsIfNecessary: jest.fn(() => Promise.resolve()),
-}));
-
 jest.mock('components/common/hooks/useAccessControlAttributes', () => ({
     EntityType: {Channel: 'channel'},
     invalidateAccessControlAttributesCache: jest.fn(),
@@ -160,9 +150,6 @@ jest.mock('mattermost-redux/actions/jobs', () => ({
 
 let mockState = {
     entities: {
-        apps: {
-            enablePlugin: false,
-        },
         users: {
             currentUserId: 'currentUserId',
             profiles: {
@@ -187,9 +174,7 @@ let mockState = {
             },
         },
         general: {
-            config: {
-                PluginsEnabled: 'true',
-            },
+            config: {},
         },
         groups: {
             syncables: {},
@@ -268,11 +253,6 @@ let mockState = {
         },
     },
     websocket: {},
-    plugins: {
-        components: {
-            RightHandSidebarComponent: [],
-        },
-    },
 } as unknown as GlobalState;
 
 jest.mock('stores/redux_store', () => {
@@ -1371,235 +1351,6 @@ describe('handleCloudSubscriptionChanged', () => {
             type: CloudTypes.RECEIVED_CLOUD_SUBSCRIPTION,
             data: newSubscription,
         });
-    });
-});
-
-describe('handlePluginEnabled/handlePluginDisabled', () => {
-    const windowWithPlugins = window as unknown as {plugins: Record<string, {initialize: jest.Mock}>};
-
-    const origError = console.error;
-    const origCreateElement = document.createElement;
-    const origGetElementsByTagName = document.getElementsByTagName;
-    const origWindowPlugins = windowWithPlugins.plugins;
-
-    afterEach(() => {
-        console.error = origError;
-        document.createElement = origCreateElement;
-        document.getElementsByTagName = origGetElementsByTagName;
-        windowWithPlugins.plugins = origWindowPlugins;
-    });
-
-    describe('handlePluginEnabled', () => {
-        const baseManifest = {
-            name: 'Demo Plugin',
-            description: 'This plugin demonstrates the capabilities of a Mattermost plugin.',
-            version: '0.2.0',
-            min_server_version: '5.12.0',
-            server: {
-                executables: {
-                    'linux-amd64': 'server/dist/plugin-linux-amd64',
-                    'darwin-amd64': 'server/dist/plugin-darwin-amd64',
-                    'windows-amd64': 'server/dist/plugin-windows-amd64.exe',
-                },
-            },
-            webapp: {
-                bundle_path: 'webapp/dist/main.js',
-            },
-        };
-
-        beforeEach(async () => {
-            console.error = jest.fn((...args) => origError(...args));
-
-            document.createElement = jest.fn();
-            document.getElementsByTagName = jest.fn();
-            jest.mocked(document.getElementsByTagName).mockReturnValue([{
-                appendChild: jest.fn(),
-            }] as unknown as HTMLCollectionOf<Element>);
-        });
-
-        test('when a plugin is enabled', async () => {
-            const manifest = {
-                ...baseManifest,
-                id: 'com.mattermost.demo-plugin',
-            };
-
-            const mockScript = origCreateElement.call(document, 'script') as HTMLScriptElement;
-            jest.mocked(document.createElement).mockReturnValue(mockScript);
-
-            handlePluginEnabled(wsMessage<WebSocketMessages.Plugin>({data: {manifest}}));
-
-            expect(document.createElement).toHaveBeenCalledWith('script');
-            expect(document.getElementsByTagName).toHaveBeenCalledTimes(1);
-            expect((document.getElementsByTagName as jest.Mock)()[0].appendChild).toHaveBeenCalledTimes(1);
-            expect(mockScript.dataset.pluginVersion).toBe(manifest.version);
-
-            expect(store.dispatch).toHaveBeenCalledTimes(1);
-
-            let dispatchArg = jest.mocked(store.dispatch).mock.calls[0][0] as unknown as AnyAction;
-            expect(dispatchArg.type).toBe(ActionTypes.RECEIVED_WEBAPP_PLUGIN);
-            expect(dispatchArg.data).toBe(manifest);
-
-            // Assert handlePluginEnabled is idempotent
-            handlePluginEnabled(wsMessage<WebSocketMessages.Plugin>({data: {manifest}}));
-
-            expect(store.dispatch).toHaveBeenCalledTimes(2);
-
-            dispatchArg = jest.mocked(store.dispatch).mock.calls[1][0] as unknown as AnyAction;
-            expect(dispatchArg.type).toBe(ActionTypes.RECEIVED_WEBAPP_PLUGIN);
-            expect(dispatchArg.data).toBe(manifest);
-
-            expect(console.error).toHaveBeenCalledTimes(0);
-        });
-
-        test('when a plugin is upgraded', () => {
-            const manifest = {
-                ...baseManifest,
-                id: 'com.mattermost.demo-2-plugin',
-            };
-
-            const manifestv2 = {
-                ...manifest,
-                version: '0.2.1',
-                webapp: {
-                    bundle_path: 'webapp/dist/main2.0.js',
-                },
-            };
-
-            const mockScript = origCreateElement.call(document, 'script') as HTMLScriptElement;
-            jest.mocked(document.createElement).mockReturnValue(mockScript);
-
-            handlePluginEnabled(wsMessage<WebSocketMessages.Plugin>({data: {manifest}}));
-
-            expect(document.createElement).toHaveBeenCalledWith('script');
-            expect(document.getElementsByTagName).toHaveBeenCalledTimes(1);
-            expect((document.getElementsByTagName as jest.Mock)()[0].appendChild).toHaveBeenCalledTimes(1);
-
-            let dispatchArg = jest.mocked(store.dispatch).mock.calls[0][0] as unknown as AnyAction;
-            expect(dispatchArg.type).toBe(ActionTypes.RECEIVED_WEBAPP_PLUGIN);
-            expect(dispatchArg.data).toBe(manifest);
-
-            // Upgrade plugin
-            handlePluginEnabled(wsMessage<WebSocketMessages.Plugin>({data: {manifest: manifestv2}}));
-
-            expect(mockScript.dataset.pluginVersion).toBe(manifestv2.version);
-
-            // Assert upgrade is idempotent
-            handlePluginEnabled(wsMessage<WebSocketMessages.Plugin>({data: {manifest: manifestv2}}));
-
-            expect(document.createElement).toHaveBeenCalledTimes(2);
-
-            dispatchArg = jest.mocked(store.dispatch).mock.calls[1][0] as unknown as AnyAction;
-            expect(dispatchArg.type).toBe(ActionTypes.RECEIVED_WEBAPP_PLUGIN);
-            expect(dispatchArg.data).toBe(manifestv2);
-
-            expect(store.dispatch).toHaveBeenCalledTimes(4);
-            const dispatchRemovedArg = jest.mocked(store.dispatch).mock.calls[2][0] as unknown as (dispatch: typeof store.dispatch) => void;
-            expect(typeof dispatchRemovedArg).toBe('function');
-            dispatchRemovedArg(store.dispatch);
-
-            dispatchArg = jest.mocked(store.dispatch).mock.calls[3][0] as unknown as AnyAction;
-            expect(dispatchArg.type).toBe(ActionTypes.RECEIVED_WEBAPP_PLUGIN);
-            expect(dispatchArg.data).toBe(manifestv2);
-
-            expect(store.dispatch).toHaveBeenCalledTimes(6);
-            const dispatchReceivedArg4 = jest.mocked(store.dispatch).mock.calls[5][0] as unknown as AnyAction;
-
-            expect(dispatchReceivedArg4.type).toBe(ActionTypes.REMOVED_WEBAPP_PLUGIN);
-            expect(dispatchReceivedArg4.data).toBe(manifestv2);
-
-            expect(console.error).toHaveBeenCalledTimes(0);
-        });
-    });
-
-    describe('handlePluginDisabled', () => {
-        const baseManifest = {
-            name: 'Demo Plugin',
-            description: 'This plugin demonstrates the capabilities of a Mattermost plugin.',
-            version: '0.2.0',
-            min_server_version: '5.12.0',
-            server: {
-                executables: {
-                    'linux-amd64': 'server/dist/plugin-linux-amd64',
-                    'darwin-amd64': 'server/dist/plugin-darwin-amd64',
-                    'windows-amd64': 'server/dist/plugin-windows-amd64.exe',
-                },
-            },
-            webapp: {
-                bundle_path: 'webapp/dist/main.js',
-            },
-        };
-
-        beforeEach(async () => {
-            console.error = jest.fn();
-
-            document.createElement = jest.fn();
-            document.getElementsByTagName = jest.fn();
-            jest.mocked(document.getElementsByTagName).mockReturnValue([{
-                appendChild: jest.fn(),
-            }] as unknown as HTMLCollectionOf<Element>);
-        });
-
-        test('when a plugin is disabled', () => {
-            const manifest = {
-                ...baseManifest,
-                id: 'com.mattermost.demo-3-plugin',
-            };
-            const initialize = jest.fn();
-            windowWithPlugins.plugins = {
-                [manifest.id]: {
-                    initialize,
-                },
-            };
-
-            const mockScript = origCreateElement.call(document, 'script') as HTMLScriptElement;
-            jest.mocked(document.createElement).mockReturnValue(mockScript);
-
-            expect(mockScript.onload).toBeNull();
-
-            // Enable plugin
-            handlePluginEnabled(wsMessage<WebSocketMessages.Plugin>({data: {manifest}}));
-
-            expect(document.createElement).toHaveBeenCalledWith('script');
-            expect(document.createElement).toHaveBeenCalledTimes(1);
-
-            // Disable plugin
-            handlePluginDisabled(wsMessage<WebSocketMessages.Plugin>({data: {manifest}}));
-
-            // Assert handlePluginDisabled is idempotent
-            handlePluginDisabled(wsMessage<WebSocketMessages.Plugin>({data: {manifest}}));
-
-            expect(store.dispatch).toHaveBeenCalledTimes(3);
-
-            const dispatchArg = jest.mocked(store.dispatch).mock.calls[0][0] as unknown as AnyAction;
-            expect(dispatchArg.type).toBe(ActionTypes.RECEIVED_WEBAPP_PLUGIN);
-            expect(dispatchArg.data).toBe(manifest);
-
-            const dispatchRemovedArg = jest.mocked(store.dispatch).mock.calls[1][0] as unknown as (dispatch: typeof store.dispatch) => void;
-
-            expect(typeof dispatchRemovedArg).toBe('function');
-            dispatchRemovedArg(store.dispatch);
-
-            expect(store.dispatch).toHaveBeenCalledTimes(5);
-            const dispatchReceivedArg3 = jest.mocked(store.dispatch).mock.calls[4][0] as unknown as AnyAction;
-            expect(dispatchReceivedArg3.type).toBe(ActionTypes.REMOVED_WEBAPP_PLUGIN);
-            expect(dispatchReceivedArg3.data).toBe(manifest);
-
-            expect(console.error).toHaveBeenCalledTimes(0);
-        });
-    });
-});
-
-describe('handleAppsPluginEnabled', () => {
-    test('plugin enabled action is dispatched', async () => {
-        const enableAction = handleAppsPluginEnabled();
-        expect(enableAction).toEqual({type: 'APPS_PLUGIN_ENABLED'});
-    });
-});
-
-describe('handleAppsPluginDisabled', () => {
-    test('plugin disabled action is dispatched', async () => {
-        const disableAction = handleAppsPluginDisabled();
-        expect(disableAction).toEqual({type: 'APPS_PLUGIN_DISABLED'});
     });
 });
 

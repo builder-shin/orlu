@@ -38,9 +38,6 @@ describe('components/system_policy_indicator/SystemPolicyIndicator', () => {
                 },
             },
         },
-        plugins: {
-            components: {},
-        },
     };
 
     const mockPolicy1: AccessControlPolicy = {

@@ -7,21 +7,16 @@ import {FormattedMessage} from 'react-intl';
 import type {Post} from '@mattermost/types/posts';
 
 import {Posts} from 'mattermost-redux/constants';
-import type {Theme} from 'mattermost-redux/selectors/entities/preferences';
 import {isPostEphemeral} from 'mattermost-redux/utils/post_utils';
 
 import PostMarkdown from 'components/post_markdown';
 import ShowMore from 'components/post_view/show_more';
 import type {AttachmentTextOverflowType} from 'components/post_view/show_more/show_more';
 
-import Pluggable from 'plugins/pluggable';
-import PluggableErrorBoundary from 'plugins/pluggable/error_boundary';
 import {PostTypes} from 'utils/constants';
 import {getPostTranslatedMessage, getPostTranslation} from 'utils/post_utils';
 import type {TextFormattingOptions} from 'utils/text_formatting';
 import * as Utils from 'utils/utils';
-
-import type {PostPluginComponent} from 'types/store/plugins';
 
 import MessageBodyFooterMountNotify from './message_body_footer_mount_notify';
 
@@ -36,10 +31,6 @@ type Props = {
     options?: TextFormattingOptions; /* Options specific to text formatting */
     compactDisplay?: boolean; /* Set to render post body compactly */
     isRHS?: boolean; /* Flags if the post_message_view is for the RHS (Reply). */
-    theme: Theme; /* Logged in user's theme */
-    pluginPostTypes?: {
-        [postType: string]: PostPluginComponent;
-    }; /* Post type components from plugins */
     currentRelativeTeamUrl: string;
     overflowType?: AttachmentTextOverflowType;
     maxHeight?: number; /* The max height used by the show more component */
@@ -66,7 +57,6 @@ export default class PostMessageView extends React.PureComponent<Props, State> {
     static defaultProps = {
         options: {},
         isRHS: false,
-        pluginPostTypes: {},
         overflowType: undefined,
     };
 
@@ -119,10 +109,8 @@ export default class PostMessageView extends React.PureComponent<Props, State> {
             post,
             enableFormatting,
             options,
-            pluginPostTypes,
             compactDisplay,
             isRHS,
-            theme,
             overflowType,
             maxHeight,
             disableInteractions,
@@ -138,20 +126,6 @@ export default class PostMessageView extends React.PureComponent<Props, State> {
         }
 
         const postType = typeof post.props?.type === 'string' ? post.props.type : post.type;
-
-        if (pluginPostTypes && Object.hasOwn(pluginPostTypes, postType)) {
-            const PluginComponent = pluginPostTypes[postType].component;
-            return (
-                <PluggableErrorBoundary pluginId={pluginPostTypes[postType].pluginId}>
-                    <PluginComponent
-                        post={post}
-                        compactDisplay={compactDisplay}
-                        isRHS={isRHS}
-                        theme={theme}
-                    />
-                </PluggableErrorBoundary>
-            );
-        }
 
         let message = post.message;
         const isEphemeral = isPostEphemeral(post);
@@ -193,11 +167,6 @@ export default class PostMessageView extends React.PureComponent<Props, State> {
                         {messageBodyFooter}
                     </MessageBodyFooterMountNotify>
                 )}
-                <Pluggable
-                    pluggableName='PostMessageAttachment'
-                    postId={post.id}
-                    onHeightChange={this.handleHeightReceived}
-                />
             </>
         );
 

@@ -135,17 +135,10 @@ describe('GlobalAttributesTable', () => {
     beforeEach(() => {
         getPropertyFields.mockReset();
         mockHistoryPush.mockReset();
-        jest.spyOn(Client4, 'getPluginStatuses').mockRejectedValue(new Error('network'));
     });
 
-    // Plugin-owned rows fetch plugin statuses after first paint. That update
-    // remounts the actions menu if it is already open, so wait it out first.
     async function openActionsMenu(fieldId = 'field-1') {
         const trigger = await screen.findByTestId(`global-attribute-actions-${fieldId}`);
-        await waitFor(() => expect(Client4.getPluginStatuses).toHaveBeenCalled());
-        await act(async () => {
-            await Promise.resolve();
-        });
         await userEvent.click(trigger);
         return screen.findAllByRole('menuitem');
     }
@@ -985,70 +978,19 @@ describe('GlobalAttributesTable', () => {
     });
 
     describe('Source column', () => {
-        it('resolves the plugin display name when source_plugin_id + protected are set', async () => {
+        it('shows the plugin ID when source_plugin_id + protected are set', async () => {
             getPropertyFields.mockResolvedValueOnce([makeField({
                 attrs: {source_plugin_id: 'com.example.plugin', protected: true},
             })]).mockResolvedValue([]);
 
-            const state = getBaseState();
-            state.plugins = {
-                plugins: {
-                    'com.example.plugin': {id: 'com.example.plugin', name: 'Example Plugin', version: '1.0.0', webapp: {bundle_path: ''}},
-                },
-            } as DeepPartial<GlobalState>['plugins'];
-
-            renderWithContext(<GlobalAttributesTable/>, state);
+            renderWithContext(<GlobalAttributesTable/>, getBaseState());
 
             const cell = await screen.findByTestId('global-attribute-source');
-            expect(cell).toHaveTextContent('Example Plugin');
+            expect(cell).toHaveTextContent('com.example.plugin');
 
             // PowerPlugOutlineIcon's path contains newlines; jest-dom's
             // toBeInTheDocument() does not treat that SVG node as in-document.
             expect(cell.firstElementChild?.nodeName.toLowerCase()).toBe('svg');
-        });
-
-        it('resolves a server-only plugin name from the admin plugin statuses rather than showing the raw plugin ID', async () => {
-            const getPluginStatuses = jest.spyOn(Client4, 'getPluginStatuses').mockResolvedValue([{
-                plugin_id: 'com.mattermost.gahelper',
-                name: 'Global Attributes Helper',
-                description: '',
-                version: '1.0.0',
-                cluster_id: '',
-                plugin_path: '',
-                state: 1,
-            }]);
-
-            // No entry in state.plugins: a server-only plugin ships no webapp bundle,
-            // so it never registers a client manifest.
-            getPropertyFields.mockResolvedValueOnce([makeField({
-                attrs: {source_plugin_id: 'com.mattermost.gahelper', protected: true},
-            })]).mockResolvedValue([]);
-
-            renderWithContext(<GlobalAttributesTable/>, getBaseState());
-
-            await waitFor(() => {
-                expect(getPluginStatuses).toHaveBeenCalled();
-            });
-
-            const cell = await screen.findByTestId('global-attribute-source');
-            expect(cell).toHaveTextContent('Global Attributes Helper');
-            expect(cell).not.toHaveTextContent('com.mattermost.gahelper');
-
-            getPluginStatuses.mockRestore();
-        });
-
-        it('does not fetch plugin statuses when no row is plugin-owned', async () => {
-            const getPluginStatuses = jest.spyOn(Client4, 'getPluginStatuses').mockResolvedValue([]);
-
-            getPropertyFields.mockResolvedValueOnce([makeField({attrs: {ldap: 'someAttribute'}})]).mockResolvedValue([]);
-
-            renderWithContext(<GlobalAttributesTable/>, getBaseState());
-
-            await screen.findByTestId('global-attribute-source');
-
-            expect(getPluginStatuses).not.toHaveBeenCalled();
-
-            getPluginStatuses.mockRestore();
         });
 
         describe('owned attributes', () => {
@@ -1073,26 +1015,15 @@ describe('GlobalAttributesTable', () => {
                 });
             };
 
-            it('names a plugin owner from the admin plugin statuses on a template row', async () => {
-                const getPluginStatuses = jest.spyOn(Client4, 'getPluginStatuses').mockResolvedValue([{
-                    plugin_id: 'com.mattermost.scim',
-                    name: 'SCIM',
-                    description: '',
-                    version: '1.0.0',
-                    cluster_id: '',
-                    plugin_path: '',
-                    state: 1,
-                }]);
+            it('names a plugin owner by its ID on a template row', async () => {
                 mockTemplateWithUserField({owners: [{id: 'com.mattermost.scim', type: 'plugin', scopes: []}]});
 
                 renderWithContext(<GlobalAttributesTable/>, getAllScopesState());
 
                 await waitFor(() => {
-                    expect(screen.getByTestId('global-attribute-source')).toHaveTextContent('Managed by SCIM');
+                    expect(screen.getByTestId('global-attribute-source')).toHaveTextContent('Managed by com.mattermost.scim');
                 });
                 expect(screen.getByTestId('global-attribute-source').querySelector('svg')).toBeInTheDocument();
-
-                getPluginStatuses.mockRestore();
             });
 
             it('names the owners of a standalone user attribute', async () => {
@@ -1260,12 +1191,7 @@ describe('GlobalAttributesTable', () => {
                 attrs: {source_plugin_id: 'com.example.plugin', protected: true},
             })]).mockResolvedValue([]);
 
-            const state = getBaseState();
-            state.entities!.admin = {
-                pluginStatuses: {'com.example.plugin': {id: 'com.example.plugin'}},
-            } as EntitiesPartial['admin'];
-
-            renderWithContext(<GlobalAttributesTable/>, state);
+            renderWithContext(<GlobalAttributesTable/>, getBaseState());
 
             const menuitems = await openActionsMenu();
             expect(menuitems.find((el) => el.textContent?.includes('Edit attribute'))).toBeUndefined();
@@ -1279,27 +1205,19 @@ describe('GlobalAttributesTable', () => {
             });
         });
 
-        it('leaves Delete\'s orphan-aware gating unaffected on a plugin-owned row', async () => {
+        it('enables Delete on a plugin-owned row, since no plugin can be installed to protect it', async () => {
             getPropertyFields.mockResolvedValueOnce([makeField({
                 attrs: {source_plugin_id: 'com.example.plugin', protected: true},
             })]).mockResolvedValue([]);
 
-            const state = getBaseState();
-            state.entities!.admin = {
-                pluginStatuses: {'com.example.plugin': {id: 'com.example.plugin'}},
-            } as EntitiesPartial['admin'];
-
-            renderWithContext(<GlobalAttributesTable/>, state);
+            renderWithContext(<GlobalAttributesTable/>, getBaseState());
 
             const menuitems = await openActionsMenu();
             const del = menuitems.find((el) => el.textContent?.includes('Delete attribute'));
 
             expect(menuitems.find((el) => el.textContent?.includes('Duplicate attribute'))).toBeUndefined();
 
-            // Plugin is installed (pluginStatuses has an entry) -- Delete stays
-            // plugin-managed/disabled, same as before this change.
-            expect(del).toHaveAttribute('aria-disabled', 'true');
-            expect(del).toHaveTextContent('Plugin-managed');
+            expect(del).not.toHaveAttribute('aria-disabled', 'true');
         });
 
         it('opens Edit for a graph field, same as any other managed type', async () => {
@@ -1321,8 +1239,6 @@ describe('GlobalAttributesTable', () => {
 
             renderWithContext(<GlobalAttributesTable disabled={true}/>, getBaseState());
 
-            // Managed rows never fetch plugin statuses, so open the menu directly
-            // rather than via openActionsMenu (which waits on that fetch).
             await userEvent.click(await screen.findByTestId('global-attribute-actions-field-1'));
             const menuitems = screen.getAllByRole('menuitem');
             expect(menuitems.find((el) => el.textContent?.includes('Edit attribute'))).toBeUndefined();
@@ -1366,17 +1282,6 @@ describe('GlobalAttributesTable', () => {
             Object.assign(document.querySelector('.admin-console__wrapper')!, {scrollTo});
 
             return {scrollTo};
-        }
-
-        // A plugin-owned row is server-protected only while its plugin is still
-        // installed, so these tests have to state which plugins the admin console
-        // believes are installed. Without this the row reads as orphaned.
-        function getStateWithInstalledPlugin(pluginId: string): DeepPartial<GlobalState> {
-            const state = getBaseState();
-            state.entities!.admin = {
-                pluginStatuses: {[pluginId]: {id: pluginId}},
-            } as EntitiesPartial['admin'];
-            return state;
         }
 
         const PLUGIN_ID = 'com.acme.plugin';
@@ -1618,32 +1523,15 @@ describe('GlobalAttributesTable', () => {
             });
         });
 
-        it('keeps Delete disabled with a reason on a plugin-owned row while the plugin is installed', async () => {
-            renderTable([makePluginOwnedField()], getStateWithInstalledPlugin(PLUGIN_ID));
-
-            const del = (await openActionsMenu()).find((el) => el.textContent?.includes('Delete attribute'));
-            expect(del!).toHaveAttribute('aria-disabled', 'true');
-            expect(del!).toHaveTextContent('Plugin-managed');
-
-            // pointerEventsCheck: 0 forces the click past the disabled item's
-            // `pointer-events: none`, proving no handler is wired underneath the styling
-            await userEvent.click(del!, {pointerEventsCheck: 0});
-
-            // * No modal, no API call — the disabled item is inert, not just styled as disabled
-            expect(screen.queryByRole('heading', {name: /delete department attribute/i})).not.toBeInTheDocument();
-            expect(deletePropertyField).not.toHaveBeenCalled();
-        });
-
-        it('re-enables Delete on a plugin-owned row once the plugin is uninstalled, so the leftover can be cleaned up', async () => {
+        it('enables Delete on a plugin-owned row, so the leftover can be cleaned up', async () => {
             deletePropertyField.mockResolvedValue({status: 'OK'});
 
-            // No plugin statuses at all: the source plugin is gone, which is what the
-            // server itself keys the delete allowance off (checkFieldDeleteAccess)
+            // The source plugin is gone, which is what the server itself keys the
+            // delete allowance off (checkFieldDeleteAccess)
             renderTable([makePluginOwnedField()]);
 
             const del = (await openActionsMenu()).find((el) => el.textContent?.includes('Delete attribute'));
             expect(del!).not.toHaveAttribute('aria-disabled', 'true');
-            expect(del!).not.toHaveTextContent('Plugin-managed');
 
             await userEvent.click(del!);
 
@@ -1657,28 +1545,6 @@ describe('GlobalAttributesTable', () => {
             await waitFor(() => {
                 expect(deletePropertyField).toHaveBeenCalledWith('access_control', 'template', 'field-1');
             });
-        });
-
-        it('treats a plugin-owned row as protected while the plugin inventory is still in flight', async () => {
-            // An inventory that has not arrived looks byte-for-byte like a server with
-            // the plugin uninstalled, so only the settled fetch tells the two apart.
-            // This one never settles, pinning the row in the not-yet-known state; the
-            // 're-enables Delete' test above covers the settled side.
-            const getPluginStatuses = jest.spyOn(Client4, 'getPluginStatuses').
-                mockImplementation(() => new Promise(() => {}));
-
-            renderTable([makePluginOwnedField()]);
-
-            await userEvent.click(await screen.findByTestId('global-attribute-actions-field-1'));
-
-            const del = (await screen.findAllByRole('menuitem')).find((el) => el.textContent?.includes('Delete attribute'));
-
-            // * Without the gate the empty inventory reads as "plugin gone", offering
-            // Delete behind a dialog that wrongly says the plugin was uninstalled
-            expect(del!).toHaveAttribute('aria-disabled', 'true');
-            expect(del!).toHaveTextContent('Plugin-managed');
-
-            getPluginStatuses.mockRestore();
         });
 
         describe('owned attributes', () => {
@@ -1700,17 +1566,13 @@ describe('GlobalAttributesTable', () => {
                 });
             }
 
-            function renderOwned(installedPluginId?: string) {
-                const state = getAllScopesState();
-                if (installedPluginId) {
-                    state.entities!.admin = {pluginStatuses: {[installedPluginId]: {id: installedPluginId}}} as EntitiesPartial['admin'];
-                }
+            function renderOwned() {
                 renderWithContext(
                     <>
                         <GlobalAttributesTable/>
                         <ModalController/>
                     </>,
-                    state,
+                    getAllScopesState(),
                 );
             }
 
@@ -1719,13 +1581,8 @@ describe('GlobalAttributesTable', () => {
                 return (await screen.findAllByRole('menuitem')).find((el) => el.textContent?.includes('Delete attribute'))!;
             }
 
-            // Plugin owners trigger the inventory fetch, which remounts an open menu.
             async function findDeleteOnSettledTemplate() {
                 await waitFor(() => expect(screen.getByTestId('global-attribute-source')).toHaveTextContent('Managed by'));
-                await waitFor(() => expect(Client4.getPluginStatuses).toHaveBeenCalled());
-                await act(async () => {
-                    await new Promise((resolve) => setTimeout(resolve, 0));
-                });
                 return clickActionsAndFindDelete('template-1');
             }
 
@@ -1737,12 +1594,12 @@ describe('GlobalAttributesTable', () => {
                 expect(deletePropertyField).not.toHaveBeenCalled();
             }
 
-            it('disables Delete with the owner named on a template row whose owner plugin is installed', async () => {
-                mockOwnedTemplate([owner('com.acme.scim')]);
-                renderOwned('com.acme.scim');
+            it('disables Delete with the owner named on a template row owned by a service', async () => {
+                mockOwnedTemplate([owner('svc-sync', 'service')]);
+                renderOwned();
 
                 const del = await findDeleteOnSettledTemplate();
-                await expectInertDisabledDelete(del, 'Managed by com.acme.scim');
+                await expectInertDisabledDelete(del, 'Managed by svc-sync');
             });
 
             it('disables Delete on a standalone user attribute owned by a service', async () => {
@@ -1757,7 +1614,7 @@ describe('GlobalAttributesTable', () => {
                 await expectInertDisabledDelete(await clickActionsAndFindDelete('user-1'), 'Managed by svc-sync');
             });
 
-            it('enables Delete once every owner plugin is uninstalled and confirms naming them', async () => {
+            it('enables Delete when every owner is a plugin and confirms naming them', async () => {
                 deletePropertyField.mockResolvedValue({status: 'OK'});
                 mockOwnedTemplate([owner('com.acme.one'), owner('com.acme.two')]);
                 renderOwned();
@@ -1780,17 +1637,6 @@ describe('GlobalAttributesTable', () => {
 
                 const del = await findDeleteOnSettledTemplate();
                 await expectInertDisabledDelete(del, 'Managed by');
-            });
-
-            it('keeps Delete disabled on an owned row while the plugin inventory is still in flight', async () => {
-                const getPluginStatuses = jest.spyOn(Client4, 'getPluginStatuses').mockImplementation(() => new Promise(() => {}));
-                mockOwnedTemplate([owner('com.acme.gone')]);
-                renderOwned();
-
-                await waitFor(() => expect(screen.getByTestId('global-attribute-source')).toHaveTextContent('Managed by com.acme.gone'));
-                expect(await clickActionsAndFindDelete('template-1')).toHaveAttribute('aria-disabled', 'true');
-
-                getPluginStatuses.mockRestore();
             });
 
             it('keeps Delete disabled on a template row while the user fields have not loaded', async () => {
