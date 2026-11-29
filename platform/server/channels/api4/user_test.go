@@ -5219,8 +5219,8 @@ func TestAttachDeviceId(t *testing.T) {
 			SiteURL                       string
 			ExpectedSetCookieHeaderRegexp string
 		}{
-			{"no subpath", "http://localhost:8065", "^MMAUTHTOKEN=[a-z0-9]+; Path=/"},
-			{"subpath", "http://localhost:8065/subpath", "^MMAUTHTOKEN=[a-z0-9]+; Path=/subpath"},
+			{"no subpath", "http://localhost:8065", "^ORLUAUTHTOKEN=[a-z0-9]+; Path=/"},
+			{"subpath", "http://localhost:8065/subpath", "^ORLUAUTHTOKEN=[a-z0-9]+; Path=/subpath"},
 		}
 
 		for _, tc := range testCases {
@@ -5880,8 +5880,8 @@ func TestLoginCookies(t *testing.T) {
 			SiteURL                       string
 			ExpectedSetCookieHeaderRegexp string
 		}{
-			{"no subpath", "http://localhost:8065", "^MMAUTHTOKEN=[a-z0-9]+; Path=/"},
-			{"subpath", "http://localhost:8065/subpath", "^MMAUTHTOKEN=[a-z0-9]+; Path=/subpath"},
+			{"no subpath", "http://localhost:8065", "^ORLUAUTHTOKEN=[a-z0-9]+; Path=/"},
+			{"subpath", "http://localhost:8065/subpath", "^ORLUAUTHTOKEN=[a-z0-9]+; Path=/subpath"},
 		}
 
 		for _, tc := range testCases {
@@ -5900,7 +5900,7 @@ func TestLoginCookies(t *testing.T) {
 		}
 	})
 
-	t.Run("should return cookie with MMCLOUDURL for cloud installations", func(t *testing.T) {
+	t.Run("should return cookie with ORLUCLOUDURL for cloud installations", func(t *testing.T) {
 		updateConfig := func(cfg *model.Config) {
 			*cfg.ServiceSettings.SiteURL = "https://testchips.cloud.mattermost.com"
 		}
@@ -5914,17 +5914,17 @@ func TestLoginCookies(t *testing.T) {
 		found := false
 		cookies := resp.Header.Values("Set-Cookie")
 		for i := range cookies {
-			if strings.Contains(cookies[i], "MMCLOUDURL") {
+			if strings.Contains(cookies[i], "ORLUCLOUDURL") {
 				found = true
-				assert.Contains(t, cookies[i], "MMCLOUDURL=testchips;", "should contain MMCLOUDURL")
+				assert.Contains(t, cookies[i], "ORLUCLOUDURL=testchips;", "should contain ORLUCLOUDURL")
 				assert.Contains(t, cookies[i], "Domain=mattermost.com;", "should contain Domain=mattermost.com")
 				break
 			}
 		}
-		assert.True(t, found, "Did not find MMCLOUDURL cookie")
+		assert.True(t, found, "Did not find ORLUCLOUDURL cookie")
 	})
 
-	t.Run("should return cookie with MMCLOUDURL for cloud installations when doing cws login", func(t *testing.T) {
+	t.Run("should return cookie with ORLUCLOUDURL for cloud installations when doing cws login", func(t *testing.T) {
 		token := model.NewRandomString(64)
 
 		updateConfig := func(cfg *model.Config) {
@@ -5966,7 +5966,7 @@ func TestLoginCookies(t *testing.T) {
 		assert.True(t, found, "should have found cookie")
 	})
 
-	t.Run("should NOT return cookie with MMCLOUDURL for cloud installations without expected format of cloud URL", func(t *testing.T) {
+	t.Run("should NOT return cookie with ORLUCLOUDURL for cloud installations without expected format of cloud URL", func(t *testing.T) {
 		updateConfig := func(cfg *model.Config) {
 			*cfg.ServiceSettings.SiteURL = "https://testchips.com" // correct cloud URL would be https://testchips.cloud.mattermost.com
 		}
@@ -5986,7 +5986,7 @@ func TestLoginCookies(t *testing.T) {
 		assert.Equal(t, "", cloudSessionCookie)
 	})
 
-	t.Run("should NOT return cookie with MMCLOUDURL for NON cloud installations", func(t *testing.T) {
+	t.Run("should NOT return cookie with ORLUCLOUDURL for NON cloud installations", func(t *testing.T) {
 		updateConfig := func(cfg *model.Config) {
 			*cfg.ServiceSettings.SiteURL = "https://testchips.com"
 		}
@@ -12096,7 +12096,7 @@ func TestGetSessionAttributesManifest(t *testing.T) {
 	})
 
 	t.Run("enabled field carries its seeded display name", func(t *testing.T) {
-		const desktopUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_6) AppleWebKit/537.36 (KHTML, like Gecko) Mattermost/3.7.1 Chrome/56.0.2924.87 Electron/1.6.11 Safari/537.36"
+		const desktopUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_6) AppleWebKit/537.36 (KHTML, like Gecko) Orlu/3.7.1 Chrome/56.0.2924.87 Electron/1.6.11 Safari/537.36"
 
 		group, appErr := th.App.GetPropertyGroup(th.Context, model.SessionAttributesPropertyGroupName)
 		require.Nil(t, appErr)
@@ -12142,7 +12142,7 @@ func TestGetSessionAttributesManifest(t *testing.T) {
 // hardware_id, so the next request reports that device ID.
 func setSessionAttributeDeviceID(t *testing.T, th *TestHelper, deviceID string) {
 	t.Helper()
-	const desktopUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_6) AppleWebKit/537.36 (KHTML, like Gecko) Mattermost/3.7.1 Chrome/56.0.2924.87 Electron/1.6.11 Safari/537.36"
+	const desktopUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_6) AppleWebKit/537.36 (KHTML, like Gecko) Orlu/3.7.1 Chrome/56.0.2924.87 Electron/1.6.11 Safari/537.36"
 	attrs, err := json.Marshal(map[string]any{model.SessionAttributesPropertyFieldHardwareID: deviceID})
 	require.NoError(t, err)
 	th.Client.HTTPHeader = map[string]string{

@@ -98,16 +98,16 @@ func setupTestHelper(tb testing.TB, dbStore store.Store, sqlSettings *model.SqlS
 	*memoryConfig.FileSettings.Directory = filepath.Join(tempWorkspace, "data")
 	*memoryConfig.FileSettings.Directory = filepath.Join(tempWorkspace, "data")
 	*memoryConfig.ServiceSettings.EnableLocalMode = true
-	*memoryConfig.ServiceSettings.LocalModeSocketLocation = filepath.Join(tempWorkspace, "mattermost_local.sock")
+	*memoryConfig.ServiceSettings.LocalModeSocketLocation = filepath.Join(tempWorkspace, "orlu_local.sock")
 	*memoryConfig.LogSettings.EnableSentry = false // disable error reporting during tests
 
 	// Check for environment variable override for console log level (useful for debugging tests)
-	consoleLevel := os.Getenv("MM_LOGSETTINGS_CONSOLELEVEL")
+	consoleLevel := os.Getenv("ORLU_LOGSETTINGS_CONSOLELEVEL")
 	if consoleLevel == "" {
 		consoleLevel = mlog.LvlDebug.Name
 	}
 	*memoryConfig.LogSettings.ConsoleLevel = consoleLevel
-	// Use a subdirectory within the logging root (from MM_LOG_PATH or default)
+	// Use a subdirectory within the logging root (from ORLU_LOG_PATH or default)
 	// to ensure the path is within the allowed logging root for security validation.
 	// Each test gets its own subdirectory based on the tempWorkspace name for isolation.
 	testLogsDir := filepath.Join(config.GetLogRootPath(), filepath.Base(tempWorkspace))
@@ -591,7 +591,7 @@ func (th *TestHelper) CreateClient() *model.Client4 {
 	return model.NewAPIv4Client(fmt.Sprintf("http://localhost:%v", th.App.Srv().ListenAddr.Port))
 }
 
-// ToDo: maybe move this to NewAPIv4SocketClient and reuse it in mmctl
+// ToDo: maybe move this to NewAPIv4SocketClient and reuse it in orluctl
 func (th *TestHelper) CreateLocalClient(socketPath string) *model.Client4 {
 	httpClient := &http.Client{
 		Transport: &http.Transport{

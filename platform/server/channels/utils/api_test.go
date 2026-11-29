@@ -66,7 +66,7 @@ func TestRenderMobileError(t *testing.T) {
 
 	t.Run("renders html with special characters encoded in site name", func(t *testing.T) {
 		w := httptest.NewRecorder()
-		RenderMobileError(cfg, w, appErr, "mattermost://auth/complete")
+		RenderMobileError(cfg, w, appErr, "orlu://auth/complete")
 
 		body := w.Body.String()
 		assert.Equal(t, http.StatusOK, w.Code)
@@ -76,7 +76,7 @@ func TestRenderMobileError(t *testing.T) {
 
 	t.Run("renders html with special characters encoded in error message", func(t *testing.T) {
 		w := httptest.NewRecorder()
-		RenderMobileError(cfg, w, appErr, "mattermost://auth/complete")
+		RenderMobileError(cfg, w, appErr, "orlu://auth/complete")
 
 		body := w.Body.String()
 		assert.Contains(t, body, "Something went &lt;wrong&gt;")

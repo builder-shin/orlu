@@ -216,7 +216,7 @@ func GetLicenseFileFromDisk(fileName string) []byte {
 func GetLicenseFileLocation(fileLocation string) string {
 	if fileLocation == "" {
 		configDir, _ := fileutils.FindDir("config")
-		return filepath.Join(configDir, "mattermost.mattermost-license")
+		return filepath.Join(configDir, "orlu.orlu-license")
 	}
 	return fileLocation
 }

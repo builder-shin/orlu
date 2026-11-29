@@ -545,8 +545,8 @@ func TestHandlerServeInvalidToken(t *testing.T) {
 		SiteURL                       string
 		ExpectedSetCookieHeaderRegexp string
 	}{
-		{"no subpath", "http://localhost:8065", "^MMAUTHTOKEN=; Path=/"},
-		{"subpath", "http://localhost:8065/subpath", "^MMAUTHTOKEN=; Path=/subpath"},
+		{"no subpath", "http://localhost:8065", "^ORLUAUTHTOKEN=; Path=/"},
+		{"subpath", "http://localhost:8065/subpath", "^ORLUAUTHTOKEN=; Path=/subpath"},
 	}
 
 	for _, tc := range testCases {
@@ -592,10 +592,10 @@ func TestHandlerServeCSRFFailureClearsAuthCookie(t *testing.T) {
 		ExpectedSetCookieHeaderRegexp     string
 		ExperimentalStrictCSRFEnforcement bool
 	}{
-		{"no subpath", "http://localhost:8065", "^MMAUTHTOKEN=; Path=/", false},
-		{"subpath", "http://localhost:8065/subpath", "^MMAUTHTOKEN=; Path=/subpath", false},
-		{"no subpath", "http://localhost:8065", "^MMAUTHTOKEN=; Path=/", true},
-		{"subpath", "http://localhost:8065/subpath", "^MMAUTHTOKEN=; Path=/subpath", true},
+		{"no subpath", "http://localhost:8065", "^ORLUAUTHTOKEN=; Path=/", false},
+		{"subpath", "http://localhost:8065/subpath", "^ORLUAUTHTOKEN=; Path=/subpath", false},
+		{"no subpath", "http://localhost:8065", "^ORLUAUTHTOKEN=; Path=/", true},
+		{"subpath", "http://localhost:8065/subpath", "^ORLUAUTHTOKEN=; Path=/subpath", true},
 	}
 
 	for _, tc := range testCases {
@@ -941,12 +941,12 @@ func TestGetOriginClient(t *testing.T) {
 		},
 		{
 			name:           "Mobile iOS",
-			userAgent:      "Mattermost/2.0.0.441 someother-agent/3.2.4",
+			userAgent:      "Orlu/2.0.0.441 someother-agent/3.2.4",
 			expectedClient: OriginClientMobile,
 		},
 		{
 			name:           "Desktop user agent",
-			userAgent:      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.5481.177 Electron/23.1.2 Safari/537.36 Mattermost/5.3.1",
+			userAgent:      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.5481.177 Electron/23.1.2 Safari/537.36 Orlu/5.3.1",
 			expectedClient: OriginClientDesktop,
 		},
 		{

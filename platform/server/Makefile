@@ -44,18 +44,18 @@ ifeq ($(ENABLE_COVERAGE),true)
 COVERAGE_FLAG = -coverprofile=cover.out -covermode=atomic
 endif
 
-# mmctl
-MMCTL_BUILD_TAGS =
-MMCTL_TESTFLAGS ?= -timeout 30m
-MMCTL_PKG = github.com/builder-shin/orlu/platform/server/cmd/mmctl/commands
-MMCTL_BUILD_DATE = $(shell date -u +'%Y-%m-%dT%H:%M:%SZ')
-MMCTL_GIT_COMMIT = $(shell git rev-parse HEAD)
-MMCTL_GIT_TREE_STATE = $(shell if [ -n "$$(git status --porcelain 2>/dev/null)" ]; then echo "dirty"; else echo "clean"; fi)
-MMCTL_COMMIT_DATE = $(shell TZ=UTC git log -1 --date=format-local:'%Y-%m-%dT%H:%M:%SZ' --format='%cd' 2>/dev/null || echo "dev")
-MMCTL_LDFLAGS += -X "$(MMCTL_PKG).buildDate=$(MMCTL_BUILD_DATE)"
-MMCTL_LDFLAGS += -X "$(MMCTL_PKG).gitCommit=$(MMCTL_GIT_COMMIT)"
-MMCTL_LDFLAGS += -X "$(MMCTL_PKG).gitTreeState=$(MMCTL_GIT_TREE_STATE)"
-MMCTL_LDFLAGS += -X "$(MMCTL_PKG).commitDate=$(MMCTL_COMMIT_DATE)"
+# orluctl
+ORLUCTL_BUILD_TAGS =
+ORLUCTL_TESTFLAGS ?= -timeout 30m
+ORLUCTL_PKG = github.com/builder-shin/orlu/platform/server/cmd/orluctl/commands
+ORLUCTL_BUILD_DATE = $(shell date -u +'%Y-%m-%dT%H:%M:%SZ')
+ORLUCTL_GIT_COMMIT = $(shell git rev-parse HEAD)
+ORLUCTL_GIT_TREE_STATE = $(shell if [ -n "$$(git status --porcelain 2>/dev/null)" ]; then echo "dirty"; else echo "clean"; fi)
+ORLUCTL_COMMIT_DATE = $(shell TZ=UTC git log -1 --date=format-local:'%Y-%m-%dT%H:%M:%SZ' --format='%cd' 2>/dev/null || echo "dev")
+ORLUCTL_LDFLAGS += -X "$(ORLUCTL_PKG).buildDate=$(ORLUCTL_BUILD_DATE)"
+ORLUCTL_LDFLAGS += -X "$(ORLUCTL_PKG).gitCommit=$(ORLUCTL_GIT_COMMIT)"
+ORLUCTL_LDFLAGS += -X "$(ORLUCTL_PKG).gitTreeState=$(ORLUCTL_GIT_TREE_STATE)"
+ORLUCTL_LDFLAGS += -X "$(ORLUCTL_PKG).commitDate=$(ORLUCTL_COMMIT_DATE)"
 
 # Enterprise
 BUILD_ENTERPRISE_DIR ?= ../../enterprise
@@ -64,8 +64,8 @@ BUILD_ENTERPRISE_READY = false
 BUILD_TYPE_NAME = team
 BUILD_HASH_ENTERPRISE = none
 ifneq ($(wildcard $(BUILD_ENTERPRISE_DIR)/.),)
-	MMCTL_TESTFLAGS += -ldflags '-X "$(MMCTL_PKG).EnableEnterpriseTests=true" -X "github.com/builder-shin/orlu/platform/server/public/model.BuildEnterpriseReady=true"'
-	MMCTL_BUILD_TAGS += enterprise
+	ORLUCTL_TESTFLAGS += -ldflags '-X "$(ORLUCTL_PKG).EnableEnterpriseTests=true" -X "github.com/builder-shin/orlu/platform/server/public/model.BuildEnterpriseReady=true"'
+	ORLUCTL_BUILD_TAGS += enterprise
 
   ifeq ($(BUILD_ENTERPRISE),true)
 	BUILD_ENTERPRISE_READY = true
@@ -118,7 +118,7 @@ GO ?= go
 
 ifeq ($(FIPS_ENABLED),true)
 	BUILD_TAGS += requirefips
-	MMCTL_BUILD_TAGS += requirefips
+	ORLUCTL_BUILD_TAGS += requirefips
 endif
 
 DELVE ?= dlv
@@ -152,8 +152,8 @@ DIST_PATH_FREEBSD_ARM64=$(DIST_ROOT)/freebsd_arm64/mattermost
 DIST_PATH_WIN=$(DIST_ROOT)/windows/mattermost
 
 # Packages lists
-TE_PACKAGES=$(shell $(GO) list ./public/...) $(shell $(GO) list ./... | grep -vE 'platform/server/cmd/mmctl')
-MMCTL_PACKAGES=$(shell $(GO) list ./... | grep -E 'platform/server/cmd/mmctl')
+TE_PACKAGES=$(shell $(GO) list ./public/...) $(shell $(GO) list ./... | grep -vE 'platform/server/cmd/orluctl')
+ORLUCTL_PACKAGES=$(shell $(GO) list ./... | grep -E 'platform/server/cmd/orluctl')
 
 TEMPLATES_DIR=templates
 
@@ -181,8 +181,8 @@ include config.mk
 include build/*.mk
 include public/Makefile
 
-LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.MockCWS=$(MM_ENABLE_CWS_MOCK)"
-LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.OrluGiphySdkKey=$(MM_GIPHY_SDK_KEY)"
+LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.MockCWS=$(ORLU_ENABLE_CWS_MOCK)"
+LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.OrluGiphySdkKey=$(ORLU_GIPHY_SDK_KEY)"
 
 RUN_IN_BACKGROUND ?=
 ifeq ($(RUN_SERVER_IN_BACKGROUND),true)
@@ -196,8 +196,8 @@ endif
 
 
 # Support for pgvector postgres image
-MM_USE_PGVECTOR ?= false
-ifeq ($(MM_USE_PGVECTOR),true)
+ORLU_USE_PGVECTOR ?= false
+ifeq ($(ORLU_USE_PGVECTOR),true)
   $(info Using pgvector/pgvector image for PostgreSQL)
   DOCKER_COMPOSE_OVERRIDE := -f docker-compose.pgvector.yml $(DOCKER_COMPOSE_OVERRIDE)
 endif
@@ -221,11 +221,11 @@ endif
 start-docker: setup-go-work ## Starts the docker containers for local development.
 ifneq ($(IS_CI),false)
 	@echo CI Build: skipping docker start
-else ifeq ($(MM_NO_DOCKER),true)
+else ifeq ($(ORLU_NO_DOCKER),true)
 	@echo No Docker Enabled: skipping docker start
 else
 	@echo Starting docker containers
-ifeq ($(MM_USE_PGVECTOR),true)
+ifeq ($(ORLU_USE_PGVECTOR),true)
 	@echo Using pgvector PostgreSQL image
 endif
 
@@ -260,7 +260,7 @@ stop-haserver:
 
 .PHONY: stop-docker
 stop-docker: ## Stops the docker containers for local development.
-ifeq ($(MM_NO_DOCKER),true)
+ifeq ($(ORLU_NO_DOCKER),true)
 	@echo No Docker Enabled: skipping docker stop
 else
 	@echo Stopping docker containers
@@ -270,7 +270,7 @@ endif
 
 .PHONY: clean-docker
 clean-docker: ## Deletes the docker containers for local development.
-ifeq ($(MM_NO_DOCKER),true)
+ifeq ($(ORLU_NO_DOCKER),true)
 	@echo No Docker Enabled: skipping docker clean
 else
 	@echo Removing docker containers
@@ -283,10 +283,10 @@ endif
 
 .PHONY: prepackaged-binaries
 prepackaged-binaries: ## Populate the prepackaged-binaries to the bin directory
-ifeq ($(shell test -f bin/mmctl && printf "yes"),yes)
-	@echo "MMCTL already exists in bin/mmctl, not compiling."
+ifeq ($(shell test -f bin/orluctl && printf "yes"),yes)
+	@echo "ORLUCTL already exists in bin/orluctl, not compiling."
 else
-	$(MAKE) mmctl-build
+	$(MAKE) orluctl-build
 endif
 
 .PHONY: golang-versions
@@ -378,9 +378,9 @@ platform-mocks: setup-go-work install-mockery ## Creates mocks for platform inte
 install-mockgen:
 	$(GO) install go.uber.org/mock/mockgen@v0.6.0
 
-.PHONY: mmctl-mocks
-mmctl-mocks: setup-go-work install-mockgen ## Creates mocks for mmctl
-	$(GOBIN)/mockgen -destination=cmd/mmctl/mocks/client_mock.go -copyright_file=cmd/mmctl/mocks/copyright.txt -package=mocks github.com/builder-shin/orlu/platform/server/cmd/mmctl/client Client
+.PHONY: orluctl-mocks
+orluctl-mocks: setup-go-work install-mockgen ## Creates mocks for orluctl
+	$(GOBIN)/mockgen -destination=cmd/orluctl/mocks/client_mock.go -copyright_file=cmd/orluctl/mocks/copyright.txt -package=mocks github.com/builder-shin/orlu/platform/server/cmd/orluctl/client Client
 
 .PHONY: default-roles-permissions
 default-roles-permissions: setup-go-work start-docker ## Generates the Cypress and Playwright default_roles_permissions files from a live database.
@@ -394,13 +394,13 @@ default-feature-flags: setup-go-work ## Generates the Playwright default_feature
 		-out ../e2e-tests/playwright/lib/src/server/default_feature_flags.ts
 
 .PHONY: mocks
-mocks: store-mocks filestore-mocks ldap-mocks einterfaces-mocks searchengine-mocks sharedchannel-mocks misc-mocks email-mocks platform-mocks mmctl-mocks mocks-public cache-mocks
+mocks: store-mocks filestore-mocks ldap-mocks einterfaces-mocks searchengine-mocks sharedchannel-mocks misc-mocks email-mocks platform-mocks orluctl-mocks mocks-public cache-mocks
 
 .PHONY: layers
 layers: store-layers
 
 .PHONY: generated
-generated: mocks layers gen-serialized migrations-extract build-templates mmctl-docs modules-tidy default-roles-permissions default-feature-flags ## Regenerate every committed generated asset checked by the check-generated CI job.
+generated: mocks layers gen-serialized migrations-extract build-templates orluctl-docs modules-tidy default-roles-permissions default-feature-flags ## Regenerate every committed generated asset checked by the check-generated CI job.
 
 .PHONY: check-prereqs-enterprise
 check-prereqs-enterprise: setup-go-work ## Checks prerequisite software status for enterprise.
@@ -484,7 +484,7 @@ else
 	$(GOBIN)/gotestsum --rerun-fails=3 --packages="$(TE_PACKAGES) $(EE_PACKAGES)" -- -race $(GOFLAGS) -timeout=3h
 endif
 ifneq ($(IS_CI),true)
-  ifneq ($(MM_NO_DOCKER),true)
+  ifneq ($(ORLU_NO_DOCKER),true)
     ifneq ($(TEMP_DOCKER_SERVICES),)
 	  @echo Stopping temporary docker services
 	  docker compose stop $(TEMP_DOCKER_SERVICES)
@@ -499,7 +499,7 @@ test-server: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
 test-server: test-server-pre
 	$(GOBIN)/gotestsum --rerun-fails=3 --packages="$(TE_PACKAGES) $(EE_PACKAGES)" -- $(GOFLAGS) -timeout=90m $(COVERAGE_FLAG)
 ifneq ($(IS_CI),true)
-  ifneq ($(MM_NO_DOCKER),true)
+  ifneq ($(ORLU_NO_DOCKER),true)
     ifneq ($(TEMP_DOCKER_SERVICES),)
 	  @echo Stopping temporary docker services
 	  docker compose stop $(TEMP_DOCKER_SERVICES)
@@ -573,7 +573,7 @@ cover: ## Runs the golang coverage tool. You must run the unit tests first.
 	$(GO) tool cover -html=ecover.out
 
 .PHONY: test-data
-test-data: export MM_SERVICESETTINGS_ENABLELOCALMODE := true
+test-data: export ORLU_SERVICESETTINGS_ENABLELOCALMODE := true
 test-data: run-server inject-test-data stop-server ## start a local instance and add test data to it.
 
 .PHONY: inject-test-data
@@ -582,8 +582,8 @@ inject-test-data: # add test data to the local instance.
 		make stop-server; \
 	fi
 
-	bin/mmctl config set TeamSettings.MaxUsersPerTeam 100 --local
-	bin/mmctl sampledata -u 60 --local
+	bin/orluctl config set TeamSettings.MaxUsersPerTeam 100 --local
+	bin/orluctl sampledata -u 60 --local
 
 	@echo You may need to restart the Mattermost server before using the following
 	@echo ========================================================================
@@ -591,38 +591,38 @@ inject-test-data: # add test data to the local instance.
 	@echo Login with a regular account username=user-1 password=SampleUs@r-001
 	@echo ========================================================================
 
-.PHONY: test-mmctl-unit
-test-mmctl-unit: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
-test-mmctl-unit: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
-test-mmctl-unit: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
-test-mmctl-unit: check-prereqs-enterprise gotestsum
-	@echo Running mmctl unit tests
-	$(GOBIN)/gotestsum --packages="$(MMCTL_PACKAGES)" -- -tags 'unit $(MMCTL_BUILD_TAGS)' $(MMCTL_TESTFLAGS)
+.PHONY: test-orluctl-unit
+test-orluctl-unit: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
+test-orluctl-unit: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
+test-orluctl-unit: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
+test-orluctl-unit: check-prereqs-enterprise gotestsum
+	@echo Running orluctl unit tests
+	$(GOBIN)/gotestsum --packages="$(ORLUCTL_PACKAGES)" -- -tags 'unit $(ORLUCTL_BUILD_TAGS)' $(ORLUCTL_TESTFLAGS)
 
-.PHONY: test-mmctl-e2e
-test-mmctl-e2e: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
-test-mmctl-e2e: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
-test-mmctl-e2e: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
-test-mmctl-e2e: check-prereqs-enterprise gotestsum start-docker
-	@echo Running mmctl e2e tests
-	$(GOBIN)/gotestsum --packages="$(MMCTL_PACKAGES)" -- -tags 'e2e $(MMCTL_BUILD_TAGS)' $(MMCTL_TESTFLAGS)
+.PHONY: test-orluctl-e2e
+test-orluctl-e2e: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
+test-orluctl-e2e: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
+test-orluctl-e2e: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
+test-orluctl-e2e: check-prereqs-enterprise gotestsum start-docker
+	@echo Running orluctl e2e tests
+	$(GOBIN)/gotestsum --packages="$(ORLUCTL_PACKAGES)" -- -tags 'e2e $(ORLUCTL_BUILD_TAGS)' $(ORLUCTL_TESTFLAGS)
 
-.PHONY: test-mmctl
-test-mmctl: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
-test-mmctl: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
-test-mmctl: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
-test-mmctl: check-prereqs-enterprise gotestsum start-docker
-	@echo Running all mmctl tests
-	$(GOBIN)/gotestsum --packages="$(MMCTL_PACKAGES)" -- -tags 'unit e2e $(MMCTL_BUILD_TAGS)' $(MMCTL_TESTFLAGS)
+.PHONY: test-orluctl
+test-orluctl: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
+test-orluctl: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
+test-orluctl: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
+test-orluctl: check-prereqs-enterprise gotestsum start-docker
+	@echo Running all orluctl tests
+	$(GOBIN)/gotestsum --packages="$(ORLUCTL_PACKAGES)" -- -tags 'unit e2e $(ORLUCTL_BUILD_TAGS)' $(ORLUCTL_TESTFLAGS)
 
-.PHONY: test-mmctl-coverage
-test-mmctl-coverage: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
-test-mmctl-coverage: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
-test-mmctl-coverage: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
-test-mmctl-coverage: check-prereqs-enterprise gotestsum start-docker
-	@echo Running all mmctl tests with coverage
-	$(GOBIN)/gotestsum --packages="$(MMCTL_PACKAGES)" -- -tags 'unit e2e $(MMCTL_BUILD_TAGS)' -coverprofile=mmctlcover.out $(MMCTL_TESTFLAGS)
-	$(GO) tool cover -html=mmctlcover.out
+.PHONY: test-orluctl-coverage
+test-orluctl-coverage: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
+test-orluctl-coverage: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
+test-orluctl-coverage: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
+test-orluctl-coverage: check-prereqs-enterprise gotestsum start-docker
+	@echo Running all orluctl tests with coverage
+	$(GOBIN)/gotestsum --packages="$(ORLUCTL_PACKAGES)" -- -tags 'unit e2e $(ORLUCTL_BUILD_TAGS)' -coverprofile=orluctlcover.out $(ORLUCTL_TESTFLAGS)
+	$(GO) tool cover -html=orluctlcover.out
 
 .PHONY: validate-go-version
 validate-go-version: ## Validates the installed version of go against Mattermost's minimum requirement.
@@ -643,7 +643,7 @@ build-templates: ## Compile all mjml email templates
 .PHONY: run-server
 run-server: setup-go-work prepackaged-binaries validate-go-version start-docker client ## Starts the server.
 	@echo Running mattermost for development
-ifeq ($(MM_USE_PGVECTOR),true)
+ifeq ($(ORLU_USE_PGVECTOR),true)
 	@echo With pgvector PostgreSQL support enabled
 endif
 
@@ -677,7 +677,7 @@ endif
 
 .PHONY: run-server-pgvector
 run-server-pgvector: ## Starts the server with pgvector PostgreSQL image.
-	@MM_USE_PGVECTOR=true $(MAKE) run-server
+	@ORLU_USE_PGVECTOR=true $(MAKE) run-server
 
 .PHONY: debug-server
 debug-server: setup-go-work start-docker ## Compile and start server using delve.
@@ -702,12 +702,12 @@ debug-server-headless: setup-go-work start-docker ## Debug server from within an
 		-tags '$(BUILD_TAGS)'"
 
 .PHONY: run-node
-run-node: export MM_SERVICESETTINGS_SITEURL=http://localhost:8066
-run-node: export MM_SERVICESETTINGS_LISTENADDRESS=:8066
-run-node: export MM_SERVICESETTINGS_ENABLELOCALMODE=true
-run-node: export MM_SERVICESETTINGS_LOCALMODESOCKETLOCATION=/var/tmp/mattermost_local_node.socket
-run-node: export MM_SQLSETTINGS_DRIVERNAME=postgres
-run-node: export MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@localhost/mattermost_node_test?sslmode=disable&sslmode=disable&connect_timeout=10&binary_parameters=yes
+run-node: export ORLU_SERVICESETTINGS_SITEURL=http://localhost:8066
+run-node: export ORLU_SERVICESETTINGS_LISTENADDRESS=:8066
+run-node: export ORLU_SERVICESETTINGS_ENABLELOCALMODE=true
+run-node: export ORLU_SERVICESETTINGS_LOCALMODESOCKETLOCATION=/var/tmp/orlu_local_node.socket
+run-node: export ORLU_SQLSETTINGS_DRIVERNAME=postgres
+run-node: export ORLU_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@localhost/orlu_node_test?sslmode=disable&sslmode=disable&connect_timeout=10&binary_parameters=yes
 
 run-node: setup-go-work start-docker ## Runs a shared channel node.
 	@echo Running mattermost node
@@ -742,7 +742,7 @@ run: run-server run-client ## Runs the server and webapp.
 
 .PHONY: run-pgvector
 run-pgvector: ## Runs the server and webapp with pgvector PostgreSQL image.
-	@MM_USE_PGVECTOR=true $(MAKE) run
+	@ORLU_USE_PGVECTOR=true $(MAKE) run
 
 .PHONY: run-fullmap
 run-fullmap: run-server run-client ## Legacy alias to run
@@ -782,7 +782,7 @@ restart-server: | stop-server run-server ## Restarts the mattermost server to pi
 
 .PHONY: restart-server-pgvector
 restart-server-pgvector: ## Restarts the server with pgvector PostgreSQL image.
-	@MM_USE_PGVECTOR=true $(MAKE) restart-server
+	@ORLU_USE_PGVECTOR=true $(MAKE) restart-server
 
 .PHONY: restart-haserver
 restart-haserver:
@@ -863,8 +863,8 @@ clean: setup-go-work stop-docker ## Clean up everything except persistent server
 	find . -type d -name data | xargs rm -rf
 	rm -rf logs
 
-	rm -f mattermost.log
-	rm -f mattermost.log.jsonl
+	rm -f orlu.log
+	rm -f orlu.log.jsonl
 	rm -f npm-debug.log
 	rm -f .prepare-go
 	rm -f cover.out
@@ -920,7 +920,7 @@ vet: setup-go-work install-govet ## Run mattermost go vet specific checks
 		-sortSlices \
 		$(shell $(GO) list ./... | grep -v /third_party/)
 ifeq ($(BUILD_ENTERPRISE_READY),true)
-  ifneq ($(MM_NO_ENTERPRISE_LINT),true)
+  ifneq ($(ORLU_NO_ENTERPRISE_LINT),true)
 	$(GO) vet -vettool=$(GOBIN)/orlu-govet -structuredLogging -mlogFieldNaming -inconsistentReceiverName -emptyStrCmp -tFatal -configtelemetry -errorAssertions -requestCtxNaming -sortSlices -enterpriseLicense $(BUILD_ENTERPRISE_DIR)/...
   endif
 endif
@@ -930,7 +930,7 @@ vet-fix: setup-go-work ## Apply the suggested fixes from mattermost go vet check
 	cd ../tools/orlu-govet && $(GO) install .
 	$(GO) fix -fixtool=$(GOBIN)/orlu-govet -mlogFieldNaming $(shell $(GO) list ./... | grep -v /third_party/)
 ifeq ($(BUILD_ENTERPRISE_READY),true)
-  ifneq ($(MM_NO_ENTERPRISE_LINT),true)
+  ifneq ($(ORLU_NO_ENTERPRISE_LINT),true)
 	$(GO) fix -fixtool=$(GOBIN)/orlu-govet -mlogFieldNaming $(BUILD_ENTERPRISE_DIR)/...
   endif
 endif
@@ -981,14 +981,14 @@ ifeq ($(BUILD_ENTERPRISE_READY),true)
 	@! ag --ignore Makefile --ignore-dir runtime '(TODO|XXX|FIXME|"FIX ME")[: ]+' $(BUILD_ENTERPRISE_DIR)/
 endif
 
-.PHONY: mmctl-build
-mmctl-build: setup-go-work ## Compiles and generates the mmctl binary
-	$(GO) build $(GOFLAGS) -trimpath -ldflags '$(MMCTL_LDFLAGS)' -o bin/mmctl ./cmd/mmctl
+.PHONY: orluctl-build
+orluctl-build: setup-go-work ## Compiles and generates the orluctl binary
+	$(GO) build $(GOFLAGS) -trimpath -ldflags '$(ORLUCTL_LDFLAGS)' -o bin/orluctl ./cmd/orluctl
 
-.PHONY: mmctl-docs
-mmctl-docs: setup-go-work ## Generate the mmctl docs
-	rm -rf ./cmd/mmctl/docs
-	cd ./cmd/mmctl && $(GO) run mmctl.go docs
+.PHONY: orluctl-docs
+orluctl-docs: setup-go-work ## Generate the orluctl docs
+	rm -rf ./cmd/orluctl/docs
+	cd ./cmd/orluctl && $(GO) run orluctl.go docs
 
 ## Help documentation à la https://marmelab.com/blog/2016/02/29/auto-documented-makefile.html
 .PHONY: help

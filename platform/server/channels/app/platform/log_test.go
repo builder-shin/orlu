@@ -53,7 +53,7 @@ func TestGetOrluLog(t *testing.T) {
 	th.Service.SetLogRootPathOverride(dir)
 
 	// Enable log file but point to an empty directory to get an error trying to read the file.
-	// FileLevel "fatal" stops the file target from ever creating mattermost.log, which would
+	// FileLevel "fatal" stops the file target from ever creating orlu.log, which would
 	// otherwise defeat the missing-file assertion below (MM-70639).
 	th.Service.UpdateConfig(func(cfg *model.Config) {
 		*cfg.LogSettings.EnableFile = true
@@ -63,7 +63,7 @@ func TestGetOrluLog(t *testing.T) {
 
 	logLocation := config.GetLogFileLocation(dir)
 
-	// There is no mattermost.log file yet, so this fails
+	// There is no orlu.log file yet, so this fails
 	fileData, err = th.Service.GetLogFile(th.Context)
 	assert.Nil(t, fileData)
 	assert.ErrorContains(t, err, "failed read orlu log file at path "+logLocation)
@@ -76,10 +76,10 @@ func TestGetOrluLog(t *testing.T) {
 	fileData, err = th.Service.GetLogFile(th.Context)
 	require.NoError(t, err)
 	require.NotNil(t, fileData)
-	assert.Equal(t, "mattermost.log", fileData.Filename)
+	assert.Equal(t, "orlu.log", fileData.Filename)
 	assert.Positive(t, len(fileData.Body))
 
-	// Test path validation: FileLocation outside MM_LOG_PATH should be blocked
+	// Test path validation: FileLocation outside ORLU_LOG_PATH should be blocked
 	t.Run("path validation prevents reading files outside log directory", func(t *testing.T) {
 		// Create a directory outside the allowed log root
 		outsideDir, err := os.MkdirTemp("", "outside")
@@ -127,7 +127,7 @@ func TestValidateLogFilePathWithRootOverride(t *testing.T) {
 	ps.SetLogRootPathOverride(logDir)
 
 	t.Run("allows path within override root", func(t *testing.T) {
-		inRoot := path.Join(logDir, "mattermost.log")
+		inRoot := path.Join(logDir, "orlu.log")
 		require.NoError(t, os.WriteFile(inRoot, []byte("ok"), 0644))
 		assert.NoError(t, ps.validateLogFilePath(inRoot))
 	})
@@ -169,7 +169,7 @@ func TestGetLogsSkipSendPathValidation(t *testing.T) {
 		outsideDir, err := os.MkdirTemp("", "outside")
 		require.NoError(t, err)
 		t.Cleanup(func() {
-			// The file target must be gone first or a late record recreates mattermost.log mid-RemoveAll (MM-70918).
+			// The file target must be gone first or a late record recreates orlu.log mid-RemoveAll (MM-70918).
 			th.Service.UpdateConfig(func(cfg *model.Config) {
 				*cfg.LogSettings.EnableFile = false
 			})
@@ -430,7 +430,7 @@ func TestGetAdvancedLogsPathValidation(t *testing.T) {
 }
 
 // newLogPathTestService builds a minimal PlatformService backed by an in-memory config store,
-// with its log root pinned to root so the test does not depend on MM_LOG_PATH.
+// with its log root pinned to root so the test does not depend on ORLU_LOG_PATH.
 func newLogPathTestService(t *testing.T, root string, mutate func(*model.Config)) *PlatformService {
 	t.Helper()
 

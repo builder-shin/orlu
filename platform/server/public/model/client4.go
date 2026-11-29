@@ -4685,7 +4685,7 @@ func (c *Client4) UpdateConfig(ctx context.Context, config *Config) (*Config, *R
 
 // MigrateConfig will migrate existing config to the new one.
 // DEPRECATED: The config migrate API has been moved to be a purely
-// mmctl --local endpoint. This method will be removed in a
+// orluctl --local endpoint. This method will be removed in a
 // future major release.
 func (c *Client4) MigrateConfig(ctx context.Context, from, to string) (*Response, error) {
 	m := make(map[string]string, 2)
@@ -4704,7 +4704,7 @@ func (c *Client4) UploadLicenseFile(ctx context.Context, data []byte) (*Response
 	body := &bytes.Buffer{}
 	writer := multipart.NewWriter(body)
 
-	part, err := writer.CreateFormFile("license", "test-license.mattermost-license")
+	part, err := writer.CreateFormFile("license", "test-license.orlu-license")
 	if err != nil {
 		return nil, fmt.Errorf("failed to create form file for license upload: %w", err)
 	}
@@ -4731,7 +4731,7 @@ func (c *Client4) PreviewLicenseFile(ctx context.Context, data []byte) (*License
 	body := &bytes.Buffer{}
 	writer := multipart.NewWriter(body)
 
-	part, err := writer.CreateFormFile("license", "test-license.mattermost-license")
+	part, err := writer.CreateFormFile("license", "test-license.orlu-license")
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to create form file for license preview: %w", err)
 	}
@@ -5590,7 +5590,7 @@ func (c *Client4) QueryLogs(ctx context.Context, page, perPage int, filter *LogF
 	return DecodeJSONFromResponse[map[string][]json.RawMessage](r)
 }
 
-// Download logs as mattermost.log file
+// Download logs as orlu.log file
 func (c *Client4) DownloadLogs(ctx context.Context) ([]byte, *Response, error) {
 	r, err := c.doAPIGet(ctx, c.logsRoute().Join("download"), "")
 	if err != nil {

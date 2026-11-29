@@ -17,7 +17,7 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
-const CustomDefaultsEnvVar = "MM_CUSTOM_DEFAULTS_PATH"
+const CustomDefaultsEnvVar = "ORLU_CUSTOM_DEFAULTS_PATH"
 
 // printStringMap takes a reflect.Value and prints it out alphabetically based on key values, which must be strings.
 // This is done recursively if it's a map, and uses the given tab settings.
@@ -58,7 +58,7 @@ func getConfigDSN(command *cobra.Command, env map[string]string) string {
 
 	// Config not supplied in flag, check env
 	if configDSN == "" {
-		configDSN = env["MM_CONFIG"]
+		configDSN = env["ORLU_CONFIG"]
 	}
 
 	// Config not supplied in env or flag use default

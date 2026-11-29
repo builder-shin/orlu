@@ -181,7 +181,7 @@ func localInviteUsersToTeam(c *Context, w http.ResponseWriter, r *http.Request) 
 					Team:             team,
 					Channels:         channels,
 					SenderName:       "Administrator",
-					SenderUserID:     "mmctl " + model.NewId(),
+					SenderUserID:     "orluctl " + model.NewId(),
 					Invites:          goodEmails,
 					SiteURL:          *c.App.Config().ServiceSettings.SiteURL,
 					Message:          memberInvite.Message,
@@ -241,7 +241,7 @@ func localInviteUsersToTeam(c *Context, w http.ResponseWriter, r *http.Request) 
 		err := c.App.Srv().EmailService.SendInviteEmails(c.AppContext, email.InviteEmailData{
 			Team:          team,
 			SenderName:    "Administrator",
-			SenderUserID:  "mmctl " + model.NewId(),
+			SenderUserID:  "orluctl " + model.NewId(),
 			Invites:       emailList,
 			SiteURL:       *c.App.Config().ServiceSettings.SiteURL,
 			IsSystemAdmin: true,

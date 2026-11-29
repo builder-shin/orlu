@@ -42,7 +42,7 @@ func TestSetLicenseOnStart(t *testing.T) {
 
 	*cfg.ServiceSettings.LicenseFileLocation = f.Name()
 
-	driverName := os.Getenv("MM_SQLSETTINGS_DRIVERNAME")
+	driverName := os.Getenv("ORLU_SQLSETTINGS_DRIVERNAME")
 	if driverName == "" {
 		driverName = model.DatabaseDriverPostgres
 	}
@@ -64,7 +64,7 @@ func TestReadReplicaDisabledBasedOnLicense(t *testing.T) {
 	mainHelper.Parallel(t)
 	cfg := model.Config{}
 	cfg.SetDefaults()
-	driverName := os.Getenv("MM_SQLSETTINGS_DRIVERNAME")
+	driverName := os.Getenv("ORLU_SQLSETTINGS_DRIVERNAME")
 	if driverName == "" {
 		driverName = model.DatabaseDriverPostgres
 	}

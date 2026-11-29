@@ -5,7 +5,7 @@ DUMPDIR=`mktemp -d 2>/dev/null || mktemp -d -t 'dumpDir'`
 SCHEMA_VERSION=$1
 
 echo "Creating databases"
-docker exec mattermost-postgres sh -c 'exec echo "CREATE DATABASE migrated; CREATE DATABASE latest;" | exec psql -U mmuser mattermost_test'
+docker exec mattermost-postgres sh -c 'exec echo "CREATE DATABASE migrated; CREATE DATABASE latest;" | exec psql -U mmuser orlu_test'
 
 echo "Importing postgres dump from version ${SCHEMA_VERSION}"
 docker exec -i mattermost-postgres psql -U mmuser -d migrated < $(pwd)/scripts/mattermost-postgresql-$SCHEMA_VERSION.sql
@@ -42,7 +42,7 @@ docker exec mattermost-postgres pg_dump --schema-only -d migrated -U mmuser > $D
 docker exec mattermost-postgres pg_dump --schema-only -d latest -U mmuser > $DUMPDIR/latest.sql
 
 echo "Removing databases created for db comparison"
-docker exec mattermost-postgres sh -c 'exec echo "DROP DATABASE migrated; DROP DATABASE latest;" | exec psql -U mmuser mattermost_test'
+docker exec mattermost-postgres sh -c 'exec echo "DROP DATABASE migrated; DROP DATABASE latest;" | exec psql -U mmuser orlu_test'
 
 echo "Generating diff"
 git diff --word-diff=color $DUMPDIR/migrated.sql $DUMPDIR/latest.sql > $DUMPDIR/diff.txt

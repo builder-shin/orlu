@@ -46,9 +46,9 @@ func TestLocalFileBackendTestSuite(t *testing.T) {
 
 	var dir string
 
-	// If MM_FILESETTINGS_DIRECTORY is set, use it as the directory for the local file backend.
+	// If ORLU_FILESETTINGS_DIRECTORY is set, use it as the directory for the local file backend.
 	// We don't remove the directory after the test since it's provided by the user.
-	if val := os.Getenv("MM_FILESETTINGS_DIRECTORY"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_DIRECTORY"); val != "" {
 		dir = val
 		info, err := os.Stat(dir)
 		require.False(t, os.IsNotExist(err))
@@ -635,9 +635,9 @@ func BenchmarkFileStore(b *testing.B) {
 		1024 * 1024 * 10000, // 10GB
 	}
 
-	// Use MM_FILESETTINGS_DIRECTORY if set (useful to test a different mount point, e.g. NFS)
+	// Use ORLU_FILESETTINGS_DIRECTORY if set (useful to test a different mount point, e.g. NFS)
 	var dir string
-	if val := os.Getenv("MM_FILESETTINGS_DIRECTORY"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_DIRECTORY"); val != "" {
 		dir = val
 	}
 
@@ -681,22 +681,22 @@ func BenchmarkFileStore(b *testing.B) {
 	}
 
 	// The following overrides make it easier to test these against different backends
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3BUCKET"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3BUCKET"); val != "" {
 		s3Settings.AmazonS3Bucket = val
 	}
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3REGION"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3REGION"); val != "" {
 		s3Settings.AmazonS3Region = val
 	}
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3ACCESSKEYID"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3ACCESSKEYID"); val != "" {
 		s3Settings.AmazonS3AccessKeyId = val
 	}
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3SECRETACCESSKEY"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3SECRETACCESSKEY"); val != "" {
 		s3Settings.AmazonS3SecretAccessKey = val
 	}
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3ENDPOINT"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3ENDPOINT"); val != "" {
 		s3Settings.AmazonS3Endpoint = val
 	}
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3TRACE"); val == "true" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3TRACE"); val == "true" {
 		s3Settings.AmazonS3Trace = true
 	}
 
@@ -828,22 +828,22 @@ func BenchmarkS3WriteFile(b *testing.B) {
 
 	// The following overrides make it easier to test these against different backends
 	// (e.g. S3 instead of minio).
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3BUCKET"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3BUCKET"); val != "" {
 		defaultSettings.AmazonS3Bucket = val
 	}
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3REGION"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3REGION"); val != "" {
 		defaultSettings.AmazonS3Region = val
 	}
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3ACCESSKEYID"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3ACCESSKEYID"); val != "" {
 		defaultSettings.AmazonS3AccessKeyId = val
 	}
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3SECRETACCESSKEY"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3SECRETACCESSKEY"); val != "" {
 		defaultSettings.AmazonS3SecretAccessKey = val
 	}
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3ENDPOINT"); val != "" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3ENDPOINT"); val != "" {
 		defaultSettings.AmazonS3Endpoint = val
 	}
-	if val := os.Getenv("MM_FILESETTINGS_AMAZONS3TRACE"); val == "true" {
+	if val := os.Getenv("ORLU_FILESETTINGS_AMAZONS3TRACE"); val == "true" {
 		defaultSettings.AmazonS3Trace = true
 	}
 

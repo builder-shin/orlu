@@ -30,7 +30,7 @@ type HealthFinding struct {
 	// Details is render context and doubles as the interpolation params for MessageID.
 	Details map[string]string `json:"details,omitempty"`
 
-	// Title, Remediation, Message, DocsURL and ConsolePath are filled only at the API/mmctl
+	// Title, Remediation, Message, DocsURL and ConsolePath are filled only at the API/orluctl
 	// boundary, the text from the request locale; they are always empty in a store result.
 	Title       string `json:"title,omitempty"`
 	Remediation string `json:"remediation,omitempty"`

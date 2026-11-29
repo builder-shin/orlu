@@ -160,7 +160,7 @@ func (rseworker *ResendInvitationEmailWorker) GetDurations(job *model.Job) (int6
 
 	elapsedTimeSinceSchedule := now - scheduledAt
 
-	duration := os.Getenv("MM_RESEND_INVITATION_EMAIL_JOB_DURATION")
+	duration := os.Getenv("ORLU_RESEND_INVITATION_EMAIL_JOB_DURATION")
 	DurationInMillis, parseError := strconv.ParseInt(duration, 10, 64)
 	if parseError != nil {
 		// default to 48 hours

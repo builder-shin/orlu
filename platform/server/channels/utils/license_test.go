@@ -76,7 +76,7 @@ func TestValidateLicense(t *testing.T) {
 
 	t.Run("should reject invalid license in test service environment", func(t *testing.T) {
 		// t.Setenv prevents t.Parallel — env var has no config equivalent
-		t.Setenv("MM_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
+		t.Setenv("ORLU_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
 
 		str, err := LicenseValidator.ValidateLicense(nil)
 		require.Error(t, err)
@@ -85,7 +85,7 @@ func TestValidateLicense(t *testing.T) {
 
 	t.Run("should validate valid test license in test service environment", func(t *testing.T) {
 		// t.Setenv prevents t.Parallel — env var has no config equivalent
-		t.Setenv("MM_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
+		t.Setenv("ORLU_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
 
 		str, err := LicenseValidator.ValidateLicense(validTestLicense)
 		require.NoError(t, err)
@@ -94,7 +94,7 @@ func TestValidateLicense(t *testing.T) {
 
 	t.Run("should reject valid test license in production service environment", func(t *testing.T) {
 		// t.Setenv prevents t.Parallel — env var has no config equivalent
-		t.Setenv("MM_SERVICEENVIRONMENT", model.ServiceEnvironmentProduction)
+		t.Setenv("ORLU_SERVICEENVIRONMENT", model.ServiceEnvironmentProduction)
 
 		str, err := LicenseValidator.ValidateLicense(validTestLicense)
 		require.Error(t, err)
@@ -104,7 +104,7 @@ func TestValidateLicense(t *testing.T) {
 
 	t.Run("should handle corrupted public key without panicking", func(t *testing.T) {
 		// t.Setenv prevents t.Parallel — env var has no config equivalent
-		t.Setenv("MM_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
+		t.Setenv("ORLU_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
 
 		mockValidator := &LicenseValidatorImpl{}
 
@@ -121,7 +121,7 @@ func TestValidateLicense(t *testing.T) {
 
 	t.Run("broken primary key is surfaced and not misreported as a wrong-environment license", func(t *testing.T) {
 		// t.Setenv prevents t.Parallel — env var has no config equivalent
-		t.Setenv("MM_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
+		t.Setenv("ORLU_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
 
 		// Corrupt the primary (test) key so its verification fails for a non-signature
 		// reason, while standing in a generated key as the alternate (production) key
@@ -153,7 +153,7 @@ func TestValidateLicense(t *testing.T) {
 func TestLicenseFromBytesEnvironmentMismatch(t *testing.T) {
 	t.Run("test license uploaded to a production server returns the wrong-environment error", func(t *testing.T) {
 		t.Skip("Skipped due to flakiness — tracked in https://mattermost.atlassian.net/browse/MM-70560")
-		t.Setenv("MM_SERVICEENVIRONMENT", model.ServiceEnvironmentProduction)
+		t.Setenv("ORLU_SERVICEENVIRONMENT", model.ServiceEnvironmentProduction)
 
 		license, appErr := LicenseValidator.LicenseFromBytes(validTestLicense)
 		require.Nil(t, license)
@@ -164,7 +164,7 @@ func TestLicenseFromBytesEnvironmentMismatch(t *testing.T) {
 
 	t.Run("production license uploaded to a test/dev server returns the wrong-environment error", func(t *testing.T) {
 		t.Skip("Skipped due to flakiness — tracked in https://mattermost.atlassian.net/browse/MM-70560")
-		t.Setenv("MM_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
+		t.Setenv("ORLU_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
 
 		// We cannot sign with the real production key, so stand in a generated key as
 		// the production key and sign a license with it to emulate a production license
@@ -186,7 +186,7 @@ func TestLicenseFromBytesEnvironmentMismatch(t *testing.T) {
 	})
 
 	t.Run("genuinely corrupt license returns the generic invalid error", func(t *testing.T) {
-		t.Setenv("MM_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
+		t.Setenv("ORLU_SERVICEENVIRONMENT", model.ServiceEnvironmentTest)
 
 		// A blob long enough to pass the length check but signed by no known key.
 		priv, err := rsa.GenerateKey(rand.Reader, 2048)
@@ -251,8 +251,8 @@ func TestGetLicenseFileLocation(t *testing.T) {
 	fileName := GetLicenseFileLocation("")
 	require.NotEmpty(t, fileName, "invalid default file name")
 
-	fileName = GetLicenseFileLocation("mattermost.mattermost-license")
-	require.Equal(t, fileName, "mattermost.mattermost-license", "invalid file name")
+	fileName = GetLicenseFileLocation("orlu.orlu-license")
+	require.Equal(t, fileName, "orlu.orlu-license", "invalid file name")
 }
 
 func TestGetClientLicense(t *testing.T) {
@@ -313,7 +313,7 @@ func TestGetClientLicenseAddOns(t *testing.T) {
 
 func TestGetLicenseFileFromDisk(t *testing.T) {
 	t.Run("missing file", func(t *testing.T) {
-		fileBytes := GetLicenseFileFromDisk("thisfileshouldnotexist.mattermost-license")
+		fileBytes := GetLicenseFileFromDisk("thisfileshouldnotexist.orlu-license")
 		assert.Empty(t, fileBytes, "invalid bytes")
 	})
 

@@ -37,9 +37,9 @@ Stands up two Mattermost Enterprise instances, creates a remote cluster connecti
 ```bash
 # Managed mode (builds server, starts/stops both instances automatically)
 cd tools/sharedchannel-test
-go run . --license /path/to/license.mattermost-license --server-dir ../../server
+go run . --license /path/to/license.orlu-license --server-dir ../../server
 
 # External mode (connect to already-running instances)
-go run . --license /path/to/license.mattermost-license --manage=false \
+go run . --license /path/to/license.orlu-license --manage=false \
   --server-a http://localhost:9065 --server-b http://localhost:9066
 ```

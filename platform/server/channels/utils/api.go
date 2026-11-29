@@ -37,10 +37,10 @@ func OriginChecker(allowedOrigins string) func(*http.Request) bool {
 	}
 }
 
-// CheckEmbeddedCookie returns true if the MMEMBED cookie is set to 1.
-// MMEMBED is set via any plugin that facilitates Mattermost embedded in an iframe (e.g. mattermost-plugin-msteams-sync).
+// CheckEmbeddedCookie returns true if the ORLUEMBED cookie is set to 1.
+// ORLUEMBED is set via any plugin that facilitates Mattermost embedded in an iframe (e.g. mattermost-plugin-msteams-sync).
 func CheckEmbeddedCookie(r *http.Request) bool {
-	cookie, err := r.Cookie("MMEMBED")
+	cookie, err := r.Cookie("ORLUEMBED")
 	if err != nil {
 		return false
 	}

@@ -13,7 +13,7 @@
       {
         "datasource": "Prometheus",
         "enable": false,
-        "expr": "mattermost_system_server_start_time{instance=~\"$server\"}*1000",
+        "expr": "orlu_system_server_start_time{instance=~\"$server\"}*1000",
         "hide": false,
         "iconColor": "#C8F2C2",
         "limit": 100,
@@ -29,7 +29,7 @@
       {
         "datasource": "Prometheus",
         "enable": false,
-        "expr": "mattermost_jobs_active{instance=~\"$server\"}",
+        "expr": "orlu_jobs_active{instance=~\"$server\"}",
         "hide": false,
         "iconColor": "#FFF899",
         "limit": 100,
@@ -101,22 +101,22 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "irate(mattermost_post_total{instance=~\"$server\"}[1m])",
+          "expr": "irate(orlu_post_total{instance=~\"$server\"}[1m])",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "{{instance}}",
-          "metric": "mattermost_post_total",
+          "metric": "orlu_post_total",
           "refId": "A",
           "step": 5
         },
         {
-          "expr": "sum(irate(mattermost_post_total{instance=~\"$server\"}[1m]))",
+          "expr": "sum(irate(orlu_post_total{instance=~\"$server\"}[1m]))",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "Total",
-          "metric": "mattermost_post_total",
+          "metric": "orlu_post_total",
           "refId": "B",
           "step": 5
         }
@@ -214,22 +214,22 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "irate(mattermost_http_errors_total{instance=~\"$server\"}[1m])",
+          "expr": "irate(orlu_http_errors_total{instance=~\"$server\"}[1m])",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "{{instance}}",
-          "metric": "mattermost_http_errors_total",
+          "metric": "orlu_http_errors_total",
           "refId": "A",
           "step": 5
         },
         {
-          "expr": "sum(irate(mattermost_http_errors_total{instance=~\"$server\"}[1m]))",
+          "expr": "sum(irate(orlu_http_errors_total{instance=~\"$server\"}[1m]))",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "Total",
-          "metric": "mattermost_http_errors_total",
+          "metric": "orlu_http_errors_total",
           "refId": "B",
           "step": 5
         }
@@ -361,17 +361,17 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "mattermost_http_websockets_total{instance=~\"$server\"}",
+          "expr": "orlu_http_websockets_total{instance=~\"$server\"}",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "{{instance}}",
-          "metric": "mattermost_http_websockets_total",
+          "metric": "orlu_http_websockets_total",
           "refId": "A",
           "step": 5
         },
         {
-          "expr": "sum(mattermost_http_websockets_total{instance=~\"$server\"})",
+          "expr": "sum(orlu_http_websockets_total{instance=~\"$server\"})",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
@@ -481,22 +481,22 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "mattermost_db_master_connections_total{instance=~\"$server\"}",
+          "expr": "orlu_db_master_connections_total{instance=~\"$server\"}",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "{{instance}}",
-          "metric": "mattermost_db_master_connections_total",
+          "metric": "orlu_db_master_connections_total",
           "refId": "A",
           "step": 5
         },
         {
-          "expr": "sum(mattermost_db_master_connections_total{instance=~\"$server\"})",
+          "expr": "sum(orlu_db_master_connections_total{instance=~\"$server\"})",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "Total",
-          "metric": "mattermost_db_master_connections_total",
+          "metric": "orlu_db_master_connections_total",
           "refId": "B",
           "step": 5
         }
@@ -594,22 +594,22 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "mattermost_db_read_replica_connections_total{instance=~\"$server\"}",
+          "expr": "orlu_db_read_replica_connections_total{instance=~\"$server\"}",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "{{instance}}",
-          "metric": "mattermost_db_read_replica_connections_total",
+          "metric": "orlu_db_read_replica_connections_total",
           "refId": "A",
           "step": 5
         },
         {
-          "expr": "sum(mattermost_db_read_replica_connections_total{instance=~\"$server\"})",
+          "expr": "sum(orlu_db_read_replica_connections_total{instance=~\"$server\"})",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "Total",
-          "metric": "mattermost_db_read_replica_connections_total",
+          "metric": "orlu_db_read_replica_connections_total",
           "refId": "B",
           "step": 5
         }
@@ -707,22 +707,22 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "mattermost_db_search_replica_connections_total{instance=~\"$server\"}",
+          "expr": "orlu_db_search_replica_connections_total{instance=~\"$server\"}",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "{{instance}}",
-          "metric": "mattermost_db_search_replica_connections_total",
+          "metric": "orlu_db_search_replica_connections_total",
           "refId": "A",
           "step": 5
         },
         {
-          "expr": "sum(mattermost_db_search_replica_connections_total{instance=~\"$server\"})",
+          "expr": "sum(orlu_db_search_replica_connections_total{instance=~\"$server\"})",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "Total",
-          "metric": "mattermost_db_search_replica_connections_total",
+          "metric": "orlu_db_search_replica_connections_total",
           "refId": "B",
           "step": 5
         }
@@ -820,22 +820,22 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "sum(irate(mattermost_post_webhooks_total[1m]))",
+          "expr": "sum(irate(orlu_post_webhooks_total[1m]))",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "Webhooks",
-          "metric": "mattermost_post_webhooks_total",
+          "metric": "orlu_post_webhooks_total",
           "refId": "A",
           "step": 5
         },
         {
-          "expr": "sum(irate(mattermost_post_total[1m])*10)-sum(irate(mattermost_post_webhooks_total[1m]))",
+          "expr": "sum(irate(orlu_post_total[1m])*10)-sum(irate(orlu_post_webhooks_total[1m]))",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "Users",
-          "metric": "mattermost_post_total",
+          "metric": "orlu_post_total",
           "refId": "B",
           "step": 5
         }
@@ -933,22 +933,22 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "irate(mattermost_post_broadcasts_total{instance=~\"$server\"}[1m])",
+          "expr": "irate(orlu_post_broadcasts_total{instance=~\"$server\"}[1m])",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "{{instance}}",
-          "metric": "mattermost_post_broadcasts_total",
+          "metric": "orlu_post_broadcasts_total",
           "refId": "A",
           "step": 5
         },
         {
-          "expr": "sum(irate(mattermost_post_broadcasts_total{instance=~\"$server\"}[1m]))",
+          "expr": "sum(irate(orlu_post_broadcasts_total{instance=~\"$server\"}[1m]))",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "Total",
-          "metric": "mattermost_post_broadcasts_total",
+          "metric": "orlu_post_broadcasts_total",
           "refId": "B",
           "step": 5
         }
@@ -1046,7 +1046,7 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "irate(mattermost_process_cpu_seconds_total{instance=~\"$server\"}[1m])* 100",
+          "expr": "irate(orlu_process_cpu_seconds_total{instance=~\"$server\"}[1m])* 100",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
@@ -1148,12 +1148,12 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "1000.0 * rate(mattermost_http_request_duration_seconds_sum{instance=~\"$server\"}[1m]) /   rate(mattermost_http_request_duration_seconds_count{instance=~\"$server\"}[1m])",
+          "expr": "1000.0 * rate(orlu_http_request_duration_seconds_sum{instance=~\"$server\"}[1m]) /   rate(orlu_http_request_duration_seconds_count{instance=~\"$server\"}[1m])",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
           "legendFormat": "{{instance}}",
-          "metric": "mattermost_http_request_duration_seconds_sum",
+          "metric": "orlu_http_request_duration_seconds_sum",
           "refId": "A",
           "step": 5
         }
@@ -1251,7 +1251,7 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "1000.0 * rate(mattermost_cluster_cluster_request_duration_seconds_sum{instance=~\"$server\"}[1m]) /  rate(mattermost_cluster_cluster_request_duration_seconds_count{instance=~\"$server\"}[1m])",
+          "expr": "1000.0 * rate(orlu_cluster_cluster_request_duration_seconds_sum{instance=~\"$server\"}[1m]) /  rate(orlu_cluster_cluster_request_duration_seconds_count{instance=~\"$server\"}[1m])",
           "format": "time_series",
           "interval": "5s",
           "intervalFactor": 1,
@@ -1581,7 +1581,7 @@
       "steppedLine": true,
       "targets": [
         {
-          "expr": "mattermost_jobs_active{instance=~\"$server\"}",
+          "expr": "orlu_jobs_active{instance=~\"$server\"}",
           "instant": false,
           "interval": "",
           "legendFormat": "",

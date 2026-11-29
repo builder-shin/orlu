@@ -162,7 +162,7 @@ func initStores(logger mlog.LoggerIFace, parallelism int) {
 
 	// In CI, we run the test suite for the current database set.
 	if os.Getenv("IS_CI") == "true" {
-		switch os.Getenv("MM_SQLSETTINGS_DRIVERNAME") {
+		switch os.Getenv("ORLU_SQLSETTINGS_DRIVERNAME") {
 		case "postgres":
 			storeTypes = append(storeTypes, newStoreType("PostgreSQL", model.DatabaseDriverPostgres))
 			if enableFullyParallelTests {
@@ -961,7 +961,7 @@ func makeSqlSettings(driver string) (*model.SqlSettings, error) {
 	// When running under CI, only one database engine container is launched
 	// so here we must error out if the requested driver doesn't match.
 	if os.Getenv("IS_CI") == "true" {
-		envDriver := os.Getenv("MM_SQLSETTINGS_DRIVERNAME")
+		envDriver := os.Getenv("ORLU_SQLSETTINGS_DRIVERNAME")
 		if envDriver != "" && envDriver != driver {
 			return nil, errDriverMismatch
 		}

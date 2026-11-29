@@ -430,7 +430,7 @@ func TestGetPostsForReporting(t *testing.T) {
 		th.LoginSystemAdmin(t)
 
 		// Empty cursor is valid for first page
-		// This is the documented behavior in OpenAPI spec and mmctl default
+		// This is the documented behavior in OpenAPI spec and orluctl default
 		requestBody := map[string]any{
 			"channel_id": th.BasicChannel.Id,
 			"cursor":     "", // Empty cursor for first page

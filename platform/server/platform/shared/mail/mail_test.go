@@ -26,11 +26,11 @@ import (
 const embeddedFileMinSize = 1500
 
 func getConfig() *SMTPConfig {
-	server := os.Getenv("MM_EMAILSETTINGS_SMTPSERVER")
+	server := os.Getenv("ORLU_EMAILSETTINGS_SMTPSERVER")
 	if server == "" {
 		server = "localhost"
 	}
-	port := os.Getenv("MM_EMAILSETTINGS_SMTPPORT")
+	port := os.Getenv("ORLU_EMAILSETTINGS_SMTPPORT")
 	if port == "" {
 		port = "10025"
 	}

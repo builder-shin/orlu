@@ -141,7 +141,7 @@ func TestGenerateSupportPacket(t *testing.T) {
 		"goroutines",
 	}
 
-	expectedFileNamesWithLogs := append(expectedFileNames, "mattermost.log")
+	expectedFileNamesWithLogs := append(expectedFileNames, "orlu.log")
 
 	var fileDatas []model.FileData
 
@@ -176,7 +176,7 @@ func TestGenerateSupportPacket(t *testing.T) {
 		rFileNames := getFileNames(t, fileDatas)
 
 		assert.NotContains(t, rFileNames, "cpu.prof")
-		expectedWithoutCPU := []string{"diagnostics.yaml", "sanitized_config.json", "heap.prof", "goroutines", "mattermost.log"}
+		expectedWithoutCPU := []string{"diagnostics.yaml", "sanitized_config.json", "heap.prof", "goroutines", "orlu.log"}
 		assert.ElementsMatch(t, expectedWithoutCPU, rFileNames)
 	})
 
@@ -931,10 +931,10 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 		tcpAddr := l.Addr().(*net.TCPAddr)
 		smtpPort := strconv.Itoa(tcpAddr.Port)
 
-		// MM_EMAILSETTINGS_SMTPSERVER may be set in CI and would override UpdateConfig.
+		// ORLU_EMAILSETTINGS_SMTPSERVER may be set in CI and would override UpdateConfig.
 		// Use t.Setenv so the env var is updated before UpdateConfig calls Store.Set(),
 		// which re-reads GetEnvironment() (os.Environ()) and applies overrides.
-		t.Setenv("MM_EMAILSETTINGS_SMTPSERVER", "127.0.0.1")
+		t.Setenv("ORLU_EMAILSETTINGS_SMTPSERVER", "127.0.0.1")
 
 		th.Service.UpdateConfig(func(cfg *model.Config) {
 			cfg.EmailSettings.SendEmailNotifications = new(true)
@@ -1376,7 +1376,7 @@ func TestGetSupportPacketConfig(t *testing.T) {
 	// environment variables (the production mechanism) appear in the sanitized
 	// config output. UpdateConfig won't work because SetDefaults() resets
 	// FeatureFlags before applyEnvironmentMap() re-applies env overrides.
-	t.Setenv("MM_FEATUREFLAGS_TestFeature", "true")
+	t.Setenv("ORLU_FEATUREFLAGS_TestFeature", "true")
 
 	th := Setup(t)
 

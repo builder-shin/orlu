@@ -18,7 +18,7 @@ func Run(args []string) error {
 }
 
 var RootCmd = &cobra.Command{
-	Use:   "mattermost",
+	Use:   "orlu",
 	Short: "Open source, self-hosted Slack-alternative",
 	Long:  `Mattermost offers workplace messaging across web, PC and phones with archiving, search and integration with your existing systems.`,
 	PersistentPreRun: func(cmd *cobra.Command, args []string) {

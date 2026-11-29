@@ -93,7 +93,7 @@ func (sm *ServerManager) build(ctx context.Context) error {
 
 func (sm *ServerManager) resetDatabases(ctx context.Context) error {
 	sm.logger.Info("Resetting databases...")
-	for _, db := range []string{"mattermost_test", "mattermost_node_test"} {
+	for _, db := range []string{"orlu_test", "orlu_node_test"} {
 		for _, sql := range []string{
 			fmt.Sprintf("DROP DATABASE IF EXISTS %s", db),
 			fmt.Sprintf("CREATE DATABASE %s", db),
@@ -114,18 +114,18 @@ func (sm *ServerManager) resetDatabases(ctx context.Context) error {
 // commonEnv returns the environment variables shared by both server instances.
 func (sm *ServerManager) commonEnv() []string {
 	return []string{
-		"MM_CONNECTEDWORKSPACESSETTINGS_ENABLESHAREDCHANNELS=true",
-		"MM_CONNECTEDWORKSPACESSETTINGS_ENABLEREMOTECLUSTERSERVICE=true",
-		"MM_FEATUREFLAGS_ENABLESHAREDCHANNELSMEMBERSYNC=true",
-		"MM_SERVICESETTINGS_ENABLELOCALMODE=false",
-		"MM_TEAMSETTINGS_ENABLEOPENSERVER=true",
-		"MM_LOGSETTINGS_CONSOLELEVEL=ERROR",
-		"MM_LOGSETTINGS_FILELEVEL=INFO",
-		"MM_SQLSETTINGS_DRIVERNAME=postgres",
+		"ORLU_CONNECTEDWORKSPACESSETTINGS_ENABLESHAREDCHANNELS=true",
+		"ORLU_CONNECTEDWORKSPACESSETTINGS_ENABLEREMOTECLUSTERSERVICE=true",
+		"ORLU_FEATUREFLAGS_ENABLESHAREDCHANNELSMEMBERSYNC=true",
+		"ORLU_SERVICESETTINGS_ENABLELOCALMODE=false",
+		"ORLU_TEAMSETTINGS_ENABLEOPENSERVER=true",
+		"ORLU_LOGSETTINGS_CONSOLELEVEL=ERROR",
+		"ORLU_LOGSETTINGS_FILELEVEL=INFO",
+		"ORLU_SQLSETTINGS_DRIVERNAME=postgres",
 		// Both servers run on one host; the test does not exercise metrics. Disable it
 		// so they don't collide on the metrics port (:8067) when the loaded config.json
 		// happens to have metrics enabled.
-		"MM_METRICSSETTINGS_ENABLE=false",
+		"ORLU_METRICSSETTINGS_ENABLE=false",
 	}
 }
 
@@ -141,10 +141,10 @@ func (sm *ServerManager) launchServerB(logsDir string, truncate bool) error {
 	sm.procB.Dir = sm.cfg.ServerDir
 	sm.procB.Env = append(os.Environ(), sm.commonEnv()...)
 	sm.procB.Env = append(sm.procB.Env,
-		"MM_SERVICESETTINGS_SITEURL="+sm.cfg.ServerBURL,
-		"MM_SERVICESETTINGS_LISTENADDRESS=:9066",
-		"MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@localhost/mattermost_node_test?sslmode=disable&connect_timeout=10&binary_parameters=yes",
-		"MM_LOGSETTINGS_FILELOCATION="+filepath.Join(logsDir, "server_b.log"),
+		"ORLU_SERVICESETTINGS_SITEURL="+sm.cfg.ServerBURL,
+		"ORLU_SERVICESETTINGS_LISTENADDRESS=:9066",
+		"ORLU_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@localhost/orlu_node_test?sslmode=disable&connect_timeout=10&binary_parameters=yes",
+		"ORLU_LOGSETTINGS_FILELOCATION="+filepath.Join(logsDir, "server_b.log"),
 	)
 	flags := os.O_CREATE | os.O_WRONLY | os.O_APPEND
 	if truncate {
@@ -174,10 +174,10 @@ func (sm *ServerManager) startServers(ctx context.Context) error {
 	sm.procA.Dir = sm.cfg.ServerDir
 	sm.procA.Env = append(os.Environ(), commonEnv...)
 	sm.procA.Env = append(sm.procA.Env,
-		"MM_SERVICESETTINGS_SITEURL="+sm.cfg.ServerAURL,
-		"MM_SERVICESETTINGS_LISTENADDRESS=:9065",
-		"MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@localhost/mattermost_test?sslmode=disable&connect_timeout=10&binary_parameters=yes",
-		"MM_LOGSETTINGS_FILELOCATION="+filepath.Join(logsDir, "server_a.log"),
+		"ORLU_SERVICESETTINGS_SITEURL="+sm.cfg.ServerAURL,
+		"ORLU_SERVICESETTINGS_LISTENADDRESS=:9065",
+		"ORLU_SQLSETTINGS_DATASOURCE=postgres://mmuser:mostest_password@localhost/orlu_test?sslmode=disable&connect_timeout=10&binary_parameters=yes",
+		"ORLU_LOGSETTINGS_FILELOCATION="+filepath.Join(logsDir, "server_a.log"),
 	)
 	outA, err := os.Create(filepath.Join(logsDir, "server_a_stdout.log"))
 	if err != nil {

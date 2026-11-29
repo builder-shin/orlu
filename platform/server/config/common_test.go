@@ -140,8 +140,8 @@ func TestConfigEnvironmentOverrides(t *testing.T) {
 	originalConfig := &model.Config{}
 	originalConfig.ServiceSettings.SiteURL = new("http://notoverridden.ca")
 
-	os.Setenv("MM_SERVICESETTINGS_SITEURL", "http://overridden.ca")
-	defer os.Unsetenv("MM_SERVICESETTINGS_SITEURL")
+	os.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://overridden.ca")
+	defer os.Unsetenv("ORLU_SERVICESETTINGS_SITEURL")
 
 	t.Run("loading config should respect environment variable overrides", func(t *testing.T) {
 		err := base.Load()
@@ -159,8 +159,8 @@ func TestConfigEnvironmentOverrides(t *testing.T) {
 }
 
 func TestRemoveEnvironmentOverrides(t *testing.T) {
-	os.Setenv("MM_SERVICESETTINGS_SITEURL", "http://overridden.ca")
-	defer os.Unsetenv("MM_SERVICESETTINGS_SITEURL")
+	os.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://overridden.ca")
+	defer os.Unsetenv("ORLU_SERVICESETTINGS_SITEURL")
 
 	memstore, err := NewMemoryStore()
 	require.NoError(t, err)

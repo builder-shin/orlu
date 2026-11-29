@@ -47,9 +47,9 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
   - 코드 식별자, 패키지·모듈 경로, URL, 헤더 이름, 번들 ID·appId, URL 스킴(`orlu://`).
   - User-Agent 토큰 `Orlu/<버전>`(데스크톱)과 `Orlu Mobile/<버전>`(모바일). 서버와 웹앱은 이 토큰으로 앱을 구분한다.
   - 소스 파일의 저작권 헤더와 `LICENSE`/`NOTICE` 파일(라이선스 조건), EE 라이선스 본문과 라이선스 이름("Orlu MIT Compiled License").
-  - 운영용 CLI(`orlu`, `mmctl`) 도움말과 로그 문구.
+  - 운영용 CLI(`orlu`, `orluctl`) 도움말과 로그 문구.
   - 데스크톱·모바일의 네이티브 앱 아이콘과 스플래시 이미지. 로고 파일이 생기면 교체한다.
-- 운영 DB에 이미 저장된 사이트 이름은 코드 기본값과 별개다. 바꾸려면 System Console의 Site Name이나 `mmctl --local config set TeamSettings.SiteName orlu`를 쓴다.
+- 운영 DB에 이미 저장된 사이트 이름은 코드 기본값과 별개다. 바꾸려면 System Console의 Site Name이나 `orluctl --local config set TeamSettings.SiteName orlu`를 쓴다.
 
 ## 언어와 폰트
 
@@ -59,9 +59,9 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
 - 서버 코드의 기본값은 upstream 그대로(`en`)다. 바꾸면 서버 테스트 다수가 영어 문구를 기대해서 깨진다. 새 환경을 만들면 아래 명령으로 DB 설정을 바꾼다.
 
   ```bash
-  mmctl --local config set LocalizationSettings.DefaultServerLocale ko
-  mmctl --local config set LocalizationSettings.DefaultClientLocale ko
-  mmctl --local config set LocalizationSettings.AvailableLocales ko,en
+  orluctl --local config set LocalizationSettings.DefaultServerLocale ko
+  orluctl --local config set LocalizationSettings.DefaultClientLocale ko
+  orluctl --local config set LocalizationSettings.AvailableLocales ko,en
   ```
 
   `DefaultClientLocale`은 새로 만드는 계정에만 적용된다. 이미 있는 계정은 각자 설정에서 바꾼다.
@@ -78,10 +78,10 @@ git update-ref -d refs/upstream/old && git update-ref -d refs/upstream/new
 
 - 빌드: [`deploy/platform/Dockerfile`](deploy/platform/Dockerfile)로 소스에서 빌드한다(Team Edition). 컨텍스트는 레포 루트다.
 - 자동 배포 범위: `platform/server/**`, `platform/webapp/**`, `deploy/platform/**`가 바뀔 때만 다시 배포한다.
-- DB: 같은 프로젝트의 `Postgres`를 쓴다. 설정(config)도 `MM_CONFIG`로 DB에 저장해서 재배포해도 유지된다.
-- 파일: Railway 버킷 `platform-files`(싱가포르)에 저장한다. `MM_FILESETTINGS_*` 변수가 버킷의 키와 이름을 `${{platform-files.*}}`로 참조하므로, 키를 재발급해도 변수는 고칠 필요가 없다.
-  - 예전 볼륨 `platform-data`(`/mattermost/data`)에는 버킷으로 옮기기 전(2026-11-26) 파일이 그대로 남아 있다. 서버는 더 이상 읽지 않는다.
-- `MM_*` 환경변수로 지정한 값(DB 접속, SiteURL 등)은 System Console에서 바꿀 수 없다. Railway 변수에서 바꾼다.
+- DB: 같은 프로젝트의 `Postgres`를 쓴다. 설정(config)도 `ORLU_CONFIG`로 DB에 저장해서 재배포해도 유지된다.
+- 파일: Railway 버킷 `platform-files`(싱가포르)에 저장한다. `ORLU_FILESETTINGS_*` 변수가 버킷의 키와 이름을 `${{platform-files.*}}`로 참조하므로, 키를 재발급해도 변수는 고칠 필요가 없다.
+  - 예전 볼륨 `platform-data`(마운트 경로 `/orlu/data`, 예전에는 `/mattermost/data`)에는 버킷으로 옮기기 전(2026-11-26) 파일이 그대로 남아 있다. 서버는 더 이상 읽지 않는다.
+- `ORLU_*` 환경변수로 지정한 값(DB 접속, SiteURL 등)은 System Console에서 바꿀 수 없다. Railway 변수에서 바꾼다.
 
 앱 배포는 따로 문서가 있다.
 

@@ -289,7 +289,7 @@ func (ps *PlatformService) configFileDirs() []string {
 
 // validateLogFilePath validates that a log file path is within the logging root directory.
 // This prevents arbitrary file read/write vulnerabilities in logging configuration.
-// The logging root is determined by MM_LOG_PATH environment variable or the default logs directory.
+// The logging root is determined by ORLU_LOG_PATH environment variable or the default logs directory.
 // Used to validate paths when reading logs via GetLogsSkipSend, GetLogFile, and GetAdvancedLogs.
 // The write side is covered separately by config.ValidateLogPaths, which validates every
 // log and audit path in the config on save and before the logger is configured.

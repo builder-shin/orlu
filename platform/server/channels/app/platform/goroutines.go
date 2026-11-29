@@ -100,7 +100,7 @@ drain:
 // never blocks the caller: if every worker is busy and the queue is full it
 // returns false without running f. Skipped files stay unextracted until the
 // scheduled ExtractContent catch-up job or an admin runs a content extraction job
-// (e.g. mmctl extract). This keeps expensive extractions from stalling the
+// (e.g. orluctl extract). This keeps expensive extractions from stalling the
 // from stalling the request goroutines that dispatch them.
 func (ps *PlatformService) GoExtraction(f func()) bool {
 	select {

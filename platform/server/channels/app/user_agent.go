@@ -28,9 +28,8 @@ var platformNames = map[uasurfer.Platform]string{
 // PlatformLinux, so the OS name is what tells them apart from desktop Linux.
 const platformNameAndroid = "Android"
 
-// orlu 앱은 "Orlu Mobile/", "Orlu/"를 보낸다. 이름을 바꾸기 전에 설치한 앱은 Mattermost 이름을 보내므로 둘 다 받는다.
 func isMobileAppUserAgent(userAgentString string) bool {
-	return strings.Contains(userAgentString, "Orlu Mobile/") || strings.Contains(userAgentString, "Mattermost Mobile/")
+	return strings.Contains(userAgentString, "Orlu Mobile/")
 }
 
 func getPlatformName(ua *uasurfer.UserAgent, userAgentString string) string {
@@ -120,14 +119,12 @@ func getOSName(ua *uasurfer.UserAgent, userAgentString string) string {
 	return osNames[uasurfer.OSUnknown]
 }
 
-var desktopAppVersionPrefixes = []string{"Orlu/", "Mattermost/"}
+var desktopAppVersionPrefixes = []string{"Orlu/"}
 
 var versionPrefixes = []string{
 	"Orlu Mobile/",
-	"Mattermost Mobile/",
 	"Orlu/",
-	"Mattermost/",
-	"mmctl/",
+	"orluctl/",
 	"Franz/",
 }
 
@@ -188,17 +185,16 @@ func getBrowserName(ua *uasurfer.UserAgent, userAgentString string) string {
 	browser := ua.Browser.Name
 
 	if strings.Contains(userAgentString, "Electron") ||
-		strings.Contains(userAgentString, "Orlu/") ||
-		(strings.Contains(userAgentString, "Mattermost") && !strings.Contains(userAgentString, "Mattermost Mobile")) {
+		strings.Contains(userAgentString, "Orlu/") {
 		return "Desktop App"
 	}
 
-	if strings.Contains(userAgentString, "Orlu Mobile") || strings.Contains(userAgentString, "Mattermost Mobile") {
+	if strings.Contains(userAgentString, "Orlu Mobile") {
 		return "Mobile App"
 	}
 
-	if strings.Contains(userAgentString, "mmctl") {
-		return "mmctl"
+	if strings.Contains(userAgentString, "orluctl") {
+		return "orluctl"
 	}
 
 	if browser == uasurfer.BrowserIE && ua.Browser.Version.Major > 11 {

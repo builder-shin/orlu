@@ -155,11 +155,11 @@ jobs:
       - name: cd/docker-build-and-push
         id: docker
         env:
-          MM_PACKAGE: https://pr-builds.mattermost.com/mattermost/commit/${{ inputs.head-sha }}/orlu-team-linux-amd64.tar.gz
+          ORLU_PACKAGE: https://pr-builds.mattermost.com/mattermost/commit/${{ inputs.head-sha }}/orlu-team-linux-amd64.tar.gz
           TAG: ${{ steps.set_tag.outputs.TAG }}
         run: |
           cd server/build
-          docker buildx build --no-cache --platform linux/amd64 --push --build-arg MM_PACKAGE=${MM_PACKAGE} -t orludevelopment/mm-te-test:${TAG} -t orludevelopment/orlu-team-edition:${TAG} .
+          docker buildx build --no-cache --platform linux/amd64 --push --build-arg ORLU_PACKAGE=${ORLU_PACKAGE} -t orludevelopment/mm-te-test:${TAG} -t orludevelopment/orlu-team-edition:${TAG} .
           echo "DOCKERHUB_IMAGE_DIGEST=$(cosign triangulate orludevelopment/orlu-team-edition:${TAG} | cut -d: -f2 | sed 's/\.sig$//' | tr '-' ':')" >> "${GITHUB_OUTPUT}"
 
       - name: cd/generate-summary

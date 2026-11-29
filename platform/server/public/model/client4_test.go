@@ -359,7 +359,7 @@ func TestClient4LookupInteractiveDialog(t *testing.T) {
 
 func ExampleClient4_GetUsers() {
 	client := model.NewAPIv4Client("http://localhost:8065")
-	client.SetToken(os.Getenv("MM_TOKEN"))
+	client.SetToken(os.Getenv("ORLU_TOKEN"))
 
 	const perPage = 100
 	var page int

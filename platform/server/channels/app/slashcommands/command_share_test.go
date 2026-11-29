@@ -497,7 +497,7 @@ func shareHomeChannel(t *testing.T, th *TestHelper, channel *model.Channel) {
 // UpdateConfig cannot change feature flags in this test helper and environment overrides
 // always win, so the flag is pinned through the environment before the config is loaded.
 func setupForSharedChannelsWithoutDMs(t *testing.T) *TestHelper {
-	t.Setenv("MM_FEATUREFLAGS_ENABLESHAREDCHANNELSDMS", "false")
+	t.Setenv("ORLU_FEATUREFLAGS_ENABLESHAREDCHANNELSDMS", "false")
 	return setupForSharedChannels(t)
 }
 

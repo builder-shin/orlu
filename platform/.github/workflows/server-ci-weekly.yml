@@ -8,7 +8,7 @@
 # Jobs moved here from server-ci.yml:
 # - Postgres with binary parameters (1x 8-core)
 # - Postgres FIPS unsharded (1x 8-core) — sharded runs stay in server-ci.yml for PR iteration
-# - mmctl FIPS tests (1x 8-core)
+# - orluctl FIPS tests (1x 8-core)
 name: Server CI Weekly
 on:
   schedule:
@@ -78,21 +78,21 @@ jobs:
       # Unsharded run on a single 8-core runner: see note on test-postgres-binary.
       fullyparallel: false
 
-  test-mmctl-fips:
-    name: Run mmctl tests (FIPS)
+  test-orluctl-fips:
+    name: Run orluctl tests (FIPS)
     needs: buildenv
     permissions:
       contents: read
       actions: write
-    uses: ./.github/workflows/mmctl-test-template.yml
+    uses: ./.github/workflows/orluctl-test-template.yml
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-      MM_E2E_ZEPHYR_API_KEY: ${{ secrets.MM_E2E_ZEPHYR_API_KEY }}
+      ORLU_E2E_ZEPHYR_API_KEY: ${{ secrets.ORLU_E2E_ZEPHYR_API_KEY }}
     with:
-      name: mmctl
+      name: orluctl
       datasource: postgres://mmuser:mostest_password@postgres:5432/orlu_test?sslmode=disable&connect_timeout=10
       drivername: postgres
-      logsartifact: mmctl-fips-test-logs
+      logsartifact: orluctl-fips-test-logs
       build-server-tag: ${{ needs.buildenv.outputs.build-server-tag }}
       fips-enabled: true

@@ -147,8 +147,8 @@ func (h *testHelper) cmd(t *testing.T, args []string) *exec.Cmd {
 
 	cmd.Env = []string{}
 	for _, env := range os.Environ() {
-		// Ignore MM_SQLSETTINGS_DATASOURCE from the environment, since we override.
-		if strings.HasPrefix(env, "MM_SQLSETTINGS_DATASOURCE=") {
+		// Ignore ORLU_SQLSETTINGS_DATASOURCE from the environment, since we override.
+		if strings.HasPrefix(env, "ORLU_SQLSETTINGS_DATASOURCE=") {
 			continue
 		}
 

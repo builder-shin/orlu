@@ -18,7 +18,7 @@ func GetEnvironment() map[string]string {
 	for _, env := range os.Environ() {
 		kv := strings.SplitN(env, "=", 2)
 		key := strings.ToUpper(kv[0])
-		if strings.HasPrefix(key, "MM") {
+		if strings.HasPrefix(key, "ORLU") {
 			mmenv[key] = kv[1]
 		}
 	}
@@ -91,7 +91,7 @@ func applyEnvironmentMap(inputConfig *model.Config, env map[string]string) *mode
 
 	rvalConfig := reflect.ValueOf(appliedConfig).Elem()
 	for envKey, envValue := range env {
-		applyEnvKey(strings.TrimPrefix(envKey, "MM_"), envValue, rvalConfig)
+		applyEnvKey(strings.TrimPrefix(envKey, "ORLU_"), envValue, rvalConfig)
 	}
 
 	return appliedConfig
@@ -101,7 +101,7 @@ func applyEnvironmentMap(inputConfig *model.Config, env map[string]string) *mode
 // configuration structure so the client can know which env variables are overridden
 func generateEnvironmentMap(env map[string]string, filter func(reflect.StructField) bool) map[string]any {
 	rType := reflect.TypeFor[model.Config]()
-	return generateEnvironmentMapWithBaseKey(env, rType, "MM", filter)
+	return generateEnvironmentMapWithBaseKey(env, rType, "ORLU", filter)
 }
 
 func generateEnvironmentMapWithBaseKey(env map[string]string, rType reflect.Type, base string, filter func(reflect.StructField) bool) map[string]any {

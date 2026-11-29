@@ -49,13 +49,13 @@ func testOAuthStoreSaveApp(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.Error(t, err, "Should have failed, app should be invalid cause it doesn' have a name set")
 
 	a1.Name = "TestApp" + model.NewId() // Valid name
-	a1.MattermostAppID = "a very, very, very, very, very, very, very long id"
+	a1.OrluAppID = "a very, very, very, very, very, very, very long id"
 	_, err = ss.OAuth().SaveApp(&a1)
-	require.Error(t, err, "Should have failed, app should be invalid cause the MattermostAppID is to long")
+	require.Error(t, err, "Should have failed, app should be invalid cause the OrluAppID is to long")
 
 	// Save the app
 	a1.Id = ""
-	a1.MattermostAppID = "some small id" // Valid id
+	a1.OrluAppID = "some small id" // Valid id
 	_, err = ss.OAuth().SaveApp(&a1)
 	require.NoError(t, err)
 }

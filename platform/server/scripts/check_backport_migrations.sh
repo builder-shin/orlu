@@ -24,9 +24,9 @@ export LC_ALL=C
 
 # Branch the PR targets. The migrations the PR adds are everything HEAD has that
 # this ref does not.
-base_ref="${MM_MIGRATION_CHECK_BASE_REF:-origin/master}"
+base_ref="${ORLU_MIGRATION_CHECK_BASE_REF:-origin/master}"
 # Canonical source of shipped migrations the additions must match.
-canonical_ref="${MM_MIGRATION_CHECK_CANONICAL_REF:-origin/master}"
+canonical_ref="${ORLU_MIGRATION_CHECK_CANONICAL_REF:-origin/master}"
 
 repo_root="$(git rev-parse --show-toplevel)"
 # Postgres only; MySQL migrations linger on old release branches and are skipped.
@@ -35,7 +35,7 @@ migrations_dir="server/channels/db/migrations/postgres"
 for ref in "$base_ref" "$canonical_ref"; do
     if ! git -C "$repo_root" rev-parse --verify --quiet "${ref}^{commit}" >/dev/null; then
         echo "Ref '$ref' not found. Fetch it first (e.g. 'git fetch origin master')" >&2
-        echo "or set MM_MIGRATION_CHECK_BASE_REF / MM_MIGRATION_CHECK_CANONICAL_REF." >&2
+        echo "or set ORLU_MIGRATION_CHECK_BASE_REF / ORLU_MIGRATION_CHECK_CANONICAL_REF." >&2
         exit 2
     fi
 done

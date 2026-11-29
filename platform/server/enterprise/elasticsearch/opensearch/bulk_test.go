@@ -27,8 +27,8 @@ func setupBulkClient(t *testing.T, flushBytes int, flushNumReqs int, flushInterv
 	th := api4.SetupEnterprise(t)
 
 	if os.Getenv("IS_CI") == "true" {
-		os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://opensearch:9201")
-		os.Setenv("MM_ELASTICSEARCHSETTINGS_BACKEND", "opensearch")
+		os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://opensearch:9201")
+		os.Setenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND", "opensearch")
 	}
 
 	th.App.UpdateConfig(func(cfg *model.Config) {
@@ -71,8 +71,8 @@ func TestBulkProcessor(t *testing.T) {
 	bulk := setupBulkClient(t, 0, 10, 0)
 	defer func() {
 		if os.Getenv("IS_CI") == "true" {
-			os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-			os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+			os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+			os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 		}
 	}()
 
@@ -96,8 +96,8 @@ func TestNewBulk(t *testing.T) {
 	bulk := setupBulkClient(t, 1024, 10, 0)
 	defer func() {
 		if os.Getenv("IS_CI") == "true" {
-			os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-			os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+			os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+			os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 		}
 	}()
 
@@ -115,8 +115,8 @@ func TestNewBulk(t *testing.T) {
 		bulkWithTimer := setupBulkClient(t, 1024, 10, 100*time.Millisecond)
 		defer func() {
 			if os.Getenv("IS_CI") == "true" {
-				os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-				os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+				os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+				os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 			}
 		}()
 
@@ -135,8 +135,8 @@ func TestIndexOp(t *testing.T) {
 	bulk := setupBulkClient(t, 0, 10, 0)
 	defer func() {
 		if os.Getenv("IS_CI") == "true" {
-			os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-			os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+			os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+			os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 		}
 	}()
 
@@ -200,8 +200,8 @@ func TestIndexOp(t *testing.T) {
 		bulk2 := setupBulkClient(t, 0, 2, 0)
 		defer func() {
 			if os.Getenv("IS_CI") == "true" {
-				os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-				os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+				os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+				os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 			}
 		}()
 
@@ -242,8 +242,8 @@ func TestDeleteOp(t *testing.T) {
 	bulk := setupBulkClient(t, 0, 10, 0)
 	defer func() {
 		if os.Getenv("IS_CI") == "true" {
-			os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-			os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+			os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+			os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 		}
 	}()
 
@@ -281,8 +281,8 @@ func TestDeleteOp(t *testing.T) {
 		bulk2 := setupBulkClient(t, 0, 2, 0)
 		defer func() {
 			if os.Getenv("IS_CI") == "true" {
-				os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-				os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+				os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+				os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 			}
 		}()
 
@@ -318,8 +318,8 @@ func TestFlush(t *testing.T) {
 	bulk := setupBulkClient(t, 0, 10, 0)
 	defer func() {
 		if os.Getenv("IS_CI") == "true" {
-			os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-			os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+			os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+			os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 		}
 	}()
 
@@ -358,8 +358,8 @@ func TestStop(t *testing.T) {
 		bulk := setupBulkClient(t, 0, 10, 0)
 		defer func() {
 			if os.Getenv("IS_CI") == "true" {
-				os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-				os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+				os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+				os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 			}
 		}()
 
@@ -381,8 +381,8 @@ func TestStop(t *testing.T) {
 		bulk := setupBulkClient(t, 0, 10, 0)
 		defer func() {
 			if os.Getenv("IS_CI") == "true" {
-				os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-				os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+				os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+				os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 			}
 		}()
 
@@ -397,8 +397,8 @@ func TestStop(t *testing.T) {
 		bulk := setupBulkClient(t, 0, 10, 100*time.Millisecond)
 		defer func() {
 			if os.Getenv("IS_CI") == "true" {
-				os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-				os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+				os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+				os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 			}
 		}()
 
@@ -536,8 +536,8 @@ func TestFlushThresholds(t *testing.T) {
 		bulk := setupBulkClient(t, 100, 0, 0) // 100 bytes threshold
 		defer func() {
 			if os.Getenv("IS_CI") == "true" {
-				os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-				os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+				os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+				os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 			}
 		}()
 
@@ -562,8 +562,8 @@ func TestFlushThresholds(t *testing.T) {
 		bulk := setupBulkClient(t, 100000, 10, 0) // High thresholds
 		defer func() {
 			if os.Getenv("IS_CI") == "true" {
-				os.Setenv("MM_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
-				os.Unsetenv("MM_ELASTICSEARCHSETTINGS_BACKEND")
+				os.Setenv("ORLU_ELASTICSEARCHSETTINGS_CONNECTIONURL", "http://elasticsearch:9201")
+				os.Unsetenv("ORLU_ELASTICSEARCHSETTINGS_BACKEND")
 			}
 		}()
 

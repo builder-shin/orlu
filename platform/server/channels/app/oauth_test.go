@@ -811,8 +811,8 @@ func TestAuthorizeOAuthUser(t *testing.T) {
 			SiteURL                       string
 			ExpectedSetCookieHeaderRegexp string
 		}{
-			{"no subpath", "http://localhost:8065", "^MMOAUTH=; Path=/"},
-			{"subpath", "http://localhost:8065/subpath", "^MMOAUTH=; Path=/subpath"},
+			{"no subpath", "http://localhost:8065", "^ORLUOAUTH=; Path=/"},
+			{"subpath", "http://localhost:8065/subpath", "^ORLUOAUTH=; Path=/subpath"},
 		}
 
 		for _, tc := range testCases {
@@ -897,8 +897,8 @@ func TestGetAuthorizationCode(t *testing.T) {
 			SiteURL                       string
 			ExpectedSetCookieHeaderRegexp string
 		}{
-			{"no subpath", "http://localhost:8065", "^MMOAUTH=[a-z0-9]+; Path=/"},
-			{"subpath", "http://localhost:8065/subpath", "^MMOAUTH=[a-z0-9]+; Path=/subpath"},
+			{"no subpath", "http://localhost:8065", "^ORLUOAUTH=[a-z0-9]+; Path=/"},
+			{"subpath", "http://localhost:8065/subpath", "^ORLUOAUTH=[a-z0-9]+; Path=/subpath"},
 		}
 
 		for _, tc := range testCases {

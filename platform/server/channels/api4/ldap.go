@@ -13,7 +13,7 @@ import (
 )
 
 type mixedUnlinkedGroup struct {
-	ID           *string `json:"mattermost_group_id"`
+	ID           *string `json:"orlu_group_id"`
 	DisplayName  string  `json:"name"`
 	RemoteID     string  `json:"primary_key"`
 	HasSyncables *bool   `json:"has_syncables"`

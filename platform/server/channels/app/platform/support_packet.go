@@ -29,7 +29,7 @@ import (
 )
 
 const (
-	envVarInstallType = "MM_INSTALL_TYPE"
+	envVarInstallType = "ORLU_INSTALL_TYPE"
 	unknownDataPoint  = "unknown"
 )
 

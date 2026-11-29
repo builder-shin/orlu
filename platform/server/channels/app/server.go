@@ -150,7 +150,7 @@ type Server struct {
 	// cwsTokenOverride overrides CWS_CLOUD_TOKEN for CWS login authentication.
 	cwsTokenOverride string
 
-	// notifyAdminCoolOffDaysOverride overrides MM_NOTIFY_ADMIN_COOL_OFF_DAYS.
+	// notifyAdminCoolOffDaysOverride overrides ORLU_NOTIFY_ADMIN_COOL_OFF_DAYS.
 	notifyAdminCoolOffDaysOverride string
 }
 
@@ -908,7 +908,7 @@ func (s *Server) GoBuffered(f func()) {
 // GoExtraction submits f to the bounded document extraction worker pool without
 // blocking the caller. It returns false if the pool is saturated and f was not
 // run; skipped files stay unextracted until the scheduled ExtractContent catch-up
-// job or an admin runs a content extraction job (e.g. mmctl extract).
+// job or an admin runs a content extraction job (e.g. orluctl extract).
 func (s *Server) GoExtraction(f func()) bool {
 	return s.platform.GoExtraction(f)
 }

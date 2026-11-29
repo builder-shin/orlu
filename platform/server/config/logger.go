@@ -25,7 +25,7 @@ const (
 	LogCompress         = true
 	LogRotateMaxAge     = 0
 	LogRotateMaxBackups = 0
-	LogFilename         = "mattermost.log"
+	LogFilename         = "orlu.log"
 	LogMinLevelLen      = 5
 	LogMinMsgLen        = 45
 	LogDelim            = " "
@@ -205,11 +205,11 @@ func GetLogFileLocation(fileLocation string) string {
 // GetLogRootPath returns the root directory for all log files.
 // This is used for security validation to prevent arbitrary file reads via advanced logging.
 // The logging root is determined by:
-// 1. MM_LOG_PATH environment variable (if set and non-empty)
+// 1. ORLU_LOG_PATH environment variable (if set and non-empty)
 // 2. The default "logs" directory (found relative to the binary)
 func GetLogRootPath() string {
 	// Check environment variable
-	if envPath := os.Getenv("MM_LOG_PATH"); envPath != "" {
+	if envPath := os.Getenv("ORLU_LOG_PATH"); envPath != "" {
 		absPath, err := filepath.Abs(envPath)
 		if err == nil {
 			return absPath
@@ -263,7 +263,7 @@ func evalSymlinksLenient(path string) (string, error) {
 
 // ValidateLogFilePath validates that a log file path is within the logging root directory.
 // This prevents arbitrary file read/write vulnerabilities in logging configuration.
-// The logging root is determined by MM_LOG_PATH environment variable or the configured log directory.
+// The logging root is determined by ORLU_LOG_PATH environment variable or the configured log directory.
 func ValidateLogFilePath(filePath string, loggingRoot string) error {
 	_, err := resolveLogFilePath(filePath, loggingRoot)
 	return err
@@ -317,7 +317,7 @@ func resolveLogFilePath(filePath string, loggingRoot string) (string, error) {
 // logging root or inside a server-managed directory and the server is not configured to reject it.
 const LogPathInvalidWarning = "Log file path in logging config is outside the logging root directory or inside a directory the server manages. " +
 	"Set the EnforceLogPathRoot feature flag to reject this configuration now; enforcement will become the default in a future release. " +
-	"To fix, set the MM_LOG_PATH environment variable to a parent directory containing all log paths, and move log files into the logging root but outside the data, export, compliance, config, executable, client, templates, fonts and translations directories."
+	"To fix, set the ORLU_LOG_PATH environment variable to a parent directory containing all log paths, and move log files into the logging root but outside the data, export, compliance, config, executable, client, templates, fonts and translations directories."
 
 // IsLogPathEnforcementEnabled reports whether a log path outside the logging root should be
 // treated as fatal rather than merely logged. Nil-safe: cfg may carry no feature flags at all.
@@ -498,7 +498,7 @@ func foundDir(dir string, found bool) string {
 }
 
 // configDir returns the default configuration directory. A server started with --config or
-// MM_CONFIG passes the directory of the file it loaded in activeDirs.
+// ORLU_CONFIG passes the directory of the file it loaded in activeDirs.
 func configDir() string {
 	if path, err := resolveConfigFilePath("config.json"); err == nil {
 		return filepath.Dir(path)
