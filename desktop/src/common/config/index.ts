@@ -199,15 +199,6 @@ export class Config extends EventEmitter {
     get downloadLocation() {
         return this.combinedData?.downloadLocation ?? getDefaultDownloadLocation();
     }
-    get helpLink() {
-        return this.combinedData?.helpLink;
-    }
-    get academyLink() {
-        return this.combinedData?.academyLink;
-    }
-    get upgradeLink() {
-        return this.combinedData?.upgradeLink;
-    }
     get minimizeToTray() {
         return this.combinedData?.minimizeToTray;
     }

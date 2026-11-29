@@ -8,8 +8,6 @@ export type RemoteInfo = {
     siteName?: string;
     siteURL?: string;
     licenseSku?: string;
-    helpLink?: string;
-    reportProblemLink?: string;
     hasFocalboard?: boolean;
     hasPlaybooks?: boolean;
     hasUserSurvey?: boolean;
@@ -22,8 +20,6 @@ export type ClientConfig = {
     SiteURL: string;
     SiteName: string;
     BuildBoards: string;
-    HelpLink: string;
-    ReportAProblemLink: string;
     FeatureFlagSessionAttributes: string;
 }
 

@@ -96,8 +96,6 @@ export class ServerInfo {
         this.remoteInfo.siteURL = data.SiteURL;
         this.remoteInfo.siteName = data.SiteName;
         this.remoteInfo.hasFocalboard = this.remoteInfo.hasFocalboard || data.BuildBoards === 'true';
-        this.remoteInfo.helpLink = data.HelpLink;
-        this.remoteInfo.reportProblemLink = data.ReportAProblemLink;
     };
 
     private onGetLicense = (data: {SkuShortName: string}) => {
