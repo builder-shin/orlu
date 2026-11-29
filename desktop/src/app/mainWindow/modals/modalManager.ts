@@ -130,7 +130,7 @@ export class ModalManager extends EventEmitter {
     };
 
     showModal = () => {
-        const withDevTools = process.env.MM_DEBUG_MODALS || false;
+        const withDevTools = process.env.ORLU_DEBUG_MODALS || false;
         const visibleModal = this.getVisibleModal();
         this.modalQueue.forEach((modal) => {
             if (modal === visibleModal) {

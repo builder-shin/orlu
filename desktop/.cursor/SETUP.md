@@ -49,11 +49,11 @@ The Desktop App needs a real server to add and log into. Spin one up with the pr
    curl -fsSL -o /tmp/orlu.tar.gz "https://releases.mattermost.com/${ORLU_VERSION}/mattermost-${ORLU_VERSION}-linux-amd64.tar.gz"
    tar xzf /tmp/orlu.tar.gz -C ~/
    cd ~/orlu
-   export MM_SQLSETTINGS_DRIVERNAME=postgres
-   export MM_SQLSETTINGS_DATASOURCE="postgres://mmuser:mmuser_password@127.0.0.1:5432/orlu_test?sslmode=disable&connect_timeout=10"
-   export MM_SERVICESETTINGS_SITEURL="http://localhost:8065"
-   export MM_SERVICESETTINGS_ENABLELOCALMODE=true
-   export MM_SERVICESETTINGS_ENABLEONBOARDINGFLOW=false   # skip the "Welcome to Orlu" checklist modal after login
+   export ORLU_SQLSETTINGS_DRIVERNAME=postgres
+   export ORLU_SQLSETTINGS_DATASOURCE="postgres://mmuser:mmuser_password@127.0.0.1:5432/orlu_test?sslmode=disable&connect_timeout=10"
+   export ORLU_SERVICESETTINGS_SITEURL="http://localhost:8065"
+   export ORLU_SERVICESETTINGS_ENABLELOCALMODE=true
+   export ORLU_SERVICESETTINGS_ENABLEONBOARDINGFLOW=false   # skip the "Welcome to Orlu" checklist modal after login
    ./bin/orlu   # keep running; wait for "Server is listening on"
    ```
 
@@ -68,4 +68,4 @@ The Desktop App needs a real server to add and log into. Spin one up with the pr
 
 4. Verify it's up: `curl -s http://localhost:8065/api/v4/system/ping` → `{"status":"OK"}`.
 
-The Desktop App can now add `http://localhost:8065` and log in as `sysadmin` / `Sys-Admin-123!`. Server-backed E2E specs read these credentials from `MM_TEST_SERVER_URL`, `MM_TEST_USER_NAME`, and `MM_TEST_PASSWORD`.
+The Desktop App can now add `http://localhost:8065` and log in as `sysadmin` / `Sys-Admin-123!`. Server-backed E2E specs read these credentials from `ORLU_TEST_SERVER_URL`, `ORLU_TEST_USER_NAME`, and `ORLU_TEST_PASSWORD`.

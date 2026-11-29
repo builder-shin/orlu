@@ -10,8 +10,8 @@ test.describe('menu/view', () => {
     test.use({appConfig: demoOrluConfig});
 
     test('MM-T816 Toggle Full Screen in the Menu Bar', {tag: ['@P2', '@win32']}, async ({electronApp}) => {
-        if (!process.env.MM_TEST_SERVER_URL) {
-            test.skip(true, 'MM_TEST_SERVER_URL required');
+        if (!process.env.ORLU_TEST_SERVER_URL) {
+            test.skip(true, 'ORLU_TEST_SERVER_URL required');
             return;
         }
 

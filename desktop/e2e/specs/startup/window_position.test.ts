@@ -20,9 +20,9 @@ type MainWindowAction =
 
 function hasLoginCredentials(): boolean {
     return Boolean(
-        process.env.MM_TEST_SERVER_URL &&
-        process.env.MM_TEST_USER_NAME &&
-        process.env.MM_TEST_PASSWORD,
+        process.env.ORLU_TEST_SERVER_URL &&
+        process.env.ORLU_TEST_USER_NAME &&
+        process.env.ORLU_TEST_PASSWORD,
     );
 }
 
@@ -234,7 +234,7 @@ test.describe('startup/window_position', () => {
             {tag: ['@P2', '@all']},
             async ({electronApp, mainWindow, serverMap}) => {
                 if (!hasLoginCredentials()) {
-                    test.skip(true, 'MM_TEST_SERVER_URL, MM_TEST_USER_NAME, and MM_TEST_PASSWORD required');
+                    test.skip(true, 'ORLU_TEST_SERVER_URL, ORLU_TEST_USER_NAME, and ORLU_TEST_PASSWORD required');
                     return;
                 }
 

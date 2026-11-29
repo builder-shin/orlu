@@ -150,7 +150,7 @@ test.describe('Bad Server Configurations', () => {
 
         // Deliberately NO defensive beforeEach here to close stray dropdown/newServer
         // windows: a `.includes('dropdown')` URL filter matches the SERVER DROPDOWN's
-        // own WebContentsView (mattermost-desktop://renderer/dropdown.html), which is
+        // own WebContentsView (orlu-desktop://renderer/dropdown.html), which is
         // created at MAIN_WINDOW_CREATED and required for OPEN_SERVERS_DROPDOWN to work
         // (ServerDropdownView.handleOpen returns silently if this.view is destroyed).
         // Closing it via Playwright's Page.close() destroys the WebContents, so every
@@ -323,8 +323,8 @@ test.describe('Bad Server Configurations', () => {
 
         test('MM-T6181 should handle pre-configured unreachable server and still allow login to working Mattermost server', {tag: ['@P2', '@all']}, async ({}, testInfo) => {
             test.setTimeout(120_000);
-            if (!process.env.MM_TEST_SERVER_URL) {
-                test.skip(true, 'MM_TEST_SERVER_URL required');
+            if (!process.env.ORLU_TEST_SERVER_URL) {
+                test.skip(true, 'ORLU_TEST_SERVER_URL required');
                 return;
             }
             const badConfig = {
@@ -365,7 +365,7 @@ test.describe('Bad Server Configurations', () => {
                     message: 'Working Mattermost server view should be registered after switching servers',
                 }).toBe(true);
                 const mmServer = mmEntry!.win;
-                const cloudHost = new URL(process.env.MM_TEST_SERVER_URL!).host;
+                const cloudHost = new URL(process.env.ORLU_TEST_SERVER_URL!).host;
 
                 await expect.poll(
                     () => mmServer.url(),

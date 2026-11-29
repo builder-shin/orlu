@@ -16,8 +16,8 @@ test(
     'MM-T6193 session is preserved across app restart — no re-login required',
     {tag: ['@P0', '@all']},
     async ({}, testInfo) => {
-        if (!process.env.MM_TEST_SERVER_URL) {
-            test.skip(true, 'MM_TEST_SERVER_URL not set');
+        if (!process.env.ORLU_TEST_SERVER_URL) {
+            test.skip(true, 'ORLU_TEST_SERVER_URL not set');
             return;
         }
 

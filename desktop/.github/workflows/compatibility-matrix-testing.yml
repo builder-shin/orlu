@@ -77,19 +77,19 @@ jobs:
         id: tsio-identity
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
-          MM_SHA: ${{ steps.repo.outputs.DESKTOP_SHA }}
-          MM_BRANCH: ${{ inputs.DESKTOP_VERSION }}
+          ORLU_SHA: ${{ steps.repo.outputs.DESKTOP_SHA }}
+          ORLU_BRANCH: ${{ inputs.DESKTOP_VERSION }}
           CMT_MATRIX: ${{ steps.matrix.outputs.matrix }}
         run: |
           TOTAL=$(echo "${CMT_MATRIX}" | jq -c '(.environment | length) * (.server | length)')
           echo "total-reports-expected=${TOTAL}" >> "$GITHUB_OUTPUT"
           COMPOSITE_IDENTITY=$(jq -nc \
             --arg repo "${GITHUB_REPOSITORY}" \
-            --arg sha "${MM_SHA}" \
+            --arg sha "${ORLU_SHA}" \
             --arg run_id "${GITHUB_RUN_ID}" \
             --arg attempt "${GITHUB_RUN_ATTEMPT}" \
             --arg name "cmt-desktop" \
-            --arg branch "${MM_BRANCH}" \
+            --arg branch "${ORLU_BRANCH}" \
             '{repository:$repo, commit_sha:$sha, gh_run_id:$run_id, name:$name, gh_run_attempt:$attempt, branch:$branch}')
           echo "composite-identity-json=${COMPOSITE_IDENTITY}" >> "$GITHUB_OUTPUT"
 
@@ -206,9 +206,9 @@ jobs:
     with:
       runs-on: ${{ needs.calculate-commit-hash.outputs.linux-runner }}
       cmt: true
-      MM_TEST_SERVER_URL: ${{ matrix.server.url }}
+      ORLU_TEST_SERVER_URL: ${{ matrix.server.url }}
       DESKTOP_VERSION: ${{ inputs.DESKTOP_VERSION }}
-      MM_SERVER_VERSION: ${{ matrix.server.version }}
+      ORLU_SERVER_VERSION: ${{ matrix.server.version }}
       TYPE: "CMT"
       tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.calculate-commit-hash.outputs.TSIO_COMPOSITE_IDENTITY, needs.calculate-commit-hash.outputs.TSIO_TOTAL_REPORTS_EXPECTED) }}
 
@@ -231,9 +231,9 @@ jobs:
     with:
       runs-on: ${{ needs.calculate-commit-hash.outputs.macos-runner }}
       cmt: true
-      MM_TEST_SERVER_URL: ${{ matrix.server.url }}
+      ORLU_TEST_SERVER_URL: ${{ matrix.server.url }}
       DESKTOP_VERSION: ${{ inputs.DESKTOP_VERSION }}
-      MM_SERVER_VERSION: ${{ matrix.server.version }}
+      ORLU_SERVER_VERSION: ${{ matrix.server.version }}
       TYPE: "CMT"
       tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.calculate-commit-hash.outputs.TSIO_COMPOSITE_IDENTITY, needs.calculate-commit-hash.outputs.TSIO_TOTAL_REPORTS_EXPECTED) }}
 
@@ -257,9 +257,9 @@ jobs:
     with:
       runs-on: ${{ needs.calculate-commit-hash.outputs.windows-runner }}
       cmt: true
-      MM_TEST_SERVER_URL: ${{ matrix.server.url }}
+      ORLU_TEST_SERVER_URL: ${{ matrix.server.url }}
       DESKTOP_VERSION: ${{ inputs.DESKTOP_VERSION }}
-      MM_SERVER_VERSION: ${{ matrix.server.version }}
+      ORLU_SERVER_VERSION: ${{ matrix.server.version }}
       TYPE: "CMT"
       tsio-config: ${{ format('{{"composite_identity":{0},"total_reports_expected":"{1}"}}', needs.calculate-commit-hash.outputs.TSIO_COMPOSITE_IDENTITY, needs.calculate-commit-hash.outputs.TSIO_TOTAL_REPORTS_EXPECTED) }}
 
@@ -301,7 +301,7 @@ jobs:
           TSIO_POLL_DELAY_MS: 5000
           COMMIT_STATUS_CONTEXT: e2e/compatibility-matrix-testing
           # Incoming webhook for the Desktop CMT/RC results channel (separate from
-          # PR MM_DESKTOP_E2E_WEBHOOK_URL and master MM_E2E_MASTER_HEALTH_WEBHOOK_URL).
+          # PR ORLU_DESKTOP_E2E_WEBHOOK_URL and master ORLU_E2E_MASTER_HEALTH_WEBHOOK_URL).
           # Optional — when unset, TSIO status still flips and channel notify is skipped.
           ORLU_CMT_WEBHOOK_URL: ${{ secrets.MM_E2E_RELEASE_WEBHOOK_URL }}
           # TSIO only sees test-case-level results — a job-level failure with no

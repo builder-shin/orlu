@@ -272,16 +272,16 @@ describe('BaseWindow', () => {
             expect(baseWindow.browserWindow.webContents.setWindowOpenHandler).toHaveBeenCalledWith(expect.any(Function));
         });
 
-        it('should open dev tools when MM_DEBUG_SETTINGS is set', () => {
-            const originalEnv = process.env.MM_DEBUG_SETTINGS;
-            process.env.MM_DEBUG_SETTINGS = 'true';
+        it('should open dev tools when ORLU_DEBUG_SETTINGS is set', () => {
+            const originalEnv = process.env.ORLU_DEBUG_SETTINGS;
+            process.env.ORLU_DEBUG_SETTINGS = 'true';
 
             const baseWindow = new BaseWindow({});
 
             expect(baseWindow).toBeDefined();
             expect(baseWindow.browserWindow.webContents.openDevTools).toHaveBeenCalledWith({mode: 'detach'});
 
-            process.env.MM_DEBUG_SETTINGS = originalEnv;
+            process.env.ORLU_DEBUG_SETTINGS = originalEnv;
         });
 
         it('should create context menu and reload it', () => {

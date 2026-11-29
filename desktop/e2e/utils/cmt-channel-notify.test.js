@@ -113,7 +113,7 @@ describe('cmt-channel-notify', () => {
             });
         });
 
-        // PR and master runs dispatch MM_SERVER_VERSION as a branch ref, not semver.
+        // PR and master runs dispatch ORLU_SERVER_VERSION as a branch ref, not semver.
         // These used to return null, which silently dropped the leg from the per-OS
         // rollup and left e2e/<os> reporting "E2E incomplete — no results for this OS".
         it('parses job names whose server version is a branch ref, not semver', () => {
@@ -208,34 +208,34 @@ describe('cmt-channel-notify', () => {
 
     describe('resolveWebhookUrl', () => {
         const env = {
-            MATTERMOST_CMT_WEBHOOK_URL: 'https://mm.example/hooks/cmt',
-            MATTERMOST_E2E_WEBHOOK_URL: 'https://mm.example/hooks/e2e',
-            MATTERMOST_MASTER_HEALTH_WEBHOOK_URL: 'https://mm.example/hooks/master-health',
-            MATTERMOST_WEBHOOK_URL: 'https://mm.example/hooks/fallback',
+            ORLU_CMT_WEBHOOK_URL: 'https://mm.example/hooks/cmt',
+            ORLU_E2E_WEBHOOK_URL: 'https://mm.example/hooks/e2e',
+            ORLU_MASTER_HEALTH_WEBHOOK_URL: 'https://mm.example/hooks/master-health',
+            ORLU_WEBHOOK_URL: 'https://mm.example/hooks/fallback',
         };
 
         it('sends CMT to the release webhook', () => {
-            assert.equal(resolveWebhookUrl('cmt-desktop', env), env.MATTERMOST_CMT_WEBHOOK_URL);
+            assert.equal(resolveWebhookUrl('cmt-desktop', env), env.ORLU_CMT_WEBHOOK_URL);
         });
 
         it('sends master runs to the master-health webhook', () => {
-            assert.equal(resolveWebhookUrl('desktop-master', env), env.MATTERMOST_MASTER_HEALTH_WEBHOOK_URL);
+            assert.equal(resolveWebhookUrl('desktop-master', env), env.ORLU_MASTER_HEALTH_WEBHOOK_URL);
         });
 
         it('sends PR runs to the E2E webhook', () => {
-            assert.equal(resolveWebhookUrl('desktop-pr', env), env.MATTERMOST_E2E_WEBHOOK_URL);
+            assert.equal(resolveWebhookUrl('desktop-pr', env), env.ORLU_E2E_WEBHOOK_URL);
         });
 
         it('does not fall back CMT to the E2E webhook when release secret is missing', () => {
             assert.equal(
-                resolveWebhookUrl('cmt-desktop', {MATTERMOST_E2E_WEBHOOK_URL: env.MATTERMOST_E2E_WEBHOOK_URL}),
+                resolveWebhookUrl('cmt-desktop', {ORLU_E2E_WEBHOOK_URL: env.ORLU_E2E_WEBHOOK_URL}),
                 '',
             );
         });
 
         it('does not use the shared webhook when a dedicated CMT secret is missing', () => {
             assert.equal(
-                resolveWebhookUrl('cmt-desktop', {MATTERMOST_WEBHOOK_URL: env.MATTERMOST_WEBHOOK_URL}),
+                resolveWebhookUrl('cmt-desktop', {ORLU_WEBHOOK_URL: env.ORLU_WEBHOOK_URL}),
                 '',
             );
         });
@@ -243,8 +243,8 @@ describe('cmt-channel-notify', () => {
         it('does not use the shared or PR webhook when master-health secret is missing', () => {
             assert.equal(
                 resolveWebhookUrl('desktop-master', {
-                    MATTERMOST_WEBHOOK_URL: env.MATTERMOST_WEBHOOK_URL,
-                    MATTERMOST_E2E_WEBHOOK_URL: env.MATTERMOST_E2E_WEBHOOK_URL,
+                    ORLU_WEBHOOK_URL: env.ORLU_WEBHOOK_URL,
+                    ORLU_E2E_WEBHOOK_URL: env.ORLU_E2E_WEBHOOK_URL,
                 }),
                 '',
             );
@@ -252,13 +252,13 @@ describe('cmt-channel-notify', () => {
 
         it('does not use the shared webhook when a dedicated E2E secret is missing for PR', () => {
             assert.equal(
-                resolveWebhookUrl('desktop-pr', {MATTERMOST_WEBHOOK_URL: env.MATTERMOST_WEBHOOK_URL}),
+                resolveWebhookUrl('desktop-pr', {ORLU_WEBHOOK_URL: env.ORLU_WEBHOOK_URL}),
                 '',
             );
         });
 
         it('still uses the shared webhook for unknown report names', () => {
-            assert.equal(resolveWebhookUrl('unknown-report', env), env.MATTERMOST_WEBHOOK_URL);
+            assert.equal(resolveWebhookUrl('unknown-report', env), env.ORLU_WEBHOOK_URL);
         });
     });
 

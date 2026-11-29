@@ -7,7 +7,7 @@ import {loginToOrlu} from '../../helpers/login';
 
 test.describe('copylink', () => {
     test.use({appConfig: demoOrluConfig});
-    test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+    test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
     test('MM-T1308 Check that external links dont open in the app', {tag: ['@P2', '@all']}, async ({electronApp, serverMap}) => {
         const firstServer = serverMap[demoOrluConfig.servers[0].name]?.[0]?.win;

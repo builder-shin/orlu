@@ -23,12 +23,12 @@ type ConfigPatch = {
 };
 
 async function main(): Promise<void> {
-    const baseUrl = (process.env.MM_TEST_SERVER_URL ?? '').replace(/\/$/, '');
-    const username = process.env.MM_TEST_USER_NAME;
-    const password = process.env.MM_TEST_PASSWORD;
+    const baseUrl = (process.env.ORLU_TEST_SERVER_URL ?? '').replace(/\/$/, '');
+    const username = process.env.ORLU_TEST_USER_NAME;
+    const password = process.env.ORLU_TEST_PASSWORD;
 
     if (!baseUrl || !username || !password) {
-        throw new Error('MM_TEST_SERVER_URL, MM_TEST_USER_NAME, and MM_TEST_PASSWORD are required');
+        throw new Error('ORLU_TEST_SERVER_URL, ORLU_TEST_USER_NAME, and ORLU_TEST_PASSWORD are required');
     }
 
     const token = await apiLogin(baseUrl, username, password);

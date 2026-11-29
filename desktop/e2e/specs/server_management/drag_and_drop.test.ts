@@ -16,8 +16,8 @@ import {closeOverlayWindowsIfOpen} from '../../helpers/overlayWindows';
 import {activateServerView} from '../../helpers/serverContext';
 import {buildServerMap} from '../../helpers/serverMap';
 
-if (!process.env.MM_TEST_SERVER_URL) {
-    test.skip(true, 'MM_TEST_SERVER_URL required');
+if (!process.env.ORLU_TEST_SERVER_URL) {
+    test.skip(true, 'ORLU_TEST_SERVER_URL required');
 }
 
 const config = {

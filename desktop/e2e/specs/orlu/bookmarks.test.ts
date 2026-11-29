@@ -51,7 +51,7 @@ test.describe('mattermost/bookmarks', () => {
     test.setTimeout(120_000);
 
     test.beforeEach(async ({electronApp, serverMap}) => {
-        if (!process.env.MM_TEST_SERVER_URL) {
+        if (!process.env.ORLU_TEST_SERVER_URL) {
             return;
         }
 
@@ -68,8 +68,8 @@ test.describe('mattermost/bookmarks', () => {
     test('MM-T5600 Bookmarks Bar option IS shown in the channel drop-down menu on Enterprise and Professional licensed servers',
         {tag: ['@P2', '@all']},
         async ({serverMap, electronApp}) => {
-            if (!process.env.MM_TEST_SERVER_URL) {
-                test.skip(true, 'MM_TEST_SERVER_URL required');
+            if (!process.env.ORLU_TEST_SERVER_URL) {
+                test.skip(true, 'ORLU_TEST_SERVER_URL required');
                 return;
             }
 
@@ -94,8 +94,8 @@ test.describe('mattermost/bookmarks', () => {
     test('MM-T5611 Open a bookmark URL/link (External and Internal links)',
         {tag: ['@P2', '@darwin', '@win32']},
         async ({electronApp, serverMap}) => {
-            if (!process.env.MM_TEST_SERVER_URL) {
-                test.skip(true, 'MM_TEST_SERVER_URL required');
+            if (!process.env.ORLU_TEST_SERVER_URL) {
+                test.skip(true, 'ORLU_TEST_SERVER_URL required');
                 return;
             }
 

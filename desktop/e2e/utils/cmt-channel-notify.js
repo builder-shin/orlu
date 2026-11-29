@@ -75,7 +75,7 @@ function parseCmtJobName(jobName) {
         };
     }
 
-    // e2e-on-{runner}-{MM_SERVER_VERSION}. MM_SERVER_VERSION is NOT always semver:
+    // e2e-on-{runner}-{ORLU_SERVER_VERSION}. ORLU_SERVER_VERSION is NOT always semver:
     // CMT and release runs pass 11.9.0 / 11.9.0-rc.3, while PR and master runs pass a
     // branch ref such as `master` or `release-11.9`. Anchoring on the version shape
     // therefore drops PR/master legs entirely, which is how `e2e/<os>` came to report
@@ -110,13 +110,13 @@ function parseCmtJobName(jobName) {
 
 /**
  * Webhook routing (fail closed for named report groups):
- *   cmt-desktop      → MATTERMOST_CMT_WEBHOOK_URL only (MM_E2E_RELEASE_WEBHOOK_URL)
- *   desktop-master   → MATTERMOST_MASTER_HEALTH_WEBHOOK_URL only (MM_E2E_MASTER_HEALTH_WEBHOOK_URL)
- *   desktop-pr       → MATTERMOST_E2E_WEBHOOK_URL only (MM_DESKTOP_E2E_WEBHOOK_URL)
+ *   cmt-desktop      → ORLU_CMT_WEBHOOK_URL only (ORLU_E2E_RELEASE_WEBHOOK_URL)
+ *   desktop-master   → ORLU_MASTER_HEALTH_WEBHOOK_URL only (ORLU_E2E_MASTER_HEALTH_WEBHOOK_URL)
+ *   desktop-pr       → ORLU_E2E_WEBHOOK_URL only (ORLU_DESKTOP_E2E_WEBHOOK_URL)
  *
- * Named groups never fall back to MATTERMOST_WEBHOOK_URL (avoids posting
+ * Named groups never fall back to ORLU_WEBHOOK_URL (avoids posting
  * CMT/PR/master to the wrong channel when a dedicated secret is missing).
- * Unknown names still use MATTERMOST_WEBHOOK_URL as a generic fallback.
+ * Unknown names still use ORLU_WEBHOOK_URL as a generic fallback.
  *
  * @param {string} reportName - compositeIdentity.name
  * @param {NodeJS.ProcessEnv} [env]
@@ -124,15 +124,15 @@ function parseCmtJobName(jobName) {
  */
 function resolveWebhookUrl(reportName, env = process.env) {
     if (reportName === 'cmt-desktop') {
-        return env.MATTERMOST_CMT_WEBHOOK_URL || '';
+        return env.ORLU_CMT_WEBHOOK_URL || '';
     }
     if (reportName === 'desktop-master') {
-        return env.MATTERMOST_MASTER_HEALTH_WEBHOOK_URL || '';
+        return env.ORLU_MASTER_HEALTH_WEBHOOK_URL || '';
     }
     if (reportName === 'desktop-pr') {
-        return env.MATTERMOST_E2E_WEBHOOK_URL || '';
+        return env.ORLU_E2E_WEBHOOK_URL || '';
     }
-    return env.MATTERMOST_WEBHOOK_URL || '';
+    return env.ORLU_WEBHOOK_URL || '';
 }
 
 /**

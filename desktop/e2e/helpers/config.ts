@@ -37,7 +37,7 @@ export const electronBinaryPath = (() => {
 // Electron is launched with this directory as args[0]
 export const appDir = path.join(sourceRootDir, 'e2e/dist');
 
-export const mattermostURL = process.env.MM_TEST_SERVER_URL ?? 'http://localhost:8065/';
+export const mattermostURL = process.env.ORLU_TEST_SERVER_URL ?? 'http://localhost:8065/';
 
 export const exampleURL = 'https://example.com/';
 
@@ -101,7 +101,7 @@ export const demoConfig: AppConfig = {
     ],
 };
 
-// Single Mattermost server (requires MM_TEST_SERVER_URL)
+// Single Mattermost server (requires ORLU_TEST_SERVER_URL)
 export const demoOrluConfig: AppConfig = {
     ...baseConfig,
     servers: [

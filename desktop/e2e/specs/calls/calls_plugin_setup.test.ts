@@ -18,8 +18,8 @@ test.describe('calls/plugin_setup', () => {
 
     // Suite-level, so the electronApp fixture is never built on an unconfigured run.
     test.skip(
-        !process.env.MM_TEST_SERVER_URL || !process.env.MM_TEST_USER_NAME || !process.env.MM_TEST_PASSWORD,
-        'MM_TEST_SERVER_URL, MM_TEST_USER_NAME and MM_TEST_PASSWORD required',
+        !process.env.ORLU_TEST_SERVER_URL || !process.env.ORLU_TEST_USER_NAME || !process.env.ORLU_TEST_PASSWORD,
+        'ORLU_TEST_SERVER_URL, ORLU_TEST_USER_NAME and ORLU_TEST_PASSWORD required',
     );
 
     test.beforeAll(async ({}, testInfo: TestInfo) => {
@@ -30,11 +30,11 @@ test.describe('calls/plugin_setup', () => {
         {tag: ['@P1', '@all']},
         async () => {
             // Non-null: guaranteed by the suite-level skip above.
-            const serverUrl = process.env.MM_TEST_SERVER_URL!;
+            const serverUrl = process.env.ORLU_TEST_SERVER_URL!;
             const token = await apiLogin(
                 serverUrl,
-                process.env.MM_TEST_USER_NAME!,
-                process.env.MM_TEST_PASSWORD!,
+                process.env.ORLU_TEST_USER_NAME!,
+                process.env.ORLU_TEST_PASSWORD!,
             );
 
             expect(

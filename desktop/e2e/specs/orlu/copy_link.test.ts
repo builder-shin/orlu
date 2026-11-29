@@ -9,7 +9,7 @@ import {prepareOrluServerView} from '../../helpers/prepareServerView';
 
 test.describe('copylink', () => {
     test.use({appConfig: demoOrluConfig});
-    test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+    test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
     test('MM-T125 Copy Link can be used from channel LHS', {tag: ['@P2', '@darwin', '@win32']}, async ({electronApp, serverMap}) => {
         const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];

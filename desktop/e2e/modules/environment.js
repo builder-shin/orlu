@@ -31,7 +31,7 @@ const boundsInfoPath = path.join(userDataDir, 'bounds-info.json');
 const appUpdatePath = path.join(userDataDir, 'app-update.yml');
 const certificateStorePath = path.join(userDataDir, 'certificate.json');
 const exampleURL = 'https://example.com/';
-const mattermostURL = process.env.MM_TEST_SERVER_URL || 'http://localhost:8065/';
+const mattermostURL = process.env.ORLU_TEST_SERVER_URL || 'http://localhost:8065/';
 
 const exampleServer = {
     name: 'example',
@@ -560,7 +560,7 @@ module.exports = {
             const windows = app.windows().filter((win) => {
                 try {
                     const url = win.url();
-                    return url && !url.includes('mattermost-desktop://');
+                    return url && !url.includes('orlu-desktop://');
                 } catch (e) {
                     // Window might be closed or not ready
                     return false;
@@ -645,8 +645,8 @@ module.exports = {
             await window.waitForSelector('#input_password-input', {timeout: selectorTimeout});
             await window.waitForSelector('#saveSetting', {timeout: selectorTimeout});
 
-            await window.type('#input_loginId', process.env.MM_TEST_USER_NAME);
-            await window.type('#input_password-input', process.env.MM_TEST_PASSWORD);
+            await window.type('#input_loginId', process.env.ORLU_TEST_USER_NAME);
+            await window.type('#input_password-input', process.env.ORLU_TEST_PASSWORD);
             await window.click('#saveSetting');
 
             // Wait for login to complete

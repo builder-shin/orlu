@@ -162,7 +162,7 @@ describe('main/sessionAttributes/sessionAttributesManager', () => {
         expect(mockCollector.getClientIPAddress).not.toHaveBeenCalled();
     });
 
-    it('returns undefined without MMAUTHTOKEN cookie', () => {
+    it('returns undefined without ORLUAUTHTOKEN cookie', () => {
         const result = manager.getHeaderForRequest(apiURL, {});
         expect(result).toBeUndefined();
     });

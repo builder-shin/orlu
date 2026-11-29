@@ -82,7 +82,7 @@ async function getSelectedText(server: ServerView) {
 
 test.describe('edit_menu', () => {
     test.describe.configure({mode: 'serial'});
-    test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+    test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
     test.beforeAll(async () => {
         userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'mm-edit-menu-e2e-'));

@@ -113,7 +113,7 @@ test.describe('permissions/trust_protocols', () => {
             'MM-T2925 posted markdown converts default protocols to links',
             {tag: ['@P2', '@all']},
             async ({serverMap}) => {
-                test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+                test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
                 const serverWin = serverMap[demoOrluConfig.servers[0].name][0].win;
                 await loginToOrlu(serverWin);

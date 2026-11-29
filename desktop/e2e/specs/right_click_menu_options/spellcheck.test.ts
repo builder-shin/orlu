@@ -27,7 +27,7 @@ test.describe('right_click_menu_options/spellcheck', () => {
         'MM-T829 Desktop App shows spell check options when you right click',
         {tag: ['@P2', '@all']},
         async ({electronApp, serverMap}) => {
-            test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+            test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
             const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             expect(serverEntry, 'Server view must exist').toBeTruthy();
@@ -64,7 +64,7 @@ test.describe('right_click_menu_options/spellcheck', () => {
         'MM-T1320 Use spell-check suggestion',
         {tag: ['@P2', '@all']},
         async ({electronApp, serverMap}) => {
-            test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+            test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
             const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             expect(serverEntry, 'Server view must exist').toBeTruthy();

@@ -13,14 +13,14 @@ on:
       DESKTOP_VERSION:
         type: string
         required: true
-      MM_SERVER_VERSION:
+      ORLU_SERVER_VERSION:
         type: string
         required: true
-      MM_TEST_USER_NAME:
+      ORLU_TEST_USER_NAME:
         type: string
         required: false
         default: ""
-      MM_TEST_PASSWORD:
+      ORLU_TEST_PASSWORD:
         type: string
         required: false
         default: ""
@@ -52,8 +52,8 @@ jobs:
     env:
       BRANCH: ${{ github.ref_name }}
       BUILD_TAG: ${{ github.sha }}
-      MM_TEST_USER_NAME: ${{ inputs.MM_TEST_USER_NAME || secrets.MM_DESKTOP_E2E_USER_NAME }}
-      MM_TEST_PASSWORD: ${{ inputs.MM_TEST_PASSWORD || secrets.MM_DESKTOP_E2E_USER_CREDENTIALS }}
+      ORLU_TEST_USER_NAME: ${{ inputs.ORLU_TEST_USER_NAME || secrets.MM_DESKTOP_E2E_USER_NAME }}
+      ORLU_TEST_PASSWORD: ${{ inputs.ORLU_TEST_PASSWORD || secrets.MM_DESKTOP_E2E_USER_CREDENTIALS }}
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
       NODE_ENV: "test"
       DEBUG_E2E: "true"
@@ -72,7 +72,7 @@ jobs:
             echo "Error: No server URL found in instance_details for runner OS: ${RUNNER_OS}" >&2
             exit 1
           fi
-          echo "MM_TEST_SERVER_URL=${URL}" >> $GITHUB_ENV
+          echo "ORLU_TEST_SERVER_URL=${URL}" >> $GITHUB_ENV
 
       - name: e2e/checkout-repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -105,7 +105,7 @@ jobs:
           echo "PLAYWRIGHT_EXIT_CODE=$?" >> $GITHUB_ENV
           npm run send-report || true
         env:
-          SERVER_VERSION: ${{ inputs.MM_SERVER_VERSION }}
+          SERVER_VERSION: ${{ inputs.ORLU_SERVER_VERSION }}
           DESKTOP_VERSION: ${{ inputs.DESKTOP_VERSION }}
 
       - name: e2e/write-tsio-failure-stub

@@ -58,19 +58,19 @@ const WLAN_INTERFACE_STATE_CONNECTED = 1;
 const WLAN_INTF_OPCODE_CURRENT_CONNECTION = 7;
 const WLAN_INTERFACE_INFO_LIST_HEADER_SIZE = 8;
 
-const socketAddress = koffi.struct('MM_SOCKET_ADDRESS', {
+const socketAddress = koffi.struct('ORLU_SOCKET_ADDRESS', {
     lpSockaddr: 'void *',
     sockaddrLength: 'int',
 });
 
-const ipAdapterUnicastAddress = koffi.struct('MM_IP_ADAPTER_UNICAST_ADDRESS', {
+const ipAdapterUnicastAddress = koffi.struct('ORLU_IP_ADAPTER_UNICAST_ADDRESS', {
     length: 'uint32',
     flags: 'uint32',
     next: 'void *',
     address: socketAddress,
 });
 
-const ipAdapterAddresses = koffi.struct('MM_IP_ADAPTER_ADDRESSES', {
+const ipAdapterAddresses = koffi.struct('ORLU_IP_ADAPTER_ADDRESSES', {
     length: 'uint32',
     ifIndex: 'uint32',
     next: 'void *',
@@ -90,20 +90,20 @@ const ipAdapterAddresses = koffi.struct('MM_IP_ADAPTER_ADDRESSES', {
     operStatus: 'uint32',
 });
 
-const sockaddrIn = koffi.struct('MM_SOCKADDR_IN', {
+const sockaddrIn = koffi.struct('ORLU_SOCKADDR_IN', {
     family: 'uint16',
     port: 'uint16',
     addr: koffi.array('uint8', 4),
 });
 
-const sockaddrIn6 = koffi.struct('MM_SOCKADDR_IN6', {
+const sockaddrIn6 = koffi.struct('ORLU_SOCKADDR_IN6', {
     family: 'uint16',
     port: 'uint16',
     flowinfo: 'uint32',
     addr: koffi.array('uint8', 16),
 });
 
-koffi.struct('MM_GUID', {
+koffi.struct('ORLU_GUID', {
     data1: 'uint32',
     data2: 'uint16',
     data3: 'uint16',
@@ -111,25 +111,25 @@ koffi.struct('MM_GUID', {
 });
 
 // Full interface entry; only the connection state and GUID are used.
-const wlanInterfaceInfo = koffi.struct('MM_WLAN_INTERFACE_INFO', {
-    interfaceGuid: 'MM_GUID',
+const wlanInterfaceInfo = koffi.struct('ORLU_WLAN_INTERFACE_INFO', {
+    interfaceGuid: 'ORLU_GUID',
     strInterfaceDescription: koffi.array('uint16', 256),
     isState: 'int',
 });
 
 // List header only; entries are decoded individually by offset.
-const wlanInterfaceInfoList = koffi.struct('MM_WLAN_INTERFACE_INFO_LIST', {
+const wlanInterfaceInfoList = koffi.struct('ORLU_WLAN_INTERFACE_INFO_LIST', {
     numberOfItems: 'uint32',
     index: 'uint32',
 });
 
-const dot11Ssid = koffi.struct('MM_DOT11_SSID', {
+const dot11Ssid = koffi.struct('ORLU_DOT11_SSID', {
     length: 'uint32',
     value: koffi.array('uint8', 32),
 });
 
 // Truncated after dot11Ssid; the trailing fields are not needed.
-const wlanConnectionAttributes = koffi.struct('MM_WLAN_CONNECTION_ATTRIBUTES', {
+const wlanConnectionAttributes = koffi.struct('ORLU_WLAN_CONNECTION_ATTRIBUTES', {
     isState: 'int',
     wlanConnectionMode: 'int',
     strProfileName: koffi.array('uint16', 256),
@@ -177,7 +177,7 @@ export class WindowsSessionAttributeCollector extends SessionAttributeCollector 
             wlanOpenHandle: wlanapi.func('uint32 WlanOpenHandle(uint32 dwClientVersion, void *pReserved, _Out_ uint32 *pdwNegotiatedVersion, _Out_ void **phClientHandle)'),
             wlanCloseHandle: wlanapi.func('uint32 WlanCloseHandle(void *hClientHandle, void *pReserved)'),
             wlanEnumInterfaces: wlanapi.func('uint32 WlanEnumInterfaces(void *hClientHandle, void *pReserved, _Out_ void **ppInterfaceList)'),
-            wlanQueryInterface: wlanapi.func('uint32 WlanQueryInterface(void *hClientHandle, MM_GUID *pInterfaceGuid, int OpCode, void *pReserved, _Out_ uint32 *pdwDataSize, _Out_ void **ppData, void *pWlanOpcodeValueType)'),
+            wlanQueryInterface: wlanapi.func('uint32 WlanQueryInterface(void *hClientHandle, ORLU_GUID *pInterfaceGuid, int OpCode, void *pReserved, _Out_ uint32 *pdwDataSize, _Out_ void **ppData, void *pWlanOpcodeValueType)'),
             wlanFreeMemory: wlanapi.func('void WlanFreeMemory(void *pMemory)'),
         };
     }

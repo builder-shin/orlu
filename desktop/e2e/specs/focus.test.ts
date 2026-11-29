@@ -19,7 +19,7 @@ const config = {
         ...demoOrluConfig.servers,
         {
             name: 'community',
-            url: process.env.MM_TEST_SERVER_URL ?? 'http://localhost:8065',
+            url: process.env.ORLU_TEST_SERVER_URL ?? 'http://localhost:8065',
             order: 0,
         },
     ],
@@ -116,7 +116,7 @@ test.describe('focus', () => {
     let secondServer: ServerWin;
     let userDataDir: string;
 
-    test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+    test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
 
     test.beforeAll(async () => {
         userDataDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'mm-focus-e2e-'));

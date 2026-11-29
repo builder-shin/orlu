@@ -121,7 +121,7 @@ Read: e2e/helpers/serverMap.ts
 Read: e2e/helpers/appReadiness.ts
 
 # 2. Run just the failing file
-env MM_TEST_SERVER_URL=http://localhost:8065 MM_TEST_USER_NAME=sysadmin MM_TEST_PASSWORD=Sys@dmin-sample1 \
+env ORLU_TEST_SERVER_URL=http://localhost:8065 ORLU_TEST_USER_NAME=sysadmin ORLU_TEST_PASSWORD=Sys@dmin-sample1 \
   npx playwright test specs/server_management/tab_management.test.ts --reporter=list --workers=1
 
 # 3. Failure: "buildServerMap timed out" — server views never registered
@@ -138,7 +138,7 @@ env MM_TEST_SERVER_URL=http://localhost:8065 MM_TEST_USER_NAME=sysadmin MM_TEST_
 Prefer these commands:
 
 - Single file:
-  - `env MM_TEST_SERVER_URL=http://localhost:8065 MM_TEST_USER_NAME=sysadmin MM_TEST_PASSWORD=Sys@dmin-sample1 npx playwright test <spec> --reporter=list --workers=1`
+  - `env ORLU_TEST_SERVER_URL=http://localhost:8065 ORLU_TEST_USER_NAME=sysadmin ORLU_TEST_PASSWORD=Sys@dmin-sample1 npx playwright test <spec> --reporter=list --workers=1`
 - CI-shaped local run:
   - `CI=1 npx playwright test <spec> --workers=1`
 - List tests:
@@ -152,9 +152,9 @@ If a failed run leaves Electron behind:
 
 Many server-backed specs require:
 
-- `MM_TEST_SERVER_URL`
-- `MM_TEST_USER_NAME`
-- `MM_TEST_PASSWORD`
+- `ORLU_TEST_SERVER_URL`
+- `ORLU_TEST_USER_NAME`
+- `ORLU_TEST_PASSWORD`
 
 Do not remove skips or platform guards unless the test can actually run in the current environment.
 
@@ -248,7 +248,7 @@ The exception is tests that genuinely need custom launch parameters (e.g., `MM-T
 
 Use it for:
 - `electronApp` — launched with correct args, unique `userDataDir`, auto-torn-down
-- `mainWindow` — the internal `BrowserWindow` (`mattermost-desktop://renderer/index.html`)
+- `mainWindow` — the internal `BrowserWindow` (`orlu-desktop://renderer/index.html`)
 - `serverMap` — map of `serverName → [{win, webContentsId}]` for external server views
 - `appConfig` — override with `test.use({ appConfig: myConfig })` before the suite
 
@@ -346,7 +346,7 @@ When reporting work:
 
 Good example:
 
-- `env MM_TEST_SERVER_URL=http://localhost:8065 MM_TEST_USER_NAME=sysadmin MM_TEST_PASSWORD=Sys@dmin-sample1 npx playwright test menu_bar/view_menu.test.ts --reporter=list --workers=1`
+- `env ORLU_TEST_SERVER_URL=http://localhost:8065 ORLU_TEST_USER_NAME=sysadmin ORLU_TEST_PASSWORD=Sys@dmin-sample1 npx playwright test menu_bar/view_menu.test.ts --reporter=list --workers=1`
 - Result: `9 passed`
 - Root cause: server view discovery assumed Playwright pages, but the app now uses embedded `WebContentsView`s. `app.windows()` returned only the main `BrowserWindow`, so all `serverMap` entries were missing.
 - Fix: rewrote `buildServerMap` to read from `global.__e2eTestRefs.ViewManager` and `WebContentsManager` in the main process context, then wrapped the `webContentsId` in a `ServerView` helper to expose a `Page`-compatible interface.

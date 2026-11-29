@@ -25,7 +25,7 @@ export class DeveloperMode extends EventEmitter {
         // eslint-disable-next-line no-undef
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
-        return process.env.MM_DESKTOP_DEVELOPER_MODE === 'true' || isDev || __IS_NIGHTLY_BUILD__;
+        return process.env.ORLU_DESKTOP_DEVELOPER_MODE === 'true' || isDev || __IS_NIGHTLY_BUILD__;
     };
 
     toggle = (setting: keyof DeveloperSettings) => {

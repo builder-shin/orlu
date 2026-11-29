@@ -21,7 +21,7 @@ test.describe('right_click_menu_options/context_menu', () => {
     test.setTimeout(120_000);
 
     test.beforeAll(() => {
-        test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
+        test.skip(!process.env.ORLU_TEST_SERVER_URL, 'ORLU_TEST_SERVER_URL required');
     });
 
     let serverEntry: ServerEntry | undefined;
@@ -35,7 +35,7 @@ test.describe('right_click_menu_options/context_menu', () => {
     // serverMap is test-scoped; Playwright forbids it in beforeAll, so shared
     // login runs in beforeEach (cheap once the session cookie is established).
     test.beforeEach(async ({electronApp, serverMap}) => {
-        if (!process.env.MM_TEST_SERVER_URL) {
+        if (!process.env.ORLU_TEST_SERVER_URL) {
             return;
         }
 

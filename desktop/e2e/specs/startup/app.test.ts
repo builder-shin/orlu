@@ -26,7 +26,7 @@ test.describe('startup/app', () => {
             const firstApp = await electron.launch({
                 executablePath: electronBinaryPath,
                 args: [appDir, `--user-data-dir=${userDataDir}`, '--no-sandbox', '--disable-gpu'],
-                env: {...process.env, NODE_ENV: 'test', MM_E2E_USE_SINGLE_INSTANCE_LOCK: 'true'},
+                env: {...process.env, NODE_ENV: 'test', ORLU_E2E_USE_SINGLE_INSTANCE_LOCK: 'true'},
                 timeout: 60_000,
             });
 
@@ -40,7 +40,7 @@ test.describe('startup/app', () => {
                     secondApp = await electron.launch({
                         executablePath: electronBinaryPath,
                         args: [appDir, `--user-data-dir=${userDataDir}`, '--no-sandbox', '--disable-gpu'],
-                        env: {...process.env, NODE_ENV: 'test', MM_E2E_USE_SINGLE_INSTANCE_LOCK: 'true'},
+                        env: {...process.env, NODE_ENV: 'test', ORLU_E2E_USE_SINGLE_INSTANCE_LOCK: 'true'},
                         timeout: 5_000, // short — second instance should exit immediately
                     });
                     secondLaunchSucceeded = true;

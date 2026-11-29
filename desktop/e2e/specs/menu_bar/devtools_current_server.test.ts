@@ -25,8 +25,8 @@ test.describe('menu_bar/devtools_current_server', () => {
     test('MM-T821 Toggle Developer Tools for Current Server in the Menu Bar',
         {tag: ['@P2', '@all']},
         async ({electronApp, serverMap}) => {
-            if (!process.env.MM_TEST_SERVER_URL) {
-                test.skip(true, 'MM_TEST_SERVER_URL required');
+            if (!process.env.ORLU_TEST_SERVER_URL) {
+                test.skip(true, 'ORLU_TEST_SERVER_URL required');
             }
 
             const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];

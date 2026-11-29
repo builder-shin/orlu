@@ -52,7 +52,7 @@ test.describe('windows_and_linux_only/startup_after_reboot', () => {
 
                 await settingsWindow.close().catch(() => {});
 
-                if (process.env.MM_TEST_SERVER_URL) {
+                if (process.env.ORLU_TEST_SERVER_URL) {
                     const serverMap = await buildServerMap(firstApp);
                     const serverWin = serverMap.example?.[0]?.win;
                     expect(serverWin).toBeDefined();
@@ -86,7 +86,7 @@ test.describe('windows_and_linux_only/startup_after_reboot', () => {
                 });
                 expect(hasBlankMainWindow, 'Main window must not remain a white-screen-sized shell').toBe(false);
 
-                if (process.env.MM_TEST_SERVER_URL) {
+                if (process.env.ORLU_TEST_SERVER_URL) {
                     const serverMap = await buildServerMap(relaunchedApp);
                     const serverWin = serverMap.example?.[0]?.win;
                     expect(serverWin).toBeDefined();

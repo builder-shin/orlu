@@ -16,8 +16,8 @@ test.describe('notification_trigger/desktop_notification_delivery', () => {
     test('MM-T1661 Desktop notifications',
         {tag: ['@P2', '@all']},
         async ({electronApp, serverMap}) => {
-            if (!process.env.MM_TEST_SERVER_URL) {
-                test.skip(true, 'MM_TEST_SERVER_URL required');
+            if (!process.env.ORLU_TEST_SERVER_URL) {
+                test.skip(true, 'ORLU_TEST_SERVER_URL required');
                 return;
             }
 

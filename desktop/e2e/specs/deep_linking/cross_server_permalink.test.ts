@@ -252,8 +252,8 @@ test.describe('deep_linking/cross_server_permalink', () => {
         'MM-T1430 cross-server permalink switches server tabs in-app',
         {tag: ['@P2', '@all']},
         async ({electronApp}) => {
-            if (!process.env.MM_TEST_SERVER_URL) {
-                test.skip(true, 'MM_TEST_SERVER_URL required');
+            if (!process.env.ORLU_TEST_SERVER_URL) {
+                test.skip(true, 'ORLU_TEST_SERVER_URL required');
                 return;
             }
 

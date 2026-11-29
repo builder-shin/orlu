@@ -13,8 +13,8 @@ test(
     'MM-T6127 deep link navigates to correct server while app is running',
     {tag: ['@P1', '@darwin', '@win32']},
     async ({electronApp, serverMap}) => {
-        if (!process.env.MM_TEST_SERVER_URL) {
-            test.skip(true, 'MM_TEST_SERVER_URL required');
+        if (!process.env.ORLU_TEST_SERVER_URL) {
+            test.skip(true, 'ORLU_TEST_SERVER_URL required');
             return;
         }
 
@@ -52,8 +52,8 @@ test.describe('deep link server URL without trailing slash', () => {
         'MM-T6128 deep link navigates when configured server URL has no trailing slash',
         {tag: ['@P1', '@darwin', '@win32']},
         async ({electronApp, serverMap}) => {
-            if (!process.env.MM_TEST_SERVER_URL) {
-                test.skip(true, 'MM_TEST_SERVER_URL required');
+            if (!process.env.ORLU_TEST_SERVER_URL) {
+                test.skip(true, 'ORLU_TEST_SERVER_URL required');
                 return;
             }
 
