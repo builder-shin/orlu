@@ -7,7 +7,6 @@ import Joi from 'joi';
 
 import type {PopoutViewProps} from '@mattermost/desktop-api';
 
-import CallsWidgetWindow from 'app/callsWidgetWindow';
 import MainWindow from 'app/mainWindow/mainWindow';
 import MenuManager from 'app/menus';
 import {createSetNativeTitleBar} from 'app/popoutMenu';
@@ -414,8 +413,7 @@ export class PopoutManager {
     };
 
     private getSenderView = (event: IpcMainEvent | IpcMainInvokeEvent) => {
-        const callsViewId = CallsWidgetWindow.isCallsWidget(event.sender.id) && CallsWidgetWindow.mainViewId;
-        return callsViewId ? WebContentsManager.getView(callsViewId) : WebContentsManager.getViewByWebContentsId(event.sender.id);
+        return WebContentsManager.getViewByWebContentsId(event.sender.id);
     };
 
     private handleWindowClose = (event: IpcMainEvent) => {

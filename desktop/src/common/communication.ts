@@ -109,22 +109,6 @@ export const PING_DOMAIN = 'ping-domain';
 export const GET_LANGUAGE_INFORMATION = 'get-language-information';
 export const GET_AVAILABLE_LANGUAGES = 'get-available-languages';
 
-// Calls
-export const GET_DESKTOP_SOURCES = 'get-desktop-sources';
-export const DESKTOP_SOURCES_MODAL_REQUEST = 'desktop-sources-modal-request';
-export const CALLS_JOIN_CALL = 'calls-join-call';
-export const CALLS_LEAVE_CALL = 'calls-leave-call';
-export const CALLS_WIDGET_RESIZE = 'calls-widget-resize';
-export const CALLS_WIDGET_SHARE_SCREEN = 'calls-widget-share-screen';
-export const CALLS_LINK_CLICK = 'calls-link-click';
-export const CALLS_JOINED_CALL = 'calls-joined-call';
-export const CALLS_POPOUT_FOCUS = 'calls-popout-focus';
-export const CALLS_ERROR = 'calls-error';
-export const CALLS_JOIN_REQUEST = 'calls-join-request';
-export const CALLS_WIDGET_OPEN_THREAD = 'calls-widget-open-thread';
-export const CALLS_WIDGET_OPEN_STOP_RECORDING_MODAL = 'calls-widget-open-stop-recording-modal';
-export const CALLS_WIDGET_OPEN_USER_SETTINGS = 'calls-widget-open-user-settings';
-
 export const REQUEST_CLEAR_DOWNLOADS_DROPDOWN = 'request-clear-downloads-dropdown';
 export const CLOSE_DOWNLOADS_DROPDOWN = 'close-downloads-dropdown';
 export const OPEN_DOWNLOADS_DROPDOWN = 'open-downloads-dropdown';

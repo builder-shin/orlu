@@ -81,8 +81,6 @@ describe('main/server/serverInfo', () => {
                     success(JSON.stringify({FeatureFlagSessionAttributes: 'false'}));
                 } else if (url.toString() === 'http://someurl.com/api/v4/users/sessions/attributes/manifest') {
                     success(JSON.stringify([{name: 'test', type: 'string', ttl_seconds: 30, grace_period_seconds: 60, platforms: ['desktop']}]));
-                } else if (url.toString() === 'http://someurl.com/api/v4/plugins/webapp') {
-                    success(JSON.stringify([]));
                 } else if (url.toString() === 'http://someurl.com/api/v4/license/client?format=old') {
                     success(JSON.stringify({SkuShortName: 'professional'}));
                 } else {
@@ -100,8 +98,6 @@ describe('main/server/serverInfo', () => {
                     success(JSON.stringify({FeatureFlagSessionAttributes: 'true'}));
                 } else if (url.toString() === 'http://someurl.com/api/v4/users/sessions/attributes/manifest') {
                     success(JSON.stringify(manifest));
-                } else if (url.toString() === 'http://someurl.com/api/v4/plugins/webapp') {
-                    success(JSON.stringify([]));
                 } else if (url.toString() === 'http://someurl.com/api/v4/license/client?format=old') {
                     success(JSON.stringify({SkuShortName: 'professional'}));
                 } else {

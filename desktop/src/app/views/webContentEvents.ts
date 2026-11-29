@@ -9,24 +9,19 @@ import type {
 } from 'electron';
 import {BrowserWindow} from 'electron';
 
-import CallsWidgetWindow from 'app/callsWidgetWindow';
 import MainWindow from 'app/mainWindow/mainWindow';
 import NavigationManager from 'app/navigationManager';
-import PluginsPopUpsManager from 'app/views/pluginsPopUps';
 import WebContentsManager from 'app/views/webContentsManager';
 import Config from 'common/config';
 import {Logger} from 'common/log';
 import ServerManager from 'common/servers/serverManager';
 import {
     isAdminUrl,
-    isCallsPopOutURL,
-    isChannelExportUrl,
     isHelpUrl,
     isImageProxyUrl,
     isInternalURL,
     isLoginUrl,
     isManagedResource,
-    isPluginUrl,
     isPublicFilesUrl,
     isTeamUrl,
     parseURL,
@@ -35,7 +30,7 @@ import ViewManager from 'common/views/viewManager';
 import ContextMenu from 'main/contextMenu';
 import allowProtocolDialog from 'main/security/allowProtocolDialog';
 import LocalNetworkAccessManager from 'main/security/localNetworkAccess';
-import {composeUserAgent, openExternalSafely} from 'main/utils';
+import {openExternalSafely} from 'main/utils';
 
 import {generateHandleConsoleMessage, generateWillFrameNavigate, isCustomProtocol, isOrluProtocol, showInvalidLinkModal} from './webContentEventsCommon';
 
@@ -74,10 +69,6 @@ export class WebContentsEventManager {
             return this.popupWindow.serverURL;
         }
 
-        if (CallsWidgetWindow.isCallsWidget(webContentsId)) {
-            return CallsWidgetWindow.getViewURL();
-        }
-
         const view = WebContentsManager.getViewByWebContentsId(webContentsId);
         if (!view) {
             return undefined;
@@ -107,16 +98,7 @@ export class WebContentsEventManager {
                 return;
             }
 
-            if (serverURL && isChannelExportUrl(serverURL, parsedURL)) {
-                return;
-            }
-
             if (parsedURL.protocol === 'mailto:') {
-                return;
-            }
-
-            const callID = CallsWidgetWindow.callID;
-            if (serverURL && callID && isCallsPopOutURL(serverURL, parsedURL, callID)) {
                 return;
             }
 
@@ -152,11 +134,6 @@ export class WebContentsEventManager {
             // Dev tools case
             if (parsedURL.protocol === 'devtools:') {
                 return {action: 'allow'};
-            }
-
-            // Allow plugins to open blank popup windows.
-            if (parsedURL.toString() === 'about:blank') {
-                return PluginsPopUpsManager.handleNewWindow(webContentsId, details);
             }
 
             // Check for orlu protocol - handle internally
@@ -215,7 +192,7 @@ export class WebContentsEventManager {
             }
 
             // TODO: move popups to its own and have more than one.
-            if (isPluginUrl(serverURL, parsedURL) || isManagedResource(serverURL, parsedURL)) {
+            if (isManagedResource(serverURL, parsedURL)) {
                 let popup: BrowserWindow;
                 if (this.popupWindow) {
                     this.popupWindow.win.once('ready-to-show', () => {
@@ -245,7 +222,7 @@ export class WebContentsEventManager {
                             return;
                         }
 
-                        if (isInternalURL(serverURL, parsedURL) && !isPluginUrl(serverURL, parsedURL) && !isManagedResource(serverURL, parsedURL)) {
+                        if (isInternalURL(serverURL, parsedURL) && !isManagedResource(serverURL, parsedURL)) {
                             event.preventDefault();
                         }
                     });
@@ -267,15 +244,7 @@ export class WebContentsEventManager {
 
                 popup.once('ready-to-show', () => popup.show());
 
-                if (isManagedResource(serverURL, parsedURL)) {
-                    popup.loadURL(serializedURL);
-                } else {
-                    // currently changing the userAgent for popup windows to allow plugins to go through google's oAuth
-                    // should be removed once a proper oAuth2 implementation is setup.
-                    popup.loadURL(serializedURL, {
-                        userAgent: composeUserAgent(),
-                    });
-                }
+                popup.loadURL(serializedURL);
 
                 return {action: 'deny'};
             }
@@ -327,10 +296,6 @@ export class WebContentsEventManager {
         const spellcheck = Config.useSpellChecker;
         const newWindow = this.generateNewWindowListener(contents.id, spellcheck);
         contents.setWindowOpenHandler(newWindow);
-
-        // Defer handling of new popup windows to PluginsPopUpsManager. These still need to be
-        // previously allowed from generateNewWindowListener through PluginsPopUpsManager.handleNewWindow.
-        contents.on('did-create-window', PluginsPopUpsManager.generateHandleCreateWindow(contents.id));
 
         const consoleMessage = generateHandleConsoleMessage(this.log(contents.id));
         contents.on('console-message', consoleMessage);

@@ -10,7 +10,6 @@ import {
     isValidURI,
     parseURL,
     isInternalURL,
-    isCallsPopOutURL,
     isTrustedURL,
     isTeamUrl,
 } from 'common/utils/url';
@@ -262,64 +261,6 @@ describe('common/utils/url', () => {
             expect(isTeamUrl(serverURL, new URL('http://mattermost.com/static/download.html'))).toBe(false);
             expect(isTeamUrl(serverURL, new URL('http://mattermost.com/download/desktop/win'))).toBe(false);
             expect(isTeamUrl(serverURL, new URL('http://mattermost.com/team/channels/town-square'))).toBe(true);
-        });
-    });
-
-    describe('isCallsPopOutURL', () => {
-        it('should match correct URL', () => {
-            expect(isCallsPopOutURL(
-                new URL('http://example.org'),
-                new URL('http://example.org/team/com.mattermost.calls/expanded/callid'),
-                'callid',
-            )).toBe(true);
-        });
-
-        it('should match with subpath', () => {
-            expect(isCallsPopOutURL(
-                new URL('http://example.org/subpath'),
-                new URL('http://example.org/subpath/team/com.mattermost.calls/expanded/callid'),
-                'callid',
-            )).toBe(true);
-        });
-
-        it('should match with teamname with dash', () => {
-            expect(isCallsPopOutURL(
-                new URL('http://example.org'),
-                new URL('http://example.org/team-name/com.mattermost.calls/expanded/callid'),
-                'callid',
-            )).toBe(true);
-        });
-
-        it('should not match with invalid team name', () => {
-            expect(isCallsPopOutURL(
-                new URL('http://example.org'),
-                new URL('http://example.org/invalid$team/com.mattermost.calls/expanded/othercallid'),
-                'callid',
-            )).toBe(false);
-        });
-
-        it('should not match with incorrect callid', () => {
-            expect(isCallsPopOutURL(
-                new URL('http://example.org'),
-                new URL('http://example.org/team/com.mattermost.calls/expanded/othercallid'),
-                'callid',
-            )).toBe(false);
-        });
-
-        it('should not match with incorrect origin', () => {
-            expect(isCallsPopOutURL(
-                new URL('http://example.com'),
-                new URL('http://example.org/team/com.mattermost.calls/expanded/callid'),
-                'callid',
-            )).toBe(false);
-        });
-
-        it('should match with regex path embedded', () => {
-            expect(isCallsPopOutURL(
-                new URL('http://example.com/path(a+)+'),
-                new URL('http://example.org//path\\(a\\+\\)\\+/team/com.mattermost.calls/expanded/callid'),
-                'callid',
-            )).toBe(false);
         });
     });
 });

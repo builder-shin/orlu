@@ -25,7 +25,6 @@ import ViewManager from 'common/views/viewManager';
 import {handleWelcomeScreenModal} from 'main/app/intercom';
 import {localizeMessage} from 'main/i18nManager';
 
-import CallsWidgetWindow from './callsWidgetWindow';
 import PopoutManager from './windows/popoutManager';
 
 const log = new Logger('NavigationManager');
@@ -162,8 +161,7 @@ export class NavigationManager {
     private handleBrowserHistoryPush = (e: IpcMainEvent, pathName: string) => {
         log.debug('handleBrowserHistoryPush', {webContentsId: e.sender.id});
 
-        const callsViewId = CallsWidgetWindow.isCallsWidget(e.sender.id) && CallsWidgetWindow.mainViewId;
-        const sourceView = callsViewId ? WebContentsManager.getView(callsViewId) : WebContentsManager.getViewByWebContentsId(e.sender.id);
+        const sourceView = WebContentsManager.getViewByWebContentsId(e.sender.id);
         if (!sourceView) {
             return;
         }
@@ -178,13 +176,12 @@ export class NavigationManager {
             return;
         }
 
-        const shouldNavigateToParent = sourceView.parentViewId || callsViewId;
-        const navigationView = shouldNavigateToParent && sourceView.parentViewId ? WebContentsManager.getView(sourceView.parentViewId) : sourceView;
+        const navigationView = sourceView.parentViewId ? WebContentsManager.getView(sourceView.parentViewId) : sourceView;
         if (!navigationView) {
             return;
         }
 
-        if (shouldNavigateToParent) {
+        if (sourceView.parentViewId) {
             const view = ViewManager.getView(navigationView.id);
             switch (view?.type) {
             case ViewType.TAB:
