@@ -8,9 +8,7 @@ import styled from 'styled-components';
 
 import {getLicense} from 'mattermost-redux/selectors/entities/general';
 
-import ExternalLink from 'components/external_link';
-
-import {LicenseLinks, LicenseSkus} from 'utils/constants';
+import {LicenseSkus} from 'utils/constants';
 
 import './menu_item.scss';
 
@@ -61,35 +59,13 @@ const MenuStartTrial = (props: Props): JSX.Element | null => {
                 {isEntryLicense ? (
                     formatMessage({
                         id: 'navbar_dropdown.entryVersionText',
-                        defaultMessage: 'Entry offers Enterprise Advanced capabilities <link>with limits</link> designed to support evaluation.',
-                    },
-                    {
-                        link: (msg: React.ReactNode) => (
-                            <ExternalLink
-                                location='menu_start_trial.entry-link'
-                                href={LicenseLinks.ENTRY_LIMITS_INFO}
-                            >
-                                {msg}
-                            </ExternalLink>
-                        ),
+                        defaultMessage: 'Entry offers Enterprise Advanced capabilities with limits designed to support evaluation.',
                     })
                 ) : (
-                    formatMessage(
-                        {
-                            id: 'navbar_dropdown.versionText',
-                            defaultMessage: 'This is the free <link>unsupported</link> edition of orlu.',
-                        },
-                        {
-                            link: (msg: React.ReactNode) => (
-                                <ExternalLink
-                                    location='menu_start_trial.unsupported-link'
-                                    href={LicenseLinks.UNSUPPORTED}
-                                >
-                                    {msg}
-                                </ExternalLink>
-                            ),
-                        },
-                    )
+                    formatMessage({
+                        id: 'navbar_dropdown.versionText',
+                        defaultMessage: 'This is the free unsupported edition of orlu.',
+                    })
                 )}
             </div>
         </li>

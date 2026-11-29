@@ -16,12 +16,10 @@ import {openModal} from 'actions/views/modals';
 
 import BlockableLink from 'components/admin_console/blockable_link';
 import CloudInvoicePreview from 'components/cloud_invoice_preview';
-import useOpenSalesLink from 'components/common/hooks/useOpenSalesLink';
 import EmptyBillingHistorySvg from 'components/common/svg_images_components/empty_billing_history_svg';
 import UpgradeSvg from 'components/common/svg_images_components/upgrade_svg';
-import ExternalLink from 'components/external_link';
 
-import {BillingSchemes, CloudLinks, TrialPeriodDays, ModalIdentifiers} from 'utils/constants';
+import {BillingSchemes, TrialPeriodDays, ModalIdentifiers} from 'utils/constants';
 
 const messages = defineMessages({
     partialChargesTooltipTitle: {
@@ -52,16 +50,6 @@ export const noBillingHistory = (
                 defaultMessage='In the future, this is where your most recent bill summary will show.'
             />
         </div>
-        <ExternalLink
-            location='billing_summary'
-            href={CloudLinks.BILLING_DOCS}
-            className={buttonClassNames({emphasis: 'primary'}, 'BillingSummary__noBillingHistory-link')}
-        >
-            <FormattedMessage
-                id='admin.billing.subscriptions.billing_summary.noBillingHistory.link'
-                defaultMessage='See how billing works'
-            />
-        </ExternalLink>
     </div>
 );
 
@@ -70,7 +58,6 @@ type FreeTrialProps = {
 };
 
 export const FreeTrial = ({daysLeftOnTrial}: FreeTrialProps) => {
-    const [openSalesLink] = useOpenSalesLink();
     return (
         <div className='UpgradeMattermostCloud'>
             <div className='UpgradeMattermostCloud__image'>
@@ -97,35 +84,24 @@ export const FreeTrial = ({daysLeftOnTrial}: FreeTrialProps) => {
                 {daysLeftOnTrial > TrialPeriodDays.TRIAL_WARNING_THRESHOLD &&
                     <FormattedMessage
                         id='admin.billing.subscription.freeTrial.description'
-                        defaultMessage='Your free trial will expire in {daysLeftOnTrial} days. Contact Sales to continue after the trial ends.'
+                        defaultMessage='Your free trial will expire in {daysLeftOnTrial} days.'
                         values={{daysLeftOnTrial}}
                     />
                 }
                 {(daysLeftOnTrial > TrialPeriodDays.TRIAL_1_DAY && daysLeftOnTrial <= TrialPeriodDays.TRIAL_WARNING_THRESHOLD) &&
                     <FormattedMessage
                         id='admin.billing.subscription.freeTrial.lessThan3Days.description'
-                        defaultMessage='Your free trial will end in {daysLeftOnTrial, number} {daysLeftOnTrial, plural, one {day} other {days}}. Contact Sales to continue enjoying the benefits of Cloud Professional.'
+                        defaultMessage='Your free trial will end in {daysLeftOnTrial, number} {daysLeftOnTrial, plural, one {day} other {days}}.'
                         values={{daysLeftOnTrial}}
                     />
                 }
                 {(daysLeftOnTrial === TrialPeriodDays.TRIAL_1_DAY || daysLeftOnTrial === TrialPeriodDays.TRIAL_0_DAYS) &&
                     <FormattedMessage
                         id='admin.billing.subscription.freeTrial.lastDay.description'
-                        defaultMessage='Your free trial has ended. Contact Sales to continue enjoying the benefits of Cloud Professional.'
+                        defaultMessage='Your free trial has ended.'
                     />
                 }
             </div>
-            <button
-                type='button'
-                onClick={() => openSalesLink()}
-                className={buttonClassNames({emphasis: 'primary'}, 'UpgradeMattermostCloud__upgradeButton')}
-            >
-                <FormattedMessage
-                    id='admin.billing.subscription.privateCloudCard.contactSales'
-                    defaultMessage='Contact Sales'
-                />
-
-            </button>
         </div>);
 };
 

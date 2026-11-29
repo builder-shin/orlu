@@ -80,10 +80,6 @@
     "translation": "Bạn không lưu nội dung trong kênh đã lưu trữ."
   },
   {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Tải xuống App"
-  },
-  {
     "id": "api.command.invite_people.no_email",
     "translation": "Vui lòng chỉ định một hoặc nhiều địa chỉ email hợp lệ"
   },
@@ -166,10 +162,6 @@
   {
     "id": "api.channel.rename_channel.cant_rename_direct_messages.app_error",
     "translation": "Bạn không thể đổi tên kênh tin nhắn trực tiếp."
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 7+"
   },
   {
     "id": "ent.saml.configure.encryption_not_enabled.app_error",
@@ -410,10 +402,6 @@
     "translation": "Lỗi đọc tệp từ thư mục plugin trong kho lưu trữ tệp."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "Bản tin bảo mật tối đa"
-  },
-  {
     "id": "api.admin.upload_brand_image.array.app_error",
     "translation": "Mảng dữ liệu rỗng đằng sau 'hình ảnh' trong yêu cầu"
   },
@@ -512,10 +500,6 @@
   {
     "id": "api.user.login.use_auth_service.app_error",
     "translation": "Vui lòng đăng nhập bằng {{.AuthService}}"
-  },
-  {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Không thể tìm thấy kênh chỉ định. Vui lòng sử dụng [xử lý kênh] (https://about.mattermost.com/default-channel-handle-documentation) để xác định các kênh."
   },
   {
     "id": "api.user.upload_profile_user.storage.app_error",
@@ -1486,14 +1470,6 @@
   {
     "id": "model.config.is_valid.saml_idp_descriptor_url.app_error",
     "translation": "URL nhà cung cấp nhận dạng nhà cung cấp phải là một URL hợp lệ và bắt đầu bằng http:// hoặc https://."
-  },
-  {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Tải xuống App"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Hướng dẫn cài đặt"
   },
   {
     "id": "September",
@@ -2646,10 +2622,6 @@
     "translation": "Tên hiển thị kế hoạch không hợp lệ."
   },
   {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Tìm hiểu thêm về các trình duyệt được hỗ trợ."
-  },
-  {
     "id": "model.preference.is_valid.category.app_error",
     "translation": "Danh mục không hợp lệ"
   },
@@ -2984,10 +2956,6 @@
   {
     "id": "api.templates.deactivate_body.title",
     "translation": "Tài khoản của bạn đã bị vô hiệu hóa tại {{.ServerURL}}"
-  },
-  {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Vượt quá giới hạn kích thước. Hãy thử kiểm tra [kích thước trang tối đa] của bạn (https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
   },
   {
     "id": "app.import.validate_channel_import_data.display_name_length.error",
@@ -3532,10 +3500,6 @@
   {
     "id": "api.team.update_team_scheme.scheme_scope.error",
     "translation": "Không thể đặt scheme cho kênh vì scheme được cung cấp không phải là scheme kênh."
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 10.9+"
   },
   {
     "id": "model.config.is_valid.data_retention.deletion_job_start_time.app_error",
@@ -4130,10 +4094,6 @@
     "translation": "Lỗi nhập kênh. Không thể tìm thấy nhóm có tên \"{{.TeamName}}\"."
   },
   {
-    "id": "api.command_invite.channel.error",
-    "translation": "Không thể tìm thấy kênh {{.Channel}}. Vui lòng sử dụng [xử lý kênh](https://about.mattermost.com/default-channel-handle-documentation) để xác định các kênh."
-  },
-  {
     "id": "api.user.demote_user_to_guest.already_guest.app_error",
     "translation": "Không thể chuyển đổi user thành khách vì đang là khách"
   },
@@ -4248,10 +4208,6 @@
     "translation": "Trường Updated_at phải là thời gian hợp lệ"
   },
   {
-    "id": "api.command_mute.error",
-    "translation": "Không thể tìm thấy kênh {{.Channel}}. Vui lòng sử dụng [xử lý kênh] (https://about.mattermost.com/default-channel-handle-documentation) để xác định các kênh."
-  },
-  {
     "id": "api.user.ldap_to_email.not_ldap_account.app_error",
     "translation": "Tài khoản người dùng này không sử dụng AD / LDAP"
   },
@@ -4274,10 +4230,6 @@
   {
     "id": "api.admin.upload_brand_image.parse.app_error",
     "translation": "Không thể xử lý nội dung gửi lên"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Hướng dẫn cài đặt"
   },
   {
     "id": "model.config.is_valid.message_export.export_type.app_error",
@@ -6650,10 +6602,6 @@
     "translation": "Không thể thêm dữ liệu vào tập tin."
   },
   {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Tải lên qua mmctl lên phiên bản Đám mây không được hỗ trợ. Vui lòng kiểm tra tài liệu tại đây: https://docs.mattermost.com/manage/cloud-data-export.html."
-  },
-  {
     "id": "api.file.file_exists.app_error",
     "translation": "Không thể kiểm tra xem tập tin có tồn tại hay không."
   },
@@ -6768,18 +6716,6 @@
   {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "Không thể kiểm tra xem có thể bắt đầu dùng thử hay không"
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Không thể áp dụng giấy phép dùng thử mới. Trước đây, bạn đã đăng ký giấy phép dùng thử cho phiên bản Matter Extreme này. Nếu bạn muốn kéo dài thời gian dùng thử, vui lòng [liên hệ với nhóm bán hàng của chúng tôi](https://mattermost.com/contact-us/)."
-  },
-  {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Không thể nhận được giấy phép dùng thử, vui lòng thử lại hoặc liên hệ với support@mattermost.com."
-  },
-  {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Chúng tôi không thể xử lý yêu cầu do những hạn chế đối với các quốc gia bị cấm vận. [Tìm hiểu thêm trong tài liệu của chúng tôi](https://mattermost.com/pl/limitations-for-embargoed-countries) hoặc liên hệ với legal@mattermost.com nếu có câu hỏi xung quanh các hạn chế xuất khẩu."
   },
   {
     "id": "api.migrate_to_saml.error",
@@ -7920,10 +7856,6 @@
   {
     "id": "app.user.demote_user_to_guest.user_update.app_error",
     "translation": "Không thể cập nhật người dùng."
-  },
-  {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} đã bị vô hiệu hóa. Họ quản lý các tài khoản bot sau đây hiện đã bị vô hiệu hóa.\n\n{{.BotNames}}{{else}}{{.UserName}} đã bị vô hiệu hóa. Họ quản lý các tài khoản bot {{.NumBots}} hiện đã bị vô hiệu hóa, bao gồm:\n\n{{.BotNames}}{{end}}Bạn có thể sở hữu từng bot bằng cách bật nó tại **Tích hợp > Tài khoản Bot** và tạo mã thông báo mới cho bot.\n\nĐể biết thêm thông tin, hãy xem [tài liệu](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled) của chúng tôi .{{else}}{{if .printAllBots}}{{.UserName}} đã bị vô hiệu hóa. Họ đã quản lý các tài khoản bot sau vẫn được kích hoạt.\n\n{{.BotNames}}\n{{else}}{{.UserName}} đã bị vô hiệu hóa. Họ đã quản lý các tài khoản bot {{.NumBots}} vẫn được kích hoạt, bao gồm những tài khoản sau:\n\n{{.BotNames}}{{end}}Chúng tôi đặc biệt khuyên bạn nên sở hữu từng bot bằng cách bật lại bot đó tại **Tích hợp > Tài khoản Bot** và tạo mã thông báo mới cho bot.\n\nĐể biết thêm thông tin, hãy xem [tài liệu](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled) của chúng tôi .\n\nNếu bạn muốn tài khoản bot tự động vô hiệu hóa sau khi chủ sở hữu vô hiệu hóa, hãy đặt “Vô hiệu hóa tài khoản bot khi chủ sở hữu bị vô hiệu hóa” trong **Bảng điều khiển hệ thống > Tích hợp > Tài khoản Bot** thành đúng.{{end}}"
   },
   {
     "id": "app.user.get_by_auth.missing_account.app_error",
@@ -9694,10 +9626,6 @@
     "translation": "Gặp sự cố khi truy cập không gian làm việc của bạn?"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Trao đổi với chuyên gia orlu</a> để được hỗ trợ về các gói và tùy chọn gia hạn."
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "Cần trợ giúp?"
   },
@@ -9808,18 +9736,6 @@
   {
     "id": "api.user.create_user.user_limits.exceeded",
     "translation": "Không thể tạo người dùng. Máy chủ vượt quá giới hạn người dùng an toàn. Liên hệ với quản trị viên của bạn kèm mã: ERROR_SAFETY_LIMITS_EXCEEDED."
-  },
-  {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Tính năng xóa kênh vĩnh viễn không được bật. ServiceSettings.EnableAPIChannelDeletion phải được đặt thành true để sử dụng lệnh này. Xem https://mattermost.com/pl/environment-configuration-settings để biết thêm thông tin"
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Tính năng xóa nhóm vĩnh viễn không được bật. ServiceSettings.EnableAPITeamDeletion phải được đặt thành true để sử dụng lệnh này. Xem https://mattermost.com/pl/environment-configuration-settings để biết thêm thông tin."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Tính năng xóa người dùng vĩnh viễn không được bật. ServiceSettings.EnableAPIUserDeletion phải được đặt thành true để sử dụng lệnh này. Xem https://mattermost.com/pl/environment-configuration-settings để biết thêm thông tin."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -14682,24 +14598,8 @@
     "translation": "Mọi lần gửi thông báo đẩy sẽ thất bại với lỗi 'unsupported protocol scheme'."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Trỏ PushNotificationServer đến https://push.mattermost.com hoặc một proxy đẩy tự lưu trữ."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Thông báo đẩy đã được bật nhưng PushNotificationServer để trống"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com là proxy đẩy dùng để thử nghiệm của orlu. Proxy này không có SLA, thông lượng hạn chế và không dành cho môi trường sản xuất. Việc gửi thông báo đẩy đến thiết bị di động sẽ không ổn định khi vượt quá quy mô thử nghiệm nhỏ."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Chuyển sang https://push.mattermost.com (Hosted Push Notification Service dành cho môi trường sản xuất, đi kèm với Enterprise) hoặc một proxy đẩy tự lưu trữ."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer đang trỏ đến push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

@@ -8,7 +8,8 @@ import type {BrowserWindow, Rectangle, WebContents} from 'electron';
 import type {MainLogger, LogLevel} from 'electron-log';
 import log from 'electron-log';
 
-import {IS_ONLINE_ENDPOINT, LOGS_MAX_STRING_LENGTH, REGEX_LOG_FILE_LINE} from 'common/constants';
+import buildConfig from 'common/config/buildConfig';
+import {LOGS_MAX_STRING_LENGTH, REGEX_LOG_FILE_LINE} from 'common/constants';
 
 import type {AddDurationToFnReturnObject, LogFileLineData, LogLevelAmounts, WindowStatus} from 'types/diagnostics';
 
@@ -60,7 +61,7 @@ export function truncateString(str: string, maxLength = LOGS_MAX_STRING_LENGTH):
     return str;
 }
 
-export async function isOnline(logger: MainLogger = log, url = IS_ONLINE_ENDPOINT): Promise<boolean> {
+export async function isOnline(logger: MainLogger = log, url = `${buildConfig.defaultServers?.[0]?.url}/api/v4/system/ping`): Promise<boolean> {
     return new Promise<boolean>((resolve) => {
         https.get(url, (resp) => {
             let data = '';

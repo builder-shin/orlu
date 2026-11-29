@@ -4,8 +4,6 @@
 import React, {type JSX} from 'react';
 import {defineMessage, FormattedMessage} from 'react-intl';
 
-import ExternalLink from 'components/external_link';
-
 import HelpLinks from './help_links';
 import useHelpPageTitle from './use_help_page_title';
 
@@ -127,8 +125,8 @@ const HelpMessaging = (): JSX.Element => {
                                 <td><code className='Help__inline-code'>{'In-line code'}</code></td>
                             </tr>
                             <tr>
-                                <td><code>{'[hyperlink](https://mattermost.com)'}</code></td>
-                                <td><a href='https://mattermost.com'>{'hyperlink'}</a></td>
+                                <td><code>{'[hyperlink](https://example.com)'}</code></td>
+                                <td><a href='https://example.com'>{'hyperlink'}</a></td>
                             </tr>
                             <tr>
                                 <td><code>{'![embedded image](travis-ci.org/mattermost/platform.svg)'}</code></td>
@@ -155,17 +153,9 @@ const HelpMessaging = (): JSX.Element => {
                     <p>
                         <FormattedMessage
                             id='help.messaging.emoji.description'
-                            defaultMessage={'Type <code>:</code> to open an emoji autocomplete. If the existing emojis don\'t say what you want to express, you can also create your own <link>Custom Emoji</link>.'}
+                            defaultMessage={'Type <code>:</code> to open an emoji autocomplete. If the existing emojis don\'t say what you want to express, you can also create your own custom emoji.'}
                             values={{
                                 code: (chunks: React.ReactNode) => <code>{chunks}</code>,
-                                link: (chunks: React.ReactNode) => (
-                                    <ExternalLink
-                                        href='https://docs.mattermost.com/end-user-guide/collaborate/react-with-emojis-gifs.html#upload-custom-emojis'
-                                        location='help_messaging'
-                                    >
-                                        {chunks}
-                                    </ExternalLink>
-                                ),
                             }}
                         />
                     </p>

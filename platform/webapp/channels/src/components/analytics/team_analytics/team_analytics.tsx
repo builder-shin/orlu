@@ -21,7 +21,6 @@ import {messages as activatedUsersCardsMessages} from 'components/analytics/acti
 import LineChart from 'components/analytics/line_chart';
 import StatisticCount from 'components/analytics/statistic_count';
 import TableChart from 'components/analytics/table_chart';
-import ExternalLink from 'components/external_link';
 import LoadingScreen from 'components/loading_screen';
 import AdminHeader from 'components/widgets/admin_console/admin_header';
 
@@ -221,17 +220,7 @@ export default class TeamAnalytics extends React.PureComponent<Props, State> {
                         <p/>
                         <FormattedMessage
                             id='analytics.system.infoAndSkippedIntensiveQueries2'
-                            defaultMessage='To maximize performance, some statistics are disabled. You can <link>re-enable them in config.json</link>.'
-                            values={{
-                                link: (msg: React.ReactNode) => (
-                                    <ExternalLink
-                                        href='https://docs.mattermost.com/administration/statistics.html'
-                                        location='team_analytics'
-                                    >
-                                        {msg}
-                                    </ExternalLink>
-                                ),
-                            }}
+                            defaultMessage='To maximize performance, some statistics are disabled. You can re-enable them in config.json.'
                         />
                     </div>
                 </div>

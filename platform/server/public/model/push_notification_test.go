@@ -68,7 +68,7 @@ func TestIsMHPNSEndpoint(t *testing.T) {
 		{name: "EU endpoint", url: MHPNSEU, expected: true},
 		{name: "AP endpoint", url: MHPNSAP, expected: true},
 		{name: "legacy MHPNS alias", url: MHPNS, expected: true},
-		{name: "test endpoint", url: GenericNotificationServer, expected: false},
+		{name: "test endpoint", url: "https://push-test.mattermost.com", expected: false},
 		{name: "custom endpoint", url: "https://push.example.com", expected: false},
 		{name: "empty string", url: "", expected: false},
 		{name: "case variant", url: "https://GLOBAL.push.mattermost.com", expected: false},

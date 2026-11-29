@@ -4,7 +4,6 @@
 package notifications
 
 import (
-	"net/url"
 	"strings"
 
 	"github.com/mattermost/mattermost/server/public/model"
@@ -12,14 +11,13 @@ import (
 )
 
 func init() {
-	healthcheck.Register(pushEmptyURL, pushBadScheme, pushTestProxy)
+	healthcheck.Register(pushEmptyURL, pushBadScheme)
 }
 
 // The codes share a Subject so a mute on one condition never hides another.
 const (
 	pushSubject     = "EmailSettings.PushNotificationServer"
 	pushConsolePath = "/admin_console/environment/push_notification_server"
-	pushDocsURL     = "https://mattermost.com/pl/setup-push-notifications"
 )
 
 var pushEmptyURL = healthcheck.Rule{
@@ -29,7 +27,6 @@ var pushEmptyURL = healthcheck.Rule{
 	RuleText: model.RuleText{
 		TitleID:       healthcheck.TranslationId("health.rule.push_empty_url.title"),
 		RemediationID: healthcheck.TranslationId("health.rule.push_empty_url.remediation"),
-		DocsURL:       pushDocsURL,
 		ConsolePath:   pushConsolePath,
 	},
 	Surface:        healthcheck.SurfaceProduct,
@@ -46,7 +43,6 @@ var pushBadScheme = healthcheck.Rule{
 	RuleText: model.RuleText{
 		TitleID:       healthcheck.TranslationId("health.rule.push_bad_scheme.title"),
 		RemediationID: healthcheck.TranslationId("health.rule.push_bad_scheme.remediation"),
-		DocsURL:       pushDocsURL,
 		ConsolePath:   pushConsolePath,
 	},
 	Surface:        healthcheck.SurfaceProduct,
@@ -54,23 +50,6 @@ var pushBadScheme = healthcheck.Rule{
 	AppliesToCloud: true,
 	Subject:        pushSubject,
 	Eval:           evalPushBadScheme,
-}
-
-var pushTestProxy = healthcheck.Rule{
-	Code:     "PUSH_TEST_PROXY",
-	Area:     model.AreaNotifications,
-	Severity: healthcheck.SeverityWarning,
-	RuleText: model.RuleText{
-		TitleID:       healthcheck.TranslationId("health.rule.push_test_proxy.title"),
-		RemediationID: healthcheck.TranslationId("health.rule.push_test_proxy.remediation"),
-		DocsURL:       pushDocsURL,
-		ConsolePath:   pushConsolePath,
-	},
-	Surface:        healthcheck.SurfaceProduct,
-	Volatility:     healthcheck.VolatilityStable,
-	AppliesToCloud: true,
-	Subject:        pushSubject,
-	Eval:           evalPushTestProxy,
 }
 
 // pushServer returns the configured push server, with enabled=false when push is off.
@@ -86,11 +65,6 @@ func pushServer(s *healthcheck.Snapshot) (server string, enabled, ok bool) {
 
 func hasScheme(server, scheme string) bool {
 	return strings.HasPrefix(strings.ToLower(server), scheme)
-}
-
-func isTestProxy(server string) bool {
-	u, err := url.Parse(server)
-	return err == nil && u.Scheme == "https" && strings.EqualFold(u.Hostname(), "push-test.mattermost.com")
 }
 
 func evalPushEmptyURL(s *healthcheck.Snapshot) []healthcheck.Result {
@@ -116,17 +90,5 @@ func evalPushBadScheme(s *healthcheck.Snapshot) []healthcheck.Result {
 		return []healthcheck.Result{healthcheck.Firing(healthcheck.TranslationId("health.rule.push_bad_scheme.message.http")).WithDetail("url", server)}
 	default:
 		return []healthcheck.Result{healthcheck.Firing(healthcheck.TranslationId("health.rule.push_bad_scheme.message.missing")).WithDetail("url", server)}
-	}
-}
-
-func evalPushTestProxy(s *healthcheck.Snapshot) []healthcheck.Result {
-	server, enabled, ok := pushServer(s)
-	switch {
-	case !ok:
-		return []healthcheck.Result{healthcheck.Unknown(healthcheck.ReasonConfigUnavailable)}
-	case enabled && isTestProxy(server):
-		return []healthcheck.Result{healthcheck.Firing(healthcheck.TranslationId("health.rule.push_test_proxy.message")).WithDetail("url", server)}
-	default:
-		return []healthcheck.Result{healthcheck.Resolved()}
 	}
 }

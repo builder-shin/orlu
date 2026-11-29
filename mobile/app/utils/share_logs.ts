@@ -51,10 +51,6 @@ export const emailLogs = async (metadata: ReportAProblemMetadata, siteName: stri
     }
 };
 
-export const getDefaultReportAProblemLink = (isLicensed: boolean) => {
-    return isLicensed ? 'https://mattermost.com/pl/report_a_problem_licensed' : 'https://mattermost.com/pl/report_a_problem_unlicensed';
-};
-
 export function metadataToString(metadata: ReportAProblemMetadata): string {
     return Object.entries(metadata).
         map(([key, value]) => `${reportAProblemMessages[key as keyof ReportAProblemMetadata].defaultMessage}: ${value}`).

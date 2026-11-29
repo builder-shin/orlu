@@ -1,9 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {useCallback} from 'react';
-
-import {useExternalLink} from './use_external_link';
 import useCWSAvailabilityCheck, {CSWAvailabilityCheckTypes} from './useCWSAvailabilityCheck';
 
 export type UseOpenPricingModalReturn = {
@@ -11,18 +8,12 @@ export type UseOpenPricingModalReturn = {
     isAirGapped: boolean;
 };
 
+// 가격 안내 페이지는 제공하지 않으므로 openPricingModal은 아무 동작도 하지 않는다.
 export default function useOpenPricingModal(): UseOpenPricingModalReturn {
     const cwsAvailability = useCWSAvailabilityCheck();
-    const [externalLink] = useExternalLink('https://mattermost.com/pricing');
-
-    const isAirGapped = cwsAvailability === CSWAvailabilityCheckTypes.Unavailable;
-
-    const openPricingModal = useCallback(() => {
-        window.open(externalLink, '_blank', 'noopener,noreferrer');
-    }, [externalLink]);
 
     return {
-        openPricingModal,
-        isAirGapped,
+        openPricingModal: () => {},
+        isAirGapped: cwsAvailability === CSWAvailabilityCheckTypes.Unavailable,
     };
 }

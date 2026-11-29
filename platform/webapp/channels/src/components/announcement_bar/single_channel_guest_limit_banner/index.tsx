@@ -16,7 +16,7 @@ import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
 
 import AnnouncementBar from 'components/announcement_bar/default_announcement_bar';
 
-import {AnnouncementBarTypes, LicenseLinks, LicenseSkus, Preferences} from 'utils/constants';
+import {AnnouncementBarTypes, LicenseSkus, Preferences} from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
 
@@ -71,15 +71,6 @@ function SingleChannelGuestLimitBanner(props: Props) {
             }
             type={AnnouncementBarTypes.CRITICAL}
             icon={<AlertOutlineIcon size={16}/>}
-            showCTA={true}
-            showLinkAsButton={true}
-            ctaText={
-                <FormattedMessage
-                    id='single_channel_guest_limit_banner.cta'
-                    defaultMessage='Contact sales'
-                />
-            }
-            onButtonClick={() => window.open(LicenseLinks.CONTACT_SALES, '_blank')}
         />
     );
 }

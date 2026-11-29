@@ -17,11 +17,6 @@ jest.mock('react-redux', () => ({
     useDispatch: () => mockDispatch,
 }));
 
-jest.mock('components/common/hooks/useOpenPricingModal', () => () => ({
-    openPricingModal: jest.fn(),
-    isAirGapped: false,
-}));
-
 jest.mock('components/notify_admin_cta/notify_admin_cta', () => ({
     useNotifyAdmin: () => {
         const {NotifyStatus} = require('components/common/hooks/useGetNotifyAdmin');
@@ -128,9 +123,9 @@ describe('components/global/product_switcher_menu', () => {
         const {container} = renderWithContext(<FeatureRestrictedModal {...defaultProps}/>);
 
         expect(screen.getByText(defaultProps.messageAdminPreTrial)).toBeInTheDocument();
-        expect(container.querySelector('.FeatureRestrictedModal__terms')).toBeInTheDocument();
+        expect(container.querySelector('.FeatureRestrictedModal__terms')).not.toBeInTheDocument();
         expect(container.querySelector('.FeatureRestrictedModal__buttons')).not.toHaveClass('single');
-        expect(screen.getByRole('button', {name: /view plans/i})).toBeInTheDocument();
+        expect(screen.queryByRole('button', {name: /view plans/i})).not.toBeInTheDocument();
         expect(screen.getByRole('button', {name: /try free/i})).toBeInTheDocument();
     });
 });

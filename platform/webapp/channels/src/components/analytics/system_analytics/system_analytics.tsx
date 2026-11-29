@@ -16,7 +16,6 @@ import * as AdminActions from 'actions/admin_actions';
 import UserSeatAlertBanner from 'components/admin_console/license_settings/user_seat_alert_banner';
 import ActivatedUserCard from 'components/analytics/activated_users_card';
 import SingleChannelGuestsCard from 'components/analytics/single_channel_guests_card';
-import ExternalLink from 'components/external_link';
 import AdminHeader from 'components/widgets/admin_console/admin_header';
 
 import Constants, {LicenseSkus} from 'utils/constants';
@@ -182,17 +181,7 @@ export default class SystemAnalytics extends React.PureComponent<Props, State> {
                     <div className='banner__content'>
                         <FormattedMessage
                             id='analytics.system.skippedIntensiveQueries'
-                            defaultMessage='To maximize performance, some statistics are disabled. You can <link>re-enable them in config.json</link>.'
-                            values={{
-                                link: (msg: React.ReactNode) => (
-                                    <ExternalLink
-                                        href='https://docs.mattermost.com/administration/statistics.html'
-                                        location='system_analytics'
-                                    >
-                                        {msg}
-                                    </ExternalLink>
-                                ),
-                            }}
+                            defaultMessage='To maximize performance, some statistics are disabled. You can re-enable them in config.json.'
                         />
                     </div>
                 </div>

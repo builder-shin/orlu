@@ -26,7 +26,7 @@ exports[`components/user_settings/notifications/send_test_notification_notice sh
             Troubleshooting notifications
           </h4>
           <p>
-            Not receiving notifications? Start by sending a test notification to all your devices to check if they’re working as expected. If issues persist, explore ways to solve them with troubleshooting steps.
+            Not receiving notifications? Start by sending a test notification to all your devices to check if they’re working as expected.
           </p>
           <div
             class="sectionNoticeActions"
@@ -35,14 +35,6 @@ exports[`components/user_settings/notifications/send_test_notification_notice sh
               class="btn btn-primary btn-sm sectionNoticeButton"
             >
               Send a test notification
-            </button>
-            <button
-              class="btn btn-tertiary btn-sm sectionNoticeButton"
-            >
-              Troubleshooting docs
-              <i
-                class="icon icon-open-in-new"
-              />
             </button>
           </div>
         </div>

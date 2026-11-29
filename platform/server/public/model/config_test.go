@@ -3969,17 +3969,6 @@ func TestConfigMarketplaceDefaults(t *testing.T) {
 		require.Equal(t, PluginSettingsDefaultMarketplaceURL, *c.PluginSettings.MarketplaceURL)
 	})
 
-	t.Run("old marketplace url", func(t *testing.T) {
-		c := Config{}
-		c.SetDefaults()
-
-		*c.PluginSettings.MarketplaceURL = PluginSettingsOldMarketplaceURL
-		c.SetDefaults()
-
-		require.True(t, *c.PluginSettings.EnableMarketplace)
-		require.Equal(t, PluginSettingsDefaultMarketplaceURL, *c.PluginSettings.MarketplaceURL)
-	})
-
 	t.Run("custom marketplace url", func(t *testing.T) {
 		c := Config{}
 		c.SetDefaults()

@@ -3,17 +3,21 @@
 
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
+import {useDispatch} from 'react-redux';
+
+import {closeModal} from 'actions/views/modals';
 
 import PaymentSuccessStandardSvg from 'components/common/svg_images_components/payment_success_standard_svg';
 
-import {MattermostLink, ModalIdentifiers} from 'utils/constants';
+import {ModalIdentifiers} from 'utils/constants';
 
 import ResultModal from './result_modal';
 import './success_modal.scss';
 
 export default function DeleteWorkspaceSuccessModal() {
+    const dispatch = useDispatch();
     const handleButtonClick = () => {
-        window.open(MattermostLink, '_blank');
+        dispatch(closeModal(ModalIdentifiers.DELETE_WORKSPACE_RESULT));
     };
 
     const title = (
@@ -33,7 +37,7 @@ export default function DeleteWorkspaceSuccessModal() {
     const buttonText = (
         <FormattedMessage
             id='delete_success_modal.button_text'
-            defaultMessage={'Go to mattermost.com'}
+            defaultMessage={'Close'}
         />
     );
 
@@ -52,7 +56,6 @@ export default function DeleteWorkspaceSuccessModal() {
                     height={313}
                 />
             }
-            contactSupportButtonVisible={false}
         />
     );
 }

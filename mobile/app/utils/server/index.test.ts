@@ -53,7 +53,7 @@ describe('Server Utils', () => {
         it('should show the alert for sysadmin', () => {
             const alert = jest.spyOn(Alert, 'alert');
             unsupportedServer('Default Server', true, intl);
-            expect(alert?.mock?.calls?.[0]?.[2]?.length).toBe(2);
+            expect(alert?.mock?.calls?.[0]?.[2]?.length).toBe(1);
         });
 
         it('should not show the alert for team admin / user', () => {

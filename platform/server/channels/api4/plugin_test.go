@@ -630,6 +630,7 @@ func TestGetMarketplacePlugins(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = false
 			*cfg.PluginSettings.MarketplaceURL = "invalid.com"
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugins, resp, err := client.GetMarketplacePlugins(context.Background(), &model.MarketplacePluginFilter{})
@@ -642,6 +643,7 @@ func TestGetMarketplacePlugins(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = "invalid.com"
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugins, resp, err := client.GetMarketplacePlugins(context.Background(), &model.MarketplacePluginFilter{})
@@ -654,6 +656,7 @@ func TestGetMarketplacePlugins(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = "invalid.com"
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugins, resp, err := th.Client.GetMarketplacePlugins(context.Background(), &model.MarketplacePluginFilter{})
@@ -675,6 +678,7 @@ func TestGetMarketplacePlugins(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugins, _, err := client.GetMarketplacePlugins(context.Background(), &model.MarketplacePluginFilter{})
@@ -701,6 +705,7 @@ func TestGetMarketplacePlugins(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugins, _, err := client.GetMarketplacePlugins(context.Background(), &model.MarketplacePluginFilter{})
@@ -726,6 +731,7 @@ func TestGetMarketplacePlugins(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugins, _, err := client.GetMarketplacePlugins(context.Background(), &model.MarketplacePluginFilter{})
@@ -751,6 +757,7 @@ func TestGetMarketplacePlugins(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		l := model.NewTestLicense()
@@ -781,6 +788,7 @@ func TestGetMarketplacePlugins(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		th.App.Srv().SetLicense(model.NewTestLicense("enterprise_plugins"))
@@ -808,6 +816,7 @@ func TestGetMarketplacePlugins(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugins, _, err := client.GetMarketplacePlugins(context.Background(), &model.MarketplacePluginFilter{})
@@ -833,6 +842,7 @@ func TestGetMarketplacePlugins(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		th.App.Srv().SetLicense(model.NewTestLicense("cloud"))
@@ -889,6 +899,7 @@ func TestGetInstalledMarketplacePlugins(t *testing.T) {
 			*cfg.PluginSettings.EnableUploads = true
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugins, _, err := th.SystemAdminClient.GetMarketplacePlugins(context.Background(), &model.MarketplacePluginFilter{})
@@ -970,6 +981,7 @@ func TestGetInstalledMarketplacePlugins(t *testing.T) {
 		defer func() { testServer.Close() }()
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugins, _, err := th.SystemAdminClient.GetMarketplacePlugins(context.Background(), &model.MarketplacePluginFilter{})
@@ -1034,6 +1046,7 @@ func TestSearchGetMarketplacePlugins(t *testing.T) {
 			*cfg.PluginSettings.EnableUploads = true
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugins, _, err := th.SystemAdminClient.GetMarketplacePlugins(context.Background(), &model.MarketplacePluginFilter{})
@@ -1145,6 +1158,7 @@ func TestGetLocalPluginInMarketplace(t *testing.T) {
 		*cfg.PluginSettings.Enable = true
 		*cfg.PluginSettings.EnableMarketplace = true
 		*cfg.PluginSettings.MarketplaceURL = testServer.URL
+		*cfg.PluginSettings.EnableRemoteMarketplace = true
 	})
 
 	t.Run("Get plugins with EnableRemoteMarketplace enabled", func(t *testing.T) {
@@ -1363,6 +1377,7 @@ func TestGetPrepackagedPluginInMarketplace(t *testing.T) {
 		*cfg.PluginSettings.Enable = true
 		*cfg.PluginSettings.EnableMarketplace = true
 		*cfg.PluginSettings.MarketplaceURL = testServer.URL
+		*cfg.PluginSettings.EnableRemoteMarketplace = true
 	})
 
 	prepackagePlugin := &plugin.PrepackagedPlugin{
@@ -1528,6 +1543,7 @@ func TestInstallMarketplacePlugin(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = false
 			*cfg.PluginSettings.MarketplaceURL = "invalid.com"
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 		plugin, resp, err := client.InstallMarketplacePlugin(context.Background(), request)
 		require.Error(t, err)
@@ -1555,6 +1571,7 @@ func TestInstallMarketplacePlugin(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = "invalid.com"
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugin, resp, err := client.InstallMarketplacePlugin(context.Background(), request)
@@ -1567,6 +1584,7 @@ func TestInstallMarketplacePlugin(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = "invalid.com"
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		plugin, resp, err := th.Client.InstallMarketplacePlugin(context.Background(), request)
@@ -1588,6 +1606,7 @@ func TestInstallMarketplacePlugin(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 		pRequest := &model.InstallMarketplacePluginRequest{Id: "some_plugin_id"}
 		plugin, resp, err := client.InstallMarketplacePlugin(context.Background(), pRequest)
@@ -1609,6 +1628,7 @@ func TestInstallMarketplacePlugin(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 			*cfg.PluginSettings.AllowInsecureDownloadURL = true
 		})
 		pRequest := &model.InstallMarketplacePluginRequest{Id: "testplugin2"}
@@ -1793,6 +1813,7 @@ func TestInstallMarketplacePlugin(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.PluginSettings.EnableMarketplace = true
 			*cfg.PluginSettings.MarketplaceURL = testServer.URL
+			*cfg.PluginSettings.EnableRemoteMarketplace = true
 		})
 
 		th.App.Srv().SetLicense(model.NewTestLicense("enterprise_plugins"))

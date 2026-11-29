@@ -910,28 +910,8 @@
     "translation": "Safari"
   },
   {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Transferir a App"
-  },
-  {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
     "translation": "Transfira a aplicação orlu ou utilize um navegador suportado para uma melhor experiência."
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Transferir a App"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Guia de Instalação"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Guia de Instalação"
-  },
-  {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Saiba mais sobre os navegadores suportados."
   },
   {
     "id": "web.error.unsupported_browser.min_browser_version.chrome",
@@ -948,14 +928,6 @@
   {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Versão 26.2+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 14+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 11+"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
@@ -1558,10 +1530,6 @@
     "translation": "As mensagens de grupo estão limitadas a um mínimo de {{.MinUsers}} utilizadores."
   },
   {
-    "id": "api.command_invite.channel.error",
-    "translation": "Não foi possível encontrar o canal {{.Channel}}. Por favor, utilize o [identificador do canal](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) para identificar os canais."
-  },
-  {
     "id": "api.command_invite.channel_constrained_user_denied",
     "translation": "Este canal é gerido por grupos.  Este utilizador não faz parte de um grupo sincronizado com este canal."
   },
@@ -1576,10 +1544,6 @@
   {
     "id": "api.command_invite.missing_user.app_error",
     "translation": "Não foi possível encontrar o utilizador {{.User}}. Pode ter sido desativado pelo Administrador do Sistema."
-  },
-  {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "Não foi possível encontrar o canal {{.Channel}}. Por favor, utilize o [identificador do canal](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) para identificar os canais."
   },
   {
     "id": "api.command_invite.user_already_in_channel.overflow",
@@ -1696,14 +1660,6 @@
   {
     "id": "api.command_mute.desc",
     "translation": "Desativa as notificações de PC, e-mail e push para o canal atual ou para o [canal] especificado."
-  },
-  {
-    "id": "api.command_mute.error",
-    "translation": "Não foi possível encontrar o canal {{.Channel}}. Por favor, utilize o [identificador do canal](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) para identificar os canais."
-  },
-  {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Não foi possível encontrar o canal especificado. Por favor, utilize o [identificador do canal](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) para identificar os canais."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -2534,10 +2490,6 @@
     "translation": "Os anexos de ficheiros foram desativados neste servidor."
   },
   {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "O carregamento através do mmctl para uma instância Cloud não é suportado. Por favor, consulte a documentação aqui: https://docs.mattermost.com/manage/cloud-data-export.html."
-  },
-  {
     "id": "api.file.file_exists.app_error",
     "translation": "Não é possível verificar se o ficheiro existe."
   },
@@ -2896,18 +2848,6 @@
   {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "Não foi possível verificar se é possível iniciar uma versão de testes"
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Não foi possível aplicar a nova licença de testes porque o seu espaço de trabalho já aplicou uma licença de testes. Se pretender prolongar o seu período de testes, por favor [contacte a nossa equipa de vendas](https://mattermost.com/contact-us/)."
-  },
-  {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Não é possível obter uma licença de testes. Por favor, tente novamente ou contacte support@mattermost.com."
-  },
-  {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Não foi possível processar o pedido devido a limitações aplicáveis a países sob embargo. [Saiba mais na nossa documentação](https://mattermost.com/pl/limitations-for-embargoed-countries) ou contacte legal@mattermost.com para questões sobre limitações de exportação."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -4414,10 +4354,6 @@
     "translation": "Tem dificuldades em aceder ao seu espaço de trabalho?"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Fale com um especialista do orlu</a> para obter ajuda com os planos e as opções de renovação."
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "Precisa de Ajuda?"
   },
@@ -4914,24 +4850,12 @@
     "translation": "A funcionalidade de eliminação permanente de canais não está ativada. Por favor, contacte o seu Administrador do Sistema."
   },
   {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "A funcionalidade de eliminação permanente de canais não está ativada. ServiceSettings.EnableAPIChannelDeletion tem de estar definido como true para utilizar este comando. Consulte https://mattermost.com/pl/environment-configuration-settings para mais informações"
-  },
-  {
     "id": "api.user.delete_team.not_enabled.app_error",
     "translation": "A funcionalidade de eliminação permanente de equipas não está ativada. Por favor, contacte o seu Administrador do Sistema."
   },
   {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "A funcionalidade de eliminação permanente de equipas não está ativada. ServiceSettings.EnableAPITeamDeletion tem de estar definido como true para utilizar este comando. Consulte https://mattermost.com/pl/environment-configuration-settings para mais informações."
-  },
-  {
     "id": "api.user.delete_user.not_enabled.app_error",
     "translation": "A funcionalidade de eliminação permanente de utilizadores não está ativada. Por favor, contacte o seu Administrador do Sistema."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "A funcionalidade de eliminação permanente de utilizadores não está ativada. ServiceSettings.EnableAPIUserDeletion tem de estar definido como true para utilizar este comando. Consulte https://mattermost.com/pl/environment-configuration-settings para mais informações."
   },
   {
     "id": "api.user.demote_user_to_guest.already_guest.app_error",
@@ -5660,10 +5584,6 @@
   {
     "id": "app.bot.createbot.reserved_username.app_error",
     "translation": "Este nome de utilizador está reservado para um bot do sistema."
-  },
-  {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} foi desativado. Geria as seguintes contas de bot, que foram agora desativadas.\n\n{{.BotNames}}{{else}}{{.UserName}} foi desativado. Geria {{.NumBots}} contas de bot, que foram agora desativadas, incluindo as seguintes:\n\n{{.BotNames}}{{end}}Pode assumir a propriedade de cada bot ativando-o em **Integrações > Contas de Bot** e criando novos códigos para o bot.\n\nPara mais informações, consulte a nossa [documentação](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} foi desativado. Geria as seguintes contas de bot, que continuam ativadas.\n\n{{.BotNames}}\n{{else}}{{.UserName}} foi desativado. Geria {{.NumBots}} contas de bot, que continuam ativadas, incluindo as seguintes:\n\n{{.BotNames}}{{end}}Recomendamos vivamente que assuma a propriedade de cada bot reativando-o em **Integrações > Contas de Bot** e criando novos códigos para o bot.\n\nPara mais informações, consulte a nossa [documentação](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nSe pretender que as contas de bot sejam desativadas automaticamente após a desativação do proprietário, defina “Desativar contas de bot quando o proprietário é desativado” em **Consola do Sistema > Integrações > Contas de Bot** como verdadeiro.{{end}}"
   },
   {
     "id": "app.bot.get_system_bot.empty_admin_list.app_error",
@@ -11195,10 +11115,6 @@
     "translation": "Falha ao procurar utilizadores no AD/LDAP. Teste se o servidor orlu consegue ligar-se ao seu servidor AD/LDAP e tente novamente."
   },
   {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Limite de Tamanho Excedido. Experimente aumentar a definição Tamanho máximo da página. Consulte https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded para mais detalhes."
-  },
-  {
     "id": "ent.ldap.validate_admin_filter.app_error",
     "translation": "Filtro de Administradores AD/LDAP inválido."
   },
@@ -11553,10 +11469,6 @@
   {
     "id": "manualtesting.test_autolink.unable.app_error",
     "translation": "Não é possível obter os canais."
-  },
-  {
-    "id": "mattermost.bulletin.subject",
-    "translation": "Boletim de Segurança do orlu"
   },
   {
     "id": "mfa.activate.app_error",
@@ -14695,24 +14607,8 @@
     "translation": "Todas as tentativas de envio push irão falhar com 'unsupported protocol scheme'."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Aponte PushNotificationServer para https://push.mattermost.com ou para um proxy push alojado por si."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Notificações push ativadas, mas PushNotificationServer está em branco"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com é o proxy push de teste do orlu. Não tem SLA, tem um débito limitado e não se destina a utilização em produção. A entrega de notificações push móveis será pouco fiável para algo além de testes em pequena escala."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Mude para https://push.mattermost.com (o Hosted Push Notification Service de produção incluído no Enterprise) ou para um proxy push alojado por si."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer aponta para push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

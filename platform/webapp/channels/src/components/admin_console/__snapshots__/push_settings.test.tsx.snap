@@ -45,16 +45,6 @@ exports[`components/PushSettings should match snapshot, licensed 1`] = `
                   Do not send push notifications
                 </option>
                 <option
-                  value="mhpns"
-                >
-                  Use HPNS connection with uptime SLA to send notifications to iOS and Android apps
-                </option>
-                <option
-                  value="mtpns"
-                >
-                  Use TPNS connection to send notifications to iOS and Android apps
-                </option>
-                <option
                   value="custom"
                 >
                   Manually enter Push Notification Service location
@@ -64,87 +54,6 @@ exports[`components/PushSettings should match snapshot, licensed 1`] = `
                 class="help-text"
                 data-testid="pushNotificationServerTypehelp-text"
               />
-            </div>
-          </div>
-          <div
-            class="form-group"
-            data-testid="pushNotificationServerLocation"
-          >
-            <label
-              class="control-label col-sm-4"
-              for="pushNotificationServerLocation"
-            >
-              Push Notification Server location:
-            </label>
-            <div
-              class="col-sm-8"
-            >
-              <select
-                class="form-control"
-                data-testid="pushNotificationServerLocationdropdown"
-                id="pushNotificationServerLocation"
-              >
-                <option
-                  value="global"
-                >
-                  Global
-                </option>
-                <option
-                  value="us"
-                >
-                  US
-                </option>
-                <option
-                  value="de"
-                >
-                  Germany
-                </option>
-                <option
-                  value="jp"
-                >
-                  Japan
-                </option>
-              </select>
-              <div
-                class="help-text"
-                data-testid="pushNotificationServerLocationhelp-text"
-              >
-                Location of the push notification server. Global uses geobalancing to route requests to the nearest server for optimal performance.
-              </div>
-            </div>
-          </div>
-          <div
-            class="form-group"
-          >
-            <div
-              class="col-sm-4"
-            />
-            <div
-              class="col-sm-8"
-            >
-              <input
-                checked=""
-                type="checkbox"
-              />
-               I understand and accept the orlu Hosted Push Notification Service 
-              <a
-                href="https://mattermost.com/hpns-terms/?utm_source=mattermost&utm_medium=in-product&utm_content=push_settings&uid=&sid=&edition=team&server_version="
-                location="push_settings"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Terms of Service
-              </a>
-               and 
-              <a
-                href="https://mattermost.com/data-processing-addendum/?utm_source=mattermost&utm_medium=in-product&utm_content=push_settings&uid=&sid=&edition=team&server_version="
-                location="push_settings"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Privacy Policy
-              </a>
-              .
             </div>
           </div>
           <div
@@ -164,46 +73,16 @@ exports[`components/PushSettings should match snapshot, licensed 1`] = `
               <input
                 class="form-control"
                 data-testid="pushNotificationServerinput"
-                disabled=""
                 id="pushNotificationServer"
                 maxlength="-1"
-                placeholder="E.g.: \\"https://push-test.mattermost.com\\""
+                placeholder="E.g.: \\"https://push.example.com\\""
                 type="text"
-                value="https://global.push.mattermost.com"
+                value="https://push.example.com"
               />
               <div
                 class="help-text"
                 data-testid="pushNotificationServerhelp-text"
-              >
-                Download 
-                <a
-                  href="https://mattermost.com/pl/ios-app/?utm_source=mattermost&utm_medium=in-product&utm_content=push_settings&uid=&sid=&edition=team&server_version="
-                  location="push_settings"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  orlu iOS app
-                </a>
-                 from iTunes. Download 
-                <a
-                  href="https://mattermost.com/pl/android-app/?utm_source=mattermost&utm_medium=in-product&utm_content=push_settings&uid=&sid=&edition=team&server_version="
-                  location="push_settings"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  orlu Android app
-                </a>
-                 from Google Play. Learn more about the 
-                <a
-                  href="https://mattermost.com/pl/setup-push-notifications?utm_source=mattermost&utm_medium=in-product&utm_content=push_settings&uid=&sid=&edition=team&server_version="
-                  location="push_settings"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  orlu Hosted Push Notification Service
-                </a>
-                .
-              </div>
+              />
             </div>
           </div>
           <div
@@ -245,7 +124,6 @@ exports[`components/PushSettings should match snapshot, licensed 1`] = `
         <button
           class="btn btn-primary"
           data-testid="saveSetting"
-          disabled=""
           id="saveSetting"
           type="submit"
         >
@@ -307,11 +185,6 @@ exports[`components/PushSettings should match snapshot, unlicensed 1`] = `
                   Do not send push notifications
                 </option>
                 <option
-                  value="mtpns"
-                >
-                  Use TPNS connection to send notifications to iOS and Android apps
-                </option>
-                <option
                   value="custom"
                 >
                   Manually enter Push Notification Service location
@@ -342,25 +215,14 @@ exports[`components/PushSettings should match snapshot, unlicensed 1`] = `
                 data-testid="pushNotificationServerinput"
                 id="pushNotificationServer"
                 maxlength="-1"
-                placeholder="E.g.: \\"https://push-test.mattermost.com\\""
+                placeholder="E.g.: \\"https://push.example.com\\""
                 type="text"
-                value="https://global.push.mattermost.com"
+                value="https://push.example.com"
               />
               <div
                 class="help-text"
                 data-testid="pushNotificationServerhelp-text"
-              >
-                Learn more about compiling and deploying your own mobile apps from an 
-                <a
-                  href="https://docs.mattermost.com/?utm_source=mattermost&utm_medium=in-product&utm_content=push_settings&uid=&sid=&edition=team&server_version="
-                  location="push_settings"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Enterprise App Store
-                </a>
-                .
-              </div>
+              />
             </div>
           </div>
           <div

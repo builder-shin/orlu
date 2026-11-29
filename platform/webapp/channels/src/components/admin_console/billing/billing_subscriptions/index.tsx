@@ -16,16 +16,12 @@ import {
 
 import CloudTrialBanner from 'components/admin_console/billing/billing_subscriptions/cloud_trial_banner';
 import CloudFetchError from 'components/cloud_fetch_error';
-import useOpenPricingModal from 'components/common/hooks/useOpenPricingModal';
 import AdminHeader from 'components/widgets/admin_console/admin_header';
 
 import {
     TrialPeriodDays,
 } from 'utils/constants';
-import {useQuery} from 'utils/http_utils';
 import {getRemainingDaysFromFutureTimestamp} from 'utils/utils';
-
-import ContactSalesCard from './contact_sales_card';
 
 import BillingSummary from '../billing_summary';
 import PlanDetails from '../plan_details';
@@ -48,12 +44,8 @@ const BillingSubscriptions = () => {
         return Boolean(errors.limits || errors.subscription || errors.customer || errors.products);
     });
     const trialEndDate = subscription?.trial_end_at || 0;
-    const query = useQuery();
-    const actionQueryParam = query.get('action');
 
     const product = useSelector(getSubscriptionProduct);
-
-    const {openPricingModal, isAirGapped} = useOpenPricingModal();
 
     let isFreeTrial = false;
     let daysLeftOnTrial = 0;
@@ -70,10 +62,6 @@ const BillingSubscriptions = () => {
         const includeLegacyProducts = true;
         dispatch(getCloudProducts(includeLegacyProducts));
         dispatch(getCloudCustomer());
-
-        if (actionQueryParam === 'show_pricing_modal' && !isAirGapped) {
-            openPricingModal();
-        }
     }, []);
 
     // handle not loaded yet here, failed to load handled below
@@ -101,11 +89,6 @@ const BillingSubscriptions = () => {
                                 daysLeftOnTrial={daysLeftOnTrial}
                             />
                         </div>
-                        <ContactSalesCard
-                            isFreeTrial={isFreeTrial}
-                            subscriptionPlan={product?.sku}
-                            onUpgradeMattermostCloud={openPricingModal}
-                        />
                     </>}
                 </div>
             </div>

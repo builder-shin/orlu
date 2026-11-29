@@ -13,10 +13,6 @@ import {AnnouncementBarTypes} from 'utils/constants';
 export default function UnsupportedNotificationAnnouncementBar() {
     const [show, setShow] = useState(!BrowserStore.getHideNotificationPermissionRequestBanner());
 
-    const handleClick = useCallback(async () => {
-        window.open('https://mattermost.com/pl/pc-web-requirements', '_blank', 'noopener,noreferrer');
-    }, []);
-
     const handleClose = useCallback(() => {
         setShow(false);
 
@@ -39,15 +35,6 @@ export default function UnsupportedNotificationAnnouncementBar() {
                     defaultMessage='Your browser does not support browser notifications.'
                 />
             }
-            ctaText={
-                <FormattedMessage
-                    id='announcementBar.notification.unsupportedBar.cta'
-                    defaultMessage='Update your browser'
-                />
-            }
-            showCTA={true}
-            showLinkAsButton={true}
-            onButtonClick={handleClick}
         />
     );
 }

@@ -4,8 +4,6 @@
 import React, {type JSX} from 'react';
 import {defineMessage, FormattedMessage} from 'react-intl';
 
-import ExternalLink from 'components/external_link';
-
 import HelpLinks from './help_links';
 import useHelpPageTitle from './use_help_page_title';
 
@@ -284,8 +282,8 @@ const HelpFormatting = (): JSX.Element => {
                         </thead>
                         <tbody>
                             <tr>
-                                <td><code>{'[Check out orlu!](https://mattermost.com/)'}</code></td>
-                                <td><a href='https://mattermost.com/'>{'Check out orlu!'}</a></td>
+                                <td><code>{'[Check out orlu!](https://example.com/)'}</code></td>
+                                <td><a href='https://example.com/'>{'Check out orlu!'}</a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -301,17 +299,9 @@ const HelpFormatting = (): JSX.Element => {
                     <p>
                         <FormattedMessage
                             id='help.formatting.images.description'
-                            defaultMessage='Create in-line images using an <code>!</code> followed by the alt text in square brackets and the link in normal brackets. See the <link>product documentation</link> for details on working with in-line images.'
+                            defaultMessage='Create in-line images using an <code>!</code> followed by the alt text in square brackets and the link in normal brackets.'
                             values={{
                                 code: (chunks: React.ReactNode) => <code>{chunks}</code>,
-                                link: (chunks: React.ReactNode) => (
-                                    <ExternalLink
-                                        href='https://docs.mattermost.com/end-user-guide/collaborate/format-messages.html'
-                                        location='help_formatting'
-                                    >
-                                        {chunks}
-                                    </ExternalLink>
-                                ),
                             }}
                         />
                     </p>
@@ -363,17 +353,9 @@ const HelpFormatting = (): JSX.Element => {
                     <p>
                         <FormattedMessage
                             id='help.formatting.emojis.description'
-                            defaultMessage={"Open the emoji autocomplete by typing <code>:</code>. A full list of emojis can be found online. It is also possible to create your own <link>Custom Emoji</link> if the emoji you want to use doesn't exist."}
+                            defaultMessage={"Open the emoji autocomplete by typing <code>:</code>. A full list of emojis can be found online. It is also possible to create your own custom emoji if the emoji you want to use doesn't exist."}
                             values={{
                                 code: (chunks: React.ReactNode) => <code>{chunks}</code>,
-                                link: (chunks: React.ReactNode) => (
-                                    <ExternalLink
-                                        href='https://docs.mattermost.com/end-user-guide/collaborate/react-with-emojis-gifs.html#upload-custom-emojis'
-                                        location='help_formatting'
-                                    >
-                                        {chunks}
-                                    </ExternalLink>
-                                ),
                             }}
                         />
                     </p>

@@ -14,7 +14,6 @@ import type {ActionResult} from 'mattermost-redux/types/actions';
 
 import AlertBanner from 'components/alert_banner';
 import BackstageList from 'components/backstage/components/backstage_list';
-import ExternalLink from 'components/external_link';
 
 import {getHistory} from 'utils/browser_history';
 import Constants from 'utils/constants';
@@ -353,20 +352,7 @@ export default class Bots extends React.PureComponent<Props, State> {
                     <>
                         <FormattedMessage
                             id='bots.manage.help1'
-                            defaultMessage='Use {botAccounts} to integrate with orlu through plugins or the API. Bot accounts are available to everyone on your server. '
-                            values={{
-                                botAccounts: (
-                                    <ExternalLink
-                                        href='https://mattermost.com/pl/default-bot-accounts'
-                                        location='bots'
-                                    >
-                                        <FormattedMessage
-                                            id='bots.manage.bot_accounts'
-                                            defaultMessage='Bot Accounts'
-                                        />
-                                    </ExternalLink>
-                                ),
-                            }}
+                            defaultMessage='Use Bot Accounts to integrate with orlu through plugins or the API. Bot accounts are available to everyone on your server. '
                         />
                         <FormattedMessage
                             id='bots.help2'

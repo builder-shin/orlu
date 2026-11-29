@@ -620,10 +620,6 @@
     "translation": "Ошибка получения текущего канала."
   },
   {
-    "id": "api.command_invite.channel.error",
-    "translation": "Не удалось найти канал {{.Channel}}. Для идентификации каналов используйте [название канала](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
-  },
-  {
     "id": "api.command_invite.desc",
     "translation": "Пригласить пользователя в канал"
   },
@@ -654,10 +650,6 @@
   {
     "id": "api.command_invite.permission.app_error",
     "translation": "У вас недостаточно прав для добавления {{.User}} в {{.Channel}}."
-  },
-  {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "Невозможно найти канал {{.Channel}}. Пожалуйста, используйте [управление каналом](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) для идентификации."
   },
   {
     "id": "api.command_invite.success",
@@ -760,20 +752,12 @@
     "translation": "Отключить уведомления на рабочем столе, электронной почте и push-уведомления для текущего канала или указанного [канала]."
   },
   {
-    "id": "api.command_mute.error",
-    "translation": "Не удалось найти канал {{.Channel}}. Для идентификации каналов используйте [название канала](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
-  },
-  {
     "id": "api.command_mute.hint",
     "translation": "~[канал]"
   },
   {
     "id": "api.command_mute.name",
     "translation": "выкл"
-  },
-  {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Не удалось найти указанный канал. Пожалуйста, используйте [дескриптор канала](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) для идентификации каналов."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -3096,10 +3080,6 @@
     "translation": "Невозможно получить каналы."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "Бюллетень безопасности orlu"
-  },
-  {
     "id": "mfa.activate.bad_token.app_error",
     "translation": "Неверный токен МФА."
   },
@@ -4356,10 +4336,6 @@
     "translation": "Число запрошенных пользователей неверно."
   },
   {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Не удалось получить пробную лицензию, попробуйте еще раз или свяжитесь с support@mattermost.com."
-  },
-  {
     "id": "api.admin.delete_brand_image.storage.not_found",
     "translation": "Невозможно удалить изображение, не найдено."
   },
@@ -4840,10 +4816,6 @@
     "translation": "Не удалось сохранить бота."
   },
   {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} были деактивированы. Они управляли следующими учетными записями ботов, которые теперь отключены.\n\n{{.BotNames}}{{else}}{{.UserName}} были деактивированы. Они управляли {{.NumBots}} учетными записями ботов, которые теперь отключены, включая следующие:\n\n{{.BotNames}}{{end}} Вы можете стать владельцем каждого бота, включив его в разделе **Интеграции > Учетные записи ботов** и создав новые токены для бота.\n\nДля получения дополнительной информации см. Нашу [документацию](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} были деактивированы. Они управляли следующими учетными записями ботов, которые все еще включены.\n\n{{.BotNames}}\n{{else}}{{.UserName}} были деактивированы. Они управляли {{.NumBots}} учетными записями ботов, которые по-прежнему включены, включая следующие:\n\n{{.BotNames}}{{end}} Мы настоятельно рекомендуем вам стать владельцем каждого бота, повторно включив его в разделе **Интеграция > Учетные записи ботов** и создав новые токены для бота.\n\nДля получения дополнительной информации см. Нашу [документацию](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nЕсли вы хотите, чтобы учетные записи ботов автоматически отключались после деактивации пользователя, установите для параметра «Отключить учетные записи ботов после деактивации пользователя» в **Системная консоль > Интеграция > Учетные записи ботов** значение \"да\".{{end}}"
-  },
-  {
     "id": "app.channel.get_more_channels.get.app_error",
     "translation": "Невозможно получить каналы."
   },
@@ -4976,10 +4948,6 @@
     "translation": "Ваша лицензия не поддерживает push-уведомления с идентификатором."
   },
   {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Превышен лимит размера. Попробуйте увеличить настройку \"Максимальный размер страницы\". Подробнее об этом читайте на сайте https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
-  },
-  {
     "id": "group_not_associated_to_synced_team",
     "translation": "Группа не может быть связана с каналом, пока она не будет сначала связана с родительской синхронизированной по группе командой."
   },
@@ -5062,10 +5030,6 @@
   {
     "id": "web.error.unsupported_browser.browser_get_latest.firefox",
     "translation": "Установите последнюю версию браузера Firefox"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 12+"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
@@ -5284,10 +5248,6 @@
     "translation": "Safari"
   },
   {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Скачать приложение"
-  },
-  {
     "id": "web.error.unsupported_browser.browser_get_latest.safari",
     "translation": "Установите последнюю версию браузера Safari"
   },
@@ -5304,22 +5264,6 @@
     "translation": "Загрузите приложение orlu или используйте поддерживаемый браузер для лучшей работы."
   },
   {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Скачать приложение"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Руководство по установке"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Руководство по установке"
-  },
-  {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Подробности о поддерживаемых браузерах."
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.chrome",
     "translation": "Версия 132+"
   },
@@ -5334,10 +5278,6 @@
   {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Версия 17.4+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 10+"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
@@ -7712,10 +7652,6 @@
     "translation": "Не удалось провести различие конфигураций"
   },
   {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Не удалось применить новую пробную лицензию. Вы уже применяли пробную лицензию к этому экземпляру orlu. Если вы хотите продлить пробный период, пожалуйста, [свяжитесь с нашим отделом продаж] (https://mattermost.com/contact-us/)."
-  },
-  {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "Не удалось проверить, можно ли запустить пробную версию"
   },
@@ -8048,10 +7984,6 @@
     "translation": "Неверный текст запроса."
   },
   {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Нам не удалось обработать запрос из-за ограничений для стран, на которые распространяется эмбарго. [Подробнее читайте в нашей документации](https://mattermost.com/pl/limitations-for-embargoed-countries) или обращайтесь по адресу legal@mattermost.com, если у вас есть вопросы об экспортных ограничениях."
-  },
-  {
     "id": "api.getThreadsForUser.bad_only_params",
     "translation": "Параметры OnlyThreads и OnlyTotals для getThreadsForUser являются взаимоисключающими"
   },
@@ -8066,10 +7998,6 @@
   {
     "id": "api.team.invite_guests_to_channels.disabled.error",
     "translation": "Гостевые учётные записи отключены"
-  },
-  {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Загрузка через mmctl в экземпляр Cloud не поддерживается. Пожалуйста, ознакомьтесь с документацией здесь: https://docs.mattermost.com/manage/cloud-data-export.html."
   },
   {
     "id": "api.elasticsearch.test_elasticsearch_settings_nil.app_error",
@@ -10104,18 +10032,6 @@
     "translation": "Невозможно создать пользователя. На сервере превышено максимальное количество лицензированных пользователей. Обратись к своему администратору: ERROR_LICENSED_USERS_LIMIT_EXCEEDED."
   },
   {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Функция постоянного удаления каналов не включена. Для использования этой команды параметр ServiceSettings.EnableAPIChannelDeletion должен быть установлен в true. Дополнительную информацию см. на сайте https://mattermost.com/pl/environment-configuration-settings."
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Функция постоянного удаления команд не включена. ServiceSettings.EnableAPITeamDeletion должен иметь значение true, чтобы использовать эту команду. Более подробную информацию смотри на сайте https://mattermost.com/pl/environment-configuration-settings."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Функция постоянного удаления пользователей не включена. ServiceSettings.EnableAPIUserDeletion должен быть установлен в true, чтобы использовать эту команду. Более подробную информацию смотри на сайте https://mattermost.com/pl/environment-configuration-settings."
-  },
-  {
     "id": "api.user.get_users_not_in_abac_channel.access_control_unavailable.app_error",
     "translation": "Служба контроля доступа недоступна. Невозможно отфильтровать пользователей для канала с поддержкой ABAC."
   },
@@ -10919,10 +10835,6 @@
   {
     "id": "api.templates.email_footer_v2",
     "translation": "© 2015 - {{ .CurrentYear }} orlu. 2100 Geng Road, Suite 210, Palo Alto, CA, 94303"
-  },
-  {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Обратитесь к эксперту orlu</a> за помощью с тарифными планами и вариантами продления."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -14709,24 +14621,8 @@
     "translation": "Каждая попытка отправить push-уведомление будет завершаться ошибкой «unsupported protocol scheme»."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Укажите в PushNotificationServer https://push.mattermost.com или собственный push-прокси."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Push-уведомления включены, но PushNotificationServer не задан"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com — тестовый push-прокси orlu. У него нет SLA и ограничена пропускная способность, и он не предназначен для рабочей среды. Доставка push-уведомлений на мобильные устройства будет ненадёжной везде, кроме небольших тестов."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Перейдите на https://push.mattermost.com (рабочий сервис Hosted Push Notification Service, входящий в Enterprise) или на собственный push-прокси."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer указывает на push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

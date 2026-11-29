@@ -5,14 +5,11 @@ import {shell, app, clipboard, type MenuItemConstructorOptions} from 'electron';
 import {transports} from 'electron-log';
 
 import Config from 'common/config';
-import {DEFAULT_EE_REPORT_PROBLEM_LINK, DEFAULT_TE_REPORT_PROBLEM_LINK} from 'common/constants';
 import {Logger} from 'common/log';
 import ServerManager from 'common/servers/serverManager';
-import {isHttpLink} from 'common/utils/url';
 import Diagnostics from 'main/diagnostics';
 import {localizeMessage} from 'main/i18nManager';
 import UpdateManager from 'main/updateNotifier';
-import {openExternalSafely} from 'main/utils';
 
 const log = new Logger('Help');
 
@@ -27,33 +24,6 @@ export default function createHelpMenu(): MenuItemConstructorOptions {
         });
         submenu.push({type: 'separator'});
     }
-
-    const serverId = ServerManager.getCurrentServerId();
-    const currentServer = serverId ? ServerManager.getServer(serverId) : undefined;
-    const currentRemoteInfo = currentServer ? ServerManager.getRemoteInfo(currentServer.id) : undefined;
-    const helpLink = currentRemoteInfo?.helpLink ?? Config.helpLink;
-    if (isHttpLink(helpLink)) {
-        submenu.push({
-            label: localizeMessage('main.menus.app.help.userGuide', 'User guide'),
-            click() {
-                openExternalSafely(helpLink);
-            },
-        });
-    } else if (helpLink) {
-        log.debug('createHelpMenu', 'not rendering user guide link, link is invalid');
-    }
-    const academyLink = Config.academyLink;
-    if (isHttpLink(academyLink)) {
-        submenu.push({
-            label: localizeMessage('main.menus.app.help.academy', 'orlu Academy'),
-            click() {
-                openExternalSafely(academyLink);
-            },
-        });
-    } else if (academyLink) {
-        log.debug('createHelpMenu', 'not rendering academy link, link is invalid');
-    }
-    submenu.push({type: 'separator'});
 
     submenu.push({
         id: 'Show logs',
@@ -71,28 +41,6 @@ export default function createHelpMenu(): MenuItemConstructorOptions {
         },
     });
 
-    let reportProblemLink = currentRemoteInfo?.reportProblemLink;
-    if (!reportProblemLink) {
-        switch (currentRemoteInfo?.licenseSku) {
-        case 'enterprise':
-        case 'professional':
-            reportProblemLink = DEFAULT_EE_REPORT_PROBLEM_LINK;
-            break;
-        default:
-            reportProblemLink = DEFAULT_TE_REPORT_PROBLEM_LINK;
-            break;
-        }
-    }
-    if (isHttpLink(reportProblemLink)) {
-        submenu.push({
-            label: localizeMessage('main.menus.app.help.reportProblem', 'Report a problem'),
-            click() {
-                openExternalSafely(reportProblemLink!);
-            },
-        });
-    } else if (reportProblemLink) {
-        log.debug('createHelpMenu', 'not rendering report a problem link, link is invalid');
-    }
     submenu.push({type: 'separator'});
 
     const version = localizeMessage('main.menus.app.help.versionString.desktop', 'Desktop App Version {version}{commit}', {

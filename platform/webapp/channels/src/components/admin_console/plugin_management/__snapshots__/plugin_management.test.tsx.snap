@@ -101,16 +101,7 @@ exports[`components/PluginManagement should match snapshot 1`] = `
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -188,16 +179,7 @@ exports[`components/PluginManagement should match snapshot 1`] = `
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -317,16 +299,7 @@ exports[`components/PluginManagement should match snapshot 1`] = `
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -404,16 +377,7 @@ exports[`components/PluginManagement should match snapshot 1`] = `
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -674,16 +638,7 @@ exports[`components/PluginManagement should match snapshot when \`Enable Marketp
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -761,16 +716,7 @@ exports[`components/PluginManagement should match snapshot when \`Enable Marketp
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -890,16 +836,7 @@ exports[`components/PluginManagement should match snapshot when \`Enable Marketp
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -977,16 +914,7 @@ exports[`components/PluginManagement should match snapshot when \`Enable Marketp
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -1323,16 +1251,7 @@ exports[`components/PluginManagement should match snapshot when \`Enable Remote 
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -1410,16 +1329,7 @@ exports[`components/PluginManagement should match snapshot when \`Enable Remote 
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -1539,16 +1449,7 @@ exports[`components/PluginManagement should match snapshot when \`Enable Remote 
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -1626,16 +1527,7 @@ exports[`components/PluginManagement should match snapshot when \`Enable Remote 
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -1897,16 +1789,7 @@ exports[`components/PluginManagement should match snapshot when \`Require Signat
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -1984,16 +1867,7 @@ exports[`components/PluginManagement should match snapshot when \`Require Signat
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -2122,16 +1996,7 @@ exports[`components/PluginManagement should match snapshot when \`Require Signat
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -2209,16 +2074,7 @@ exports[`components/PluginManagement should match snapshot when \`Require Signat
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -2479,16 +2335,7 @@ exports[`components/PluginManagement should match snapshot, No installed plugins
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -2566,16 +2413,7 @@ exports[`components/PluginManagement should match snapshot, No installed plugins
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -2695,16 +2533,7 @@ exports[`components/PluginManagement should match snapshot, No installed plugins
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -2782,16 +2611,7 @@ exports[`components/PluginManagement should match snapshot, No installed plugins
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -3053,16 +2873,7 @@ exports[`components/PluginManagement should match snapshot, allow insecure URL e
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -3140,16 +2951,7 @@ exports[`components/PluginManagement should match snapshot, allow insecure URL e
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -3269,16 +3071,7 @@ exports[`components/PluginManagement should match snapshot, allow insecure URL e
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -3356,16 +3149,7 @@ exports[`components/PluginManagement should match snapshot, allow insecure URL e
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -3626,16 +3410,7 @@ exports[`components/PluginManagement should match snapshot, disabled 1`] = `
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -3715,16 +3490,7 @@ exports[`components/PluginManagement should match snapshot, disabled 1`] = `
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -3859,16 +3625,7 @@ exports[`components/PluginManagement should match snapshot, disabled 1`] = `
                     <strong>
                       Enable Plugins
                     </strong>
-                     to true. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                     to true.
                   </div>
                 </div>
               </fieldset>
@@ -3948,16 +3705,7 @@ exports[`components/PluginManagement should match snapshot, disabled 1`] = `
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -4202,16 +3950,7 @@ exports[`components/PluginManagement should match snapshot, text entered into th
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -4289,16 +4028,7 @@ exports[`components/PluginManagement should match snapshot, text entered into th
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -4418,16 +4148,7 @@ exports[`components/PluginManagement should match snapshot, text entered into th
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -4505,16 +4226,7 @@ exports[`components/PluginManagement should match snapshot, text entered into th
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -4775,16 +4487,7 @@ exports[`components/PluginManagement should match snapshot, upload disabled 1`] 
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -4862,16 +4565,7 @@ exports[`components/PluginManagement should match snapshot, upload disabled 1`] 
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -5000,16 +4694,7 @@ exports[`components/PluginManagement should match snapshot, upload disabled 1`] 
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Enable plugin uploads in config.json. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Enable plugin uploads in config.json.
                   </div>
                 </div>
               </fieldset>
@@ -5087,16 +4772,7 @@ exports[`components/PluginManagement should match snapshot, upload disabled 1`] 
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -5208,16 +4884,7 @@ exports[`components/PluginManagement should match snapshot, upload disabled 1`] 
                     data-testid="marketplaceUrlhelp-text"
                   >
                     <div>
-                      Enable plugin uploads in config.json. See 
-                      <a
-                        href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                        location="plugin_management"
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      >
-                        documentation
-                      </a>
-                       to learn more.
+                      Enable plugin uploads in config.json.
                     </div>
                   </div>
                 </div>
@@ -5369,16 +5036,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -5456,16 +5114,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -5585,16 +5234,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -5672,16 +5312,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -6225,16 +5856,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -6312,16 +5934,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -6441,16 +6054,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -6528,16 +6132,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -6879,16 +6474,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -6966,16 +6552,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -7095,16 +6672,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -7182,16 +6750,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -7533,16 +7092,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -7620,16 +7170,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -7749,16 +7290,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -7836,16 +7368,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>
@@ -8187,16 +7710,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="enablehelp-text"
                   >
-                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -8274,16 +7788,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="requirePluginSignaturehelp-text"
                   >
-                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See 
-                    <a
-                      href="https://mattermost.com/pl/sign-plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.
                   </div>
                 </div>
               </fieldset>
@@ -8403,16 +7908,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="undefinedhelp-text"
                   >
-                    Upload a plugin for your orlu server. See 
-                    <a
-                      href="https://mattermost.com/pl/plugins?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      documentation
-                    </a>
-                     to learn more.
+                    Upload a plugin for your orlu server.
                   </div>
                 </div>
               </fieldset>
@@ -8490,16 +7986,7 @@ exports[`components/PluginManagement should match snapshot, with installed plugi
                     class="help-text"
                     data-testid="enableMarketplacehelp-text"
                   >
-                    When true, enables System Administrators to install plugins from the 
-                    <a
-                      href="https://mattermost.com/pl/default-mattermost-marketplace.html?utm_source=mattermost&utm_medium=in-product&utm_content=plugin_management&uid=&sid=&edition=team&server_version="
-                      location="plugin_management"
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      marketplace
-                    </a>
-                    .
+                    When true, enables System Administrators to install plugins from the marketplace.
                   </div>
                 </div>
               </fieldset>

@@ -166,7 +166,6 @@ const Notifications = ({
             )}
             <SendTestNotificationNotice
                 serverVersion={serverVersion}
-                userId={currentUser?.id || ''}
             />
         </SettingContainer>
     );

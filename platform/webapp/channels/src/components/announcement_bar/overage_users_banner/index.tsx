@@ -15,8 +15,6 @@ import {getOverageBannerPreferences} from 'mattermost-redux/selectors/entities/p
 import {getCurrentUser, isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
 
 import AnnouncementBar from 'components/announcement_bar/default_announcement_bar';
-import {useExpandOverageUsersCheck} from 'components/common/hooks/useExpandOverageUsersCheck';
-import useOpenSalesLink from 'components/common/hooks/useOpenSalesLink';
 
 import {StatTypes, Preferences, AnnouncementBarTypes} from 'utils/constants';
 import {calculateOverageUserActivated} from 'utils/overage_team';
@@ -35,7 +33,6 @@ const adminHasDismissed = ({preferenceName, overagePreferences}: AdminHasDismiss
 };
 
 const OverageUsersBanner = () => {
-    const [openContactSales] = useOpenSalesLink();
     const dispatch = useDispatch();
     const stats = useSelector((state: GlobalState) => state.entities.admin.analytics) || {};
     const isAdmin = useSelector(isCurrentUserSystemAdmin);
@@ -62,10 +59,6 @@ const OverageUsersBanner = () => {
 
     const isOverageState = overageByUsers > 0 && (isBetween5PercerntAnd10PercentPurchasedSeats || isOver10PercerntPurchasedSeats);
     const hasPermission = isAdmin && isOverageState && !isCloud;
-    const {
-        cta,
-    } = useExpandOverageUsersCheck();
-
     const handleClose = () => {
         dispatch(savePreferences(currentUser.id, [{
             category: Preferences.OVERAGE_USERS_BANNER,
@@ -74,14 +67,6 @@ const OverageUsersBanner = () => {
             value: 'Overage users banner watched',
         }]));
     };
-
-    const handleContactSalesClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-        e.preventDefault();
-
-        openContactSales();
-    };
-
-    const handleClick = handleContactSalesClick;
 
     if (!hasPermission || adminHasDismissed({overagePreferences, preferenceName})) {
         return null;
@@ -100,10 +85,7 @@ const OverageUsersBanner = () => {
         <AnnouncementBar
             type={isBetween5PercerntAnd10PercentPurchasedSeats ? AnnouncementBarTypes.ADVISOR : AnnouncementBarTypes.CRITICAL}
             showCloseButton={true}
-            onButtonClick={handleClick}
-            modalButtonText={cta}
             message={message}
-            showLinkAsButton={true}
             isTallBanner={true}
             icon={<i className='icon icon-alert-outline'/>}
             handleClose={handleClose}

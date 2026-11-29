@@ -31,10 +31,6 @@
           <mj-text css-class="footerInfo" padding="0px">
             {{.Props.InviteFooterInfo}}
           </mj-text>
-          <mj-text css-class="footerInfo" padding="4px 0px 0px 0px" font-weight="600">
-              <a href="mattermost.com" color="#1C58D9">
-            {{.Props.InviteFooterLearnMore}}</a>
-          </mj-text>
         </mj-column>
       </mj-section>
       <mj-include path="./partials/email_footer.mjml" />

@@ -15,10 +15,8 @@ import {getOverageBannerPreferences} from 'mattermost-redux/selectors/entities/p
 import {getCurrentUser, isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
 
 import AlertBanner from 'components/alert_banner';
-import {useExpandOverageUsersCheck} from 'components/common/hooks/useExpandOverageUsersCheck';
-import ExternalLink from 'components/external_link';
 
-import {LicenseLinks, StatTypes, Preferences} from 'utils/constants';
+import {StatTypes, Preferences} from 'utils/constants';
 import {getIsGovSku} from 'utils/license_utils';
 import {calculateOverageUserActivated} from 'utils/overage_team';
 
@@ -63,9 +61,6 @@ const OverageUsersBannerNotice = () => {
     const overageByUsers = activeUsers - seatsPurchased;
     const isOverageState = overageByUsers > 0 && (isBetween5PercerntAnd10PercentPurchasedSeats || isOver10PercerntPurchasedSeats);
     const hasPermission = isAdmin && isOverageState && !isCloud;
-    const {
-        cta,
-    } = useExpandOverageUsersCheck();
 
     if (!hasPermission || adminHasDismissed({overagePreferences, preferenceName})) {
         return null;
@@ -86,20 +81,7 @@ const OverageUsersBannerNotice = () => {
         message = (
             <FormattedMessage
                 id='licensingPage.overageUsersBanner.noticeDescription'
-                defaultMessage='Notify your Customer Success Manager on your next true-up check. <a></a>'
-                values={{
-                    a: () => {
-                        return (
-                            <ExternalLink
-                                location='overage_users_banner'
-                                className='overage_users_banner__button'
-                                href={LicenseLinks.CONTACT_SALES}
-                            >
-                                <FormattedMessage {...cta}/>
-                            </ExternalLink>
-                        );
-                    },
-                }}
+                defaultMessage='Notify your Customer Success Manager on your next true-up check.'
             >
                 {(text) => <p className='overage_users_banner__description'>{text}</p>}
             </FormattedMessage>

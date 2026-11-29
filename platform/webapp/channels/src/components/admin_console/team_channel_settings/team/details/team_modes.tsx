@@ -4,7 +4,6 @@
 import React from 'react';
 import {FormattedMessage, defineMessage} from 'react-intl';
 
-import ExternalLink from 'components/external_link';
 import AdminPanel from 'components/widgets/admin_console/admin_panel';
 
 import LineSwitch from '../../line_switch';
@@ -34,17 +33,7 @@ const SyncGroupsToggle = ({syncChecked, allAllowedChecked, allowedDomainsChecked
         subTitle={(
             <FormattedMessage
                 id='admin.team_settings.team_details.syncGroupMembersDescr'
-                defaultMessage='When enabled, adding and removing users from groups will add or remove them from this team. The only way of inviting members to this team is by adding the groups they belong to. <link>Learn More</link>'
-                values={{
-                    link: (msg) => (
-                        <ExternalLink
-                            href='https://mattermost.com/pl/default-ldap-group-constrained-team-channel.html'
-                            location='team_modes'
-                        >
-                            {msg}
-                        </ExternalLink>
-                    ),
-                }}
+                defaultMessage='When enabled, adding and removing users from groups will add or remove them from this team. The only way of inviting members to this team is by adding the groups they belong to.'
             />
         )}
     />);
@@ -103,7 +92,7 @@ const AllowedDomainsToggle = ({syncChecked, allAllowedChecked, allowedDomainsChe
                 <input
                     type='text'
                     value={allowedDomains}
-                    placeholder='mattermost.com'
+                    placeholder='example.com'
                     className='form-control'
                     onChange={(e) => onToggle(syncChecked, allAllowedChecked, allowedDomainsChecked, e.currentTarget.value)}
                     disabled={isDisabled}

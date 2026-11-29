@@ -15,12 +15,10 @@ import PluginState from 'mattermost-redux/constants/plugins';
 import type {ActionResult} from 'mattermost-redux/types/actions';
 
 import ConfirmModal from 'components/confirm_modal';
-import ExternalLink from 'components/external_link';
 import LoadingScreen from 'components/loading_screen';
 
 import {isUnlicensedAddOn} from 'utils/addons';
 import {appsPluginID} from 'utils/apps';
-import {DeveloperLinks} from 'utils/constants';
 import * as Utils from 'utils/utils';
 
 import type {PluginInstallConflict} from './plugin_upload_overwrite_review_modal';
@@ -208,14 +206,14 @@ type PluginItemProps = {
 const messages = defineMessages({
     title: {id: 'admin.plugin.management.title', defaultMessage: 'Plugin Management'},
     enable: {id: 'admin.plugins.settings.enable', defaultMessage: 'Enable Plugins: '},
-    enableDesc: {id: 'admin.plugins.settings.enableDesc', defaultMessage: 'When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server. See <link>documentation</link> to learn more.'},
+    enableDesc: {id: 'admin.plugins.settings.enableDesc', defaultMessage: 'When true, enables plugins on your orlu server. Use plugins to integrate with third-party systems, extend functionality, or customize the user interface of your orlu server.'},
     uploadTitle: {id: 'admin.plugin.uploadTitle', defaultMessage: 'Upload Plugin: '},
     installedTitle: {id: 'admin.plugin.installedTitle', defaultMessage: 'Installed Plugins: '},
     installedDesc: {id: 'admin.plugin.installedDesc', defaultMessage: 'Installed plugins on your orlu server.'},
-    uploadDesc: {id: 'admin.plugin.uploadDesc', defaultMessage: 'Upload a plugin for your orlu server. See <link>documentation</link> to learn more.'},
-    uploadDisabledDesc: {id: 'admin.plugin.uploadDisabledDesc', defaultMessage: 'Enable plugin uploads in config.json. See <link>documentation</link> to learn more.'},
+    uploadDesc: {id: 'admin.plugin.uploadDesc', defaultMessage: 'Upload a plugin for your orlu server.'},
+    uploadDisabledDesc: {id: 'admin.plugin.uploadDisabledDesc', defaultMessage: 'Enable plugin uploads in config.json.'},
     enableMarketplace: {id: 'admin.plugins.settings.enableMarketplace', defaultMessage: 'Enable Marketplace:'},
-    enableMarketplaceDesc: {id: 'admin.plugins.settings.enableMarketplaceDesc', defaultMessage: 'When true, enables System Administrators to install plugins from the <link>marketplace</link>.'},
+    enableMarketplaceDesc: {id: 'admin.plugins.settings.enableMarketplaceDesc', defaultMessage: 'When true, enables System Administrators to install plugins from the marketplace.'},
     enableRemoteMarketplace: {id: 'admin.plugins.settings.enableRemoteMarketplace', defaultMessage: 'Enable Remote Marketplace:'},
     enableRemoteMarketplaceDesc: {id: 'admin.plugins.settings.enableRemoteMarketplaceDesc', defaultMessage: 'When true, marketplace fetches latest plugins from the configured Marketplace URL.'},
     automaticPrepackagedPlugins: {id: 'admin.plugins.settings.automaticPrepackagedPlugins', defaultMessage: 'Enable Automatic Prepackaged Plugins:'},
@@ -873,16 +871,6 @@ export class PluginManagement extends OLDAdminSettings<Props, State> {
                     !enableUploads &&
                     <FormattedMessage
                         {...messages.uploadDisabledDesc}
-                        values={{
-                            link: (msg: React.ReactNode) => (
-                                <ExternalLink
-                                    href={DeveloperLinks.PLUGINS}
-                                    location='plugin_management'
-                                >
-                                    {msg}
-                                </ExternalLink>
-                            ),
-                        }}
                     />
                 }
             </div>
@@ -1037,16 +1025,6 @@ export class PluginManagement extends OLDAdminSettings<Props, State> {
                     helpText={
                         <FormattedMessage
                             {...messages.enableDesc}
-                            values={{
-                                link: (msg: React.ReactNode) => (
-                                    <ExternalLink
-                                        href={DeveloperLinks.PLUGINS}
-                                        location='plugin_management'
-                                    >
-                                        {msg}
-                                    </ExternalLink>
-                                ),
-                            }}
                         />
                     }
                     value={this.state.enable}
@@ -1211,48 +1189,20 @@ export class PluginManagement extends OLDAdminSettings<Props, State> {
             uploadHelpText = (
                 <FormattedMessage
                     {...messages.uploadDesc}
-                    values={{
-                        link: (msg: React.ReactNode) => (
-                            <ExternalLink
-                                href={DeveloperLinks.PLUGINS}
-                                location='plugin_management'
-                            >
-                                {msg}
-                            </ExternalLink>
-                        ),
-                    }}
                 />
             );
         } else if (enable && !enableUploads) {
             uploadHelpText = (
                 <FormattedMessage
                     {...messages.uploadDisabledDesc}
-                    values={{
-                        link: (msg: React.ReactNode) => (
-                            <ExternalLink
-                                href={DeveloperLinks.PLUGINS}
-                                location='plugin_management'
-                            >
-                                {msg}
-                            </ExternalLink>
-                        ),
-                    }}
                 />
             );
         } else {
             uploadHelpText = (
                 <FormattedMessage
                     id='admin.plugin.uploadAndPluginDisabledDesc'
-                    defaultMessage='To enable plugins, set <strong>Enable Plugins</strong> to true. See <link>documentation</link> to learn more.'
+                    defaultMessage='To enable plugins, set <strong>Enable Plugins</strong> to true.'
                     values={{
-                        link: (msg: React.ReactNode) => (
-                            <ExternalLink
-                                href={DeveloperLinks.PLUGINS}
-                                location='plugin_management'
-                            >
-                                {msg}
-                            </ExternalLink>
-                        ),
                         strong: (msg: React.ReactNode) => <strong>{msg}</strong>,
                     }}
                 />
@@ -1289,17 +1239,7 @@ export class PluginManagement extends OLDAdminSettings<Props, State> {
                                     helpText={
                                         <FormattedMessage
                                             id='admin.plugins.settings.requirePluginSignatureDesc'
-                                            defaultMessage='When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization. See <link>documentation</link> to learn more.'
-                                            values={{
-                                                link: (msg: React.ReactNode) => (
-                                                    <ExternalLink
-                                                        href={DeveloperLinks.PLUGIN_SIGNING}
-                                                        location='plugin_management'
-                                                    >
-                                                        {msg}
-                                                    </ExternalLink>
-                                                ),
-                                            }}
+                                            defaultMessage='When true, uploading plugins is disabled and may only be installed through the Marketplace. Plugins are always verified during orlu server startup and initialization.'
                                         />
                                     }
                                     value={this.state.requirePluginSignature}
@@ -1377,16 +1317,6 @@ export class PluginManagement extends OLDAdminSettings<Props, State> {
                                     helpText={
                                         <FormattedMessage
                                             {...messages.enableMarketplaceDesc}
-                                            values={{
-                                                link: (msg: React.ReactNode) => (
-                                                    <ExternalLink
-                                                        href='https://mattermost.com/pl/default-mattermost-marketplace.html'
-                                                        location='plugin_management'
-                                                    >
-                                                        {msg}
-                                                    </ExternalLink>
-                                                ),
-                                            }}
                                         />
                                     }
                                     value={this.state.enableMarketplace}

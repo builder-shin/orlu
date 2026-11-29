@@ -9,7 +9,7 @@ import {getLicense} from 'mattermost-redux/selectors/entities/general';
 
 import * as Menu from 'components/menu';
 
-import {LicenseLinks, LicenseSkus} from 'utils/constants';
+import {LicenseSkus} from 'utils/constants';
 
 export default function ProductSwitcherEditionFooter() {
     const license = useSelector(getLicense);
@@ -31,7 +31,7 @@ export default function ProductSwitcherEditionFooter() {
     let label = (
         <FormattedMessage
             id='globalHeader.productSwitcherMenu.editionMenuitem.unsupported'
-            defaultMessage='This is the free <b>unsupported</b> edition of orlu. See pricing.'
+            defaultMessage='This is the free <b>unsupported</b> edition of orlu.'
             values={{
                 b: (msg: React.ReactNode) => (
                     <b>
@@ -45,7 +45,7 @@ export default function ProductSwitcherEditionFooter() {
         label = (
             <FormattedMessage
                 id='globalHeader.productSwitcherMenu.editionMenuitem.entry'
-                defaultMessage='Entry offers Enterprise Advanced capabilities <b>with limits</b> designed to support evaluation. Learn more.'
+                defaultMessage='Entry offers Enterprise Advanced capabilities <b>with limits</b> designed to support evaluation.'
                 values={{
                     b: (msg: React.ReactNode) => (
                         <b>
@@ -55,14 +55,6 @@ export default function ProductSwitcherEditionFooter() {
                 }}
             />
         );
-    }
-
-    function handleClick() {
-        if (isEntryLicense) {
-            window.open(LicenseLinks.ENTRY_LIMITS_INFO, '_blank', 'noopener,noreferrer');
-        } else {
-            window.open(LicenseLinks.UNSUPPORTED, '_blank', 'noopener,noreferrer');
-        }
     }
 
     return (
@@ -76,7 +68,6 @@ export default function ProductSwitcherEditionFooter() {
                         {label}
                     </>
                 }
-                onClick={handleClick}
             />
         </>
     );

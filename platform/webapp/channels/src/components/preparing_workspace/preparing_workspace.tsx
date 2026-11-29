@@ -407,7 +407,6 @@ const PreparingWorkspace = ({
                 />
 
                 <Plugins
-                    isSelfHosted={isSelfHosted}
                     previous={previous}
                     next={() => {
                         makeNext(WizardSteps.Plugins)();
@@ -430,8 +429,6 @@ const PreparingWorkspace = ({
                     show={shouldShowPage(WizardSteps.Plugins)}
                     transitionDirection={getTransitionDirection(WizardSteps.Plugins)}
                     className='child-page'
-                    handleVisitMarketPlaceClick={() => {
-                    }}
                 />
                 <InviteMembers
                     next={() => {

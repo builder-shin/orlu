@@ -620,10 +620,6 @@
     "translation": "Errore nel caricamento del canale corrente."
   },
   {
-    "id": "api.command_invite.channel.error",
-    "translation": "Impossibile trovare il canale {{.Channel}}. Usare [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) per identificare i canali."
-  },
-  {
     "id": "api.command_invite.desc",
     "translation": "Invita un utente in un canale"
   },
@@ -756,20 +752,12 @@
     "translation": "Disattiva le notifiche desktop, email e push per il canale corrente oppure per il [channel] specificato."
   },
   {
-    "id": "api.command_mute.error",
-    "translation": "Impossibile trovare il canale {{.Channel}}. Usare [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) per identificare i canali."
-  },
-  {
     "id": "api.command_mute.hint",
     "translation": "~[canale]"
   },
   {
     "id": "api.command_mute.name",
     "translation": "silenzia"
-  },
-  {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Impossibile trovare il canale specificato. Usare [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) per identificare i canali."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -3032,10 +3020,6 @@
     "translation": "Impossibile recuperare canali."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "Bollettino di Sicurezza di orlu"
-  },
-  {
     "id": "mfa.activate.bad_token.app_error",
     "translation": "Token MFA invalido."
   },
@@ -4688,10 +4672,6 @@
     "translation": "Impossibile decodificare le informazioni dei metadati XML ricevute dal fornitore d'identità."
   },
   {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} disattivato. Hanno gestito questi account bot che adesso sono disattivati.\n\n{{.BotNames}}{{else}}{{.UserName}} disattivato. Hanno gestito {{.NumBots}} account bot che sono stati disattivati, inclusi i seguenti:\n\n{{.BotNames}}{{end}}Puoi impossessarti di ciascuno di questi bot attivandoli in **Integrazioni > Account Bot** e creando nuovi token per il bot.\n\nPer ulteriori informazioni, vedere la [documentazione](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} disattivato. Hanno gestito i sequenti account bot che sono ancora attivi.\n\n{{.BotNames}}\n{{else}}{{.UserName}} disattivato. Hanno gestito {{.NumBots}} account bot che sono ancora attivi, inclusi i seguenti:\n\n{{.BotNames}}{{end}} Si raccomanda caldamente di impossessarsi di ciascuno di questi bot riattivandoli in **Integrazioni > Account Bot** e creando nuovi token per i bot.\n\nPer ulteriori informazioni, vedere la [documentazione](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nSe desideri che gli account bot siano disattivati automaticamente dopo la disattivazione dell'utente, impostare “Disattiva gli account bot dopo la disattivazione dell'utente” nella *Console di Sistema > Integrazioni > Account Bot** a vero.{{end}}"
-  },
-  {
     "id": "app.channel.get_channels.not_found.app_error",
     "translation": "Nessun canale trovato."
   },
@@ -4780,10 +4760,6 @@
     "translation": "Impossibile trovare la versione del server {{.Backend}}."
   },
   {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Limite Dimensione Superato. Controllare [dimensione massima pagina](https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
-  },
-  {
     "id": "group_not_associated_to_synced_team",
     "translation": "Il gruppo non può essere associato al canale finché è associato alla squadra padre sincronizzata coi gruppi."
   },
@@ -4858,10 +4834,6 @@
   {
     "id": "api.license.request-trial.bad-request",
     "translation": "Il numero di utenti richiesto non è corretto."
-  },
-  {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Impossibile ottenere una licenza di prova, per favore riprovare o contattare support@mattermost.com."
   },
   {
     "id": "api.admin.saml.failure_parse_idp_certificate.app_error",
@@ -5156,26 +5128,6 @@
     "translation": "Safari"
   },
   {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Scarica l'App"
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Scarica l'App"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Guida Installazione"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Guida Installazione"
-  },
-  {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Scopri di più sui browser supportati."
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.chrome",
     "translation": "Versione 61+"
   },
@@ -5190,14 +5142,6 @@
   {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Versione 12+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 10.9+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 7+"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
@@ -7859,10 +7803,6 @@
     "translation": "Hai problemi ad accedere al tuo spazio di lavoro?"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Parla con un esperto orlu</a> per assistenza su piani e opzioni di rinnovo."
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "Hai bisogno di aiuto?"
   },
@@ -8001,18 +7941,6 @@
   {
     "id": "api.user.create_user.user_limits.exceeded",
     "translation": "Impossibile creare l'utente. Il server supera il limite di sicurezza degli utenti. Contatta il tuo amministratore citando: ERROR_SAFETY_LIMITS_EXCEEDED."
-  },
-  {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "La funzionalità di eliminazione definitiva dei canali non è abilitata. ServiceSettings.EnableAPIChannelDeletion deve essere impostato su true per usare questo comando. Vedi https://mattermost.com/pl/environment-configuration-settings per maggiori informazioni"
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "La funzionalità di eliminazione definitiva delle squadre non è abilitata. ServiceSettings.EnableAPITeamDeletion deve essere impostato su true per usare questo comando. Vedi https://mattermost.com/pl/environment-configuration-settings per maggiori informazioni."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "La funzionalità di eliminazione definitiva degli utenti non è abilitata. ServiceSettings.EnableAPIUserDeletion deve essere impostato su true per usare questo comando. Vedi https://mattermost.com/pl/environment-configuration-settings per maggiori informazioni."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -13055,10 +12983,6 @@
     "translation": "Impossibile aggiungere dati al file."
   },
   {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Il caricamento tramite mmctl su un'istanza Cloud non è supportato. Consulta la documentazione qui: https://docs.mattermost.com/manage/cloud-data-export.html."
-  },
-  {
     "id": "api.file.file_exists.app_error",
     "translation": "Impossibile verificare se il file esiste."
   },
@@ -13141,14 +13065,6 @@
   {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "Impossibile verificare se è possibile avviare un periodo di prova"
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Impossibile applicare la nuova licenza di prova perché il tuo spazio di lavoro ha già applicato una licenza di prova. Se desideri estendere il tuo periodo di prova, [contatta il nostro team commerciale](https://mattermost.com/contact-us/)."
-  },
-  {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Non è stato possibile elaborare la richiesta a causa delle limitazioni per i paesi sotto embargo. [Scopri di più nella nostra documentazione](https://mattermost.com/pl/limitations-for-embargoed-countries), oppure scrivi a legal@mattermost.com per domande sulle limitazioni all'esportazione."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -14691,24 +14607,8 @@
     "translation": "Ogni tentativo di invio push non riuscirà con l'errore 'unsupported protocol scheme'."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Imposta PushNotificationServer su https://push.mattermost.com o su un proxy push self-hosted."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Notifiche push abilitate ma PushNotificationServer è vuoto"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com è il proxy push di test di orlu. Non ha SLA, ha una capacità limitata e non è destinato all'uso in produzione. Il recapito delle notifiche push sui dispositivi mobili sarà inaffidabile per qualsiasi uso che vada oltre i test su piccola scala."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Passa a https://push.mattermost.com (l'Hosted Push Notification Service di produzione incluso con Enterprise) o a un proxy push self-hosted."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer punta a push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

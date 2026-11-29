@@ -56,8 +56,6 @@ After launching, you need to configure the application to interact with your ser
 4. Click **Add**.
 5. Click **Save**.
 
-More guides are available at [Orlu Documentation](https://docs.mattermost.com/messaging/managing-desktop-app-servers.html).
-
 
 ## Contributing
 

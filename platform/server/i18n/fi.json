@@ -640,10 +640,6 @@
     "translation": "Virheellinen MFA token."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "orlu Turvallisuusilmoitus"
-  },
-  {
     "id": "manualtesting.test_autolink.unable.app_error",
     "translation": "Ei voitu hakea kanavia"
   },
@@ -3609,20 +3605,12 @@
     "translation": "Et saa ilmoituksia kanavalta {{.Channel}}, ennen kuin kanavan mykistys on poistettu käytöstä."
   },
   {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "Määritettyä kanavaa ei löytynyt. Käytäthän [kanavan kahvaa](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
-  },
-  {
     "id": "api.command_mute.name",
     "translation": "mykistä"
   },
   {
     "id": "api.command_mute.hint",
     "translation": "~[kanava]"
-  },
-  {
-    "id": "api.command_mute.error",
-    "translation": "Kanavaa {{.Channel}} ei löytynyt. Käytä [kanavankahvaa](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
   },
   {
     "id": "api.user.login_by_oauth.not_available.app_error",
@@ -3988,10 +3976,6 @@
     "translation": "{{.User}} lisättiin kanavalle {{.Channel}}."
   },
   {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "Kanavaa {{.Channel}} ei löytynyt. Käytä [kanavankahvaa](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
-  },
-  {
     "id": "api.command_invite.permission.app_error",
     "translation": "Sinulla ei ole riittäviä lupia lisätäksesi {{.User}} kanavalle {{.Channel}}."
   },
@@ -4022,10 +4006,6 @@
   {
     "id": "api.command_invite.desc",
     "translation": "Kutsu käyttäjä kanavalle"
-  },
-  {
-    "id": "api.command_invite.channel.error",
-    "translation": "Kanavaa {{.Channel}} ei löytynyt. Käytä [kanavankahvaa](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
   },
   {
     "id": "api.command_invite.channel.app_error",
@@ -6099,10 +6079,6 @@
     "translation": "Tietojen lisääminen tiedoston loppuun epäonnistui."
   },
   {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "Lähettämistä mmctl:llä Cloud-instanssiin ei tueta. Katso dokumentaatio täältä: https://docs.mattermost.com/manage/cloud-data-export.html."
-  },
-  {
     "id": "api.file.file_exists.app_error",
     "translation": "Tiedoston olemassaoloa ei voitu tarkistaa."
   },
@@ -6309,18 +6285,6 @@
   {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "Ei voitu tarkistaa, voiko kokeilujakson aloittaa"
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Uutta kokeilulisenssiä ei voitu ottaa käyttöön, koska työtilassasi on jo käytetty kokeilulisenssi. Jos haluat pidentää kokeilujaksoasi, [ota yhteyttä myyntitiimiimme](https://mattermost.com/contact-us/)."
-  },
-  {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "Kokeilulisenssiä ei voitu hakea. Yritä uudelleen tai ota yhteyttä osoitteeseen support@mattermost.com."
-  },
-  {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "Pyyntöä ei voitu käsitellä kauppasaarron alaisia maita koskevien rajoitusten vuoksi. [Lue lisää dokumentaatiostamme](https://mattermost.com/pl/limitations-for-embargoed-countries) tai ota yhteyttä osoitteeseen legal@mattermost.com, jos sinulla on kysyttävää vientirajoituksista."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -7263,10 +7227,6 @@
     "translation": "Onko sinulla ongelmia työtilaasi pääsemisessä?"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Keskustele Mattermost-asiantuntijan kanssa</a> saadaksesi apua tilaustasoihin ja uusimisvaihtoehtoihin."
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "Tarvitsetko apua?"
   },
@@ -7527,24 +7487,12 @@
     "translation": "Kanavan pysyvä poistaminen -ominaisuus ei ole käytössä. Ota yhteyttä järjestelmänvalvojaasi."
   },
   {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Kanavan pysyvä poistaminen -ominaisuus ei ole käytössä. ServiceSettings.EnableAPIChannelDeletion on asetettava arvoon true tämän komennon käyttämiseksi. Lisätietoja: https://mattermost.com/pl/environment-configuration-settings"
-  },
-  {
     "id": "api.user.delete_team.not_enabled.app_error",
     "translation": "Tiimin pysyvä poistaminen -ominaisuus ei ole käytössä. Ota yhteyttä järjestelmänvalvojaasi."
   },
   {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Tiimin pysyvä poistaminen -ominaisuus ei ole käytössä. ServiceSettings.EnableAPITeamDeletion on asetettava arvoon true tämän komennon käyttämiseksi. Lisätietoja: https://mattermost.com/pl/environment-configuration-settings."
-  },
-  {
     "id": "api.user.delete_user.not_enabled.app_error",
     "translation": "Käyttäjän pysyvä poistaminen -ominaisuus ei ole käytössä. Ota yhteyttä järjestelmänvalvojaasi."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Käyttäjän pysyvä poistaminen -ominaisuus ei ole käytössä. ServiceSettings.EnableAPIUserDeletion on asetettava arvoon true tämän komennon käyttämiseksi. Lisätietoja: https://mattermost.com/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.demote_user_to_guest.already_guest.app_error",
@@ -7989,10 +7937,6 @@
   {
     "id": "app.bot.createbot.reserved_username.app_error",
     "translation": "Tämä käyttäjänimi on varattu järjestelmän omistamalle botille."
-  },
-  {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} deaktivoitiin. Hän hallinnoi seuraavia bottitilejä, jotka on nyt poistettu käytöstä.\n\n{{.BotNames}}{{else}}{{.UserName}} deaktivoitiin. Hän hallinnoi {{.NumBots}} bottitiliä, jotka on nyt poistettu käytöstä, mukaan lukien seuraavat:\n\n{{.BotNames}}{{end}}Voit ottaa kunkin botin omistukseesi ottamalla sen käyttöön kohdassa **Integraatiot > Bottitilit** ja luomalla botille uudet tunnukset.\n\nLisätietoja on [dokumentaatiossamme](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} deaktivoitiin. Hän hallinnoi seuraavia bottitilejä, jotka ovat edelleen käytössä.\n\n{{.BotNames}}\n{{else}}{{.UserName}} deaktivoitiin. Hän hallinnoi {{.NumBots}} bottitiliä, jotka ovat edelleen käytössä, mukaan lukien seuraavat:\n\n{{.BotNames}}{{end}}Suosittelemme vahvasti, että otat kunkin botin omistukseesi ottamalla sen uudelleen käyttöön kohdassa **Integraatiot > Bottitilit** ja luomalla botille uudet tunnukset.\n\nLisätietoja on [dokumentaatiossamme](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nJos haluat, että bottitilit poistetaan käytöstä automaattisesti omistajan deaktivoinnin jälkeen, aseta asetus ”Poista bottitilit käytöstä, kun omistaja deaktivoidaan” kohdassa **Järjestelmäkonsoli > Integraatiot > Bottitilit** arvoon tosi.{{end}}"
   },
   {
     "id": "app.bot.get_system_bot.empty_admin_list.app_error",
@@ -12543,10 +12487,6 @@
     "translation": "Tällä käyttäjänimellä on jo tili. Ota yhteys järjestelmänvalvojaan."
   },
   {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Kokoraja ylitetty. Kokeile suurentaa Maximum page size -asetusta. Lisätietoja: https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded"
-  },
-  {
     "id": "ent.ldap.validate_group_filter.app_error",
     "translation": "Virheellinen AD/LDAP-ryhmäsuodatin."
   },
@@ -14463,28 +14403,8 @@
     "translation": "Safari"
   },
   {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "Lataa sovellus"
-  },
-  {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
     "translation": "Lataa Mattermost-sovellus tai käytä tuettua selainta saadaksesi paremman käyttökokemuksen."
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "Lataa sovellus"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "Asennusohje"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "Asennusohje"
-  },
-  {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "Lue lisää tuetuista selaimista."
   },
   {
     "id": "web.error.unsupported_browser.min_browser_version.chrome",
@@ -14501,14 +14421,6 @@
   {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "Versio 27+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 15+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 11+"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
@@ -14695,24 +14607,8 @@
     "translation": "Jokainen push-yritys epäonnistuu virheellä 'unsupported protocol scheme'."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "Aseta PushNotificationServer-arvoksi https://push.mattermost.com tai itse ylläpidetty push-välityspalvelin."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "Push-ilmoitukset ovat käytössä, mutta PushNotificationServer on tyhjä"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com on Mattermostin testikäyttöön tarkoitettu push-välityspalvelin. Sillä ei ole palvelutasosopimusta (SLA), sen kapasiteetti on rajallinen, eikä sitä ole tarkoitettu tuotantokäyttöön. Mobiilipush-ilmoitusten toimitus on epäluotettavaa kaikessa muussa kuin pienimuotoisessa testauksessa."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Vaihda osoitteeseen https://push.mattermost.com (Enterprise-tilaukseen sisältyvä, tuotantokäyttöön tarkoitettu Hosted Push Notification Service) tai itse ylläpidettyyn push-välityspalvelimeen."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer osoittaa palvelimeen push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

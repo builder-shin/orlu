@@ -261,7 +261,6 @@ const IPFiltering = () => {
                 />
             );
             saveConfirmModalProps.buttonText = formatMessage({id: 'admin.ip_filtering.apply_changes', defaultMessage: 'Yes, apply changes'});
-            saveConfirmModalProps.includeDisclaimer = false;
         } else if ((ipFilters?.length && !filterToggle) || (!ipFilters?.length && !filterToggle)) {
             saveConfirmModalProps.title = formatMessage({id: 'admin.ip_filtering.disable_ip_filtering', defaultMessage: 'Disable IP Filtering'});
             saveConfirmModalProps.subtitle = (
@@ -274,7 +273,6 @@ const IPFiltering = () => {
                 />
             );
             saveConfirmModalProps.buttonText = formatMessage({id: 'admin.ip_filtering.yes_disable_ip_filtering', defaultMessage: 'Yes, disable IP Filtering'});
-            saveConfirmModalProps.includeDisclaimer = false;
         } else {
             saveConfirmModalProps.title = formatMessage({id: 'admin.ip_filtering.apply_ip_filter_changes', defaultMessage: 'Apply IP Filter Changes'});
             saveConfirmModalProps.subtitle = (
@@ -287,7 +285,6 @@ const IPFiltering = () => {
                 />
             );
             saveConfirmModalProps.buttonText = formatMessage({id: 'admin.ip_filtering.apply_changes', defaultMessage: 'Yes, apply changes'});
-            saveConfirmModalProps.includeDisclaimer = true;
         }
 
         dispatch(openModal({

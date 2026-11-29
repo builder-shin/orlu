@@ -15,7 +15,6 @@ import ExternalLink from 'components/external_link';
 import Nbsp from 'components/html_entities/nbsp';
 import MattermostLogo from 'components/widgets/icons/mattermost_logo';
 
-import {AboutLinks} from 'utils/constants';
 import {getSkuDisplayName} from 'utils/subscription';
 
 import AboutBuildModalCloud from './about_build_modal_cloud/about_build_modal_cloud';
@@ -98,21 +97,6 @@ export default function AboutBuildModal(props: Props) {
         />
     );
 
-    let learnMore = (
-        <div>
-            <FormattedMessage
-                id='about.teamEditionLearn'
-                defaultMessage='Join the orlu community at '
-            />
-            <ExternalLink
-                location='about_build_modal'
-                href='https://mattermost.com/community/'
-            >
-                {'mattermost.com/community/'}
-            </ExternalLink>
-        </div>
-    );
-
     let licensee;
     if (config.BuildEnterpriseReady === 'true') {
         title = (
@@ -133,25 +117,6 @@ export default function AboutBuildModal(props: Props) {
             // Show the plan name instead of generic "Enterprise Edition"
             const skuName = getSkuDisplayName(license.SkuShortName || '', license.IsGovSku === 'true');
             title = <>{skuName}</>;
-            learnMore = (
-                <div>
-                    <FormattedMessage
-                        id='about.planNameLearn'
-                        defaultMessage='Learn more about orlu {planName} at {link}'
-                        values={{
-                            planName: skuName,
-                            link: (
-                                <ExternalLink
-                                    location='about_build_modal'
-                                    href='https://mattermost.com/'
-                                >
-                                    {'mattermost.com'}
-                                </ExternalLink>
-                            ),
-                        }}
-                    />
-                </div>
-            );
             licensee = (
                 <div className='form-group'>
                     <FormattedMessage
@@ -161,33 +126,14 @@ export default function AboutBuildModal(props: Props) {
                     <Nbsp/>{license.Company}
                 </div>
             );
-        } else {
-            learnMore = (
-                <div>
-                    <FormattedMessage
-                        id='about.enterpriseEditionLearn'
-                        defaultMessage='Learn more about Enterprise Edition at {link}'
-                        values={{
-                            link: (
-                                <ExternalLink
-                                    location='about_build_modal'
-                                    href='https://mattermost.com/'
-                                >
-                                    {'mattermost.com'}
-                                </ExternalLink>
-                            ),
-                        }}
-                    />
-                </div>
-            );
         }
     }
 
-    const termsOfService = (
+    const termsOfService = config.TermsOfServiceLink && (
         <ExternalLink
             location='about_build_modal'
             id='tosLink'
-            href={AboutLinks.TERMS_OF_SERVICE}
+            href={config.TermsOfServiceLink}
         >
             <FormattedMessage
                 id='about.tos'
@@ -196,11 +142,11 @@ export default function AboutBuildModal(props: Props) {
         </ExternalLink>
     );
 
-    const privacyPolicy = (
+    const privacyPolicy = config.PrivacyPolicyLink && (
         <ExternalLink
             id='privacyLink'
             location='about_build_modal'
-            href={AboutLinks.PRIVACY_POLICY}
+            href={config.PrivacyPolicyLink}
         >
             <FormattedMessage
                 id='about.privacy'
@@ -369,7 +315,6 @@ export default function AboutBuildModal(props: Props) {
                     </div>
                 </div>
                 <div className='about-modal__footer'>
-                    {learnMore}
                     <div className='form-group'>
                         <div className='about-modal__copyright'>
                             <FormattedMessage
@@ -382,7 +327,7 @@ export default function AboutBuildModal(props: Props) {
                         </div>
                         <div className='about-modal__links'>
                             {termsOfService}
-                            {' - '}
+                            {termsOfService && privacyPolicy && ' - '}
                             {privacyPolicy}
                         </div>
                     </div>

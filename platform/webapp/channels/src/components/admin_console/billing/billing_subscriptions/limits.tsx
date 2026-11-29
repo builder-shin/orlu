@@ -5,8 +5,6 @@ import React, {type JSX} from 'react';
 import {useIntl, FormattedMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {Button} from '@mattermost/shared/components/button';
-
 import {
     getCloudProducts,
     getCloudSubscription,
@@ -15,8 +13,6 @@ import {
 
 import useGetLimits from 'components/common/hooks/useGetLimits';
 import useGetUsage from 'components/common/hooks/useGetUsage';
-import useOpenPricingModal from 'components/common/hooks/useOpenPricingModal';
-import useOpenSalesLink from 'components/common/hooks/useOpenSalesLink';
 
 import {CloudProducts} from 'utils/constants';
 import {asGBString, fallbackStarterLimits, hasSomeLimits} from 'utils/limits';
@@ -32,8 +28,6 @@ const Limits = (): JSX.Element | null => {
     const subscriptionProduct = useSelector(getSubscriptionProduct);
     const [cloudLimits, limitsLoaded] = useGetLimits();
     const usage = useGetUsage();
-    const [openSalesLink] = useOpenSalesLink();
-    const {openPricingModal, isAirGapped} = useOpenPricingModal();
 
     if (!subscriptionProduct || !limitsLoaded || !hasSomeLimits(cloudLimits)) {
         return null;
@@ -117,7 +111,6 @@ const Limits = (): JSX.Element | null => {
     }
 
     const panelClassname = 'ProductLimitsPanel';
-    const actionsClassname = 'ProductLimitsPanel__actions';
     return (
         <div className={panelClassname}>
             {title && (
@@ -132,32 +125,6 @@ const Limits = (): JSX.Element | null => {
                 {description}
             </div>}
             {currentUsage}
-            <div className={actionsClassname}>
-                {subscriptionProduct.sku === CloudProducts.STARTER && (
-                    <>
-                        {!isAirGapped && (
-                            <Button
-                                onClick={openPricingModal}
-                                emphasis='primary'
-                            >
-                                {intl.formatMessage({
-                                    id: 'workspace_limits.modals.view_plan_options',
-                                    defaultMessage: 'View plan options',
-                                })}
-                            </Button>
-                        )}
-                        <Button
-                            onClick={openSalesLink}
-                            emphasis='secondary'
-                        >
-                            {intl.formatMessage({
-                                id: 'admin.license.trialCard.contactSales',
-                                defaultMessage: 'Contact Sales',
-                            })}
-                        </Button>
-                    </>
-                )}
-            </div>
         </div>
     );
 };

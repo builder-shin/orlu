@@ -17,7 +17,7 @@ Example:
 
 | Value Name | Value                            |
 |------------|----------------------------------|
-| Community  | <https://community.mattermost.com> |
+| orlu       | <https://orlu.beginbuddy.com> |
 8. Now if you open your orlu desktop application you should be able to see the server in the server dropdown
 
 ---

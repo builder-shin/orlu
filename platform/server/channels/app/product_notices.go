@@ -321,6 +321,10 @@ func (a *App) UpdateViewedProductNoticesForNewUser(userID string) {
 // UpdateProductNotices is called periodically from a scheduled worker to fetch new notices and update the cache
 func (a *App) UpdateProductNotices() *model.AppError {
 	url := *a.Config().AnnouncementSettings.NoticesURL
+	// 기본 공지 주소(notices.mattermost.com)를 비웠으므로 주소가 없으면 가져오지 않는다.
+	if url == "" {
+		return nil
+	}
 	skip := *a.Config().AnnouncementSettings.NoticesSkipCache
 	mlog.Debug("Will fetch notices from", mlog.String("url", url), mlog.Bool("skip_cache", skip))
 	var err error

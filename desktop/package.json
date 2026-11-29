@@ -4,10 +4,9 @@
   "version": "6.4.0",
   "description": "orlu",
   "main": "dist/index.js",
-  "author": "orlu <feedback@mattermost.com>",
+  "author": "orlu",
   "license": "Apache-2.0",
   "desktopName": "com.Orlu.Desktop",
-  "homepage": "https://mattermost.com",
   "engines": {
     "node": ">=24.0.0"
   },

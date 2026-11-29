@@ -13,7 +13,6 @@ import Button from '@components/button';
 import CompassIcon from '@components/compass_icon';
 import ReviewAppIllustration from '@components/illustrations/review_app';
 import {useTheme} from '@context/theme';
-import ShareFeedbackStore from '@store/share_feedback_store';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
 
@@ -125,13 +124,6 @@ const ReviewApp = ({
         });
     }, [close, intl, onDismiss]);
 
-    const onPressNeedsWork = useCallback(async () => {
-        close(async () => {
-            onDismiss();
-            ShareFeedbackStore.show();
-        });
-    }, [close, onDismiss]);
-
     const onPressDontAsk = useCallback(() => {
         storeDontAskForReview();
         close(onDismiss);
@@ -197,7 +189,7 @@ const ReviewApp = ({
                                     theme={theme}
                                     size={'lg'}
                                     emphasis={'tertiary'}
-                                    onPress={onPressNeedsWork}
+                                    onPress={onPressClose}
                                     text={intl.formatMessage({id: 'rate.button.needs_work', defaultMessage: 'Needs work'})}
                                     buttonContainerStyle={styles.leftButton}
                                 />

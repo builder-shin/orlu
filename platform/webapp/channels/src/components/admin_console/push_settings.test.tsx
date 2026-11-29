@@ -14,8 +14,8 @@ describe('components/PushSettings', () => {
     test('should match snapshot, licensed', () => {
         const config = {
             EmailSettings: {
-                PushNotificationServer: 'https://global.push.mattermost.com',
-                PushNotificationServerType: 'mhpns',
+                PushNotificationServer: 'https://push.example.com',
+                PushNotificationServerType: 'custom',
                 SendPushNotifications: true,
             },
             TeamSettings: {
@@ -41,7 +41,7 @@ describe('components/PushSettings', () => {
         );
 
         act(() => {
-            ref.current!.handleDropdownChange('pushNotificationServerType', 'mhpns');
+            ref.current!.handleDropdownChange('pushNotificationServerType', 'custom');
         });
         expect(container).toMatchSnapshot();
     });
@@ -49,8 +49,8 @@ describe('components/PushSettings', () => {
     test('should match snapshot, unlicensed', () => {
         const config = {
             EmailSettings: {
-                PushNotificationServer: 'https://global.push.mattermost.com',
-                PushNotificationServerType: 'mhpns',
+                PushNotificationServer: 'https://push.example.com',
+                PushNotificationServerType: 'custom',
                 SendPushNotifications: true,
             },
             TeamSettings: {

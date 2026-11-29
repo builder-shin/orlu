@@ -626,10 +626,6 @@
     "translation": "取得目前頻道時發生錯誤。"
   },
   {
-    "id": "api.command_invite.channel.error",
-    "translation": "找不到頻道 {{.Channel}}。請用[頻道代號](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)以分辨頻道。"
-  },
-  {
     "id": "api.command_invite.desc",
     "translation": "邀請使用者至頻道"
   },
@@ -660,10 +656,6 @@
   {
     "id": "api.command_invite.permission.app_error",
     "translation": "沒有足夠的權限將 {{.User}} 新增至 {{.Channel}}。"
-  },
-  {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "找不到頻道 {{.Channel}}。請用[頻道代號](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)以分辨頻道。"
   },
   {
     "id": "api.command_invite.success",
@@ -772,20 +764,12 @@
     "translation": "對目前頻道或指定的[頻道]關閉桌面、郵件及推播通知。"
   },
   {
-    "id": "api.command_mute.error",
-    "translation": "找不到頻道 {{.Channel}}。請用[頻道代號](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)以分辨頻道。"
-  },
-  {
     "id": "api.command_mute.hint",
     "translation": "~[頻道]"
   },
   {
     "id": "api.command_mute.name",
     "translation": "靜音"
-  },
-  {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "找不到指定的頻道。請用[頻道代號](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)找出頻道。"
   },
   {
     "id": "api.command_mute.success_mute",
@@ -3074,10 +3058,6 @@
     "translation": "無法取得頻道。"
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "orlu 安全性公告"
-  },
-  {
     "id": "mfa.activate.bad_token.app_error",
     "translation": "多因子驗證代符無效。"
   },
@@ -4346,14 +4326,6 @@
     "translation": "orlu 不再支援此瀏覽器"
   },
   {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 10 或更新"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 11 或更新"
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "16.2 版或更新"
   },
@@ -4370,28 +4342,8 @@
     "translation": "130 版或更新"
   },
   {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "了解更多關於支援的瀏覽器。"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "安裝說明"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "安裝說明"
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "下載應用程式"
-  },
-  {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
     "translation": "下載 orlu 應用程式或只用支援的瀏覽器以獲得更好的體驗。"
-  },
-  {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "下載應用程式"
   },
   {
     "id": "web.error.unsupported_browser.browser_title.safari",
@@ -4552,10 +4504,6 @@
   {
     "id": "ent.ldap.validate_admin_filter.app_error",
     "translation": "AD/LDAP 管理員過濾條件無效。"
-  },
-  {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "超過大小限制。請檢查[最大分頁大小](https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)。"
   },
   {
     "id": "ent.id_loaded.license_disable.app_error",
@@ -4876,10 +4824,6 @@
   {
     "id": "app.bot.getbot.internal_error",
     "translation": "無法取得機器人。"
-  },
-  {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} 已被停用。下列由他們管理的機器人帳號已被停用。\n\n{{.BotNames}}{{else}}{{.UserName}} 已被停用。他們管理的 {{.NumBots}} 個機器人帳號已被停用，包括：\n\n{{.BotNames}}{{end}}可以在**「外部整合 > 機器人帳號」**對個別啟用以獲得所有權，並為其建立新的代符。\n\n詳情請參閱[文件](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled)。{{else}}{{if .printAllBots}}{{.UserName}} 已被停權。下列由他們管理的機器人帳號還在運作：\n\n{{.BotNames}}\n{{else}}{{.UserName}} 已被停權。他們管理的 {{.NumBots}} 個機器人帳號還在運作，包括：\n\n{{.BotNames}}{{end}}在此強烈建議前往**「外部整合 > 機器人帳號」**重新啟用各個機器人以獲得所有權，並為其建立新的代符。\n\n詳情請參閱 [文件](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled)。\n\n如果想要在停用使用者帳號同時自動停用機器人帳號，請前往**「系統主控台 > 外部整合 > 機器人帳號」**啟用「停權使用者時停用機器人帳號」。{{end}}"
   },
   {
     "id": "app.bot.createbot.internal_error",
@@ -5372,10 +5316,6 @@
   {
     "id": "api.post.error_get_post_id.pending",
     "translation": "無法取得保留中的訊息。"
-  },
-  {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "無法取得試用授權，請再嘗試一次或聯絡 support@mattermost.com。"
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
@@ -7066,10 +7006,6 @@
     "translation": "嘗試從儲存空間取得首個管理員造訪市集狀態時發生錯誤。"
   },
   {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "不支援從 mmctl 上傳至雲端個體。請查閱文件：https://docs.mattermost.com/manage/cloud-data-export.html。"
-  },
-  {
     "id": "api.file.file_exists.app_error",
     "translation": "無法檢查該檔案是否存在。"
   },
@@ -7664,10 +7600,6 @@
   {
     "id": "api.job.unable_to_download_job.incorrect_job_type",
     "translation": "您嘗試下載的工作類型目前尚不支援"
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "無法套用新的試用授權。您先前已在此 orlu 個體套用過試用授權…若您想延長試用期，請[洽我們的銷售團隊](https://mattermost.com/contact-us/)。"
   },
   {
     "id": "api.license_error",
@@ -8716,10 +8648,6 @@
   {
     "id": "api.license.request-trial.can-start-trial.error",
     "translation": "無法確認是否可開始試用"
-  },
-  {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "我們無法為受禁令限制的國家處理請求。[請參閱文件以了解詳情](https://mattermost.com/pl/limitations-for-embargoed-countries)，或透過 legal@mattermost.com 詢問關於出口限制的問題。"
   },
   {
     "id": "api.server.hosted_signup_unavailable.error",
@@ -10390,10 +10318,6 @@
     "translation": "登入 {{ .SiteName }}"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">請洽 orlu 專家</a>，取得方案與續約選項的協助。"
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "需要協助嗎？"
   },
@@ -10472,18 +10396,6 @@
   {
     "id": "api.user.create_user.license_user_limits.exceeded",
     "translation": "無法建立使用者。伺服器超過授權使用者數量上限。請聯絡您的管理員，並附上錯誤代碼：ERROR_LICENSED_USERS_LIMIT_EXCEEDED。"
-  },
-  {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "永久刪除頻道功能未啟用。必須將 ServiceSettings.EnableAPIChannelDeletion 設為 true 才能使用此命令。詳情請參閱 https://mattermost.com/pl/environment-configuration-settings"
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "永久刪除團隊功能未啟用。必須將 ServiceSettings.EnableAPITeamDeletion 設為 true 才能使用此命令。詳情請參閱 https://mattermost.com/pl/environment-configuration-settings。"
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "永久刪除使用者功能未啟用。必須將 ServiceSettings.EnableAPIUserDeletion 設為 true 才能使用此命令。詳情請參閱 https://mattermost.com/pl/environment-configuration-settings。"
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -14682,24 +14594,8 @@
     "translation": "每次推播嘗試都會失敗，並出現「unsupported protocol scheme」錯誤。"
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "請將 PushNotificationServer 指向 https://push.mattermost.com 或自行架設的推播代理伺服器。"
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "已啟用推播通知，但 PushNotificationServer 為空白"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com 是 orlu 的測試用推播代理伺服器。它沒有 SLA、傳輸量有限，且不適用於正式環境。除了小規模測試之外，行動推播的傳遞都將不可靠。"
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "請改用 https://push.mattermost.com（Enterprise 隨附的正式環境託管推播通知服務），或自行架設的推播代理伺服器。"
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer 指向 push-test.mattermost.com"
   },
   {
     "id": "health.rule.site_url_empty.message",

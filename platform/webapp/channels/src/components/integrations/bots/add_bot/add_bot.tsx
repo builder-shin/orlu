@@ -26,14 +26,13 @@ import {
     resolveTokenExpiresAt,
 } from 'components/common/token_expiry_picker/token_expiry';
 import TokenExpiryPicker from 'components/common/token_expiry_picker/token_expiry_picker';
-import ExternalLink from 'components/external_link';
 import FormError from 'components/form_error';
 import type {UserAttributeValue} from 'components/property_fields/user_attribute_fields';
 import SpinnerButton from 'components/spinner_button';
 
 import BotDefaultIcon from 'images/bot_default_icon.png';
 import {getHistory} from 'utils/browser_history';
-import {Constants, DeveloperLinks} from 'utils/constants';
+import {Constants} from 'utils/constants';
 import * as FileUtils from 'utils/file_utils';
 import * as Utils from 'utils/utils';
 
@@ -727,17 +726,7 @@ export default class AddBot extends React.PureComponent<Props, State> {
                             <div className='col-md-5 col-sm-8 col-sm-offset-4'>
                                 <FormattedMessage
                                     id='admin.manage_roles.botAdditionalRoles'
-                                    defaultMessage='Select additional permissions for the account. <link>Read more about roles and permissions</link>.'
-                                    values={{
-                                        link: (msg: React.ReactNode) => (
-                                            <ExternalLink
-                                                href={DeveloperLinks.PERSONAL_ACCESS_TOKENS}
-                                                location='add_bot'
-                                            >
-                                                {msg}
-                                            </ExternalLink>
-                                        ),
-                                    }}
+                                    defaultMessage='Select additional permissions for the account.'
                                 />
                             </div>
                         </div>

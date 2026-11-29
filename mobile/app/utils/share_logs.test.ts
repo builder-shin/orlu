@@ -5,7 +5,7 @@ import TurboLogger from '@mattermost/react-native-turbo-log';
 import {Alert} from 'react-native';
 import Share from 'react-native-share';
 
-import {shareLogs, getDefaultReportAProblemLink, metadataToString, emailLogs} from './share_logs';
+import {shareLogs, metadataToString, emailLogs} from './share_logs';
 
 jest.mock('react-native-share', () => ({
     open: jest.fn(),
@@ -187,18 +187,6 @@ describe('emailLogs', () => {
         expect(Share.shareSingle).toHaveBeenCalledWith(expect.objectContaining({
             message: expect.stringContaining('Device Model: iPhone 14'),
         }));
-    });
-});
-
-describe('getDefaultReportAProblemLink', () => {
-    it('should return licensed link when isLicensed is true', () => {
-        const link = getDefaultReportAProblemLink(true);
-        expect(link).toBe('https://mattermost.com/pl/report_a_problem_licensed');
-    });
-
-    it('should return unlicensed link when isLicensed is false', () => {
-        const link = getDefaultReportAProblemLink(false);
-        expect(link).toBe('https://mattermost.com/pl/report_a_problem_unlicensed');
     });
 });
 

@@ -1064,14 +1064,6 @@
     "translation": "این مرورگر دیگر توسط orlu پشتیبانی نمی شود"
   },
   {
-    "id": "web.error.unsupported_browser.min_os_version.windows",
-    "translation": "Windows 7+"
-  },
-  {
-    "id": "web.error.unsupported_browser.min_os_version.mac",
-    "translation": "macOS 10.9+"
-  },
-  {
     "id": "web.error.unsupported_browser.min_browser_version.safari",
     "translation": "نسخه 12+"
   },
@@ -1088,28 +1080,8 @@
     "translation": "نسخه 61+"
   },
   {
-    "id": "web.error.unsupported_browser.learn_more",
-    "translation": "درباره مرورگرهای پشتیبانی شده بیشتر بدانید."
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.windows",
-    "translation": "راهنمای نصب"
-  },
-  {
-    "id": "web.error.unsupported_browser.install_guide.mac",
-    "translation": "راهنمای نصب"
-  },
-  {
-    "id": "web.error.unsupported_browser.download_the_app",
-    "translation": "دانلود برنامه"
-  },
-  {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
     "translation": "برای داشتن تجربه بهتر ، برنامه orlu را بارگیری کنید یا از یک مرورگر پشتیبانی شده استفاده کنید."
-  },
-  {
-    "id": "web.error.unsupported_browser.download",
-    "translation": "دانلود برنامه"
   },
   {
     "id": "web.error.unsupported_browser.browser_title.safari",
@@ -1492,10 +1464,6 @@
     "translation": "وضعیت فعال MFA برای کاربر به روز رسانی نمی شود."
   },
   {
-    "id": "mattermost.bulletin.subject",
-    "translation": "بولتن امنیتی orlu"
-  },
-  {
     "id": "manualtesting.test_autolink.unable.app_error",
     "translation": "دریافت کانال امکان پذیر نیست."
   },
@@ -1682,10 +1650,6 @@
   {
     "id": "ent.ldap.validate_admin_filter.app_error",
     "translation": "فیلتر مدیر AD/LDAP نامعتبر است."
-  },
-  {
-    "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "بیش از حد مجاز [حداکثر اندازه صفحه](https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded) را امتحان کنید"
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
@@ -4904,10 +4868,6 @@
     "translation": "لیست ادمین ها خالی است."
   },
   {
-    "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} غیرفعال شد. آنها حساب های ربات زیر را که اکنون غیرفعال شده اند مدیریت کردند.\n\n{{.BotNames}}{{else}}{{.UserName}} غیرفعال شد. آنها حساب های ربات {{.NumBots}} را که اکنون غیرفعال شده اند ، مدیریت می کنند ، از جمله موارد زیر:\n\n{{.BotNames}}{{end}} با فعال کردن ربات می توانید در ** ادغام > حساب های ربات ** مالکیت آن را بدست آورید و ایجاد نشانه های جدید برای ربات کنید.\n\nبرای اطلاعات بیشتر ، به [مستندات](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled)ما مراجعه کنید . {{else}}{{if .printAllBots}}{{.UserName}} غیرفعال شد. آنها حساب های ربات زیر را که هنوز فعال هستند مدیریت کردند.\n\n{{.BotNames}}\n{{else}}{{.UserName}} غیرفعال شد. آنها حساب های ربات {{.NumBots}} را که هنوز فعال هستند ، از جمله موارد زیر را مدیریت کردند:\n\n{{.BotNames}}{{end}} ما اکیداً به شما توصیه می کنیم با فعال کردن مجدد ربات ، در ** ادغام ها> حساب های ربات **آنرا مالکیت کنید و ایجاد رمزهای جدید برای ربات کنید. .\n\nبرای اطلاعات بیشتر ، به [مستندات](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nاگر می خواهید حساب ربات پس از غیرفعال شدن مالک به طور خودکار غیرفعال شود ، '** غیرفعال کردن حساب های ربات هنگام غیرفعال شدن مالک' را در ** سیستم کنسول> ادغام ها> حساب های ربات ** به صحیح تنظیم کنید . {{end}}"
-  },
-  {
     "id": "app.bot.createbot.internal_error",
     "translation": "ذخیره ربات امکان پذیر نیست."
   },
@@ -5664,14 +5624,6 @@
   {
     "id": "api.license.upgrade_needed.app_error",
     "translation": "ویژگی نیاز به ارتقاء به نسخه Enterprise دارد."
-  },
-  {
-    "id": "api.license.request_trial_license.app_error",
-    "translation": "دریافت مجوز آزمایشی امکان پذیر نیست ، لطفاً دوباره امتحان کنید یا با support@mattermost.com تماس بگیرید."
-  },
-  {
-    "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "نمی‌توان مجوز دوره آزمایشی جدیدی اعمال کرد. شما از قبل یک مجوز دوره آزمایشی در این مترموست اعمال کرده‌اید. اگر می‌خواهید دوره آزمایشی خود را تمدید کنید، لطفاً [با بخش فروش ما تماس بگیرید] (https://mattermost.com/contact-us/)."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -6613,20 +6565,12 @@
     "translation": "ارتباط امن"
   },
   {
-    "id": "api.command_mute.no_channel.error",
-    "translation": "کانال مشخص شده یافت نشد. برای شناسایی کانال ها لطفاً از [هندل کانال](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) استفاده کنید."
-  },
-  {
     "id": "api.command_mute.name",
     "translation": "بی صدا"
   },
   {
     "id": "api.command_mute.hint",
     "translation": "~[channel]"
-  },
-  {
-    "id": "api.command_mute.error",
-    "translation": "کانال {{.Channel}} پیدا نشد. برای شناسایی کانال ها لطفاً از [هندل کانال](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) استفاده کنید."
   },
   {
     "id": "api.command_mute.desc",
@@ -6729,10 +6673,6 @@
     "translation": "{{.User}} به کانال {{.Channel}} اضافه شد."
   },
   {
-    "id": "api.command_invite.private_channel.app_error",
-    "translation": "کانال {{.Channel}} پیدا نشد. لطفاً از [شناساگر کانال](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) برای شناسایی کانال‌ها استفاده کنید."
-  },
-  {
     "id": "api.command_invite.permission.app_error",
     "translation": "شما برای افزودن {{.User}} در {{.Channel}} مجوز کافی ندارید."
   },
@@ -6763,10 +6703,6 @@
   {
     "id": "api.command_invite.desc",
     "translation": "دعوت از یک کاربر به یک کانال"
-  },
-  {
-    "id": "api.command_invite.channel.error",
-    "translation": "کانال {{.Channel}} پیدا نشد. برای شناسایی کانال ها لطفاً از [هندل کانال](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) استفاده کنید."
   },
   {
     "id": "api.oauth.revoke_access_token.del_token.app_error",
@@ -8519,10 +8455,6 @@
     "translation": "خطا در ذخیره وضعیت تکمیل راه‌اندازی نخستین مدیر در مخزن داده."
   },
   {
-    "id": "api.file.cloud_upload.app_error",
-    "translation": "بارگذاری از طریق mmctl به یک نمونه Cloud پشتیبانی نمی‌شود. لطفاً مستندات را اینجا بررسی کنید: https://docs.mattermost.com/manage/cloud-data-export.html."
-  },
-  {
     "id": "api.file.get_file.abac_denied.app_error",
     "translation": "شما دسترسی لازم برای دانلود این فایل را ندارید."
   },
@@ -8649,10 +8581,6 @@
   {
     "id": "api.license.request-trial.bad-request.business-email",
     "translation": "ایمیل تجاری نامعتبر برای دوره آزمایشی"
-  },
-  {
-    "id": "api.license.request_trial_license.embargoed",
-    "translation": "به دلیل محدودیت‌های مربوط به کشورهای تحریم‌شده، امکان پردازش درخواست وجود نداشت. [در مستندات ما بیشتر بدانید](https://mattermost.com/pl/limitations-for-embargoed-countries) یا برای پرسش‌های مربوط به محدودیت‌های صادرات با legal@mattermost.com تماس بگیرید."
   },
   {
     "id": "api.license_error",
@@ -9271,10 +9199,6 @@
     "translation": "در دسترسی به فضای کاری خود مشکل دارید؟"
   },
   {
-    "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">با یک کارشناس orlu صحبت کنید</a> تا درباره طرح‌ها و گزینه‌های تمدید راهنمایی بگیرید."
-  },
-  {
     "id": "api.templates.license_need_help.title",
     "translation": "به کمک نیاز دارید؟"
   },
@@ -9385,18 +9309,6 @@
   {
     "id": "api.user.create_user.user_limits.exceeded",
     "translation": "ایجاد کاربر امکان‌پذیر نیست. سرور از حد ایمن کاربران فراتر رفته است. با مدیر خود تماس بگیرید و این کد را اعلام کنید: ERROR_SAFETY_LIMITS_EXCEEDED."
-  },
-  {
-    "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "قابلیت حذف دائمی کانال فعال نیست. برای استفاده از این فرمان، ServiceSettings.EnableAPIChannelDeletion باید روی true تنظیم شود. برای اطلاعات بیشتر به https://mattermost.com/pl/environment-configuration-settings مراجعه کنید"
-  },
-  {
-    "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "قابلیت حذف دائمی تیم فعال نیست. برای استفاده از این فرمان، ServiceSettings.EnableAPITeamDeletion باید روی true تنظیم شود. برای اطلاعات بیشتر به https://mattermost.com/pl/environment-configuration-settings مراجعه کنید."
-  },
-  {
-    "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "قابلیت حذف دائمی کاربر فعال نیست. برای استفاده از این فرمان، ServiceSettings.EnableAPIUserDeletion باید روی true تنظیم شود. برای اطلاعات بیشتر به https://mattermost.com/pl/environment-configuration-settings مراجعه کنید."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -14691,24 +14603,8 @@
     "translation": "هر تلاش برای ارسال اعلان پوش با خطای 'unsupported protocol scheme' ناموفق خواهد بود."
   },
   {
-    "id": "health.rule.push_empty_url.remediation",
-    "translation": "PushNotificationServer را روی https://push.mattermost.com یا یک پروکسی اعلان پوش خودمیزبان تنظیم کنید."
-  },
-  {
     "id": "health.rule.push_empty_url.title",
     "translation": "اعلان‌های پوش فعال است، اما PushNotificationServer خالی است"
-  },
-  {
-    "id": "health.rule.push_test_proxy.message",
-    "translation": "push-test.mattermost.com پروکسی آزمایشی اعلان پوش orlu است. این سرویس هیچ SLA (توافق‌نامهٔ سطح خدمات) ندارد، توان عملیاتی آن محدود است و برای استفاده در محیط عملیاتی در نظر گرفته نشده است. تحویل اعلان‌های پوش موبایل برای هر کاربردی فراتر از آزمایش در مقیاس کوچک غیرقابل اعتماد خواهد بود."
-  },
-  {
-    "id": "health.rule.push_test_proxy.remediation",
-    "translation": "به https://push.mattermost.com (سرویس عملیاتی Hosted Push Notification Service که همراه با Enterprise ارائه می‌شود) یا به یک پروکسی اعلان پوش خودمیزبان تغییر دهید."
-  },
-  {
-    "id": "health.rule.push_test_proxy.title",
-    "translation": "PushNotificationServer به push-test.mattermost.com اشاره می‌کند"
   },
   {
     "id": "health.rule.site_url_empty.message",

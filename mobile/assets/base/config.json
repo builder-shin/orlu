@@ -7,7 +7,6 @@
     "AutoSelectServerUrl": true,
     "LockServerUrl": true,
 
-    "WebsiteURL": "https://mattermost.com",
     "ServerNoticeURL": "https://github.com/mattermost/mattermost-server/blob/master/NOTICE.txt",
     "MobileNoticeURL": "https://github.com/mattermost/mattermost-mobile/blob/master/NOTICE.txt",
 

@@ -209,7 +209,7 @@ export class UpdateNotifier {
     };
 
     private openUpdateGuide = (): void => {
-        if (process.platform === 'linux') {
+        if (process.platform === 'linux' && buildConfig.linuxUpdateURL) {
             openExternalSafely(buildConfig.linuxUpdateURL);
         }
     };
@@ -219,7 +219,7 @@ export class UpdateNotifier {
             log.warn('No version available for GitHub release');
             return;
         }
-        if (process.platform === 'linux') {
+        if (process.platform === 'linux' && buildConfig.linuxGitHubReleaseURL) {
             const version = this.versionAvailable;
             const releaseURL = `${buildConfig.linuxGitHubReleaseURL}/v${version}`;
             openExternalSafely(releaseURL);

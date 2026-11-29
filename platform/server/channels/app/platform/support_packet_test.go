@@ -851,7 +851,7 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 		t.Cleanup(func() {
 			th.Service.UpdateConfig(func(cfg *model.Config) {
 				cfg.EmailSettings.SendPushNotifications = new(true)
-				cfg.EmailSettings.PushNotificationServer = model.NewPointer(model.GenericNotificationServer)
+				cfg.EmailSettings.PushNotificationServer = model.NewPointer("https://push-test.mattermost.com")
 			})
 		})
 
@@ -869,7 +869,7 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 		t.Cleanup(func() {
 			th.Service.UpdateConfig(func(cfg *model.Config) {
 				cfg.EmailSettings.SendPushNotifications = new(true)
-				cfg.EmailSettings.PushNotificationServer = model.NewPointer(model.GenericNotificationServer)
+				cfg.EmailSettings.PushNotificationServer = model.NewPointer("https://push-test.mattermost.com")
 			})
 		})
 

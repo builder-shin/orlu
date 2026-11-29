@@ -39,17 +39,6 @@ describe('SaveConfirmationModal', () => {
         expect(getByText(subtitle)).toBeInTheDocument();
     });
 
-    test('renders the disclaimer if includeDisclaimer is true', () => {
-        const {getByText} = renderWithContext(
-            <SaveConfirmationModal
-                {...baseProps}
-                includeDisclaimer={true}
-            />,
-        );
-
-        expect(getByText('Using the Customer Portal to restore access')).toBeInTheDocument();
-    });
-
     test('calls onClose when the cancel button is clicked', async () => {
         const {getByText} = renderWithContext(
             <SaveConfirmationModal

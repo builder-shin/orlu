@@ -11,7 +11,6 @@ import * as GlobalActions from 'actions/global_actions';
 import {openModal} from 'actions/views/modals';
 
 import AboutBuildModal from 'components/about_build_modal';
-import CommercialSupportModal from 'components/commercial_support_modal';
 import {WithTestMenuContext} from 'components/menu/menu_context_test';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
@@ -57,7 +56,6 @@ describe('components/admin_console/admin_navbar_dropdown', () => {
     function renderDropdown(
         teams: Record<string, typeof team1>,
         options: {
-            isLicensed?: boolean;
             navigationBlocked?: boolean;
         } = {},
     ) {
@@ -67,10 +65,6 @@ describe('components/admin_console/admin_navbar_dropdown', () => {
                 general: {
                     config: {
                         SiteName: 'Mattermost',
-                    },
-                    license: {
-                        IsLicensed: options.isLicensed === false ? 'false' : 'true',
-                        Cloud: 'false',
                     },
                 },
                 teams: {
@@ -136,40 +130,6 @@ describe('components/admin_console/admin_navbar_dropdown', () => {
 
         expect(await screen.findByText('Team One')).toBeInTheDocument();
         expect(screen.getByText('Team Two')).toBeInTheDocument();
-    });
-
-    test('should render Administrator\'s Guide as an external link', () => {
-        renderDropdown({[team1.id]: team1});
-
-        const item = screen.getByRole('menuitem', {name: "Administrator's Guide"});
-
-        expect(item.tagName).toBe('A');
-        expect(item).toHaveAttribute('href', expect.stringContaining('https://docs.mattermost.com/guides/administration.html'));
-        expect(item).toHaveAttribute('target', '_blank');
-        expect(item).toHaveAttribute('rel', 'noopener noreferrer');
-    });
-
-    test('should open Commercial Support modal when licensed', async () => {
-        renderDropdown({[team1.id]: team1}, {isLicensed: true});
-
-        await clickMenuItem('Commercial Support');
-
-        expect(openModalMock).toHaveBeenCalledWith({
-            modalId: ModalIdentifiers.COMMERCIAL_SUPPORT,
-            dialogType: CommercialSupportModal,
-        });
-    });
-
-    test('should render Commercial Support as an external link when unlicensed', () => {
-        renderDropdown({[team1.id]: team1}, {isLicensed: false});
-
-        const item = screen.getByRole('menuitem', {name: 'Commercial Support'});
-
-        expect(item.tagName).toBe('A');
-        expect(item).toHaveAttribute('href', expect.stringContaining('https://mattermost.com/support/'));
-        expect(item).toHaveAttribute('target', '_blank');
-        expect(item).toHaveAttribute('rel', 'noopener noreferrer');
-        expect(openModalMock).not.toHaveBeenCalled();
     });
 
     test('should open About modal', async () => {

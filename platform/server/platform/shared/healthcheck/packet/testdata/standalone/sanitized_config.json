@@ -23,7 +23,7 @@
         "SMTPPort": "587",
         "SMTPPassword": "********************************",
         "SendPushNotifications": true,
-        "PushNotificationServer": "https://push-test.mattermost.com",
+        "PushNotificationServer": "http://push.example.com",
         "PushNotificationContents": "full"
     },
     "ClusterSettings": {

@@ -16,26 +16,6 @@ import {ModalIdentifiers} from 'utils/constants';
 
 import type {PropsFromRedux} from './index';
 
-// Bundled docs live at /_documentation/ and only resolve when Mattermost is
-// installed at the root of the host. A SiteURL subpath falls back to the public site.
-export const MATTERMOST_DOCS_URL = 'https://docs.mattermost.com';
-
-export function getMattermostDocumentationURL(siteURL: string): string {
-    try {
-        const {origin, pathname} = new URL(siteURL);
-        if (pathname === '/') {
-            return `${origin}/_documentation/`;
-        }
-    } catch {
-        // new URL throws for an empty or unparseable SiteURL.
-    }
-
-    return MATTERMOST_DOCS_URL;
-}
-
-const trainingResourcesLink = 'https://academy.mattermost.com/';
-const askTheCommunityUrl = 'https://mattermost.com/pl/default-ask-mattermost-community/';
-
 type Props = WrappedComponentProps & PropsFromRedux;
 
 type State = {
@@ -84,26 +64,12 @@ class UserGuideDropdown extends React.PureComponent<Props, State> {
 
         return (
             <Menu.Group>
-                <Menu.ItemExternalLink
-                    id='mattermostUserGuideLink'
-                    iconClassName='icon-file-text-outline'
-                    url={getMattermostDocumentationURL(this.props.siteURL)}
-                    text={intl.formatMessage({id: 'userGuideHelp.mattermostUserGuide', defaultMessage: 'orlu documentation'})}
-                />
                 {this.props.helpLink && (
                     <Menu.ItemExternalLink
-                        id='trainingResourcesLink'
-                        iconClassName='icon-lightbulb-outline'
-                        url={trainingResourcesLink}
-                        text={intl.formatMessage({id: 'userGuideHelp.trainingResources', defaultMessage: 'Training resources'})}
-                    />
-                )}
-                {this.props.enableAskCommunityLink === 'true' && (
-                    <Menu.ItemExternalLink
-                        id='askTheCommunityLink'
-                        iconClassName='icon-help'
-                        url={askTheCommunityUrl}
-                        text={intl.formatMessage({id: 'userGuideHelp.askTheCommunity', defaultMessage: 'Ask the community'})}
+                        id='helpLink'
+                        iconClassName='icon-file-text-outline'
+                        url={this.props.helpLink}
+                        text={intl.formatMessage({id: 'userGuideHelp.mattermostUserGuide', defaultMessage: 'orlu documentation'})}
                     />
                 )}
                 {this.props.reportAProblemLink && (

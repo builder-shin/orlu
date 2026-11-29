@@ -14,8 +14,6 @@ import type BaseWindow from 'app/windows/baseWindow';
 import AppState from 'common/appState';
 import {
     REACT_APP_INITIALIZED,
-    OPEN_SERVER_UPGRADE_LINK,
-    OPEN_CHANGELOG_LINK,
     GET_VIEW_INFO_FOR_TEST,
     SESSION_EXPIRED,
     GET_IS_DEV_MODE,
@@ -29,7 +27,6 @@ import {
     UPDATE_THEME,
 } from 'common/communication';
 import Config from 'common/config';
-import {DEFAULT_CHANGELOG_LINK} from 'common/constants';
 import {Logger} from 'common/log';
 import ServerManager from 'common/servers/serverManager';
 import {ipcValidate, themeSchema} from 'common/Validator';
@@ -59,8 +56,6 @@ export class WebContentsManager {
         ipcMain.on(TAB_LOGIN_CHANGED, this.handleTabLoginChanged);
 
         ipcMain.on(OPEN_SERVER_EXTERNALLY, this.handleOpenServerExternally);
-        ipcMain.on(OPEN_SERVER_UPGRADE_LINK, this.handleOpenServerUpgradeLink);
-        ipcMain.on(OPEN_CHANGELOG_LINK, this.handleOpenChangelogLink);
         ipcMain.on(UNREADS_AND_MENTIONS, ipcValidate(
             this.handleUnreadsAndMentionsChanged,
             [Joi.boolean().required(), Joi.number().integer().min(0).required()],
@@ -232,16 +227,6 @@ export class WebContentsManager {
             return;
         }
         openExternalSafely(serverURL);
-    };
-
-    private handleOpenServerUpgradeLink = () => {
-        if (Config.upgradeLink) {
-            openExternalSafely(Config.upgradeLink);
-        }
-    };
-
-    private handleOpenChangelogLink = () => {
-        openExternalSafely(DEFAULT_CHANGELOG_LINK);
     };
 
     private handleUnreadsAndMentionsChanged = (e: IpcMainEvent, isUnread: boolean, mentionCount: number) => {

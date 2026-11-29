@@ -48,25 +48,7 @@ exports[`components/integrations/InstalledOAuthApps should match snapshot 1`] = 
     <span
       class="backstage-list__help"
     >
-      Create 
-      <a
-        href="https://mattermost.com/pl/setup-oauth-2.0?utm_source=mattermost&utm_medium=in-product&utm_content=installed_oauth_apps&uid=currentUserId&sid=&edition=team&server_version="
-        location="installed_oauth_apps"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        OAuth 2.0 applications
-      </a>
-       to securely integrate bots and third-party apps with orlu. Visit the 
-      <a
-        href="https://mattermost.com/marketplace/?utm_source=mattermost&utm_medium=in-product&utm_content=installed_oauth_apps&uid=currentUserId&sid=&edition=team&server_version="
-        location="installed_oauth_apps"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        App Directory
-      </a>
-       to find available self-hosted apps.
+      Create OAuth 2.0 applications to securely integrate bots and third-party apps with orlu.
     </span>
     <div
       class="backstage-list"
@@ -393,25 +375,7 @@ exports[`components/integrations/InstalledOAuthApps should match snapshot for Ap
     <span
       class="backstage-list__help"
     >
-      Create 
-      <a
-        href="https://mattermost.com/pl/setup-oauth-2.0?utm_source=mattermost&utm_medium=in-product&utm_content=installed_oauth_apps&uid=currentUserId&sid=&edition=team&server_version="
-        location="installed_oauth_apps"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        OAuth 2.0 applications
-      </a>
-       to securely integrate bots and third-party apps with orlu. Visit the 
-      <a
-        href="https://mattermost.com/marketplace/?utm_source=mattermost&utm_medium=in-product&utm_content=installed_oauth_apps&uid=currentUserId&sid=&edition=team&server_version="
-        location="installed_oauth_apps"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        App Directory
-      </a>
-       to find available self-hosted apps.
+      Create OAuth 2.0 applications to securely integrate bots and third-party apps with orlu.
     </span>
     <div
       class="backstage-list"

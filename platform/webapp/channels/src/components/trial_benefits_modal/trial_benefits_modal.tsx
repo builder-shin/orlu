@@ -22,7 +22,7 @@ import MonitorImacLikeSVG from 'components/common/svg_images_components/monitor_
 import PersonWithChecklistSvg from 'components/common/svg_images_components/person_with_checklist_svg';
 import SuccessSvg from 'components/common/svg_images_components/success_svg';
 
-import {ConsolePages, DocLinks, ModalIdentifiers} from 'utils/constants';
+import {ConsolePages, ModalIdentifiers} from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
 
@@ -60,8 +60,6 @@ const TrialBenefitsModal = ({
     const trialLicenseDuration = (1000 * 60 * 60 * 24 * 30) + (1000 * 60 * 60 * 8);
     const trialEndDate = moment.unix((Number(license?.ExpiresAt) || new Date(Date.now()).getTime() + trialLicenseDuration) / 1000).format('MMMM,DD,YYYY');
 
-    const buttonLabel = formatMessage({id: 'learn_more_trial_modal_step.learnMoreAboutFeature', defaultMessage: 'Learn more about this feature.'});
-
     const steps: TrialBenefitsModalStepProps[] = useMemo(() => [
         {
             id: 'useSso',
@@ -74,8 +72,6 @@ const TrialBenefitsModal = ({
                     height={180}
                 />
             ),
-            pageURL: DocLinks.SETUP_SAML,
-            buttonLabel,
         },
         {
             id: 'ldap',
@@ -88,8 +84,6 @@ const TrialBenefitsModal = ({
                     height={180}
                 />
             ),
-            pageURL: DocLinks.SETUP_LDAP,
-            buttonLabel,
         },
         {
             id: 'systemConsole',
@@ -102,8 +96,6 @@ const TrialBenefitsModal = ({
                     height={180}
                 />
             ),
-            pageURL: ConsolePages.LICENSE,
-            buttonLabel,
         },
         {
             id: 'playbooks',

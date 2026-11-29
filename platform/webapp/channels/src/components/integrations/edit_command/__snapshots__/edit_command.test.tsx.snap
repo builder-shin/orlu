@@ -113,19 +113,6 @@ exports[`components/integrations/EditCommand should have match renderExtra 1`] =
             >
               Examples: client, employee, patient, weather
             </div>
-            <div
-              class="form__help"
-            >
-              Reserved: 
-              <a
-                href="https://mattermost.com/pl/custom-slash-commands?utm_source=mattermost&utm_medium=in-product&utm_content=abstract_command&uid=&sid=&edition=team&server_version="
-                location="abstract_command"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                See built-in slash commands
-              </a>
-            </div>
           </div>
         </div>
         <div
@@ -152,17 +139,6 @@ exports[`components/integrations/EditCommand should have match renderExtra 1`] =
               class="form__help"
             >
               Specify the callback URL to receive the HTTP POST or GET event request when the slash command is run.
-            </div>
-            <div
-              class="form__help"
-            >
-              You can connect commands to 
-              <a
-                href="https://mattermost.com/pl/outgoing-oauth-connections"
-              >
-                outgoing OAuth connections
-              </a>
-              .
             </div>
           </div>
         </div>
@@ -468,19 +444,6 @@ exports[`components/integrations/EditCommand should match snapshot 1`] = `
             >
               Examples: client, employee, patient, weather
             </div>
-            <div
-              class="form__help"
-            >
-              Reserved: 
-              <a
-                href="https://mattermost.com/pl/custom-slash-commands?utm_source=mattermost&utm_medium=in-product&utm_content=abstract_command&uid=&sid=&edition=team&server_version="
-                location="abstract_command"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                See built-in slash commands
-              </a>
-            </div>
           </div>
         </div>
         <div
@@ -507,17 +470,6 @@ exports[`components/integrations/EditCommand should match snapshot 1`] = `
               class="form__help"
             >
               Specify the callback URL to receive the HTTP POST or GET event request when the slash command is run.
-            </div>
-            <div
-              class="form__help"
-            >
-              You can connect commands to 
-              <a
-                href="https://mattermost.com/pl/outgoing-oauth-connections"
-              >
-                outgoing OAuth connections
-              </a>
-              .
             </div>
           </div>
         </div>

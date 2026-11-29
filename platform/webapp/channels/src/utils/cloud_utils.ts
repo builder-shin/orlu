@@ -3,8 +3,6 @@
 
 import type {CloudCustomer, InvoiceLineItem, Subscription} from '@mattermost/types/cloud';
 
-import {CloudLinks} from 'utils/constants';
-
 export function buildInvoiceSummaryPropsFromLineItems(lineItems: InvoiceLineItem[]) {
     let fullCharges = lineItems.filter((item) => item.type === 'full');
     const partialCharges = lineItems.filter((item) => item.type === 'partial');
@@ -36,10 +34,6 @@ export function isCustomerCardExpired(customer?: CloudCustomer): boolean {
     // But credit cards expire at the end of their expiry month, so we can just use that number.
     const lastExpiryDate = new Date(expiryYear, customer.payment_method.exp_month, 1);
     return lastExpiryDate <= new Date();
-}
-
-export function openExternalPricingLink() {
-    window.open(CloudLinks.PRICING, '_blank');
 }
 
 export const FREEMIUM_TO_ENTERPRISE_TRIAL_LENGTH_DAYS = 30;

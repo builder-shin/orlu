@@ -35,7 +35,7 @@ func TestPushRules(t *testing.T) {
 
 	resolved := pushWant{state: healthcheck.StateResolved}
 	unknown := pushWant{state: healthcheck.StateUnknown, messageID: healthcheck.ReasonConfigUnavailable}
-	rules := []healthcheck.Rule{pushEmptyURL, pushBadScheme, pushTestProxy}
+	rules := []healthcheck.Rule{pushEmptyURL, pushBadScheme}
 
 	testCases := []struct {
 		name     string
@@ -45,7 +45,7 @@ func TestPushRules(t *testing.T) {
 		{
 			name:     "config section absent",
 			snapshot: &healthcheck.Snapshot{},
-			want:     map[string]pushWant{"PUSH_EMPTY_URL": unknown, "PUSH_BAD_SCHEME": unknown, "PUSH_TEST_PROXY": unknown},
+			want:     map[string]pushWant{"PUSH_EMPTY_URL": unknown, "PUSH_BAD_SCHEME": unknown},
 		},
 		{
 			name: "config section failed",
@@ -53,12 +53,12 @@ func TestPushRules(t *testing.T) {
 				Config:   pushSnapshot(true, "").Config,
 				Sections: map[model.WorkspaceSection]error{model.SectionConfig: errors.New("boom")},
 			},
-			want: map[string]pushWant{"PUSH_EMPTY_URL": unknown, "PUSH_BAD_SCHEME": unknown, "PUSH_TEST_PROXY": unknown},
+			want: map[string]pushWant{"PUSH_EMPTY_URL": unknown, "PUSH_BAD_SCHEME": unknown},
 		},
 		{
 			name:     "push disabled with blank url",
 			snapshot: pushSnapshot(false, ""),
-			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved, "PUSH_TEST_PROXY": resolved},
+			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved},
 		},
 		{
 			name:     "blank url",
@@ -66,7 +66,6 @@ func TestPushRules(t *testing.T) {
 			want: map[string]pushWant{
 				"PUSH_EMPTY_URL":  {state: healthcheck.StateFiring, messageID: "health.rule.push_empty_url.message"},
 				"PUSH_BAD_SCHEME": resolved,
-				"PUSH_TEST_PROXY": resolved,
 			},
 		},
 		{
@@ -75,7 +74,6 @@ func TestPushRules(t *testing.T) {
 			want: map[string]pushWant{
 				"PUSH_EMPTY_URL":  resolved,
 				"PUSH_BAD_SCHEME": {state: healthcheck.StateFiring, messageID: "health.rule.push_bad_scheme.message.http", url: "http://push.example.com"},
-				"PUSH_TEST_PROXY": resolved,
 			},
 		},
 		{
@@ -84,13 +82,12 @@ func TestPushRules(t *testing.T) {
 			want: map[string]pushWant{
 				"PUSH_EMPTY_URL":  resolved,
 				"PUSH_BAD_SCHEME": {state: healthcheck.StateFiring, messageID: "health.rule.push_bad_scheme.message.missing", url: "push.example.com"},
-				"PUSH_TEST_PROXY": resolved,
 			},
 		},
 		{
 			name:     "https production proxy",
 			snapshot: pushSnapshot(true, "https://push.mattermost.com"),
-			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved, "PUSH_TEST_PROXY": resolved},
+			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved},
 		},
 		{
 			name:     "https test proxy",
@@ -98,7 +95,6 @@ func TestPushRules(t *testing.T) {
 			want: map[string]pushWant{
 				"PUSH_EMPTY_URL":  resolved,
 				"PUSH_BAD_SCHEME": resolved,
-				"PUSH_TEST_PROXY": {state: healthcheck.StateFiring, messageID: "health.rule.push_test_proxy.message", url: "https://push-test.mattermost.com"},
 			},
 		},
 		{
@@ -107,18 +103,17 @@ func TestPushRules(t *testing.T) {
 			want: map[string]pushWant{
 				"PUSH_EMPTY_URL":  resolved,
 				"PUSH_BAD_SCHEME": resolved,
-				"PUSH_TEST_PROXY": {state: healthcheck.StateFiring, messageID: "health.rule.push_test_proxy.message", url: "HTTPS://Push-Test.mattermost.com:443/"},
 			},
 		},
 		{
 			name:     "test proxy host only in query",
 			snapshot: pushSnapshot(true, "https://push.example.com/?ref=push-test.mattermost.com"),
-			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved, "PUSH_TEST_PROXY": resolved},
+			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved},
 		},
 		{
 			name:     "lookalike test proxy host",
 			snapshot: pushSnapshot(true, "https://push-test.mattermost.com.example.com"),
-			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved, "PUSH_TEST_PROXY": resolved},
+			want:     map[string]pushWant{"PUSH_EMPTY_URL": resolved, "PUSH_BAD_SCHEME": resolved},
 		},
 		{
 			name:     "http test proxy reports only the scheme",
@@ -126,7 +121,6 @@ func TestPushRules(t *testing.T) {
 			want: map[string]pushWant{
 				"PUSH_EMPTY_URL":  resolved,
 				"PUSH_BAD_SCHEME": {state: healthcheck.StateFiring, messageID: "health.rule.push_bad_scheme.message.http", url: "http://push-test.mattermost.com"},
-				"PUSH_TEST_PROXY": resolved,
 			},
 		},
 	}

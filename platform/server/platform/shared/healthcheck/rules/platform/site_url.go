@@ -17,7 +17,6 @@ func init() {
 const (
 	siteURLSubject     = "ServiceSettings.SiteURL"
 	siteURLConsolePath = "/admin_console/environment/web_server"
-	siteURLDocsURL     = "https://mattermost.com/pl/configure-site-url"
 )
 
 var siteURLEmpty = healthcheck.Rule{
@@ -27,7 +26,6 @@ var siteURLEmpty = healthcheck.Rule{
 	RuleText: model.RuleText{
 		TitleID:       healthcheck.TranslationId("health.rule.site_url_empty.title"),
 		RemediationID: healthcheck.TranslationId("health.rule.site_url_empty.remediation"),
-		DocsURL:       siteURLDocsURL,
 		ConsolePath:   siteURLConsolePath,
 	},
 	Surface:    healthcheck.SurfaceProduct,
@@ -43,7 +41,6 @@ var siteURLHTTP = healthcheck.Rule{
 	RuleText: model.RuleText{
 		TitleID:       healthcheck.TranslationId("health.rule.site_url_http.title"),
 		RemediationID: healthcheck.TranslationId("health.rule.site_url_http.remediation"),
-		DocsURL:       siteURLDocsURL,
 		ConsolePath:   siteURLConsolePath,
 	},
 	Surface:    healthcheck.SurfaceProduct,
