@@ -2,11 +2,11 @@
 
 ## Purpose
 - Define how Redux state changes in response to actions for the Channels webapp.
-- Split between `state.entities.*` (server data via mattermost-redux) and `state.views.*` (webapp UI + persisted state).
+- Split between `state.entities.*` (server data via @orlu/redux) and `state.views.*` (webapp UI + persisted state).
 
 ## Structure
 - Root reducer composition lives in `reducers/index.ts`.
-- Domain reducers belong under `reducers/views/*` for UI state or under `packages/mattermost-redux` for server entities.
+- Domain reducers belong under `reducers/views/*` for UI state or under `packages/redux` for server entities.
 - Keep files focused: one reducer per domain with clear initial state exports and typed actions.
 
 ## Conventions

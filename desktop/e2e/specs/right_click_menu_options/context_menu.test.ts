@@ -3,9 +3,9 @@
 
 import {test, expect} from '../../fixtures/index';
 import {openSidebarChannelMenu, openTeamSidebarContextMenu, listenForNativeContextMenu, waitForNativeContextMenu} from '../../helpers/channelMenu';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import type {ServerEntry} from '../../helpers/serverMap';
 import {ensureMultipleTeams} from '../../helpers/team';
 import type {ServerView} from '../../helpers/serverView';
@@ -17,7 +17,7 @@ import type {ServerView} from '../../helpers/serverView';
 
 test.describe('right_click_menu_options/context_menu', () => {
     test.describe.configure({mode: 'serial'});
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 
     test.beforeAll(() => {
@@ -39,12 +39,12 @@ test.describe('right_click_menu_options/context_menu', () => {
             return;
         }
 
-        serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+        serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
         firstServer = serverEntry?.win;
         expect(firstServer, 'Server view must exist').toBeTruthy();
 
-        await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
-        await loginToMattermost(firstServer!);
+        await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
+        await loginToOrlu(firstServer!);
         await firstServer!.waitForSelector('#sidebarItem_town-square', {timeout: 30_000});
     });
 
@@ -54,7 +54,7 @@ test.describe('right_click_menu_options/context_menu', () => {
             expect(serverEntry, 'Shared server entry must be initialized in beforeEach').toBeTruthy();
             expect(firstServer, 'Shared server view must be initialized in beforeEach').toBeTruthy();
 
-            await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
+            await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
             await openSidebarChannelMenu(firstServer!, '#sidebarItem_town-square');
 
             const hasCopyLink = await firstServer!.evaluate(() => {
@@ -75,10 +75,10 @@ test.describe('right_click_menu_options/context_menu', () => {
             expect(serverEntry, 'Shared server entry must be initialized in beforeEach').toBeTruthy();
             expect(firstServer, 'Shared server view must be initialized in beforeEach').toBeTruthy();
 
-            await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
+            await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
             const {cleanup} = await ensureMultipleTeams(electronApp, firstServer!, serverEntry!.webContentsId);
             cleanupCreatedTeam = cleanup;
-            await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
+            await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
             await firstServer!.waitForSelector('#teamSidebarWrapper, button[aria-label$=" team"]', {timeout: 15_000});
 
             await listenForNativeContextMenu(electronApp, serverEntry!.webContentsId);

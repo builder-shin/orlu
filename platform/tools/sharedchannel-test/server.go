@@ -78,7 +78,7 @@ func (sm *ServerManager) build(ctx context.Context) error {
 		"-tags", "enterprise",
 		"-ldflags", `-X "github.com/builder-shin/orlu/platform/server/public/model.BuildEnterpriseReady=true"`,
 		"-o", sm.binary,
-		"./cmd/mattermost",
+		"./cmd/orlu",
 	)
 	cmd.Dir = sm.cfg.ServerDir
 	cmd.Stdout = os.Stdout

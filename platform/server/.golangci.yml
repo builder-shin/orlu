@@ -206,15 +206,15 @@ linters:
           channels/store/storetest/team_store.go|\
           channels/store/storetest/thread_store.go|\
           channels/store/storetest/user_store.go|\
-          cmd/mattermost/commands/cmdtestlib.go|\
-          cmd/mattermost/commands/db.go|\
-          cmd/mattermost/commands/export.go|\
-          cmd/mattermost/commands/import.go|\
-          cmd/mattermost/commands/jobserver.go|\
-          cmd/mattermost/commands/server.go|\
-          cmd/mattermost/commands/server_test.go|\
-          cmd/mattermost/commands/test.go|\
-          cmd/mattermost/commands/version.go|\
+          cmd/orlu/commands/cmdtestlib.go|\
+          cmd/orlu/commands/db.go|\
+          cmd/orlu/commands/export.go|\
+          cmd/orlu/commands/import.go|\
+          cmd/orlu/commands/jobserver.go|\
+          cmd/orlu/commands/server.go|\
+          cmd/orlu/commands/server_test.go|\
+          cmd/orlu/commands/test.go|\
+          cmd/orlu/commands/version.go|\
           platform/services/cache/lru_striped.go|\
           platform/services/cache/lru_striped_bench_test.go|\
           platform/services/cache/lru_striped_test.go|\

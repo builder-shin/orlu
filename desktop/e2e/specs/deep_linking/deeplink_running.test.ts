@@ -2,12 +2,12 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {mattermostURL, demoMattermostConfig, type AppConfig} from '../../helpers/config';
+import {mattermostURL, demoOrluConfig, type AppConfig} from '../../helpers/config';
 import {channelDeepLinkUrl, openDeepLinkInApp, waitForServerChannelNavigation} from '../../helpers/deeplink';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 
 // Use a real Mattermost server config so serverMap.example points to localhost:8065
-test.use({appConfig: demoMattermostConfig});
+test.use({appConfig: demoOrluConfig});
 
 test(
     'MM-T6127 deep link navigates to correct server while app is running',
@@ -24,7 +24,7 @@ test(
             return;
         }
 
-        await loginToMattermost(serverWin);
+        await loginToOrlu(serverWin);
         await serverWin.waitForSelector('#sidebarItem_town-square', {timeout: 30_000});
 
         const channelName = 'off-topic';
@@ -40,8 +40,8 @@ test(
 test.describe('deep link server URL without trailing slash', () => {
     const serverUrlWithoutSlash = mattermostURL.replace(/\/$/, '');
     const configWithoutTrailingSlash: AppConfig = {
-        ...demoMattermostConfig,
-        servers: demoMattermostConfig.servers.map((server, index) => (
+        ...demoOrluConfig,
+        servers: demoOrluConfig.servers.map((server, index) => (
             index === 0 ? {...server, url: serverUrlWithoutSlash} : server
         )),
     };
@@ -63,7 +63,7 @@ test.describe('deep link server URL without trailing slash', () => {
                 return;
             }
 
-            await loginToMattermost(serverWin);
+            await loginToOrlu(serverWin);
             await serverWin.waitForSelector('#sidebarItem_town-square', {timeout: 30_000});
 
             const channelName = 'off-topic';

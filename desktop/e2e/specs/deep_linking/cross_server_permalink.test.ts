@@ -4,15 +4,15 @@
 import type {ElectronApplication} from 'playwright';
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig, mattermostURL, type AppConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig, mattermostURL, type AppConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 import {
     POST_TEXTBOX_SELECTOR,
     typeIntoPostTextbox,
     pressPostTextboxKey,
-    waitForMattermostShellReady,
-} from '../../helpers/mattermostShell';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+    waitForOrluShellReady,
+} from '../../helpers/orluShell';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {
     getShellOpenExternalCalls,
     restoreShellOpenExternal,
@@ -29,7 +29,7 @@ import type {ServerView} from '../../helpers/serverView';
 const SERVER_A_NAME = 'serverA';
 const SERVER_B_NAME = 'serverB';
 
-function alternateMattermostURL(): string {
+function alternateOrluURL(): string {
     const url = new URL(mattermostURL);
     if (url.hostname === 'localhost') {
         url.hostname = '127.0.0.1';
@@ -49,10 +49,10 @@ function alternateMattermostURL(): string {
 }
 
 const crossServerConfig: AppConfig = {
-    ...demoMattermostConfig,
+    ...demoOrluConfig,
     servers: [
         {name: SERVER_A_NAME, url: mattermostURL, order: 0},
-        {name: SERVER_B_NAME, url: alternateMattermostURL(), order: 1},
+        {name: SERVER_B_NAME, url: alternateOrluURL(), order: 1},
     ],
     lastActiveServer: 0,
 };
@@ -131,7 +131,7 @@ async function waitForServerPermalinkNavigation(
 }
 
 async function openTownSquare(serverWin: ServerView): Promise<void> {
-    await waitForMattermostShellReady(serverWin, {channelItem: '#sidebarItem_town-square'});
+    await waitForOrluShellReady(serverWin, {channelItem: '#sidebarItem_town-square'});
     const onTownSquare = await serverWin.runInRenderer<boolean>(`
         const item = document.querySelector('#sidebarItem_town-square');
         return Boolean(
@@ -273,21 +273,21 @@ test.describe('deep_linking/cross_server_permalink', () => {
             await stubShellOpenExternal(electronApp);
 
             try {
-                await prepareMattermostServerView(electronApp, serverMap[SERVER_A_NAME]![0].webContentsId);
-                await loginToMattermost(serverA!);
+                await prepareOrluServerView(electronApp, serverMap[SERVER_A_NAME]![0].webContentsId);
+                await loginToOrlu(serverA!);
                 await openTownSquare(serverA!);
 
                 const permalinkMessage = `MM-T1430 permalink ${Date.now()}`;
                 const permalinkUrl = await postMessageAndCapturePermalink(serverA!, permalinkMessage);
 
                 await switchToServer(electronApp, SERVER_B_NAME);
-                await prepareMattermostServerView(electronApp, serverMap[SERVER_B_NAME]![0].webContentsId);
-                await loginToMattermost(serverB!);
+                await prepareOrluServerView(electronApp, serverMap[SERVER_B_NAME]![0].webContentsId);
+                await loginToOrlu(serverB!);
                 await openTownSquare(serverB!);
 
                 await postMessageInChannel(serverB!, permalinkUrl);
 
-                const sameHost = new URL(mattermostURL).hostname === new URL(alternateMattermostURL()).hostname;
+                const sameHost = new URL(mattermostURL).hostname === new URL(alternateOrluURL()).hostname;
                 await clickPostedPermalink(serverB!, permalinkUrl, sameHost);
 
                 await expect.poll(

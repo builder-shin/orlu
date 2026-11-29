@@ -11,7 +11,7 @@ const config = {
     ],
     coveragePathIgnorePatterns: [
         '/node_modules/',
-        'mattermost-redux/src/selectors/create_selector',
+        'packages/redux/src/selectors/create_selector',
     ],
     coverageReporters: ['json', 'lcov', 'text-summary'],
     fakeTimers: {
@@ -23,8 +23,8 @@ const config = {
         '^@orlu/(types)/(.*)$': '<rootDir>/../platform/$1/src/$2',
         '^@orlu/shared/(.*)$': '<rootDir>/../platform/shared/src/$1',
         '^@orlu/redux/test/(.*)$':
-            '<rootDir>/src/packages/mattermost-redux/test/$1',
-        '^@orlu/redux/(.*)$': '<rootDir>/src/packages/mattermost-redux/src/$1',
+            '<rootDir>/src/packages/redux/test/$1',
+        '^@orlu/redux/(.*)$': '<rootDir>/src/packages/redux/src/$1',
         '^pdfjs-dist/.*': '<rootDir>/src/tests/pdfjs_mock.ts',
         '^.+\\.(jpg|jpeg|png|apng|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
             '<rootDir>/src/tests/image_url_mock.json',

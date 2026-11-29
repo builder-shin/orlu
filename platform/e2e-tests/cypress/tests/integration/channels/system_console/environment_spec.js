@@ -16,7 +16,7 @@ describe('Environment', () => {
     let townsquareLink;
     let testTeam;
 
-    const mattermostIcon = 'mattermost-icon_128x128.png';
+    const orluIcon = 'orlu-icon_128x128.png';
     before(() => {
         cy.shouldNotRunOnCloudEdition();
         cy.apiInitSetup().then(({team}) => {
@@ -43,7 +43,7 @@ describe('Environment', () => {
             cy.get('i[title="Edit Icon"]').should('be.visible');
 
             // # Upload a file on center view
-            cy.findByTestId('uploadPicture').attachFile(mattermostIcon);
+            cy.findByTestId('uploadPicture').attachFile(orluIcon);
 
             // after uploading the picture the save button must be disabled
             cy.uiSave().wait(TIMEOUTS.HALF_SEC);
@@ -87,7 +87,7 @@ describe('Environment', () => {
             cy.get('i[title="Edit Icon"]').should('be.visible');
 
             // # Upload a file on center view
-            cy.findByTestId('uploadPicture').attachFile(mattermostIcon);
+            cy.findByTestId('uploadPicture').attachFile(orluIcon);
 
             // * After uploading the picture the save button must be disabled
             cy.uiSave().wait(TIMEOUTS.HALF_SEC);
@@ -131,7 +131,7 @@ describe('Environment', () => {
             cy.get('i[title="Edit Icon"]').should('be.visible');
 
             // # Upload a file on center view
-            cy.findByTestId('uploadPicture').attachFile(mattermostIcon);
+            cy.findByTestId('uploadPicture').attachFile(orluIcon);
 
             // * After uploading the picture the save button must be disabled
             cy.uiSave().wait(TIMEOUTS.HALF_SEC);

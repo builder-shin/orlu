@@ -84,8 +84,8 @@ body {
                     width: 100%;
                     height: 100%;
 
-                    &.mattermost {
-                        @include file-icon('assets/thumbnails/mattermost.svg');
+                    &.orlu {
+                        @include file-icon('assets/thumbnails/orlu.svg');
                         background-size: 32px 32px;
                     }
                     &.text {

@@ -220,28 +220,28 @@ func (ps *PlatformService) GetLogsSkipSend(rctx request.CTX, page, perPage int, 
 
 func (ps *PlatformService) GetLogFile(rctx request.CTX) (*model.FileData, error) {
 	if !*ps.Config().LogSettings.EnableFile {
-		return nil, errors.New("Unable to retrieve mattermost logs because LogSettings.EnableFile is set to false")
+		return nil, errors.New("Unable to retrieve orlu logs because LogSettings.EnableFile is set to false")
 	}
 
-	mattermostLog := config.GetLogFileLocation(*ps.Config().LogSettings.FileLocation)
+	orluLog := config.GetLogFileLocation(*ps.Config().LogSettings.FileLocation)
 
 	// Validate the file path to prevent arbitrary file reads
-	if err := ps.validateLogFilePath(mattermostLog); err != nil {
+	if err := ps.validateLogFilePath(orluLog); err != nil {
 		rctx.Logger().Error("Blocked attempt to read log file outside allowed root",
-			mlog.String("path", mattermostLog),
+			mlog.String("path", orluLog),
 			mlog.String("config_section", "LogSettings.FileLocation"),
 			mlog.Err(err))
-		return nil, errors.Wrapf(err, "log file path %s is outside allowed logging directory", mattermostLog)
+		return nil, errors.Wrapf(err, "log file path %s is outside allowed logging directory", orluLog)
 	}
 
-	mattermostLogFileData, err := os.ReadFile(mattermostLog)
+	orluLogFileData, err := os.ReadFile(orluLog)
 	if err != nil {
-		return nil, errors.Wrapf(err, "failed read mattermost log file at path %s", mattermostLog)
+		return nil, errors.Wrapf(err, "failed read orlu log file at path %s", orluLog)
 	}
 
 	return &model.FileData{
 		Filename: config.LogFilename,
-		Body:     mattermostLogFileData,
+		Body:     orluLogFileData,
 	}, nil
 }
 

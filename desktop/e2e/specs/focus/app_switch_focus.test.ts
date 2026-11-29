@@ -2,8 +2,8 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 
 // ── MM-T1311: Switch applications: Text input is focused ──────────────
 // When the user switches away from the Desktop App (Cmd+Tab on macOS,
@@ -15,7 +15,7 @@ import {loginToMattermost} from '../../helpers/login';
 // application-switch scenario.
 
 test.describe('focus/app_switch', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 
     test('MM-T1311 Switch applications: Text input is focused within server view (webview)',
@@ -28,9 +28,9 @@ test.describe('focus/app_switch', () => {
 
             // Login + readiness — must run inside the test body because the
             // `serverMap` fixture is test-scoped and not available in beforeAll.
-            const firstServer = serverMap[demoMattermostConfig.servers[0].name]?.[0]?.win;
+            const firstServer = serverMap[demoOrluConfig.servers[0].name]?.[0]?.win;
             expect(firstServer, 'Server view must exist').toBeTruthy();
-            await loginToMattermost(firstServer!);
+            await loginToOrlu(firstServer!);
             await firstServer!.waitForSelector('#sidebarItem_town-square', {timeout: 30_000});
 
             // Focus the post textbox

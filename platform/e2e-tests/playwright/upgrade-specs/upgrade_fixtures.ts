@@ -18,7 +18,7 @@ import {
     getFileFromAsset,
     getPluginStatus,
     listAzuriteBlobNames,
-    listMattermostDataFiles,
+    listOrluDataFiles,
     listMinioObjectKeys,
     playbooksPluginId,
     testConfig,
@@ -71,7 +71,7 @@ export const seeder = {
     UPGRADE_DM_MESSAGE: 'upgrade-check direct message',
     UPGRADE_GM_MESSAGE: 'upgrade-check group message',
     UPGRADE_SEARCH_MESSAGE: 'upgrade-check searchable-marker-abc123',
-    UPGRADE_PROFILE_PHOTO_FILE: 'mattermost-icon_128x128.png',
+    UPGRADE_PROFILE_PHOTO_FILE: 'orlu-icon_128x128.png',
     UPGRADE_ADMIN_ATTACHMENT_MESSAGE: 'upgrade-check admin attachment message',
 
     UPGRADE_ATTACHMENT_SEEDS: [
@@ -88,7 +88,7 @@ export const seeder = {
             channel: 'private',
         },
         {
-            fileName: 'mattermost.png',
+            fileName: 'orlu.png',
             message: 'upgrade-check admin attachment message',
             author: 'admin',
             channel: 'public',
@@ -806,7 +806,7 @@ export async function assertUpgradeFileBackendMatches(
 
     switch (currentDriver) {
         case 'local':
-            expect(listMattermostDataFiles().length).toBeGreaterThan(0);
+            expect(listOrluDataFiles().length).toBeGreaterThan(0);
             break;
         case 'amazons3':
             if (testConfig.testcontainersServices.includes('minio')) {

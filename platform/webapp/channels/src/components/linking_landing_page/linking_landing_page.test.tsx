@@ -61,7 +61,7 @@ describe('components/LinkingLandingPage', () => {
         });
 
         test('should redirect to the desktop app when the app preference is stored', () => {
-            BrowserStore.setLandingPreferenceToMattermostApp(siteUrl);
+            BrowserStore.setLandingPreferenceToOrluApp(siteUrl);
 
             renderWithContext(<LinkingLandingPage {...baseProps}/>);
 
@@ -82,7 +82,7 @@ describe('components/LinkingLandingPage', () => {
         });
 
         test('should redirect to the browser even when the app preference is stored', () => {
-            BrowserStore.setLandingPreferenceToMattermostApp(siteUrl);
+            BrowserStore.setLandingPreferenceToOrluApp(siteUrl);
 
             const {container} = renderWithContext(<LinkingLandingPage {...props}/>);
 

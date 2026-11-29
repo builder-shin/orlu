@@ -138,7 +138,7 @@ GO_COMPATIBILITY_TEST_VERSIONS := 1.22.7 1.23.6
 # GOOS/GOARCH of the build host, used to determine whether we're cross-compiling or not
 BUILDER_GOOS_GOARCH="$(shell $(GO) env GOOS)_$(shell $(GO) env GOARCH)"
 
-PLATFORM_FILES="./cmd/mattermost"
+PLATFORM_FILES="./cmd/orlu"
 
 # Output paths
 DIST_ROOT=dist
@@ -182,7 +182,7 @@ include build/*.mk
 include public/Makefile
 
 LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.MockCWS=$(MM_ENABLE_CWS_MOCK)"
-LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.MattermostGiphySdkKey=$(MM_GIPHY_SDK_KEY)"
+LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.OrluGiphySdkKey=$(MM_GIPHY_SDK_KEY)"
 
 RUN_IN_BACKGROUND ?=
 ifeq ($(RUN_SERVER_IN_BACKGROUND),true)
@@ -664,15 +664,15 @@ endif
 	fi; \
 	[ -f "$$LIBFAKETIME" ] || { echo "Error: libfaketime not found. Install it with your package manager."; exit 1; }; \
 	echo "Building mattermost..."; \
-	$(GO) build $(GOFLAGS) -ldflags '$(LDFLAGS)' -tags '$(BUILD_TAGS)' -o $(GOBIN)/mattermost-faketime $(PLATFORM_FILES); \
+	$(GO) build $(GOFLAGS) -ldflags '$(LDFLAGS)' -tags '$(BUILD_TAGS)' -o $(GOBIN)/orlu-faketime $(PLATFORM_FILES); \
 	echo "Running mattermost with FAKETIME=$(FAKETIME) (libfaketime: $$LIBFAKETIME)"; \
 	mkdir -p $(BUILD_WEBAPP_DIR)/channels/dist/files; \
 	if [ "$$(uname)" = "Darwin" ]; then \
 		DYLD_INSERT_LIBRARIES="$$LIBFAKETIME" DYLD_FORCE_FLAT_NAMESPACE=1 FAKETIME="$(FAKETIME)" FAKETIME_NO_CACHE=1 \
-			$(GOBIN)/mattermost-faketime $(RUN_IN_BACKGROUND) \
+			$(GOBIN)/orlu-faketime $(RUN_IN_BACKGROUND) \
 	else \
 		LD_PRELOAD="$$LIBFAKETIME" FAKETIME="$(FAKETIME)" FAKETIME_NO_CACHE=1 \
-			$(GOBIN)/mattermost-faketime $(RUN_IN_BACKGROUND) \
+			$(GOBIN)/orlu-faketime $(RUN_IN_BACKGROUND) \
 	fi
 
 .PHONY: run-server-pgvector
@@ -753,13 +753,13 @@ stop-server: ## Stops the server.
 
 ifeq ($(BUILDER_GOOS_GOARCH),"windows_amd64")
 	wmic process where "Caption='go.exe' and CommandLine like '%go.exe run%'" call terminate
-	wmic process where "Caption='mattermost.exe' and CommandLine like '%go-build%'" call terminate
+	wmic process where "Caption='orlu.exe' and CommandLine like '%go-build%'" call terminate
 else
-	@for PID in $$(ps -ef | grep "[g]o run" | grep "mattermost" | awk '{ print $$2 }'); do \
+	@for PID in $$(ps -ef | grep "[g]o run" | grep "orlu" | awk '{ print $$2 }'); do \
 		echo stopping go $$PID; \
 		kill $$PID; \
 	done
-	@for PID in $$(ps -ef | grep "[g]o-build" | grep "mattermost" | awk '{ print $$2 }'); do \
+	@for PID in $$(ps -ef | grep "[g]o-build" | grep "orlu" | awk '{ print $$2 }'); do \
 		echo stopping mattermost $$PID; \
 		kill $$PID; \
 	done
@@ -872,7 +872,7 @@ clean: setup-go-work stop-docker ## Clean up everything except persistent server
 	rm -f *.out
 	rm -f *.test
 	rm -f channels/imports/imports.go
-	rm -f cmd/mattermost/cprofile*.out
+	rm -f cmd/orlu/cprofile*.out
 
 .PHONY: nuke
 nuke: clean clean-docker ## Clean plus removes persistent server data.
@@ -898,11 +898,11 @@ update-dependencies: ## Uses go get -u to update all the dependencies while hold
 
 .PHONY: install-govet
 install-govet:
-	cd ../tools/mattermost-govet && $(GO) install .
+	cd ../tools/orlu-govet && $(GO) install .
 
 .PHONY: vet
 vet: setup-go-work install-govet ## Run mattermost go vet specific checks
-	$(GO) vet -vettool=$(GOBIN)/mattermost-govet \
+	$(GO) vet -vettool=$(GOBIN)/orlu-govet \
 		-structuredLogging \
 		-mlogFieldNaming \
 		-inconsistentReceiverName \
@@ -921,17 +921,17 @@ vet: setup-go-work install-govet ## Run mattermost go vet specific checks
 		$(shell $(GO) list ./... | grep -v /third_party/)
 ifeq ($(BUILD_ENTERPRISE_READY),true)
   ifneq ($(MM_NO_ENTERPRISE_LINT),true)
-	$(GO) vet -vettool=$(GOBIN)/mattermost-govet -structuredLogging -mlogFieldNaming -inconsistentReceiverName -emptyStrCmp -tFatal -configtelemetry -errorAssertions -requestCtxNaming -sortSlices -enterpriseLicense $(BUILD_ENTERPRISE_DIR)/...
+	$(GO) vet -vettool=$(GOBIN)/orlu-govet -structuredLogging -mlogFieldNaming -inconsistentReceiverName -emptyStrCmp -tFatal -configtelemetry -errorAssertions -requestCtxNaming -sortSlices -enterpriseLicense $(BUILD_ENTERPRISE_DIR)/...
   endif
 endif
 
 .PHONY: vet-fix
 vet-fix: setup-go-work ## Apply the suggested fixes from mattermost go vet checks
-	cd ../tools/mattermost-govet && $(GO) install .
-	$(GO) fix -fixtool=$(GOBIN)/mattermost-govet -mlogFieldNaming $(shell $(GO) list ./... | grep -v /third_party/)
+	cd ../tools/orlu-govet && $(GO) install .
+	$(GO) fix -fixtool=$(GOBIN)/orlu-govet -mlogFieldNaming $(shell $(GO) list ./... | grep -v /third_party/)
 ifeq ($(BUILD_ENTERPRISE_READY),true)
   ifneq ($(MM_NO_ENTERPRISE_LINT),true)
-	$(GO) fix -fixtool=$(GOBIN)/mattermost-govet -mlogFieldNaming $(BUILD_ENTERPRISE_DIR)/...
+	$(GO) fix -fixtool=$(GOBIN)/orlu-govet -mlogFieldNaming $(BUILD_ENTERPRISE_DIR)/...
   endif
 endif
 

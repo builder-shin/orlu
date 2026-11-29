@@ -2,8 +2,8 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 import {
     POST_TEXTBOX_SELECTOR,
     applySpellcheckSuggestion,
@@ -12,15 +12,15 @@ import {
     rightClickAtPoint,
     typeIntoPostTextbox,
     waitForNativeContextMenu,
-    waitForMattermostShell,
-} from '../../helpers/mattermostShell';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+    waitForOrluShell,
+} from '../../helpers/orluShell';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 
 const MISSPELLED_WORD = 'helo';
 const EXPECTED_SUGGESTION = 'hello';
 
 test.describe('right_click_menu_options/spellcheck', () => {
-    test.use({appConfig: {...demoMattermostConfig, useSpellChecker: true}});
+    test.use({appConfig: {...demoOrluConfig, useSpellChecker: true}});
     test.setTimeout(120_000);
 
     test(
@@ -29,12 +29,12 @@ test.describe('right_click_menu_options/spellcheck', () => {
         async ({electronApp, serverMap}) => {
             test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
 
-            const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+            const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             expect(serverEntry, 'Server view must exist').toBeTruthy();
             const serverWin = serverEntry!.win;
-            await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
-            await loginToMattermost(serverWin);
-            await waitForMattermostShell(serverWin);
+            await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
+            await loginToOrlu(serverWin);
+            await waitForOrluShell(serverWin);
             await serverWin.click('#sidebarItem_off-topic');
             await serverWin.waitForSelector(POST_TEXTBOX_SELECTOR, {timeout: 15_000});
 
@@ -66,12 +66,12 @@ test.describe('right_click_menu_options/spellcheck', () => {
         async ({electronApp, serverMap}) => {
             test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
 
-            const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+            const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             expect(serverEntry, 'Server view must exist').toBeTruthy();
             const serverWin = serverEntry!.win;
-            await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
-            await loginToMattermost(serverWin);
-            await waitForMattermostShell(serverWin);
+            await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
+            await loginToOrlu(serverWin);
+            await waitForOrluShell(serverWin);
             await serverWin.click('#sidebarItem_off-topic');
             await serverWin.waitForSelector(POST_TEXTBOX_SELECTOR, {timeout: 15_000});
 

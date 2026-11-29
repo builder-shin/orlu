@@ -6,8 +6,8 @@ import type {UserProfile} from '@orlu/types/users';
 import {General} from '@orlu/redux/constants';
 import * as ChannelUtils from '@orlu/redux/utils/channel_utils';
 
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
+import mergeObjects from 'packages/redux/test/merge_objects';
+import TestHelper from 'packages/redux/test/test_helper';
 
 import type {GlobalState} from 'types/store';
 

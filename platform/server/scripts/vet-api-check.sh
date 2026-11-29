@@ -3,7 +3,7 @@ set -euo pipefail
 IFS=$'\n\t'
 
 API_YAML=$ROOT../api/v4/html/static/mattermost-openapi-v4.yaml
-OUTPUT=$($GO vet -vettool=$GOBIN/mattermost-govet -openApiSync -openApiSync.spec=$API_YAML ./... 2>&1 || true)
+OUTPUT=$($GO vet -vettool=$GOBIN/orlu-govet -openApiSync -openApiSync.spec=$API_YAML ./... 2>&1 || true)
 
 echo "OpenAPI vet output"
 echo "=================="

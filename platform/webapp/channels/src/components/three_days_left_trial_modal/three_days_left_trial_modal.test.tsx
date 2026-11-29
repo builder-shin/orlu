@@ -5,7 +5,7 @@ import React from 'react';
 
 import ThreeDaysLeftTrialModal from 'components/three_days_left_trial_modal/three_days_left_trial_modal';
 
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
+import TestHelper from 'packages/redux/test/test_helper';
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 
 describe('components/three_days_left_trial_modal/three_days_left_trial_modal', () => {

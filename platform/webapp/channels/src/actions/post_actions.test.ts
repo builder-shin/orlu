@@ -10,7 +10,7 @@ import {Posts} from '@orlu/redux/constants';
 
 import * as Actions from 'actions/post_actions';
 
-import test_helper from 'packages/mattermost-redux/test/test_helper';
+import test_helper from 'packages/redux/test/test_helper';
 import mockStore from 'tests/test_store';
 import {Constants, ActionTypes, RHSStates} from 'utils/constants';
 import * as PostUtils from 'utils/post_utils';

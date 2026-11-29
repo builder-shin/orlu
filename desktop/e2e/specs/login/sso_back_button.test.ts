@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {
     clickLoginHeaderBack,
     clickOpenIdAndWaitForDesktopAuth,
@@ -16,7 +16,7 @@ import {
     waitForLoginForm,
     waitForMockIdpPage,
 } from '../../helpers/loginSso';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {
     getShellOpenExternalCalls,
     restoreShellOpenExternal,
@@ -34,7 +34,7 @@ import {
 // during login SSO the user sees [data-testid="back_button"] in the login header instead.
 
 test.describe('login/sso_back_button', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(180_000);
 
     test(
@@ -46,7 +46,7 @@ test.describe('login/sso_back_button', () => {
                 return;
             }
 
-            const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+            const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             const serverWin = serverEntry?.win;
             expect(serverWin, 'Server view must exist').toBeTruthy();
 
@@ -55,7 +55,7 @@ test.describe('login/sso_back_button', () => {
             await stubShellOpenExternal(electronApp);
 
             try {
-                await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
+                await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
                 await waitForLoginForm(serverWin!);
                 const openIdEnabled = await enableOpenIdOnLoginPage(serverWin!);
                 if (!openIdEnabled) {

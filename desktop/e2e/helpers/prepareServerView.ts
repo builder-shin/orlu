@@ -7,5 +7,5 @@ export {
     expectServerViewUrl,
     getServerEntry,
     getServerViewUrl,
-    prepareMattermostServerView,
+    prepareOrluServerView,
 } from './serverContext';

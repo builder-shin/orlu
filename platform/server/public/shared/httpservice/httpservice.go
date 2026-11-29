@@ -27,7 +27,7 @@ type HTTPService interface {
 	// - A timeout for end-to-end requests
 	// - A Mattermost-specific user agent header
 	// - Additional security for untrusted and insecure connections
-	MakeTransport(trustURLs bool) *MattermostTransport
+	MakeTransport(trustURLs bool) *OrluTransport
 }
 
 type getConfig interface {
@@ -98,7 +98,7 @@ func checkInternalIP(ip net.IP, allowedUntrustedInternalConnections string) erro
 // AllowedUntrustedInternalConnections filtering as MakeTransport, but takes the
 // allowlist as a static value instead of reading it from a config service. It is
 // for callers that have the allowlist string but not an HTTPService.
-func NewTransportForInternalConnections(insecure bool, allowedUntrustedInternalConnections string) *MattermostTransport {
+func NewTransportForInternalConnections(insecure bool, allowedUntrustedInternalConnections string) *OrluTransport {
 	allowHost := func(host string) bool {
 		return isAllowedInternalHost(host, allowedUntrustedInternalConnections)
 	}
@@ -110,7 +110,7 @@ func NewTransportForInternalConnections(insecure bool, allowedUntrustedInternalC
 	return NewTransport(insecure, allowHost, allowIP)
 }
 
-func (h *HTTPServiceImpl) MakeTransport(trustURLs bool) *MattermostTransport {
+func (h *HTTPServiceImpl) MakeTransport(trustURLs bool) *OrluTransport {
 	insecure := h.configService.Config().ServiceSettings.EnableInsecureOutgoingConnections != nil && *h.configService.Config().ServiceSettings.EnableInsecureOutgoingConnections
 
 	if trustURLs {

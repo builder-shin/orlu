@@ -2,20 +2,20 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 
 test.describe('copylink', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
 
     test('MM-T1308 Check that external links dont open in the app', {tag: ['@P2', '@all']}, async ({electronApp, serverMap}) => {
-        const firstServer = serverMap[demoMattermostConfig.servers[0].name]?.[0]?.win;
+        const firstServer = serverMap[demoOrluConfig.servers[0].name]?.[0]?.win;
         if (!firstServer) {
             throw new Error('No server view available');
         }
 
-        await loginToMattermost(firstServer);
+        await loginToOrlu(firstServer);
         await firstServer.waitForSelector('#post_textbox');
         await firstServer.click('#post_textbox');
         await firstServer.fill('#post_textbox', 'https://electronjs.org/apps/mattermost');

@@ -620,7 +620,7 @@ func TestGetServerLimitsWithPostHistory(t *testing.T) {
 		mockStore.On("System").Return(&mockSystemStore)
 
 		// Create Entry license with post history limit
-		license := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+		license := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 		license.Limits = &model.LicenseLimits{
 			PostHistory: 1000,
 		}
@@ -651,7 +651,7 @@ func TestGetServerLimitsWithPostHistory(t *testing.T) {
 		mockStore.On("System").Return(&mockSystemStore)
 
 		// Create Entry license with post history limit
-		license := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+		license := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 		license.Limits = &model.LicenseLimits{
 			PostHistory: 1000,
 		}
@@ -678,7 +678,7 @@ func TestGetServerLimitsWithPostHistory(t *testing.T) {
 		mockStore.On("System").Return(&mockSystemStore)
 
 		// Create Entry license with post history limit
-		license := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+		license := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 		license.Limits = &model.LicenseLimits{
 			PostHistory: 1000,
 		}
@@ -707,7 +707,7 @@ func TestShouldTrackSingleChannelGuests(t *testing.T) {
 	t.Run("returns false for Entry SKU license", func(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
-		license := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+		license := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 		th.App.Srv().SetLicense(license)
 
 		require.False(t, th.App.shouldTrackSingleChannelGuests())
@@ -776,7 +776,7 @@ func TestGetServerLimitsWithSingleChannelGuests(t *testing.T) {
 	t.Run("does not populate single channel guest fields for Entry SKU", func(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
-		license := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+		license := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 		th.App.Srv().SetLicense(license)
 
 		th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GuestAccountsSettings.Enable = true })
@@ -842,7 +842,7 @@ func TestGetPostHistoryLimit(t *testing.T) {
 	t.Run("Entry license with PostHistory returns exact value", func(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
-		license := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+		license := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 
 		license.Limits = &model.LicenseLimits{
 			PostHistory: 2000,

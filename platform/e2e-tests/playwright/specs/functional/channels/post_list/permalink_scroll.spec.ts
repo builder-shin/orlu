@@ -107,12 +107,12 @@ test.describe('Post list scroll to permalink', () => {
             name: 'with multiple pages of image attachments',
             setupPostsBefore: async () => {
                 for (let i = 0; i < 60; i++) {
-                    await userClient.createTestPost(makeTestPost(i), ['mattermost.png']);
+                    await userClient.createTestPost(makeTestPost(i), ['orlu.png']);
                 }
             },
             setupPostsAfter: async () => {
                 for (let i = 60; i < 120; i++) {
-                    await userClient.createTestPost(makeTestPost(i), ['mattermost.png']);
+                    await userClient.createTestPost(makeTestPost(i), ['orlu.png']);
                 }
             },
         },
@@ -122,7 +122,7 @@ test.describe('Post list scroll to permalink', () => {
                 for (let i = 0; i < 60; i++) {
                     await userClient.createTestPost({
                         channel_id: channel.id,
-                        message: `![test image](${fileServerUrl}/mattermost.png)`,
+                        message: `![test image](${fileServerUrl}/orlu.png)`,
                     });
                 }
             },
@@ -130,7 +130,7 @@ test.describe('Post list scroll to permalink', () => {
                 for (let i = 60; i < 120; i++) {
                     await userClient.createTestPost({
                         channel_id: channel.id,
-                        message: `![test image](${fileServerUrl}/mattermost.png)`,
+                        message: `![test image](${fileServerUrl}/orlu.png)`,
                     });
                 }
             },

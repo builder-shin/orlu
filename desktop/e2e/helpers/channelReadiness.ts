@@ -65,7 +65,7 @@ export async function isOnChannelUrl(win: ServerView, channelName: string): Prom
 }
 
 /** Wait until the Mattermost sidebar exposes the target channel item. */
-export async function waitForMattermostShell(
+export async function waitForOrluShell(
     win: ServerView,
     options?: {channelItem?: string; channelName?: string; timeout?: number},
 ): Promise<void> {
@@ -104,7 +104,7 @@ export async function recoverInteractiveChannel(
     const shellTimeout = Math.max(Math.floor((options?.timeout ?? 60_000) / 2), 2_000);
 
     await loadChannelByName(win, channelName);
-    await waitForMattermostShell(win, {channelItem, channelName, timeout: shellTimeout});
+    await waitForOrluShell(win, {channelItem, channelName, timeout: shellTimeout});
 
     if (await isChannelViewLoaded(win)) {
         return;
@@ -118,7 +118,7 @@ export async function recoverInteractiveChannel(
     }
 
     await loadChannelByName(win, channelName);
-    await waitForMattermostShell(win, {channelItem, channelName, timeout: shellTimeout});
+    await waitForOrluShell(win, {channelItem, channelName, timeout: shellTimeout});
 }
 
 /** Reload when the channel shell failed to mount (blank hex background). */
@@ -141,7 +141,7 @@ export async function recoverServerViewIfNeeded(
     // Prefer the Electron view reload path — window.location.reload() can leave
     // the WebContentsView blank on macOS/Windows CI.
     await reloadServerView(win.app, win.webContentsId);
-    await waitForMattermostShell(win, {channelItem});
+    await waitForOrluShell(win, {channelItem});
 }
 
 /** @deprecated Use recoverServerViewIfNeeded or recoverInteractiveChannel. */
@@ -209,11 +209,11 @@ export async function ensureChannelReady(
 }
 
 /** Wait for sidebar shell, then recover with a reload if the channel content failed to render. */
-export async function waitForMattermostShellReady(
+export async function waitForOrluShellReady(
     win: ServerView,
     options?: {channelItem?: string; channelName?: string; timeout?: number},
 ): Promise<void> {
-    await waitForMattermostShell(win, options);
+    await waitForOrluShell(win, options);
     await recoverServerViewIfNeeded(win, options);
 }
 

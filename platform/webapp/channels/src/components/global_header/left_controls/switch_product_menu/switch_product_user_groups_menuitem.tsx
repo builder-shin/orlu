@@ -18,7 +18,7 @@ import UserGroupsModal from 'components/user_groups_modal';
 import RestrictedIndicator from 'components/widgets/menu/menu_items/restricted_indicator';
 
 import {FREEMIUM_TO_ENTERPRISE_TRIAL_LENGTH_DAYS} from 'utils/cloud_utils';
-import {CloudProducts, LicenseSkus, MattermostFeatures, ModalIdentifiers} from 'utils/constants';
+import {CloudProducts, LicenseSkus, OrluFeatures, ModalIdentifiers} from 'utils/constants';
 
 type Props = {
     isCloudLicensed: boolean;
@@ -75,7 +75,7 @@ export default function ProductSwitcherUserGroupsMenuItem(props: Props) {
             trailingElements={showRestrictedIndicator && (
                 <RestrictedIndicator
                     blocked={isStarterFree}
-                    feature={MattermostFeatures.CUSTOM_USER_GROUPS}
+                    feature={OrluFeatures.CUSTOM_USER_GROUPS}
                     minimumPlanRequiredForFeature={LicenseSkus.Professional}
                     tooltipMessage={formatMessage({
                         id: 'navbar_dropdown.userGroups.tooltip.cloudFreeTrial',

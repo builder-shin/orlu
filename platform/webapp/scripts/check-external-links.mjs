@@ -31,7 +31,7 @@ const DIRECTORIES_TO_SCAN = [
     'channels/src',
     'platform/client/src',
     'platform/components/src',
-    'platform/mattermost-redux/src',
+    'platform/redux/src',
 ];
 
 function getAllSourceFiles(dir, excludeTests = true) {

@@ -6,7 +6,7 @@ import type {ElectronApplication, Page} from 'playwright';
 
 import {buildServerMap} from './serverMap';
 
-export function mattermostDeepLinkUrl(hostAndPath: string): string {
+export function orluDeepLinkUrl(hostAndPath: string): string {
     // E2E always launches the unpacked binary (electron-is-dev=true), so deep links
     // must use orlu-dev:// regardless of the Playwright worker's NODE_ENV.
     return `orlu-dev://${hostAndPath}`;
@@ -18,7 +18,7 @@ export function channelDeepLinkUrl(serverUrl: string, channelName: string): stri
     const parsed = new URL(normalized);
     const teamPath = parsed.pathname.replace(/\/$/, '');
     const channelPath = teamPath ? `${teamPath}/channels/${channelName}` : `/channels/${channelName}`;
-    return mattermostDeepLinkUrl(`${parsed.host}${channelPath}`);
+    return orluDeepLinkUrl(`${parsed.host}${channelPath}`);
 }
 
 export async function openDeepLinkInApp(app: ElectronApplication, url: string): Promise<void> {

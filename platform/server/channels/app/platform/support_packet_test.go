@@ -190,7 +190,7 @@ func TestGenerateSupportPacket(t *testing.T) {
 			IncludeLogs:        true,
 		})
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "failed read mattermost log file")
+		assert.Contains(t, err.Error(), "failed read orlu log file")
 		rFileNames := getFileNames(t, fileDatas)
 
 		assert.ElementsMatch(t, expectedFileNames, rFileNames)

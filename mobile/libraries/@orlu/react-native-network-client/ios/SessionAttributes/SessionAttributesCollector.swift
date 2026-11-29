@@ -20,7 +20,7 @@ public class SessionAttributesCollector: NSObject {
     private let store = SessionAttributesStore.shared
     private var fqdnCache: [String: String] = [:]
 
-    private let monitorQueue = DispatchQueue(label: "com.mattermost.networkclient.sessionattributes.network")
+    private let monitorQueue = DispatchQueue(label: "com.orlu.networkclient.sessionattributes.network")
     private let pathMonitor = NWPathMonitor()
     private var cachedInterfaceType = ""
     private var cachedSsid = ""

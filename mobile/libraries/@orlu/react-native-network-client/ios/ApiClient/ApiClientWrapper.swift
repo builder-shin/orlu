@@ -30,7 +30,7 @@ import react_native_network_client_session_attributes
             return
         }
 
-        let rootQueue = DispatchQueue(label: "com.mattermost.react-native-network-client.rootQueue")
+        let rootQueue = DispatchQueue(label: "com.orlu.react-native-network-client.rootQueue")
         var sessionDelegate: SessionDelegate? = nil
         rootQueue.sync {
             sessionDelegate = ApiClientSessionDelegate()

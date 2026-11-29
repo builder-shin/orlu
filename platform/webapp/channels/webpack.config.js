@@ -123,8 +123,8 @@ var config = {
             './src',
         ],
         alias: {
-            '@orlu/redux/test': 'packages/mattermost-redux/test',
-            '@orlu/redux': 'packages/mattermost-redux/src',
+            '@orlu/redux/test': 'packages/redux/test',
+            '@orlu/redux': 'packages/redux/src',
             '@mui/styled-engine': '@mui/styled-engine-sc',
 
             // This alias restricts single version of styled components across all packages

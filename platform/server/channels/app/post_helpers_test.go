@@ -330,7 +330,7 @@ func TestGetFilteredAccessiblePosts(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t)
 
-	entryLicenseWithLimits := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+	entryLicenseWithLimits := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 	entryLicenseWithLimits.Limits = &model.LicenseLimits{PostHistory: 100}
 	th.App.Srv().SetLicense(entryLicenseWithLimits)
 
@@ -376,7 +376,7 @@ func TestIsInaccessiblePost(t *testing.T) {
 	th := Setup(t)
 
 	// Set up license with PostHistory limits to enable post filtering
-	entryLicenseWithLimits := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+	entryLicenseWithLimits := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 	entryLicenseWithLimits.Limits = &model.LicenseLimits{PostHistory: 100}
 	th.App.Srv().SetLicense(entryLicenseWithLimits)
 

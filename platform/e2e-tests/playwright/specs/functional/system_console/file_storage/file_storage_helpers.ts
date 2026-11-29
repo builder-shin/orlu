@@ -17,7 +17,7 @@ export async function uploadAndVerifyFile(
     listObjectKeys?: () => Promise<string[]>,
 ): Promise<void> {
     const townSquare = await userClient.getChannelByName(teamId, 'town-square');
-    const filename = 'mattermost-icon_128x128.png';
+    const filename = 'orlu-icon_128x128.png';
     const file = getFileFromAsset(filename);
 
     const formData = new FormData();

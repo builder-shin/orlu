@@ -3,7 +3,7 @@
 
 import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
+import TestHelper from 'packages/redux/test/test_helper';
 import {LicenseSkus} from 'utils/constants';
 import {TestHelper as WebappTestHelper} from 'utils/test_helper';
 

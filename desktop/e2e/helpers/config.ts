@@ -102,7 +102,7 @@ export const demoConfig: AppConfig = {
 };
 
 // Single Mattermost server (requires MM_TEST_SERVER_URL)
-export const demoMattermostConfig: AppConfig = {
+export const demoOrluConfig: AppConfig = {
     ...baseConfig,
     servers: [
         {name: 'example', url: mattermostURL, order: 0},

@@ -43,7 +43,7 @@ export async function waitForRendererReady(mainWindow: Page): Promise<void> {
 }
 
 /**
- * Reload server views through the app's MattermostWebContentsView.reload() so
+ * Reload server views through the app's OrluWebContentsView.reload() so
  * LOAD_FAILED is emitted on certificate / connection errors.
  */
 export async function reloadServerViewsFromMainProcess(app: ElectronApplication): Promise<void> {

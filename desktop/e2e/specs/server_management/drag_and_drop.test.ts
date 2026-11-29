@@ -7,11 +7,11 @@ import * as os from 'os';
 import * as path from 'path';
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {launchDirectTestApp} from '../../helpers/directLaunch';
 import {closeElectronAppFast, waitForWindow} from '../../helpers/electronApp';
-import {loginToMattermost} from '../../helpers/login';
-import {waitForMattermostShell, waitForMattermostShellReady, recoverServerViewIfNeeded} from '../../helpers/mattermostShell';
+import {loginToOrlu} from '../../helpers/login';
+import {waitForOrluShell, waitForOrluShellReady, recoverServerViewIfNeeded} from '../../helpers/orluShell';
 import {closeOverlayWindowsIfOpen} from '../../helpers/overlayWindows';
 import {activateServerView} from '../../helpers/serverContext';
 import {buildServerMap} from '../../helpers/serverMap';
@@ -21,9 +21,9 @@ if (!process.env.MM_TEST_SERVER_URL) {
 }
 
 const config = {
-    ...demoMattermostConfig,
+    ...demoOrluConfig,
     servers: [
-        ...demoMattermostConfig.servers,
+        ...demoOrluConfig.servers,
         {
             name: 'google',
             url: 'https://www.google.com/',
@@ -40,7 +40,7 @@ let electronApp: ElectronApplication;
 let mainWindow: ElectronPage;
 let userDataDir: string;
 
-async function getMattermostServer() {
+async function getOrluServer() {
     const serverMap = await buildServerMap(electronApp);
     const mmServer = serverMap[config.servers[0].name]?.[0]?.win;
     expect(mmServer).toBeDefined();
@@ -86,9 +86,9 @@ async function resetState() {
     await mainWindow.bringToFront().catch(() => {});
     await mainWindow.keyboard.press('Escape').catch(() => {});
 
-    const mmServer = await getMattermostServer();
+    const mmServer = await getOrluServer();
     await activateServerView(electronApp, mmServer.webContentsId);
-    await waitForMattermostShell(mmServer, {timeout: 45_000});
+    await waitForOrluShell(mmServer, {timeout: 45_000});
     await recoverServerViewIfNeeded(mmServer);
     await mmServer.click('#sidebarItem_town-square').catch(() => {});
 }
@@ -154,14 +154,14 @@ async function navigateToSecondAndThirdTabs(serverName: string) {
     await secondTab.click();
     const secondView = localServerMap[serverName][1].win;
     await activateServerView(electronApp, localServerMap[serverName][1].webContentsId);
-    await waitForMattermostShellReady(secondView, {channelItem: '#sidebarItem_off-topic'});
+    await waitForOrluShellReady(secondView, {channelItem: '#sidebarItem_off-topic'});
     await secondView.click('#sidebarItem_off-topic');
 
     const thirdTab = await mainWindow.waitForSelector('.TabBar li.serverTabItem:nth-child(3)', {timeout: 10_000});
     await thirdTab.click();
     const thirdView = localServerMap[serverName][2].win;
     await activateServerView(electronApp, localServerMap[serverName][2].webContentsId);
-    await waitForMattermostShellReady(thirdView, {channelItem: '#sidebarItem_town-square'});
+    await waitForOrluShellReady(thirdView, {channelItem: '#sidebarItem_town-square'});
     await thirdView.click('#sidebarItem_town-square');
 
     return localServerMap;
@@ -174,8 +174,8 @@ test.describe('server_management/drag_and_drop', () => {
         userDataDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'mm-drag-drop-e2e-'));
         electronApp = await launchDirectTestApp(userDataDir, config);
         mainWindow = await waitForWindow(electronApp, 'index');
-        const mmServer = await getMattermostServer();
-        await loginToMattermost(mmServer);
+        const mmServer = await getOrluServer();
+        await loginToOrlu(mmServer);
         await mainWindow.waitForSelector('#newTabButton', {timeout: 30_000});
     });
 

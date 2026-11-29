@@ -1,0 +1,38 @@
+{
+    "compilerOptions": {
+        "allowJs": true,
+        "module": "commonjs",
+        "moduleResolution": "node",
+        "target": "ES2022",
+        "lib": [
+            "ES2022"
+        ],
+        "declaration": true,
+        "strict": true,
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "jsx": "react",
+        "preserveConstEnums": true,
+        "outDir": "./lib",
+        "rootDir": "../../channels/src/packages/redux/src",
+        "composite": true,
+        "useUnknownInCatchVariables": false,
+        "skipLibCheck": true,
+        "tsBuildInfoFile": "tsconfig.tsbuildinfo",
+        "paths": {
+            "@orlu/redux/*": ["../../channels/src/packages/redux/src/*"]
+        }
+    },
+    "include": [
+        "../../channels/src/packages/redux/src/**/*"
+    ],
+    "exclude": [
+        "../../**/*.test.*"
+    ],
+    "references": [
+        {"path": "../types"},
+        {"path": "../client"}
+    ]
+}

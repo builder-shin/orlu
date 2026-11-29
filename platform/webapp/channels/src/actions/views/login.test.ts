@@ -11,7 +11,7 @@ import {
 } from 'actions/views/login';
 import configureStore from 'store';
 
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
+import TestHelper from 'packages/redux/test/test_helper';
 
 describe('actions/views/login', () => {
     describe('login', () => {

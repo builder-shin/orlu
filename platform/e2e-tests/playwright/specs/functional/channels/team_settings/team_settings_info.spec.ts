@@ -136,7 +136,7 @@ test.describe('Team Settings Modal - Info Tab', () => {
         const infoSettings = teamSettings.infoSettings;
 
         // # Upload team icon using asset file
-        await infoSettings.uploadIcon(getAsset('mattermost-icon_128x128.png'));
+        await infoSettings.uploadIcon(getAsset('orlu-icon_128x128.png'));
 
         // * Verify upload preview shows
         await expect(infoSettings.teamIconImage).toBeVisible();

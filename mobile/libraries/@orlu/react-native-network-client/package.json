@@ -53,7 +53,7 @@
     "type": "modules",
     "jsSrcsDir": "./src",
     "android": {
-      "javaPackageName:": "com.mattermost.networkclient"
+      "javaPackageName:": "com.orlu.networkclient"
     }
   }
 }

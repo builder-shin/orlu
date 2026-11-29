@@ -10,7 +10,7 @@
 - `sass/` – theme variables and global styles.
 - `i18n/` – locale JSON plus helpers.
 - `utils/`, `types/` – shared helpers + local type definitions.
-- `packages/mattermost-redux/` – embedded redux package mirroring the standalone repo.
+- `packages/redux/` – embedded redux package mirroring the standalone repo.
 
 ## Layering Rules
 - Components never call `Client4` directly; async work flows through `actions` → `@orlu/redux` → API packages.

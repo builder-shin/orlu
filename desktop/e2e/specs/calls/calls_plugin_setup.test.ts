@@ -5,7 +5,7 @@ import type {TestInfo} from '@playwright/test';
 
 import {test, expect} from '../../fixtures/index';
 import {assertCallsSpecsOnShard1} from '../../helpers/assertCallsShard';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 import {apiLogin} from '../../helpers/server_api/client';
 import {CALLS_PLUGIN_ID, isCallsPluginEnabled} from '../../helpers/server_api/plugin';
 
@@ -14,7 +14,7 @@ import {CALLS_PLUGIN_ID, isCallsPluginEnabled} from '../../helpers/server_api/pl
 // there for why it must not live in a spec's beforeAll.
 test.describe('calls/plugin_setup', () => {
     // No grantMediaPermissions — this spec never opens a call.
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
 
     // Suite-level, so the electronApp fixture is never built on an unconfigured run.
     test.skip(

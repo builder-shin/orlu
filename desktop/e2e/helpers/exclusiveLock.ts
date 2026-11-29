@@ -18,7 +18,7 @@ function isProcessAlive(pid: number) {
 }
 
 export async function acquireExclusiveLock(name: string, timeoutMs = 120_000) {
-    const lockPath = path.join(os.tmpdir(), `mattermost-desktop-e2e-${name}.lock`);
+    const lockPath = path.join(os.tmpdir(), `orlu-desktop-e2e-${name}.lock`);
     const startedAt = Date.now();
     let handle: fs.FileHandle | undefined;
 

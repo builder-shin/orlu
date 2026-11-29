@@ -242,7 +242,7 @@ func TestSetTelemetryId(t *testing.T) {
 	})
 }
 
-func TestDatabaseTypeAndMattermostVersion(t *testing.T) {
+func TestDatabaseTypeAndOrluVersion(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t)
 

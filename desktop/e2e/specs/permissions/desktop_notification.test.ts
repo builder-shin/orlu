@@ -4,8 +4,8 @@
 import {triggerTestNotification} from '../notification_trigger/helpers';
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 import {activateServerView, getServerEntry} from '../../helpers/serverContext';
 import type {ServerView} from '../../helpers/serverView';
 
@@ -104,7 +104,7 @@ async function triggerDesktopNotification(serverWin: ServerView): Promise<void> 
 }
 
 test.describe('permissions/desktop_notification', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
 
     test(
         'MM-T1303 Receive a desktop notification',
@@ -115,9 +115,9 @@ test.describe('permissions/desktop_notification', () => {
             await stubNotificationDisplayMention(electronApp);
 
             try {
-                const entry = getServerEntry(serverMap, demoMattermostConfig.servers[0].name);
+                const entry = getServerEntry(serverMap, demoOrluConfig.servers[0].name);
                 await activateServerView(electronApp, entry.webContentsId);
-                await loginToMattermost(entry.win);
+                await loginToOrlu(entry.win);
                 const serverWin = entry.win;
 
                 await triggerDesktopNotification(serverWin);

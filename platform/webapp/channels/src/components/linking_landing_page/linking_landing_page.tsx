@@ -13,7 +13,7 @@ import ExternalLink from 'components/external_link';
 
 import desktopImg from 'images/deep-linking/deeplinking-desktop-img.png';
 import mobileImg from 'images/deep-linking/deeplinking-mobile-img.png';
-import MattermostLogoSvg from 'images/logo.svg';
+import OrluLogoSvg from 'images/logo.svg';
 import {navigateTo} from 'utils/browser_utils';
 import {LandingPreferenceTypes} from 'utils/constants';
 
@@ -94,7 +94,7 @@ export default class LinkingLandingPage extends PureComponent<Props, State> {
         // When the landing page is disabled, render() has already redirected to the browser, so a stale
         // "open in app" preference must not navigate away from it.
         if (this.props.enableDesktopLandingPage && this.checkLandingPreferenceApp()) {
-            this.openMattermostApp();
+            this.openOrluApp();
         }
 
         window.addEventListener('beforeunload', this.clearLandingPreferenceIfNotChecked);
@@ -131,7 +131,7 @@ export default class LinkingLandingPage extends PureComponent<Props, State> {
 
     checkLandingPreferenceApp = () => {
         const landingPreference = BrowserStore.getLandingPreference(this.props.siteUrl);
-        return landingPreference && landingPreference === LandingPreferenceTypes.MATTERMOSTAPP;
+        return landingPreference && landingPreference === LandingPreferenceTypes.ORLUAPP;
     };
 
     handleChecked = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -152,8 +152,8 @@ export default class LinkingLandingPage extends PureComponent<Props, State> {
         }
 
         switch (pref) {
-        case LandingPreferenceTypes.MATTERMOSTAPP:
-            BrowserStore.setLandingPreferenceToMattermostApp(this.props.siteUrl);
+        case LandingPreferenceTypes.ORLUAPP:
+            BrowserStore.setLandingPreferenceToOrluApp(this.props.siteUrl);
             break;
         case LandingPreferenceTypes.BROWSER:
             BrowserStore.setLandingPreferenceToBrowser(this.props.siteUrl);
@@ -163,8 +163,8 @@ export default class LinkingLandingPage extends PureComponent<Props, State> {
         }
     };
 
-    openMattermostApp = () => {
-        this.setPreference(LandingPreferenceTypes.MATTERMOSTAPP);
+    openOrluApp = () => {
+        this.setPreference(LandingPreferenceTypes.ORLUAPP);
         this.setState({redirectPage: true});
         navigateTo(this.state.nativeLocation);
     };
@@ -199,10 +199,10 @@ export default class LinkingLandingPage extends PureComponent<Props, State> {
             <a
                 href={UserAgent.isMobile() ? '#' : this.state.nativeLocation}
                 onMouseDown={() => {
-                    this.setPreference(LandingPreferenceTypes.MATTERMOSTAPP, true);
+                    this.setPreference(LandingPreferenceTypes.ORLUAPP, true);
                 }}
                 onClick={() => {
-                    this.setPreference(LandingPreferenceTypes.MATTERMOSTAPP, true);
+                    this.setPreference(LandingPreferenceTypes.ORLUAPP, true);
                     this.setState({redirectPage: true, navigating: true});
                     if (UserAgent.isMobile()) {
                         if (UserAgent.isAndroid()) {
@@ -446,7 +446,7 @@ export default class LinkingLandingPage extends PureComponent<Props, State> {
         let header = (
             <div className='get-app__header'>
                 <img
-                    src={MattermostLogoSvg}
+                    src={OrluLogoSvg}
                     className='get-app__logo'
                 />
             </div>

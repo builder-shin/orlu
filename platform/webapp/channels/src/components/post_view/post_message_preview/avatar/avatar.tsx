@@ -8,7 +8,7 @@ import type {UserProfile} from '@orlu/types/users';
 
 import {ensureString} from '@orlu/redux/utils/post_utils';
 
-import MattermostLogo from 'components/widgets/icons/mattermost_logo';
+import OrluLogo from 'components/widgets/icons/orlu_logo';
 import Avatar from 'components/widgets/users/avatar';
 
 import {Constants} from 'utils/constants';
@@ -51,7 +51,7 @@ export default function PreviewPostAvatar({post, user, enablePostIconOverride, h
         />
     );
     if (isSystemMessage && !fromWebhook && !isBot) {
-        avatar = (<MattermostLogo className='icon'/>);
+        avatar = (<OrluLogo className='icon'/>);
     } else if (user?.id) {
         avatar = (
             <Avatar

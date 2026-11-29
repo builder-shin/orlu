@@ -25,7 +25,7 @@ workspaces=(
     channels
     platform/client
     platform/components
-    platform/mattermost-redux
+    platform/redux
     platform/shared
     platform/types
 )

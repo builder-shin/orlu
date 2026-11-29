@@ -6,7 +6,7 @@ class WebSocketManager: NSObject {
     static let `default` = WebSocketManager()
     private override init() {}
     private var webSockets: [URL: WebSocket] = [:]
-    private let queue = DispatchQueue(label: "com.mattermost.react-native-network-client.websocket-manager")
+    private let queue = DispatchQueue(label: "com.orlu.react-native-network-client.websocket-manager")
 
     func webSocketCount() -> Int {
         return queue.sync { webSockets.count }

@@ -8,7 +8,7 @@ import {CHANNEL_HEADER_SELECTORS, POST_TEXTBOX_SELECTOR} from './rendererUtils';
 import {reloadServerView} from './serverContext';
 import type {ServerView} from './serverView';
 
-async function isMattermostServerUrl(win: ServerView): Promise<boolean> {
+async function isOrluServerUrl(win: ServerView): Promise<boolean> {
     const url = await win.url().catch(() => '');
     return url.startsWith('http://') || url.startsWith('https://');
 }
@@ -25,7 +25,7 @@ async function runRendererProbe(win: ServerView, body: string): Promise<boolean>
 }
 
 async function hasAppShell(win: ServerView): Promise<boolean> {
-    if (!(await isMattermostServerUrl(win))) {
+    if (!(await isOrluServerUrl(win))) {
         return false;
     }
 
@@ -39,7 +39,7 @@ async function hasAppShell(win: ServerView): Promise<boolean> {
 }
 
 async function hasLoginForm(win: ServerView): Promise<boolean> {
-    if (!(await isMattermostServerUrl(win))) {
+    if (!(await isOrluServerUrl(win))) {
         return false;
     }
 
@@ -49,7 +49,7 @@ async function hasLoginForm(win: ServerView): Promise<boolean> {
 }
 
 async function getLoggedInUsername(win: ServerView): Promise<string | null> {
-    if (!(await isMattermostServerUrl(win))) {
+    if (!(await isOrluServerUrl(win))) {
         return null;
     }
 
@@ -79,8 +79,8 @@ async function getLoggedInUsername(win: ServerView): Promise<string | null> {
  * Safe to call when no session is active — the logout fetch will fail silently.
  * A loading hex shell still has cookies, so logout must not wait for the app shell.
  */
-export async function logoutFromMattermost(win: ServerView): Promise<void> {
-    if (!(await isMattermostServerUrl(win))) {
+export async function logoutFromOrlu(win: ServerView): Promise<void> {
+    if (!(await isOrluServerUrl(win))) {
         return;
     }
     if (await hasLoginForm(win).catch(() => false)) {
@@ -101,12 +101,12 @@ export async function logoutFromMattermost(win: ServerView): Promise<void> {
 /**
  * Log in to a Mattermost server in the given window/page.
  * Callers must ensure the server WebContentsView is loaded first
- * (switch server, prepareMattermostServerView, waitForMattermostShell).
+ * (switch server, prepareOrluServerView, waitForOrluShell).
  *
  * Pass `credentials` to log in as a specific user instead of the default
  * MM_TEST_USER_NAME / MM_TEST_PASSWORD env vars.
  */
-export async function loginToMattermost(
+export async function loginToOrlu(
     win: ServerView,
     credentials?: {username: string; password: string},
 ): Promise<void> {
@@ -151,7 +151,7 @@ export async function loginToMattermost(
         if (!credentials || (await getLoggedInUsername(win) === username)) {
             return;
         }
-        await logoutFromMattermost(win);
+        await logoutFromOrlu(win);
     }
 
     await win.fill(loginSelector, username);

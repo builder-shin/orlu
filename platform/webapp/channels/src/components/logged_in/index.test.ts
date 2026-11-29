@@ -3,8 +3,8 @@
 
 import type {ClientLicense} from '@orlu/types/config';
 
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
+import mergeObjects from 'packages/redux/test/merge_objects';
+import TestHelper from 'packages/redux/test/test_helper';
 import {LicenseSkus} from 'utils/constants';
 import {isEnterpriseLicense} from 'utils/license_utils';
 

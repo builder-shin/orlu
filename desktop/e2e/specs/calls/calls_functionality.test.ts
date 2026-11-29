@@ -15,9 +15,9 @@ import {
     waitForCallsClientReady,
     waitForCallsWidgetWindow,
 } from '../../helpers/callsWidget';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost, logoutFromMattermost} from '../../helpers/login';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu, logoutFromOrlu} from '../../helpers/login';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {apiLogin} from '../../helpers/server_api/client';
 import {
     apiGetAdminTeamId,
@@ -31,7 +31,7 @@ import type {ServerView} from '../../helpers/serverView';
 
 test.describe('calls/calls_functionality', () => {
     test.describe.configure({mode: 'serial'});
-    test.use({appConfig: demoMattermostConfig, grantMediaPermissions: true});
+    test.use({appConfig: demoOrluConfig, grantMediaPermissions: true});
     test.setTimeout(120_000);
 
     // Suite-level, so Playwright never resolves the electronApp/serverMap fixtures
@@ -86,17 +86,17 @@ test.describe('calls/calls_functionality', () => {
             return;
         }
 
-        const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+        const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
         expect(serverEntry, 'Mattermost server view should exist').toBeTruthy();
         serverWin = serverEntry!.win;
 
-        await logoutFromMattermost(serverWin);
+        await logoutFromOrlu(serverWin);
         const testUser: TestUser = await createCallsTestUser(testServerUrl, adminToken, teamId);
         const testChannel = await createCallsTestChannel(testServerUrl, teamId, testUser);
-        await loginToMattermost(serverWin, testUser);
+        await loginToOrlu(serverWin, testUser);
         await enterCallsTestChannel(serverWin, testChannel.name);
         await leaveCallIfActive(electronApp, serverWin);
-        await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
+        await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
     });
 
     test('MM-T4841 Calls UI Functionality - Self-managed',

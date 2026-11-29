@@ -7,7 +7,7 @@ export const ASK_COMMUNITY_LINK = 'https://mattermost.com/pl/default-ask-matterm
 export const HELP_LINK = 'https://mattermost.com/pl/help/';
 export const PRIVACY_POLICY_LINK = 'https://mattermost.com/pl/privacy-policy/';
 export const TERMS_OF_SERVICE_LINK = 'https://mattermost.com/pl/terms-of-use/';
-export const MATTERMOST_DOCUMENTATION = '/_documentation/';
+export const ORLU_DOCUMENTATION = '/_documentation/';
 
 export const CLOUD = 'Cloud';
 export const E20 = 'E20';
@@ -24,7 +24,7 @@ export const SupportSettings = {
     HELP_LINK,
     PRIVACY_POLICY_LINK,
     TERMS_OF_SERVICE_LINK,
-    MATTERMOST_DOCUMENTATION,
+    ORLU_DOCUMENTATION,
 };
 
 export const FixedCloudConfig = {

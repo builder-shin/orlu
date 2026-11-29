@@ -57,7 +57,7 @@ if (global.HermesInternal) {
 
 if (Platform.OS === 'android') {
     const ShareExtension = require('./share_extension/index.tsx').default;
-    AppRegistry.registerComponent('MattermostShare', () => ShareExtension);
+    AppRegistry.registerComponent('OrluShare', () => ShareExtension);
 }
 
 // Must be exported or Fast Refresh won't update the context

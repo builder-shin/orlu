@@ -15,7 +15,7 @@ import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 import * as UserActions from 'actions/user_actions';
 import store from 'stores/redux_store';
 
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
+import TestHelper from 'packages/redux/test/test_helper';
 import mockStore from 'tests/test_store';
 
 import type {GlobalState} from 'types/store';

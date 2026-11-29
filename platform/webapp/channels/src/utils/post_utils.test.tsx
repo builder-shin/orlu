@@ -7,7 +7,7 @@ import type {Post} from '@orlu/types/posts';
 
 import {Preferences} from '@orlu/redux/constants';
 
-import {makeInitialState} from 'packages/mattermost-redux/test/test_store';
+import {makeInitialState} from 'packages/redux/test/test_store';
 import {PostListRowListIds, Constants} from 'utils/constants';
 import EmojiMap from 'utils/emoji_map';
 import * as PostUtils from 'utils/post_utils';

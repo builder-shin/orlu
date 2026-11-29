@@ -9,12 +9,12 @@ import {
     recoverInteractiveChannel,
     waitForChannelPostListLoaded,
     waitForInteractiveChannel,
-    waitForMattermostShellReady,
+    waitForOrluShellReady,
 } from './channelReadiness';
 import {
     pressPostTextboxKey,
     typeIntoPostTextbox,
-} from './mattermostShell';
+} from './orluShell';
 import {HAS_CLIENT_JS_ERROR_JS} from './rendererUtils';
 import {resolveChannelByName} from './server_api/channel';
 import {ApiRequestError, apiLogin, apiRequest} from './server_api/client';
@@ -362,7 +362,7 @@ async function ensureCustomAttributeEditReady(win: ServerView, fieldId: string):
             }
             await closeProfileSettings(win).catch(() => undefined);
             await reloadServerView(win.app, win.webContentsId);
-            await waitForMattermostShellReady(win);
+            await waitForOrluShellReady(win);
             await dismissBlockingOverlays(win);
             await openProfileSettings(win);
         }
@@ -373,7 +373,7 @@ async function ensureCustomAttributeEditReady(win: ServerView, fieldId: string):
 export async function reloadAndOpenProfileSettings(win: ServerView, fieldId: string): Promise<void> {
     await closeProfileSettings(win);
     await reloadServerView(win.app, win.webContentsId);
-    await waitForMattermostShellReady(win);
+    await waitForOrluShellReady(win);
     await dismissBlockingOverlays(win);
     await openProfileSettings(win);
     await ensureCustomAttributeEditReady(win, fieldId);
@@ -571,7 +571,7 @@ export async function postChannelMessage(
     `);
     if (!onChannel) {
         await win.click(`#sidebarItem_${channelName}`);
-        await waitForMattermostShellReady(win, {channelItem: `#sidebarItem_${channelName}`});
+        await waitForOrluShellReady(win, {channelItem: `#sidebarItem_${channelName}`});
     }
 
     try {
@@ -695,7 +695,7 @@ export async function postAndOpenProfilePopover(
 
     if (hasJsError || !onChannel) {
         await reloadServerView(electronApp, entry.webContentsId);
-        await waitForMattermostShellReady(entry.win, {channelName});
+        await waitForOrluShellReady(entry.win, {channelName});
     }
 
     await apiCreatePost(channel.id, message);

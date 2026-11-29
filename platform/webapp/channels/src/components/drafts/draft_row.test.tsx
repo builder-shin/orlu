@@ -22,7 +22,7 @@ import {makeGetDrafts} from 'selectors/drafts';
 
 import {useCreateBurnOnReadAccess} from 'components/common/hooks/useCreateBurnOnReadAccess';
 
-import TestHelper from 'packages/mattermost-redux/test/test_helper';
+import TestHelper from 'packages/redux/test/test_helper';
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 import {StoragePrefixes} from 'utils/constants';
 

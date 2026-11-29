@@ -42,7 +42,7 @@ type Fixtures = {
      * A launched ElectronApplication with its own isolated userDataDir.
      * Guaranteed torn down (app.close() + lock file release) after each test.
      * Config defaults to demoConfig (example.com + github.com).
-     * Override config with test.use({ appConfig: demoMattermostConfig }).
+     * Override config with test.use({ appConfig: demoOrluConfig }).
      */
     electronApp: ElectronApplication;
 

@@ -2,9 +2,9 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
-import {POST_TEXTBOX_SELECTOR, typeIntoPostTextbox, waitForMattermostShellReady} from '../../helpers/mattermostShell';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
+import {POST_TEXTBOX_SELECTOR, typeIntoPostTextbox, waitForOrluShellReady} from '../../helpers/orluShell';
 import {reloadServerView} from '../../helpers/serverContext';
 import {apiLogin, apiRequest} from '../../helpers/server_api/client';
 import {getTestServerCredentials} from '../../helpers/server_api/credentials';
@@ -36,7 +36,7 @@ async function pinCtrlEnterOff(): Promise<void> {
 }
 
 test.describe('macos_only/cmd_enter', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
 
     test(
         'MM-T2949 CMD+Enter inserts newline on macOS post textbox',
@@ -44,11 +44,11 @@ test.describe('macos_only/cmd_enter', () => {
         async ({serverMap}) => {
             test.skip(!process.env.MM_TEST_SERVER_URL, 'MM_TEST_SERVER_URL required');
 
-            const serverWin = serverMap[demoMattermostConfig.servers[0].name][0].win;
+            const serverWin = serverMap[demoOrluConfig.servers[0].name][0].win;
             await pinCtrlEnterOff();
-            await loginToMattermost(serverWin);
+            await loginToOrlu(serverWin);
             await reloadServerView(serverWin.app, serverWin.webContentsId);
-            await waitForMattermostShellReady(serverWin, {channelItem: '#sidebarItem_off-topic'});
+            await waitForOrluShellReady(serverWin, {channelItem: '#sidebarItem_off-topic'});
             await serverWin.click('#sidebarItem_off-topic');
             await serverWin.waitForSelector(POST_TEXTBOX_SELECTOR, {timeout: 15_000});
             await typeIntoPostTextbox(serverWin, 'mac line');

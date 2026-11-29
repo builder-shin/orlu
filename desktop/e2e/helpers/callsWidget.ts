@@ -6,7 +6,7 @@ import type {ElectronApplication} from 'playwright';
 
 import {expect} from '../fixtures/index';
 
-import {waitForMattermostShellReady} from './channelReadiness';
+import {waitForOrluShellReady} from './channelReadiness';
 import {isVersionAtLeast} from './semver';
 import {resolveCallsPluginVersion} from './server_api/plugin';
 import type {ServerView} from './serverView';
@@ -157,7 +157,7 @@ export async function toggleMuteViaShortcut(
 
 export async function enterCallsTestChannel(serverWin: ServerView, channelName: string): Promise<void> {
     const channelItem = `#sidebarItem_${channelName}`;
-    await waitForMattermostShellReady(serverWin, {channelItem});
+    await waitForOrluShellReady(serverWin, {channelItem});
     await serverWin.click(channelItem);
     await serverWin.waitForSelector('#channelHeaderTitle', {timeout: 10_000});
 }

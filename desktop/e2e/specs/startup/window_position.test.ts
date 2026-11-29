@@ -4,9 +4,9 @@
 import type {ElectronApplication, Page} from 'playwright';
 
 import {test, expect} from '../../fixtures/index';
-import {demoConfig, demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {demoConfig, demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {openSettingsWindow} from '../../helpers/settingsWindow';
 import {evaluateInMainProcess, evaluateInMainProcessWithArg} from '../../helpers/testRefs';
 
@@ -227,7 +227,7 @@ test.describe('startup/window_position', () => {
     test.setTimeout(180_000);
 
     test.describe('with Mattermost login', () => {
-        test.use({appConfig: demoMattermostConfig});
+        test.use({appConfig: demoOrluConfig});
 
         test(
             'MM-T4049 Use app in tiled and full screen position',
@@ -238,11 +238,11 @@ test.describe('startup/window_position', () => {
                     return;
                 }
 
-                const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+                const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
                 expect(serverEntry?.win, 'Mattermost server view should exist').toBeTruthy();
 
-                await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
-                await loginToMattermost(serverEntry!.win);
+                await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
+                await loginToOrlu(serverEntry!.win);
                 await mainWindow.waitForSelector('#newTabButton', {timeout: 30_000});
 
                 const tiledBounds = await tileMainWindowToLeftHalf(electronApp);

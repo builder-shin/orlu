@@ -8,9 +8,9 @@ import {_electron as electron} from 'playwright';
 
 import {test, expect} from '../../fixtures/index';
 import {waitForAppReady} from '../../helpers/appReadiness';
-import {electronBinaryPath, appDir, demoMattermostConfig, writeConfigFile} from '../../helpers/config';
+import {electronBinaryPath, appDir, demoOrluConfig, writeConfigFile} from '../../helpers/config';
 import {closeElectronApp} from '../../helpers/electronApp';
-import {loginToMattermost} from '../../helpers/login';
+import {loginToOrlu} from '../../helpers/login';
 import {buildServerMap} from '../../helpers/serverMap';
 import {ensureAutostartEnabled, waitForConfigValue} from '../../helpers/settingsConfig';
 import {openSettingsWindow} from '../../helpers/settingsWindow';
@@ -26,7 +26,7 @@ test.describe('windows_and_linux_only/startup_after_reboot', () => {
             const userDataDir = path.join(testInfo.outputDir, 'reboot-userdata');
             fs.mkdirSync(userDataDir, {recursive: true});
             writeConfigFile(userDataDir, {
-                ...demoMattermostConfig,
+                ...demoOrluConfig,
                 autostart: false,
             });
 
@@ -56,7 +56,7 @@ test.describe('windows_and_linux_only/startup_after_reboot', () => {
                     const serverMap = await buildServerMap(firstApp);
                     const serverWin = serverMap.example?.[0]?.win;
                     expect(serverWin).toBeDefined();
-                    await loginToMattermost(serverWin!);
+                    await loginToOrlu(serverWin!);
                     await serverWin!.waitForSelector('#sidebarItem_town-square', {timeout: 30_000});
                 }
             } finally {

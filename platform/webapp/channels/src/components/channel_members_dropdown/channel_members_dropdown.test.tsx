@@ -10,7 +10,7 @@ import type {ActionResult} from '@orlu/redux/types/actions';
 
 import ChannelMembersDropdown from 'components/channel_members_dropdown/channel_members_dropdown';
 
-import {mockDispatch} from 'packages/mattermost-redux/test/test_store';
+import {mockDispatch} from 'packages/redux/test/test_store';
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 import {ModalIdentifiers} from 'utils/constants';
 

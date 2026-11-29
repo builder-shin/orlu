@@ -7,16 +7,16 @@ import * as path from 'path';
 
 import {test, expect} from '../fixtures/index';
 import {waitForAppReady} from '../helpers/appReadiness';
-import {electronBinaryPath, appDir, demoMattermostConfig, writeConfigFile} from '../helpers/config';
+import {electronBinaryPath, appDir, demoOrluConfig, writeConfigFile} from '../helpers/config';
 import {closeElectronAppFast, registerElectronMainProcess} from '../helpers/electronApp';
 import {SHOW_NEW_SERVER_MODAL, SHOW_SETTINGS_WINDOW} from '../helpers/ipcChannels';
-import {loginToMattermost} from '../helpers/login';
+import {loginToOrlu} from '../helpers/login';
 import {buildServerMap, type ServerMap} from '../helpers/serverMap';
 
 const config = {
-    ...demoMattermostConfig,
+    ...demoOrluConfig,
     servers: [
-        ...demoMattermostConfig.servers,
+        ...demoOrluConfig.servers,
         {
             name: 'community',
             url: process.env.MM_TEST_SERVER_URL ?? 'http://localhost:8065',
@@ -152,7 +152,7 @@ test.describe('focus', () => {
         firstServer = primaryServer;
         secondServer = communityServer;
 
-        await loginToMattermost(firstServer);
+        await loginToOrlu(firstServer);
         await firstServer.waitForSelector('#post_textbox');
     });
 
@@ -187,7 +187,7 @@ test.describe('focus', () => {
 
     test.describe('Focus textbox tests', () => {
         // BrowserWindow.isFocused() returns false in headless CI environments (Linux Xvfb,
-        // GitHub Actions macOS runners), so MattermostWebContentsView.focus() silently
+        // GitHub Actions macOS runners), so OrluWebContentsView.focus() silently
         // skips webContents.focus(). These tests require a real interactive desktop session.
         test.skip(
             process.platform === 'linux' || Boolean(process.env.CI),

@@ -66,7 +66,7 @@ test(
     async ({pw}, testInfo) => {
         const ROOT_MESSAGE = 'The root message for testing Shift+Up keyboard shortcut';
         const NUMBER_OF_REPLIES = 10;
-        const ATTACHMENT_FILES = ['mattermost.png', 'sample_text_file.txt', 'archive.zip'];
+        const ATTACHMENT_FILES = ['orlu.png', 'sample_text_file.txt', 'archive.zip'];
 
         test.skip(testInfo.project.name === 'ipad', 'Skipping test on iPad');
 

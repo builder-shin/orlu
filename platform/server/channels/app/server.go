@@ -414,7 +414,7 @@ func NewServer(options ...Option) (*Server, error) {
 	s.outgoingWebhookClient.Timeout = 0
 
 	if err2 := utils.TranslationsPreInit(); err2 != nil {
-		return nil, errors.Wrapf(err2, "unable to load Mattermost translation files")
+		return nil, errors.Wrapf(err2, "unable to load orlu translation files")
 	}
 	model.AppErrorInit(i18n.T)
 
@@ -434,7 +434,7 @@ func NewServer(options ...Option) (*Server, error) {
 	s.createPushNotificationsHub(request.EmptyContext(s.Log()))
 
 	if err = i18n.InitTranslations(*s.platform.Config().LocalizationSettings.DefaultServerLocale, *s.platform.Config().LocalizationSettings.DefaultClientLocale); err != nil {
-		return nil, errors.Wrapf(err, "unable to load Mattermost translation files")
+		return nil, errors.Wrapf(err, "unable to load orlu translation files")
 	}
 
 	templatesDir, ok := templates.GetTemplateDirectory()
@@ -1493,13 +1493,13 @@ func (s *Server) doLicenseExpirationCheck() {
 		return
 	}
 
-	if license.IsCloud() || license.IsMattermostEntry() {
+	if license.IsCloud() || license.IsOrluEntry() {
 		return
 	}
 
 	users, err := s.Store().User().GetSystemAdminProfiles()
 	if err != nil {
-		mlog.Error("Failed to get system admins for license expired message from Mattermost.")
+		mlog.Error("Failed to get system admins for license expired message from orlu.")
 		return
 	}
 

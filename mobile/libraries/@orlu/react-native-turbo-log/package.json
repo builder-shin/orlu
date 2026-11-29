@@ -13,7 +13,7 @@
     "android",
     "ios",
     "cpp",
-    "mattermost-react-native-turbo-log.podspec",
+    "orlu-react-native-turbo-log.podspec",
     "!lib/typescript/example",
     "!android/build",
     "!ios/build",
@@ -42,7 +42,7 @@
     "type": "modules",
     "jsSrcsDir": "./src",
     "android": {
-      "javaPackageName": "com.mattermost.turbolog"
+      "javaPackageName": "com.orlu.turbolog"
     }
   }
 }

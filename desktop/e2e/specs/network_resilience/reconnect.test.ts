@@ -2,10 +2,10 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 
-test.use({appConfig: demoMattermostConfig});
+test.use({appConfig: demoOrluConfig});
 
 test(
     'MM-T6152 app does not crash when server becomes unreachable and recovers',
@@ -23,7 +23,7 @@ test(
             return;
         }
 
-        await loginToMattermost(serverWin);
+        await loginToOrlu(serverWin);
         await serverWin.waitForSelector('#post_textbox');
 
         const baseUrl = new URL(process.env.MM_TEST_SERVER_URL!).origin;

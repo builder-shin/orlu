@@ -8,7 +8,7 @@ import * as path from 'path';
 
 import {cleanupAllRegisteredElectronProcesses} from './helpers/electronApp';
 
-const MACOS_DEFAULTS_SNAPSHOT = path.join(os.tmpdir(), 'mattermost-desktop-e2e-macos-defaults-snapshot.json');
+const MACOS_DEFAULTS_SNAPSHOT = path.join(os.tmpdir(), 'orlu-desktop-e2e-macos-defaults-snapshot.json');
 
 function restoreMacOsDefaultsSnapshot() {
     if (process.platform !== 'darwin') {

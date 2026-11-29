@@ -208,13 +208,13 @@ await electronApp.evaluate(() => {
 ```typescript
 // ❌ WRONG — logs in before every test in a 10-test suite (10× expensive)
 test.beforeEach(async ({serverMap}) => {
-    await loginToMattermost(serverMap['example'][0].win);
+    await loginToOrlu(serverMap['example'][0].win);
 });
 
 // ✅ CORRECT — login once, reset cheap state between tests
 test.describe.configure({mode: 'serial'});
 test.beforeAll(async ({serverMap}) => {
-    await loginToMattermost(serverMap['example'][0].win);
+    await loginToOrlu(serverMap['example'][0].win);
 });
 test.beforeEach(async () => {
     await resetState(); // cheap — just switches back to the right server/tab
@@ -256,9 +256,9 @@ Use it for:
 
 ```typescript
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
+import {demoOrluConfig} from '../../helpers/config';
 
-test.use({appConfig: demoMattermostConfig});
+test.use({appConfig: demoOrluConfig});
 
 test.describe('my suite', () => {
     test('loads the server', async ({mainWindow, serverMap}) => {

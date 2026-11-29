@@ -17,7 +17,7 @@ test('MM-T2268 Edit Message with Attachment', async ({pw}) => {
     await channelsPage.toBeVisible();
 
     // # Post a message with an attachment
-    await channelsPage.postMessage('Test', ['mattermost.png']);
+    await channelsPage.postMessage('Test', ['orlu.png']);
 
     // # Get the last post and verify content
     const post = await channelsPage.getLastPost();

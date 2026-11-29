@@ -8,5 +8,5 @@ import "github.com/builder-shin/orlu/platform/server/public/model"
 type LicenseInterface interface {
 	CanStartTrial() (bool, error)
 	GetPrevTrial() (*model.License, error)
-	NewMattermostEntryLicense(serverId string) *model.License
+	NewOrluEntryLicense(serverId string) *model.License
 }

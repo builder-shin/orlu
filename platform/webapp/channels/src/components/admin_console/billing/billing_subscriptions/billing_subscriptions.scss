@@ -63,15 +63,15 @@
     }
 }
 
-.UpgradeMattermostCloud {
+.UpgradeOrluCloud {
     text-align: center;
 }
 
-.UpgradeMattermostCloud__image {
+.UpgradeOrluCloud__image {
     flex: 0 0 auto;
 }
 
-.UpgradeMattermostCloud__title {
+.UpgradeOrluCloud__title {
     align-self: flex-start;
     margin-top: 16px;
     color: var(--sys-center-channel-color);
@@ -81,7 +81,7 @@
     text-align: left;
 }
 
-.UpgradeMattermostCloud__description {
+.UpgradeOrluCloud__description {
     margin-top: 12px;
     color: var(--sys-center-channel-color);
     font-size: 14px;
@@ -89,7 +89,7 @@
     text-align: left;
 }
 
-.UpgradeMattermostCloud__upgradeButton {
+.UpgradeOrluCloud__upgradeButton {
     width: 100%;
     margin-top: 16px;
 }
@@ -99,7 +99,7 @@
 
     display: flex;
 
-    .UpgradeMattermostCloud__upgradeButton {
+    .UpgradeOrluCloud__upgradeButton {
         max-width: 200px;
     }
 }

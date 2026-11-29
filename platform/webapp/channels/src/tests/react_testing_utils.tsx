@@ -19,7 +19,7 @@ import globalStore from 'stores/redux_store';
 import SharedPackageProvider from 'components/root/shared_package_provider';
 
 import WebSocketClient from 'client/web_websocket_client';
-import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
+import mergeObjects from 'packages/redux/test/merge_objects';
 import mockStore from 'tests/test_store';
 import {WebSocketContext} from 'utils/use_websocket';
 

@@ -105,7 +105,7 @@
     "platform/client",
     "platform/components",
     "platform/eslint-plugin",
-    "platform/mattermost-redux",
+    "platform/redux",
     "platform/shared",
     "platform/types",
     "vendor/compass-icons",

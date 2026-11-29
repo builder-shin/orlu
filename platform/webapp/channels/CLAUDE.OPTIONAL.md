@@ -26,7 +26,7 @@ src/
 ├── types/          # TypeScript type definitions specific to the web app
 ├── store/          # Redux store configuration with redux-persist
 ├── packages/
-│   └── mattermost-redux/  # Core Redux layer (actions, reducers, selectors)
+│   └── redux/  # Core Redux layer (actions, reducers, selectors)
 ├── entry.tsx       # Application entry point
 └── root.tsx        # Root React component
 ```

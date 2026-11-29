@@ -11,15 +11,15 @@
 // targets the server content view.
 
 import {test, expect} from '../../fixtures/index';
-import {demoMattermostConfig} from '../../helpers/config';
-import {loginToMattermost} from '../../helpers/login';
+import {demoOrluConfig} from '../../helpers/config';
+import {loginToOrlu} from '../../helpers/login';
 import {clickApplicationMenuItem} from '../../helpers/menu';
 import {closeOverlayWindowsIfOpen} from '../../helpers/overlayWindows';
-import {prepareMattermostServerView} from '../../helpers/prepareServerView';
+import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {evaluateInMainProcessWithArg, getActiveServerWebContentsId} from '../../helpers/testRefs';
 
 test.describe('menu_bar/devtools_current_server', () => {
-    test.use({appConfig: demoMattermostConfig});
+    test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 
     test('MM-T821 Toggle Developer Tools for Current Server in the Menu Bar',
@@ -29,13 +29,13 @@ test.describe('menu_bar/devtools_current_server', () => {
                 test.skip(true, 'MM_TEST_SERVER_URL required');
             }
 
-            const serverEntry = serverMap[demoMattermostConfig.servers[0].name]?.[0];
+            const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             const firstServer = serverEntry?.win;
             expect(firstServer, 'Mattermost server view should exist').toBeTruthy();
 
             await closeOverlayWindowsIfOpen(electronApp);
-            await prepareMattermostServerView(electronApp, serverEntry!.webContentsId);
-            await loginToMattermost(firstServer!);
+            await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
+            await loginToOrlu(firstServer!);
             await firstServer!.waitForSelector('#sidebarItem_town-square', {timeout: 30_000});
 
             const webContentsId = serverEntry!.webContentsId ?? await getActiveServerWebContentsId(electronApp);
@@ -74,7 +74,7 @@ test.describe('menu_bar/devtools_current_server', () => {
             ]);
 
             // DevTools attach/detach can briefly invalidate Playwright's Electron context.
-            await prepareMattermostServerView(electronApp, webContentsId);
+            await prepareOrluServerView(electronApp, webContentsId);
             await firstServer!.waitForSelector('#post_textbox', {timeout: 15_000});
         },
     );

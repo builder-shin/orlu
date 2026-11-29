@@ -14,7 +14,7 @@ import {apiLogin, apiRequest} from './helpers/server_api/client';
 import {ensureCallsPlugin} from './helpers/server_api/plugin';
 import {archiveLeftoverCallsE2EChannels} from './helpers/server_api/user';
 
-const MACOS_DEFAULTS_SNAPSHOT = path.join(os.tmpdir(), 'mattermost-desktop-e2e-macos-defaults-snapshot.json');
+const MACOS_DEFAULTS_SNAPSHOT = path.join(os.tmpdir(), 'orlu-desktop-e2e-macos-defaults-snapshot.json');
 
 /**
  * Install/enable the Calls plugin and configure it for E2E — once per OS server,
