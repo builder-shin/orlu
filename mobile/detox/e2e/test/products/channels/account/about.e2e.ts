@@ -58,21 +58,21 @@ const getSkuDisplayNameForTest = (skuShortName: string, isGovSku: boolean): stri
 
 const getExpectedProductTitle = (license: Record<string, string | undefined>, buildEnterpriseReady: string | undefined): string => {
     if (buildEnterpriseReady !== 'true') {
-        return 'Mattermost Team Edition';
+        return 'orlu Team Edition';
     }
     if (license?.IsLicensed === 'true') {
-        return `Mattermost ${getSkuDisplayNameForTest(license.SkuShortName ?? '', license.IsGovSku === 'true')}`;
+        return `orlu ${getSkuDisplayNameForTest(license.SkuShortName ?? '', license.IsGovSku === 'true')}`;
     }
-    return 'Mattermost Enterprise Edition';
+    return 'orlu Enterprise Edition';
 };
 
 const getExpectedLearnMorePrefix = (license: Record<string, string | undefined>, buildEnterpriseReady: string | undefined): string => {
     if (buildEnterpriseReady !== 'true') {
-        return 'Join the Mattermost community at ';
+        return 'Join the orlu community at ';
     }
     if (license?.IsLicensed === 'true') {
         const planName = getSkuDisplayNameForTest(license.SkuShortName ?? '', license.IsGovSku === 'true');
-        return `Learn more about Mattermost ${planName} at `;
+        return `Learn more about orlu ${planName} at `;
     }
     return 'Learn more about Enterprise Edition at ';
 };
@@ -196,7 +196,7 @@ describe('Account - Settings - About', () => {
         await expect(AboutScreen.copyright).toHaveText(`Copyright ${new Date().getFullYear()} orlu. All rights reserved`);
         await expect(AboutScreen.termsOfService).toHaveText('Terms of Service');
         await expect(AboutScreen.privacyPolicy).toHaveText('Privacy Policy');
-        await expect(AboutScreen.noticeText).toHaveText('Mattermost is made possible by the open source software used in our server and mobile apps.');
+        await expect(AboutScreen.noticeText).toHaveText('orlu is made possible by the open source software used in our server and mobile apps.');
 
         // Build info is already in view after the scroll to copyright above.
         await expect(AboutScreen.buildHashTitle).toHaveText('Build Hash:');

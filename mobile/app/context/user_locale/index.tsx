@@ -7,7 +7,7 @@ import {IntlProvider} from 'react-intl';
 import {of as of$} from 'rxjs';
 import {switchMap} from 'rxjs/operators';
 
-import {DEFAULT_LOCALE, getTranslations} from '@i18n';
+import {DEFAULT_LOCALE, getLocaleFromLanguage, getTranslations} from '@i18n';
 import {observeCurrentUser} from '@queries/servers/user';
 
 import type Database from '@nozbe/watermelondb/Database';
@@ -61,7 +61,7 @@ export function useUserLocale(): string {
 
 const enhancedThemeProvider = withObservables([], ({database}: {database: Database}) => ({
     locale: observeCurrentUser(database).pipe(
-        switchMap((user) => of$(user?.locale || DEFAULT_LOCALE)),
+        switchMap((user) => of$(getLocaleFromLanguage(user?.locale || DEFAULT_LOCALE))),
     ),
 }));
 

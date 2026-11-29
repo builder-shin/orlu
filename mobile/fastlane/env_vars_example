@@ -4,7 +4,7 @@
 export BRANCH_TO_BUILD=master
 export GIT_LOCAL_BRANCH=build
 
-export APP_NAME="Orlu Beta"
+export APP_NAME="orlu Beta"
 export APP_SCHEME=orlu
 
 #export INCREMENT_BUILD_NUMBER=false
