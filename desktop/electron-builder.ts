@@ -230,6 +230,19 @@ const config = {
             publisherName: 'CN="Orlu, Inc.", O="Orlu, Inc.", L=Palo Alto, S=California, C=US',
         } : null,
     },
+
+    // Microsoft Store 패키지(MSIX). 값은 Partner Center '오를루'(9P2RGFB3F4T2)의 제품 ID 화면에서 가져왔다.
+    // 서명은 Store가 제출 뒤에 하므로 따로 하지 않는다. 빌드는 Windows에서만 된다(.github/workflows/desktop-windows-store.yml)
+    appx: {
+        identityName: '382522C2.394311F16B9AD',
+        publisher: 'CN=0EA1DAF4-29E5-4F42-A055-86F43819D941',
+        publisherDisplayName: '비긴버디',
+        displayName: '오를루',
+        applicationId: 'orlu',
+        backgroundColor: '#1E325C',
+        languages: ['ko-KR', 'en-US'],
+        artifactName: '${name}-${version}-store-${arch}.${ext}',
+    },
     nsis: {
         oneClick: true,
         perMachine: false,
