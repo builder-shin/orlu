@@ -6,7 +6,7 @@ exports[`components/FormattedMarkdownMessage should allow to disable links 1`] =
     <em>
       Hi
     </em>
-     http://www.mattermost.com!
+     http://www.example.com!
   </span>
 </div>
 `;
@@ -39,7 +39,7 @@ exports[`components/FormattedMarkdownMessage should render message 1`] = `
     </em>
      
     <a
-      href="https://mattermost.com/"
+      href="https://example.com/"
       rel="noopener noreferrer"
       target="_blank"
     >
@@ -47,7 +47,7 @@ exports[`components/FormattedMarkdownMessage should render message 1`] = `
     </a>
      &lt;br/&gt; 
     <a
-      href="https://mattermost.com/"
+      href="https://example.com/"
       rel="noopener noreferrer"
       target="_blank"
     >

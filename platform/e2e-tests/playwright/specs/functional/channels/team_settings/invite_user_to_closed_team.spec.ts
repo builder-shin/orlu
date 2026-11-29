@@ -8,7 +8,7 @@ import {ChannelsPage, expect, test} from '@orlu/playwright-lib';
  * and a user with an invalid email domain is rejected with the correct error message.
  */
 test('MM-T388 Invite new user to closed team with email domain restriction', {tag: '@team_settings'}, async ({pw}) => {
-    const emailDomain = 'sample.mattermost.com';
+    const emailDomain = 'sample.orlu.example.com';
 
     // # Set up admin user and team
     const {adminUser, adminClient, team} = await pw.initSetup();
@@ -18,7 +18,7 @@ test('MM-T388 Invite new user to closed team with email domain restriction', {ta
         ServiceSettings: {EnableEmailInvitations: true},
     });
 
-    // # Create a new user NOT on the team (default email is @sample.mattermost.com)
+    // # Create a new user NOT on the team (default email is @sample.orlu.example.com)
     const newUser = await adminClient.createUser(await pw.random.user(), '', '');
 
     const {page} = await pw.testBrowser.login(adminUser);
@@ -83,7 +83,7 @@ test('MM-T388 Invite new user to closed team with email domain restriction', {ta
     // # Click 'Invite More People' to return to the invite form
     await membersInvitedModal.clickInviteMore();
 
-    // # Invite a user with an invalid email domain (not sample.mattermost.com)
+    // # Invite a user with an invalid email domain (not sample.orlu.example.com)
     const invalidEmail = `user.${pw.random.id()}@invalid.com`;
     await inviteModal.inviteByEmail(invalidEmail);
 

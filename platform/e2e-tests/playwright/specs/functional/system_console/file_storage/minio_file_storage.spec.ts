@@ -7,7 +7,7 @@ import {uploadAndVerifyFile} from './file_storage_helpers';
 
 /**
  * @objective Verify a file uploaded while FileSettings is configured for Minio S3-compatible
- * storage is actually written to the Minio bucket and can be downloaded back through Mattermost.
+ * storage is actually written to the Minio bucket and can be downloaded back through Orlu.
  *
  * @precondition
  * A Minio instance reachable at the configured FileSettings.AmazonS3Endpoint.

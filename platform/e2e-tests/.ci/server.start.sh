@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 mme2e_log "Waiting for server image to be available"
 mme2e_wait_image "$SERVER_IMAGE" 4 30
 
-# Launch mattermost-server, and wait for it to be healthy
+# Launch the orlu server, and wait for it to be healthy
 mme2e_log "Starting E2E containers"
 ${MME2E_DC_SERVER} create
 
@@ -84,7 +84,7 @@ if ! mme2e_wait_command_success "${MME2E_DC_SERVER} exec -T -- postgres pg_isrea
 fi
 
 if ! mme2e_wait_service_healthy server 60 10; then
-  mme2e_log "Mattermost container not healthy, retry attempts exhausted. Giving up." >&2
+  mme2e_log "orlu container not healthy, retry attempts exhausted. Giving up." >&2
   exit 1
 fi
 # shellcheck disable=SC2043
@@ -109,7 +109,7 @@ for MIGRATION in migration_advanced_permissions_phase_2; do
   fi
   mme2e_log "${MIGRATION}: completed."
 done
-mme2e_log "Mattermost container is running and healthy"
+mme2e_log "orlu container is running and healthy"
 
 # Wait for webhook-interactions container if running cypress or playwright tests
 if [ "$TEST" = "cypress" ] || [ "$TEST" = "playwright" ]; then

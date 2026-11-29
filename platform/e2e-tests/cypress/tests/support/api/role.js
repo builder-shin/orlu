@@ -7,7 +7,6 @@ import {defaultRolesPermissions} from './default_roles_permissions';
 
 // *****************************************************************************
 // Preferences
-// https://api.mattermost.com/#tag/roles
 // *****************************************************************************
 
 export {defaultRolesPermissions};

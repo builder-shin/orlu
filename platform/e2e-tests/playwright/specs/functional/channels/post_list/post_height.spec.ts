@@ -238,7 +238,7 @@ test.describe('Post height', () => {
             name: 'post with a Markdown image',
             makePost: ({fileServerUrl}) =>
                 seedPost({
-                    message: `![mattermost](${fileServerUrl}/orlu.png)`,
+                    message: `![orlu](${fileServerUrl}/orlu.png)`,
                 }),
             additionalCheck: async ({postComponent}) => {
                 // * Verify that the Markdown image has rendered
@@ -382,7 +382,7 @@ test.describe('Post height', () => {
                 // * Verify that an OpenGraph preview was rendered
                 const preview = postComponent.container.locator('.PostAttachmentOpenGraph');
                 await expect(preview).toBeVisible();
-                await expect(preview.locator('.sitename')).toHaveText('Mattermost Test');
+                await expect(preview.locator('.sitename')).toHaveText('Orlu Test');
                 await expect(preview.locator('.title')).toHaveText('OpenGraph Preview Title');
                 await expect(preview.locator('.description')).toHaveText(
                     'This is a test page to generate an OpenGraph link preview.',
@@ -399,7 +399,7 @@ test.describe('Post height', () => {
             additionalCheck: async ({postComponent}) => {
                 const preview = postComponent.container.locator('.PostAttachmentOpenGraph');
                 await expect(preview).toBeVisible();
-                await expect(preview.locator('.sitename')).toHaveText('Mattermost Test');
+                await expect(preview.locator('.sitename')).toHaveText('Orlu Test');
                 await expect(preview.locator('.title')).toHaveText('OpenGraph Preview Title');
                 await expect(preview.locator('.description')).toHaveText('This is a test page with a large image.');
                 await expect(preview.locator('.PostAttachmentOpenGraph__image img')).toBeVisible();

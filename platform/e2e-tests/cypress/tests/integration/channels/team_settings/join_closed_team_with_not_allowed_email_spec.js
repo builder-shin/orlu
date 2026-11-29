@@ -15,7 +15,7 @@ import * as TIMEOUTS from '@/fixtures/timeouts';
 
 describe('Team Settings', () => {
     const randomId = getRandomId();
-    const emailDomain = 'sample.mattermost.com';
+    const emailDomain = 'sample.orlu.example.com';
     let testTeam;
 
     before(() => {
@@ -39,7 +39,7 @@ describe('Team Settings', () => {
         });
     });
 
-    it('MM-T387 - Try to join a closed team from a NON-mattermost email address via "Get Team Invite Link" while "Allow only users with a specific email domain to join this team" set to "sample.mattermost.com"', () => {
+    it('MM-T387 - Try to join a closed team from a NON-orlu email address via "Get Team Invite Link" while "Allow only users with a specific email domain to join this team" set to "sample.orlu.example.com"', () => {
         stubClipboard().as('clipboard');
 
         // # Open team menu and click 'Team Settings'
@@ -56,7 +56,7 @@ describe('Team Settings', () => {
                 cy.get('.mm-modal-generic-section-item__input-checkbox').should('not.be.checked').click();
             });
 
-            // # Set 'sample.mattermost.com' as the only allowed email domain and save
+            // # Set 'sample.orlu.example.com' as the only allowed email domain and save
             cy.get('#allowedDomains').click().type(emailDomain).type(' ');
             cy.findByText('Save').should('be.visible').click();
         });
@@ -116,7 +116,7 @@ describe('Team Settings', () => {
                 cy.get('.mm-modal-generic-section-item__input-checkbox').should('not.be.checked').click();
             });
 
-            // # Set 'sample.mattermost.com' as the only allowed email domain and save
+            // # Set 'sample.orlu.example.com' as the only allowed email domain and save
             cy.get('#allowedDomains').click().type(emailDomain).type(' ');
             cy.findByText('Save').should('be.visible');
 

@@ -158,7 +158,6 @@ const PostAttachmentOpenGraph = ({openGraphData, post, actions, link, isInPermal
             role='link'
             href={safeLink}
             title={openGraphData?.title || openGraphData?.url || link}
-            location='post_attachment_opengraph'
             data-testid='link-preview'
             style={{
                 '--open-graph-thumbnail-size': `${OPEN_GRAPH_THUMBNAIL_SIZE}px`,

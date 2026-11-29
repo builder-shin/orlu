@@ -1,11 +1,7 @@
 {
   "name": "@orlu/redux",
   "version": "12.1.0",
-  "description": "Common code (API client, Redux stores, logic, utility functions) for building a Mattermost client",
-  "keywords": [
-    "mattermost"
-  ],
-  "homepage": "https://github.com/mattermost/mattermost/tree/master/webapp/platform/redux#readme",
+  "description": "Common code (API client, Redux stores, logic, utility functions) for building an orlu client",
   "license": "MIT",
   "type": "commonjs",
   "files": [
@@ -35,8 +31,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mattermost/mattermost.git",
-    "directory": "webapp/platform/redux"
+    "url": "git+https://github.com/builder-shin/orlu.git",
+    "directory": "platform/webapp/platform/redux"
   },
   "dependencies": {
     "@orlu/client": "12.1.0",

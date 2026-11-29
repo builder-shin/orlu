@@ -420,7 +420,7 @@ describe('Channel Settings Modal', () => {
                 should('contain', 'italic');
 
             // # Add markdown to header
-            cy.get('#channel_settings_header_textbox').clear().type('Visit [Mattermost](https://mattermost.com)');
+            cy.get('#channel_settings_header_textbox').clear().type('Visit [Orlu](https://example.com)');
 
             // # Click preview button for header
             cy.get('#channel_settings_header_textbox').
@@ -428,11 +428,11 @@ describe('Channel Settings Modal', () => {
                 find('#PreviewInputTextButton').
                 click();
 
-            // * Verify that markdown is rendered in preview: check for a link with text "Mattermost"
+            // * Verify that markdown is rendered in preview: check for a link with text "Orlu"
             cy.get('.textbox-preview-area').
                 should('contain', 'Visit').
                 find('a').
-                should('contain', 'Mattermost');
+                should('contain', 'Orlu');
         });
     });
 

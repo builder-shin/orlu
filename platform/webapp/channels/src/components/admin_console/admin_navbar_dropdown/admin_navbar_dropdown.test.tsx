@@ -64,7 +64,7 @@ describe('components/admin_console/admin_navbar_dropdown', () => {
             entities: {
                 general: {
                     config: {
-                        SiteName: 'Mattermost',
+                        SiteName: 'orlu',
                     },
                 },
                 teams: {
@@ -135,7 +135,7 @@ describe('components/admin_console/admin_navbar_dropdown', () => {
     test('should open About modal', async () => {
         renderDropdown({[team1.id]: team1});
 
-        await clickMenuItem('About Mattermost');
+        await clickMenuItem('About orlu');
 
         expect(openModalMock).toHaveBeenCalledWith({
             modalId: ModalIdentifiers.ABOUT,

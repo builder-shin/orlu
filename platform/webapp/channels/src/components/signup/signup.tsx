@@ -797,7 +797,6 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
                                                     privacyPolicyLink: (chunks: React.ReactNode | readonly React.ReactNode[]) => (
                                                         <ExternalLink
                                                             href={PrivacyPolicyLink as string}
-                                                            location='signup-privacy-policy'
                                                         >
                                                             {chunks}
                                                         </ExternalLink>
@@ -805,7 +804,6 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
                                                     termsOfUseLink: (chunks: React.ReactNode | readonly React.ReactNode[]) => (
                                                         <ExternalLink
                                                             href={TermsOfServiceLink as string}
-                                                            location='signup-terms-of-use'
                                                         >
                                                             {chunks}
                                                         </ExternalLink>

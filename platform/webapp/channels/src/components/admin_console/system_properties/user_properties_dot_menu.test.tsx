@@ -379,7 +379,7 @@ describe('UserPropertyDotMenu', () => {
             id: 'owner-managed-field',
             attrs: {
                 ...baseField.attrs,
-                owners: [{id: 'com.mattermost.scim', type: 'plugin', scopes: ['entra']}],
+                owners: [{id: 'com.example.scim', type: 'plugin', scopes: ['entra']}],
             },
         };
 
@@ -403,7 +403,7 @@ describe('UserPropertyDotMenu', () => {
             id: 'owner-managed-toggle-click',
             attrs: {
                 ...baseField.attrs,
-                owners: [{id: 'com.mattermost.scim', type: 'plugin', scopes: ['entra']}],
+                owners: [{id: 'com.example.scim', type: 'plugin', scopes: ['entra']}],
             },
         };
 

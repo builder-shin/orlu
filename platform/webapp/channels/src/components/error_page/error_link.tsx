@@ -19,7 +19,6 @@ const ErrorLink: React.FC<Props> = ({
     return (
         <ExternalLink
             href={url}
-            location='error_link'
         >
             <FormattedMessage {...message}/>
         </ExternalLink>

@@ -56,7 +56,7 @@ describe('Guest Account - Guest User Invitation Flow', () => {
         const privateChannelDisplayName = `Private ${getRandomId()}`;
         cy.apiCreateChannel(testTeam.id, `private-${getRandomId()}`, privateChannelDisplayName, 'P').then(() => {
             // # Invite a new guest by email, adding both a public and a private channel
-            const email = `temp-${getRandomId()}@mattermost.com`;
+            const email = `temp-${getRandomId()}@orlu.example.com`;
             invitePeople(email, 1, email, ['Town Square', privateChannelDisplayName], false);
 
             // * Verify both channels are added to the list of channels the guest will be added to
@@ -91,7 +91,7 @@ describe('Guest Account - Guest User Invitation Flow', () => {
         cy.findByTestId('inviteButton').scrollIntoView().should('be.visible').and('be.disabled');
 
         // * Verify Invite People field
-        const email = `temp-${getRandomId()}@mattermost.com`;
+        const email = `temp-${getRandomId()}@orlu.example.com`;
         cy.get('.users-emails-input__control').should('be.visible').within(() => {
             // * Verify the input placeholder text
             cy.get('.users-emails-input__placeholder').should('have.text', 'Enter a name or email address');
@@ -160,7 +160,7 @@ describe('Guest Account - Guest User Invitation Flow', () => {
         // # Reload the current page
         cy.reload();
 
-        const email = `temp-${getRandomId()}@mattermost.com`;
+        const email = `temp-${getRandomId()}@orlu.example.com`;
         invitePeople(email, 1, email, 'Town Square', false);
 
         // * Verify Invite Guests button is disabled
@@ -175,7 +175,7 @@ describe('Guest Account - Guest User Invitation Flow', () => {
         cy.visit(`/${testTeam.name}/channels/town-square`);
 
         // # Invite a email containing uppercase letters
-        const email = `tEMp-${getRandomId()}@mattermost.com`;
+        const email = `tEMp-${getRandomId()}@orlu.example.com`;
         invitePeople(email, 1, email);
 
         // * Verify the content and message in next screen
@@ -233,7 +233,7 @@ describe('Guest Account - Guest User Invitation Flow', () => {
         });
 
         // * Verify the email field is empty
-        const email = `temp-${getRandomId()}@mattermost.com`;
+        const email = `temp-${getRandomId()}@orlu.example.com`;
         cy.get('.users-emails-input__control').should('be.visible').within(() => {
             cy.get('.users-emails-input__multi-value').should('not.exist');
             cy.get('input').typeWithForce(email);

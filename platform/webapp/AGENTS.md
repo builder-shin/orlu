@@ -13,7 +13,7 @@ Follow `webapp/STYLE_GUIDE.md` for canonical style, accessibility, and testing s
   `import {Button} from '@orlu/compass-ui/components/button';`
   Do not use the root barrel. Do not recreate Compass primitives.
 - **Do not mass-migrate** existing UI components to Compass. Only switch when building new UI or when the task is an intentional migration of the code you are already changing.
-- **`@orlu/compass-proto`**: prototyping package not published to npm (shells, call composites, hardcoded menu recipes, proto `WithTooltip`). Not for Mattermost webapp product code — do not add the dependency or import from it unless explicitly adopting that package. Prefer existing webapp / shared / MUI stacks for those surfaces.
+- **`@orlu/compass-proto`**: prototyping package not published to npm (shells, call composites, hardcoded menu recipes, proto `WithTooltip`). Not for orlu webapp product code — do not add the dependency or import from it unless explicitly adopting that package. Prefer existing webapp / shared / MUI stacks for those surfaces.
 - **Exceptions (keep current stacks)**: icons → `@orlu/compass-icons`; emoji → `Emoji` (`@orlu/shared`); modals → existing shared / `GenericModal`; menus → existing MUI menus. Do not switch Modal/Menu to compass-ui yet.
 - **Icon slots**: when passing icons into compass-ui (`leadingIcon`, `trailingIcon`, `icon`), wrap the compass-icons glyph in Compass `Icon` and omit `size`:
   `import {Icon} from '@orlu/compass-ui/components/icon';`

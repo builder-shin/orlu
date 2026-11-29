@@ -13,7 +13,7 @@ import FindingRow from './finding_row';
 
 const now = Date.now();
 const consolePath = '/admin_console/environment/push_notification_server';
-const docsURL = 'https://mattermost.com/pl/configure-push-notifications';
+const docsURL = 'https://example.com/pl/configure-push-notifications';
 
 function makeFinding(overrides: Partial<HealthFinding> = {}): HealthFinding {
     return {

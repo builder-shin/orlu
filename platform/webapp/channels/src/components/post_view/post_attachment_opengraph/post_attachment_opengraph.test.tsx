@@ -24,17 +24,17 @@ const preferenceKeys = {
 };
 
 const openGraphData = {
-    description: 'Mattermost is a secure, open source platform for communication, collaboration, and workflow orchestration across tools and teams.',
+    description: 'orlu is a secure, open source platform for communication, collaboration, and workflow orchestration across tools and teams.',
     images: [{
         height: 1256,
         secure_url: 'http://localhost:8065/api/v4/image?url=http%3A%2F%2Fmattermo…t.com%2Fwp-content%2Fuploads%2F2021%2F09%2FHomepage%402x.png',
         type: 'image/png',
         url: '',
         width: 2400}],
-    site_name: 'Mattermost.com',
-    title: 'Mattermost | Open Source Collaboration for Developers',
+    site_name: 'Example.com',
+    title: 'orlu | Open Source Collaboration for Developers',
     type: 'website',
-    url: 'https://www.mattermost.com',
+    url: 'https://www.example.com',
 };
 
 const initialState = {
@@ -69,14 +69,14 @@ const initialState = {
 };
 
 describe('PostAttachmentOpenGraph', () => {
-    const imageUrl = 'http://mattermost.com/OpenGraphImage.jpg';
+    const imageUrl = 'http://example.com/OpenGraphImage.jpg';
     const toggleEmbedVisibility = jest.fn();
     const post = {
         id: 'post_id_1',
         root_id: 'root_id',
         channel_id: 'channel_id',
         create_at: 1,
-        message: 'https://mattermost.com',
+        message: 'https://example.com',
         metadata: {
             images: {
                 [imageUrl]: {

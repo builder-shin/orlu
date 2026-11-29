@@ -12,7 +12,7 @@ test('MM-T5609 displays the bookmarks bar correctly with an announcement banner'
     const {adminClient, team, user, userClient} = await pw.initSetup();
     const channel = await adminClient.createPublicChannel(team.id, `Banner ${pw.random.id()}`);
     await adminClient.addToChannel(user.id, channel.id);
-    await createLinkBookmark(userClient, channel.id, 'Orlu Community', 'https://community.mattermost.com');
+    await createLinkBookmark(userClient, channel.id, 'Orlu Community', 'https://example.com');
     const bannerText = `Announcement ${pw.random.id()}`;
 
     // # Enable an announcement banner above a channel with a bookmark

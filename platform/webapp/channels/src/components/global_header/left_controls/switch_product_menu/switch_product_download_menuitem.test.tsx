@@ -22,7 +22,7 @@ describe('ProductSwitcherDownloadMenuItem', () => {
     });
 
     test('should show when an app download link is configured and not in the desktop app', () => {
-        renderWithContext(<ProductSwitcherDownloadMenuItem appDownloadLink='https://mattermost.com/download'/>);
+        renderWithContext(<ProductSwitcherDownloadMenuItem appDownloadLink='https://example.com/download'/>);
 
         expect(screen.getByText('Download Apps')).toBeInTheDocument();
     });
@@ -36,7 +36,7 @@ describe('ProductSwitcherDownloadMenuItem', () => {
     test('should not show when running in the desktop app', () => {
         mockedIsDesktopApp.mockReturnValue(true);
 
-        renderWithContext(<ProductSwitcherDownloadMenuItem appDownloadLink='https://mattermost.com/download'/>);
+        renderWithContext(<ProductSwitcherDownloadMenuItem appDownloadLink='https://example.com/download'/>);
 
         expect(screen.queryByText('Download Apps')).not.toBeInTheDocument();
     });

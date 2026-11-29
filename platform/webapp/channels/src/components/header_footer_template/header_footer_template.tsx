@@ -46,7 +46,6 @@ const HeaderFooterNotLoggedIn = (props: Props) => {
                 key='about_link'
                 id='about_link'
                 className='footer-link'
-                location='header_footer_template'
                 href={config.AboutLink}
             >
                 {formatMessage({id: 'web.footer.about', defaultMessage: 'About'})}
@@ -60,7 +59,6 @@ const HeaderFooterNotLoggedIn = (props: Props) => {
                 key='privacy_link'
                 id='privacy_link'
                 className='footer-link'
-                location='header_footer_template'
                 href={config.PrivacyPolicyLink}
             >
                 {formatMessage({id: 'web.footer.privacy', defaultMessage: 'Privacy Policy'})}
@@ -74,7 +72,6 @@ const HeaderFooterNotLoggedIn = (props: Props) => {
                 key='terms_link'
                 id='terms_link'
                 className='footer-link'
-                location='header_footer_template'
                 href={config.TermsOfServiceLink}
             >
                 {formatMessage({id: 'web.footer.terms', defaultMessage: 'Terms'})}
@@ -88,7 +85,6 @@ const HeaderFooterNotLoggedIn = (props: Props) => {
                 key='help_link'
                 id='help_link'
                 className='footer-link'
-                location='header_footer_template'
                 href={config.HelpLink}
             >
                 {formatMessage({id: 'web.footer.help', defaultMessage: 'Help'})}

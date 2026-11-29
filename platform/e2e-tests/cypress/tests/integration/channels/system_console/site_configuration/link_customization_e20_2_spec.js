@@ -18,8 +18,8 @@ import {
 import * as TIMEOUTS from '@/fixtures/timeouts';
 
 describe('SupportSettings', () => {
-    const tosLink = 'https://github.com/mattermost/platform/blob/master/README.md';
-    const privacyLink = 'https://github.com/mattermost/platform/blob/master/README.md';
+    const tosLink = 'https://example.com/readme';
+    const privacyLink = 'https://example.com/readme';
 
     let siteName;
 

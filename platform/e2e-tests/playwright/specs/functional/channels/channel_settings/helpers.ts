@@ -272,7 +272,7 @@ export async function createTrackedTeamMember(
     const password = newTestPassword();
 
     const user = await adminClient.createUser(
-        {email: `${username}@sample.mattermost.com`, username, password} as UserProfile & {password: string},
+        {email: `${username}@sample.orlu.example.com`, username, password} as UserProfile & {password: string},
         '',
         '',
     );

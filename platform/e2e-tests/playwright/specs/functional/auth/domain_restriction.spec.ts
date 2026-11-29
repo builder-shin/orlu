@@ -3,7 +3,7 @@
 
 import {expect, test} from '@orlu/playwright-lib';
 
-const ALLOWED_DOMAINS = 'mattermost.com, test.com';
+const ALLOWED_DOMAINS = 'orlu.example.com, test.com';
 
 /**
  * @objective Verify signup succeeds when the email belongs to an allowed domain.
@@ -20,7 +20,7 @@ test('MM-T1756 allows signup when the email domain is on the allow list', {tag: 
 
     // # Create an account with an allowed-domain email
     await pw.signupPage.create({
-        email: `${username}@mattermost.com`,
+        email: `${username}@orlu.example.com`,
         username,
         password: pw.newTestPassword(),
     });

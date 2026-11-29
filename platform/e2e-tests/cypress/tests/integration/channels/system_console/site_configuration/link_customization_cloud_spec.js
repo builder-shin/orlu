@@ -28,7 +28,7 @@ describe('SupportSettings', () => {
             [
                 {text: 'Ask the community', link: SupportSettings.ASK_COMMUNITY_LINK},
                 {text: 'orlu documentation', link: SupportSettings.ORLU_DOCUMENTATION},
-                {text: 'Report a problem', link: 'mailto:reportaproblem@mattermost.com'},
+                {text: 'Report a problem', link: 'mailto:reportaproblem@orlu.example.com'},
                 {text: 'Keyboard shortcuts'},
             ].forEach(({text, link}) => {
                 if (link) {

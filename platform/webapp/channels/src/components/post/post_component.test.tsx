@@ -161,7 +161,7 @@ describe('PostComponent', () => {
             expect(screen.queryByText(/Follow|Following/)).not.toBeInTheDocument();
         });
 
-        // This probably shouldn't appear in the search results https://mattermost.atlassian.net/browse/MM-53078
+        // This probably shouldn't appear in the search results
         test('should only show thread footer for a root post in the center channel and search results', () => {
             const rootPost = TestHelper.getPostMock({
                 id: 'rootPost',

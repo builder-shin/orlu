@@ -3372,7 +3372,7 @@ describe('AttributeDetails', () => {
         });
 
         describe('owned field', () => {
-            const SCIM_ID = 'com.mattermost.scim';
+            const SCIM_ID = 'com.example.scim';
             const scimOwner = {id: SCIM_ID, type: 'service', scopes: []};
 
             it('locks Type and Unique Name on an owned template, naming the owner instead of "applies to a resource"', async () => {

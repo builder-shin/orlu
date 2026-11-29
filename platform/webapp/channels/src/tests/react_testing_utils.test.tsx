@@ -138,10 +138,10 @@ describe('renderWithContext', () => {
         };
 
         const {rerender} = renderWithContext(
-            <TestComponent appTitle='Mattermost'/>,
+            <TestComponent appTitle='orlu'/>,
         );
 
-        expect(screen.getByText('About Mattermost')).toBeInTheDocument();
+        expect(screen.getByText('About orlu')).toBeInTheDocument();
 
         rerender(
             <TestComponent appTitle='Mattermots'/>,

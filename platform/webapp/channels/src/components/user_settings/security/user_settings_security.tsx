@@ -855,7 +855,6 @@ export class SecurityTab extends React.PureComponent<Props, State> {
                     const homepage = (
                         <ExternalLink
                             href={app.homepage}
-                            location='user_settings_security'
                         >
                             {app.homepage}
                         </ExternalLink>
@@ -1112,7 +1111,6 @@ export class SecurityTab extends React.PureComponent<Props, State> {
                                 className='security-links color--link mt-2 danger'
                                 href={this.props.deleteAccountLink}
                                 id='deleteAccountLink'
-                                location={window.location.href}
                             >
                                 <i
                                     className='icon icon-trash-can-outline'

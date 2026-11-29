@@ -86,7 +86,7 @@ test('MM-T1755 rejects an email invite outside the allowed domains', {tag: '@aut
     await channelsPage.teamMenu.clickInvitePeople();
     const inviteModal = await channelsPage.getInvitePeopleModal(team.display_name);
     await inviteModal.toBeVisible();
-    await inviteModal.inviteByEmail(`test-${pw.random.id()}@mattermost.com`);
+    await inviteModal.inviteByEmail(`test-${pw.random.id()}@orlu.example.com`);
 
     const invitedModal = await channelsPage.getMembersInvitedModal(team.display_name);
     await invitedModal.toBeVisible();

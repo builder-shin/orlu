@@ -1,7 +1,7 @@
 # CLAUDE: `platform/types/` (`@orlu/types`)
 
 ## Purpose
-- Shared TypeScript definitions for server entities, API payloads, and enums consumed across all Mattermost frontends.
+- Shared TypeScript definitions for server entities, API payloads, and enums consumed across all orlu frontends.
 
 ## Structure
 Files organized by domain in `src/`:

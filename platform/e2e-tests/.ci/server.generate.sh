@@ -94,7 +94,7 @@ $(for service in $ENABLED_DOCKER_SERVICES; do
 $(if mme2e_is_token_in_list "postgres" "$ENABLED_DOCKER_SERVICES"; then
     echo '
   postgres:
-    image: mattermostdevelopment/mirrored-postgres:15
+    image: postgres:15
     restart: "no"
     network_mode: host
     networks: !reset []
@@ -168,11 +168,6 @@ $(if mme2e_is_token_in_list "elasticsearch" "$ENABLED_DOCKER_SERVICES"; then
       interval: 10s
       timeout: 15s
       retries: 12'
-    if [ "$MME2E_ARCHTYPE" = "arm64" ]; then
-      echo '
-    image: mattermostdevelopment/mattermost-elasticsearch:8.9.0
-    platform: linux/arm64/v8'
-    fi
   fi)
 
 $(if mme2e_is_token_in_list "opensearch" "$ENABLED_DOCKER_SERVICES"; then
@@ -303,7 +298,7 @@ $(if mme2e_is_token_in_list "playwright" "$ENABLED_DOCKER_SERVICES"; then
     command:
       - |
         # Install Node.js based on .nvmrc
-        NODE_VERSION=$$(cat /mattermost/.nvmrc)
+        NODE_VERSION=$$(cat /orlu/.nvmrc)
         echo "Installing Node.js $${NODE_VERSION}..."
         curl -fsSL https://deb.nodesource.com/setup_$${NODE_VERSION%%.*}.x | bash -
         apt-get install -y nodejs
@@ -318,7 +313,7 @@ $(if mme2e_is_token_in_list "playwright" "$ENABLED_DOCKER_SERVICES"; then
       PW_BASE_URL: http://localhost:8065
       PW_ADMIN_USERNAME: sysadmin
       PW_ADMIN_PASSWORD: Sys@dmin-sample1
-      PW_ADMIN_EMAIL: sysadmin@sample.mattermost.com
+      PW_ADMIN_EMAIL: sysadmin@sample.orlu.example.com
       PW_ENSURE_PLUGINS_INSTALLED: ""
       ORLU_TEST_DB_URL: "postgres://mmuser:mostest_password@localhost:5432/orlu_test?sslmode=disable&connect_timeout=10&binary_parameters=yes"
       PW_HA_CLUSTER_ENABLED: "false"
@@ -333,10 +328,10 @@ $(if mme2e_is_token_in_list "playwright" "$ENABLED_DOCKER_SERVICES"; then
       nofile:
         soft: 8096
         hard: 1048576
-    working_dir: /mattermost
+    working_dir: /orlu
     network_mode: host
     volumes:
-      - "../../:/mattermost"'
+      - "../../:/orlu"'
   fi)
 EOL
 
@@ -377,7 +372,7 @@ generate_env_files() {
 
   # Generating TEST-specific env files
   # Some are defaulted in .e2erc due to being needed to other scripts as well
-  export REPO=mattermost # Static, but declared here for making generate_test_cycle.js easier to run
+  export REPO=orlu # Static, but declared here for making generate_test_cycle.js easier to run
   export HEADLESS=true   # Static, but declared here for making generate_test_cycle.js easier to run
   case "$TEST" in
   cypress)

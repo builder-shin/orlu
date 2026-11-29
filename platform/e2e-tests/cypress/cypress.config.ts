@@ -27,7 +27,7 @@ export default defineConfig({
     viewportWidth: 1300,
     allowCypressEnv: false,
     expose: {
-        adminEmail: process.env.CYPRESS_adminEmail || 'sysadmin@sample.mattermost.com',
+        adminEmail: process.env.CYPRESS_adminEmail || 'sysadmin@sample.orlu.example.com',
         adminUsername: process.env.CYPRESS_adminUsername || 'sysadmin',
         adminPassword: process.env.CYPRESS_adminPassword || 'Sys@dmin-sample1',
         allowedUntrustedInternalConnections: 'localhost',
@@ -49,7 +49,7 @@ export default defineConfig({
         minioS3Endpoint: 'localhost:9000',
         minioS3SSL: false,
         numberOfTrialUsers: 100,
-        pushNotificationServer: 'https://push-test.mattermost.com',
+        pushNotificationServer: 'https://push.example.com',
         resetBeforeTest: false,
         runLDAPSync: true,
         serverEdition: 'Team',

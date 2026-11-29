@@ -61,7 +61,7 @@ export function isAndroid(): boolean {
     return userAgent().indexOf('Android') !== -1;
 }
 
-// Returns true if and only if the user is using Mattermost from the web browser on a mobile device.
+// Returns true if and only if the user is using orlu from the web browser on a mobile device.
 export function isMobile(): boolean {
     return isIos() || isAndroid();
 }

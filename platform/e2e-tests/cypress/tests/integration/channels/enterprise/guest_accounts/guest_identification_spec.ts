@@ -98,7 +98,7 @@ describe('Guest Accounts', () => {
         // # Click "Save".
         cy.get('#saveSetting').scrollIntoView().click();
 
-        const email = `${username}@sample.mattermost.com`;
+        const email = `${username}@sample.orlu.example.com`;
 
         // # From the main page, invite a Guest user and click on the Join Team in the email sent to the guest user.
         cy.visit(`/${testTeam.name}/channels/town-square`);

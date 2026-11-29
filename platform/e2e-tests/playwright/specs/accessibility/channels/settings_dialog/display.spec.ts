@@ -356,10 +356,9 @@ test(
           - log
           - text: /.+/
           - combobox /.+/
-          - text: Select which language Mattermost displays in the user interface.
+          - text: Select which language Orlu displays in the user interface.
           - paragraph
           - text: /.+/
-          - link "Mattermost Translation Server"
           - text: /.+/
           - separator
           - alert

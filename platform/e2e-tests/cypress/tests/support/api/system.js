@@ -10,7 +10,6 @@ import cloudDefaultConfig from './cloud_default_config.json';
 
 // *****************************************************************************
 // System
-// https://api.mattermost.com/#tag/system
 // *****************************************************************************
 
 function hasLicenseForFeature(license, key) {
@@ -87,8 +86,8 @@ Cypress.Commands.add('apiInstallTrialLicense', () => {
 
             // Enriched fields required for trial license as of v10.7
             company_country: 'US',
-            company_name: 'mattermost',
-            contact_email: 'test@mattermost.com',
+            company_name: 'orlu',
+            contact_email: 'test@orlu.example.com',
             company_size: '1-10',
             contact_name: 'John Doe',
         },

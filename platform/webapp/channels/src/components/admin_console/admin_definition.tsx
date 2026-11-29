@@ -1250,7 +1250,6 @@ const AdminDefinition: AdminDefinitionType = {
                             help_text_values: {
                                 link: (msg: string) => (
                                     <ExternalLink
-                                        location='admin_console'
                                         href='https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html'
                                     >
                                         {msg}
@@ -3499,7 +3498,6 @@ const AdminDefinition: AdminDefinitionType = {
                                     help_text_values: {
                                         link: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://www.youtube.com/watch?v=Im69kzhpR3I'
                                             >
                                                 {msg}
@@ -4492,7 +4490,6 @@ const AdminDefinition: AdminDefinitionType = {
                                     help_text_values: {
                                         linkLogin: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://accounts.google.com/login'
                                             >
                                                 {msg}
@@ -4500,7 +4497,6 @@ const AdminDefinition: AdminDefinitionType = {
                                         ),
                                         linkConsole: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://console.developers.google.com'
                                             >
                                                 {msg}
@@ -4508,7 +4504,6 @@ const AdminDefinition: AdminDefinitionType = {
                                         ),
                                         linkAPI: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://console.developers.google.com/apis/library/people.googleapis.com'
                                             >
                                                 {msg}
@@ -4526,7 +4521,6 @@ const AdminDefinition: AdminDefinitionType = {
                                     help_text_values: {
                                         linkLogin: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://entra.microsoft.com'
                                             >
                                                 {msg}
@@ -4534,7 +4528,6 @@ const AdminDefinition: AdminDefinitionType = {
                                         ),
                                         linkTenant: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://msdn.microsoft.com/en-us/library/azure/jj573650.aspx#Anchor_0'
                                             >
                                                 {msg}
@@ -4542,7 +4535,6 @@ const AdminDefinition: AdminDefinitionType = {
                                         ),
                                         linkApps: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://entra.microsoft.com'
                                             >
                                                 {msg}
@@ -4830,7 +4822,6 @@ const AdminDefinition: AdminDefinitionType = {
                                     help_text_values: {
                                         linkLogin: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://accounts.google.com/login'
                                             >
                                                 {msg}
@@ -4838,7 +4829,6 @@ const AdminDefinition: AdminDefinitionType = {
                                         ),
                                         linkConsole: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://console.developers.google.com'
                                             >
                                                 {msg}
@@ -4846,7 +4836,6 @@ const AdminDefinition: AdminDefinitionType = {
                                         ),
                                         linkAPI: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://console.developers.google.com/apis/library/people.googleapis.com'
                                             >
                                                 {msg}
@@ -4863,7 +4852,6 @@ const AdminDefinition: AdminDefinitionType = {
                                     help_text_values: {
                                         linkLogin: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://entra.microsoft.com'
                                             >
                                                 {msg}
@@ -4871,7 +4859,6 @@ const AdminDefinition: AdminDefinitionType = {
                                         ),
                                         linkTenant: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://msdn.microsoft.com/en-us/library/azure/jj573650.aspx#Anchor_0'
                                             >
                                                 {msg}
@@ -4879,7 +4866,6 @@ const AdminDefinition: AdminDefinitionType = {
                                         ),
                                         linkApps: (msg: string) => (
                                             <ExternalLink
-                                                location='admin_console'
                                                 href='https://entra.microsoft.com'
                                             >
                                                 {msg}
@@ -5354,7 +5340,6 @@ const AdminDefinition: AdminDefinitionType = {
                                 siteURL: getSiteURL(),
                                 linkBots: (msg: string) => (
                                     <ExternalLink
-                                        location='admin_console'
                                         href={`${getSiteURL()}/_redirect/integrations/bots`}
                                     >
                                         {msg}

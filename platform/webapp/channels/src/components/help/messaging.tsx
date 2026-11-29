@@ -129,7 +129,7 @@ const HelpMessaging = (): JSX.Element => {
                                 <td><a href='https://example.com'>{'hyperlink'}</a></td>
                             </tr>
                             <tr>
-                                <td><code>{'![embedded image](travis-ci.org/mattermost/platform.svg)'}</code></td>
+                                <td><code>{'![embedded image](example.com/badge.svg)'}</code></td>
                                 <td>
                                     <span className='Help__badge'>{'build'}</span>
                                     <span className='Help__badge Help__badge--secondary'>{'unknown'}</span>

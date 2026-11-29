@@ -22,11 +22,11 @@ describe('Client4', () => {
 
         beforeEach(() => {
             client = new Client4();
-            client.setUrl('http://mattermost.example.com');
+            client.setUrl('http://orlu.example.com');
         });
 
         test('should send team_id when given', async () => {
-            const scope = nock('http://mattermost.example.com').
+            const scope = nock('http://orlu.example.com').
                 put('/api/v4/channels/members/user1/direct/read').
                 query({team_id: 'team1'}).
                 reply(200, {status: 'OK', last_viewed_at_times: {}});
@@ -37,7 +37,7 @@ describe('Client4', () => {
         });
 
         test('should not send a query without team_id', async () => {
-            const scope = nock('http://mattermost.example.com').
+            const scope = nock('http://orlu.example.com').
                 put('/api/v4/channels/members/user1/direct/read').
                 reply(200, {status: 'OK', last_viewed_at_times: {}});
 
@@ -52,18 +52,18 @@ describe('Client4', () => {
 
         beforeEach(() => {
             client = new Client4();
-            client.setUrl('http://mattermost.example.com');
+            client.setUrl('http://orlu.example.com');
         });
 
         test('getPropertyFieldsRoute should build correct URL', () => {
             expect(client.getPropertyFieldsRoute('my_group', 'user')).toBe(
-                'http://mattermost.example.com/api/v4/properties/groups/my_group/user/fields',
+                'http://orlu.example.com/api/v4/properties/groups/my_group/user/fields',
             );
         });
 
         test('getPropertyFieldRoute should build correct URL', () => {
             expect(client.getPropertyFieldRoute('my_group', 'user', 'field123')).toBe(
-                'http://mattermost.example.com/api/v4/properties/groups/my_group/user/fields/field123',
+                'http://orlu.example.com/api/v4/properties/groups/my_group/user/fields/field123',
             );
         });
 
@@ -105,7 +105,7 @@ describe('Client4', () => {
 
         test('getPropertyFieldOptionsRoute should build correct URL', () => {
             expect(client.getPropertyFieldOptionsRoute('access_control', 'user', 'field123')).toBe(
-                'http://mattermost.example.com/api/v4/properties/groups/access_control/user/fields/field123/options',
+                'http://orlu.example.com/api/v4/properties/groups/access_control/user/fields/field123/options',
             );
         });
 
@@ -288,7 +288,7 @@ describe('Client4', () => {
 
         beforeEach(() => {
             client = new Client4();
-            client.setUrl('http://mattermost.example.com');
+            client.setUrl('http://orlu.example.com');
         });
 
         test('getAccessControlFields sends include_resource_fields when requested', async () => {
@@ -318,7 +318,7 @@ describe('Client4', () => {
 
         beforeEach(() => {
             client = new Client4();
-            client.setUrl('http://mattermost.example.com');
+            client.setUrl('http://orlu.example.com');
         });
 
         test('flagPost should send comment as a plain string', async () => {
@@ -407,7 +407,7 @@ describe('Client4', () => {
 
         test('getPostExposureReportUrl should build correct URL', () => {
             expect(client.getPostExposureReportUrl('post123')).toBe(
-                'http://mattermost.example.com/api/v4/content_flagging/post/post123/exposure_report',
+                'http://orlu.example.com/api/v4/content_flagging/post/post123/exposure_report',
             );
         });
 
@@ -457,7 +457,7 @@ describe('Client4', () => {
 
         beforeEach(() => {
             client = new Client4();
-            client.setUrl('http://mattermost.example.com');
+            client.setUrl('http://orlu.example.com');
         });
 
         test('assignTeamsToAccessControlPolicy POSTs team_ids to the assign route', async () => {
@@ -548,7 +548,7 @@ describe('Client4', () => {
     describe('doFetchWithResponse', () => {
         test('serverVersion should be set from response header', async () => {
             const client = new Client4();
-            client.setUrl('http://mattermost.example.com');
+            client.setUrl('http://orlu.example.com');
 
             expect(client.serverVersion).toEqual('');
 
@@ -571,7 +571,7 @@ describe('Client4', () => {
 
         test('should parse NDJSON responses correctly', async () => {
             const client = new Client4();
-            client.setUrl('http://mattermost.example.com');
+            client.setUrl('http://orlu.example.com');
 
             const userId = 'dummy-user-id';
             const page = -1; // Special value to trigger NDJSON response
@@ -599,7 +599,7 @@ describe('Client4', () => {
 
         test('should parse ZIP responses as blobs', async () => {
             const client = new Client4();
-            client.setUrl('http://mattermost.example.com');
+            client.setUrl('http://orlu.example.com');
 
             const postId = 'dummy-post-id';
             const zipData = Buffer.from('zip contents');

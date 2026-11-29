@@ -182,7 +182,6 @@ export default class MarkdownImage extends PureComponent<Props, State> {
                                 className='theme markdown__link'
                                 href={src}
                                 title={this.props.title}
-                                location='markdown_image'
                             >
                                 {alt}
                             </ExternalLink>

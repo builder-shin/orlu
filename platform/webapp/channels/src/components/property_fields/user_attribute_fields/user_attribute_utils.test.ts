@@ -122,8 +122,8 @@ describe('validateUserAttributeValue', () => {
     test('validates URL', () => {
         const url = buildField({}, {value_type: 'url'});
         expect(validateUserAttributeValue(url, 'not a url')?.id).toBe(INVALID_URL);
-        expect(validateUserAttributeValue(url, 'https://mattermost.com')).toBeUndefined();
-        expect(validateUserAttributeValue(url, '  https://mattermost.com  ')).toBeUndefined();
+        expect(validateUserAttributeValue(url, 'https://example.com')).toBeUndefined();
+        expect(validateUserAttributeValue(url, '  https://example.com  ')).toBeUndefined();
     });
 
     test('treats a whitespace-only value as empty', () => {

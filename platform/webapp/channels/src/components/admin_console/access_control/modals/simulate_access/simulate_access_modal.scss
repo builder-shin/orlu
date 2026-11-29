@@ -102,7 +102,7 @@
     }
 
     // Inline search input. Plain bordered text input — we deliberately
-    // avoid the Mattermost <Input> widget here because its floating-
+    // avoid the app's <Input> widget here because its floating-
     // label fieldset chrome is too heavy for a single-input picker
     // (the previous attempt rendered as a thick blue outline with a
     // floating "Search users" label fighting the placeholder copy).
@@ -197,7 +197,7 @@
     }
 
     // Compact, low-chrome dropdown trigger used by the permission filter
-    // on the left side of the controls row. Mattermost's `btn-transparent`
+    // on the left side of the controls row. the app's `btn-transparent`
     // provides the base reset; we add inline-flex alignment, a tighter
     // padding, and a max-width so an unusually long action label
     // ellipsizes instead of expanding the row past the modal width.

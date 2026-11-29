@@ -496,7 +496,7 @@ test.describe('Team Settings Modal - Team Membership Tab', {tag: ['@abac', '@tea
             const uid = `${suffix}m${idx}`;
             const user = await adminClient.createUser(
                 {
-                    email: `member${uid}@sample.mattermost.com`,
+                    email: `member${uid}@sample.orlu.example.com`,
                     username: `member${uid}`,
                     password: newTestPassword(),
                 } as any,
@@ -565,7 +565,7 @@ test.describe('Team Settings Modal - Team Membership Tab', {tag: ['@abac', '@tea
         const uid = suffix;
         const engUser = await adminClient.createUser(
             {
-                email: `eng${uid}@sample.mattermost.com`,
+                email: `eng${uid}@sample.orlu.example.com`,
                 username: `eng${uid}`,
                 password: newTestPassword(),
             } as any,

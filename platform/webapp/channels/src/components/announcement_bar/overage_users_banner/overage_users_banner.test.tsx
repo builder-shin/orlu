@@ -31,7 +31,7 @@ jest.mock('@orlu/redux/actions/cloud', () => ({
 }));
 
 const seatsPurchased = 40;
-const email = 'test@mattermost.com';
+const email = 'test@example.com';
 
 const seatsMinimumFor5PercentageState = (Math.ceil(seatsPurchased * OverActiveUserLimits.MIN)) + seatsPurchased + 1;
 
@@ -78,9 +78,9 @@ describe('components/overage_users_banner', () => {
                     ExpiresAt: '1620335443650',
                     SkuShortName: 'Enterprise',
                     Name: 'LicenseName',
-                    Company: 'Mattermost Inc.',
+                    Company: 'Example Inc.',
                     Users: String(seatsPurchased),
-                    Email: 'test@mattermost.com',
+                    Email: 'test@example.com',
                     Id: licenseId,
                 },
             },

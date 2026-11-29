@@ -528,7 +528,7 @@ export type ShowToast = BaseWebSocketMessage<WebSocketEvents.ShowToast, {
 }>;
 
 /**
- * Unknown is used for WebSocket messages which don't come from Mattermost itself. It's primarily intended for use
+ * Unknown is used for WebSocket messages which don't come from the server itself. It's primarily intended for use
  * by plugins.
  */
 export type Unknown = BaseWebSocketMessage<string, unknown>;

@@ -2,11 +2,7 @@
   "name": "@orlu/compass-ui",
   "version": "0.1.0-alpha.15",
   "private": true,
-  "description": "Compass design system UI components for Mattermost products",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mattermost/compass-design.git"
-  },
+  "description": "Compass design system UI components",
   "type": "module",
   "sideEffects": [
     "**/*.css",

@@ -859,7 +859,7 @@ test.describe('Team Settings Modal - Policy Editor', () => {
         const id = Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
         const targetUser = await adminClient.createUser(
             {
-                email: `target-${id}@sample.mattermost.com`,
+                email: `target-${id}@sample.orlu.example.com`,
                 username: `target${id}`,
                 password: newTestPassword(),
             } as any,

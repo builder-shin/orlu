@@ -67,7 +67,7 @@ function externalCreateUser(user: Partial<UserProfile>): Cypress.Chainable<UserP
         path: 'users',
         data: {
             username: 'user' + randomValue,
-            email: 'email' + randomValue + '@example.mattermost.com',
+            email: 'email' + randomValue + '@orlu.example.com',
             password: 'password' + randomValue,
             ...user,
         },

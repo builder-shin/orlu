@@ -101,7 +101,7 @@ const server = createServer((req, res) => {
     });
 });
 
-// Bind to all interfaces, not just loopback, so the Mattermost server container can reach this
+// Bind to all interfaces, not just loopback, so the Orlu server container can reach this
 // over the Docker network in `testcontainers` mode.
 server.listen(PORT, () => {
     const address = server.address();

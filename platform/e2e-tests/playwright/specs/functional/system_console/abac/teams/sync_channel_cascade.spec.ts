@@ -94,7 +94,7 @@ test.describe('ABAC - Team Sync Channel Cascade', {tag: ['@abac', '@team_members
         const eng1Password = newTestPassword();
         const eng1 = await adminClient.createUser(
             {
-                email: `eng1${suffix}@sample.mattermost.com`,
+                email: `eng1${suffix}@sample.orlu.example.com`,
                 username: `eng1${suffix}`,
                 password: eng1Password,
             } as any,
@@ -106,7 +106,7 @@ test.describe('ABAC - Team Sync Channel Cascade', {tag: ['@abac', '@team_members
         const mkt1Password = newTestPassword();
         const mkt1 = await adminClient.createUser(
             {
-                email: `mkt1${suffix}@sample.mattermost.com`,
+                email: `mkt1${suffix}@sample.orlu.example.com`,
                 username: `mkt1${suffix}`,
                 password: mkt1Password,
             } as any,

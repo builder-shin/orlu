@@ -4,7 +4,7 @@
 import {expect, test} from '@orlu/playwright-lib';
 
 /**
- * @objective Verify a wrong password on Keycloak's hosted login page never creates a Mattermost
+ * @objective Verify a wrong password on Keycloak's hosted login page never creates a Orlu
  * session or account.
  *
  * @precondition
@@ -31,7 +31,7 @@ test('login fails gracefully with wrong Keycloak credentials', {tag: '@openid'},
     await expect(pw.keycloakLoginPage.errorMessage).toBeVisible();
     await expect(pw.keycloakLoginPage.usernameInput).toBeVisible();
 
-    // * Verify no Mattermost account was created
+    // * Verify no Orlu account was created
     await expect(adminClient.getUserByUsername(keycloakUser.username)).rejects.toThrow();
 });
 
@@ -62,7 +62,7 @@ test('suspended Keycloak user cannot log in via OpenID', {tag: '@openid'}, async
     // * Verify Keycloak keeps the user on its disabled-account page
     await expect(pw.keycloakLoginPage.accountDisabledMessage).toBeVisible();
 
-    // * Verify no Mattermost account was created
+    // * Verify no Orlu account was created
     await expect(adminClient.getUserByUsername(keycloakUser.username)).rejects.toThrow();
 });
 

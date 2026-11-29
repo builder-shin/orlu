@@ -16,11 +16,11 @@ describe('InviteMembers component', () => {
     beforeEach(() => {
         defaultProps = {
             disableEdits: false,
-            browserSiteUrl: 'https://my-org.mattermost.com',
-            formUrl: 'https://my-org.mattermost.com/signup',
+            browserSiteUrl: 'https://my-org.example.com',
+            formUrl: 'https://my-org.example.com/signup',
             teamInviteId: '1234',
             className: 'test-class',
-            configSiteUrl: 'https://my-org.mattermost.com/config',
+            configSiteUrl: 'https://my-org.example.com/config',
             previous: <div>{'Previous step'}</div>,
             next: jest.fn(),
             setEmails: setEmailsFn,
@@ -55,7 +55,7 @@ describe('InviteMembers component', () => {
         const inviteLink = screen.getByTestId('shareLinkInput');
         expect(inviteLink).toHaveAttribute(
             'value',
-            'https://my-org.mattermost.com/config/signup_user_complete/?id=1234',
+            'https://my-org.example.com/config/signup_user_complete/?id=1234',
         );
     });
 

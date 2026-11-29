@@ -9,7 +9,6 @@ import {
     ensureDirectChannel,
     ensureGroupChannel,
     ensureUpgradePlaybooksEnabled,
-    ensureUpgradePluginActive,
     loadUpgradeFromContext,
     mergeUpgradeBaseline,
     persistUpgradeLicenseFromEnv,
@@ -31,7 +30,7 @@ import {
  */
 test.describe.serial('upgrade-from baseline', {tag: ['@upgrade-from']}, () => {
     test.afterAll(async () => {
-        // Snapshot from-image logs before upgrade-swap-to replaces the Mattermost container.
+        // Snapshot from-image logs before upgrade-swap-to replaces the Orlu container.
         await saveUpgradePhaseLogs('from');
     });
 
@@ -147,14 +146,5 @@ test.describe.serial('upgrade-from baseline', {tag: ['@upgrade-from']}, () => {
 
         // # Record playbooks config/runtime state for upgrade-to
         mergeUpgradeBaseline({playbooks});
-    });
-
-    test('demo plugin active', async ({pw, request}) => {
-        const baseline = readUpgradeBaseline();
-        test.skip(!baseline.license?.isLicensed, 'Demo plugin requires an enterprise license');
-
-        // # Install and enable the demo plugin on the from-image
-        const {adminClient} = await loadUpgradeFromContext(pw);
-        await ensureUpgradePluginActive(request, adminClient);
     });
 });

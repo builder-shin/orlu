@@ -188,7 +188,7 @@ test('should show mobile security upsell when not licensed', async ({pw}) => {
     await systemConsolePage.featureDiscovery.toBeVisible();
 
     // * Verify title is correct
-    await systemConsolePage.featureDiscovery.toHaveTitle('Enhance mobile app security with Mattermost Enterprise');
+    await systemConsolePage.featureDiscovery.toHaveTitle('Enhance mobile app security with Orlu Enterprise');
 });
 
 test('should show and enable Intune MAM when Enterprise Advanced licensed and Office365 configured', async ({pw}) => {

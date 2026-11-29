@@ -1,7 +1,7 @@
 # CLAUDE: `platform/client/` (`@orlu/client`)
 
 ## Purpose
-- Implements the Client4 HTTP layer and WebSocket client used by all Mattermost web apps and plugins.
+- Implements the Client4 HTTP layer and WebSocket client used by the orlu web app.
 - Source of truth for API endpoint definitions and low-level networking helpers.
 
 ## Structure
@@ -10,7 +10,7 @@
 - `src/helpers.ts` / `errors.ts` – shared logic for response parsing and error types.
 
 ## Client4 Usage
-Singleton HTTP client for all Mattermost API requests. Methods return `Promise<ClientResponse<T>>`:
+Singleton HTTP client for all orlu API requests. Methods return `Promise<ClientResponse<T>>`:
 
 ```typescript
 interface ClientResponse<T> {

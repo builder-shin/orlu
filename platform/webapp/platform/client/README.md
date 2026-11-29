@@ -1,8 +1,6 @@
-# Mattermost Client
+# orlu Client
 
-[![npm version](https://img.shields.io/npm/v/@mattermost/client?style=flat)](https://www.npmjs.com/package/@mattermost/client)
-
-This package contains the JavaScript/TypeScript client for [Mattermost](https://github.com/mattermost/mattermost). It's used by [the Mattermost web app](https://github.com/mattermost/mattermost/tree/master/webapp/channels) and related projects.
+This package contains the JavaScript/TypeScript client for orlu. It's used by the orlu web app.
 
 ## Installation
 
@@ -28,7 +26,7 @@ To use this client, create an instance of `Client4`, set the server URL, and log
 import {Client4} from '@orlu/client';
 
 const client = new Client4();
-client.setUrl('https://mymattermostserver.example.com');
+client.setUrl('https://orlu.example.com');
 
 client.login('username', 'password').then((user) => {
     // ...
@@ -41,7 +39,7 @@ If you already have a session token or a user access token, you can call `Client
 import {Client4} from '@orlu/client';
 
 const client = new Client4();
-client.setUrl('https://mymattermostserver.example.com');
+client.setUrl('https://orlu.example.com');
 
 client.setToken('accesstoken');
 ```
@@ -70,7 +68,7 @@ To use the WebSocket client, create an instance of `WebSocketClient` and then ca
 import {WebSocketClient} from '@orlu/client';
 
 // If you already have an instance of Client4, you can call its getWebSocketUrl method to get this URL
-const connectionUrl = 'https://mymattermostserver.example.com/api/v4/websocket';
+const connectionUrl = 'https://orlu.example.com/api/v4/websocket';
 
 // In a browser, the token may be passed automatically from a cookie
 const authToken = process.env.TOKEN;
@@ -87,7 +85,7 @@ wsClient.addMessageListener((msg) => {
 
 #### Node.js
 
-Note that `WebSocketClient` expects `globalThis.WebSocket` to be defined as it was originally written for use in the Mattermost web app. If you're using it in a Node.js environment, you should set `globalThis.WebSocket` before instantiating the `WebSocketClient`.
+Note that `WebSocketClient` expects `globalThis.WebSocket` to be defined as it was originally written for use in the orlu web app. If you're using it in a Node.js environment, you should set `globalThis.WebSocket` before instantiating the `WebSocketClient`.
 
 ```js
 import WebSocket from 'ws';
@@ -110,13 +108,3 @@ if (!globalThis.WebSocket) {
 const wsClient = new WebSocketClient();
 ```
 
-## Compilation and Packaging
-
-As a member of Mattermost with write access to our NPM organization, you can build and publish this package by running the following commands:
-
-```bash
-npm run build --workspace=platform/client
-npm publish --workspace=platform/client
-```
-
-Make sure to increment the version number in `package.json` first! You can add `-0`, `-1`, etc for pre-release versions.

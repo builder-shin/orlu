@@ -206,7 +206,7 @@ test.describe('Team Settings Modal - Team Membership as Team Admin', {tag: ['@ab
             const uid = `${suffix}m${idx}`;
             const user = await adminClient.createUser(
                 {
-                    email: `member${uid}@sample.mattermost.com`,
+                    email: `member${uid}@sample.orlu.example.com`,
                     username: `member${uid}`,
                     password: newTestPassword(),
                 } as any,
@@ -344,7 +344,7 @@ test.describe('Team Settings Modal - Team Membership as Team Admin', {tag: ['@ab
         // # A non-qualifying member so the count is non-zero
         const outsider = await adminClient.createUser(
             {
-                email: `outsider${suffix}@sample.mattermost.com`,
+                email: `outsider${suffix}@sample.orlu.example.com`,
                 username: `outsider${suffix}`,
                 password: newTestPassword(),
             } as any,

@@ -91,7 +91,7 @@ describe('Actions.Admin', () => {
             get('/config').
             reply(200, {
                 TeamSettings: {
-                    SiteName: 'Mattermost',
+                    SiteName: 'orlu',
                 },
             });
 
@@ -111,7 +111,7 @@ describe('Actions.Admin', () => {
         const config = state.entities.admin.config;
         expect(config).toBeTruthy();
         expect(config.TeamSettings).toBeTruthy();
-        expect(config.TeamSettings.SiteName === 'Mattermost').toBeTruthy();
+        expect(config.TeamSettings.SiteName === 'orlu').toBeTruthy();
     });
 
     it('patchConfig', async () => {
@@ -119,7 +119,7 @@ describe('Actions.Admin', () => {
             get('/config').
             reply(200, {
                 TeamSettings: {
-                    SiteName: 'Mattermost',
+                    SiteName: 'orlu',
                     TeammateNameDisplay: 'username',
                 },
             });
@@ -710,7 +710,7 @@ describe('Actions.Admin', () => {
             count: 2,
             groups: [
                 {primary_key: 'test1', name: 'test1', orlu_group_id: null, has_syncables: false},
-                {primary_key: 'test2', name: 'test2', orlu_group_id: 'mattermost-id', has_syncables: true},
+                {primary_key: 'test2', name: 'test2', orlu_group_id: 'orlu-id', has_syncables: true},
             ],
         };
 
@@ -787,7 +787,7 @@ describe('Actions.Admin', () => {
             count: 2,
             groups: [
                 {primary_key: 'test1', name: 'test1', orlu_group_id: null, has_syncables: false},
-                {primary_key: 'test2', name: 'test2', orlu_group_id: 'mattermost-id', has_syncables: true},
+                {primary_key: 'test2', name: 'test2', orlu_group_id: 'orlu-id', has_syncables: true},
             ],
         };
 
@@ -801,14 +801,14 @@ describe('Actions.Admin', () => {
 
         nock(Client4.getBaseRoute()).
             post(`/ldap/groups/${key}/link`).
-            reply(200, {display_name: 'test1', id: 'new-mattermost-id'});
+            reply(200, {display_name: 'test1', id: 'new-orlu-id'});
 
         await store.dispatch(Actions.linkLdapGroup(key));
 
         const state = store.getState();
         const groups = state.entities.admin.ldapGroups;
         expect(groups[key]).toBeTruthy();
-        expect(groups[key].orlu_group_id === 'new-mattermost-id').toBeTruthy();
+        expect(groups[key].orlu_group_id === 'new-orlu-id').toBeTruthy();
         expect(groups[key].has_syncables === false).toBeTruthy();
     });
 
@@ -817,7 +817,7 @@ describe('Actions.Admin', () => {
             count: 2,
             groups: [
                 {primary_key: 'test1', name: 'test1', orlu_group_id: null, has_syncables: false},
-                {primary_key: 'test2', name: 'test2', orlu_group_id: 'mattermost-id', has_syncables: true},
+                {primary_key: 'test2', name: 'test2', orlu_group_id: 'orlu-id', has_syncables: true},
             ],
         };
 

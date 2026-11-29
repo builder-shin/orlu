@@ -40,7 +40,7 @@ const mockUseGetServerLimits = require('components/common/hooks/useGetServerLimi
 const mockUseOpenPricingModal = require('components/common/hooks/useOpenPricingModal').default;
 const mockSavePreferences = savePreferences as jest.MockedFunction<typeof savePreferences>;
 
-const email = 'test@mattermost.com';
+const email = 'test@example.com';
 const licenseId = generateId();
 const currentUserId = 'current_user';
 const postHistoryLimit = 10000;

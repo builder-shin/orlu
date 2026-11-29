@@ -111,7 +111,6 @@ export default class EmoticonProvider extends Provider {
     // changes to the cache from expanding the cache with emojis found in existing posts.
     //
     // For now, this behaviour and difference is by design.
-    // See https://mattermost.atlassian.net/browse/MM-17320.
     findAndSuggestEmojis(text: string, partialName: string, resultsCallback: ResultsCallback<EmojiItem>) {
         const recentMatched: EmojiItem[] = [];
         const matched: EmojiItem[] = [];

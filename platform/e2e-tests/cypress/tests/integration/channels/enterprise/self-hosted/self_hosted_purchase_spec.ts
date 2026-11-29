@@ -13,12 +13,9 @@
 // Group: @channels @enterprise @not_cloud @cloud @hosted_customer
 
 // To run this locally, the necessary test setup is:
-// * Ensure on latest mattermost-webapp, mattermost-server, enterprise
+// * Ensure on latest webapp, server, enterprise
 // * Ensure ORLU_SERVICESETTINGS_ENABLEDEVELOPER=false in server shell
-// * Ensure CloudSettings.CWSURL is set to https://portal.test.cloud.mattermost.com
-// * Ensure CloudSettings.CWSAPIURL is set to https://portal.internal.test.cloud.mattermost.com
-// * Change mattermost-server utils/license.go to test public key
-//     * e.g. see (https://github.com/mattermost/mattermost-server/pull/16778/files)
+// * Change server utils/license.go to test public key
 
 import type {UserProfile} from '@orlu/types/users';
 

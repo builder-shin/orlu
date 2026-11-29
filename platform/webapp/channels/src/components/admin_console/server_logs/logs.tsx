@@ -243,7 +243,6 @@ export default class Logs extends React.PureComponent<Props, State> {
                                     />
                                 </Button>
                                 <ExternalLink
-                                    location='download_logs'
                                     className={buttonClassNames({emphasis: 'primary'})}
                                     href={Client4.getUrl() + '/api/v4/logs/download'}
                                 >

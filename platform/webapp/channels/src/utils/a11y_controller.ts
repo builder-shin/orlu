@@ -25,7 +25,6 @@ export default class A11yController {
 
     // The default behaviour is to only show a visible focus if the user is currently
     // in the middle of using the keyboard (i.e. the user is pressing a key on the keyboard).
-    // This behaviour was introduced in https://github.com/mattermost/mattermost-webapp/pull/3922.
     // But we want to be able to manually focus elements with the custom focus event, even if
     // no keys are currently pressed, for components that manually handle focus such as
     // popovers and modals. So we need a distinction between these two actions.
@@ -895,7 +894,6 @@ export default class A11yController {
             // the UP-Key causes the a11y controller to go through the posts. This is unwanted behavior in a textarea, so we
             // decided to leave this fix in for now. If we find the need for a more sustainable fix we can certainly do
             // that, as well, but for now this is sufficient.
-            // @see: https://github.com/mattermost/mattermost-webapp/pull/8882#discussion_r790905592
             if (this.lastInputEventIsKeyDown && this.windowIsFocused && event.target.id !== 'edit_textbox') {
                 this.nextElement(event.target, event.composedPath() || true);
             }

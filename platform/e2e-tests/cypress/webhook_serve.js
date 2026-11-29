@@ -208,7 +208,7 @@ function postSlackCompatibleMessageResponse(req, res) {
 }
 
 /**
- * Mattermost mm_blocks external actions POST the same integration envelope as legacy message buttons.
+ * Orlu mm_blocks external actions POST the same integration envelope as legacy message buttons.
  * @see model.PostActionIntegrationResponse
  */
 function postMmBlocksIntegration(req, res) {
@@ -243,7 +243,7 @@ function postMmBlocksIntegrationUpdate(req, res) {
     });
 }
 
-/** Echoes URL query parameters Mattermost merged onto the integration request (action query + block query). */
+/** Echoes URL query parameters Orlu merged onto the integration request (action query + block query). */
 function postMmBlocksIntegrationEchoQuery(req, res) {
     const entries = Object.keys(req.query || {}).
         sort().
@@ -257,7 +257,7 @@ function postMmBlocksIntegrationEchoQuery(req, res) {
     });
 }
 
-/** Echoes `context.test_marker` from the Mattermost integration POST body for mm_blocks external actions. */
+/** Echoes `context.test_marker` from the Orlu integration POST body for mm_blocks external actions. */
 function postMmBlocksIntegrationEchoContext(req, res) {
     const ctx = (req.body && req.body.context) || {};
     const marker =
@@ -270,7 +270,7 @@ function postMmBlocksIntegrationEchoContext(req, res) {
     });
 }
 
-/** Echoes `context.selected_option` from the Mattermost integration POST for mm_blocks static_select. */
+/** Echoes `context.selected_option` from the Orlu integration POST for mm_blocks static_select. */
 function postMmBlocksIntegrationStaticSelect(req, res) {
     const selected = req.body && req.body.context && req.body.context.selected_option;
     const label = typeof selected === 'string' ? selected : JSON.stringify(selected ?? null);
@@ -598,7 +598,7 @@ function getWebhookResponse(body, {responseType, username, iconUrl}) {
 \`\`\`
 #### Outgoing Webhook Payload
 ${payload}
-#### Webhook override to Mattermost instance
+#### Webhook override to Orlu instance
 - response_type: "${responseType}"
 - type: ""
 - username: "${username}"

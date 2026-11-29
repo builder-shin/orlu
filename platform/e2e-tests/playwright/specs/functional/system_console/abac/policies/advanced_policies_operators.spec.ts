@@ -20,7 +20,6 @@ import {
 /**
  * MM-T5786 (1/5): "is not" (!=) operator — Department != "Sales" with auto-add
  *
- * @reference https://github.com/mattermost/mattermost-test-management/blob/main/data/test-cases/channels/abac-attribute-based-access/abac-system-admin/MM-T5786.md
  */
 test('MM-T5786 Test "is not" (!=) operator in Simple mode', async ({pw}) => {
     test.setTimeout(120000);
@@ -86,7 +85,6 @@ test('MM-T5786 Test "is not" (!=) operator in Simple mode', async ({pw}) => {
 /**
  * MM-T5786 (2/5): "in" operator — Department in ["Engineering", "DevOps"] with auto-add
  *
- * @reference https://github.com/mattermost/mattermost-test-management/blob/main/data/test-cases/channels/abac-attribute-based-access/abac-system-admin/MM-T5786.md
  */
 test('MM-T5786 Test "in" operator in Simple mode', async ({pw}) => {
     test.setTimeout(120000);
@@ -154,7 +152,6 @@ test('MM-T5786 Test "in" operator in Simple mode', async ({pw}) => {
 /**
  * MM-T5786 (3/5): "starts with" operator — Department.startsWith("Eng") with auto-add
  *
- * @reference https://github.com/mattermost/mattermost-test-management/blob/main/data/test-cases/channels/abac-attribute-based-access/abac-system-admin/MM-T5786.md
  */
 test('MM-T5786 Test "starts with" operator in Simple mode', async ({pw}) => {
     test.setTimeout(120000);

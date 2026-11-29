@@ -9,7 +9,7 @@ import {render, screen, userEvent} from 'tests/react_testing_utils';
 import InviteMembersLink from './invite_members_link';
 
 describe('components/preparing-workspace/invite_members_link', () => {
-    const inviteURL = 'https://invite-url.mattermost.com';
+    const inviteURL = 'https://invite-url.example.com';
 
     it('should match snapshot', () => {
         const component = withIntl(<InviteMembersLink inviteURL={inviteURL}/>);

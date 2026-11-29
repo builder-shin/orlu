@@ -241,7 +241,6 @@ const ConfigurationAnnouncementBar = (props: Props) => {
             linkSite: (msg: ReactNode[]) => (
                 <ExternalLink
                     href={props.siteURL}
-                    location='configuration_announcement_bar'
                 >
                     {msg}
                 </ExternalLink>

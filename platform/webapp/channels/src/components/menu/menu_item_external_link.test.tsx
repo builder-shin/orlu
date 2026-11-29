@@ -16,8 +16,7 @@ function renderExternalLinkItem() {
     return renderWithContext(
         <WithTestMenuContext>
             <MenuItemExternalLink
-                href='https://docs.mattermost.com/guides/administration.html'
-                location='test'
+                href='https://docs.example.com/guides/administration.html'
                 labels={<span>{"Administrator's Guide"}</span>}
             />
         </WithTestMenuContext>,
@@ -31,7 +30,7 @@ describe('MenuItemExternalLink', () => {
         const item = screen.getByRole('menuitem', {name: "Administrator's Guide"});
 
         expect(item.tagName).toBe('A');
-        expect(item).toHaveAttribute('href', expect.stringContaining('https://docs.mattermost.com/guides/administration.html'));
+        expect(item).toHaveAttribute('href', expect.stringContaining('https://docs.example.com/guides/administration.html'));
         expect(item).toHaveAttribute('target', '_blank');
         expect(item).toHaveAttribute('rel', 'noopener noreferrer');
     });

@@ -148,7 +148,6 @@ export default class YoutubeVideo extends React.PureComponent<Props, State> {
                 <span className='video-title'>
                     <ExternalLink
                         href={this.props.link}
-                        location='youtube_video'
                     >
                         {videoTitle}
                     </ExternalLink>

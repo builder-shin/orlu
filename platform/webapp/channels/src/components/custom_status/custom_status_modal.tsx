@@ -45,8 +45,7 @@ type Props = {
     onExited: () => void;
 };
 
-// This is the same limit set
-// https://github.com/mattermost/mattermost-server/pull/16835/files#diff-73c61af5954b16f5e3cb5ee786af9eb698f660eff0d65db5556949be5fb6e60bR15
+// This is the same limit set on the server.
 const CUSTOM_STATUS_TEXT_CHARACTER_LIMIT = 100;
 
 type DefaultUserCustomStatus = {

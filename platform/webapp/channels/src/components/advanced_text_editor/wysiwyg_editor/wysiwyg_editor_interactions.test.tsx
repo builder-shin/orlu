@@ -171,12 +171,12 @@ describe('WysiwygEditor interactions', () => {
     test('text typed after a link is not part of the link', () => {
         const {editor} = renderEditor('');
         act(() => {
-            editor.commands.insertContent({type: 'text', text: 'https://mattermost.com', marks: [{type: 'link', attrs: {href: 'https://mattermost.com'}}]});
+            editor.commands.insertContent({type: 'text', text: 'https://example.com', marks: [{type: 'link', attrs: {href: 'https://example.com'}}]});
         });
 
         typeText(editor, ' hello');
 
-        expect(editor.getHTML()).toMatch(/https:\/\/mattermost\.com<\/a> hello<\/p>/);
+        expect(editor.getHTML()).toMatch(/https:\/\/example\.com<\/a> hello<\/p>/);
     });
 
     describe('switching channels', () => {

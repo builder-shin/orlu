@@ -79,7 +79,7 @@ describe('Onboarding', () => {
 
         cy.wait(TIMEOUTS.HALF_SEC);
 
-        // * Check that 'Mattermost: You are almost done' text should be visible when email hasn't been verified yet
+        // * Check that 'Orlu: You are almost done' text should be visible when email hasn't been verified yet
         cy.findByText('You’re almost done!').should('be.visible');
 
         cy.getRecentEmail(user).then((data) => {

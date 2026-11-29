@@ -174,8 +174,6 @@ export default class ManageTimezones extends React.PureComponent<Props, State> {
 
             previousTimezone = timeObject;
 
-            // Some more context on why different 'utc' items are used can be found here.
-            // https://github.com/mattermost/mattermost/pull/29290#issuecomment-2478492626
             return {
                 value: timeObject.utc[index],
                 label: timeObject.text,

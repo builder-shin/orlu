@@ -3,7 +3,7 @@
 
 import {expect, test} from '@orlu/playwright-lib';
 
-const ALLOWED_DOMAINS = 'mattermost.com, test.com';
+const ALLOWED_DOMAINS = 'orlu.example.com, test.com';
 
 /**
  * @objective Verify open-team invite signup is rejected for a disallowed domain.

@@ -7,7 +7,7 @@ import {useLatest} from './useLatest';
 
 /**
  * Returns a debounced version of the callback with a `.cancel()` method.
- * Based on the mattermost-mobile implementation.
+ * Based on the mobile app implementation.
  *
  * The callback is accessed via useLatest ref so the debounced invocation
  * always fires the most recent callback, even if its identity changed.

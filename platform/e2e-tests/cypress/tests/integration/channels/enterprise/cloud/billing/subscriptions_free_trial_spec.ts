@@ -54,7 +54,7 @@ function simulateSubscription() {
         statusCode: 200,
         body: {
             name: 'Test environment ',
-            email: 'test.mattermost.com@mattermost.com',
+            email: 'test.orlu.example.com@orlu.example.com',
             num_employees: 12,
             monthly_subscription_alt_payment_method: '',
             id: 'oip7khhhkpbk7cjkrf7m66qyas',

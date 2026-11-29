@@ -55,7 +55,7 @@ export type AttributeAppliesToItemProps = {
     onManagedChange?: (managed: UserManagedValue) => void;
 
     // The external system this attribute's values are synced from, when there
-    // is one. Undefined for attributes managed in Mattermost or by a plugin.
+    // is one. Undefined for attributes managed in orlu or by a plugin.
     externalSource?: ExternalSource;
 
     // Locks only "Who can set the value" at its stored value and explains why;

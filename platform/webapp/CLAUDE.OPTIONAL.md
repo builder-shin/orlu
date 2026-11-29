@@ -4,7 +4,7 @@ Guidance for Claude Code when working inside `webapp/`.
 
 ## Project Overview
 
-This is the Mattermost web app codebase, a React-based frontend application for the Mattermost collaboration platform. The repository is structured as an npm workspace monorepo with multiple packages, with the main application code in the `channels` package and shared platform code in `platform/*` packages.
+This is the orlu web app codebase, a React-based frontend application for the orlu messenger. The repository is structured as an npm workspace monorepo with multiple packages, with the main application code in the `channels` package and shared platform code in `platform/*` packages.
 
 - **Primary workspace**: `channels/` (UI, Redux, routing).
 - **Shared packages**: `platform/*`.
@@ -38,9 +38,9 @@ This is the Mattermost web app codebase, a React-based frontend application for 
 
 This repository uses npm workspaces:
 
-- **channels** (`channels/`): Main Mattermost web app containing all UI components, Redux logic, and application code
+- **channels** (`channels/`): Main orlu web app containing all UI components, Redux logic, and application code
 - **@orlu/types** (`platform/types/`): TypeScript type definitions
-- **@orlu/client** (`platform/client/`): REST and WebSocket client for the Mattermost API
+- **@orlu/client** (`platform/client/`): REST and WebSocket client for the orlu API
 - **@orlu/components** (`platform/components/`): Shared React components
 - **@orlu/shared** (`platform/shared/`): Cross-product components and utilities used by the web app and plugins (e.g. `WithTooltip`, `Emoji`). Use these where `webapp/AGENTS.md` specifies them.
 - **@orlu/eslint-plugin** (`platform/eslint-plugin/`): Custom ESLint rules

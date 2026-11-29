@@ -60,7 +60,7 @@ const previousSelectedPost = {
 } as Post;
 
 const UserSelectors = require('@orlu/redux/selectors/entities/users');
-UserSelectors.getCurrentUserMentionKeys = jest.fn(() => [{key: '@here'}, {key: '@mattermost'}, {key: '@channel'}, {key: '@all'}]);
+UserSelectors.getCurrentUserMentionKeys = jest.fn(() => [{key: '@here'}, {key: '@orlu'}, {key: '@channel'}, {key: '@all'}]);
 
 // Mock Date.now() to return a constant value.
 const POST_CREATED_TIME = Date.now();
@@ -502,11 +502,11 @@ describe('rhs view actions', () => {
 
             const compareStore = mockStore(initialState);
 
-            compareStore.dispatch(performSearch('@mattermost ', '', true));
+            compareStore.dispatch(performSearch('@orlu ', '', true));
             compareStore.dispatch(batchActions([
                 {
                     type: ActionTypes.UPDATE_RHS_SEARCH_TERMS,
-                    terms: '@mattermost ',
+                    terms: '@orlu ',
                 },
                 {
                     type: ActionTypes.UPDATE_RHS_STATE,
@@ -687,11 +687,11 @@ describe('rhs view actions', () => {
             store.dispatch(openAtPrevious({isMentionSearch: true}));
             const compareStore = mockStore(initialState);
 
-            compareStore.dispatch(performSearch('@mattermost ', '', true));
+            compareStore.dispatch(performSearch('@orlu ', '', true));
             compareStore.dispatch(batchActions([
                 {
                     type: ActionTypes.UPDATE_RHS_SEARCH_TERMS,
-                    terms: '@mattermost ',
+                    terms: '@orlu ',
                 },
                 {
                     type: ActionTypes.UPDATE_RHS_STATE,

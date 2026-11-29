@@ -91,7 +91,7 @@ test(
 );
 
 /**
- * @objective Verify logging out after an OpenID login clears the Mattermost session.
+ * @objective Verify logging out after an OpenID login clears the Orlu session.
  *
  * @precondition
  * A Keycloak realm with the mattermost-openid client, reachable at OpenIdSettings endpoints.

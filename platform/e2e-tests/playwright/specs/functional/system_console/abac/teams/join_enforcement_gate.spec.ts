@@ -96,7 +96,7 @@ test.describe('ABAC - Join enforcement gate (API level)', {tag: ['@abac', '@team
             const uid = `${label}${suffix}`;
             const user = await adminClient.createUser(
                 {
-                    email: `${uid}@sample.mattermost.com`,
+                    email: `${uid}@sample.orlu.example.com`,
                     username: uid,
                     password: newTestPassword(),
                 } as any,
@@ -161,7 +161,7 @@ test.describe('ABAC - Join enforcement gate (API level)', {tag: ['@abac', '@team
         const uid = `mkt2gate${suffix}`;
         const mkt2 = await adminClient.createUser(
             {
-                email: `${uid}@sample.mattermost.com`,
+                email: `${uid}@sample.orlu.example.com`,
                 username: uid,
                 password: newTestPassword(),
             } as any,
@@ -207,7 +207,7 @@ test.describe('ABAC - Join enforcement gate (API level)', {tag: ['@abac', '@team
             const password = newTestPassword();
             const user = await adminClient.createUser(
                 {
-                    email: `${uid}@sample.mattermost.com`,
+                    email: `${uid}@sample.orlu.example.com`,
                     username: uid,
                     password,
                 } as any,

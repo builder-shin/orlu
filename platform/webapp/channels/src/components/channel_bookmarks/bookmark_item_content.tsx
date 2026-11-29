@@ -331,7 +331,6 @@ export const DynamicLink = forwardRef<HTMLAnchorElement, DynamicLinkProps>(({
                 href={prefixed ? href.substring(1) : href}
                 rel='noopener noreferrer'
                 target='_blank'
-                location='channel_bookmarks.item'
                 ref={ref}
                 draggable={false}
             >

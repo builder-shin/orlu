@@ -265,7 +265,7 @@ export async function createTeamAdmin(adminClient: Client4, teamId: string) {
     const password = newTestPassword();
     const user = await adminClient.createUser(
         {
-            email: `teamadmin-${id}@sample.mattermost.com`,
+            email: `teamadmin-${id}@sample.orlu.example.com`,
             username: `teamadmin${id}`,
             password,
         } as any,

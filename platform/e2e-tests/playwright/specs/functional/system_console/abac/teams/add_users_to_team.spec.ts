@@ -66,7 +66,7 @@ test.describe('ABAC - Add members to team (System Console)', {tag: ['@abac', '@t
             const uid = `${suffix}${label}`;
             const user = await adminClient.createUser(
                 {
-                    email: `${uid}@sample.mattermost.com`,
+                    email: `${uid}@sample.orlu.example.com`,
                     username: uid,
                     first_name: dept,
                     last_name: label,
@@ -143,7 +143,7 @@ test.describe('ABAC - Add members to team (System Console)', {tag: ['@abac', '@t
             const uid = `${suffix}${label}`;
             const user = await adminClient.createUser(
                 {
-                    email: `${uid}@sample.mattermost.com`,
+                    email: `${uid}@sample.orlu.example.com`,
                     username: uid,
                     first_name: dept,
                     last_name: label,

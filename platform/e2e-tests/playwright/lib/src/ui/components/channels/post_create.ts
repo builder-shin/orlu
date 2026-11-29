@@ -338,7 +338,7 @@ export default class ChannelsPostCreate {
     }
 
     /**
-     * Simulates pasting HTML (with a plain-text fallback) into the input, exercising Mattermost's
+     * Simulates pasting HTML (with a plain-text fallback) into the input, exercising Orlu's
      * own paste-formatting logic (e.g. an HTML table auto-converting to a markdown table) rather
      * than just typing raw text.
      *

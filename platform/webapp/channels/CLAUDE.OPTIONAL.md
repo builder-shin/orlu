@@ -1,7 +1,7 @@
 # CLAUDE: `webapp/channels/`
 
 ## Purpose
-- Main Mattermost web client workspace; almost every UI or Redux change flows through this package.
+- Main orlu web client workspace; almost every UI or Redux change flows through this package.
 - Runs as an npm workspace – use `--workspace=channels` when installing deps or running scripts.
 - Builds a federated bundle consumed by the server and plugins.
 
@@ -34,7 +34,7 @@ src/
 ## State Management
 - **Redux + Redux Thunk**: Central state management using Redux with thunk middleware for async actions.
 - **Redux Persist**: State persistence using localForage with cross-tab synchronization.
-- **Mattermost Redux**: Core Redux logic (`state.entities.*` for server data).
+- **orlu Redux**: Core Redux logic (`state.entities.*` for server data).
 - **State Views**: `state.views.*` for UI state (modals, sidebars, preferences).
 - **Client4**: Singleton HTTP client for API requests. Should only be used in Redux actions.
 

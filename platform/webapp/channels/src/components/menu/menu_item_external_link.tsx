@@ -10,15 +10,13 @@ import ExternalLink from 'components/external_link';
 import type {Props as MenuItemProps} from './menu_item';
 import {MenuItem} from './menu_item';
 
-type Props = Omit<MenuItemProps, 'onClick' | 'href' | 'location'> & {
+type Props = Omit<MenuItemProps, 'onClick' | 'href'> & {
     href: string;
-    location?: string;
     showOpenInNewIcon?: boolean;
 };
 
 export function MenuItemExternalLink({
     href,
-    location = 'menu_item_external_link',
     showOpenInNewIcon = false,
     trailingElements,
     ...otherProps
@@ -35,7 +33,6 @@ export function MenuItemExternalLink({
             {...otherProps}
             component={ExternalLink}
             href={href}
-            location={location}
             trailingElements={trailingElements ?? openInNewIcon}
         />
     );

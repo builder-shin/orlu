@@ -183,7 +183,7 @@ export default [
             'react-hooks/refs': 0,
             'react-hooks/set-state-in-effect': 0,
 
-            // This rule can be enabled once https://github.com/mattermost/mattermost/pull/36575 is merged because it
+            // This rule can be enabled once getChannelIconComponent and getArchiveIconComponent are fixed. It
             // should be done by converting getChannelIconComponent and getArchiveIconComponent to proper components
             // instead of functions that return component constructors.
             'react-hooks/static-components': 0,

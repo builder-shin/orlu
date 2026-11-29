@@ -43,7 +43,6 @@ exports[`components/admin_console/group_settings/GroupSettings should match snap
                 Connect AD/LDAP and create groups in orlu. To get started, configure group attributes on the 
                 <a
                   href="http://localhost:8065/admin_console/authentication/ldap"
-                  location="group_settings.ldap_groups"
                   rel="noopener noreferrer"
                   target="_blank"
                 >

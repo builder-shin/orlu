@@ -37,7 +37,6 @@ const Footer = () => {
                     key='footer-link-about'
                     className='footer-link'
                     href={AboutLink}
-                    location='footer'
                 >
                     {formatMessage({id: 'web.footer.about', defaultMessage: 'About'})}
                 </ExternalLink>
@@ -47,7 +46,6 @@ const Footer = () => {
                     key='footer-link-privacy'
                     className='footer-link'
                     href={PrivacyPolicyLink}
-                    location='footer'
                 >
                     {formatMessage({id: 'web.footer.privacy', defaultMessage: 'Privacy Policy'})}
                 </ExternalLink>
@@ -57,7 +55,6 @@ const Footer = () => {
                     key='footer-link-terms'
                     className='footer-link'
                     href={TermsOfServiceLink}
-                    location='footer'
                 >
                     {formatMessage({id: 'web.footer.terms', defaultMessage: 'Terms'})}
                 </ExternalLink>
@@ -67,7 +64,6 @@ const Footer = () => {
                     key='footer-link-help'
                     className='footer-link'
                     href={HelpLink}
-                    location='footer'
                 >
                     {formatMessage({id: 'web.footer.help', defaultMessage: 'Help'})}
                 </ExternalLink>

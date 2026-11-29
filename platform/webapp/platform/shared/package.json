@@ -1,11 +1,7 @@
 {
   "name": "@orlu/shared",
   "version": "12.1.0",
-  "description": "Shared components and utilities for use by the Mattermost web app and its plugins",
-  "keywords": [
-    "mattermost"
-  ],
-  "homepage": "https://github.com/mattermost/mattermost/tree/master/webapp/platform/shared#readme",
+  "description": "Shared components and utilities for use by the orlu web app",
   "license": "MIT",
   "files": [
     "build/webpack-web-app-externals.cjs",
@@ -48,8 +44,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mattermost/mattermost.git",
-    "directory": "webapp/platform/shared"
+    "url": "git+https://github.com/builder-shin/orlu.git",
+    "directory": "platform/webapp/platform/shared"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",

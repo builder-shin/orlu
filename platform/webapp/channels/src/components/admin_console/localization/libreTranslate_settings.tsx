@@ -70,7 +70,6 @@ export default function LibreTranslateSettings(props: SystemConsoleCustomSetting
                         values={{
                             link: (msg: React.ReactNode) => (
                                 <ExternalLink
-                                    location='admin_console'
                                     href='https://docs.libretranslate.com/guides/manage_api_keys/'
                                 >
                                     {msg}

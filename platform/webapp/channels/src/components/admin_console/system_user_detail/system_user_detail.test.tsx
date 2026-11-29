@@ -727,7 +727,7 @@ describe('SystemUserDetail', () => {
 
         test('should show owner management indicator for owner-managed CPA field', async () => {
             const cpaField = buildCPAField({
-                owners: [{id: 'com.mattermost.scim', type: 'plugin', scopes: ['entra']}],
+                owners: [{id: 'com.example.scim', type: 'plugin', scopes: ['entra']}],
             });
             const props = {
                 ...defaultProps,
@@ -739,7 +739,7 @@ describe('SystemUserDetail', () => {
 
             await waitForLoadingToFinish();
 
-            expect(screen.getByTestId('user-detail-cpa-field__owner-department-com.mattermost.scim')).toHaveTextContent('com.mattermost.scim: entra');
+            expect(screen.getByTestId('user-detail-cpa-field__owner-department-com.example.scim')).toHaveTextContent('com.example.scim: entra');
             expect(screen.getByText('Synced with:')).toBeInTheDocument();
 
             const input = screen.getByTestId('user-detail-custom-attribute-label-cpa-1').querySelector('input');

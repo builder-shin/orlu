@@ -72,7 +72,6 @@ exports[`components/admin_console/server_logs/Logs should display the logs corre
             <a
               class="btn btn-primary"
               href="/api/v4/logs/download"
-              location="download_logs"
               rel="noopener noreferrer"
               target="_blank"
             >

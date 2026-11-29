@@ -36,7 +36,7 @@ test(
         await ensureSenderProfileLoaded(senderClient, channelsPage, townSquare.id, pw, page);
 
         const message =
-            "*I'm* [hungry](http://example.com) :taco: ![Orlu](https://mattermost.com/wp-content/uploads/2022/02/logoHorizontal.png)";
+            "*I'm* [hungry](http://example.com) :taco: ![Orlu](https://example.com/logo.png)";
 
         // # Post a message containing an apostrophe, markdown, emoji text, a link, and an image
         await senderClient.createPost({channel_id: channel.id, message});

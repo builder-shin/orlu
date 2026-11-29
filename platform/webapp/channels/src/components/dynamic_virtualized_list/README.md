@@ -2,7 +2,7 @@
 
 A virtualized list that supports **dynamically-sized, unmeasured items** — rows whose
 heights are not known ahead of time and are measured as they render. It is the rendering
-engine behind Mattermost's long, variable-height message lists.
+engine behind orlu's long, variable-height message lists.
 
 ## Origin
 

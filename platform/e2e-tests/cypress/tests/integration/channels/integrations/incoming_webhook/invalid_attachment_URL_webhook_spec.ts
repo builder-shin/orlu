@@ -49,7 +49,7 @@ describe('Integrations/Incoming Webhook', () => {
                 pretext: 'Testing viewing attachments with invalid URL does not cause the application to crash.',
                 image_url: 'https://example.com',
             }],
-            icon_url: 'http://www.mattermost.org/wp-content/uploads/2016/04/icon_WS.png',
+            icon_url: 'https://example.com/icon.png',
         };
         cy.postIncomingWebhook({url: incomingWebhook.url, data: payload, waitFor: 'attachment-pretext'});
 

@@ -113,7 +113,7 @@ test.describe('Team Members Modal - Membership Policy Banner', {tag: ['@abac', '
         // # Regular user (non-admin) — verifies the banner appears for ordinary members too
         const regularUser = await adminClient.createUser(
             {
-                email: `regular${suffix}@sample.mattermost.com`,
+                email: `regular${suffix}@sample.orlu.example.com`,
                 username: `regular${suffix}`,
                 password: newTestPassword(),
             } as any,

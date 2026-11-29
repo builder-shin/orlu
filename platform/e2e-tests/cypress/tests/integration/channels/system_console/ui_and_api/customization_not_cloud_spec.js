@@ -38,7 +38,7 @@ describe('Customization', () => {
         cy.findByTestId('SupportSettings.ReportAProblemLinkhelp-text').find('span').should('be.visible').and('have.text', 'Enter the URL that users will be directed to when they choose "Report a Problem".');
 
         // # Enter a problem link
-        const reportAProblemLink = 'https://mattermost.com/pl/report-a-bug';
+        const reportAProblemLink = 'https://example.com/pl/report-a-bug';
         cy.findByTestId('SupportSettings.ReportAProblemLinkinput').clear().type(reportAProblemLink);
 
         // # Save setting
@@ -129,11 +129,11 @@ describe('Customization', () => {
         });
     });
 
-    it('MM-T1215 - Can change Mattermost Apps Download Page Link setting', () => {
-        // * Verify Mattermost Apps Download Page Link's setting name is visible and matches the text
+    it('MM-T1215 - Can change Orlu Apps Download Page Link setting', () => {
+        // * Verify Orlu Apps Download Page Link's setting name is visible and matches the text
         cy.findByTestId('NativeAppSettings.AppDownloadLinklabel').scrollIntoView().should('be.visible').and('have.text', 'orlu Apps Download Page Link:');
 
-        // * Verify the Mattermost Apps Download Page Link input box has default value. The default value depends on the setup before running the test.
+        // * Verify the Orlu Apps Download Page Link input box has default value. The default value depends on the setup before running the test.
         cy.findByTestId('NativeAppSettings.AppDownloadLinkinput').should('have.value', origConfig.NativeAppSettings.AppDownloadLink);
 
         // * Verify the site name's help text is visible and matches the text
@@ -178,7 +178,7 @@ describe('Customization', () => {
     });
 
     it('MM-T1213 Can change About Link setting', () => {
-        const newAboutLink = 'https://mattermost.com/';
+        const newAboutLink = 'https://example.com/';
 
         // * Verify that setting is visible and has the correct label text
         cy.findByTestId('SupportSettings.AboutLinklabel').scrollIntoView().should('be.visible').and('have.text', 'About Link:');
