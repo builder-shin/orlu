@@ -3,7 +3,7 @@
 
 import {v4 as uuid} from 'uuid';
 
-import type {PopoutViewProps} from '@mattermost/desktop-api';
+import type {PopoutViewProps} from '@orlu/desktop-api';
 
 import type {OrluServer} from 'common/servers/OrluServer';
 import ServerManager from 'common/servers/serverManager';

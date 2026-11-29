@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import {CheckCircleIcon, CloseCircleIcon} from '@mattermost/compass-icons/components';
+import {CheckCircleIcon, CloseCircleIcon} from '@orlu/compass-icons/components';
 
 import {getIconClassName, isImageFile} from 'renderer/utils';
 

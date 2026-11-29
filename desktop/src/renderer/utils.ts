@@ -4,7 +4,7 @@
 import prettyBytes from 'pretty-bytes';
 import type {IntlShape} from 'react-intl';
 
-import type {Theme} from '@mattermost/desktop-api';
+import type {Theme} from '@orlu/desktop-api';
 
 import type {DownloadedItem} from 'types/downloads';
 

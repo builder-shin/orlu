@@ -5,7 +5,7 @@ import type {IpcMainEvent, IpcMainInvokeEvent, WebContentsView} from 'electron';
 import {ipcMain} from 'electron';
 import Joi from 'joi';
 
-import type {PopoutViewProps} from '@mattermost/desktop-api';
+import type {PopoutViewProps} from '@orlu/desktop-api';
 
 import MainWindow from 'app/mainWindow/mainWindow';
 import MenuManager from 'app/menus';

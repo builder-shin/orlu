@@ -1,0 +1,14 @@
+{
+  "name": "@orlu/compass-icons",
+  "version": "0.1.45",
+  "private": false,
+  "description": "",
+  "keywords": [
+    "mattermost",
+    "compass",
+    "icons"
+  ],
+  "author": "Mattermost",
+  "license": "MIT",
+  "main": "css/compass-icons.css"
+}

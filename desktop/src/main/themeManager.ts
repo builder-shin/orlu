@@ -4,7 +4,7 @@
 import type {IpcMainEvent, IpcMainInvokeEvent, WebContents} from 'electron';
 import {ipcMain, nativeTheme} from 'electron';
 
-import type {Theme} from '@mattermost/desktop-api';
+import type {Theme} from '@orlu/desktop-api';
 
 import {
     DARK_MODE_CHANGE,

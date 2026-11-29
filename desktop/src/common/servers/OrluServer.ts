@@ -3,7 +3,7 @@
 
 import {v4 as uuid} from 'uuid';
 
-import type {Theme} from '@mattermost/desktop-api';
+import type {Theme} from '@orlu/desktop-api';
 
 import {parseURL} from 'common/utils/url';
 

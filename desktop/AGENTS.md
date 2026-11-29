@@ -23,7 +23,7 @@ Repository: https://github.com/mattermost/desktop
 ### Directory structure
 
 ```
-api-types/          # @mattermost/desktop-api types package (DesktopAPI interface)
+api-types/          # @orlu/desktop-api types package (DesktopAPI interface)
 i18n/               # Localization language files
 src/
 ├── main/           # Electron integrations: OS-level functionality, app lifecycle
@@ -156,7 +156,7 @@ Some legacy files have a three-line header crediting the original author. Do not
 
 ### Imports
 
-Always use ES module `import`/`export`, never `require()`. Import order is enforced by ESLint: builtins → external → `@mattermost/*` → internal aliases (`app`, `common`, `main`, `renderer`) → `types` → siblings/parent/index. Groups separated by blank lines, alphabetized within groups.
+Always use ES module `import`/`export`, never `require()`. Import order is enforced by ESLint: builtins → external → `@orlu/*` → internal aliases (`app`, `common`, `main`, `renderer`) → `types` → siblings/parent/index. Groups separated by blank lines, alphabetized within groups.
 
 ### Singletons
 
