@@ -3,10 +3,10 @@
 
 import {combineReducers} from 'redux';
 
-import type {GroupChannel, GroupSyncablesState, GroupTeam, Group, GroupMember} from '@mattermost/types/groups';
+import type {GroupChannel, GroupSyncablesState, GroupTeam, Group, GroupMember} from '@orlu/types/groups';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {GroupTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {GroupTypes} from '@orlu/redux/action_types';
 
 function syncables(state: Record<string, GroupSyncablesState> = {}, action: MMReduxAction) {
     switch (action.type) {

@@ -3,11 +3,11 @@
 
 import {combineReducers} from 'redux';
 
-import type {PropertyField, PropertyFieldsState, PropertyGroupsState, PropertyValuesState} from '@mattermost/types/properties';
+import type {PropertyField, PropertyFieldsState, PropertyGroupsState, PropertyValuesState} from '@orlu/types/properties';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {PropertyTypes, UserTypes} from 'mattermost-redux/action_types';
-import {isPSAv1PropertyField} from 'mattermost-redux/utils/property_utils';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {PropertyTypes, UserTypes} from '@orlu/redux/action_types';
+import {isPSAv1PropertyField} from '@orlu/redux/utils/property_utils';
 
 const initialFieldsState: PropertyFieldsState = {
     byObjectType: {},

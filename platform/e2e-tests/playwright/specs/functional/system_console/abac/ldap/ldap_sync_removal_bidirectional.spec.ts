@@ -9,7 +9,7 @@ import {
     verifyUserInChannel,
     updateUserAttributes,
     createUserWithAttributes,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 import {
     ensureUserAttributes,

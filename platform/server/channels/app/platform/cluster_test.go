@@ -8,8 +8,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func TestIsLeader(t *testing.T) {

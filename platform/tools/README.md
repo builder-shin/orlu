@@ -12,7 +12,7 @@ This directory aims to provide a set of tools that simplify and enhance various 
 
 ### mmgotool
 
-To install `mmgotool`, simply run the following command: `go install github.com/mattermost/mattermost/tools/mmgotool`
+To install `mmgotool`, simply run the following command: `go install github.com/builder-shin/orlu/platform/tools/mmgotool`
 
 Make sure you have the necessary prerequisites such as [Go](https://go.dev/) compiler.
 

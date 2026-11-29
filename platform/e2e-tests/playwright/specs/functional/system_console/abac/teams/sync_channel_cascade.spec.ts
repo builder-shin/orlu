@@ -21,7 +21,7 @@
  * @reference MM-69100
  */
 
-import {ChannelsPage, expect, newTestPassword, test, verifyUserInChannel} from '@mattermost/playwright-lib';
+import {ChannelsPage, expect, newTestPassword, test, verifyUserInChannel} from '@orlu/playwright-lib';
 
 import {
     createPrivateChannel,

@@ -5,15 +5,15 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {Group} from '@mattermost/types/groups';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Group} from '@orlu/types/groups';
+import type {UserProfile} from '@orlu/types/users';
 
-import {getProfilesInGroup as getUsersInGroup} from 'mattermost-redux/actions/users';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getTeammateNameDisplaySetting} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentRelativeTeamUrl} from 'mattermost-redux/selectors/entities/teams';
-import {getProfilesInGroupWithoutSorting, searchProfilesInGroupWithoutSorting} from 'mattermost-redux/selectors/entities/users';
-import {displayUsername} from 'mattermost-redux/utils/user_utils';
+import {getProfilesInGroup as getUsersInGroup} from '@orlu/redux/actions/users';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getTeammateNameDisplaySetting} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentRelativeTeamUrl} from '@orlu/redux/selectors/entities/teams';
+import {getProfilesInGroupWithoutSorting, searchProfilesInGroupWithoutSorting} from '@orlu/redux/selectors/entities/users';
+import {displayUsername} from '@orlu/redux/utils/user_utils';
 
 import {openDirectChannelToUserId} from 'actions/channel_actions';
 import {closeRightHandSide} from 'actions/views/rhs';

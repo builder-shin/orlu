@@ -4,11 +4,11 @@
 import React from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 
-import type {AnalyticsRow, AnalyticsState} from '@mattermost/types/admin';
-import type {ClientConfig, ClientLicense} from '@mattermost/types/config';
-import type {ServerLimits} from '@mattermost/types/limits';
+import type {AnalyticsRow, AnalyticsState} from '@orlu/types/admin';
+import type {ClientConfig, ClientLicense} from '@orlu/types/config';
+import type {ServerLimits} from '@orlu/types/limits';
 
-import {getFormattedFileSize} from 'mattermost-redux/utils/file_utils';
+import {getFormattedFileSize} from '@orlu/redux/utils/file_utils';
 
 import * as AdminActions from 'actions/admin_actions';
 

@@ -1,5 +1,5 @@
 {
-  "name": "@mattermost/playwright-lib",
+  "name": "@orlu/playwright-lib",
   "version": "12.0.0",
   "description": "A comprehensive end-to-end testing library for Mattermost web, desktop and plugin applications using Playwright",
   "repository": {
@@ -46,8 +46,8 @@
     "@axe-core/playwright": "4.13.0",
     "@azure/storage-blob": "12.33.0",
     "@expo/devcert": "1.2.1",
-    "@mattermost/client": "file:../../../webapp/platform/client",
-    "@mattermost/types": "file:../../../webapp/platform/types",
+    "@orlu/client": "file:../../../webapp/platform/client",
+    "@orlu/types": "file:../../../webapp/platform/types",
     "@percy/cli": "1.32.6",
     "@percy/playwright": "1.1.2",
     "@testcontainers/postgresql": "12.1.0",

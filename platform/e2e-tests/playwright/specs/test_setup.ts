@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {isUpgradePathProjectSelected, test as setup} from '@mattermost/playwright-lib';
+import {isUpgradePathProjectSelected, test as setup} from '@orlu/playwright-lib';
 
 setup('ensure plugins are loaded', async ({pw}) => {
     // Ensure all products as plugin are installed and active.

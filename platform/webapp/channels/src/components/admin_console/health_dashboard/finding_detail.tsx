@@ -11,8 +11,8 @@ import {
     ChevronRightIcon,
     CogOutlineIcon,
     OpenInNewIcon,
-} from '@mattermost/compass-icons/components';
-import type {HealthFinding} from '@mattermost/types/health';
+} from '@orlu/compass-icons/components';
+import type {HealthFinding} from '@orlu/types/health';
 
 import ExternalLink from 'components/external_link';
 

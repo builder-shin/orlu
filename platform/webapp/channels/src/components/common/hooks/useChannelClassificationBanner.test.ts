@@ -3,10 +3,10 @@
 
 import * as ReactRedux from 'react-redux';
 
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
 
-import {Client4} from 'mattermost-redux/client';
-import {ACCESS_CONTROL_PROPERTY_GROUP} from 'mattermost-redux/constants/properties';
+import {Client4} from '@orlu/redux/client';
+import {ACCESS_CONTROL_PROPERTY_GROUP} from '@orlu/redux/constants/properties';
 
 import {
     CLASSIFICATIONS_CHANNEL_FIELD_NAME,

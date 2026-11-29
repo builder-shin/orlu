@@ -3,10 +3,10 @@
 
 import nock from 'nock';
 
-import type {SearchParameter} from '@mattermost/types/search';
+import type {SearchParameter} from '@orlu/types/search';
 
-import * as Actions from 'mattermost-redux/actions/search';
-import {Client4} from 'mattermost-redux/client';
+import * as Actions from '@orlu/redux/actions/search';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

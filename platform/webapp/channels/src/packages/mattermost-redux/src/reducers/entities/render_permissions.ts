@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {RenderPermissionsState, RenderPermissionEntry} from '@mattermost/types/render_permissions';
+import type {RenderPermissionsState, RenderPermissionEntry} from '@orlu/types/render_permissions';
 
-import {RenderPermissionTypes, UserTypes} from 'mattermost-redux/action_types';
-import type {MMReduxAction} from 'mattermost-redux/action_types';
+import {RenderPermissionTypes, UserTypes} from '@orlu/redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
 
 // Matches the server's AccessControlPolicyTypeChannel.
 const CHANNEL_RESOURCE_TYPE = 'channel';

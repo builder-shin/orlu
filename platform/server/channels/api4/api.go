@@ -6,13 +6,13 @@ package api4
 import (
 	"net/http"
 
+	_ "github.com/builder-shin/orlu/platform/server/public/third_party/go-i18n/i18n"
 	"github.com/gorilla/mux"
-	_ "github.com/mattermost/go-i18n/i18n"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/channels/manualtesting"
-	"github.com/mattermost/mattermost/server/v8/channels/web"
+	"github.com/builder-shin/orlu/platform/server/channels/app"
+	"github.com/builder-shin/orlu/platform/server/channels/manualtesting"
+	"github.com/builder-shin/orlu/platform/server/channels/web"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 type Routes struct {

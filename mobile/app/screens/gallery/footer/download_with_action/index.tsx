@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import RNUtils from '@mattermost/rnutils';
+import RNUtils from '@orlu/rnutils';
 import {CameraRoll} from '@react-native-camera-roll/camera-roll';
 import {viewDocument} from '@react-native-documents/viewer';
 import {applicationName} from 'expo-application';
@@ -30,7 +30,7 @@ import {logDebug} from '@utils/log';
 import {previewPdf} from '@utils/navigation';
 import {typography} from '@utils/typography';
 
-import type {ClientResponse, ProgressPromise} from '@mattermost/react-native-network-client';
+import type {ClientResponse, ProgressPromise} from '@orlu/react-native-network-client';
 import type {GalleryAction, GalleryItemType} from '@typings/screens/gallery';
 
 type Props = {

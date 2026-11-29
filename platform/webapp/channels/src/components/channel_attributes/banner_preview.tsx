@@ -4,8 +4,8 @@
 import React, {useMemo} from 'react';
 import {useIntl} from 'react-intl';
 
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
-import {getContrastingSimpleColor} from 'mattermost-redux/utils/theme_utils';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
+import {getContrastingSimpleColor} from '@orlu/redux/utils/theme_utils';
 
 import Markdown from 'components/markdown';
 import SectionNotice from 'components/section_notice';

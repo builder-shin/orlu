@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import TurboLogger from '@mattermost/react-native-turbo-log';
-import RNUtils from '@mattermost/rnutils';
+import TurboLogger from '@orlu/react-native-turbo-log';
+import RNUtils from '@orlu/rnutils';
 import {File} from 'expo-file-system';
 import React, {useMemo, useRef} from 'react';
 import {useIntl} from 'react-intl';

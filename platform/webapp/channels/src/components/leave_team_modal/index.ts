@@ -5,10 +5,10 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {removeUserFromTeam as leaveTeam} from 'mattermost-redux/actions/teams';
-import {getMyChannels} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId, getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {removeUserFromTeam as leaveTeam} from '@orlu/redux/actions/teams';
+import {getMyChannels} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId, getCurrentUser} from '@orlu/redux/selectors/entities/users';
 
 import {toggleSideBarRightMenuAction} from 'actions/global_actions';
 

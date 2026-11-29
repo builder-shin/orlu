@@ -5,24 +5,24 @@ import debounce from 'lodash/debounce';
 import type {AnyAction} from 'redux';
 import {batchActions} from 'redux-batched-actions';
 
-import type {Post} from '@mattermost/types/posts';
+import type {Post} from '@orlu/types/posts';
 
-import {SearchTypes} from 'mattermost-redux/action_types';
-import {getChannel} from 'mattermost-redux/actions/channels';
-import {getPostsByIds, getPost as fetchPost} from 'mattermost-redux/actions/posts';
+import {SearchTypes} from '@orlu/redux/action_types';
+import {getChannel} from '@orlu/redux/actions/channels';
+import {getPostsByIds, getPost as fetchPost} from '@orlu/redux/actions/posts';
 import {
     clearSearch,
     getFlaggedPosts,
     getPinnedPosts,
     searchPostsWithParams,
     searchFilesWithParams,
-} from 'mattermost-redux/actions/search';
-import {getCurrentChannelId, getCurrentChannelNameForSearchShortcut, getChannel as getChannelSelector} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getLatestInteractablePostId, getPost} from 'mattermost-redux/selectors/entities/posts';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentTimezone} from 'mattermost-redux/selectors/entities/timezone';
-import {getCurrentUserMentionKeys} from 'mattermost-redux/selectors/entities/users';
+} from '@orlu/redux/actions/search';
+import {getCurrentChannelId, getCurrentChannelNameForSearchShortcut, getChannel as getChannelSelector} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getLatestInteractablePostId, getPost} from '@orlu/redux/selectors/entities/posts';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentTimezone} from '@orlu/redux/selectors/entities/timezone';
+import {getCurrentUserMentionKeys} from '@orlu/redux/selectors/entities/users';
 
 import {
     getSearchType,

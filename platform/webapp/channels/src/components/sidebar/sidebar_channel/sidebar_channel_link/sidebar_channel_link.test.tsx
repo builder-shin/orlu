@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
-import type {ChannelType} from '@mattermost/types/channels';
+import {isDesktopApp} from '@orlu/shared/utils/user_agent';
+import type {ChannelType} from '@orlu/types/channels';
 
 import SidebarChannelLink from 'components/sidebar/sidebar_channel/sidebar_channel_link/sidebar_channel_link';
 
@@ -12,7 +12,7 @@ import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 
 const isDesktopAppMock = jest.mocked(isDesktopApp);
-jest.mock('@mattermost/shared/utils/user_agent', () => ({
+jest.mock('@orlu/shared/utils/user_agent', () => ({
     isDesktopApp: jest.fn(),
 }));
 

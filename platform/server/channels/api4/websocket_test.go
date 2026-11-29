@@ -16,9 +16,9 @@ import (
 	"github.com/gorilla/websocket"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 func TestWebSocketTrailingSlash(t *testing.T) {

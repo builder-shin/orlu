@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {UserAccessToken, UserProfile} from '@mattermost/types/users';
+import type {UserAccessToken, UserProfile} from '@orlu/types/users';
 import authenticator from 'authenticator';
 
 import {getRandomId, newTestPassword} from '../../utils';

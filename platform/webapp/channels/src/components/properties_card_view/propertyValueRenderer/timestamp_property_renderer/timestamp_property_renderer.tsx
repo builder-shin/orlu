@@ -3,7 +3,7 @@
 
 import React, {type ComponentProps} from 'react';
 
-import type {PropertyValue} from '@mattermost/types/properties';
+import type {PropertyValue} from '@orlu/types/properties';
 
 import Timestamp from 'components/timestamp';
 

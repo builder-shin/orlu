@@ -28,7 +28,7 @@ jest.mock('components/learn_more_trial_modal/start_trial_btn', () => (props: {on
     <button onClick={props.onClick}>{'Try free for 30 days'}</button>
 ));
 
-jest.mock('@mattermost/components', () => ({
+jest.mock('@orlu/components', () => ({
     GenericModal: ({children, modalHeaderText}: {children: React.ReactNode; modalHeaderText?: string}) => (
         <div>
             <h1>{modalHeaderText}</h1>

@@ -3,12 +3,12 @@
 
 import type {AnyAction} from 'redux';
 
-import type {Team} from '@mattermost/types/teams';
-import type {ThreadsState, UserThread, UserThreadWithPost} from '@mattermost/types/threads';
-import type {IDMappedObjects, RelationOneToMany} from '@mattermost/types/utilities';
+import type {Team} from '@orlu/types/teams';
+import type {ThreadsState, UserThread, UserThreadWithPost} from '@orlu/types/threads';
+import type {IDMappedObjects, RelationOneToMany} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {ChannelTypes, PostTypes, TeamTypes, ThreadTypes, UserTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {ChannelTypes, PostTypes, TeamTypes, ThreadTypes, UserTypes} from '@orlu/redux/action_types';
 
 import type {ExtraData} from './types';
 

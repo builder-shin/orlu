@@ -7,8 +7,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/healthcheck"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

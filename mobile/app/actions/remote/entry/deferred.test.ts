@@ -3,7 +3,7 @@
 
 /* eslint-disable max-lines */
 
-import RNUtils from '@mattermost/rnutils';
+import RNUtils from '@orlu/rnutils';
 import {act} from '@testing-library/react-native';
 
 import {fetchMyChannelsForTeam, fetchMissingDirectChannelsInfo, type MyChannelsRequest} from '@actions/remote/channel';

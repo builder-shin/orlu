@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ScheduledPost} from '@mattermost/types/schedule_post';
+import type {ScheduledPost} from '@orlu/types/schedule_post';
 
-import {ScheduledPostTypes} from 'mattermost-redux/action_types';
-import {logError} from 'mattermost-redux/actions/errors';
-import {forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import {Client4} from 'mattermost-redux/client';
-import {getScheduledPostTeamId} from 'mattermost-redux/selectors/entities/scheduled_posts';
-import type {DispatchFunc, GetStateFunc} from 'mattermost-redux/types/actions';
+import {ScheduledPostTypes} from '@orlu/redux/action_types';
+import {logError} from '@orlu/redux/actions/errors';
+import {forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import {Client4} from '@orlu/redux/client';
+import {getScheduledPostTeamId} from '@orlu/redux/selectors/entities/scheduled_posts';
+import type {DispatchFunc, GetStateFunc} from '@orlu/redux/types/actions';
 
 export function createSchedulePost(schedulePost: ScheduledPost, teamId: string, connectionId: string) {
     return async (dispatch: DispatchFunc) => {

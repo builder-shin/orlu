@@ -4,14 +4,14 @@
 package elasticsearch
 
 import (
-	"github.com/mattermost/mattermost/server/v8/enterprise/elasticsearch/elasticsearch"
-	"github.com/mattermost/mattermost/server/v8/enterprise/elasticsearch/opensearch"
+	"github.com/builder-shin/orlu/platform/server/enterprise/elasticsearch/elasticsearch"
+	"github.com/builder-shin/orlu/platform/server/enterprise/elasticsearch/opensearch"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
-	ejobs "github.com/mattermost/mattermost/server/v8/einterfaces/jobs"
-	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine"
+	"github.com/builder-shin/orlu/platform/server/channels/app"
+	"github.com/builder-shin/orlu/platform/server/channels/app/platform"
+	ejobs "github.com/builder-shin/orlu/platform/server/einterfaces/jobs"
+	"github.com/builder-shin/orlu/platform/server/platform/services/searchengine"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func init() {

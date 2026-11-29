@@ -6,10 +6,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import type {Client4} from '@mattermost/client';
-import type {Channel} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Client4} from '@orlu/client';
+import type {Channel} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
+import type {UserProfile} from '@orlu/types/users';
 import type {APIRequestContext} from '@playwright/test';
 
 import {
@@ -22,7 +22,7 @@ import {
     listMinioObjectKeys,
     playbooksPluginId,
     testConfig,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 const BASELINE_PATH = path.resolve(process.cwd(), '.upgrade_baseline.json');
 

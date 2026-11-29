@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Theme, ThemeKey} from 'mattermost-redux/selectors/entities/preferences';
+import type {Theme, ThemeKey} from '@orlu/redux/selectors/entities/preferences';
 
 const Preferences = {
     CATEGORY_CHANNEL_OPEN_TIME: 'channel_open_time',

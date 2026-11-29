@@ -4,7 +4,7 @@
 import path from 'node:path';
 
 // Resolved relative to this module's own location (not the caller's cwd or the monorepo), so it
-// keeps working once `@mattermost/playwright-lib` is installed as an npm package with no access
+// keeps working once `@orlu/playwright-lib` is installed as an npm package with no access
 // to the rest of the repo. `preserveModules` keeps `containers/assets` alongside this file's
 // compiled output in `dist`, same as `src`.
 //

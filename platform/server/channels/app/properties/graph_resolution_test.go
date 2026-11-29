@@ -8,7 +8,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // graphFixture is a graph field whose options a test refers to by name.

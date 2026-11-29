@@ -1,25 +1,25 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {isDesktopApp, isMobile} from '@mattermost/shared/utils/user_agent';
-import type {Channel, ChannelMembership} from '@mattermost/types/channels';
-import {isMessageAttachmentArray} from '@mattermost/types/message_attachments';
-import type {Post} from '@mattermost/types/posts';
-import type {UserProfile} from '@mattermost/types/users';
+import {isDesktopApp, isMobile} from '@orlu/shared/utils/user_agent';
+import type {Channel, ChannelMembership} from '@orlu/types/channels';
+import {isMessageAttachmentArray} from '@orlu/types/message_attachments';
+import type {Post} from '@orlu/types/posts';
+import type {UserProfile} from '@orlu/types/users';
 
-import {logError} from 'mattermost-redux/actions/errors';
-import {Client4} from 'mattermost-redux/client';
-import {getCurrentChannel, getMyChannelMember, makeGetChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {logError} from '@orlu/redux/actions/errors';
+import {Client4} from '@orlu/redux/client';
+import {getCurrentChannel, getMyChannelMember, makeGetChannel} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 import {
     getTeammateNameDisplaySetting,
     isCollapsedThreadsEnabled,
-} from 'mattermost-redux/selectors/entities/preferences';
-import {getAllUserMentionKeys} from 'mattermost-redux/selectors/entities/search';
-import {getCurrentUserId, getCurrentUser, getStatusForUserId, getUser} from 'mattermost-redux/selectors/entities/users';
-import {isChannelMuted} from 'mattermost-redux/utils/channel_utils';
-import {ensureString, isNotificationSuppressed, isSystemMessage, isUserAddedInChannel} from 'mattermost-redux/utils/post_utils';
-import {displayUsername} from 'mattermost-redux/utils/user_utils';
+} from '@orlu/redux/selectors/entities/preferences';
+import {getAllUserMentionKeys} from '@orlu/redux/selectors/entities/search';
+import {getCurrentUserId, getCurrentUser, getStatusForUserId, getUser} from '@orlu/redux/selectors/entities/users';
+import {isChannelMuted} from '@orlu/redux/utils/channel_utils';
+import {ensureString, isNotificationSuppressed, isSystemMessage, isUserAddedInChannel} from '@orlu/redux/utils/post_utils';
+import {displayUsername} from '@orlu/redux/utils/user_utils';
 
 import {getChannelURL, getPermalinkURL} from 'selectors/urls';
 import {isThreadOpen} from 'selectors/views/threads';

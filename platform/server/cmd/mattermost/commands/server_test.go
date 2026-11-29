@@ -11,8 +11,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/v8/channels/jobs"
-	"github.com/mattermost/mattermost/server/v8/config"
+	"github.com/builder-shin/orlu/platform/server/channels/jobs"
+	"github.com/builder-shin/orlu/platform/server/config"
 )
 
 const (

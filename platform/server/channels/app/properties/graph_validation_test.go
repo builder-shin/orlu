@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // chainNames returns names for a chain of the given length, A1 at the top.

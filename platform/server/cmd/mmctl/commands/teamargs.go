@@ -8,10 +8,10 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/hashicorp/go-multierror"
-	"github.com/mattermost/mattermost/server/public/model"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/client"
 )
 
 func getTeamsFromTeamArgs(c client.Client, teamArgs []string) []*model.Team {

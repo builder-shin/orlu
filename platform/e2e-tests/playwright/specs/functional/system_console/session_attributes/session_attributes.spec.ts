@@ -21,7 +21,7 @@
 
 import type {Page} from '@playwright/test';
 
-import {enableABAC, expect, test} from '@mattermost/playwright-lib';
+import {enableABAC, expect, test} from '@orlu/playwright-lib';
 
 import {ensureUserAttributes, getUserAttributeFieldByName} from '../abac/support';
 

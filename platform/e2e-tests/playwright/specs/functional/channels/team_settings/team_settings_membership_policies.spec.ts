@@ -6,7 +6,7 @@
  * @reference MM-67669
  */
 
-import {ChannelsPage, expect, getRandomId, test} from '@mattermost/playwright-lib';
+import {ChannelsPage, expect, getRandomId, test} from '@orlu/playwright-lib';
 
 import {
     enableABACConfig,

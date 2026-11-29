@@ -6,10 +6,10 @@ import {FormattedMessage, useIntl} from 'react-intl';
 import {connect, useDispatch, useSelector} from 'react-redux';
 import {Link, Route} from 'react-router-dom';
 
-import {GenericModal} from '@mattermost/components';
+import {GenericModal} from '@orlu/components';
 
-import {UserTypes} from 'mattermost-redux/action_types';
-import {getUser} from 'mattermost-redux/selectors/entities/users';
+import {UserTypes} from '@orlu/redux/action_types';
+import {getUser} from '@orlu/redux/selectors/entities/users';
 
 import {openModal} from 'actions/views/modals';
 

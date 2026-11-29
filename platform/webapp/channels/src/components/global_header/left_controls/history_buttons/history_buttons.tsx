@@ -5,7 +5,7 @@ import React, {useEffect, useState} from 'react';
 import {useIntl} from 'react-intl';
 import {useHistory} from 'react-router-dom';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import HeaderIconButton from 'components/global_header/header_icon_button';
 import KeyboardShortcutSequence, {

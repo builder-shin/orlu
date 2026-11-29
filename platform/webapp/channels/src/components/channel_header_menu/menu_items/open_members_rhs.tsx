@@ -4,8 +4,8 @@
 import React from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {AccountOutlineIcon} from '@mattermost/compass-icons/components';
-import type {Channel} from '@mattermost/types/channels';
+import {AccountOutlineIcon} from '@orlu/compass-icons/components';
+import type {Channel} from '@orlu/types/channels';
 
 import {showChannelMembers} from 'actions/views/rhs';
 import {getIsRhsOpen, getRhsState} from 'selectors/rhs';

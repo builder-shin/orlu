@@ -5,11 +5,11 @@ import React from 'react';
 import {FormattedMessage, injectIntl} from 'react-intl';
 import type {IntlShape} from 'react-intl';
 
-import {GenericModal} from '@mattermost/components';
-import type {PreferencesType} from '@mattermost/types/preferences';
-import type {UserProfile} from '@mattermost/types/users';
+import {GenericModal} from '@orlu/components';
+import type {PreferencesType} from '@orlu/types/preferences';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import ConfirmModal from 'components/confirm_modal';
 import SettingsSidebar from 'components/settings_sidebar';

@@ -11,7 +11,7 @@
 // Group: @channels @channel_settings
 // node run_tests.js --group='@channel_settings'
 
-import type {ChannelType} from '@mattermost/types/channels';
+import type {ChannelType} from '@orlu/types/channels';
 
 import * as TIMEOUTS from '@/fixtures/timeouts';
 import {getRandomId} from '@/utils';

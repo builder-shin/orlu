@@ -3,10 +3,10 @@
 
 import {combineReducers} from 'redux';
 
-import type {ScheduledPost, ScheduledPostsState} from '@mattermost/types/schedule_post';
+import type {ScheduledPost, ScheduledPostsState} from '@orlu/types/schedule_post';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {ScheduledPostTypes, UserTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {ScheduledPostTypes, UserTypes} from '@orlu/redux/action_types';
 
 const emptyList: string[] = [];
 

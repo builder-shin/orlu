@@ -6,8 +6,8 @@ import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {useIntl} from 'react-intl';
 import {css} from 'styled-components';
 
-import {CheckIcon, ChevronRightIcon, CloseCircleIcon} from '@mattermost/compass-icons/components';
-import type {PropertyFieldOption} from '@mattermost/types/properties';
+import {CheckIcon, ChevronRightIcon, CloseCircleIcon} from '@orlu/compass-icons/components';
+import type {PropertyFieldOption} from '@orlu/types/properties';
 
 import RankBadge from 'components/admin_console/system_properties/rank_badge';
 import {moveOptionByAscIndex, nextRank, sortOptionsByRankAsc} from 'components/admin_console/system_properties/rank_utils';

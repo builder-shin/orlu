@@ -4,10 +4,10 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {ChannelMembership} from '@mattermost/types/channels';
-import type {TeamMembership} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {ChannelMembership} from '@orlu/types/channels';
+import type {TeamMembership} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
 import DropdownIcon from 'components/widgets/icons/fa_dropdown_icon';
 import Menu from 'components/widgets/menu/menu';

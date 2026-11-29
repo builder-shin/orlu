@@ -1,18 +1,18 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {AdminConfig, ClientLicense} from '@mattermost/types/config';
+import type {AdminConfig, ClientLicense} from '@orlu/types/config';
 
-import {RESOURCE_KEYS} from 'mattermost-redux/constants/permissions_sysconsole';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {RESOURCE_KEYS} from '@orlu/redux/constants/permissions_sysconsole';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import {LicenseSkus} from 'utils/constants';
 
 import AdminDefinition from './admin_definition';
 import type {AdminDefinitionSettingInput, Check, ConsoleAccess} from './types';
 
-jest.mock('mattermost-redux/selectors/entities/general', () => ({
-    ...jest.requireActual('mattermost-redux/selectors/entities/general'),
+jest.mock('@orlu/redux/selectors/entities/general', () => ({
+    ...jest.requireActual('@orlu/redux/selectors/entities/general'),
     getConfig: jest.fn(),
 }));
 

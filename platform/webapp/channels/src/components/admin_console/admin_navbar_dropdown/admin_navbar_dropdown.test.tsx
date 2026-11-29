@@ -4,7 +4,7 @@
 import {createMemoryHistory} from 'history';
 import React from 'react';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {deferNavigation} from 'actions/admin_actions';
 import * as GlobalActions from 'actions/global_actions';

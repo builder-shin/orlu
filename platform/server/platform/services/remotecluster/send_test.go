@@ -22,9 +22,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/wiggin77/merror"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	einterfacesmocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/filestore"
+	einterfacesmocks "github.com/builder-shin/orlu/platform/server/einterfaces/mocks"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/filestore"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 const (

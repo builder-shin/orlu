@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import {Button} from '@mattermost/shared/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {Button} from '@orlu/shared/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 type Props = {
     title: React.ReactNode;

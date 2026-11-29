@@ -5,8 +5,8 @@ import classNames from 'classnames';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {PhoneIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {PhoneIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import './markdown_phone_link.scss';
 

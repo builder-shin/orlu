@@ -2,9 +2,9 @@
 // See LICENSE.txt for license information.
 
 import type {Page} from '@playwright/test';
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 
-import {expect, getFileFromAsset, test} from '@mattermost/playwright-lib';
+import {expect, getFileFromAsset, test} from '@orlu/playwright-lib';
 
 import {setupDemoPlugin, DEMO_PLUGIN_ID} from '../../helpers';
 

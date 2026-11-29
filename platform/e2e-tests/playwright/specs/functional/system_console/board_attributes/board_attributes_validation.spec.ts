@@ -6,7 +6,7 @@
 // - [*] indicates an assertion (e.g. * Check the title)
 // ***************************************************************
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 import {
     BOARDS_GROUP,

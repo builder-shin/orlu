@@ -8,7 +8,7 @@ import {
     test,
     typeHangulCharacterWithIme,
     typeHangulWithIme,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 test('Find Channels modal handles Korean IME input correctly', async ({pw, browserName}) => {
     test.skip(browserName !== 'chromium', 'The API used to test this is only available in Chrome');

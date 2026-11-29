@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PopoutViewProps} from '@mattermost/desktop-api';
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
-import type {ChannelType} from '@mattermost/types/channels';
+import type {PopoutViewProps} from '@orlu/desktop-api';
+import {isDesktopApp} from '@orlu/shared/utils/user_agent';
+import type {ChannelType} from '@orlu/types/channels';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import Constants, {RHSStates} from 'utils/constants';
 import DesktopApp from 'utils/desktop_api';

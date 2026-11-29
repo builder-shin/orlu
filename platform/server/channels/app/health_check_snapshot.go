@@ -6,10 +6,10 @@ package app
 import (
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
+	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/healthcheck"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 // BuildHealthSnapshot assembles a health snapshot from live server state. A failed workspace

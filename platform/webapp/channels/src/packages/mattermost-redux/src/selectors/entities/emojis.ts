@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {CustomEmoji} from '@mattermost/types/emojis';
-import type {GlobalState} from '@mattermost/types/store';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import type {CustomEmoji} from '@orlu/types/emojis';
+import type {GlobalState} from '@orlu/types/store';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {createIdsSelector} from 'mattermost-redux/utils/helpers';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {createIdsSelector} from '@orlu/redux/utils/helpers';
 
 export const getCustomEmojisEnabled = (state: GlobalState): boolean => {
     return getConfig(state)?.EnableCustomEmoji === 'true';

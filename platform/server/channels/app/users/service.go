@@ -6,9 +6,9 @@ package users
 import (
 	"errors"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 type UserService struct {

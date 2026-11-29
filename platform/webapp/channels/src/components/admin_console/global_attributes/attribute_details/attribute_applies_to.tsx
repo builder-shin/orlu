@@ -6,10 +6,10 @@ import type {ComponentType, JSX, ReactNode} from 'react';
 import React, {useMemo} from 'react';
 import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
 
-import {PlusIcon} from '@mattermost/compass-icons/components';
-import type {ButtonEmphasis} from '@mattermost/shared/components/button';
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {FieldVisibility} from '@mattermost/types/properties';
+import {PlusIcon} from '@orlu/compass-icons/components';
+import type {ButtonEmphasis} from '@orlu/shared/components/button';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {FieldVisibility} from '@orlu/types/properties';
 
 import Card from 'components/card/card';
 import * as Menu from 'components/menu';

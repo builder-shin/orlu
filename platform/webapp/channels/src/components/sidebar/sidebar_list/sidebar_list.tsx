@@ -10,12 +10,12 @@ import {FormattedMessage, injectIntl, type WrappedComponentProps} from 'react-in
 import {SpringSystem} from 'rebound';
 import type {Spring} from 'rebound';
 
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import type {Channel} from '@mattermost/types/channels';
-import type {Team} from '@mattermost/types/teams';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import type {Channel} from '@orlu/types/channels';
+import type {Team} from '@orlu/types/teams';
 
-import {General} from 'mattermost-redux/constants';
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
+import {General} from '@orlu/redux/constants';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
 
 import {makeAsyncComponent} from 'components/async_load';
 import Scrollbars from 'components/common/scrollbars';

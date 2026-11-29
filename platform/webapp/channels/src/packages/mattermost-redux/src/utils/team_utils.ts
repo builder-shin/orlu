@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Team} from '@mattermost/types/teams';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import type {Team} from '@orlu/types/teams';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
 import {General} from '../constants';
 

@@ -6,16 +6,16 @@ import type {RouteComponentProps} from 'react-router-dom';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {createBot, patchBot} from 'mattermost-redux/actions/bots';
-import {getCustomProfileAttributeFields} from 'mattermost-redux/actions/general';
-import {updateUserRoles, uploadProfileImage, setDefaultProfileImage, createUserAccessToken, getCustomProfileAttributeValues, updateUserCustomProfileAttributeValues} from 'mattermost-redux/actions/users';
-import {Permissions} from 'mattermost-redux/constants';
-import {getBotAccounts} from 'mattermost-redux/selectors/entities/bots';
-import {getConfig, getCustomProfileAttributes, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentUserId, getUser} from 'mattermost-redux/selectors/entities/users';
+import {createBot, patchBot} from '@orlu/redux/actions/bots';
+import {getCustomProfileAttributeFields} from '@orlu/redux/actions/general';
+import {updateUserRoles, uploadProfileImage, setDefaultProfileImage, createUserAccessToken, getCustomProfileAttributeValues, updateUserCustomProfileAttributeValues} from '@orlu/redux/actions/users';
+import {Permissions} from '@orlu/redux/constants';
+import {getBotAccounts} from '@orlu/redux/selectors/entities/bots';
+import {getConfig, getCustomProfileAttributes, getLicense} from '@orlu/redux/selectors/entities/general';
+import {haveISystemPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentUserId, getUser} from '@orlu/redux/selectors/entities/users';
 
 import {isEnterpriseLicense} from 'utils/license_utils';
 

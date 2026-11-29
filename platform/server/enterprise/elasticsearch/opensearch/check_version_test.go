@@ -15,7 +15,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 func newTestClient(t *testing.T, handler http.Handler) *opensearchapi.Client {

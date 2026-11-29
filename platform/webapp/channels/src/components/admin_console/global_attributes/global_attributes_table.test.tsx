@@ -4,13 +4,13 @@
 import {act, screen, waitFor, within} from '@testing-library/react';
 import React from 'react';
 
-import {ClientError} from '@mattermost/client';
-import {ChevronDownCircleOutlineIcon, FormatListBulletedIcon, LinkVariantIcon, MenuVariantIcon, PoundIcon, PowerPlugOutlineIcon, SitemapIcon, SortAscendingIcon, SyncIcon} from '@mattermost/compass-icons/components';
-import type {PropertyField} from '@mattermost/types/properties';
-import type {PropertyFieldOwner} from '@mattermost/types/properties_user';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import {ClientError} from '@orlu/client';
+import {ChevronDownCircleOutlineIcon, FormatListBulletedIcon, LinkVariantIcon, MenuVariantIcon, PoundIcon, PowerPlugOutlineIcon, SitemapIcon, SortAscendingIcon, SyncIcon} from '@orlu/compass-icons/components';
+import type {PropertyField} from '@orlu/types/properties';
+import type {PropertyFieldOwner} from '@orlu/types/properties_user';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {
     CLASSIFICATIONS_MARKINGS_ADMIN_URL,

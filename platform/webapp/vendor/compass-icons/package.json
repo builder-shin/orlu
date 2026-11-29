@@ -1,0 +1,18 @@
+{
+  "name": "@orlu/compass-icons",
+  "version": "0.1.63",
+  "private": true,
+  "description": "",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mattermost/compass-icons"
+  },
+  "keywords": [
+    "mattermost",
+    "compass",
+    "icons"
+  ],
+  "author": "Mattermost",
+  "license": "MIT",
+  "main": "css/compass-icons.css"
+}

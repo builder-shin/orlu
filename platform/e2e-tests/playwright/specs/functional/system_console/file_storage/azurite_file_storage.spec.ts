@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {test} from '@mattermost/playwright-lib';
+import {test} from '@orlu/playwright-lib';
 
 import {uploadAndVerifyFile} from './file_storage_helpers';
 

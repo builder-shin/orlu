@@ -20,7 +20,7 @@ import {openAttachmentOptions} from '@utils/navigation';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
 
-import type {ClientResponse, ClientResponseError} from '@mattermost/react-native-network-client';
+import type {ClientResponse, ClientResponseError} from '@orlu/react-native-network-client';
 
 const messages = defineMessages({
     chooseFile: {

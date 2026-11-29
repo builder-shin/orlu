@@ -5,9 +5,9 @@ import React from 'react';
 import type {JSX, ReactNode} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import type {Post} from '@mattermost/types/posts';
+import type {Post} from '@orlu/types/posts';
 
-import {ensureString} from 'mattermost-redux/utils/post_utils';
+import {ensureString} from '@orlu/redux/utils/post_utils';
 
 import PostHeaderCustomStatus from 'components/post_view/post_header_custom_status/post_header_custom_status';
 import UserProfile from 'components/user_profile';

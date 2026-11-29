@@ -5,11 +5,11 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {setStatus} from 'mattermost-redux/actions/users';
-import {Preferences} from 'mattermost-redux/constants';
-import {get} from 'mattermost-redux/selectors/entities/preferences';
-import {getStatusForUserId} from 'mattermost-redux/selectors/entities/users';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {setStatus} from '@orlu/redux/actions/users';
+import {Preferences} from '@orlu/redux/constants';
+import {get} from '@orlu/redux/selectors/entities/preferences';
+import {getStatusForUserId} from '@orlu/redux/selectors/entities/users';
 
 import {autoResetStatus} from 'actions/user_actions';
 

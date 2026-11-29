@@ -12,7 +12,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 func TestLoggerLogRoundTrip(t *testing.T) {

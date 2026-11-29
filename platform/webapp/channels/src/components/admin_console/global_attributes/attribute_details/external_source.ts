@@ -3,10 +3,10 @@
 
 import {defineMessages} from 'react-intl';
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {PROPERTY_SYNC_SOURCES} from 'mattermost-redux/utils/property_utils';
-import type {PropertySyncSource} from 'mattermost-redux/utils/property_utils';
+import {PROPERTY_SYNC_SOURCES} from '@orlu/redux/utils/property_utils';
+import type {PropertySyncSource} from '@orlu/redux/utils/property_utils';
 
 export type ExternalSource = PropertySyncSource;
 

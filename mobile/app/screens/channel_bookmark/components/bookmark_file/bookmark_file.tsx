@@ -23,7 +23,7 @@ import PickerUtil from '@utils/file/file_picker';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
 
-import type {ClientResponse} from '@mattermost/react-native-network-client';
+import type {ClientResponse} from '@orlu/react-native-network-client';
 
 type Props = {
     channelId: string;

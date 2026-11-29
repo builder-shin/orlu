@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {Bot} from '@mattermost/types/bots';
-import type {IncomingWebhook, OAuthApp, OutgoingOAuthConnection, OutgoingWebhook} from '@mattermost/types/integrations';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import type {Bot} from '@orlu/types/bots';
+import type {IncomingWebhook, OAuthApp, OutgoingOAuthConnection, OutgoingWebhook} from '@orlu/types/integrations';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
 import type {BotCreateWarnings} from 'components/integrations/bots/bot_create_warnings';
 import {BOT_CREATE_WARNINGS_PARAM, serializeBotCreateWarnings} from 'components/integrations/bots/bot_create_warnings';

@@ -5,10 +5,10 @@ import React, {useEffect} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {Route, Switch, useLocation, useParams, useRouteMatch} from 'react-router-dom';
 
-import {fetchChannelsAndMembers, getChannelMembers, selectChannel} from 'mattermost-redux/actions/channels';
-import {selectTeam} from 'mattermost-redux/actions/teams';
-import {General} from 'mattermost-redux/constants';
-import {getChannelByName, getDirectOrGroupChannelByName} from 'mattermost-redux/selectors/entities/channels';
+import {fetchChannelsAndMembers, getChannelMembers, selectChannel} from '@orlu/redux/actions/channels';
+import {selectTeam} from '@orlu/redux/actions/teams';
+import {General} from '@orlu/redux/constants';
+import {getChannelByName, getDirectOrGroupChannelByName} from '@orlu/redux/selectors/entities/channels';
 
 import {useTeamByName} from 'components/common/hooks/use_team';
 import RhsSearchPopout from 'components/rhs_search_popout';

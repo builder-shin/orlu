@@ -4,8 +4,8 @@
 package platform
 
 import (
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine"
+	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/platform/services/searchengine"
 )
 
 var clusterInterface func(*PlatformService) einterfaces.ClusterInterface

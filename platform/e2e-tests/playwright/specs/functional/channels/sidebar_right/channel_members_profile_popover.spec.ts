@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 test('should open and close profile popover from channel members RHS', async ({pw}) => {
     // # Initialize setup with two users in the same team and channel

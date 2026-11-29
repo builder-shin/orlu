@@ -3,7 +3,7 @@
 
 import React, {type JSX} from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
 import ChannelTypeIcon from 'components/channel_type_icon';
 

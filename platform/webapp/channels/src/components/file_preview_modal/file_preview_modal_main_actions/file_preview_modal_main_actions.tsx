@@ -5,11 +5,11 @@ import React, {memo, useEffect, useState} from 'react';
 import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {FileInfo} from '@mattermost/types/files';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {FileInfo} from '@orlu/types/files';
 
-import {getFilePublicLink} from 'mattermost-redux/actions/files';
-import {getFilePublicLink as selectFilePublicLink} from 'mattermost-redux/selectors/entities/files';
+import {getFilePublicLink} from '@orlu/redux/actions/files';
+import {getFilePublicLink as selectFilePublicLink} from '@orlu/redux/selectors/entities/files';
 
 import CopyButton from 'components/copy_button';
 import ExternalLink from 'components/external_link';

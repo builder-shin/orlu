@@ -1,19 +1,19 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ServerError} from '@mattermost/types/errors';
-import type {GetGroupsForUserParams, GetGroupsParams} from '@mattermost/types/groups';
-import type {Team} from '@mattermost/types/teams';
+import type {ServerError} from '@orlu/types/errors';
+import type {GetGroupsForUserParams, GetGroupsParams} from '@orlu/types/groups';
+import type {Team} from '@orlu/types/teams';
 
-import {fetchChannelsAndMembers} from 'mattermost-redux/actions/channels';
-import {logError} from 'mattermost-redux/actions/errors';
-import {getGroups, getAllGroupsAssociatedToChannelsInTeam, getAllGroupsAssociatedToTeam, getGroupsByUserIdPaginated} from 'mattermost-redux/actions/groups';
-import {forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import {getTeamByName, selectTeam} from 'mattermost-redux/actions/teams';
-import {getIsUserStatusesConfigEnabled} from 'mattermost-redux/selectors/entities/common';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {isCustomGroupsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {fetchChannelsAndMembers} from '@orlu/redux/actions/channels';
+import {logError} from '@orlu/redux/actions/errors';
+import {getGroups, getAllGroupsAssociatedToChannelsInTeam, getAllGroupsAssociatedToTeam, getGroupsByUserIdPaginated} from '@orlu/redux/actions/groups';
+import {forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import {getTeamByName, selectTeam} from '@orlu/redux/actions/teams';
+import {getIsUserStatusesConfigEnabled} from '@orlu/redux/selectors/entities/common';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {isCustomGroupsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
 
 import {addVisibleUsersInCurrentChannelAndSelfToStatusPoll} from 'actions/status_actions';
 import {addUserToTeam} from 'actions/team_actions';

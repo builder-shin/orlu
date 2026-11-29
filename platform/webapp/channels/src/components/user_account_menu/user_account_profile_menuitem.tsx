@@ -5,11 +5,11 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {AccountOutlineIcon} from '@mattermost/compass-icons/components';
-import type {UserProfile} from '@mattermost/types/users';
+import {AccountOutlineIcon} from '@orlu/compass-icons/components';
+import type {UserProfile} from '@orlu/types/users';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {getInt} from 'mattermost-redux/selectors/entities/preferences';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {getInt} from '@orlu/redux/selectors/entities/preferences';
 
 import {openModal} from 'actions/views/modals';
 

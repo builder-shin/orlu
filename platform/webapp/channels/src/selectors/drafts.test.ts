@@ -122,7 +122,7 @@ const expectedChannelDrafts = [
     },
 ];
 
-jest.mock('mattermost-redux/selectors/entities/channels', () => ({
+jest.mock('@orlu/redux/selectors/entities/channels', () => ({
     getMyActiveChannelIds: () => currentChannelId,
 }));
 

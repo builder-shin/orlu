@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify that a user viewing a thread in the right-hand side can no longer reply once they are

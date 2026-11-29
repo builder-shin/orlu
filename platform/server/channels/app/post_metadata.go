@@ -20,14 +20,14 @@ import (
 	"github.com/pkg/errors"
 	"golang.org/x/net/idna"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/markdown"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/imaging"
-	"github.com/mattermost/mattermost/server/v8/channels/app/oembed"
-	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/imgutils"
+	"github.com/builder-shin/orlu/platform/server/channels/app/imaging"
+	"github.com/builder-shin/orlu/platform/server/channels/app/oembed"
+	"github.com/builder-shin/orlu/platform/server/channels/app/platform"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/imgutils"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/markdown"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 type linkMetadataCache struct {

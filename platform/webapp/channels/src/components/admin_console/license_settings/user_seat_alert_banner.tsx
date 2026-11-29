@@ -5,11 +5,11 @@ import React, {useState, useEffect} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {ClientLicense} from '@mattermost/types/config';
+import type {ClientLicense} from '@orlu/types/config';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {get as selectPreference} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {get as selectPreference} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
 
 import {Preferences} from 'utils/constants';
 

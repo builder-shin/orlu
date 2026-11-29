@@ -6,9 +6,9 @@ package api4
 import (
 	"net/http"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/channels/app"
+	"github.com/builder-shin/orlu/platform/server/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func userCreatePostPermissionCheckWithContext(c *Context, channelId string) {

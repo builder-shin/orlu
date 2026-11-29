@@ -3,9 +3,9 @@
 
 import {connect} from 'react-redux';
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import {getStatusForUserId} from 'mattermost-redux/selectors/entities/users';
+import {getStatusForUserId} from '@orlu/redux/selectors/entities/users';
 
 import type {GlobalState} from 'types/store';
 

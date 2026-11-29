@@ -1,20 +1,20 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel, ChannelMembership} from '@mattermost/types/channels';
-import type {Group} from '@mattermost/types/groups';
-import type {Reaction} from '@mattermost/types/reactions';
-import type {GlobalState} from '@mattermost/types/store';
-import type {Team, TeamMembership} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel, ChannelMembership} from '@orlu/types/channels';
+import type {Group} from '@orlu/types/groups';
+import type {Reaction} from '@orlu/types/reactions';
+import type {GlobalState} from '@orlu/types/store';
+import type {Team, TeamMembership} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 import type {
     IDMappedObjects,
     RelationOneToManyUnique,
     RelationOneToOne,
-} from '@mattermost/types/utilities';
+} from '@orlu/types/utilities';
 
-import {General} from 'mattermost-redux/constants';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
+import {General} from '@orlu/redux/constants';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
 import {
     getCurrentChannelId,
     getCurrentUser as getCurrentUserInternal,
@@ -23,10 +23,10 @@ import {
     getUsers as getUsersInternal,
     getMembersInTeam,
     getMembersInChannel,
-} from 'mattermost-redux/selectors/entities/common';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getDirectShowPreferences, getTeammateNameDisplaySetting} from 'mattermost-redux/selectors/entities/preferences';
-import {secureGetFromRecord} from 'mattermost-redux/utils/post_utils';
+} from '@orlu/redux/selectors/entities/common';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getDirectShowPreferences, getTeammateNameDisplaySetting} from '@orlu/redux/selectors/entities/preferences';
+import {secureGetFromRecord} from '@orlu/redux/utils/post_utils';
 import {
     displayUsername,
     filterProfilesStartingWithTerm,
@@ -37,7 +37,7 @@ import {
     sortByUsername,
     isGuest,
     applyRolesFilters,
-} from 'mattermost-redux/utils/user_utils';
+} from '@orlu/redux/utils/user_utils';
 
 // Re-define these types to ensure that these are typed correctly when mattermost-redux is published
 export const getCurrentUser: (state: GlobalState) => UserProfile = getCurrentUserInternal;

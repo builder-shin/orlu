@@ -3,13 +3,13 @@
 
 import React from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {PropertyField} from '@mattermost/types/properties';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {Channel} from '@orlu/types/channels';
+import type {PropertyField} from '@orlu/types/properties';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {createChannel} from 'mattermost-redux/actions/channels';
-import {Client4} from 'mattermost-redux/client';
-import Permissions from 'mattermost-redux/constants/permissions';
+import {createChannel} from '@orlu/redux/actions/channels';
+import {Client4} from '@orlu/redux/client';
+import Permissions from '@orlu/redux/constants/permissions';
 
 import useChannelAttributes from 'components/common/hooks/useChannelAttributes';
 import useClassificationMarkings from 'components/common/hooks/useClassificationMarkings';
@@ -38,7 +38,7 @@ jest.mock('actions/views/modals', () => ({
     openModal: jest.fn(() => ({type: 'OPEN_MODAL'})),
 }));
 
-jest.mock('mattermost-redux/actions/channels');
+jest.mock('@orlu/redux/actions/channels');
 jest.mock('components/common/hooks/useClassificationMarkings', () => ({
     __esModule: true,
     default: jest.fn(() => ({available: false, loading: false, channelField: null, levels: []})),

@@ -7,7 +7,7 @@ import {
     setupWebhookTestServer,
     test,
     testConfig,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 async function postIncomingWebhook(webhookId: string, payload: Record<string, unknown>) {
     const hookUrl = `${testConfig.baseURL}/hooks/${webhookId}`;

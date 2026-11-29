@@ -7,17 +7,17 @@ import type {
     Post,
     PostImage,
     PostMetadata,
-} from '@mattermost/types/posts';
+} from '@orlu/types/posts';
 
-import {getEmbedFromMetadata} from 'mattermost-redux/utils/post_utils';
+import {getEmbedFromMetadata} from '@orlu/redux/utils/post_utils';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 
 import PostBodyAdditionalContent from './post_body_additional_content';
 import type {Props} from './post_body_additional_content';
 
-jest.mock('mattermost-redux/utils/post_utils', () => {
-    const actual = jest.requireActual('mattermost-redux/utils/post_utils');
+jest.mock('@orlu/redux/utils/post_utils', () => {
+    const actual = jest.requireActual('@orlu/redux/utils/post_utils');
     return {
         ...actual,
         getEmbedFromMetadata: jest.fn(actual.getEmbedFromMetadata),

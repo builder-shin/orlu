@@ -11,8 +11,8 @@ import TestHelper from '@test/test_helper';
 
 import Single from './single';
 
-import type {SharedItem} from '@mattermost/rnshare';
 import type {Database} from '@nozbe/watermelondb';
+import type {SharedItem} from '@orlu/rnshare';
 
 jest.mock('@share/state', () => ({
     removeShareExtensionFile: jest.fn(),

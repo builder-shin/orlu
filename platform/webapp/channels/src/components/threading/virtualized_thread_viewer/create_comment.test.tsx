@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {Channel} from '@orlu/types/channels';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';

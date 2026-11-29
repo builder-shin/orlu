@@ -15,15 +15,15 @@ import {
     DotsVerticalIcon,
     ChevronRightIcon,
     CheckIcon,
-} from '@mattermost/compass-icons/components';
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import {CategorySorting} from '@mattermost/types/channel_categories';
+} from '@orlu/compass-icons/components';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import {CategorySorting} from '@orlu/types/channel_categories';
 
-import {setCategorySorting} from 'mattermost-redux/actions/channel_categories';
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {Preferences} from 'mattermost-redux/constants';
-import {getVisibleDmGmLimit} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {setCategorySorting} from '@orlu/redux/actions/channel_categories';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {Preferences} from '@orlu/redux/constants';
+import {getVisibleDmGmLimit} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import * as Menu from 'components/menu';
 

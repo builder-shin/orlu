@@ -8,12 +8,12 @@ import {FormattedMessage, defineMessages, injectIntl} from 'react-intl';
 import type {SelectInstance} from 'react-select';
 import ReactSelect from 'react-select';
 
-import type {AdminConfig} from '@mattermost/types/config';
-import type {DataRetentionCustomPolicies, DataRetentionCustomPolicy} from '@mattermost/types/data_retention';
-import type {JobTypeBase, JobType} from '@mattermost/types/jobs';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {AdminConfig} from '@orlu/types/config';
+import type {DataRetentionCustomPolicies, DataRetentionCustomPolicy} from '@orlu/types/data_retention';
+import type {JobTypeBase, JobType} from '@orlu/types/jobs';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import DataGrid from 'components/admin_console/data_grid/data_grid';
 import type {Row, Column} from 'components/admin_console/data_grid/data_grid';

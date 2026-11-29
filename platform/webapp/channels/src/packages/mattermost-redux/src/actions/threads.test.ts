@@ -7,13 +7,13 @@ import {
     getThread as fetchThread,
     getThreadsForCurrentTeam,
     getThreadCounts as fetchThreadCounts,
-} from 'mattermost-redux/actions/threads';
-import {Client4} from 'mattermost-redux/client';
+} from '@orlu/redux/actions/threads';
+import {Client4} from '@orlu/redux/client';
 import {
     getThread,
     getThreadsInCurrentTeam,
     getThreadCountsInCurrentTeam,
-} from 'mattermost-redux/selectors/entities/threads';
+} from '@orlu/redux/selectors/entities/threads';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

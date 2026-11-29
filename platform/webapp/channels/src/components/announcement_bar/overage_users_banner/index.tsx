@@ -5,14 +5,14 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {PreferenceType} from '@mattermost/types/preferences';
+import type {PreferenceType} from '@orlu/types/preferences';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {isCurrentLicenseCloud} from 'mattermost-redux/selectors/entities/cloud';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getServerLimits} from 'mattermost-redux/selectors/entities/limits';
-import {getOverageBannerPreferences} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUser, isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {isCurrentLicenseCloud} from '@orlu/redux/selectors/entities/cloud';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {getServerLimits} from '@orlu/redux/selectors/entities/limits';
+import {getOverageBannerPreferences} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUser, isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
 
 import AnnouncementBar from 'components/announcement_bar/default_announcement_bar';
 

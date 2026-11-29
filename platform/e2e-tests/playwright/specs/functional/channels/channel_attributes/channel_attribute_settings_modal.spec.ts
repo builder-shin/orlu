@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField} from '@mattermost/types/properties';
-import type {Client4} from '@mattermost/client';
-import type {Team} from '@mattermost/types/teams';
+import type {PropertyField} from '@orlu/types/properties';
+import type {Client4} from '@orlu/client';
+import type {Team} from '@orlu/types/teams';
 
-import type {PlaywrightExtended} from '@mattermost/playwright-lib';
-import {expect, test} from '@mattermost/playwright-lib';
+import type {PlaywrightExtended} from '@orlu/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 import {
     DISPLAY_LABEL_INFO,

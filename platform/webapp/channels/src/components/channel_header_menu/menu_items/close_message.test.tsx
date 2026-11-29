@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {ChannelType} from '@mattermost/types/channels';
+import type {ChannelType} from '@orlu/types/channels';
 
-import * as preferences from 'mattermost-redux/actions/preferences';
+import * as preferences from '@orlu/redux/actions/preferences';
 
 import * as channelActions from 'actions/views/channel';
 

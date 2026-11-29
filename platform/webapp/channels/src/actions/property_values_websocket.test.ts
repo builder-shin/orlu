@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyValue} from '@mattermost/types/properties';
+import type {PropertyValue} from '@orlu/types/properties';
 
-import {PropertyTypes} from 'mattermost-redux/action_types';
-import {fetchPropertyValues} from 'mattermost-redux/actions/properties';
+import {PropertyTypes} from '@orlu/redux/action_types';
+import {fetchPropertyValues} from '@orlu/redux/actions/properties';
 
 import {handlePropertyValuesUpdated} from 'actions/websocket_actions';
 
@@ -14,7 +14,7 @@ import mockStore from 'tests/test_store';
 // distinguished only by which keys are present. See the Go-side contract in
 // TestPropertyValuesUpdatedPayloadShapes; these assert the client half.
 
-jest.mock('mattermost-redux/actions/properties', () => ({
+jest.mock('@orlu/redux/actions/properties', () => ({
     fetchPropertyValues: jest.fn(() => ({type: ''})),
 }));
 

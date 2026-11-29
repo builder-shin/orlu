@@ -3,10 +3,10 @@
 
 import {batchActions} from 'redux-batched-actions';
 
-import {updateThreadRead} from 'mattermost-redux/actions/threads';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getThread} from 'mattermost-redux/selectors/entities/threads';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {updateThreadRead} from '@orlu/redux/actions/threads';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getThread} from '@orlu/redux/selectors/entities/threads';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {isThreadManuallyUnread, isThreadOpen} from 'selectors/views/threads';
 

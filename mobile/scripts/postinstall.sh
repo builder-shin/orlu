@@ -11,7 +11,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
   fi
 fi
 
-COMPASS_ICONS="node_modules/@mattermost/compass-icons/font/compass-icons.ttf"
+COMPASS_ICONS="node_modules/@orlu/compass-icons/font/compass-icons.ttf"
 if [ -z "$COMPASS_ICONS" ]; then
     echo "Compass Icons font not found"
     exit 1

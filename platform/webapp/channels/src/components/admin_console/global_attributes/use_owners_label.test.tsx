@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyFieldOwner} from '@mattermost/types/properties_user';
+import type {PropertyFieldOwner} from '@orlu/types/properties_user';
 
 import {renderHookWithContext} from 'tests/react_testing_utils';
 

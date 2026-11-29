@@ -26,9 +26,9 @@ if git diff --cached --name-only | grep -q "^ios/Podfile.lock$"; then
 fi
 
 # Intune protection: prevent committing submodule content
-if git diff --cached --name-only | grep -q "^libraries/@mattermost/intune/"; then
+if git diff --cached --name-only | grep -q "^libraries/@orlu/intune/"; then
     # Exclude .gitkeep which is allowed
-    if git diff --cached --name-only | grep "^libraries/@mattermost/intune/" | grep -v ".gitkeep$" | grep -q .; then
+    if git diff --cached --name-only | grep "^libraries/@orlu/intune/" | grep -v ".gitkeep$" | grep -q .; then
         echo ""
         echo "❌ COMMIT BLOCKED"
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

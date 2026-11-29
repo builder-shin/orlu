@@ -4,9 +4,9 @@
 import {useCallback, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {getMoreFilesForSearch, getMorePostsForSearch} from 'mattermost-redux/actions/search';
-import {getCurrentChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {getMoreFilesForSearch, getMorePostsForSearch} from '@orlu/redux/actions/search';
+import {getCurrentChannel} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import {filterFilesSearchByExt, showChannelFiles, showSearchResults, updateSearchTeam as updateSearchTeamAction, updateSearchTerms as updateSearchTermsAction, updateSearchType as updateSearchTypeAction} from 'actions/views/rhs';
 import {getRhsState, getSearchTeam, getSearchTerms} from 'selectors/rhs';

@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ScheduledPost} from '@mattermost/types/schedule_post';
-import type {GlobalState} from '@mattermost/types/store';
+import type {ScheduledPost} from '@orlu/types/schedule_post';
+import type {GlobalState} from '@orlu/types/store';
 
 import {getScheduledPostTeamId, isRecurringScheduledPostsEnabled, showChannelOrThreadScheduledPostIndicator} from './scheduled_posts';
 

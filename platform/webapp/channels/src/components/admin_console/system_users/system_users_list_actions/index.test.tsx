@@ -5,11 +5,11 @@ import {waitFor, screen, within} from '@testing-library/react';
 import React from 'react';
 import '@testing-library/jest-dom';
 
-import type {UserProfile} from '@mattermost/types/users';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {UserProfile} from '@orlu/types/users';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import General from 'mattermost-redux/constants/general';
-import {haveISystemPermission} from 'mattermost-redux/selectors/entities/roles_helpers';
+import General from '@orlu/redux/constants/general';
+import {haveISystemPermission} from '@orlu/redux/selectors/entities/roles_helpers';
 
 import {renderWithContext, userEvent} from 'tests/react_testing_utils';
 import Constants, {ModalIdentifiers} from 'utils/constants';
@@ -19,12 +19,12 @@ import type {GlobalState} from 'types/store';
 
 import {SystemUsersListAction} from './index';
 
-jest.mock('mattermost-redux/selectors/entities/roles_helpers', () => ({
-    ...jest.requireActual('mattermost-redux/selectors/entities/roles_helpers'),
+jest.mock('@orlu/redux/selectors/entities/roles_helpers', () => ({
+    ...jest.requireActual('@orlu/redux/selectors/entities/roles_helpers'),
     haveISystemPermission: jest.fn(),
 }));
 
-jest.mock('mattermost-redux/selectors/entities/common', () => {
+jest.mock('@orlu/redux/selectors/entities/common', () => {
     const {TestHelper} = jest.requireActual('utils/test_helper');
     const currentUser = TestHelper.getUserMock({
         id: 'other_user_id',
@@ -33,7 +33,7 @@ jest.mock('mattermost-redux/selectors/entities/common', () => {
     });
 
     return {
-        ...jest.requireActual('mattermost-redux/selectors/entities/common') as typeof import('mattermost-redux/selectors/entities/users'),
+        ...jest.requireActual('@orlu/redux/selectors/entities/common') as typeof import('@orlu/redux/selectors/entities/users'),
         getCurrentUser: () => currentUser,
     };
 });

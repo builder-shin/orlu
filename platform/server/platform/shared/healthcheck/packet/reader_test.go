@@ -23,9 +23,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
-	_ "github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/rules"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/healthcheck"
+	_ "github.com/builder-shin/orlu/platform/server/platform/shared/healthcheck/rules"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 const (
@@ -571,13 +571,13 @@ func TestImportsStayOutOfTheServer(t *testing.T) {
 	require.NoError(t, err)
 
 	allowed := []string{
-		"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck",
-		"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/packet",
+		"github.com/builder-shin/orlu/platform/server/platform/shared/healthcheck",
+		"github.com/builder-shin/orlu/platform/server/platform/shared/healthcheck/packet",
 	}
 	deps := strings.Fields(string(out))
 	require.Contains(t, deps, allowed[0])
 	for _, dep := range deps {
-		if strings.HasPrefix(dep, "github.com/mattermost/mattermost/server/v8") {
+		if strings.HasPrefix(dep, "github.com/builder-shin/orlu/platform/server") {
 			assert.Contains(t, allowed, dep)
 		}
 	}

@@ -1,15 +1,15 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Group} from '@mattermost/types/groups';
-import {GroupSource} from '@mattermost/types/groups';
-import type {GlobalState} from '@mattermost/types/store';
+import type {Group} from '@orlu/types/groups';
+import {GroupSource} from '@orlu/types/groups';
+import type {GlobalState} from '@orlu/types/store';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getTeam} from 'mattermost-redux/selectors/entities/teams';
-import type {UserMentionKey} from 'mattermost-redux/selectors/entities/users';
-import {filterGroupsMatchingTerm, isSyncableSource, sortGroups} from 'mattermost-redux/utils/group_utils';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getTeam} from '@orlu/redux/selectors/entities/teams';
+import type {UserMentionKey} from '@orlu/redux/selectors/entities/users';
+import {filterGroupsMatchingTerm, isSyncableSource, sortGroups} from '@orlu/redux/utils/group_utils';
 
 import {getCurrentUserLocale} from './i18n';
 

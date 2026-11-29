@@ -11,14 +11,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/platform/services/remotecluster"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/filestore"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/platform/services/remotecluster"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/filestore"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/i18n"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 const (

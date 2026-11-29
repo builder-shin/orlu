@@ -1,23 +1,23 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PostList, Post, PostAcknowledgement, PostEmbed, PostPreviewMetadata} from '@mattermost/types/posts';
-import type {UserProfile} from '@mattermost/types/users';
+import type {PostList, Post, PostAcknowledgement, PostEmbed, PostPreviewMetadata} from '@orlu/types/posts';
+import type {UserProfile} from '@orlu/types/users';
 
-import {getGroupsByNames} from 'mattermost-redux/actions/groups';
-import {getNeededAtMentionedUsernamesAndGroups} from 'mattermost-redux/actions/posts';
+import {getGroupsByNames} from '@orlu/redux/actions/groups';
+import {getNeededAtMentionedUsernamesAndGroups} from '@orlu/redux/actions/posts';
 import {
     getProfilesByIds,
     getProfilesByUsernames,
     getStatusesByIds,
     maxUserIdsPerProfilesRequest,
     maxUserIdsPerStatusesRequest,
-} from 'mattermost-redux/actions/users';
-import {getCurrentUser, getCurrentUserId, getIsUserStatusesConfigEnabled, getUsers} from 'mattermost-redux/selectors/entities/common';
-import {getLicense, getUsersStatusAndProfileFetchingPollInterval} from 'mattermost-redux/selectors/entities/general';
-import {getUserStatuses} from 'mattermost-redux/selectors/entities/users';
-import type {ActionFunc, ActionFuncAsync, ThunkActionFunc} from 'mattermost-redux/types/actions';
-import {BackgroundDataLoader} from 'mattermost-redux/utils/data_loader';
+} from '@orlu/redux/actions/users';
+import {getCurrentUser, getCurrentUserId, getIsUserStatusesConfigEnabled, getUsers} from '@orlu/redux/selectors/entities/common';
+import {getLicense, getUsersStatusAndProfileFetchingPollInterval} from '@orlu/redux/selectors/entities/general';
+import {getUserStatuses} from '@orlu/redux/selectors/entities/users';
+import type {ActionFunc, ActionFuncAsync, ThunkActionFunc} from '@orlu/redux/types/actions';
+import {BackgroundDataLoader} from '@orlu/redux/utils/data_loader';
 
 /**
  * Adds list(s) of user id(s) to the status fetching poll. Which gets fetched based on user interval polling duration

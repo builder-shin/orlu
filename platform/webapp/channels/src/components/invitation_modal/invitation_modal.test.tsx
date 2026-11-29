@@ -4,12 +4,12 @@
 import React from 'react';
 import type {IntlShape} from 'react-intl';
 
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import {General} from 'mattermost-redux/constants';
-import deepFreeze from 'mattermost-redux/utils/deep_freeze';
+import {Client4} from '@orlu/redux/client';
+import {General} from '@orlu/redux/constants';
+import deepFreeze from '@orlu/redux/utils/deep_freeze';
 
 import {renderWithContext, screen, act, waitFor} from 'tests/react_testing_utils';
 import {SelfHostedProducts} from 'utils/constants';

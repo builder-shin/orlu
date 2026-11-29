@@ -6,11 +6,11 @@ import type {ConnectedProps} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {FileInfo} from '@mattermost/types/files';
+import type {FileInfo} from '@orlu/types/files';
 
-import {getCurrentChannel} from 'mattermost-redux/selectors/entities/channels';
-import {isFileRejected} from 'mattermost-redux/selectors/entities/files';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {getCurrentChannel} from '@orlu/redux/selectors/entities/channels';
+import {isFileRejected} from '@orlu/redux/selectors/entities/files';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import {openModal} from 'actions/views/modals';
 

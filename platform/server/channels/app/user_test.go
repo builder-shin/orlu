@@ -21,16 +21,16 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	oauthgitlab "github.com/mattermost/mattermost/server/v8/channels/app/oauthproviders/gitlab"
-	"github.com/mattermost/mattermost/server/v8/channels/app/users"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	storemocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/services/sharedchannel"
+	oauthgitlab "github.com/builder-shin/orlu/platform/server/channels/app/oauthproviders/gitlab"
+	"github.com/builder-shin/orlu/platform/server/channels/app/users"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	storemocks "github.com/builder-shin/orlu/platform/server/channels/store/storetest/mocks"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/testutils"
+	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/einterfaces/mocks"
+	"github.com/builder-shin/orlu/platform/server/platform/services/sharedchannel"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 // saveTeamState returns a function that restores the team's AllowedDomains field

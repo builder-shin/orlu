@@ -6,10 +6,10 @@ package app
 import (
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/public/shared/request"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/i18n"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 // The cleanup job runs hourly, so an older expiry only surfaces when a backlog

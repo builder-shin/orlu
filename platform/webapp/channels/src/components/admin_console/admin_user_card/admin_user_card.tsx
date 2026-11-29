@@ -5,10 +5,10 @@ import React, {useRef} from 'react';
 import type {ChangeEvent} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {CameraOutlineIcon} from '@mattermost/compass-icons/components';
-import type {UserProfile} from '@mattermost/types/users';
+import {CameraOutlineIcon} from '@orlu/compass-icons/components';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import * as Menu from 'components/menu';
 import ProfilePicture from 'components/profile_picture';

@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import Emm from '@mattermost/react-native-emm';
+import Emm from '@orlu/react-native-emm';
 import {
     type APIClientErrorEvent,
     type APIClientErrorEventHandler,
     getOrCreateAPIClient,
     RetryTypes,
     type APIClientConfiguration,
-} from '@mattermost/react-native-network-client';
+} from '@orlu/react-native-network-client';
 import {nativeApplicationVersion, nativeBuildVersion} from 'expo-application';
 import {modelName, osName, osVersion} from 'expo-device';
 import {defineMessages} from 'react-intl';

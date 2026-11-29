@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import TestHelper from 'packages/mattermost-redux/test/test_helper';
 import {LicenseSkus} from 'utils/constants';

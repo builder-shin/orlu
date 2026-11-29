@@ -6,8 +6,8 @@ import type {ReactNode} from 'react';
 import {IntlProvider as BaseIntlProvider, useIntl} from 'react-intl';
 import type {IntlConfig} from 'react-intl';
 
-import {Client4} from 'mattermost-redux/client';
-import {setLocalizeFunction} from 'mattermost-redux/utils/i18n_utils';
+import {Client4} from '@orlu/redux/client';
+import {setLocalizeFunction} from '@orlu/redux/utils/i18n_utils';
 
 import * as I18n from 'i18n/i18n';
 import {setIntl} from 'utils/i18n';

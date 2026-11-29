@@ -5,11 +5,11 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {linkLdapGroup, unlinkLdapGroup, getLdapGroups as fetchLdapGroups} from 'mattermost-redux/actions/admin';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getLdapGroups, getLdapGroupsCount} from 'mattermost-redux/selectors/entities/admin';
+import {linkLdapGroup, unlinkLdapGroup, getLdapGroups as fetchLdapGroups} from '@orlu/redux/actions/admin';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getLdapGroups, getLdapGroupsCount} from '@orlu/redux/selectors/entities/admin';
 
 import GroupsList from './groups_list';
 

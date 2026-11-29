@@ -10,8 +10,8 @@ import (
 	"github.com/lib/pq"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 var mainHelper *testlib.MainHelper

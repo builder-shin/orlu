@@ -3,10 +3,10 @@
 
 import React, {useMemo} from 'react';
 
-import type {Post} from '@mattermost/types/posts';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Post} from '@orlu/types/posts';
+import type {UserProfile} from '@orlu/types/users';
 
-import {ensureString} from 'mattermost-redux/utils/post_utils';
+import {ensureString} from '@orlu/redux/utils/post_utils';
 
 import MattermostLogo from 'components/widgets/icons/mattermost_logo';
 import Avatar from 'components/widgets/users/avatar';

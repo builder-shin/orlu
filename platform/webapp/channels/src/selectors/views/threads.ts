@@ -3,18 +3,18 @@
 
 import moment from 'moment';
 
-import type {Post} from '@mattermost/types/posts';
-import type {Team} from '@mattermost/types/teams';
-import type {UserThread} from '@mattermost/types/threads';
+import type {Post} from '@orlu/types/posts';
+import type {Team} from '@orlu/types/teams';
+import type {UserThread} from '@orlu/types/threads';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/common';
-import {makeGetPostsForIds} from 'mattermost-redux/selectors/entities/posts';
-import {getCurrentTeam, getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getThreads} from 'mattermost-redux/selectors/entities/threads';
-import {createIdsSelector} from 'mattermost-redux/utils/helpers';
-import {DATE_LINE, makeCombineUserActivityPosts, START_OF_NEW_MESSAGES} from 'mattermost-redux/utils/post_list';
-import {getUserCurrentTimezone} from 'mattermost-redux/utils/timezone_utils';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/common';
+import {makeGetPostsForIds} from '@orlu/redux/selectors/entities/posts';
+import {getCurrentTeam, getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getThreads} from '@orlu/redux/selectors/entities/threads';
+import {createIdsSelector} from '@orlu/redux/utils/helpers';
+import {DATE_LINE, makeCombineUserActivityPosts, START_OF_NEW_MESSAGES} from '@orlu/redux/utils/post_list';
+import {getUserCurrentTimezone} from '@orlu/redux/utils/timezone_utils';
 
 import {getIsRhsOpen, getSelectedPostId} from 'selectors/rhs';
 

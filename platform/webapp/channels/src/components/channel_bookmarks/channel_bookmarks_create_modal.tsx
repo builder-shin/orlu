@@ -7,14 +7,14 @@ import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import styled from 'styled-components';
 
-import {PencilOutlineIcon, CheckIcon} from '@mattermost/compass-icons/components';
-import {GenericModal} from '@mattermost/components';
-import type {ChannelBookmark, ChannelBookmarkCreate, ChannelBookmarkPatch} from '@mattermost/types/channel_bookmarks';
-import type {FileInfo} from '@mattermost/types/files';
+import {PencilOutlineIcon, CheckIcon} from '@orlu/compass-icons/components';
+import {GenericModal} from '@orlu/components';
+import type {ChannelBookmark, ChannelBookmarkCreate, ChannelBookmarkPatch} from '@orlu/types/channel_bookmarks';
+import type {FileInfo} from '@orlu/types/files';
 
-import {getFile} from 'mattermost-redux/selectors/entities/files';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {getFile} from '@orlu/redux/selectors/entities/files';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import type {UploadFile} from 'actions/file_actions';
 import {uploadFile} from 'actions/file_actions';

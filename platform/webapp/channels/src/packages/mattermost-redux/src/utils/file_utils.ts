@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {buildQueryString} from '@mattermost/client/lib/helpers';
-import type {FileInfo} from '@mattermost/types/files';
+import {buildQueryString} from '@orlu/client/lib/helpers';
+import type {FileInfo} from '@orlu/types/files';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {Files, General} from '../constants';
 

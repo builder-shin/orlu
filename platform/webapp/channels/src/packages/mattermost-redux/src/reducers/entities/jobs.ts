@@ -3,11 +3,11 @@
 
 import {combineReducers} from 'redux';
 
-import type {JobType, Job, JobsByType} from '@mattermost/types/jobs';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import type {JobType, Job, JobsByType} from '@orlu/types/jobs';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {JobTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {JobTypes} from '@orlu/redux/action_types';
 
 function jobs(state: IDMappedObjects<Job> = {}, action: MMReduxAction): IDMappedObjects<Job> {
     switch (action.type) {

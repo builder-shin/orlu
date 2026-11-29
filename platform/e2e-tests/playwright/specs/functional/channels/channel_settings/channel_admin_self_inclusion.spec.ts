@@ -7,12 +7,12 @@
  * @reference MM-68538
  */
 
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 import type {Page} from '@playwright/test';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {UserProfile} from '@orlu/types/users';
 
-import {ChannelsPage, expect, newTestPassword, test} from '@mattermost/playwright-lib';
+import {ChannelsPage, expect, newTestPassword, test} from '@orlu/playwright-lib';
 
 const PROGRAM_OPTIONS = [
     {name: 'Artemis', color: '#FF8800'},

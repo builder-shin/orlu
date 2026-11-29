@@ -5,12 +5,12 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {ServerError} from '@mattermost/types/errors';
-import type {UserProfile} from '@mattermost/types/users';
+import type {ServerError} from '@orlu/types/errors';
+import type {UserProfile} from '@orlu/types/users';
 
-import {updateUserActive} from 'mattermost-redux/actions/users';
-import {getConfig} from 'mattermost-redux/selectors/entities/admin';
-import {getExternalBotAccounts} from 'mattermost-redux/selectors/entities/bots';
+import {updateUserActive} from '@orlu/redux/actions/users';
+import {getConfig} from '@orlu/redux/selectors/entities/admin';
+import {getExternalBotAccounts} from '@orlu/redux/selectors/entities/bots';
 
 import ConfirmModalRedux from 'components/confirm_modal_redux';
 

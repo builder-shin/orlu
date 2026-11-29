@@ -4,8 +4,8 @@
 import React, {memo, type JSX} from 'react';
 import type {ListChildComponentProps} from 'react-window';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel} from '@orlu/types/channels';
+import type {UserProfile} from '@orlu/types/users';
 
 import Member from './member';
 import type {ChannelMember, ListItem} from './member_list';

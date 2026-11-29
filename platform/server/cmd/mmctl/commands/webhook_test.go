@@ -8,12 +8,12 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/pkg/errors"
 	gomock "go.uber.org/mock/gomock"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/mocks"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/mocks"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/printer"
 
 	"github.com/spf13/cobra"
 )

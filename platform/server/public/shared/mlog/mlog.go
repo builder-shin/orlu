@@ -19,8 +19,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/mattermost/logr/v2"
-	logrcfg "github.com/mattermost/logr/v2/config"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/logr"
+	logrcfg "github.com/builder-shin/orlu/platform/server/public/third_party/logr/config"
 )
 
 const (

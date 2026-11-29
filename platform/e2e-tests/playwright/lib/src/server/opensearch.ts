@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {test} from '@playwright/test';
-import type {AdminConfig} from '@mattermost/types/config';
+import type {AdminConfig} from '@orlu/types/config';
 
 import {OPENSEARCH_ADMIN_PASSWORD, OPENSEARCH_ALIAS, OPENSEARCH_PORT} from '../containers/constants';
 import {bootEnvMatches, restartOrluContainer} from '../containers/stack';

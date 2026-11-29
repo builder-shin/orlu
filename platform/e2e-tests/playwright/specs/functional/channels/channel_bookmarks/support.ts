@@ -3,11 +3,11 @@
 
 import path from 'node:path';
 
-import type {Client4} from '@mattermost/client';
-import type {ChannelBookmark} from '@mattermost/types/channel_bookmarks';
+import type {Client4} from '@orlu/client';
+import type {ChannelBookmark} from '@orlu/types/channel_bookmarks';
 import type {Page} from '@playwright/test';
 
-import type {ChannelsPage} from '@mattermost/playwright-lib';
+import type {ChannelsPage} from '@orlu/playwright-lib';
 
 export async function createLinkBookmark(
     client: Client4,

@@ -5,8 +5,8 @@
 package mocks
 
 import (
-	request "github.com/mattermost/mattermost/server/public/shared/request"
-	einterfaces "github.com/mattermost/mattermost/server/v8/einterfaces"
+	einterfaces "github.com/builder-shin/orlu/platform/server/einterfaces"
+	request "github.com/builder-shin/orlu/platform/server/public/shared/request"
 	mock "github.com/stretchr/testify/mock"
 )
 

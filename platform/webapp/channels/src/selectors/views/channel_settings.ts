@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {Permissions} from 'mattermost-redux/constants';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {haveIChannelPermission, haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
+import {Permissions} from '@orlu/redux/constants';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {haveIChannelPermission, haveISystemPermission} from '@orlu/redux/selectors/entities/roles';
 
 import Constants from 'utils/constants';
 

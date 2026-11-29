@@ -4,9 +4,9 @@
 import type {IntlShape} from 'react-intl';
 import {defineMessages} from 'react-intl';
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {getPropertyFieldLabel} from 'mattermost-redux/utils/property_utils';
+import {getPropertyFieldLabel} from '@orlu/redux/utils/property_utils';
 
 import {findNameConflicts} from './utils';
 

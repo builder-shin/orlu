@@ -3,7 +3,7 @@
 
 /* eslint-disable max-lines */
 
-import Emm, {AuthenticationOutcome} from '@mattermost/react-native-emm';
+import Emm, {AuthenticationOutcome} from '@orlu/react-native-emm';
 import {isRootedExperimentalAsync} from 'expo-device';
 import {AppState, DeviceEventEmitter, type AppStateStatus, type EventSubscription} from 'react-native';
 

@@ -3,9 +3,9 @@
 
 import nock from 'nock';
 
-import * as BotActions from 'mattermost-redux/actions/bots';
-import * as UserActions from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
+import * as BotActions from '@orlu/redux/actions/bots';
+import * as UserActions from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

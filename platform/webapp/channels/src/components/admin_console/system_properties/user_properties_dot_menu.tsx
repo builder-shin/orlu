@@ -6,9 +6,9 @@ import React from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {CheckIcon, ChevronRightIcon, DotsHorizontalIcon, EyeOutlineIcon, FormatListNumberedIcon, LockOutlineIcon, PencilOutlineIcon, SyncIcon, TrashCanOutlineIcon, ContentCopyIcon} from '@mattermost/compass-icons/components';
-import type {FieldVisibility} from '@mattermost/types/properties';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import {CheckIcon, ChevronRightIcon, DotsHorizontalIcon, EyeOutlineIcon, FormatListNumberedIcon, LockOutlineIcon, PencilOutlineIcon, SyncIcon, TrashCanOutlineIcon, ContentCopyIcon} from '@orlu/compass-icons/components';
+import type {FieldVisibility} from '@orlu/types/properties';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import {openModal} from 'actions/views/modals';
 

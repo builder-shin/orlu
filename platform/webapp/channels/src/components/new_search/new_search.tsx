@@ -17,11 +17,11 @@ import {FormattedMessage, useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 import styled from 'styled-components';
 
-import {isDesktopApp, getDesktopVersion, isMacApp} from '@mattermost/shared/utils/user_agent';
+import {isDesktopApp, getDesktopVersion, isMacApp} from '@orlu/shared/utils/user_agent';
 
-import {getCurrentChannelNameForSearchShortcut} from 'mattermost-redux/selectors/entities/channels';
-import {getIsCrossTeamSearchEnabled} from 'mattermost-redux/selectors/entities/general';
-import {getMyTeams} from 'mattermost-redux/selectors/entities/teams';
+import {getCurrentChannelNameForSearchShortcut} from '@orlu/redux/selectors/entities/channels';
+import {getIsCrossTeamSearchEnabled} from '@orlu/redux/selectors/entities/general';
+import {getMyTeams} from '@orlu/redux/selectors/entities/teams';
 
 import {updateSearchTerms, showSearchResults, updateSearchType, updateSearchTeam} from 'actions/views/rhs';
 import {getSearchTeam, getSearchTerms, getSearchType} from 'selectors/rhs';

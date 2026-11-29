@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import {GenericModal} from '@mattermost/components';
-import type {Limits} from '@mattermost/types/cloud';
+import {GenericModal} from '@orlu/components';
+import type {Limits} from '@orlu/types/cloud';
 
 import useGetLimits from 'components/common/hooks/useGetLimits';
 import useGetUsage from 'components/common/hooks/useGetUsage';

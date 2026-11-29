@@ -6,7 +6,7 @@ package slashcommands
 import (
 	"testing"
 
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/channels/testlib"
 )
 
 var mainHelper *testlib.MainHelper

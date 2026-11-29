@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {HealthFinding} from '@mattermost/types/health';
-import type {GlobalState} from '@mattermost/types/store';
+import type {HealthFinding} from '@orlu/types/health';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getFindings, getLastEvaluatedAt, getMutedFindings} from 'mattermost-redux/selectors/entities/health';
+import {getFindings, getLastEvaluatedAt, getMutedFindings} from '@orlu/redux/selectors/entities/health';
 
 function makeFinding(overrides: Partial<HealthFinding> & Pick<HealthFinding, 'fingerprint'>): HealthFinding {
     return {

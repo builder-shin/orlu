@@ -5,17 +5,17 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {UserThread} from '@mattermost/types/threads';
+import type {Channel} from '@orlu/types/channels';
+import type {UserThread} from '@orlu/types/threads';
 
-import {getNewestPostThread, getPostThread} from 'mattermost-redux/actions/posts';
-import {getThread as fetchThread, updateThreadRead} from 'mattermost-redux/actions/threads';
-import {makeGetChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getPost, makeGetPostIdsForThread} from 'mattermost-redux/selectors/entities/posts';
-import {isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getThread} from 'mattermost-redux/selectors/entities/threads';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {getNewestPostThread, getPostThread} from '@orlu/redux/actions/posts';
+import {getThread as fetchThread, updateThreadRead} from '@orlu/redux/actions/threads';
+import {makeGetChannel} from '@orlu/redux/selectors/entities/channels';
+import {getPost, makeGetPostIdsForThread} from '@orlu/redux/selectors/entities/posts';
+import {isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getThread} from '@orlu/redux/selectors/entities/threads';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {selectPostCard} from 'actions/views/rhs';
 import {updateThreadLastOpened, updateThreadLastUpdateAt} from 'actions/views/threads';

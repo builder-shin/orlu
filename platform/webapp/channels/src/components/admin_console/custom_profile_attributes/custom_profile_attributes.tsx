@@ -11,11 +11,11 @@ import {FormattedList, FormattedMessage, defineMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 import {Link} from 'react-router-dom';
 
-import {supportsExternalSync} from '@mattermost/types/properties';
-import type {UserPropertyField, UserPropertyFieldType} from '@mattermost/types/properties_user';
+import {supportsExternalSync} from '@orlu/types/properties';
+import type {UserPropertyField, UserPropertyFieldType} from '@orlu/types/properties_user';
 
-import {Client4} from 'mattermost-redux/client';
-import {getCustomProfileAttributes} from 'mattermost-redux/selectors/entities/general';
+import {Client4} from '@orlu/redux/client';
+import {getCustomProfileAttributes} from '@orlu/redux/selectors/entities/general';
 
 import {conflictingExternalSources, externalSourceLinksFromField, externalSourceMessages} from 'components/admin_console/global_attributes/attribute_details/external_source';
 import type {ExternalSource} from 'components/admin_console/global_attributes/attribute_details/external_source';

@@ -5,14 +5,14 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {loadRolesIfNeeded, editRole} from 'mattermost-redux/actions/roles';
-import {getScheme as loadScheme, patchScheme, createScheme, getSchemeTeams as loadSchemeTeams} from 'mattermost-redux/actions/schemes';
-import {updateTeamScheme} from 'mattermost-redux/actions/teams';
-import {getLicense, getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getRoles} from 'mattermost-redux/selectors/entities/roles';
-import {getScheme, makeGetSchemeTeams} from 'mattermost-redux/selectors/entities/schemes';
+import {loadRolesIfNeeded, editRole} from '@orlu/redux/actions/roles';
+import {getScheme as loadScheme, patchScheme, createScheme, getSchemeTeams as loadSchemeTeams} from '@orlu/redux/actions/schemes';
+import {updateTeamScheme} from '@orlu/redux/actions/teams';
+import {getLicense, getConfig} from '@orlu/redux/selectors/entities/general';
+import {getRoles} from '@orlu/redux/selectors/entities/roles';
+import {getScheme, makeGetSchemeTeams} from '@orlu/redux/selectors/entities/schemes';
 
 import {setNavigationBlocked} from 'actions/admin_actions';
 

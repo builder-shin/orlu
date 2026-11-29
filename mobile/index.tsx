@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {RUNNING_E2E} from '@env';
-import TurboLogger from '@mattermost/react-native-turbo-log';
+import TurboLogger from '@orlu/react-native-turbo-log';
 import {ExpoRoot} from 'expo-router';
 import React from 'react';
 import {AppRegistry, LogBox, Platform} from 'react-native';

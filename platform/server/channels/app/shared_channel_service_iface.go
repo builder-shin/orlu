@@ -5,9 +5,9 @@ package app
 
 // TODO: platform: remove this and use from platform package
 import (
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/platform/services/sharedchannel"
+	"github.com/builder-shin/orlu/platform/server/platform/services/sharedchannel"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 // SharedChannelServiceIFace is the interface to the shared channel service

@@ -5,10 +5,10 @@ import React, {useCallback, type JSX} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {matchPath, useHistory} from 'react-router-dom';
 
-import {getPost} from 'mattermost-redux/selectors/entities/posts';
-import {isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {isTeamSameWithCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {getPost} from '@orlu/redux/selectors/entities/posts';
+import {isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {isTeamSameWithCurrentTeam} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {focusPost} from 'components/permalink_view/actions';
 

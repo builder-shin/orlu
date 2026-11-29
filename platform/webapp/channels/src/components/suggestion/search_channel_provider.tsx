@@ -3,12 +3,12 @@
 
 import {defineMessage} from 'react-intl';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
+import type {Channel} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
 
-import {General} from 'mattermost-redux/constants';
-import {getChannelNameForSearchShortcut} from 'mattermost-redux/selectors/entities/channels';
-import {isDirectChannel, isGroupChannel, sortChannelsByTypeListAndDisplayName} from 'mattermost-redux/utils/channel_utils';
+import {General} from '@orlu/redux/constants';
+import {getChannelNameForSearchShortcut} from '@orlu/redux/selectors/entities/channels';
+import {isDirectChannel, isGroupChannel, sortChannelsByTypeListAndDisplayName} from '@orlu/redux/utils/channel_utils';
 
 import {loadProfilesForGroupChannels} from 'actions/user_actions';
 import {getCurrentLocale} from 'selectors/i18n';

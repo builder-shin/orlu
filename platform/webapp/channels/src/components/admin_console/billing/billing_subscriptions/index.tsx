@@ -5,14 +5,14 @@ import React, {useEffect} from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getCloudSubscription, getCloudProducts, getCloudCustomer} from 'mattermost-redux/actions/cloud';
+import {getCloudSubscription, getCloudProducts, getCloudCustomer} from '@orlu/redux/actions/cloud';
 import {
     getSubscriptionProduct,
     getCloudSubscription as selectCloudSubscription,
     getCloudErrors,
-} from 'mattermost-redux/selectors/entities/cloud';
+} from '@orlu/redux/selectors/entities/cloud';
 
 import CloudTrialBanner from 'components/admin_console/billing/billing_subscriptions/cloud_trial_banner';
 import CloudFetchError from 'components/cloud_fetch_error';

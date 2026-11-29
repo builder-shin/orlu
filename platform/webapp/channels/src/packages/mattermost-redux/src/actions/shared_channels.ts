@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {RemoteClusterInfo} from '@mattermost/types/shared_channels';
-import type {GlobalState} from '@mattermost/types/store';
+import type {RemoteClusterInfo} from '@orlu/types/shared_channels';
+import type {GlobalState} from '@orlu/types/store';
 
-import {logError} from 'mattermost-redux/actions/errors';
-import {forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import {Client4} from 'mattermost-redux/client';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {logError} from '@orlu/redux/actions/errors';
+import {forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import {Client4} from '@orlu/redux/client';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import SharedChannelTypes from '../action_types/shared_channels';
 

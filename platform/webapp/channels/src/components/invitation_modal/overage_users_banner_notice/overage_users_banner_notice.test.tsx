@@ -3,10 +3,10 @@
 
 import React from 'react';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {General} from 'mattermost-redux/constants';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {General} from '@orlu/redux/constants';
 
 import {
     renderWithContext,
@@ -26,7 +26,7 @@ jest.mock('react-redux', () => ({
     useDispatch: jest.fn().mockReturnValue(() => {}),
 }));
 
-jest.mock('mattermost-redux/actions/preferences', () => ({
+jest.mock('@orlu/redux/actions/preferences', () => ({
     savePreferences: jest.fn(),
 }));
 

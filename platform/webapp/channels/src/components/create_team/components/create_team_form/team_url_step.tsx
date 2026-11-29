@@ -5,8 +5,8 @@ import type {ReactNode, JSX} from 'react';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {Button} from '@orlu/shared/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import logoImage from 'images/logo.png';
 import {getSiteURL} from 'utils/url';

@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {LogObject} from '@mattermost/types/admin';
-import type {DataRetentionCustomPolicies, DataRetentionCustomPolicy} from '@mattermost/types/data_retention';
-import type {GlobalState} from '@mattermost/types/store';
+import type {LogObject} from '@orlu/types/admin';
+import type {DataRetentionCustomPolicies, DataRetentionCustomPolicy} from '@orlu/types/data_retention';
+import type {GlobalState} from '@orlu/types/store';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
 
 export function getLogs(state: GlobalState) {
     return state.entities.admin.logs;

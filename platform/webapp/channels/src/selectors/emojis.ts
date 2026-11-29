@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {RecentEmojiData} from '@mattermost/types/emojis';
+import type {RecentEmojiData} from '@orlu/types/emojis';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getCustomEmojisByName} from 'mattermost-redux/selectors/entities/emojis';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {get} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getCustomEmojisByName} from '@orlu/redux/selectors/entities/emojis';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {get} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {Preferences} from 'utils/constants';
 import {EmojiIndicesByAlias, Emojis} from 'utils/emoji';

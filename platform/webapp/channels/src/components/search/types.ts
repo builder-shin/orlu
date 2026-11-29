@@ -4,9 +4,9 @@
 import type React from 'react';
 import type {Action} from 'redux';
 
-import type {UserAutocomplete} from '@mattermost/types/autocomplete';
-import type {Channel} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
+import type {UserAutocomplete} from '@orlu/types/autocomplete';
+import type {Channel} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
 
 import type {SearchType} from 'types/store/rhs';
 

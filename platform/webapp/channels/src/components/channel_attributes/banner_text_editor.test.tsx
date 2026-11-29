@@ -5,9 +5,9 @@ import {fireEvent, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React, {useState} from 'react';
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
 
 import {renderWithContext} from 'tests/react_testing_utils';
 

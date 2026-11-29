@@ -13,9 +13,9 @@ import (
 	"path"
 	"strings"
 
-	"github.com/mattermost/pdf"
+	"github.com/builder-shin/orlu/platform/server/third_party/pdf"
 
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils"
 )
 
 type pdfExtractor struct{}

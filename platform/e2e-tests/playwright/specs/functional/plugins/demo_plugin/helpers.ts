@@ -4,10 +4,10 @@
 import path from 'node:path';
 
 import type {Page} from '@playwright/test';
-import type {Client4} from '@mattermost/client';
-import {ClientError} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
+import {ClientError} from '@orlu/client';
 
-import {expect} from '@mattermost/playwright-lib';
+import {expect} from '@orlu/playwright-lib';
 
 const assetPath = path.resolve(__dirname, '../../../../asset');
 

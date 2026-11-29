@@ -5,9 +5,9 @@ import React from 'react';
 import type {RefObject} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
+import {Radio} from '@orlu/compass-ui/components/radio';
 
-import type {Theme} from 'mattermost-redux/selectors/entities/preferences';
+import type {Theme} from '@orlu/redux/selectors/entities/preferences';
 
 import SettingItemMax from 'components/setting_item_max';
 import SettingItemMin from 'components/setting_item_min';

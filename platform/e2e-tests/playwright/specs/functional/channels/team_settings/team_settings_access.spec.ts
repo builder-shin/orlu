@@ -6,7 +6,7 @@
  * @reference MM-67920
  */
 
-import {ChannelsPage, expect, test} from '@mattermost/playwright-lib';
+import {ChannelsPage, expect, test} from '@orlu/playwright-lib';
 
 test.describe('Team Settings Modal - Access Tab', () => {
     /**

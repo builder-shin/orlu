@@ -6,26 +6,26 @@ import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 import timezones from 'timezones.json';
 
-import {CollapsedThreads} from '@mattermost/types/config';
+import {CollapsedThreads} from '@orlu/types/config';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {autoUpdateTimezone} from 'mattermost-redux/actions/timezone';
-import {patchUser, updateMe} from 'mattermost-redux/actions/users';
-import {General} from 'mattermost-redux/constants';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {autoUpdateTimezone} from '@orlu/redux/actions/timezone';
+import {patchUser, updateMe} from '@orlu/redux/actions/users';
+import {General} from '@orlu/redux/constants';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
 import {
     get,
     isCollapsedThreadsAllowed,
     getCollapsedThreadsPreference,
-} from 'mattermost-redux/selectors/entities/preferences';
+} from '@orlu/redux/selectors/entities/preferences';
 import {
     generateCurrentTimezoneLabel,
     getCurrentTimezoneFull,
     getCurrentTimezoneLabel,
     getTimezoneForUserProfile,
-} from 'mattermost-redux/selectors/entities/timezone';
-import {getCurrentUserId, getUser} from 'mattermost-redux/selectors/entities/users';
-import {getUserCurrentTimezone} from 'mattermost-redux/utils/timezone_utils';
+} from '@orlu/redux/selectors/entities/timezone';
+import {getCurrentUserId, getUser} from '@orlu/redux/selectors/entities/users';
+import {getUserCurrentTimezone} from '@orlu/redux/utils/timezone_utils';
 
 import {getLanguages, isLanguageAvailable} from 'i18n/i18n';
 import {Preferences} from 'utils/constants';

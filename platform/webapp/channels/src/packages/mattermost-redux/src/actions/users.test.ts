@@ -5,14 +5,14 @@ import fs from 'fs';
 
 import nock from 'nock';
 
-import {CollapsedThreads} from '@mattermost/types/config';
-import type {UserProfile} from '@mattermost/types/users';
+import {CollapsedThreads} from '@orlu/types/config';
+import type {UserProfile} from '@orlu/types/users';
 
-import {GeneralTypes, UserTypes} from 'mattermost-redux/action_types';
-import * as Actions from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import {General, RequestStatus} from 'mattermost-redux/constants';
-import deepFreeze from 'mattermost-redux/utils/deep_freeze';
+import {GeneralTypes, UserTypes} from '@orlu/redux/action_types';
+import * as Actions from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import {General, RequestStatus} from '@orlu/redux/constants';
+import deepFreeze from '@orlu/redux/utils/deep_freeze';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

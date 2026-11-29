@@ -21,12 +21,12 @@ import (
 	"time"
 
 	"github.com/Masterminds/semver/v3"
-	"github.com/mattermost/ldap"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/ldap"
 	"github.com/pkg/errors"
 	"golang.org/x/net/http/httpguts"
 
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/public/utils"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/utils"
 )
 
 const (

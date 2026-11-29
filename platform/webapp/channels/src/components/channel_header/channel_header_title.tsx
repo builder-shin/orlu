@@ -5,10 +5,10 @@ import type {ReactNode} from 'react';
 import React, {memo} from 'react';
 import {useSelector} from 'react-redux';
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import {getCurrentChannel} from 'mattermost-redux/selectors/entities/channels';
+import {Client4} from '@orlu/redux/client';
+import {getCurrentChannel} from '@orlu/redux/selectors/entities/channels';
 
 import ProfilePicture from 'components/profile_picture';
 import SharedChannelIndicator from 'components/shared_channel_indicator';

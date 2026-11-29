@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {Preferences} from 'mattermost-redux/constants';
+import {Preferences} from '@orlu/redux/constants';
 
 import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';

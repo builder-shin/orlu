@@ -2,9 +2,9 @@
 // See LICENSE.txt for license information.
 
 import type {Locator, Page} from '@playwright/test';
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 /**
  * E2E coverage for the Personal Access Token (PAT) expiry UI added in MM-68421.

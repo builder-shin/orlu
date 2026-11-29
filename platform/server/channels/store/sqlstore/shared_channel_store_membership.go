@@ -6,7 +6,7 @@ package sqlstore
 import (
 	"fmt"
 
-	sq "github.com/mattermost/squirrel"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 	"github.com/pkg/errors"
 )
 

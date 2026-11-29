@@ -4,41 +4,41 @@
 import type {AnyAction} from 'redux';
 import {batchActions} from 'redux-batched-actions';
 
-import type {Channel, ChannelUnread} from '@mattermost/types/channels';
-import type {FetchPaginatedThreadOptions} from '@mattermost/types/client4';
-import type {Group} from '@mattermost/types/groups';
-import type {PostActionIntegrationFormat} from '@mattermost/types/integration_actions';
-import {isMessageAttachmentArray} from '@mattermost/types/message_attachments';
-import type {Post, PostList, PostAcknowledgement} from '@mattermost/types/posts';
-import type {Reaction} from '@mattermost/types/reactions';
-import type {GlobalState} from '@mattermost/types/store';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel, ChannelUnread} from '@orlu/types/channels';
+import type {FetchPaginatedThreadOptions} from '@orlu/types/client4';
+import type {Group} from '@orlu/types/groups';
+import type {PostActionIntegrationFormat} from '@orlu/types/integration_actions';
+import {isMessageAttachmentArray} from '@orlu/types/message_attachments';
+import type {Post, PostList, PostAcknowledgement} from '@orlu/types/posts';
+import type {Reaction} from '@orlu/types/reactions';
+import type {GlobalState} from '@orlu/types/store';
+import type {UserProfile} from '@orlu/types/users';
 
-import {PostTypes, ChannelTypes, FileTypes, IntegrationTypes} from 'mattermost-redux/action_types';
-import {selectChannel} from 'mattermost-redux/actions/channels';
-import {systemEmojis, getCustomEmojiByName} from 'mattermost-redux/actions/emojis';
-import {getGroupsByNames} from 'mattermost-redux/actions/groups';
-import {bindClientFunc, forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
+import {PostTypes, ChannelTypes, FileTypes, IntegrationTypes} from '@orlu/redux/action_types';
+import {selectChannel} from '@orlu/redux/actions/channels';
+import {systemEmojis, getCustomEmojiByName} from '@orlu/redux/actions/emojis';
+import {getGroupsByNames} from '@orlu/redux/actions/groups';
+import {bindClientFunc, forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
 import {
     deletePreferences,
     savePreferences,
-} from 'mattermost-redux/actions/preferences';
-import {batchFetchStatusesProfilesGroupsFromPosts} from 'mattermost-redux/actions/status_profile_polling';
-import {decrementThreadCounts} from 'mattermost-redux/actions/threads';
-import {getProfilesByIds, getProfilesByUsernames, getStatusesByIds} from 'mattermost-redux/actions/users';
-import {Client4, DEFAULT_LIMIT_AFTER, DEFAULT_LIMIT_BEFORE} from 'mattermost-redux/client';
-import {General, Preferences, Posts} from 'mattermost-redux/constants';
-import {getAllChannels, getCurrentChannelId, getMyChannelMember, getMyChannelMember as getMyChannelMemberSelector} from 'mattermost-redux/selectors/entities/channels';
-import {getIsUserStatusesConfigEnabled} from 'mattermost-redux/selectors/entities/common';
-import {getCustomEmojisByName as selectCustomEmojisByName} from 'mattermost-redux/selectors/entities/emojis';
-import {getAllGroupsByName} from 'mattermost-redux/selectors/entities/groups';
-import * as PostSelectors from 'mattermost-redux/selectors/entities/posts';
-import {getUnreadScrollPositionPreference, isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUserId, getUsersByUsername} from 'mattermost-redux/selectors/entities/users';
-import type {ActionResult, DispatchFunc, GetStateFunc, ActionFunc, ActionFuncAsync, ThunkActionFunc} from 'mattermost-redux/types/actions';
-import {DelayedDataLoader} from 'mattermost-redux/utils/data_loader';
-import {scanHumanReadableStringsFromInteractiveProps} from 'mattermost-redux/utils/post_interactive_utils';
-import {isCombinedUserActivityPost} from 'mattermost-redux/utils/post_list';
+} from '@orlu/redux/actions/preferences';
+import {batchFetchStatusesProfilesGroupsFromPosts} from '@orlu/redux/actions/status_profile_polling';
+import {decrementThreadCounts} from '@orlu/redux/actions/threads';
+import {getProfilesByIds, getProfilesByUsernames, getStatusesByIds} from '@orlu/redux/actions/users';
+import {Client4, DEFAULT_LIMIT_AFTER, DEFAULT_LIMIT_BEFORE} from '@orlu/redux/client';
+import {General, Preferences, Posts} from '@orlu/redux/constants';
+import {getAllChannels, getCurrentChannelId, getMyChannelMember, getMyChannelMember as getMyChannelMemberSelector} from '@orlu/redux/selectors/entities/channels';
+import {getIsUserStatusesConfigEnabled} from '@orlu/redux/selectors/entities/common';
+import {getCustomEmojisByName as selectCustomEmojisByName} from '@orlu/redux/selectors/entities/emojis';
+import {getAllGroupsByName} from '@orlu/redux/selectors/entities/groups';
+import * as PostSelectors from '@orlu/redux/selectors/entities/posts';
+import {getUnreadScrollPositionPreference, isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUserId, getUsersByUsername} from '@orlu/redux/selectors/entities/users';
+import type {ActionResult, DispatchFunc, GetStateFunc, ActionFunc, ActionFuncAsync, ThunkActionFunc} from '@orlu/redux/types/actions';
+import {DelayedDataLoader} from '@orlu/redux/utils/data_loader';
+import {scanHumanReadableStringsFromInteractiveProps} from '@orlu/redux/utils/post_interactive_utils';
+import {isCombinedUserActivityPost} from '@orlu/redux/utils/post_list';
 
 import {logError, LogErrorBarMode} from './errors';
 

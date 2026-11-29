@@ -2,12 +2,12 @@
 // See LICENSE.txt for license information.
 
 import type {Page} from '@playwright/test';
-import type {Client4} from '@mattermost/client';
-import type {UserProfile} from '@mattermost/types/users';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {Client4} from '@orlu/client';
+import type {UserProfile} from '@orlu/types/users';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {expect, getRandomId} from '@mattermost/playwright-lib';
-import type {PlaywrightExtended} from '@mattermost/playwright-lib';
+import {expect, getRandomId} from '@orlu/playwright-lib';
+import type {PlaywrightExtended} from '@orlu/playwright-lib';
 
 import {setupCustomProfileAttributeValuesForUser} from '../../../channels/custom_profile_attributes/helpers';
 import {

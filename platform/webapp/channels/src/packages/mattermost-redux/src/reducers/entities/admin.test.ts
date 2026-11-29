@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {AdminTypes} from 'mattermost-redux/action_types';
-import reducer, {convertAnalyticsRowsToStats} from 'mattermost-redux/reducers/entities/admin';
-import deepFreezeAndThrowOnMutation from 'mattermost-redux/utils/deep_freeze';
+import {AdminTypes} from '@orlu/redux/action_types';
+import reducer, {convertAnalyticsRowsToStats} from '@orlu/redux/reducers/entities/admin';
+import deepFreezeAndThrowOnMutation from '@orlu/redux/utils/deep_freeze';
 
 type ReducerState = ReturnType<typeof reducer>;
 

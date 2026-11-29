@@ -1,15 +1,15 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {UserAutocomplete} from '@mattermost/types/autocomplete';
-import type {Channel} from '@mattermost/types/channels';
-import type {PostList} from '@mattermost/types/posts';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {UserAutocomplete} from '@orlu/types/autocomplete';
+import type {Channel} from '@orlu/types/channels';
+import type {PostList} from '@orlu/types/posts';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {leaveChannel, markChannelAsRead, getChannel} from 'mattermost-redux/actions/channels';
-import * as PostActions from 'mattermost-redux/actions/posts';
-import * as UserActions from 'mattermost-redux/actions/users';
-import {General, Posts, RequestStatus} from 'mattermost-redux/constants';
+import {leaveChannel, markChannelAsRead, getChannel} from '@orlu/redux/actions/channels';
+import * as PostActions from '@orlu/redux/actions/posts';
+import * as UserActions from '@orlu/redux/actions/users';
+import {General, Posts, RequestStatus} from '@orlu/redux/constants';
 
 import * as Actions from 'actions/views/channel';
 import {closeRightHandSide} from 'actions/views/rhs';
@@ -30,10 +30,10 @@ jest.mock('utils/channel_utils.tsx', () => {
     };
 });
 
-jest.mock('mattermost-redux/actions/users');
+jest.mock('@orlu/redux/actions/users');
 
-jest.mock('mattermost-redux/actions/channels', () => ({
-    ...jest.requireActual('mattermost-redux/actions/channels'),
+jest.mock('@orlu/redux/actions/channels', () => ({
+    ...jest.requireActual('@orlu/redux/actions/channels'),
     markChannelAsRead: jest.fn(() => ({type: ''})),
     leaveChannel: jest.fn(() => ({type: ''})),
     getChannel: jest.fn(() => ({
@@ -52,13 +52,13 @@ jest.mock('actions/views/threads', () => ({
     markThreadAsRead: jest.fn(() => ({type: ''})),
 }));
 
-jest.mock('mattermost-redux/actions/posts');
+jest.mock('@orlu/redux/actions/posts');
 
 jest.mock('selectors/local_storage', () => ({
     getLastViewedChannelName: () => 'channel1',
 }));
 
-jest.mock('mattermost-redux/selectors/entities/utils', () => ({
+jest.mock('@orlu/redux/selectors/entities/utils', () => ({
     makeAddLastViewAtToProfiles: () => jest.fn().mockReturnValue([]),
 }));
 

@@ -4,10 +4,10 @@
 import React, {useCallback, useEffect, useMemo, type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {GenericModal} from '@mattermost/components';
-import type {Session} from '@mattermost/types/sessions';
+import {GenericModal} from '@orlu/components';
+import type {Session} from '@orlu/types/sessions';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import ActivityLog from 'components/activity_log_modal/components/activity_log';
 

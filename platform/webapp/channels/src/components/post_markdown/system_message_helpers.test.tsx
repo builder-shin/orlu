@@ -3,10 +3,10 @@
 
 import React from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
+import type {Channel} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
 
-import {Posts} from 'mattermost-redux/constants';
+import {Posts} from '@orlu/redux/constants';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 

@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {ErrorTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {ErrorTypes} from '@orlu/redux/action_types';
 
 export default ((state: Array<{error: any; displayable?: boolean; date: string}> = [], action: MMReduxAction) => {
     switch (action.type) {

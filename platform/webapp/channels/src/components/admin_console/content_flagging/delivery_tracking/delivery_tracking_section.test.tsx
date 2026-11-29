@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {DeliveryTrackingConfig} from '@mattermost/types/delivery_tracking';
+import type {DeliveryTrackingConfig} from '@orlu/types/delivery_tracking';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 

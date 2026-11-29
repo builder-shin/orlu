@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {ClientConfig, ClientLicense} from '@mattermost/types/config';
+import type {ClientConfig, ClientLicense} from '@orlu/types/config';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import AboutBuildModal from 'components/about_build_modal/about_build_modal';
 

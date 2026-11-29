@@ -1,17 +1,17 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {IncomingWebhook, IncomingWebhooksWithCount, OutgoingWebhook, Command, OAuthApp, OutgoingOAuthConnection} from '@mattermost/types/integrations';
+import type {IncomingWebhook, IncomingWebhooksWithCount, OutgoingWebhook, Command, OAuthApp, OutgoingOAuthConnection} from '@orlu/types/integrations';
 
-import {IntegrationTypes} from 'mattermost-redux/action_types';
-import {logError} from 'mattermost-redux/actions/errors';
-import {forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import * as IntegrationActions from 'mattermost-redux/actions/integrations';
-import {getProfilesByIds} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import {getCurrentChannelId} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getUser} from 'mattermost-redux/selectors/entities/users';
+import {IntegrationTypes} from '@orlu/redux/action_types';
+import {logError} from '@orlu/redux/actions/errors';
+import {forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import * as IntegrationActions from '@orlu/redux/actions/integrations';
+import {getProfilesByIds} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import {getCurrentChannelId} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getUser} from '@orlu/redux/selectors/entities/users';
 
 import type {ActionFuncAsync} from 'types/store';
 

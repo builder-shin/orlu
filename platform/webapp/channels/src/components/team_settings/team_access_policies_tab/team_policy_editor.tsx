@@ -5,15 +5,15 @@ import cloneDeep from 'lodash/cloneDeep';
 import React, {useState, useEffect, useMemo, useCallback} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {GenericModal} from '@mattermost/components';
-import {Button} from '@mattermost/shared/components/button';
-import type {AccessControlPolicy, AccessControlPolicyActiveUpdate, AccessControlPolicyRule} from '@mattermost/types/access_control';
-import type {ChannelSearchOpts, ChannelWithTeamData} from '@mattermost/types/channels';
-import type {AccessControlSettings} from '@mattermost/types/config';
-import type {JobTypeBase} from '@mattermost/types/jobs';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import {GenericModal} from '@orlu/components';
+import {Button} from '@orlu/shared/components/button';
+import type {AccessControlPolicy, AccessControlPolicyActiveUpdate, AccessControlPolicyRule} from '@orlu/types/access_control';
+import type {ChannelSearchOpts, ChannelWithTeamData} from '@orlu/types/channels';
+import type {AccessControlSettings} from '@orlu/types/config';
+import type {JobTypeBase} from '@orlu/types/jobs';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import {excludeSessionAttributes, hasUsableAttributes} from 'components/admin_console/access_control/editors/shared';
 import TableEditor from 'components/admin_console/access_control/editors/table_editor/table_editor';

@@ -13,7 +13,7 @@ import {
     setUserChannelAutotranslation,
     expect,
     test,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 const POST_TYPE_AUTOTRANSLATION_CHANGE = 'system_autotranslation';
 

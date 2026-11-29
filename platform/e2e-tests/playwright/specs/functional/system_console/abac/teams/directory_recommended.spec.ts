@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
-import type {Team} from '@mattermost/types/teams';
+import type {Client4} from '@orlu/client';
+import type {Team} from '@orlu/types/teams';
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 import {setupCustomProfileAttributeFields} from '../../../channels/custom_profile_attributes/helpers';
 import {waitForAttributeViewToInclude} from '../../../channels/team_settings/helpers';

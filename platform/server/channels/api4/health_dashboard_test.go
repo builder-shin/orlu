@@ -9,13 +9,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mattermost/go-i18n/i18n/bundle"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/go-i18n/i18n/bundle"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/healthcheck"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/i18n"
 )
 
 // Tests in this file are not parallel: they set the license on their server.

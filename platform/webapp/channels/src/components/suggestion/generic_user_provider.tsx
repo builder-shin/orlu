@@ -3,11 +3,11 @@
 
 import React from 'react';
 
-import type {UserAutocomplete} from '@mattermost/types/autocomplete';
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserAutocomplete} from '@orlu/types/autocomplete';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import {isGuest} from 'mattermost-redux/utils/user_utils';
+import {Client4} from '@orlu/redux/client';
+import {isGuest} from '@orlu/redux/utils/user_utils';
 
 import usePrefixedIds, {joinIds} from 'components/common/hooks/usePrefixedIds';
 import BotTag from 'components/widgets/tag/bot_tag';

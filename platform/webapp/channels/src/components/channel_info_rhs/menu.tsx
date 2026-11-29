@@ -6,9 +6,9 @@ import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import styled from 'styled-components';
 
-import type {Channel, ChannelStats} from '@mattermost/types/channels';
+import type {Channel, ChannelStats} from '@orlu/types/channels';
 
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import {openModal} from 'actions/views/modals';
 import {canAccessChannelSettings} from 'selectors/views/channel_settings';

@@ -4,9 +4,9 @@
 import React, {memo, useCallback, useState} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Button} from '@mattermost/compass-ui/components/button';
-import {GenericModal} from '@mattermost/components';
-import type {ButtonVariant} from '@mattermost/shared/components/button';
+import {Button} from '@orlu/compass-ui/components/button';
+import {GenericModal} from '@orlu/components';
+import type {ButtonVariant} from '@orlu/shared/components/button';
 
 import {focusElement} from 'utils/a11y_utils';
 

@@ -3,10 +3,10 @@
 
 import {Zip, ZipPassThrough} from 'fflate';
 
-import type {FileInfo} from '@mattermost/types/files';
+import type {FileInfo} from '@orlu/types/files';
 
-import {Client4} from 'mattermost-redux/client';
-import {getFileDownloadUrl} from 'mattermost-redux/utils/file_utils';
+import {Client4} from '@orlu/redux/client';
+import {getFileDownloadUrl} from '@orlu/redux/utils/file_utils';
 
 // The whole archive is held in browser memory until it is saved.
 export const MAX_ARCHIVE_BYTES = 500 * 1024 * 1024;

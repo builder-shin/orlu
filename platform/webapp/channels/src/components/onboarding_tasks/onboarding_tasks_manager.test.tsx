@@ -3,7 +3,7 @@
 
 import React, {type JSX} from 'react';
 
-import * as UserAgent from '@mattermost/shared/utils/user_agent';
+import * as UserAgent from '@orlu/shared/utils/user_agent';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 
@@ -11,7 +11,7 @@ import {useTasksList} from './onboarding_tasks_manager';
 
 const isDesktopAppMock = jest.mocked(UserAgent.isDesktopApp);
 
-jest.mock('@mattermost/shared/utils/user_agent', () => ({
+jest.mock('@orlu/shared/utils/user_agent', () => ({
     isDesktopApp: jest.fn(() => false),
 }));
 

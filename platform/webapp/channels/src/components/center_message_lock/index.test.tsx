@@ -11,8 +11,8 @@ import {TestHelper} from 'utils/test_helper';
 
 import CenterMessageLock from './';
 
-jest.mock('mattermost-redux/actions/cloud', () => {
-    const actual = jest.requireActual('mattermost-redux/actions/cloud');
+jest.mock('@orlu/redux/actions/cloud', () => {
+    const actual = jest.requireActual('@orlu/redux/actions/cloud');
 
     return {
         ...actual,

@@ -36,8 +36,8 @@ jest.mock('actions/global_actions', () => ({
     redirectUserToDefaultTeam: jest.fn(),
 }));
 
-jest.mock('mattermost-redux/actions/general', () => ({
-    ...jest.requireActual('mattermost-redux/actions/general'),
+jest.mock('@orlu/redux/actions/general', () => ({
+    ...jest.requireActual('@orlu/redux/actions/general'),
     setUrl: () => {},
 }));
 

@@ -4,10 +4,10 @@
 import {useMemo} from 'react';
 import {useSelector} from 'react-redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
-import {makeGetResolvedChannelAttributes} from 'mattermost-redux/selectors/entities/properties';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
+import {makeGetResolvedChannelAttributes} from '@orlu/redux/selectors/entities/properties';
 
 import useChannelAttributes from './useChannelAttributes';
 import useGraphAttributeNames from './useGraphAttributeNames';

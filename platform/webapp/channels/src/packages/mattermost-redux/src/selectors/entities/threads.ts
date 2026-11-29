@@ -1,16 +1,16 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
-import type {GlobalState} from '@mattermost/types/store';
-import type {Team} from '@mattermost/types/teams';
-import {UserThreadType} from '@mattermost/types/threads';
-import type {UserThread, ThreadsState, UserThreadSynthetic} from '@mattermost/types/threads';
-import type {IDMappedObjects, RelationOneToMany} from '@mattermost/types/utilities';
+import type {Channel} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
+import type {GlobalState} from '@orlu/types/store';
+import type {Team} from '@orlu/types/teams';
+import {UserThreadType} from '@orlu/types/threads';
+import type {UserThread, ThreadsState, UserThreadSynthetic} from '@orlu/types/threads';
+import type {IDMappedObjects, RelationOneToMany} from '@orlu/types/utilities';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
 
 export function getThreadsInTeam(state: GlobalState): RelationOneToMany<Team, UserThread> {
     return state.entities.threads.threadsInTeam;

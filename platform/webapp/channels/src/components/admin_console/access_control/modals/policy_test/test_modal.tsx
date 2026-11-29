@@ -5,11 +5,11 @@ import React, {useEffect, useRef, useState, useCallback, type JSX} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {GenericModal} from '@mattermost/components';
-import type {AccessControlTestResult} from '@mattermost/types/access_control';
-import type {UserProfile} from '@mattermost/types/users';
+import {GenericModal} from '@orlu/components';
+import type {AccessControlTestResult} from '@orlu/types/access_control';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import SearchableUserList from 'components/searchable_user_list/searchable_user_list_container';
 

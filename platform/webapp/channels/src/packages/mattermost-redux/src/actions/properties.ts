@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
 
-import {Client4} from 'mattermost-redux/client';
-import {getPropertyGroupByName} from 'mattermost-redux/selectors/entities/properties';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {Client4} from '@orlu/redux/client';
+import {getPropertyGroupByName} from '@orlu/redux/selectors/entities/properties';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import PropertyTypes from '../action_types/properties';
 

@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel, ChannelType, ChannelMembership, ChannelNotifyProps, ChannelMessageCount} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
-import type {GlobalState} from '@mattermost/types/store';
-import type {UsersState, UserProfile, UserNotifyProps} from '@mattermost/types/users';
-import type {IDMappedObjects, RelationOneToManyUnique, RelationOneToOne} from '@mattermost/types/utilities';
+import type {Channel, ChannelType, ChannelMembership, ChannelNotifyProps, ChannelMessageCount} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
+import type {GlobalState} from '@orlu/types/store';
+import type {UsersState, UserProfile, UserNotifyProps} from '@orlu/types/users';
+import type {IDMappedObjects, RelationOneToManyUnique, RelationOneToOne} from '@orlu/types/utilities';
 
-import {MarkUnread} from 'mattermost-redux/constants/channels';
+import {MarkUnread} from '@orlu/redux/constants/channels';
 
 import {displayUsername} from './user_utils';
 

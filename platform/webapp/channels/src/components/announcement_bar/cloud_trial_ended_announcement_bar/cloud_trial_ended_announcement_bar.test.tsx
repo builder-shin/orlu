@@ -4,7 +4,7 @@
 import React from 'react';
 import * as reactRedux from 'react-redux';
 
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import {renderWithContext} from 'tests/react_testing_utils';
 import {CloudProducts, Preferences, CloudBanners} from 'utils/constants';

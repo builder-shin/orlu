@@ -3,8 +3,8 @@
 
 import semver from 'semver';
 
-import type {DesktopAPI, PopoutViewProps, Theme, SessionAttributeField} from '@mattermost/desktop-api';
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
+import type {DesktopAPI, PopoutViewProps, Theme, SessionAttributeField} from '@orlu/desktop-api';
+import {isDesktopApp} from '@orlu/shared/utils/user_agent';
 
 declare global {
     interface Window {

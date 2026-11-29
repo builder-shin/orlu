@@ -1,6 +1,7 @@
 *
 !push-proxy
 !deploy/push-proxy
+!platform/server/public
 push-proxy/bin
 **/node_modules
 **/.git

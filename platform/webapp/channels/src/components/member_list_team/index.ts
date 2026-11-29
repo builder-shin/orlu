@@ -5,12 +5,12 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {getTeamStats, getTeamMembers} from 'mattermost-redux/actions/teams';
-import {searchProfiles} from 'mattermost-redux/actions/users';
-import {Permissions} from 'mattermost-redux/constants';
-import {haveITeamPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getMembersInCurrentTeam, getCurrentTeamStats} from 'mattermost-redux/selectors/entities/teams';
-import {getProfilesInCurrentTeam, searchProfilesInCurrentTeam} from 'mattermost-redux/selectors/entities/users';
+import {getTeamStats, getTeamMembers} from '@orlu/redux/actions/teams';
+import {searchProfiles} from '@orlu/redux/actions/users';
+import {Permissions} from '@orlu/redux/constants';
+import {haveITeamPermission} from '@orlu/redux/selectors/entities/roles';
+import {getMembersInCurrentTeam, getCurrentTeamStats} from '@orlu/redux/selectors/entities/teams';
+import {getProfilesInCurrentTeam, searchProfilesInCurrentTeam} from '@orlu/redux/selectors/entities/users';
 
 import {loadStatusesForProfilesList} from 'actions/status_actions';
 import {loadProfilesAndTeamMembers, loadTeamMembersForProfilesList} from 'actions/user_actions';

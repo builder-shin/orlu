@@ -5,11 +5,11 @@ import classNames from 'classnames';
 import React, {useCallback} from 'react';
 import {useIntl} from 'react-intl';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {Emoji} from '@mattermost/types/emojis';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {Emoji} from '@orlu/types/emojis';
 
-import Permissions from 'mattermost-redux/constants/permissions';
-import {getEmojiName} from 'mattermost-redux/utils/emoji_utils';
+import Permissions from '@orlu/redux/constants/permissions';
+import {getEmojiName} from '@orlu/redux/utils/emoji_utils';
 
 import useEmojiPicker from 'components/emoji_picker/use_emoji_picker';
 import ChannelPermissionGate from 'components/permissions_gates/channel_permission_gate';

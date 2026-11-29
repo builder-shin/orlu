@@ -6,9 +6,9 @@ import {FormattedMessage, injectIntl, type IntlShape} from 'react-intl';
 import {Route, Switch, Redirect} from 'react-router-dom';
 import type {RouteComponentProps} from 'react-router-dom';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {CloudUsage} from '@mattermost/types/cloud';
-import type {Team} from '@mattermost/types/teams';
+import type {Channel} from '@orlu/types/channels';
+import type {CloudUsage} from '@orlu/types/cloud';
+import type {Team} from '@orlu/types/teams';
 
 import AnnouncementBar from 'components/announcement_bar';
 import BackButton from 'components/common/back_button';

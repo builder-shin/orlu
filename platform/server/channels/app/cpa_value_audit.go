@@ -4,9 +4,9 @@
 package app
 
 import (
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/properties"
+	"github.com/builder-shin/orlu/platform/server/channels/app/properties"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 // auditCPAValueChange emits one audit record for a successful CPA value change.

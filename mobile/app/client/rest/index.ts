@@ -25,7 +25,7 @@ import ClientThreads, {type ClientThreadsMix} from './threads';
 import ClientTos, {type ClientTosMix} from './tos';
 import ClientUsers, {type ClientUsersMix} from './users';
 
-import type {APIClientInterface} from '@mattermost/react-native-network-client';
+import type {APIClientInterface} from '@orlu/react-native-network-client';
 
 interface Client extends ClientBase,
     ClientAccessControlMix,

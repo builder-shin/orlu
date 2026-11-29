@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 var inlineRe = regexp.MustCompile(`^<orlu_content_([0-9a-f]{8})>(.*)</orlu_content_([0-9a-f]{8})>$`)

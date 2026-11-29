@@ -5,10 +5,10 @@ import React, {type JSX} from 'react';
 import {Modal} from 'react-bootstrap';
 import {FormattedDate, FormattedMessage, FormattedTime} from 'react-intl';
 
-import type {UserAccessToken, UserProfile} from '@mattermost/types/users';
+import type {UserAccessToken, UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import * as UserUtils from 'mattermost-redux/utils/user_utils';
+import {Client4} from '@orlu/redux/client';
+import * as UserUtils from '@orlu/redux/utils/user_utils';
 
 import RevokeTokenButton from 'components/admin_console/revoke_token_button';
 import LoadingScreen from 'components/loading_screen';

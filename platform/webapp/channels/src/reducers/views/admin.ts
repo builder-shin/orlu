@@ -3,9 +3,9 @@
 
 import {combineReducers} from 'redux';
 
-import {CursorPaginationDirection} from '@mattermost/types/reports';
+import {CursorPaginationDirection} from '@orlu/types/reports';
 
-import {UserTypes} from 'mattermost-redux/action_types';
+import {UserTypes} from '@orlu/redux/action_types';
 
 import {ActionTypes} from 'utils/constants';
 

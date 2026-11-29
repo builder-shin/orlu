@@ -1,0 +1,28 @@
+{
+  "name": "@orlu/commonmark-react-renderer",
+  "description": "React renderer for CommonMark (rationalized Markdown)",
+  "version": "4.3.5",
+  "keywords": [
+    "commonmark",
+    "markdown",
+    "react",
+    "renderer"
+  ],
+  "main": "src/commonmark-react-renderer.js",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:rexxars/commonmark-react-renderer.git"
+  },
+  "author": "Espen Hovlandsdal <espen@hovlandsdal.com>",
+  "license": "MIT",
+  "peerDependencies": {
+    "commonmark": "*",
+    "react": ">=0.14.0"
+  },
+  "dependencies": {
+    "lodash.assign": "^4.2.0",
+    "lodash.isplainobject": "^4.0.6",
+    "pascalcase": "^0.1.1",
+    "xss-filters": "^1.2.6"
+  }
+}

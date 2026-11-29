@@ -5,8 +5,8 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {flushSync} from 'react-dom';
 import {defineMessages, FormattedMessage} from 'react-intl';
 
-import {SitemapIcon} from '@mattermost/compass-icons/components';
-import type {PropertyFieldOption} from '@mattermost/types/properties';
+import {SitemapIcon} from '@orlu/compass-icons/components';
+import type {PropertyFieldOption} from '@orlu/types/properties';
 
 import {canvasOccurrenceKey, expandOccurrences, indexOptions} from 'components/property_fields/graph';
 import type {GraphIndex, GraphOccurrence} from 'components/property_fields/graph';

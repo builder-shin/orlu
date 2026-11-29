@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {duration, expect, getUpgradeToServerImage, test as setup} from '@mattermost/playwright-lib';
+import {duration, expect, getUpgradeToServerImage, test as setup} from '@orlu/playwright-lib';
 
 import {readServerIdentity, readUpgradeBaseline} from './upgrade_fixtures';
 

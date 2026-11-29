@@ -7,13 +7,13 @@ import {FormattedList, FormattedMessage, defineMessages, useIntl} from 'react-in
 import type {MessageDescriptor} from 'react-intl';
 import ReactSelect from 'react-select';
 
-import {SyncIcon, PowerPlugOutlineIcon, CheckIcon, ChevronDownIcon} from '@mattermost/compass-icons/components';
-import {valueRefersToOptions, type PropertyFieldOption} from '@mattermost/types/properties';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import {SyncIcon, PowerPlugOutlineIcon, CheckIcon, ChevronDownIcon} from '@orlu/compass-icons/components';
+import {valueRefersToOptions, type PropertyFieldOption} from '@orlu/types/properties';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {getInputTypeFromValueType} from 'mattermost-redux/utils/helpers';
-import {getPropertyFieldSyncSources} from 'mattermost-redux/utils/property_utils';
-import type {PropertySyncSource} from 'mattermost-redux/utils/property_utils';
+import {getInputTypeFromValueType} from '@orlu/redux/utils/helpers';
+import {getPropertyFieldSyncSources} from '@orlu/redux/utils/property_utils';
+import type {PropertySyncSource} from '@orlu/redux/utils/property_utils';
 
 import RankBadge from 'components/admin_console/system_properties/rank_badge';
 import * as Menu from 'components/menu';

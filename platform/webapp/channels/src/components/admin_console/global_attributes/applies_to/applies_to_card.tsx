@@ -5,8 +5,8 @@ import classNames from 'classnames';
 import React from 'react';
 import {defineMessages, FormattedMessage} from 'react-intl';
 
-import {PlusIcon} from '@mattermost/compass-icons/components';
-import {buttonClassNames} from '@mattermost/shared/components/button';
+import {PlusIcon} from '@orlu/compass-icons/components';
+import {buttonClassNames} from '@orlu/shared/components/button';
 
 import Card from 'components/card/card';
 

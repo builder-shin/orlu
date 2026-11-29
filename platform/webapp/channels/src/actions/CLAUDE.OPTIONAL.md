@@ -2,7 +2,7 @@
 
 ## Purpose
 - Hosts Redux action creators (sync + thunk) for UI behaviors and server calls specific to the Channels webapp.
-- Bridges components to `mattermost-redux` and `@mattermost/client`.
+- Bridges components to `@orlu/redux` and `@orlu/client`.
 
 ## Directory Structure
 
@@ -69,8 +69,8 @@ UI state actions that don't involve server data (modals, sidebars, view state) d
 
 ## Testing
 - Favor RTL-style async action tests with mocked store where possible (`channel_actions.test.ts`).
-- Use `nock` or request-mocking utilities in `mattermost-redux` tests for complex flows.
+- Use `nock` or request-mocking utilities in `@orlu/redux` tests for complex flows.
 
 ## References
 - `channel_actions.ts`, `global_actions.tsx` – canonical patterns for async thunks.
-- `mattermost-redux/src/actions/*` – shared actions; import instead of duplicating server logic.
+- `@orlu/redux/src/actions/*` – shared actions; import instead of duplicating server logic.

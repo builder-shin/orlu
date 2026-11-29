@@ -3969,9 +3969,9 @@ DEPENDENCIES:
   - Gekidou (from `./Gekidou`)
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
-  - "mattermost-hardware-keyboard (from `../libraries/@mattermost/hardware-keyboard`)"
-  - "mattermost-react-native-turbo-log (from `../node_modules/@mattermost/react-native-turbo-log`)"
-  - "mattermost-rnutils (from `../libraries/@mattermost/rnutils`)"
+  - "mattermost-hardware-keyboard (from `../libraries/@orlu/hardware-keyboard`)"
+  - "mattermost-react-native-turbo-log (from `../libraries/@orlu/react-native-turbo-log`)"
+  - "mattermost-rnutils (from `../libraries/@orlu/rnutils`)"
   - NitroBackgroundTimer (from `../node_modules/react-native-nitro-bg-timer-plus`)
   - NitroModules (from `../node_modules/react-native-nitro-modules`)
   - OpenGraph (= 1.4.1)
@@ -4017,14 +4017,14 @@ DEPENDENCIES:
   - "react-native-cameraroll (from `../node_modules/@react-native-camera-roll/camera-roll`)"
   - "react-native-document-picker (from `../node_modules/@react-native-documents/picker`)"
   - "react-native-document-viewer (from `../node_modules/@react-native-documents/viewer`)"
-  - "react-native-emm (from `../node_modules/@mattermost/react-native-emm`)"
+  - "react-native-emm (from `../libraries/@orlu/react-native-emm`)"
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - react-native-keyboard-controller (from `../node_modules/react-native-keyboard-controller`)
   - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
-  - "react-native-network-client (from `../node_modules/@mattermost/react-native-network-client`)"
-  - "react-native-network-client-session-attributes (from `../node_modules/@mattermost/react-native-network-client`)"
+  - "react-native-network-client (from `../libraries/@orlu/react-native-network-client`)"
+  - "react-native-network-client-session-attributes (from `../libraries/@orlu/react-native-network-client`)"
   - react-native-notifications (from `../node_modules/react-native-notifications`)
-  - "react-native-paste-input (from `../node_modules/@mattermost/react-native-paste-input`)"
+  - "react-native-paste-input (from `../libraries/@orlu/react-native-paste-input`)"
   - react-native-performance (from `../node_modules/react-native-performance`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - react-native-video (from `../node_modules/react-native-video`)
@@ -4074,7 +4074,7 @@ DEPENDENCIES:
   - RNShare (from `../node_modules/react-native-share`)
   - RNSVG (from `../node_modules/react-native-svg`)
   - RNWorklets (from `../node_modules/react-native-worklets`)
-  - "secure-pdf-viewer (from `../libraries/@mattermost/secure-pdf-viewer`)"
+  - "secure-pdf-viewer (from `../libraries/@orlu/secure-pdf-viewer`)"
   - Sentry (= 9.12.1)
   - "simdjson (from `../node_modules/@nozbe/simdjson`)"
   - SocketRocket (~> 0.7.1)
@@ -4167,11 +4167,11 @@ EXTERNAL SOURCES:
     :podspec: "../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec"
     :tag: hermes-v0.14.1
   mattermost-hardware-keyboard:
-    :path: "../libraries/@mattermost/hardware-keyboard"
+    :path: "../libraries/@orlu/hardware-keyboard"
   mattermost-react-native-turbo-log:
-    :path: "../node_modules/@mattermost/react-native-turbo-log"
+    :path: "../libraries/@orlu/react-native-turbo-log"
   mattermost-rnutils:
-    :path: "../libraries/@mattermost/rnutils"
+    :path: "../libraries/@orlu/rnutils"
   NitroBackgroundTimer:
     :path: "../node_modules/react-native-nitro-bg-timer-plus"
   NitroModules:
@@ -4259,7 +4259,7 @@ EXTERNAL SOURCES:
   react-native-document-viewer:
     :path: "../node_modules/@react-native-documents/viewer"
   react-native-emm:
-    :path: "../node_modules/@mattermost/react-native-emm"
+    :path: "../libraries/@orlu/react-native-emm"
   react-native-image-picker:
     :path: "../node_modules/react-native-image-picker"
   react-native-keyboard-controller:
@@ -4267,13 +4267,13 @@ EXTERNAL SOURCES:
   react-native-netinfo:
     :path: "../node_modules/@react-native-community/netinfo"
   react-native-network-client:
-    :path: "../node_modules/@mattermost/react-native-network-client"
+    :path: "../libraries/@orlu/react-native-network-client"
   react-native-network-client-session-attributes:
-    :path: "../node_modules/@mattermost/react-native-network-client"
+    :path: "../libraries/@orlu/react-native-network-client"
   react-native-notifications:
     :path: "../node_modules/react-native-notifications"
   react-native-paste-input:
-    :path: "../node_modules/@mattermost/react-native-paste-input"
+    :path: "../libraries/@orlu/react-native-paste-input"
   react-native-performance:
     :path: "../node_modules/react-native-performance"
   react-native-safe-area-context:
@@ -4373,7 +4373,7 @@ EXTERNAL SOURCES:
   RNWorklets:
     :path: "../node_modules/react-native-worklets"
   secure-pdf-viewer:
-    :path: "../libraries/@mattermost/secure-pdf-viewer"
+    :path: "../libraries/@orlu/secure-pdf-viewer"
   simdjson:
     :path: "../node_modules/@nozbe/simdjson"
   TurboLogIOSNative:
@@ -4547,6 +4547,6 @@ SPEC CHECKSUMS:
   WatermelonDB: 4c846c8cb94eef3cba90fa034d15310163226703
   Yoga: e9fea23bf9b2766818ce9a8df72f584bf5ad36cd
 
-PODFILE CHECKSUM: 8070b852cb53ba8181966a4c2f224efa8e490375
+PODFILE CHECKSUM: 2807ec5080e648c34f249c7a1ea9145f6f5810c5
 
 COCOAPODS: 1.17.0

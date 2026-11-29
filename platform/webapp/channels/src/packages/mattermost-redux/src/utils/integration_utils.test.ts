@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {checkDialogElementForError, checkIfErrorsMatchElements} from 'mattermost-redux/utils/integration_utils';
+import {checkDialogElementForError, checkIfErrorsMatchElements} from '@orlu/redux/utils/integration_utils';
 
 import TestHelper from '../../test/test_helper';
 

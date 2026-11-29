@@ -11,10 +11,10 @@ import {
     LinkVariantIcon,
     PaperclipIcon,
     BookmarkOutlineIcon,
-} from '@mattermost/compass-icons/components';
-import type {Channel} from '@mattermost/types/channels';
+} from '@orlu/compass-icons/components';
+import type {Channel} from '@orlu/types/channels';
 
-import {getChannelBookmarks} from 'mattermost-redux/selectors/entities/channel_bookmarks';
+import {getChannelBookmarks} from '@orlu/redux/selectors/entities/channel_bookmarks';
 
 import {useBookmarkAddActions} from 'components/channel_bookmarks/channel_bookmarks_menu';
 import {MAX_BOOKMARKS_PER_CHANNEL, useCanUploadFiles, useChannelBookmarkPermission} from 'components/channel_bookmarks/utils';

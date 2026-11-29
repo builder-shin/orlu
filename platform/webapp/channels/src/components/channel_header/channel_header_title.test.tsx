@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import {getCurrentChannel} from 'mattermost-redux/selectors/entities/channels';
+import {getCurrentChannel} from '@orlu/redux/selectors/entities/channels';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
@@ -47,7 +47,7 @@ jest.mock('selectors/views/channel_sidebar', () => ({
     getDraggingState: jest.fn(),
 }));
 
-jest.mock('mattermost-redux/selectors/entities/channels', () => ({
+jest.mock('@orlu/redux/selectors/entities/channels', () => ({
     getCurrentChannel: jest.fn(),
     isCurrentChannelFavorite: jest.fn(),
     makeGetChannel: jest.fn(() => jest.fn()),

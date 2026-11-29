@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
-import type {Channel} from '@mattermost/types/channels';
+import type {Client4} from '@orlu/client';
+import type {Channel} from '@orlu/types/channels';
 
-import type {PlaywrightExtended} from '@mattermost/playwright-lib';
+import type {PlaywrightExtended} from '@orlu/playwright-lib';
 
 type RecapBridgeSetup = {
     agent: {

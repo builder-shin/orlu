@@ -5,13 +5,13 @@ import fs from 'fs';
 
 import nock from 'nock';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {AdminConfig} from '@mattermost/types/config';
-import type {CreateDataRetentionCustomPolicy} from '@mattermost/types/data_retention';
-import type {Team} from '@mattermost/types/teams';
+import type {Channel} from '@orlu/types/channels';
+import type {AdminConfig} from '@orlu/types/config';
+import type {CreateDataRetentionCustomPolicy} from '@orlu/types/data_retention';
+import type {Team} from '@orlu/types/teams';
 
-import * as Actions from 'mattermost-redux/actions/admin';
-import {Client4} from 'mattermost-redux/client';
+import * as Actions from '@orlu/redux/actions/admin';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

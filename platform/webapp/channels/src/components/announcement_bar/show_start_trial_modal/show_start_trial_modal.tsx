@@ -4,10 +4,10 @@
 import {useEffect} from 'react';
 import {useSelector, useDispatch} from 'react-redux';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getBool} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUser, isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getBool} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUser, isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
 
 import {isModalOpen} from 'selectors/views/modals';
 

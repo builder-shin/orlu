@@ -5,11 +5,11 @@ import React from 'react';
 import {useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId, getUser} from 'mattermost-redux/selectors/entities/users';
-import {getUserIdFromChannelName} from 'mattermost-redux/utils/channel_utils';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId, getUser} from '@orlu/redux/selectors/entities/users';
+import {getUserIdFromChannelName} from '@orlu/redux/utils/channel_utils';
 
 import * as Menu from 'components/menu';
 import PopoutMenuItem, {type PopoutMenuItemProps} from 'components/popout_menu_item';

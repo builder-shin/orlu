@@ -11,8 +11,8 @@ import {
     LinkVariantIcon,
     PaperclipIcon,
     PlusIcon,
-} from '@mattermost/compass-icons/components';
-import type {ChannelBookmarkCreate} from '@mattermost/types/channel_bookmarks';
+} from '@orlu/compass-icons/components';
+import type {ChannelBookmarkCreate} from '@orlu/types/channel_bookmarks';
 
 import {createBookmark} from 'actions/channel_bookmarks';
 import {openModal} from 'actions/views/modals';

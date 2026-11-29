@@ -4,8 +4,8 @@
 import classNames from 'classnames';
 import React, {useMemo} from 'react';
 
-import glyphMap from '@mattermost/compass-icons/components';
-import {Button} from '@mattermost/shared/components/button';
+import glyphMap from '@orlu/compass-icons/components';
+import {Button} from '@orlu/shared/components/button';
 
 import {useBooleanProp, useDropdownProp, useStringProp} from './hooks';
 import {buildComponent} from './utils';

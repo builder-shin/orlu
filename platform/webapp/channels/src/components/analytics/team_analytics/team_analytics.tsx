@@ -5,13 +5,13 @@ import React, {type JSX} from 'react';
 import type {MessageDescriptor} from 'react-intl';
 import {FormattedDate, FormattedMessage, defineMessages} from 'react-intl';
 
-import type {AnalyticsRow, AnalyticsState} from '@mattermost/types/admin';
-import type {ClientLicense} from '@mattermost/types/config';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
-import type {RelationOneToOne} from '@mattermost/types/utilities';
+import type {AnalyticsRow, AnalyticsState} from '@orlu/types/admin';
+import type {ClientLicense} from '@orlu/types/config';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
+import type {RelationOneToOne} from '@orlu/types/utilities';
 
-import {General} from 'mattermost-redux/constants';
+import {General} from '@orlu/redux/constants';
 
 import * as AdminActions from 'actions/admin_actions';
 

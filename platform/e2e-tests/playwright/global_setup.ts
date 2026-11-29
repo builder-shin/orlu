@@ -11,7 +11,7 @@ import {
     stopStack,
     testConfig,
     withStackLock,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 async function globalSetup() {
     // Clear any marker a previous invocation on this worker left behind, so a stale failure

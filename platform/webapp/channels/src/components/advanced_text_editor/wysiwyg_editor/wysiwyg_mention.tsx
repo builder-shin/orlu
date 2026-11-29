@@ -7,7 +7,7 @@ import {NodeViewWrapper, ReactNodeViewRenderer as reactNodeViewRenderer} from '@
 import React from 'react';
 import {useSelector} from 'react-redux';
 
-import {getChannelNameToDisplayNameMap} from 'mattermost-redux/selectors/entities/channels';
+import {getChannelNameToDisplayNameMap} from '@orlu/redux/selectors/entities/channels';
 
 import AtMention from 'components/at_mention';
 

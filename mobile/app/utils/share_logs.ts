@@ -1,6 +1,6 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
-import TurboLogger from '@mattermost/react-native-turbo-log';
+import TurboLogger from '@orlu/react-native-turbo-log';
 import {defineMessages} from 'react-intl';
 import {Alert} from 'react-native';
 import Share from 'react-native-share';

@@ -28,7 +28,7 @@ import {
     isMinimumLicenseTier,
 } from './helpers';
 
-jest.mock('@mattermost/rnshare', () => ({
+jest.mock('@orlu/rnshare', () => ({
     default: {
         getCurrentActivityName: jest.fn().
             mockReturnValueOnce('MainActivity').

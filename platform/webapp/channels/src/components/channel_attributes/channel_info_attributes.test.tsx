@@ -5,11 +5,11 @@ import {act, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {Client4} from 'mattermost-redux/client';
-import {PROPERTY_TEXT_VALUE_MAX_LENGTH} from 'mattermost-redux/constants/properties';
+import {Client4} from '@orlu/redux/client';
+import {PROPERTY_TEXT_VALUE_MAX_LENGTH} from '@orlu/redux/constants/properties';
 
 import {clearPropertyFieldOptionWalks} from 'components/property_fields/graph/page_all_access_control_field_options';
 import {clearGraphOptionNameCache} from 'components/property_fields/graph/use_graph_option_names';
@@ -21,13 +21,13 @@ import type {GlobalState} from 'types/store';
 import ChannelInfoAttributes from './channel_info_attributes';
 import type {ChannelInfoAttributesHandle} from './channel_info_attributes';
 
-jest.mock('mattermost-redux/actions/properties', () => ({
+jest.mock('@orlu/redux/actions/properties', () => ({
     fetchPropertyFields: jest.fn(() => () => Promise.resolve({data: []})),
 }));
 
 let mockChannelPermissions: Record<string, boolean> = {};
-jest.mock('mattermost-redux/selectors/entities/roles', () => ({
-    ...jest.requireActual('mattermost-redux/selectors/entities/roles'),
+jest.mock('@orlu/redux/selectors/entities/roles', () => ({
+    ...jest.requireActual('@orlu/redux/selectors/entities/roles'),
     haveIChannelPermission: jest.fn().mockImplementation((_state, _teamId, _channelId, permission) => (
         mockChannelPermissions[permission] ?? false
     )),

@@ -5,18 +5,18 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import {fetchChannelRemotes} from 'mattermost-redux/actions/shared_channels';
-import {Permissions} from 'mattermost-redux/constants';
-import {makeGetChannelUnreadCount, getPendingJoinRequestsCount} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentUserId, getMyChannelMemberships} from 'mattermost-redux/selectors/entities/common';
-import {getConfig, isDiscoverableChannelsEnabled} from 'mattermost-redux/selectors/entities/general';
-import {getInt} from 'mattermost-redux/selectors/entities/preferences';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getRemoteNamesForChannel} from 'mattermost-redux/selectors/entities/shared_channels';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {isChannelMuted} from 'mattermost-redux/utils/channel_utils';
+import {fetchChannelRemotes} from '@orlu/redux/actions/shared_channels';
+import {Permissions} from '@orlu/redux/constants';
+import {makeGetChannelUnreadCount, getPendingJoinRequestsCount} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentUserId, getMyChannelMemberships} from '@orlu/redux/selectors/entities/common';
+import {getConfig, isDiscoverableChannelsEnabled} from '@orlu/redux/selectors/entities/general';
+import {getInt} from '@orlu/redux/selectors/entities/preferences';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {getRemoteNamesForChannel} from '@orlu/redux/selectors/entities/shared_channels';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {isChannelMuted} from '@orlu/redux/utils/channel_utils';
 
 import {markMostRecentPostInChannelAsUnread, unsetEditingPost} from 'actions/post_actions';
 import {clearChannelSelection, multiSelectChannelAdd, multiSelectChannelTo} from 'actions/views/channel_sidebar';

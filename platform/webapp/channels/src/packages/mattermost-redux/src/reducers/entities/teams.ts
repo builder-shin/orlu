@@ -4,13 +4,13 @@
 import type {AnyAction} from 'redux';
 import {combineReducers} from 'redux';
 
-import type {Team, TeamMembership, TeamUnread} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
-import type {RelationOneToOne, IDMappedObjects} from '@mattermost/types/utilities';
+import type {Team, TeamMembership, TeamUnread} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
+import type {RelationOneToOne, IDMappedObjects} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {AdminTypes, ChannelTypes, TeamTypes, UserTypes, SchemeTypes, GroupTypes} from 'mattermost-redux/action_types';
-import {teamListToMap} from 'mattermost-redux/utils/team_utils';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {AdminTypes, ChannelTypes, TeamTypes, UserTypes, SchemeTypes, GroupTypes} from '@orlu/redux/action_types';
+import {teamListToMap} from '@orlu/redux/utils/team_utils';
 
 function currentTeamId(state = '', action: MMReduxAction) {
     switch (action.type) {

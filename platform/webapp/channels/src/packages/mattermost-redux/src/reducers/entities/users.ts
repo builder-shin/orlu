@@ -5,12 +5,12 @@ import isEqual from 'lodash/isEqual';
 import type {AnyAction} from 'redux';
 import {combineReducers} from 'redux';
 
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile, UsersState} from '@mattermost/types/users';
-import type {IDMappedObjects, RelationOneToManyUnique, RelationOneToOne} from '@mattermost/types/utilities';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile, UsersState} from '@orlu/types/users';
+import type {IDMappedObjects, RelationOneToManyUnique, RelationOneToOne} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {UserTypes, ChannelTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {UserTypes, ChannelTypes} from '@orlu/redux/action_types';
 
 function profilesToSet(state: RelationOneToManyUnique<Team, UserProfile>, action: AnyAction) {
     const id = action.id;

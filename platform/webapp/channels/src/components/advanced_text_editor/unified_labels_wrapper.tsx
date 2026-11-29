@@ -4,8 +4,8 @@
 import React, {useCallback, type JSX} from 'react';
 import {useIntl} from 'react-intl';
 
-import {CloseIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {CloseIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import './unified_labels_wrapper.scss';
 

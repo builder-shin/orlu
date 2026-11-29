@@ -4,11 +4,11 @@
 import {connect} from 'react-redux';
 import {withRouter} from 'react-router-dom';
 
-import {Permissions} from 'mattermost-redux/constants';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {haveITeamPermission, haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getMyTeams, getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {Permissions} from '@orlu/redux/constants';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {haveITeamPermission, haveISystemPermission} from '@orlu/redux/selectors/entities/roles';
+import {getMyTeams, getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
 
 import type {GlobalState} from 'types/store';
 

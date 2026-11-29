@@ -3,7 +3,7 @@
 
 package mlog
 
-import "github.com/mattermost/logr/v2"
+import "github.com/builder-shin/orlu/platform/server/public/third_party/logr"
 
 // MaxQueueSize is the maximum number of log records that can be queued.
 // If exceeded, `OnQueueFull` is called which determines if the log

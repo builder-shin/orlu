@@ -7,10 +7,10 @@ import type {KeyboardEvent, MouseEvent} from 'react';
 import {injectIntl} from 'react-intl';
 import type {WrappedComponentProps} from 'react-intl';
 
-import type {FileInfo} from '@mattermost/types/files';
+import type {FileInfo} from '@orlu/types/files';
 
-import {Client4} from 'mattermost-redux/client';
-import {getFilePreviewUrl, getFileUrl, getFileThumbnailUrl} from 'mattermost-redux/utils/file_utils';
+import {Client4} from '@orlu/redux/client';
+import {getFilePreviewUrl, getFileUrl, getFileThumbnailUrl} from '@orlu/redux/utils/file_utils';
 
 import FilePreviewModal from 'components/file_preview_modal';
 import SizeAwareImage from 'components/size_aware_image';

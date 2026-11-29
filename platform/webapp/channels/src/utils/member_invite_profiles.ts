@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {LockProfileFieldsSetting} from '@mattermost/types/config';
-import type {MemberInviteProfile} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {LockProfileFieldsSetting} from '@orlu/types/config';
+import type {MemberInviteProfile} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {isEmail} from 'mattermost-redux/utils/helpers';
+import {isEmail} from '@orlu/redux/utils/helpers';
 
 import {Constants} from 'utils/constants';
 

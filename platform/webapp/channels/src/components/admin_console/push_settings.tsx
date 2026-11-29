@@ -5,7 +5,7 @@ import React from 'react';
 import type {WrappedComponentProps} from 'react-intl';
 import {FormattedMessage, defineMessage, defineMessages, injectIntl} from 'react-intl';
 
-import type {AdminConfig, ClientLicense, EmailSettings} from '@mattermost/types/config';
+import type {AdminConfig, ClientLicense, EmailSettings} from '@orlu/types/config';
 
 import DropdownSetting from './dropdown_setting';
 import OLDAdminSettings from './old_admin_settings';

@@ -3,13 +3,13 @@
 
 import {connect} from 'react-redux';
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getAllChannels, getChannelsWithUserProfiles} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import {getUserIdFromChannelName} from 'mattermost-redux/utils/channel_utils';
-import {filterProfilesStartingWithTerm} from 'mattermost-redux/utils/user_utils';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getAllChannels, getChannelsWithUserProfiles} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
+import {getUserIdFromChannelName} from '@orlu/redux/utils/channel_utils';
+import {filterProfilesStartingWithTerm} from '@orlu/redux/utils/user_utils';
 
 import Constants from 'utils/constants';
 

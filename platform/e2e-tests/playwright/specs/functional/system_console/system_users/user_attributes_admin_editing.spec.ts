@@ -13,13 +13,13 @@
  * For multi-language support, these assertions would need refactoring.
  */
 
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
-import type {Client4} from '@mattermost/client';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
+import type {Client4} from '@orlu/client';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import type {SystemConsolePage} from '@mattermost/playwright-lib';
-import {expect, getRandomId, test} from '@mattermost/playwright-lib';
+import type {SystemConsolePage} from '@orlu/playwright-lib';
+import {expect, getRandomId, test} from '@orlu/playwright-lib';
 
 import type {CustomProfileAttribute} from '../../channels/custom_profile_attributes/helpers';
 import {

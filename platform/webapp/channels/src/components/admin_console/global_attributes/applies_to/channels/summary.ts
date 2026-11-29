@@ -4,7 +4,7 @@
 import type {IntlShape, MessageDescriptor} from 'react-intl';
 import {defineMessages} from 'react-intl';
 
-import {DISPLAY_BANNER_TOP, DISPLAY_LABEL_HEADER, DISPLAY_LABEL_INFO} from 'mattermost-redux/constants/properties';
+import {DISPLAY_BANNER_TOP, DISPLAY_LABEL_HEADER, DISPLAY_LABEL_INFO} from '@orlu/redux/constants/properties';
 
 import type {ChannelChangePolicy, ChannelDisplayLocation, ChannelResourceConfig} from './types';
 import {CHANNEL_DISPLAY_LOCATION_OPTIONS} from './types';

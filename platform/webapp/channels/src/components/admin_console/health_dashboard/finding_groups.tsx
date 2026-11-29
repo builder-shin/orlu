@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {HealthFinding} from '@mattermost/types/health';
+import type {HealthFinding} from '@orlu/types/health';
 
-import {groupHealthFindingsByArea, groupHealthFindingsBySection} from 'mattermost-redux/utils/health_utils';
+import {groupHealthFindingsByArea, groupHealthFindingsBySection} from '@orlu/redux/utils/health_utils';
 
 import {orderAreas} from './area';
 import AreaAccordion from './area_accordion';

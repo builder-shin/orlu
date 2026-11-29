@@ -4,11 +4,11 @@
 import React, {useState, useEffect, useCallback, useMemo, type JSX} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import type {AccessControlTestResult, AccessControlVisualAST} from '@mattermost/types/access_control';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import {CHANNEL_ATTRIBUTES_OBJECT_TYPE, SESSION_ATTRIBUTES_OBJECT_TYPE, isSessionAttributeField} from '@mattermost/types/properties_user';
+import type {AccessControlTestResult, AccessControlVisualAST} from '@orlu/types/access_control';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import {CHANNEL_ATTRIBUTES_OBJECT_TYPE, SESSION_ATTRIBUTES_OBJECT_TYPE, isSessionAttributeField} from '@orlu/types/properties_user';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import {CPA_FIELD_NAME_PATTERN} from 'utils/properties';
 

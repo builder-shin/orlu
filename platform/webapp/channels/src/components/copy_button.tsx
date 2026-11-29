@@ -5,7 +5,7 @@ import classNames from 'classnames';
 import React, {useRef, useState} from 'react';
 import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import {copyToClipboard} from 'utils/utils';
 

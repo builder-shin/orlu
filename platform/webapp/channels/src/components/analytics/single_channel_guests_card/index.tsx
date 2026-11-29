@@ -4,8 +4,8 @@
 import React from 'react';
 import {defineMessage, defineMessages, useIntl} from 'react-intl';
 
-import {AlertOutlineIcon, InformationOutlineIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {AlertOutlineIcon, InformationOutlineIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import StatisticCount from 'components/analytics/statistic_count';
 

@@ -4,9 +4,9 @@
 import React, {useMemo} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {PlusIcon} from '@mattermost/compass-icons/components';
+import {PlusIcon} from '@orlu/compass-icons/components';
 
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
 
 import * as Menu from 'components/menu';
 

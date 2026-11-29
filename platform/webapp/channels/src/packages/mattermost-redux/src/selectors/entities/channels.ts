@@ -13,33 +13,33 @@ import type {
     ChannelModeration,
     ChannelSearchOpts,
     ChannelStats,
-} from '@mattermost/types/channels';
-import type {GlobalState} from '@mattermost/types/store';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile, UsersState} from '@mattermost/types/users';
+} from '@orlu/types/channels';
+import type {GlobalState} from '@orlu/types/store';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile, UsersState} from '@orlu/types/users';
 import type {
     IDMappedObjects,
     RelationOneToManyUnique,
     RelationOneToOne,
-} from '@mattermost/types/utilities';
+} from '@orlu/types/utilities';
 
-import {General, Permissions, Preferences} from 'mattermost-redux/constants';
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getDataRetentionCustomPolicy} from 'mattermost-redux/selectors/entities/admin';
-import {getCategoryInTeamByType} from 'mattermost-redux/selectors/entities/channel_categories';
+import {General, Permissions, Preferences} from '@orlu/redux/constants';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getDataRetentionCustomPolicy} from '@orlu/redux/selectors/entities/admin';
+import {getCategoryInTeamByType} from '@orlu/redux/selectors/entities/channel_categories';
 import {
     getCurrentChannelId as getCurrentChannelIdInternal,
     getCurrentUser,
     getMyChannelMemberships as getMyChannelMembershipsInternal,
     getMyCurrentChannelMembership as getMyCurrentChannelMembershipInternal,
     getUsers,
-} from 'mattermost-redux/selectors/entities/common';
-import {getConfig, isDiscoverableChannelsEnabled} from 'mattermost-redux/selectors/entities/general';
+} from '@orlu/redux/selectors/entities/common';
+import {getConfig, isDiscoverableChannelsEnabled} from '@orlu/redux/selectors/entities/general';
 import {
     getTeammateNameDisplaySetting,
     isCollapsedThreadsEnabled,
-} from 'mattermost-redux/selectors/entities/preferences';
+} from '@orlu/redux/selectors/entities/preferences';
 import {
     getMyPermissionsByChannel,
     getMyPermissionsByTeam,
@@ -47,15 +47,15 @@ import {
     haveIChannelPermission,
     haveICurrentChannelPermission,
     haveITeamPermission,
-} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeamId, getMyTeams} from 'mattermost-redux/selectors/entities/teams';
+} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeamId, getMyTeams} from '@orlu/redux/selectors/entities/teams';
 import {
     getCurrentUserId,
     getStatusForUserId,
     getUser,
     getUserIdsInChannels,
     isCurrentUserSystemAdmin,
-} from 'mattermost-redux/selectors/entities/users';
+} from '@orlu/redux/selectors/entities/users';
 import {
     calculateUnreadCount,
     completeDirectChannelDisplayName,
@@ -69,8 +69,8 @@ import {
     isDirectChannel,
     newCompleteDirectChannelInfo,
     sortChannelsByDisplayName,
-} from 'mattermost-redux/utils/channel_utils';
-import {createIdsSelector} from 'mattermost-redux/utils/helpers';
+} from '@orlu/redux/utils/channel_utils';
+import {createIdsSelector} from '@orlu/redux/utils/helpers';
 
 import {getCurrentUserLocale} from './i18n';
 import {isPostPriorityEnabled} from './posts';

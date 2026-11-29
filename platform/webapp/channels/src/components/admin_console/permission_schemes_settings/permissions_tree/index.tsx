@@ -3,9 +3,9 @@
 
 import {connect} from 'react-redux';
 
-import Permissions from 'mattermost-redux/constants/permissions';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {isCustomGroupsEnabled} from 'mattermost-redux/selectors/entities/preferences';
+import Permissions from '@orlu/redux/constants/permissions';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {isCustomGroupsEnabled} from '@orlu/redux/selectors/entities/preferences';
 
 import type {GlobalState} from 'types/store';
 

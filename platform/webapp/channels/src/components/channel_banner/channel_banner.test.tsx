@@ -4,7 +4,7 @@
 import {screen} from '@testing-library/react';
 import React from 'react';
 
-import type {ChannelType} from '@mattermost/types/channels';
+import type {ChannelType} from '@orlu/types/channels';
 
 import * as ClassificationBannerHook from 'components/common/hooks/useChannelClassificationBanner';
 

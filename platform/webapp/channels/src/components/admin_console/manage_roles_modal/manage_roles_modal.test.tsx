@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {Role} from '@mattermost/types/roles';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Role} from '@orlu/types/roles';
+import type {UserProfile} from '@orlu/types/users';
 
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';

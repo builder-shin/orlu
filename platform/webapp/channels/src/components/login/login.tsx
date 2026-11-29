@@ -9,16 +9,16 @@ import {useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 import {Link, useLocation, useHistory, Route} from 'react-router-dom';
 
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
-import type {Team} from '@mattermost/types/teams';
+import {isDesktopApp} from '@orlu/shared/utils/user_agent';
+import type {Team} from '@orlu/types/teams';
 
-import {loadMe} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import {RequestStatus} from 'mattermost-redux/constants';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getIsOnboardingFlowEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getTeamByName, getMyTeamMember} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {loadMe} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import {RequestStatus} from '@orlu/redux/constants';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getIsOnboardingFlowEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getTeamByName, getMyTeamMember} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
 
 import {redirectUserToDefaultTeam} from 'actions/global_actions';
 import {addUserToTeamFromInvite} from 'actions/team_actions';

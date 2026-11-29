@@ -8,17 +8,17 @@ import {useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 import {useLocation, useHistory, Route} from 'react-router-dom';
 
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
-import type {ServerError} from '@mattermost/types/errors';
-import type {UserProfile} from '@mattermost/types/users';
+import {isDesktopApp} from '@orlu/shared/utils/user_agent';
+import type {ServerError} from '@orlu/types/errors';
+import type {UserProfile} from '@orlu/types/users';
 
-import {getTeamInviteInfo} from 'mattermost-redux/actions/teams';
-import {createUser, loadMe} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import {getConfig, getLicense, getPasswordConfig} from 'mattermost-redux/selectors/entities/general';
-import {getIsOnboardingFlowEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import {isEmail} from 'mattermost-redux/utils/helpers';
+import {getTeamInviteInfo} from '@orlu/redux/actions/teams';
+import {createUser, loadMe} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import {getConfig, getLicense, getPasswordConfig} from '@orlu/redux/selectors/entities/general';
+import {getIsOnboardingFlowEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
+import {isEmail} from '@orlu/redux/utils/helpers';
 
 import {redirectUserToDefaultTeam} from 'actions/global_actions';
 import {removeGlobalItem, setGlobalItem} from 'actions/storage';

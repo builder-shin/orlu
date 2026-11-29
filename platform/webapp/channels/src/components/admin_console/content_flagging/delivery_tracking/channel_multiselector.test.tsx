@@ -3,10 +3,10 @@
 
 import React from 'react';
 
-import type {ServerChannel} from '@mattermost/types/channels';
-import type {Team} from '@mattermost/types/teams';
+import type {ServerChannel} from '@orlu/types/channels';
+import type {Team} from '@orlu/types/teams';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 

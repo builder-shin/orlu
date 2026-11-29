@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test, getRandomId, newTestPassword} from '@mattermost/playwright-lib';
+import {expect, test, getRandomId, newTestPassword} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify mmctl — the same binary bundled in the server image — can administer the

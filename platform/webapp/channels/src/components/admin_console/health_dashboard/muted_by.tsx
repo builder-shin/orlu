@@ -5,9 +5,9 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import type {HealthFinding} from '@mattermost/types/health';
+import type {HealthFinding} from '@orlu/types/health';
 
-import {getUser} from 'mattermost-redux/selectors/entities/users';
+import {getUser} from '@orlu/redux/selectors/entities/users';
 
 import Avatar from 'components/widgets/users/avatar';
 

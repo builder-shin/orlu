@@ -14,10 +14,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/mattermost/go-i18n/i18n"
-	"github.com/mattermost/go-i18n/i18n/bundle"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/go-i18n/i18n"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/go-i18n/i18n/bundle"
 
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 // mut is used to protect other global variables from concurrent access.

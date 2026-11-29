@@ -7,12 +7,12 @@ import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import styled from 'styled-components';
 
-import {GenericModal} from '@mattermost/components';
-import type {Channel, ChannelWithTeamData} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
+import {GenericModal} from '@orlu/components';
+import type {Channel, ChannelWithTeamData} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
 
-import {searchAllChannels} from 'mattermost-redux/actions/channels';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
+import {searchAllChannels} from '@orlu/redux/actions/channels';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
 
 import {ChannelIcon} from 'components/channel_type_icon';
 import SectionNotice from 'components/section_notice';

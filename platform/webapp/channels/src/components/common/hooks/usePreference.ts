@@ -4,12 +4,12 @@
 import {useCallback, useMemo} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {PreferenceType} from '@mattermost/types/preferences';
+import type {PreferenceType} from '@orlu/types/preferences';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/common';
-import {get as getPreference} from 'mattermost-redux/selectors/entities/preferences';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/common';
+import {get as getPreference} from '@orlu/redux/selectors/entities/preferences';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import type {GlobalState} from 'types/store';
 

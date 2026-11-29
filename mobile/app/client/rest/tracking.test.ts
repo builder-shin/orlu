@@ -14,7 +14,7 @@ import * as ClientConstants from './constants';
 import ClientError from './error';
 import ClientTracking, {testExports} from './tracking';
 
-import type {APIClientInterface, ClientResponseMetrics} from '@mattermost/react-native-network-client';
+import type {APIClientInterface, ClientResponseMetrics} from '@orlu/react-native-network-client';
 
 type ParallelGroup = typeof testExports.ParallelGroup;
 
@@ -30,7 +30,7 @@ jest.mock('react-native', () => ({
     },
 }));
 
-jest.mock('@mattermost/rnutils', () => ({
+jest.mock('@orlu/rnutils', () => ({
     getIOSAppGroupDetails: jest.fn().mockRejectedValue(''),
     isRunningInSplitView: jest.fn().mockReturnValue({isSplit: false, isTablet: false}),
 }));

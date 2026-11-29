@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Post, PostType, PostMetadata, PostEmbed} from '@mattermost/types/posts';
-import type {GlobalState} from '@mattermost/types/store';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel} from '@orlu/types/channels';
+import type {Post, PostType, PostMetadata, PostEmbed} from '@orlu/types/posts';
+import type {GlobalState} from '@orlu/types/store';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
 
 import {Posts, Preferences, Permissions} from '../constants';
 

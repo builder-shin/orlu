@@ -11,7 +11,7 @@
 
 import type {Page} from '@playwright/test';
 
-import {expect, test, getAdminClient, licenseTier} from '@mattermost/playwright-lib';
+import {expect, test, getAdminClient, licenseTier} from '@orlu/playwright-lib';
 
 import {
     CLASSIFICATION_MARKINGS_ADMIN_PATH,

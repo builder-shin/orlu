@@ -3,13 +3,13 @@
 
 import React from 'react';
 
-import {searchAllChannels} from 'mattermost-redux/actions/channels';
+import {searchAllChannels} from '@orlu/redux/actions/channels';
 
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 
 import TestChannelPicker from './test_channel_picker';
 
-jest.mock('mattermost-redux/actions/channels', () => ({
+jest.mock('@orlu/redux/actions/channels', () => ({
     searchAllChannels: jest.fn(),
 }));
 

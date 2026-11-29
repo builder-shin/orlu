@@ -6,10 +6,10 @@ import React, {useState, type JSX} from 'react';
 import type {MessageDescriptor} from 'react-intl';
 import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
 
-import {ChevronDownIcon, SyncIcon} from '@mattermost/compass-icons/components';
-import {Button} from '@mattermost/shared/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {FieldVisibility} from '@mattermost/types/properties';
+import {ChevronDownIcon, SyncIcon} from '@orlu/compass-icons/components';
+import {Button} from '@orlu/shared/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {FieldVisibility} from '@orlu/types/properties';
 
 import {resourceTypeLabels, type AttributeAppliesToItemProps} from './attribute_applies_to_constants';
 import AttributeSelect from './attribute_select';

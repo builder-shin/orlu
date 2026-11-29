@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {PropertyFieldOption} from '@mattermost/types/properties';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import {CHANNEL_ATTRIBUTES_OBJECT_TYPE} from '@mattermost/types/properties_user';
+import type {PropertyFieldOption} from '@orlu/types/properties';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import {CHANNEL_ATTRIBUTES_OBJECT_TYPE} from '@orlu/types/properties_user';
 
 import {pageAllAccessControlFieldOptions} from 'components/property_fields/graph/page_all_access_control_field_options';
 
@@ -13,7 +13,7 @@ import {renderWithContext, screen, userEvent, waitFor, within} from 'tests/react
 
 import TableEditor from './table_editor';
 
-jest.mock('mattermost-redux/actions/access_control', () => ({
+jest.mock('@orlu/redux/actions/access_control', () => ({
     searchUsersForExpression: jest.fn(),
 }));
 

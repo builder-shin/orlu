@@ -6,13 +6,13 @@ import type {ChangeEvent, FormEvent} from 'react';
 import {Modal} from 'react-bootstrap';
 import {FormattedMessage} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {Channel, ChannelMembership} from '@mattermost/types/channels';
-import type {UserProfile} from '@mattermost/types/users';
-import type {RelationOneToOne} from '@mattermost/types/utilities';
+import {Button} from '@orlu/shared/components/button';
+import type {Channel, ChannelMembership} from '@orlu/types/channels';
+import type {UserProfile} from '@orlu/types/users';
+import type {RelationOneToOne} from '@orlu/types/utilities';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {getFullName} from 'mattermost-redux/utils/user_utils';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {getFullName} from '@orlu/redux/utils/user_utils';
 
 import ModalSuggestionList from 'components/suggestion/modal_suggestion_list';
 import SearchChannelWithPermissionsProvider from 'components/suggestion/search_channel_with_permissions_provider';

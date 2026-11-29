@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import RNUtils, {type SplitViewResult} from '@mattermost/rnutils';
+import RNUtils, {type SplitViewResult} from '@orlu/rnutils';
 import moment, {type Moment} from 'moment-timezone';
 import {Platform} from 'react-native';
 
@@ -210,7 +210,7 @@ export function hasTrailingSpaces(term: string) {
  */
 export function isMainActivity() {
     if (Platform.OS === 'android') {
-        const MattermostShare = require('@mattermost/rnshare').default;
+        const MattermostShare = require('@orlu/rnshare').default;
         return MattermostShare?.getCurrentActivityName().includes('MainActivity');
     }
 

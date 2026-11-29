@@ -12,7 +12,7 @@ import 'react-native-gesture-handler/jestSetup';
 
 import {mockApiClient} from './mock_api_client';
 
-import type {RequestOptions} from '@mattermost/react-native-network-client';
+import type {RequestOptions} from '@orlu/react-native-network-client';
 
 // @ts-expect-error Promise does not exists in global
 global.Promise = jest.requireActual('promise');
@@ -131,7 +131,7 @@ jest.mock('@react-native-documents/viewer', () => ({
     viewDocument: jest.fn(),
 }));
 
-jest.mock('@mattermost/react-native-turbo-log', () => ({
+jest.mock('@orlu/react-native-turbo-log', () => ({
     configure: jest.fn(),
     logDebug: jest.fn(),
     logInfo: jest.fn(),
@@ -381,7 +381,7 @@ jest.doMock('react-native', () => {
 });
 
 // Mock Intune module - use virtual: true since module may not exist when Intune is disabled
-jest.mock('@mattermost/intune', () => ({
+jest.mock('@orlu/intune', () => ({
     __esModule: true,
     default: {
         login: jest.fn(),
@@ -541,7 +541,7 @@ jest.mock('react-native-share', () => ({
     default: jest.fn(),
 }));
 
-jest.mock('@mattermost/react-native-emm', () => ({
+jest.mock('@orlu/react-native-emm', () => ({
     AuthenticationOutcome: {
         Failed: 'E_AUTH_FAILED',
         Cancelled: 'E_CANCELLED',
@@ -560,7 +560,7 @@ jest.mock('@mattermost/react-native-emm', () => ({
     useManagedConfig: () => ({}),
 }));
 
-jest.mock('@mattermost/react-native-paste-input', () => {
+jest.mock('@orlu/react-native-paste-input', () => {
     const React = require('react');
     const MockedPasteTextInput = React.forwardRef((props: any, ref: any) => {
         const {TextInput} = require('react-native');
@@ -577,7 +577,7 @@ jest.mock('@react-native-clipboard/clipboard', () => ({}));
 
 jest.mock('@react-native-documents/picker', () => ({}));
 
-jest.mock('@mattermost/react-native-network-client', () => ({
+jest.mock('@orlu/react-native-network-client', () => ({
     getOrCreateAPIClient: jest.fn((serverUrl: string) => Promise.resolve({client: {
         baseUrl: serverUrl,
         get: (url: string, options?: RequestOptions) => mockApiClient.get(`${serverUrl}${url}`, options),

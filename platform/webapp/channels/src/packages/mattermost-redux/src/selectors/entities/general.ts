@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ClientConfig, FeatureFlags, ClientLicense} from '@mattermost/types/config';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {GlobalState} from '@mattermost/types/store';
+import type {ClientConfig, FeatureFlags, ClientLicense} from '@orlu/types/config';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {GlobalState} from '@orlu/types/store';
 
-import {General} from 'mattermost-redux/constants';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {isMinimumServerVersion} from 'mattermost-redux/utils/helpers';
+import {General} from '@orlu/redux/constants';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {isMinimumServerVersion} from '@orlu/redux/utils/helpers';
 
 import type {CWSAvailabilityState} from '../../reducers/entities/general';
 

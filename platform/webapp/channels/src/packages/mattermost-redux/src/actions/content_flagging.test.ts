@@ -4,10 +4,10 @@
 import {waitFor} from '@testing-library/react';
 import nock from 'nock';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import * as Actions from 'mattermost-redux/actions/content_flagging';
-import {Client4} from 'mattermost-redux/client';
+import * as Actions from '@orlu/redux/actions/content_flagging';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from 'packages/mattermost-redux/test/test_helper';
 import configureStore from 'packages/mattermost-redux/test/test_store';

@@ -101,12 +101,12 @@ The following guidelines should be applied to both new and existing code. Howeve
 ### Dependencies & Packages
 
 - **React Bootstrap**: Avoid using React Bootstrap directly.
-    - **Modals**: Use `GenericModal` from `@mattermost/components` instead of React Bootstrap's `Modal`.
-    - **Buttons**: Use `Button` from `@mattermost/compass-ui/components/button` instead of React Bootstrap's `Button` or raw Bootstrap like `<button class="btn btn-primary">`. For when to adopt Compass vs leave existing UI components, see `webapp/AGENTS.md` (do not mass-migrate).
-    - **Tooltips**: Use `WithTooltip` from `@mattermost/shared` instead of React Bootstrap's `OverlayTrigger`, `Tooltip`, Floating UI, or other tooltip primitives.
+    - **Modals**: Use `GenericModal` from `@orlu/components` instead of React Bootstrap's `Modal`.
+    - **Buttons**: Use `Button` from `@orlu/compass-ui/components/button` instead of React Bootstrap's `Button` or raw Bootstrap like `<button class="btn btn-primary">`. For when to adopt Compass vs leave existing UI components, see `webapp/AGENTS.md` (do not mass-migrate).
+    - **Tooltips**: Use `WithTooltip` from `@orlu/shared` instead of React Bootstrap's `OverlayTrigger`, `Tooltip`, Floating UI, or other tooltip primitives.
 - **MUI**: Consult with the team before using MUI. If it is used, wrap the usage in another component to avoid leaking implementation details.
 - **Popovers**: Use `WithTooltip` for simple tooltips. Use Floating UI for more advanced overlays.
-- **Icons**: Prefer using icon components from `@mattermost/compass-icons` for icons.
+- **Icons**: Prefer using icon components from `@orlu/compass-icons` for icons.
 
 ### Redux & Data Fetching
 
@@ -119,7 +119,7 @@ The following guidelines should be applied to both new and existing code. Howeve
     - When a memoized selector takes arguments, the selector should have a `makeGet...` factory to be memoized per-instance. This isn't necessary when a selector doesn't need to be memoized.
     - When a selector factory is used in a functional component, the instance of the selector factory should be memoized by using `useMemo`. When a selector factory is used in a class component, the instance of the selector factory should be in a `makeMapStateToProps`.
 - **makeUseEntity**: Use the `makeUseEntity` helper to create a new hook for lazily fetching entity data from the server
-- **Organizing Redux State**: When adding new fields to the Redux state, put data that comes from the server in `mattermost-redux` and in `state.entities`, and put web app state that needs to be persisted outside of `mattermost-redux` and in `state.views`.
+- **Organizing Redux State**: When adding new fields to the Redux state, put data that comes from the server in `@orlu/redux` and in `state.entities`, and put web app state that needs to be persisted outside of `@orlu/redux` and in `state.views`.
 
 ### Networking
 

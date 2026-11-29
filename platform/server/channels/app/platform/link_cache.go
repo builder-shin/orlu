@@ -6,7 +6,7 @@ package platform
 import (
 	"time"
 
-	"github.com/mattermost/mattermost/server/v8/platform/services/cache"
+	"github.com/builder-shin/orlu/platform/server/platform/services/cache"
 )
 
 const LinkCacheSize = 10000

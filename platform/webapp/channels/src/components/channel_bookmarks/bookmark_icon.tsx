@@ -5,11 +5,11 @@ import React from 'react';
 import {useSelector} from 'react-redux';
 import styled from 'styled-components';
 
-import {FileGenericOutlineIcon, BookOutlineIcon, ProductBoardsIcon} from '@mattermost/compass-icons/components';
-import type {ChannelBookmark} from '@mattermost/types/channel_bookmarks';
-import type {FileInfo} from '@mattermost/types/files';
+import {FileGenericOutlineIcon, BookOutlineIcon, ProductBoardsIcon} from '@orlu/compass-icons/components';
+import type {ChannelBookmark} from '@orlu/types/channel_bookmarks';
+import type {FileInfo} from '@orlu/types/files';
 
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import RenderEmoji from 'components/emoji/render_emoji';
 import FileThumbnail from 'components/file_attachment/file_thumbnail';

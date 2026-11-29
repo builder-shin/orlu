@@ -10,8 +10,8 @@ const dependencies = {};
 
 // Conditionally add Intune dependency when enabled
 if (intuneEnabled) {
-    dependencies['@mattermost/intune'] = {
-        root: path.resolve(__dirname, 'libraries/@mattermost/intune'),
+    dependencies['@orlu/intune'] = {
+        root: path.resolve(__dirname, 'libraries/@orlu/intune'),
     };
 }
 

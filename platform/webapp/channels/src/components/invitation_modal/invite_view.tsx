@@ -6,13 +6,13 @@ import React, {useEffect, useMemo} from 'react';
 import {Modal} from 'react-bootstrap';
 import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {Channel} from '@mattermost/types/channels';
-import type {LockProfileFieldsSetting} from '@mattermost/types/config';
-import type {MemberInviteProfile, Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import {Button} from '@orlu/shared/components/button';
+import type {Channel} from '@orlu/types/channels';
+import type {LockProfileFieldsSetting} from '@orlu/types/config';
+import type {MemberInviteProfile, Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import deepFreeze from 'mattermost-redux/utils/deep_freeze';
+import deepFreeze from '@orlu/redux/utils/deep_freeze';
 
 import AlertBanner from 'components/alert_banner';
 import useAccessControlAttributes, {EntityType} from 'components/common/hooks/useAccessControlAttributes';

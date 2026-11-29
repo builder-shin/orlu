@@ -6,12 +6,12 @@ import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import {matchPath, useHistory, useLocation} from 'react-router-dom';
 
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
+import {isDesktopApp} from '@orlu/shared/utils/user_agent';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/common';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {isCurrentUserGuestUser, isCurrentUserSystemAdmin, isFirstAdmin} from 'mattermost-redux/selectors/entities/users';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/common';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {isCurrentUserGuestUser, isCurrentUserSystemAdmin, isFirstAdmin} from '@orlu/redux/selectors/entities/users';
 
 import {openModal} from 'actions/views/modals';
 import {

@@ -7,12 +7,12 @@
  */
 
 import {expect, type Page} from '@playwright/test';
-import type {Client4} from '@mattermost/client';
-import type {UserProfile} from '@mattermost/types/users';
-import type {Channel} from '@mattermost/types/channels';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {Client4} from '@orlu/client';
+import type {UserProfile} from '@orlu/types/users';
+import type {Channel} from '@orlu/types/channels';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {getRandomId, newTestPassword} from '@mattermost/playwright-lib';
+import {getRandomId, newTestPassword} from '@orlu/playwright-lib';
 
 import type {CustomProfileAttribute} from '../../channels/custom_profile_attributes/helpers';
 import {setupCustomProfileAttributeValuesForUser} from '../../channels/custom_profile_attributes/helpers';
@@ -1519,7 +1519,7 @@ export async function cleanupAllPermissionPolicies(client: Client4): Promise<voi
     while (true) {
         let policies: any[] = [];
         try {
-            // Use the typed method (available in the rebuilt @mattermost/client dist)
+            // Use the typed method (available in the rebuilt @orlu/client dist)
             const result = await (client as any).searchPermissionPolicies('', cursor, limit);
             policies = result?.policies || [];
         } catch {

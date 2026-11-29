@@ -7,8 +7,8 @@ import React, {useCallback, useMemo, type JSX} from 'react';
 import {defineMessages, useIntl} from 'react-intl';
 import {Link} from 'react-router-dom';
 
-import {ShortcutKeys} from '@mattermost/shared/components/shortcut_key';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {ShortcutKeys} from '@orlu/shared/components/shortcut_key';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import {mark} from 'actions/telemetry_actions';
 

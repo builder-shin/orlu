@@ -4,7 +4,7 @@
 import type {ReactNode, JSX} from 'react';
 import React from 'react';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
+import {Radio} from '@orlu/compass-ui/components/radio';
 
 import type {BaseSettingItemProps} from './base_setting_item';
 import BaseSettingItem from './base_setting_item';

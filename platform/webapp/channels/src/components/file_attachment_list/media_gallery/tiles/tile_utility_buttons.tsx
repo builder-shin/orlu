@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-/* eslint-disable @mattermost/use-external-link */
+/* eslint-disable @orlu/use-external-link */
 
 import classNames from 'classnames';
 import React, {useCallback, useState} from 'react';
@@ -10,12 +10,12 @@ import {useDispatch} from 'react-redux';
 import type {AnyAction} from 'redux';
 import type {ThunkDispatch} from 'redux-thunk';
 
-import {CheckIcon, DownloadOutlineIcon, LinkVariantIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {FileInfo} from '@mattermost/types/files';
+import {CheckIcon, DownloadOutlineIcon, LinkVariantIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {FileInfo} from '@orlu/types/files';
 
-import {getFilePublicLink} from 'mattermost-redux/actions/files';
-import {getFileDownloadUrl} from 'mattermost-redux/utils/file_utils';
+import {getFilePublicLink} from '@orlu/redux/actions/files';
+import {getFileDownloadUrl} from '@orlu/redux/utils/file_utils';
 
 import {copyToClipboard} from 'utils/utils';
 

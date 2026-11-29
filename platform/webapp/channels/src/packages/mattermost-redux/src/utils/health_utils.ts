@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {HealthFinding, HealthFindingSeverity} from '@mattermost/types/health';
+import type {HealthFinding, HealthFindingSeverity} from '@orlu/types/health';
 
 export type HealthFindingTab = 'open' | HealthFindingSeverity | 'resolved' | 'unknown';
 

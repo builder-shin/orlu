@@ -5,14 +5,14 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {Bot as BotType} from '@mattermost/types/bots';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Bot as BotType} from '@orlu/types/bots';
+import type {UserProfile} from '@orlu/types/users';
 
-import {loadBots, disableBot, enableBot} from 'mattermost-redux/actions/bots';
-import {createUserAccessToken, revokeUserAccessToken, enableUserAccessToken, disableUserAccessToken, getUserAccessTokensForUser, getUser, rotateUserAccessToken} from 'mattermost-redux/actions/users';
-import {getExternalBotAccounts} from 'mattermost-redux/selectors/entities/bots';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import * as UserSelectors from 'mattermost-redux/selectors/entities/users';
+import {loadBots, disableBot, enableBot} from '@orlu/redux/actions/bots';
+import {createUserAccessToken, revokeUserAccessToken, enableUserAccessToken, disableUserAccessToken, getUserAccessTokensForUser, getUser, rotateUserAccessToken} from '@orlu/redux/actions/users';
+import {getExternalBotAccounts} from '@orlu/redux/selectors/entities/bots';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import * as UserSelectors from '@orlu/redux/selectors/entities/users';
 
 import type {GlobalState} from 'types/store';
 

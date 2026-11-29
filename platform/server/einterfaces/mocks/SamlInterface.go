@@ -5,9 +5,9 @@
 package mocks
 
 import (
-	saml2 "github.com/mattermost/gosaml2"
-	model "github.com/mattermost/mattermost/server/public/model"
-	request "github.com/mattermost/mattermost/server/public/shared/request"
+	model "github.com/builder-shin/orlu/platform/server/public/model"
+	request "github.com/builder-shin/orlu/platform/server/public/shared/request"
+	saml2 "github.com/builder-shin/orlu/platform/server/third_party/gosaml2"
 	mock "github.com/stretchr/testify/mock"
 )
 

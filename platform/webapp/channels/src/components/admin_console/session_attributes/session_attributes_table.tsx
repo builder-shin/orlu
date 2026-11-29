@@ -6,9 +6,9 @@ import type {ComponentType, CSSProperties} from 'react';
 import React, {useMemo} from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 
-import {CheckboxMarkedCircleOutlineIcon, ChevronDownCircleOutlineIcon, MenuVariantIcon} from '@mattermost/compass-icons/components';
-import type IconProps from '@mattermost/compass-icons/components/props';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {CheckboxMarkedCircleOutlineIcon, ChevronDownCircleOutlineIcon, MenuVariantIcon} from '@orlu/compass-icons/components';
+import type IconProps from '@orlu/compass-icons/components/props';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import PlatformIcons from './platform_icons';
 import SessionAttributesDotMenu from './session_attributes_dot_menu';

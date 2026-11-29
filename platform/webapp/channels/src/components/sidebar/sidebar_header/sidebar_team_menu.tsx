@@ -15,16 +15,16 @@ import {
     MessagePlusOutlineIcon,
     PlusIcon,
     MonitorAccountIcon,
-} from '@mattermost/compass-icons/components';
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {Team} from '@mattermost/types/teams';
+} from '@orlu/compass-icons/components';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {Team} from '@orlu/types/teams';
 
-import {Permissions} from 'mattermost-redux/constants';
-import {getCloudSubscription, getSubscriptionProduct} from 'mattermost-redux/selectors/entities/cloud';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {haveICurrentTeamPermission} from 'mattermost-redux/selectors/entities/roles';
-import {haveISystemPermission} from 'mattermost-redux/selectors/entities/roles_helpers';
-import {getJoinableTeamIds} from 'mattermost-redux/selectors/entities/teams';
+import {Permissions} from '@orlu/redux/constants';
+import {getCloudSubscription, getSubscriptionProduct} from '@orlu/redux/selectors/entities/cloud';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {haveICurrentTeamPermission} from '@orlu/redux/selectors/entities/roles';
+import {haveISystemPermission} from '@orlu/redux/selectors/entities/roles_helpers';
+import {getJoinableTeamIds} from '@orlu/redux/selectors/entities/teams';
 
 import {openModal} from 'actions/views/modals';
 

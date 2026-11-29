@@ -9,9 +9,9 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	sq "github.com/mattermost/squirrel"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 type SqlOAuthStore struct {

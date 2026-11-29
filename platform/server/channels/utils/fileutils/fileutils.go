@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/mattermost/mattermost/server/v8"
+	"github.com/builder-shin/orlu/platform/server"
 )
 
 func CommonBaseSearchPaths() []string {

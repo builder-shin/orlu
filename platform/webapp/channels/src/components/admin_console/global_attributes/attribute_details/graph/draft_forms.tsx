@@ -4,8 +4,8 @@
 import React from 'react';
 import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
 
-import {PlusIcon} from '@mattermost/compass-icons/components';
-import {Button} from '@mattermost/shared/components/button';
+import {PlusIcon} from '@orlu/compass-icons/components';
+import {Button} from '@orlu/shared/components/button';
 
 import Input from 'components/widgets/inputs/input/input';
 

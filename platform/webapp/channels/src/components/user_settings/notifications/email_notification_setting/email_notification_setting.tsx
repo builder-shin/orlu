@@ -4,12 +4,12 @@
 import React, {type RefObject} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {UserNotifyProps} from '@mattermost/types/users';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {UserNotifyProps} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {getEmailInterval} from 'mattermost-redux/utils/notify_props';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {getEmailInterval} from '@orlu/redux/utils/notify_props';
 
 import SettingItemMax from 'components/setting_item_max';
 import SettingItemMin from 'components/setting_item_min';

@@ -4,12 +4,12 @@
 import React from 'react';
 import {FormattedMessage, defineMessage} from 'react-intl';
 
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {TeamMembership, Team} from '@mattermost/types/teams';
-import type {UserProfile, GetFilteredUsersStatsOpts} from '@mattermost/types/users';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {TeamMembership, Team} from '@orlu/types/teams';
+import type {UserProfile, GetFilteredUsersStatsOpts} from '@orlu/types/users';
 
-import GeneralConstants from 'mattermost-redux/constants/general';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import GeneralConstants from '@orlu/redux/constants/general';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import AddUsersToTeamModal from 'components/add_users_to_team_modal';
 import type {FilterOptions} from 'components/admin_console/filter/filter';

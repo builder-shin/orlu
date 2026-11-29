@@ -5,7 +5,7 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {getAppliedSchemaMigrations} from 'mattermost-redux/actions/admin';
+import {getAppliedSchemaMigrations} from '@orlu/redux/actions/admin';
 
 import MigrationsTable from './migrations_table';
 

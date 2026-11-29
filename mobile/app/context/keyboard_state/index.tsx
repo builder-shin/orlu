@@ -15,7 +15,7 @@ import {useKeyboardStateMachine} from '@hooks/use_keyboard_state_machine';
 import {InputContainerStateType} from '@keyboard';
 import {dismissKeyboard} from '@utils/keyboard';
 
-import type {PasteTextInputInstance} from '@mattermost/react-native-paste-input';
+import type {PasteTextInputInstance} from '@orlu/react-native-paste-input';
 import type PostModel from '@typings/database/models/servers/post';
 
 type KeyboardStateContextValue = {

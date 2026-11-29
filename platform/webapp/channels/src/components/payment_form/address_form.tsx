@@ -5,7 +5,7 @@ import React from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import type {MessageDescriptor} from 'react-intl';
 
-import type {Address} from '@mattermost/types/cloud';
+import type {Address} from '@orlu/types/cloud';
 
 import Input from 'components/widgets/inputs/input/input';
 

@@ -5,13 +5,13 @@ import React, {useCallback, useEffect, useMemo} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {AccountMultipleOutlineIcon, ChevronRightIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {Group} from '@mattermost/types/groups';
-import type {GlobalState} from '@mattermost/types/store';
-import type {UserProfile} from '@mattermost/types/users';
+import {AccountMultipleOutlineIcon, ChevronRightIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {Group} from '@orlu/types/groups';
+import type {GlobalState} from '@orlu/types/store';
+import type {UserProfile} from '@orlu/types/users';
 
-import {getUser, makeDisplayNameGetter, makeGetProfilesByIdsAndUsernames} from 'mattermost-redux/selectors/entities/users';
+import {getUser, makeDisplayNameGetter, makeGetProfilesByIdsAndUsernames} from '@orlu/redux/selectors/entities/users';
 
 import type {Value} from 'components/multiselect/multiselect';
 

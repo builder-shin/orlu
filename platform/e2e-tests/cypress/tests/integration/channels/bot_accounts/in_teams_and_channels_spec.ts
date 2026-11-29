@@ -10,8 +10,8 @@
 // Stage: @prod
 // Group: @channels @bot_accounts
 
-import type {Team} from '@mattermost/types/teams';
-import type {Channel} from '@mattermost/types/channels';
+import type {Team} from '@orlu/types/teams';
+import type {Channel} from '@orlu/types/channels';
 
 import {createBotPatch} from '@/support/api/bots';
 import {createChannelPatch} from '@/support/api/channel';

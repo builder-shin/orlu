@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import RNUtils, {type SplitViewResult} from '@mattermost/rnutils';
+import RNUtils, {type SplitViewResult} from '@orlu/rnutils';
 import React, {createContext, useEffect, useState} from 'react';
 import {NativeEventEmitter} from 'react-native';
 

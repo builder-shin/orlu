@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
 
-import {PropertyTypes, UserTypes} from 'mattermost-redux/action_types';
+import {PropertyTypes, UserTypes} from '@orlu/redux/action_types';
 
 import propertiesReducer from './properties';
 

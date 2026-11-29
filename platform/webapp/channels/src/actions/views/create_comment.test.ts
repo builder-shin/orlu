@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {
     addMessageIntoHistory,
-} from 'mattermost-redux/actions/posts';
-import {Posts} from 'mattermost-redux/constants';
+} from '@orlu/redux/actions/posts';
+import {Posts} from '@orlu/redux/constants';
 
 import {executeCommand} from 'actions/command';
 import * as PostActions from 'actions/post_actions';
@@ -25,8 +25,8 @@ import type {PostDraft} from 'types/store/draft';
 
 /* eslint-disable global-require */
 
-jest.mock('mattermost-redux/client', () => {
-    const original = jest.requireActual('mattermost-redux/client');
+jest.mock('@orlu/redux/client', () => {
+    const original = jest.requireActual('@orlu/redux/client');
 
     return {
         ...original,
@@ -38,7 +38,7 @@ jest.mock('mattermost-redux/client', () => {
     };
 });
 
-jest.mock('mattermost-redux/actions/posts', () => ({
+jest.mock('@orlu/redux/actions/posts', () => ({
     removeReaction: (...args: any[]) => ({type: 'MOCK_REMOVE_REACTION', args}),
     addMessageIntoHistory: (...args: any[]) => ({type: 'MOCK_ADD_MESSAGE_INTO_HISTORY', args}),
     moveHistoryIndexBack: (...args: any[]) => ({type: 'MOCK_MOVE_MESSAGE_HISTORY_BACK', args}),

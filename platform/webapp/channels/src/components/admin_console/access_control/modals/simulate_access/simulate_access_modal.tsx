@@ -6,24 +6,24 @@ import React, {useCallback, useEffect, useMemo, useRef, useState, type JSX} from
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {CheckIcon, ChevronDownIcon} from '@mattermost/compass-icons/components';
-import {GenericModal} from '@mattermost/components';
-import {Button} from '@mattermost/shared/components/button';
+import {CheckIcon, ChevronDownIcon} from '@orlu/compass-icons/components';
+import {GenericModal} from '@orlu/components';
+import {Button} from '@orlu/shared/components/button';
 import type {
     AccessControlPolicy,
     PolicyEvaluationScope,
     PolicySimulationByUsersParams,
     PolicySimulationResponse,
     PolicySimulationUserOverride,
-} from '@mattermost/types/access_control';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import {isSessionAttributeField} from '@mattermost/types/properties_user';
-import type {UserProfile} from '@mattermost/types/users';
+} from '@orlu/types/access_control';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import {isSessionAttributeField} from '@orlu/types/properties_user';
+import type {UserProfile} from '@orlu/types/users';
 
-import {simulatePolicyForUsers} from 'mattermost-redux/actions/access_control';
-import {getProfiles, getProfilesInChannel, searchProfiles} from 'mattermost-redux/actions/users';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {simulatePolicyForUsers} from '@orlu/redux/actions/access_control';
+import {getProfiles, getProfilesInChannel, searchProfiles} from '@orlu/redux/actions/users';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import * as Menu from 'components/menu';
 

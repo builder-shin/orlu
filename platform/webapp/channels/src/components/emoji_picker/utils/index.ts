@@ -3,9 +3,9 @@
 
 import isEmpty from 'lodash/isEmpty';
 
-import type {Emoji, EmojiCategory, SystemEmoji} from '@mattermost/types/emojis';
+import type {Emoji, EmojiCategory, SystemEmoji} from '@orlu/types/emojis';
 
-import {isSystemEmoji} from 'mattermost-redux/utils/emoji_utils';
+import {isSystemEmoji} from '@orlu/redux/utils/emoji_utils';
 
 import {
     EMOJI_PER_ROW,

@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/fips"
+	"github.com/builder-shin/orlu/platform/server/fips"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // GenerateClientConfig renders the given configuration for a client.

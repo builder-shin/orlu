@@ -5,10 +5,10 @@ import React, {useCallback, useMemo} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {ChevronRightIcon} from '@mattermost/compass-icons/components';
+import {ChevronRightIcon} from '@orlu/compass-icons/components';
 
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getMyTeams} from 'mattermost-redux/selectors/entities/teams';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getMyTeams} from '@orlu/redux/selectors/entities/teams';
 
 import {deferNavigation} from 'actions/admin_actions';
 import * as GlobalActions from 'actions/global_actions';

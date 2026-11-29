@@ -6,11 +6,11 @@ import React, {useEffect} from 'react';
 import {useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 
-import {GenericModal} from '@mattermost/components';
+import {GenericModal} from '@orlu/components';
 
-import {getPrevTrialLicense} from 'mattermost-redux/actions/admin';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
+import {getPrevTrialLicense} from '@orlu/redux/actions/admin';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
 
 import {closeModal} from 'actions/views/modals';
 import {isModalOpen} from 'selectors/views/modals';

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {IntegrationTypes, UserTypes} from 'mattermost-redux/action_types';
+import {IntegrationTypes, UserTypes} from '@orlu/redux/action_types';
 
 import reducer from './integrations';
 

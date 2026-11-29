@@ -4,7 +4,7 @@
 import React, {type JSX} from 'react';
 import {useIntl} from 'react-intl';
 
-import type {AdminConfig, ClientLicense} from '@mattermost/types/config';
+import type {AdminConfig, ClientLicense} from '@orlu/types/config';
 
 import DropdownSetting from 'components/admin_console/dropdown_setting';
 

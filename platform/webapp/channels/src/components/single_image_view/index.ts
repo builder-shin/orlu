@@ -6,11 +6,11 @@ import type {ConnectedProps} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {FileInfo} from '@mattermost/types/files';
+import type {FileInfo} from '@orlu/types/files';
 
-import {getFilePublicLink} from 'mattermost-redux/actions/files';
-import {isFileRejected} from 'mattermost-redux/selectors/entities/files';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {getFilePublicLink} from '@orlu/redux/actions/files';
+import {isFileRejected} from '@orlu/redux/selectors/entities/files';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import {toggleEmbedVisibility} from 'actions/post_actions';
 import {openModal} from 'actions/views/modals';

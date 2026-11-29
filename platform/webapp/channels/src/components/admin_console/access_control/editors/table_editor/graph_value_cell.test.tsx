@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {PropertyFieldOption} from '@mattermost/types/properties';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {PropertyFieldOption} from '@orlu/types/properties';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import {pageAllAccessControlFieldOptions} from 'components/property_fields/graph/page_all_access_control_field_options';
 

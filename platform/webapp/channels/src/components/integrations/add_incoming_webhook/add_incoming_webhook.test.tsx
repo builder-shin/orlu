@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {ChannelType} from '@mattermost/types/channels';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {ChannelType} from '@orlu/types/channels';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import AddIncomingWebhook from 'components/integrations/add_incoming_webhook/add_incoming_webhook';
 

@@ -10,7 +10,7 @@ import {openAttachmentOptions} from '@utils/navigation';
 
 import AppsFormFileField from './apps_form_file_field';
 
-import type {ClientResponse} from '@mattermost/react-native-network-client';
+import type {ClientResponse} from '@orlu/react-native-network-client';
 
 jest.mock('@actions/remote/file', () => ({
     uploadFile: jest.fn(),

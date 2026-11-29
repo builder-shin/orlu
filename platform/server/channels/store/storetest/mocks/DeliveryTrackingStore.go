@@ -5,7 +5,7 @@
 package mocks
 
 import (
-	request "github.com/mattermost/mattermost/server/public/shared/request"
+	request "github.com/builder-shin/orlu/platform/server/public/shared/request"
 	mock "github.com/stretchr/testify/mock"
 )
 

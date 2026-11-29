@@ -6,7 +6,7 @@ package localcachelayer
 import (
 	"testing"
 
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
+	"github.com/builder-shin/orlu/platform/server/channels/store/storetest"
 )
 
 func TestReadReceiptStore(t *testing.T) {

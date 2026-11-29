@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {ChannelType} from '@mattermost/types/channels';
+import type {ChannelType} from '@orlu/types/channels';
 
 import LeaveChannelModal from 'components/leave_channel_modal/leave_channel_modal';
 

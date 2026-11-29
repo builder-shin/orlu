@@ -11,15 +11,15 @@ import (
 	"strings"
 	"testing"
 
-	saml2 "github.com/mattermost/gosaml2"
+	saml2 "github.com/builder-shin/orlu/platform/server/third_party/gosaml2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/builder-shin/orlu/platform/server/channels/app"
+	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/einterfaces/mocks"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // TestSamlCallbackIncludesSrvParameter verifies that mobile SAML callbacks

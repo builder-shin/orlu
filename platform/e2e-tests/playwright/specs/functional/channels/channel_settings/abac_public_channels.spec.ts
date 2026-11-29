@@ -9,7 +9,7 @@
  * @reference Public-channel ABAC feature
  */
 
-import {ChannelsPage, expect, getAdminClient, test} from '@mattermost/playwright-lib';
+import {ChannelsPage, expect, getAdminClient, test} from '@orlu/playwright-lib';
 
 import {enableABACConfig, enableAPIUserDeletion} from '../team_settings/helpers';
 

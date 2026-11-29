@@ -3,12 +3,12 @@
 
 import {combineReducers} from 'redux';
 
-import type {ClientLicense, ClientConfig} from '@mattermost/types/config';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import type {ClientLicense, ClientConfig} from '@orlu/types/config';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {GeneralTypes, UserTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {GeneralTypes, UserTypes} from '@orlu/redux/action_types';
 
 function config(state: Partial<ClientConfig> = {}, action: MMReduxAction) {
     switch (action.type) {

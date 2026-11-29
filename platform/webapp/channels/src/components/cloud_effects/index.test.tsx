@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {GlobalState} from '@mattermost/types/store';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {GlobalState} from '@orlu/types/store';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import * as useShowAdminLimitReachedHook from 'components/common/hooks/useShowAdminLimitReached';
 

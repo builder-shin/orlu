@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Post, PostType} from '@mattermost/types/posts';
+import type {Channel} from '@orlu/types/channels';
+import type {Post, PostType} from '@orlu/types/posts';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {makeGetChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {makeGetChannel} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {makeGetGlobalItem, makeGetGlobalItemWithDefault} from 'selectors/storage';
 

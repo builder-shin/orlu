@@ -7,12 +7,12 @@ import {FormattedMessage} from 'react-intl';
 import type {MessageDescriptor} from 'react-intl';
 import {Link} from 'react-router-dom';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import type {OAuthApp} from '@mattermost/types/integrations';
-import type {Team} from '@mattermost/types/teams';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import type {OAuthApp} from '@orlu/types/integrations';
+import type {Team} from '@orlu/types/teams';
 
-import {Permissions} from 'mattermost-redux/constants';
+import {Permissions} from '@orlu/redux/constants';
 
 import BackstageHeader from 'components/backstage/components/backstage_header';
 import FormError from 'components/form_error';

@@ -4,9 +4,9 @@
 package einterfaces
 
 import (
-	saml2 "github.com/mattermost/gosaml2"
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/request"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	saml2 "github.com/builder-shin/orlu/platform/server/third_party/gosaml2"
 )
 
 type SamlInterface interface {

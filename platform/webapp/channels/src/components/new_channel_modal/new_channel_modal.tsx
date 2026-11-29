@@ -6,19 +6,19 @@ import React, {useCallback, useMemo, useRef, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {GenericModal} from '@mattermost/components';
-import type {ChannelType, Channel} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
-import {isTextField, supportsHierarchy, supportsOptions} from '@mattermost/types/properties';
+import {GenericModal} from '@orlu/components';
+import type {ChannelType, Channel} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
+import {isTextField, supportsHierarchy, supportsOptions} from '@orlu/types/properties';
 
-import {createChannel} from 'mattermost-redux/actions/channels';
-import Permissions from 'mattermost-redux/constants/permissions';
-import {areManagedCategoriesEnabled, isChannelCategorySortingEnabled, makeGetSidebarCategoryNamesForTeam} from 'mattermost-redux/selectors/entities/channel_categories';
-import {isChannelAttributesRequiredEnabled, isDiscoverableChannelsEnabled} from 'mattermost-redux/selectors/entities/general';
-import {haveICurrentChannelPermission, haveICurrentTeamPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
-import {isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
-import {isPropertyFieldRequired} from 'mattermost-redux/utils/property_utils';
+import {createChannel} from '@orlu/redux/actions/channels';
+import Permissions from '@orlu/redux/constants/permissions';
+import {areManagedCategoriesEnabled, isChannelCategorySortingEnabled, makeGetSidebarCategoryNamesForTeam} from '@orlu/redux/selectors/entities/channel_categories';
+import {isChannelAttributesRequiredEnabled, isDiscoverableChannelsEnabled} from '@orlu/redux/selectors/entities/general';
+import {haveICurrentChannelPermission, haveICurrentTeamPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
+import {isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
+import {isPropertyFieldRequired} from '@orlu/redux/utils/property_utils';
 
 import {switchToChannel} from 'actions/views/channel';
 import {closeModal} from 'actions/views/modals';

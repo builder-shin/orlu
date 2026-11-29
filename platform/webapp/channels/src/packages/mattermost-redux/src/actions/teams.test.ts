@@ -5,16 +5,16 @@ import fs from 'fs';
 
 import nock from 'nock';
 
-import {CollapsedThreads} from '@mattermost/types/config';
-import type {Team, TeamsWithCount} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
-import type {RelationOneToManyUnique} from '@mattermost/types/utilities';
+import {CollapsedThreads} from '@orlu/types/config';
+import type {Team, TeamsWithCount} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
+import type {RelationOneToManyUnique} from '@orlu/types/utilities';
 
-import {UserTypes} from 'mattermost-redux/action_types';
-import * as Actions from 'mattermost-redux/actions/teams';
-import {loadMe} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import {RequestStatus} from 'mattermost-redux/constants';
+import {UserTypes} from '@orlu/redux/action_types';
+import * as Actions from '@orlu/redux/actions/teams';
+import {loadMe} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import {RequestStatus} from '@orlu/redux/constants';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

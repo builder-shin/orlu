@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {LogLevel} from '@mattermost/types/client4';
-import type {ClientConfig} from '@mattermost/types/config';
-import type {SystemSetting} from '@mattermost/types/general';
+import {LogLevel} from '@orlu/types/client4';
+import type {ClientConfig} from '@orlu/types/config';
+import type {SystemSetting} from '@orlu/types/general';
 
-import {GeneralTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {GeneralTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {bindClientFunc, forceLogoutIfNecessary} from './helpers';
 import {loadRolesIfNeeded} from './roles';

@@ -7,8 +7,8 @@ import (
 	"html"
 	"net/http"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func (w *Web) InitMagicLink() {

@@ -5,13 +5,13 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {DataRetentionCustomPolicy} from '@mattermost/types/data_retention';
-import type {Team} from '@mattermost/types/teams';
+import type {DataRetentionCustomPolicy} from '@orlu/types/data_retention';
+import type {Team} from '@orlu/types/teams';
 
-import {getDataRetentionCustomPolicyTeams, searchDataRetentionCustomPolicyTeams as searchTeams} from 'mattermost-redux/actions/admin';
-import {getDataRetentionCustomPolicy} from 'mattermost-redux/selectors/entities/admin';
-import {getTeamsInPolicy, searchTeamsInPolicy} from 'mattermost-redux/selectors/entities/teams';
-import {teamListToMap, filterTeamsStartingWithTerm} from 'mattermost-redux/utils/team_utils';
+import {getDataRetentionCustomPolicyTeams, searchDataRetentionCustomPolicyTeams as searchTeams} from '@orlu/redux/actions/admin';
+import {getDataRetentionCustomPolicy} from '@orlu/redux/selectors/entities/admin';
+import {getTeamsInPolicy, searchTeamsInPolicy} from '@orlu/redux/selectors/entities/teams';
+import {teamListToMap, filterTeamsStartingWithTerm} from '@orlu/redux/utils/team_utils';
 
 import {setTeamListSearch} from 'actions/views/search';
 

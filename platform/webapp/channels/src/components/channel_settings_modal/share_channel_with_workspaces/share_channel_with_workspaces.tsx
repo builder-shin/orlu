@@ -4,11 +4,11 @@
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {RemoteCluster} from '@mattermost/types/remote_clusters';
-import type {RemoteClusterInfo} from '@mattermost/types/shared_channels';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {RemoteCluster} from '@orlu/types/remote_clusters';
+import type {RemoteClusterInfo} from '@orlu/types/shared_channels';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import Toggle from 'components/toggle';
 

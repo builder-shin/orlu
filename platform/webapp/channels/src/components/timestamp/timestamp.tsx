@@ -17,7 +17,7 @@ import type {
     FormatRelativeTimeOptions} from 'react-intl';
 import {isValidElementType} from 'react-is';
 
-import type {RequireOnlyOne} from '@mattermost/types/utilities';
+import type {RequireOnlyOne} from '@orlu/types/utilities';
 
 import {isSameYear, isWithin, isEqual, getDiff, getMillisUntilNextDay} from 'utils/datetime';
 import {resolve} from 'utils/resolvable';

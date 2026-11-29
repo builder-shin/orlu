@@ -6,12 +6,12 @@ import React from 'react';
 import {FormattedDate, FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {ArrowUpBoldCircleOutlineIcon} from '@mattermost/compass-icons/components';
+import {ArrowUpBoldCircleOutlineIcon} from '@orlu/compass-icons/components';
 
 import {
     getCloudSubscription,
     getSubscriptionProduct,
-} from 'mattermost-redux/selectors/entities/cloud';
+} from '@orlu/redux/selectors/entities/cloud';
 
 import {openModal} from 'actions/views/modals';
 

@@ -4,8 +4,8 @@
 import React from 'react';
 import {FormattedList, FormattedMessage} from 'react-intl';
 
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {UserProfile} from '@orlu/types/users';
 
 import {asGraphValueIds} from 'components/property_fields/graph';
 import {useGraphOptionNames} from 'components/property_fields/graph/use_graph_option_names';

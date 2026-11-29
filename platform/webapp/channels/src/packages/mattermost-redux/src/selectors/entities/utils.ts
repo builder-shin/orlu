@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {GlobalState} from '@mattermost/types/store';
-import type {UserProfile, UserProfileWithLastViewAt} from '@mattermost/types/users';
+import type {GlobalState} from '@orlu/types/store';
+import type {UserProfile, UserProfileWithLastViewAt} from '@orlu/types/users';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getMyChannelMemberships, getAllDmChannels} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId, getUserStatuses} from 'mattermost-redux/selectors/entities/users';
-import {getDirectChannelName} from 'mattermost-redux/utils/channel_utils';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getMyChannelMemberships, getAllDmChannels} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId, getUserStatuses} from '@orlu/redux/selectors/entities/users';
+import {getDirectChannelName} from '@orlu/redux/utils/channel_utils';
 
 export function makeAddLastViewAtToProfiles(): (state: GlobalState, profiles: UserProfile[]) => UserProfileWithLastViewAt[] {
     return createSelector(

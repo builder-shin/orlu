@@ -4,11 +4,11 @@
 import React, {type JSX} from 'react';
 import {defineMessage, FormattedMessage} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {MfaSecret} from '@mattermost/types/mfa';
-import type {UserProfile} from '@mattermost/types/users';
+import {Button} from '@orlu/shared/components/button';
+import type {MfaSecret} from '@orlu/types/mfa';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import LocalizedPlaceholderInput from 'components/localized_placeholder_input';
 

@@ -4,9 +4,9 @@
 import React from 'react';
 import type {Store} from 'redux';
 
-import {ThreadTypes} from 'mattermost-redux/action_types';
-import {getThreadsForCurrentTeam} from 'mattermost-redux/actions/threads';
-import {getCurrentChannelId} from 'mattermost-redux/selectors/entities/common';
+import {ThreadTypes} from '@orlu/redux/action_types';
+import {getThreadsForCurrentTeam} from '@orlu/redux/actions/threads';
+import {getCurrentChannelId} from '@orlu/redux/selectors/entities/common';
 
 import {getIsRhsOpen} from 'selectors/rhs';
 
@@ -19,8 +19,8 @@ import {LhsPage} from 'types/store/lhs';
 import GlobalThreads from './global_threads';
 
 // Only the network-backed thunks are stubbed; the RHS suppression logic under test is real.
-jest.mock('mattermost-redux/actions/threads', () => ({
-    ...jest.requireActual('mattermost-redux/actions/threads'),
+jest.mock('@orlu/redux/actions/threads', () => ({
+    ...jest.requireActual('@orlu/redux/actions/threads'),
     getThreadCounts: jest.fn(() => ({type: 'MOCK_GET_THREAD_COUNTS'})),
     getThreadsForCurrentTeam: jest.fn(() => ({type: 'MOCK_GET_THREADS_FOR_CURRENT_TEAM'})),
 }));

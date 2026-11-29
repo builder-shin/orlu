@@ -5,10 +5,10 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {removeUsersFromGroup} from 'mattermost-redux/actions/groups';
-import {Permissions} from 'mattermost-redux/constants';
-import {getGroup as getGroupById} from 'mattermost-redux/selectors/entities/groups';
-import {haveIGroupPermission} from 'mattermost-redux/selectors/entities/roles';
+import {removeUsersFromGroup} from '@orlu/redux/actions/groups';
+import {Permissions} from '@orlu/redux/constants';
+import {getGroup as getGroupById} from '@orlu/redux/selectors/entities/groups';
+import {haveIGroupPermission} from '@orlu/redux/selectors/entities/roles';
 
 import type {GlobalState} from 'types/store';
 

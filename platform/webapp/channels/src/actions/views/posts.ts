@@ -1,18 +1,18 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Post, PostMetadata} from '@mattermost/types/posts';
+import type {Channel} from '@orlu/types/channels';
+import type {Post, PostMetadata} from '@orlu/types/posts';
 
-import {logError} from 'mattermost-redux/actions/errors';
-import * as PostActions from 'mattermost-redux/actions/posts';
-import {Permissions} from 'mattermost-redux/constants';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getAssociatedGroupsForReferenceByMention} from 'mattermost-redux/selectors/entities/groups';
-import {isCustomGroupsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {haveIChannelPermission, haveICurrentChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {logError} from '@orlu/redux/actions/errors';
+import * as PostActions from '@orlu/redux/actions/posts';
+import {Permissions} from '@orlu/redux/constants';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
+import {getAssociatedGroupsForReferenceByMention} from '@orlu/redux/selectors/entities/groups';
+import {isCustomGroupsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {haveIChannelPermission, haveICurrentChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {getPermalinkURL} from 'selectors/urls';
 

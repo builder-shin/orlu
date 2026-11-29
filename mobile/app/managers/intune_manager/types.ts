@@ -5,7 +5,7 @@
  * Re-exports Intune types and enums with fallback stubs when disabled.
  * This allows other files to import Intune types without conditional logic.
  *
- * IMPORTANT: This file duplicates types from @mattermost/intune library.
+ * IMPORTANT: This file duplicates types from @orlu/intune library.
  * When updating Intune library types, update these types to match.
  */
 
@@ -17,7 +17,7 @@ let IntuneConditionalLaunchBlockedReasonsExport: Record<string, string> | null =
 
 if (Platform.OS === 'ios') {
     try {
-        const errors = require('@mattermost/intune/src/errors');
+        const errors = require('@orlu/intune/src/errors');
         IntuneAuthRequiredReasonsExport = errors.IntuneAuthRequiredReasons;
         IntuneConditionalLaunchBlockedReasonsExport = errors.IntuneConditionalLaunchBlockedReasons;
     } catch {
@@ -39,7 +39,7 @@ export const IntuneAuthRequiredReasons = IntuneAuthRequiredReasonsExport ?? {
 };
 
 // ============================================================================
-// Type definitions - must match @mattermost/intune library types exactly
+// Type definitions - must match @orlu/intune library types exactly
 // ============================================================================
 
 export type IntuneMAMSaveLocation = {

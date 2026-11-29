@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {WebSocketTypes} from 'mattermost-redux/action_types';
-import typingReducer from 'mattermost-redux/reducers/entities/typing';
+import {WebSocketTypes} from '@orlu/redux/action_types';
+import typingReducer from '@orlu/redux/reducers/entities/typing';
 
 import TestHelper from '../../../test/test_helper';
 

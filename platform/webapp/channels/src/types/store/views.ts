@@ -1,11 +1,11 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
-import type {CursorPaginationDirection, ReportDuration} from '@mattermost/types/reports';
-import type {Team} from '@mattermost/types/teams';
-import type {UserThread} from '@mattermost/types/threads';
-import type {RelationOneToOne} from '@mattermost/types/utilities';
+import type {Channel} from '@orlu/types/channels';
+import type {CursorPaginationDirection, ReportDuration} from '@orlu/types/reports';
+import type {Team} from '@orlu/types/teams';
+import type {UserThread} from '@orlu/types/threads';
+import type {RelationOneToOne} from '@orlu/types/utilities';
 
 import type {I18nState} from './i18n';
 import type {LhsViewState} from './lhs';

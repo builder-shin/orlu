@@ -9,13 +9,13 @@ import React, {
 import {useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {GenericModal} from '@mattermost/components';
-import type {Channel} from '@mattermost/types/channels';
+import {GenericModal} from '@orlu/components';
+import type {Channel} from '@orlu/types/channels';
 
-import Permissions from 'mattermost-redux/constants/permissions';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig, getLicense, isChannelPermissionPoliciesEnabled} from 'mattermost-redux/selectors/entities/general';
-import {haveIChannelPermission, haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
+import Permissions from '@orlu/redux/constants/permissions';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getConfig, getLicense, isChannelPermissionPoliciesEnabled} from '@orlu/redux/selectors/entities/general';
+import {haveIChannelPermission, haveISystemPermission} from '@orlu/redux/selectors/entities/roles';
 
 import {isChannelAccessControlEnabled} from 'selectors/general';
 

@@ -3,16 +3,16 @@
 
 import nock from 'nock';
 
-import {CollapsedThreads} from '@mattermost/types/config';
-import type {IncomingWebhook, OutgoingWebhook} from '@mattermost/types/integrations';
-import type {TeamMembership} from '@mattermost/types/teams';
+import {CollapsedThreads} from '@orlu/types/config';
+import type {IncomingWebhook, OutgoingWebhook} from '@orlu/types/integrations';
+import type {TeamMembership} from '@orlu/types/teams';
 
-import {ChannelTypes, UserTypes} from 'mattermost-redux/action_types';
-import * as Actions from 'mattermost-redux/actions/channels';
-import {createIncomingHook, createOutgoingHook} from 'mattermost-redux/actions/integrations';
-import {getProfilesByIds, loadMe} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {ChannelTypes, UserTypes} from '@orlu/redux/action_types';
+import * as Actions from '@orlu/redux/actions/channels';
+import {createIncomingHook, createOutgoingHook} from '@orlu/redux/actions/integrations';
+import {getProfilesByIds, loadMe} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

@@ -15,8 +15,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/imgutils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/fileutils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/imgutils"
 
 	"github.com/stretchr/testify/require"
 )

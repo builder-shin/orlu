@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import {renderWithContext, screen, userEvent, waitFor, within} from 'tests/react_testing_utils';
 

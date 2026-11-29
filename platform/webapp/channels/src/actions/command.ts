@@ -1,16 +1,16 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import * as UserAgent from '@mattermost/shared/utils/user_agent';
-import type {CommandArgs, CommandResponse} from '@mattermost/types/integrations';
+import * as UserAgent from '@orlu/shared/utils/user_agent';
+import type {CommandArgs, CommandResponse} from '@orlu/types/integrations';
 
-import {IntegrationTypes} from 'mattermost-redux/action_types';
-import {unfavoriteChannel} from 'mattermost-redux/actions/channels';
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {Client4} from 'mattermost-redux/client';
-import {getCurrentChannel, getRedirectChannelNameForTeam, isFavoriteChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentRelativeTeamUrl, getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {IntegrationTypes} from '@orlu/redux/action_types';
+import {unfavoriteChannel} from '@orlu/redux/actions/channels';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {Client4} from '@orlu/redux/client';
+import {getCurrentChannel, getRedirectChannelNameForTeam, isFavoriteChannel} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentRelativeTeamUrl, getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import * as GlobalActions from 'actions/global_actions';
 import * as PostActions from 'actions/post_actions';

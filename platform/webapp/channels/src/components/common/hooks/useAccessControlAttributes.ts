@@ -4,10 +4,10 @@
 import {useState, useEffect, useCallback} from 'react';
 import {useDispatch} from 'react-redux';
 
-import type {AccessControlAttribute} from '@mattermost/types/access_control';
+import type {AccessControlAttribute} from '@orlu/types/access_control';
 
-import {getChannelAccessControlAttributes} from 'mattermost-redux/actions/channels';
-import {getTeamAccessControlAttributes} from 'mattermost-redux/actions/teams';
+import {getChannelAccessControlAttributes} from '@orlu/redux/actions/channels';
+import {getTeamAccessControlAttributes} from '@orlu/redux/actions/teams';
 
 // Define supported entity types
 export enum EntityType {

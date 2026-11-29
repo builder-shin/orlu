@@ -7,7 +7,7 @@ import {
     setupWebhookTestServer,
     test,
     testConfig,
-} from '@mattermost/playwright-lib';
+} from '@orlu/playwright-lib';
 
 test.describe('Interactive mm_blocks (ephemeral post)', () => {
     test(

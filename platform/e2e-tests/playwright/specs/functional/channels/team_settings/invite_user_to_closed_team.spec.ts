@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {ChannelsPage, expect, test} from '@mattermost/playwright-lib';
+import {ChannelsPage, expect, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify that a user with a valid email domain can be invited to a closed team,

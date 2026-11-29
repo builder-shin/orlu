@@ -8,13 +8,13 @@ import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 import {useParams} from 'react-router-dom';
 
-import type {ClientError} from '@mattermost/client';
-import {ChevronLeftIcon} from '@mattermost/compass-icons/components';
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {FieldVisibility, PropertyField, PropertyFieldOption, PropertyPermissionLevel} from '@mattermost/types/properties';
-import {supportsHierarchy, supportsOptions} from '@mattermost/types/properties';
-import type {PropertyFieldOwner} from '@mattermost/types/properties_user';
+import type {ClientError} from '@orlu/client';
+import {ChevronLeftIcon} from '@orlu/compass-icons/components';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {FieldVisibility, PropertyField, PropertyFieldOption, PropertyPermissionLevel} from '@orlu/types/properties';
+import {supportsHierarchy, supportsOptions} from '@orlu/types/properties';
+import type {PropertyFieldOwner} from '@orlu/types/properties_user';
 
 import {setNavigationBlocked} from 'actions/admin_actions';
 

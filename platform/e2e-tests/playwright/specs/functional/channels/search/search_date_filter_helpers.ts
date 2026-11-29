@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, type ChannelsPage, type PlaywrightExtended} from '@mattermost/playwright-lib';
+import {expect, type ChannelsPage, type PlaywrightExtended} from '@orlu/playwright-lib';
 
 const FIRST_DATE_EARLY = Date.UTC(2018, 5, 5, 9, 30);
 const FIRST_DATE_LATER = Date.UTC(2018, 5, 5, 9, 45);

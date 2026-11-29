@@ -4,7 +4,7 @@
 import {createMemoryHistory} from 'history';
 import React from 'react';
 
-import type {HealthFinding} from '@mattermost/types/health';
+import type {HealthFinding} from '@orlu/types/health';
 
 import {renderWithContext, screen, userEvent, within} from 'tests/react_testing_utils';
 import {getHistory} from 'utils/browser_history';

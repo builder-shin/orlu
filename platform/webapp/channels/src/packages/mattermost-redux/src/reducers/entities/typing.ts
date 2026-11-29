@@ -3,9 +3,9 @@
 
 import type {AnyAction} from 'redux';
 
-import type {Typing} from '@mattermost/types/typing';
+import type {Typing} from '@orlu/types/typing';
 
-import {WebSocketTypes} from 'mattermost-redux/action_types';
+import {WebSocketTypes} from '@orlu/redux/action_types';
 
 export default function typing(state: Typing = {}, action: AnyAction): Typing {
     const {

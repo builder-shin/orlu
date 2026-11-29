@@ -13,7 +13,7 @@
  * channel, so tests use `adminClient.addToChannel()` to produce them.
  */
 
-import {ChannelsPage, expect, test} from '@mattermost/playwright-lib';
+import {ChannelsPage, expect, test} from '@orlu/playwright-lib';
 
 test.describe('Channel Settings Modal - Join/Leave System Messages', () => {
     /**

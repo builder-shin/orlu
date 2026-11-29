@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {logError, LogErrorBarMode} from 'mattermost-redux/actions/errors';
+import {logError, LogErrorBarMode} from '@orlu/redux/actions/errors';
 
 import store from 'stores/redux_store';
 

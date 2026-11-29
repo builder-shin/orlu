@@ -3,19 +3,19 @@
 
 import {defineMessage} from 'react-intl';
 
-import type {Channel, ChannelMembership} from '@mattermost/types/channels';
-import type {TeamMemberWithError, TeamInviteWithError, MemberInviteProfile} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
-import type {RelationOneToOne} from '@mattermost/types/utilities';
+import type {Channel, ChannelMembership} from '@orlu/types/channels';
+import type {TeamMemberWithError, TeamInviteWithError, MemberInviteProfile} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
+import type {RelationOneToOne} from '@orlu/types/utilities';
 
-import {joinChannel} from 'mattermost-redux/actions/channels';
-import * as TeamActions from 'mattermost-redux/actions/teams';
-import {Permissions} from 'mattermost-redux/constants';
-import {getChannelMembersInChannels} from 'mattermost-redux/selectors/entities/channels';
-import {haveITeamPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getTeamMember} from 'mattermost-redux/selectors/entities/teams';
-import {isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
-import {isGuest} from 'mattermost-redux/utils/user_utils';
+import {joinChannel} from '@orlu/redux/actions/channels';
+import * as TeamActions from '@orlu/redux/actions/teams';
+import {Permissions} from '@orlu/redux/constants';
+import {getChannelMembersInChannels} from '@orlu/redux/selectors/entities/channels';
+import {haveITeamPermission} from '@orlu/redux/selectors/entities/roles';
+import {getTeamMember} from '@orlu/redux/selectors/entities/teams';
+import {isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
+import {isGuest} from '@orlu/redux/utils/user_utils';
 
 import {addUsersToTeam} from 'actions/team_actions';
 

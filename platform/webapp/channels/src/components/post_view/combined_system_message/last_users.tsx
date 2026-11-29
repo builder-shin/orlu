@@ -5,8 +5,8 @@ import React, {type JSX} from 'react';
 import {defineMessages, injectIntl} from 'react-intl';
 import type {IntlShape, MessageDescriptor} from 'react-intl';
 
-import {Posts} from 'mattermost-redux/constants';
-import {secureGetFromRecord} from 'mattermost-redux/utils/post_utils';
+import {Posts} from '@orlu/redux/constants';
+import {secureGetFromRecord} from '@orlu/redux/utils/post_utils';
 
 import Markdown from 'components/markdown';
 

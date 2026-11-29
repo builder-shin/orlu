@@ -5,16 +5,16 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {Channel, ChannelMembership} from '@mattermost/types/channels';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel, ChannelMembership} from '@orlu/types/channels';
+import type {UserProfile} from '@orlu/types/users';
 
-import {getChannelStats, getChannelMembers} from 'mattermost-redux/actions/channels';
-import {searchProfiles} from 'mattermost-redux/actions/users';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getMembersInCurrentChannel, getCurrentChannelStats, getCurrentChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getMembersInCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
-import {searchProfilesInCurrentChannel, getProfilesInCurrentChannel} from 'mattermost-redux/selectors/entities/users';
-import {sortByUsername} from 'mattermost-redux/utils/user_utils';
+import {getChannelStats, getChannelMembers} from '@orlu/redux/actions/channels';
+import {searchProfiles} from '@orlu/redux/actions/users';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getMembersInCurrentChannel, getCurrentChannelStats, getCurrentChannel} from '@orlu/redux/selectors/entities/channels';
+import {getMembersInCurrentTeam} from '@orlu/redux/selectors/entities/teams';
+import {searchProfilesInCurrentChannel, getProfilesInCurrentChannel} from '@orlu/redux/selectors/entities/users';
+import {sortByUsername} from '@orlu/redux/utils/user_utils';
 
 import {loadStatusesForProfilesList} from 'actions/status_actions';
 import {

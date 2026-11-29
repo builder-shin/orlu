@@ -5,20 +5,20 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {Channel, ChannelBanner} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
+import type {Channel, ChannelBanner} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
 
-import {PropertyTypes} from 'mattermost-redux/action_types';
-import {patchChannel} from 'mattermost-redux/actions/channels';
-import {resetReloadPostsInChannel} from 'mattermost-redux/actions/posts';
-import {fetchChannelRemotes} from 'mattermost-redux/actions/shared_channels';
-import {Client4} from 'mattermost-redux/client';
-import {Permissions} from 'mattermost-redux/constants';
-import {ACCESS_CONTROL_PROPERTY_GROUP} from 'mattermost-redux/constants/properties';
-import {isChannelAutotranslated as isChannelAutotranslatedSelector} from 'mattermost-redux/selectors/entities/channels';
-import {getChannelBannerFields} from 'mattermost-redux/selectors/entities/properties';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getRemotesForChannel} from 'mattermost-redux/selectors/entities/shared_channels';
+import {PropertyTypes} from '@orlu/redux/action_types';
+import {patchChannel} from '@orlu/redux/actions/channels';
+import {resetReloadPostsInChannel} from '@orlu/redux/actions/posts';
+import {fetchChannelRemotes} from '@orlu/redux/actions/shared_channels';
+import {Client4} from '@orlu/redux/client';
+import {Permissions} from '@orlu/redux/constants';
+import {ACCESS_CONTROL_PROPERTY_GROUP} from '@orlu/redux/constants/properties';
+import {isChannelAutotranslated as isChannelAutotranslatedSelector} from '@orlu/redux/selectors/entities/channels';
+import {getChannelBannerFields} from '@orlu/redux/selectors/entities/properties';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {getRemotesForChannel} from '@orlu/redux/selectors/entities/shared_channels';
 
 import {ColorSwatch, LevelOptionLabel} from 'components/admin_console/classification_markings/classification_markings_styled';
 import {CLASSIFICATIONS_CHANNEL_FIELD_NAME, CLASSIFICATIONS_CHANNEL_OBJECT_TYPE} from 'components/admin_console/classification_markings/utils';

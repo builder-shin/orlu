@@ -5,16 +5,16 @@ import groupBy from 'lodash/groupBy';
 import isEmpty from 'lodash/isEmpty';
 import {useMemo} from 'react';
 
-import type {ClientError} from '@mattermost/client';
-import type {PropertyField, PropertyFieldOption} from '@mattermost/types/properties';
-import {supportsOptions} from '@mattermost/types/properties';
-import type {BoardsPropertyField, BoardsPropertyFieldPatch} from '@mattermost/types/properties_board';
-import {BOARDS_PROPERTY_GROUP_NAME, BOARDS_PROPERTY_OBJECT_TYPE, BOARDS_PROPERTY_TARGET_TYPE} from '@mattermost/types/properties_board';
-import {collectionAddItem, collectionFromArray, collectionRemoveItem, collectionReplaceItem, collectionToArray} from '@mattermost/types/utilities';
-import type {IDMappedCollection, IDMappedObjects} from '@mattermost/types/utilities';
+import type {ClientError} from '@orlu/client';
+import type {PropertyField, PropertyFieldOption} from '@orlu/types/properties';
+import {supportsOptions} from '@orlu/types/properties';
+import type {BoardsPropertyField, BoardsPropertyFieldPatch} from '@orlu/types/properties_board';
+import {BOARDS_PROPERTY_GROUP_NAME, BOARDS_PROPERTY_OBJECT_TYPE, BOARDS_PROPERTY_TARGET_TYPE} from '@orlu/types/properties_board';
+import {collectionAddItem, collectionFromArray, collectionRemoveItem, collectionReplaceItem, collectionToArray} from '@orlu/types/utilities';
+import type {IDMappedCollection, IDMappedObjects} from '@orlu/types/utilities';
 
-import {Client4} from 'mattermost-redux/client';
-import {insertWithoutDuplicates} from 'mattermost-redux/utils/array_utils';
+import {Client4} from '@orlu/redux/client';
+import {insertWithoutDuplicates} from '@orlu/redux/utils/array_utils';
 
 import {generateId} from 'utils/utils';
 

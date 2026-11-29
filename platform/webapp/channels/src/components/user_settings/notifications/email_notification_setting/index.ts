@@ -5,13 +5,13 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {Preferences} from 'mattermost-redux/constants';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/common';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {get as getPreference} from 'mattermost-redux/selectors/entities/preferences';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {Preferences} from '@orlu/redux/constants';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/common';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {get as getPreference} from '@orlu/redux/selectors/entities/preferences';
 
 import EmailNotificationSetting from './email_notification_setting';
 

@@ -1,0 +1,41 @@
+{
+  "name": "@orlu/commonmark",
+  "description": "the Mattermost fork of a strongly specified, highly compatible variant of Markdown",
+  "version": "0.31.2-0",
+  "homepage": "https://commonmark.org",
+  "keywords": [
+    "markdown",
+    "commonmark",
+    "md",
+    "stmd"
+  ],
+  "repository": "mattermost/commonmark.js",
+  "author": "John MacFarlane",
+  "bugs": {
+    "url": "https://github.com/mattermost/commonmark.js/issues"
+  },
+  "license": "BSD-2-Clause",
+  "type": "commonjs",
+  "main": "./dist/commonmark.js",
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/commonmark.js",
+      "default": "./lib/index.js"
+    }
+  },
+  "bin": {
+    "commonmark": "./bin/commonmark"
+  },
+  "dependencies": {
+    "entities": "~3.0.1",
+    "mdurl": "~1.0.1",
+    "minimist": "~1.2.8",
+    "string.prototype.repeat": "^1.0.0",
+    "xregexp": "5.1.0"
+  },
+  "engines": {
+    "node": "*"
+  }
+}

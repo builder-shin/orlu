@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {AccessControlPolicy} from '@mattermost/types/access_control';
-import type {ChannelWithTeamData} from '@mattermost/types/channels';
+import type {AccessControlPolicy} from '@orlu/types/access_control';
+import type {ChannelWithTeamData} from '@orlu/types/channels';
 
 import {useChannelAccessControlActions} from 'hooks/useChannelAccessControlActions';
 import {renderWithContext, screen, waitFor, userEvent} from 'tests/react_testing_utils';

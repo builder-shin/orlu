@@ -17,8 +17,8 @@ import {PUSH_PROXY_STATUS_VERIFIED} from '@constants/push_proxy';
 import DatabaseManager from '@database/manager';
 import {prepareCommonSystemValues} from '@queries/servers/system';
 
-import type {APIClientInterface} from '@mattermost/react-native-network-client';
 import type {Model, Query, Relation} from '@nozbe/watermelondb';
+import type {APIClientInterface} from '@orlu/react-native-network-client';
 import type CategoryModel from '@typings/database/models/servers/category';
 import type CategoryChannelModel from '@typings/database/models/servers/category_channel';
 import type ChannelModel from '@typings/database/models/servers/channel';

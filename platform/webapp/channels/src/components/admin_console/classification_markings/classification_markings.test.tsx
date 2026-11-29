@@ -3,11 +3,11 @@
 
 import React from 'react';
 
-import {ClientError} from '@mattermost/client';
-import type {PropertyField, PropertyFieldOption, PropertyValue} from '@mattermost/types/properties';
+import {ClientError} from '@orlu/client';
+import type {PropertyField, PropertyFieldOption, PropertyValue} from '@orlu/types/properties';
 
-import {Client4} from 'mattermost-redux/client';
-import {ACCESS_CONTROL_PROPERTY_GROUP, DISPLAY_BANNER_BOTTOM, DISPLAY_BANNER_TOP} from 'mattermost-redux/constants/properties';
+import {Client4} from '@orlu/redux/client';
+import {ACCESS_CONTROL_PROPERTY_GROUP, DISPLAY_BANNER_BOTTOM, DISPLAY_BANNER_TOP} from '@orlu/redux/constants/properties';
 
 import {act, renderWithContext, screen, userEvent, waitFor, within} from 'tests/react_testing_utils';
 
@@ -40,7 +40,7 @@ import {PRESET_CUSTOM, presets} from './utils/presets';
 const MOCK_USER_ID = 'current_user_id_12345678';
 const BASE_STATE = {entities: {users: {currentUserId: MOCK_USER_ID}}};
 
-jest.mock('mattermost-redux/client');
+jest.mock('@orlu/redux/client');
 
 const mockHistoryPush = jest.fn();
 jest.mock('utils/browser_history', () => ({

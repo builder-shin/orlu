@@ -11,10 +11,10 @@ import {
     ChevronLeftIcon,
     CloseIcon,
     PlusIcon,
-} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
-import {getTheme} from 'mattermost-redux/selectors/entities/preferences';
+import {getTheme} from '@orlu/redux/selectors/entities/preferences';
 
 import CompassDesignProvider from 'components/compass_design_provider';
 import * as Menu from 'components/menu';

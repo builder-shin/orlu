@@ -4,7 +4,7 @@
 import * as ClientConstants from './constants';
 import ClientTracking from './tracking';
 
-import type {APIClientInterface} from '@mattermost/react-native-network-client';
+import type {APIClientInterface} from '@orlu/react-native-network-client';
 
 export default class ClientBase extends ClientTracking {
     constructor(apiClient: APIClientInterface, serverUrl: string, bearerToken?: string, csrfToken?: string, preauthSecret?: string) {

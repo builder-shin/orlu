@@ -14,21 +14,21 @@ import (
 	"sync/atomic"
 	"time"
 
-	sqlUtils "github.com/mattermost/mattermost/server/public/utils/sql"
+	sqlUtils "github.com/builder-shin/orlu/platform/server/public/utils/sql"
 
-	sq "github.com/mattermost/squirrel"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 
+	"github.com/builder-shin/orlu/platform/server/third_party/morph/models"
 	_ "github.com/golang-migrate/migrate/v4/source/file"
 	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
-	"github.com/mattermost/morph/models"
 	"github.com/pkg/errors"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/db"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/channels/db"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 type migrationDirection string

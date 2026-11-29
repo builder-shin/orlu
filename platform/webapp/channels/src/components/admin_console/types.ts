@@ -10,9 +10,9 @@ import type {
     IntlShape,
 } from 'react-intl';
 
-import type {CloudState, Product} from '@mattermost/types/cloud';
-import type {AdminConfig, ClientLicense} from '@mattermost/types/config';
-import type {JobType} from '@mattermost/types/jobs';
+import type {CloudState, Product} from '@orlu/types/cloud';
+import type {AdminConfig, ClientLicense} from '@orlu/types/config';
+import type {JobType} from '@orlu/types/jobs';
 
 import type Constants from 'utils/constants';
 

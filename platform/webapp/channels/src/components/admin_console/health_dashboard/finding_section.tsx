@@ -5,9 +5,9 @@ import React, {useId} from 'react';
 import {defineMessage, FormattedMessage} from 'react-intl';
 import type {MessageDescriptor} from 'react-intl';
 
-import type {HealthFinding} from '@mattermost/types/health';
+import type {HealthFinding} from '@orlu/types/health';
 
-import type {HealthFindingSection} from 'mattermost-redux/utils/health_utils';
+import type {HealthFindingSection} from '@orlu/redux/utils/health_utils';
 
 import FindingRow from './finding_row';
 import {severityMessages, stateMessages, ToneIcon} from './severity';

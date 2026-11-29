@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
 
-import {Preferences} from 'mattermost-redux/constants';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {Preferences} from '@orlu/redux/constants';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import mergeObjects from 'packages/mattermost-redux/test/merge_objects';
 import {TestHelper} from 'utils/test_helper';

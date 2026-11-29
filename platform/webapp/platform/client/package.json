@@ -1,5 +1,5 @@
 {
-  "name": "@mattermost/client",
+  "name": "@orlu/client",
   "version": "12.1.0",
   "description": "JavaScript/TypeScript client for Mattermost",
   "keywords": [
@@ -27,7 +27,7 @@
     "typescript": "^5.0.0"
   },
   "peerDependencies": {
-    "@mattermost/types": "12.1.0",
+    "@orlu/types": "12.1.0",
     "typescript": "^4.3.0 || ^5.0.0"
   },
   "peerDependenciesMeta": {

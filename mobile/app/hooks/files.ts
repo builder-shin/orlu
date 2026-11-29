@@ -19,7 +19,7 @@ import {getImageSize} from '@utils/gallery';
 import {logDebug} from '@utils/log';
 import {previewPdf} from '@utils/navigation';
 
-import type {ClientResponse, ProgressPromise} from '@mattermost/react-native-network-client';
+import type {ClientResponse, ProgressPromise} from '@orlu/react-native-network-client';
 import type ChannelBookmarkModel from '@typings/database/models/servers/channel_bookmark';
 
 const getFileInfo = async (serverUrl: string, bookmarks: ChannelBookmarkModel[], cb: (files: FileInfo[]) => void) => {

@@ -2,8 +2,8 @@
 // See LICENSE.txt for license information.
 
 import {test} from '@playwright/test';
-import type {Client4} from '@mattermost/client';
-import type {AdminConfig} from '@mattermost/types/config';
+import type {Client4} from '@orlu/client';
+import type {AdminConfig} from '@orlu/types/config';
 
 import {
     KEYCLOAK_ADMIN_PASSWORD,

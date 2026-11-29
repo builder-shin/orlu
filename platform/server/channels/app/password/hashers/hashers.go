@@ -44,8 +44,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/phcparser"
+	"github.com/builder-shin/orlu/platform/server/channels/app/password/phcparser"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // PasswordHasher is a password hasher compliant with the PHC string format:

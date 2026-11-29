@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Post, PostOrderBlock} from '@mattermost/types/posts';
+import type {Post, PostOrderBlock} from '@orlu/types/posts';
 
 import {
     ChannelTypes,
@@ -10,10 +10,10 @@ import {
     ThreadTypes,
     CloudTypes,
     LimitsTypes,
-} from 'mattermost-redux/action_types';
-import {Posts} from 'mattermost-redux/constants';
-import * as reducers from 'mattermost-redux/reducers/entities/posts';
-import deepFreeze from 'mattermost-redux/utils/deep_freeze';
+} from '@orlu/redux/action_types';
+import {Posts} from '@orlu/redux/constants';
+import * as reducers from '@orlu/redux/reducers/entities/posts';
+import deepFreeze from '@orlu/redux/utils/deep_freeze';
 
 import {TestHelper} from 'utils/test_helper';
 

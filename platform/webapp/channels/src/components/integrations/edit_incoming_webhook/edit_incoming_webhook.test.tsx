@@ -3,11 +3,11 @@
 
 import React from 'react';
 
-import type {ChannelType} from '@mattermost/types/channels';
-import type {IncomingWebhook} from '@mattermost/types/integrations';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {ChannelType} from '@orlu/types/channels';
+import type {IncomingWebhook} from '@orlu/types/integrations';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import EditIncomingWebhook from 'components/integrations/edit_incoming_webhook/edit_incoming_webhook';
 

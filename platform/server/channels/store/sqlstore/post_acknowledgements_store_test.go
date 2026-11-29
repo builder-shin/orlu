@@ -6,7 +6,7 @@ package sqlstore
 import (
 	"testing"
 
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
+	"github.com/builder-shin/orlu/platform/server/channels/store/storetest"
 )
 
 func TestPostAcknowledgementsStore(t *testing.T) {

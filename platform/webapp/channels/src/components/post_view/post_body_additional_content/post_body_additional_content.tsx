@@ -5,10 +5,10 @@ import React, {type JSX} from 'react';
 import {injectIntl} from 'react-intl';
 import type {WrappedComponentProps} from 'react-intl';
 
-import {isMessageAttachmentArray} from '@mattermost/types/message_attachments';
-import type {Post, PostEmbed} from '@mattermost/types/posts';
+import {isMessageAttachmentArray} from '@orlu/types/message_attachments';
+import type {Post, PostEmbed} from '@orlu/types/posts';
 
-import {getEmbedFromMetadata} from 'mattermost-redux/utils/post_utils';
+import {getEmbedFromMetadata} from '@orlu/redux/utils/post_utils';
 
 import {hasInteractiveMessageProps} from 'components/block_renderer/translation';
 import MessageAttachmentList from 'components/post_view/message_attachments/message_attachment_list';

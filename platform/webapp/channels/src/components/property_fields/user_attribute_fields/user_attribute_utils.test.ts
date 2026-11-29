@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {FieldType} from '@mattermost/types/properties';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {FieldType} from '@orlu/types/properties';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import {
     canEditUserAttribute,

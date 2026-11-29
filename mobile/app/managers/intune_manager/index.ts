@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import Emm from '@mattermost/react-native-emm';
+import Emm from '@orlu/react-native-emm';
 import {Platform, type EventSubscription} from 'react-native';
 
 import {getCurrentUserLocale} from '@actions/local/user';
@@ -30,7 +30,7 @@ import type {
 let Intune: IntuneSpec | null = null;
 if (Platform.OS === 'ios') {
     try {
-        Intune = require('@mattermost/intune').default;
+        Intune = require('@orlu/intune').default;
     } catch {
         // Intune library not available
         logDebug('Intune library not available - MAM features disabled');

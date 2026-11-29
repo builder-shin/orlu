@@ -6,7 +6,7 @@ package einterfaces
 import (
 	"mime/multipart"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 type CloudInterface interface {

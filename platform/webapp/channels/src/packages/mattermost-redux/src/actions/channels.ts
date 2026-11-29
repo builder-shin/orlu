@@ -4,7 +4,7 @@
 import type {AnyAction} from 'redux';
 import {batchActions} from 'redux-batched-actions';
 
-import type {AccessControlAttributes} from '@mattermost/types/access_control';
+import type {AccessControlAttributes} from '@orlu/types/access_control';
 import type {
     Channel,
     ChannelJoinRequest,
@@ -20,25 +20,25 @@ import type {
     ChannelStats,
     ChannelWithTeamData,
     GetChannelJoinRequestsOptions,
-} from '@mattermost/types/channels';
-import type {OptsSignalExt} from '@mattermost/types/client4';
-import type {ServerError} from '@mattermost/types/errors';
-import type {PreferenceType} from '@mattermost/types/preferences';
+} from '@orlu/types/channels';
+import type {OptsSignalExt} from '@orlu/types/client4';
+import type {ServerError} from '@orlu/types/errors';
+import type {PreferenceType} from '@orlu/types/preferences';
 
-import {ChannelTypes, PreferenceTypes, UserTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
-import {MarkUnread} from 'mattermost-redux/constants/channels';
-import {getCategoryInTeamByType} from 'mattermost-redux/selectors/entities/channel_categories';
+import {ChannelTypes, PreferenceTypes, UserTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
+import {MarkUnread} from '@orlu/redux/constants/channels';
+import {getCategoryInTeamByType} from '@orlu/redux/selectors/entities/channel_categories';
 import {
     getChannel as getChannelSelector,
     getMyChannelMember as getMyChannelMemberSelector,
     hasAutotranslationBecomeEnabled,
     isManuallyUnread,
-} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import type {GetStateFunc, ActionFunc, ActionFuncAsync} from 'mattermost-redux/types/actions';
-import {DelayedDataLoader} from 'mattermost-redux/utils/data_loader';
+} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import type {GetStateFunc, ActionFunc, ActionFuncAsync} from '@orlu/redux/types/actions';
+import {DelayedDataLoader} from '@orlu/redux/utils/data_loader';
 
 import {addChannelToInitialCategory, addChannelToCategory} from './channel_categories';
 import {logError} from './errors';

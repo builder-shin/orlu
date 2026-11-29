@@ -10,10 +10,10 @@ import {
     CheckCircleOutlineIcon,
     HelpCircleOutlineIcon,
     InformationOutlineIcon,
-} from '@mattermost/compass-icons/components';
-import type {HealthFindingSeverity} from '@mattermost/types/health';
+} from '@orlu/compass-icons/components';
+import type {HealthFindingSeverity} from '@orlu/types/health';
 
-import type {HealthFindingSection} from 'mattermost-redux/utils/health_utils';
+import type {HealthFindingSection} from '@orlu/redux/utils/health_utils';
 
 export const severityMessages = defineMessages<HealthFindingSeverity>({
     critical: {id: 'admin.health_dashboard.severity.critical', defaultMessage: 'Critical'},

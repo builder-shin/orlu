@@ -4,8 +4,8 @@
 import {useMemo} from 'react';
 import {useSelector} from 'react-redux';
 
-import {getConfig as getAdminConfig} from 'mattermost-redux/selectors/entities/admin';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+import {getConfig as getAdminConfig} from '@orlu/redux/selectors/entities/admin';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 import type {GlobalState} from 'types/store';
 

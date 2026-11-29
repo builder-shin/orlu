@@ -3,7 +3,7 @@
 
 import EventEmitter from 'events';
 
-import type {PopoutViewProps} from '@mattermost/desktop-api';
+import type {PopoutViewProps} from '@orlu/desktop-api';
 
 import {
     VIEW_CREATED,

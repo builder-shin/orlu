@@ -7,8 +7,8 @@ import StartTrialBtn from 'components/learn_more_trial_modal/start_trial_btn';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 
-jest.mock('mattermost-redux/actions/general', () => ({
-    ...jest.requireActual('mattermost-redux/actions/general'),
+jest.mock('@orlu/redux/actions/general', () => ({
+    ...jest.requireActual('@orlu/redux/actions/general'),
     getLicenseConfig: () => ({type: 'adsf'}),
 }));
 

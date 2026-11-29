@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {FileTypes, PostTypes} from 'mattermost-redux/action_types';
+import {FileTypes, PostTypes} from '@orlu/redux/action_types';
 import {
     files as filesReducer,
     filesFromSearch as filesFromSearchReducer,
     fileIdsByPostId as fileIdsByPostIdReducer,
-} from 'mattermost-redux/reducers/entities/files';
-import deepFreeze from 'mattermost-redux/utils/deep_freeze';
+} from '@orlu/redux/reducers/entities/files';
+import deepFreeze from '@orlu/redux/utils/deep_freeze';
 
 describe('reducers/entities/files', () => {
     describe('files', () => {

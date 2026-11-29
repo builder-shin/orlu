@@ -9,7 +9,7 @@
 
 // Group: @channels @channel
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
 import {getAdminAccount} from '@/support/env';
 

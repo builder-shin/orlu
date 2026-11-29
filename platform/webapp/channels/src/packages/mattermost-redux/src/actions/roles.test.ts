@@ -4,12 +4,12 @@
 import cloneDeep from 'lodash/cloneDeep';
 import nock from 'nock';
 
-import type {Role} from '@mattermost/types/roles';
-import type {GlobalState} from '@mattermost/types/store';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {Role} from '@orlu/types/roles';
+import type {GlobalState} from '@orlu/types/store';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import * as Actions from 'mattermost-redux/actions/roles';
-import {Client4} from 'mattermost-redux/client';
+import * as Actions from '@orlu/redux/actions/roles';
+import {Client4} from '@orlu/redux/client';
 
 import TestHelper from '../../test/test_helper';
 import configureStore from '../../test/test_store';

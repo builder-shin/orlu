@@ -4,7 +4,7 @@
 import React from 'react';
 import type {ReactNode} from 'react';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
+import {Radio} from '@orlu/compass-ui/components/radio';
 
 import Tag from 'components/widgets/tag/tag';
 

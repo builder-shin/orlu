@@ -6,15 +6,15 @@ import type {ChangeEvent, FormEvent, JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {Link} from 'react-router-dom';
 
-import {buttonClassNames} from '@mattermost/shared/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {Bot} from '@mattermost/types/bots';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import {buttonClassNames} from '@orlu/shared/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {Bot} from '@orlu/types/bots';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {General} from 'mattermost-redux/constants';
-import * as UserUtils from 'mattermost-redux/utils/user_utils';
+import {General} from '@orlu/redux/constants';
+import * as UserUtils from '@orlu/redux/utils/user_utils';
 
 import BackstageHeader from 'components/backstage/components/backstage_header';
 import type {ExpiryPreset} from 'components/common/token_expiry_picker/token_expiry';

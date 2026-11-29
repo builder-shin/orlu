@@ -4,13 +4,13 @@
 import type {AnyAction} from 'redux';
 import {batchActions} from 'redux-batched-actions';
 
-import type {GroupPatch, SyncablePatch, GroupCreateWithUserIds, CustomGroupPatch, GroupSearchParams, GetGroupsParams, GetGroupsForUserParams, Group, GroupMember} from '@mattermost/types/groups';
-import {SyncableType, GroupSource} from '@mattermost/types/groups';
+import type {GroupPatch, SyncablePatch, GroupCreateWithUserIds, CustomGroupPatch, GroupSearchParams, GetGroupsParams, GetGroupsForUserParams, Group, GroupMember} from '@orlu/types/groups';
+import {SyncableType, GroupSource} from '@orlu/types/groups';
 
-import {ChannelTypes, GroupTypes, UserTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import {General} from 'mattermost-redux/constants';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {ChannelTypes, GroupTypes, UserTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import {General} from '@orlu/redux/constants';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {logError} from './errors';
 import {bindClientFunc, forceLogoutIfNecessary} from './helpers';

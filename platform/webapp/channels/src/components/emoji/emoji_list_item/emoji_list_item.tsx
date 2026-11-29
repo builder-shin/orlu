@@ -3,10 +3,10 @@
 
 import React, {useCallback, useMemo} from 'react';
 
-import type {CustomEmoji} from '@mattermost/types/emojis';
+import type {CustomEmoji} from '@orlu/types/emojis';
 
-import {Client4} from 'mattermost-redux/client';
-import Permissions from 'mattermost-redux/constants/permissions';
+import {Client4} from '@orlu/redux/client';
+import Permissions from '@orlu/redux/constants/permissions';
 
 import AnyTeamPermissionGate from 'components/permissions_gates/any_team_permission_gate';
 

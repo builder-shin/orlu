@@ -1,5 +1,5 @@
 {
-  "name": "@mattermost/desktop-api",
+  "name": "@orlu/desktop-api",
   "version": "6.3.0-2",
   "description": "Shared types for the Desktop App API provided to the Web App",
   "keywords": [

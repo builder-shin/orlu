@@ -36,12 +36,12 @@
     "clean": "rm -rf dist node_modules package-lock.json *.tsbuildinfo logs results storage_state test-results .mattermost_data && npm run clean --workspaces"
   },
   "dependencies": {
-    "@mattermost/client": "file:../../webapp/platform/client",
-    "@mattermost/playwright-lib": "*",
-    "@mattermost/types": "file:../../webapp/platform/types"
+    "@orlu/client": "file:../../webapp/platform/client",
+    "@orlu/playwright-lib": "*",
+    "@orlu/types": "file:../../webapp/platform/types"
   },
   "devDependencies": {
-    "@mattermost/eslint-plugin": "file:../../webapp/platform/eslint-plugin",
+    "@orlu/eslint-plugin": "file:../../webapp/platform/eslint-plugin",
     "@playwright/test": "1.62.1",
     "@types/luxon": "3.7.4",
     "@types/pg": "8.23.1",

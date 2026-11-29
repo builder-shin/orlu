@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 
-import {expect, getRandomId, test} from '@mattermost/playwright-lib';
+import {expect, getRandomId, test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify the "User attributes sync" section on the AD/LDAP and SAML admin

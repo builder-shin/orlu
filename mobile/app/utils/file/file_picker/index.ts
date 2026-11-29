@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import RNUtils from '@mattermost/rnutils';
+import RNUtils from '@orlu/rnutils';
 import {pick, keepLocalCopy, type DocumentPickerResponse, type FileToCopy} from '@react-native-documents/picker';
 import {applicationName} from 'expo-application';
 import {Alert, Linking, Platform, StatusBar} from 'react-native';

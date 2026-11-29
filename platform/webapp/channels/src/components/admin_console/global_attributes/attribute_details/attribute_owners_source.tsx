@@ -4,8 +4,8 @@
 import React, {type JSX} from 'react';
 import {defineMessages, useIntl} from 'react-intl';
 
-import {PowerPlugOutlineIcon} from '@mattermost/compass-icons/components';
-import type {PropertyFieldOwner} from '@mattermost/types/properties_user';
+import {PowerPlugOutlineIcon} from '@orlu/compass-icons/components';
+import type {PropertyFieldOwner} from '@orlu/types/properties_user';
 
 import './attribute_owners_source.scss';
 

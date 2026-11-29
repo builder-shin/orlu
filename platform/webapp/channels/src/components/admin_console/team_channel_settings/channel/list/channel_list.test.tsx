@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {Channel, ChannelWithTeamData} from '@mattermost/types/channels';
+import type {Channel, ChannelWithTeamData} from '@orlu/types/channels';
 
-import {General} from 'mattermost-redux/constants';
+import {General} from '@orlu/redux/constants';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';

@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {CategorySorting} from '@mattermost/types/channel_categories';
-import type {Channel, ChannelMembership} from '@mattermost/types/channels';
+import {CategorySorting} from '@orlu/types/channel_categories';
+import type {Channel, ChannelMembership} from '@orlu/types/channels';
 
-import {insertWithoutDuplicates} from 'mattermost-redux/utils/array_utils';
+import {insertWithoutDuplicates} from '@orlu/redux/utils/array_utils';
 
 import configureStore from 'store';
 

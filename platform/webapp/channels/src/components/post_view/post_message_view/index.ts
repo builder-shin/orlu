@@ -3,9 +3,9 @@
 
 import {connect} from 'react-redux';
 
-import {Preferences} from 'mattermost-redux/constants';
-import {getBool} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentRelativeTeamUrl} from 'mattermost-redux/selectors/entities/teams';
+import {Preferences} from '@orlu/redux/constants';
+import {getBool} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentRelativeTeamUrl} from '@orlu/redux/selectors/entities/teams';
 
 import type {GlobalState} from 'types/store';
 

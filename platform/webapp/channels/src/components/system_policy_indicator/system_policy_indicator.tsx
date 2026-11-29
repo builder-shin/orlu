@@ -4,7 +4,7 @@
 import React, {useCallback, useMemo} from 'react';
 import {FormattedList, FormattedMessage, defineMessages, useIntl} from 'react-intl';
 
-import type {AccessControlPolicy} from '@mattermost/types/access_control';
+import type {AccessControlPolicy} from '@orlu/types/access_control';
 
 import AlertBanner from 'components/alert_banner';
 

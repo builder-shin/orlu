@@ -3,13 +3,13 @@
 
 import {connect} from 'react-redux';
 
-import type {Post} from '@mattermost/types/posts';
+import type {Post} from '@orlu/types/posts';
 
-import {Client4} from 'mattermost-redux/client';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {get} from 'mattermost-redux/selectors/entities/preferences';
-import {getUser, getStatusForUserId} from 'mattermost-redux/selectors/entities/users';
-import {ensureString} from 'mattermost-redux/utils/post_utils';
+import {Client4} from '@orlu/redux/client';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {get} from '@orlu/redux/selectors/entities/preferences';
+import {getUser, getStatusForUserId} from '@orlu/redux/selectors/entities/users';
+import {ensureString} from '@orlu/redux/utils/post_utils';
 
 import {Preferences} from 'utils/constants';
 

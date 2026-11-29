@@ -3,12 +3,12 @@
 
 import type {AnyAction} from 'redux';
 
-import type {ServerError} from '@mattermost/types/errors';
-import type {GlobalState} from '@mattermost/types/store';
+import type {ServerError} from '@orlu/types/errors';
+import type {GlobalState} from '@orlu/types/store';
 
-import {UserTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import type {DispatchFunc, GetStateFunc, ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {UserTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import type {DispatchFunc, GetStateFunc, ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {logError} from './errors';
 

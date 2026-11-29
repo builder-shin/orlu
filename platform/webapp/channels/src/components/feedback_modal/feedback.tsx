@@ -5,8 +5,8 @@ import React, {useState} from 'react';
 import {useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {GenericModal} from '@mattermost/components';
-import type {Feedback} from '@mattermost/types/cloud';
+import {GenericModal} from '@orlu/components';
+import type {Feedback} from '@orlu/types/cloud';
 
 import {closeModal} from 'actions/views/modals';
 

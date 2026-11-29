@@ -3,7 +3,7 @@
 
 import type {Locator} from '@playwright/test';
 
-import {expect, test, testConfig} from '@mattermost/playwright-lib';
+import {expect, test, testConfig} from '@orlu/playwright-lib';
 
 /**
  * Posts a JSON payload to an incoming webhook URL.

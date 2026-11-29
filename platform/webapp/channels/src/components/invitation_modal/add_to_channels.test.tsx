@@ -3,9 +3,9 @@
 
 import React from 'react';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import deepFreeze from 'mattermost-redux/utils/deep_freeze';
+import deepFreeze from '@orlu/redux/utils/deep_freeze';
 
 import {renderWithContext, screen, userEvent, fireEvent} from 'tests/react_testing_utils';
 

@@ -4,12 +4,12 @@
 import React, {memo} from 'react';
 import {useSelector} from 'react-redux';
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import {getCurrentChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getTeammateNameDisplaySetting} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
-import {displayUsername, isGuest} from 'mattermost-redux/utils/user_utils';
+import {getCurrentChannel} from '@orlu/redux/selectors/entities/channels';
+import {getTeammateNameDisplaySetting} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
+import {displayUsername, isGuest} from '@orlu/redux/utils/user_utils';
 
 import GuestTag from 'components/widgets/tag/guest_tag';
 

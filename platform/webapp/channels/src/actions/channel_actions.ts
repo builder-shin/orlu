@@ -3,16 +3,16 @@
 
 import {batchActions} from 'redux-batched-actions';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
+import type {UserProfile} from '@orlu/types/users';
 
-import {PreferenceTypes} from 'mattermost-redux/action_types';
-import * as ChannelActions from 'mattermost-redux/actions/channels';
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {getDirectOrGroupChannelByName, getUnreadChannelIds, getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentTeamUrl, getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {PreferenceTypes} from '@orlu/redux/action_types';
+import * as ChannelActions from '@orlu/redux/actions/channels';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {getDirectOrGroupChannelByName, getUnreadChannelIds, getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentTeamUrl, getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {loadNewDMIfNeeded, loadNewGMIfNeeded, loadProfilesForSidebar} from 'actions/user_actions';
 

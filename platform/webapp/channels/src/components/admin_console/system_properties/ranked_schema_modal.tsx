@@ -8,10 +8,10 @@ import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {DragVerticalIcon, PlusIcon, TrashCanOutlineIcon} from '@mattermost/compass-icons/components';
-import {GenericModal} from '@mattermost/components';
-import type {PropertyFieldOption} from '@mattermost/types/properties';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import {DragVerticalIcon, PlusIcon, TrashCanOutlineIcon} from '@orlu/compass-icons/components';
+import {GenericModal} from '@orlu/components';
+import type {PropertyFieldOption} from '@orlu/types/properties';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import Constants from 'utils/constants';
 

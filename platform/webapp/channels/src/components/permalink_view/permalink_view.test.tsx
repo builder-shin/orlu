@@ -6,12 +6,12 @@ import React from 'react';
 import type {ComponentProps} from 'react';
 import type {match} from 'react-router-dom';
 
-import {CollapsedThreads} from '@mattermost/types/config';
+import {CollapsedThreads} from '@orlu/types/config';
 
-import {getPostThread} from 'mattermost-redux/actions/posts';
-import {Client4} from 'mattermost-redux/client';
-import {Preferences} from 'mattermost-redux/constants';
-import * as Channels from 'mattermost-redux/selectors/entities/channels';
+import {getPostThread} from '@orlu/redux/actions/posts';
+import {Client4} from '@orlu/redux/client';
+import {Preferences} from '@orlu/redux/constants';
+import * as Channels from '@orlu/redux/selectors/entities/channels';
 
 import {focusPost} from 'components/permalink_view/actions';
 import PermalinkView from 'components/permalink_view/permalink_view';
@@ -35,7 +35,7 @@ jest.mock('actions/views/rhs.ts', () => ({
     }),
 }));
 
-jest.mock('mattermost-redux/actions/posts', () => ({
+jest.mock('@orlu/redux/actions/posts', () => ({
     getPostThread: jest.fn((postId) => {
         const post = {id: 'postid1', message: 'some message', channel_id: 'channelid1'};
         const post2 = {id: 'postid2', message: 'some message', channel_id: 'channelid2'};
@@ -63,11 +63,11 @@ jest.mock('mattermost-redux/actions/posts', () => ({
     }),
 }));
 
-jest.mock('mattermost-redux/actions/users', () => ({
+jest.mock('@orlu/redux/actions/users', () => ({
     getMissingProfilesByIds: (userIds: string[]) => ({type: 'MOCK_GET_MISSING_PROFILES', userIds}),
 }));
 
-jest.mock('mattermost-redux/actions/channels', () => ({
+jest.mock('@orlu/redux/actions/channels', () => ({
     selectChannel: (...args: any) => ({type: 'MOCK_SELECT_CHANNEL', args}),
     joinChannel: (...args: any) => ({type: 'MOCK_JOIN_CHANNEL', args}),
     getChannelStats: (...args: any) => ({type: 'MOCK_GET_CHANNEL_STATS', args}),

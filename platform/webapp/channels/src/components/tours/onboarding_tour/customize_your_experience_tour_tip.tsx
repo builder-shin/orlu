@@ -4,7 +4,7 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {useMeasurePunchouts} from '@mattermost/components';
+import {useMeasurePunchouts} from '@orlu/components';
 
 import CustomImg from 'images/Customize-Your-Experience.gif';
 

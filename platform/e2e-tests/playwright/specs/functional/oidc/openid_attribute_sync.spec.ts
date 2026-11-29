@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {Client4} from '@orlu/client';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {expect, test, type PlaywrightExtended} from '@mattermost/playwright-lib';
+import {expect, test, type PlaywrightExtended} from '@orlu/playwright-lib';
 
 // Claims the realm's mattermost-openid client releases from user attributes (see the protocol
 // mappers in keycloak-realm-export.json): a nested claim, an array claim, and a claim that only the

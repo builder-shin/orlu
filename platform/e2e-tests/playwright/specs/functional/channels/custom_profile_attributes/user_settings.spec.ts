@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
-import type {Channel} from '@mattermost/types/channels';
-import type {Client4} from '@mattermost/client';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
+import type {Channel} from '@orlu/types/channels';
+import type {Client4} from '@orlu/client';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 import type {CustomProfileAttribute} from './helpers';
 import {

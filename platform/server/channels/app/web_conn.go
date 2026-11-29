@@ -4,8 +4,8 @@
 package app
 
 import (
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
+	"github.com/builder-shin/orlu/platform/server/channels/app/platform"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // PopulateWebConnConfig checks if the connection id already exists in the hub,

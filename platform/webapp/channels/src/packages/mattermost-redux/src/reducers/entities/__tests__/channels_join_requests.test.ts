@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ChannelJoinRequest, ChannelJoinRequestsState} from '@mattermost/types/channels';
+import type {ChannelJoinRequest, ChannelJoinRequestsState} from '@orlu/types/channels';
 
-import {ChannelTypes, UserTypes} from 'mattermost-redux/action_types';
+import {ChannelTypes, UserTypes} from '@orlu/redux/action_types';
 
 import {joinRequests} from '../channels';
 

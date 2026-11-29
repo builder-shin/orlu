@@ -5,10 +5,10 @@ import React, {type JSX} from 'react';
 import {useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import type {Audit} from '@mattermost/types/audits';
-import type {GlobalState} from '@mattermost/types/store';
+import type {Audit} from '@orlu/types/audits';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getChannelByName} from 'mattermost-redux/selectors/entities/channels';
+import {getChannelByName} from '@orlu/redux/selectors/entities/channels';
 
 import ChannelCreateDirectRow from './channel_create_direct_row';
 import ChannelDefaultRow from './channel_default_row';

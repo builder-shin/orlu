@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ServerError} from '@mattermost/types/errors';
-import type {ServerLimits} from '@mattermost/types/limits';
+import type {ServerError} from '@orlu/types/errors';
+import type {ServerLimits} from '@orlu/types/limits';
 
-import {LimitsTypes} from 'mattermost-redux/action_types';
-import {logError} from 'mattermost-redux/actions/errors';
-import {forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import {Client4} from 'mattermost-redux/client';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {LimitsTypes} from '@orlu/redux/action_types';
+import {logError} from '@orlu/redux/actions/errors';
+import {forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import {Client4} from '@orlu/redux/client';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 export function getServerLimits(): ActionFuncAsync<ServerLimits> {
     return async (dispatch, getState) => {

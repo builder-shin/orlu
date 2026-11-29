@@ -3,13 +3,13 @@
 
 import React from 'react';
 
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
+import {isDesktopApp} from '@orlu/shared/utils/user_agent';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 
 import ProductSwitcherDownloadMenuItem from './switch_product_download_menuitem';
 
-jest.mock('@mattermost/shared/utils/user_agent', () => ({
+jest.mock('@orlu/shared/utils/user_agent', () => ({
     isDesktopApp: jest.fn(() => false),
 }));
 

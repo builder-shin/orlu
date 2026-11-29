@@ -4,9 +4,9 @@
 import React, {useState, type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {GenericModal} from '@mattermost/components';
-import type {FieldType} from '@mattermost/types/properties';
-import {supportsExternalSync} from '@mattermost/types/properties';
+import {GenericModal} from '@orlu/components';
+import type {FieldType} from '@orlu/types/properties';
+import {supportsExternalSync} from '@orlu/types/properties';
 
 import QuickInput, {MaxLengthInput} from 'components/quick_input';
 

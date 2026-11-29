@@ -4,7 +4,7 @@
 import React from 'react';
 import {BrowserRouter} from 'react-router-dom';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {
     act,

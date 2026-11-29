@@ -4,10 +4,10 @@
 import React, {memo, useState} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {AdminConfig} from '@mattermost/types/config';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {AdminConfig} from '@orlu/types/config';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import type {BaseProps} from 'components/admin_console/old_admin_settings';
 import FormError from 'components/form_error';

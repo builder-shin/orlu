@@ -5,11 +5,11 @@
 package sharedchannel
 
 import (
-	model "github.com/mattermost/mattermost/server/public/model"
-	mlog "github.com/mattermost/mattermost/server/public/shared/mlog"
-	store "github.com/mattermost/mattermost/server/v8/channels/store"
-	einterfaces "github.com/mattermost/mattermost/server/v8/einterfaces"
-	remotecluster "github.com/mattermost/mattermost/server/v8/platform/services/remotecluster"
+	store "github.com/builder-shin/orlu/platform/server/channels/store"
+	einterfaces "github.com/builder-shin/orlu/platform/server/einterfaces"
+	remotecluster "github.com/builder-shin/orlu/platform/server/platform/services/remotecluster"
+	model "github.com/builder-shin/orlu/platform/server/public/model"
+	mlog "github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	mock "github.com/stretchr/testify/mock"
 )
 

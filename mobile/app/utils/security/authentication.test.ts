@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import Emm, {AuthenticationOutcome} from '@mattermost/react-native-emm';
+import Emm, {AuthenticationOutcome} from '@orlu/react-native-emm';
 
 import {advanceTimers, disableFakeTimers, enableFakeTimers} from '@test/timer_helpers';
 
 import {getAuthenticationOutcome, probeDeviceSecured} from './authentication';
 import {AuthenticationSource, DEVICE_SECURED_RETRY_DELAY} from './constants';
 
-jest.mock('@mattermost/react-native-emm', () => ({
+jest.mock('@orlu/react-native-emm', () => ({
     AuthenticationOutcome: {
         Failed: 'E_AUTH_FAILED',
         Cancelled: 'E_CANCELLED',

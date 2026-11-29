@@ -17,7 +17,7 @@ import classNames from 'classnames';
 import React, {useId, useRef, type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
+import {Button} from '@orlu/shared/components/button';
 
 import {TourTipBackdrop} from './tour_tip_backdrop';
 

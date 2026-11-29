@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {General} from 'mattermost-redux/constants';
-import deepFreezeAndThrowOnMutation from 'mattermost-redux/utils/deep_freeze';
+import {General} from '@orlu/redux/constants';
+import deepFreezeAndThrowOnMutation from '@orlu/redux/utils/deep_freeze';
 
 import {makeAddLastViewAtToProfiles} from './utils';
 

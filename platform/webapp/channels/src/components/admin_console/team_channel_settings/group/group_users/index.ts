@@ -5,14 +5,14 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
-import {getChannelMembersInChannels} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getMembersInTeams} from 'mattermost-redux/selectors/entities/teams';
-import {filterProfiles} from 'mattermost-redux/selectors/entities/users';
-import {memoizeResult} from 'mattermost-redux/utils/helpers';
-import {filterProfilesStartingWithTerm, profileListToMap} from 'mattermost-redux/utils/user_utils';
+import {getChannelMembersInChannels} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getMembersInTeams} from '@orlu/redux/selectors/entities/teams';
+import {filterProfiles} from '@orlu/redux/selectors/entities/users';
+import {memoizeResult} from '@orlu/redux/utils/helpers';
+import {filterProfilesStartingWithTerm, profileListToMap} from '@orlu/redux/utils/user_utils';
 
 import {loadChannelMembersForProfilesList, loadTeamMembersForProfilesList} from 'actions/user_actions';
 import {setModalSearchTerm, setModalFilters} from 'actions/views/search';

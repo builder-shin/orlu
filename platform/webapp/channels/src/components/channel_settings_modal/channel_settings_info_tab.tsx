@@ -5,15 +5,15 @@ import React, {useCallback, useState, useEffect, useMemo, useRef} from 'react';
 import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {Channel, ChannelType} from '@mattermost/types/channels';
-import type {ServerError} from '@mattermost/types/errors';
+import type {Channel, ChannelType} from '@orlu/types/channels';
+import type {ServerError} from '@orlu/types/errors';
 
-import {patchChannel, updateChannelPrivacy} from 'mattermost-redux/actions/channels';
-import {General} from 'mattermost-redux/constants';
-import Permissions from 'mattermost-redux/constants/permissions';
-import {areManagedCategoriesEnabled, getChannelManagedCategoryName, isChannelCategorySortingEnabled, makeGetSidebarCategoryNamesForTeam} from 'mattermost-redux/selectors/entities/channel_categories';
-import {isDiscoverableChannelsEnabled} from 'mattermost-redux/selectors/entities/general';
-import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
+import {patchChannel, updateChannelPrivacy} from '@orlu/redux/actions/channels';
+import {General} from '@orlu/redux/constants';
+import Permissions from '@orlu/redux/constants/permissions';
+import {areManagedCategoriesEnabled, getChannelManagedCategoryName, isChannelCategorySortingEnabled, makeGetSidebarCategoryNamesForTeam} from '@orlu/redux/selectors/entities/channel_categories';
+import {isDiscoverableChannelsEnabled} from '@orlu/redux/selectors/entities/general';
+import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
 
 import ConvertConfirmModal from 'components/admin_console/team_channel_settings/convert_confirm_modal';
 import CategorySelector from 'components/category_selector/category_selector';

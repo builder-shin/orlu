@@ -5,7 +5,7 @@
  * ChannelAttributesRequired OFF (server default).
  */
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 import {requireGlobalAttributesEnabled} from './global_attributes_helpers';
 

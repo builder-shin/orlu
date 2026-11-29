@@ -4,9 +4,9 @@
 import React from 'react';
 import type {MockStoreEnhanced} from 'redux-mock-store';
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {PropertyTypes} from 'mattermost-redux/action_types';
+import {PropertyTypes} from '@orlu/redux/action_types';
 
 import useChannelClassificationBanner from 'components/common/hooks/useChannelClassificationBanner';
 import useClassificationMarkings from 'components/common/hooks/useClassificationMarkings';
@@ -20,15 +20,15 @@ import ChannelSettingsConfigurationTab from './channel_settings_configuration_ta
 type PartialState = Parameters<typeof renderWithContext>[1];
 
 // Mock the redux actions and selectors
-jest.mock('mattermost-redux/actions/channels', () => ({
+jest.mock('@orlu/redux/actions/channels', () => ({
     patchChannel: jest.fn(),
 }));
 
-jest.mock('mattermost-redux/actions/shared_channels', () => ({
+jest.mock('@orlu/redux/actions/shared_channels', () => ({
     fetchChannelRemotes: jest.fn(() => ({type: 'MOCK_ACTION', data: []})),
 }));
 
-jest.mock('mattermost-redux/client', () => ({
+jest.mock('@orlu/redux/client', () => ({
     Client4: {
         sharedChannelRemoteInvite: jest.fn().mockResolvedValue({}),
         sharedChannelRemoteUninvite: jest.fn().mockResolvedValue({}),
@@ -41,7 +41,7 @@ jest.mock('mattermost-redux/client', () => ({
     },
 }));
 
-jest.mock('mattermost-redux/selectors/entities/shared_channels', () => {
+jest.mock('@orlu/redux/selectors/entities/shared_channels', () => {
     const emptyList: any[] = [];
     return {
         getRemotesForChannel: jest.fn(() => emptyList),
@@ -50,7 +50,7 @@ jest.mock('mattermost-redux/selectors/entities/shared_channels', () => {
 });
 
 let mockManageChannelRolesPermission = false;
-jest.mock('mattermost-redux/selectors/entities/roles', () => ({
+jest.mock('@orlu/redux/selectors/entities/roles', () => ({
     haveIChannelPermission: jest.fn().mockImplementation((_state, _teamId, _channelId, permission) => {
         if (permission === 'manage_channel_roles') {
             return mockManageChannelRolesPermission;
@@ -217,7 +217,7 @@ describe('ChannelSettingsConfigurationTab', () => {
     });
 
     it('should call patchChannel with updated values when Save is clicked', async () => {
-        const {patchChannel} = require('mattermost-redux/actions/channels');
+        const {patchChannel} = require('@orlu/redux/actions/channels');
         patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
 
         renderWithContext(<ChannelSettingsConfigurationTab {...baseProps}/>);
@@ -249,7 +249,7 @@ describe('ChannelSettingsConfigurationTab', () => {
     });
 
     it('should call patchChannel only once when Save is clicked twice before the first save resolves', async () => {
-        const {patchChannel} = require('mattermost-redux/actions/channels');
+        const {patchChannel} = require('@orlu/redux/actions/channels');
         let resolveSave: (value: unknown) => void = () => {};
         patchChannel.mockImplementation(() => () => new Promise((resolve) => {
             resolveSave = resolve;
@@ -373,7 +373,7 @@ describe('ChannelSettingsConfigurationTab', () => {
     });
 
     it('should show error when banner color is empty but banner is enabled', async () => {
-        const {patchChannel} = require('mattermost-redux/actions/channels');
+        const {patchChannel} = require('@orlu/redux/actions/channels');
         patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
 
         renderWithContext(<ChannelSettingsConfigurationTab {...baseProps}/>);
@@ -396,7 +396,7 @@ describe('ChannelSettingsConfigurationTab', () => {
     });
 
     it('should save valid colors in hex format', async () => {
-        const {patchChannel} = require('mattermost-redux/actions/channels');
+        const {patchChannel} = require('@orlu/redux/actions/channels');
         patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
 
         renderWithContext(<ChannelSettingsConfigurationTab {...baseProps}/>);
@@ -426,7 +426,7 @@ describe('ChannelSettingsConfigurationTab', () => {
     });
 
     it('only valid colors will make the save changes panel visible', async () => {
-        const {patchChannel} = require('mattermost-redux/actions/channels');
+        const {patchChannel} = require('@orlu/redux/actions/channels');
         patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
         patchChannel.mockClear(); // Clear any previous calls
 
@@ -479,7 +479,7 @@ describe('ChannelSettingsConfigurationTab', () => {
     });
 
     it('should trim whitespace from banner text and color when saving', async () => {
-        const {patchChannel} = require('mattermost-redux/actions/channels');
+        const {patchChannel} = require('@orlu/redux/actions/channels');
         patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
 
         renderWithContext(<ChannelSettingsConfigurationTab {...{...baseProps, channel: mockChannelWithBanner}}/>);
@@ -516,8 +516,8 @@ describe('ChannelSettingsConfigurationTab', () => {
 
     describe('Share channel with connected workspaces', () => {
         beforeEach(() => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {fetchChannelRemotes} = require('mattermost-redux/actions/shared_channels');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {fetchChannelRemotes} = require('@orlu/redux/actions/shared_channels');
             getRemotesForChannel.mockReturnValue([]);
             fetchChannelRemotes.mockImplementation(() => ({type: 'MOCK_ACTION', data: []}));
         });
@@ -559,7 +559,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('should disable sharing when saved with toggle on but no workspaces added', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
 
             getRemotesForChannel.mockReturnValue([]);
 
@@ -594,8 +594,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('should show save again after adding a workspace when sharing was enabled and saved without workspaces', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {fetchChannelRemotes} = require('mattermost-redux/actions/shared_channels');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {fetchChannelRemotes} = require('@orlu/redux/actions/shared_channels');
 
             getRemotesForChannel.mockReturnValue([]);
 
@@ -640,7 +640,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('should preserve local workspace removals when server remotes refresh before save', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
 
             const remote = {
                 remote_id: 'remote1',
@@ -681,7 +681,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('should preserve sharing toggle off when server remotes refresh before save', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
 
             const remote = {
                 remote_id: 'remote1',
@@ -725,9 +725,9 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('when shared channel changes include only adding workspaces, save calls invite and fetchChannelRemotes', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {fetchChannelRemotes} = require('mattermost-redux/actions/shared_channels');
-            const {Client4} = require('mattermost-redux/client');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {fetchChannelRemotes} = require('@orlu/redux/actions/shared_channels');
+            const {Client4} = require('@orlu/redux/client');
 
             getRemotesForChannel.mockReturnValue([]);
 
@@ -761,8 +761,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('should clear pending save status after workspace is saved', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {fetchChannelRemotes} = require('mattermost-redux/actions/shared_channels');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {fetchChannelRemotes} = require('@orlu/redux/actions/shared_channels');
 
             const savedRemote = {
                 remote_id: 'remote1',
@@ -810,8 +810,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('when shared channel changes include removing a connection, confirm modal is shown before save', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {Client4} = require('mattermost-redux/client');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {Client4} = require('@orlu/redux/client');
 
             const initialRemotes = [
                 {
@@ -847,9 +847,9 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('when user confirms remove in modal, uninvite and fetchChannelRemotes are called', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {fetchChannelRemotes} = require('mattermost-redux/actions/shared_channels');
-            const {Client4} = require('mattermost-redux/client');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {fetchChannelRemotes} = require('@orlu/redux/actions/shared_channels');
+            const {Client4} = require('@orlu/redux/client');
 
             const initialRemotes = [
                 {
@@ -891,8 +891,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('should disable sharing after toggling off and confirming unshare', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {Client4} = require('mattermost-redux/client');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {Client4} = require('@orlu/redux/client');
 
             const initialRemotes = [
                 {
@@ -942,8 +942,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('should clear unsaved changes after toggling off and confirming unshare', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {Client4} = require('mattermost-redux/client');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {Client4} = require('@orlu/redux/client');
 
             const initialRemotes = [
                 {
@@ -991,8 +991,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('when user cancels remove modal, uninvite is not called', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {Client4} = require('mattermost-redux/client');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {Client4} = require('@orlu/redux/client');
 
             const initialRemotes = [
                 {
@@ -1025,9 +1025,9 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('when one invite fails, handleServerError is called and fetchChannelRemotes is still called', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {fetchChannelRemotes} = require('mattermost-redux/actions/shared_channels');
-            const {Client4} = require('mattermost-redux/client');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {fetchChannelRemotes} = require('@orlu/redux/actions/shared_channels');
+            const {Client4} = require('@orlu/redux/client');
 
             getRemotesForChannel.mockReturnValue([]);
             Client4.sharedChannelRemoteInvite.mockRejectedValueOnce({message: 'Invite failed for workspace'});
@@ -1063,8 +1063,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('when multiple invite/uninvite operations fail, shows sharing_errors message', async () => {
-            const {getRemotesForChannel} = require('mattermost-redux/selectors/entities/shared_channels');
-            const {Client4} = require('mattermost-redux/client');
+            const {getRemotesForChannel} = require('@orlu/redux/selectors/entities/shared_channels');
+            const {Client4} = require('@orlu/redux/client');
 
             getRemotesForChannel.mockReturnValue([]);
             Client4.sharedChannelRemoteInvite.mockRejectedValue(new Error('Network error'));
@@ -1211,8 +1211,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('auto-selects the lowest-rank level when classification is toggled on', async () => {
-            const {Client4} = require('mattermost-redux/client');
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {Client4} = require('@orlu/redux/client');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
             Client4.patchPropertyValues.mockClear();
             enableClassification();
@@ -1236,7 +1236,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('saves banner_info via patchChannel when banner text is edited while classification is active', async () => {
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
 
             enableClassification({
@@ -1277,8 +1277,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('does not call patchPropertyValues when classification enabled/id has not changed', async () => {
-            const {Client4} = require('mattermost-redux/client');
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {Client4} = require('@orlu/redux/client');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
 
             enableClassification({
@@ -1312,7 +1312,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('removes classification by patching value to null and dispatching PROPERTY_VALUE_DELETED', async () => {
-            const {Client4} = require('mattermost-redux/client');
+            const {Client4} = require('@orlu/redux/client');
             Client4.patchPropertyValues.mockResolvedValueOnce([]);
             enableClassification({
                 hasClassification: true,
@@ -1351,8 +1351,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('preserves a saved regular banner color and shows Save when classification is re-enabled', async () => {
-            const {Client4} = require('mattermost-redux/client');
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {Client4} = require('@orlu/redux/client');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
             Client4.patchPropertyValues.mockResolvedValueOnce([]);
             enableClassification({
@@ -1480,8 +1480,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('shows an error in the SaveChangesPanel when patchPropertyValues rejects', async () => {
-            const {Client4} = require('mattermost-redux/client');
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {Client4} = require('@orlu/redux/client');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
             Client4.patchPropertyValues.mockRejectedValueOnce({message: 'Server boom'});
 
@@ -1511,8 +1511,8 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('shows an error when patchPropertyValues rejects with pre-existing classification', async () => {
-            const {Client4} = require('mattermost-redux/client');
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {Client4} = require('@orlu/redux/client');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
             Client4.patchPropertyValues.mockRejectedValueOnce({message: 'Server boom'});
 
@@ -1605,7 +1605,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         );
 
         it('persists a separate opt-out when turning off an attribute-driven banner', async () => {
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
             mockedUseChannelClassificationBanner.mockReturnValue({
                 hasClassification: true,
@@ -1632,7 +1632,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('clears the persisted opt-out when turning the attribute banner back on', async () => {
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
 
             renderWithContext(
@@ -1652,7 +1652,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('rejects blank required banner text even if the native banner is disabled', async () => {
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockClear();
 
             renderWithContext(
@@ -1710,7 +1710,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('saves the emptied text alongside the disabled banner', async () => {
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
             patchChannel.mockClear();
 
@@ -2017,7 +2017,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('picks up a banner edit made after a save changed the attribute banner', async () => {
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
 
             mockedUseChannelClassificationBanner.mockReturnValue(attributeBanner);
@@ -2117,7 +2117,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         );
 
         it('saves the banner as off', async () => {
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
             patchChannel.mockClear();
 
@@ -2133,7 +2133,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('stays on after saving, once the stored banner no longer needs the attribute to read as on', async () => {
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
 
             const {rerender} = renderTab();
@@ -2165,7 +2165,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('blocks saving an attribute-driven banner emptied without switching it off', async () => {
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockClear();
 
             renderTab();
@@ -2180,7 +2180,7 @@ describe('ChannelSettingsConfigurationTab', () => {
         });
 
         it('saves the banner as on when only its text was edited', async () => {
-            const {patchChannel} = require('mattermost-redux/actions/channels');
+            const {patchChannel} = require('@orlu/redux/actions/channels');
             patchChannel.mockReturnValue({type: 'MOCK_ACTION', data: {}});
             patchChannel.mockClear();
 

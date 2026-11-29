@@ -4,7 +4,7 @@
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 type Props = {
     className?: string;

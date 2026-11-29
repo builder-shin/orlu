@@ -4,11 +4,11 @@
 import {useMemo} from 'react';
 import {useSelector} from 'react-redux';
 
-import type {RenderDecisionIdentifier, RenderPermissionEntry} from '@mattermost/types/render_permissions';
+import type {RenderDecisionIdentifier, RenderPermissionEntry} from '@orlu/types/render_permissions';
 
-import {fetchRenderActionsForResourceBatched} from 'mattermost-redux/actions/render_permissions';
-import {isPermissionPoliciesEnabled} from 'mattermost-redux/selectors/entities/general';
-import {getRenderDecision} from 'mattermost-redux/selectors/entities/render_permissions';
+import {fetchRenderActionsForResourceBatched} from '@orlu/redux/actions/render_permissions';
+import {isPermissionPoliciesEnabled} from '@orlu/redux/selectors/entities/general';
+import {getRenderDecision} from '@orlu/redux/selectors/entities/render_permissions';
 
 import {makeUseEntity} from './useEntity';
 

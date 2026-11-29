@@ -5,7 +5,7 @@ import {fireEvent} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 

@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {PropertyFieldOption} from '@mattermost/types/properties';
+import type {PropertyFieldOption} from '@orlu/types/properties';
 
 import {GRAPH_MAX_DEPTH} from 'components/property_fields/graph';
 

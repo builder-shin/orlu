@@ -7,8 +7,8 @@ import type {
     Product,
     CloudCustomer,
     CloudState,
-} from '@mattermost/types/cloud';
-import type {GlobalState} from '@mattermost/types/store';
+} from '@orlu/types/cloud';
+import type {GlobalState} from '@orlu/types/store';
 
 import {getLicense} from './general';
 

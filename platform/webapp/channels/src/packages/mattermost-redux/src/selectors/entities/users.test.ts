@@ -1,17 +1,17 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel, ChannelMembership} from '@mattermost/types/channels';
-import type {Group} from '@mattermost/types/groups';
-import type {PreferencesType} from '@mattermost/types/preferences';
-import type {GlobalState} from '@mattermost/types/store';
-import type {Team, TeamMembership} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel, ChannelMembership} from '@orlu/types/channels';
+import type {Group} from '@orlu/types/groups';
+import type {PreferencesType} from '@orlu/types/preferences';
+import type {GlobalState} from '@orlu/types/store';
+import type {Team, TeamMembership} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {General, Preferences} from 'mattermost-redux/constants';
-import * as Selectors from 'mattermost-redux/selectors/entities/users';
-import deepFreezeAndThrowOnMutation from 'mattermost-redux/utils/deep_freeze';
-import {sortByUsername} from 'mattermost-redux/utils/user_utils';
+import {General, Preferences} from '@orlu/redux/constants';
+import * as Selectors from '@orlu/redux/selectors/entities/users';
+import deepFreezeAndThrowOnMutation from '@orlu/redux/utils/deep_freeze';
+import {sortByUsername} from '@orlu/redux/utils/user_utils';
 
 import TestHelper from '../../../test/test_helper';
 

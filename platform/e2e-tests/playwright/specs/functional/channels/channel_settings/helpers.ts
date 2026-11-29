@@ -19,10 +19,10 @@
  *     that limit and broken every subsequent run.
  */
 
-import type {Client4} from '@mattermost/client';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Client4} from '@orlu/client';
+import type {UserProfile} from '@orlu/types/users';
 
-import {newTestPassword, getRandomId, type PlaywrightClient4} from '@mattermost/playwright-lib';
+import {newTestPassword, getRandomId, type PlaywrightClient4} from '@orlu/playwright-lib';
 
 import {assignChannelsToPolicy, deletePolicy, unassignChannelsFromPolicy} from '../team_settings/helpers';
 

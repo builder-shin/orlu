@@ -3,7 +3,7 @@
 
 import {strFromU8, strToU8, unzipSync} from 'fflate';
 
-import type {FileInfo} from '@mattermost/types/files';
+import type {FileInfo} from '@orlu/types/files';
 
 import {
     ArchiveFileError,

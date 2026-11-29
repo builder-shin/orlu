@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {getCurrentTimezoneFull} from 'mattermost-redux/selectors/entities/timezone';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {getCurrentTimezoneFull} from '@orlu/redux/selectors/entities/timezone';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {updateMe} from './users';
 

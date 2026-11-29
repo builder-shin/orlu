@@ -3,8 +3,8 @@
 
 import type {IntlShape} from 'react-intl';
 
-import type {AppCallRequest, AppCallResponse, AppContext, AppForm} from '@mattermost/types/apps';
-import type {Post} from '@mattermost/types/posts';
+import type {AppCallRequest, AppCallResponse, AppContext, AppForm} from '@orlu/types/apps';
+import type {Post} from '@orlu/types/posts';
 
 export type DoAppCallResult<Res=unknown> = {
     data?: AppCallResponse<Res>;

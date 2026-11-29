@@ -6,15 +6,15 @@ import React, {useCallback, useEffect, useRef, useState, type JSX} from 'react';
 import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {EmoticonPlusOutlineIcon, InformationOutlineIcon} from '@mattermost/compass-icons/components';
-import type {Emoji, SystemEmoji} from '@mattermost/types/emojis';
-import type {Post} from '@mattermost/types/posts';
-import type {ScheduledPost} from '@mattermost/types/schedule_post';
-import {scheduledPostToPost} from '@mattermost/types/schedule_post';
+import {EmoticonPlusOutlineIcon, InformationOutlineIcon} from '@orlu/compass-icons/components';
+import type {Emoji, SystemEmoji} from '@orlu/types/emojis';
+import type {Post} from '@orlu/types/posts';
+import type {ScheduledPost} from '@orlu/types/schedule_post';
+import {scheduledPostToPost} from '@orlu/types/schedule_post';
 
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {getEmojiName, isSystemEmoji} from 'mattermost-redux/utils/emoji_utils';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {getEmojiName, isSystemEmoji} from '@orlu/redux/utils/emoji_utils';
 
 import {openModal} from 'actions/views/modals';
 import {getConnectionId} from 'selectors/general';

@@ -5,7 +5,7 @@ import {screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 
-import {Client4} from 'mattermost-redux/client';
+import {Client4} from '@orlu/redux/client';
 
 import DataSpillageExposureReport from 'components/post_view/data_spillage_report/data_spillage_exposure_report/data_spillage_exposure_report';
 

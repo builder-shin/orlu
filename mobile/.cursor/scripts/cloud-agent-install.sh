@@ -52,7 +52,7 @@ if ! is_true "${CLOUD_AGENT_SKIP_NPM_DEPS:-}"; then
 
   log "Generating assets and Compass glyph map"
   node ./scripts/generate-assets.js
-  COMPASS_ICONS="node_modules/@mattermost/compass-icons/font/compass-icons.ttf"
+  COMPASS_ICONS="node_modules/@orlu/compass-icons/font/compass-icons.ttf"
   mkdir -p assets/fonts android/app/src/main/assets/fonts
   cp "$COMPASS_ICONS" assets/fonts/
   cp "$COMPASS_ICONS" android/app/src/main/assets/fonts

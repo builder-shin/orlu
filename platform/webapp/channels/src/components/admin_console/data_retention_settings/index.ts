@@ -5,10 +5,10 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {getDataRetentionCustomPolicies as fetchDataRetentionCustomPolicies, deleteDataRetentionCustomPolicy, patchConfig} from 'mattermost-redux/actions/admin';
-import {createJob, getJobsByType} from 'mattermost-redux/actions/jobs';
-import {getDataRetentionCustomPolicies, getDataRetentionCustomPoliciesCount} from 'mattermost-redux/selectors/entities/admin';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {getDataRetentionCustomPolicies as fetchDataRetentionCustomPolicies, deleteDataRetentionCustomPolicy, patchConfig} from '@orlu/redux/actions/admin';
+import {createJob, getJobsByType} from '@orlu/redux/actions/jobs';
+import {getDataRetentionCustomPolicies, getDataRetentionCustomPoliciesCount} from '@orlu/redux/selectors/entities/admin';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import type {GlobalState} from 'types/store';
 

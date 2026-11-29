@@ -3,20 +3,20 @@
 
 import moment from 'moment-timezone';
 
-import type {ActivityEntry, Post} from '@mattermost/types/posts';
-import type {GlobalState} from '@mattermost/types/store';
-import type {UserProfile} from '@mattermost/types/users';
-import {isStringArray, isArrayOf} from '@mattermost/types/utilities';
+import type {ActivityEntry, Post} from '@orlu/types/posts';
+import type {GlobalState} from '@orlu/types/store';
+import type {UserProfile} from '@orlu/types/users';
+import {isStringArray, isArrayOf} from '@orlu/types/utilities';
 
-import {Posts} from 'mattermost-redux/constants';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {makeGetPostsForIds} from 'mattermost-redux/selectors/entities/posts';
-import type {UserActivityPost} from 'mattermost-redux/selectors/entities/posts';
-import {shouldShowJoinLeaveMessages} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
-import {createIdsSelector, memoizeResult} from 'mattermost-redux/utils/helpers';
-import {isUserActivityPost, shouldFilterJoinLeavePost, isFromWebhook, isNotificationSuppressed, ensureString} from 'mattermost-redux/utils/post_utils';
-import {getUserCurrentTimezone} from 'mattermost-redux/utils/timezone_utils';
+import {Posts} from '@orlu/redux/constants';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {makeGetPostsForIds} from '@orlu/redux/selectors/entities/posts';
+import type {UserActivityPost} from '@orlu/redux/selectors/entities/posts';
+import {shouldShowJoinLeaveMessages} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
+import {createIdsSelector, memoizeResult} from '@orlu/redux/utils/helpers';
+import {isUserActivityPost, shouldFilterJoinLeavePost, isFromWebhook, isNotificationSuppressed, ensureString} from '@orlu/redux/utils/post_utils';
+import {getUserCurrentTimezone} from '@orlu/redux/utils/timezone_utils';
 
 export const COMBINED_USER_ACTIVITY = 'user-activity-';
 export const CREATE_COMMENT = 'create-comment';

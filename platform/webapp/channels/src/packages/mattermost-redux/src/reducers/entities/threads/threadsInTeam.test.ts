@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Team} from '@mattermost/types/teams';
-import type {UserThread} from '@mattermost/types/threads';
-import type {RelationOneToMany} from '@mattermost/types/utilities';
+import type {Team} from '@orlu/types/teams';
+import type {UserThread} from '@orlu/types/threads';
+import type {RelationOneToMany} from '@orlu/types/utilities';
 
-import {ThreadTypes} from 'mattermost-redux/action_types';
-import deepFreeze from 'mattermost-redux/utils/deep_freeze';
+import {ThreadTypes} from '@orlu/redux/action_types';
+import deepFreeze from '@orlu/redux/utils/deep_freeze';
 
 import {handleFollowChanged, unreadThreadsInTeamReducer} from './threadsInTeam';
 import type {ExtraData} from './types';

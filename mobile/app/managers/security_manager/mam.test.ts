@@ -3,7 +3,7 @@
 
 /* eslint-disable max-lines */
 
-import Emm from '@mattermost/react-native-emm';
+import Emm from '@orlu/react-native-emm';
 import {isRootedExperimentalAsync} from 'expo-device';
 import {type EventSubscription} from 'react-native';
 
@@ -24,7 +24,7 @@ import SecurityManager from './index';
 import type {ServerDatabase} from '@typings/database/database';
 import type UserModel from '@typings/database/models/servers/user';
 
-jest.mock('@mattermost/react-native-emm', () => ({
+jest.mock('@orlu/react-native-emm', () => ({
     AuthenticationOutcome: {
         Failed: 'E_AUTH_FAILED',
         Cancelled: 'E_CANCELLED',

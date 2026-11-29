@@ -29,7 +29,7 @@ import {dismissKeyboard} from '@utils/keyboard';
 
 import EditPostInput from './edit_post_input';
 
-import type {PasteTextInputInstance} from '@mattermost/react-native-paste-input';
+import type {PasteTextInputInstance} from '@orlu/react-native-paste-input';
 import type {ErrorHandlers} from '@typings/components/upload_error_handlers';
 import type PostModel from '@typings/database/models/servers/post';
 

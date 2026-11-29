@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import type {MmStaticSelectBlock} from '@mattermost/types/mm_blocks';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {MmStaticSelectBlock} from '@orlu/types/mm_blocks';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 

@@ -8,8 +8,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/mattermost/mattermost/server/v8/channels/api4"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/channels/api4"
+	"github.com/builder-shin/orlu/platform/server/channels/testlib"
 )
 
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.

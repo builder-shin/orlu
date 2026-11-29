@@ -1,5 +1,5 @@
 {
-  "name": "mattermost-redux",
+  "name": "@orlu/redux",
   "version": "12.1.0",
   "description": "Common code (API client, Redux stores, logic, utility functions) for building a Mattermost client",
   "keywords": [
@@ -39,8 +39,8 @@
     "directory": "webapp/platform/mattermost-redux"
   },
   "dependencies": {
-    "@mattermost/client": "12.1.0",
-    "@mattermost/types": "12.1.0",
+    "@orlu/client": "12.1.0",
+    "@orlu/types": "12.1.0",
     "@redux-devtools/extension": "3.3.0",
     "lodash": "^4.17.21",
     "moment-timezone": "^0.6.4",

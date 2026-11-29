@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Address, CloudCustomerPatch} from '@mattermost/types/cloud';
+import type {Address, CloudCustomerPatch} from '@orlu/types/cloud';
 
-import {CloudTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
+import {CloudTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
 
 import {bindClientFunc} from './helpers';
 

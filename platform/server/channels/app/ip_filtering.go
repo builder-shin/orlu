@@ -4,8 +4,8 @@
 package app
 
 import (
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/public/shared/request"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 func (a *App) SendIPFiltersChangedEmail(rctx request.CTX, userID string) error {

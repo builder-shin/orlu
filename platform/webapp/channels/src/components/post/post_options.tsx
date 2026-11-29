@@ -6,11 +6,11 @@ import React, {useCallback, useEffect, useRef, useState} from 'react';
 import type {JSX, ReactNode} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {Emoji} from '@mattermost/types/emojis';
-import type {Post} from '@mattermost/types/posts';
+import type {Emoji} from '@orlu/types/emojis';
+import type {Post} from '@orlu/types/posts';
 
-import {Posts} from 'mattermost-redux/constants/index';
-import {isPostEphemeral} from 'mattermost-redux/utils/post_utils';
+import {Posts} from '@orlu/redux/constants/index';
+import {isPostEphemeral} from '@orlu/redux/utils/post_utils';
 
 import CommentIcon from 'components/common/comment_icon';
 import DotMenu from 'components/dot_menu';

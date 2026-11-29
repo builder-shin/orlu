@@ -6,8 +6,8 @@ import React, {memo, useCallback} from 'react';
 import type {ChangeEventHandler} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import {Button} from '@mattermost/shared/components/button';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import {Button} from '@orlu/shared/components/button';
 
 import Setting from './setting';
 

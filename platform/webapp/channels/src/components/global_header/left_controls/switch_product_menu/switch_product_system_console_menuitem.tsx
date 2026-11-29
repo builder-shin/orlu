@@ -6,10 +6,10 @@ import {FormattedMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 import {useHistory} from 'react-router-dom';
 
-import {ApplicationCogIcon} from '@mattermost/compass-icons/components';
+import {ApplicationCogIcon} from '@orlu/compass-icons/components';
 
-import {Permissions} from 'mattermost-redux/constants';
-import {getInt} from 'mattermost-redux/selectors/entities/preferences';
+import {Permissions} from '@orlu/redux/constants';
+import {getInt} from '@orlu/redux/selectors/entities/preferences';
 
 import * as Menu from 'components/menu';
 import {OnboardingTaskCategory, OnboardingTasksName, TaskNameMapToSteps, useHandleOnBoardingTaskData, VisitSystemConsoleTour} from 'components/onboarding_tasks';

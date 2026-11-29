@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test, getAdminClient} from '@mattermost/playwright-lib';
-import type {PlaywrightExtended} from '@mattermost/playwright-lib';
+import {expect, test, getAdminClient} from '@orlu/playwright-lib';
+import type {PlaywrightExtended} from '@orlu/playwright-lib';
 
 // Teams created by pw.initSetup() in each test are tracked here and deleted in
 // afterEach so local environments don't accumulate stale teams across runs.

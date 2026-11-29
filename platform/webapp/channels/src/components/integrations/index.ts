@@ -3,7 +3,7 @@
 
 import {connect} from 'react-redux';
 
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
 
 import type {GlobalState} from 'types/store';
 

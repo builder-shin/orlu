@@ -6,13 +6,13 @@ import React, {useEffect} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {useParams} from 'react-router-dom';
 
-import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
+import {isDesktopApp} from '@orlu/shared/utils/user_agent';
 
-import {fetchMyCategories} from 'mattermost-redux/actions/channel_categories';
-import {fetchChannelsAndMembers, getChannelStats} from 'mattermost-redux/actions/channels';
-import {fetchTeamScheduledPosts} from 'mattermost-redux/actions/scheduled_posts';
-import {selectTeam} from 'mattermost-redux/actions/teams';
-import {getCurrentChannel} from 'mattermost-redux/selectors/entities/channels';
+import {fetchMyCategories} from '@orlu/redux/actions/channel_categories';
+import {fetchChannelsAndMembers, getChannelStats} from '@orlu/redux/actions/channels';
+import {fetchTeamScheduledPosts} from '@orlu/redux/actions/scheduled_posts';
+import {selectTeam} from '@orlu/redux/actions/teams';
+import {getCurrentChannel} from '@orlu/redux/selectors/entities/channels';
 
 import {getIsRhsOpen} from 'selectors/rhs';
 

@@ -18,9 +18,9 @@ import {
 import React, {useCallback, useId, useState, type JSX} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {Button} from '@mattermost/shared/components/button';
-import {supportsOptions} from '@mattermost/types/properties';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import {Button} from '@orlu/shared/components/button';
+import {supportsOptions} from '@orlu/types/properties';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import './session_attribute_editor.scss';
 

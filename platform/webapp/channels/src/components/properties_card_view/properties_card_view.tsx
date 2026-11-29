@@ -4,11 +4,11 @@
 import React, {useMemo} from 'react';
 import {defineMessages, FormattedMessage} from 'react-intl';
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Post} from '@mattermost/types/posts';
-import type {NameMappedPropertyFields, PropertyField, PropertyValue} from '@mattermost/types/properties';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Channel} from '@orlu/types/channels';
+import type {Post} from '@orlu/types/posts';
+import type {NameMappedPropertyFields, PropertyField, PropertyValue} from '@orlu/types/properties';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
 import PropertyValueRenderer from './propertyValueRenderer/propertyValueRenderer';
 

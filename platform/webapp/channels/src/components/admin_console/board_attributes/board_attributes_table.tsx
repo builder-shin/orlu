@@ -7,11 +7,11 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import styled from 'styled-components';
 
-import {LockOutlineIcon, PlusIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import {supportsOptions} from '@mattermost/types/properties';
-import {type BoardsPropertyField} from '@mattermost/types/properties_board';
-import {collectionToArray} from '@mattermost/types/utilities';
+import {LockOutlineIcon, PlusIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import {supportsOptions} from '@orlu/types/properties';
+import {type BoardsPropertyField} from '@orlu/types/properties_board';
+import {collectionToArray} from '@orlu/types/utilities';
 
 import LoadingScreen from 'components/loading_screen';
 

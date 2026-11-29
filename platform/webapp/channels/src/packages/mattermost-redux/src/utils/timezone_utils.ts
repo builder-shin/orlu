@@ -3,7 +3,7 @@
 
 import type {Timezone} from 'timezones.json';
 
-import type {UserTimezone} from '@mattermost/types/users';
+import type {UserTimezone} from '@orlu/types/users';
 
 export function getUserCurrentTimezone(userTimezone?: UserTimezone): string {
     if (!userTimezone) {

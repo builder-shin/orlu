@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import {fetchMissingChannels} from 'mattermost-redux/actions/channels';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
+import {fetchMissingChannels} from '@orlu/redux/actions/channels';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
 
 import {makeUseEntity} from 'components/common/hooks/useEntity';
 

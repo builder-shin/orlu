@@ -6,7 +6,7 @@ import React from 'react';
 import type {MessageDescriptor} from 'react-intl';
 import {FormattedMessage} from 'react-intl';
 
-import type IconProps from '@mattermost/compass-icons/components/props';
+import type IconProps from '@orlu/compass-icons/components/props';
 
 import * as Menu from 'components/menu';
 

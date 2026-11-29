@@ -17,9 +17,9 @@ import (
 
 	"github.com/jmoiron/sqlx"
 
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
-	sq "github.com/mattermost/squirrel"
+	"github.com/builder-shin/orlu/platform/server/channels/store/storetest"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 type StoreTestWrapper struct {

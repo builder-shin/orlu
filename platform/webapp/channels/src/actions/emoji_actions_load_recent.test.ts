@@ -4,11 +4,11 @@
 import nock from 'nock';
 import {BATCH} from 'redux-batched-actions';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {EmojiTypes} from 'mattermost-redux/action_types';
-import {setSystemEmojis} from 'mattermost-redux/actions/emojis';
-import {Client4} from 'mattermost-redux/client';
+import {EmojiTypes} from '@orlu/redux/action_types';
+import {setSystemEmojis} from '@orlu/redux/actions/emojis';
+import {Client4} from '@orlu/redux/client';
 
 import * as Actions from 'actions/emoji_actions';
 

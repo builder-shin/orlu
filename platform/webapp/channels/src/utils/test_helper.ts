@@ -1,28 +1,28 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Bot} from '@mattermost/types/bots';
-import {CategorySorting} from '@mattermost/types/channel_categories';
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import type {Channel, ChannelMembership, ChannelNotifyProps, ChannelWithTeamData} from '@mattermost/types/channels';
-import type {Invoice, Product, Subscription, CloudCustomer} from '@mattermost/types/cloud';
-import type {ClientLicense} from '@mattermost/types/config';
-import type {SystemEmoji, CustomEmoji} from '@mattermost/types/emojis';
-import type {FileInfo} from '@mattermost/types/files';
-import type {Group} from '@mattermost/types/groups';
-import type {Command, IncomingWebhook, OutgoingWebhook} from '@mattermost/types/integrations';
-import type {Post} from '@mattermost/types/posts';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {Reaction} from '@mattermost/types/reactions';
-import type {RemoteCluster} from '@mattermost/types/remote_clusters';
-import type {Role} from '@mattermost/types/roles';
-import type {Session} from '@mattermost/types/sessions';
-import type {Team, TeamMembership} from '@mattermost/types/teams';
-import {CustomStatusDuration} from '@mattermost/types/users';
-import type {UserProfile, UserAccessToken, UserCustomStatus} from '@mattermost/types/users';
+import type {Bot} from '@orlu/types/bots';
+import {CategorySorting} from '@orlu/types/channel_categories';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import type {Channel, ChannelMembership, ChannelNotifyProps, ChannelWithTeamData} from '@orlu/types/channels';
+import type {Invoice, Product, Subscription, CloudCustomer} from '@orlu/types/cloud';
+import type {ClientLicense} from '@orlu/types/config';
+import type {SystemEmoji, CustomEmoji} from '@orlu/types/emojis';
+import type {FileInfo} from '@orlu/types/files';
+import type {Group} from '@orlu/types/groups';
+import type {Command, IncomingWebhook, OutgoingWebhook} from '@orlu/types/integrations';
+import type {Post} from '@orlu/types/posts';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {Reaction} from '@orlu/types/reactions';
+import type {RemoteCluster} from '@orlu/types/remote_clusters';
+import type {Role} from '@orlu/types/roles';
+import type {Session} from '@orlu/types/sessions';
+import type {Team, TeamMembership} from '@orlu/types/teams';
+import {CustomStatusDuration} from '@orlu/types/users';
+import type {UserProfile, UserAccessToken, UserCustomStatus} from '@orlu/types/users';
 
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import type {PostDraft} from 'types/store/draft';
 

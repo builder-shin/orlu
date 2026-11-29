@@ -4,13 +4,13 @@
 import {useEffect, useMemo} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {PropertyField, PropertyFieldOption} from '@mattermost/types/properties';
-import type {GlobalState} from '@mattermost/types/store';
+import type {PropertyField, PropertyFieldOption} from '@orlu/types/properties';
+import type {GlobalState} from '@orlu/types/store';
 
-import {fetchPropertyFields} from 'mattermost-redux/actions/properties';
-import {ACCESS_CONTROL_PROPERTY_GROUP} from 'mattermost-redux/constants/properties';
-import {getFeatureFlagValue, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getChannelAttributeFields} from 'mattermost-redux/selectors/entities/properties';
+import {fetchPropertyFields} from '@orlu/redux/actions/properties';
+import {ACCESS_CONTROL_PROPERTY_GROUP} from '@orlu/redux/constants/properties';
+import {getFeatureFlagValue, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getChannelAttributeFields} from '@orlu/redux/selectors/entities/properties';
 
 import {
     CLASSIFICATIONS_CHANNEL_FIELD_NAME,

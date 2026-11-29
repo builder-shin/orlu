@@ -5,9 +5,9 @@ import React, {useCallback} from 'react';
 import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {CheckIcon} from '@mattermost/compass-icons/components';
+import {CheckIcon} from '@orlu/compass-icons/components';
 
-import {isChannelAttributesRequiredEnabled} from 'mattermost-redux/selectors/entities/general';
+import {isChannelAttributesRequiredEnabled} from '@orlu/redux/selectors/entities/general';
 
 import * as Menu from 'components/menu';
 

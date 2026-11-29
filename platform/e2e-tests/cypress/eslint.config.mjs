@@ -5,7 +5,7 @@ import pluginCypress from 'eslint-plugin-cypress';
 import noOnlyTest from 'eslint-plugin-no-only-tests';
 import globals from 'globals';
 
-import eslintPlugin from '@mattermost/eslint-plugin';
+import eslintPlugin from '@orlu/eslint-plugin';
 
 export default [
     {

@@ -5,7 +5,7 @@ import {screen} from '@testing-library/react';
 import type {ComponentProps} from 'react';
 import React from 'react';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {renderWithContext, userEvent} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
@@ -32,9 +32,9 @@ const baseState: DeepPartial<GlobalState> = {
     },
 };
 
-jest.mock('@mattermost/client', () => ({
-    ...jest.requireActual('@mattermost/client'),
-    Client4: class MockClient4 extends jest.requireActual('@mattermost/client').Client4 {
+jest.mock('@orlu/client', () => ({
+    ...jest.requireActual('@orlu/client'),
+    Client4: class MockClient4 extends jest.requireActual('@orlu/client').Client4 {
         getUserCustomProfileAttributesValues = jest.fn();
     },
 }));

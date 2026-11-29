@@ -3,8 +3,8 @@
 
 import React from 'react';
 
-import {InvoiceLineItemType} from '@mattermost/types/cloud';
-import type {Invoice} from '@mattermost/types/cloud';
+import {InvoiceLineItemType} from '@orlu/types/cloud';
+import type {Invoice} from '@orlu/types/cloud';
 
 import {renderWithContext} from 'tests/react_testing_utils';
 

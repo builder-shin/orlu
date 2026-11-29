@@ -6,13 +6,13 @@ import type {ChangeEvent, JSX, ReactNode, SyntheticEvent} from 'react';
 import {defineMessage, FormattedDate, FormattedMessage, FormattedTime} from 'react-intl';
 import {Link} from 'react-router-dom';
 
-import {Button} from '@mattermost/shared/components/button';
-import type {Bot as BotType} from '@mattermost/types/bots';
-import type {ServerError} from '@mattermost/types/errors';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile, UserAccessToken} from '@mattermost/types/users';
+import {Button} from '@orlu/shared/components/button';
+import type {Bot as BotType} from '@orlu/types/bots';
+import type {ServerError} from '@orlu/types/errors';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile, UserAccessToken} from '@orlu/types/users';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import type {ExpiryPreset} from 'components/common/token_expiry_picker/token_expiry';
 import {

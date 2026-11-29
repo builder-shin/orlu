@@ -14,14 +14,14 @@ import {
     ClockOutlineIcon,
     ChevronRightIcon,
     CheckIcon,
-} from '@mattermost/compass-icons/components';
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import {CategorySorting} from '@mattermost/types/channel_categories';
+} from '@orlu/compass-icons/components';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import {CategorySorting} from '@orlu/types/channel_categories';
 
-import {setCategoryMuted, setCategorySorting} from 'mattermost-redux/actions/channel_categories';
-import {readMultipleChannels} from 'mattermost-redux/actions/channels';
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
-import {shouldShowUnreadsCategory} from 'mattermost-redux/selectors/entities/preferences';
+import {setCategoryMuted, setCategorySorting} from '@orlu/redux/actions/channel_categories';
+import {readMultipleChannels} from '@orlu/redux/actions/channels';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
+import {shouldShowUnreadsCategory} from '@orlu/redux/selectors/entities/preferences';
 
 import {openModal} from 'actions/views/modals';
 import {makeGetUnreadIdsForCategory} from 'selectors/views/channel_sidebar';

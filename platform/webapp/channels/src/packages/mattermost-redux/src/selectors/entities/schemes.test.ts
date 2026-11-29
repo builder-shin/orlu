@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
-import type {Scheme} from '@mattermost/types/schemes';
-import type {Team} from '@mattermost/types/teams';
+import type {Channel} from '@orlu/types/channels';
+import type {Scheme} from '@orlu/types/schemes';
+import type {Team} from '@orlu/types/teams';
 
-import {ScopeTypes} from 'mattermost-redux/constants/schemes';
-import * as Selectors from 'mattermost-redux/selectors/entities/schemes';
-import deepFreezeAndThrowOnMutation from 'mattermost-redux/utils/deep_freeze';
+import {ScopeTypes} from '@orlu/redux/constants/schemes';
+import * as Selectors from '@orlu/redux/selectors/entities/schemes';
+import deepFreezeAndThrowOnMutation from '@orlu/redux/utils/deep_freeze';
 
 import TestHelper from '../../../test/test_helper';
 

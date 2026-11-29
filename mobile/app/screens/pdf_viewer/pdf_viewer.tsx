@@ -8,7 +8,7 @@ import {
     type OnPasswordFailedEvent,
     type OnPasswordLimitReachedEvent,
     type OnPasswordRequiredEvent,
-} from '@mattermost/secure-pdf-viewer';
+} from '@orlu/secure-pdf-viewer';
 import {useNavigation} from 'expo-router';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {useIntl} from 'react-intl';

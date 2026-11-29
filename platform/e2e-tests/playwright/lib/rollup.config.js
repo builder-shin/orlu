@@ -26,8 +26,8 @@ export default {
     ],
     external: [
         '@playwright/test',
-        '@mattermost/client',
-        '@mattermost/types/config',
+        '@orlu/client',
+        '@orlu/types/config',
         '@axe-core/playwright',
         '@azure/storage-blob',
         '@percy/playwright',

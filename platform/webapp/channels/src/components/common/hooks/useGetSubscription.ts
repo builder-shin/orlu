@@ -4,13 +4,13 @@
 import {useEffect, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {Subscription} from '@mattermost/types/cloud';
+import type {Subscription} from '@orlu/types/cloud';
 
 import {
     getCloudSubscription as getCloudSubscriptionAction,
-} from 'mattermost-redux/actions/cloud';
-import {getCloudSubscription} from 'mattermost-redux/selectors/entities/cloud';
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+} from '@orlu/redux/actions/cloud';
+import {getCloudSubscription} from '@orlu/redux/selectors/entities/cloud';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 export default function useGetSubscription(): Subscription | undefined {
     const cloudSubscription = useSelector(getCloudSubscription);

@@ -5,19 +5,19 @@ import fs from 'fs';
 
 import nock from 'nock';
 
-import {CollapsedThreads} from '@mattermost/types/config';
-import type {Post, PostList} from '@mattermost/types/posts';
-import type {GlobalState} from '@mattermost/types/store';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import {CollapsedThreads} from '@orlu/types/config';
+import type {Post, PostList} from '@orlu/types/posts';
+import type {GlobalState} from '@orlu/types/store';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import {PostTypes, UserTypes} from 'mattermost-redux/action_types';
-import {getChannelStats} from 'mattermost-redux/actions/channels';
-import {createCustomEmoji} from 'mattermost-redux/actions/emojis';
-import * as Actions from 'mattermost-redux/actions/posts';
-import {loadMe} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import {isPostFlagged} from 'mattermost-redux/selectors/entities/posts';
-import type {GetStateFunc} from 'mattermost-redux/types/actions';
+import {PostTypes, UserTypes} from '@orlu/redux/action_types';
+import {getChannelStats} from '@orlu/redux/actions/channels';
+import {createCustomEmoji} from '@orlu/redux/actions/emojis';
+import * as Actions from '@orlu/redux/actions/posts';
+import {loadMe} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import {isPostFlagged} from '@orlu/redux/selectors/entities/posts';
+import type {GetStateFunc} from '@orlu/redux/types/actions';
 
 import mockStore from 'tests/test_store';
 
@@ -27,7 +27,7 @@ import {Preferences, Posts, RequestStatus} from '../constants';
 
 const OK_RESPONSE = {status: 'OK'};
 
-jest.mock('mattermost-redux/actions/status_profile_polling', () => ({
+jest.mock('@orlu/redux/actions/status_profile_polling', () => ({
     batchFetchStatusesProfilesGroupsFromPosts: jest.fn(() => {
         return {type: ''};
     }),

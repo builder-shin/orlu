@@ -12,15 +12,15 @@ import {
     FolderMoveOutlineIcon,
     ChevronRightIcon,
     CheckIcon,
-} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
-import type {Channel} from '@mattermost/types/channels';
+} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
+import type {Channel} from '@orlu/types/channels';
 
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
-import {getCategoryInTeamWithChannel, isChannelInManagedCategory} from 'mattermost-redux/selectors/entities/channel_categories';
-import {getAllChannels} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
+import {getCategoryInTeamWithChannel, isChannelInManagedCategory} from '@orlu/redux/selectors/entities/channel_categories';
+import {getAllChannels} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
 
 import {addChannelsInSidebar} from 'actions/views/channel_sidebar';
 import {openModal} from 'actions/views/modals';

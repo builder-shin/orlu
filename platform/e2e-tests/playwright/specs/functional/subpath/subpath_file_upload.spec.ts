@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {test, expect, requireSubpathServer} from '@mattermost/playwright-lib';
+import {test, expect, requireSubpathServer} from '@orlu/playwright-lib';
 
 test.describe('Subpath - file upload', {tag: '@subpath'}, () => {
     test.beforeAll(() => {

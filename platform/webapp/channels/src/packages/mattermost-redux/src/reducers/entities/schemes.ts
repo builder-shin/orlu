@@ -3,10 +3,10 @@
 
 import {combineReducers} from 'redux';
 
-import type {Scheme} from '@mattermost/types/schemes';
+import type {Scheme} from '@orlu/types/schemes';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {SchemeTypes, UserTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {SchemeTypes, UserTypes} from '@orlu/redux/action_types';
 
 function schemes(state: {
     [x: string]: Scheme;

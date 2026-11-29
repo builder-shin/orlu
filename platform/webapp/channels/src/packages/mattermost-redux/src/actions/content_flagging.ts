@@ -1,18 +1,18 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
-import type {ContentFlaggingConfig} from '@mattermost/types/content_flagging';
-import type {Post} from '@mattermost/types/posts';
-import type {NameMappedPropertyFields, PropertyValue} from '@mattermost/types/properties';
-import type {Team} from '@mattermost/types/teams';
+import type {Channel} from '@orlu/types/channels';
+import type {ContentFlaggingConfig} from '@orlu/types/content_flagging';
+import type {Post} from '@orlu/types/posts';
+import type {NameMappedPropertyFields, PropertyValue} from '@orlu/types/properties';
+import type {Team} from '@orlu/types/teams';
 
-import {TeamTypes, ContentFlaggingTypes} from 'mattermost-redux/action_types';
-import {logError} from 'mattermost-redux/actions/errors';
-import {forceLogoutIfNecessary} from 'mattermost-redux/actions/helpers';
-import {Client4} from 'mattermost-redux/client';
-import type {ActionFuncAsync, ActionFunc} from 'mattermost-redux/types/actions';
-import {DelayedDataLoader} from 'mattermost-redux/utils/data_loader';
+import {TeamTypes, ContentFlaggingTypes} from '@orlu/redux/action_types';
+import {logError} from '@orlu/redux/actions/errors';
+import {forceLogoutIfNecessary} from '@orlu/redux/actions/helpers';
+import {Client4} from '@orlu/redux/client';
+import type {ActionFuncAsync, ActionFunc} from '@orlu/redux/types/actions';
+import {DelayedDataLoader} from '@orlu/redux/utils/data_loader';
 
 export type ContentFlaggingChannelRequestIdentifier = {
     channelId?: string;

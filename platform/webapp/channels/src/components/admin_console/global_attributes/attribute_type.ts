@@ -5,11 +5,11 @@ import type {ComponentType} from 'react';
 import type {MessageDescriptor} from 'react-intl';
 import {defineMessage} from 'react-intl';
 
-import {ChevronDownCircleOutlineIcon, EmailOutlineIcon, FormatListBulletedIcon, LinkVariantIcon, MenuVariantIcon, PoundIcon, SitemapIcon, SortAscendingIcon} from '@mattermost/compass-icons/components';
-import type IconProps from '@mattermost/compass-icons/components/props';
-import type {FieldValueType, PropertyField} from '@mattermost/types/properties';
-import {supportsExternalSync} from '@mattermost/types/properties';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import {ChevronDownCircleOutlineIcon, EmailOutlineIcon, FormatListBulletedIcon, LinkVariantIcon, MenuVariantIcon, PoundIcon, SitemapIcon, SortAscendingIcon} from '@orlu/compass-icons/components';
+import type IconProps from '@orlu/compass-icons/components/props';
+import type {FieldValueType, PropertyField} from '@orlu/types/properties';
+import {supportsExternalSync} from '@orlu/types/properties';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
 // Server-persisted field.type values Global Attributes can create or edit.
 export type AttributeFieldType = 'text' | 'select' | 'multiselect' | 'rank' | 'graph';

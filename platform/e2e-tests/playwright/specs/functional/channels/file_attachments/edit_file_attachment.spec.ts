@@ -3,7 +3,7 @@
 
 import type {Page} from '@playwright/test';
 
-import {test} from '@mattermost/playwright-lib';
+import {test} from '@orlu/playwright-lib';
 
 /**
  * @objective Verify that users can edit a post and modify its content

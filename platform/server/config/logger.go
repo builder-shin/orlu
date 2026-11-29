@@ -12,12 +12,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/mattermost/logr/v2"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/logr"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/public/utils"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/fileutils"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/utils"
 )
 
 const (

@@ -3,9 +3,9 @@
 
 import shallowEqual from 'shallow-equals';
 
-import type {FieldValueType} from '@mattermost/types/properties';
+import type {FieldValueType} from '@orlu/types/properties';
 
-import {createSelectorCreator, defaultMemoize} from 'mattermost-redux/selectors/create_selector';
+import {createSelectorCreator, defaultMemoize} from '@orlu/redux/selectors/create_selector';
 
 // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 export function memoizeResult<F extends Function>(func: F, measure: Function | undefined = undefined): F {

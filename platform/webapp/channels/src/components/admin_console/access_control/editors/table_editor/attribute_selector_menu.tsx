@@ -18,13 +18,13 @@ import {
     ShieldAlertOutlineIcon,
     SortAscendingIcon,
     SitemapIcon,
-} from '@mattermost/compass-icons/components';
-import type IconProps from '@mattermost/compass-icons/components/props';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import {isSessionAttributeField} from '@mattermost/types/properties_user';
+} from '@orlu/compass-icons/components';
+import type IconProps from '@orlu/compass-icons/components/props';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import {isSessionAttributeField} from '@orlu/types/properties_user';
 
-import {isPropertyFieldSynced} from 'mattermost-redux/utils/property_utils';
+import {isPropertyFieldSynced} from '@orlu/redux/utils/property_utils';
 
 import {PLATFORM_ICONS, platformLabels} from 'components/admin_console/session_attributes/platform_icons';
 import {getSessionAttrs} from 'components/admin_console/session_attributes/utils';

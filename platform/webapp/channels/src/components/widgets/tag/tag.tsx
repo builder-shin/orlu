@@ -6,8 +6,8 @@ import React, {memo, useMemo} from 'react';
 import type {MouseEventHandler} from 'react';
 import styled, {css} from 'styled-components';
 
-import glyphMap from '@mattermost/compass-icons/components';
-import type {IconGlyphTypes} from '@mattermost/compass-icons/IconGlyphs';
+import glyphMap from '@orlu/compass-icons/components';
+import type {IconGlyphTypes} from '@orlu/compass-icons/IconGlyphs';
 
 export type TagVariant = 'info' | 'success' | 'warning' | 'danger' | 'dangerDim' | 'default';
 

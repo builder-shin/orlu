@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Job} from '@mattermost/types/jobs';
+import type {Job} from '@orlu/types/jobs';
 
-import {JobTypes} from 'mattermost-redux/action_types';
-import reducer from 'mattermost-redux/reducers/entities/jobs';
+import {JobTypes} from '@orlu/redux/action_types';
+import reducer from '@orlu/redux/reducers/entities/jobs';
 
 describe('reducers/entities/jobs', () => {
     describe('jobsByTypeList RECEIVED_JOB', () => {

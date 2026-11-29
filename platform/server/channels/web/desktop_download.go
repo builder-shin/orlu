@@ -12,7 +12,7 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 // orlu 데스크톱 설치 파일은 R2에 버전이 붙은 이름으로 올라간다(docs/desktop-auto-update.md).

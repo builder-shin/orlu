@@ -13,15 +13,15 @@
 - `packages/mattermost-redux/` – embedded redux package mirroring the standalone repo.
 
 ## Layering Rules
-- Components never call `Client4` directly; async work flows through `actions` → `mattermost-redux` → API packages.
-- Shared state comes from `mattermost-redux/state.entities.*`; UI/persisted state belongs in `state.views.*`.
+- Components never call `Client4` directly; async work flows through `actions` → `@orlu/redux` → API packages.
+- Shared state comes from `@orlu/redux/state.entities.*`; UI/persisted state belongs in `state.views.*`.
 - Prefer hooks (`useSelector`, `useDispatch`, custom hooks) over legacy HOCs.
 - Keep cross-layer imports stable: `components` may import `selectors`, `utils`, `types`, but not `reducers` or `store`.
 
 ## State Management Primer
 - Redux store configured in `store/index.ts`; persistence handled via redux-persist + localForage.
 - Selector factories (`makeGet...`) should be memoized per component instance.
-- Use `mattermost-redux` for server-backed data; add new entity fields there first, then expose selectors into this workspace.
+- Use `@orlu/redux` for server-backed data; add new entity fields there first, then expose selectors into this workspace.
 
 ## How to Navigate
 - Start from route entry (`root.tsx` and `root.html`) to understand bootstrapping and async chunk loading.

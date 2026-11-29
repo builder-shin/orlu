@@ -7,10 +7,10 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/api4"
-	"github.com/mattermost/mattermost/server/v8/channels/store/searchtest"
-	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine"
+	"github.com/builder-shin/orlu/platform/server/channels/api4"
+	"github.com/builder-shin/orlu/platform/server/channels/store/searchtest"
+	"github.com/builder-shin/orlu/platform/server/platform/services/searchengine"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 
 	"github.com/stretchr/testify/suite"
 )

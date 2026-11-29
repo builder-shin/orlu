@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/mattermost/mattermost/server/public/utils/timeutils"
+	"github.com/builder-shin/orlu/platform/server/public/utils/timeutils"
 )
 
 // SysconsoleAncillaryPermissions maps the non-sysconsole permissions required by each sysconsole view.

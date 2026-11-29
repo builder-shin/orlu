@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
-import type {Channel} from '@mattermost/types/channels';
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
-import type {Team} from '@mattermost/types/teams';
+import type {Client4} from '@orlu/client';
+import type {Channel} from '@orlu/types/channels';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
+import type {Team} from '@orlu/types/teams';
 
 // Channel attributes share the access_control group with Classification Markings.
 export const GROUP = 'access_control';

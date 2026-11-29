@@ -4,7 +4,7 @@
 import React, {type JSX} from 'react';
 import {FormattedTime, FormattedDate} from 'react-intl';
 
-import type {JobStatus} from '@mattermost/types/jobs';
+import type {JobStatus} from '@orlu/types/jobs';
 
 import {JobStatuses} from 'utils/constants';
 

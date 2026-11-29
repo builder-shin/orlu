@@ -6,17 +6,17 @@ import type {ConnectedProps} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {ClientConfig} from '@mattermost/types/config';
+import type {ClientConfig} from '@orlu/types/config';
 
-import {getTeams} from 'mattermost-redux/actions/teams';
-import {getTeamsUnreadStatuses} from 'mattermost-redux/selectors/entities/channels';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {get} from 'mattermost-redux/selectors/entities/preferences';
+import {getTeams} from '@orlu/redux/actions/teams';
+import {getTeamsUnreadStatuses} from '@orlu/redux/selectors/entities/channels';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {get} from '@orlu/redux/selectors/entities/preferences';
 import {
     getCurrentTeamId,
     getJoinableTeamIds,
     getMyTeams,
-} from 'mattermost-redux/selectors/entities/teams';
+} from '@orlu/redux/selectors/entities/teams';
 
 import {switchTeam, updateTeamsOrderForUser} from 'actions/team_actions';
 import {getCurrentLocale} from 'selectors/i18n';

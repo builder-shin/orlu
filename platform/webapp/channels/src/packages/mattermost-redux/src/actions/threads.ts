@@ -4,21 +4,21 @@
 import uniq from 'lodash/uniq';
 import {batchActions} from 'redux-batched-actions';
 
-import type {Post} from '@mattermost/types/posts';
-import type {UserThread, UserThreadList} from '@mattermost/types/threads';
+import type {Post} from '@orlu/types/posts';
+import type {UserThread, UserThreadList} from '@orlu/types/threads';
 
-import {ThreadTypes, PostTypes, UserTypes} from 'mattermost-redux/action_types';
-import {getMissingFilesByPosts} from 'mattermost-redux/actions/files';
-import {getMissingProfilesByIds} from 'mattermost-redux/actions/users';
-import {Client4} from 'mattermost-redux/client';
-import ThreadConstants from 'mattermost-redux/constants/threads';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {makeGetPostsForThread} from 'mattermost-redux/selectors/entities/posts';
-import {isCollapsedThreadsEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getThread as getThreadSelector, getThreadsInChannel} from 'mattermost-redux/selectors/entities/threads';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import type {DispatchFunc, GetStateFunc, ActionFunc, ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {ThreadTypes, PostTypes, UserTypes} from '@orlu/redux/action_types';
+import {getMissingFilesByPosts} from '@orlu/redux/actions/files';
+import {getMissingProfilesByIds} from '@orlu/redux/actions/users';
+import {Client4} from '@orlu/redux/client';
+import ThreadConstants from '@orlu/redux/constants/threads';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {makeGetPostsForThread} from '@orlu/redux/selectors/entities/posts';
+import {isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getThread as getThreadSelector, getThreadsInChannel} from '@orlu/redux/selectors/entities/threads';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
+import type {DispatchFunc, GetStateFunc, ActionFunc, ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {logError} from './errors';
 import {forceLogoutIfNecessary} from './helpers';

@@ -3,13 +3,13 @@
 
 /* eslint-disable max-lines */
 
-import type {AccessControlPolicy, CELExpressionError, AccessControlTestResult, AccessControlPoliciesResult, AccessControlPolicyChannelsResult, AccessControlVisualAST, AccessControlAttributes, AccessControlPolicyActiveUpdate, PolicySimulationResponse, PolicySimulationByUsersParams} from '@mattermost/types/access_control';
-import type {ClusterInfo, AnalyticsRow, SchemaMigration, LogFilterQuery} from '@mattermost/types/admin';
-import type {Audit} from '@mattermost/types/audits';
-import type {UserAutocomplete, AutocompleteSuggestion} from '@mattermost/types/autocomplete';
-import type {Bot, BotPatch} from '@mattermost/types/bots';
-import type {ChannelBookmark, ChannelBookmarkCreate, ChannelBookmarkPatch, UpdateChannelBookmarkResponse} from '@mattermost/types/channel_bookmarks';
-import type {ChannelCategory, OrderedChannelCategories} from '@mattermost/types/channel_categories';
+import type {AccessControlPolicy, CELExpressionError, AccessControlTestResult, AccessControlPoliciesResult, AccessControlPolicyChannelsResult, AccessControlVisualAST, AccessControlAttributes, AccessControlPolicyActiveUpdate, PolicySimulationResponse, PolicySimulationByUsersParams} from '@orlu/types/access_control';
+import type {ClusterInfo, AnalyticsRow, SchemaMigration, LogFilterQuery} from '@orlu/types/admin';
+import type {Audit} from '@orlu/types/audits';
+import type {UserAutocomplete, AutocompleteSuggestion} from '@orlu/types/autocomplete';
+import type {Bot, BotPatch} from '@orlu/types/bots';
+import type {ChannelBookmark, ChannelBookmarkCreate, ChannelBookmarkPatch, UpdateChannelBookmarkResponse} from '@orlu/types/channel_bookmarks';
+import type {ChannelCategory, OrderedChannelCategories} from '@orlu/types/channel_categories';
 import type {
     Channel,
     ChannelJoinRequest,
@@ -28,9 +28,9 @@ import type {
     ChannelSearchOpts,
     GetChannelJoinRequestsOptions,
     ServerChannel,
-} from '@mattermost/types/channels';
-import type {Options, StatusOK, ClientResponse, FetchPaginatedThreadOptions, OptsSignalExt} from '@mattermost/types/client4';
-import {LogLevel} from '@mattermost/types/client4';
+} from '@orlu/types/channels';
+import type {Options, StatusOK, ClientResponse, FetchPaginatedThreadOptions, OptsSignalExt} from '@orlu/types/client4';
+import {LogLevel} from '@orlu/types/client4';
 import type {
     Address,
     Product,
@@ -43,8 +43,8 @@ import type {
     ValidBusinessEmail,
     Installation,
     PreviewModalContentData,
-} from '@mattermost/types/cloud';
-import type {Compliance} from '@mattermost/types/compliance';
+} from '@orlu/types/cloud';
+import type {Compliance} from '@orlu/types/compliance';
 import type {
     ClientConfig,
     ClientLicense,
@@ -57,20 +57,20 @@ import type {
     AllowedIPRange,
     FetchIPResponse,
     LdapSettings, ContentFlaggingSettings,
-} from '@mattermost/types/config';
-import type {ContentFlaggingConfig} from '@mattermost/types/content_flagging';
+} from '@orlu/types/config';
+import type {ContentFlaggingConfig} from '@orlu/types/content_flagging';
 import type {
     DataRetentionCustomPolicies,
     CreateDataRetentionCustomPolicy,
     PatchDataRetentionCustomPolicy,
     GetDataRetentionCustomPoliciesRequest,
-} from '@mattermost/types/data_retention';
-import type {DeliveryTrackingConfig} from '@mattermost/types/delivery_tracking';
-import type {Draft} from '@mattermost/types/drafts';
-import type {CustomEmoji} from '@mattermost/types/emojis';
-import type {ServerError} from '@mattermost/types/errors';
-import type {FileInfo, FileUploadResponse, FileSearchResults} from '@mattermost/types/files';
-import type {SystemSetting} from '@mattermost/types/general';
+} from '@orlu/types/data_retention';
+import type {DeliveryTrackingConfig} from '@orlu/types/delivery_tracking';
+import type {Draft} from '@orlu/types/drafts';
+import type {CustomEmoji} from '@orlu/types/emojis';
+import type {ServerError} from '@orlu/types/errors';
+import type {FileInfo, FileUploadResponse, FileSearchResults} from '@orlu/types/files';
+import type {SystemSetting} from '@orlu/types/general';
 import type {
     Group,
     GroupPatch,
@@ -86,9 +86,9 @@ import type {
     GetGroupsForUserParams,
     GroupStats,
     GroupMember,
-} from '@mattermost/types/groups';
-import type {HealthFindingFilter, HealthFindingList} from '@mattermost/types/health';
-import type {PostActionResponse} from '@mattermost/types/integration_actions';
+} from '@orlu/types/groups';
+import type {HealthFindingFilter, HealthFindingList} from '@orlu/types/health';
+import type {PostActionResponse} from '@orlu/types/integration_actions';
 import type {
     Command,
     CommandArgs,
@@ -100,26 +100,26 @@ import type {
     OutgoingOAuthConnection,
     OutgoingWebhook,
     SubmitDialogResponse,
-} from '@mattermost/types/integrations';
-import type {Job, JobType, JobTypeBase} from '@mattermost/types/jobs';
-import type {ServerLimits} from '@mattermost/types/limits';
-import type {MfaSecret} from '@mattermost/types/mfa';
-import type {Post, PostList, PostSearchResults, PostsUsageResponse, TeamsUsageResponse, PaginatedPostList, FilesUsageResponse, PostAcknowledgement, PostAnalytics, PostInfo} from '@mattermost/types/posts';
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {ProductNotices} from '@mattermost/types/product_notices';
-import type {NameMappedPropertyFields, PropertyField, PropertyFieldOptionPage, PropertyValue} from '@mattermost/types/properties';
-import type {UserPropertyField, UserPropertyFieldPatch} from '@mattermost/types/properties_user';
-import type {Reaction} from '@mattermost/types/reactions';
-import type {RemoteCluster, RemoteClusterAcceptInvite, RemoteClusterPatch, RemoteClusterWithPassword} from '@mattermost/types/remote_clusters';
-import type {ActionSearchRequest, ActionSearchResponse} from '@mattermost/types/render_permissions';
-import type {UserReport, UserReportFilter, UserReportOptions} from '@mattermost/types/reports';
-import type {Role} from '@mattermost/types/roles';
-import type {SamlCertificateStatus, SamlMetadataResponse} from '@mattermost/types/saml';
-import type {ScheduledPost} from '@mattermost/types/schedule_post';
-import type {Scheme} from '@mattermost/types/schemes';
-import type {Session} from '@mattermost/types/sessions';
-import type {CompleteOnboardingRequest} from '@mattermost/types/setup';
-import type {RemoteClusterInfo, SharedChannelRemote} from '@mattermost/types/shared_channels';
+} from '@orlu/types/integrations';
+import type {Job, JobType, JobTypeBase} from '@orlu/types/jobs';
+import type {ServerLimits} from '@orlu/types/limits';
+import type {MfaSecret} from '@orlu/types/mfa';
+import type {Post, PostList, PostSearchResults, PostsUsageResponse, TeamsUsageResponse, PaginatedPostList, FilesUsageResponse, PostAcknowledgement, PostAnalytics, PostInfo} from '@orlu/types/posts';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {ProductNotices} from '@orlu/types/product_notices';
+import type {NameMappedPropertyFields, PropertyField, PropertyFieldOptionPage, PropertyValue} from '@orlu/types/properties';
+import type {UserPropertyField, UserPropertyFieldPatch} from '@orlu/types/properties_user';
+import type {Reaction} from '@orlu/types/reactions';
+import type {RemoteCluster, RemoteClusterAcceptInvite, RemoteClusterPatch, RemoteClusterWithPassword} from '@orlu/types/remote_clusters';
+import type {ActionSearchRequest, ActionSearchResponse} from '@orlu/types/render_permissions';
+import type {UserReport, UserReportFilter, UserReportOptions} from '@orlu/types/reports';
+import type {Role} from '@orlu/types/roles';
+import type {SamlCertificateStatus, SamlMetadataResponse} from '@orlu/types/saml';
+import type {ScheduledPost} from '@orlu/types/schedule_post';
+import type {Scheme} from '@orlu/types/schemes';
+import type {Session} from '@orlu/types/sessions';
+import type {CompleteOnboardingRequest} from '@orlu/types/setup';
+import type {RemoteClusterInfo, SharedChannelRemote} from '@orlu/types/shared_channels';
 import type {
     GetTeamMembersOpts,
     MemberInviteProfile,
@@ -133,9 +133,9 @@ import type {
     TeamSearchOpts,
     PagedTeamSearchOpts,
     NotPagedTeamSearchOpts,
-} from '@mattermost/types/teams';
-import type {TermsOfService} from '@mattermost/types/terms_of_service';
-import type {UserThreadList, UserThread, UserThreadWithPost} from '@mattermost/types/threads';
+} from '@orlu/types/teams';
+import type {TermsOfService} from '@orlu/types/terms_of_service';
+import type {UserThreadList, UserThread, UserThreadWithPost} from '@orlu/types/threads';
 import type {
     AuthChangeResponse,
     UserAccessToken,
@@ -145,8 +145,8 @@ import type {
     UserStatus,
     GetFilteredUsersStatsOpts,
     UserCustomStatus,
-} from '@mattermost/types/users';
-import type {DeepPartial, PartialExcept, RelationOneToOne} from '@mattermost/types/utilities';
+} from '@orlu/types/users';
+import type {DeepPartial, PartialExcept, RelationOneToOne} from '@orlu/types/utilities';
 
 import {cleanUrlForLogging} from './errors';
 import {buildQueryString, extractFilenameFromContentDisposition} from './helpers';

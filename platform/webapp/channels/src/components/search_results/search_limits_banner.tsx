@@ -4,9 +4,9 @@
 import React from 'react';
 import {useSelector} from 'react-redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {isSearchTruncated} from 'mattermost-redux/selectors/entities/search';
+import {isSearchTruncated} from '@orlu/redux/selectors/entities/search';
 
 import {getRhsState} from 'selectors/rhs';
 

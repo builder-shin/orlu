@@ -5,10 +5,10 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import type {ServerError} from '@mattermost/types/errors';
-import type {UserProfile} from '@mattermost/types/users';
+import type {ServerError} from '@orlu/types/errors';
+import type {UserProfile} from '@orlu/types/users';
 
-import {revokeAllSessionsForUser} from 'mattermost-redux/actions/users';
+import {revokeAllSessionsForUser} from '@orlu/redux/actions/users';
 
 import {emitUserLoggedOutEvent} from 'actions/global_actions';
 

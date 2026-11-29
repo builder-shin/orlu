@@ -3,14 +3,14 @@
 
 import {batchActions} from 'redux-batched-actions';
 
-import type {Draft as ServerDraft} from '@mattermost/types/drafts';
-import type {FileInfo} from '@mattermost/types/files';
-import type {PostMetadata, PostPriorityMetadata} from '@mattermost/types/posts';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Draft as ServerDraft} from '@orlu/types/drafts';
+import type {FileInfo} from '@orlu/types/files';
+import type {PostMetadata, PostPriorityMetadata} from '@orlu/types/posts';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Client4} from 'mattermost-redux/client';
-import {syncedDraftsAreAllowedAndEnabled} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
+import {Client4} from '@orlu/redux/client';
+import {syncedDraftsAreAllowedAndEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 
 import {setGlobalItem} from 'actions/storage';
 import {makeGetDrafts} from 'selectors/drafts';

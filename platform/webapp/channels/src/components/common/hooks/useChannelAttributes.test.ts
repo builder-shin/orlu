@@ -3,10 +3,10 @@
 
 import {waitFor} from '@testing-library/react';
 
-import type {PropertyField} from '@mattermost/types/properties';
+import type {PropertyField} from '@orlu/types/properties';
 
-import {fetchPropertyFields} from 'mattermost-redux/actions/properties';
-import {ACCESS_CONTROL_PROPERTY_GROUP, CHANNEL_OBJECT_TYPE} from 'mattermost-redux/constants/properties';
+import {fetchPropertyFields} from '@orlu/redux/actions/properties';
+import {ACCESS_CONTROL_PROPERTY_GROUP, CHANNEL_OBJECT_TYPE} from '@orlu/redux/constants/properties';
 
 import {renderHookWithContext} from 'tests/react_testing_utils';
 
@@ -14,7 +14,7 @@ import useChannelAttributes from './useChannelAttributes';
 
 type PartialState = Parameters<typeof renderHookWithContext>[1];
 
-jest.mock('mattermost-redux/actions/properties', () => ({
+jest.mock('@orlu/redux/actions/properties', () => ({
     __esModule: true,
     fetchPropertyFields: jest.fn(),
 }));

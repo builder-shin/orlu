@@ -3,11 +3,11 @@
 
 import React from 'react';
 
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {Client4} from 'mattermost-redux/client';
-import {ACCESS_CONTROL_PROPERTY_GROUP, DISPLAY_BANNER_BOTTOM, DISPLAY_BANNER_TOP} from 'mattermost-redux/constants/properties';
+import {Client4} from '@orlu/redux/client';
+import {ACCESS_CONTROL_PROPERTY_GROUP, DISPLAY_BANNER_BOTTOM, DISPLAY_BANNER_TOP} from '@orlu/redux/constants/properties';
 
 import {
     CLASSIFICATIONS_FIELD_TARGET_ID,
@@ -24,7 +24,7 @@ const MOCK_USER_ID = 'current_user_id_12345678';
 
 import GlobalClassificationBanner from './global_classification_banner';
 
-jest.mock('mattermost-redux/client');
+jest.mock('@orlu/redux/client');
 
 const TEMPLATE_FIELD_ID = 'template_field1';
 const LINKED_FIELD_ID = 'linked_field1';

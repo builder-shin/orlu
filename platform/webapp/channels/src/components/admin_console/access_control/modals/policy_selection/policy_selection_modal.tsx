@@ -4,10 +4,10 @@
 import React, {type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {GenericModal} from '@mattermost/components';
-import type {AccessControlPolicy} from '@mattermost/types/access_control';
+import {GenericModal} from '@orlu/components';
+import type {AccessControlPolicy} from '@orlu/types/access_control';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import PolicyList from 'components/admin_console/access_control/policies';
 

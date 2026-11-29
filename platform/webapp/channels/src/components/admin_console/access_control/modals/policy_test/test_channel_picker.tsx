@@ -5,11 +5,11 @@ import React, {useCallback, useEffect, useRef, useState, type JSX} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {ChevronRightIcon} from '@mattermost/compass-icons/components';
-import type {ChannelWithTeamData} from '@mattermost/types/channels';
+import {ChevronRightIcon} from '@orlu/compass-icons/components';
+import type {ChannelWithTeamData} from '@orlu/types/channels';
 
-import {searchAllChannels} from 'mattermost-redux/actions/channels';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {searchAllChannels} from '@orlu/redux/actions/channels';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import {ChannelIcon} from 'components/channel_type_icon';
 import LoadingScreen from 'components/loading_screen';

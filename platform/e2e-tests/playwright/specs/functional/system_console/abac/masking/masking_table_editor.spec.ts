@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test, enableABAC, navigateToABACPage} from '@mattermost/playwright-lib';
+import {expect, test, enableABAC, navigateToABACPage} from '@orlu/playwright-lib';
 
 import {enableUserManagedAttributes} from '../support';
 

@@ -11,10 +11,10 @@ import (
 	"io"
 	"time"
 
+	"github.com/builder-shin/orlu/platform/server/enterprise/elasticsearch/common"
 	elastic "github.com/elastic/go-elasticsearch/v8"
 	"github.com/elastic/go-elasticsearch/v8/esutil"
 	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/mattermost/mattermost/server/v8/enterprise/elasticsearch/common"
 )
 
 type SyncBulk struct {

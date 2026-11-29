@@ -3,11 +3,11 @@
 
 import type {AnyAction} from 'redux';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {ChannelTypes, UserTypes, PostTypes, AdminTypes} from 'mattermost-redux/action_types';
-import {General, Permissions} from 'mattermost-redux/constants';
-import deepFreeze from 'mattermost-redux/utils/deep_freeze';
+import {ChannelTypes, UserTypes, PostTypes, AdminTypes} from '@orlu/redux/action_types';
+import {General, Permissions} from '@orlu/redux/constants';
+import deepFreeze from '@orlu/redux/utils/deep_freeze';
 
 import channelsReducer, * as Reducers from './channels';
 

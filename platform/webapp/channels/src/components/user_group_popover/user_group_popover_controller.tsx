@@ -18,9 +18,9 @@ import type {ReactNode} from 'react';
 import React, {useCallback, useState} from 'react';
 import {useDispatch} from 'react-redux';
 
-import type {Group} from '@mattermost/types/groups';
+import type {Group} from '@orlu/types/groups';
 
-import {getProfilesInGroup} from 'mattermost-redux/actions/users';
+import {getProfilesInGroup} from '@orlu/redux/actions/users';
 
 import {A11yClassNames} from 'utils/constants';
 

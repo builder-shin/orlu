@@ -3,10 +3,10 @@
 
 import React from 'react';
 
-import type {PostType} from '@mattermost/types/posts';
-import {PostPriority} from '@mattermost/types/posts';
+import type {PostType} from '@orlu/types/posts';
+import {PostPriority} from '@orlu/types/posts';
 
-import Permissions from 'mattermost-redux/constants/permissions';
+import Permissions from '@orlu/redux/constants/permissions';
 
 import {onSubmit} from 'actions/views/create_comment';
 import {removeDraft, updateDraft} from 'actions/views/drafts';

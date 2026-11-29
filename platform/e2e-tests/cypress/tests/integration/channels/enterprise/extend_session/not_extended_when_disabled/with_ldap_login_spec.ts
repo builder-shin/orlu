@@ -9,7 +9,7 @@
 
 // Group: @channels @enterprise @not_cloud @extend_session @ldap
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
 import {verifyExtendedSession, verifyNotExtendedSession} from './helpers';
 

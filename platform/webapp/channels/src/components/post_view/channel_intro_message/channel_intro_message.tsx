@@ -4,14 +4,14 @@
 import React from 'react';
 import {FormattedDate, FormattedMessage, defineMessages} from 'react-intl';
 
-import {BellRingOutlineIcon, PencilOutlineIcon, StarOutlineIcon, StarIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import type {Channel, ChannelMembership} from '@mattermost/types/channels';
-import type {UserProfile as UserProfileType} from '@mattermost/types/users';
+import {BellRingOutlineIcon, PencilOutlineIcon, StarOutlineIcon, StarIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import type {Channel, ChannelMembership} from '@orlu/types/channels';
+import type {UserProfile as UserProfileType} from '@orlu/types/users';
 
-import {Permissions} from 'mattermost-redux/constants';
-import {NotificationLevel} from 'mattermost-redux/constants/channels';
-import {isChannelMuted} from 'mattermost-redux/utils/channel_utils';
+import {Permissions} from '@orlu/redux/constants';
+import {NotificationLevel} from '@orlu/redux/constants/channels';
+import {isChannelMuted} from '@orlu/redux/utils/channel_utils';
 
 import AddGroupsToTeamModal from 'components/add_groups_to_team_modal';
 import ChannelNotificationsModal from 'components/channel_notifications_modal';

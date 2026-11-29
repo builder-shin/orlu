@@ -3,16 +3,16 @@
 
 import {connect, type ConnectedProps} from 'react-redux';
 
-import type {PreferencesType} from '@mattermost/types/preferences';
-import type {UserProfile} from '@mattermost/types/users';
+import type {PreferencesType} from '@orlu/types/preferences';
+import type {UserProfile} from '@orlu/types/users';
 
-import {patchUser, updateMe} from 'mattermost-redux/actions/users';
-import {getSubscriptionProduct} from 'mattermost-redux/selectors/entities/cloud';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
+import {patchUser, updateMe} from '@orlu/redux/actions/users';
+import {getSubscriptionProduct} from '@orlu/redux/selectors/entities/cloud';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
 import {
     isCollapsedThreadsEnabled,
     isCollapsedThreadsEnabledForUser,
-} from 'mattermost-redux/selectors/entities/preferences';
+} from '@orlu/redux/selectors/entities/preferences';
 
 import {isEnterpriseOrCloudOrSKUStarterFree} from 'utils/license_utils';
 

@@ -5,8 +5,8 @@ import classNames from 'classnames';
 import React, {useMemo, useState} from 'react';
 import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
 
-import {ChevronDownIcon, ChevronRightIcon} from '@mattermost/compass-icons/components';
-import {Button} from '@mattermost/shared/components/button';
+import {ChevronDownIcon, ChevronRightIcon} from '@orlu/compass-icons/components';
+import {Button} from '@orlu/shared/components/button';
 
 import ChannelsResourceSettings from './channels_resource_settings';
 import {summarizeChannelResource} from './summary';

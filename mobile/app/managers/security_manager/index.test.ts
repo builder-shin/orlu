@@ -3,7 +3,7 @@
 
 /* eslint-disable max-lines */
 
-import Emm, {AuthenticationOutcome} from '@mattermost/react-native-emm';
+import Emm, {AuthenticationOutcome} from '@orlu/react-native-emm';
 import {isRootedExperimentalAsync} from 'expo-device';
 
 import DatabaseManager from '@database/manager';
@@ -23,7 +23,7 @@ import type {Query} from '@nozbe/watermelondb';
 import type {ServerDatabase} from '@typings/database/database';
 import type ServersModel from '@typings/database/models/app/servers';
 
-jest.mock('@mattermost/react-native-emm', () => ({
+jest.mock('@orlu/react-native-emm', () => ({
     AuthenticationOutcome: {
         Failed: 'E_AUTH_FAILED',
         Cancelled: 'E_CANCELLED',

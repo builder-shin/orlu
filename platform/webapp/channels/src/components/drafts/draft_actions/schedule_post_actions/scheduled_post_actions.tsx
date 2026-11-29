@@ -6,16 +6,16 @@ import React, {memo, useCallback, useEffect} from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {Channel} from '@mattermost/types/channels';
-import {isRecurringScheduledPost} from '@mattermost/types/schedule_post';
-import type {ScheduledPost, SchedulingInfo} from '@mattermost/types/schedule_post';
+import type {Channel} from '@orlu/types/channels';
+import {isRecurringScheduledPost} from '@orlu/types/schedule_post';
+import type {ScheduledPost, SchedulingInfo} from '@orlu/types/schedule_post';
 
-import {fetchMissingChannels} from 'mattermost-redux/actions/channels';
-import {PostTypes} from 'mattermost-redux/constants/posts';
-import {isDeactivatedDirectChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getMyChannelMemberships} from 'mattermost-redux/selectors/entities/common';
-import {getCurrentTimezone} from 'mattermost-redux/selectors/entities/timezone';
-import {isCurrentUserSystemAdmin} from 'mattermost-redux/selectors/entities/users';
+import {fetchMissingChannels} from '@orlu/redux/actions/channels';
+import {PostTypes} from '@orlu/redux/constants/posts';
+import {isDeactivatedDirectChannel} from '@orlu/redux/selectors/entities/channels';
+import {getMyChannelMemberships} from '@orlu/redux/selectors/entities/common';
+import {getCurrentTimezone} from '@orlu/redux/selectors/entities/timezone';
+import {isCurrentUserSystemAdmin} from '@orlu/redux/selectors/entities/users';
 
 import {openModal} from 'actions/views/modals';
 

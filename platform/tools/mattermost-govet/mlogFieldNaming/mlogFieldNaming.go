@@ -23,7 +23,7 @@ var Analyzer = &analysis.Analyzer{
 	Run:  run,
 }
 
-const mlogPkgPath = "github.com/mattermost/mattermost/server/public/shared/mlog"
+const mlogPkgPath = "github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 
 // keyedFieldConstructors are the mlog field constructors that take a field key
 // as their first argument.

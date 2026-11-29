@@ -4,11 +4,11 @@
 import React from 'react';
 import type {ComponentProps} from 'react';
 
-import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
-import type {UserProfile} from '@mattermost/types/users';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {PropertyField, PropertyValue} from '@orlu/types/properties';
+import type {UserProfile} from '@orlu/types/users';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {setThreadFollow} from 'mattermost-redux/actions/threads';
+import {setThreadFollow} from '@orlu/redux/actions/threads';
 
 import TestHelper from 'packages/mattermost-redux/test/test_helper';
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
@@ -17,13 +17,13 @@ import type {GlobalState} from 'types/store';
 
 import ThreadPane from './thread_pane';
 
-jest.mock('mattermost-redux/actions/threads', () => ({
-    ...jest.requireActual('mattermost-redux/actions/threads'),
+jest.mock('@orlu/redux/actions/threads', () => ({
+    ...jest.requireActual('@orlu/redux/actions/threads'),
     setThreadFollow: jest.fn(() => ({type: 'MOCK_SET_THREAD_FOLLOW'})),
 }));
 
-jest.mock('mattermost-redux/actions/properties', () => ({
-    ...jest.requireActual('mattermost-redux/actions/properties'),
+jest.mock('@orlu/redux/actions/properties', () => ({
+    ...jest.requireActual('@orlu/redux/actions/properties'),
     fetchPropertyFields: jest.fn(() => () => Promise.resolve({data: []})),
 }));
 

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {renderHookWithContext} from 'tests/react_testing_utils';
 
@@ -10,8 +10,8 @@ import type {GlobalState} from 'types/store';
 import useIsChannelAttributeAdmin from './useIsChannelAttributeAdmin';
 
 let mockChannelPermissions: Record<string, boolean> = {};
-jest.mock('mattermost-redux/selectors/entities/roles', () => ({
-    ...jest.requireActual('mattermost-redux/selectors/entities/roles'),
+jest.mock('@orlu/redux/selectors/entities/roles', () => ({
+    ...jest.requireActual('@orlu/redux/selectors/entities/roles'),
     haveIChannelPermission: jest.fn().mockImplementation((_state, _teamId, _channelId, permission) => (
         mockChannelPermissions[permission] ?? false
     )),

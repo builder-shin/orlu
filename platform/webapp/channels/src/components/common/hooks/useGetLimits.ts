@@ -4,10 +4,10 @@
 import {useState, useEffect, useMemo} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {Limits} from '@mattermost/types/cloud';
+import type {Limits} from '@orlu/types/cloud';
 
-import {getSubscriptionProduct, getCloudLimits, getCloudLimitsLoaded, isCurrentLicenseCloud} from 'mattermost-redux/selectors/entities/cloud';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {getSubscriptionProduct, getCloudLimits, getCloudLimitsLoaded, isCurrentLicenseCloud} from '@orlu/redux/selectors/entities/cloud';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
 
 import {getCloudLimits as getCloudLimitsAction} from 'actions/cloud';
 

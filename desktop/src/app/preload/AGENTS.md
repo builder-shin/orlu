@@ -12,7 +12,7 @@ Restricted API for external Orlu server views. Covers session management, notifi
 
 ## Desktop API types (`api-types/`)
 
-The `api-types/` directory at repo root contains `@mattermost/desktop-api` — a standalone TypeScript types package defining the `DesktopAPI` interface. This is the contract between the Orlu Web App and `externalAPI.ts`. It has its own `package.json`.
+The `api-types/` directory at repo root contains `@orlu/desktop-api` — a standalone TypeScript types package defining the `DesktopAPI` interface. This is the contract between the Orlu Web App and `externalAPI.ts`. It has its own `package.json`.
 
 ## Adding a new IPC method
 

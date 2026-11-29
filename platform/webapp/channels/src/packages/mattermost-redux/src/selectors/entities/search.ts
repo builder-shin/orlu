@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getMyGroupMentionKeys} from 'mattermost-redux/selectors/entities/groups';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUserMentionKeys} from 'mattermost-redux/selectors/entities/users';
-import type {UserMentionKey} from 'mattermost-redux/selectors/entities/users';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getMyGroupMentionKeys} from '@orlu/redux/selectors/entities/groups';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUserMentionKeys} from '@orlu/redux/selectors/entities/users';
+import type {UserMentionKey} from '@orlu/redux/selectors/entities/users';
 
 export const getCurrentSearchForCurrentTeam: (state: GlobalState) => string = createSelector(
     'getCurrentSearchForCurrentTeam',

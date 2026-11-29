@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
 import {renderWithContext, screen, waitFor, userEvent} from 'tests/react_testing_utils';
 

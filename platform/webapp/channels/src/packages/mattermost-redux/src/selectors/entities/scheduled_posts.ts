@@ -1,14 +1,14 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {ClientLicense, ClientConfig} from '@mattermost/types/config';
-import type {ScheduledPost, ScheduledPostsState} from '@mattermost/types/schedule_post';
-import {isRecurringScheduledPost} from '@mattermost/types/schedule_post';
-import type {GlobalState} from '@mattermost/types/store';
+import type {ClientLicense, ClientConfig} from '@orlu/types/config';
+import type {ScheduledPost, ScheduledPostsState} from '@orlu/types/schedule_post';
+import {isRecurringScheduledPost} from '@orlu/types/schedule_post';
+import type {GlobalState} from '@orlu/types/store';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getConfig, getFeatureFlagValue, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getTeamIdByChannelId} from 'mattermost-redux/selectors/entities/teams';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getConfig, getFeatureFlagValue, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getTeamIdByChannelId} from '@orlu/redux/selectors/entities/teams';
 
 const emptyList: string[] = [];
 

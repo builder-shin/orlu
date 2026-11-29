@@ -6,11 +6,11 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {getUserPreferences} from 'mattermost-redux/actions/preferences';
-import {getUser, sendVerificationEmail} from 'mattermost-redux/actions/users';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getUserPreferences as getUserPreferencesSelector} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUser, getUser as getUserSelector} from 'mattermost-redux/selectors/entities/users';
+import {getUserPreferences} from '@orlu/redux/actions/preferences';
+import {getUser, sendVerificationEmail} from '@orlu/redux/actions/users';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getUserPreferences as getUserPreferencesSelector} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUser, getUser as getUserSelector} from '@orlu/redux/selectors/entities/users';
 
 import {makeAsyncComponent} from 'components/async_load';
 

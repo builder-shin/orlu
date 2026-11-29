@@ -3,10 +3,10 @@
 
 import {combineReducers} from 'redux';
 
-import type {PreferencesType, PreferenceType} from '@mattermost/types/preferences';
+import type {PreferencesType, PreferenceType} from '@orlu/types/preferences';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {PreferenceTypes, UserTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {PreferenceTypes, UserTypes} from '@orlu/redux/action_types';
 
 function getKey(preference: PreferenceType) {
     return `${preference.category}--${preference.name}`;

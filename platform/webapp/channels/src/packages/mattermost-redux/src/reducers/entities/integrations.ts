@@ -3,11 +3,11 @@
 
 import {combineReducers} from 'redux';
 
-import type {Command, IncomingWebhook, OutgoingWebhook, OAuthApp, OutgoingOAuthConnection, OpenDialogRequest} from '@mattermost/types/integrations';
-import type {IDMappedObjects} from '@mattermost/types/utilities';
+import type {Command, IncomingWebhook, OutgoingWebhook, OAuthApp, OutgoingOAuthConnection, OpenDialogRequest} from '@orlu/types/integrations';
+import type {IDMappedObjects} from '@orlu/types/utilities';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {IntegrationTypes, UserTypes, ChannelTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {IntegrationTypes, UserTypes, ChannelTypes} from '@orlu/redux/action_types';
 
 function incomingHooks(state: IDMappedObjects<IncomingWebhook> = {}, action: MMReduxAction) {
     switch (action.type) {

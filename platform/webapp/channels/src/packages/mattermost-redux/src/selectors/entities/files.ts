@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {FileInfo, FileSearchResultItem} from '@mattermost/types/files';
-import type {Post} from '@mattermost/types/posts';
-import type {GlobalState} from '@mattermost/types/store';
+import type {FileInfo, FileSearchResultItem} from '@orlu/types/files';
+import type {Post} from '@orlu/types/posts';
+import type {GlobalState} from '@orlu/types/store';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getCurrentUserLocale} from 'mattermost-redux/selectors/entities/i18n';
-import {sortFileInfos} from 'mattermost-redux/utils/file_utils';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getCurrentUserLocale} from '@orlu/redux/selectors/entities/i18n';
+import {sortFileInfos} from '@orlu/redux/utils/file_utils';
 
 function getAllFiles(state: GlobalState) {
     return state.entities.files.files;

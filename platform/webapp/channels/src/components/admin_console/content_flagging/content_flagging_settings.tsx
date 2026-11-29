@@ -10,12 +10,12 @@ import type {
     ContentFlaggingAdditionalSettings,
     ContentFlaggingNotificationSettings,
     ContentFlaggingSettings as TypeContentFlaggingSettings,
-    ContentFlaggingReviewerSetting} from '@mattermost/types/config';
-import type {DeliveryTrackingConfig} from '@mattermost/types/delivery_tracking';
-import type {ServerError} from '@mattermost/types/errors';
+    ContentFlaggingReviewerSetting} from '@orlu/types/config';
+import type {DeliveryTrackingConfig} from '@orlu/types/delivery_tracking';
+import type {ServerError} from '@orlu/types/errors';
 
-import {Client4} from 'mattermost-redux/client';
-import {isPostDeliveryTrackingEnabled} from 'mattermost-redux/selectors/entities/general';
+import {Client4} from '@orlu/redux/client';
+import {isPostDeliveryTrackingEnabled} from '@orlu/redux/selectors/entities/general';
 
 import BooleanSetting from 'components/admin_console/boolean_setting';
 import ContentFlaggingAdditionalSettingsSection

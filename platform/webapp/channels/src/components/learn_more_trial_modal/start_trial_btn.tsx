@@ -4,7 +4,7 @@
 import React from 'react';
 import {useIntl} from 'react-intl';
 
-import {buttonClassNames} from '@mattermost/shared/components/button';
+import {buttonClassNames} from '@orlu/shared/components/button';
 
 import useOpenStartTrialFormModal from 'components/common/hooks/useOpenStartTrialFormModal';
 

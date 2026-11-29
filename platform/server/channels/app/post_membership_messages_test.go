@@ -8,7 +8,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func createMembershipSystemPost(t *testing.T, th *TestHelper, channel *model.Channel) *model.Post {

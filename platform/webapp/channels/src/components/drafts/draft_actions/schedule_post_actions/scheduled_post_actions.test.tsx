@@ -4,12 +4,12 @@
 import {screen} from '@testing-library/react';
 import React from 'react';
 
-import type {Channel, ChannelType} from '@mattermost/types/channels';
-import type {ScheduledPost} from '@mattermost/types/schedule_post';
+import type {Channel, ChannelType} from '@orlu/types/channels';
+import type {ScheduledPost} from '@orlu/types/schedule_post';
 
-import {PostTypes} from 'mattermost-redux/constants/posts';
-import * as commonSelectors from 'mattermost-redux/selectors/entities/common';
-import * as usersSelectors from 'mattermost-redux/selectors/entities/users';
+import {PostTypes} from '@orlu/redux/constants/posts';
+import * as commonSelectors from '@orlu/redux/selectors/entities/common';
+import * as usersSelectors from '@orlu/redux/selectors/entities/users';
 
 import {useCreateBurnOnReadAccess} from 'components/common/hooks/useCreateBurnOnReadAccess';
 

@@ -1,6 +1,6 @@
 with-expecter: false
 packages:
-  github.com/mattermost/mattermost/server/v8/platform/services/sharedchannel:
+  github.com/builder-shin/orlu/platform/server/platform/services/sharedchannel:
     config:
       dir: "platform/services/sharedchannel"
       inpackage: true

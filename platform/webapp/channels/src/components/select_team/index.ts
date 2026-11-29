@@ -5,15 +5,15 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {loadRolesIfNeeded} from 'mattermost-redux/actions/roles';
-import {getTeams} from 'mattermost-redux/actions/teams';
-import {Permissions} from 'mattermost-redux/constants';
-import {getCloudSubscription as selectCloudSubscription} from 'mattermost-redux/selectors/entities/cloud';
-import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {haveISystemPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getSortedListableTeams, getTeamMemberships} from 'mattermost-redux/selectors/entities/teams';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
-import {isGuest} from 'mattermost-redux/utils/user_utils';
+import {loadRolesIfNeeded} from '@orlu/redux/actions/roles';
+import {getTeams} from '@orlu/redux/actions/teams';
+import {Permissions} from '@orlu/redux/constants';
+import {getCloudSubscription as selectCloudSubscription} from '@orlu/redux/selectors/entities/cloud';
+import {getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {haveISystemPermission} from '@orlu/redux/selectors/entities/roles';
+import {getSortedListableTeams, getTeamMemberships} from '@orlu/redux/selectors/entities/teams';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
+import {isGuest} from '@orlu/redux/utils/user_utils';
 
 import {addUserToTeam} from 'actions/team_actions';
 

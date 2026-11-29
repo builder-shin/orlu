@@ -3,7 +3,7 @@
 
 import React, {type JSX} from 'react';
 
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import './multi_select_card.scss';
 

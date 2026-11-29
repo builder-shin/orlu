@@ -5,11 +5,11 @@ import React, {type JSX} from 'react';
 import type {MessageDescriptor} from 'react-intl';
 import {FormattedMessage, defineMessages} from 'react-intl';
 
-import type {PreferenceType} from '@mattermost/types/preferences';
-import type {UserStatus} from '@mattermost/types/users';
+import type {PreferenceType} from '@orlu/types/preferences';
+import type {UserStatus} from '@orlu/types/users';
 
-import {Preferences} from 'mattermost-redux/constants';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {Preferences} from '@orlu/redux/constants';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import ConfirmModal from 'components/confirm_modal';
 

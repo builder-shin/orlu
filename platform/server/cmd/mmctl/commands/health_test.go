@@ -15,8 +15,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func healthTestFindings(lastSeen time.Time) []*model.HealthFinding {

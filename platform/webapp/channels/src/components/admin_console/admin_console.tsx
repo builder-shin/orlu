@@ -7,12 +7,12 @@ import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {Route, Switch, Redirect} from 'react-router-dom';
 import type {RouteComponentProps} from 'react-router-dom';
 
-import type {CloudState} from '@mattermost/types/cloud';
-import type {AdminConfig, ClientLicense, EnvironmentConfig} from '@mattermost/types/config';
-import type {Role} from '@mattermost/types/roles';
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {CloudState} from '@orlu/types/cloud';
+import type {AdminConfig, ClientLicense, EnvironmentConfig} from '@orlu/types/config';
+import type {Role} from '@orlu/types/roles';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import SchemaAdminSettings from 'components/admin_console/schema_admin_settings';
 import SearchKeywordMarking from 'components/admin_console/search_keyword_marking';

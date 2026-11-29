@@ -6,18 +6,18 @@ import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import type {RouterProps} from 'react-router-dom';
 
-import type {Team} from '@mattermost/types/teams';
+import type {Team} from '@orlu/types/teams';
 
-import {GeneralTypes} from 'mattermost-redux/action_types';
-import {getFirstAdminSetupComplete as getFirstAdminSetupCompleteAction} from 'mattermost-redux/actions/general';
-import {sendEmailInvitesToTeamGracefully} from 'mattermost-redux/actions/teams';
-import {Client4} from 'mattermost-redux/client';
-import {General} from 'mattermost-redux/constants';
-import {getFirstAdminSetupComplete, getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
-import {getIsOnboardingFlowEnabled, getTheme} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentTeam, getMyTeams} from 'mattermost-redux/selectors/entities/teams';
-import {isFirstAdmin} from 'mattermost-redux/selectors/entities/users';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {GeneralTypes} from '@orlu/redux/action_types';
+import {getFirstAdminSetupComplete as getFirstAdminSetupCompleteAction} from '@orlu/redux/actions/general';
+import {sendEmailInvitesToTeamGracefully} from '@orlu/redux/actions/teams';
+import {Client4} from '@orlu/redux/client';
+import {General} from '@orlu/redux/constants';
+import {getFirstAdminSetupComplete, getConfig, getLicense} from '@orlu/redux/selectors/entities/general';
+import {getIsOnboardingFlowEnabled, getTheme} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentTeam, getMyTeams} from '@orlu/redux/selectors/entities/teams';
+import {isFirstAdmin} from '@orlu/redux/selectors/entities/users';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import LogoSvg from 'components/common/svg_images_components/logo_dark_blue_svg';
 

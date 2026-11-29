@@ -4,10 +4,10 @@
 import {defineMessages} from 'react-intl';
 import type {MessageDescriptor} from 'react-intl';
 
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {isEmail} from 'mattermost-redux/utils/helpers';
-import {isPropertyFieldRequired, isPropertyFieldSourceManaged, isPropertyValueSet} from 'mattermost-redux/utils/property_utils';
+import {isEmail} from '@orlu/redux/utils/helpers';
+import {isPropertyFieldRequired, isPropertyFieldSourceManaged, isPropertyValueSet} from '@orlu/redux/utils/property_utils';
 
 import {validHttpUrl} from 'utils/url';
 

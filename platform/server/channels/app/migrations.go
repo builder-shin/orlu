@@ -12,13 +12,13 @@ import (
 	"reflect"
 	"slices"
 
+	"github.com/builder-shin/orlu/platform/server/channels/app/properties"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	"github.com/builder-shin/orlu/platform/server/public/utils"
 	"github.com/hashicorp/go-multierror"
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/public/utils"
-	"github.com/mattermost/mattermost/server/v8/channels/app/properties"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
 )
 
 const (

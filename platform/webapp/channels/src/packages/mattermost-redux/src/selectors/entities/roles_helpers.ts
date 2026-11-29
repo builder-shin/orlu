@@ -1,12 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Role} from '@mattermost/types/roles';
-import type {GlobalState} from '@mattermost/types/store';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Role} from '@orlu/types/roles';
+import type {GlobalState} from '@orlu/types/store';
+import type {UserProfile} from '@orlu/types/users';
 
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/common';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/common';
 
 export type PermissionsOptions = {
     channel?: string;

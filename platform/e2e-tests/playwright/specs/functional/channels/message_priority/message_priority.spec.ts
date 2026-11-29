@@ -1,8 +1,8 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@mattermost/playwright-lib';
-import type {ChannelsPage, PlaywrightExtended, PriorityOption} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
+import type {ChannelsPage, PlaywrightExtended, PriorityOption} from '@orlu/playwright-lib';
 
 async function verifyPostedMessage(channelsPage: ChannelsPage, message: string) {
     const lastPost = await channelsPage.getLastPost();

@@ -1,32 +1,32 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {LogFilter} from '@mattermost/types/admin';
+import type {LogFilter} from '@orlu/types/admin';
 import type {
     Channel,
     ChannelSearchOpts,
-} from '@mattermost/types/channels';
-import type {Compliance} from '@mattermost/types/compliance';
-import type {AdminConfig, AllowedIPRange, LdapSettings} from '@mattermost/types/config';
+} from '@orlu/types/channels';
+import type {Compliance} from '@orlu/types/compliance';
+import type {AdminConfig, AllowedIPRange, LdapSettings} from '@orlu/types/config';
 import type {
     CreateDataRetentionCustomPolicy,
     DataRetentionCustomPolicies,
     GetDataRetentionCustomPoliciesRequest,
     PatchDataRetentionCustomPolicy,
-} from '@mattermost/types/data_retention';
-import type {ServerError} from '@mattermost/types/errors';
-import type {GroupSearchOpts} from '@mattermost/types/groups';
-import type {CompleteOnboardingRequest} from '@mattermost/types/setup';
+} from '@orlu/types/data_retention';
+import type {ServerError} from '@orlu/types/errors';
+import type {GroupSearchOpts} from '@orlu/types/groups';
+import type {CompleteOnboardingRequest} from '@orlu/types/setup';
 import type {
     Team,
     TeamSearchOpts,
-} from '@mattermost/types/teams';
-import type {DeepPartial} from '@mattermost/types/utilities';
+} from '@orlu/types/teams';
+import type {DeepPartial} from '@orlu/types/utilities';
 
-import {AdminTypes} from 'mattermost-redux/action_types';
-import {getServerLimits} from 'mattermost-redux/actions/limits';
-import {Client4} from 'mattermost-redux/client';
-import type {ActionFuncAsync} from 'mattermost-redux/types/actions';
+import {AdminTypes} from '@orlu/redux/action_types';
+import {getServerLimits} from '@orlu/redux/actions/limits';
+import {Client4} from '@orlu/redux/client';
+import type {ActionFuncAsync} from '@orlu/redux/types/actions';
 
 import {logError} from './errors';
 import {bindClientFunc, forceLogoutIfNecessary} from './helpers';

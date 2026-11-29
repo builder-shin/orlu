@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Client4} from '@mattermost/client';
+import type {Client4} from '@orlu/client';
 
 export const WYSIWYG_PREF_CATEGORY = 'display_settings';
 export const WYSIWYG_PREF_NAME = 'wysiwyg_editor';

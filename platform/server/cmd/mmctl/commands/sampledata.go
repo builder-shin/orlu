@@ -14,13 +14,13 @@ import (
 	"slices"
 	"time"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/client"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/printer"
 
-	"github.com/mattermost/mattermost/server/v8/channels/app/imports"
+	"github.com/builder-shin/orlu/platform/server/channels/app/imports"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	pUtils "github.com/mattermost/mattermost/server/public/utils"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	pUtils "github.com/builder-shin/orlu/platform/server/public/utils"
 
 	"github.com/icrowley/fake"
 	"github.com/spf13/cobra"

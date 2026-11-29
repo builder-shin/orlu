@@ -5,13 +5,13 @@ package commands
 import (
 	"fmt"
 
+	"github.com/builder-shin/orlu/platform/server/channels/api4"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/hashicorp/go-multierror"
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/api4"
 	"github.com/spf13/cobra"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/client"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/printer"
 )
 
 func (s *MmctlE2ETestSuite) TestTeamUserAddCmd() {

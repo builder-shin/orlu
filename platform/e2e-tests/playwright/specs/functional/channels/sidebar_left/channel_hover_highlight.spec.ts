@@ -3,7 +3,7 @@
 
 import type {Locator} from '@playwright/test';
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {expect, test} from '@orlu/playwright-lib';
 
 function backgroundColor(item: Locator): Promise<string> {
     return item.evaluate((el) => window.getComputedStyle(el).backgroundColor);

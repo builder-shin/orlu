@@ -5,12 +5,12 @@ import classNames from 'classnames';
 import React, {useCallback, useMemo, useState, type JSX} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {AccessControlPolicy, PolicySimulationActionDecision} from '@mattermost/types/access_control';
-import {POLICY_SIMULATION_BLAME_SOURCES} from '@mattermost/types/access_control';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import type {AccessControlPolicy, PolicySimulationActionDecision} from '@orlu/types/access_control';
+import {POLICY_SIMULATION_BLAME_SOURCES} from '@orlu/types/access_control';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
-import {Client4} from 'mattermost-redux/client';
-import {displayUsername} from 'mattermost-redux/utils/user_utils';
+import {Client4} from '@orlu/redux/client';
+import {displayUsername} from '@orlu/redux/utils/user_utils';
 
 import ProfilePicture from 'components/profile_picture';
 

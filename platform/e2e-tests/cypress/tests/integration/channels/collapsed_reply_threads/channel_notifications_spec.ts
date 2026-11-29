@@ -9,8 +9,8 @@
 
 // Group: @channels @collapsed_reply_threads
 
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
 import type {PostMessageResp} from '@/support/task_commands';
 import {spyNotificationAs} from '@/support/notification';

@@ -1,15 +1,15 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Post} from '@mattermost/types/posts';
-import type {Reaction} from '@mattermost/types/reactions';
-import type {GlobalState} from '@mattermost/types/store';
-import type {UserProfile} from '@mattermost/types/users';
+import type {Post} from '@orlu/types/posts';
+import type {Reaction} from '@orlu/types/reactions';
+import type {GlobalState} from '@orlu/types/store';
+import type {UserProfile} from '@orlu/types/users';
 
-import {Posts, Preferences} from 'mattermost-redux/constants';
-import * as Selectors from 'mattermost-redux/selectors/entities/posts';
-import {makeGetProfilesForReactions} from 'mattermost-redux/selectors/entities/users';
-import deepFreezeAndThrowOnMutation from 'mattermost-redux/utils/deep_freeze';
+import {Posts, Preferences} from '@orlu/redux/constants';
+import * as Selectors from '@orlu/redux/selectors/entities/posts';
+import {makeGetProfilesForReactions} from '@orlu/redux/selectors/entities/users';
+import deepFreezeAndThrowOnMutation from '@orlu/redux/utils/deep_freeze';
 
 import TestHelper from '../../../test/test_helper';
 

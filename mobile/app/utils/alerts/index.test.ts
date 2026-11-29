@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import Emm from '@mattermost/react-native-emm';
+import Emm from '@orlu/react-native-emm';
 import {Alert, Platform, type AlertButton} from 'react-native';
 
 import {switchToServer} from '@actions/app/server';
@@ -22,7 +22,7 @@ import type ServerDataOperator from '@database/operator/server_data_operator';
 import type {Database, Query} from '@nozbe/watermelondb';
 import type ServersModel from '@typings/database/models/app/servers';
 
-jest.mock('@mattermost/react-native-emm', () => ({
+jest.mock('@orlu/react-native-emm', () => ({
     __esModule: true,
     default: {
         exitApp: jest.fn(),

@@ -11,8 +11,8 @@ import type {InputProps, OnChangeValue, StylesConfig} from 'react-select';
 import {components} from 'react-select';
 import CreatableReactSelect from 'react-select/creatable';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import type {UserNotifyProps, UserProfile} from '@mattermost/types/users';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import type {UserNotifyProps, UserProfile} from '@orlu/types/users';
 
 import SettingItem from 'components/setting_item';
 import SettingItemMax from 'components/setting_item_max';

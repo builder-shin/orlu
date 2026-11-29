@@ -3,11 +3,11 @@
 
 import {connect} from 'react-redux';
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 
-import {makeGetGmChannelMemberCount} from 'mattermost-redux/selectors/entities/channels';
-import {getUser} from 'mattermost-redux/selectors/entities/users';
-import {getUserIdFromChannelName} from 'mattermost-redux/utils/channel_utils';
+import {makeGetGmChannelMemberCount} from '@orlu/redux/selectors/entities/channels';
+import {getUser} from '@orlu/redux/selectors/entities/users';
+import {getUserIdFromChannelName} from '@orlu/redux/utils/channel_utils';
 
 import {Constants} from 'utils/constants';
 

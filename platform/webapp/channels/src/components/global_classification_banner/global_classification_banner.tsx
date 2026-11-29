@@ -4,14 +4,14 @@
 import React, {useEffect, useMemo} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {PropertyField, PropertyFieldOption, PropertyValue} from '@mattermost/types/properties';
-import type {GlobalState} from '@mattermost/types/store';
+import type {PropertyField, PropertyFieldOption, PropertyValue} from '@orlu/types/properties';
+import type {GlobalState} from '@orlu/types/store';
 
-import {fetchPropertyFields, fetchSystemPropertyValues} from 'mattermost-redux/actions/properties';
-import {ACCESS_CONTROL_PROPERTY_GROUP, DISPLAY_BANNER_BOTTOM, DISPLAY_BANNER_TOP} from 'mattermost-redux/constants/properties';
-import {getFeatureFlagValue} from 'mattermost-redux/selectors/entities/general';
-import {getPropertyValueForTargetField} from 'mattermost-redux/selectors/entities/properties';
-import {getContrastingSimpleColor} from 'mattermost-redux/utils/theme_utils';
+import {fetchPropertyFields, fetchSystemPropertyValues} from '@orlu/redux/actions/properties';
+import {ACCESS_CONTROL_PROPERTY_GROUP, DISPLAY_BANNER_BOTTOM, DISPLAY_BANNER_TOP} from '@orlu/redux/constants/properties';
+import {getFeatureFlagValue} from '@orlu/redux/selectors/entities/general';
+import {getPropertyValueForTargetField} from '@orlu/redux/selectors/entities/properties';
+import {getContrastingSimpleColor} from '@orlu/redux/utils/theme_utils';
 
 import {
     CLASSIFICATIONS_FIELD_TARGET_ID,

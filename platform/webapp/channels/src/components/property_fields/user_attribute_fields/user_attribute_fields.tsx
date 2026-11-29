@@ -4,8 +4,8 @@
 import React from 'react';
 import {defineMessages, useIntl} from 'react-intl';
 
-import {TrashCanOutlineIcon} from '@mattermost/compass-icons/components';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
+import {TrashCanOutlineIcon} from '@orlu/compass-icons/components';
+import type {UserPropertyField} from '@orlu/types/properties_user';
 
 import {getUserPropertyFieldLabel} from 'utils/properties';
 

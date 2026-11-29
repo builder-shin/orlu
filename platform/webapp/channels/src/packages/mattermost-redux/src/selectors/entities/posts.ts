@@ -1,32 +1,32 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {Channel} from '@mattermost/types/channels';
+import type {Channel} from '@orlu/types/channels';
 import type {
     MessageHistory,
     OpenGraphMetadata,
     Post,
     PostAcknowledgement,
     PostOrderBlock,
-} from '@mattermost/types/posts';
-import type {Reaction} from '@mattermost/types/reactions';
-import type {GlobalState} from '@mattermost/types/store';
-import type {Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+} from '@orlu/types/posts';
+import type {Reaction} from '@orlu/types/reactions';
+import type {GlobalState} from '@orlu/types/store';
+import type {Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 import type {
     RelationOneToOne,
     RelationOneToMany,
-} from '@mattermost/types/utilities';
+} from '@orlu/types/utilities';
 
-import {General, Posts, Preferences} from 'mattermost-redux/constants';
-import {createSelector} from 'mattermost-redux/selectors/create_selector';
-import {getChannel} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentChannelId, getCurrentUser} from 'mattermost-redux/selectors/entities/common';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getBool, shouldShowJoinLeaveMessages} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
-import {getUsers, getCurrentUserId, getUserStatuses} from 'mattermost-redux/selectors/entities/users';
-import {createIdsSelector} from 'mattermost-redux/utils/helpers';
+import {General, Posts, Preferences} from '@orlu/redux/constants';
+import {createSelector} from '@orlu/redux/selectors/create_selector';
+import {getChannel} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentChannelId, getCurrentUser} from '@orlu/redux/selectors/entities/common';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getBool, shouldShowJoinLeaveMessages} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
+import {getUsers, getCurrentUserId, getUserStatuses} from '@orlu/redux/selectors/entities/users';
+import {createIdsSelector} from '@orlu/redux/utils/helpers';
 import {
     isPostEphemeral,
     isSystemMessage,
@@ -35,8 +35,8 @@ import {
     isPostPendingOrFailed,
     isPostCommentMention,
     isFromWebhook,
-} from 'mattermost-redux/utils/post_utils';
-import {isGuest} from 'mattermost-redux/utils/user_utils';
+} from '@orlu/redux/utils/post_utils';
+import {isGuest} from '@orlu/redux/utils/user_utils';
 
 export function getAllPosts(state: GlobalState) {
     return state.entities.posts.posts;

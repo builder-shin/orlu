@@ -4,7 +4,7 @@
 import React, {useState, useEffect, type JSX} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 
-import {CustomStatusDuration} from '@mattermost/types/users';
+import {CustomStatusDuration} from '@orlu/types/users';
 
 import Menu from 'components/widgets/menu/menu';
 import MenuWrapper from 'components/widgets/menu/menu_wrapper';

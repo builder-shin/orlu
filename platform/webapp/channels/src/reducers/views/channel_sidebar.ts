@@ -3,10 +3,10 @@
 
 import {combineReducers} from 'redux';
 
-import type {ChannelCategory} from '@mattermost/types/channel_categories';
+import type {ChannelCategory} from '@orlu/types/channel_categories';
 
-import {ChannelCategoryTypes, ChannelTypes, TeamTypes, UserTypes} from 'mattermost-redux/action_types';
-import {removeItem} from 'mattermost-redux/utils/array_utils';
+import {ChannelCategoryTypes, ChannelTypes, TeamTypes, UserTypes} from '@orlu/redux/action_types';
+import {removeItem} from '@orlu/redux/utils/array_utils';
 
 import {ActionTypes} from 'utils/constants';
 

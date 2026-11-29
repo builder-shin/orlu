@@ -9,16 +9,16 @@ import type {IntlShape} from 'react-intl';
 import type {OnChangeValue, ActionMeta, StylesConfig} from 'react-select';
 import ReactSelect from 'react-select';
 
-import type {LockProfileFieldsSetting} from '@mattermost/types/config';
-import {valueRefersToOptions, type PropertyFieldOption} from '@mattermost/types/properties';
-import type {UserPropertyField} from '@mattermost/types/properties_user';
-import type {UserProfile} from '@mattermost/types/users';
+import type {LockProfileFieldsSetting} from '@orlu/types/config';
+import {valueRefersToOptions, type PropertyFieldOption} from '@orlu/types/properties';
+import type {UserPropertyField} from '@orlu/types/properties_user';
+import type {UserProfile} from '@orlu/types/users';
 
-import type {LogErrorOptions} from 'mattermost-redux/actions/errors';
-import {LogErrorBarMode} from 'mattermost-redux/actions/errors';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {isEmail} from 'mattermost-redux/utils/helpers';
-import {isPropertyFieldSyncedForAuthService} from 'mattermost-redux/utils/property_utils';
+import type {LogErrorOptions} from '@orlu/redux/actions/errors';
+import {LogErrorBarMode} from '@orlu/redux/actions/errors';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {isEmail} from '@orlu/redux/utils/helpers';
+import {isPropertyFieldSyncedForAuthService} from '@orlu/redux/utils/property_utils';
 
 import {asGraphValueIds} from 'components/property_fields/graph';
 import GraphProfileAttribute from 'components/property_fields/graph/graph_profile_attribute';

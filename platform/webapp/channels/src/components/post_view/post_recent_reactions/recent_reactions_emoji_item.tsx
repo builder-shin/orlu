@@ -5,9 +5,9 @@ import classNames from 'classnames';
 import React from 'react';
 import {useIntl} from 'react-intl';
 
-import type {Emoji} from '@mattermost/types/emojis';
+import type {Emoji} from '@orlu/types/emojis';
 
-import {getEmojiImageUrl, getEmojiName} from 'mattermost-redux/utils/emoji_utils';
+import {getEmojiImageUrl, getEmojiName} from '@orlu/redux/utils/emoji_utils';
 
 type Props = {
     emoji: Emoji;

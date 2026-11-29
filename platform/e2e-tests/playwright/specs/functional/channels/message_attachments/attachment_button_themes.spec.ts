@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {duration, expect, test, testConfig} from '@mattermost/playwright-lib';
+import {duration, expect, test, testConfig} from '@orlu/playwright-lib';
 
 async function postToWebhook(webhookId: string, payload: Record<string, unknown>) {
     const response = await fetch(`${testConfig.baseURL}/hooks/${webhookId}`, {

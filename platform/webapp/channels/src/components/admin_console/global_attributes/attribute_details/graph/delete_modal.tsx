@@ -5,8 +5,8 @@ import React, {useCallback} from 'react';
 import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch} from 'react-redux';
 
-import {GenericModal} from '@mattermost/components';
-import type {PropertyFieldOption} from '@mattermost/types/properties';
+import {GenericModal} from '@orlu/components';
+import type {PropertyFieldOption} from '@orlu/types/properties';
 
 import {openModal} from 'actions/views/modals';
 

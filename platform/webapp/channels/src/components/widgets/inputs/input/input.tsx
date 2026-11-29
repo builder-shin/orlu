@@ -6,8 +6,8 @@ import React, {useState, useEffect, type JSX} from 'react';
 import type {MessageDescriptor} from 'react-intl';
 import {useIntl} from 'react-intl';
 
-import {CloseCircleIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {CloseCircleIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
 import {ItemStatus} from 'utils/constants';
 import {formatAsString} from 'utils/i18n';

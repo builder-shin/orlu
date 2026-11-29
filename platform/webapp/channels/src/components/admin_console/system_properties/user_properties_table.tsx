@@ -7,11 +7,11 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 import styled, {css} from 'styled-components';
 
-import {AlertOutlineIcon, InformationOutlineIcon, PlusIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import {supportsOptions} from '@mattermost/types/properties';
-import {type UserPropertyField} from '@mattermost/types/properties_user';
-import {collectionToArray} from '@mattermost/types/utilities';
+import {AlertOutlineIcon, InformationOutlineIcon, PlusIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import {supportsOptions} from '@orlu/types/properties';
+import {type UserPropertyField} from '@orlu/types/properties_user';
+import {collectionToArray} from '@orlu/types/utilities';
 
 import AlertBanner from 'components/alert_banner';
 import {useIsFieldOrphaned} from 'components/common/hooks/use_field_orphaned';

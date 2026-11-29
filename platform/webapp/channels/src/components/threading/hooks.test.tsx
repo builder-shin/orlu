@@ -4,7 +4,7 @@
 import React from 'react';
 import {Route} from 'react-router-dom';
 
-import type {DeepPartial} from '@mattermost/types/utilities';
+import type {DeepPartial} from '@orlu/types/utilities';
 
 import {act, renderHookWithContext, renderWithContext} from 'tests/react_testing_utils';
 import {getHistory} from 'utils/browser_history';

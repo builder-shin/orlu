@@ -5,8 +5,8 @@ import React, {useEffect} from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {getInvoices} from 'mattermost-redux/actions/cloud';
-import {getCloudErrors, getCloudInvoices, isCurrentLicenseCloud} from 'mattermost-redux/selectors/entities/cloud';
+import {getInvoices} from '@orlu/redux/actions/cloud';
+import {getCloudErrors, getCloudInvoices, isCurrentLicenseCloud} from '@orlu/redux/selectors/entities/cloud';
 
 import CloudFetchError from 'components/cloud_fetch_error';
 import EmptyBillingHistorySvg from 'components/common/svg_images_components/empty_billing_history_svg';

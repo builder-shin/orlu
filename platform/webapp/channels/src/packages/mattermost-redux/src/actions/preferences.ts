@@ -1,15 +1,15 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {PreferenceType} from '@mattermost/types/preferences';
+import type {PreferenceType} from '@orlu/types/preferences';
 
-import {PreferenceTypes} from 'mattermost-redux/action_types';
-import {Client4} from 'mattermost-redux/client';
-import {getMyPreferences as getMyPreferencesSelector, getThemePreferences} from 'mattermost-redux/selectors/entities/preferences';
-import type {Theme} from 'mattermost-redux/selectors/entities/preferences';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import type {ActionFuncAsync, ThunkActionFunc} from 'mattermost-redux/types/actions';
-import {getPreferenceKey} from 'mattermost-redux/utils/preference_utils';
+import {PreferenceTypes} from '@orlu/redux/action_types';
+import {Client4} from '@orlu/redux/client';
+import {getMyPreferences as getMyPreferencesSelector, getThemePreferences} from '@orlu/redux/selectors/entities/preferences';
+import type {Theme} from '@orlu/redux/selectors/entities/preferences';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
+import type {ActionFuncAsync, ThunkActionFunc} from '@orlu/redux/types/actions';
+import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import {bindClientFunc} from './helpers';
 

@@ -7,11 +7,11 @@ import (
 	"database/sql"
 	"strings"
 
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 	"github.com/hashicorp/go-multierror"
-	sq "github.com/mattermost/squirrel"
 	"github.com/pkg/errors"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // GetSchemaDefinition dumps the database schema.

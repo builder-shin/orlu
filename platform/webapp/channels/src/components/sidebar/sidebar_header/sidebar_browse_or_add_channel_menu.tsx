@@ -11,7 +11,7 @@ import {
     AccountMultiplePlusOutlineIcon,
     GlobeIcon,
     AccountOutlineIcon,
-} from '@mattermost/compass-icons/components';
+} from '@orlu/compass-icons/components';
 
 import * as Menu from 'components/menu';
 import {OnboardingTourSteps} from 'components/tours';

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {LinkVariantIcon, MenuVariantIcon, PoundIcon} from '@mattermost/compass-icons/components';
+import {LinkVariantIcon, MenuVariantIcon, PoundIcon} from '@orlu/compass-icons/components';
 
 import {
     ATTRIBUTE_TYPE_DESCRIPTOR,

@@ -4,9 +4,9 @@
 import {DragDropContext, Droppable} from '@hello-pangea/dnd';
 import React from 'react';
 
-import {CategorySorting} from '@mattermost/types/channel_categories';
+import {CategorySorting} from '@orlu/types/channel_categories';
 
-import {CategoryTypes} from 'mattermost-redux/constants/channel_categories';
+import {CategoryTypes} from '@orlu/redux/constants/channel_categories';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 

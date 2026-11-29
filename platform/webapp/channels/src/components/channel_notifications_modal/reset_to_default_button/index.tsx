@@ -5,8 +5,8 @@ import classNames from 'classnames';
 import React, {useMemo} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {ChannelMembership, ChannelNotifyProps} from '@mattermost/types/channels';
-import type {UserNotifyProps, UserProfile} from '@mattermost/types/users';
+import type {ChannelMembership, ChannelNotifyProps} from '@orlu/types/channels';
+import type {UserNotifyProps, UserProfile} from '@orlu/types/users';
 
 import {DesktopSound, NotificationLevels} from 'utils/constants';
 import {notificationSoundKeys, convertDesktopSoundNotifyPropFromUserToDesktop} from 'utils/notification_sounds';

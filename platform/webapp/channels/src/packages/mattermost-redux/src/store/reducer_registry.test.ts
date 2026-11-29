@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import reducerRegistry from 'mattermost-redux/store/reducer_registry';
+import reducerRegistry from '@orlu/redux/store/reducer_registry';
 
 import configureStore from '../../test/test_store';
 

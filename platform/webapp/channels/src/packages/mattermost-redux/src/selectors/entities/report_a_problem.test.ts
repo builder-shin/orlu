@@ -1,13 +1,13 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getBrowserInfo} from 'mattermost-redux/utils/browser_info';
+import {getBrowserInfo} from '@orlu/redux/utils/browser_info';
 
 import {getReportAProblemLink, getSystemInfoMailtoLink} from './report_a_problem';
 
-jest.mock('mattermost-redux/utils/browser_info', () => ({
+jest.mock('@orlu/redux/utils/browser_info', () => ({
     getBrowserInfo: jest.fn().mockReturnValue({browser: 'Chrome', browserVersion: '1.0.0'}),
     getPlatformInfo: jest.fn().mockReturnValue('macOS'),
     isDesktopApp: jest.fn().mockReturnValue(false),

@@ -12,10 +12,10 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/mattermost/mattermost/server/v8/channels/app"
+	"github.com/builder-shin/orlu/platform/server/channels/app"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 func generateFlaggedPostReport(c *Context, w http.ResponseWriter, r *http.Request) {

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {decomposeKorean, expect, koreanTestPhrase, test, typeHangulCharacterWithIme} from '@mattermost/playwright-lib';
+import {decomposeKorean, expect, koreanTestPhrase, test, typeHangulCharacterWithIme} from '@orlu/playwright-lib';
 
 async function openInvitePeopleModal(pw: any, adminUser: any, team: any) {
     const {channelsPage} = await pw.testBrowser.login(adminUser);

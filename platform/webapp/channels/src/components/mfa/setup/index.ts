@@ -5,10 +5,10 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
 
 import {activateMfa, generateMfaSecret} from 'actions/views/mfa';
 

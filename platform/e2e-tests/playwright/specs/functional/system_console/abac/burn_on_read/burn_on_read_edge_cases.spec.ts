@@ -18,7 +18,7 @@
  * burn_on_read_policy_scope.spec.ts.
  */
 
-import {expect, test, getRandomId, licenseTier} from '@mattermost/playwright-lib';
+import {expect, test, getRandomId, licenseTier} from '@orlu/playwright-lib';
 
 import {
     cleanupPolicy,

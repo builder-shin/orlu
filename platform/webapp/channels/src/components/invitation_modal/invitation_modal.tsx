@@ -4,17 +4,17 @@
 import React from 'react';
 import {defineMessages} from 'react-intl';
 
-import {GenericModal} from '@mattermost/components';
-import type {Channel} from '@mattermost/types/channels';
-import type {LockProfileFieldsSetting} from '@mattermost/types/config';
-import type {MemberInviteProfile, Team} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
+import {GenericModal} from '@orlu/components';
+import type {Channel} from '@orlu/types/channels';
+import type {LockProfileFieldsSetting} from '@orlu/types/config';
+import type {MemberInviteProfile, Team} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
 
-import {debounce} from 'mattermost-redux/actions/helpers';
-import {Client4} from 'mattermost-redux/client';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import deepFreeze from 'mattermost-redux/utils/deep_freeze';
-import {isEmail} from 'mattermost-redux/utils/helpers';
+import {debounce} from '@orlu/redux/actions/helpers';
+import {Client4} from '@orlu/redux/client';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import deepFreeze from '@orlu/redux/utils/deep_freeze';
+import {isEmail} from '@orlu/redux/utils/helpers';
 
 import {focusElement} from 'utils/a11y_utils';
 import {isMembershipPolicyEnforced} from 'utils/channel_utils';

@@ -5,15 +5,15 @@ import React from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
+import {savePreferences} from '@orlu/redux/actions/preferences';
 import {
     getSubscriptionProduct,
-} from 'mattermost-redux/selectors/entities/cloud';
-import {makeGetCategory} from 'mattermost-redux/selectors/entities/preferences';
+} from '@orlu/redux/selectors/entities/cloud';
+import {makeGetCategory} from '@orlu/redux/selectors/entities/preferences';
 import {
     getCurrentUser,
-} from 'mattermost-redux/selectors/entities/users';
-import {isSystemAdmin} from 'mattermost-redux/utils/user_utils';
+} from '@orlu/redux/selectors/entities/users';
+import {isSystemAdmin} from '@orlu/redux/utils/user_utils';
 
 import useGetLimits from 'components/common/hooks/useGetLimits';
 import useGetSubscription from 'components/common/hooks/useGetSubscription';

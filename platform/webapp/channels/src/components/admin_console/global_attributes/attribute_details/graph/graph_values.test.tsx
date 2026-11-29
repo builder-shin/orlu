@@ -3,7 +3,7 @@
 
 import React, {useState} from 'react';
 
-import type {PropertyFieldOption} from '@mattermost/types/properties';
+import type {PropertyFieldOption} from '@orlu/types/properties';
 
 import {openModal} from 'actions/views/modals';
 

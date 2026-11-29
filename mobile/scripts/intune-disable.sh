@@ -8,15 +8,15 @@ echo "📱 Disabling Intune and restoring OSS state..."
 echo ""
 
 # Remove node_modules symlink
-if [ -L "node_modules/@mattermost/intune" ] || [ -d "node_modules/@mattermost/intune" ]; then
-    rm -rf node_modules/@mattermost/intune
+if [ -L "node_modules/@orlu/intune" ] || [ -d "node_modules/@orlu/intune" ]; then
+    rm -rf node_modules/@orlu/intune
     echo "✅ Removed Intune module symlink"
 fi
 
 # Deinitialize the Intune submodule (properly removes content but preserves Git tracking)
-if [ -e "libraries/@mattermost/intune/.git" ]; then
+if [ -e "libraries/@orlu/intune/.git" ]; then
     echo "🔄 Deinitializing Intune submodule..."
-    git submodule deinit -f libraries/@mattermost/intune
+    git submodule deinit -f libraries/@orlu/intune
     echo "✅ Intune submodule deinitialized"
 else
     echo "ℹ️  Intune submodule already deinitialized"

@@ -6,14 +6,14 @@ import React, {useCallback} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 
-import {GlobeIcon, PlusIcon} from '@mattermost/compass-icons/components';
+import {GlobeIcon, PlusIcon} from '@orlu/compass-icons/components';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import Permissions from 'mattermost-redux/constants/permissions';
-import {getCurrentUserId} from 'mattermost-redux/selectors/entities/common';
-import {getBool} from 'mattermost-redux/selectors/entities/preferences';
-import {haveICurrentChannelPermission} from 'mattermost-redux/selectors/entities/roles';
-import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import Permissions from '@orlu/redux/constants/permissions';
+import {getCurrentUserId} from '@orlu/redux/selectors/entities/common';
+import {getBool} from '@orlu/redux/selectors/entities/preferences';
+import {haveICurrentChannelPermission} from '@orlu/redux/selectors/entities/roles';
+import {getCurrentTeamId} from '@orlu/redux/selectors/entities/teams';
 
 import {openModal} from 'actions/views/modals';
 

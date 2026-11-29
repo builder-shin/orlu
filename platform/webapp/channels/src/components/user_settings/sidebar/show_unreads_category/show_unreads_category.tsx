@@ -5,11 +5,11 @@ import React from 'react';
 import type {RefObject} from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {Radio} from '@mattermost/compass-ui/components/radio';
-import type {PreferenceType} from '@mattermost/types/preferences';
+import {Radio} from '@orlu/compass-ui/components/radio';
+import type {PreferenceType} from '@orlu/types/preferences';
 
-import {Preferences} from 'mattermost-redux/constants';
-import type {ActionResult} from 'mattermost-redux/types/actions';
+import {Preferences} from '@orlu/redux/constants';
+import type {ActionResult} from '@orlu/redux/types/actions';
 
 import SettingItemMax from 'components/setting_item_max';
 import SettingItemMin from 'components/setting_item_min';

@@ -1,10 +1,10 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {HealthFinding} from '@mattermost/types/health';
+import type {HealthFinding} from '@orlu/types/health';
 
-import {HealthTypes, UserTypes} from 'mattermost-redux/action_types';
-import reducer from 'mattermost-redux/reducers/entities/health';
+import {HealthTypes, UserTypes} from '@orlu/redux/action_types';
+import reducer from '@orlu/redux/reducers/entities/health';
 
 function makeFinding(fingerprint: string): HealthFinding {
     return {

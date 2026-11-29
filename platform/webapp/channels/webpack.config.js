@@ -123,8 +123,8 @@ var config = {
             './src',
         ],
         alias: {
-            'mattermost-redux/test': 'packages/mattermost-redux/test',
-            'mattermost-redux': 'packages/mattermost-redux/src',
+            '@orlu/redux/test': 'packages/mattermost-redux/test',
+            '@orlu/redux': 'packages/mattermost-redux/src',
             '@mui/styled-engine': '@mui/styled-engine-sc',
 
             // This alias restricts single version of styled components across all packages
@@ -303,7 +303,7 @@ var config = {
     watchOptions: {
 
         // By default, Webpack doesn't watch node_modules for changes, but we want it to watch packages in the monorepo
-        ignored: /node_modules([\\]+|\/)(?!@mattermost\/(client|components|types|shared))/,
+        ignored: /node_modules([\\]+|\/)(?!@orlu\/(client|components|types|shared))/,
     },
 };
 
@@ -352,8 +352,8 @@ async function initializeModuleFederation() {
             // Other containers will use these shared modules if their required versions match. If they don't match, the
             // version packaged with the container will be used.
             makeSharedModules([
-                '@mattermost/client',
-                '@mattermost/types',
+                '@orlu/client',
+                '@orlu/types',
                 'luxon',
             ], false),
 

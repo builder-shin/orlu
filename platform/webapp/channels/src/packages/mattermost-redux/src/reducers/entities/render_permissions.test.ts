@@ -1,9 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import type {RenderPermissionsState} from '@mattermost/types/render_permissions';
+import type {RenderPermissionsState} from '@orlu/types/render_permissions';
 
-import {RenderPermissionTypes, UserTypes} from 'mattermost-redux/action_types';
+import {RenderPermissionTypes, UserTypes} from '@orlu/redux/action_types';
 
 import reducer from './render_permissions';
 

@@ -5,9 +5,9 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {AlertOutlineIcon} from '@mattermost/compass-icons/components';
+import {AlertOutlineIcon} from '@orlu/compass-icons/components';
 
-import {getLicense} from 'mattermost-redux/selectors/entities/general';
+import {getLicense} from '@orlu/redux/selectors/entities/general';
 
 import {AnnouncementBarTypes} from 'utils/constants';
 

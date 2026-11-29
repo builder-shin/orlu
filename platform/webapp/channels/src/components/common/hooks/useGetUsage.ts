@@ -4,11 +4,11 @@
 import {useEffect, useState} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {CloudUsage} from '@mattermost/types/cloud';
+import type {CloudUsage} from '@orlu/types/cloud';
 
-import {isCurrentLicenseCloud} from 'mattermost-redux/selectors/entities/cloud';
-import {getUsage} from 'mattermost-redux/selectors/entities/usage';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
+import {isCurrentLicenseCloud} from '@orlu/redux/selectors/entities/cloud';
+import {getUsage} from '@orlu/redux/selectors/entities/usage';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/users';
 
 import {
     getMessagesUsage,

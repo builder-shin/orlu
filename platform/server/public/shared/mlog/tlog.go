@@ -10,9 +10,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/mattermost/logr/v2"
-	"github.com/mattermost/logr/v2/formatters"
-	"github.com/mattermost/logr/v2/targets"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/logr"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/logr/formatters"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/logr/targets"
 )
 
 // AddWriterTarget adds a simple io.Writer target to an existing Logger.

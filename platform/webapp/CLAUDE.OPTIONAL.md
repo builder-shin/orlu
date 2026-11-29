@@ -39,22 +39,22 @@ This is the Mattermost web app codebase, a React-based frontend application for 
 This repository uses npm workspaces:
 
 - **channels** (`channels/`): Main Mattermost web app containing all UI components, Redux logic, and application code
-- **@mattermost/types** (`platform/types/`): TypeScript type definitions
-- **@mattermost/client** (`platform/client/`): REST and WebSocket client for the Mattermost API
-- **@mattermost/components** (`platform/components/`): Shared React components
-- **@mattermost/shared** (`platform/shared/`): Cross-product components and utilities used by the web app and plugins (e.g. `WithTooltip`, `Emoji`). Use these where `webapp/AGENTS.md` specifies them.
-- **@mattermost/eslint-plugin** (`platform/eslint-plugin/`): Custom ESLint rules
+- **@orlu/types** (`platform/types/`): TypeScript type definitions
+- **@orlu/client** (`platform/client/`): REST and WebSocket client for the Mattermost API
+- **@orlu/components** (`platform/components/`): Shared React components
+- **@orlu/shared** (`platform/shared/`): Cross-product components and utilities used by the web app and plugins (e.g. `WithTooltip`, `Emoji`). Use these where `webapp/AGENTS.md` specifies them.
+- **@orlu/eslint-plugin** (`platform/eslint-plugin/`): Custom ESLint rules
 
 ### Importing Packages
 
 Always import packages using their full name, never relative paths:
 ```typescript
 // Correct
-import {Client4} from '@mattermost/client';
-import {UserProfile} from '@mattermost/types/users';
-import {Button} from '@mattermost/compass-ui/components/button';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
-import {getUser} from 'mattermost-redux/selectors/entities/users';
+import {Client4} from '@orlu/client';
+import {UserProfile} from '@orlu/types/users';
+import {Button} from '@orlu/compass-ui/components/button';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
+import {getUser} from '@orlu/redux/selectors/entities/users';
 
 // Incorrect
 import Client4 from '../platform/client/src/client4.ts';
@@ -66,10 +66,10 @@ import Client4 from '../platform/client/src/client4.ts';
 - **Redux 5.0**: State management
 - **React Router 5.3**: Client-side routing
 - **React Intl**: Internationalization
-- **Floating UI**: Tooltips and popovers (prefer `WithTooltip` from `@mattermost/shared/components/tooltip`)
-- **@mattermost/compass-ui**: Published Compass UI components (prefer `Button` from `@mattermost/compass-ui/components/button` over hand-rolled or shared Button)
-- **@mattermost/shared**: Shared components and utilities (`WithTooltip`, `Emoji`, etc.) — use where `webapp/AGENTS.md` specifies them
-- **@mattermost/compass-icons**: Icon library (prefer over font-awesome)
+- **Floating UI**: Tooltips and popovers (prefer `WithTooltip` from `@orlu/shared/components/tooltip`)
+- **@orlu/compass-ui**: Published Compass UI components (prefer `Button` from `@orlu/compass-ui/components/button` over hand-rolled or shared Button)
+- **@orlu/shared**: Shared components and utilities (`WithTooltip`, `Emoji`, etc.) — use where `webapp/AGENTS.md` specifies them
+- **@orlu/compass-icons**: Icon library (prefer over font-awesome)
 - **Monaco Editor**: Code editor integration
 - **Styled Components**: Limited use (for MUI and some legacy components)
 

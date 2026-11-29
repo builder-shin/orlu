@@ -5,11 +5,11 @@ import classNames from 'classnames';
 import React, {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {useIntl} from 'react-intl';
 
-import {CloseCircleIcon} from '@mattermost/compass-icons/components';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
+import {CloseCircleIcon} from '@orlu/compass-icons/components';
+import {WithTooltip} from '@orlu/shared/components/tooltip';
 
-import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
-import {getPropertyFieldLabel} from 'mattermost-redux/utils/property_utils';
+import type {ResolvedChannelAttribute} from '@orlu/redux/selectors/entities/properties';
+import {getPropertyFieldLabel} from '@orlu/redux/utils/property_utils';
 
 import type {BannerSegment} from './banner_template';
 import {attributeToken, insertToken, parseBannerTemplate} from './banner_template';

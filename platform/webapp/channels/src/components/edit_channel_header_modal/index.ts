@@ -6,9 +6,9 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import type {Dispatch} from 'redux';
 
-import {patchChannel} from 'mattermost-redux/actions/channels';
-import {Preferences} from 'mattermost-redux/constants';
-import {getBool} from 'mattermost-redux/selectors/entities/preferences';
+import {patchChannel} from '@orlu/redux/actions/channels';
+import {Preferences} from '@orlu/redux/constants';
+import {getBool} from '@orlu/redux/selectors/entities/preferences';
 
 import type {GlobalState} from 'types/store';
 

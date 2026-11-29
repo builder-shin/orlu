@@ -7,7 +7,7 @@ import {useIntl} from 'react-intl';
 
 import {
     DotsVerticalIcon,
-} from '@mattermost/compass-icons/components';
+} from '@orlu/compass-icons/components';
 
 import * as Menu from 'components/menu';
 

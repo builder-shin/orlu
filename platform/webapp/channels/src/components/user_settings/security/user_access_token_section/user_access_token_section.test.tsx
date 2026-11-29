@@ -5,7 +5,7 @@ import {render} from '@testing-library/react';
 import React from 'react';
 import {IntlProvider} from 'react-intl';
 
-import type {UserProfile} from '@mattermost/types/users';
+import type {UserProfile} from '@orlu/types/users';
 
 import {
     clampExpiresAtToMaxLifetime,

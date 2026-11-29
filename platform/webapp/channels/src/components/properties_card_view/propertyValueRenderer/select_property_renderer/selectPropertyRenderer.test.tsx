@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import type {PropertyField, PropertyValue, SelectPropertyField} from '@mattermost/types/properties';
+import type {PropertyField, PropertyValue, SelectPropertyField} from '@orlu/types/properties';
 
 import {renderWithContext, screen} from 'tests/react_testing_utils';
 

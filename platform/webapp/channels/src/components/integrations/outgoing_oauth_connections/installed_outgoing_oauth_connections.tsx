@@ -5,14 +5,14 @@ import React, {useEffect, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {OutgoingOAuthConnection} from '@mattermost/types/integrations';
-import type {Team} from '@mattermost/types/teams';
+import type {OutgoingOAuthConnection} from '@orlu/types/integrations';
+import type {Team} from '@orlu/types/teams';
 
-import {deleteOutgoingOAuthConnection} from 'mattermost-redux/actions/integrations';
-import {Permissions} from 'mattermost-redux/constants';
-import {getConfig} from 'mattermost-redux/selectors/entities/general';
-import {getOutgoingOAuthConnections} from 'mattermost-redux/selectors/entities/integrations';
-import {haveITeamPermission} from 'mattermost-redux/selectors/entities/roles';
+import {deleteOutgoingOAuthConnection} from '@orlu/redux/actions/integrations';
+import {Permissions} from '@orlu/redux/constants';
+import {getConfig} from '@orlu/redux/selectors/entities/general';
+import {getOutgoingOAuthConnections} from '@orlu/redux/selectors/entities/integrations';
+import {haveITeamPermission} from '@orlu/redux/selectors/entities/roles';
 
 import {loadOutgoingOAuthConnectionsAndProfiles} from 'actions/integration_actions';
 

@@ -9,17 +9,17 @@ import type {IntlShape} from 'react-intl';
 import {injectIntl, FormattedMessage, defineMessage} from 'react-intl';
 import {useSelector} from 'react-redux';
 
-import {GenericModal} from '@mattermost/components';
-import type {Channel} from '@mattermost/types/channels';
-import type {Group, GroupSearchParams} from '@mattermost/types/groups';
-import type {TeamMembership} from '@mattermost/types/teams';
-import type {UserProfile} from '@mattermost/types/users';
-import type {RelationOneToOne} from '@mattermost/types/utilities';
+import {GenericModal} from '@orlu/components';
+import type {Channel} from '@orlu/types/channels';
+import type {Group, GroupSearchParams} from '@orlu/types/groups';
+import type {TeamMembership} from '@orlu/types/teams';
+import type {UserProfile} from '@orlu/types/users';
+import type {RelationOneToOne} from '@orlu/types/utilities';
 
-import {Client4} from 'mattermost-redux/client';
-import type {ActionResult} from 'mattermost-redux/types/actions';
-import {filterGroupsMatchingTerm} from 'mattermost-redux/utils/group_utils';
-import {displayUsername, filterProfilesStartingWithTerm, isGuest} from 'mattermost-redux/utils/user_utils';
+import {Client4} from '@orlu/redux/client';
+import type {ActionResult} from '@orlu/redux/types/actions';
+import {filterGroupsMatchingTerm} from '@orlu/redux/utils/group_utils';
+import {displayUsername, filterProfilesStartingWithTerm, isGuest} from '@orlu/redux/utils/user_utils';
 
 import {areChannelAccessControlIndicatorsEnabled} from 'selectors/general';
 

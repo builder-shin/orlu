@@ -3,10 +3,10 @@
 
 import {combineReducers} from 'redux';
 
-import type {HealthFinding, HealthFindingList, HealthState} from '@mattermost/types/health';
+import type {HealthFinding, HealthFindingList, HealthState} from '@orlu/types/health';
 
-import type {MMReduxAction} from 'mattermost-redux/action_types';
-import {HealthTypes, UserTypes} from 'mattermost-redux/action_types';
+import type {MMReduxAction} from '@orlu/redux/action_types';
+import {HealthTypes, UserTypes} from '@orlu/redux/action_types';
 
 // Each fetch returns the complete list, so a finding missing from it must not linger.
 function findings(state: HealthState['findings'] = {}, action: MMReduxAction): HealthState['findings'] {

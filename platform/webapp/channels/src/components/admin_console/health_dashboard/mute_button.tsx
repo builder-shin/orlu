@@ -4,10 +4,10 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import {BellOffOutlineIcon, BellOutlineIcon} from '@mattermost/compass-icons/components';
-import type {HealthFinding} from '@mattermost/types/health';
+import {BellOffOutlineIcon, BellOutlineIcon} from '@orlu/compass-icons/components';
+import type {HealthFinding} from '@orlu/types/health';
 
-import {isHealthFindingMuted, isHealthFindingOpen} from 'mattermost-redux/utils/health_utils';
+import {isHealthFindingMuted, isHealthFindingOpen} from '@orlu/redux/utils/health_utils';
 
 type Props = {
     finding: HealthFinding;

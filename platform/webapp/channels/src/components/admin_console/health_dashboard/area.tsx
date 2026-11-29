@@ -16,10 +16,10 @@ import {
     SitemapIcon,
     SyncIcon,
     UpdateIcon,
-} from '@mattermost/compass-icons/components';
-import type {HealthFinding} from '@mattermost/types/health';
+} from '@orlu/compass-icons/components';
+import type {HealthFinding} from '@orlu/types/health';
 
-import {HEALTH_SEVERITIES} from 'mattermost-redux/utils/health_utils';
+import {HEALTH_SEVERITIES} from '@orlu/redux/utils/health_utils';
 
 const areaMessages = defineMessages({
     auth: {id: 'admin.health_dashboard.area.auth', defaultMessage: 'Authentication'},

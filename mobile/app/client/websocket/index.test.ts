@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {WebSocketReadyState, getOrCreateWebSocketClient} from '@mattermost/react-native-network-client';
+import {WebSocketReadyState, getOrCreateWebSocketClient} from '@orlu/react-native-network-client';
 
 import {WebsocketEvents} from '@constants';
 import DatabaseManager from '@database/manager';
@@ -12,7 +12,7 @@ import {logDebug, logInfo, logError, logWarning} from '@utils/log';
 
 import WebSocketClient from './index';
 
-jest.mock('@mattermost/react-native-network-client', () => ({
+jest.mock('@orlu/react-native-network-client', () => ({
     WebSocketReadyState: {
         OPEN: 1,
         CLOSED: 3,

@@ -2,12 +2,12 @@
 // See LICENSE.txt for license information.
 
 import type {Page} from '@playwright/test';
-import type {Client4} from '@mattermost/client';
-import type {FieldType} from '@mattermost/types/properties';
-import type {UserPropertyField, UserPropertyFieldPatch} from '@mattermost/types/properties_user';
+import type {Client4} from '@orlu/client';
+import type {FieldType} from '@orlu/types/properties';
+import type {UserPropertyField, UserPropertyFieldPatch} from '@orlu/types/properties_user';
 
-import type {ChannelsPage} from '@mattermost/playwright-lib';
-import {expect} from '@mattermost/playwright-lib';
+import type {ChannelsPage} from '@orlu/playwright-lib';
+import {expect} from '@orlu/playwright-lib';
 
 // Common test data constants
 export const TEST_PHONE = '555-123-4567';
@@ -352,7 +352,7 @@ export async function setupCustomProfileAttributeFields(
         const field: UserPropertyFieldPatch = {
             name: attr.name,
             type: (attr.type as FieldType) || 'text',
-            // @ts-expect-error @mattermost/types needs to be updated
+            // @ts-expect-error @orlu/types needs to be updated
             attrs: {
                 sort_order: index,
             },
@@ -360,13 +360,13 @@ export async function setupCustomProfileAttributeFields(
 
         // Add options for select and multiselect fields
         if ((attr.type === 'select' || attr.type === 'multiselect') && attr.options) {
-            // @ts-expect-error @mattermost/types needs to be updated
+            // @ts-expect-error @orlu/types needs to be updated
             field.attrs.options = attr.options;
         }
 
         // Add any additional attributes if provided
         if (attr.attrs) {
-            // @ts-expect-error @mattermost/types needs to be updated
+            // @ts-expect-error @orlu/types needs to be updated
             field.attrs = {
                 ...field.attrs,
                 ...attr.attrs,

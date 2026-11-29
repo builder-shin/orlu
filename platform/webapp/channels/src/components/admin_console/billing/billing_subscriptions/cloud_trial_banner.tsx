@@ -7,11 +7,11 @@ import React, {useState, type JSX} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import type {GlobalState} from '@mattermost/types/store';
+import type {GlobalState} from '@orlu/types/store';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {getCurrentUser} from 'mattermost-redux/selectors/entities/common';
-import {get as getPreference} from 'mattermost-redux/selectors/entities/preferences';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {getCurrentUser} from '@orlu/redux/selectors/entities/common';
+import {get as getPreference} from '@orlu/redux/selectors/entities/preferences';
 
 import AlertBanner from 'components/alert_banner';
 import UpgradeLink from 'components/widgets/links/upgrade_link';

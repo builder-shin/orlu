@@ -5,12 +5,12 @@ import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
-import {CloseIcon} from '@mattermost/compass-icons/components';
-import type {Channel} from '@mattermost/types/channels';
+import {CloseIcon} from '@orlu/compass-icons/components';
+import type {Channel} from '@orlu/types/channels';
 
-import {savePreferences} from 'mattermost-redux/actions/preferences';
-import {getRedirectChannelNameForCurrentTeam} from 'mattermost-redux/selectors/entities/channels';
-import {getCurrentTeam} from 'mattermost-redux/selectors/entities/teams';
+import {savePreferences} from '@orlu/redux/actions/preferences';
+import {getRedirectChannelNameForCurrentTeam} from '@orlu/redux/selectors/entities/channels';
+import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
 
 import {leaveDirectChannel} from 'actions/views/channel';
 

@@ -20,12 +20,12 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/spf13/cobra"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands/importer"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/client"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/commands/importer"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/printer"
 )
 
 var ImportCmd = &cobra.Command{
