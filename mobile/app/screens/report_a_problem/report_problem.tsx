@@ -10,13 +10,11 @@ import Button from '@components/button';
 import MenuDivider from '@components/menu_divider';
 import SettingOption from '@components/settings/option';
 import {Preferences, Screens} from '@constants';
-import {DEFAULT_REPORT_A_PROBLEM_EMAIL} from '@constants/report_a_problem';
 import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
 import useAndroidHardwareBackHandler from '@hooks/android_back_handler';
 import {navigateBack} from '@screens/navigation';
-import {logDebug} from '@utils/log';
-import {emailLogs, getDefaultReportAProblemLink, shareLogs} from '@utils/share_logs';
+import {emailLogs, shareLogs} from '@utils/share_logs';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
 import {tryOpenURL} from '@utils/url';
@@ -35,7 +33,6 @@ type Props = {
     attachLogsEnabled: boolean;
     currentUserId: string;
     reportAProblemType?: string;
-    isFreeEdition: boolean;
     metadata: ReportAProblemMetadata;
 }
 
@@ -80,7 +77,6 @@ const ReportProblem = ({
     attachLogsEnabled,
     currentUserId,
     reportAProblemType,
-    isFreeEdition,
     metadata,
 }: Props) => {
     const theme = useTheme();
@@ -111,35 +107,18 @@ const ReportProblem = ({
             case 'email':
                 await emailLogs(metadata, siteName, reportAProblemMail, !allowDownloadLogs);
                 return;
-            case 'link': {
-                let linkToUse = reportAProblemLink;
-                if (!linkToUse) {
-                    logDebug('Report a problem link is not set');
-                    linkToUse = getDefaultReportAProblemLink(!isFreeEdition);
-                }
-                tryOpenURL(linkToUse);
-                return;
-            }
-            case 'default': {
-                if (isFreeEdition) {
-                    tryOpenURL(getDefaultReportAProblemLink(false));
-                } else {
-                    await emailLogs(metadata, siteName, DEFAULT_REPORT_A_PROBLEM_EMAIL, !allowDownloadLogs);
-                }
-                return;
-            }
             case 'hidden':
                 return;
         }
 
-        // Old servers where reportAProblemType is not defined
-        if (!reportAProblemLink) {
+        // 'link', 'default', 구버전 서버: 링크가 없거나 'default'면 로그 공유로 대체
+        if (!reportAProblemLink || reportAProblemType === 'default') {
             await shareLogs(metadata, siteName, undefined, false);
             return;
         }
 
         tryOpenURL(reportAProblemLink);
-    }, [reportAProblemType, reportAProblemLink, reportAProblemMail, metadata, siteName, allowDownloadLogs, isFreeEdition]);
+    }, [reportAProblemType, reportAProblemLink, reportAProblemMail, metadata, siteName, allowDownloadLogs]);
 
     useAndroidHardwareBackHandler(Screens.REPORT_PROBLEM, navigateBack);
 

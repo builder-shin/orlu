@@ -9,10 +9,8 @@ import {sendTestNotification} from '@actions/remote/notifications';
 import SectionNotice from '@components/section_notice';
 import {Screens} from '@constants';
 import {useServerUrl} from '@context/server';
-import {useExternalLink} from '@hooks/use_external_link';
 import {isMinimumServerVersion} from '@utils/helpers';
 import {logError} from '@utils/log';
-import {tryOpenURL} from '@utils/url';
 
 import type {CompassIconName} from '@components/compass_icon';
 import type {SectionNoticeButtonProps} from '@components/section_notice/types';
@@ -21,9 +19,6 @@ const TIME_TO_IDLE = 3000;
 
 type Props = {
     serverVersion: string;
-    userId: string;
-    isCloud: boolean;
-    telemetryId: string;
 }
 
 type ButtonState = 'idle'|'sending'|'sent'|'error';
@@ -38,25 +33,12 @@ const styles = StyleSheet.create({
 
 const SendTestNotificationNotice = ({
     serverVersion,
-    userId,
-    isCloud,
-    telemetryId,
 }: Props) => {
     const intl = useIntl();
     const serverUrl = useServerUrl();
     const [buttonState, setButtonState] = useState<ButtonState>('idle');
     const isSending = useRef(false);
     const timeout = useRef<NodeJS.Timeout | undefined>(undefined);
-
-    const [href] = useExternalLink({
-        userId,
-        isCloud,
-        telemetryId,
-    }, 'https://mattermost.com/pl/troubleshoot-notifications');
-
-    const onGoToNotificationDocumentation = useCallback(() => {
-        tryOpenURL(href);
-    }, [href]);
 
     const onSendTestNotificationClick = useCallback(async () => {
         if (isSending.current) {
@@ -112,14 +94,6 @@ const SendTestNotificationNotice = ({
         };
     }, [buttonState, intl, onSendTestNotificationClick]);
 
-    const secondaryButton: SectionNoticeButtonProps = useMemo(() => {
-        return {
-            onClick: onGoToNotificationDocumentation,
-            text: intl.formatMessage({id: 'user_settings.notifications.test_notification.go_to_docs', defaultMessage: 'Troubleshooting docs'}),
-            trailingIcon: 'open-in-new',
-        };
-    }, [intl, onGoToNotificationDocumentation]);
-
     if (!isMinimumServerVersion(serverVersion, 10, 3)) {
         return null;
     }
@@ -129,11 +103,10 @@ const SendTestNotificationNotice = ({
             <SectionNotice
                 text={intl.formatMessage({
                     id: 'user_settings.notifications.test_notification.body',
-                    defaultMessage: 'Not receiving notifications? Start by sending a test notification to all your devices to check if they’re working as expected. If issues persist, explore ways to solve them with troubleshooting steps.',
+                    defaultMessage: 'Not receiving notifications? Start by sending a test notification to all your devices to check if they’re working as expected.',
                 })}
                 title={intl.formatMessage({id: 'user_settings.notifications.test_notification.title', defaultMessage: 'Troubleshooting notifications'})}
                 primaryButton={primaryButton}
-                secondaryButton={secondaryButton}
                 type='hint'
                 location={Screens.SETTINGS_NOTIFICATION_PUSH}
             />

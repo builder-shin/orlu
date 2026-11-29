@@ -7,10 +7,8 @@ import {View} from 'react-native';
 
 import {savePreference} from '@actions/remote/preference';
 import {Preferences} from '@constants';
-import {DEFAULT_REPORT_A_PROBLEM_EMAIL} from '@constants/report_a_problem';
 import {renderWithIntl} from '@test/intl-test-helper';
-import {logDebug} from '@utils/log';
-import {emailLogs, getDefaultReportAProblemLink, shareLogs} from '@utils/share_logs';
+import {emailLogs, shareLogs} from '@utils/share_logs';
 import {tryOpenURL} from '@utils/url';
 
 import AppLogs from './app_logs';
@@ -20,7 +18,6 @@ jest.mock('@utils/share_logs', () => ({
     ...jest.requireActual('@utils/share_logs'),
     shareLogs: jest.fn(),
     emailLogs: jest.fn(),
-    getDefaultReportAProblemLink: jest.fn().mockReturnValue('default-link'),
 }));
 
 jest.mock('@utils/url', () => ({
@@ -48,7 +45,6 @@ describe('screens/report_a_problem/report_problem', () => {
         allowDownloadLogs: true,
         attachLogsEnabled: false,
         currentUserId: 'user1',
-        isFreeEdition: false,
         metadata: {
             currentUserId: 'user1',
             currentTeamId: 'team1',
@@ -161,16 +157,16 @@ describe('screens/report_a_problem/report_problem', () => {
 
         await act(async () => {
             fireEvent.press(getByText('Report a problem'));
-            expect(logDebug).toHaveBeenCalledWith('Report a problem link is not set');
-            expect(tryOpenURL).toHaveBeenCalledWith('default-link');
+            expect(shareLogs).toHaveBeenCalledWith(props.metadata, undefined, undefined, false);
+            expect(tryOpenURL).not.toHaveBeenCalled();
         });
     });
 
-    it('handles default report type when paid edition', async () => {
+    it('handles default report type by sharing logs', async () => {
         const props = {
             ...baseProps,
             reportAProblemType: 'default',
-            isFreeEdition: false,
+            reportAProblemLink: 'https://example.com/report',
             siteName: 'Test Site',
         };
 
@@ -180,26 +176,8 @@ describe('screens/report_a_problem/report_problem', () => {
 
         await act(async () => {
             fireEvent.press(getByText('Report a problem'));
-            expect(emailLogs).toHaveBeenCalledWith(props.metadata, props.siteName, DEFAULT_REPORT_A_PROBLEM_EMAIL, false);
+            expect(shareLogs).toHaveBeenCalledWith(props.metadata, props.siteName, undefined, false);
             expect(tryOpenURL).not.toHaveBeenCalled();
-        });
-    });
-
-    it('handles default report type when free edition', async () => {
-        const props = {
-            ...baseProps,
-            reportAProblemType: 'default',
-            isFreeEdition: true,
-        };
-
-        const {getByText} = renderWithIntl(
-            <ReportProblem {...props}/>,
-        );
-
-        await act(async () => {
-            fireEvent.press(getByText('Report a problem'));
-            expect(getDefaultReportAProblemLink).toHaveBeenCalledWith(false);
-            expect(tryOpenURL).toHaveBeenCalledWith('default-link');
             expect(emailLogs).not.toHaveBeenCalled();
         });
     });

@@ -21,7 +21,6 @@ import {DEFAULT_LOCALE, getTranslations} from '@i18n';
 import {cleanup, initialize} from '@init/app';
 import InAppNotificationContainer from '@screens/in_app_notification';
 import ReviewAppContainer from '@screens/review_app';
-import ShareFeedbackContainer from '@screens/share_feedback';
 import SnackBarContainer from '@screens/snack_bar';
 import WatermarkContainer from '@screens/watermark';
 import EphemeralStore from '@store/ephemeral_store';
@@ -222,8 +221,6 @@ export default function RootLayout() {
                             <InAppNotificationContainer/>
                             <PortalHost name='review_app'/>
                             <ReviewAppContainer/>
-                            <PortalHost name='share_feedback'/>
-                            <ShareFeedbackContainer/>
                         </PortalProvider>
                     </IntlProvider>
                 </EMMProvider>

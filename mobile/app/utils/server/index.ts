@@ -7,7 +7,6 @@ import {Screens, Sso, SupportedServer, Launch} from '@constants';
 import {navigateToScreen} from '@screens/navigation';
 import {getErrorMessage} from '@utils/errors';
 import {isMinimumServerVersion} from '@utils/helpers';
-import {tryOpenURL} from '@utils/url';
 
 import type ServersModel from '@typings/database/models/app/servers';
 import type {DeepLinkWithData} from '@typings/launch';
@@ -220,22 +219,7 @@ function unsupportedServerAdminAlert(serverDisplayName: string, intl: IntlShape,
         onPress,
     };
 
-    const learnMore: AlertButton = {
-        text: intl.formatMessage({id: 'server_upgrade.learn_more', defaultMessage: 'Learn More'}),
-        style: 'cancel',
-        onPress: () => {
-            const url = 'https://docs.mattermost.com/administration/release-lifecycle.html';
-            const onError = () => {
-                Alert.alert(
-                    intl.formatMessage({id: 'mobile.link.error.title', defaultMessage: 'Error'}),
-                    intl.formatMessage({id: 'mobile.link.error.text', defaultMessage: 'Unable to open the link.'}),
-                );
-            };
-
-            tryOpenURL(url, onError);
-        },
-    };
-    const buttons: AlertButton[] = [cancel, learnMore];
+    const buttons: AlertButton[] = [cancel];
     const options = {cancelable: false};
 
     Alert.alert(title, message, buttons, options);
