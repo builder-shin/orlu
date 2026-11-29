@@ -4,7 +4,7 @@
 import type {ElectronApplication} from 'playwright';
 
 import {test, expect} from '../../fixtures/index';
-import {demoOrluConfig, mattermostURL, type AppConfig} from '../../helpers/config';
+import {demoOrluConfig, testServerURL, type AppConfig} from '../../helpers/config';
 import {loginToOrlu} from '../../helpers/login';
 import {
     POST_TEXTBOX_SELECTOR,
@@ -30,7 +30,7 @@ const SERVER_A_NAME = 'serverA';
 const SERVER_B_NAME = 'serverB';
 
 function alternateOrluURL(): string {
-    const url = new URL(mattermostURL);
+    const url = new URL(testServerURL);
     if (url.hostname === 'localhost') {
         url.hostname = '127.0.0.1';
         return url.toString();
@@ -41,7 +41,7 @@ function alternateOrluURL(): string {
     }
 
     // Trailing-slash variants normalize to the same URL; use a distinct path so
-    // ServerManager keeps two entries for the same Mattermost instance.
+    // ServerManager keeps two entries for the same Orlu instance.
     if (url.pathname === '/' || url.pathname === '') {
         return `${url.origin}/login`;
     }
@@ -51,7 +51,7 @@ function alternateOrluURL(): string {
 const crossServerConfig: AppConfig = {
     ...demoOrluConfig,
     servers: [
-        {name: SERVER_A_NAME, url: mattermostURL, order: 0},
+        {name: SERVER_A_NAME, url: testServerURL, order: 0},
         {name: SERVER_B_NAME, url: alternateOrluURL(), order: 1},
     ],
     lastActiveServer: 0,
@@ -287,7 +287,7 @@ test.describe('deep_linking/cross_server_permalink', () => {
 
                 await postMessageInChannel(serverB!, permalinkUrl);
 
-                const sameHost = new URL(mattermostURL).hostname === new URL(alternateOrluURL()).hostname;
+                const sameHost = new URL(testServerURL).hostname === new URL(alternateOrluURL()).hostname;
                 await clickPostedPermalink(serverB!, permalinkUrl, sameHost);
 
                 await expect.poll(

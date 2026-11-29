@@ -5,7 +5,7 @@ import {test, expect} from '../../fixtures/index';
 import {demoConfig} from '../../helpers/config';
 import {buildServerMap} from '../../helpers/serverMap';
 
-test.describe('mattermost/window_close', () => {
+test.describe('orlu/window_close', () => {
     test(
         'MM-T6146 window.close() in a server view does not crash the app',
         {tag: ['@P1', '@all']},

@@ -35,7 +35,7 @@ async function countPostsContaining(win: ServerView, text: string): Promise<numb
     }, text);
 }
 
-test.describe('mattermost/alt_enter', () => {
+test.describe('orlu/alt_enter', () => {
     test.use({appConfig: demoOrluConfig});
     test.setTimeout(120_000);
 

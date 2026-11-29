@@ -9,7 +9,7 @@ import {_electron as electron} from 'playwright';
 
 import {test, expect} from '../../fixtures/index';
 import {waitForAppReady} from '../../helpers/appReadiness';
-import {appDir, demoConfig, electronBinaryPath, exampleURL, mattermostURL, writeConfigFile} from '../../helpers/config';
+import {appDir, demoConfig, electronBinaryPath, exampleURL, testServerURL, writeConfigFile} from '../../helpers/config';
 import {closeElectronAppFast} from '../../helpers/electronApp';
 import {buildServerMap} from '../../helpers/serverMap';
 
@@ -240,7 +240,7 @@ test.describe('policy', () => {
 
     test('MM-T6166 should display the predefined server name in the dropdown button', policyTestMetadata, async ({}, testInfo) => {
         test.skip(!isSupported, 'RUN_POLICY_E2E=true on macOS/Windows required');
-        const policyServer = {name: 'Policy Server', url: mattermostURL};
+        const policyServer = {name: 'Policy Server', url: testServerURL};
         setupPolicy({servers: [policyServer]});
 
         const {app, userDataDir} = await launchPolicyApp(testInfo, {configName: 'policy-default-server'});
@@ -258,7 +258,7 @@ test.describe('policy', () => {
 
     test('MM-T6167 should load the predefined server URL in a BrowserView', policyTestMetadata, async ({}, testInfo) => {
         test.skip(!isSupported, 'RUN_POLICY_E2E=true on macOS/Windows required');
-        const policyServer = {name: 'Policy Server', url: mattermostURL};
+        const policyServer = {name: 'Policy Server', url: testServerURL};
         setupPolicy({servers: [policyServer]});
 
         const {app, userDataDir} = await launchPolicyApp(testInfo, {configName: 'policy-server-view'});
@@ -273,7 +273,7 @@ test.describe('policy', () => {
     test('MM-T6168 should hide the Add Server button when server management is disabled by policy', policyTestMetadata, async ({}, testInfo) => {
         test.skip(!isSupported, 'RUN_POLICY_E2E=true on macOS/Windows required');
         setupPolicy({
-            servers: [{name: 'Managed Server', url: mattermostURL}],
+            servers: [{name: 'Managed Server', url: testServerURL}],
             enableServerManagement: false,
         });
 
@@ -328,7 +328,7 @@ test.describe('policy', () => {
     test('MM-T6171 should display all predefined servers from policy in the dropdown', policyTestMetadata, async ({}, testInfo) => {
         test.skip(!isSupported, 'RUN_POLICY_E2E=true on macOS/Windows required');
         const policyServers = [
-            {name: 'Policy Server 1', url: mattermostURL},
+            {name: 'Policy Server 1', url: testServerURL},
             {name: 'Policy Server 2', url: exampleURL},
         ];
         setupPolicy({servers: policyServers});
@@ -350,7 +350,7 @@ test.describe('policy', () => {
     test('MM-T6172 should show edit button but hide remove button for a predefined policy server', policyTestMetadata, async ({}, testInfo) => {
         test.skip(!isSupported, 'RUN_POLICY_E2E=true on macOS/Windows required');
         setupPolicy({
-            servers: [{name: 'Managed Server', url: mattermostURL}],
+            servers: [{name: 'Managed Server', url: testServerURL}],
             enableServerManagement: false,
         });
 
@@ -366,7 +366,7 @@ test.describe('policy', () => {
 
     test('MM-T6173 should display both the policy server and the user-configured server in the dropdown', policyTestMetadata, async ({}, testInfo) => {
         test.skip(!isSupported, 'RUN_POLICY_E2E=true on macOS/Windows required');
-        const policyServer = {name: 'Policy Server', url: mattermostURL};
+        const policyServer = {name: 'Policy Server', url: testServerURL};
         setupPolicy({servers: [policyServer]});
 
         const coexistConfig = {

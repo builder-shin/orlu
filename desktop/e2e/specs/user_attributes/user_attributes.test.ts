@@ -66,8 +66,8 @@ async function prepareServer(
 ): Promise<{entry: ServerEntry; win: ServerView}> {
     const map = serverMap ?? await buildServerMap(electronApp);
     const entry = getServerEntry(map, demoOrluConfig.servers[0].name);
-    await expectServerViewUrl(electronApp, entry.webContentsId, /mattermost|8065/i, {
-        message: 'Example server view must load the Mattermost URL',
+    await expectServerViewUrl(electronApp, entry.webContentsId, /orlu|8065/i, {
+        message: 'Example server view must load the Orlu URL',
     });
     await activateServerEntry(electronApp, entry);
     await loginToOrlu(entry.win);

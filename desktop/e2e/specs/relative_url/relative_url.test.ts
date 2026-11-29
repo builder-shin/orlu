@@ -18,7 +18,7 @@ test.describe('copylink', () => {
         await loginToOrlu(firstServer);
         await firstServer.waitForSelector('#post_textbox');
         await firstServer.click('#post_textbox');
-        await firstServer.fill('#post_textbox', 'https://electronjs.org/apps/mattermost');
+        await firstServer.fill('#post_textbox', 'https://electronjs.org/apps/orlu');
         await firstServer.press('#post_textbox', 'Enter');
 
         // Use waitForEvent with a short timeout to reliably detect any window that might open.
@@ -26,7 +26,7 @@ test.describe('copylink', () => {
         let externalWindowOpened = false;
         try {
             await electronApp.waitForEvent('window', {
-                predicate: (w) => w.url().includes('apps/mattermost'),
+                predicate: (w) => w.url().includes('apps/orlu'),
                 timeout: 2000,
             });
             externalWindowOpened = true;

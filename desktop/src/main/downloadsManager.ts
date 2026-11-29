@@ -621,7 +621,7 @@ export class DownloadsManager extends JsonFileManager<DownloadedItems> {
             if (process.platform === 'linux') {
                 await fallback();
             } else {
-                // This has been known to fail on Windows, see: https://github.com/mattermost/desktop/issues/3140
+                // This has been known to fail on Windows
                 try {
                     thumbnailData = (await nativeImage.createThumbnailFromPath(overridePath ?? item.getSavePath(), {height: 32, width: 32})).toDataURL();
                 } catch {

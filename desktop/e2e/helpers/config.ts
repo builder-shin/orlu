@@ -37,7 +37,7 @@ export const electronBinaryPath = (() => {
 // Electron is launched with this directory as args[0]
 export const appDir = path.join(sourceRootDir, 'e2e/dist');
 
-export const mattermostURL = process.env.ORLU_TEST_SERVER_URL ?? 'http://localhost:8065/';
+export const testServerURL = process.env.ORLU_TEST_SERVER_URL ?? 'http://localhost:8065/';
 
 export const exampleURL = 'https://example.com/';
 
@@ -92,7 +92,7 @@ const baseConfig: AppConfig = {
     viewLimit: 15,
 };
 
-// Two demo servers (no live Mattermost needed): example.com + github.com
+// Two demo servers (no live Orlu needed): example.com + github.com
 export const demoConfig: AppConfig = {
     ...baseConfig,
     servers: [
@@ -101,11 +101,11 @@ export const demoConfig: AppConfig = {
     ],
 };
 
-// Single Mattermost server (requires ORLU_TEST_SERVER_URL)
+// Single Orlu server (requires ORLU_TEST_SERVER_URL)
 export const demoOrluConfig: AppConfig = {
     ...baseConfig,
     servers: [
-        {name: 'example', url: mattermostURL, order: 0},
+        {name: 'example', url: testServerURL, order: 0},
         {name: 'github', url: 'https://github.com/', order: 1},
     ],
 };
@@ -117,7 +117,7 @@ export const emptyConfig: AppConfig = {
 };
 
 // Single configured server, used by the local-network policy spec to point at a loopback
-// test server so no live Mattermost is required.
+// test server so no live Orlu is required.
 export function localNetworkConfig(serverUrl: string): AppConfig {
     return {
         ...baseConfig,

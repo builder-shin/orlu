@@ -166,7 +166,7 @@ test.describe('menu/view', () => {
         }
     });
 
-    test('MM-T813 Control+F should focus the search bar in Mattermost', {tag: ['@P2', '@all']}, async () => {
+    test('MM-T813 Control+F should focus the search bar in Orlu', {tag: ['@P2', '@all']}, async () => {
         const {firstServer, firstServerId} = await getServerContext();
 
         await openServerSearch(electronApp, firstServerId);

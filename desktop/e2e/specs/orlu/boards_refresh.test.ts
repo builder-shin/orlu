@@ -2,13 +2,13 @@
 // See LICENSE.txt for license information.
 
 import {test, expect} from '../../fixtures/index';
-import {demoOrluConfig, mattermostURL} from '../../helpers/config';
+import {demoOrluConfig, testServerURL} from '../../helpers/config';
 import {loginToOrlu} from '../../helpers/login';
 import {waitForOrluShellReady} from '../../helpers/orluShell';
 import {prepareOrluServerView} from '../../helpers/prepareServerView';
 import {expectServerViewUrl, getServerViewUrl, loadServerViewUrl, reloadServerView} from '../../helpers/serverContext';
 
-test.describe('mattermost/boards_refresh', () => {
+test.describe('orlu/boards_refresh', () => {
     test.use({appConfig: demoOrluConfig});
     test.setTimeout(180_000);
 
@@ -22,7 +22,7 @@ test.describe('mattermost/boards_refresh', () => {
             }
 
             const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
-            expect(serverEntry?.win, 'Mattermost server view should exist').toBeTruthy();
+            expect(serverEntry?.win, 'Orlu server view should exist').toBeTruthy();
             const serverWin = serverEntry!.win;
             const webContentsId = serverEntry!.webContentsId;
 
@@ -40,7 +40,7 @@ test.describe('mattermost/boards_refresh', () => {
                 return;
             }
 
-            const boardsUrl = `${new URL(mattermostURL).origin}/boards`;
+            const boardsUrl = `${new URL(testServerURL).origin}/boards`;
             await loadServerViewUrl(electronApp, webContentsId, boardsUrl);
 
             await expect.poll(

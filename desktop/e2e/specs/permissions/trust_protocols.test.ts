@@ -20,8 +20,8 @@ const SPOTIFY_URL = 'spotify:album:5fmIolILp5NAtNYiRPjhzA';
 const STEAM_URL = 'steam://store';
 const DEFAULT_PROTOCOL_URLS = [
     'mailto:someone@example.com',
-    'http://mattermost.com/',
-    'https://mattermost.com/',
+    'http://example.com/',
+    'https://example.com/',
     'ftp://example.com/',
     'tel:+12025550168',
 ];
@@ -120,13 +120,13 @@ test.describe('permissions/trust_protocols', () => {
                 await serverWin.waitForSelector('#post_textbox', {timeout: 30_000});
                 await typeIntoPostTextbox(
                     serverWin,
-                    '[email](mailto:someone@example.com) [https](https://mattermost.com) [spotify](spotify:album:5fmIolILp5NAtNYiRPjhzA)',
+                    '[email](mailto:someone@example.com) [https](https://example.com) [spotify](spotify:album:5fmIolILp5NAtNYiRPjhzA)',
                 );
                 await serverWin.keyboard.press('Enter');
 
                 await expect.poll(async () => {
                     const mailto = await serverWin.locator('a[href^="mailto:"]').count();
-                    const httpsLink = await serverWin.locator('a[href*="mattermost.com"]').count();
+                    const httpsLink = await serverWin.locator('a[href*="example.com"]').count();
                     const spotify = await serverWin.locator(`a[href="${SPOTIFY_URL}"]`).count();
                     return mailto > 0 && httpsLink > 0 && spotify > 0 ? mailto + httpsLink + spotify : 0;
                 }, {timeout: 15_000, message: 'Posted protocol markdown should render mailto, HTTPS, and Spotify anchors'}).toBeGreaterThanOrEqual(3);

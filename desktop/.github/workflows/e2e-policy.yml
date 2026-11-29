@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       platform:
-        description: "macos or windows — must match TSIO gh-job-name policy-tests-<platform>"
+        description: "macos or windows"
         type: string
         required: true
       runs-on:
@@ -27,18 +27,12 @@ on:
       instance_details:
         type: string
         required: true
-      tsio-config:
-        description: "TSIO reporting config: {composite_identity, total_reports_expected}"
-        type: string
-        required: false
-        default: ""
 
 permissions:
   contents: read
 
 jobs:
   policy:
-    # Must equal gh-job-name below — TSIO upload matches this job's runtime name.
     name: policy-tests-${{ inputs.platform }}
     runs-on: ${{ inputs.runs-on }}
     timeout-minutes: 30
@@ -108,30 +102,6 @@ jobs:
           SERVER_VERSION: ${{ inputs.ORLU_SERVER_VERSION }}
           DESKTOP_VERSION: ${{ inputs.DESKTOP_VERSION }}
 
-      - name: e2e/write-tsio-failure-stub
-        if: ${{ always() && inputs.tsio-config != '' && hashFiles('e2e/test-results/results.json') == '' && (failure() || cancelled() || (env.PLAYWRIGHT_EXIT_CODE != '0' && env.PLAYWRIGHT_EXIT_CODE != '')) }}
-        run: node e2e/utils/write-tsio-failure-stub.mjs
-        env:
-          TSIO_GH_JOB_NAME: policy-tests-${{ inputs.platform }}
-          PLAYWRIGHT_EXIT_CODE: ${{ env.PLAYWRIGHT_EXIT_CODE }}
-
-      - name: e2e/collect-tsio-screenshots
-        if: ${{ always() && inputs.tsio-config != '' && hashFiles('e2e/test-results/results.json') != '' }}
-        run: node e2e/utils/collect-tsio-screenshots.mjs
-
-      - name: e2e/upload-report-to-tsio
-        if: ${{ always() && inputs.tsio-config != '' && hashFiles('e2e/test-results/results.json') != '' }}
-        continue-on-error: true
-        uses: orlu/orlu-test-system-io/.github/actions/test-system-io-report-upload@45fb048848edc392f398144f45e2f3e30f43aeaa # release-0.12.0 / main@45fb048 (#81 Maestro FilePath + Detox paths, #82 background finalize)
-        with:
-          composite-identity: ${{ toJSON(fromJSON(inputs.tsio-config).composite_identity) }}
-          total-reports-expected: ${{ fromJSON(inputs.tsio-config).total_reports_expected }}
-          framework: playwright
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          gh-job-name: policy-tests-${{ inputs.platform }}
-          json-path: e2e/test-results/results.json
-          screenshots-dir: e2e/test-results/tsio-screenshots
-
       - name: e2e/handle-nonzero-playwright-exit
         if: always()
         run: |
@@ -147,7 +117,6 @@ jobs:
         with:
           name: e2e-failure-policy-${{ runner.os }}
           path: |
-            e2e/test-results/tsio-screenshots/**
             e2e/playwright-report
           if-no-files-found: ignore
           retention-days: 3

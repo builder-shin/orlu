@@ -11,14 +11,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/mattermost/desktop.git"
+    "url": "git+ssh://git@github.com/builder-shin/orlu"
   },
-  "author": "Orlu, Inc. <feedback@mattermost.com>",
+  "author": "Orlu",
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/mattermost/desktop/issues"
+    "url": "https://github.com/builder-shin/orlu/issues"
   },
-  "homepage": "https://github.com/mattermost/desktop#readme",
+  "homepage": "https://github.com/builder-shin/orlu#readme",
   "dependencies": {
     "chai": "6.2.2",
     "fast-xml-parser": "5.3.3",

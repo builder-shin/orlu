@@ -51,7 +51,7 @@ export async function apiCreateChannel(
     });
 }
 
-/** Mattermost returns 400 when the channel is already deleted; 404 if it is gone. */
+/** Orlu returns 400 when the channel is already deleted; 404 if it is gone. */
 export function isAlreadyArchivedChannelStatus(status: number): boolean {
     return status === 400 || status === 404;
 }

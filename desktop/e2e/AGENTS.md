@@ -1,6 +1,6 @@
 # E2E Agent Guide
 
-This directory contains the Mattermost Desktop E2E test suite.
+This directory contains the Orlu Desktop E2E test suite.
 
 Follow these instructions when writing, fixing, optimizing, or running tests in this folder.
 
@@ -22,11 +22,11 @@ The app has two distinct window types and they are accessed differently:
 
 **1. The main internal window** — the Electron `BrowserWindow` that hosts the app chrome (tab bar, server switcher, settings). Accessible as a Playwright `Page` via the `mainWindow` fixture or by finding the window whose URL contains `index`.
 
-**2. Server views** — each Mattermost server renders in its own `WebContentsView`, which is NOT a `BrowserWindow` and does NOT appear in `app.windows()`. They are discovered via main-process registries exposed on `global.__e2eTestRefs`.
+**2. Server views** — each Orlu server renders in its own `WebContentsView`, which is NOT a `BrowserWindow` and does NOT appear in `app.windows()`. They are discovered via main-process registries exposed on `global.__e2eTestRefs`.
 
 ```typescript
 // ❌ WRONG — app.windows() only returns BrowserWindows, not WebContentsViews
-const serverPage = app.windows().find((w) => w.url().includes('mattermost'));
+const serverPage = app.windows().find((w) => w.url().includes('orlu'));
 
 // ✅ CORRECT — use buildServerMap() which reads from __e2eTestRefs
 const serverMap = await buildServerMap(electronApp);
@@ -162,7 +162,7 @@ Platform guards belong in test **tags** (`@linux`, `@darwin`, `@win32`, `@all`, 
 
 Examples:
 - Tests tagged for Windows or Linux are not truthfully verified on macOS.
-- Tests requiring a live Mattermost server should not be treated as fixed unless those env vars are set and the spec was rerun.
+- Tests requiring a live Orlu server should not be treated as fixed unless those env vars are set and the spec was rerun.
 
 ## Test Design Rules
 

@@ -12,7 +12,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/mattermost/desktop.git"
+    "url": "git://github.com/builder-shin/orlu"
   },
   "scripts": {
     "postinstall": "patch-package && electron-builder install-app-deps && node node_modules/electron/install.js",

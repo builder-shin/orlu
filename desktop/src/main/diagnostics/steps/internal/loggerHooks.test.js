@@ -52,7 +52,7 @@ describe('main/diagnostics/loggerHooks', () => {
     });
 
     it('should mask URLs', () => {
-        const URLs = ['http://www.google.com', 'https://community.mattermost.com', 'https://someWebsite.com'];
+        const URLs = ['http://www.google.com', 'https://orlu.example.com', 'https://someWebsite.com'];
         const message = {
             data: [`${URLs[0]} https://${URLs[1]} http://${URLs[2]}`],
         };

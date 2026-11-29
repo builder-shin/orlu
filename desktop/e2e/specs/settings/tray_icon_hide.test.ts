@@ -12,7 +12,7 @@ import {launchDirectTestApp} from '../../helpers/directLaunch';
 import {closeElectronAppFast} from '../../helpers/electronApp';
 import {openSettingsWindow} from '../../helpers/settingsWindow';
 
-// ── MM-T1299: Do not show Mattermost icon in the menu bar ─────────────
+// ── MM-T1299: Do not show Orlu icon in the menu bar ─────────────
 // showTrayIcon is only read once, at boot (src/main/app/initialize.ts,
 // gated by shouldShowTrayIcon()) — toggling it in Settings while the app is
 // running does NOT create or destroy the live tray icon; TrayIcon.destroy()
@@ -37,7 +37,7 @@ async function isTrayPresent(electronApp: ElectronApplication): Promise<boolean>
 }
 
 test.describe('settings/tray_icon_hide', () => {
-    test('MM-T1299 Do not show Mattermost icon in the menu bar',
+    test('MM-T1299 Do not show Orlu icon in the menu bar',
         {tag: ['@P2', '@darwin', '@linux']},
         async ({}, testInfo) => {
             const userDataDir = path.join(testInfo.outputDir, 'tray-icon-hide-userdata');

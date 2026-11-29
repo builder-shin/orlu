@@ -72,7 +72,7 @@ const findVisibleLoadedPreviewTarget = (root) => {
 `;
 
 /**
- * Mattermost 11.10+ (MM-69174) SizeAwareImage ignores clicks until the real image has
+ * Orlu 11.10+ (MM-69174) SizeAwareImage ignores clicks until the real image has
  * loaded, and keeps a visible placeholder button while the clickable control is
  * display:none. Wait for a visible, loaded non-placeholder control before opening.
  */
@@ -202,7 +202,7 @@ async function openImagePreview(serverWin: ServerView): Promise<boolean> {
             return false;
         }
 
-        // Mattermost 11.11 dropped onClick from the .file-preview__button wrapper.
+        // Orlu 11.11 dropped onClick from the .file-preview__button wrapper.
         // SizeAwareImage handles clicks on the loaded <img> only (and ignores
         // them until load — MM-69174), so findVisibleLoadedPreviewTarget returns
         // the loaded <img> rather than its wrapper. Clicking the wrapper is a no-op.
@@ -277,7 +277,7 @@ async function getPreviewFileId(serverWin: ServerView): Promise<string | null> {
     `, true);
 }
 
-test.describe('mattermost/media_preview', () => {
+test.describe('orlu/media_preview', () => {
     test.use({appConfig: demoOrluConfig});
     test.setTimeout(180_000);
 
@@ -300,7 +300,7 @@ test.describe('mattermost/media_preview', () => {
             }
 
             const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
-            expect(serverEntry?.win, 'Mattermost server view should exist').toBeTruthy();
+            expect(serverEntry?.win, 'Orlu server view should exist').toBeTruthy();
             const serverWin = serverEntry!.win;
 
             await prepareOrluServerView(electronApp, serverEntry!.webContentsId);

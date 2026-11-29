@@ -18,25 +18,12 @@ const repoRoot = path.join(__dirname, '../..');
 const read = (rel) => fs.readFileSync(path.join(repoRoot, rel), 'utf8');
 const workflow = (file) => read(`.github/workflows/${file}`);
 
-// GitHub expressions are `${{ ... }}`; join so eslint does not treat them as template interpolation.
-const gha = (expr) => ['$', '{{ ', expr, ' }}'].join('');
-
 function jobLines(source, jobId) {
     const lines = source.split(/\r?\n/);
     const start = lines.indexOf(`  ${jobId}:`);
     assert.ok(start >= 0, `${jobId} must exist`);
     const end = lines.findIndex((line, i) => i > start && (/^ {2}\S/).test(line));
     return lines.slice(start, end === -1 ? lines.length : end);
-}
-
-function jobField(source, jobId, field) {
-    for (const line of jobLines(source, jobId)) {
-        const match = line.match(new RegExp(`^ {4}${field}: (.+)$`));
-        if (match) {
-            return match[1];
-        }
-    }
-    return assert.fail(`${jobId} must have ${field}:`);
 }
 
 const threeOs = [
@@ -86,142 +73,6 @@ describe('expandPlatformShards / prepareE2eMatrix', () => {
         assert.equal(matrix.totalReportsExpected, 5);
         assert.equal(matrix.linuxRunner, 'ubuntu-latest');
         assert.equal(matrix.macosRunner, '');
-    });
-});
-
-describe('TSIO gh-job-name equals GHA job runtime name', () => {
-    it('nested template job name equals E2E_GH_JOB_NAME', () => {
-        const yml = workflow('e2e-functional-template.yml');
-        const name = yml.match(/^[ ]{4}name: (e2e-on-.+)$/m);
-        const env = yml.match(/E2E_GH_JOB_NAME: (e2e-on-.+)$/m);
-        assert.ok(name && env);
-        assert.equal(name[1], env[1]);
-    });
-
-    it('policy reusable workflow job name equals gh-job-name', () => {
-        const yml = workflow('e2e-policy.yml');
-        const name = yml.match(/^[ ]{4}name: (policy-tests-\$\{\{ inputs\.platform \}\})$/m);
-        const gh = yml.match(/gh-job-name: (policy-tests-\$\{\{ inputs\.platform \}\})$/m);
-        assert.ok(name && gh);
-        assert.equal(name[1], gh[1]);
-    });
-
-    it('caller job titles stay human-readable (TSIO matches the last / segment)', () => {
-        const yml = workflow('e2e-functional.yml');
-        for (const os of ['Linux', 'macOS', 'Windows']) {
-            assert.match(yml, new RegExp(`name: E2E ${os} \\(\\$\\{\\{ matrix\\.shardDisplay \\}\\}\\)`));
-        }
-    });
-});
-
-describe('e2e-functional.yml status jobs', () => {
-    const yml = workflow('e2e-functional.yml');
-
-    it('Post e2e/* and TSIO summary run on failed shards but skip cancelled runs', () => {
-        for (const os of ['linux', 'macos', 'windows']) {
-            assert.equal(
-                jobField(yml, `e2e-${os}-status`, 'if'),
-                gha(`always() && !cancelled() && needs.prepare-matrix.outputs.${os} != '[]'`),
-            );
-        }
-        assert.equal(jobField(yml, 'e2e-policy-status', 'if'), gha('always() && !cancelled()'));
-        assert.equal(jobField(yml, 'tsio-summary', 'if'), gha('always() && !cancelled()'));
-    });
-
-    it('concurrency keys master by SHA and only cancels in-progress PR runs', () => {
-        assert.ok(yml.includes('group: e2e-functional-' + gha('inputs.pr_number || github.sha')));
-        assert.ok(yml.includes('cancel-in-progress: ' + gha("inputs.pr_number != ''")));
-    });
-
-    it('parses job blocks on CRLF checkouts (Windows CI)', () => {
-        const crlf = yml.replace(/\r\n/g, '\n').replace(/\n/g, '\r\n');
-        assert.equal(jobField(crlf, 'tsio-summary', 'if'), gha('always() && !cancelled()'));
-        assert.equal(
-            jobField(crlf, 'e2e-linux-status', 'if'),
-            gha("always() && !cancelled() && needs.prepare-matrix.outputs.linux != '[]'"),
-        );
-        assert.doesNotMatch(crlf, /e2e-macos-install/);
-    });
-
-    it('pending-flips e2e/<os> and policy, then posts each from its own job', () => {
-        for (const os of ['linux', 'macos', 'windows']) {
-            assert.match(yml, new RegExp(`name: Post e2e/${os}\\r?\\n`));
-        }
-        assert.match(yml, /includePolicy: true/);
-        assert.equal((yml.match(/perOsCommitStatuses: true/g) || []).length, 1);
-        assert.match(yml, /perOsCommitStatuses: false/);
-        const postOs = workflow('e2e-post-os-status.yml');
-        assert.match(postOs, /perOsCommitStatuses: true/);
-        assert.match(postOs, /readyWhenOs: process\.env\.READY_WHEN_OS/);
-        assert.match(postOs, /notifyChannel: false/);
-        assert.doesNotMatch(workflow('compatibility-matrix-testing.yml'), /e2e-post-os-status/);
-    });
-
-    it('shards and policy legs wait only on their own OS install job', () => {
-        for (const os of ['linux', 'windows']) {
-            const block = jobLines(yml, `e2e-${os}`).join('\n');
-            assert.match(block, new RegExp(`- e2e-${os}-install`));
-        }
-        assert.doesNotMatch(yml, /e2e-macos-install/);
-        assert.doesNotMatch(jobLines(yml, 'e2e-macos').join('\n'), /e2e-.*-install/);
-        assert.doesNotMatch(jobLines(yml, 'e2e-policy-macos').join('\n'), /e2e-.*-install/);
-        assert.match(jobLines(yml, 'e2e-policy-windows').join('\n'), /- e2e-windows-install/);
-    });
-
-    it('posts each OS status as soon as that OS finishes (separate needs, shared workflow)', () => {
-        for (const os of ['linux', 'macos', 'windows']) {
-            const block = jobLines(yml, `e2e-${os}-status`).join('\n');
-            assert.match(block, new RegExp(`- e2e-${os}$`, 'm'));
-            assert.match(block, /uses: \.\/\.github\/workflows\/e2e-post-os-status\.yml/);
-            for (const other of ['linux', 'macos', 'windows'].filter((o) => o !== os)) {
-                assert.doesNotMatch(block, new RegExp(`- e2e-${other}$`, 'm'));
-            }
-        }
-    });
-});
-
-describe('e2e job timeout-minutes', () => {
-    it('template e2e is 30 for PR/master shards and 60 for unsharded CMT', () => {
-        assert.equal(jobField(workflow('e2e-functional-template.yml'), 'e2e', 'timeout-minutes'), gha('inputs.cmt && 60 || 30'));
-    });
-
-    it('policy 30, install 25, status and summary jobs 10', () => {
-        assert.equal(jobField(workflow('e2e-policy.yml'), 'policy', 'timeout-minutes'), '30');
-        assert.equal(jobField(workflow('e2e-install.yml'), 'install', 'timeout-minutes'), '25');
-        assert.equal(jobField(workflow('e2e-post-os-status.yml'), 'post', 'timeout-minutes'), '10');
-        const yml = workflow('e2e-functional.yml');
-        for (const job of ['e2e-policy-status', 'tsio-summary']) {
-            assert.equal(jobField(yml, job, 'timeout-minutes'), '10', job);
-        }
-        assert.equal(jobField(workflow('compatibility-matrix-testing.yml'), 'update-final-status', 'timeout-minutes'), '10');
-    });
-});
-
-describe('CMT posts only e2e/compatibility-matrix-testing', () => {
-    const cmt = workflow('compatibility-matrix-testing.yml');
-
-    it('never writes e2e/<os> statuses', () => {
-        assert.doesNotMatch(cmt, /updateInitialOsStatuses/);
-        assert.doesNotMatch(cmt, /osStatusContext/);
-        assert.match(cmt, /perOsCommitStatuses: false/);
-        assert.doesNotMatch(cmt, /perOsCommitStatuses: true/);
-    });
-
-    it('uses the CMT aggregate context and keeps channel notify on', () => {
-        assert.match(cmt, /context: e2e\/compatibility-matrix-testing/);
-        assert.match(cmt, /COMMIT_STATUS_CONTEXT: e2e\/compatibility-matrix-testing/);
-        assert.match(cmt, /ORLU_CMT_WEBHOOK_URL:/);
-        assert.doesNotMatch(cmt, /notifyChannel: false/);
-    });
-
-    it('runs unsharded per-OS legs; linux/windows wait on their install job, macos does not', () => {
-        assert.match(cmt, /^\s+cmt: true$/m);
-        assert.doesNotMatch(cmt, /e2e-macos-install/);
-        const linux = jobLines(cmt, 'e2e-linux').join('\n');
-        assert.match(linux, /- e2e-linux-install/);
-        assert.doesNotMatch(linux, /e2e-(macos|windows)-install/);
-        assert.doesNotMatch(jobLines(cmt, 'e2e-macos').join('\n'), /e2e-.*-install/);
-        assert.match(jobLines(cmt, 'e2e-windows').join('\n'), /- e2e-windows-install/);
     });
 });
 
@@ -329,12 +180,9 @@ describe('CI Playwright workers and serial files', () => {
         assert.match(src, /Promise\.race/);
     });
 
-    it('CPA, Calls, and policy files stay serial', () => {
+    it('CPA and policy files stay serial', () => {
         for (const file of [
             'e2e/specs/user_attributes/user_attributes.test.ts',
-            'e2e/specs/calls/calls_functionality.test.ts',
-            'e2e/specs/calls/slash_commands.test.ts',
-            'e2e/specs/calls/keyboard_shortcuts.test.ts',
             'e2e/specs/policy/policy.test.ts',
         ]) {
             assert.match(read(file), /describe\.configure\(\{mode: 'serial'\}\)/, `${file} must stay serial`);

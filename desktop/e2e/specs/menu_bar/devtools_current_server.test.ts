@@ -3,7 +3,7 @@
 
 // ── MM-T821: Toggle Developer Tools for Current Server ────────────────
 // Tests opening DevTools for the active server's WebContentsView (the
-// embedded view that renders the Mattermost webapp).
+// embedded view that renders the Orlu webapp).
 //
 // Sibling test: specs/menu_bar/view_menu.test.ts :: MM-T820 tests
 // DevTools for the Application Wrapper (the main BrowserWindow).
@@ -31,7 +31,7 @@ test.describe('menu_bar/devtools_current_server', () => {
 
             const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
             const firstServer = serverEntry?.win;
-            expect(firstServer, 'Mattermost server view should exist').toBeTruthy();
+            expect(firstServer, 'Orlu server view should exist').toBeTruthy();
 
             await closeOverlayWindowsIfOpen(electronApp);
             await prepareOrluServerView(electronApp, serverEntry!.webContentsId);

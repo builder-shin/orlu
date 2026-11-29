@@ -64,7 +64,7 @@ export async function isOnChannelUrl(win: ServerView, channelName: string): Prom
     `).catch(() => false);
 }
 
-/** Wait until the Mattermost sidebar exposes the target channel item. */
+/** Wait until the Orlu sidebar exposes the target channel item. */
 export async function waitForOrluShell(
     win: ServerView,
     options?: {channelItem?: string; channelName?: string; timeout?: number},
@@ -79,7 +79,7 @@ export async function waitForOrluShell(
         } catch {
             return false;
         }
-    }, {timeout, message: `Mattermost shell must expose ${channelItem}`}).toBe(true);
+    }, {timeout, message: `Orlu shell must expose ${channelItem}`}).toBe(true);
 }
 
 async function loadChannelByName(win: ServerView, channelName: string): Promise<void> {

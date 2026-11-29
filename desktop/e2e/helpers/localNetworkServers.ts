@@ -6,7 +6,7 @@ import type {AddressInfo} from 'net';
 
 /**
  * Loopback servers for the local-network policy spec: fakeServer is the configured
- * (trusted) Mattermost server; secretService is an unrelated internal service the policy
+ * (trusted) Orlu server; secretService is an unrelated internal service the policy
  * must keep server content from reaching, and counts every request it receives.
  */
 export type LocalNetworkServers = {

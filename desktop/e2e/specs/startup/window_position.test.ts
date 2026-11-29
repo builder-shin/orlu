@@ -226,7 +226,7 @@ async function exerciseWindowChrome(
 test.describe('startup/window_position', () => {
     test.setTimeout(180_000);
 
-    test.describe('with Mattermost login', () => {
+    test.describe('with Orlu login', () => {
         test.use({appConfig: demoOrluConfig});
 
         test(
@@ -239,7 +239,7 @@ test.describe('startup/window_position', () => {
                 }
 
                 const serverEntry = serverMap[demoOrluConfig.servers[0].name]?.[0];
-                expect(serverEntry?.win, 'Mattermost server view should exist').toBeTruthy();
+                expect(serverEntry?.win, 'Orlu server view should exist').toBeTruthy();
 
                 await prepareOrluServerView(electronApp, serverEntry!.webContentsId);
                 await loginToOrlu(serverEntry!.win);
@@ -269,7 +269,7 @@ test.describe('startup/window_position', () => {
         );
     });
 
-    test.describe('without Mattermost login', () => {
+    test.describe('without Orlu login', () => {
         test.use({appConfig: demoConfig});
 
         test(

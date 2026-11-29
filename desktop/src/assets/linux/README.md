@@ -4,7 +4,6 @@
 
 - [Install](#install)
 - [User Guide](#user-guide)
-- [Contributing](#contributing)
 - [License](#license)
 
 
@@ -56,10 +55,6 @@ After launching, you need to configure the application to interact with your ser
 4. Click **Add**.
 5. Click **Save**.
 
-
-## Contributing
-
-See [contributing guidelines](https://github.com/mattermost/desktop/blob/master/CONTRIBUTING.md) for reporting bugs, features or submitting pull requests.
 
 
 ## License

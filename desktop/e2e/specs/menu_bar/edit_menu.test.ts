@@ -111,24 +111,24 @@ test.describe('edit_menu', () => {
     });
 
     test('MM-T807 Undo in the post textbox', {tag: ['@P2', '@all']}, async () => {
-        await typeInPostTextbox(firstServer, 'Mattermost');
+        await typeInPostTextbox(firstServer, 'Orlu');
         await clickEditMenuItem('undo');
         const content = await firstServer.inputValue('#post_textbox');
         expect(content).toBe('Mattermos');
     });
 
     test('MM-T808 Redo in the post textbox', {tag: ['@P2', '@all']}, async () => {
-        await typeInPostTextbox(firstServer, 'Mattermost');
+        await typeInPostTextbox(firstServer, 'Orlu');
         await clickEditMenuItem('undo');
         const textAfterUndo = await firstServer.inputValue('#post_textbox');
         expect(textAfterUndo).toBe('Mattermos');
         await clickEditMenuItem('redo');
         const content = await firstServer.inputValue('#post_textbox');
-        expect(content).toBe('Mattermost');
+        expect(content).toBe('Orlu');
     });
 
     test('MM-T809 Cut in the post textbox', {tag: ['@P2', '@all']}, async () => {
-        await typeInPostTextbox(firstServer, 'Mattermost');
+        await typeInPostTextbox(firstServer, 'Orlu');
         await clickEditMenuItem('selectAll');
         await clickEditMenuItem('cut');
         const content = await firstServer.inputValue('#post_textbox');
@@ -136,29 +136,29 @@ test.describe('edit_menu', () => {
     });
 
     test('MM-T810 Copy in the post textbox', {tag: ['@P2', '@all']}, async () => {
-        await typeInPostTextbox(firstServer, 'Mattermost');
+        await typeInPostTextbox(firstServer, 'Orlu');
         await clickEditMenuItem('selectAll');
         await clickEditMenuItem('copy');
         await movePostTextboxCursorToEnd(firstServer);
         await clickEditMenuItem('paste');
         const content = await firstServer.inputValue('#post_textbox');
-        expect(content).toBe('MattermostMattermost');
+        expect(content).toBe('OrluOrlu');
     });
 
     test('MM-T811 Paste in the post textbox', {tag: ['@P2', '@all']}, async () => {
-        await typeInPostTextbox(firstServer, 'Mattermost');
+        await typeInPostTextbox(firstServer, 'Orlu');
         await clickEditMenuItem('selectAll');
         await clickEditMenuItem('copy');
         await clickEditMenuItem('selectAll');
         await clickEditMenuItem('paste');
         const content = await firstServer.inputValue('#post_textbox');
-        expect(content).toBe('Mattermost');
+        expect(content).toBe('Orlu');
     });
 
     test('MM-T812 Select All in the post textbox', {tag: ['@P2', '@all']}, async () => {
-        await firstServer.fill('#post_textbox', 'Mattermost');
+        await firstServer.fill('#post_textbox', 'Orlu');
         await clickEditMenuItem('selectAll');
         const channelHeaderText = await getSelectedText(firstServer);
-        expect(channelHeaderText).toBe('Mattermost');
+        expect(channelHeaderText).toBe('Orlu');
     });
 });
