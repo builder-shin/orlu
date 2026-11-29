@@ -188,12 +188,12 @@ func (_m *LdapInterface) GetGroup(rctx request.CTX, groupUID string) (*model.Gro
 	return r0, r1
 }
 
-// GetLDAPUserForMMUser provides a mock function with given fields: rctx, mmUser
-func (_m *LdapInterface) GetLDAPUserForMMUser(rctx request.CTX, mmUser *model.User) (*model.User, string, *model.AppError) {
+// GetLDAPUserForOrluUser provides a mock function with given fields: rctx, mmUser
+func (_m *LdapInterface) GetLDAPUserForOrluUser(rctx request.CTX, mmUser *model.User) (*model.User, string, *model.AppError) {
 	ret := _m.Called(rctx, mmUser)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetLDAPUserForMMUser")
+		panic("no return value specified for GetLDAPUserForOrluUser")
 	}
 
 	var r0 *model.User

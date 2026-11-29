@@ -19,7 +19,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestGetMattermostLog(t *testing.T) {
+func TestGetOrluLog(t *testing.T) {
 	t.Skip("Skipped due to flakiness — tracked in https://mattermost.atlassian.net/browse/MM-70639")
 	mainHelper.Parallel(t)
 
@@ -32,7 +32,7 @@ func TestGetMattermostLog(t *testing.T) {
 
 	fileData, err := th.Service.GetLogFile(th.Context)
 	assert.Nil(t, fileData)
-	assert.ErrorContains(t, err, "Unable to retrieve mattermost logs because LogSettings.EnableFile is set to false")
+	assert.ErrorContains(t, err, "Unable to retrieve orlu logs because LogSettings.EnableFile is set to false")
 
 	dir, err := os.MkdirTemp("", "")
 	require.NoError(t, err)
@@ -66,7 +66,7 @@ func TestGetMattermostLog(t *testing.T) {
 	// There is no mattermost.log file yet, so this fails
 	fileData, err = th.Service.GetLogFile(th.Context)
 	assert.Nil(t, fileData)
-	assert.ErrorContains(t, err, "failed read mattermost log file at path "+logLocation)
+	assert.ErrorContains(t, err, "failed read orlu log file at path "+logLocation)
 
 	// Happy path where we get a log file and no warning
 	d1 := []byte("hello\ngo\n")

@@ -9,20 +9,20 @@ import (
 	"net/http"
 )
 
-type MattermostFeature string
+type OrluFeature string
 
 const (
-	PaidFeatureGuestAccounts                = MattermostFeature("mattermost.feature.guest_accounts")
-	PaidFeatureCustomUsergroups             = MattermostFeature("mattermost.feature.custom_user_groups")
-	PaidFeatureCreateMultipleTeams          = MattermostFeature("mattermost.feature.create_multiple_teams")
-	PaidFeatureStartcall                    = MattermostFeature("mattermost.feature.start_call")
-	PaidFeaturePlaybooksRetrospective       = MattermostFeature("mattermost.feature.playbooks_retro")
-	PaidFeatureUnlimitedMessages            = MattermostFeature("mattermost.feature.unlimited_messages")
-	PaidFeatureUnlimitedFileStorage         = MattermostFeature("mattermost.feature.unlimited_file_storage")
-	PaidFeatureAllProfessionalfeatures      = MattermostFeature("mattermost.feature.all_professional")
-	PaidFeatureAllEnterprisefeatures        = MattermostFeature("mattermost.feature.all_enterprise")
-	UpgradeDowngradedWorkspace              = MattermostFeature("mattermost.feature.upgrade_downgraded_workspace")
-	PaidFeatureHighlightWithoutNotification = MattermostFeature("mattermost.feature.highlight_without_notification")
+	PaidFeatureGuestAccounts                = OrluFeature("mattermost.feature.guest_accounts")
+	PaidFeatureCustomUsergroups             = OrluFeature("mattermost.feature.custom_user_groups")
+	PaidFeatureCreateMultipleTeams          = OrluFeature("mattermost.feature.create_multiple_teams")
+	PaidFeatureStartcall                    = OrluFeature("mattermost.feature.start_call")
+	PaidFeaturePlaybooksRetrospective       = OrluFeature("mattermost.feature.playbooks_retro")
+	PaidFeatureUnlimitedMessages            = OrluFeature("mattermost.feature.unlimited_messages")
+	PaidFeatureUnlimitedFileStorage         = OrluFeature("mattermost.feature.unlimited_file_storage")
+	PaidFeatureAllProfessionalfeatures      = OrluFeature("mattermost.feature.all_professional")
+	PaidFeatureAllEnterprisefeatures        = OrluFeature("mattermost.feature.all_enterprise")
+	UpgradeDowngradedWorkspace              = OrluFeature("mattermost.feature.upgrade_downgraded_workspace")
+	PaidFeatureHighlightWithoutNotification = OrluFeature("mattermost.feature.highlight_without_notification")
 )
 
 var validSKUs = map[string]struct{}{
@@ -31,7 +31,7 @@ var validSKUs = map[string]struct{}{
 }
 
 // These are the features a non admin would typically ping an admin about
-var paidFeatures = map[MattermostFeature]struct{}{
+var paidFeatures = map[OrluFeature]struct{}{
 	PaidFeatureGuestAccounts:                {},
 	PaidFeatureCustomUsergroups:             {},
 	PaidFeatureCreateMultipleTeams:          {},
@@ -46,18 +46,18 @@ var paidFeatures = map[MattermostFeature]struct{}{
 }
 
 type NotifyAdminToUpgradeRequest struct {
-	TrialNotification bool              `json:"trial_notification"`
-	RequiredPlan      string            `json:"required_plan"`
-	RequiredFeature   MattermostFeature `json:"required_feature"`
+	TrialNotification bool        `json:"trial_notification"`
+	RequiredPlan      string      `json:"required_plan"`
+	RequiredFeature   OrluFeature `json:"required_feature"`
 }
 
 type NotifyAdminData struct {
-	CreateAt        int64             `json:"create_at,omitempty"`
-	UserId          string            `json:"user_id"`
-	RequiredPlan    string            `json:"required_plan"`
-	RequiredFeature MattermostFeature `json:"required_feature"`
-	Trial           bool              `json:"trial"`
-	SentAt          sql.NullInt64     `json:"sent_at"`
+	CreateAt        int64         `json:"create_at,omitempty"`
+	UserId          string        `json:"user_id"`
+	RequiredPlan    string        `json:"required_plan"`
+	RequiredFeature OrluFeature   `json:"required_feature"`
+	Trial           bool          `json:"trial"`
+	SentAt          sql.NullInt64 `json:"sent_at"`
 }
 
 func (nad *NotifyAdminData) IsValid() *AppError {

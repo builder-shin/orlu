@@ -72,12 +72,12 @@ func (_m *LicenseInterface) GetPrevTrial() (*model.License, error) {
 	return r0, r1
 }
 
-// NewMattermostEntryLicense provides a mock function with given fields: serverId
-func (_m *LicenseInterface) NewMattermostEntryLicense(serverId string) *model.License {
+// NewOrluEntryLicense provides a mock function with given fields: serverId
+func (_m *LicenseInterface) NewOrluEntryLicense(serverId string) *model.License {
 	ret := _m.Called(serverId)
 
 	if len(ret) == 0 {
-		panic("no return value specified for NewMattermostEntryLicense")
+		panic("no return value specified for NewOrluEntryLicense")
 	}
 
 	var r0 *model.License

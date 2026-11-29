@@ -7975,7 +7975,7 @@ func (s *RetryLayerNotifyAdminStore) Get(trial bool) ([]*model.NotifyAdminData, 
 
 }
 
-func (s *RetryLayerNotifyAdminStore) GetDataByUserIdAndFeature(userID string, feature model.MattermostFeature) ([]*model.NotifyAdminData, error) {
+func (s *RetryLayerNotifyAdminStore) GetDataByUserIdAndFeature(userID string, feature model.OrluFeature) ([]*model.NotifyAdminData, error) {
 
 	tries := 0
 	for {
@@ -8017,7 +8017,7 @@ func (s *RetryLayerNotifyAdminStore) Save(data *model.NotifyAdminData) (*model.N
 
 }
 
-func (s *RetryLayerNotifyAdminStore) Update(userID string, requiredPlan string, requiredFeature model.MattermostFeature, now int64) error {
+func (s *RetryLayerNotifyAdminStore) Update(userID string, requiredPlan string, requiredFeature model.OrluFeature, now int64) error {
 
 	tries := 0
 	for {

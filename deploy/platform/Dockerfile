@@ -13,13 +13,12 @@ FROM golang:1.26.10-bookworm AS server
 WORKDIR /src/server
 COPY platform/server/ ./
 ARG RAILWAY_GIT_COMMIT_SHA=unknown
-# server/public은 go.mod의 replace로 레포 안 소스를 쓴다. cmd/mattermost 폴더 이름은 그대로 두고 실행 파일 이름만 orlu로 바꾼다.
+# server/public은 go.mod의 replace로 레포 안 소스를 쓴다.
 RUN go build -trimpath -tags production -o /out/bin/ \
       -ldflags "-X github.com/builder-shin/orlu/platform/server/public/model.BuildNumber=orlu \
                 -X github.com/builder-shin/orlu/platform/server/public/model.BuildHash=${RAILWAY_GIT_COMMIT_SHA} \
                 -X github.com/builder-shin/orlu/platform/server/public/model.BuildEnterpriseReady=false" \
-      ./cmd/mattermost ./cmd/mmctl \
-  && mv /out/bin/mattermost /out/bin/orlu
+      ./cmd/orlu ./cmd/mmctl
 
 FROM debian:bookworm-slim
 RUN apt-get update \

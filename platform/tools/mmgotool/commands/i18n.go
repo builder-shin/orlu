@@ -129,8 +129,8 @@ func init() {
 	RootCmd.AddCommand(I18nCmd)
 }
 
-func getBaseFileSrcStrings(mattermostDir string) ([]Translation, error) {
-	jsonFile, err := os.ReadFile(path.Join(mattermostDir, "i18n", "en.json"))
+func getBaseFileSrcStrings(orluDir string) ([]Translation, error) {
+	jsonFile, err := os.ReadFile(path.Join(orluDir, "i18n", "en.json"))
 	if err != nil {
 		return nil, err
 	}
@@ -147,19 +147,19 @@ func resolveSymlink(path string) string {
 	return path
 }
 
-func extractSrcStrings(enterpriseDir, mattermostDir, modelDir, pluginDir, portalDir string) (map[string]bool, error) {
+func extractSrcStrings(enterpriseDir, orluDir, modelDir, pluginDir, portalDir string) (map[string]bool, error) {
 	i18nStrings := map[string]bool{}
 	walkFunc := func(p string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
 		}
-		if strings.HasPrefix(p, path.Join(mattermostDir, "vendor")) {
+		if strings.HasPrefix(p, path.Join(orluDir, "vendor")) {
 			return nil
 		}
 		return extractFromPath(p, i18nStrings)
 	}
 
-	dirs := []string{mattermostDir, enterpriseDir, modelDir, pluginDir}
+	dirs := []string{orluDir, enterpriseDir, modelDir, pluginDir}
 	if portalDir != "" {
 		dirs = []string{portalDir}
 	}
@@ -190,7 +190,7 @@ func extractCmdF(command *cobra.Command, args []string) (err error) {
 	if err != nil {
 		return errors.New("invalid enterprise-dir parameter")
 	}
-	mattermostDir, err := command.Flags().GetString("server-dir")
+	orluDir, err := command.Flags().GetString("server-dir")
 	if err != nil {
 		return errors.New("invalid server-dir parameter")
 	}
@@ -210,15 +210,15 @@ func extractCmdF(command *cobra.Command, args []string) (err error) {
 	if err != nil {
 		return errors.New("invalid plugin-dir parameter")
 	}
-	translationDir := mattermostDir
+	translationDir := orluDir
 	if portalDir != "" {
-		if enterpriseDir != "" || mattermostDir != "" {
+		if enterpriseDir != "" || orluDir != "" {
 			return errors.New("please specify EITHER portal-dir or enterprise-dir/server-dir")
 		}
 		skipDynamic = true // dynamics are not needed for portal
 		translationDir = portalDir
 	}
-	i18nStrings, err := extractSrcStrings(enterpriseDir, mattermostDir, modelDir, pluginDir, portalDir)
+	i18nStrings, err := extractSrcStrings(enterpriseDir, orluDir, modelDir, pluginDir, portalDir)
 	if err != nil {
 		return err
 	}
@@ -269,7 +269,7 @@ func extractCmdF(command *cobra.Command, args []string) (err error) {
 	}
 	sort.Slice(result, func(i, j int) bool { return result[i].Id < result[j].Id })
 
-	f, err := os.Create(path.Join(mattermostDir, "i18n", "en.json"))
+	f, err := os.Create(path.Join(orluDir, "i18n", "en.json"))
 	if err != nil {
 		return err
 	}
@@ -295,7 +295,7 @@ func checkCmdF(command *cobra.Command, args []string) error {
 	if err != nil {
 		return errors.New("invalid enterprise-dir parameter")
 	}
-	mattermostDir, err := command.Flags().GetString("server-dir")
+	orluDir, err := command.Flags().GetString("server-dir")
 	if err != nil {
 		return errors.New("invalid server-dir parameter")
 	}
@@ -311,15 +311,15 @@ func checkCmdF(command *cobra.Command, args []string) error {
 	if err != nil {
 		return errors.New("invalid plugin-dir parameter")
 	}
-	translationDir := mattermostDir
+	translationDir := orluDir
 	if portalDir != "" {
-		if enterpriseDir != "" || mattermostDir != "" {
+		if enterpriseDir != "" || orluDir != "" {
 			return errors.New("please specify EITHER portal-dir or enterprise-dir/server-dir")
 		}
 		translationDir = portalDir
 		skipDynamic = true // dynamics are not needed for portal
 	}
-	extractedSrcStrings, err := extractSrcStrings(enterpriseDir, mattermostDir, modelDir, pluginDir, portalDir)
+	extractedSrcStrings, err := extractSrcStrings(enterpriseDir, orluDir, modelDir, pluginDir, portalDir)
 	if err != nil {
 		return err
 	}
@@ -626,7 +626,7 @@ func checkEmptySrcCmdF(command *cobra.Command, args []string) error {
 	if err != nil {
 		return errors.New("invalid enterprise-dir parameter")
 	}
-	mattermostDir, err := command.Flags().GetString("server-dir")
+	orluDir, err := command.Flags().GetString("server-dir")
 	if err != nil {
 		return errors.New("invalid server-dir parameter")
 	}
@@ -634,9 +634,9 @@ func checkEmptySrcCmdF(command *cobra.Command, args []string) error {
 	if err != nil {
 		return errors.New("invalid portal-dir parameter")
 	}
-	translationDir := path.Join(mattermostDir, "i18n")
+	translationDir := path.Join(orluDir, "i18n")
 	if portalDir != "" {
-		if enterpriseDir != "" || mattermostDir != "" {
+		if enterpriseDir != "" || orluDir != "" {
 			return errors.New("please specify EITHER portal-dir or enterprise-dir/server-dir")
 		}
 		translationDir = portalDir
@@ -691,7 +691,7 @@ func cleanEmptyCmdF(command *cobra.Command, args []string) error {
 	if err != nil {
 		return errors.New("invalid enterprise-dir parameter")
 	}
-	mattermostDir, err := command.Flags().GetString("server-dir")
+	orluDir, err := command.Flags().GetString("server-dir")
 	if err != nil {
 		return errors.New("invalid server-dir parameter")
 	}
@@ -699,9 +699,9 @@ func cleanEmptyCmdF(command *cobra.Command, args []string) error {
 	if err != nil {
 		return errors.New("invalid portal-dir parameter")
 	}
-	translationDir := path.Join(mattermostDir, "i18n")
+	translationDir := path.Join(orluDir, "i18n")
 	if portalDir != "" {
-		if enterpriseDir != "" || mattermostDir != "" {
+		if enterpriseDir != "" || orluDir != "" {
 			return errors.New("please specify EITHER portal-dir or enterprise-dir/server-dir")
 		}
 		translationDir = portalDir
@@ -1042,12 +1042,12 @@ func verifyCmdF(command *cobra.Command, args []string) error {
 	if err != nil {
 		return errors.New("invalid warn-missing-ids parameter")
 	}
-	mattermostDir, err := command.Flags().GetString("server-dir")
+	orluDir, err := command.Flags().GetString("server-dir")
 	if err != nil {
 		return errors.New("invalid server-dir parameter")
 	}
 
-	translationDir := path.Join(mattermostDir, "i18n")
+	translationDir := path.Join(orluDir, "i18n")
 
 	root, err := os.OpenRoot(translationDir)
 	if err != nil {

@@ -45,7 +45,7 @@ func (s *MmctlE2ETestSuite) TestRemoveLicenseCmd() {
 			// If an enterprise build is used,
 			// the server resets to an Entry License.
 			s.Require().NotNil(license)
-			s.Require().True(license.IsMattermostEntry())
+			s.Require().True(license.IsOrluEntry())
 		} else {
 			s.Require().Nil(license)
 		}

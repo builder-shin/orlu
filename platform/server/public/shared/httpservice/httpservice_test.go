@@ -77,7 +77,7 @@ func TestMakeClientTimeout(t *testing.T) {
 	// Requests go through the transport applying the Mattermost user agent and the
 	// AllowedUntrustedInternalConnections checks regardless of trustURLs.
 	for _, trustURLs := range []bool{true, false} {
-		assert.IsType(t, &MattermostTransport{}, service.MakeClient(trustURLs).Transport)
+		assert.IsType(t, &OrluTransport{}, service.MakeClient(trustURLs).Transport)
 	}
 }
 

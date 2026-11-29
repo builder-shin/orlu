@@ -31,7 +31,7 @@ const (
 	LicenseShortSkuProfessional       = "professional"
 	LicenseShortSkuEnterprise         = "enterprise"
 	LicenseShortSkuEnterpriseAdvanced = "advanced"
-	LicenseShortSkuMattermostEntry    = "entry"
+	LicenseShortSkuOrluEntry          = "entry"
 
 	ProfessionalTier = 10
 	EnterpriseTier   = 20
@@ -44,7 +44,7 @@ var LicenseToLicenseTier = map[string]int{
 	LicenseShortSkuProfessional:       ProfessionalTier,
 	LicenseShortSkuEnterprise:         EnterpriseTier,
 	LicenseShortSkuEnterpriseAdvanced: EnterpriseAdvancedTier,
-	LicenseShortSkuMattermostEntry:    EntryTier,
+	LicenseShortSkuOrluEntry:          EntryTier,
 }
 
 const (
@@ -101,8 +101,8 @@ type License struct {
 	AddOns []string `json:"add_ons"`
 }
 
-func (l *License) IsMattermostEntry() bool {
-	return l != nil && l.SkuShortName == LicenseShortSkuMattermostEntry
+func (l *License) IsOrluEntry() bool {
+	return l != nil && l.SkuShortName == LicenseShortSkuOrluEntry
 }
 
 type Customer struct {

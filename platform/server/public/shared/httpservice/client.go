@@ -194,8 +194,8 @@ func getProxyFn() func(r *http.Request) (*url.URL, error) {
 	}
 }
 
-// NewTransport creates a new MattermostTransport with detailed error messages for IP check failures
-func NewTransport(enableInsecureConnections bool, allowHost func(host string) bool, allowIP func(ip net.IP) error) *MattermostTransport {
+// NewTransport creates a new OrluTransport with detailed error messages for IP check failures
+func NewTransport(enableInsecureConnections bool, allowHost func(host string) bool, allowIP func(ip net.IP) error) *OrluTransport {
 	dialContext := (&net.Dialer{
 		Timeout:   ConnectTimeout,
 		KeepAlive: 30 * time.Second,
@@ -205,7 +205,7 @@ func NewTransport(enableInsecureConnections bool, allowHost func(host string) bo
 		dialContext = dialContextFilter(dialContext, allowHost, allowIP)
 	}
 
-	return &MattermostTransport{
+	return &OrluTransport{
 		&http.Transport{
 			Proxy:                 getProxyFn(),
 			DialContext:           dialContext,

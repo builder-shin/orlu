@@ -3493,7 +3493,7 @@ func TestCountMentionsFromPost(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
 		// Create an Entry license with post history limits
-		license := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+		license := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 		license.Limits = &model.LicenseLimits{
 			PostHistory: 10000, // Set some post history limit to enable filtering
 		}
@@ -4556,7 +4556,7 @@ func TestGetLastAccessiblePostTime(t *testing.T) {
 	assert.Equal(t, int64(0), r)
 
 	// Test with Entry license but no limits configured - should return 0
-	entryLicenseNoLimits := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+	entryLicenseNoLimits := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 	entryLicenseNoLimits.Limits = nil // No limits configured
 	th.App.Srv().SetLicense(entryLicenseNoLimits)
 	r, err = th.App.GetLastAccessiblePostTime()
@@ -4564,7 +4564,7 @@ func TestGetLastAccessiblePostTime(t *testing.T) {
 	assert.Equal(t, int64(0), r, "Entry license with no limits should return 0")
 
 	// Test with Entry license with zero post history limit - should return 0
-	entryLicenseZeroLimit := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+	entryLicenseZeroLimit := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 	entryLicenseZeroLimit.Limits = &model.LicenseLimits{PostHistory: 0} // Zero limit
 	th.App.Srv().SetLicense(entryLicenseZeroLimit)
 	r, err = th.App.GetLastAccessiblePostTime()
@@ -4572,7 +4572,7 @@ func TestGetLastAccessiblePostTime(t *testing.T) {
 	assert.Equal(t, int64(0), r, "Entry license with zero post history limit should return 0")
 
 	// Test with Entry license that has post history limits
-	entryLicenseWithLimits := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+	entryLicenseWithLimits := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 	entryLicenseWithLimits.Limits = &model.LicenseLimits{PostHistory: 1000} // Actual limit
 	th.App.Srv().SetLicense(entryLicenseWithLimits)
 
@@ -4606,7 +4606,7 @@ func TestComputeLastAccessiblePostTime(t *testing.T) {
 		th := SetupWithStoreMock(t)
 
 		// Set Entry license with post history limit of 100 messages
-		entryLicensePostsLimit := model.NewTestLicenseSKU(model.LicenseShortSkuMattermostEntry)
+		entryLicensePostsLimit := model.NewTestLicenseSKU(model.LicenseShortSkuOrluEntry)
 		entryLicensePostsLimit.Limits = &model.LicenseLimits{PostHistory: 100}
 		th.App.Srv().SetLicense(entryLicensePostsLimit)
 

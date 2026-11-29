@@ -122,7 +122,7 @@ func (ps *PlatformService) LoadLicense() {
 				return
 			}
 
-			ps.SetLicense(ps.LicenseManager().NewMattermostEntryLicense(ps.telemetryId))
+			ps.SetLicense(ps.LicenseManager().NewOrluEntryLicense(ps.telemetryId))
 		} else {
 			ps.logger.Warn("License key required to unlock enterprise features.", mlog.Err(nErr))
 			ps.SetLicense(nil)

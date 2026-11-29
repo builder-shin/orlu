@@ -11,7 +11,7 @@ import (
 type LdapInterface interface {
 	DoLogin(rctx request.CTX, id string, password string) (*model.User, *model.AppError)
 	GetUser(rctx request.CTX, id string) (*model.User, *model.AppError)
-	GetLDAPUserForMMUser(rctx request.CTX, mmUser *model.User) (*model.User, string, *model.AppError)
+	GetLDAPUserForOrluUser(rctx request.CTX, mmUser *model.User) (*model.User, string, *model.AppError)
 	GetUserAttributes(rctx request.CTX, id string, attributes []string) (map[string]string, *model.AppError)
 	CheckProviderAttributes(rctx request.CTX, LS *model.LdapSettings, ouser *model.User, patch *model.UserPatch) string
 	SwitchToLdap(rctx request.CTX, userID, ldapID, ldapPassword string) *model.AppError

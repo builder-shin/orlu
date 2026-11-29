@@ -90,7 +90,7 @@ func (a *App) shouldTrackSingleChannelGuests() bool {
 	if license == nil {
 		return false
 	}
-	if license.IsMattermostEntry() {
+	if license.IsOrluEntry() {
 		return false
 	}
 	cfg := a.Config()

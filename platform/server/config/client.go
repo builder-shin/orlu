@@ -459,7 +459,7 @@ func getGiphySdkKey(ss model.ServiceSettings) string {
 			return *ss.GiphySdkKey
 		}
 
-		return model.MattermostGiphySdkKey
+		return model.OrluGiphySdkKey
 	} else if model.GetServiceEnvironment() == model.ServiceEnvironmentDev || model.GetServiceEnvironment() == model.ServiceEnvironmentTest {
 		return model.ServiceSettingsDefaultGiphySdkKeyTest
 	}

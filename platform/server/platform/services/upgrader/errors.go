@@ -31,21 +31,21 @@ func (e *InvalidSignature) Error() string {
 
 // InvalidPermissions indicates that the file permissions doesn't allow to upgrade
 type InvalidPermissions struct {
-	ErrType            string
-	Path               string
-	FileUsername       string
-	MattermostUsername string
+	ErrType      string
+	Path         string
+	FileUsername string
+	OrluUsername string
 }
 
-func NewInvalidPermissions(errType string, path string, mattermostUsername string, fileUsername string) *InvalidPermissions {
+func NewInvalidPermissions(errType string, path string, orluUsername string, fileUsername string) *InvalidPermissions {
 	return &InvalidPermissions{
-		ErrType:            errType,
-		Path:               path,
-		FileUsername:       fileUsername,
-		MattermostUsername: mattermostUsername,
+		ErrType:      errType,
+		Path:         path,
+		FileUsername: fileUsername,
+		OrluUsername: orluUsername,
 	}
 }
 
 func (e *InvalidPermissions) Error() string {
-	return fmt.Sprintf("the user %s is unable to update the %s file", e.MattermostUsername, e.Path)
+	return fmt.Sprintf("the user %s is unable to update the %s file", e.OrluUsername, e.Path)
 }
