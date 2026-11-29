@@ -66,7 +66,8 @@ export class UpdateNotifier {
     }
 
     private isSupported = (): boolean => {
-        return app.isPackaged && !this.isMacAppStore() && (process.platform === 'win32' || process.platform === 'darwin');
+        // Store(MSIX)로 설치한 앱은 Store가 업데이트한다
+        return app.isPackaged && !this.isMacAppStore() && !process.windowsStore && (process.platform === 'win32' || process.platform === 'darwin');
     };
 
     private onUpdateDownloaded = (info: UpdateInfo): void => {

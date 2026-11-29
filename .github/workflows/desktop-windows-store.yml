@@ -1,0 +1,53 @@
+name: desktop-windows-store
+
+# Microsoft Store에 올릴 orlu 데스크톱 MSIX(.appx)를 만든다. Actions 탭에서 직접 실행하고,
+# Store 패키지 설정을 바꾼 PR에서는 시험 삼아 한 번 돈다. 만든 파일은 Partner Center에 직접 올린다.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/desktop-windows-store.yml
+      - desktop/electron-builder.ts
+      - desktop/src/assets/appx/**
+
+defaults:
+  run:
+    shell: bash
+    working-directory: desktop
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 버전(6.4.N)이 desktop/를 바꾼 커밋 수라 전체 히스토리가 필요하다
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: desktop/.nvmrc
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: install-node-gyp
+        run: |
+          npm i -g node-gyp
+          node-gyp install
+          node-gyp install --devdir="C:\Users\runneradmin\.electron-gyp" --target=$(jq -r .devDependencies.electron package.json) --dist-url="https://electronjs.org/headers"
+      - name: install-dependencies
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+        run: npm ci --openssl_fips=''
+      # 서명하지 않는다. Store가 제출된 패키지를 다시 서명한다
+      - name: build
+        run: |
+          npm run build-prod
+          version=$(bash scripts/autoupdate/version.sh)
+          echo "version=$version"
+          ORLU_RELEASE_VERSION="$version" npx electron-builder --win appx --x64 --publish=never
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: orlu-desktop-windows-store-x64
+          path: desktop/release/*.appx
+          if-no-files-found: error
+          retention-days: 30
