@@ -166,7 +166,7 @@ git commit -m "build(desktop): 업데이트 게시 버전 확인과 R2 정리 �
   - `update-downloaded`의 버전이 `Config.data.skippedVersions`에 있으면 `autoInstallOnAppQuit = false`로 두고 알리지 않는다. `skipVersion()`도 `autoInstallOnAppQuit = false`로 둔다.
   - `NEXT_CHECK = 21600000`
   - `getDownloadURL`, `os` import, `net.fetch` 확인 코드는 지운다.
-  - 스토어·리눅스 주소(`windowsStoreUpdateURL` 등)는 맥 앱스토어와 리눅스에서 업데이트를 건너뛰므로 쓰이지 않는다. 지우는 일은 이 계획의 범위 밖이다(설계 6.5의 "Mattermost 주소 지우기"는 `updateNotificationURL`만 지우는 것으로 좁힌다).
+  - 스토어·리눅스 주소(`windowsStoreUpdateURL` 등)는 맥 앱스토어와 리눅스에서 업데이트를 건너뛰므로 쓰이지 않는다. 지우는 일은 이 계획의 범위 밖이다(설계 6.5의 "업스트림 주소 지우기"는 `updateNotificationURL`만 지우는 것으로 좁힌다).
 - Renderer: `UpdateAvailable.tsx`에서 win32와 (앱스토어가 아닌) darwin의 주 버튼은 `window.desktop.downloadUpdateManually()`를 부르고 `RestartToUpdate` 문구를 쓴다. 그 두 플랫폼에서는 "Download installer" 링크를 보이지 않는다. 리눅스와 맥 앱스토어 동작은 그대로다.
 
 - [ ] **Step 1: 테스트를 electron-updater 기준으로 다시 쓰기**

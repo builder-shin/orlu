@@ -46,7 +46,7 @@ const (
 	// service endpoints so admins do not have to spell out the suffix
 	// for the well-known clouds. AzureCloudCustom hands control to the
 	// admin: FileSettings.AzureEndpoint becomes the full service URL,
-	// scheme and storage account included, and Mattermost passes it to
+	// scheme and storage account included, and orlu passes it to
 	// the SDK unchanged. Use this for Azurite, reverse proxies, or any
 	// other non-default deployment topology.
 	AzureCloudCommercial = "commercial"
@@ -59,7 +59,7 @@ const (
 
 	MinioAccessKey = "minioaccesskey"
 	MinioSecretKey = "miniosecretkey"
-	MinioBucket    = "mattermost-test"
+	MinioBucket    = "orlu-test"
 
 	PasswordMaximumLength     = 72
 	PasswordMinimumLength     = 5

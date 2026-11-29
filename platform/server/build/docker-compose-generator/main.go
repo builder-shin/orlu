@@ -51,7 +51,7 @@ func main() {
 	var dockerCompose DockerCompose
 	dockerCompose.Services = map[string]*Container{}
 	dockerCompose.Services["start_dependencies"] = &Container{
-		Image:     "mattermost/mattermost-wait-for-dep:latest",
+		Image:     "dadarek/wait-for-dependencies:latest",
 		Network:   []string{"mm-test"},
 		DependsOn: os.Args[1:],
 		Command:   strings.Join(command, " "),

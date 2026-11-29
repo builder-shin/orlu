@@ -20,10 +20,10 @@ Examples
 
 ::
 
-    auth login https://mattermost.example.com
-    auth login https://mattermost.example.com --name local-server --username sysadmin --password-file mysupersecret.txt
-    auth login https://mattermost.example.com --name local-server --username sysadmin --password-file mysupersecret.txt --mfa-token 123456
-    auth login https://mattermost.example.com --name local-server --access-token myaccesstoken
+    auth login https://orlu.example.com
+    auth login https://orlu.example.com --name local-server --username sysadmin --password-file mysupersecret.txt
+    auth login https://orlu.example.com --name local-server --username sysadmin --password-file mysupersecret.txt --mfa-token 123456
+    auth login https://orlu.example.com --name local-server --access-token myaccesstoken
 
 Options
 ~~~~~~~

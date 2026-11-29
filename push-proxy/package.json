@@ -9,16 +9,8 @@
     "build": "redoc-cli bundle -t ./swagger/template.hbs ./swagger/spec.yaml -o index.html --options.suppressWarnings",
     "serve": "redoc-cli serve -t ./swagger/template.hbs ./swagger/spec.yaml -o index.html --options.suppressWarnings --ssr --watch"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mattermost/mattermost-push-proxy.git"
-  },
   "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/mattermost/mattermost-push-proxy/issues"
-  },
-  "homepage": "https://github.com/mattermost/mattermost-push-proxy#readme",
   "dependencies": {
     "redoc-cli": "^0.9.9",
     "swagger-cli": "^4.0.4"

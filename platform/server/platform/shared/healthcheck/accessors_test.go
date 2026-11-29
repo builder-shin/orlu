@@ -17,7 +17,7 @@ func TestConfigStringAndDataSourceFakeSettingGuard(t *testing.T) {
 	t.Run("mysql sanitization yields unavailable config string", func(t *testing.T) {
 		cfg := &model.Config{}
 		cfg.SqlSettings.DriverName = new("mysql")
-		cfg.SqlSettings.DataSource = new("mysql://mmuser:secret@tcp(db.example.com:3306)/mattermost")
+		cfg.SqlSettings.DataSource = new("mysql://mmuser:secret@tcp(db.example.com:3306)/orlu")
 		cfg.Sanitize(&model.SanitizeOptions{PartiallyRedactDataSources: true})
 
 		snapshot := &Snapshot{
@@ -35,7 +35,7 @@ func TestConfigStringAndDataSourceFakeSettingGuard(t *testing.T) {
 	t.Run("postgres partial redact keeps host and remains readable", func(t *testing.T) {
 		cfg := &model.Config{}
 		cfg.SqlSettings.DriverName = new(model.DatabaseDriverPostgres)
-		cfg.SqlSettings.DataSource = new("postgres://mmuser:secret@db.example.com:5432/mattermost?sslmode=disable&connect_timeout=10")
+		cfg.SqlSettings.DataSource = new("postgres://mmuser:secret@db.example.com:5432/orlu?sslmode=disable&connect_timeout=10")
 		cfg.Sanitize(&model.SanitizeOptions{PartiallyRedactDataSources: true})
 
 		snapshot := &Snapshot{

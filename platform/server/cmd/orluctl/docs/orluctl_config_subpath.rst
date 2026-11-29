@@ -21,13 +21,13 @@ Examples
 ::
 
     # you can rewrite the assets to use a subpath
-    orluctl config subpath --assets-dir /opt/mattermost/client --path /mattermost
+    orluctl config subpath --assets-dir /opt/orlu/client --path /orlu
 
     # the subpath can have multiple steps
-    orluctl config subpath --assets-dir /opt/mattermost/client --path /my/custom/subpath
+    orluctl config subpath --assets-dir /opt/orlu/client --path /my/custom/subpath
 
     # or you can fallback to the root path passing /
-    orluctl config subpath --assets-dir /opt/mattermost/client --path /
+    orluctl config subpath --assets-dir /opt/orlu/client --path /
 
 Options
 ~~~~~~~

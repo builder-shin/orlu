@@ -892,8 +892,8 @@ func optionNamesByID(field *model.PropertyField) (map[string]string, error) {
 //   - select, rank: option ID must exist in the field's options
 //   - multiselect: all option IDs must exist
 //   - graph: all option IDs must exist, and none may be repeated
-//   - user: value must be a valid Mattermost ID
-//   - multiuser: all values must be valid Mattermost IDs
+//   - user: value must be a valid orlu ID
+//   - multiuser: all values must be valid orlu IDs
 //   - date: nothing
 //
 // Every field type the model allows has a case, and a type with none is refused

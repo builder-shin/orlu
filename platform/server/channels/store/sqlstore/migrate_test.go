@@ -98,7 +98,7 @@ func TestUpAndDownMigrations(t *testing.T) {
 }
 
 // TestMigratorPreMigrate exercises the exported entry point invoked by the
-// `mattermost db migrate` CLI. The handler exists so cloud upgrades, which
+// `orlu db migrate` CLI. The handler exists so cloud upgrades, which
 // bypass sqlstore.New(), still apply the pre-migration fixes that ship with
 // each release.
 func TestMigratorPreMigrate(t *testing.T) {

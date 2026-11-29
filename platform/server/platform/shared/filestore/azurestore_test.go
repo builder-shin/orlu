@@ -21,7 +21,7 @@ import (
 )
 
 func TestBuildAzureServiceURL(t *testing.T) {
-	const account = "acmemattermost"
+	const account = "acmeorlu"
 
 	tests := []struct {
 		name     string
@@ -36,7 +36,7 @@ func TestBuildAzureServiceURL(t *testing.T) {
 			name:     "commercial cloud, default scheme",
 			cloud:    model.AzureCloudCommercial,
 			scheme:   "https",
-			expected: "https://acmemattermost.blob.core.windows.net/",
+			expected: "https://acmeorlu.blob.core.windows.net/",
 		},
 		{
 			name:    "commercial cloud rejects an account name with a hash character",
@@ -63,20 +63,20 @@ func TestBuildAzureServiceURL(t *testing.T) {
 			name:     "empty cloud falls back to commercial for legacy configs",
 			cloud:    "",
 			scheme:   "https",
-			expected: "https://acmemattermost.blob.core.windows.net/",
+			expected: "https://acmeorlu.blob.core.windows.net/",
 		},
 		{
 			name:     "government cloud uses the usgovcloudapi suffix",
 			cloud:    model.AzureCloudGovernment,
 			scheme:   "https",
-			expected: "https://acmemattermost.blob.core.usgovcloudapi.net/",
+			expected: "https://acmeorlu.blob.core.usgovcloudapi.net/",
 		},
 		{
 			name:     "custom cloud returns the endpoint verbatim (vhost-style)",
 			cloud:    model.AzureCloudCustom,
 			scheme:   "https",
-			endpoint: "https://acmemattermost.blob.core.windows.net/",
-			expected: "https://acmemattermost.blob.core.windows.net/",
+			endpoint: "https://acmeorlu.blob.core.windows.net/",
+			expected: "https://acmeorlu.blob.core.windows.net/",
 		},
 		{
 			name:     "custom cloud returns the endpoint verbatim (Azurite path-style)",
@@ -102,14 +102,14 @@ func TestBuildAzureServiceURL(t *testing.T) {
 			name:     "custom cloud rejects an endpoint missing the scheme",
 			cloud:    model.AzureCloudCustom,
 			scheme:   "https",
-			endpoint: "acmemattermost.blob.core.windows.net/",
+			endpoint: "acmeorlu.blob.core.windows.net/",
 			wantErr:  true,
 		},
 		{
 			name:     "custom cloud rejects an endpoint with no host",
 			cloud:    model.AzureCloudCustom,
 			scheme:   "https",
-			endpoint: "https:///acmemattermost/",
+			endpoint: "https:///acmeorlu/",
 			wantErr:  true,
 		},
 		{
@@ -153,13 +153,13 @@ func TestAzureFileBackendPrefix(t *testing.T) {
 	}{
 		{name: "no prefix, plain path", prefix: "", input: "team/channel/file", expected: "team/channel/file"},
 		{name: "no prefix, with dot-dot", prefix: "", input: "../escape", expected: "../escape"},
-		{name: "prefix, plain path", prefix: "mattermost", input: "team/channel/file", expected: "mattermost/team/channel/file"},
-		{name: "prefix, exact root", prefix: "mattermost", input: "", expected: "mattermost"},
-		{name: "prefix, dot-dot escapes", prefix: "mattermost", input: "../escape", expected: "mattermost/escape"},
-		{name: "prefix, nested dot-dot escapes", prefix: "mattermost", input: "sub/../../escape", expected: "mattermost/escape"},
-		{name: "prefix, dot-dot in middle stays inside", prefix: "mattermost", input: "a/../b", expected: "mattermost/b"},
-		{name: "prefix with trailing slash, dot-dot escapes", prefix: "mattermost/", input: "../escape", expected: "mattermost/escape"},
-		{name: "prefix boundary collision must not escape", prefix: "mattermost", input: "../mattermost-evil/file", expected: "mattermost/file"},
+		{name: "prefix, plain path", prefix: "orlu", input: "team/channel/file", expected: "orlu/team/channel/file"},
+		{name: "prefix, exact root", prefix: "orlu", input: "", expected: "orlu"},
+		{name: "prefix, dot-dot escapes", prefix: "orlu", input: "../escape", expected: "orlu/escape"},
+		{name: "prefix, nested dot-dot escapes", prefix: "orlu", input: "sub/../../escape", expected: "orlu/escape"},
+		{name: "prefix, dot-dot in middle stays inside", prefix: "orlu", input: "a/../b", expected: "orlu/b"},
+		{name: "prefix with trailing slash, dot-dot escapes", prefix: "orlu/", input: "../escape", expected: "orlu/escape"},
+		{name: "prefix boundary collision must not escape", prefix: "orlu", input: "../orlu-evil/file", expected: "orlu/file"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -255,7 +255,7 @@ func azuriteSettings(t *testing.T) FileBackendSettings {
 		AzureStorageAccount: azuriteWellKnownAccount,
 		AzureAuthMode:       model.AzureAuthModeSharedKey,
 		AzureAccessKey:      azuriteWellKnownKey,
-		AzureContainer:      "mattermost-test",
+		AzureContainer:      "orlu-test",
 		AzureCloud:          model.AzureCloudCustom,
 		AzureEndpoint:       "http://" + net.JoinHostPort(host, port) + "/" + azuriteWellKnownAccount + "/",
 		// The emulator runs on an internal address, so its host must be allowed.
@@ -375,7 +375,7 @@ func TestAzureGeneratePublicLink(t *testing.T) {
 		}
 
 		path := "tests/presign-" + model.NewId() + ".bin"
-		payload := bytes.Repeat([]byte("mattermost"), 4096) // 40 KiB
+		payload := bytes.Repeat([]byte("orlu"), 4096) // 40 KiB
 		_, writeErr := be.WriteFile(bytes.NewReader(payload), path)
 		require.NoError(t, writeErr)
 		t.Cleanup(func() { _ = be.RemoveFile(path) })

@@ -104,7 +104,7 @@ func TestNotifyExpiredAccessTokensDeleted(t *testing.T) {
 		require.Nil(t, appErr)
 		bot, appErr := th.App.CreateBot(th.Context, &model.Bot{
 			Username: "plugin_expired_bot",
-			OwnerId:  "com.mattermost.test",
+			OwnerId:  "com.example.test",
 		})
 		require.Nil(t, appErr)
 

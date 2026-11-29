@@ -242,7 +242,7 @@ jobs:
           fi
       # Everything below is the cache-miss path.
       #
-      # Provides the @mattermost/eslint-plugin target the cypress install
+      # Provides the @orlu/eslint-plugin target the cypress install
       # symlinks to.
       - name: ci/setup-webapp-node-modules
         if: steps.probe.outputs.cache-hit != 'true'

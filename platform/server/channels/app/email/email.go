@@ -270,7 +270,6 @@ func (es *Service) SendCloudWelcomeEmail(userEmail, locale, teamInviteID, workSp
 		data.Props["DownloadMMAppsLink"] = model.NativeappSettingsDefaultAppDownloadLink
 	}
 	data.Props["Button"] = T("api.templates.cloud_welcome_email.button")
-	data.Props["GettingStartedQuestions"] = T("api.templates.cloud_welcome_email.start_questions")
 
 	body, err := es.templatesContainer.RenderToString("cloud_welcome_email", data)
 	if err != nil {

@@ -32,8 +32,8 @@ multi-line code block
 emoji that should not render in code block: :ice_cream:
 ` + "```" + `
 ` + "`monospace`" + `
-[Link to Mattermost](www.mattermost.com)
-Inline Image with link, alt text, and hover text: ![Build Status](https://travis-ci.org/mattermost/mattermost-server.svg?branch=master)](https://travis-ci.org/mattermost/mattermost-server)
+[Link to example](www.example.com)
+Inline Image with link, alt text, and hover text: ![Build Status](https://ci.example.com/build-status.svg?branch=master)](https://ci.example.com/)
 
 Three types of lines:
 ***

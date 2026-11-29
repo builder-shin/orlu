@@ -1397,8 +1397,8 @@
   "schemaVersion": 16,
   "style": "dark",
   "tags": [
-    "mattermost",
-    "mattermost-perf"
+    "orlu",
+    "orlu-perf"
   ],
   "templating": {
     "list": [
@@ -1454,7 +1454,7 @@
     ]
   },
   "timezone": "browser",
-  "title": "Mattermost Performance KPI Metrics",
+  "title": "orlu Performance KPI Metrics",
   "uid": "000000010",
   "version": 41
 }

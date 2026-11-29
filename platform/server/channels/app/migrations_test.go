@@ -335,7 +335,7 @@ func TestCPADisplayNameBackfill_BackfillsProtectedSourceOnlyField(t *testing.T) 
 		Attrs: model.StringInterface{
 			model.PropertyAttrsProtected:      true,
 			model.PropertyAttrsAccessMode:     model.PropertyAccessModeSourceOnly,
-			model.PropertyAttrsSourcePluginID: "com.mattermost.uas-plugin",
+			model.PropertyAttrsSourcePluginID: "com.example.uas-plugin",
 			// display_name intentionally omitted - this is the state the migration
 			// is designed to fix.
 		},
@@ -356,7 +356,7 @@ func TestCPADisplayNameBackfill_BackfillsProtectedSourceOnlyField(t *testing.T) 
 	// Confirm the protection metadata was preserved untouched.
 	require.Equal(t, true, got.Attrs[model.PropertyAttrsProtected], "protected flag must be preserved")
 	require.Equal(t, model.PropertyAccessModeSourceOnly, got.Attrs[model.PropertyAttrsAccessMode], "access_mode must be preserved")
-	require.Equal(t, "com.mattermost.uas-plugin", got.Attrs[model.PropertyAttrsSourcePluginID], "source_plugin_id must be preserved")
+	require.Equal(t, "com.example.uas-plugin", got.Attrs[model.PropertyAttrsSourcePluginID], "source_plugin_id must be preserved")
 
 	data, sysErr := th.Store.System().GetByName(cpaDisplayNameBackfillKey)
 	require.NoError(t, sysErr)

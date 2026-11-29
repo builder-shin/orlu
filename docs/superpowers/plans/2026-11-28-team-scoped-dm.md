@@ -6,7 +6,7 @@
 
 **Architecture:** 서버가 D/G 채널의 `Channels.TeamId`에 팀을 저장하고(봇 DM만 `''`), 팀 단위로 찾고 만든다. 기존 팀 조회(`TeamId = 팀 OR ''`)가 검색·목록을 자동으로 가른다. 웹·모바일은 "이름으로 DM 찾기"를 "이름 + 팀"으로 바꾸고, PR #26/#27의 팀 멤버 기반 필터를 `team_id` 필터로 바꾼다. 팀을 떠난 멤버가 있는 팀 DM은 기존 "restricted DM"(읽기 전용) 장치를 재사용한다.
 
-**Tech Stack:** Go(Mattermost 서버, squirrel, testify), TypeScript/React/Redux(웹), React Native + WatermelonDB(모바일), Go MCP 서버.
+**Tech Stack:** Go(orlu 서버, squirrel, testify), TypeScript/React/Redux(웹), React Native + WatermelonDB(모바일), Go MCP 서버.
 
 **Spec:** `docs/superpowers/specs/2026-11-28-team-scoped-dm-design.md`
 
@@ -216,10 +216,10 @@
 
 **Files:**
 - Modify: `platform/client/src/client4.ts:1830-1842`
-- Modify: `webapp/channels/src/packages/mattermost-redux/src/actions/channels.ts:111,187`
-- Modify: `webapp/channels/src/packages/mattermost-redux/src/selectors/entities/channels.ts:401`
+- Modify: `webapp/channels/src/packages/redux/src/actions/channels.ts:111,187`
+- Modify: `webapp/channels/src/packages/redux/src/selectors/entities/channels.ts:401`
 - Modify: `webapp/channels/src/actions/channel_actions.ts:25-62`, `components/suggestion/switch_channel_provider.tsx:~949,~935-972,~985`, `components/profile_popover/profile_popover_call_button_wrapper/index.tsx:56`, `components/channel_layout/channel_identifier_router/actions.ts:87,350`, `actions/views/channel.ts:72-78,184`, `actions/global_actions.tsx:331`
-- Test: `mattermost-redux/src/selectors/entities/channels.test.ts`, `actions/channel_actions.test.ts`, `mattermost-redux/src/actions/channels.test.ts`
+- Test: `redux/src/selectors/entities/channels.test.ts`, `actions/channel_actions.test.ts`, `redux/src/actions/channels.test.ts`
 
 **Interfaces:**
 - Produces:
@@ -229,7 +229,7 @@
   - 위 Files의 DM·GM 이름 조회는 모두 `getDirectOrGroupChannelByName(state, name, currentTeamId)`로.
 
 - [ ] **Step 1: 실패 테스트** — `getDirectOrGroupChannelByName`: 같은 이름 team1·team2 채널이 있을 때 team2 → team2 채널, 팀 없는 봇 DM만 있을 때 → 그 채널, 둘 다 있으면 팀 채널 우선. `openDirectChannelToUserId`: 다른 팀에 같은 상대 DM만 있으면 `createDirectChannel`이 호출된다(재사용하지 않음). `createDirectChannel` 액션이 `Client4.createDirectChannel([...], 'team2')`로 호출된다.
-- [ ] **Step 2: 실패 확인** — `npx jest src/packages/mattermost-redux/src/selectors/entities/channels.test.ts src/actions/channel_actions.test.ts src/packages/mattermost-redux/src/actions/channels.test.ts`.
+- [ ] **Step 2: 실패 확인** — `npx jest src/packages/redux/src/selectors/entities/channels.test.ts src/actions/channel_actions.test.ts src/packages/redux/src/actions/channels.test.ts`.
 - [ ] **Step 3: 구현**.
 - [ ] **Step 4: 통과 확인** — 같은 명령 PASS, `npm run check-types` 통과.
 - [ ] **Step 5: 커밋** — `feat(webapp): 개인 메시지를 현재 팀 기준으로 만들고 찾기`
@@ -237,9 +237,9 @@
 ### Task 10: 웹 — DM 목록·사이드바·배지를 팀별로
 
 **Files:**
-- Modify: `mattermost-redux/src/selectors/entities/channels.ts:88,141-150,475-535,573,731-733,1030,1048,1210`
-- Modify: `mattermost-redux/src/selectors/entities/channel_categories.ts:376-460` (PR #26 필터 교체)
-- Modify: `mattermost-redux/src/actions/channel_categories.ts:171-196` (`addChannelToInitialCategory`)
+- Modify: `redux/src/selectors/entities/channels.ts:88,141-150,475-535,573,731-733,1030,1048,1210`
+- Modify: `redux/src/selectors/entities/channel_categories.ts:376-460` (PR #26 필터 교체)
+- Modify: `redux/src/actions/channel_categories.ts:171-196` (`addChannelToInitialCategory`)
 - Modify: `webapp/channels/src/components/sidebar/sidebar.tsx`, `sidebar/index.ts` (팀 멤버 조회 제거)
 - Test: `channels.test.ts`, `channel_categories.test.ts`(셀렉터·액션), `sidebar.test.tsx`
 
@@ -257,7 +257,7 @@
   - `channels.test.ts`: `getDirectChannelsSet returns current team and teamless DMs only`, `getTeamsUnreadStatuses counts team DM toward its team`, `getMyChannels has no duplicates and DM display names`.
   - `actions/channel_categories.test.ts`: `addChannelToInitialCategory adds team DM only to its team`.
   - 기존 PR #26 테스트(`makeFilterDMsOutsideCurrentTeam` 관련)는 삭제.
-- [ ] **Step 2: 실패 확인** — `npx jest src/packages/mattermost-redux/src/selectors/entities src/packages/mattermost-redux/src/actions/channel_categories.test.ts src/components/sidebar`.
+- [ ] **Step 2: 실패 확인** — `npx jest src/packages/redux/src/selectors/entities src/packages/redux/src/actions/channel_categories.test.ts src/components/sidebar`.
 - [ ] **Step 3: 구현**.
 - [ ] **Step 4: 통과 확인** — 같은 명령 PASS, `npm run check-types`.
 - [ ] **Step 5: 커밋** — `feat(webapp): 사이드바와 배지에서 다른 팀 개인 메시지 숨김`
@@ -265,11 +265,11 @@
 ### Task 11: 웹 — 팀을 떠난 대화의 읽기 전용 안내
 
 **Files:**
-- Modify: `mattermost-redux/src/actions/channels.ts:1511` (`fetchIsRestrictedDM`)
+- Modify: `redux/src/actions/channels.ts:1511` (`fetchIsRestrictedDM`)
 - Modify: `webapp/channels/src/components/channel_view/index.ts:51-52`, `channel_view.tsx:104-106,171-185`
 - Modify: `webapp/channels/src/actions/websocket_actions.ts` (팀 멤버 추가·제거 이벤트에서 `restrictedDMs` 캐시 비우기)
 - Modify: `webapp/channels/src/i18n/en.json`, `ko.json`
-- Test: `channel_view.test.tsx`, `mattermost-redux/src/actions/channels.test.ts`
+- Test: `channel_view.test.tsx`, `redux/src/actions/channels.test.ts`
 
 **Interfaces:**
 - Produces:
@@ -279,14 +279,14 @@
   - 웹소켓 `LEAVE_TEAM`, `ADDED_TO_TEAM`(본인 외 사용자 포함) 수신 시 `restrictedDMs`를 비우는 액션 디스패치(리듀서에 `RESET_IS_DM_RESTRICTED` 또는 기존 타입 재사용).
 
 - [ ] **Step 1: 실패 테스트** — `fetchIsRestrictedDM with team id is restricted when team not common`, `channel_view shows left-team message for team DM`.
-- [ ] **Step 2–4**: 실패 확인(`npx jest src/components/channel_view src/packages/mattermost-redux/src/actions/channels.test.ts`) → 구현 → 통과.
+- [ ] **Step 2–4**: 실패 확인(`npx jest src/components/channel_view src/packages/redux/src/actions/channels.test.ts`) → 구현 → 통과.
 - [ ] **Step 5: 커밋** — `feat(webapp): 팀을 떠난 상대와의 대화를 읽기 전용으로 표시`
 
 ### Task 12: PR1 전체 검증과 배포 확인
 
 **Files:** 없음(검증만).
 
-- [ ] **Step 1: 전체 테스트** — 서버: `go test ./channels/app ./channels/api4 ./channels/store/sqlstore -run 'Channel|Sidebar|Migration|Restricted|Compliance' -count=1`; 웹: `npx jest src/packages/mattermost-redux src/components/sidebar src/components/channel_view src/actions`; `npm run check-types`; MCP: `cd mcp && go test ./...`. 모두 PASS.
+- [ ] **Step 1: 전체 테스트** — 서버: `go test ./channels/app ./channels/api4 ./channels/store/sqlstore -run 'Channel|Sidebar|Migration|Restricted|Compliance' -count=1`; 웹: `npx jest src/packages/redux src/components/sidebar src/components/channel_view src/actions`; `npm run check-types`; MCP: `cd mcp && go test ./...`. 모두 PASS.
 - [ ] **Step 2: PR 생성** — 제목 `feat: 팀스페이스별 개인 메시지 분리`, 본문에 설계 문서 링크와 배포 후 구버전 모바일 앱 영향 명시. 사용자 승인 후 머지.
 - [ ] **Step 3: 배포 후 확인** — 배포가 끝나면 서버 로그에 마이그레이션 완료 로그 확인. 데모 계정으로 확인: (사용자 확인을 받은 뒤) 데모용 두 번째 팀을 만들고 `demo.jihyun`, `demo.minsu`를 두 팀에 넣는다 → 팀 1에서 DM 전송 → 팀 2의 사이드바, 빠른 전환(Ctrl+K), 검색, 팀 배지 어디에도 안 보임; 팀 2에서 같은 상대에게 DM → 새 빈 대화; `demo.minsu`를 팀 1에서 제거 → `demo.jihyun` 화면에 읽기 전용 안내, 전송 불가; 다시 추가 → 전송 가능. 시스템 봇 DM은 두 팀 모두에 보임.
 

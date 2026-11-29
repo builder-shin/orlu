@@ -461,12 +461,12 @@ func TestEmailBatchingSettingChanged(t *testing.T) {
 			name: "push notification server change is ignored",
 			oldCfg: func() *model.Config {
 				c := cfg(false, 30)
-				c.EmailSettings.PushNotificationServer = model.NewPointer(model.MHPNSGlobal)
+				c.EmailSettings.PushNotificationServer = model.NewPointer("https://push.example.com")
 				return c
 			}(),
 			newCfg: func() *model.Config {
 				c := cfg(false, 30)
-				c.EmailSettings.PushNotificationServer = model.NewPointer("https://push-test.mattermost.com")
+				c.EmailSettings.PushNotificationServer = model.NewPointer("https://push-test.example.com")
 				return c
 			}(),
 			expected: false,

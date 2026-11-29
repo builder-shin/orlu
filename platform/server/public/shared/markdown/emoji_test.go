@@ -111,7 +111,7 @@ func TestParseEmoji(t *testing.T) {
 }
 
 func TestParseEmojiFull(t *testing.T) {
-	// These tests are based on https://github.com/mattermost/commonmark.js/blob/master/test/mattermost.txt
+	// These tests are based on the mobile app's commonmark.js fork tests.
 
 	for name, tc := range map[string]struct {
 		Markdown     string

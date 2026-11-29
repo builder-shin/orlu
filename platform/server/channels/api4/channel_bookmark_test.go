@@ -27,7 +27,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -46,7 +46,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -62,7 +62,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicPrivateChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -81,7 +81,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -99,7 +99,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicPrivateChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -119,7 +119,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -134,7 +134,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicDeletedChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -149,7 +149,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -184,7 +184,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   dm.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -213,7 +213,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   dm.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -240,7 +240,7 @@ func TestCreateChannelBookmark(t *testing.T) {
 		bookmark1 := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -360,7 +360,7 @@ func TestEditChannelBookmark(t *testing.T) {
 				channelBookmark := &model.ChannelBookmark{
 					ChannelId:   tc.channelId,
 					DisplayName: "Link bookmark test",
-					LinkUrl:     "https://mattermost.com",
+					LinkUrl:     "https://example.net",
 					Type:        model.ChannelBookmarkLink,
 					Emoji:       ":smile:",
 				}
@@ -395,7 +395,7 @@ func TestEditChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -426,7 +426,7 @@ func TestEditChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicDeletedChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -468,7 +468,7 @@ func TestEditChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -508,7 +508,7 @@ func TestEditChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   dm.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -558,7 +558,7 @@ func TestEditChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   dm.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -598,7 +598,7 @@ func TestEditChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -641,7 +641,7 @@ func TestEditChannelBookmark(t *testing.T) {
 		bookmark1 := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -855,7 +855,7 @@ func TestUpdateChannelBookmarkSortOrder(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -881,7 +881,7 @@ func TestUpdateChannelBookmarkSortOrder(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicDeletedChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -913,7 +913,7 @@ func TestUpdateChannelBookmarkSortOrder(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1004,7 +1004,7 @@ func TestUpdateChannelBookmarkSortOrder(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1035,7 +1035,7 @@ func TestUpdateChannelBookmarkSortOrder(t *testing.T) {
 		bookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1043,7 +1043,7 @@ func TestUpdateChannelBookmarkSortOrder(t *testing.T) {
 		bookmark2 := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test 2",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1203,7 +1203,7 @@ func TestDeleteChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1229,7 +1229,7 @@ func TestDeleteChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicDeletedChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1261,7 +1261,7 @@ func TestDeleteChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1296,7 +1296,7 @@ func TestDeleteChannelBookmark(t *testing.T) {
 		dmBookmark := &model.ChannelBookmark{
 			ChannelId:   dm.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1317,7 +1317,7 @@ func TestDeleteChannelBookmark(t *testing.T) {
 		gmBookmark := &model.ChannelBookmark{
 			ChannelId:   gm.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1340,7 +1340,7 @@ func TestDeleteChannelBookmark(t *testing.T) {
 		dmBookmark := &model.ChannelBookmark{
 			ChannelId:   dm.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1360,7 +1360,7 @@ func TestDeleteChannelBookmark(t *testing.T) {
 		gmBookmark := &model.ChannelBookmark{
 			ChannelId:   gm.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1378,7 +1378,7 @@ func TestDeleteChannelBookmark(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1407,7 +1407,7 @@ func TestDeleteChannelBookmark(t *testing.T) {
 		bookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1653,7 +1653,7 @@ func TestListChannelBookmarksForChannel(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicDeletedChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1678,7 +1678,7 @@ func TestListChannelBookmarksForChannel(t *testing.T) {
 		channelBookmark := &model.ChannelBookmark{
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark test",
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 			Type:        model.ChannelBookmarkLink,
 			Emoji:       ":smile:",
 		}
@@ -1846,7 +1846,7 @@ func TestListChannelBookmarksForChannelFileInfoABAC(t *testing.T) {
 		ChannelId:   th.BasicChannel.Id,
 		DisplayName: "Link bookmark",
 		Type:        model.ChannelBookmarkLink,
-		LinkUrl:     "https://mattermost.com",
+		LinkUrl:     "https://example.net",
 	}, "")
 	require.Nil(t, appErr)
 
@@ -1871,7 +1871,7 @@ func TestListChannelBookmarksForChannelFileInfoABAC(t *testing.T) {
 		assert.Nil(t, indexed[fileBookmark.Id].FileInfo, "file info should be stripped")
 
 		require.Contains(t, indexed, linkBookmark.Id)
-		assert.Equal(t, "https://mattermost.com", indexed[linkBookmark.Id].LinkUrl, "link bookmarks are unaffected")
+		assert.Equal(t, "https://example.net", indexed[linkBookmark.Id].LinkUrl, "link bookmarks are unaffected")
 		assert.Nil(t, indexed[linkBookmark.Id].FileInfo)
 	})
 
@@ -2052,7 +2052,7 @@ func TestChannelBookmarkWriteEndpointsFileInfoABAC(t *testing.T) {
 			ChannelId:   th.BasicChannel.Id,
 			DisplayName: "Link bookmark for sort",
 			Type:        model.ChannelBookmarkLink,
-			LinkUrl:     "https://mattermost.com",
+			LinkUrl:     "https://example.net",
 		}, "")
 		require.Nil(t, appErr)
 

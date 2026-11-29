@@ -86,10 +86,10 @@ func (c *CommonTestSuite) TestIndexPost() {
 		},
 		{
 			Name:                "Should be able to index urls",
-			Message:             "Test message www.mattermost.com http://www.mattermost.com [link](http://www.notindexed.com)",
+			Message:             "Test message www.example.com http://www.example.com [link](http://www.notindexed.com)",
 			ExpectedAttachments: "",
 			ExpectedHashtags:    []string{},
-			ExpectedURLs:        []string{"www.mattermost.com", "http://www.mattermost.com"},
+			ExpectedURLs:        []string{"www.example.com", "http://www.example.com"},
 		},
 	}
 

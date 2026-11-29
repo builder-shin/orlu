@@ -52,10 +52,10 @@ func TestMigrate(t *testing.T) {
 		cfg.SamlSettings.PublicCertificateFile = &files[1]
 		cfg.SamlSettings.PrivateKeyFile = &files[2]
 		cfg.SqlSettings.DataSourceReplicas = []string{
-			"postgres://mmuser:password@replicahost:5432/mattermost",
+			"postgres://mmuser:password@replicahost:5432/orlu",
 		}
 		cfg.SqlSettings.DataSourceSearchReplicas = []string{
-			"postgres://mmuser:password@searchreplicahost:5432/mattermost",
+			"postgres://mmuser:password@searchreplicahost:5432/orlu",
 		}
 
 		_, _, err := source.Set(cfg)

@@ -1,21 +1,21 @@
 # Testing Text Processing  
-The text processing tests located in the [doc/developer/tests folder](https://github.com/mattermost/platform/tree/master/doc/developer/tests) are designed for use with the `/test url` command in isolated non-production test environments. This command posts the raw contents of a specified `.md` file in the `doc/developer/tests` folder into Mattermost.
+The text processing tests in this folder are designed for use with the `/test url` command in isolated non-production test environments. This command posts the raw contents of the `.md` file at a given URL into orlu.
 
 ## Turning on /test  
 Access the **System Console** from the Main Menu. Under *Environment > Developer* make sure that *Enable Testing Commands* is set to `true`, then click **Save**. You may also change this setting from `config.json` by setting `"EnableTesting": true`. This setting is intended only for isolated non-production environments with test users and sample data, and must never be enabled in production. Changing this setting requires a server restart to take effect.
 
 ## Running the Tests  
-In the text input box in Mattermost, type: `/test url [file-name-in-testing-folder].md`. Some examples:
+Serve this folder over HTTP somewhere the server can reach, then in the text input box in orlu type: `/test url [url-of-test-file].md`. Some examples:
 
-`/test url test-emoticons.md`  
-`/test url test-links.md`
+`/test url http://localhost:8000/test-emoticons.md`  
+`/test url http://localhost:8000/test-links.md`
 
 #### Notes:    
-1. If a test has prerequisites, make sure your Mattermost setup meets the requirements described at the top of the test file.
+1. If a test has prerequisites, make sure your orlu setup meets the requirements described at the top of the test file.
 2. Some tests are over 4000 characters in length and will render across multiple posts.
 
 ## Manual Testing  
-It is possible to manually test specific sections of any test, instead of using the /test command. Do this by clicking **Raw** in the header for the file when it’s open in GitHub, then copy and paste any section into Mattermost to post it. Manual testing only supports sections of 4000 characters or less per post.
+It is possible to manually test specific sections of any test, instead of using the /test command. Do this by opening the raw file, then copy and paste any section into orlu to post it. Manual testing only supports sections of 4000 characters or less per post.
 
 ## Test plugins
 

@@ -8,12 +8,6 @@ info:
     [Official JavaScript and Golang drivers](#/#official-drivers)
     are available to simplify API integration.
 
-
-    By using this API, you agree to our [terms of service](https://about.mattermost.com/default-terms/).
-
-
-    [Find out more about Orlu](https://about.mattermost.com/)
-
     ## Contents
 
     ### Core Concepts
@@ -122,7 +116,7 @@ info:
 
       ### Personal Access Tokens
 
-      Using [personal access tokens](https://developers.mattermost.com/integrate/reference/personal-access-token/) is very similar to using a session token. The only real difference is that session tokens will expire, while personal access tokens will live until they are manually revoked by the user or an admin.
+      Using personal access tokens is very similar to using a session token. The only real difference is that session tokens will expire, while personal access tokens will live until they are manually revoked by the user or an admin.
 
       Just like session tokens, include the personal access token as part of the `Authorization` header in your requests using the `Bearer` method. Assuming our personal access token is `9xuqwrwgstrb3mzrxb83nb357a`, we could use it as shown below.
 
@@ -342,7 +336,7 @@ info:
       - get_statuses_by_ids
 
 
-      To see how these actions work, please refer to either the [Golang WebSocket driver](https://github.com/mattermost/mattermost/blob/master/server/public/model/websocket_client.go) or our [JavaScript WebSocket driver](https://github.com/mattermost/mattermost/blob/master/webapp/platform/client/src/websocket.ts).
+      To see how these actions work, please refer to either the Golang WebSocket driver (`server/public/model/websocket_client.go`) or our JavaScript WebSocket driver (`webapp/platform/client/src/websocket.ts`).
 
     ## Drivers
       The easiest way to interact with the Orlu Web Service API is through
@@ -350,39 +344,13 @@ info:
 
       ### Official Drivers
 
-      * Orlu JavaScript/TypeScript Driver
-        * [NPM](https://www.npmjs.com/package/@mattermost/client)
-        * [Source](https://github.com/mattermost/mattermost/tree/master/webapp/platform/client)
+      * Orlu JavaScript/TypeScript Driver (`@orlu/client`, source in `webapp/platform/client`)
 
       * [Orlu Golang Driver](https://pkg.go.dev/github.com/orlu/orlu/server/public/model#Client4)
 
-      ### Community-built Drivers
-
-      For community-built drivers and API wrappers, see [our app directory](https://mattermost.com/marketplace-category/mattermost-developers-tools/).
-
-    ## Support
-
-    Orlu core committers work with the community to keep the API documentation up-to-date.
-
-    If you have questions on API routes not listed in this reference, you can:
-
-    - [Join the Orlu community server](https://community.mattermost.com) to ask questions in the Developers channel
-
-    - Contact us at feedback@mattermost.com
-
-
-    [Bug reports](https://github.com/mattermost/mattermost/issues) in the documentation or the API are also welcome, as are pull requests to fix the issues.
-
-
     ## Contributing
 
-    When you have answers to API questions not addressed in our documentation we ask you to consider making a pull request to improve our reference. Small and large changes are all welcome.
-
-
-    We also have [Help Wanted tickets](https://github.com/mattermost/mattermost/issues?q=is%3Aopen+is%3Aissue+label%3AArea%2FAPI) available for community members who would like to help others more easily use the APIs. We acknowledge everyone's contribution in the [release notes of our next version](https://docs.mattermost.com/administration/changelog.html#contributors).
-
-
-    The source code for this API reference is hosted at https://github.com/mattermost/mattermost/tree/master/api.
+    When you have answers to API questions not addressed in this documentation, please consider making a pull request to improve the reference. The source of this API reference is the `api` directory of this repository.
 
   version: 4.0.0
   title: Orlu API
@@ -426,9 +394,7 @@ tags:
     description: General endpoints for interacting with the server, such as configuration and logging.
   - name: brand
     description:
-      Endpoints related to custom branding and white-labeling. See [our branding
-      documentation](https://docs.mattermost.com/administration/branding.html)
-      for more information.
+      Endpoints related to custom branding and white-labeling.
   - name: OAuth
     description:
       Endpoints for configuring and interacting with Orlu as an OAuth 2.0

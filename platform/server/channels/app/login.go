@@ -259,7 +259,7 @@ func (a *App) AttachCloudSessionCookie(rctx request.CTX, w http.ResponseWriter, 
 	if strings.Contains(domain, "localhost") {
 		workspaceName = "localhost"
 	} else {
-		// ensure we have a format for a cloud workspace url i.e. example.cloud.mattermost.com
+		// ensure we have a format for a cloud workspace url i.e. example.cloud.example.com
 		if len(strings.Split(domain, ".")) != 4 {
 			return
 		}
@@ -333,7 +333,6 @@ func (a *App) AttachSessionCookies(rctx request.CTX, w http.ResponseWriter, r *h
 	http.SetCookie(w, userCookie)
 	http.SetCookie(w, csrfCookie)
 
-	// For context see: https://mattermost.atlassian.net/browse/MM-39583
 	if a.License().IsCloud() {
 		a.AttachCloudSessionCookie(rctx, w, r)
 	}

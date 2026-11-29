@@ -34,7 +34,7 @@ func TestGetClientConfig(t *testing.T) {
 					AllowCustomThemes: new(false),
 				},
 				ServiceSettings: model.ServiceSettings{
-					WebsocketURL:        new("ws://mattermost.example.com:8065"),
+					WebsocketURL:        new("ws://orlu.example.com:8065"),
 					WebsocketPort:       new(80),
 					WebsocketSecurePort: new(443),
 				},
@@ -46,7 +46,7 @@ func TestGetClientConfig(t *testing.T) {
 				"EmailNotificationContentsType":    "full",
 				"AllowCustomThemes":                "true",
 				"EnforceMultifactorAuthentication": "false",
-				"WebsocketURL":                     "ws://mattermost.example.com:8065",
+				"WebsocketURL":                     "ws://orlu.example.com:8065",
 				"WebsocketPort":                    "80",
 				"WebsocketSecurePort":              "443",
 			},
@@ -471,7 +471,7 @@ func TestGetClientConfig(t *testing.T) {
 			},
 			map[string]string{
 				"IntuneMAMEnabled": "true",
-				"IntuneScope":      "api://87654321-4321-4321-4321-210987654321/login.mattermost",
+				"IntuneScope":      "api://87654321-4321-4321-4321-210987654321/login.orlu",
 			},
 			nil,
 		},
@@ -588,7 +588,7 @@ func TestGetClientConfig(t *testing.T) {
 			},
 			map[string]string{
 				"IntuneMAMEnabled":  "true",
-				"IntuneScope":       "api://87654321-4321-4321-4321-210987654321/login.mattermost",
+				"IntuneScope":       "api://87654321-4321-4321-4321-210987654321/login.orlu",
 				"IntuneAuthService": "saml",
 			},
 			nil,
@@ -887,7 +887,7 @@ func TestGetLimitedClientConfig(t *testing.T) {
 					AllowCustomThemes: new(false),
 				},
 				ServiceSettings: model.ServiceSettings{
-					WebsocketURL:        new("ws://mattermost.example.com:8065"),
+					WebsocketURL:        new("ws://orlu.example.com:8065"),
 					WebsocketPort:       new(80),
 					WebsocketSecurePort: new(443),
 				},
@@ -897,7 +897,7 @@ func TestGetLimitedClientConfig(t *testing.T) {
 			map[string]string{
 				"DiagnosticId":                     "",
 				"EnforceMultifactorAuthentication": "false",
-				"WebsocketURL":                     "ws://mattermost.example.com:8065",
+				"WebsocketURL":                     "ws://orlu.example.com:8065",
 				"WebsocketPort":                    "80",
 				"WebsocketSecurePort":              "443",
 			},

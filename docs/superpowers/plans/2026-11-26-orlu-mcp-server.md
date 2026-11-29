@@ -6,7 +6,7 @@
 
 **Architecture:** 레포 루트 `mcp/`에 독립 Go 서비스를 둔다. HTTP 계층은 공식 Go MCP SDK가 맡는다: stateless Streamable HTTP, Bearer 검증 미들웨어, RFC 9728 메타데이터. 요청마다 그 사용자의 토큰으로 `model.Client4`를 만들어 orlu REST API를 부른다. 그래서 권한 검사는 전부 orlu 서버가 한다. orlu 코어(`platform/`)는 수정하지 않는다.
 
-**Tech Stack:** Go 1.26, `github.com/modelcontextprotocol/go-sdk` v1.8.0, `github.com/mattermost/mattermost/server/public`(레포 안 `platform/server/public`), Docker, Railway.
+**Tech Stack:** Go 1.26, `github.com/modelcontextprotocol/go-sdk` v1.8.0, `github.com/builder-shin/orlu/platform/server/public`(레포 안 `platform/server/public`), Docker, Railway.
 
 **Spec:** `docs/superpowers/specs/2026-11-26-orlu-mcp-server-design.md`
 
@@ -14,7 +14,7 @@
 
 **빌드와 의존성**
 - Go 모듈 `github.com/orlu/orlu-mcp`, `go 1.26.10`.
-- `replace github.com/mattermost/mattermost/server/public => ../platform/server/public`
+- `replace github.com/builder-shin/orlu/platform/server/public => ../platform/server/public`
 - MCP SDK는 `github.com/modelcontextprotocol/go-sdk v1.8.0`만 쓴다. 다른 MCP·OAuth 라이브러리를 추가하지 않는다.
 - Docker: 빌드는 `golang:1.26.10-bookworm`, 실행은 `debian:bookworm-slim`. 빌드 컨텍스트는 레포 루트다.
 

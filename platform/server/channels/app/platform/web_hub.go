@@ -76,8 +76,7 @@ var hubSemaphoreCount = runtime.NumCPU() * 4
 // It handles different websocket events and sending messages to individual
 // user connections.
 type Hub struct {
-	// connectionCount should be kept first.
-	// See https://github.com/mattermost/mattermost-server/pull/7281
+	// connectionCount should be kept first (64-bit atomic alignment).
 	connectionCount    int64
 	platform           *PlatformService
 	connectionIndex    int
@@ -126,7 +125,6 @@ func newWebHub(ps *PlatformService) *Hub {
 func (ps *PlatformService) hubStart(broadcastHooks map[string]BroadcastHook) {
 	// After running some tests, we found using the same number of hubs
 	// as CPUs to be the ideal in terms of performance.
-	// https://github.com/mattermost/mattermost/pull/25798#issuecomment-1889386454
 	numberOfHubs := runtime.NumCPU()
 	ps.logger.Info("Starting websocket hubs", mlog.Int("number_of_hubs", numberOfHubs))
 
@@ -164,7 +162,6 @@ func (ps *PlatformService) GetHubForUserId(userID string) *Hub {
 
 	// TODO: check if caching the userID -> hub mapping
 	// is worth the memory tradeoff.
-	// https://mattermost.atlassian.net/browse/MM-26629.
 	var hash maphash.Hash
 	hash.SetSeed(ps.hashSeed)
 	_, err := hash.WriteString(userID)

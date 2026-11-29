@@ -622,7 +622,7 @@ func TestImageProxy(t *testing.T) {
 	mockStore.On("GetDBSchemaVersion").Return(1, nil)
 
 	th.App.UpdateConfig(func(cfg *model.Config) {
-		*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+		*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 	})
 
 	th.App.ch.imageProxy = imageproxy.MakeImageProxy(th.Server.platform, th.Server.HTTPService(), th.Server.Log())
@@ -637,19 +637,19 @@ func TestImageProxy(t *testing.T) {
 			ProxyType:              model.ImageProxyTypeLocal,
 			ImageURL:               "http://mydomain.com/myimage",
 			ProxiedRemovedImageURL: "http://mydomain.com/myimage",
-			ProxiedImageURL:        "http://mymattermost.com/api/v4/image?url=http%3A%2F%2Fmydomain.com%2Fmyimage",
+			ProxiedImageURL:        "http://myorlu.example.com/api/v4/image?url=http%3A%2F%2Fmydomain.com%2Fmyimage",
 		},
 		"local_SameSite": {
 			ProxyType:              model.ImageProxyTypeLocal,
-			ImageURL:               "http://mymattermost.com/myimage",
-			ProxiedRemovedImageURL: "http://mymattermost.com/myimage",
-			ProxiedImageURL:        "http://mymattermost.com/myimage",
+			ImageURL:               "http://myorlu.example.com/myimage",
+			ProxiedRemovedImageURL: "http://myorlu.example.com/myimage",
+			ProxiedImageURL:        "http://myorlu.example.com/myimage",
 		},
 		"local_PathOnly": {
 			ProxyType:              model.ImageProxyTypeLocal,
 			ImageURL:               "/myimage",
-			ProxiedRemovedImageURL: "http://mymattermost.com/myimage",
-			ProxiedImageURL:        "http://mymattermost.com/myimage",
+			ProxiedRemovedImageURL: "http://myorlu.example.com/myimage",
+			ProxiedImageURL:        "http://myorlu.example.com/myimage",
 		},
 		"local_EmptyImageURL": {
 			ProxyType:              model.ImageProxyTypeLocal,
@@ -857,7 +857,7 @@ func TestCreatePost(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 			*cfg.ImageProxySettings.Enable = true
 			*cfg.ImageProxySettings.ImageProxyType = "local"
 		})
@@ -865,7 +865,7 @@ func TestCreatePost(t *testing.T) {
 		th.App.ch.imageProxy = imageproxy.MakeImageProxy(th.Server.platform, th.Server.HTTPService(), th.Server.Log())
 
 		imageURL := "http://mydomain.com/myimage"
-		proxiedImageURL := "http://mymattermost.com/api/v4/image?url=http%3A%2F%2Fmydomain.com%2Fmyimage"
+		proxiedImageURL := "http://myorlu.example.com/api/v4/image?url=http%3A%2F%2Fmydomain.com%2Fmyimage"
 
 		post := &model.Post{
 			ChannelId: th.BasicChannel.Id,
@@ -944,7 +944,7 @@ func TestCreatePost(t *testing.T) {
 		}
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.Context.Session().UserId = th.BasicUser.Id
@@ -1011,7 +1011,7 @@ func TestCreatePost(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.AddUserToChannel(t, th.BasicUser, th.BasicChannel)
@@ -1988,7 +1988,7 @@ func TestPatchPost(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 			*cfg.ImageProxySettings.Enable = true
 			*cfg.ImageProxySettings.ImageProxyType = "local"
 		})
@@ -1996,7 +1996,7 @@ func TestPatchPost(t *testing.T) {
 		th.App.ch.imageProxy = imageproxy.MakeImageProxy(th.Server.platform, th.Server.HTTPService(), th.Server.Log())
 
 		imageURL := "http://mydomain.com/myimage"
-		proxiedImageURL := "http://mymattermost.com/api/v4/image?url=http%3A%2F%2Fmydomain.com%2Fmyimage"
+		proxiedImageURL := "http://myorlu.example.com/api/v4/image?url=http%3A%2F%2Fmydomain.com%2Fmyimage"
 
 		post := &model.Post{
 			ChannelId: th.BasicChannel.Id,
@@ -2382,7 +2382,7 @@ func TestUpdateEphemeralPost(t *testing.T) {
 		}
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.Context.Session().UserId = th.BasicUser.Id
@@ -2419,7 +2419,7 @@ func TestUpdateEphemeralPost(t *testing.T) {
 		}
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.Context.Session().UserId = th.BasicUser.Id
@@ -2447,7 +2447,7 @@ func TestUpdatePost(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 			*cfg.ImageProxySettings.Enable = true
 			*cfg.ImageProxySettings.ImageProxyType = "local"
 		})
@@ -2455,7 +2455,7 @@ func TestUpdatePost(t *testing.T) {
 		th.App.ch.imageProxy = imageproxy.MakeImageProxy(th.Server.platform, th.Server.HTTPService(), th.Server.Log())
 
 		imageURL := "http://mydomain.com/myimage"
-		proxiedImageURL := "http://mymattermost.com/api/v4/image?url=http%3A%2F%2Fmydomain.com%2Fmyimage"
+		proxiedImageURL := "http://myorlu.example.com/api/v4/image?url=http%3A%2F%2Fmydomain.com%2Fmyimage"
 
 		post := &model.Post{
 			ChannelId: th.BasicChannel.Id,
@@ -2489,7 +2489,7 @@ func TestUpdatePost(t *testing.T) {
 		}
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.Context.Session().UserId = th.BasicUser.Id
@@ -2522,7 +2522,7 @@ func TestUpdatePost(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.ServiceSettings.SiteURL = "http://mymattermost.com"
+			*cfg.ServiceSettings.SiteURL = "http://myorlu.example.com"
 		})
 
 		th.AddUserToChannel(t, th.BasicUser, th.BasicChannel)

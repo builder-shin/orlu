@@ -479,7 +479,7 @@ func testUserAccessTokenGetExpiring(t *testing.T, rctx request.CTX, ss store.Sto
 
 	// Plugin-owned bot with an in-window token: excluded because there is no
 	// human notification recipient.
-	pluginBotUser := saveBotWithOwner(t, rctx, ss, model.NewUsername(), "com.mattermost.test")
+	pluginBotUser := saveBotWithOwner(t, rctx, ss, model.NewUsername(), "com.example.test")
 	pluginBotToken := &model.UserAccessToken{Token: model.NewId(), UserId: pluginBotUser.Id, Description: "plugin bot", ExpiresAt: now + 5*dayMillisTest}
 	_, err = ss.UserAccessToken().Save(pluginBotToken)
 	require.NoError(t, err)
@@ -549,7 +549,7 @@ func testUserAccessTokenGetExpiring(t *testing.T, rctx request.CTX, ss store.Sto
 }
 
 // saveBotWithOwner creates a bot user owned by ownerId — a real user id for a
-// user-owned bot, or a plugin id string (e.g. "com.mattermost.test") for a
+// user-owned bot, or a plugin id string (e.g. "com.example.test") for a
 // plugin-owned bot — and returns the bot's user record.
 func saveBotWithOwner(t *testing.T, rctx request.CTX, ss store.Store, username, ownerId string) *model.User {
 	t.Helper()
@@ -657,7 +657,7 @@ func testUserAccessTokenNonCompliant(t *testing.T, rctx request.CTX, ss store.St
 	require.NoError(t, err)
 
 	// Plugin-owned bot tokens remain exempt.
-	pluginBotUser := saveBotWithOwner(t, rctx, ss, "plugin_noncompliant_bot", "com.mattermost.test")
+	pluginBotUser := saveBotWithOwner(t, rctx, ss, "plugin_noncompliant_bot", "com.example.test")
 	pluginBotToken := &model.UserAccessToken{Token: model.NewId(), UserId: pluginBotUser.Id, Description: "plugin bot token"}
 	_, err = ss.UserAccessToken().Save(pluginBotToken)
 	require.NoError(t, err)

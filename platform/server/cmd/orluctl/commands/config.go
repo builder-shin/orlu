@@ -109,13 +109,13 @@ var ConfigSubpathCmd = &cobra.Command{
 	Short: "Update client asset loading to use the configured subpath",
 	Long:  "Update the hard-coded production client asset paths to take into account orlu running on a subpath. This command needs access to the orlu assets directory to be able to rewrite the paths.",
 	Example: `  # you can rewrite the assets to use a subpath
-  orluctl config subpath --assets-dir /opt/mattermost/client --path /mattermost
+  orluctl config subpath --assets-dir /opt/orlu/client --path /orlu
 
   # the subpath can have multiple steps
-  orluctl config subpath --assets-dir /opt/mattermost/client --path /my/custom/subpath
+  orluctl config subpath --assets-dir /opt/orlu/client --path /my/custom/subpath
 
   # or you can fallback to the root path passing /
-  orluctl config subpath --assets-dir /opt/mattermost/client --path /`,
+  orluctl config subpath --assets-dir /opt/orlu/client --path /`,
 	Args: cobra.NoArgs,
 	RunE: configSubpathCmdF,
 }

@@ -20,12 +20,12 @@ import (
 )
 
 func TestGetOrluLog(t *testing.T) {
-	t.Skip("Skipped due to flakiness — tracked in https://mattermost.atlassian.net/browse/MM-70639")
+	t.Skip("Skipped due to flakiness (MM-70639)")
 	mainHelper.Parallel(t)
 
 	th := Setup(t)
 
-	// disable mattermost log file setting in config so we should get an warning
+	// disable orlu log file setting in config so we should get an warning
 	th.Service.UpdateConfig(func(cfg *model.Config) {
 		*cfg.LogSettings.EnableFile = false
 	})

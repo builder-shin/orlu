@@ -22,7 +22,7 @@ var latestVersionCache = cache.NewLRU(&cache.CacheOptions{
 	Size: 1,
 })
 
-// LatestVersionURL 는 비워 둔다. orlu 는 Mattermost 릴리스 정보를 가져오지 않는다.
+// LatestVersionURL 는 비워 둔다. orlu 는 업스트림 릴리스 정보를 가져오지 않는다.
 const LatestVersionURL = ""
 
 func (s *Server) GetLogs(rctx request.CTX, page, perPage int) ([]string, *model.AppError) {

@@ -429,11 +429,6 @@ func (l *License) HasSharedChannels() bool {
 		MinimumProfessionalLicense(l)
 }
 
-// HasMHPNS reports whether the license grants access to the Mattermost hosted push notification service.
-func (l *License) HasMHPNS() bool {
-	return l != nil && l.Features != nil && l.Features.MHPNS != nil && *l.Features.MHPNS
-}
-
 // HasAddOn reports whether the license grants the named add-on. Unlike the
 // SKU-derived helpers above, this deliberately has no minimum-license fallback:
 // an add-on is bought separately from the tier.

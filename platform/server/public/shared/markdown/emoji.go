@@ -7,7 +7,7 @@ import (
 	"regexp"
 )
 
-// Based off the mobile app's emoji parsing from https://github.com/mattermost/commonmark.js
+// Based off the mobile app's emoji parsing (commonmark.js fork).
 
 var (
 	emojiRegex = regexp.MustCompile(`^:([a-z0-9_\-+]+):\B`)

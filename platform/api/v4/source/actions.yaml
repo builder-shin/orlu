@@ -5,9 +5,7 @@
       summary: Open a dialog
       description: >
         Open an interactive dialog using a trigger ID provided by a slash
-        command, or some other action payload. See
-        https://docs.mattermost.com/developer/interactive-dialogs.html for more
-        information on interactive dialogs.
+        command, or some other action payload.
 
 
         Up to 3 interactive dialogs may be open at once (minimum server version
@@ -52,8 +50,7 @@
                     elements:
                       type: array
                       description: >
-                        Input elements, see
-                        https://docs.mattermost.com/developer/interactive-dialogs.html#elements.
+                        Input elements.
                         Supported element types include `text`, `textarea`, `select`,
                         `radio`, `bool`, `checkbox_group`, `checkbox_matrix`, and
                         `action_button`.
@@ -120,9 +117,7 @@
         - integration_actions
       summary: Submit a dialog
       description: >
-        Endpoint used by the Orlu clients to submit a dialog. See
-        https://docs.mattermost.com/developer/interactive-dialogs.html for more
-        information on interactive dialogs.
+        Endpoint used by the Orlu clients to submit a dialog.
 
         __Minimum server version: 5.6__
       operationId: SubmitInteractiveDialog
@@ -213,8 +208,7 @@
       summary: Lookup dialog elements
       description: >
         Endpoint used by the Orlu clients to lookup dynamic dialog
-        elements. See https://docs.mattermost.com/developer/interactive-dialogs.html
-        for more information on interactive dialogs.
+        elements.
 
         __Minimum server version: 11.0__
       operationId: LookupInteractiveDialog
@@ -310,9 +304,7 @@
         `action_button` element inside an interactive dialog. The server
         generates a new trigger ID and forwards the button's context to the
         integration URL; the integration can then open a child (stacked) dialog
-        with that trigger ID. See
-        https://docs.mattermost.com/developer/interactive-dialogs.html for more
-        information on interactive dialogs.
+        with that trigger ID.
 
 
         This request is always processed server-side. The client caps the number

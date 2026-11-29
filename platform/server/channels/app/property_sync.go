@@ -792,7 +792,7 @@ func (s *PropertySyncer) withCaller(rctx request.CTX) request.CTX {
 // normalizeSourceValues trims, drops empty entries and removes duplicates
 // while preserving source order. Case is preserved: an identity source that
 // distinguishes "Sales" from "sales" gets two options, as it does everywhere
-// else in Mattermost.
+// else in orlu.
 func normalizeSourceValues(raw []string) []string {
 	out := make([]string, 0, len(raw))
 	seen := make(map[string]bool, len(raw))

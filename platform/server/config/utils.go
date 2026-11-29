@@ -143,11 +143,11 @@ func fixConfig(cfg *model.Config) {
 	fixWebserverMode(cfg)
 	fixEmailAddressSettings(cfg)
 	fixOutOfRangeNumericSettings(cfg)
-	fixMattermostServices(cfg)
+	fixUpstreamServices(cfg)
 }
 
-// fixMattermostServices 는 DB에 저장된 값과 무관하게 Mattermost 사 서버를 가리키는 설정을 비우고 관련 기능을 끈다.
-func fixMattermostServices(cfg *model.Config) {
+// fixUpstreamServices 는 DB에 저장된 값과 무관하게 업스트림 회사 서버를 가리키는 설정을 비우고 관련 기능을 끈다.
+func fixUpstreamServices(cfg *model.Config) {
 	*cfg.LogSettings.EnableDiagnostics = false
 	*cfg.LogSettings.EnableSentry = false
 	*cfg.ServiceSettings.EnableSecurityFixAlert = false
@@ -160,17 +160,17 @@ func fixMattermostServices(cfg *model.Config) {
 		cfg.EmailSettings.PushNotificationServer, cfg.AnnouncementSettings.NoticesURL,
 		cfg.CloudSettings.CWSURL, cfg.CloudSettings.CWSAPIURL,
 	} {
-		if u, err := url.Parse(*link); err == nil && isMattermostHost(u.Hostname()) {
+		if u, err := url.Parse(*link); err == nil && isUpstreamHost(u.Hostname()) {
 			*link = ""
 		}
 	}
 	for _, addr := range []*string{ss.SupportEmail, ss.ReportAProblemMail} {
-		if _, domain, ok := strings.Cut(*addr, "@"); ok && isMattermostHost(domain) {
+		if _, domain, ok := strings.Cut(*addr, "@"); ok && isUpstreamHost(domain) {
 			*addr = ""
 		}
 	}
 
-	// "default" 는 웹앱이 mattermost.com 으로 보내므로, 대상이 비면 숨긴다.
+	// "default" 는 웹앱이 업스트림 사이트로 보내므로, 대상이 비면 숨긴다.
 	switch *ss.ReportAProblemType {
 	case model.SupportSettingsReportAProblemTypeDefault:
 		*ss.ReportAProblemType = model.SupportSettingsReportAProblemTypeHidden
@@ -185,7 +185,7 @@ func fixMattermostServices(cfg *model.Config) {
 	}
 }
 
-func isMattermostHost(host string) bool {
+func isUpstreamHost(host string) bool {
 	host = strings.ToLower(strings.TrimSuffix(host, "."))
 	for _, domain := range []string{"mattermost.com", "mattermost.org", "mattermost.cloud"} {
 		if host == domain || strings.HasSuffix(host, "."+domain) {

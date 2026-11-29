@@ -67,14 +67,8 @@ func randomMessage(r *rand.Rand, users []string) string {
 		mention := users[r.IntN(len(users))]
 		message = "@" + mention + " " + fake.Sentence()
 	case 1:
-		switch r.IntN(2) {
-		case 0:
-			mattermostVideos := []string{"Q4MgnxbpZas", "BFo7E9-Kc_E", "LsMLR-BHsKg", "MRmGDhlMhNA", "mUOPxT7VgWc"}
-			message = "https://www.youtube.com/watch?v=" + mattermostVideos[r.IntN(len(mattermostVideos))]
-		case 1:
-			mattermostTweets := []string{"943119062334353408", "949370809528832005", "948539688171819009", "939122439115681792", "938061722027425797"}
-			message = "https://twitter.com/mattermosthq/status/" + mattermostTweets[r.IntN(len(mattermostTweets))]
-		}
+		sampleVideos := []string{"Q4MgnxbpZas", "BFo7E9-Kc_E", "LsMLR-BHsKg", "MRmGDhlMhNA", "mUOPxT7VgWc"}
+		message = "https://www.youtube.com/watch?v=" + sampleVideos[r.IntN(len(sampleVideos))]
 	case 2:
 		message = ""
 		if r.IntN(2) == 0 {
@@ -117,22 +111,22 @@ func createUser(r *rand.Rand, idx int, teamMemberships int, channelMemberships i
 	switch userType {
 	case guestUser:
 		password = fmt.Sprintf("SampleGu@st-%03d", idx)
-		email = fmt.Sprintf("guest-%d@sample.mattermost.com", idx)
+		email = fmt.Sprintf("guest-%d@sample.example.com", idx)
 		roles = "system_guest"
 		if idx == 0 {
 			username = "guest"
-			email = "guest@sample.mattermost.com"
+			email = "guest@sample.example.com"
 		}
 	case deactivatedUser:
 		password = fmt.Sprintf("SampleDe@ctivated-%d", idx)
-		email = fmt.Sprintf("deactivated-%d@sample.mattermost.com", idx)
+		email = fmt.Sprintf("deactivated-%d@sample.example.com", idx)
 	default:
 		password = fmt.Sprintf("SampleUs@r-%03d", idx)
-		email = fmt.Sprintf("user-%d@sample.mattermost.com", idx)
+		email = fmt.Sprintf("user-%d@sample.example.com", idx)
 		if idx == 0 {
 			username = "sysadmin"
 			password = "Sys@dmin-sample1"
-			email = "sysadmin@sample.mattermost.com"
+			email = "sysadmin@sample.example.com"
 		} else if idx == 1 {
 			username = "user-1"
 		}

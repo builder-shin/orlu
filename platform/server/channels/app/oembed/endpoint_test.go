@@ -52,7 +52,7 @@ func TestFindEndpointForURL(t *testing.T) {
 		},
 		{
 			Name:     "YouTube channel",
-			Input:    "https://www.youtube.com/@MattermostHQ",
+			Input:    "https://www.youtube.com/@ExampleChannel",
 			Expected: nil,
 		},
 	} {

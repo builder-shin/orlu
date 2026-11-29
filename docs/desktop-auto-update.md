@@ -15,7 +15,7 @@
 
 ### 1.1 Apple(개인 팀 `34R3YQTSH8`)
 
-`desktop/resources/mac/entitlements.mas.plist`의 `UQ8HT4Q2XM`은 원본 Mattermost 팀이다. 쓰지 않는다.
+`desktop/resources/mac/entitlements.mas.plist`의 `UQ8HT4Q2XM`은 원본 업스트림 팀이다. 쓰지 않는다.
 
 1. [Certificates](https://developer.apple.com/account/resources/certificates/list)에서 **Developer ID Application** 인증서를 만들어 이 맥 키체인에 설치한다. Xcode의 Manage Certificates는 "Account Holder만 가능"이라며 거부할 수 있으니 웹에서 만든다.
    - 키체인 접근 → 인증서 지원 → "인증 기관에서 인증서 요청"으로 CSR을 디스크에 저장해 올리고, 받은 `.cer`을 더블 클릭한다.

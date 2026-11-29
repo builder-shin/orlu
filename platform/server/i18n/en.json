@@ -5020,11 +5020,6 @@
     "description": "Sentence fragment in the Cloud welcome email that follows a 'download the apps' link; completes a sentence about downloading desktop/mobile apps."
   },
   {
-    "id": "api.templates.cloud_welcome_email.start_questions",
-    "translation": "Having questions about getting started? Email us at",
-    "description": "Footer sentence fragment in the Cloud welcome email; the support email address is appended directly after it."
-  },
-  {
     "id": "api.templates.cloud_welcome_email.subject",
     "translation": "Congratulations!",
     "description": "Subject line of the welcome email sent when a new orlu Cloud workspace is created."

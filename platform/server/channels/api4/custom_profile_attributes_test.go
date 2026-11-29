@@ -1741,13 +1741,13 @@ func TestPatchCPAValuesForBotTarget(t *testing.T) {
 	})
 
 	t.Run("plugin-owned bot with manage_bots", func(t *testing.T) {
-		bot := newBot(t, "com.mattermost.test")
+		bot := newBot(t, "com.example.test")
 		withPerms(t, model.PermissionManageBots)
 		requireDenied(t, bot.UserId)
 	})
 
 	t.Run("plugin-owned bot with manage_others_bots", func(t *testing.T) {
-		bot := newBot(t, "com.mattermost.test")
+		bot := newBot(t, "com.example.test")
 		withPerms(t, model.PermissionManageOthersBots)
 		requireWritten(t, bot.UserId, "plugin-bot")
 	})
@@ -1806,7 +1806,7 @@ func TestPatchCPAValuesForBotTarget(t *testing.T) {
 			PermissionOptions: &memberLevel,
 			Attrs: model.StringInterface{
 				model.PropertyAttrsProtected:      true,
-				model.PropertyAttrsSourcePluginID: "com.mattermost.test-plugin",
+				model.PropertyAttrsSourcePluginID: "com.example.test-plugin",
 			},
 		})
 		require.NoError(t, err)
@@ -1824,7 +1824,7 @@ func TestPatchCPAValuesForBotTarget(t *testing.T) {
 		}
 		syncedField := createField(t, model.StringInterface{model.CustomProfileAttributesPropertyAttrsLDAP: "ldap_attr"})
 		ownedField := createField(t, model.StringInterface{model.PropertyAttrsOwners: []model.PropertyOwner{{
-			ID:     "com.mattermost.scim",
+			ID:     "com.example.scim",
 			Type:   model.PropertyOwnerTypePlugin,
 			Scopes: []string{"entra"},
 		}}})
@@ -2346,7 +2346,7 @@ func TestOwnerManagedCPAFieldHumanValueWrites(t *testing.T) {
 		Type: model.PropertyFieldTypeText,
 		Attrs: model.StringInterface{
 			model.PropertyAttrsOwners: []model.PropertyOwner{
-				{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
+				{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
 			},
 		},
 	}
@@ -2411,7 +2411,7 @@ func TestSysadminManagesCPAFieldOwners(t *testing.T) {
 			Type: model.PropertyFieldTypeText,
 			Attrs: model.StringInterface{
 				model.PropertyAttrsOwners: []model.PropertyOwner{
-					{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
+					{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
 				},
 			},
 		}
@@ -2423,7 +2423,7 @@ func TestSysadminManagesCPAFieldOwners(t *testing.T) {
 
 		owners := model.GetPropertyFieldOwners(created)
 		require.Len(t, owners, 1)
-		assert.Equal(t, "com.mattermost.scim", owners[0].ID)
+		assert.Equal(t, "com.example.scim", owners[0].ID)
 		assert.Equal(t, model.PropertyOwnerTypePlugin, owners[0].Type)
 		assert.Equal(t, []string{"entra"}, owners[0].Scopes)
 	})
@@ -2434,7 +2434,7 @@ func TestSysadminManagesCPAFieldOwners(t *testing.T) {
 			Type: model.PropertyFieldTypeText,
 			Attrs: model.StringInterface{
 				model.PropertyAttrsOwners: []model.PropertyOwner{
-					{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
+					{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
 				},
 			},
 		}
@@ -2457,7 +2457,7 @@ func TestSysadminManagesCPAFieldOwners(t *testing.T) {
 		patched, resp, err := th.SystemAdminClient.PatchCPAField(context.Background(), created.ID, &model.PropertyFieldPatch{
 			Attrs: &model.StringInterface{
 				model.PropertyAttrsOwners: []model.PropertyOwner{
-					{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
+					{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
 				},
 			},
 		})
@@ -2471,7 +2471,7 @@ func TestSysadminManagesCPAFieldOwners(t *testing.T) {
 		patched, resp, err = th.SystemAdminClient.PatchCPAField(context.Background(), created.ID, &model.PropertyFieldPatch{
 			Attrs: &model.StringInterface{
 				model.PropertyAttrsOwners: []model.PropertyOwner{
-					{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra", "okta"}},
+					{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra", "okta"}},
 				},
 			},
 		})
@@ -2504,7 +2504,7 @@ func TestSysadminManagesCPAFieldOwners(t *testing.T) {
 		_, resp, err = th.Client.PatchCPAField(context.Background(), created.ID, &model.PropertyFieldPatch{
 			Attrs: &model.StringInterface{
 				model.PropertyAttrsOwners: []model.PropertyOwner{
-					{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
+					{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
 				},
 			},
 		})

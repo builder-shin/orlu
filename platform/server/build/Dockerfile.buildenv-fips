@@ -1,4 +1,6 @@
-FROM cgr.dev/mattermost.com/go-msft-fips:1.26.10.1-dev@sha256:3d2491247a015497d76db9bd651f3089068090f169288747ec62921e1cd7f9a8
+# Pass a FIPS-capable Go dev image with --build-arg (no default).
+ARG BUILD_IMAGE
+FROM ${BUILD_IMAGE}
 ARG NODE_VERSION=24.11.1
 
 RUN apk add curl ca-certificates mailcap unrtf wv poppler-utils tzdata gpg xmlsec
@@ -10,7 +12,7 @@ RUN bash -c "source /root/.nvm/nvm.sh && nvm install $NODE_VERSION && nvm use $N
 # Make node and npm globally available
 ENV PATH="/root/.nvm/versions/node/v$NODE_VERSION/bin:$PATH"
 
-RUN git config --global --add safe.directory /mattermost
+RUN git config --global --add safe.directory /orlu
 
 # Remove any existing entrypoint, and use bash as the default command
 ENTRYPOINT []

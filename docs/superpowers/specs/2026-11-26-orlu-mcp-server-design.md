@@ -63,7 +63,7 @@
   - Streamable HTTP 서버를 제공한다.
   - `auth.RequireBearerToken(verifier, opts)`: Bearer 검증 미들웨어. 실패하면 401과 `WWW-Authenticate`의 `resource_metadata`를 돌려준다.
   - `auth.ProtectedResourceMetadataHandler`: RFC 9728 메타데이터를 내보낸다.
-- 참고 코드: Agents 플러그인의 `mcpserver`(Apache 2.0)에 Mattermost용 도구와 OAuth 메타데이터 구현이 있다. 다만 `tools`가 Enterprise·임베딩에 묶인 `search` 패키지를 끌고 온다. 그래서 코드를 통째로 가져오지 않고 설계 참고로만 쓴다.
+- 참고 코드: Agents 플러그인의 `mcpserver`(Apache 2.0)에 orlu용 도구와 OAuth 메타데이터 구현이 있다. 다만 `tools`가 Enterprise·임베딩에 묶인 `search` 패키지를 끌고 온다. 그래서 코드를 통째로 가져오지 않고 설계 참고로만 쓴다.
 
 ## 4. 도구
 
@@ -113,7 +113,7 @@
 
 **구조**
 - 소스: 레포 루트 `mcp/`. Go 모듈은 `github.com/orlu/orlu-mcp`로 push-proxy 이름 규칙을 따른다.
-- `model.Client4`: `replace github.com/mattermost/mattermost/server/public => ../platform/server/public`으로 레포 안의 것을 써서 서버 API와 맞춘다.
+- `model.Client4`: `replace github.com/builder-shin/orlu/platform/server/public => ../platform/server/public`으로 레포 안의 것을 써서 서버 API와 맞춘다.
 - 빌드: `deploy/mcp/Dockerfile`. 빌드 컨텍스트는 레포 루트, `golang:1.26.10-bookworm`에서 빌드하고 `debian:bookworm-slim`에서 실행한다. push-proxy와 같은 방식이다.
 
 **HTTP 엔드포인트**

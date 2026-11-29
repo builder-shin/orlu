@@ -2650,8 +2650,8 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 			TargetType: "system",
 			ObjectType: "user",
 			Attrs: newOwnerFieldAttrs([]model.PropertyOwner{
-				{ID: "  com.mattermost.scim ", Type: model.PropertyOwnerTypePlugin, Scopes: []string{" entra ", "entra", ""}},
-				{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"okta"}},
+				{ID: "  com.example.scim ", Type: model.PropertyOwnerTypePlugin, Scopes: []string{" entra ", "entra", ""}},
+				{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"okta"}},
 			}),
 		}
 		created, createErr := th.service.CreatePropertyField(th.Context, field)
@@ -2659,7 +2659,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 
 		owners := model.GetPropertyFieldOwners(created)
 		require.Len(t, owners, 1)
-		assert.Equal(t, "com.mattermost.scim", owners[0].ID)
+		assert.Equal(t, "com.example.scim", owners[0].ID)
 		assert.Equal(t, model.PropertyOwnerTypePlugin, owners[0].Type)
 		assert.ElementsMatch(t, []string{"entra", "okta"}, owners[0].Scopes)
 	})
@@ -2672,7 +2672,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 			TargetType: "system",
 			ObjectType: "user",
 			Attrs: newOwnerFieldAttrs([]model.PropertyOwner{
-				{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"Entra"}},
+				{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"Entra"}},
 			}),
 		}
 		created, createErr := th.service.CreatePropertyField(th.Context, field)
@@ -2691,7 +2691,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 			TargetType: "system",
 			ObjectType: "user",
 			Attrs: newOwnerFieldAttrs([]model.PropertyOwner{
-				{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"Entra", "entra", "Entra"}},
+				{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"Entra", "entra", "Entra"}},
 			}),
 		}
 		created, createErr := th.service.CreatePropertyField(th.Context, field)
@@ -2710,7 +2710,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 			TargetType: "system",
 			ObjectType: "user",
 			Attrs: newOwnerFieldAttrs([]model.PropertyOwner{
-				{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"a b"}},
+				{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"a b"}},
 			}),
 		}
 		_, createErr := th.service.CreatePropertyField(th.Context, field)
@@ -2760,7 +2760,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 			Attrs: model.StringInterface{
 				model.PropertyFieldAttrManaged: "admin",
 				model.PropertyAttrsOwners: []model.PropertyOwner{
-					{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
+					{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
 				},
 			},
 		}
@@ -2769,7 +2769,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 		assert.Equal(t, "admin", created.Attrs[model.PropertyFieldAttrManaged])
 		owners := model.GetPropertyFieldOwners(created)
 		require.Len(t, owners, 1)
-		assert.Equal(t, "com.mattermost.scim", owners[0].ID)
+		assert.Equal(t, "com.example.scim", owners[0].ID)
 		assert.Equal(t, []string{"entra"}, owners[0].Scopes)
 		require.NotNil(t, created.PermissionValues)
 		assert.Equal(t, model.PermissionLevelSysadmin, *created.PermissionValues)
@@ -2785,7 +2785,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 			Attrs: model.StringInterface{
 				model.CustomProfileAttributesPropertyAttrsSAML: "department",
 				model.PropertyAttrsOwners: []model.PropertyOwner{
-					{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra", "okta"}},
+					{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra", "okta"}},
 				},
 			},
 		}
@@ -2806,7 +2806,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 			TargetType: "system",
 			ObjectType: "user",
 			Attrs: newOwnerFieldAttrs([]model.PropertyOwner{
-				{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
+				{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
 			}),
 		}
 		created, createErr := th.service.CreatePropertyField(th.Context, field)
@@ -2832,7 +2832,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 	t.Run("rejects too many owners", func(t *testing.T) {
 		owners := make([]model.PropertyOwner, 0, model.PropertyOwnersMaxPerField+1)
 		for i := 0; i <= model.PropertyOwnersMaxPerField; i++ {
-			owners = append(owners, model.PropertyOwner{ID: fmt.Sprintf("com.mattermost.owner%d", i), Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}})
+			owners = append(owners, model.PropertyOwner{ID: fmt.Sprintf("com.example.owner%d", i), Type: model.PropertyOwnerTypePlugin, Scopes: []string{"entra"}})
 		}
 		field := &model.PropertyField{
 			GroupID:    group.ID,
@@ -2859,7 +2859,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 			TargetType: "system",
 			ObjectType: "user",
 			Attrs: newOwnerFieldAttrs([]model.PropertyOwner{
-				{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: scopes},
+				{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: scopes},
 			}),
 		}
 		_, createErr := th.service.CreatePropertyField(th.Context, field)
@@ -2875,7 +2875,7 @@ func TestAccessControlAttributeValidationHook_Owners(t *testing.T) {
 			TargetType: "system",
 			ObjectType: "user",
 			Attrs: newOwnerFieldAttrs([]model.PropertyOwner{
-				{ID: "com.mattermost.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{strings.Repeat("a", model.PropertyOwnerScopeMaxRunes+1)}},
+				{ID: "com.example.scim", Type: model.PropertyOwnerTypePlugin, Scopes: []string{strings.Repeat("a", model.PropertyOwnerScopeMaxRunes+1)}},
 			}),
 		}
 		_, createErr := th.service.CreatePropertyField(th.Context, field)

@@ -1,5 +1,5 @@
 // sharedchannel-test is an integration test tool that validates shared channel
-// synchronization between two real Mattermost server instances.
+// synchronization between two real orlu server instances.
 //
 // It can either manage the server lifecycle itself (build, start, stop) or
 // connect to already-running instances.

@@ -1,3 +1,3 @@
-# Mattermost Changelog
+# Changelog
 
-Please see [Mattermost Changelog](http://docs.mattermost.com/administration/changelog.html) in product documentation.
+변경 내역은 저장소 커밋 기록을 따른다.

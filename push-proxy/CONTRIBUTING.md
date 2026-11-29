@@ -1,1 +1,1 @@
-Please see: https://github.com/mattermost/mattermost-server/blob/master/CONTRIBUTING.md
+Pull requests are welcome. Describe what changed and why.

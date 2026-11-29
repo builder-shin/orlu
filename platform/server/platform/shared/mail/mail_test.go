@@ -308,8 +308,8 @@ func TestSendMailUsingConfigAdvanced(t *testing.T) {
 	md := mailData{
 		mimeTo:        "test@example.com",
 		smtpTo:        "test2@example.com",
-		from:          mail.Address{Name: "Nobody", Address: "nobody@mattermost.com"},
-		replyTo:       mail.Address{Name: "ReplyTo", Address: "reply_to@mattermost.com"},
+		from:          mail.Address{Name: "Nobody", Address: "nobody@example.net"},
+		replyTo:       mail.Address{Name: "ReplyTo", Address: "reply_to@example.net"},
 		subject:       "Testing this email",
 		htmlBody:      "This is a test from autobot",
 		embeddedFiles: embeddedFiles,
@@ -553,10 +553,10 @@ func TestSendMail(t *testing.T) {
 
 		"adds message-id header": {
 			mail.Address{},
-			"<abc123@mattermost.com>",
+			"<abc123@example.net>",
 			"",
 			"",
-			"\r\nMessage-ID: <abc123@mattermost.com>\r\n",
+			"\r\nMessage-ID: <abc123@example.net>\r\n",
 			"",
 		},
 		"always adds message-id header": {
@@ -570,9 +570,9 @@ func TestSendMail(t *testing.T) {
 		"adds in-reply-to header": {
 			mail.Address{},
 			"",
-			"<defg456@mattermost.com>",
+			"<defg456@example.net>",
 			"",
-			"\r\nIn-Reply-To: <defg456@mattermost.com>\r\n",
+			"\r\nIn-Reply-To: <defg456@example.net>\r\n",
 			"",
 		},
 		"doesn't add in-reply-to header": {
@@ -587,8 +587,8 @@ func TestSendMail(t *testing.T) {
 			mail.Address{},
 			"",
 			"",
-			"<ghi789@mattermost.com>",
-			"\r\nReferences: <ghi789@mattermost.com>\r\n",
+			"<ghi789@example.net>",
+			"\r\nReferences: <ghi789@example.net>\r\n",
 			"",
 		},
 		"doesn't add references header": {
@@ -606,12 +606,12 @@ func TestSendMail(t *testing.T) {
 			mimeTo:    "test@example.com",
 			smtpTo:    "test@example.com",
 			from:      mail.Address{Address: "from@example.com"},
-			messageID: "<abc123@mattermost.com>",
+			messageID: "<abc123@example.net>",
 		}
 		err = sendMail(mocm, m, time.Now(), getConfig())
 		require.NoError(t, err)
 		assert.Equal(t, 1, strings.Count(string(mocm.data), "Message-ID:"), "expected exactly one Message-ID header, got:\n%s", string(mocm.data))
-		assert.Contains(t, string(mocm.data), "\r\nMessage-ID: <abc123@mattermost.com>\r\n")
+		assert.Contains(t, string(mocm.data), "\r\nMessage-ID: <abc123@example.net>\r\n")
 		mocm.data = []byte{}
 	})
 

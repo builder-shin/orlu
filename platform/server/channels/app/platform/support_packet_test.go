@@ -584,10 +584,10 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 			cfg.SamlSettings.Enable = model.NewPointer(true)
 			cfg.SamlSettings.Verify = model.NewPointer(false)
 			cfg.SamlSettings.Encrypt = model.NewPointer(false)
-			cfg.SamlSettings.IdpURL = model.NewPointer("http://localhost:8484/realms/mattermost/protocol/saml")
+			cfg.SamlSettings.IdpURL = model.NewPointer("http://localhost:8484/realms/orlu/protocol/saml")
 			cfg.SamlSettings.IdpMetadataURL = model.NewPointer("http://localhost:8484/metadata")
-			cfg.SamlSettings.IdpDescriptorURL = model.NewPointer("http://localhost:8484/realms/mattermost")
-			cfg.SamlSettings.ServiceProviderIdentifier = model.NewPointer("mattermost")
+			cfg.SamlSettings.IdpDescriptorURL = model.NewPointer("http://localhost:8484/realms/orlu")
+			cfg.SamlSettings.ServiceProviderIdentifier = model.NewPointer("orlu")
 			cfg.SamlSettings.IdpCertificateFile = model.NewPointer("saml-idp.crt")
 			cfg.SamlSettings.EmailAttribute = model.NewPointer("email")
 			cfg.SamlSettings.UsernameAttribute = model.NewPointer("username")
@@ -615,9 +615,9 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 			cfg.SamlSettings.Enable = model.NewPointer(true)
 			cfg.SamlSettings.Verify = model.NewPointer(false)
 			cfg.SamlSettings.Encrypt = model.NewPointer(false)
-			cfg.SamlSettings.IdpURL = model.NewPointer("http://localhost:8484/realms/mattermost/protocol/saml")
-			cfg.SamlSettings.IdpDescriptorURL = model.NewPointer("http://localhost:8484/realms/mattermost")
-			cfg.SamlSettings.ServiceProviderIdentifier = model.NewPointer("mattermost")
+			cfg.SamlSettings.IdpURL = model.NewPointer("http://localhost:8484/realms/orlu/protocol/saml")
+			cfg.SamlSettings.IdpDescriptorURL = model.NewPointer("http://localhost:8484/realms/orlu")
+			cfg.SamlSettings.ServiceProviderIdentifier = model.NewPointer("orlu")
 			cfg.SamlSettings.IdpCertificateFile = model.NewPointer("saml-idp.crt")
 			cfg.SamlSettings.EmailAttribute = model.NewPointer("email")
 			cfg.SamlSettings.UsernameAttribute = model.NewPointer("username")
@@ -645,10 +645,10 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 			cfg.SamlSettings.Enable = model.NewPointer(true)
 			cfg.SamlSettings.Verify = model.NewPointer(false)
 			cfg.SamlSettings.Encrypt = model.NewPointer(false)
-			cfg.SamlSettings.IdpURL = model.NewPointer("http://localhost:8484/realms/mattermost/protocol/saml")
+			cfg.SamlSettings.IdpURL = model.NewPointer("http://localhost:8484/realms/orlu/protocol/saml")
 			cfg.SamlSettings.IdpMetadataURL = model.NewPointer("http://localhost:8484/metadata")
-			cfg.SamlSettings.IdpDescriptorURL = model.NewPointer("http://localhost:8484/realms/mattermost")
-			cfg.SamlSettings.ServiceProviderIdentifier = model.NewPointer("mattermost")
+			cfg.SamlSettings.IdpDescriptorURL = model.NewPointer("http://localhost:8484/realms/orlu")
+			cfg.SamlSettings.ServiceProviderIdentifier = model.NewPointer("orlu")
 			cfg.SamlSettings.IdpCertificateFile = model.NewPointer("saml-idp.crt")
 			cfg.SamlSettings.EmailAttribute = model.NewPointer("email")
 			cfg.SamlSettings.UsernameAttribute = model.NewPointer("username")
@@ -677,10 +677,10 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 			cfg.SamlSettings.Enable = model.NewPointer(true)
 			cfg.SamlSettings.Verify = model.NewPointer(false)
 			cfg.SamlSettings.Encrypt = model.NewPointer(false)
-			cfg.SamlSettings.IdpURL = model.NewPointer("http://localhost:8484/realms/mattermost/protocol/saml")
+			cfg.SamlSettings.IdpURL = model.NewPointer("http://localhost:8484/realms/orlu/protocol/saml")
 			cfg.SamlSettings.IdpMetadataURL = model.NewPointer("http://localhost:8484/metadata")
-			cfg.SamlSettings.IdpDescriptorURL = model.NewPointer("http://localhost:8484/realms/mattermost")
-			cfg.SamlSettings.ServiceProviderIdentifier = model.NewPointer("mattermost")
+			cfg.SamlSettings.IdpDescriptorURL = model.NewPointer("http://localhost:8484/realms/orlu")
+			cfg.SamlSettings.ServiceProviderIdentifier = model.NewPointer("orlu")
 			cfg.SamlSettings.IdpCertificateFile = model.NewPointer("saml-idp.crt")
 			cfg.SamlSettings.EmailAttribute = model.NewPointer("email")
 			cfg.SamlSettings.UsernameAttribute = model.NewPointer("username")
@@ -697,9 +697,9 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 			cfg.SamlSettings.Enable = new(true)
 			cfg.SamlSettings.Verify = new(false)
 			cfg.SamlSettings.Encrypt = new(false)
-			cfg.SamlSettings.IdpURL = new("http://localhost:8484/realms/mattermost/protocol/saml")
-			cfg.SamlSettings.IdpDescriptorURL = new("http://localhost:8484/realms/mattermost")
-			cfg.SamlSettings.ServiceProviderIdentifier = new("mattermost")
+			cfg.SamlSettings.IdpURL = new("http://localhost:8484/realms/orlu/protocol/saml")
+			cfg.SamlSettings.IdpDescriptorURL = new("http://localhost:8484/realms/orlu")
+			cfg.SamlSettings.ServiceProviderIdentifier = new("orlu")
 			cfg.SamlSettings.IdpCertificateFile = new("saml-idp.crt")
 			cfg.SamlSettings.EmailAttribute = new("email")
 			cfg.SamlSettings.UsernameAttribute = new("username")
@@ -717,7 +717,7 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 			cfg.SamlSettings.Encrypt = new(false)
 			cfg.SamlSettings.IdpURL = new("https://adfs.company.com/adfs/ls")
 			cfg.SamlSettings.IdpDescriptorURL = new("https://adfs.company.com/adfs/services/trust")
-			cfg.SamlSettings.ServiceProviderIdentifier = new("mattermost")
+			cfg.SamlSettings.ServiceProviderIdentifier = new("orlu")
 			cfg.SamlSettings.IdpCertificateFile = new("saml-idp.crt")
 			cfg.SamlSettings.EmailAttribute = new("email")
 			cfg.SamlSettings.UsernameAttribute = new("username")
@@ -735,7 +735,7 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 			cfg.SamlSettings.Encrypt = new(false)
 			cfg.SamlSettings.IdpURL = new("https://custom-saml.example.com/sso/login")
 			cfg.SamlSettings.IdpDescriptorURL = new("https://custom-saml.example.com/sso")
-			cfg.SamlSettings.ServiceProviderIdentifier = new("mattermost")
+			cfg.SamlSettings.ServiceProviderIdentifier = new("orlu")
 			cfg.SamlSettings.IdpCertificateFile = new("saml-idp.crt")
 			cfg.SamlSettings.EmailAttribute = new("email")
 			cfg.SamlSettings.UsernameAttribute = new("username")
@@ -851,7 +851,7 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 		t.Cleanup(func() {
 			th.Service.UpdateConfig(func(cfg *model.Config) {
 				cfg.EmailSettings.SendPushNotifications = new(true)
-				cfg.EmailSettings.PushNotificationServer = model.NewPointer("https://push-test.mattermost.com")
+				cfg.EmailSettings.PushNotificationServer = model.NewPointer("https://push-test.example.net")
 			})
 		})
 
@@ -869,7 +869,7 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
 		t.Cleanup(func() {
 			th.Service.UpdateConfig(func(cfg *model.Config) {
 				cfg.EmailSettings.SendPushNotifications = new(true)
-				cfg.EmailSettings.PushNotificationServer = model.NewPointer("https://push-test.mattermost.com")
+				cfg.EmailSettings.PushNotificationServer = model.NewPointer("https://push-test.example.net")
 			})
 		})
 
@@ -1439,7 +1439,7 @@ func TestDetectSAMLProviderType(t *testing.T) {
 	}{
 		{
 			name:             "Keycloak provider",
-			idpDescriptorURL: "http://localhost:8484/realms/mattermost",
+			idpDescriptorURL: "http://localhost:8484/realms/orlu",
 			expectedProvider: "Keycloak",
 		},
 		{
@@ -1464,12 +1464,12 @@ func TestDetectSAMLProviderType(t *testing.T) {
 		},
 		{
 			name:             "Okta provider",
-			idpDescriptorURL: "https://company.okta.com/app/mattermost/saml",
+			idpDescriptorURL: "https://company.okta.com/app/orlu/saml",
 			expectedProvider: "Okta",
 		},
 		{
 			name:             "Okta preview provider",
-			idpDescriptorURL: "https://company.oktapreview.com/app/mattermost/saml",
+			idpDescriptorURL: "https://company.oktapreview.com/app/orlu/saml",
 			expectedProvider: "Okta",
 		},
 		{
@@ -1519,7 +1519,7 @@ func TestDetectSAMLProviderType(t *testing.T) {
 		},
 		{
 			name:             "Case insensitive - Okta",
-			idpDescriptorURL: "https://COMPANY.OKTA.COM/app/mattermost/saml",
+			idpDescriptorURL: "https://COMPANY.OKTA.COM/app/orlu/saml",
 			expectedProvider: "Okta",
 		},
 		{

@@ -1621,7 +1621,7 @@ func TestAccessControlPolicyRuleMetadataValidation(t *testing.T) {
 
 // testPluginPolicyType is a well-formed plugin-owned policy type: the owning
 // plugin ID, a colon, then the plugin's own resource-type name.
-const testPluginPolicyType = "mattermost-ai:agent"
+const testPluginPolicyType = "orlu-ai:agent"
 
 // TestCreateBurnOnReadPostAction covers how create_burn_on_read_post validates.
 // It is a permission action, so a v0.4 channel policy needs a channel role and a

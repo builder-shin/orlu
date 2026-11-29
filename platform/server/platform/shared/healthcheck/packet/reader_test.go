@@ -498,10 +498,10 @@ func TestSplitNodeFiles(t *testing.T) {
 		"app-1/advancedLogs/audit.log",
 		"app-2/diagnostics.yaml",
 		"app-2/sanitized_config.json",
-		"com.mattermost.calls/diagnostics.yaml",
+		"com.example.calls/diagnostics.yaml",
 	})
 
-	assert.ElementsMatch(t, []string{"metadata.yaml", "stats.yaml", "com.mattermost.calls/diagnostics.yaml"}, root)
+	assert.ElementsMatch(t, []string{"metadata.yaml", "stats.yaml", "com.example.calls/diagnostics.yaml"}, root)
 	assert.Equal(t, map[string][]string{
 		"app-1": {"diagnostics.yaml", "sanitized_config.json", "advancedLogs/audit.log"},
 		"app-2": {"diagnostics.yaml", "sanitized_config.json"},

@@ -8,15 +8,15 @@ body:
     label: Before you file a bug report
     description: Please ensure you can confirm the following
     options:
-      - label: I have checked the [issue tracker](https://github.com/mattermost/mattermost/issues) and have not found an issue that matches the one I'm filing.
+      - label: I have checked the issue tracker and have not found an issue that matches the one I'm filing.
         required: true
-      - label: "This issue is not a troubleshooting question. Troubleshooting questions go here: https://forum.mattermost.com/c/trouble-shoot/16."
+      - label: "This issue is not a troubleshooting question."
         required: true
       - label: "This issue is not a feature request. You can request features and make product suggestions here: https://orlu.uservoice.com/forums/306457-general/."
         required: true
-      - label: This issue reproduces on one of the [currently supported server versions](https://docs.mattermost.com/about/mattermost-server-releases.html#latest-releases).
+      - label: This issue reproduces on a currently supported server version.
         required: true
-      - label: I have read the [contribution guidelines](https://github.com/mattermost/mattermost/blob/master/CONTRIBUTING.md) and the [Orlu Handbook Contribution Guidelines](https://handbook.mattermost.com/contributors/contributors/guidelines/contribution-guidelines).
+      - label: I have read the contribution guidelines (CONTRIBUTING.md).
         required: true
 - type: input
   attributes:

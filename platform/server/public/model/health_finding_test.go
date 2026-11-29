@@ -14,7 +14,7 @@ func TestHealthFindingRender(t *testing.T) {
 	text := RuleText{
 		TitleID:       "health.rule.title",
 		RemediationID: "health.rule.remediation",
-		DocsURL:       "https://mattermost.com/pl/health-doc",
+		DocsURL:       "https://example.net/pl/health-doc",
 		ConsolePath:   "/admin_console/environment/web_server",
 	}
 
@@ -41,14 +41,14 @@ func TestHealthFindingRender(t *testing.T) {
 		assert.Equal(t, "health.rule.title:node-1", rendered.Title)
 		assert.Equal(t, "health.rule.remediation:node-1", rendered.Remediation)
 		assert.Equal(t, "health.rule.message:node-1", rendered.Message)
-		assert.Equal(t, "https://mattermost.com/pl/health-doc", rendered.DocsURL)
+		assert.Equal(t, "https://example.net/pl/health-doc", rendered.DocsURL)
 		assert.Equal(t, "/admin_console/environment/web_server", rendered.ConsolePath)
 	})
 
 	t.Run("links are copied untranslated even without a translate func", func(t *testing.T) {
 		rendered := (&HealthFinding{}).Render(nil, text)
 
-		assert.Equal(t, "https://mattermost.com/pl/health-doc", rendered.DocsURL)
+		assert.Equal(t, "https://example.net/pl/health-doc", rendered.DocsURL)
 		assert.Equal(t, "/admin_console/environment/web_server", rendered.ConsolePath)
 	})
 

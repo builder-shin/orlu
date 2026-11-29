@@ -294,7 +294,7 @@ func TestCheckLdapUserPasswordAndAllCriteria(t *testing.T) {
 
 	// create an ldap user by calling createUser
 	ldapUser := &model.User{
-		Email:         "ldapuser@mattermost-customer.com",
+		Email:         "ldapuser@example-customer.com",
 		Username:      "ldapuser",
 		AuthService:   model.UserAuthServiceLdap,
 		AuthData:      &authData,
@@ -385,7 +385,7 @@ func TestCheckLdapUserPasswordAndAllCriteria(t *testing.T) {
 		t.Helper()
 		userAuthData := model.NewRandomString(32)
 		created, appErr := th.App.CreateUser(th.Context, &model.User{
-			Email:         emailLocal + "@mattermost-customer.com",
+			Email:         emailLocal + "@example-customer.com",
 			Username:      emailLocal,
 			AuthService:   model.UserAuthServiceLdap,
 			AuthData:      &userAuthData,
@@ -408,7 +408,7 @@ func TestCheckLdapUserPasswordAndAllCriteria(t *testing.T) {
 		// password; we pre-create it here so GetUserByAuth can resolve it.
 		firstAuthData := model.NewRandomString(32)
 		preCreated, appErr := th.App.CreateUser(th.Context, &model.User{
-			Email:         "ldapuser-first-bad-pwd@mattermost-customer.com",
+			Email:         "ldapuser-first-bad-pwd@example-customer.com",
 			Username:      "ldapuser-first-bad-pwd",
 			AuthService:   model.UserAuthServiceLdap,
 			AuthData:      &firstAuthData,
@@ -506,7 +506,7 @@ func TestCheckLdapUserPasswordAndAllCriteria(t *testing.T) {
 		// at maxFailedLoginAttempts regardless of contention.
 		concurrentAuthData := model.NewRandomString(32)
 		preCreated, appErr := th.App.CreateUser(th.Context, &model.User{
-			Email:         "ldapuser-first-bad-pwd-conc@mattermost-customer.com",
+			Email:         "ldapuser-first-bad-pwd-conc@example-customer.com",
 			Username:      "ldapuser-first-bad-pwd-conc",
 			AuthService:   model.UserAuthServiceLdap,
 			AuthData:      &concurrentAuthData,
@@ -557,7 +557,7 @@ func TestCheckLdapUserPasswordConcurrency(t *testing.T) {
 
 	// create an ldap user by calling createUser
 	ldapUser := &model.User{
-		Email:         "ldapuser@mattermost-customer.com",
+		Email:         "ldapuser@example-customer.com",
 		Username:      "ldapuser",
 		AuthService:   model.UserAuthServiceLdap,
 		AuthData:      &authData,

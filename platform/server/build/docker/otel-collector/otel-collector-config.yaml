@@ -1,5 +1,5 @@
 receivers:
-  filelog/mattermost:
+  filelog/orlu:
     include:
       - /logs/*.log
     start_at: beginning
@@ -37,16 +37,16 @@ receivers:
         enabled: true
 
 processors:
-  resource/mattermost:
+  resource/orlu:
     attributes:
       - key: service.name
-        value: mattermost
+        value: orlu
         action: upsert
       - key: job
-        value: mattermost
+        value: orlu
         action: upsert
       - key: app
-        value: mattermost
+        value: orlu
         action: upsert
 
   resource/docker:
@@ -70,9 +70,9 @@ extensions:
 service:
   extensions: [health_check]
   pipelines:
-    logs/mattermost:
-      receivers: [filelog/mattermost]
-      processors: [resource/mattermost]
+    logs/orlu:
+      receivers: [filelog/orlu]
+      processors: [resource/orlu]
       exporters: [otlp_http/loki]
     logs/docker:
       receivers: [filelog/docker]

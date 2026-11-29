@@ -85,7 +85,7 @@ Session.vim
 *.code-workspace
 
 # Gogland project files
-mattermost-server.iml
+orlu-server.iml
 
 # Build files
 *bundle.js

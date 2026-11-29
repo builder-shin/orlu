@@ -45,7 +45,7 @@ type S3FileBackend struct {
 	skipVerify     bool
 	timeout        time.Duration
 	presignExpires time.Duration
-	isCloud        bool // field to indicate whether this is running under Mattermost cloud or not.
+	isCloud        bool // field to indicate whether this is running under a cloud deployment or not.
 	uploadPartSize int64
 	storageClass   string
 }
@@ -78,7 +78,7 @@ func getContentType(ext string) string {
 	return mimeType
 }
 
-// NewS3FileBackend returns an instance of an S3FileBackend and determine if we are in Mattermost cloud or not.
+// NewS3FileBackend returns an instance of an S3FileBackend and determine if we are in a cloud deployment or not.
 func NewS3FileBackend(settings FileBackendSettings) (*S3FileBackend, error) {
 	return newS3FileBackend(settings, os.Getenv("ORLU_CLOUD_FILESTORE_BIFROST") != "")
 }

@@ -72,7 +72,7 @@ func TestGetConfigWithAccessTag(t *testing.T) {
 
 	// set some values so that we know they're not blank
 	mockVaryByHeader := model.NewId()
-	mockSupportEmail := model.NewId() + "@mattermost.com"
+	mockSupportEmail := model.NewId() + "@example.net"
 	th.App.UpdateConfig(func(cfg *model.Config) {
 		cfg.RateLimitSettings.VaryByHeader = mockVaryByHeader
 		cfg.SupportSettings.SupportEmail = &mockSupportEmail
@@ -505,7 +505,7 @@ func TestGetEnvironmentConfig(t *testing.T) {
 	// These MUST be t.Setenv (not UpdateConfig) because GetEnvironmentConfig
 	// returns only config values sourced from environment variables.
 	// t.Setenv prevents t.Parallel — intentionally serial.
-	t.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://example.mattermost.com")
+	t.Setenv("ORLU_SERVICESETTINGS_SITEURL", "http://orlu.example.com")
 	t.Setenv("ORLU_SERVICESETTINGS_ENABLECUSTOMEMOJI", "true")
 
 	th := Setup(t)

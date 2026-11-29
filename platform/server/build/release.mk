@@ -15,9 +15,9 @@ else
 endif
 ifeq ($(FIPS_ENABLED),true)
 	@echo Verifying Build Linux amd64 for FIPS
-	$(GO) version -m $(GOBIN)/$(ORLU_BIN_NAME) | grep -q "GOEXPERIMENT=systemcrypto" || (echo "ERROR: FIPS mattermost binary missing GOEXPERIMENT=systemcrypto" && exit 1)
-	$(GO) version -m $(GOBIN)/$(ORLU_BIN_NAME) | grep "\-tags" | grep -q "requirefips" || (echo "ERROR: FIPS mattermost binary missing -tags=requirefips" && exit 1)
-	$(GO) tool nm $(GOBIN)/$(ORLU_BIN_NAME) | grep -qE "func_go_openssl_OpenSSL_version|_mkcgo_OpenSSL_version" || (echo "ERROR: FIPS mattermost binary missing OpenSSL integration" && exit 1)
+	$(GO) version -m $(GOBIN)/$(ORLU_BIN_NAME) | grep -q "GOEXPERIMENT=systemcrypto" || (echo "ERROR: FIPS orlu binary missing GOEXPERIMENT=systemcrypto" && exit 1)
+	$(GO) version -m $(GOBIN)/$(ORLU_BIN_NAME) | grep "\-tags" | grep -q "requirefips" || (echo "ERROR: FIPS orlu binary missing -tags=requirefips" && exit 1)
+	$(GO) tool nm $(GOBIN)/$(ORLU_BIN_NAME) | grep -qE "func_go_openssl_OpenSSL_version|_mkcgo_OpenSSL_version" || (echo "ERROR: FIPS orlu binary missing OpenSSL integration" && exit 1)
 	$(GO) version -m $(GOBIN)/$(ORLUCTL_BIN_NAME) | grep -q "GOEXPERIMENT=systemcrypto" || (echo "ERROR: FIPS orluctl binary missing GOEXPERIMENT=systemcrypto" && exit 1)
 	$(GO) version -m $(GOBIN)/$(ORLUCTL_BIN_NAME) | grep "\-tags" | grep -q "requirefips" || (echo "ERROR: FIPS orluctl binary missing -tags=requirefips" && exit 1)
 	$(GO) tool nm $(GOBIN)/$(ORLUCTL_BIN_NAME) | grep -qE "func_go_openssl_OpenSSL_version|_mkcgo_OpenSSL_version" || (echo "ERROR: FIPS orluctl binary missing OpenSSL integration" && exit 1)
@@ -98,9 +98,9 @@ else
 endif
 ifeq ($(FIPS_ENABLED),true)
 	@echo Verifying Build Linux amd64 for FIPS
-	$(GO) version -m $(GOBIN)/orlu | grep -q "GOEXPERIMENT=systemcrypto" || (echo "ERROR: FIPS mattermost binary missing GOEXPERIMENT=systemcrypto" && exit 1)
-	$(GO) version -m $(GOBIN)/orlu | grep "\-tags" | grep -q "requirefips" || (echo "ERROR: FIPS mattermost binary missing -tags=requirefips" && exit 1)
-	$(GO) tool nm $(GOBIN)/orlu | grep -qE "func_go_openssl_OpenSSL_version|_mkcgo_OpenSSL_version" || (echo "ERROR: FIPS mattermost binary missing OpenSSL integration" && exit 1)
+	$(GO) version -m $(GOBIN)/orlu | grep -q "GOEXPERIMENT=systemcrypto" || (echo "ERROR: FIPS orlu binary missing GOEXPERIMENT=systemcrypto" && exit 1)
+	$(GO) version -m $(GOBIN)/orlu | grep "\-tags" | grep -q "requirefips" || (echo "ERROR: FIPS orlu binary missing -tags=requirefips" && exit 1)
+	$(GO) tool nm $(GOBIN)/orlu | grep -qE "func_go_openssl_OpenSSL_version|_mkcgo_OpenSSL_version" || (echo "ERROR: FIPS orlu binary missing OpenSSL integration" && exit 1)
 	$(GO) version -m $(GOBIN)/orluctl | grep -q "GOEXPERIMENT=systemcrypto" || (echo "ERROR: FIPS orluctl binary missing GOEXPERIMENT=systemcrypto" && exit 1)
 	$(GO) version -m $(GOBIN)/orluctl | grep "\-tags" | grep -q "requirefips" || (echo "ERROR: FIPS orluctl binary missing -tags=requirefips" && exit 1)
 	$(GO) tool nm $(GOBIN)/orluctl | grep -qE "func_go_openssl_OpenSSL_version|_mkcgo_OpenSSL_version" || (echo "ERROR: FIPS orluctl binary missing OpenSSL integration" && exit 1)
@@ -171,13 +171,13 @@ build-cmd: setup-go-work build-client build-cmd-linux
 
 .PHONY: build-client
 build-client:
-	@echo Building mattermost web app
+	@echo Building orlu web app
 
 	cd $(BUILD_WEBAPP_DIR) && $(MAKE) dist
 
 .PHONY: package-prep
 package-prep: setup-go-work
-	@ echo Packaging mattermost
+	@ echo Packaging orlu
 	@# Remove any old files
 	rm -Rf $(DIST_ROOT)
 
@@ -249,7 +249,7 @@ endif
 package-osx-amd64: package-prep
 	DIST_PATH_GENERIC=$(DIST_PATH_OSX_AMD64) CURRENT_PACKAGE_ARCH=darwin_amd64 ORLU_BIN_NAME=orlu ORLUCTL_BIN_NAME=orluctl $(MAKE) package-general
 	@# Package
-	tar -C $(DIST_PATH_OSX_AMD64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-darwin-amd64.tar.gz mattermost ../mattermost
+	tar -C $(DIST_PATH_OSX_AMD64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-darwin-amd64.tar.gz orlu ../orlu
 	@# Cleanup
 	rm -rf $(DIST_ROOT)/darwin_amd64
 
@@ -257,7 +257,7 @@ package-osx-amd64: package-prep
 package-osx-arm64: package-prep
 	DIST_PATH_GENERIC=$(DIST_PATH_OSX_ARM64) CURRENT_PACKAGE_ARCH=darwin_arm64 ORLU_BIN_NAME=orlu ORLUCTL_BIN_NAME=orluctl $(MAKE) package-general
 	@# Package
-	tar -C $(DIST_PATH_OSX_ARM64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-darwin-arm64.tar.gz mattermost ../mattermost
+	tar -C $(DIST_PATH_OSX_ARM64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-darwin-arm64.tar.gz orlu ../orlu
 	@# Cleanup
 	rm -rf $(DIST_ROOT)/darwin_arm64
 
@@ -268,7 +268,7 @@ package-osx: package-osx-amd64 package-osx-arm64
 package-freebsd-amd64: package-prep
 	DIST_PATH_GENERIC=$(DIST_PATH_FREEBSD_AMD64) CURRENT_PACKAGE_ARCH=freebsd_amd64 ORLU_BIN_NAME=orlu ORLUCTL_BIN_NAME=orluctl $(MAKE) package-general
 	@# Package
-	tar -C $(DIST_PATH_FREEBSD_AMD64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-freebsd-amd64.tar.gz mattermost ../mattermost
+	tar -C $(DIST_PATH_FREEBSD_AMD64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-freebsd-amd64.tar.gz orlu ../orlu
 	@# Cleanup
 	rm -rf $(DIST_ROOT)/freebsd_amd64
 
@@ -276,7 +276,7 @@ package-freebsd-amd64: package-prep
 package-freebsd-arm64: package-prep
 	DIST_PATH_GENERIC=$(DIST_PATH_FREEBSD_ARM64) CURRENT_PACKAGE_ARCH=freebsd_arm64 ORLU_BIN_NAME=orlu ORLUCTL_BIN_NAME=orluctl $(MAKE) package-general
 	@# Package
-	tar -C $(DIST_PATH_FREEBSD_ARM64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-freebsd-arm64.tar.gz mattermost ../mattermost
+	tar -C $(DIST_PATH_FREEBSD_ARM64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-freebsd-arm64.tar.gz orlu ../orlu
 	@# Cleanup
 	rm -rf $(DIST_ROOT)/freebsd_arm64
 
@@ -287,7 +287,7 @@ package-freebsd: package-freebsd-amd64 package-freebsd-arm64
 package-linux-amd64: package-prep
 	DIST_PATH_GENERIC=$(DIST_PATH_LIN_AMD64) CURRENT_PACKAGE_ARCH=linux_amd64 ORLU_BIN_NAME=orlu ORLUCTL_BIN_NAME=orluctl $(MAKE) package-general
 	@# Package
-	tar -C $(DIST_PATH_LIN_AMD64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-linux-amd64.tar.gz mattermost ../mattermost
+	tar -C $(DIST_PATH_LIN_AMD64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-linux-amd64.tar.gz orlu ../orlu
 	@# Cleanup
 	rm -rf $(DIST_ROOT)/linux_amd64
 
@@ -298,7 +298,7 @@ ifeq ($(FIPS_ENABLED),true)
 else
 	DIST_PATH_GENERIC=$(DIST_PATH_LIN_ARM64) CURRENT_PACKAGE_ARCH=linux_arm64 ORLU_BIN_NAME=orlu ORLUCTL_BIN_NAME=orluctl $(MAKE) package-general
 	@# Package
-	tar -C $(DIST_PATH_LIN_ARM64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-linux-arm64.tar.gz mattermost ../mattermost
+	tar -C $(DIST_PATH_LIN_ARM64)/.. -czf $(DIST_PATH)-$(BUILD_TYPE_NAME)-linux-arm64.tar.gz orlu ../orlu
 	@# Cleanup
 	rm -rf $(DIST_ROOT)/linux_arm64
 endif
@@ -310,7 +310,7 @@ package-linux: package-linux-amd64 package-linux-arm64
 package-windows: package-prep
 	DIST_PATH_GENERIC=$(DIST_PATH_WIN) CURRENT_PACKAGE_ARCH=windows_amd64 ORLU_BIN_NAME=orlu.exe ORLUCTL_BIN_NAME=orluctl.exe $(MAKE) package-general
 	@# Package
-	cd $(DIST_PATH_WIN)/.. && zip -9 -r -q -l ../mattermost-$(BUILD_TYPE_NAME)-windows-amd64.zip mattermost ../mattermost && cd ../..
+	cd $(DIST_PATH_WIN)/.. && zip -9 -r -q -l ../orlu-$(BUILD_TYPE_NAME)-windows-amd64.zip orlu ../orlu && cd ../..
 	@# Cleanup
 	rm -rf $(DIST_ROOT)/windows
 

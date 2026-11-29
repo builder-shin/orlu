@@ -436,7 +436,7 @@ func GenerateLimitedClientConfig(c *model.Config, telemetryID string, license *m
 
 			if intuneEnabled {
 				// Use IntuneSettings for scope
-				props["IntuneScope"] = fmt.Sprintf("api://%s/login.mattermost", *c.IntuneSettings.ClientId)
+				props["IntuneScope"] = fmt.Sprintf("api://%s/login.orlu", *c.IntuneSettings.ClientId)
 
 				// Expose AuthService if set
 				if c.IntuneSettings.AuthService != nil && *c.IntuneSettings.AuthService != "" {

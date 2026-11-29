@@ -5,8 +5,7 @@
 
 #### Ticket Link
 <!--
-Fixes: https://github.com/mattermost/mattermost/issues/XXX
-Fixes: https://orlu.atlassian.net/browse/MM-XXX
+Fixes: #XXX
 -->
 
 #### Screenshots

@@ -279,7 +279,7 @@ Arguments:
 
   migration-options (saml):
     users_file:
-      The path of a json file with the usernames and emails of all users to migrate to SAML. The username and email must be the same that the SAML service provider store. And the email must match with the email in mattermost database.
+      The path of a json file with the usernames and emails of all users to migrate to SAML. The username and email must be the same that the SAML service provider store. And the email must match with the email in orlu database.
 
       Example json content:
         {

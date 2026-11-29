@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
-	"path"
 	"regexp"
 	"slices"
 	"strconv"
@@ -639,15 +638,6 @@ func (*LoadTestProvider) URLCommand(a *app.App, rctx request.CTX, args *model.Co
 		return &model.CommandResponse{Text: "Command must contain a url", ResponseType: model.CommandResponseTypeEphemeral}, nil
 	}
 
-	// provide a shortcut to easily access tests stored in doc/developer/tests
-	if !strings.HasPrefix(url, "http") {
-		url = "https://raw.githubusercontent.com/mattermost/mattermost-server/master/server/tests/" + url
-
-		if path.Ext(url) == "" {
-			url += ".md"
-		}
-	}
-
 	r, err := http.Get(url)
 	if err != nil {
 		return &model.CommandResponse{Text: "Unable to get file", ResponseType: model.CommandResponseTypeEphemeral}, err
@@ -694,15 +684,6 @@ func (*LoadTestProvider) JSONCommand(a *app.App, rctx request.CTX, args *model.C
 	url := strings.TrimSpace(strings.TrimPrefix(message, "json"))
 	if url == "" {
 		return &model.CommandResponse{Text: "Command must contain a url", ResponseType: model.CommandResponseTypeEphemeral}, nil
-	}
-
-	// provide a shortcut to easily access tests stored in doc/developer/tests
-	if !strings.HasPrefix(url, "http") {
-		url = "https://raw.githubusercontent.com/mattermost/mattermost-server/master/server/tests/" + url
-
-		if path.Ext(url) == "" {
-			url += ".json"
-		}
 	}
 
 	r, err := http.Get(url)

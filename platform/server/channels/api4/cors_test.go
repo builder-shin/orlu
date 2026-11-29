@@ -60,7 +60,7 @@ func TestCORSRequestHandling(t *testing.T) {
 			"",
 			false,
 			func(req *http.Request) {
-				req.Header.Set("Origin", "http://pre-release.mattermost.com")
+				req.Header.Set("Origin", "http://pre-release.example.net")
 			},
 			"*",
 			"",
@@ -77,46 +77,46 @@ func TestCORSRequestHandling(t *testing.T) {
 			"",
 		},
 		"CORSEnabledMatching": {
-			"http://mattermost.com",
+			"http://example.net",
 			"",
 			false,
 			func(req *http.Request) {
-				req.Header.Set("Origin", "http://mattermost.com")
+				req.Header.Set("Origin", "http://example.net")
 			},
-			"http://mattermost.com",
+			"http://example.net",
 			"",
 			"",
 		},
 		"CORSEnabledMultiple": {
-			"http://spinmint.com http://mattermost.com",
+			"http://spinmint.com http://example.net",
 			"",
 			false,
 			func(req *http.Request) {
-				req.Header.Set("Origin", "http://mattermost.com")
+				req.Header.Set("Origin", "http://example.net")
 			},
-			"http://mattermost.com",
+			"http://example.net",
 			"",
 			"",
 		},
 		"CORSEnabledWithCredentials": {
-			"http://mattermost.com",
+			"http://example.net",
 			"",
 			true,
 			func(req *http.Request) {
-				req.Header.Set("Origin", "http://mattermost.com")
+				req.Header.Set("Origin", "http://example.net")
 			},
-			"http://mattermost.com",
+			"http://example.net",
 			"",
 			"true",
 		},
 		"CORSEnabledWithHeaders": {
-			"http://mattermost.com",
+			"http://example.net",
 			"x-my-special-header x-blueberry",
 			true,
 			func(req *http.Request) {
-				req.Header.Set("Origin", "http://mattermost.com")
+				req.Header.Set("Origin", "http://example.net")
 			},
-			"http://mattermost.com",
+			"http://example.net",
 			"X-My-Special-Header, X-Blueberry",
 			"true",
 		},

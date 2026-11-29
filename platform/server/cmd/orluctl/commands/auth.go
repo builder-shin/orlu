@@ -33,10 +33,10 @@ var LoginCmd = &cobra.Command{
 	Use:   "login [instance url] --name [server name] --username [username] --password-file [password-file]",
 	Short: "Login into an instance",
 	Long:  "Login into an instance and store credentials",
-	Example: `  auth login https://mattermost.example.com
-  auth login https://mattermost.example.com --name local-server --username sysadmin --password-file mysupersecret.txt
-  auth login https://mattermost.example.com --name local-server --username sysadmin --password-file mysupersecret.txt --mfa-token 123456
-  auth login https://mattermost.example.com --name local-server --access-token myaccesstoken`,
+	Example: `  auth login https://orlu.example.com
+  auth login https://orlu.example.com --name local-server --username sysadmin --password-file mysupersecret.txt
+  auth login https://orlu.example.com --name local-server --username sysadmin --password-file mysupersecret.txt --mfa-token 123456
+  auth login https://orlu.example.com --name local-server --access-token myaccesstoken`,
 	Args: cobra.ExactArgs(1),
 	RunE: loginCmdF,
 }

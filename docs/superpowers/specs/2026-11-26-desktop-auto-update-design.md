@@ -133,9 +133,9 @@ main에 푸시 (desktop/ 변경)
   - `autoDownload`와 `autoInstallOnAppQuit`를 켠다.
   - 켤 때 한 번, 그 뒤 6시간마다 확인한다.
   - 받기가 끝나면(`update-downloaded`) 이미 있는 `NotificationManager.displayRestartToUpgrade`와 메뉴 표시를 쓴다. 누르면 `quitAndInstall`.
-  - 수동 다운로드 페이지 열기(`DOWNLOAD_UPDATE_MANUALLY`, Mattermost 주소)는 쓰지 않게 정리한다.
+  - 수동 다운로드 페이지 열기(`DOWNLOAD_UPDATE_MANUALLY`, 업스트림 주소)는 쓰지 않게 정리한다.
   - "업데이트 확인" 메뉴로 직접 확인했을 때만 결과를 창으로 보여 준다. 자동 확인의 실패는 로그만 남긴다.
-- `buildConfig.ts`의 `enableUpdateNotifications`를 다시 `true`로 돌린다. Mattermost 업데이트 주소들은 지운다.
+- `buildConfig.ts`의 `enableUpdateNotifications`를 다시 `true`로 돌린다. 업스트림 업데이트 주소들은 지운다.
 - 업데이트를 하지 않는 경우: 개발 모드, Mac App Store 빌드, 리눅스, `app-update.yml`이 없는 빌드(예: PR #18의 맥에서 만든 zip). 이때는 확인을 건너뛰고 로그만 남긴다.
 - 윈도우 기본 배포 형식을 NSIS로 바꾼다: 사용자별 설치(관리자 권한 없이 `%LOCALAPPDATA%\Programs\orlu`), 원클릭 설치, 바탕 화면·시작 메뉴 바로가기.
 - 사용자 데이터 위치(`%APPDATA%\orlu`, `~/Library/Application Support/orlu`)는 바뀌지 않는다. 다시 설치해도 로그인과 설정이 남는다.
@@ -181,7 +181,7 @@ main에 푸시 (desktop/ 변경)
 6. electron-updater의 맥 업데이트가 arm64·x64 zip을 각각 고르는지
 
 가정이 틀렸을 때의 대안(설계자 판단: 멈추지 않고 대안으로 가고, 결과를 알린다)
-- 4번이 안 되면: `entitlements.mac.plist`에서 `com.apple.developer.usernotifications.communication`을 뺀다. 알림에 보낸 사람 표시(통신 알림 스타일)가 빠지지만 서명·공증·업데이트는 그대로 된다. 원본 Mattermost가 이 권한으로 Developer ID dmg를 배포하므로 될 가능성이 높다고 본다.
+- 4번이 안 되면: `entitlements.mac.plist`에서 `com.apple.developer.usernotifications.communication`을 뺀다. 알림에 보낸 사람 표시(통신 알림 스타일)가 빠지지만 서명·공증·업데이트는 그대로 된다. 원본 업스트림가 이 권한으로 Developer ID dmg를 배포하므로 될 가능성이 높다고 본다.
 - 3번(한 번 돌고 끝나는 컨테이너)이 안 되면: 빌드가 끝난 뒤 컨테이너가 꺼지지 않고 대기하게 한다. 푸시하면 Railway가 새로 배포하는 구조는 그대로다.
 - 2번(리눅스 wine으로 NSIS·아이콘)이 안 되면: 윈도우 설치 파일도 맥 빌더가 만든다. exe 아이콘·버전 정보는 빠지고(PR #18과 같음), 윈도우 업데이트도 맥 전원에 묶인다. Railway 서비스는 만들지 않는다.
 

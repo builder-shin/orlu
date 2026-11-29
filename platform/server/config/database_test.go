@@ -1063,47 +1063,47 @@ func TestDatabaseStoreString(t *testing.T) {
 		}{
 			{
 				name:       "postgres scheme",
-				dsn:        "postgres://mmuser:sentinel_pw_alpha@localhost:5432/mattermost?sslmode=disable",
+				dsn:        "postgres://mmuser:sentinel_pw_alpha@localhost:5432/orlu?sslmode=disable",
 				credential: "sentinel_pw_alpha",
-				described:  "postgres://" + model.SanitizedPassword + ":" + model.SanitizedPassword + "@localhost:5432/mattermost?sslmode=disable",
+				described:  "postgres://" + model.SanitizedPassword + ":" + model.SanitizedPassword + "@localhost:5432/orlu?sslmode=disable",
 				accepted:   true,
 			},
 			{
 				name:       "postgresql scheme",
-				dsn:        "postgresql://mmuser:sentinel_pw_bravo@localhost:5432/mattermost?sslmode=disable",
+				dsn:        "postgresql://mmuser:sentinel_pw_bravo@localhost:5432/orlu?sslmode=disable",
 				credential: "sentinel_pw_bravo",
-				described:  "postgresql://" + model.SanitizedPassword + ":" + model.SanitizedPassword + "@localhost:5432/mattermost?sslmode=disable",
+				described:  "postgresql://" + model.SanitizedPassword + ":" + model.SanitizedPassword + "@localhost:5432/orlu?sslmode=disable",
 				accepted:   true,
 			},
 			{
 				name:       "credentials in the query string",
-				dsn:        "postgres://localhost:5432/mattermost?user=mmuser&password=sentinel_pw_charlie",
+				dsn:        "postgres://localhost:5432/orlu?user=mmuser&password=sentinel_pw_charlie",
 				credential: "sentinel_pw_charlie",
 				accepted:   true,
 			},
 			{
 				name:       "another scheme",
-				dsn:        "mysql://mmuser:sentinel_pw_delta@localhost/mattermost",
+				dsn:        "mysql://mmuser:sentinel_pw_delta@localhost/orlu",
 				credential: "sentinel_pw_delta",
 			},
 			{
 				name:       "upper case scheme",
-				dsn:        "POSTGRES://mmuser:sentinel_pw_echo@localhost/mattermost",
+				dsn:        "POSTGRES://mmuser:sentinel_pw_echo@localhost/orlu",
 				credential: "sentinel_pw_echo",
 			},
 			{
 				name:       "keyword/value connection string",
-				dsn:        "user=mmuser password=sentinel_pw_foxtrot host=localhost dbname=mattermost",
+				dsn:        "user=mmuser password=sentinel_pw_foxtrot host=localhost dbname=orlu",
 				credential: "sentinel_pw_foxtrot",
 			},
 			{
 				name:       "keyword/value connection string with an sslmode parameter",
-				dsn:        "user=mmuser password=sentinel_pw_bravo host=localhost dbname=mattermost sslmode=disable",
+				dsn:        "user=mmuser password=sentinel_pw_bravo host=localhost dbname=orlu sslmode=disable",
 				credential: "sentinel_pw_bravo",
 			},
 			{
 				name: "file path",
-				dsn:  "/opt/mattermost/config/config.json",
+				dsn:  "/opt/orlu/config/config.json",
 			},
 		}
 

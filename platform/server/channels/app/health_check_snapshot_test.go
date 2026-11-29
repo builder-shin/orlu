@@ -303,8 +303,8 @@ func latestVersionServer(t *testing.T) *httptest.Server {
 		Name:        "v11.0.0",
 		CreatedAt:   "2022-01-13T14:19:44Z",
 		PublishedAt: "2022-01-14T13:45:09Z",
-		Body:        "Mattermost Platform Release",
-		Url:         "https://github.com/mattermost/mattermost-server/releases/tag/v11.0.0",
+		Body:        "orlu Platform Release",
+		Url:         "https://github.example.com/orlu/releases/tag/v11.0.0",
 	}
 
 	body, err := json.Marshal(release)

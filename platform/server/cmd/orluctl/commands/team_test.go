@@ -20,7 +20,7 @@ import (
 func (s *OrluctlUnitTestSuite) TestCreateTeamCmd() {
 	mockTeamName := "Mock Team"
 	mockTeamDisplayname := "Mock Display Name"
-	mockTeamEmail := "mock@mattermost.com"
+	mockTeamEmail := "mock@example.net"
 
 	s.Run("Create team with no name returns error", func() {
 		printer.Clean()

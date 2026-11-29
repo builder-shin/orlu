@@ -36,7 +36,7 @@
       }
     ]
   },
-  "description": "A dashboard to monitor complete Mattermost application performance",
+  "description": "A dashboard to monitor complete orlu application performance",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "gnetId": 15582,
@@ -3048,7 +3048,7 @@
   },
   "timepicker": {},
   "timezone": "",
-  "title": "Mattermost Performance Monitoring v2",
+  "title": "orlu Performance Monitoring v2",
   "uid": "im7xNX17kdd",
   "version": 2,
   "weekStart": ""

@@ -77,7 +77,7 @@ func TestRunServerSystemdNotification(t *testing.T) {
 	defer th.TearDownServerTest()
 
 	// Get a random temporary filename for using as a mock systemd socket
-	socketFile, err := os.CreateTemp("", "mattermost-systemd-mock-socket-")
+	socketFile, err := os.CreateTemp("", "orlu-systemd-mock-socket-")
 	require.NoError(t, err)
 
 	socketPath := socketFile.Name()

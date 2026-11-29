@@ -2317,8 +2317,8 @@
   "schemaVersion": 26,
   "style": "dark",
   "tags": [
-    "mattermost",
-    "mattermost-perf"
+    "orlu",
+    "orlu-perf"
   ],
   "templating": {
     "list": [
@@ -2381,7 +2381,7 @@
     ]
   },
   "timezone": "browser",
-  "title": "Mattermost Performance Monitoring (Bonus Metrics)",
+  "title": "orlu Performance Monitoring (Bonus Metrics)",
   "uid": "000000013",
   "version": 1
 }

@@ -4049,7 +4049,7 @@ func TestRedactSimulationAttributesForCallerAccessModes(t *testing.T) {
 			Attrs: model.StringInterface{
 				model.PropertyAttrsProtected:      true,
 				model.PropertyAttrsAccessMode:     accessMode,
-				model.PropertyAttrsSourcePluginID: "com.mattermost.uas-plugin",
+				model.PropertyAttrsSourcePluginID: "com.example.uas-plugin",
 			},
 		}
 		created, err := th.Store.PropertyField().Create(field)
@@ -5126,7 +5126,7 @@ func TestGetAccessControlPolicyAttributes_NativeFieldsPassThrough(t *testing.T) 
 	// columns in the user database (they live outside the property system).
 
 	channelID := model.NewId()
-	rawAttributes := map[string][]string{model.NativeAttributePropertyFieldEmail: {"@sample.mattermost.com"}}
+	rawAttributes := map[string][]string{model.NativeAttributePropertyFieldEmail: {"@sample.example.com"}}
 
 	mockACS := &mocks.AccessControlServiceInterface{}
 	th.App.Srv().ch.AccessControl = mockACS

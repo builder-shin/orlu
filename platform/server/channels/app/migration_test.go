@@ -1061,7 +1061,7 @@ func TestChannelImportPostForMissingChannelSkipped(t *testing.T) {
 //
 // Reason: a general (non-SSO) username match against an existing destination
 // user goes through the normal UpdateUserRoles path. If that existing user
-// happens to be the destination's only system admin, Mattermost's own safety
+// happens to be the destination's only system admin, orlu's own safety
 // check (UpdateUserRolesWithUser, "Cannot demote last System Admin") correctly
 // refuses the role change — but that AppError wasn't handled in stopOnError,
 // so it fell through to the default case and aborted the whole migration over

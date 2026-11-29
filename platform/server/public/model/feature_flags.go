@@ -65,7 +65,7 @@ type FeatureFlags struct {
 
 	ContentFlagging bool
 
-	EnableMattermostEntry bool
+	EnableOrluEntry bool
 
 	// DEPRECATED: Mobile SSO SAML code-exchange flow - disabled by default
 	// This feature is deprecated and will be removed in a future release.
@@ -86,11 +86,11 @@ type FeatureFlags struct {
 	BurnOnRead bool
 
 	// FEATURE_FLAG_REMOVAL: IntegratedBoards - Remove this when GA is released
-	// Enable the Integrated Boards feature within Mattermost channels
+	// Enable the Integrated Boards feature within orlu channels
 	IntegratedBoards bool
 
 	// FEATURE_FLAG_REMOVAL: EnableDocs - Remove this when GA is released
-	// Enable the Docs (spaces and pages) feature within Mattermost channels
+	// Enable the Docs (spaces and pages) feature within orlu channels
 	EnableDocs bool
 
 	// Enable LIKE-based CJK (Chinese, Japanese, Korean) search for PostgreSQL
@@ -134,7 +134,7 @@ type FeatureFlags struct {
 	// ChannelAttributesRequired gates the "required attribute" enforcement
 	// sub-behavior of ChannelAttributes. Must be true for enforcement to be
 	// active. Default false = enforcement off until explicitly enabled, matching
-	// standard Mattermost feature flag lifecycle.
+	// standard orlu feature flag lifecycle.
 	ChannelAttributesRequired bool
 
 	// FEATURE_FLAG_REMOVAL: ResourceAttributesInPolicies - Remove this when the
@@ -201,7 +201,7 @@ func (f *FeatureFlags) SetDefaults() {
 	f.ChannelPermissionPolicies = true
 	f.PolicySimulation = true
 	f.ContentFlagging = true
-	f.EnableMattermostEntry = true
+	f.EnableOrluEntry = true
 
 	// DEPRECATED: Disabled by default - mobile clients use direct SSO callback flow
 	f.MobileSSOCodeExchange = false

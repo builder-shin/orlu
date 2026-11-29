@@ -311,7 +311,7 @@ func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Chan
 	// (which also covers bot users, OAuth-app sessions, and plugins): override
 	// display has been an incoming-webhook-specific feature since it was
 	// introduced in 2015 (paired with from_webhook and a "BOT" badge, before
-	// Mattermost had real bot accounts) and every channel-rendering path
+	// orlu had real bot accounts) and every channel-rendering path
 	// (GetSenderName, user_profile.tsx, post_profile_picture.tsx, avatar.tsx,
 	// commented_on.tsx) still gates on from_webhook alone — none check
 	// from_plugin either. Mobile push notifications are the one exception —

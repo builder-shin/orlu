@@ -915,7 +915,7 @@ func TestMaskSimulationPolicyLiteralsForCaller_SourceOnly(t *testing.T) {
 		Attrs: model.StringInterface{
 			model.PropertyAttrsProtected:      true,
 			model.PropertyAttrsAccessMode:     model.PropertyAccessModeSourceOnly,
-			model.PropertyAttrsSourcePluginID: "com.mattermost.uas-plugin",
+			model.PropertyAttrsSourcePluginID: "com.example.uas-plugin",
 		},
 	})
 	require.NoError(t, sErr)
@@ -1220,7 +1220,7 @@ func TestMaskSimulationPolicyLiteralsForCaller_CompoundOrPreserved(t *testing.T)
 		Attrs: model.StringInterface{
 			model.PropertyAttrsProtected:      true,
 			model.PropertyAttrsAccessMode:     model.PropertyAccessModeSourceOnly,
-			model.PropertyAttrsSourcePluginID: "com.mattermost.uas-plugin",
+			model.PropertyAttrsSourcePluginID: "com.example.uas-plugin",
 		},
 	})
 	require.NoError(t, sErr)
@@ -1367,7 +1367,7 @@ func assertChannelFieldUsesUserHoldings(t *testing.T, fieldType model.PropertyFi
 			model.PropertyFieldAttributeOptions: options,
 			model.PropertyAttrsProtected:        true,
 			model.PropertyAttrsAccessMode:       model.PropertyAccessModeSharedOnly,
-			model.PropertyAttrsSourcePluginID:   "com.mattermost.uas-plugin",
+			model.PropertyAttrsSourcePluginID:   "com.example.uas-plugin",
 		}
 	}
 
@@ -1454,7 +1454,7 @@ func TestAppMaskingResolver_AmbiguousUserSibling(t *testing.T) {
 			model.PropertyFieldAttributeOptions: options,
 			model.PropertyAttrsProtected:        true,
 			model.PropertyAttrsAccessMode:       model.PropertyAccessModeSharedOnly,
-			model.PropertyAttrsSourcePluginID:   "com.mattermost.uas-plugin",
+			model.PropertyAttrsSourcePluginID:   "com.example.uas-plugin",
 		}
 	}
 

@@ -58,8 +58,8 @@ func TestRenderMobileError(t *testing.T) {
 	cfg := &model.Config{}
 	cfg.SetDefaults()
 	*cfg.ServiceSettings.SiteURL = "http://localhost:8065"
-	*cfg.TeamSettings.SiteName = "Mattermost<test>"
-	cfg.NativeAppSettings.AppCustomURLSchemes = []string{"mattermost"}
+	*cfg.TeamSettings.SiteName = "orlu<test>"
+	cfg.NativeAppSettings.AppCustomURLSchemes = []string{"orlu"}
 
 	appErr := model.NewAppError("test", "api.test.error", nil, "details", http.StatusBadRequest)
 	appErr.Message = "Something went <wrong>"
@@ -70,8 +70,8 @@ func TestRenderMobileError(t *testing.T) {
 
 		body := w.Body.String()
 		assert.Equal(t, http.StatusOK, w.Code)
-		assert.Contains(t, body, "Mattermost&lt;test&gt;")
-		assert.NotContains(t, body, "Mattermost<test>")
+		assert.Contains(t, body, "orlu&lt;test&gt;")
+		assert.NotContains(t, body, "orlu<test>")
 	})
 
 	t.Run("renders html with special characters encoded in error message", func(t *testing.T) {

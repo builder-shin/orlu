@@ -703,7 +703,7 @@
         "ChannelPermissionPolicies": false,
         "PolicySimulation": false,
         "ContentFlagging": false,
-        "EnableMattermostEntry": false,
+        "EnableOrluEntry": false,
         "MobileSSOCodeExchange": false,
         "EnableShiftEscapeToMarkAllRead": false,
         "AutoTranslation": false,

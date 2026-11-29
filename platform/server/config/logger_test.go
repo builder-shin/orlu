@@ -679,7 +679,7 @@ func TestValidateLogPaths(t *testing.T) {
 
 func TestIsWithinDir(t *testing.T) {
 	sep := string(filepath.Separator)
-	dir := sep + "opt" + sep + "mattermost"
+	dir := sep + "opt" + sep + "orlu"
 
 	assert.True(t, isWithinDir(dir, dir), "the directory itself is inside")
 	assert.True(t, isWithinDir(dir+sep+"plugins"+sep+"x", dir))
@@ -710,8 +710,8 @@ func TestManagedDirs(t *testing.T) {
 	})
 
 	t.Run("config and active directories contribute", func(t *testing.T) {
-		dirs := managedDirs(newCfg("/new/plugins", "/new/client", "/new/data"), []string{"/old/plugins", "/etc/mattermost"})
-		assert.Subset(t, dirs, []string{"/new/plugins", "/new/client", "/new/data", "/old/plugins", "/etc/mattermost"})
+		dirs := managedDirs(newCfg("/new/plugins", "/new/client", "/new/data"), []string{"/old/plugins", "/etc/orlu"})
+		assert.Subset(t, dirs, []string{"/new/plugins", "/new/client", "/new/data", "/old/plugins", "/etc/orlu"})
 	})
 
 	t.Run("no active directories adds none", func(t *testing.T) {
@@ -746,8 +746,8 @@ func TestManagedDirs(t *testing.T) {
 func TestValidateLogPathsManagedDirs(t *testing.T) {
 	// root is wide, like ORLU_LOG_PATH=/opt, and contains the plugin directory
 	root := t.TempDir()
-	pluginDir := filepath.Join(root, "mattermost", "plugins")
-	logDir := filepath.Join(root, "mattermost", "logs")
+	pluginDir := filepath.Join(root, "orlu", "plugins")
+	logDir := filepath.Join(root, "orlu", "logs")
 	require.NoError(t, os.MkdirAll(pluginDir, 0700))
 	require.NoError(t, os.MkdirAll(logDir, 0700))
 
@@ -833,7 +833,7 @@ func TestValidateLogPathsManagedDirs(t *testing.T) {
 	})
 
 	t.Run("compliance directory is managed", func(t *testing.T) {
-		complianceDir := filepath.Join(root, "mattermost", "compliance")
+		complianceDir := filepath.Join(root, "orlu", "compliance")
 		cfg := cfgWith(pluginDir)
 		cfg.ComplianceSettings.Directory = new(complianceDir)
 		cfg.LogSettings.AdvancedLoggingJSON = fileTargetJSON(filepath.Join(complianceDir, "compliance", "export.zip"))
@@ -841,7 +841,7 @@ func TestValidateLogPathsManagedDirs(t *testing.T) {
 	})
 
 	t.Run("data directory is managed", func(t *testing.T) {
-		dataDir := filepath.Join(root, "mattermost", "data")
+		dataDir := filepath.Join(root, "orlu", "data")
 		cfg := cfgWith(pluginDir)
 		cfg.FileSettings.Directory = new(dataDir)
 		cfg.LogSettings.AdvancedLoggingJSON = fileTargetJSON(filepath.Join(dataDir, "out.log"))

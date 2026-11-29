@@ -934,7 +934,7 @@ func (a *App) getAddAuthenticationSubsectionPermissions() (permissionsMap, error
 	}, nil
 }
 
-// This migration fixes https://github.com/mattermost/mattermost-server/issues/17642 where this particular ancillary permission was forgotten during the initial migrations
+// This migration fixes an issue where this particular ancillary permission was forgotten during the initial migrations
 func (a *App) getAddTestEmailAncillaryPermission() (permissionsMap, error) {
 	return permissionsMap{
 		// Give these ancillary permissions to anyone with WRITE_ENVIRONMENT_SMTP

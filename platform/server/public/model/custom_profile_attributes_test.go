@@ -490,7 +490,7 @@ func TestCPAField_ToPropertyField_DisplayName(t *testing.T) {
 			Attrs: CPAAttrs{
 				Visibility: CustomProfileAttributesVisibilityAlways,
 				Owners: []PropertyOwner{
-					{ID: "com.mattermost.scim", Type: PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
+					{ID: "com.example.scim", Type: PropertyOwnerTypePlugin, Scopes: []string{"entra"}},
 				},
 			},
 		}
@@ -502,7 +502,7 @@ func TestCPAField_ToPropertyField_DisplayName(t *testing.T) {
 		roundTripped, err := NewCPAFieldFromPropertyField(pf)
 		require.NoError(t, err)
 		require.Len(t, roundTripped.Attrs.Owners, 1)
-		require.Equal(t, "com.mattermost.scim", roundTripped.Attrs.Owners[0].ID)
+		require.Equal(t, "com.example.scim", roundTripped.Attrs.Owners[0].ID)
 		require.Equal(t, []string{"entra"}, roundTripped.Attrs.Owners[0].Scopes)
 	})
 

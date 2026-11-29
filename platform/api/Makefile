@@ -1,18 +1,17 @@
 ROOT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
-.PHONY: build build-v4 clean playbooks
+.PHONY: build build-v4 clean
 
 V4_YAML = $(ROOT)/v4/html/static/orlu-openapi-v4.yaml
 
 V4_SRC = $(ROOT)/v4/source
-PLAYBOOKS_SRC = $(ROOT)/playbooks
 
 build: build-v4
 
-build-v4: node_modules playbooks
+build-v4: node_modules
 	@echo Building orlu openapi yaml for v4
 
-	@if [ -r $(PLAYBOOKS_SRC)/merged-tags.yaml ]; then cat $(PLAYBOOKS_SRC)/merged-tags.yaml > $(V4_YAML); else cat $(V4_SRC)/introduction.yaml > $(V4_YAML); fi
+	@cat $(V4_SRC)/introduction.yaml > $(V4_YAML)
 	@cat $(V4_SRC)/users.yaml >> $(V4_YAML)
 	@cat $(V4_SRC)/status.yaml >> $(V4_YAML)
 	@cat $(V4_SRC)/teams.yaml >> $(V4_YAML)
@@ -70,8 +69,7 @@ build-v4: node_modules playbooks
 	@cat $(V4_SRC)/agents.yaml >> $(V4_YAML)
 	@cat $(V4_SRC)/scheduled_recaps.yaml >> $(V4_YAML)
 	@cat $(V4_SRC)/properties.yaml >> $(V4_YAML)
-	@if [ -r $(PLAYBOOKS_SRC)/paths.yaml ]; then cat $(PLAYBOOKS_SRC)/paths.yaml >> $(V4_YAML); fi
-	@if [ -r $(PLAYBOOKS_SRC)/merged-definitions.yaml ]; then cat $(PLAYBOOKS_SRC)/merged-definitions.yaml >> $(V4_YAML); else cat $(V4_SRC)/definitions.yaml >> $(V4_YAML); fi
+	@cat $(V4_SRC)/definitions.yaml >> $(V4_YAML)
 	@echo Extracting code samples
 	cd server && go run . $(V4_YAML)
 
@@ -93,9 +91,3 @@ clean:
 	@echo Cleaning
 
 	rm -rf node_modules
-
-playbooks:
-	@echo Fetching Playbooks OpenAPI spec
-	cd playbooks && node extract.js
-	cd playbooks && node merge-definitions.js $(V4_SRC)/definitions.yaml
-	cd playbooks && node merge-tags.js $(V4_SRC)/introduction.yaml

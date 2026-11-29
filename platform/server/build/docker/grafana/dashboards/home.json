@@ -60,7 +60,7 @@
         "includeVars": false,
         "keepTime": false,
         "maxItems": 30,
-        "query": "Mattermost",
+        "query": "orlu",
         "showHeadings": true,
         "showRecentlyViewed": false,
         "showSearch": true,
@@ -151,7 +151,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-postgres\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-postgres\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-postgres\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-postgres\"})) < 15) or vector(0)",
           "legendFormat": "Postgres",
           "range": true,
           "refId": "A"
@@ -162,7 +162,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-inbucket\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-inbucket\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-inbucket\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-inbucket\"})) < 15) or vector(0)",
           "legendFormat": "Inbucket",
           "range": true,
           "refId": "C"
@@ -173,7 +173,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-minio\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-minio\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-minio\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-minio\"})) < 15) or vector(0)",
           "legendFormat": "MinIO",
           "range": true,
           "refId": "D"
@@ -184,7 +184,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-openldap\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-openldap\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-openldap\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-openldap\"})) < 15) or vector(0)",
           "legendFormat": "OpenLDAP",
           "range": true,
           "refId": "E"
@@ -195,7 +195,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-dejavu\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-dejavu\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-dejavu\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-dejavu\"})) < 15) or vector(0)",
           "legendFormat": "DejaVu",
           "range": true,
           "refId": "F"
@@ -206,7 +206,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-keycloak\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-keycloak\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-saml\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-saml\"})) < 15) or vector(0)",
           "legendFormat": "Keycloak",
           "range": true,
           "refId": "G"
@@ -217,7 +217,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-elasticsearch\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-elasticsearch\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-elasticsearch\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-elasticsearch\"})) < 15) or vector(0)",
           "legendFormat": "Elasticsearch",
           "range": true,
           "refId": "H"
@@ -228,7 +228,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-prometheus\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-prometheus\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-prometheus\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-prometheus\"})) < 15) or vector(0)",
           "legendFormat": "Prometheus",
           "range": true,
           "refId": "I"
@@ -239,7 +239,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-grafana\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-grafana\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-grafana\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-grafana\"})) < 15) or vector(0)",
           "legendFormat": "Grafana",
           "range": true,
           "refId": "J"
@@ -250,7 +250,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-loki\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-loki\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-loki\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-loki\"})) < 15) or vector(0)",
           "legendFormat": "Loki",
           "range": true,
           "refId": "K"
@@ -261,7 +261,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-otel-collector\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-otel-collector\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-otel-collector\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-otel-collector\"})) < 15) or vector(0)",
           "legendFormat": "OTel Collector",
           "range": true,
           "refId": "L"
@@ -272,7 +272,7 @@
             "uid": "PBFA97CFB590B2093"
           },
           "editorMode": "code",
-          "expr": "max(container_uptime_seconds{container_name=\"mattermost-redis\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"mattermost-redis\"})) < 15) or vector(0)",
+          "expr": "max(container_uptime_seconds{container_name=\"orlu-redis\"}) >bool 0 and on() (time() - max(timestamp(container_uptime_seconds{container_name=\"orlu-redis\"})) < 15) or vector(0)",
           "legendFormat": "Redis",
           "range": true,
           "refId": "M"
@@ -300,7 +300,7 @@
           "showLineNumbers": false,
           "showMiniMap": false
         },
-        "content": "* [Mattermost Error Logs](/explore?schemaVersion=1&panes=%7B%22z8g%22:%7B%22datasource%22:%22P8E80F9AEF21F6940%22,%22queries%22:%5B%7B%22refId%22:%22A%22,%22expr%22:%22%7Bapp%3D%5C%22mattermost%5C%22%7D%20%7C%20level%3D%5C%22error%5C%22%22,%22queryType%22:%22range%22,%22datasource%22:%7B%22type%22:%22loki%22,%22uid%22:%22P8E80F9AEF21F6940%22%7D,%22editorMode%22:%22code%22%7D%5D,%22range%22:%7B%22from%22:%22now-6h%22,%22to%22:%22now%22%7D%7D%7D&orgId=1)\n* [Plugin Logs](/explore?schemaVersion=1&panes=%7B%22z8g%22:%7B%22datasource%22:%22P8E80F9AEF21F6940%22,%22queries%22:%5B%7B%22refId%22:%22A%22,%22expr%22:%22%7Bapp%3D%5C%22mattermost%5C%22%7D%20%7C%20json%20%7C%20plugin_id%20%21%3D%20%5C%22%5C%22%22,%22queryType%22:%22range%22,%22datasource%22:%7B%22type%22:%22loki%22,%22uid%22:%22P8E80F9AEF21F6940%22%7D,%22editorMode%22:%22code%22%7D%5D,%22range%22:%7B%22from%22:%22now-6h%22,%22to%22:%22now%22%7D%7D%7D&orgId=1)",
+        "content": "* [orlu Error Logs](/explore?schemaVersion=1&panes=%7B%22z8g%22:%7B%22datasource%22:%22P8E80F9AEF21F6940%22,%22queries%22:%5B%7B%22refId%22:%22A%22,%22expr%22:%22%7Bapp%3D%5C%22orlu%5C%22%7D%20%7C%20level%3D%5C%22error%5C%22%22,%22queryType%22:%22range%22,%22datasource%22:%7B%22type%22:%22loki%22,%22uid%22:%22P8E80F9AEF21F6940%22%7D,%22editorMode%22:%22code%22%7D%5D,%22range%22:%7B%22from%22:%22now-6h%22,%22to%22:%22now%22%7D%7D%7D&orgId=1)\n* [Plugin Logs](/explore?schemaVersion=1&panes=%7B%22z8g%22:%7B%22datasource%22:%22P8E80F9AEF21F6940%22,%22queries%22:%5B%7B%22refId%22:%22A%22,%22expr%22:%22%7Bapp%3D%5C%22orlu%5C%22%7D%20%7C%20json%20%7C%20plugin_id%20%21%3D%20%5C%22%5C%22%22,%22queryType%22:%22range%22,%22datasource%22:%7B%22type%22:%22loki%22,%22uid%22:%22P8E80F9AEF21F6940%22%7D,%22editorMode%22:%22code%22%7D%5D,%22range%22:%7B%22from%22:%22now-6h%22,%22to%22:%22now%22%7D%7D%7D&orgId=1)",
         "mode": "markdown"
       },
       "pluginVersion": "10.4.2",
@@ -312,7 +312,7 @@
         "type": "loki",
         "uid": "P8E80F9AEF21F6940"
       },
-      "description": "Logs from the localhost Mattermost instance.",
+      "description": "Logs from the localhost orlu instance.",
       "gridPos": {
         "h": 10,
         "w": 24,
@@ -337,12 +337,12 @@
             "uid": "P8E80F9AEF21F6940"
           },
           "editorMode": "code",
-          "expr": "{app=\"mattermost\"}",
+          "expr": "{app=\"orlu\"}",
           "queryType": "range",
           "refId": "A"
         }
       ],
-      "title": "Mattermost Logs",
+      "title": "orlu Logs",
       "type": "logs"
     },
     {
@@ -350,7 +350,7 @@
         "type": "loki",
         "uid": "P8E80F9AEF21F6940"
       },
-      "description": "Logs from the Docker services running to support Mattermost.",
+      "description": "Logs from the Docker services running to support orlu.",
       "gridPos": {
         "h": 10,
         "w": 24,
