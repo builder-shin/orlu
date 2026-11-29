@@ -14,14 +14,10 @@
   .btn:hover, .btn:focus-visible { border-color: #1c58d9; }
   .btn.primary { background: #1c58d9; border-color: #1c58d9; color: #fff; }
   .btn small { display: block; opacity: .8; }
-  .note { margin: 8px 0; padding: 12px 16px; border-radius: 8px; background: #f6f8fa; font-size: 15px; }
-  .note p, .note ol { margin: 6px 0; }
-  .note ol { padding-left: 20px; }
   @media (prefers-color-scheme: dark) {
     body { background: #0d1117; color: #e6edf3; }
     .muted { color: #9198a1; }
     .btn { border-color: #30363d; }
-    .note { background: #161b22; }
   }
 </style>
 </head>
@@ -33,15 +29,7 @@
 <h2>데스크톱</h2>
 <a class="btn" data-os="mac" href="/download/desktop/mac-arm64">macOS (Apple 실리콘: M1 이후)<small>dmg를 열어 orlu를 '응용 프로그램'으로 옮깁니다.</small></a>
 <a class="btn" data-os="mac" href="/download/desktop/mac-x64">macOS (Intel)<small>Apple 메뉴 → 이 Mac에 관하여에서 칩을 확인할 수 있습니다.</small></a>
-<a class="btn" data-os="win" href="/download/desktop/win">Windows<small>설치 파일을 실행합니다. 관리자 권한은 필요 없습니다.</small></a>
-<div class="note">
-  <strong>Windows에서 처음 설치할 때 경고가 뜨면</strong>
-  <p>설치 파일에 아직 코드 서명이 없어서 Windows가 경고를 띄웁니다. 아래처럼 넘기면 됩니다. 설치한 뒤의 업데이트는 앱이 알아서 받아 경고 없이 진행됩니다.</p>
-  <ol>
-    <li>Edge 다운로드 목록에 "일반적으로 다운로드되지 않습니다"가 뜨면 파일 옆 <b>…</b> → <b>유지</b>를 누르고, 다음 창에서 <b>삭제</b> 옆의 <b>∨</b> → <b>계속 유지</b>를 누릅니다.</li>
-    <li>설치 파일을 실행했을 때 "Windows의 PC 보호" 창이 뜨면 <b>추가 정보</b> → <b>실행</b>을 누릅니다.</li>
-  </ol>
-</div>
+<a class="btn" data-os="win" href="https://apps.microsoft.com/detail/9P2RGFB3F4T2">Windows (Microsoft Store)<small>Microsoft Store에서 설치합니다. 업데이트도 Store가 알아서 받습니다.</small></a>
 
 <h2>모바일</h2>
 <a class="btn" data-os="ios" href="https://testflight.apple.com/join/vaWhNdj5">iPhone (TestFlight)<small>App Store에서 TestFlight 앱을 먼저 설치한 뒤 이 링크를 엽니다.</small></a>
