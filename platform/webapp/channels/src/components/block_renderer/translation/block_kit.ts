@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-// Block Kit (`props.blocks`) → mm_blocks
+// Block Kit (`props.blocks`) → orlu_blocks
 
 import type {
     MmBlock,
@@ -9,7 +9,7 @@ import type {
     MmContainerBlock,
     MmImageSize,
     MmStaticSelectOption,
-} from '@orlu/types/mm_blocks';
+} from '@orlu/types/orlu_blocks';
 import {ensureString} from '@orlu/types/utilities';
 
 import {parseMmButtonStyle} from '../utils/button';

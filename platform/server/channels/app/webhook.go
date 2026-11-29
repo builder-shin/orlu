@@ -325,7 +325,7 @@ func validateWebhookPostInteractiveActions(post *model.Post) *model.AppError {
 
 func splitWebhookPost(post *model.Post, maxPostSize int, mmBlocksEnabled bool) ([]*model.Post, *model.AppError) {
 	// Fast path: message and full props already fit one post. Pairing was validated
-	// before split, so mm_blocks_actions need not be subset/refreshed here.
+	// before split, so orlu_blocks_actions need not be subset/refreshed here.
 	if utf8.RuneCountInString(post.Message) <= maxPostSize {
 		if utf8.RuneCountInString(model.StringInterfaceToJSON(post.GetProps())) <= model.PostPropsMaxUserRunes {
 			return []*model.Post{post.Clone()}, nil

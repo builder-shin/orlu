@@ -1146,7 +1146,7 @@ exports[`translatePostProps complex payloads should translate rich attachments (
 ]
 `;
 
-exports[`translatePostProps complex payloads should translate rich mm_blocks (container, column_set, collapsible, select) 1`] = `
+exports[`translatePostProps complex payloads should translate rich orlu_blocks (container, column_set, collapsible, select) 1`] = `
 [
   {
     "accent_color": "primary",
@@ -1434,7 +1434,7 @@ exports[`translatePostProps complex payloads should translate rich mm_blocks (co
 ]
 `;
 
-exports[`translatePostProps format priority should prefer blocks over cards and attachments when mm_blocks is absent 1`] = `
+exports[`translatePostProps format priority should prefer blocks over cards and attachments when orlu_blocks is absent 1`] = `
 [
   {
     "content": [
@@ -1463,7 +1463,7 @@ exports[`translatePostProps format priority should prefer blocks over cards and 
 ]
 `;
 
-exports[`translatePostProps format priority should prefer cards over attachments when mm_blocks and blocks are absent 1`] = `
+exports[`translatePostProps format priority should prefer cards over attachments when orlu_blocks and blocks are absent 1`] = `
 [
   {
     "is_subtle": undefined,
@@ -1473,7 +1473,7 @@ exports[`translatePostProps format priority should prefer cards over attachments
 ]
 `;
 
-exports[`translatePostProps format priority should prefer mm_blocks over blocks, cards, and attachments 1`] = `
+exports[`translatePostProps format priority should prefer orlu_blocks over blocks, cards, and attachments 1`] = `
 [
   {
     "text": "Hello **from** mm blocks",
@@ -1488,7 +1488,7 @@ exports[`translatePostProps format priority should prefer mm_blocks over blocks,
 ]
 `;
 
-exports[`translatePostProps malformed inputs should fall through when mm_blocks is not an array and use attachments 1`] = `
+exports[`translatePostProps malformed inputs should fall through when orlu_blocks is not an array and use attachments 1`] = `
 [
   {
     "accent_color": undefined,
@@ -1504,7 +1504,7 @@ exports[`translatePostProps malformed inputs should fall through when mm_blocks 
 ]
 `;
 
-exports[`translatePostProps malformed inputs should keep valid mm_blocks and drop invalid siblings 1`] = `
+exports[`translatePostProps malformed inputs should keep valid orlu_blocks and drop invalid siblings 1`] = `
 [
   {
     "text": "Valid block",
@@ -1663,7 +1663,7 @@ exports[`translatePostProps simple payloads should translate legacy attachments 
 ]
 `;
 
-exports[`translatePostProps simple payloads should translate native mm_blocks 1`] = `
+exports[`translatePostProps simple payloads should translate native orlu_blocks 1`] = `
 [
   {
     "text": "Hello **from** mm blocks",

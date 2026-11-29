@@ -9,10 +9,10 @@ import {
     testConfig,
 } from '@orlu/playwright-lib';
 
-test.describe('Interactive mm_blocks (ephemeral post)', () => {
+test.describe('Interactive orlu_blocks (ephemeral post)', () => {
     test(
-        'renders mm_blocks in an ephemeral post created via API',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral']},
+        'renders orlu_blocks in an ephemeral post created via API',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral']},
         async ({pw}) => {
             const {team, user, adminClient} = await pw.initSetup();
 
@@ -26,13 +26,13 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await channelsPage.goto(team.name, 'town-square');
             await channelsPage.toBeVisible();
 
-            const marker = `E2E mm_blocks ephemeral ${pw.random.id()}`;
+            const marker = `E2E orlu_blocks ephemeral ${pw.random.id()}`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
-                message: 'E2E mm_blocks (ephemeral)',
+                message: 'E2E orlu_blocks (ephemeral)',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: marker},
                         {type: 'divider'},
                         {type: 'text', text: 'Second line after divider.'},
@@ -50,8 +50,8 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
     );
 
     test(
-        'ephemeral mm_blocks external action reaches webhook sidecar and shows integration ephemeral',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral', '@external_service']},
+        'ephemeral orlu_blocks external action reaches webhook sidecar and shows integration ephemeral',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -82,31 +82,31 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
 
             // Ephemeral roots have no Reply control; under CRT, integration ephemerals stay out of the center list.
             // Thread the interactive ephemeral under a normal channel post so the Thread panel can host it and the follow-up ephemeral.
-            const anchorMarker = `E2E mm_blocks anchor ${pw.random.id()}`;
+            const anchorMarker = `E2E orlu_blocks anchor ${pw.random.id()}`;
             const anchor = await userClient.createPost({
                 channel_id: townSquare.id,
                 message: anchorMarker,
             });
 
-            const ephemeralMarker = `E2E mm_blocks ephemeral action ${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration`;
+            const ephemeralMarker = `E2E orlu_blocks ephemeral action ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
                 root_id: anchor.id,
-                message: 'E2E mm_blocks (ephemeral + external action)',
+                message: 'E2E orlu_blocks (ephemeral + external action)',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: ephemeralMarker},
                         {
                             type: 'button',
                             text: 'Ping integration',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_integration',
+                            action_id: 'pw_orlu_blocks_integration',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_integration: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_integration: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -133,15 +133,15 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
 
             const integrationEphemeral = threadPanel
                 .getByTestId('rhsPostView')
-                .filter({hasText: /Playwright mm_blocks integration OK \(user:/});
+                .filter({hasText: /Playwright orlu_blocks integration OK \(user:/});
             await expect(integrationEphemeral).toBeVisible();
             await expect(integrationEphemeral.getByText('(Only visible to you)', {exact: true})).toBeVisible();
         },
     );
 
     test(
-        'ephemeral mm_blocks external action applies integration update in thread',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral', '@external_service']},
+        'ephemeral orlu_blocks external action applies integration update in thread',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -170,31 +170,31 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await channelsPage.goto(team.name, 'town-square');
             await channelsPage.toBeVisible();
 
-            const anchorMarker = `E2E mm_blocks anchor ${pw.random.id()}`;
+            const anchorMarker = `E2E orlu_blocks anchor ${pw.random.id()}`;
             const anchor = await userClient.createPost({
                 channel_id: townSquare.id,
                 message: anchorMarker,
             });
 
-            const ephemeralMarker = `E2E mm_blocks ephemeral update ${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_update`;
+            const ephemeralMarker = `E2E orlu_blocks ephemeral update ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_update`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
                 root_id: anchor.id,
-                message: 'E2E mm_blocks (ephemeral + apply update)',
+                message: 'E2E orlu_blocks (ephemeral + apply update)',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: ephemeralMarker},
                         {
                             type: 'button',
                             text: 'Apply update',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_apply_update',
+                            action_id: 'pw_orlu_blocks_apply_update',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_apply_update: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_apply_update: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -225,8 +225,8 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
     );
 
     test(
-        'ephemeral mm_blocks username override persists after integration update in thread',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral', '@external_service']},
+        'ephemeral orlu_blocks username override persists after integration update in thread',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -256,34 +256,34 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await channelsPage.goto(team.name, 'town-square');
             await channelsPage.toBeVisible();
 
-            const anchorMarker = `E2E mm_blocks anchor override ${pw.random.id()}`;
+            const anchorMarker = `E2E orlu_blocks anchor override ${pw.random.id()}`;
             const anchor = await userClient.createPost({
                 channel_id: townSquare.id,
                 message: anchorMarker,
             });
 
-            const overrideAuthorName = 'Playwright mm_blocks eph override';
-            const ephemeralMarker = `E2E mm_blocks ephemeral override ${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_update`;
+            const overrideAuthorName = 'Playwright orlu_blocks eph override';
+            const ephemeralMarker = `E2E orlu_blocks ephemeral override ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_update`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
                 root_id: anchor.id,
-                message: 'E2E mm_blocks (ephemeral + override + apply update)',
+                message: 'E2E orlu_blocks (ephemeral + override + apply update)',
                 props: {
                     from_webhook: 'true',
                     override_username: overrideAuthorName,
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: ephemeralMarker},
                         {
                             type: 'button',
                             text: 'Apply update',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_apply_update_eph_override',
+                            action_id: 'pw_orlu_blocks_apply_update_eph_override',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_apply_update_eph_override: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_apply_update_eph_override: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -318,8 +318,8 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
     );
 
     test(
-        'ephemeral mm_blocks button merges mm_blocks_actions query with block query on integration URL',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral', '@external_service']},
+        'ephemeral orlu_blocks button merges orlu_blocks_actions query with block query on integration URL',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -348,32 +348,32 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await channelsPage.goto(team.name, 'town-square');
             await channelsPage.toBeVisible();
 
-            const anchorMarker = `E2E mm_blocks eph query anchor ${pw.random.id()}`;
+            const anchorMarker = `E2E orlu_blocks eph query anchor ${pw.random.id()}`;
             const anchor = await userClient.createPost({
                 channel_id: townSquare.id,
                 message: anchorMarker,
             });
 
-            const ephemeralMarker = `E2E mm_blocks eph query merge ${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_echo_query`;
+            const ephemeralMarker = `E2E orlu_blocks eph query merge ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_echo_query`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
                 root_id: anchor.id,
-                message: 'E2E mm_blocks (ephemeral + query merge)',
+                message: 'E2E orlu_blocks (ephemeral + query merge)',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: ephemeralMarker},
                         {
                             type: 'button',
                             text: 'Run query merge',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_query_btn_eph',
+                            action_id: 'pw_orlu_blocks_query_btn_eph',
                             query: {cli: 'from_block'},
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_query_btn_eph: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_query_btn_eph: {
                             type: 'external',
                             url: integrationUrl,
                             query: {srv: 'from_action'},
@@ -398,15 +398,15 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
 
             const integrationEphemeral = threadPanel
                 .getByTestId('rhsPostView')
-                .filter({hasText: /Playwright mm_blocks query OK \(cli=from_block&srv=from_action\)/});
+                .filter({hasText: /Playwright orlu_blocks query OK \(cli=from_block&srv=from_action\)/});
             await expect(integrationEphemeral).toBeVisible();
             await expect(integrationEphemeral.getByText('(Only visible to you)', {exact: true})).toBeVisible();
         },
     );
 
     test(
-        'ephemeral mm_blocks button block query overrides duplicate mm_blocks_actions query keys',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral', '@external_service']},
+        'ephemeral orlu_blocks button block query overrides duplicate orlu_blocks_actions query keys',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -435,32 +435,32 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await channelsPage.goto(team.name, 'town-square');
             await channelsPage.toBeVisible();
 
-            const anchorMarker = `E2E mm_blocks eph override anchor ${pw.random.id()}`;
+            const anchorMarker = `E2E orlu_blocks eph override anchor ${pw.random.id()}`;
             const anchor = await userClient.createPost({
                 channel_id: townSquare.id,
                 message: anchorMarker,
             });
 
-            const ephemeralMarker = `E2E mm_blocks eph query override ${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_echo_query`;
+            const ephemeralMarker = `E2E orlu_blocks eph query override ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_echo_query`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
                 root_id: anchor.id,
-                message: 'E2E mm_blocks (ephemeral + query override)',
+                message: 'E2E orlu_blocks (ephemeral + query override)',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: ephemeralMarker},
                         {
                             type: 'button',
                             text: 'Override dup key',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_query_override_eph',
+                            action_id: 'pw_orlu_blocks_query_override_eph',
                             query: {dup: 'from_block'},
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_query_override_eph: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_query_override_eph: {
                             type: 'external',
                             url: integrationUrl,
                             query: {dup: 'from_action'},
@@ -483,13 +483,13 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await expect(ephemeralInThread).toBeVisible();
             await ephemeralInThread.getByRole('button', {name: 'Override dup key'}).click();
 
-            await expect(threadPanel.getByText('Playwright mm_blocks query OK (dup=from_block)')).toBeVisible();
+            await expect(threadPanel.getByText('Playwright orlu_blocks query OK (dup=from_block)')).toBeVisible();
         },
     );
 
     test(
-        'ephemeral mm_blocks static_select merges action and element query on integration URL',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral', '@external_service']},
+        'ephemeral orlu_blocks static_select merges action and element query on integration URL',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -518,25 +518,25 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await channelsPage.goto(team.name, 'town-square');
             await channelsPage.toBeVisible();
 
-            const anchorMarker = `E2E mm_blocks eph select query anchor ${pw.random.id()}`;
+            const anchorMarker = `E2E orlu_blocks eph select query anchor ${pw.random.id()}`;
             const anchor = await userClient.createPost({
                 channel_id: townSquare.id,
                 message: anchorMarker,
             });
 
-            const ephemeralMarker = `E2E mm_blocks eph static_select query ${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_echo_query`;
+            const ephemeralMarker = `E2E orlu_blocks eph static_select query ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_echo_query`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
                 root_id: anchor.id,
-                message: 'E2E mm_blocks (ephemeral + static_select query)',
+                message: 'E2E orlu_blocks (ephemeral + static_select query)',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: ephemeralMarker},
                         {
                             type: 'static_select',
-                            action_id: 'pw_mm_blocks_static_select_query_eph',
+                            action_id: 'pw_orlu_blocks_static_select_query_eph',
                             placeholder: 'Pick a region',
                             query: {cli: 'from_block'},
                             options: [
@@ -545,8 +545,8 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
                             ],
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_static_select_query_eph: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_static_select_query_eph: {
                             type: 'external',
                             url: integrationUrl,
                             query: {srv: 'from_action'},
@@ -576,15 +576,15 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
 
             const integrationEphemeral = threadPanel
                 .getByTestId('rhsPostView')
-                .filter({hasText: /Playwright mm_blocks query OK \(cli=from_block&srv=from_action\)/});
+                .filter({hasText: /Playwright orlu_blocks query OK \(cli=from_block&srv=from_action\)/});
             await expect(integrationEphemeral).toBeVisible();
             await expect(integrationEphemeral.getByText('(Only visible to you)', {exact: true})).toBeVisible();
         },
     );
 
     test(
-        'ephemeral mm_blocks static_select data_source users sends selected user id to integration',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral', '@external_service']},
+        'ephemeral orlu_blocks static_select data_source users sends selected user id to integration',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -613,31 +613,31 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await channelsPage.goto(team.name, 'town-square');
             await channelsPage.toBeVisible();
 
-            const anchorMarker = `E2E mm_blocks eph ds users anchor ${pw.random.id()}`;
+            const anchorMarker = `E2E orlu_blocks eph ds users anchor ${pw.random.id()}`;
             const anchor = await userClient.createPost({
                 channel_id: townSquare.id,
                 message: anchorMarker,
             });
 
-            const ephemeralMarker = `E2E mm_blocks eph static_select users ${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_static_select`;
+            const ephemeralMarker = `E2E orlu_blocks eph static_select users ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_static_select`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
                 root_id: anchor.id,
-                message: 'E2E mm_blocks (ephemeral + static_select users)',
+                message: 'E2E orlu_blocks (ephemeral + static_select users)',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: ephemeralMarker},
                         {
                             type: 'static_select',
-                            action_id: 'pw_mm_blocks_ds_users_eph',
+                            action_id: 'pw_orlu_blocks_ds_users_eph',
                             placeholder: 'Pick a user',
                             data_source: 'users',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_ds_users_eph: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_ds_users_eph: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -669,7 +669,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
                 .click();
 
             const integrationEphemeral = threadPanel.getByTestId('rhsPostView').filter({
-                hasText: new RegExp(`Playwright mm_blocks static_select OK \\(selected_option: ${user.id}\\)`),
+                hasText: new RegExp(`Playwright orlu_blocks static_select OK \\(selected_option: ${user.id}\\)`),
             });
             await expect(integrationEphemeral).toBeVisible();
             await expect(integrationEphemeral.getByText('(Only visible to you)', {exact: true})).toBeVisible();
@@ -677,8 +677,8 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
     );
 
     test(
-        'ephemeral mm_blocks static_select data_source channels sends selected channel id to integration',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral', '@external_service']},
+        'ephemeral orlu_blocks static_select data_source channels sends selected channel id to integration',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -707,31 +707,31 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await channelsPage.goto(team.name, 'town-square');
             await channelsPage.toBeVisible();
 
-            const anchorMarker = `E2E mm_blocks eph ds channels anchor ${pw.random.id()}`;
+            const anchorMarker = `E2E orlu_blocks eph ds channels anchor ${pw.random.id()}`;
             const anchor = await userClient.createPost({
                 channel_id: townSquare.id,
                 message: anchorMarker,
             });
 
-            const ephemeralMarker = `E2E mm_blocks eph static_select channels ${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_static_select`;
+            const ephemeralMarker = `E2E orlu_blocks eph static_select channels ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_static_select`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
                 root_id: anchor.id,
-                message: 'E2E mm_blocks (ephemeral + static_select channels)',
+                message: 'E2E orlu_blocks (ephemeral + static_select channels)',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: ephemeralMarker},
                         {
                             type: 'static_select',
-                            action_id: 'pw_mm_blocks_ds_channels_eph',
+                            action_id: 'pw_orlu_blocks_ds_channels_eph',
                             placeholder: 'Pick a channel',
                             data_source: 'channels',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_ds_channels_eph: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_ds_channels_eph: {
                             type: 'external',
                             url: integrationUrl,
                             context: {},
@@ -762,7 +762,7 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
                 .click();
 
             const integrationEphemeral = threadPanel.getByTestId('rhsPostView').filter({
-                hasText: new RegExp(`Playwright mm_blocks static_select OK \\(selected_option: ${townSquare.id}\\)`),
+                hasText: new RegExp(`Playwright orlu_blocks static_select OK \\(selected_option: ${townSquare.id}\\)`),
             });
             await expect(integrationEphemeral).toBeVisible();
             await expect(integrationEphemeral.getByText('(Only visible to you)', {exact: true})).toBeVisible();
@@ -770,8 +770,8 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
     );
 
     test(
-        'ephemeral mm_blocks button sends mm_blocks_actions context to integration',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral', '@external_service']},
+        'ephemeral orlu_blocks button sends orlu_blocks_actions context to integration',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral', '@external_service']},
         async ({pw, request}) => {
             test.skip(
                 !(await isWebhookTestServerReachable(request)),
@@ -800,32 +800,32 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await channelsPage.goto(team.name, 'town-square');
             await channelsPage.toBeVisible();
 
-            const anchorMarker = `E2E mm_blocks eph context anchor ${pw.random.id()}`;
+            const anchorMarker = `E2E orlu_blocks eph context anchor ${pw.random.id()}`;
             const anchor = await userClient.createPost({
                 channel_id: townSquare.id,
                 message: anchorMarker,
             });
 
             const contextMarker = `ctx_${pw.random.id()}`;
-            const ephemeralMarker = `E2E mm_blocks eph action_context ${pw.random.id()}`;
-            const integrationUrl = `${testConfig.webhookInternalUrl}/mm_blocks_integration_echo_context`;
+            const ephemeralMarker = `E2E orlu_blocks eph action_context ${pw.random.id()}`;
+            const integrationUrl = `${testConfig.webhookInternalUrl}/orlu_blocks_integration_echo_context`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
                 root_id: anchor.id,
-                message: 'E2E mm_blocks (ephemeral + action context)',
+                message: 'E2E orlu_blocks (ephemeral + action context)',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: ephemeralMarker},
                         {
                             type: 'button',
                             text: 'Verify context',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_echo_ctx_eph',
+                            action_id: 'pw_orlu_blocks_echo_ctx_eph',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_echo_ctx_eph: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_echo_ctx_eph: {
                             type: 'external',
                             url: integrationUrl,
                             context: {test_marker: contextMarker},
@@ -849,15 +849,15 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
 
             const integrationEphemeral = threadPanel
                 .getByTestId('rhsPostView')
-                .filter({hasText: `Playwright mm_blocks context OK (test_marker: ${contextMarker})`});
+                .filter({hasText: `Playwright orlu_blocks context OK (test_marker: ${contextMarker})`});
             await expect(integrationEphemeral).toBeVisible();
             await expect(integrationEphemeral.getByText('(Only visible to you)', {exact: true})).toBeVisible();
         },
     );
 
     test(
-        'ephemeral mm_blocks openURL action navigates with merged action query',
-        {tag: ['@interactive_messages', '@mm_blocks', '@ephemeral']},
+        'ephemeral orlu_blocks openURL action navigates with merged action query',
+        {tag: ['@interactive_messages', '@orlu_blocks', '@ephemeral']},
         async ({pw}) => {
             const {team, user, adminClient, userClient} = await pw.initSetup();
 
@@ -872,31 +872,31 @@ test.describe('Interactive mm_blocks (ephemeral post)', () => {
             await channelsPage.goto(team.name, 'town-square');
             await channelsPage.toBeVisible();
 
-            const anchorMarker = `E2E mm_blocks eph openurl anchor ${pw.random.id()}`;
+            const anchorMarker = `E2E orlu_blocks eph openurl anchor ${pw.random.id()}`;
             const anchor = await userClient.createPost({
                 channel_id: townSquare.id,
                 message: anchorMarker,
             });
 
-            const ephemeralMarker = `E2E mm_blocks eph openurl ${pw.random.id()}`;
+            const ephemeralMarker = `E2E orlu_blocks eph openurl ${pw.random.id()}`;
             const targetChannelPath = `/${team.name}/channels/off-topic`;
 
             await adminClient.createPostEphemeral(user.id, {
                 channel_id: townSquare.id,
                 root_id: anchor.id,
-                message: 'E2E mm_blocks (ephemeral + openURL)',
+                message: 'E2E orlu_blocks (ephemeral + openURL)',
                 props: {
-                    mm_blocks: [
+                    orlu_blocks: [
                         {type: 'text', text: ephemeralMarker},
                         {
                             type: 'button',
                             text: 'Go to Off-Topic',
                             style: 'primary',
-                            action_id: 'pw_mm_blocks_openurl_eph',
+                            action_id: 'pw_orlu_blocks_openurl_eph',
                         },
                     ],
-                    mm_blocks_actions: {
-                        pw_mm_blocks_openurl_eph: {
+                    orlu_blocks_actions: {
+                        pw_orlu_blocks_openurl_eph: {
                             type: 'openURL',
                             url: targetChannelPath,
                             query: {mm_openurl: 'from_action_eph'},

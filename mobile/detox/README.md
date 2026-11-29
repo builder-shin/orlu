@@ -165,7 +165,7 @@ xcrun simctl list devices | grep Booted
 The Local Runs generate artifacts under `detox/artifacts/ios-debug-**` or `detox/artifacts/android-debug-**`.
 You can see the html report, failure screenshot under that folder.
 
-## Webhook sidecar (mm_blocks / interactive dialog specs)
+## Webhook sidecar (orlu_blocks / interactive dialog specs)
 
 The `mm_blocks_*` and interactive-dialog specs register integrations that the
 orlu server calls back into. `detox/webhook_server.js` serves those

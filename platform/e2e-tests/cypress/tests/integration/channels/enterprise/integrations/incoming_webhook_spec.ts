@@ -69,7 +69,7 @@ describe('Incoming webhook', () => {
         // # Post webhook and wait for attachment to render
         cy.postIncomingWebhook({url: incomingWebhook.url, data: payload});
 
-        // # Verify the post appears in the channel with mm_blocks attachment text
+        // # Verify the post appears in the channel with orlu_blocks attachment text
         cy.getLastPost().within(() => {
             cy.get('.mm-blocks').should('be.visible');
             cy.contains('.mm-blocks-text', 'Findme.').should('be.visible');

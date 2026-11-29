@@ -7,7 +7,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import type {UserAutocomplete} from '@orlu/types/autocomplete';
 import type {Channel} from '@orlu/types/channels';
 import type {ServerError} from '@orlu/types/errors';
-import type {MmStaticSelectBlock} from '@orlu/types/mm_blocks';
+import type {MmStaticSelectBlock} from '@orlu/types/orlu_blocks';
 import type {UserProfile} from '@orlu/types/users';
 
 import {secureGetFromRecord} from '@orlu/redux/utils/post_utils';

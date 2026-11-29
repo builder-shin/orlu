@@ -11,7 +11,7 @@ import type {
     MmImageSize,
     MmStaticSelectOption,
     MmTextSize,
-} from '@orlu/types/mm_blocks';
+} from '@orlu/types/orlu_blocks';
 
 /** Identifies which child array a path segment refers to. */
 export type ChildListKey = 'root' | 'content' | 'items' | 'columns' | 'header';

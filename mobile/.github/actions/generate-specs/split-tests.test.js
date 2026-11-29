@@ -87,7 +87,7 @@ describe('packByDuration', () => {
     });
 });
 
-describe('generateSplits — mm_blocks isolation vs duration packing', () => {
+describe('generateSplits — orlu_blocks isolation vs duration packing', () => {
     const mm = 'detox/e2e/test/mm_blocks_tunnel.e2e.ts';
     const others = ['detox/e2e/test/a.e2e.ts', 'detox/e2e/test/b.e2e.ts', 'detox/e2e/test/c.e2e.ts'];
     const durations = {
@@ -97,10 +97,10 @@ describe('generateSplits — mm_blocks isolation vs duration packing', () => {
         'detox/e2e/test/c.e2e.ts': 100,
     };
 
-    it('should keep mm_blocks in its own shard even when duration packing is active', () => {
+    it('should keep orlu_blocks in its own shard even when duration packing is active', () => {
         const groups = split([mm, ...others], 3, durations);
 
-        // mm_blocks needs a Cloudflare tunnel; a tunnel failure must not take
+        // orlu_blocks needs a Cloudflare tunnel; a tunnel failure must not take
         // unrelated specs down with it, so it must never be packed alongside them.
         expect(groups[0]).toEqual([mm]);
         expect(groups.slice(1).flat().sort()).toEqual(others);
@@ -115,7 +115,7 @@ describe('generateSplits — mm_blocks isolation vs duration packing', () => {
         expect(groups[2]).toEqual(['detox/e2e/test/b.e2e.ts', 'detox/e2e/test/c.e2e.ts']);
     });
 
-    it('should number shards contiguously from 1 across the mm_blocks and packed shards', () => {
+    it('should number shards contiguously from 1 across the orlu_blocks and packed shards', () => {
         const s = new Specs('detox/e2e/test', 3, new DeviceInfo('iPhone', 'iOS 26.2'), durations);
         s.rawFiles = [mm, ...others];
         s.generateSplits();
@@ -123,21 +123,21 @@ describe('generateSplits — mm_blocks isolation vs duration packing', () => {
         expect(s.groupedFiles.map((g) => g.runId)).toEqual(['1', '2', '3']);
     });
 
-    it('should merge mm_blocks into the single shard at parallelism 1', () => {
+    it('should merge orlu_blocks into the single shard at parallelism 1', () => {
         const groups = split([mm, ...others], 1, durations);
 
         expect(groups).toHaveLength(1);
         expect(groups[0].sort()).toEqual([mm, ...others].sort());
     });
 
-    it('should still isolate mm_blocks when there is no duration history', () => {
+    it('should still isolate orlu_blocks when there is no duration history', () => {
         const groups = split([mm, ...others], 3, {});
 
         expect(groups[0]).toEqual([mm]);
         expect(groups.slice(1).flat().sort()).toEqual(others);
     });
 
-    it('should emit a single shard when mm_blocks are the only specs', () => {
+    it('should emit a single shard when orlu_blocks are the only specs', () => {
         const groups = split([mm], 3, durations);
 
         expect(groups).toEqual([[mm]]);

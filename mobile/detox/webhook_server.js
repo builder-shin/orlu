@@ -495,7 +495,7 @@ function postMmBlocksIntegration(req, res) {
 
     res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({
-        ephemeral_text: `Detox mm_blocks integration OK (user: ${userName}).`,
+        ephemeral_text: `Detox orlu_blocks integration OK (user: ${userName}).`,
         skip_slack_parsing: true,
     });
 }
@@ -504,9 +504,9 @@ function postMmBlocksIntegrationUpdate(req, res) {
     res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({
         update: {
-            message: 'E2E mm_blocks post updated (message field).',
+            message: 'E2E orlu_blocks post updated (message field).',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {
                         type: 'text',
                         text: 'DETOX_MM_BLOCKS_UPDATED',
@@ -526,7 +526,7 @@ function postMmBlocksIntegrationEchoQuery(req, res) {
 
     res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({
-        ephemeral_text: `Detox mm_blocks query OK (${summary})`,
+        ephemeral_text: `Detox orlu_blocks query OK (${summary})`,
         skip_slack_parsing: true,
     });
 }
@@ -538,7 +538,7 @@ function postMmBlocksIntegrationEchoContext(req, res) {
 
     res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({
-        ephemeral_text: `Detox mm_blocks context OK (test_marker: ${marker}).`,
+        ephemeral_text: `Detox orlu_blocks context OK (test_marker: ${marker}).`,
         skip_slack_parsing: true,
     });
 }
@@ -549,7 +549,7 @@ function postMmBlocksIntegrationStaticSelect(req, res) {
 
     res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({
-        ephemeral_text: `Detox mm_blocks static_select OK (selected_option: ${label}).`,
+        ephemeral_text: `Detox orlu_blocks static_select OK (selected_option: ${label}).`,
         skip_slack_parsing: true,
     });
 }

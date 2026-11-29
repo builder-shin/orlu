@@ -1,4 +1,4 @@
-// Interactive Messages (mm_blocks) layout — buttons/selects use global .btn / .form-control.
+// Interactive Messages (orlu_blocks) layout — buttons/selects use global .btn / .form-control.
 
 $mm-blocks-border-strong: rgba(var(--center-channel-color-rgb), 0.12);
 $mm-blocks-border-subtle: rgba(var(--center-channel-color-rgb), 0.08);
@@ -165,7 +165,7 @@ $mm-blocks-container-max-heights: (
     }
 
     // `AutocompleteSelector` / `SuggestionBox` use `.select-suggestion-container`, which has global
-    // `margin: 8px 8px 0 0` (_select.scss). Drop that for mm_blocks dropdowns so height matches siblings.
+    // `margin: 8px 8px 0 0` (_select.scss). Drop that for orlu_blocks dropdowns so height matches siblings.
     .mm-blocks-select {
         width: 100%;
         min-width: 0;

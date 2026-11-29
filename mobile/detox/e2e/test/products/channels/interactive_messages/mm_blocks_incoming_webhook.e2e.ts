@@ -22,7 +22,7 @@ import {expect} from 'detox';
 const describeMmBlocks = hasStableWebhookIngress ? describe : describe.skip;
 const itNeedsStableIngress = hasStableWebhookIngress ? it : it.skip;
 
-describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
+describeMmBlocks('Interactive orlu_blocks (incoming webhook)', () => {
     let testChannel: any;
     let testTeam: any;
     let testUser: any;
@@ -57,14 +57,14 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
         await HomeScreen.logout();
     });
 
-    it('MM-T6214_1 - should render native mm_blocks payload from an incoming webhook', async () => {
+    it('MM-T6214_1 - should render native orlu_blocks payload from an incoming webhook', async () => {
         const secondLine = 'Second line after divider.';
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks render', {
-            text: 'E2E mm_blocks (native props)',
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks render', {
+            text: 'E2E orlu_blocks (native props)',
             props: {
-                mm_blocks: [
-                    {type: 'text', text: 'Hello from **Detox** mm_blocks.'},
+                orlu_blocks: [
+                    {type: 'text', text: 'Hello from **Detox** orlu_blocks.'},
                     {type: 'divider'},
                     {type: 'text', text: secondLine},
                 ],
@@ -74,13 +74,13 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
         await MmBlocksTestHelper.waitForPostText(secondLine);
     });
 
-    it('MM-T6215_1 - should show disabled mm_blocks button without firing integration', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks disabled');
+    it('MM-T6215_1 - should show disabled orlu_blocks button without firing integration', async () => {
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks disabled');
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks disabled', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks disabled', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: 'The following control must stay disabled.'},
                     {
                         type: 'button',
@@ -97,18 +97,18 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
         await expect(element(by.id('mm_blocks.button.detox_mm_blocks_disabled_inert'))).toExist();
     });
 
-    it('MM-T6216_1 - should omit malformed mm_blocks and render valid entries', async () => {
+    it('MM-T6216_1 - should omit malformed orlu_blocks and render valid entries', async () => {
         const id = getRandomId();
-        const marker = `E2E mm_blocks malformed ${id}`;
+        const marker = `E2E orlu_blocks malformed ${id}`;
         const goodA = `MM_OK_A_${id}`;
         const goodB = `MM_OK_B_${id}`;
         const goodC = `MM_OK_C_${id}`;
         const goodD = `MM_OK_D_${id}`;
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks malformed', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks malformed', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: goodA},
                     null,
                     'not-a-block-object',
@@ -148,12 +148,12 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
     });
 
     itNeedsStableIngress('MM-T6217_1 - should reach webhook sidecar and show integration ephemeral in thread', async () => {
-        const marker = 'E2E mm_blocks external integration';
+        const marker = 'E2E orlu_blocks external integration';
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks integration', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks integration', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: 'Click the button to call the local webhook test server.'},
                     {
                         type: 'button',
@@ -162,7 +162,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         action_id: 'detox_mm_blocks_integration',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_integration: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration'),
@@ -180,10 +180,10 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
     });
 
     itNeedsStableIngress('MM-T6218_1 - should apply integration update on webhook post', async () => {
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks update', {
-            text: 'E2E mm_blocks before apply update',
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks update', {
+            text: 'E2E orlu_blocks before apply update',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: 'Tap apply to run the update integration.'},
                     {
                         type: 'button',
@@ -192,7 +192,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         action_id: 'detox_mm_blocks_apply_update',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_apply_update: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_update'),
@@ -214,14 +214,14 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
             ServiceSettings: {EnablePostUsernameOverride: true},
         });
 
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks override author');
-        const overrideAuthorName = 'Detox mm_blocks override';
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks override author');
+        const overrideAuthorName = 'Detox orlu_blocks override';
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks override author', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks override author', {
             username: overrideAuthorName,
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: 'Tap apply; author label must stay overridden.'},
                     {
                         type: 'button',
@@ -230,7 +230,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         action_id: 'detox_mm_blocks_apply_update_override',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_apply_update_override: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_update'),
@@ -249,12 +249,12 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
     });
 
     itNeedsStableIngress('MM-T6220_1 - should send selected_option from static_select to integration', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks static_select');
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks static_select');
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks static_select', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks static_select', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: 'Choose a menu option to verify selected_option is POSTed.'},
                     {
                         type: 'static_select',
@@ -266,7 +266,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         ],
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_static_select: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_static_select'),
@@ -285,12 +285,12 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
     });
 
     itNeedsStableIngress('MM-T6221_1 - should send selected user id from static_select data_source users', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks static_select users');
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks static_select users');
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks static_select users', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks static_select users', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: 'Pick a user; selected_option should be the user id.'},
                     {
                         type: 'static_select',
@@ -299,7 +299,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         data_source: 'users',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_ds_users: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_static_select'),
@@ -318,12 +318,12 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
     });
 
     itNeedsStableIngress('MM-T6222_1 - should send selected channel id from static_select data_source channels', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks static_select channels');
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks static_select channels');
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks static_select channels', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks static_select channels', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: 'Pick a channel; selected_option should be the channel id.'},
                     {
                         type: 'static_select',
@@ -332,7 +332,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         data_source: 'channels',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_ds_channels: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_static_select'),
@@ -350,17 +350,17 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
         await ThreadScreen.back();
     });
 
-    itNeedsStableIngress('MM-T6223_1 - should send mm_blocks_actions context to integration', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks action_context');
+    itNeedsStableIngress('MM-T6223_1 - should send orlu_blocks_actions context to integration', async () => {
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks action_context');
         const contextMarker = MmBlocksTestHelper.randomMarker('ctx');
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks context', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks context', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {
                         type: 'text',
-                        text: 'Tap the button; the integration should receive mm_blocks_actions.context.',
+                        text: 'Tap the button; the integration should receive orlu_blocks_actions.context.',
                     },
                     {
                         type: 'button',
@@ -369,7 +369,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         action_id: 'detox_mm_blocks_echo_ctx',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_echo_ctx: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_echo_context'),
@@ -387,15 +387,15 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
         await ThreadScreen.back();
     });
 
-    itNeedsStableIngress('MM-T6224_1 - should navigate via openURL action from mm_blocks button', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks openURL');
+    itNeedsStableIngress('MM-T6224_1 - should navigate via openURL action from orlu_blocks button', async () => {
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks openURL');
         const {channel: targetChannel} = await Channel.apiCreateChannel(siteOneUrl, {teamId: testTeam.id});
         await Channel.apiAddUserToChannel(siteOneUrl, testUser.id, targetChannel.id);
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks openURL', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks openURL', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: 'Use the button to jump to the target channel via openURL.'},
                     {
                         type: 'button',
@@ -404,7 +404,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         action_id: 'detox_mm_blocks_openurl',
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_openurl: {
                         type: 'openURL',
                         url: `/${testTeam.name}/channels/${targetChannel.name}`,
@@ -421,13 +421,13 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
         await ChannelScreen.open(MmBlocksTestHelper.CHANNELS_CATEGORY, testChannel.name);
     });
 
-    itNeedsStableIngress('MM-T6225_1 - should merge mm_blocks_actions query with block query on integration URL', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks button query');
+    itNeedsStableIngress('MM-T6225_1 - should merge orlu_blocks_actions query with block query on integration URL', async () => {
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks button query');
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks button query', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks button query', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {
                         type: 'text',
                         text: 'Button merges action-level and block-level query into the integration URL.',
@@ -440,7 +440,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         query: {cli: 'from_block'},
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_query_btn: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_echo_query'),
@@ -454,18 +454,18 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
         await MmBlocksTestHelper.waitForPostText(marker);
         await MmBlocksTestHelper.tapMmBlocksButton('detox_mm_blocks_query_btn');
         await MmBlocksTestHelper.openThreadForLastChannelPost(testChannel.id, marker);
-        await MmBlocksTestHelper.waitForTextMatching(/Detox mm_blocks query OK \(cli=from_block&srv=from_action\)/);
+        await MmBlocksTestHelper.waitForTextMatching(/Detox orlu_blocks query OK \(cli=from_block&srv=from_action\)/);
         await MmBlocksTestHelper.expectOnlyVisibleToYou();
         await ThreadScreen.back();
     });
 
-    itNeedsStableIngress('MM-T6226_1 - should let block query override duplicate mm_blocks_actions query keys', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks query override');
+    itNeedsStableIngress('MM-T6226_1 - should let block query override duplicate orlu_blocks_actions query keys', async () => {
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks query override');
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks query override', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks query override', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {
                         type: 'button',
                         text: 'Override dup key',
@@ -474,7 +474,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         query: {dup: 'from_block'},
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_query_override: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_echo_query'),
@@ -488,17 +488,17 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
         await MmBlocksTestHelper.waitForPostText(marker);
         await MmBlocksTestHelper.tapMmBlocksButton('detox_mm_blocks_query_override');
         await MmBlocksTestHelper.openThreadForLastChannelPost(testChannel.id, marker);
-        await MmBlocksTestHelper.waitForTextMatching('Detox mm_blocks query OK (dup=from_block)');
+        await MmBlocksTestHelper.waitForTextMatching('Detox orlu_blocks query OK (dup=from_block)');
         await ThreadScreen.back();
     });
 
     itNeedsStableIngress('MM-T6227_1 - should merge static_select action and element query on integration URL', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks static_select query');
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks static_select query');
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks select query', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks select query', {
             text: marker,
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {type: 'text', text: 'Pick a region; the integration URL should include action + block query.'},
                     {
                         type: 'static_select',
@@ -511,7 +511,7 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
                         ],
                     },
                 ],
-                mm_blocks_actions: {
+                orlu_blocks_actions: {
                     detox_mm_blocks_static_select_query: {
                         type: 'external',
                         url: MmBlocksTestHelper.integrationUrl('/mm_blocks_integration_echo_query'),
@@ -525,20 +525,20 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
         await MmBlocksTestHelper.openThreadForLastChannelPost(testChannel.id, marker);
         await MmBlocksTestHelper.tapMmBlocksStaticSelect('detox_mm_blocks_static_select_query');
         await MmBlocksTestHelper.selectStaticOption('North');
-        await MmBlocksTestHelper.waitForTextMatching(/Detox mm_blocks query OK \(cli=from_block&srv=from_action\)/);
+        await MmBlocksTestHelper.waitForTextMatching(/Detox orlu_blocks query OK \(cli=from_block&srv=from_action\)/);
         await MmBlocksTestHelper.expectOnlyVisibleToYou();
         await ThreadScreen.back();
     });
 
-    it('MM-T6228_1 - should toggle collapsible mm_blocks open and closed', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks collapsible default');
+    it('MM-T6228_1 - should toggle collapsible orlu_blocks open and closed', async () => {
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks collapsible default');
         const headerLabel = `Detox collapsible header ${getRandomId()}`;
         const bodyLabel = `Detox collapsible body ${getRandomId()}`;
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks collapsible', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks collapsible', {
             text: marker,
             props: {
-                mm_blocks: [{
+                orlu_blocks: [{
                     type: 'collapsible',
                     header: [{type: 'text', text: headerLabel}],
                     content: [{type: 'text', text: bodyLabel}],
@@ -556,14 +556,14 @@ describeMmBlocks('Interactive mm_blocks (incoming webhook)', () => {
     });
 
     it('MM-T6229_1 - should start expanded when collapsible collapsed is false', async () => {
-        const marker = MmBlocksTestHelper.randomMarker('E2E mm_blocks collapsible expanded');
+        const marker = MmBlocksTestHelper.randomMarker('E2E orlu_blocks collapsible expanded');
         const headerLabel = `Detox collapsible open header ${getRandomId()}`;
         const bodyLabel = `Detox collapsible open body ${getRandomId()}`;
 
-        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox mm_blocks collapsible expanded', {
+        await MmBlocksTestHelper.postIncomingWebhookBlocks(testChannel.id, 'Detox orlu_blocks collapsible expanded', {
             text: marker,
             props: {
-                mm_blocks: [{
+                orlu_blocks: [{
                     type: 'collapsible',
                     collapsed: false,
                     header: [{type: 'text', text: headerLabel}],

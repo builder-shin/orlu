@@ -137,7 +137,7 @@ func ESPostFromPostForIndexing(post *model.PostForIndexing, mmBlocksEnabled bool
 		ChannelType: post.ChannelType,
 	}
 
-	// Message stays in its own field; everything else searchable (attachments, mm_blocks, Block Kit blocks,
+	// Message stays in its own field; everything else searchable (attachments, orlu_blocks, Block Kit blocks,
 	// Adaptive cards) comes from model.Post.AllStrings (attachment Fallback is omitted), omitting the leading message segment when it is
 	// the same bytes as post.Message so it is not duplicated in the ES "attachments" text field.
 	allStrings := post.AllStrings(model.AllStringsOptions{OmitInteractiveBlocks: !mmBlocksEnabled})

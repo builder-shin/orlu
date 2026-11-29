@@ -83,7 +83,7 @@ const (
 )
 
 const (
-	SessionAttributeHeaderClientAttributes = "X-MM-Session-Attributes"
+	SessionAttributeHeaderClientAttributes = "X-Orlu-Session-Attributes"
 	SessionAttributeHeaderProxyDeviceID    = "X-Orlu-Session-Attribute-Device-Id"
 )
 

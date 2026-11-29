@@ -19,7 +19,7 @@ export const MM_BLOCKS_SIMPLE = [
         type: 'button',
         text: 'Sample action',
         style: 'primary',
-        action_id: 'mm_blocks_demo',
+        action_id: 'orlu_blocks_demo',
     },
 ] as const;
 

@@ -1669,7 +1669,7 @@ func TestGetExplicitMentions(t *testing.T) {
 			Message: "hello",
 			Props: model.StringInterface{
 				model.PostPropsMmBlocks: []any{
-					map[string]any{"type": "text", "text": "ping @user from mm_blocks"},
+					map[string]any{"type": "text", "text": "ping @user from orlu_blocks"},
 				},
 			},
 		}

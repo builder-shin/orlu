@@ -403,7 +403,7 @@ func TestESPostFromPostForIndexing(t *testing.T) {
 		assert.Contains(t, espost.Attachments, "Salesforce")
 	})
 
-	t.Run("interactive mm_blocks blocks and cards are indexed in attachments field", func(t *testing.T) {
+	t.Run("interactive orlu_blocks blocks and cards are indexed in attachments field", func(t *testing.T) {
 		post := model.PostForIndexing{
 			TeamId: model.NewId(),
 			Post: model.Post{

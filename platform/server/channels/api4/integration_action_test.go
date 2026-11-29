@@ -259,11 +259,11 @@ func TestDoPostActionCookieHandling(t *testing.T) {
 		CheckForbiddenStatus(t, resp)
 	})
 
-	t.Run("mm_blocks cookie without channel read permission returns forbidden", func(t *testing.T) {
+	t.Run("orlu_blocks cookie without channel read permission returns forbidden", func(t *testing.T) {
 		client2 := th.CreateClient()
 		th.LoginBasic2WithClient(t, client2)
 		privateChannel := th.CreateChannelWithClient(t, client2, model.ChannelTypePrivate)
-		mmActionID := "mm_blocks_act"
+		mmActionID := "orlu_blocks_act"
 
 		post := &model.Post{
 			Id:        model.NewId(),
@@ -291,14 +291,14 @@ func TestDoPostActionCookieHandling(t *testing.T) {
 		CheckForbiddenStatus(t, resp)
 	})
 
-	t.Run("mm_blocks cookie rejected when feature flag is disabled", func(t *testing.T) {
+	t.Run("orlu_blocks cookie rejected when feature flag is disabled", func(t *testing.T) {
 		th.ConfigStore.SetReadOnlyFF(false)
 		defer th.ConfigStore.SetReadOnlyFF(true)
 
 		th.App.UpdateConfig(func(cfg *model.Config) { cfg.FeatureFlags.MmBlocksEnabled = false })
 		defer th.App.UpdateConfig(func(cfg *model.Config) { cfg.FeatureFlags.MmBlocksEnabled = true })
 
-		mmActionID := "mm_blocks_act"
+		mmActionID := "orlu_blocks_act"
 		post := &model.Post{
 			Id:        model.NewId(),
 			Type:      model.PostTypeEphemeral,
@@ -328,8 +328,8 @@ func TestDoPostActionCookieHandling(t *testing.T) {
 		CheckBadRequestStatus(t, resp)
 	})
 
-	t.Run("mm_blocks cookie allows action when user can read channel", func(t *testing.T) {
-		mmActionID := "mm_blocks_act"
+	t.Run("orlu_blocks cookie allows action when user can read channel", func(t *testing.T) {
+		mmActionID := "orlu_blocks_act"
 		post := &model.Post{
 			Id:        model.NewId(),
 			Type:      model.PostTypeEphemeral,
@@ -1207,7 +1207,7 @@ func TestDoPostActionMalformedBody(t *testing.T) {
 	})
 }
 
-const mmBlocksChannelAuthActionID = "mm_blocks_act"
+const mmBlocksChannelAuthActionID = "orlu_blocks_act"
 
 func newMmBlocksActionPostInChannel(t *testing.T, th *TestHelper, channelID, userID, upstreamURL string) (*model.Post, string) {
 	t.Helper()
@@ -1215,7 +1215,7 @@ func newMmBlocksActionPostInChannel(t *testing.T, th *TestHelper, channelID, use
 	require.Nil(t, appErr)
 
 	post := &model.Post{
-		Message:   "mm_blocks action post",
+		Message:   "orlu_blocks action post",
 		ChannelId: channelID,
 		UserId:    userID,
 		Props: model.StringInterface{
@@ -1311,7 +1311,7 @@ func TestDoPostActionCookieChannelAuthorization(t *testing.T) {
 		CheckForbiddenStatus(t, resp)
 	})
 
-	t.Run("non-member cannot act on the private mm_blocks post without a cookie", func(t *testing.T) {
+	t.Run("non-member cannot act on the private orlu_blocks post without a cookie", func(t *testing.T) {
 		resp, err := nonMember.DoPostActionWithCookie(context.Background(), privateMmPost.Id, privateMmActionID, "", "", nil, model.PostActionIntegrationFormatMmBlock)
 		require.Error(t, err)
 		CheckForbiddenStatus(t, resp)
@@ -1323,7 +1323,7 @@ func TestDoPostActionCookieChannelAuthorization(t *testing.T) {
 		CheckForbiddenStatus(t, resp)
 	})
 
-	t.Run("an mm_blocks cookie from a readable channel cannot authorize a different post", func(t *testing.T) {
+	t.Run("an orlu_blocks cookie from a readable channel cannot authorize a different post", func(t *testing.T) {
 		resp, err := nonMember.DoPostActionWithCookie(context.Background(), privateMmPost.Id, privateMmActionID, "", readableMmCookie, nil, model.PostActionIntegrationFormatMmBlock)
 		require.Error(t, err)
 		CheckForbiddenStatus(t, resp)
@@ -1340,7 +1340,7 @@ func TestDoPostActionCookieChannelAuthorization(t *testing.T) {
 		assert.Equal(t, http.StatusOK, resp.StatusCode)
 	})
 
-	t.Run("a member can still act on mm_blocks using the post's own cookie", func(t *testing.T) {
+	t.Run("a member can still act on orlu_blocks using the post's own cookie", func(t *testing.T) {
 		legitMmCookie, ok := privateMmPost.GetProp(model.PostPropsMmBlocksActions).(string)
 		require.True(t, ok)
 		require.NotEmpty(t, legitMmCookie)

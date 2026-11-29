@@ -20,7 +20,7 @@ func addQueryProperty(mappings *types.TypeMapping, propertyName string, analyzer
 		}
 
 		textProp.Fields[analyzer] = types.TextProperty{
-			Analyzer: new("mm_" + analyzer),
+			Analyzer: new("orlu_" + analyzer),
 			Type:     "text",
 		}
 
@@ -40,7 +40,7 @@ func WithNoriAnalyzer() func(template *types.IndexTemplateMapping) {
 			"decompound_mode": "mixed",
 		}
 
-		template.Settings.Analysis.Analyzer["mm_nori"] = map[string]any{
+		template.Settings.Analysis.Analyzer["orlu_nori"] = map[string]any{
 			"char_filter": []string{
 				"leading_underscores",
 				"trailing_underscores",
@@ -67,7 +67,7 @@ func WithKuromojiAnalyzer() func(template *types.IndexTemplateMapping) {
 			"mode": "search",
 		}
 
-		template.Settings.Analysis.Analyzer["mm_kuromoji"] = map[string]any{
+		template.Settings.Analysis.Analyzer["orlu_kuromoji"] = map[string]any{
 			"char_filter": []string{
 				"leading_underscores",
 				"trailing_underscores",
@@ -91,7 +91,7 @@ func WithSmartCNAnalyzer() func(template *types.IndexTemplateMapping) {
 		addQueryProperty(template.Mappings, "message", "smartcn")
 		addQueryProperty(template.Mappings, "attachments", "smartcn")
 
-		template.Settings.Analysis.Analyzer["mm_smartcn"] = map[string]any{
+		template.Settings.Analysis.Analyzer["orlu_smartcn"] = map[string]any{
 			"char_filter": []string{
 				"leading_underscores",
 				"trailing_underscores",
@@ -127,36 +127,36 @@ func GetPostTemplate(cfg *model.Config, opts ...func(*types.IndexTemplateMapping
 					},
 				},
 				Analyzer: map[string]types.Analyzer{
-					"mm_lowercaser": map[string]any{
+					"orlu_lowercaser": map[string]any{
 						"tokenizer": "icu_tokenizer",
 						"filter": []string{
 							"icu_normalizer",
-							"mm_snowball",
-							"mm_stop",
+							"orlu_snowball",
+							"orlu_stop",
 						},
 						"char_filter": []string{
 							"leading_underscores",
 							"trailing_underscores",
 						},
 					},
-					"mm_url": map[string]any{
+					"orlu_url": map[string]any{
 						"tokenizer": "pattern",
 						"pattern":   "\\W",
 						"lowercase": true,
 					},
 				},
 				Filter: map[string]types.TokenFilter{
-					"mm_snowball": map[string]any{
+					"orlu_snowball": map[string]any{
 						"type":     "snowball",
 						"language": "English",
 					},
-					"mm_stop": map[string]any{
+					"orlu_stop": map[string]any{
 						"type":      "stop",
 						"stopwords": "_english_",
 					},
 				},
 				Normalizer: map[string]types.Normalizer{
-					"mm_hashtag": map[string]any{
+					"orlu_hashtag": map[string]any{
 						"type":        "custom",
 						"char_filter": []string{},
 						"filter":      []string{"lowercase", "icu_normalizer"},
@@ -167,20 +167,20 @@ func GetPostTemplate(cfg *model.Config, opts ...func(*types.IndexTemplateMapping
 		Mappings: &types.TypeMapping{
 			Properties: map[string]types.Property{
 				"message": types.TextProperty{
-					Analyzer: new("mm_lowercaser"),
+					Analyzer: new("orlu_lowercaser"),
 					Type:     "text",
 				},
 				"attachments": types.TextProperty{
-					Analyzer: new("mm_lowercaser"),
+					Analyzer: new("orlu_lowercaser"),
 					Type:     "text",
 				},
 				"urls": types.TextProperty{
-					Analyzer: new("mm_url"),
+					Analyzer: new("orlu_url"),
 					Type:     "text",
 				},
 				"hashtags": types.KeywordProperty{
 					Type:       "keyword",
-					Normalizer: new("mm_hashtag"),
+					Normalizer: new("orlu_hashtag"),
 					Store:      new(true),
 				},
 				"channel_type": types.KeywordProperty{
@@ -204,11 +204,11 @@ func GetFileInfoTemplate(cfg *model.Config) *putindextemplate.Request {
 	mappings := &types.TypeMapping{
 		Properties: map[string]types.Property{
 			"name": types.TextProperty{
-				Analyzer: new("mm_lowercaser"),
+				Analyzer: new("orlu_lowercaser"),
 				Type:     "text",
 			},
 			"content": types.TextProperty{
-				Analyzer: new("mm_lowercaser"),
+				Analyzer: new("orlu_lowercaser"),
 				Type:     "text",
 			},
 		},
@@ -236,12 +236,12 @@ func GetFileInfoTemplate(cfg *model.Config) *putindextemplate.Request {
 						},
 					},
 					Analyzer: map[string]types.Analyzer{
-						"mm_lowercaser": map[string]any{
+						"orlu_lowercaser": map[string]any{
 							"tokenizer": "icu_tokenizer",
 							"filter": []string{
 								"icu_normalizer",
-								"mm_snowball",
-								"mm_stop",
+								"orlu_snowball",
+								"orlu_stop",
 							},
 							"char_filter": []string{
 								"leading_underscores",
@@ -250,11 +250,11 @@ func GetFileInfoTemplate(cfg *model.Config) *putindextemplate.Request {
 						},
 					},
 					Filter: map[string]types.TokenFilter{
-						"mm_snowball": map[string]any{
+						"orlu_snowball": map[string]any{
 							"type":     "snowball",
 							"language": "English",
 						},
-						"mm_stop": map[string]any{
+						"orlu_stop": map[string]any{
 							"type":      "stop",
 							"stopwords": "_english_",
 						},

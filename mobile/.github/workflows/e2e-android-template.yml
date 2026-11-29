@@ -25,7 +25,7 @@ on:
         required: false
       MM_MOBILE_DETOX_AWS_SECRET_ACCESS_KEY:
         required: false
-      # Webhook sidecar. Unset means mm_blocks specs fall back to trycloudflare.
+      # Webhook sidecar. Unset means orlu_blocks specs fall back to trycloudflare.
       MM_MOBILE_E2E_WEBHOOK_PUBLIC_BASE_URL:
         required: false
       MM_MOBILE_E2E_CLOUDFLARED_TUNNEL_TOKEN:
@@ -441,7 +441,7 @@ jobs:
             android-emulator-${{ runner.os }}-${{ runner.arch }}-${{ env.AVD_NAME }}-api-${{ inputs.android_api_level }}-
             android-emulator-${{ runner.os }}-${{ runner.arch }}-
 
-      - name: Start mm_blocks webhook sidecar
+      - name: Start orlu_blocks webhook sidecar
         if: contains(matrix.specs, 'mm_blocks_')
         continue-on-error: true
         env:

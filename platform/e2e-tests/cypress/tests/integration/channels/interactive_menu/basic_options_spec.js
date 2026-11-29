@@ -77,7 +77,7 @@ describe('Interactive Menu', () => {
         const payload = getMessageMenusPayload({options});
         cy.postIncomingWebhook({url: incomingWebhook.url, data: payload, waitFor: 'attachment-pretext'});
 
-        // # Get mm_blocks from the last post
+        // # Get orlu_blocks from the last post
         cy.getLastPostId().then((postId) => {
             cy.getPostMmBlocks(postId).as('postMmBlocks');
         });
@@ -112,7 +112,7 @@ describe('Interactive Menu', () => {
         const payload = getMessageMenusPayload({options});
         cy.postIncomingWebhook({url: incomingWebhook.url, data: payload, waitFor: 'attachment-pretext'});
 
-        // # Get mm_blocks from the last post
+        // # Get orlu_blocks from the last post
         cy.getLastPostId().then((postId) => {
             cy.getPostMmBlocks(postId).within(() => {
                 // # Select option 1 by typing exact text and press enter
@@ -204,7 +204,7 @@ describe('Interactive Menu', () => {
         // # Post an incoming webhook for interactive menu with user options
         cy.postIncomingWebhook({url: incomingWebhook.url, data: userOptions, waitFor: 'attachment-pretext'});
 
-        // # Get mm_blocks from the last post
+        // # Get orlu_blocks from the last post
         cy.getLastPostId().then((postId) => {
             cy.getPostMmBlocks(postId).within(() => {
                 // # Type the missing user in the select input
@@ -577,7 +577,7 @@ describe('Interactive Menu', () => {
     });
 });
 
-// Matches `.mm-blocks-select` in block_renderer.scss (interactive menus render as mm_blocks).
+// Matches `.mm-blocks-select` in block_renderer.scss (interactive menus render as orlu_blocks).
 const MM_BLOCKS_SELECT_HEIGHT = '36px';
 const MM_BLOCKS_SELECT_WIDTH = '220px';
 const MM_BLOCKS_SELECT_PADDING_RIGHT = '24px';

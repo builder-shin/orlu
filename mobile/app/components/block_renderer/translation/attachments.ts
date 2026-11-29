@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-// Legacy Attachments (`props.attachments`) → mm_blocks
+// Legacy Attachments (`props.attachments`) → orlu_blocks
 
 import {ensureString} from '@utils/types';
 import {isUrlSafe} from '@utils/url';

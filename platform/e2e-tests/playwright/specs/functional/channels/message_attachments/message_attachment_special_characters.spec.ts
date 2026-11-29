@@ -21,7 +21,7 @@ async function postToWebhook(webhookId: string, payload: Record<string, unknown>
     }
 }
 
-/** Legacy attachments are translated to mm_blocks; author/title live in markdown text blocks. */
+/** Legacy attachments are translated to orlu_blocks; author/title live in markdown text blocks. */
 function mmBlocks(lastPost: {container: Locator}) {
     return lastPost.container.locator('.mm-blocks');
 }

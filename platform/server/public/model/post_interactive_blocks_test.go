@@ -80,7 +80,7 @@ func TestCollectMmactionIDsFromMmBlockText(t *testing.T) {
 	blocks := []any{
 		map[string]any{
 			"type": "text",
-			"text": "Choose [one](mmaction://pick1) or [two](mmaction://pick2)",
+			"text": "Choose [one](orluaction://pick1) or [two](orluaction://pick2)",
 		},
 	}
 	ids := CollectMmBlockActionIDs(blocks)
@@ -89,10 +89,10 @@ func TestCollectMmactionIDsFromMmBlockText(t *testing.T) {
 
 func TestCollectMmactionIDsFromText(t *testing.T) {
 	t.Run("skipsCode", func(t *testing.T) {
-		ids := CollectMmactionIDsFromText("Use [real](mmaction://real1) not `mmaction://inline`")
+		ids := CollectMmactionIDsFromText("Use [real](orluaction://real1) not `orluaction://inline`")
 		assert.Equal(t, map[string]struct{}{"real1": {}}, ids)
 
-		ids = CollectMmactionIDsFromText("```\n[mmaction://fence](mmaction://fence)\n```\n[ok](mmaction://ok1)")
+		ids = CollectMmactionIDsFromText("```\n[orluaction://fence](orluaction://fence)\n```\n[ok](orluaction://ok1)")
 		assert.Equal(t, map[string]struct{}{"ok1": {}}, ids)
 	})
 }
@@ -101,7 +101,7 @@ func TestCollectBlockKitActionIDs(t *testing.T) {
 	blocks := []any{
 		map[string]any{
 			"type": "section",
-			"text": map[string]any{"type": "mrkdwn", "text": "[Go](mmaction://md1)"},
+			"text": map[string]any{"type": "mrkdwn", "text": "[Go](orluaction://md1)"},
 			"accessory": map[string]any{
 				"type": "button", "text": map[string]any{"type": "plain_text", "text": "Btn"},
 				"action_id": "acc1",
@@ -127,7 +127,7 @@ func TestCollectAdaptiveCardActionIDs(t *testing.T) {
 		map[string]any{
 			"type": "AdaptiveCard",
 			"body": []any{
-				map[string]any{"type": "TextBlock", "text": "See [here](mmaction://cardmd)"},
+				map[string]any{"type": "TextBlock", "text": "See [here](orluaction://cardmd)"},
 				map[string]any{
 					"type": "ActionSet",
 					"actions": []any{
@@ -188,7 +188,7 @@ func TestValidateMmBlocksActionsOnPost(t *testing.T) {
 func TestValidateInteractiveActionsForWebhook(t *testing.T) {
 	t.Run("messageMmaction", func(t *testing.T) {
 		post := &Post{
-			Message: "Click [go](mmaction://go1)",
+			Message: "Click [go](orluaction://go1)",
 			Props: map[string]any{
 				PostPropsMmBlocksActions: map[string]any{
 					"go1": map[string]any{"type": "external", "url": "http://example.com"},
@@ -197,7 +197,7 @@ func TestValidateInteractiveActionsForWebhook(t *testing.T) {
 		}
 		require.NoError(t, ValidateInteractiveActionsForWebhook(post))
 
-		postMissing := &Post{Message: "Click [go](mmaction://go1)"}
+		postMissing := &Post{Message: "Click [go](orluaction://go1)"}
 		require.Error(t, ValidateInteractiveActionsForWebhook(postMissing))
 	})
 }

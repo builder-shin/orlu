@@ -42,7 +42,7 @@ export type Options = Partial<{
      */
     fetchMissingUsers: boolean;
 
-    /** Encrypted mm_blocks_actions cookie (ephemeral posts). */
+    /** Encrypted orlu_blocks_actions cookie (ephemeral posts). */
     mmBlocksActionCookie: string;
 
     /** integration_format when using mmBlocksActionCookie. */
@@ -175,13 +175,13 @@ export default function messageHtmlToComponent(html: string, options: Options = 
     if (options.allowInlineActions) {
         // replaceChildren: false replaces the entire <a> tag (not just its
         // children) — without it the anchor would remain as a wrapper around
-        // the button, leaving the original mmaction:// href clickable.
+        // the button, leaving the original orluaction:// href clickable.
         processingInstructions.push({
             replaceChildren: false,
             shouldProcessNode: (node: any) =>
                 node.type === 'tag' && node.name === 'a' &&
                 typeof node.attribs?.href === 'string' &&
-                node.attribs.href.startsWith('mmaction://'),
+                node.attribs.href.startsWith('orluaction://'),
             processNode: (node: any, children: any, index?: number) => (
                 <InlineActionButton
                     key={`inline-action-${index}`}

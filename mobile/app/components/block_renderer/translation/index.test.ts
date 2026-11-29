@@ -32,7 +32,7 @@ describe('hasInteractiveMessageProps', () => {
         expect(hasInteractiveMessageProps(undefined)).toBe(false);
         expect(hasInteractiveMessageProps({})).toBe(false);
         expect(hasInteractiveMessageProps({
-            mm_blocks: [],
+            orlu_blocks: [],
             blocks: [],
             cards: [],
             attachments: [],
@@ -40,7 +40,7 @@ describe('hasInteractiveMessageProps', () => {
     });
 
     it('should return true when any supported interactive array is non-empty', () => {
-        expect(hasInteractiveMessageProps({mm_blocks: MM_BLOCKS_SIMPLE})).toBe(true);
+        expect(hasInteractiveMessageProps({orlu_blocks: MM_BLOCKS_SIMPLE})).toBe(true);
         expect(hasInteractiveMessageProps({blocks: BLOCK_KIT_SIMPLE})).toBe(true);
         expect(hasInteractiveMessageProps({cards: ADAPTIVE_CARDS_SIMPLE})).toBe(true);
         expect(hasInteractiveMessageProps({attachments: ATTACHMENTS_SIMPLE})).toBe(true);
@@ -56,7 +56,7 @@ describe('translatePostProps', () => {
 
         it('should return null when interactive arrays are empty', () => {
             expect(translatePostProps({
-                mm_blocks: [],
+                orlu_blocks: [],
                 blocks: [],
                 cards: [],
                 attachments: [],
@@ -65,16 +65,16 @@ describe('translatePostProps', () => {
     });
 
     describe('format priority', () => {
-        it('should prefer mm_blocks over blocks, cards, and attachments', () => {
+        it('should prefer orlu_blocks over blocks, cards, and attachments', () => {
             expect(translatePostProps({
-                mm_blocks: [...MM_BLOCKS_SIMPLE],
+                orlu_blocks: [...MM_BLOCKS_SIMPLE],
                 blocks: [...BLOCK_KIT_SIMPLE],
                 cards: [...ADAPTIVE_CARDS_SIMPLE],
                 attachments: [...ATTACHMENTS_SIMPLE],
             }, mockIntl)).toMatchSnapshot();
         });
 
-        it('should prefer blocks over cards and attachments when mm_blocks is absent', () => {
+        it('should prefer blocks over cards and attachments when orlu_blocks is absent', () => {
             expect(translatePostProps({
                 blocks: [...BLOCK_KIT_SIMPLE],
                 cards: [...ADAPTIVE_CARDS_SIMPLE],
@@ -82,7 +82,7 @@ describe('translatePostProps', () => {
             }, mockIntl)).toMatchSnapshot();
         });
 
-        it('should prefer cards over attachments when mm_blocks and blocks are absent', () => {
+        it('should prefer cards over attachments when orlu_blocks and blocks are absent', () => {
             expect(translatePostProps({
                 cards: [...ADAPTIVE_CARDS_SIMPLE],
                 attachments: [...ATTACHMENTS_SIMPLE],
@@ -91,8 +91,8 @@ describe('translatePostProps', () => {
     });
 
     describe('simple payloads', () => {
-        it('should translate native mm_blocks', () => {
-            expect(translatePostProps({mm_blocks: [...MM_BLOCKS_SIMPLE]}, mockIntl)).toMatchSnapshot();
+        it('should translate native orlu_blocks', () => {
+            expect(translatePostProps({orlu_blocks: [...MM_BLOCKS_SIMPLE]}, mockIntl)).toMatchSnapshot();
         });
 
         it('should translate Block Kit blocks', () => {
@@ -109,8 +109,8 @@ describe('translatePostProps', () => {
     });
 
     describe('complex payloads', () => {
-        it('should translate rich mm_blocks (container, column_set, collapsible, select)', () => {
-            expect(translatePostProps({mm_blocks: [...MM_BLOCKS_COMPLEX]}, mockIntl)).toMatchSnapshot();
+        it('should translate rich orlu_blocks (container, column_set, collapsible, select)', () => {
+            expect(translatePostProps({orlu_blocks: [...MM_BLOCKS_COMPLEX]}, mockIntl)).toMatchSnapshot();
         });
 
         it('should translate rich attachments (fields, media, footer, actions, multiple cards)', () => {
@@ -127,24 +127,24 @@ describe('translatePostProps', () => {
     });
 
     describe('malformed inputs', () => {
-        it('should fall through when mm_blocks is not an array and use attachments', () => {
+        it('should fall through when orlu_blocks is not an array and use attachments', () => {
             expect(translatePostProps({
-                mm_blocks: 'not-an-array' as unknown,
+                orlu_blocks: 'not-an-array' as unknown,
                 attachments: [{text: 'fallback attachment'}],
             }, mockIntl)).toMatchSnapshot();
         });
 
-        it('should not fall through when mm_blocks is a non-empty array but every entry is invalid', () => {
-            const result = translatePostProps({mm_blocks: [...MALFORMED_MM_BLOCKS_ONLY_INVALID]}, mockIntl);
+        it('should not fall through when orlu_blocks is a non-empty array but every entry is invalid', () => {
+            const result = translatePostProps({orlu_blocks: [...MALFORMED_MM_BLOCKS_ONLY_INVALID]}, mockIntl);
             expect(result).toEqual([]);
             expect(translatePostProps({
-                mm_blocks: [...MALFORMED_MM_BLOCKS_ONLY_INVALID],
-                attachments: [{text: 'ignored because mm_blocks length > 0'}],
+                orlu_blocks: [...MALFORMED_MM_BLOCKS_ONLY_INVALID],
+                attachments: [{text: 'ignored because orlu_blocks length > 0'}],
             }, mockIntl)).toEqual([]);
         });
 
-        it('should keep valid mm_blocks and drop invalid siblings', () => {
-            expect(translatePostProps({mm_blocks: [...MALFORMED_MM_BLOCKS_MIXED]}, mockIntl)).toMatchSnapshot();
+        it('should keep valid orlu_blocks and drop invalid siblings', () => {
+            expect(translatePostProps({orlu_blocks: [...MALFORMED_MM_BLOCKS_MIXED]}, mockIntl)).toMatchSnapshot();
         });
 
         it('should skip invalid attachment entries and keep partial attachment content', () => {
@@ -169,7 +169,7 @@ describe('translatePostProps', () => {
 
         it('should treat non-array interactive props as absent for format detection', () => {
             expect(translatePostProps({
-                mm_blocks: {type: 'text', text: 'object not array'} as unknown,
+                orlu_blocks: {type: 'text', text: 'object not array'} as unknown,
                 blocks: null as unknown,
                 cards: undefined,
                 attachments: [{text: 'uses attachments'}],
@@ -182,11 +182,11 @@ describe('translatePostProps', () => {
             jest.restoreAllMocks();
         });
 
-        it('should return an error block when mm_blocks translation throws', () => {
+        it('should return an error block when orlu_blocks translation throws', () => {
             jest.spyOn(mmBlock, 'translateMMBlocks').mockImplementation(() => {
                 throw new RangeError('Maximum call stack size exceeded');
             });
-            expect(translatePostProps({mm_blocks: [{type: 'text', text: 'x'}]}, mockIntl)).toEqual([{
+            expect(translatePostProps({orlu_blocks: [{type: 'text', text: 'x'}]}, mockIntl)).toEqual([{
                 type: 'container',
                 accent_color: 'danger',
                 border: true,
@@ -201,7 +201,7 @@ describe('translatePostProps', () => {
             jest.spyOn(limits, 'applyBlockTranslationLimits').mockImplementation(() => {
                 throw new Error('limit walk failed');
             });
-            expect(translatePostProps({mm_blocks: [{type: 'text', text: 'ok'}]}, mockIntl)).toEqual([{
+            expect(translatePostProps({orlu_blocks: [{type: 'text', text: 'ok'}]}, mockIntl)).toEqual([{
                 type: 'container',
                 accent_color: 'danger',
                 border: true,
@@ -215,11 +215,11 @@ describe('translatePostProps', () => {
 });
 
 describe('getPostInteractiveIntegrationFormat', () => {
-    it('should return mm_block when mm_blocks is non-empty', () => {
-        expect(getPostInteractiveIntegrationFormat({mm_blocks: [...MM_BLOCKS_SIMPLE]})).toBe('mm_block');
+    it('should return orlu_block when orlu_blocks is non-empty', () => {
+        expect(getPostInteractiveIntegrationFormat({orlu_blocks: [...MM_BLOCKS_SIMPLE]})).toBe('orlu_block');
     });
 
-    it('should return block when blocks is non-empty and mm_blocks is not used', () => {
+    it('should return block when blocks is non-empty and orlu_blocks is not used', () => {
         expect(getPostInteractiveIntegrationFormat({blocks: [...BLOCK_KIT_SIMPLE]})).toBe('block');
     });
 
@@ -237,13 +237,13 @@ describe('getPostInteractiveIntegrationFormat', () => {
 
     it('should match translatePostProps source priority', () => {
         const allFormats = {
-            mm_blocks: [...MM_BLOCKS_SIMPLE],
+            orlu_blocks: [...MM_BLOCKS_SIMPLE],
             blocks: [...BLOCK_KIT_SIMPLE],
             cards: [...ADAPTIVE_CARDS_SIMPLE],
             attachments: [...ATTACHMENTS_SIMPLE],
         };
 
-        expect(getPostInteractiveIntegrationFormat(allFormats)).toBe('mm_block');
+        expect(getPostInteractiveIntegrationFormat(allFormats)).toBe('orlu_block');
         expect(translatePostProps(allFormats, mockIntl)).not.toBeNull();
 
         const withoutMmBlocks = {
@@ -258,22 +258,22 @@ describe('getPostInteractiveIntegrationFormat', () => {
     });
 
     describe('malformed inputs', () => {
-        it('should ignore non-array mm_blocks when choosing integration format', () => {
+        it('should ignore non-array orlu_blocks when choosing integration format', () => {
             expect(getPostInteractiveIntegrationFormat({
-                mm_blocks: 'invalid' as unknown,
+                orlu_blocks: 'invalid' as unknown,
                 blocks: [...BLOCK_KIT_SIMPLE],
             })).toBe('block');
         });
 
-        it('should return mm_block when mm_blocks is a non-empty array even if translation yields no blocks', () => {
+        it('should return orlu_block when orlu_blocks is a non-empty array even if translation yields no blocks', () => {
             expect(getPostInteractiveIntegrationFormat({
-                mm_blocks: [...MALFORMED_MM_BLOCKS_ONLY_INVALID],
-            })).toBe('mm_block');
+                orlu_blocks: [...MALFORMED_MM_BLOCKS_ONLY_INVALID],
+            })).toBe('orlu_block');
         });
 
         it('should return attachment for empty arrays', () => {
             expect(getPostInteractiveIntegrationFormat({
-                mm_blocks: [],
+                orlu_blocks: [],
                 blocks: [],
                 cards: [],
                 attachments: [],

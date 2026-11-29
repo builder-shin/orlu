@@ -162,14 +162,14 @@ function appendHumanReadableStringsFromAdaptiveCardsTree(raw: unknown, out: stri
     }
 }
 
-// Mirrors model.appendHumanReadableInteractiveStrings (mm_blocks, Block Kit blocks, Adaptive cards).
+// Mirrors model.appendHumanReadableInteractiveStrings (orlu_blocks, Block Kit blocks, Adaptive cards).
 export function scanHumanReadableStringsFromInteractiveProps(props: Record<string, unknown> | undefined): string[] {
     const out: string[] = [];
     if (!props) {
         return out;
     }
-    if (props.mm_blocks) {
-        appendHumanReadableStringsFromMmBlocks(props.mm_blocks, out);
+    if (props.orlu_blocks) {
+        appendHumanReadableStringsFromMmBlocks(props.orlu_blocks, out);
     }
     if (props.blocks) {
         appendHumanReadableStringsFromBlockKitTree(props.blocks, out);

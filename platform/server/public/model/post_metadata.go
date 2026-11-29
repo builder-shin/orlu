@@ -14,7 +14,7 @@ type PostMetadata struct {
 	Embeds []*PostEmbed `json:"embeds,omitempty"`
 
 	// Emojis holds all custom emojis used in the post, reactions, message attachments, and
-	// interactive payloads (mm_blocks, Block Kit blocks, Adaptive Cards) where applicable.
+	// interactive payloads (orlu_blocks, Block Kit blocks, Adaptive Cards) where applicable.
 	Emojis []*Emoji `json:"emojis,omitempty"`
 
 	// Files holds information about the file attachments on the post.

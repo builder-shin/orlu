@@ -32,7 +32,7 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>orlu</string>
-				<string>mmauthbeta</string>
+				<string>orluauthbeta</string>
 			</array>
 		</dict>
 	</array>

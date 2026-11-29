@@ -91,7 +91,7 @@ export type PostActionIntegrationFormat =
     'apps_binding' |
     'block' |
     'card' |
-    'mm_block';
+    'orlu_block';
 
 export type PostActionResponse = {
     status: string;

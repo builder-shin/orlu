@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-// Native `props.mm_blocks` entries → validated `MmBlock` (same schema; rejects invalid payloads).
+// Native `props.orlu_blocks` entries → validated `MmBlock` (same schema; rejects invalid payloads).
 // Future: expand with composite block types (e.g. `actions`) that desugar into base blocks.
 
 import type {
@@ -20,7 +20,7 @@ import type {
     MmStaticSelectBlock,
     MmStaticSelectOption,
     MmTextBlock,
-} from '@orlu/types/mm_blocks';
+} from '@orlu/types/orlu_blocks';
 import {ensureString} from '@orlu/types/utilities';
 
 import {parseMmButtonStyle} from '../utils/button';
@@ -605,7 +605,7 @@ function translateCollapsibleBlock(raw: Record<string, unknown>): MmCollapsibleB
 }
 
 /**
- * Validates a single native mm_blocks entry and returns a normalised `MmBlock`, or null if invalid.
+ * Validates a single native orlu_blocks entry and returns a normalised `MmBlock`, or null if invalid.
  * Unknown block `type` values are rejected (reserved for future composite desugaring).
  */
 export function translateMMBlock(raw: unknown): MmBlock | null {
@@ -641,7 +641,7 @@ export function translateMMBlock(raw: unknown): MmBlock | null {
 }
 
 /**
- * Validates each entry in a native `mm_blocks` array. Invalid elements are omitted.
+ * Validates each entry in a native `orlu_blocks` array. Invalid elements are omitted.
  */
 export function translateMMBlocks(blocks: unknown[]): MmBlock[] {
     const out: MmBlock[] = [];

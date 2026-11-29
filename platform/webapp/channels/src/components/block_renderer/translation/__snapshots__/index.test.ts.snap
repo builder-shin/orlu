@@ -1157,7 +1157,7 @@ Array [
 ]
 `;
 
-exports[`translatePostProps complex payloads should translate rich mm_blocks (container, column_set, collapsible, select) 1`] = `
+exports[`translatePostProps complex payloads should translate rich orlu_blocks (container, column_set, collapsible, select) 1`] = `
 Array [
   Object {
     "accent_color": "primary",
@@ -1445,7 +1445,7 @@ Array [
 ]
 `;
 
-exports[`translatePostProps format priority should prefer blocks over cards and attachments when mm_blocks is absent 1`] = `
+exports[`translatePostProps format priority should prefer blocks over cards and attachments when orlu_blocks is absent 1`] = `
 Array [
   Object {
     "content": Array [
@@ -1474,7 +1474,7 @@ Array [
 ]
 `;
 
-exports[`translatePostProps format priority should prefer cards over attachments when mm_blocks and blocks are absent 1`] = `
+exports[`translatePostProps format priority should prefer cards over attachments when orlu_blocks and blocks are absent 1`] = `
 Array [
   Object {
     "is_subtle": undefined,
@@ -1484,14 +1484,14 @@ Array [
 ]
 `;
 
-exports[`translatePostProps format priority should prefer mm_blocks over blocks, cards, and attachments 1`] = `
+exports[`translatePostProps format priority should prefer orlu_blocks over blocks, cards, and attachments 1`] = `
 Array [
   Object {
     "text": "Hello **from** mm blocks",
     "type": "text",
   },
   Object {
-    "action_id": "mm_blocks_demo",
+    "action_id": "orlu_blocks_demo",
     "style": "primary",
     "text": "Sample action",
     "type": "button",
@@ -1499,7 +1499,7 @@ Array [
 ]
 `;
 
-exports[`translatePostProps malformed inputs should fall through when mm_blocks is not an array and use attachments 1`] = `
+exports[`translatePostProps malformed inputs should fall through when orlu_blocks is not an array and use attachments 1`] = `
 Array [
   Object {
     "accent_color": undefined,
@@ -1515,7 +1515,7 @@ Array [
 ]
 `;
 
-exports[`translatePostProps malformed inputs should keep valid mm_blocks and drop invalid siblings 1`] = `
+exports[`translatePostProps malformed inputs should keep valid orlu_blocks and drop invalid siblings 1`] = `
 Array [
   Object {
     "text": "Valid block",
@@ -1674,14 +1674,14 @@ Array [
 ]
 `;
 
-exports[`translatePostProps simple payloads should translate native mm_blocks 1`] = `
+exports[`translatePostProps simple payloads should translate native orlu_blocks 1`] = `
 Array [
   Object {
     "text": "Hello **from** mm blocks",
     "type": "text",
   },
   Object {
-    "action_id": "mm_blocks_demo",
+    "action_id": "orlu_blocks_demo",
     "style": "primary",
     "text": "Sample action",
     "type": "button",

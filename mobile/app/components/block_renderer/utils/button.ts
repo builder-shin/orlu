@@ -69,7 +69,7 @@ function resolveMmButtonAccentColor(style: string, theme: Theme): string | undef
     return undefined;
 }
 
-/** Colors for mm_blocks buttons — default uses `btn-tertiary` (theme button bg), not center channel gray. */
+/** Colors for orlu_blocks buttons — default uses `btn-tertiary` (theme button bg), not center channel gray. */
 export function resolveMmButtonColors(style: string | undefined, theme: Theme): MmButtonColors {
     const buttonStyle = style ?? 'default';
 

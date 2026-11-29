@@ -65,7 +65,7 @@ type IncomingWebhookRequest struct {
 }
 
 // HasInteractiveMessageProps reports whether props contain post content beyond the
-// message field. Legacy props.attachments always count. mm_blocks, blocks, and cards
+// message field. Legacy props.attachments always count. orlu_blocks, blocks, and cards
 // count only when mmBlocksEnabled is true (Interactive Messages feature flag).
 func (r *IncomingWebhookRequest) HasInteractiveMessageProps(mmBlocksEnabled bool) bool {
 	if r == nil || len(r.Props) == 0 {

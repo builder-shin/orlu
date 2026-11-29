@@ -113,9 +113,9 @@ func TestHandleIncomingWebhookInteractiveContentWithoutText(t *testing.T) {
 		require.Nil(t, th.App.DeleteIncomingWebhook(hook.Id))
 	}()
 
-	blockText := "webhook mm_blocks only " + model.NewId()
+	blockText := "webhook orlu_blocks only " + model.NewId()
 
-	t.Run("allows mm_blocks without text when feature flag enabled", func(t *testing.T) {
+	t.Run("allows orlu_blocks without text when feature flag enabled", func(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) { cfg.FeatureFlags.MmBlocksEnabled = true })
 		defer th.App.UpdateConfig(func(cfg *model.Config) { cfg.FeatureFlags.MmBlocksEnabled = true })
 
@@ -144,7 +144,7 @@ func TestHandleIncomingWebhookInteractiveContentWithoutText(t *testing.T) {
 		require.NotNil(t, found)
 	})
 
-	t.Run("rejects mm_blocks without text when feature flag disabled", func(t *testing.T) {
+	t.Run("rejects orlu_blocks without text when feature flag disabled", func(t *testing.T) {
 		th.App.UpdateConfig(func(cfg *model.Config) { cfg.FeatureFlags.MmBlocksEnabled = false })
 		defer th.App.UpdateConfig(func(cfg *model.Config) { cfg.FeatureFlags.MmBlocksEnabled = true })
 
@@ -1121,7 +1121,7 @@ func TestCreateWebhookPostLinks(t *testing.T) {
 func TestValidateWebhookPostInteractiveActions(t *testing.T) {
 	mainHelper.Parallel(t)
 
-	t.Run("orphan mm_blocks_actions", func(t *testing.T) {
+	t.Run("orphan orlu_blocks_actions", func(t *testing.T) {
 		post := &model.Post{
 			Message: "foo",
 			Props: map[string]any{
@@ -1134,7 +1134,7 @@ func TestValidateWebhookPostInteractiveActions(t *testing.T) {
 		require.NotNil(t, err)
 	})
 
-	t.Run("button without mm_blocks_actions", func(t *testing.T) {
+	t.Run("button without orlu_blocks_actions", func(t *testing.T) {
 		post := &model.Post{
 			Message: "foo",
 			Props: map[string]any{
@@ -1147,7 +1147,7 @@ func TestValidateWebhookPostInteractiveActions(t *testing.T) {
 		require.NotNil(t, err)
 	})
 
-	t.Run("disabled button without mm_blocks_actions", func(t *testing.T) {
+	t.Run("disabled button without orlu_blocks_actions", func(t *testing.T) {
 		post := &model.Post{
 			Message: "foo",
 			Props: map[string]any{
@@ -1274,9 +1274,9 @@ func TestSplitWebhookPost(t *testing.T) {
 		},
 		"MessageMmactionWithActions": {
 			// Message exceeds maxPostSize so splitWebhookPost uses the slow path; interactive
-			// content lands on the final chunk where the mmaction link lives.
+			// content lands on the final chunk where the orluaction link lives.
 			Post: &model.Post{
-				Message: strings.Repeat("x", maxPostSize) + "Click [go](mmaction://go1)",
+				Message: strings.Repeat("x", maxPostSize) + "Click [go](orluaction://go1)",
 				Props: map[string]any{
 					model.PostPropsMmBlocksActions: map[string]any{
 						"go1": map[string]any{"type": "external", "url": "http://example.com"},
@@ -1288,7 +1288,7 @@ func TestSplitWebhookPost(t *testing.T) {
 					Message: strings.Repeat("x", maxPostSize),
 				},
 				{
-					Message: "Click [go](mmaction://go1)",
+					Message: "Click [go](orluaction://go1)",
 					Props: map[string]any{
 						model.PostPropsMmBlocksActions: map[string]any{
 							"go1": map[string]any{"type": "external", "url": "http://example.com"},
@@ -1390,7 +1390,7 @@ func TestSplitWebhookPost(t *testing.T) {
 		})
 	}
 
-	t.Run("mm blocks disabled does not distribute deferred mm_blocks", func(t *testing.T) {
+	t.Run("mm blocks disabled does not distribute deferred orlu_blocks", func(t *testing.T) {
 		post := &model.Post{
 			Message: strings.Repeat("本", maxPostSize*3/2),
 			Props: map[string]any{
@@ -1430,7 +1430,7 @@ func TestCreateWebhookPostFeatureFlag(t *testing.T) {
 		require.Nil(t, hookErr)
 		defer func() { _ = th.App.DeleteIncomingWebhook(hook.Id) }()
 
-		t.Run("skips interactive validation for orphan mm_blocks_actions", func(t *testing.T) {
+		t.Run("skips interactive validation for orphan orlu_blocks_actions", func(t *testing.T) {
 			post, appErr := th.App.CreateWebhookPost(th.Context, hook.UserId, th.BasicChannel, "hello", "user", "http://iconurl", "",
 				model.StringInterface{
 					model.PostPropsMmBlocksActions: map[string]any{
@@ -1442,7 +1442,7 @@ func TestCreateWebhookPostFeatureFlag(t *testing.T) {
 			require.NotNil(t, post)
 		})
 
-		t.Run("does not distribute mm_blocks on message split", func(t *testing.T) {
+		t.Run("does not distribute orlu_blocks on message split", func(t *testing.T) {
 			marker := "mm-blocks-off-" + model.NewId()
 			longMessage := marker + strings.Repeat("x", th.App.MaxPostSize()+100)
 
@@ -1465,7 +1465,7 @@ func TestCreateWebhookPostFeatureFlag(t *testing.T) {
 			require.Nil(t, listErr)
 			for _, p := range list.Posts {
 				if strings.Contains(p.Message, marker) || p.Message == "" {
-					assert.Nil(t, p.GetProp(model.PostPropsMmBlocks), "mm_blocks must not be placed when feature flag is off")
+					assert.Nil(t, p.GetProp(model.PostPropsMmBlocks), "orlu_blocks must not be placed when feature flag is off")
 				}
 			}
 		})

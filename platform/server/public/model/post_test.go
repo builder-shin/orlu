@@ -1515,7 +1515,7 @@ func TestPost_PropsIsValid(t *testing.T) {
 			},
 			wantErr: "",
 		},
-		"valid mm_blocks array is treated as opaque data": {
+		"valid orlu_blocks array is treated as opaque data": {
 			props: StringInterface{
 				PostPropsMmBlocks: []any{
 					map[string]any{"type": "text", "content": "Hello world"},
@@ -1524,7 +1524,7 @@ func TestPost_PropsIsValid(t *testing.T) {
 			},
 			wantErr: "",
 		},
-		"valid mm_blocks with unknown block types is treated as opaque data": {
+		"valid orlu_blocks with unknown block types is treated as opaque data": {
 			props: StringInterface{
 				PostPropsMmBlocks: []any{
 					map[string]any{"type": "unknown_future_block_type", "foo": "bar"},
@@ -1532,14 +1532,14 @@ func TestPost_PropsIsValid(t *testing.T) {
 			},
 			wantErr: "",
 		},
-		"valid mm_blocks with empty blocks prop": {
+		"valid orlu_blocks with empty blocks prop": {
 			props: StringInterface{
 				PostPropsMmBlocks:       []any{map[string]any{"type": "text", "text": "a"}},
 				PostPropsBlockKitBlocks: []any{},
 			},
 			wantErr: "",
 		},
-		"valid attachments with empty mm_blocks array": {
+		"valid attachments with empty orlu_blocks array": {
 			props: StringInterface{
 				PostPropsMmBlocks: []any{},
 				PostPropsAttachments: []*MessageAttachment{
@@ -1548,7 +1548,7 @@ func TestPost_PropsIsValid(t *testing.T) {
 			},
 			wantErr: "",
 		},
-		"invalid multiple interactive payloads mm_blocks and blocks": {
+		"invalid multiple interactive payloads orlu_blocks and blocks": {
 			props: StringInterface{
 				PostPropsMmBlocks: []any{map[string]any{"type": "text", "text": "a"}},
 				PostPropsBlockKitBlocks: []any{

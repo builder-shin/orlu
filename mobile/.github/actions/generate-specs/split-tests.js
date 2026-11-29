@@ -167,7 +167,7 @@ class Specs {
     let mmBlocksFiles = this.rawFiles.filter(isMmBlocksSpec);
     let otherFiles = this.rawFiles.filter((f) => !isMmBlocksSpec(f));
 
-    // Isolating mm_blocks costs a whole shard, so it needs parallelism >= 2 once there
+    // Isolating orlu_blocks costs a whole shard, so it needs parallelism >= 2 once there
     // are other specs to separate it from. At parallelism=1 merge instead, otherwise we
     // emit two matrix jobs for a one-job configuration.
     if (mmBlocksFiles.length > 0 && otherFiles.length > 0 && this.parallelism < 2) {

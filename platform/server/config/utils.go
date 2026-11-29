@@ -10,6 +10,7 @@ import (
 	"net/mail"
 	"net/url"
 	"reflect"
+	"slices"
 	"strings"
 
 	"github.com/builder-shin/orlu/platform/server/channels/utils"
@@ -144,6 +145,25 @@ func fixConfig(cfg *model.Config) {
 	fixEmailAddressSettings(cfg)
 	fixOutOfRangeNumericSettings(cfg)
 	fixUpstreamServices(cfg)
+	fixLegacyAppCustomURLSchemes(cfg)
+}
+
+// fixLegacyAppCustomURLSchemes 는 DB에 저장된 예전 모바일 SSO 스킴(mmauth://)을 orlu 스킴으로 바꾸고 다른 항목은 그대로 둔다.
+func fixLegacyAppCustomURLSchemes(cfg *model.Config) {
+	if len(cfg.NativeAppSettings.AppCustomURLSchemes) == 0 {
+		return
+	}
+	renamed := map[string]string{"mmauth://": "orluauth://", "mmauthbeta://": "orluauthbeta://"}
+	schemes := make([]string, 0, len(cfg.NativeAppSettings.AppCustomURLSchemes))
+	for _, scheme := range cfg.NativeAppSettings.AppCustomURLSchemes {
+		if s, ok := renamed[strings.ToLower(scheme)]; ok {
+			scheme = s
+		}
+		if !slices.Contains(schemes, scheme) {
+			schemes = append(schemes, scheme)
+		}
+	}
+	cfg.NativeAppSettings.AppCustomURLSchemes = schemes
 }
 
 // fixUpstreamServices 는 DB에 저장된 값과 무관하게 업스트림 회사 서버를 가리키는 설정을 비우고 관련 기능을 끈다.

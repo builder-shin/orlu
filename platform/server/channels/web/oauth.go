@@ -600,7 +600,7 @@ func fullyQualifiedRedirectURL(siteURLPrefix, targetURL string, otherValidScheme
 		parsed.Fragment == "" {
 		return targetURL
 	}
-	// Check if the targetURL is valid and within the siteURLPrefix, excluding native app schemes like mmauth://
+	// Check if the targetURL is valid and within the siteURLPrefix, excluding native app schemes like orluauth://
 	sameScheme := parsed.Scheme == prefixParsed.Scheme
 	sameHost := parsed.Host == prefixParsed.Host
 	safePath := pathWithinPrefix(parsed.Path, prefixParsed.Path)

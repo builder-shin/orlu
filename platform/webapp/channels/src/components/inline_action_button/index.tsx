@@ -24,7 +24,7 @@ import './inline_action_button.scss';
 const INLINE_ACTION_TIMEOUT_MS = 15_000;
 
 // Mirrors the server-side action ID regex (model.mmBlocksActionIDRegex). An
-// invalid ID can never resolve to an mm_blocks_actions entry, so reject at
+// invalid ID can never resolve to an orlu_blocks_actions entry, so reject at
 // render time rather than emitting a dead button.
 const MMACTION_ID_REGEX = /^[A-Za-z0-9_-]+$/;
 
@@ -33,7 +33,7 @@ const MMACTION_ID_REGEX = /^[A-Za-z0-9_-]+$/;
 // enforces stricter per-key/per-value caps; this is the outer envelope.
 const MAX_PARAMS_LENGTH = 2048;
 
-const MMACTION_SCHEME = 'mmaction://';
+const MMACTION_SCHEME = 'orluaction://';
 
 type Props = {
     href: string;
@@ -46,7 +46,7 @@ type Props = {
     label?: string;
 
     /**
-     * Encrypted mm_blocks_actions cookie from post.props. When set, clicks use
+     * Encrypted orlu_blocks_actions cookie from post.props. When set, clicks use
      * doPostActionWithCookie with an empty cookie (server resolves from the post).
      */
     mmBlocksActionCookie?: string;
@@ -54,14 +54,14 @@ type Props = {
     integrationFormat?: PostActionIntegrationFormat;
 };
 
-// parseMmactionHref extracts (actionId, query) from an mmaction:// URL,
+// parseMmactionHref extracts (actionId, query) from an orluaction:// URL,
 // applying the same validation the server enforces. Returns null if the URL
 // is malformed, has an unknown scheme, has an invalid action ID, or
 // exceeds the params length cap. The component renders {children} as plain
 // text when this returns null, so a malformed link degrades to readable text
 // rather than a broken button.
 function parseMmactionHref(href: string): {actionId: string; query: Record<string, string>} | null {
-    // getScheme()-style check rejects opaque "mmaction:foo" forms that would
+    // getScheme()-style check rejects opaque "orluaction:foo" forms that would
     // mis-slice the authority below.
     if (!href.startsWith(MMACTION_SCHEME)) {
         return null;
@@ -92,7 +92,7 @@ function parseMmactionHref(href: string): {actionId: string; query: Record<strin
     }
 }
 
-const InlineActionButton: React.FC<Props> = ({href, postId, children, label, mmBlocksActionCookie, integrationFormat = 'mm_block'}) => {
+const InlineActionButton: React.FC<Props> = ({href, postId, children, label, mmBlocksActionCookie, integrationFormat = 'orlu_block'}) => {
     const parsed = useMemo(() => parseMmactionHref(href), [href]);
 
     const [executing, setExecuting] = useState(false);

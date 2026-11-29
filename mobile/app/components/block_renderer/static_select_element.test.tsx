@@ -116,7 +116,7 @@ describe('StaticSelectElement', () => {
             element: {
                 ...getBaseProps().element,
                 cookie: 'select-cookie',
-                query: {source: 'mm_blocks'},
+                query: {source: 'orlu_blocks'},
             },
         });
 
@@ -128,7 +128,7 @@ describe('StaticSelectElement', () => {
             await Promise.resolve();
         });
 
-        expect(onAction).toHaveBeenCalledWith('pick_one', 'b', {source: 'mm_blocks'}, 'select-cookie');
+        expect(onAction).toHaveBeenCalledWith('pick_one', 'b', {source: 'orlu_blocks'}, 'select-cookie');
         expect(getByText('b')).toBeTruthy();
     });
 });

@@ -74,12 +74,12 @@ describe('components/post_list/post/body/content/Content - hasInteractivePostCon
         jest.clearAllMocks();
     });
 
-    it('should render InteractiveMessages when mm_blocks are present and mmBlocksEnabled is true', () => {
+    it('should render InteractiveMessages when orlu_blocks are present and mmBlocksEnabled is true', () => {
         const post = TestHelper.fakePostModel({
             id: 'post-mm-blocks',
             channelId,
             props: {
-                mm_blocks: [...MM_BLOCKS_SIMPLE],
+                orlu_blocks: [...MM_BLOCKS_SIMPLE],
             },
         });
 
@@ -176,7 +176,7 @@ describe('components/post_list/post/body/content/Content - hasInteractivePostCon
                 ],
             },
             props: {
-                mm_blocks: [...MM_BLOCKS_SIMPLE],
+                orlu_blocks: [...MM_BLOCKS_SIMPLE],
             },
         });
 
@@ -212,7 +212,7 @@ describe('components/post_list/post/body/content/Content - hasInteractivePostCon
                 ],
             },
             props: {
-                mm_blocks: [...MM_BLOCKS_SIMPLE],
+                orlu_blocks: [...MM_BLOCKS_SIMPLE],
             },
         });
 
@@ -233,7 +233,7 @@ describe('components/post_list/post/body/content/Content - hasInteractivePostCon
             id: 'post-empty-interactive',
             channelId,
             props: {
-                mm_blocks: [],
+                orlu_blocks: [],
                 blocks: [],
                 cards: [],
                 attachments: [],

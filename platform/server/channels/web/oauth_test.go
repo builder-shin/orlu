@@ -471,7 +471,7 @@ func TestMobileLoginWithOAuth(t *testing.T) {
 
 	t.Run("Should redirect to the SSO login page when valid URL Scheme is passed as redirect_to parameter", func(t *testing.T) {
 		responseWriter := httptest.NewRecorder()
-		request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/oauth/gitlab/mobile_login?redirect_to="+url.QueryEscape("mmauth://"), nil)
+		request, err := http.NewRequest(http.MethodGet, th.App.GetSiteURL()+"/oauth/gitlab/mobile_login?redirect_to="+url.QueryEscape("orluauth://"), nil)
 		require.NoError(t, err)
 		mobileLoginWithOAuth(c, responseWriter, request)
 		assert.Equal(t, responseWriter.Code, 302)
@@ -979,11 +979,12 @@ func TestFullyQualifiedRedirectURL(t *testing.T) {
 		"https://xxx.yyy/mm/../malicious-path": siteURL,
 		"https://xxx.yyy/mmfoo":                siteURL, // segment boundary: /mmfoo is not under /mm
 		":foo":                                 siteURL,
-		"mmauth://callback":                    "mmauth://callback",
-		"mmauth://xxx.yyy/mm":                  siteURL, // invalid mobile URL (wrong host)
+		"orluauth://callback":                  "orluauth://callback",
+		"orluauth://xxx.yyy/mm":                siteURL, // invalid mobile URL (wrong host)
+		"mmauth://callback":                    siteURL, // legacy scheme is no longer accepted
 	} {
 		t.Run(target, func(t *testing.T) {
-			require.Equal(t, expected, fullyQualifiedRedirectURL(siteURL, target, []string{"mmauth://"}))
+			require.Equal(t, expected, fullyQualifiedRedirectURL(siteURL, target, []string{"orluauth://"}))
 		})
 	}
 
@@ -1005,7 +1006,7 @@ func TestFullyQualifiedRedirectURL(t *testing.T) {
 		"https://xxx.yyy#section":   rootSiteURL + "#section",
 	} {
 		t.Run("root/"+target, func(t *testing.T) {
-			require.Equal(t, expected, fullyQualifiedRedirectURL(rootSiteURL, target, []string{"mmauth://"}))
+			require.Equal(t, expected, fullyQualifiedRedirectURL(rootSiteURL, target, []string{"orluauth://"}))
 		})
 	}
 }

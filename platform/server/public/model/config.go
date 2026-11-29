@@ -323,7 +323,7 @@ const (
 )
 
 func GetDefaultAppCustomURLSchemes() []string {
-	return []string{"mmauth://", "mmauthbeta://"}
+	return []string{"orluauth://", "orluauthbeta://"}
 }
 
 // globalRelayReservedHeaders are the headers the Global Relay EML export writes itself.

@@ -4,21 +4,21 @@
 // Translation Layer for the Interactive Messages framework.
 //
 // Detects which payload format is present in post props and normalises it
-// into the canonical mm_blocks schema. Priority order (highest first):
-//   mm_blocks → blocks (Block Kit) → cards (Adaptive Cards) → attachments (Attachments)
+// into the canonical orlu_blocks schema. Priority order (highest first):
+//   orlu_blocks → blocks (Block Kit) → cards (Adaptive Cards) → attachments (Attachments)
 //
 // The server stores all formats as opaque data; all translation is client-side.
 
 import type {IntlShape} from 'react-intl';
 
 import type {PostActionIntegrationFormat} from '@orlu/types/integration_actions';
-import type {MmBlock} from '@orlu/types/mm_blocks';
+import type {MmBlock} from '@orlu/types/orlu_blocks';
 
 import {translateAdaptiveCards} from './adaptive_cards';
 import {translateAttachments} from './attachments';
 import {translateBlockKit} from './block_kit';
 import {applyBlockTranslationLimits} from './limits';
-import {translateMMBlocks} from './mm_block';
+import {translateMMBlocks} from './orlu_block';
 
 function translationErrorMessage(error: unknown): string {
     if (error instanceof Error && error.message) {
@@ -52,7 +52,7 @@ export function hasInteractiveMessageProps(props: Record<string, unknown> | unde
     if (!props) {
         return false;
     }
-    const mb = props.mm_blocks;
+    const mb = props.orlu_blocks;
     if (Array.isArray(mb) && mb.length > 0) {
         return true;
     }
@@ -72,8 +72,8 @@ export function hasInteractiveMessageProps(props: Record<string, unknown> | unde
 export function translatePostProps(props: Record<string, unknown>, intl: IntlShape): MmBlock[] | null {
     try {
         let blocks: MmBlock[];
-        if (Array.isArray(props.mm_blocks) && props.mm_blocks.length > 0) {
-            blocks = translateMMBlocks(props.mm_blocks);
+        if (Array.isArray(props.orlu_blocks) && props.orlu_blocks.length > 0) {
+            blocks = translateMMBlocks(props.orlu_blocks);
         } else if (Array.isArray(props.blocks) && props.blocks.length > 0) {
             blocks = translateBlockKit(props.blocks);
         } else if (Array.isArray(props.cards) && props.cards.length > 0) {
@@ -95,11 +95,11 @@ export function translatePostProps(props: Record<string, unknown>, intl: IntlSha
 
 /**
  * Which `integration_format` the do-post-action API expects for this post's props,
- * matching {@link translatePostProps} source priority (native mm_blocks vs translated inputs).
+ * matching {@link translatePostProps} source priority (native orlu_blocks vs translated inputs).
  */
 export function getPostInteractiveIntegrationFormat(props: Record<string, unknown>): PostActionIntegrationFormat {
-    if (Array.isArray(props.mm_blocks) && props.mm_blocks.length > 0) {
-        return 'mm_block';
+    if (Array.isArray(props.orlu_blocks) && props.orlu_blocks.length > 0) {
+        return 'orlu_block';
     }
     if (Array.isArray(props.blocks) && props.blocks.length > 0) {
         return 'block';

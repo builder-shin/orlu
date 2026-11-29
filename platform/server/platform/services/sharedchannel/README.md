@@ -168,7 +168,7 @@ sequenceDiagram
     UB->>SB: POST /api/v4/remotecluster/accept_invite<br/>{invite, password}
     SB->>SB: Decrypt invitation
     SB->>SB: Create RemoteCluster record
-    SB->>SA: POST /api/v4/remotecluster/confirm_invite<br/>X-MM-RemoteCluster-Token: [token]<br/>{remote_id, site_url, token}
+    SB->>SA: POST /api/v4/remotecluster/confirm_invite<br/>X-RemoteCluster-Token: [token]<br/>{remote_id, site_url, token}
     SA->>SA: Update RemoteCluster with SiteURL
     SA->>SB: 200 OK
     SB->>UB: Connection established
@@ -284,7 +284,7 @@ sequenceDiagram
         SB->>SB: Save file to filestore
     end
 
-    SA->>SB: POST /api/v4/remotecluster/msg<br/>Topic: sharedchannel_sync<br/>Headers: X-MM-RemoteCluster-Id, Token<br/>{SyncMsg}
+    SA->>SB: POST /api/v4/remotecluster/msg<br/>Topic: sharedchannel_sync<br/>Headers: X-RemoteCluster-Id, Token<br/>{SyncMsg}
 
     Note over SB: Process Sync Message
     SB->>SB: Validate auth token
@@ -348,8 +348,8 @@ graph LR
 **Send Sync Message (Server A → Server B)**
 - API: `POST /api/v4/remotecluster/msg` (topic: `sharedchannel_sync`)
 - Headers:
-  - `X-MM-RemoteCluster-Id`: Remote cluster ID
-  - `X-MM-RemoteCluster-Token`: Authentication token
+  - `X-RemoteCluster-Id`: Remote cluster ID
+  - `X-RemoteCluster-Token`: Authentication token
 - Body: `RemoteClusterFrame` containing `SyncMsg`
 
 **SyncMsg Structure:**
@@ -434,7 +434,7 @@ sequenceDiagram
     SB->>SB: Store RemoteToken = Token_A
 
     Note over SA,SB: Server A sends message to Server B
-    SA->>SB: POST /api/v4/remotecluster/msg<br/>X-MM-RemoteCluster-Id: RemoteId_B<br/>X-MM-RemoteCluster-Token: Token_B
+    SA->>SB: POST /api/v4/remotecluster/msg<br/>X-RemoteCluster-Id: RemoteId_B<br/>X-RemoteCluster-Token: Token_B
     SB->>SB: Validate RemoteId_B exists
     SB->>SB: Validate Token matches stored Token_B
     alt Valid Token
@@ -444,7 +444,7 @@ sequenceDiagram
     end
 
     Note over SA,SB: Server B sends message to Server A
-    SB->>SA: POST /api/v4/remotecluster/msg<br/>X-MM-RemoteCluster-Id: RemoteId_A<br/>X-MM-RemoteCluster-Token: Token_A
+    SB->>SA: POST /api/v4/remotecluster/msg<br/>X-RemoteCluster-Id: RemoteId_A<br/>X-RemoteCluster-Token: Token_A
     SA->>SA: Validate RemoteId_A exists
     SA->>SA: Validate Token matches stored Token_A
     alt Valid Token

@@ -16,7 +16,7 @@ func ChannelMentions(message string) []string {
 
 // ChannelMentionsFromStrings extracts ~channel-name mentions from each string, deduplicating across
 // all inputs. Callers typically pass post.AllStrings() so mentions are found in the message, message
-// attachments, and interactive payloads (mm_blocks, blocks, cards) consistently with other post text.
+// attachments, and interactive payloads (orlu_blocks, blocks, cards) consistently with other post text.
 func ChannelMentionsFromStrings(strs []string) []string {
 	alreadyMentioned := make(map[string]bool)
 	var names []string

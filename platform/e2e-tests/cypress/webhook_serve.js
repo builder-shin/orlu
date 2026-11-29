@@ -40,11 +40,11 @@ server.post('/field_refresh_source', onFieldRefreshSource);
 server.post('/datetime_dialog_request', onDateTimeDialogRequest);
 server.post('/datetime_dialog_submit', onDateTimeDialogSubmit);
 server.post('/slack_compatible_message_response', postSlackCompatibleMessageResponse);
-server.post('/mm_blocks_integration', postMmBlocksIntegration);
-server.post('/mm_blocks_integration_update', postMmBlocksIntegrationUpdate);
-server.post('/mm_blocks_integration_static_select', postMmBlocksIntegrationStaticSelect);
-server.post('/mm_blocks_integration_echo_query', postMmBlocksIntegrationEchoQuery);
-server.post('/mm_blocks_integration_echo_context', postMmBlocksIntegrationEchoContext);
+server.post('/orlu_blocks_integration', postMmBlocksIntegration);
+server.post('/orlu_blocks_integration_update', postMmBlocksIntegrationUpdate);
+server.post('/orlu_blocks_integration_static_select', postMmBlocksIntegrationStaticSelect);
+server.post('/orlu_blocks_integration_echo_query', postMmBlocksIntegrationEchoQuery);
+server.post('/orlu_blocks_integration_echo_context', postMmBlocksIntegrationEchoContext);
 server.post('/send_message_to_channel', postSendMessageToChannel);
 server.post('/post_outgoing_webhook', postOutgoingWebhook);
 server.post('/send_oauth_credentials', postSendOauthCredentials);
@@ -86,11 +86,11 @@ function ping(req, res) {
             'POST /datetime_dialog_request',
             'POST /datetime_dialog_submit',
             'POST /slack_compatible_message_response',
-            'POST /mm_blocks_integration',
-            'POST /mm_blocks_integration_update',
-            'POST /mm_blocks_integration_static_select',
-            'POST /mm_blocks_integration_echo_query',
-            'POST /mm_blocks_integration_echo_context',
+            'POST /orlu_blocks_integration',
+            'POST /orlu_blocks_integration_update',
+            'POST /orlu_blocks_integration_static_select',
+            'POST /orlu_blocks_integration_echo_query',
+            'POST /orlu_blocks_integration_echo_context',
             'POST /send_message_to_channel',
             'POST /post_outgoing_webhook',
             'POST /send_oauth_credentials',
@@ -208,7 +208,7 @@ function postSlackCompatibleMessageResponse(req, res) {
 }
 
 /**
- * Orlu mm_blocks external actions POST the same integration envelope as legacy message buttons.
+ * Orlu orlu_blocks external actions POST the same integration envelope as legacy message buttons.
  * @see model.PostActionIntegrationResponse
  */
 function postMmBlocksIntegration(req, res) {
@@ -216,22 +216,22 @@ function postMmBlocksIntegration(req, res) {
 
     res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({
-        ephemeral_text: `Playwright mm_blocks integration OK (user: ${userName}).`,
+        ephemeral_text: `Playwright orlu_blocks integration OK (user: ${userName}).`,
         skip_slack_parsing: true,
     });
 }
 
 /**
  * Returns a PostActionIntegrationResponse update so the interactive post is edited in-place
- * (persisted webhook post or ephemeral mm_blocks post).
+ * (persisted webhook post or ephemeral orlu_blocks post).
  */
 function postMmBlocksIntegrationUpdate(req, res) {
     res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({
         update: {
-            message: 'E2E mm_blocks post updated (message field).',
+            message: 'E2E orlu_blocks post updated (message field).',
             props: {
-                mm_blocks: [
+                orlu_blocks: [
                     {
                         type: 'text',
                         text: 'PLAYWRIGHT_MM_BLOCKS_UPDATED',
@@ -252,12 +252,12 @@ function postMmBlocksIntegrationEchoQuery(req, res) {
 
     res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({
-        ephemeral_text: `Playwright mm_blocks query OK (${summary})`,
+        ephemeral_text: `Playwright orlu_blocks query OK (${summary})`,
         skip_slack_parsing: true,
     });
 }
 
-/** Echoes `context.test_marker` from the Orlu integration POST body for mm_blocks external actions. */
+/** Echoes `context.test_marker` from the Orlu integration POST body for orlu_blocks external actions. */
 function postMmBlocksIntegrationEchoContext(req, res) {
     const ctx = (req.body && req.body.context) || {};
     const marker =
@@ -265,19 +265,19 @@ function postMmBlocksIntegrationEchoContext(req, res) {
 
     res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({
-        ephemeral_text: `Playwright mm_blocks context OK (test_marker: ${marker}).`,
+        ephemeral_text: `Playwright orlu_blocks context OK (test_marker: ${marker}).`,
         skip_slack_parsing: true,
     });
 }
 
-/** Echoes `context.selected_option` from the Orlu integration POST for mm_blocks static_select. */
+/** Echoes `context.selected_option` from the Orlu integration POST for orlu_blocks static_select. */
 function postMmBlocksIntegrationStaticSelect(req, res) {
     const selected = req.body && req.body.context && req.body.context.selected_option;
     const label = typeof selected === 'string' ? selected : JSON.stringify(selected ?? null);
 
     res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({
-        ephemeral_text: `Playwright mm_blocks static_select OK (selected_option: ${label}).`,
+        ephemeral_text: `Playwright orlu_blocks static_select OK (selected_option: ${label}).`,
         skip_slack_parsing: true,
     });
 }

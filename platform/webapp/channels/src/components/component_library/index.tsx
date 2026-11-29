@@ -9,7 +9,7 @@ import {Preferences} from '@orlu/redux/constants';
 import {applyTheme} from 'utils/utils';
 
 import ButtonComponentLibrary from './button.cl';
-import MmBlocksComponentLibrary from './mm_blocks.cl';
+import MmBlocksComponentLibrary from './orlu_blocks.cl';
 import SectionNoticeComponentLibrary from './section_notice.cl';
 
 import './component_library.scss';

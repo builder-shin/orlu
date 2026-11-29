@@ -36,9 +36,9 @@ export class MmBlocksTestHelper {
     static readonly CHANNELS_CATEGORY = 'channels';
     static readonly WEBHOOK_BASE_URL = webhookBaseUrl;
     static readonly ONLY_VISIBLE_TO_YOU = '(Only visible to you)';
-    static readonly INTEGRATION_OK_MESSAGE = /.*Detox mm_blocks integration OK \(user: .+\).*/;
-    static readonly QUERY_OK_MESSAGE = /.*Detox mm_blocks query OK.*/;
-    static readonly STATIC_SELECT_OK_MESSAGE = /.*Detox mm_blocks static_select OK \(selected_option: .+\).*/;
+    static readonly INTEGRATION_OK_MESSAGE = /.*Detox orlu_blocks integration OK \(user: .+\).*/;
+    static readonly QUERY_OK_MESSAGE = /.*Detox orlu_blocks query OK.*/;
+    static readonly STATIC_SELECT_OK_MESSAGE = /.*Detox orlu_blocks static_select OK \(selected_option: .+\).*/;
 
     // Once set, remaining specs in this process abort immediately (CI 59ec6ae burned
     // ~23×300s after sidecar health passed but thread-open / callbacks stalled).
@@ -56,7 +56,7 @@ export class MmBlocksTestHelper {
         if (!enabled) {
             const {config} = await System.apiGetClientConfigOld(baseUrl);
             throw new Error(
-                `[mm_blocks] FeatureFlagMmBlocksEnabled is "${config?.FeatureFlagMmBlocksEnabled ?? 'missing'}". ` +
+                `[orlu_blocks] FeatureFlagMmBlocksEnabled is "${config?.FeatureFlagMmBlocksEnabled ?? 'missing'}". ` +
                 'Cloud Spinwick installations must set MM_FEATUREFLAGS_MMBLOCKSENABLED=true in Matterwick PriorityEnv',
             );
         }
@@ -70,7 +70,7 @@ export class MmBlocksTestHelper {
     static assertSuiteRunnable(): void {
         if (this.suiteBlockedReason) {
             throw new Error(
-                `[mm_blocks] Suite aborted after earlier failure: ${this.suiteBlockedReason}. ` +
+                `[orlu_blocks] Suite aborted after earlier failure: ${this.suiteBlockedReason}. ` +
                 'Configure MM_MOBILE_E2E_WEBHOOK_PUBLIC_BASE_URL for stable Orlu→sidecar callbacks.',
             );
         }
@@ -208,7 +208,7 @@ export class MmBlocksTestHelper {
 
     static async waitForContextOkMessage(contextMarker: string, timeout = timeouts.TWENTY_SEC): Promise<void> {
         try {
-            await this.waitForPostText(`Detox mm_blocks context OK (test_marker: ${contextMarker}).`, timeout);
+            await this.waitForPostText(`Detox orlu_blocks context OK (test_marker: ${contextMarker}).`, timeout);
         } catch (error) {
             const detail = error instanceof Error ? error.message : String(error);
             this.blockSuite(`context OK message not received for ${contextMarker} (${detail})`);
@@ -220,7 +220,7 @@ export class MmBlocksTestHelper {
         // Webhook response includes a trailing period; Detox regex matchers require a full TextView match.
         try {
             await this.waitForPostText(
-                `Detox mm_blocks static_select OK (selected_option: ${selectedOptionId}).`,
+                `Detox orlu_blocks static_select OK (selected_option: ${selectedOptionId}).`,
                 timeout,
             );
         } catch (error) {
@@ -342,7 +342,7 @@ export class MmBlocksTestHelper {
         await this.waitForPostText(postMessage);
         const {post: rootPost, error} = await Post.apiFindPostInChannelByMessage(siteOneUrl, channelId, postMessage);
         if (error || !rootPost?.id) {
-            throw new Error(`[mm_blocks] Failed to find root post for marker "${postMessage}"`);
+            throw new Error(`[orlu_blocks] Failed to find root post for marker "${postMessage}"`);
         }
         await this.openThreadForPost(rootPost.id, postMessage);
     }
@@ -374,7 +374,7 @@ export class MmBlocksTestHelper {
         if (Date.now() > deadline) {
             const reason = `exhausted thread-open budget for post ${postId}`;
             this.blockSuite(reason);
-            throw new Error(`[mm_blocks] ${reason}`);
+            throw new Error(`[orlu_blocks] ${reason}`);
         }
 
         try {

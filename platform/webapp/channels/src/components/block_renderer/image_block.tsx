@@ -6,7 +6,7 @@ import React, {useCallback, useContext} from 'react';
 import type {CSSProperties, KeyboardEvent, MouseEvent} from 'react';
 import {useDispatch} from 'react-redux';
 
-import type {MmImageBlock} from '@orlu/types/mm_blocks';
+import type {MmImageBlock} from '@orlu/types/orlu_blocks';
 
 import {secureGetFromRecord} from '@orlu/redux/utils/post_utils';
 

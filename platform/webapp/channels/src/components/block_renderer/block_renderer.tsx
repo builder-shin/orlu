@@ -12,7 +12,7 @@
 
 import React, {useMemo} from 'react';
 
-import type {MmBlock} from '@orlu/types/mm_blocks';
+import type {MmBlock} from '@orlu/types/orlu_blocks';
 import type {PostImage} from '@orlu/types/posts';
 
 import {MmBlocksImagesMetadataContext, MmBlocksInlineMarkdownActionsContext, MmBlocksInteractionsDisabledContext} from './context';
@@ -30,7 +30,7 @@ type BlockRendererProps = {
     /** Optional `post.metadata.images` for dimension hints / SVG handling. */
     imagesMetadata?: Record<string, PostImage>;
 
-    /** For mmaction:// in text blocks (encrypted mm_blocks_actions + integration_format). */
+    /** For orluaction:// in text blocks (encrypted orlu_blocks_actions + integration_format). */
     inlineMarkdownActions?: MmBlocksInlineMarkdownActions;
 
     /** Preview/read-only surfaces: show controls but block all action dispatch. */

@@ -332,7 +332,7 @@ func TestPostChannelMentionsAll(t *testing.T) {
 		assert.Equal(t, []string{"engineering"}, result)
 	})
 
-	t.Run("interactive mm_blocks, blocks, and cards collect mentions from every block", func(t *testing.T) {
+	t.Run("interactive orlu_blocks, blocks, and cards collect mentions from every block", func(t *testing.T) {
 		post := &Post{
 			Message: "hello ~from-message",
 			Props: StringInterface{
@@ -396,7 +396,7 @@ func TestPostChannelMentionsAll(t *testing.T) {
 		}, result)
 	})
 
-	t.Run("deduplicates channel mentions across message, mm_blocks, blocks, and cards", func(t *testing.T) {
+	t.Run("deduplicates channel mentions across message, orlu_blocks, blocks, and cards", func(t *testing.T) {
 		post := &Post{
 			Message: "root ~shared-name",
 			Props: StringInterface{

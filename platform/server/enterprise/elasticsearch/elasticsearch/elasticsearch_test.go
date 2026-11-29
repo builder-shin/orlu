@@ -246,7 +246,7 @@ func TestStartPostsTemplateFailureDoesNotCreateProcessors(t *testing.T) {
 			w.WriteHeader(http.StatusInternalServerError)
 		case r.Method == http.MethodPut && strings.Contains(r.URL.Path, "/_index_template/"):
 			w.WriteHeader(http.StatusBadRequest)
-			_, _ = w.Write([]byte(`{"error":{"type":"illegal_argument_exception","reason":"composable template [posts] template after composition is invalid","caused_by":{"type":"illegal_argument_exception","reason":"Custom Analyzer [mm_lowercaser] failed to find tokenizer under name [icu_tokenizer]"}},"status":400}`))
+			_, _ = w.Write([]byte(`{"error":{"type":"illegal_argument_exception","reason":"composable template [posts] template after composition is invalid","caused_by":{"type":"illegal_argument_exception","reason":"Custom Analyzer [orlu_lowercaser] failed to find tokenizer under name [icu_tokenizer]"}},"status":400}`))
 		default:
 			w.WriteHeader(http.StatusInternalServerError)
 		}
@@ -449,9 +449,9 @@ func TestCJKAnalyzersWithPrefixedPluginNames(t *testing.T) {
 			require.Nil(t, es.Start(context.Background()))
 
 			expectedSubFields := map[string]string{
-				"nori":     "mm_nori",
-				"kuromoji": "mm_kuromoji",
-				"smartcn":  "mm_smartcn",
+				"nori":     "orlu_nori",
+				"kuromoji": "orlu_kuromoji",
+				"smartcn":  "orlu_smartcn",
 			}
 
 			t.Run("the posts index template maps every CJK sub-field", func(t *testing.T) {
@@ -460,7 +460,7 @@ func TestCJKAnalyzersWithPrefixedPluginNames(t *testing.T) {
 
 				require.Equal(t, expectedSubFields, common.TemplatePropertyFields(t, template, "message"))
 				require.Equal(t, expectedSubFields, common.TemplatePropertyFields(t, template, "attachments"))
-				require.Subset(t, common.TemplateAnalyzers(t, template), []string{"mm_nori", "mm_kuromoji", "mm_smartcn"})
+				require.Subset(t, common.TemplateAnalyzers(t, template), []string{"orlu_nori", "orlu_kuromoji", "orlu_smartcn"})
 			})
 
 			t.Run("no missing plugin warning is logged", func(t *testing.T) {
@@ -531,7 +531,7 @@ func TestCJKAnalyzersWithoutAnyCJKPlugin(t *testing.T) {
 }
 
 func TestWrapElasticsearchTemplateError(t *testing.T) {
-	nestedReason := "Custom Analyzer [mm_lowercaser] failed to find tokenizer under name [icu_tokenizer]"
+	nestedReason := "Custom Analyzer [orlu_lowercaser] failed to find tokenizer under name [icu_tokenizer]"
 	nested := &types.ErrorCause{Type: "illegal_argument_exception", Reason: &nestedReason}
 	outerReason := "failed to build posts template"
 	stackTrace := "stack trace"
@@ -551,7 +551,7 @@ func TestWrapElasticsearchTemplateError(t *testing.T) {
 
 	formatted := wrapElasticsearchTemplateError(wrapped)
 	require.Contains(t, formatted.Error(), "status: 400, failed: [illegal_argument_exception], reason: failed to build posts template")
-	require.Contains(t, formatted.Error(), "caused by: [illegal_argument_exception] Custom Analyzer [mm_lowercaser] failed to find tokenizer under name [icu_tokenizer]")
+	require.Contains(t, formatted.Error(), "caused by: [illegal_argument_exception] Custom Analyzer [orlu_lowercaser] failed to find tokenizer under name [icu_tokenizer]")
 	require.NotContains(t, formatted.Error(), "stack trace")
 	require.NotContains(t, formatted.Error(), "arbitrary metadata")
 	require.ErrorIs(t, formatted, wrapped)

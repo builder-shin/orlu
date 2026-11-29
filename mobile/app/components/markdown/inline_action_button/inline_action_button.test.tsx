@@ -20,7 +20,7 @@ jest.mock('@context/server', () => ({
 
 const SERVER_URL = 'https://server.com';
 const POST_ID = 'post1';
-const VALID_HREF = 'mmaction://MxPlan?row=12';
+const VALID_HREF = 'orluaction://MxPlan?row=12';
 
 beforeEach(() => {
     jest.mocked(serverContext.useServerUrl).mockReturnValue(SERVER_URL);
@@ -65,7 +65,7 @@ describe('InlineActionButton', () => {
     it('should fall back when action id has invalid chars', () => {
         const {queryByTestId, getByText} = renderWithIntlAndTheme(
             <InlineActionButton
-                href='mmaction://Mx-Plan'
+                href='orluaction://Mx-Plan'
                 postId={POST_ID}
                 baseTextStyle={null}
             >
@@ -80,7 +80,7 @@ describe('InlineActionButton', () => {
     it('should fall back when params exceed 2048 bytes', () => {
         const {queryByTestId, getByText} = renderWithIntlAndTheme(
             <InlineActionButton
-                href={'mmaction://x?p=' + 'a'.repeat(2049)}
+                href={'orluaction://x?p=' + 'a'.repeat(2049)}
                 postId={POST_ID}
                 baseTextStyle={null}
             >
@@ -95,7 +95,7 @@ describe('InlineActionButton', () => {
     it('should fall back when postId is empty', () => {
         const {queryByTestId, getByText} = renderWithIntlAndTheme(
             <InlineActionButton
-                href='mmaction://x?p=1'
+                href='orluaction://x?p=1'
                 postId=''
                 baseTextStyle={null}
             >
@@ -112,7 +112,7 @@ describe('InlineActionButton', () => {
 
         const {getByTestId} = renderWithIntlAndTheme(
             <InlineActionButton
-                href='mmaction://MxPlan?row=12&col=A'
+                href='orluaction://MxPlan?row=12&col=A'
                 postId={POST_ID}
                 baseTextStyle={null}
             >
@@ -133,7 +133,7 @@ describe('InlineActionButton', () => {
             '',
             '',
             {row: '12', col: 'A'},
-            'mm_block',
+            'orlu_block',
         );
     });
 

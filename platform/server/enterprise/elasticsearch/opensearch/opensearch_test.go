@@ -59,7 +59,7 @@ func TestStartTemplateFailureDoesNotCreateBulkProcessors(t *testing.T) {
 			w.WriteHeader(http.StatusInternalServerError)
 		case strings.HasPrefix(r.URL.Path, "/_index_template/") && strings.HasSuffix(r.URL.Path, "posts"):
 			w.WriteHeader(http.StatusBadRequest)
-			_, _ = fmt.Fprint(w, `{"error":{"type":"illegal_argument_exception","reason":"failed to parse template","caused_by":{"type":"illegal_argument_exception","reason":"Custom Analyzer [mm_lowercaser] failed to find tokenizer under name [icu_tokenizer]"}},"status":400}`)
+			_, _ = fmt.Fprint(w, `{"error":{"type":"illegal_argument_exception","reason":"failed to parse template","caused_by":{"type":"illegal_argument_exception","reason":"Custom Analyzer [orlu_lowercaser] failed to find tokenizer under name [icu_tokenizer]"}},"status":400}`)
 		case strings.HasPrefix(r.URL.Path, "/_index_template/"):
 			_, _ = fmt.Fprint(w, `{"acknowledged":true}`)
 		default:
@@ -263,9 +263,9 @@ func TestCJKAnalyzersWithPrefixedPluginNames(t *testing.T) {
 			require.Nil(t, impl.Start(context.Background()))
 
 			expectedSubFields := map[string]string{
-				"nori":     "mm_nori",
-				"kuromoji": "mm_kuromoji",
-				"smartcn":  "mm_smartcn",
+				"nori":     "orlu_nori",
+				"kuromoji": "orlu_kuromoji",
+				"smartcn":  "orlu_smartcn",
 			}
 
 			t.Run("the posts index template maps every CJK sub-field", func(t *testing.T) {
@@ -274,7 +274,7 @@ func TestCJKAnalyzersWithPrefixedPluginNames(t *testing.T) {
 
 				require.Equal(t, expectedSubFields, common.TemplatePropertyFields(t, template, "message"))
 				require.Equal(t, expectedSubFields, common.TemplatePropertyFields(t, template, "attachments"))
-				require.Subset(t, common.TemplateAnalyzers(t, template), []string{"mm_nori", "mm_kuromoji", "mm_smartcn"})
+				require.Subset(t, common.TemplateAnalyzers(t, template), []string{"orlu_nori", "orlu_kuromoji", "orlu_smartcn"})
 			})
 
 			t.Run("no missing plugin warning is logged", func(t *testing.T) {

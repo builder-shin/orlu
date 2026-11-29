@@ -147,7 +147,7 @@ type FeatureFlags struct {
 	// enforcement would empty every channel the policy governs.
 	ResourceAttributesInPolicies bool
 
-	// Enable the new mm_blocks Interactive Messages framework
+	// Enable the new orlu_blocks Interactive Messages framework
 	MmBlocksEnabled bool
 
 	// ClusterGracefulDrain enables waiting for peer silence before closing the gossip

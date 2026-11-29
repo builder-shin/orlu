@@ -1,7 +1,7 @@
 package com.orlu.networkclient.sessionattributes
 
 object SessionAttributesConstants {
-    const val HEADER_NAME = "X-MM-Session-Attributes"
+    const val HEADER_NAME = "X-Orlu-Session-Attributes"
     const val STORE_PREFIX = "sa_"
     const val STATE_ALIAS_SUFFIX = "SA_STATE"
     const val STABLE_VALUES_ALIAS = "SA_STABLE_VALUES"

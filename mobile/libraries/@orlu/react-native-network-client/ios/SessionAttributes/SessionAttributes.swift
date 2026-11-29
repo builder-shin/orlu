@@ -5,7 +5,7 @@ import Foundation
 
 /// React-free entry point for native code outside this library (e.g. Gekidou,
 /// app extensions, standalone URLSession usage) to resolve the outbound
-/// `X-MM-Session-Attributes` header for a server.
+/// `X-Orlu-Session-Attributes` header for a server.
 @objc public class SessionAttributes: NSObject {
     @objc public static func getOutboundHeader(_ serverUrl: String) -> String? {
         return SessionAttributesEngine.shared.getOutboundHeader(serverUrl)

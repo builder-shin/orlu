@@ -71,15 +71,15 @@ export type OwnProps = {
     emojiMap?: EmojiMap;
 
     /**
-     * Whether or not to render mmaction:// links as inline action buttons.
+     * Whether or not to render orluaction:// links as inline action buttons.
      * Set per-post by the caller (e.g. enabled for bot/webhook/plugin posts).
      * Defaults to false.
      */
     allowInlineActions?: boolean;
 
     /**
-     * Encrypted mm_blocks_actions cookie from post.props (ephemeral and client wire format).
-     * When set, mmaction:// clicks use doPostActionWithCookie.
+     * Encrypted orlu_blocks_actions cookie from post.props (ephemeral and client wire format).
+     * When set, orluaction:// clicks use doPostActionWithCookie.
      */
     mmBlocksActionCookie?: string;
 

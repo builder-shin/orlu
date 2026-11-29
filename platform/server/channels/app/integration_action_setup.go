@@ -23,7 +23,7 @@ import (
 // nesting; deeper input is treated as malicious and truncated.
 const maxMmBlocksActionsCloneDepth = 64
 
-// cloneMmBlocksActionsProp deep-clones the post.props.mm_blocks_actions value.
+// cloneMmBlocksActionsProp deep-clones the post.props.orlu_blocks_actions value.
 // Each per-action entry can carry nested context / query maps (and arrays
 // inside those), so the clone walks the structure recursively — a shallow
 // clone at any level would leave nested objects aliased back to the live
@@ -285,7 +285,7 @@ func (a *App) setupFromMmBlocksCookie(
 	ephemeral bool,
 ) (*postActionSetup, string, *model.AppError) {
 	if cookie.Kind != model.MmBlocksActionCookieKind {
-		return nil, "", model.NewAppError("DoPostActionWithCookie", "api.post.do_action.action_integration.app_error", nil, "invalid mm_blocks action cookie", http.StatusBadRequest)
+		return nil, "", model.NewAppError("DoPostActionWithCookie", "api.post.do_action.action_integration.app_error", nil, "invalid orlu_blocks action cookie", http.StatusBadRequest)
 	}
 	if postID != cookie.PostId {
 		return nil, "", model.NewAppError("DoPostActionWithCookie", "api.post.do_action.action_integration.app_error", nil, "postId doesn't match", http.StatusBadRequest)
@@ -337,7 +337,7 @@ func (a *App) resolvePostActionSetupFromPost(
 		model.PostActionIntegrationFormatBlock,
 		model.PostActionIntegrationFormatCard:
 		if !a.Config().FeatureFlags.MmBlocksEnabled {
-			return nil, "", model.NewAppError("DoPostActionWithCookie", "api.post.do_action.action_integration.app_error", nil, "mm_blocks are not enabled", http.StatusBadRequest)
+			return nil, "", model.NewAppError("DoPostActionWithCookie", "api.post.do_action.action_integration.app_error", nil, "orlu_blocks are not enabled", http.StatusBadRequest)
 		}
 		mmSpec := post.GetMmBlocksActionSpec(actionID)
 		resolved, err := model.ResolveMmBlocksAction(mmSpec, actionID, clientQuery)
@@ -420,7 +420,7 @@ func mmBlocksResolveAppError(actionID string, err error) *model.AppError {
 	}
 	switch {
 	case errors.Is(err, model.ErrMmBlocksActionNotFound):
-		return model.NewAppError("DoPostActionWithCookie", "api.post.do_action.action_id.app_error", nil, fmt.Sprintf("mm_blocks action_id=%s", actionID), http.StatusNotFound)
+		return model.NewAppError("DoPostActionWithCookie", "api.post.do_action.action_id.app_error", nil, fmt.Sprintf("orlu_blocks action_id=%s", actionID), http.StatusNotFound)
 	default:
 		return model.NewAppError("DoPostActionWithCookie", "api.post.do_action.action_integration.app_error", nil, "", http.StatusBadRequest).Wrap(err)
 	}
@@ -456,11 +456,11 @@ func (a *App) applyPostActionUpdate(
 	update.IsPinned = setup.originalIsPinned
 	update.HasReactions = setup.originalHasReactions
 
-	// Validate mm_blocks_actions on update responses. Since
+	// Validate orlu_blocks_actions on update responses. Since
 	// AllowMmBlocksActionsUpdate bypasses the non-integration guard in
-	// UpdatePost, and mm_blocks_actions are not in PostActionRetainPropKeys,
+	// UpdatePost, and orlu_blocks_actions are not in PostActionRetainPropKeys,
 	// a bad response would otherwise permanently replace the post's valid
-	// mm_blocks_actions. Keep the original value (if any) and log a warning
+	// orlu_blocks_actions. Keep the original value (if any) and log a warning
 	// so integration authors can diagnose.
 	if update.GetProp(model.PostPropsMmBlocksActions) != nil {
 		originalMmBlocks := any(nil)
@@ -468,13 +468,13 @@ func (a *App) applyPostActionUpdate(
 			originalMmBlocks = setup.originalProps[model.PostPropsMmBlocksActions]
 		}
 		if originalMmBlocks == nil {
-			rctx.Logger().Info("Dropping mm_blocks_actions from plugin update response: original post had none",
+			rctx.Logger().Info("Dropping orlu_blocks_actions from plugin update response: original post had none",
 				mlog.String("post_id", postID),
 				mlog.String("url", setup.upstreamURL),
 			)
 			update.DelProp(model.PostPropsMmBlocksActions)
 		} else if err := model.ValidateMmBlocksActions(update); err != nil {
-			rctx.Logger().Info("Restoring original mm_blocks_actions: plugin update response was invalid",
+			rctx.Logger().Info("Restoring original orlu_blocks_actions: plugin update response was invalid",
 				mlog.String("post_id", postID),
 				mlog.String("url", setup.upstreamURL),
 				mlog.Err(err),

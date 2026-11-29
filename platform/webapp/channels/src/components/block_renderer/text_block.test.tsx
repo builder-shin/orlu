@@ -53,7 +53,7 @@ describe('TextBlock', () => {
             <MmBlocksInlineMarkdownActionsContext.Provider
                 value={{
                     mmBlocksActionCookie: 'encrypted-cookie',
-                    integrationFormat: 'mm_block',
+                    integrationFormat: 'orlu_block',
                 }}
             >
                 <TextBlock
@@ -64,6 +64,6 @@ describe('TextBlock', () => {
         );
 
         expect(screen.getByTestId('markdown-cookie')).toHaveTextContent('encrypted-cookie');
-        expect(screen.getByTestId('markdown-format')).toHaveTextContent('mm_block');
+        expect(screen.getByTestId('markdown-format')).toHaveTextContent('orlu_block');
     });
 });

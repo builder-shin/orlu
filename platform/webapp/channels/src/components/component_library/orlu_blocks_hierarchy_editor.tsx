@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 
 import {Button} from '@orlu/shared/components/button';
-import type {MmBlock, MmColumnBlock} from '@orlu/types/mm_blocks';
+import type {MmBlock, MmColumnBlock} from '@orlu/types/orlu_blocks';
 
 import {
     type AddBlockTarget,
@@ -37,9 +37,9 @@ import {
     setPropertyValue,
     type PropertyField,
     updateBlockAt,
-} from './mm_blocks_editor_utils';
+} from './orlu_blocks_editor_utils';
 
-import './mm_blocks_hierarchy_editor.scss';
+import './orlu_blocks_hierarchy_editor.scss';
 
 type Props = {
     blocks: MmBlock[];

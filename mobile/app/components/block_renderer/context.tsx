@@ -5,7 +5,7 @@ import {createContext} from 'react';
 
 import type {AvailableScreens} from '@typings/screens/navigation';
 
-/** Post-level cookie and format for mmaction:// links inside MM blocks text blocks. */
+/** Post-level cookie and format for orluaction:// links inside MM blocks text blocks. */
 export type MmBlocksInlineMarkdownActions = {
     mmBlocksActionCookie?: string;
     integrationFormat?: PostActionIntegrationFormat;
