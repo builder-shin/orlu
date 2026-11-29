@@ -55,9 +55,9 @@ export async function clickTrayQuit(app: ElectronApplication): Promise<void> {
     if (process.platform === 'win32') {
         quitLabels = ['Exit', 'Quit'];
     } else if (process.platform === 'darwin') {
-        quitLabels = ['Quit Mattermost', 'Quit Electron', 'Quit'];
+        quitLabels = ['Quit orlu', 'Quit Electron', 'Quit'];
     } else {
-        quitLabels = ['Quit Mattermost', 'Quit'];
+        quitLabels = ['Quit orlu', 'Quit'];
     }
 
     for (const label of quitLabels) {
