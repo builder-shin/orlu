@@ -49,7 +49,7 @@ after_all do |lane|
   if ENV['CI'] != 'true'
     if ENV['RESET_GIT_BRANCH'] == 'true'
       branch = ENV['BRANCH_TO_BUILD'] || 'main'
-      package_id = ENV['MAIN_APP_IDENTIFIER'] || 'com.mattermost.rnbeta'
+      package_id = ENV['MAIN_APP_IDENTIFIER'] || 'com.orlu.rnbeta'
       beta_dir = '../android/app/src/main/java/com/orlu/rnbeta'
       release_dir = "../android/app/src/main/java/#{package_id.gsub '.', '/'}"
 
@@ -96,7 +96,7 @@ lane :set_app_version do
     )
 
     increment_version_number(
-        xcodeproj: './ios/Mattermost.xcodeproj',
+        xcodeproj: './ios/Orlu.xcodeproj',
         version_number: version_number
     )
 
@@ -120,9 +120,9 @@ lane :set_app_build_number do
   ## set the build number for both platforms
   # use the one for iOS if no env variable set
   if ENV['INCREMENT_BUILD_NUMBER'] === 'true'
-    build_number = ENV['BUILD_NUMBER'] || (get_build_number(xcodeproj: './ios/Mattermost.xcodeproj').to_i + 1)
+    build_number = ENV['BUILD_NUMBER'] || (get_build_number(xcodeproj: './ios/Orlu.xcodeproj').to_i + 1)
     increment_build_number(
-        xcodeproj: './ios/Mattermost.xcodeproj',
+        xcodeproj: './ios/Orlu.xcodeproj',
         build_number: build_number
     )
     android_set_version_code(
@@ -275,10 +275,10 @@ lane :upload_file_to_s3 do |options|
     else
       version_number = os_type == "android" ?
         android_get_version_name(gradle_file: './android/app/build.gradle') :
-        get_version_number(xcodeproj: './ios/Mattermost.xcodeproj', target: 'Mattermost')
+        get_version_number(xcodeproj: './ios/Orlu.xcodeproj', target: 'Orlu')
       build_number = os_type == "android" ?
         android_get_version_code(gradle_file: './android/app/build.gradle') :
-        get_build_number(xcodeproj: './ios/Mattermost.xcodeproj')
+        get_build_number(xcodeproj: './ios/Orlu.xcodeproj')
     end
 
     s3_region = ENV['AWS_REGION']
@@ -335,7 +335,7 @@ lane :upload_file_to_s3 do |options|
       if os_type == 'android'
         install_url = "https://#{s3_bucket_name}/#{s3_folder}/#{pr_file}"
       elsif os_type == 'ios'
-        current_build_number = get_build_number(xcodeproj: './ios/Mattermost.xcodeproj')
+        current_build_number = get_build_number(xcodeproj: './ios/Orlu.xcodeproj')
         plist_template = File.read('plist.erb')
         plist_body = ERB.new(plist_template).result(binding)
 
@@ -355,7 +355,7 @@ lane :upload_file_to_s3 do |options|
                         })
     end
 
-    if options[:file]&.start_with?('Mattermost-simulator-') && options[:file]&.end_with?('.app.zip')
+    if options[:file]&.start_with?('Orlu-simulator-') && options[:file]&.end_with?('.app.zip')
       pretext = '#### New iOS build for VM/Simulator'
       msg = "Download link: #{links.first}"
       send_message_to_mattermost({
@@ -397,7 +397,7 @@ lane :github do
       name: "Mobile Version #{version}",
       tag_name: tag,
       description: changelog,
-      upload_assets: ["./Mattermost-unsigned.ipa", "./Mattermost-unsigned.apk"],
+      upload_assets: ["./Orlu-unsigned.ipa", "./Orlu-unsigned.apk"],
       is_draft: true
     )
   end
@@ -439,7 +439,7 @@ platform :ios do
     ENV['APP_NAME'] = 'Mattermost'
     ENV['REPLACE_ASSETS'] = 'true'
     ENV['BUILD_FOR_RELEASE'] = 'true'
-    ENV['APP_SCHEME'] = 'mattermost'
+    ENV['APP_SCHEME'] = 'orlu'
 
     update_settings
     replace_assets
@@ -447,7 +447,7 @@ platform :ios do
     build_ios_unsigned_or_simulator(
       more_xc_args: "-sdk iphoneos CODE_SIGNING_ALLOWED=NO",
       rel_build_dir: "Release-iphoneos",
-      output_file: "Mattermost-unsigned.ipa",
+      output_file: "Orlu-unsigned.ipa",
     )
   end
 
@@ -460,10 +460,10 @@ platform :ios do
     # Use arm64 for Apple Silicon (arm64), x86_64 for Intel
     if host_arch == "arm64"
       build_arch = "arm64"
-      output_file = "Mattermost-simulator-arm64.app.zip"
+      output_file = "Orlu-simulator-arm64.app.zip"
     else
       build_arch = "x86_64"
-      output_file = "Mattermost-simulator-x86_64.app.zip"
+      output_file = "Orlu-simulator-x86_64.app.zip"
     end
 
     UI.message("Building for #{build_arch} architecture on #{host_arch} host")
@@ -502,16 +502,16 @@ platform :ios do
   lane :update_settings do
     # Configure Main app settings
     app_name = ENV['APP_NAME'] || 'Mattermost Beta'
-    app_bundle_id = ENV['MAIN_APP_IDENTIFIER'] || 'com.mattermost.rnbeta'
-    app_group_id = ENV['IOS_APP_GROUP'] || 'group.com.mattermost.rnbeta'
-    icloud_container = ENV['IOS_ICLOUD_CONTAINER'] || 'iCloud.com.mattermost.rnbeta'
-    app_scheme = ENV['APP_SCHEME'] || 'mattermost'
+    app_bundle_id = ENV['MAIN_APP_IDENTIFIER'] || 'com.orlu.rnbeta'
+    app_group_id = ENV['IOS_APP_GROUP'] || 'group.com.orlu.rnbeta'
+    icloud_container = ENV['IOS_ICLOUD_CONTAINER'] || 'iCloud.com.orlu.rnbeta'
+    app_scheme = ENV['APP_SCHEME'] || 'orlu'
     app_auth_scheme = get_auth_scheme
     keychain_group = "$(AppIdentifierPrefix)#{ENV["IOS_KEYCHAIN_GROUP"] || app_bundle_id}"
     
     update_info_plist(
-      xcodeproj: './ios/Mattermost.xcodeproj',
-      plist_path: 'Mattermost/Info.plist',
+      xcodeproj: './ios/Orlu.xcodeproj',
+      plist_path: 'Orlu/Info.plist',
       block: proc do |plist|
         plist["CFBundleDisplayName"] = app_name
         plist["CFBundleIdentifier"] = app_bundle_id
@@ -520,37 +520,37 @@ platform :ios do
     )
 
     find_replace_string(
-        path_to_file: './ios/Mattermost.xcodeproj/project.pbxproj',
-        old_string: 'com.mattermost.rnbeta',
+        path_to_file: './ios/Orlu.xcodeproj/project.pbxproj',
+        old_string: 'com.orlu.rnbeta',
         new_string: app_bundle_id
     )
 
     update_icloud_container_identifiers(
-        entitlements_file: './ios/Mattermost/Mattermost.entitlements',
+        entitlements_file: './ios/Orlu/Orlu.entitlements',
         icloud_container_identifiers: [icloud_container]
     )
 
     update_app_group_identifiers(
-        entitlements_file: './ios/Mattermost/Mattermost.entitlements',
+        entitlements_file: './ios/Orlu/Orlu.entitlements',
         app_group_identifiers: [app_group_id]
     )
 
     update_url_schemes(
-      path: './ios/Mattermost/Info.plist',
+      path: './ios/Orlu/Info.plist',
       url_schemes: [app_scheme, app_auth_scheme]
     )
 
     update_keychain_access_groups(
-        entitlements_file: './ios/Mattermost/Mattermost.entitlements',
+        entitlements_file: './ios/Orlu/Orlu.entitlements',
         identifiers: [keychain_group],
     )
 
     # Configure Share extension settings
-    extension_bundle_id = ENV['EXTENSION_APP_IDENTIFIER'] || 'com.mattermost.rnbeta.MattermostShare'
+    extension_bundle_id = ENV['EXTENSION_APP_IDENTIFIER'] || 'com.orlu.rnbeta.OrluShare'
     
     update_info_plist(
-      xcodeproj: './ios/Mattermost.xcodeproj',
-      plist_path: 'MattermostShare/Info.plist',
+      xcodeproj: './ios/Orlu.xcodeproj',
+      plist_path: 'OrluShare/Info.plist',
       block: proc do |plist|
         plist["CFBundleDisplayName"] = app_name
         plist["CFBundleIdentifier"] = extension_bundle_id
@@ -559,20 +559,20 @@ platform :ios do
     )
 
     find_replace_string(
-        path_to_file: './ios/Mattermost.xcodeproj/project.pbxproj',
-        old_string: 'com.mattermost.rnbeta.MattermostShare',
+        path_to_file: './ios/Orlu.xcodeproj/project.pbxproj',
+        old_string: 'com.orlu.rnbeta.OrluShare',
         new_string: extension_bundle_id
     )
 
     update_app_group_identifiers(
-      entitlements_file: './ios/MattermostShare/MattermostShare.entitlements',
+      entitlements_file: './ios/OrluShare/OrluShare.entitlements',
       app_group_identifiers: [app_group_id]
     )
 
     # Configure Notification Service settings
-    notification_bundle_id = ENV['NOTIFICATION_SERVICE_IDENTIFIER'] || 'com.mattermost.rnbeta.NotificationService'
+    notification_bundle_id = ENV['NOTIFICATION_SERVICE_IDENTIFIER'] || 'com.orlu.rnbeta.NotificationService'
     update_info_plist(
-      xcodeproj: './ios/Mattermost.xcodeproj',
+      xcodeproj: './ios/Orlu.xcodeproj',
       plist_path: 'NotificationService/Info.plist',
       block: proc do |plist|
         plist["CFBundleIdentifier"] = notification_bundle_id
@@ -581,14 +581,14 @@ platform :ios do
     )
 
     update_app_identifier(
-        xcodeproj: './ios/Mattermost.xcodeproj',
+        xcodeproj: './ios/Orlu.xcodeproj',
         plist_path: 'NotificationService/Info.plist',
         app_identifier: notification_bundle_id
     )
 
     find_replace_string(
-        path_to_file: './ios/Mattermost.xcodeproj/project.pbxproj',
-        old_string: 'com.mattermost.rnbeta.NotificationService',
+        path_to_file: './ios/Orlu.xcodeproj/project.pbxproj',
+        old_string: 'com.orlu.rnbeta.NotificationService',
         new_string: notification_bundle_id
     )
 
@@ -600,7 +600,7 @@ platform :ios do
     # Update the project Team ID if provided
     unless ENV['FASTLANE_TEAM_ID'].nil? || ENV['FASTLANE_TEAM_ID'].empty?
     update_project_team(
-        path: './ios/Mattermost.xcodeproj',
+        path: './ios/Orlu.xcodeproj',
         teamid: ENV['FASTLANE_TEAM_ID']
     )
     end
@@ -614,10 +614,10 @@ platform :ios do
       intune_redirect_uri = "msauth.#{app_bundle_id}://auth"
 
       update_info_plist(
-          xcodeproj: './ios/Mattermost.xcodeproj',
-          plist_path: 'Mattermost/Info.plist',
+          xcodeproj: './ios/Orlu.xcodeproj',
+          plist_path: 'Orlu/Info.plist',
           block: proc do |plist|
-            urlScheme = plist["CFBundleURLTypes"].find{|scheme| scheme["CFBundleURLName"] == "com.mattermost"}
+            urlScheme = plist["CFBundleURLTypes"].find{|scheme| scheme["CFBundleURLName"] == "com.orlu"}
             urlScheme[:CFBundleURLSchemes] = [
               app_scheme,
               app_auth_scheme,
@@ -629,7 +629,7 @@ platform :ios do
             ]
 
             plist["IntuneMAMSettings"] = {
-              "AppGroupIdentifiers" => [ENV['IOS_APP_GROUP'] || 'group.com.mattermost.rnbeta'],
+              "AppGroupIdentifiers" => [ENV['IOS_APP_GROUP'] || 'group.com.orlu.rnbeta'],
               "MAMTelemetryDisabled" => true,
               "MultiIdentity" => true,
               "ADALLogOverrideDisabled" => true,
@@ -649,7 +649,7 @@ platform :ios do
       )
 
       update_keychain_access_groups(
-          entitlements_file: './ios/Mattermost/Mattermost.entitlements',
+          entitlements_file: './ios/Orlu/Orlu.entitlements',
           identifiers: [
             keychain_group,
             "$(AppIdentifierPrefix)com.microsoft.intune.mam",
@@ -676,10 +676,10 @@ platform :ios do
 
   lane :replace_assets do
     if ENV['REPLACE_ASSETS'] == 'true'
-      sh 'cp -R ../dist/assets/release/icons/ios/* ../ios/Mattermost/Images.xcassets/AppIcon.appiconset/'
+      sh 'cp -R ../dist/assets/release/icons/ios/* ../ios/Orlu/Images.xcassets/AppIcon.appiconset/'
       sh 'cp -R ../dist/assets/release/splash_screen/ios/LaunchScreen.storyboard ../ios/SplashScreenResource/LaunchScreen.storyboard'
-      sh 'cp -R ../dist/assets/release/splash_screen/ios/SplashBackground.imageset ../ios/Mattermost/Images.xcassets/'
-      sh 'cp -R ../dist/assets/release/splash_screen/ios/SplashIcon.imageset ../ios/Mattermost/Images.xcassets/'
+      sh 'cp -R ../dist/assets/release/splash_screen/ios/SplashBackground.imageset ../ios/Orlu/Images.xcassets/'
+      sh 'cp -R ../dist/assets/release/splash_screen/ios/SplashIcon.imageset ../ios/Orlu/Images.xcassets/'
     end
 
     app_name =  ENV['APP_NAME'] || 'Mattermost Beta'
@@ -706,7 +706,7 @@ platform :ios do
       localized_strings.gsub!('{applicationName}', "#{app_name}")
 
       language = item.split('.').first
-      project_localization_path = "../ios/Mattermost/i18n/#{language}.lproj"
+      project_localization_path = "../ios/Orlu/i18n/#{language}.lproj"
       FileUtils.mkdir_p project_localization_path
       File.write("#{project_localization_path}/InfoPlist.strings", plist_strings)
       File.write("#{project_localization_path}/Localizable.strings", localized_strings)
@@ -722,8 +722,8 @@ platform :ios do
   end
 
   error do |lane, exception|
-    version = get_version_number(xcodeproj: './ios/Mattermost.xcodeproj', target: 'Mattermost')
-    build_number = get_build_number(xcodeproj: './ios/Mattermost.xcodeproj')
+    version = get_version_number(xcodeproj: './ios/Orlu.xcodeproj', target: 'Orlu')
+    build_number = get_build_number(xcodeproj: './ios/Orlu.xcodeproj')
     send_message_to_mattermost({
                                    :version_number => version,
                                    :build_number => build_number,
@@ -739,22 +739,22 @@ platform :ios do
   def setup_code_signing
     update_code_signing_settings(
       use_automatic_signing: false,
-      path: './ios/Mattermost.xcodeproj'
+      path: './ios/Orlu.xcodeproj'
     )
 
     ENV['MATCH_APP_IDENTIFIER'].split(',').each do |id|
-      target = 'Mattermost'
+      target = 'Orlu'
       if id.include? 'NotificationService'
         target = 'NotificationService'
-      elsif id.include? 'MattermostShare'
-        target = 'MattermostShare'
+      elsif id.include? 'OrluShare'
+        target = 'OrluShare'
       end
 
       profile = "sigh_#{id}_#{ENV['MATCH_TYPE']}"
       config_mode = ENV['BUILD_FOR_RELEASE'] == 'true' ? 'Release' : 'Debug'
 
       update_project_provisioning(
-          xcodeproj: './ios/Mattermost.xcodeproj',
+          xcodeproj: './ios/Orlu.xcodeproj',
           profile: ENV["#{profile}_profile-path"], # optional if you use sigh
           target_filter: ".*#{target}$", # matches name or type of a target
           build_configuration: config_mode,
@@ -776,9 +776,9 @@ platform :ios do
 
     gym(
         clean: true,
-        scheme: 'Mattermost',
+        scheme: 'Orlu',
         configuration: config_mode,
-        workspace: './ios/Mattermost.xcworkspace',
+        workspace: './ios/Orlu.xcworkspace',
         export_method: method,
         skip_profile_detection: true,
         output_name: "#{app_name_sub}.ipa",
@@ -798,7 +798,7 @@ platform :ios do
     ENV['APP_NAME'] = 'Mattermost'
     ENV['REPLACE_ASSETS'] = 'true'
     ENV['BUILD_FOR_RELEASE'] = 'true'
-    ENV['APP_SCHEME'] = 'mattermost'
+    ENV['APP_SCHEME'] = 'orlu'
 
     update_settings
     replace_assets
@@ -808,8 +808,8 @@ platform :ios do
     end
 
     ci_flags = ci_optimized ? " COMPILER_INDEX_STORE_ENABLE=NO DEBUG_INFORMATION_FORMAT=dwarf" : ""
-    sh "cd #{root_dir}/ios && xcodebuild -workspace Mattermost.xcworkspace -scheme Mattermost -configuration Release -parallelizeTargets CODE_SIGN_IDENTITY='' CODE_SIGNING_REQUIRED=NO SYMROOT='#{ios_build_dir}' #{more_xc_args}#{ci_flags}"
-    sh "cd #{ios_build_dir}/#{rel_build_dir} && zip -r #{output_file} Mattermost.app"
+    sh "cd #{root_dir}/ios && xcodebuild -workspace Orlu.xcworkspace -scheme Orlu -configuration Release -parallelizeTargets CODE_SIGN_IDENTITY='' CODE_SIGNING_REQUIRED=NO SYMROOT='#{ios_build_dir}' #{more_xc_args}#{ci_flags}"
+    sh "cd #{ios_build_dir}/#{rel_build_dir} && zip -r #{output_file} Orlu.app"
     sh "mv #{ios_build_dir}/#{rel_build_dir}/#{output_file} #{root_dir}"
   end
 
@@ -836,7 +836,7 @@ platform :android do
     ENV['APP_NAME'] = 'Mattermost'
     ENV['REPLACE_ASSETS'] = 'true'
     ENV['BUILD_FOR_RELEASE'] = 'true'
-    ENV['APP_SCHEME'] = 'mattermost'
+    ENV['APP_SCHEME'] = 'orlu'
 
     update_identifiers
     replace_assets
@@ -847,7 +847,7 @@ platform :android do
         project_dir: 'android/'
     )
 
-    sh "mv #{lane_context[SharedValues::GRADLE_APK_OUTPUT_PATH]} #{Pathname.new(File.expand_path(File.dirname(__FILE__))).parent.to_s}/Mattermost-unsigned.apk"
+    sh "mv #{lane_context[SharedValues::GRADLE_APK_OUTPUT_PATH]} #{Pathname.new(File.expand_path(File.dirname(__FILE__))).parent.to_s}/Orlu-unsigned.apk"
   end
 
   desc 'Upload artifacts to S3'
@@ -870,15 +870,15 @@ platform :android do
         stringsFile: './android/app/src/main/res/values/strings.xml'
     )
 
-    package_id = ENV['MAIN_APP_IDENTIFIER'] || 'com.mattermost.rnbeta'
+    package_id = ENV['MAIN_APP_IDENTIFIER'] || 'com.orlu.rnbeta'
     android_change_package_identifier(newIdentifier: package_id, manifest: './android/app/src/main/AndroidManifest.xml')
     android_update_application_id(app_folder_name: 'android/app', application_id: package_id)
     android_update_namespace(app_folder_name: 'android/app', namespace: package_id)
 
-    app_scheme = ENV['APP_SCHEME'] || 'mattermost'
+    app_scheme = ENV['APP_SCHEME'] || 'orlu'
     find_replace_string(
       path_to_file: "./android/app/src/main/AndroidManifest.xml",
-      old_string: 'scheme="mattermost"',
+      old_string: 'scheme="orlu"',
       new_string: "scheme=\'#{app_scheme}\'"
     )
 
@@ -1077,7 +1077,7 @@ def save_json_as_file(json_path, json)
 end
 
 def send_message_to_mattermost(options)
-  unless ENV['MATTERMOST_WEBHOOK_URL'].nil? || ENV['MATTERMOST_WEBHOOK_URL'].empty?
+  unless ENV['ORLU_WEBHOOK_URL'].nil? || ENV['ORLU_WEBHOOK_URL'].empty?
     mattermost(
         pretext: options[:pretext],
         message: options[:msg],
@@ -1154,8 +1154,8 @@ def submit_to_testflight(ipa_path)
   end
 
   filename = File.basename(ipa)
-  version_number = get_version_number(xcodeproj: './ios/Mattermost.xcodeproj', target: 'Mattermost')
-  build_number = get_build_number(xcodeproj: './ios/Mattermost.xcodeproj')
+  version_number = get_version_number(xcodeproj: './ios/Orlu.xcodeproj', target: 'Orlu')
+  build_number = get_build_number(xcodeproj: './ios/Orlu.xcodeproj')
   s3_folder = "#{ENV['AWS_FOLDER_NAME']}/#{version_number}/#{build_number}"
   public_link = "https://#{ENV['AWS_BUCKET_DNS_NAME']}/#{s3_folder}/#{filename}"
 
@@ -1225,7 +1225,7 @@ def submit_to_google_play(file_path)
 
   if ENV['BETA_BUILD'] == 'true'
     pretext = '#### New Android beta published to Google Play'
-    msg = "Sign up as a beta tester [here](https://play.google.com/apps/testing/com.mattermost.rnbeta).\nDownload links:\n#{links}"
+    msg = "Sign up as a beta tester [here](https://play.google.com/apps/testing/com.orlu.rnbeta).\nDownload links:\n#{links}"
   end
 
   send_message_to_mattermost({
@@ -1245,7 +1245,7 @@ def qa_build_message(options)
   os_type = options[:os_type]
   install_url = options[:install_url]
 
-  unless ENV['MATTERMOST_WEBHOOK_URL'].nil? || ENV['MATTERMOST_WEBHOOK_URL'].empty?
+  unless ENV['ORLU_WEBHOOK_URL'].nil? || ENV['ORLU_WEBHOOK_URL'].empty?
     os_type = options[:os_type]
 
     if os_type == 'android'

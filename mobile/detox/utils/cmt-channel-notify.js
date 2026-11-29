@@ -73,13 +73,13 @@ function parseMobileJobName(jobName) {
 
 /**
  * Webhook routing (fail closed for named report groups; mirrors desktop):
- *   mobile-release    → MATTERMOST_CMT_WEBHOOK_URL only (MM_E2E_RELEASE_WEBHOOK_URL)
- *   mobile-main   → MATTERMOST_MASTER_HEALTH_WEBHOOK_URL only (MM_E2E_MASTER_HEALTH_WEBHOOK_URL)
- *   mobile-pr     → MATTERMOST_E2E_WEBHOOK_URL only (MM_MOBILE_E2E_WEBHOOK_URL)
+ *   mobile-release    → ORLU_CMT_WEBHOOK_URL only (MM_E2E_RELEASE_WEBHOOK_URL)
+ *   mobile-main   → ORLU_MASTER_HEALTH_WEBHOOK_URL only (MM_E2E_MASTER_HEALTH_WEBHOOK_URL)
+ *   mobile-pr     → ORLU_E2E_WEBHOOK_URL only (MM_MOBILE_E2E_WEBHOOK_URL)
  *
- * Named groups never fall back to MATTERMOST_WEBHOOK_URL (avoids posting
+ * Named groups never fall back to ORLU_WEBHOOK_URL (avoids posting
  * CMT/PR/main to the wrong channel when a dedicated secret is missing).
- * Unknown names still use MATTERMOST_WEBHOOK_URL as a generic fallback.
+ * Unknown names still use ORLU_WEBHOOK_URL as a generic fallback.
  *
  * @param {string} reportName - compositeIdentity.name
  * @param {NodeJS.ProcessEnv} [env]
@@ -90,15 +90,15 @@ function resolveWebhookUrl(reportName, env = process.env) {
     const {webhookBucketForReportName} = require('./build-tsio-job-config');
     const bucket = webhookBucketForReportName(reportName);
     if (bucket === 'mobile-release') {
-        return env.MATTERMOST_CMT_WEBHOOK_URL || '';
+        return env.ORLU_CMT_WEBHOOK_URL || '';
     }
     if (bucket === 'mobile-main') {
-        return env.MATTERMOST_MASTER_HEALTH_WEBHOOK_URL || '';
+        return env.ORLU_MASTER_HEALTH_WEBHOOK_URL || '';
     }
     if (bucket === 'mobile-pr') {
-        return env.MATTERMOST_E2E_WEBHOOK_URL || '';
+        return env.ORLU_E2E_WEBHOOK_URL || '';
     }
-    return env.MATTERMOST_WEBHOOK_URL || '';
+    return env.ORLU_WEBHOOK_URL || '';
 }
 
 /**

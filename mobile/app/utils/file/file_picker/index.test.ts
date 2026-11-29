@@ -40,7 +40,7 @@ jest.mock('@orlu/rnutils', () => ({
     getRealFilePath: jest.fn(),
     isRunningInSplitView: jest.fn().mockReturnValue({isSplit: false, isTablet: false}),
     getConstants: jest.fn().mockReturnValue({
-        appGroupIdentifier: 'group.mattermost.rnbeta',
+        appGroupIdentifier: 'group.com.orlu.rnbeta',
         appGroupSharedDirectory: {
             sharedDirectory: '',
             databasePath: '',

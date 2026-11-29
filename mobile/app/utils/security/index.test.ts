@@ -18,10 +18,10 @@ describe('getCSRFFromCookie function', () => {
         jest.clearAllMocks(); // Clear all mock calls after each test
     });
 
-    it('should return MMCSRF value from cookies', async () => {
+    it('should return ORLUCSRF value from cookies', async () => {
         const url = 'https://example.com';
         const mockCookies = {
-            MMCSRF: {value: 'mock_CSRF_token'},
+            ORLUCSRF: {value: 'mock_CSRF_token'},
         };
 
         (CookieManager.get as jest.Mock).mockResolvedValue(mockCookies);
@@ -32,7 +32,7 @@ describe('getCSRFFromCookie function', () => {
         expect(result).toEqual('mock_CSRF_token');
     });
 
-    it('should return undefined if MMCSRF value is not found', async () => {
+    it('should return undefined if ORLUCSRF value is not found', async () => {
         const url = 'https://example.com';
         const mockCookies = {};
 
@@ -89,9 +89,9 @@ describe('clearCookies function', () => {
     it('should clear all cookies for the server URL', async () => {
         const serverUrl = 'https://example.com';
         const mockCookies = {
-            MMCSRF: {name: 'MMCSRF'},
-            MMAUTHTOKEN: {name: 'MMAUTHTOKEN'},
-            MMUSERID: {name: 'MMUSERID'},
+            ORLUCSRF: {name: 'ORLUCSRF'},
+            ORLUAUTHTOKEN: {name: 'ORLUAUTHTOKEN'},
+            ORLUUSERID: {name: 'ORLUUSERID'},
         };
 
         (CookieManager.get as jest.Mock).mockResolvedValue(mockCookies);
@@ -100,16 +100,16 @@ describe('clearCookies function', () => {
         await clearCookies(serverUrl, false);
 
         expect(CookieManager.get).toHaveBeenCalledWith(serverUrl, false);
-        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'MMCSRF', false);
-        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'MMAUTHTOKEN', false);
-        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'MMUSERID', false);
+        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'ORLUCSRF', false);
+        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'ORLUAUTHTOKEN', false);
+        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'ORLUUSERID', false);
         expect(CookieManager.clearByName).toHaveBeenCalledTimes(3);
     });
 
     it('should use webKit parameter when clearing cookies', async () => {
         const serverUrl = 'https://example.com';
         const mockCookies = {
-            MMCSRF: {name: 'MMCSRF'},
+            ORLUCSRF: {name: 'ORLUCSRF'},
         };
 
         (CookieManager.get as jest.Mock).mockResolvedValue(mockCookies);
@@ -118,7 +118,7 @@ describe('clearCookies function', () => {
         await clearCookies(serverUrl, true);
 
         expect(CookieManager.get).toHaveBeenCalledWith(serverUrl, true);
-        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'MMCSRF', true);
+        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'ORLUCSRF', true);
     });
 
     it('should handle when no cookies exist', async () => {
@@ -136,7 +136,7 @@ describe('clearCookies function', () => {
     it('should handle errors gracefully', async () => {
         const serverUrl = 'https://example.com';
         const mockCookies = {
-            MMCSRF: {name: 'MMCSRF'},
+            ORLUCSRF: {name: 'ORLUCSRF'},
         };
 
         (CookieManager.get as jest.Mock).mockResolvedValue(mockCookies);
@@ -145,7 +145,7 @@ describe('clearCookies function', () => {
         // Should not throw
         await expect(clearCookies(serverUrl, false)).resolves.not.toThrow();
 
-        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'MMCSRF', false);
+        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'ORLUCSRF', false);
     });
 });
 
@@ -158,7 +158,7 @@ describe('clearCookiesForServer function', () => {
         Platform.OS = 'ios';
         const serverUrl = 'https://example.com';
         const mockCookies = {
-            MMCSRF: {name: 'MMCSRF'},
+            ORLUCSRF: {name: 'ORLUCSRF'},
         };
 
         (CookieManager.get as jest.Mock).mockResolvedValue(mockCookies);
@@ -169,8 +169,8 @@ describe('clearCookiesForServer function', () => {
         // Should be called twice for iOS - once with webKit false, once with true
         expect(CookieManager.get).toHaveBeenCalledWith(serverUrl, false);
         expect(CookieManager.get).toHaveBeenCalledWith(serverUrl, true);
-        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'MMCSRF', false);
-        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'MMCSRF', true);
+        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'ORLUCSRF', false);
+        expect(CookieManager.clearByName).toHaveBeenCalledWith(serverUrl, 'ORLUCSRF', true);
         expect(CookieManager.clearByName).toHaveBeenCalledTimes(2);
     });
 

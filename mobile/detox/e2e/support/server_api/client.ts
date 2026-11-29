@@ -45,9 +45,9 @@ const baseClient = wrapper(axios.create({
 
 // Add request interceptor to handle CSRF tokens
 baseClient.interceptors.request.use(async (config) => {
-    // Extract CSRF token from MMCSRF cookie and add as header
+    // Extract CSRF token from ORLUCSRF cookie and add as header
     const cookies = jar.getCookiesSync(config.url || '');
-    const csrfCookie = cookies.find((cookie) => cookie.key === 'MMCSRF');
+    const csrfCookie = cookies.find((cookie) => cookie.key === 'ORLUCSRF');
 
     if (csrfCookie && csrfCookie.value) {
         config.headers = config.headers || {};

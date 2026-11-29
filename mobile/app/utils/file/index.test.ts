@@ -51,7 +51,7 @@ jest.mock('react-native', () => {
             ...RN.NativeModules,
             RNUtils: {
                 getConstants: () => ({
-                    appGroupIdentifier: 'group.mattermost.rnbeta',
+                    appGroupIdentifier: 'group.com.orlu.rnbeta',
                     appGroupSharedDirectory: {
                         sharedDirectory: '',
                         databasePath: '',

@@ -95,8 +95,8 @@ const SSOAuthentication = ({doSSOLogin, doSSOCodeExchange, loginError, loginUrl,
                 doSSOCodeExchange(loginCode, {codeVerifier: samlChallenge.codeVerifier, state: samlChallenge.state});
                 return;
             }
-            const bearerToken = resultUrl.query?.MMAUTHTOKEN;
-            const csrfToken = resultUrl.query?.MMCSRF;
+            const bearerToken = resultUrl.query?.ORLUAUTHTOKEN;
+            const csrfToken = resultUrl.query?.ORLUCSRF;
             if (bearerToken && csrfToken) {
                 setLoginSuccess(true);
                 doSSOLogin(bearerToken, csrfToken);
@@ -138,8 +138,8 @@ const SSOAuthentication = ({doSSOLogin, doSSOCodeExchange, loginError, loginUrl,
                         doSSOCodeExchange(loginCode, {codeVerifier: samlChallenge.codeVerifier, state: samlChallenge.state});
                         return;
                     }
-                    const bearerToken = parsedUrl.query?.MMAUTHTOKEN;
-                    const csrfToken = parsedUrl.query?.MMCSRF;
+                    const bearerToken = parsedUrl.query?.ORLUAUTHTOKEN;
+                    const csrfToken = parsedUrl.query?.ORLUCSRF;
                     if (bearerToken && csrfToken) {
                         setLoginSuccess(true);
                         doSSOLogin(bearerToken, csrfToken);

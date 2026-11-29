@@ -129,11 +129,11 @@ android {
 
     signingConfigs {
         release {
-            if (project.hasProperty('MATTERMOST_RELEASE_STORE_FILE')) {
-                storeFile file(MATTERMOST_RELEASE_STORE_FILE)
-                storePassword MATTERMOST_RELEASE_PASSWORD
-                keyAlias MATTERMOST_RELEASE_KEY_ALIAS
-                keyPassword MATTERMOST_RELEASE_PASSWORD
+            if (project.hasProperty('ORLU_RELEASE_STORE_FILE')) {
+                storeFile file(ORLU_RELEASE_STORE_FILE)
+                storePassword ORLU_RELEASE_PASSWORD
+                keyAlias ORLU_RELEASE_KEY_ALIAS
+                keyPassword ORLU_RELEASE_PASSWORD
             }
         }
         debug {
@@ -152,7 +152,7 @@ android {
         }
     }
     buildTypes {
-        def useReleaseKey = project.hasProperty('MATTERMOST_RELEASE_STORE_FILE')
+        def useReleaseKey = project.hasProperty('ORLU_RELEASE_STORE_FILE')
         release {
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"

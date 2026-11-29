@@ -80,39 +80,39 @@ describe('cmt-channel-notify', () => {
 
     describe('resolveWebhookUrl', () => {
         const env = {
-            MATTERMOST_CMT_WEBHOOK_URL: 'https://mm.example/hooks/cmt',
-            MATTERMOST_E2E_WEBHOOK_URL: 'https://mm.example/hooks/e2e',
-            MATTERMOST_MASTER_HEALTH_WEBHOOK_URL: 'https://mm.example/hooks/master-health',
-            MATTERMOST_WEBHOOK_URL: 'https://mm.example/hooks/fallback',
+            ORLU_CMT_WEBHOOK_URL: 'https://mm.example/hooks/cmt',
+            ORLU_E2E_WEBHOOK_URL: 'https://mm.example/hooks/e2e',
+            ORLU_MASTER_HEALTH_WEBHOOK_URL: 'https://mm.example/hooks/master-health',
+            ORLU_WEBHOOK_URL: 'https://mm.example/hooks/fallback',
         };
 
         it('sends CMT to the release webhook', () => {
-            assert.equal(resolveWebhookUrl('mobile-release', env), env.MATTERMOST_CMT_WEBHOOK_URL);
+            assert.equal(resolveWebhookUrl('mobile-release', env), env.ORLU_CMT_WEBHOOK_URL);
         });
 
         it('sends main runs to the master-health webhook', () => {
-            assert.equal(resolveWebhookUrl('mobile-main', env), env.MATTERMOST_MASTER_HEALTH_WEBHOOK_URL);
+            assert.equal(resolveWebhookUrl('mobile-main', env), env.ORLU_MASTER_HEALTH_WEBHOOK_URL);
         });
 
         it('sends PR runs to the E2E webhook', () => {
-            assert.equal(resolveWebhookUrl('mobile-pr', env), env.MATTERMOST_E2E_WEBHOOK_URL);
-            assert.equal(resolveWebhookUrl('mobile-pr-detox-ios', env), env.MATTERMOST_E2E_WEBHOOK_URL);
+            assert.equal(resolveWebhookUrl('mobile-pr', env), env.ORLU_E2E_WEBHOOK_URL);
+            assert.equal(resolveWebhookUrl('mobile-pr-detox-ios', env), env.ORLU_E2E_WEBHOOK_URL);
             assert.equal(
                 resolveWebhookUrl('mobile-release-detox-ios-Server_11.9.0', env),
-                env.MATTERMOST_CMT_WEBHOOK_URL,
+                env.ORLU_CMT_WEBHOOK_URL,
             );
         });
 
         it('does not fall back CMT to the E2E webhook when release secret is missing', () => {
             assert.equal(
-                resolveWebhookUrl('mobile-release', {MATTERMOST_E2E_WEBHOOK_URL: env.MATTERMOST_E2E_WEBHOOK_URL}),
+                resolveWebhookUrl('mobile-release', {ORLU_E2E_WEBHOOK_URL: env.ORLU_E2E_WEBHOOK_URL}),
                 '',
             );
         });
 
         it('does not use the shared webhook when a dedicated CMT secret is missing', () => {
             assert.equal(
-                resolveWebhookUrl('mobile-release', {MATTERMOST_WEBHOOK_URL: env.MATTERMOST_WEBHOOK_URL}),
+                resolveWebhookUrl('mobile-release', {ORLU_WEBHOOK_URL: env.ORLU_WEBHOOK_URL}),
                 '',
             );
         });
@@ -120,8 +120,8 @@ describe('cmt-channel-notify', () => {
         it('does not use the shared or PR webhook when master-health secret is missing', () => {
             assert.equal(
                 resolveWebhookUrl('mobile-main', {
-                    MATTERMOST_WEBHOOK_URL: env.MATTERMOST_WEBHOOK_URL,
-                    MATTERMOST_E2E_WEBHOOK_URL: env.MATTERMOST_E2E_WEBHOOK_URL,
+                    ORLU_WEBHOOK_URL: env.ORLU_WEBHOOK_URL,
+                    ORLU_E2E_WEBHOOK_URL: env.ORLU_E2E_WEBHOOK_URL,
                 }),
                 '',
             );
@@ -129,13 +129,13 @@ describe('cmt-channel-notify', () => {
 
         it('does not use the shared webhook when a dedicated E2E secret is missing for PR', () => {
             assert.equal(
-                resolveWebhookUrl('mobile-pr', {MATTERMOST_WEBHOOK_URL: env.MATTERMOST_WEBHOOK_URL}),
+                resolveWebhookUrl('mobile-pr', {ORLU_WEBHOOK_URL: env.ORLU_WEBHOOK_URL}),
                 '',
             );
         });
 
         it('still uses the shared webhook for unknown report names', () => {
-            assert.equal(resolveWebhookUrl('unknown-report', env), env.MATTERMOST_WEBHOOK_URL);
+            assert.equal(resolveWebhookUrl('unknown-report', env), env.ORLU_WEBHOOK_URL);
         });
     });
 

@@ -39,7 +39,7 @@ jest.mock('react-native-keychain', () => ({
 jest.mock('@utils/log');
 jest.mock('@utils/orlu_managed', () => ({
     getIOSAppGroupDetails: jest.fn().mockReturnValue({
-        appGroupIdentifier: 'group.com.mattermost.test',
+        appGroupIdentifier: 'group.com.orlu.test',
     }),
 }));
 jest.mock('@database/manager', () => ({
@@ -53,7 +53,7 @@ describe('credentials', () => {
     const mockUserId = 'user-id-123';
     const mockPreauthSecret = 'preauth-secret-123';
     const originalPlatform = Platform.OS;
-    const iosPreauthOptions = {service: mockServerUrl, accessGroup: 'group.com.mattermost.test'};
+    const iosPreauthOptions = {service: mockServerUrl, accessGroup: 'group.com.orlu.test'};
     const androidPreauthOptions = {service: `preauth-secret::${mockServerUrl}`, accessGroup: undefined};
 
     beforeEach(() => {
@@ -120,7 +120,7 @@ describe('credentials', () => {
                 mockToken,
                 mockToken,
                 expect.objectContaining({
-                    accessGroup: 'group.com.mattermost.test',
+                    accessGroup: 'group.com.orlu.test',
                 }),
             );
         });
@@ -212,7 +212,7 @@ describe('credentials', () => {
             jest.mocked(KeyChain.getGenericPassword).mockResolvedValue({
                 username: 'preauth_secret',
                 password: 'should-not-adopt',
-                service: 'com.mattermost.rn',
+                service: 'com.orlu.rnbeta',
                 storage: 'keychain' as any,
             });
 
@@ -221,13 +221,13 @@ describe('credentials', () => {
             jest.mocked(KeyChain.getGenericPassword).mockResolvedValue({
                 username: LEGACY_PREAUTH_SECRET_ACCOUNT,
                 password: 'legacy-secret',
-                service: 'com.mattermost.rn',
+                service: 'com.orlu.rnbeta',
                 storage: 'keychain' as any,
             });
 
             await expect(getLegacyPreauthSecret()).resolves.toBe('legacy-secret');
             expect(KeyChain.getGenericPassword).toHaveBeenCalledWith({
-                accessGroup: 'group.com.mattermost.test',
+                accessGroup: 'group.com.orlu.test',
             });
         });
 
@@ -252,7 +252,7 @@ describe('credentials', () => {
             await removeLegacyPreauthSecret();
 
             expect(KeyChain.resetGenericPassword).toHaveBeenCalledWith({
-                accessGroup: 'group.com.mattermost.test',
+                accessGroup: 'group.com.orlu.test',
             });
         });
 

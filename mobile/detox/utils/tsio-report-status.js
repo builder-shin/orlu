@@ -329,9 +329,9 @@ async function reportTsioStatus(options) {
     }
 
     // Channel notify (best-effort). Routing (see resolveWebhookUrl):
-    //   mobile-release[-*] → MATTERMOST_CMT_WEBHOOK_URL
-    //   mobile-main[-*]    → MATTERMOST_MASTER_HEALTH_WEBHOOK_URL
-    //   mobile-pr[-*]      → MATTERMOST_E2E_WEBHOOK_URL
+    //   mobile-release[-*] → ORLU_CMT_WEBHOOK_URL
+    //   mobile-main[-*]    → ORLU_MASTER_HEALTH_WEBHOOK_URL
+    //   mobile-pr[-*]      → ORLU_E2E_WEBHOOK_URL
     // Failures here must not undo a successfully written commit status.
     // Opt in with channelNotify / CHANNEL_NOTIFY=true (summary job or explicit).
     try {
