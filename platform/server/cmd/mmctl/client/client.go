@@ -9,7 +9,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 type Client interface {

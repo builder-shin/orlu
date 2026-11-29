@@ -21,10 +21,10 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	platform_mocks "github.com/mattermost/mattermost/server/v8/channels/app/platform/mocks"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	platform_mocks "github.com/builder-shin/orlu/platform/server/channels/app/platform/mocks"
+	"github.com/builder-shin/orlu/platform/server/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/i18n"
 )
 
 func dummyWebsocketHandler(t *testing.T) http.HandlerFunc {

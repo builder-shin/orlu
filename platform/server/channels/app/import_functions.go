@@ -15,14 +15,14 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/imports"
-	"github.com/mattermost/mattermost/server/v8/channels/app/teams"
-	"github.com/mattermost/mattermost/server/v8/channels/app/users"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/channels/app/imports"
+	"github.com/builder-shin/orlu/platform/server/channels/app/teams"
+	"github.com/builder-shin/orlu/platform/server/channels/app/users"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 // -- Bulk Import Functions --

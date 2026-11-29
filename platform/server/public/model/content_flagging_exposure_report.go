@@ -6,7 +6,7 @@ package model
 import (
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/shared/i18n"
+	"github.com/builder-shin/orlu/platform/server/public/shared/i18n"
 )
 
 const PostExposureReportVersion = "1.0"

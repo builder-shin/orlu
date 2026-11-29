@@ -8,12 +8,12 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 
 	"github.com/pkg/errors"
 
-	sq "github.com/mattermost/squirrel"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 const (

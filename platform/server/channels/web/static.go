@@ -15,12 +15,12 @@ import (
 
 	"github.com/klauspost/compress/gzhttp"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/templates"
+	"github.com/builder-shin/orlu/platform/server/channels/app"
+	"github.com/builder-shin/orlu/platform/server/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/fileutils"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/templates"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 var robotsTxt = []byte("User-agent: *\nDisallow: /\n")
@@ -37,19 +37,12 @@ func (w *Web) InitStatic() {
 		subpath, _ := utils.GetSubpathFromConfig(w.srv.Config())
 
 		staticHandler := staticFilesHandler(http.StripPrefix(path.Join(subpath, "static"), http.FileServer(http.Dir(staticDir))))
-		docsHandler := NewDocsHandler(staticDir, subpath)
 
 		if *w.srv.Config().ServiceSettings.WebserverMode == "gzip" {
 			staticHandler = gzhttp.GzipHandler(staticHandler)
-			docsHandler = gzhttp.GzipHandler(docsHandler)
 		}
 
 		w.MainRouter.PathPrefix("/static/").Handler(staticHandler)
-		w.MainRouter.PathPrefix("/" + DocsURLPrefix + "/").Handler(docsHandler)
-		w.MainRouter.Handle("/"+DocsURLPrefix, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			r.URL.Path += "/"
-			http.Redirect(w, r, r.URL.String(), http.StatusFound)
-		}))
 		w.MainRouter.Handle("/robots.txt", http.HandlerFunc(robotsHandler))
 		w.MainRouter.HandleFunc("/download/desktop/{target}", desktopDownloadHandler).Methods(http.MethodGet, http.MethodHead)
 		w.MainRouter.Handle("/unsupported_browser.js", http.HandlerFunc(unsupportedBrowserScriptHandler))

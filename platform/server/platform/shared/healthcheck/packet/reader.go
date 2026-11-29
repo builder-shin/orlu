@@ -21,8 +21,8 @@ import (
 
 	"github.com/goccy/go-yaml"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/healthcheck"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // Packet is a parsed Support Packet: the snapshot to evaluate, plus what the caller should

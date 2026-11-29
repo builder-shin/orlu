@@ -14,23 +14,23 @@ import (
 	"os/user"
 	"strings"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/public/utils"
-	"github.com/mattermost/mattermost/server/v8/channels/audit"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/config"
+	"github.com/builder-shin/orlu/platform/server/channels/audit"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/config"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	"github.com/builder-shin/orlu/platform/server/public/utils"
 )
 
 // Audit level aliases for convenient access within the app package.
 // These map directly to the audit levels defined in mlog.
 //
-// See [github.com/mattermost/mattermost/server/public/shared/mlog.LvlAuditAPI],
-// [github.com/mattermost/mattermost/server/public/shared/mlog.LvlAuditContent],
-// [github.com/mattermost/mattermost/server/public/shared/mlog.LvlAuditPerms],
-// [github.com/mattermost/mattermost/server/public/shared/mlog.LvlAuditCLI],
-// [github.com/mattermost/mattermost/server/public/shared/mlog.LvlAuditDelivery]
+// See [github.com/builder-shin/orlu/platform/server/public/shared/mlog.LvlAuditAPI],
+// [github.com/builder-shin/orlu/platform/server/public/shared/mlog.LvlAuditContent],
+// [github.com/builder-shin/orlu/platform/server/public/shared/mlog.LvlAuditPerms],
+// [github.com/builder-shin/orlu/platform/server/public/shared/mlog.LvlAuditCLI],
+// [github.com/builder-shin/orlu/platform/server/public/shared/mlog.LvlAuditDelivery]
 // for detailed documentation on when to use each level.
 var (
 	LevelAPI      = mlog.LvlAuditAPI

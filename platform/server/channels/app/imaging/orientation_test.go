@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/fileutils"
 	"github.com/stretchr/testify/require"
 )
 

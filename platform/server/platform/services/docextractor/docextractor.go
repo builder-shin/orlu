@@ -9,7 +9,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 const (

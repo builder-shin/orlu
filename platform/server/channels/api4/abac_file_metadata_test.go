@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
-	eMocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/testutils"
+	eMocks "github.com/builder-shin/orlu/platform/server/einterfaces/mocks"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // These tests cover the endpoints that build their own file metadata instead of going

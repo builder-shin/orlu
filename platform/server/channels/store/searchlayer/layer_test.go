@@ -8,13 +8,13 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/store/searchlayer"
-	"github.com/mattermost/mattermost/server/v8/channels/store/sqlstore"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine"
+	"github.com/builder-shin/orlu/platform/server/channels/store/searchlayer"
+	"github.com/builder-shin/orlu/platform/server/channels/store/sqlstore"
+	"github.com/builder-shin/orlu/platform/server/channels/store/storetest"
+	"github.com/builder-shin/orlu/platform/server/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/platform/services/searchengine"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/stretchr/testify/require"
 )
 

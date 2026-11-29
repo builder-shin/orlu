@@ -7,7 +7,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // ErrKeyNotFound is the error when the given key is not found

@@ -6,7 +6,7 @@ package main
 import (
 	"os"
 
-	"github.com/mattermost/mattermost/tools/mmgotool/commands"
+	"github.com/builder-shin/orlu/platform/tools/mmgotool/commands"
 )
 
 func main() {

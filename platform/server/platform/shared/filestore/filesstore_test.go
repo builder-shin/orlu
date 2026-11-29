@@ -17,13 +17,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
 	"github.com/xtgo/uuid"
 
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 func randomString() string {

@@ -4,7 +4,7 @@
 package metrics
 
 import (
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/prometheus/client_golang/prometheus"
 )
 

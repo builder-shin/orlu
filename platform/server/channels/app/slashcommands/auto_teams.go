@@ -6,8 +6,8 @@ package slashcommands
 import (
 	"context"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 type TeamEnvironment struct {

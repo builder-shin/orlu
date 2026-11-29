@@ -6,7 +6,7 @@ package healthcheck
 import (
 	"errors"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 type FindingStore interface {

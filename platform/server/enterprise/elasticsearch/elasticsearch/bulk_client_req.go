@@ -9,11 +9,11 @@ import (
 	"sync"
 	"time"
 
+	"github.com/builder-shin/orlu/platform/server/enterprise/elasticsearch/common"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	elastic "github.com/elastic/go-elasticsearch/v8"
 	"github.com/elastic/go-elasticsearch/v8/typedapi/core/bulk"
 	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/enterprise/elasticsearch/common"
 )
 
 // ReqBulkClient is an Elasticsearch bulk client based on the

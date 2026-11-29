@@ -1,6 +1,9 @@
 *
 !platform/server
 !platform/webapp
+!desktop/api-types
 **/node_modules
 **/.git
 platform/webapp/channels/dist
+platform/server/go.work
+platform/server/go.work.sum

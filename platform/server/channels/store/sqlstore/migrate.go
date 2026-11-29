@@ -14,14 +14,14 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/mattermost/morph"
-	ps "github.com/mattermost/morph/drivers/postgres"
-	"github.com/mattermost/morph/models"
-	mbindata "github.com/mattermost/morph/sources/embedded"
+	"github.com/builder-shin/orlu/platform/server/third_party/morph"
+	ps "github.com/builder-shin/orlu/platform/server/third_party/morph/drivers/postgres"
+	"github.com/builder-shin/orlu/platform/server/third_party/morph/models"
+	mbindata "github.com/builder-shin/orlu/platform/server/third_party/morph/sources/embedded"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/db"
+	"github.com/builder-shin/orlu/platform/server/channels/db"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 type Migrator struct {

@@ -21,13 +21,13 @@ import (
 	// Load the Postgres driver
 	_ "github.com/lib/pq"
 
-	"github.com/mattermost/morph"
+	"github.com/builder-shin/orlu/platform/server/third_party/morph"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/morph/drivers"
-	ps "github.com/mattermost/morph/drivers/postgres"
-	mbindata "github.com/mattermost/morph/sources/embedded"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/third_party/morph/drivers"
+	ps "github.com/builder-shin/orlu/platform/server/third_party/morph/drivers/postgres"
+	mbindata "github.com/builder-shin/orlu/platform/server/third_party/morph/sources/embedded"
 )
 
 //go:embed migrations

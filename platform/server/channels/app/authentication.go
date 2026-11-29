@@ -9,13 +9,13 @@ import (
 	"path"
 	"strings"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/hashers"
-	"github.com/mattermost/mattermost/server/v8/channels/app/users"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mfa"
+	"github.com/builder-shin/orlu/platform/server/channels/app/password/hashers"
+	"github.com/builder-shin/orlu/platform/server/channels/app/users"
+	"github.com/builder-shin/orlu/platform/server/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/mfa"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 type TokenLocation int

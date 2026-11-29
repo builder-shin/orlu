@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store/sqlstore"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
+	"github.com/builder-shin/orlu/platform/server/channels/store/sqlstore"
+	"github.com/builder-shin/orlu/platform/server/channels/store/storetest/mocks"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func TestRestoreManageOAuthPermissionMigration(t *testing.T) {

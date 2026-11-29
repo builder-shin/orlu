@@ -26,7 +26,7 @@ This package contains mattermost-specific go-vet rules that are used to maintain
 Mattermost Go Vet lives in the `tools/mattermost-govet/` directory of the `mattermost/mattermost` repo. It can also be imported and installed independently for use by plugins or other projects:
 
 ```bash
-go install github.com/mattermost/mattermost/tools/mattermost-govet@latest
+go install github.com/builder-shin/orlu/platform/tools/mattermost-govet@latest
 ```
 
 To build and run locally from the repo:

@@ -11,10 +11,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mattermost/go-i18n/i18n/bundle"
-	"github.com/mattermost/go-i18n/i18n/language"
-	"github.com/mattermost/go-i18n/i18n/translation"
-	"github.com/mattermost/mattermost/server/public/utils"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/go-i18n/i18n/bundle"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/go-i18n/i18n/language"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/go-i18n/i18n/translation"
+	"github.com/builder-shin/orlu/platform/server/public/utils"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

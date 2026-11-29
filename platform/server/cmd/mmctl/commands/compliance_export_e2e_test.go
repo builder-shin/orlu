@@ -12,12 +12,12 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8"
-	st "github.com/mattermost/mattermost/server/v8/channels/store/storetest"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
-	"github.com/mattermost/mattermost/server/v8/enterprise/message_export/shared"
+	"github.com/builder-shin/orlu/platform/server"
+	st "github.com/builder-shin/orlu/platform/server/channels/store/storetest"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/client"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/enterprise/message_export/shared"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/spf13/cobra"
 )
 

@@ -8,10 +8,10 @@ import (
 	sql "database/sql"
 	time "time"
 
-	model "github.com/mattermost/mattermost/server/public/model"
-	mlog "github.com/mattermost/mattermost/server/public/shared/mlog"
-	request "github.com/mattermost/mattermost/server/public/shared/request"
-	store "github.com/mattermost/mattermost/server/v8/channels/store"
+	store "github.com/builder-shin/orlu/platform/server/channels/store"
+	model "github.com/builder-shin/orlu/platform/server/public/model"
+	mlog "github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	request "github.com/builder-shin/orlu/platform/server/public/shared/request"
 	mock "github.com/stretchr/testify/mock"
 )
 

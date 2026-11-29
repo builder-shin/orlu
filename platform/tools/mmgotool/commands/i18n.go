@@ -21,8 +21,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/mattermost/go-i18n/i18n/bundle"
-	"github.com/mattermost/go-i18n/i18n/language"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/go-i18n/i18n/bundle"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/go-i18n/i18n/language"
 	"github.com/spf13/cobra"
 )
 

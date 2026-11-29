@@ -10,7 +10,7 @@ import (
 	"github.com/pkg/errors"
 	gomock "go.uber.org/mock/gomock"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 
 	"github.com/spf13/cobra"
 )

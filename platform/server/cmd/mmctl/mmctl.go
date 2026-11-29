@@ -8,7 +8,7 @@ import (
 
 	_ "go.uber.org/mock/mockgen/model"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/commands"
 )
 
 func main() {

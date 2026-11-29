@@ -12,7 +12,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/mattermost/mattermost/tools/mattermost-govet/util"
+	"github.com/builder-shin/orlu/platform/tools/mattermost-govet/util"
 	"golang.org/x/tools/go/analysis"
 )
 

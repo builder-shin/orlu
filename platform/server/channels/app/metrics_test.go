@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
-	"github.com/mattermost/mattermost/server/v8/enterprise/metrics"
+	"github.com/builder-shin/orlu/platform/server/channels/app/platform"
+	"github.com/builder-shin/orlu/platform/server/enterprise/metrics"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/prometheus/client_golang/prometheus"
 	prometheusModels "github.com/prometheus/client_model/go"
 	"github.com/stretchr/testify/require"

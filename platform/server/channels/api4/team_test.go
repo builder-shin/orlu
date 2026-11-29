@@ -16,11 +16,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/testutils"
+	"github.com/builder-shin/orlu/platform/server/einterfaces/mocks"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/mail"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/i18n"
 	"github.com/stretchr/testify/mock"
 )
 

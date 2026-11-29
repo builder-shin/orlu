@@ -6,8 +6,8 @@ package app
 import (
 	"testing"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	storemocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
+	storemocks "github.com/builder-shin/orlu/platform/server/channels/store/storetest/mocks"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 )

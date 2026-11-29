@@ -5,9 +5,9 @@
 package sharedchannel
 
 import (
-	model "github.com/mattermost/mattermost/server/public/model"
-	request "github.com/mattermost/mattermost/server/public/shared/request"
-	filestore "github.com/mattermost/mattermost/server/v8/platform/shared/filestore"
+	filestore "github.com/builder-shin/orlu/platform/server/platform/shared/filestore"
+	model "github.com/builder-shin/orlu/platform/server/public/model"
+	request "github.com/builder-shin/orlu/platform/server/public/shared/request"
 	mock "github.com/stretchr/testify/mock"
 )
 

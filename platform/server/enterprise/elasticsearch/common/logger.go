@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/mattermost/logr/v2"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/logr"
 )
 
 func NewLogger(backend string, mlogger mlog.LoggerIFace, trace bool) *Logger {

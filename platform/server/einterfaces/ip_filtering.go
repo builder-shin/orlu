@@ -3,7 +3,7 @@
 
 package einterfaces
 
-import "github.com/mattermost/mattermost/server/public/model"
+import "github.com/builder-shin/orlu/platform/server/public/model"
 
 type IPFilteringInterface interface {
 	ApplyIPFilters(allowedIPRanges *model.AllowedIPRanges) (*model.AllowedIPRanges, error)

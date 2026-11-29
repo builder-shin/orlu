@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/builder-shin/orlu/platform/server/enterprise/elasticsearch/common"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	elastic "github.com/elastic/go-elasticsearch/v8"
 	esTypes "github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/enterprise/elasticsearch/common"
 )
 
 type BulkClient interface {

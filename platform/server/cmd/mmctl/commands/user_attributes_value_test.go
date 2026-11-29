@@ -9,8 +9,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/spf13/cobra"
 	"go.uber.org/mock/gomock"
 )

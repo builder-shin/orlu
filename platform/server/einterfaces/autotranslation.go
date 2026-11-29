@@ -6,8 +6,8 @@ package einterfaces
 import (
 	"context"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	ejobs "github.com/mattermost/mattermost/server/v8/einterfaces/jobs"
+	ejobs "github.com/builder-shin/orlu/platform/server/einterfaces/jobs"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // AutoTranslationInterface defines the enterprise advanced auto-translation functionality.

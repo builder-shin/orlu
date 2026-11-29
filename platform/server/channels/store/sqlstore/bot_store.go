@@ -10,10 +10,10 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	sq "github.com/mattermost/squirrel"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 )
 
 // bot is a subset of the model.Bot type, omitting the model.User fields.

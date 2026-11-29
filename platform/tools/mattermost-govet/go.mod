@@ -1,4 +1,4 @@
-module github.com/mattermost/mattermost/tools/mattermost-govet
+module github.com/builder-shin/orlu/platform/tools/mattermost-govet
 
 go 1.26.10
 

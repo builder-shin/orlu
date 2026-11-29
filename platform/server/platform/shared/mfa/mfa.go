@@ -10,9 +10,9 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/third_party/rsc/qr"
 	"github.com/dgryski/dgoogauth"
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/rsc/qr"
 	"github.com/pkg/errors"
 )
 

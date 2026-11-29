@@ -12,7 +12,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // HTTPService wraps the functionality for making http requests to provide some improvements to the default client

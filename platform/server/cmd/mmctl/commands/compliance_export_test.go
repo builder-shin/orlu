@@ -12,8 +12,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/cmd/mmctl/printer"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	gomock "go.uber.org/mock/gomock"

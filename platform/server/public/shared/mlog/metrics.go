@@ -4,7 +4,7 @@
 package mlog
 
 import (
-	"github.com/mattermost/logr/v2"
+	"github.com/builder-shin/orlu/platform/server/public/third_party/logr"
 )
 
 type Gauge = logr.Gauge

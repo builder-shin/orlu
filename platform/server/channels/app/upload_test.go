@@ -15,10 +15,10 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/imgutils"
+	"github.com/builder-shin/orlu/platform/server/channels/testlib"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/fileutils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/imgutils"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func TestCreateUploadSession(t *testing.T) {

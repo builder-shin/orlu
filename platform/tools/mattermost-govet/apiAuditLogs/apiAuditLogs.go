@@ -10,14 +10,14 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/mattermost/mattermost/tools/mattermost-govet/facts"
-	"github.com/mattermost/mattermost/tools/mattermost-govet/util"
+	"github.com/builder-shin/orlu/platform/tools/mattermost-govet/facts"
+	"github.com/builder-shin/orlu/platform/tools/mattermost-govet/util"
 	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/passes/inspect"
 	"golang.org/x/tools/go/ast/inspector"
 )
 
-const mattermostPackagePath = "github.com/mattermost/mattermost-server/v6/"
+const mattermostPackagePath = "github.com/builder-shin/orlu/platform/server"
 
 var Analyzer = &analysis.Analyzer{
 	Name:     "apiAuditLogs",

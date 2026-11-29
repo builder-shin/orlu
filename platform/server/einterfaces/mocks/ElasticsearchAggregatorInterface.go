@@ -5,8 +5,8 @@
 package mocks
 
 import (
-	model "github.com/mattermost/mattermost/server/public/model"
-	jobs "github.com/mattermost/mattermost/server/v8/einterfaces/jobs"
+	jobs "github.com/builder-shin/orlu/platform/server/einterfaces/jobs"
+	model "github.com/builder-shin/orlu/platform/server/public/model"
 	mock "github.com/stretchr/testify/mock"
 )
 

@@ -47,7 +47,7 @@ endif
 # mmctl
 MMCTL_BUILD_TAGS =
 MMCTL_TESTFLAGS ?= -timeout 30m
-MMCTL_PKG = github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands
+MMCTL_PKG = github.com/builder-shin/orlu/platform/server/cmd/mmctl/commands
 MMCTL_BUILD_DATE = $(shell date -u +'%Y-%m-%dT%H:%M:%SZ')
 MMCTL_GIT_COMMIT = $(shell git rev-parse HEAD)
 MMCTL_GIT_TREE_STATE = $(shell if [ -n "$$(git status --porcelain 2>/dev/null)" ]; then echo "dirty"; else echo "clean"; fi)
@@ -64,7 +64,7 @@ BUILD_ENTERPRISE_READY = false
 BUILD_TYPE_NAME = team
 BUILD_HASH_ENTERPRISE = none
 ifneq ($(wildcard $(BUILD_ENTERPRISE_DIR)/.),)
-	MMCTL_TESTFLAGS += -ldflags '-X "$(MMCTL_PKG).EnableEnterpriseTests=true" -X "github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=true"'
+	MMCTL_TESTFLAGS += -ldflags '-X "$(MMCTL_PKG).EnableEnterpriseTests=true" -X "github.com/builder-shin/orlu/platform/server/public/model.BuildEnterpriseReady=true"'
 	MMCTL_BUILD_TAGS += enterprise
 
   ifeq ($(BUILD_ENTERPRISE),true)
@@ -122,11 +122,11 @@ ifeq ($(FIPS_ENABLED),true)
 endif
 
 DELVE ?= dlv
-LDFLAGS += -X "github.com/mattermost/mattermost/server/public/model.BuildNumber=$(BUILD_NUMBER)"
-LDFLAGS += -X "github.com/mattermost/mattermost/server/public/model.BuildDate=$(BUILD_DATE)"
-LDFLAGS += -X "github.com/mattermost/mattermost/server/public/model.BuildHash=$(BUILD_HASH)"
-LDFLAGS += -X "github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=$(BUILD_HASH_ENTERPRISE)"
-LDFLAGS += -X "github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=$(BUILD_ENTERPRISE_READY)"
+LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.BuildNumber=$(BUILD_NUMBER)"
+LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.BuildDate=$(BUILD_DATE)"
+LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.BuildHash=$(BUILD_HASH)"
+LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.BuildHashEnterprise=$(BUILD_HASH_ENTERPRISE)"
+LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.BuildEnterpriseReady=$(BUILD_ENTERPRISE_READY)"
 
 GO_MAJOR_VERSION = $(shell $(GO) version | cut -c 14- | cut -d' ' -f1 | cut -d'.' -f1)
 GO_MINOR_VERSION = $(shell $(GO) version | cut -c 14- | cut -d' ' -f1 | cut -d'.' -f2)
@@ -152,8 +152,8 @@ DIST_PATH_FREEBSD_ARM64=$(DIST_ROOT)/freebsd_arm64/mattermost
 DIST_PATH_WIN=$(DIST_ROOT)/windows/mattermost
 
 # Packages lists
-TE_PACKAGES=$(shell $(GO) list ./public/...) $(shell $(GO) list ./... | grep -vE 'server/v8/cmd/mmctl')
-MMCTL_PACKAGES=$(shell $(GO) list ./... | grep -E 'server/v8/cmd/mmctl')
+TE_PACKAGES=$(shell $(GO) list ./public/...) $(shell $(GO) list ./... | grep -vE 'platform/server/cmd/mmctl')
+MMCTL_PACKAGES=$(shell $(GO) list ./... | grep -E 'platform/server/cmd/mmctl')
 
 TEMPLATES_DIR=templates
 
@@ -181,8 +181,8 @@ include config.mk
 include build/*.mk
 include public/Makefile
 
-LDFLAGS += -X "github.com/mattermost/mattermost/server/public/model.MockCWS=$(MM_ENABLE_CWS_MOCK)"
-LDFLAGS += -X "github.com/mattermost/mattermost/server/public/model.MattermostGiphySdkKey=$(MM_GIPHY_SDK_KEY)"
+LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.MockCWS=$(MM_ENABLE_CWS_MOCK)"
+LDFLAGS += -X "github.com/builder-shin/orlu/platform/server/public/model.MattermostGiphySdkKey=$(MM_GIPHY_SDK_KEY)"
 
 RUN_IN_BACKGROUND ?=
 ifeq ($(RUN_SERVER_IN_BACKGROUND),true)
@@ -342,15 +342,6 @@ cache-mocks: setup-go-work install-mockery
 store-layers: setup-go-work ## Generate layers for the store
 	$(GO) generate $(GOFLAGS) ./channels/store
 
-.PHONY: install-morph
-install-morph:
-	$(GO) install github.com/mattermost/morph/cmd/morph@1e0640c
-
-.PHONY: new-migration
-new-migration: install-morph ## Creates a new migration. Run with make new-migration name=<>
-	@echo "Generating new migration for postgres"
-	$(GOBIN)/morph new script $(name) --driver postgres --dir channels/db/migrations --sequence
-
 .PHONY: filestore-mocks
 filestore-mocks: setup-go-work install-mockery ## Creates mock files.
 	$(GOBIN)/mockery --config platform/shared/filestore/.mockery.yaml
@@ -389,7 +380,7 @@ install-mockgen:
 
 .PHONY: mmctl-mocks
 mmctl-mocks: setup-go-work install-mockgen ## Creates mocks for mmctl
-	$(GOBIN)/mockgen -destination=cmd/mmctl/mocks/client_mock.go -copyright_file=cmd/mmctl/mocks/copyright.txt -package=mocks github.com/mattermost/mattermost/server/v8/cmd/mmctl/client Client
+	$(GOBIN)/mockgen -destination=cmd/mmctl/mocks/client_mock.go -copyright_file=cmd/mmctl/mocks/copyright.txt -package=mocks github.com/builder-shin/orlu/platform/server/cmd/mmctl/client Client
 
 .PHONY: default-roles-permissions
 default-roles-permissions: setup-go-work start-docker ## Generates the Cypress and Playwright default_roles_permissions files from a live database.
@@ -450,7 +441,7 @@ gotestsum:
 	$(GO) install gotest.tools/gotestsum@v1.13.0
 
 .PHONY: install-ci-tools
-install-ci-tools: gotestsum install-golangci-lint install-govet install-mockery install-mockgen install-morph install-msgp ## Install all tools required by CI
+install-ci-tools: gotestsum install-golangci-lint install-govet install-mockery install-mockgen install-msgp ## Install all tools required by CI
 
 .PHONY: go-cache
 go-cache: setup-go-work install-ci-tools ## Pre-warm Go module and build cache for CI
@@ -471,10 +462,8 @@ test-compile: setup-go-work gotestsum ## Compile tests.
 
 .PHONY: modules-tidy
 modules-tidy: setup-go-work ## Tidy Go modules
-	mv enterprise/external_imports.go enterprise/external_imports.go.orig
 	-$(GO) mod tidy
 	-cd public && $(GO) mod tidy
-	mv enterprise/external_imports.go.orig enterprise/external_imports.go
 
 .PHONY: test-server-pre
 test-server-pre: check-prereqs-enterprise start-docker gotestsum golang-versions ## Runs tests.
@@ -694,22 +683,22 @@ run-server-pgvector: ## Starts the server with pgvector PostgreSQL image.
 debug-server: setup-go-work start-docker ## Compile and start server using delve.
 	mkdir -p $(BUILD_WEBAPP_DIR)/channels/dist/files
 	$(DELVE) debug $(PLATFORM_FILES) --build-flags="-ldflags '\
-		-X github.com/mattermost/mattermost/server/public/model.BuildNumber=$(BUILD_NUMBER)\
-		-X \"github.com/mattermost/mattermost/server/public/model.BuildDate=$(BUILD_DATE)\"\
-		-X github.com/mattermost/mattermost/server/public/model.BuildHash=$(BUILD_HASH)\
-		-X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=$(BUILD_HASH_ENTERPRISE)\
-		-X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=$(BUILD_ENTERPRISE_READY)'\
+		-X github.com/builder-shin/orlu/platform/server/public/model.BuildNumber=$(BUILD_NUMBER)\
+		-X \"github.com/builder-shin/orlu/platform/server/public/model.BuildDate=$(BUILD_DATE)\"\
+		-X github.com/builder-shin/orlu/platform/server/public/model.BuildHash=$(BUILD_HASH)\
+		-X github.com/builder-shin/orlu/platform/server/public/model.BuildHashEnterprise=$(BUILD_HASH_ENTERPRISE)\
+		-X github.com/builder-shin/orlu/platform/server/public/model.BuildEnterpriseReady=$(BUILD_ENTERPRISE_READY)'\
 		-tags '$(BUILD_TAGS)'"
 
 .PHONY: debug-server-headless
 debug-server-headless: setup-go-work start-docker ## Debug server from within an IDE like VSCode or IntelliJ.
 	mkdir -p $(BUILD_WEBAPP_DIR)/channels/dist/files
 	$(DELVE) debug --headless --listen=:2345 --api-version=2 --accept-multiclient $(PLATFORM_FILES) --build-flags="-ldflags '\
-		-X github.com/mattermost/mattermost/server/public/model.BuildNumber=$(BUILD_NUMBER)\
-		-X \"github.com/mattermost/mattermost/server/public/model.BuildDate=$(BUILD_DATE)\"\
-		-X github.com/mattermost/mattermost/server/public/model.BuildHash=$(BUILD_HASH)\
-		-X github.com/mattermost/mattermost/server/public/model.BuildHashEnterprise=$(BUILD_HASH_ENTERPRISE)\
-		-X github.com/mattermost/mattermost/server/public/model.BuildEnterpriseReady=$(BUILD_ENTERPRISE_READY)'\
+		-X github.com/builder-shin/orlu/platform/server/public/model.BuildNumber=$(BUILD_NUMBER)\
+		-X \"github.com/builder-shin/orlu/platform/server/public/model.BuildDate=$(BUILD_DATE)\"\
+		-X github.com/builder-shin/orlu/platform/server/public/model.BuildHash=$(BUILD_HASH)\
+		-X github.com/builder-shin/orlu/platform/server/public/model.BuildHashEnterprise=$(BUILD_HASH_ENTERPRISE)\
+		-X github.com/builder-shin/orlu/platform/server/public/model.BuildEnterpriseReady=$(BUILD_ENTERPRISE_READY)'\
 		-tags '$(BUILD_TAGS)'"
 
 .PHONY: run-node
@@ -900,20 +889,12 @@ setup-mac: ## Adds macOS hosts entries for Docker.
 update-dependencies: ## Uses go get -u to update all the dependencies while holding back any that require it.
 	@echo Updating Dependencies
 
-ifeq ($(BUILD_ENTERPRISE_READY),true)
-	@echo Enterprise repository detected, temporarily removing external_imports.go
-	mv enterprise/external_imports.go enterprise/external_imports.go.orig
-endif
-
 	# Update all dependencies (does not update across major versions)
 	$(GO) get -u ./...
 
 	# Tidy up
 	$(GO) mod tidy
 
-ifeq ($(BUILD_ENTERPRISE_READY),true)
-	mv enterprise/external_imports.go.orig enterprise/external_imports.go
-endif
 
 .PHONY: install-govet
 install-govet:
@@ -937,7 +918,7 @@ vet: setup-go-work install-govet ## Run mattermost go vet specific checks
 		-concurrentIndex.path=./channels/db/migrations/ \
 		-concurrentIndex.minMigration=166 \
 		-sortSlices \
-		./...
+		$(shell $(GO) list ./... | grep -v /third_party/)
 ifeq ($(BUILD_ENTERPRISE_READY),true)
   ifneq ($(MM_NO_ENTERPRISE_LINT),true)
 	$(GO) vet -vettool=$(GOBIN)/mattermost-govet -structuredLogging -mlogFieldNaming -inconsistentReceiverName -emptyStrCmp -tFatal -configtelemetry -errorAssertions -requestCtxNaming -sortSlices -enterpriseLicense $(BUILD_ENTERPRISE_DIR)/...
@@ -947,7 +928,7 @@ endif
 .PHONY: vet-fix
 vet-fix: setup-go-work ## Apply the suggested fixes from mattermost go vet checks
 	cd ../tools/mattermost-govet && $(GO) install .
-	$(GO) fix -fixtool=$(GOBIN)/mattermost-govet -mlogFieldNaming ./...
+	$(GO) fix -fixtool=$(GOBIN)/mattermost-govet -mlogFieldNaming $(shell $(GO) list ./... | grep -v /third_party/)
 ifeq ($(BUILD_ENTERPRISE_READY),true)
   ifneq ($(MM_NO_ENTERPRISE_LINT),true)
 	$(GO) fix -fixtool=$(GOBIN)/mattermost-govet -mlogFieldNaming $(BUILD_ENTERPRISE_DIR)/...

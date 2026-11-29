@@ -9,13 +9,13 @@ import (
 	"strconv"
 	"strings"
 
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 	"github.com/lib/pq"
-	sq "github.com/mattermost/squirrel"
 	"github.com/pkg/errors"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 type SqlRetentionPolicyStore struct {

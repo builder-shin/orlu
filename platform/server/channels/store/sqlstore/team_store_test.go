@@ -9,8 +9,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
+	"github.com/builder-shin/orlu/platform/server/channels/store/storetest"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func TestTeamStore(t *testing.T) {

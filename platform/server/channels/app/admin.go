@@ -11,11 +11,11 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/platform/services/cache"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
+	"github.com/builder-shin/orlu/platform/server/platform/services/cache"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/mail"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/i18n"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 var latestVersionCache = cache.NewLRU(&cache.CacheOptions{

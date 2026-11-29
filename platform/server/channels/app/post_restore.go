@@ -6,11 +6,11 @@ package app
 import (
 	"net/http"
 
-	"github.com/mattermost/mattermost/server/v8/channels/store"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/pkg/errors"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/public/shared/request"
+	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
 func (a *App) RestorePostVersion(rctx request.CTX, userID, postID, restoreVersionID string) (*model.Post, bool, *model.AppError) {

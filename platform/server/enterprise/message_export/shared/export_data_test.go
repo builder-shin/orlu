@@ -13,10 +13,10 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/api4"
-	"github.com/mattermost/mattermost/server/v8/channels/jobs"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
+	"github.com/builder-shin/orlu/platform/server/channels/api4"
+	"github.com/builder-shin/orlu/platform/server/channels/jobs"
+	"github.com/builder-shin/orlu/platform/server/channels/store/storetest"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func postToMessageExport(t *testing.T, p *model.Post, u *model.User, c *model.Channel, team *model.Team) model.MessageExport {

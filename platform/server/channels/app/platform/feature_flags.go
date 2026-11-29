@@ -8,8 +8,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/app/featureflag"
+	"github.com/builder-shin/orlu/platform/server/channels/app/featureflag"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 // SetupFeatureFlags called on startup and when the cluster leader changes.

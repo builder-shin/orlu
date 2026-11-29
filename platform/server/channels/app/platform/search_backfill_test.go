@@ -8,9 +8,9 @@ import (
 
 	"github.com/stretchr/testify/mock"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	searchenginemocks "github.com/mattermost/mattermost/server/v8/platform/services/searchengine/mocks"
+	"github.com/builder-shin/orlu/platform/server/channels/store/storetest/mocks"
+	searchenginemocks "github.com/builder-shin/orlu/platform/server/platform/services/searchengine/mocks"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func TestBackfillPostsChannelType(t *testing.T) {

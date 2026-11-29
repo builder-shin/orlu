@@ -3,7 +3,7 @@ package noSelectStar_test
 import (
 	"testing"
 
-	"github.com/mattermost/mattermost/tools/mattermost-govet/noSelectStar"
+	"github.com/builder-shin/orlu/platform/tools/mattermost-govet/noSelectStar"
 	"golang.org/x/tools/go/analysis/analysistest"
 )
 

@@ -13,8 +13,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/platform/services/sharedchannel"
+	"github.com/builder-shin/orlu/platform/server/platform/services/sharedchannel"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 // setupTestEnvironment sets up a common test environment for shared channel metadata tests

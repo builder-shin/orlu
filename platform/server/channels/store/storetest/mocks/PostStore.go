@@ -5,9 +5,9 @@
 package mocks
 
 import (
-	model "github.com/mattermost/mattermost/server/public/model"
-	request "github.com/mattermost/mattermost/server/public/shared/request"
-	store "github.com/mattermost/mattermost/server/v8/channels/store"
+	store "github.com/builder-shin/orlu/platform/server/channels/store"
+	model "github.com/builder-shin/orlu/platform/server/public/model"
+	request "github.com/builder-shin/orlu/platform/server/public/shared/request"
 	mock "github.com/stretchr/testify/mock"
 )
 

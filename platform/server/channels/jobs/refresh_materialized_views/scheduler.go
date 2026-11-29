@@ -6,8 +6,8 @@ package refresh_materialized_views
 import (
 	"time"
 
-	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/jobs"
+	"github.com/builder-shin/orlu/platform/server/channels/jobs"
+	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
 func MakeScheduler(jobServer *jobs.JobServer, sqlDriverName string) *jobs.DailyScheduler {

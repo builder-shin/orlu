@@ -7,12 +7,12 @@ package mocks
 import (
 	io "io"
 
-	model "github.com/mattermost/mattermost/server/public/model"
-	i18n "github.com/mattermost/mattermost/server/public/shared/i18n"
-	request "github.com/mattermost/mattermost/server/public/shared/request"
-	email "github.com/mattermost/mattermost/server/v8/channels/app/email"
-	store "github.com/mattermost/mattermost/server/v8/channels/store"
-	templates "github.com/mattermost/mattermost/server/v8/platform/shared/templates"
+	email "github.com/builder-shin/orlu/platform/server/channels/app/email"
+	store "github.com/builder-shin/orlu/platform/server/channels/store"
+	templates "github.com/builder-shin/orlu/platform/server/platform/shared/templates"
+	model "github.com/builder-shin/orlu/platform/server/public/model"
+	i18n "github.com/builder-shin/orlu/platform/server/public/shared/i18n"
+	request "github.com/builder-shin/orlu/platform/server/public/shared/request"
 	mock "github.com/stretchr/testify/mock"
 )
 

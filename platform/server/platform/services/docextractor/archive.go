@@ -16,7 +16,7 @@ import (
 
 	"github.com/mholt/archives"
 
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils"
 )
 
 // maxArchiveEntries caps how many files are walked per archive level to guard

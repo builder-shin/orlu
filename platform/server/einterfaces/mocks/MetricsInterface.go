@@ -7,8 +7,8 @@ package mocks
 import (
 	sql "database/sql"
 
-	model "github.com/mattermost/mattermost/server/public/model"
-	mlog "github.com/mattermost/mattermost/server/public/shared/mlog"
+	model "github.com/builder-shin/orlu/platform/server/public/model"
+	mlog "github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	mock "github.com/stretchr/testify/mock"
 )
 

@@ -18,7 +18,7 @@ import (
 	_ "golang.org/x/image/tiff"
 	_ "golang.org/x/image/webp"
 
-	"github.com/mattermost/mattermost/server/v8/channels/utils/imgutils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/imgutils"
 )
 
 // ErrResolutionLimit is returned when the amount of pixel data an image would

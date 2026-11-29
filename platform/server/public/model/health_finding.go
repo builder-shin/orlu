@@ -3,7 +3,7 @@
 
 package model
 
-import "github.com/mattermost/mattermost/server/public/shared/i18n"
+import "github.com/builder-shin/orlu/platform/server/public/shared/i18n"
 
 // HealthFinding is one persisted health-rule outcome.
 type HealthFinding struct {
