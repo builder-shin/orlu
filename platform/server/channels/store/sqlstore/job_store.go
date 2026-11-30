@@ -21,6 +21,8 @@ import (
 
 const (
 	jobsCleanupDelay = 100 * time.Millisecond
+	// Only the account deletion store may access private jobs, including terminal receipts.
+	genericJobPredicate = "Type IS DISTINCT FROM ?"
 )
 
 type SqlJobStore struct {
@@ -48,12 +50,16 @@ func newSqlJobStore(sqlStore *SqlStore) store.JobStore {
 
 	s.jobQuery = s.getQueryBuilder().
 		Select(s.jobColumns...).
-		From("Jobs")
+		From("Jobs").
+		Where(genericJobPredicate, model.JobTypeAccountDeletion)
 
 	return s
 }
 
 func (jss SqlJobStore) Save(job *model.Job) (*model.Job, error) {
+	if job.Type == model.JobTypeAccountDeletion {
+		return nil, store.NewErrInvalidInput("Job", "Type", job.Type)
+	}
 	jsonData, err := json.Marshal(job.Data)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed marshalling job data")
@@ -79,6 +85,9 @@ func (jss SqlJobStore) Save(job *model.Job) (*model.Job, error) {
 }
 
 func (jss SqlJobStore) SaveOnce(job *model.Job) (*model.Job, error) {
+	if job.Type == model.JobTypeAccountDeletion {
+		return nil, store.NewErrInvalidInput("Job", "Type", job.Type)
+	}
 	jsonData, err := json.Marshal(job.Data)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed marshalling job data")
@@ -147,6 +156,9 @@ func (jss SqlJobStore) SaveOnce(job *model.Job) (*model.Job, error) {
 // identified by the data filter (e.g. one job per scheduled_recap_id). Returns (nil, nil) when a
 // matching job already exists.
 func (jss SqlJobStore) SaveOnceByTypeAndData(job *model.Job, data map[string]string) (*model.Job, error) {
+	if job.Type == model.JobTypeAccountDeletion {
+		return nil, store.NewErrInvalidInput("Job", "Type", job.Type)
+	}
 	if len(data) == 0 {
 		return nil, errors.New("data filter cannot be empty")
 	}
@@ -231,6 +243,7 @@ func (jss SqlJobStore) UpdateOptimistically(job *model.Job, currentStatus string
 		Set("Status", job.Status).
 		Set("Data", dataJSON).
 		Set("Progress", job.Progress).
+		Where(genericJobPredicate, model.JobTypeAccountDeletion).
 		Where(sq.Eq{"Id": job.Id, "Status": currentStatus}).
 		Suffix("RETURNING " + strings.Join(jss.jobColumns, ", "))
 
@@ -251,6 +264,7 @@ func (jss SqlJobStore) UpdateStatus(id string, status string) (*model.Job, error
 		Update("Jobs").
 		Set("Status", status).
 		Set("LastActivityAt", model.GetMillis()).
+		Where(genericJobPredicate, model.JobTypeAccountDeletion).
 		Where(sq.Eq{"Id": id}).
 		Suffix("RETURNING " + strings.Join(jss.jobColumns, ", "))
 
@@ -274,6 +288,7 @@ func (jss SqlJobStore) UpdateStatusOptimistically(id string, currentStatus strin
 		Update("Jobs").
 		Set("LastActivityAt", lastActivityAndStartTime).
 		Set("Status", newStatus).
+		Where(genericJobPredicate, model.JobTypeAccountDeletion).
 		Where(sq.Eq{"Id": id, "Status": currentStatus}).
 		Suffix("RETURNING " + strings.Join(jss.jobColumns, ", "))
 
@@ -447,6 +462,7 @@ func (jss SqlJobStore) GetCountByStatusAndType(status string, jobType string) (i
 	query, args, err := jss.getQueryBuilder().
 		Select("COUNT(*)").
 		From("Jobs").
+		Where(genericJobPredicate, model.JobTypeAccountDeletion).
 		Where(sq.Eq{"Status": status, "Type": jobType}).ToSql()
 	if err != nil {
 		return 0, errors.Wrap(err, "job_tosql")
@@ -500,6 +516,7 @@ func (jss SqlJobStore) GetByTypeAndData(rctx request.CTX, jobType string, data m
 func (jss SqlJobStore) Delete(id string) (string, error) {
 	query, args, err := jss.getQueryBuilder().
 		Delete("Jobs").
+		Where(genericJobPredicate, model.JobTypeAccountDeletion).
 		Where(sq.Eq{"Id": id}).ToSql()
 	if err != nil {
 		return "", errors.Wrap(err, "job_tosql")
@@ -512,13 +529,13 @@ func (jss SqlJobStore) Delete(id string) (string, error) {
 }
 
 func (jss SqlJobStore) Cleanup(expiryTime int64, batchSize int) error {
-	query := "DELETE FROM Jobs WHERE Id IN (SELECT Id FROM Jobs WHERE CreateAt < ? AND (Status != ? AND Status != ?) ORDER BY CreateAt ASC LIMIT ?)"
+	query := "DELETE FROM Jobs WHERE Id IN (SELECT Id FROM Jobs WHERE CreateAt < ? AND " + genericJobPredicate + " AND (Status != ? AND Status != ?) ORDER BY CreateAt ASC LIMIT ?)"
 
 	var rowsAffected int64 = 1
 
 	for rowsAffected > 0 {
 		sqlResult, err := jss.GetMaster().Exec(query,
-			expiryTime, model.JobStatusInProgress, model.JobStatusPending, batchSize)
+			expiryTime, model.JobTypeAccountDeletion, model.JobStatusInProgress, model.JobStatusPending, batchSize)
 		if err != nil {
 			return errors.Wrap(err, "unable to delete jobs")
 		}

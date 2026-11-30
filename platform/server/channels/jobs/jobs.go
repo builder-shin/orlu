@@ -127,7 +127,7 @@ func (srv *JobServer) ClaimJob(job *model.Job) (*model.Job, *model.AppError) {
 }
 
 func (srv *JobServer) publishJobStatus(job *model.Job, status string) {
-	if srv.publish == nil {
+	if srv.publish == nil || job.Type == model.JobTypeAccountDeletion {
 		return
 	}
 	jobCopy := *job

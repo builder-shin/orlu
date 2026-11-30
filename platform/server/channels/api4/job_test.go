@@ -955,3 +955,45 @@ func TestUpdateJobStatus(t *testing.T) {
 		})
 	})
 }
+
+func TestPrivateAccountDeletionJobAPI(t *testing.T) {
+	th := Setup(t)
+	ctx := t.Context()
+	client := th.SystemAdminClient
+	db := th.Server.Store().GetInternalMasterDB()
+	id := model.NewId()
+	_, err := db.ExecContext(ctx, `INSERT INTO jobs(id,type,createat,startat,lastactivityat,status,priority,progress,data)
+		VALUES ($1,'account_deletion',1,0,1,'pending',0,0,'{"phase":"frozen"}')`, id)
+	require.NoError(t, err)
+	t.Cleanup(func() {
+		_, err := db.Exec("DELETE FROM jobs WHERE id=$1", id)
+		require.NoError(t, err)
+	})
+	job, resp, err := client.GetJob(ctx, id)
+	require.Error(t, err)
+	CheckNotFoundStatus(t, resp)
+	require.Nil(t, job)
+	resp, err = client.CancelJob(ctx, id)
+	require.Error(t, err)
+	CheckNotFoundStatus(t, resp)
+	resp, err = client.UpdateJobStatus(ctx, id, model.JobStatusCanceled, true)
+	require.Error(t, err)
+	CheckNotFoundStatus(t, resp)
+	_, resp, err = client.CreateJob(ctx, &model.Job{Type: "account_deletion"})
+	require.Error(t, err)
+	CheckBadRequestStatus(t, resp)
+	_, resp, err = client.GetJobs(ctx, "account_deletion", "", 0, 10)
+	require.Error(t, err)
+	CheckBadRequestStatus(t, resp)
+	_, resp, err = client.GetJobsByType(ctx, "account_deletion", 0, 10)
+	require.Error(t, err)
+	CheckBadRequestStatus(t, resp)
+	jobs, _, err := client.GetJobs(ctx, "", "", 0, 100)
+	require.NoError(t, err)
+	for _, j := range jobs {
+		require.NotEqual(t, id, j.Id)
+	}
+	var status string
+	require.NoError(t, db.QueryRowContext(ctx, "SELECT status FROM jobs WHERE id=$1", id).Scan(&status))
+	require.Equal(t, model.JobStatusPending, status)
+}

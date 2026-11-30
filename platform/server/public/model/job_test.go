@@ -231,3 +231,9 @@ func TestIsValidJobStatus(t *testing.T) {
 		}
 	})
 }
+
+func TestPrivateAccountDeletionJobAudit(t *testing.T) {
+	job := &Job{Type: "account_deletion", Id: "private-id", Data: StringMap{"receipt_hash": "sensitive-test-value"}}
+	require.Equal(t, map[string]any{"type": "account_deletion"}, job.Auditable())
+	require.Equal(t, job.Auditable(), job.LogClone())
+}

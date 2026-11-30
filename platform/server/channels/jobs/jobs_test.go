@@ -1025,3 +1025,9 @@ func TestPublishJobStatus(t *testing.T) {
 		assertPublishedJob(t, captured, model.JobStatusCancelRequested)
 	})
 }
+
+func TestPrivateAccountDeletionJobWebsocket(t *testing.T) {
+	jobServer, _, _ := makeJobServer(t)
+	jobServer.publish = func(*model.WebSocketEvent) { t.Error("private job was broadcast") }
+	jobServer.publishJobStatus(&model.Job{Type: "account_deletion", Data: model.StringMap{"receipt_hash": "test"}}, model.JobStatusPending)
+}

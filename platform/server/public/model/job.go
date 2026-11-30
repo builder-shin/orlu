@@ -96,6 +96,9 @@ type Job struct {
 }
 
 func (j *Job) Auditable() map[string]any {
+	if j.Type == JobTypeAccountDeletion {
+		return map[string]any{"type": j.Type}
+	}
 	return map[string]any{
 		"id":               j.Id,
 		"type":             j.Type,
