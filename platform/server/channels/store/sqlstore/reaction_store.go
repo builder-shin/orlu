@@ -4,6 +4,7 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"time"
@@ -26,7 +27,15 @@ func newSqlReactionStore(sqlStore *SqlStore) store.ReactionStore {
 	return &SqlReactionStore{sqlStore}
 }
 
-func (s *SqlReactionStore) Save(reaction *model.Reaction) (re *model.Reaction, err error) {
+func (s *SqlReactionStore) Save(reaction *model.Reaction) (*model.Reaction, error) {
+	return s.save(context.Background(), reaction)
+}
+
+func (s *SqlReactionStore) SaveWithContext(rctx request.CTX, reaction *model.Reaction) (*model.Reaction, error) {
+	return s.save(rctx.Context(), reaction)
+}
+
+func (s *SqlReactionStore) save(ctx context.Context, reaction *model.Reaction) (re *model.Reaction, err error) {
 	reaction.PreSave()
 	if err := reaction.IsValid(); err != nil {
 		return nil, err
@@ -40,21 +49,18 @@ func (s *SqlReactionStore) Save(reaction *model.Reaction) (re *model.Reaction, e
 	if err := transaction.lockWriteOwners(reaction.UserId); err != nil {
 		return nil, err
 	}
-	if reaction.ChannelId == "" {
-		// get channelId, if not already populated
-		var channelIds []string
-		query := "SELECT ChannelId from Posts where Id = ?"
-		err = transaction.Select(&channelIds, query, reaction.PostId)
-		if err != nil {
-			return nil, errors.Wrap(err, "failed while getting channelId from Posts")
-		}
-
-		if len(channelIds) == 0 {
+	// Delivery and admission both use the canonical post channel.
+	var channelID string
+	if err = transaction.Get(&channelID, "SELECT channelid FROM posts WHERE id=$1", reaction.PostId); err != nil {
+		if err == sql.ErrNoRows {
 			return nil, store.NewErrNotFound("Post", reaction.PostId)
 		}
-
-		reaction.ChannelId = channelIds[0]
+		return nil, errors.Wrap(err, "lookup reaction post channel")
 	}
+	if err := transaction.lockConversationWritesContext(ctx, channelID); err != nil {
+		return nil, err
+	}
+	reaction.ChannelId = channelID
 	err = s.saveReactionAndUpdatePost(transaction, reaction)
 	if err != nil {
 		// We don't consider duplicated save calls as an error
@@ -62,6 +68,9 @@ func (s *SqlReactionStore) Save(reaction *model.Reaction) (re *model.Reaction, e
 			return nil, errors.Wrap(err, "failed while saving reaction or updating post")
 		}
 	} else {
+		if err := checkMoveBeforeCommit(ctx); err != nil {
+			return nil, err
+		}
 		if err := transaction.Commit(); err != nil {
 			return nil, errors.Wrap(err, "commit_transaction")
 		}
@@ -79,6 +88,13 @@ func (s *SqlReactionStore) Delete(reaction *model.Reaction) (re *model.Reaction,
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	var channels []string
+	if err := transaction.Select(&channels, "SELECT channelid FROM posts WHERE id=$1", reaction.PostId); err != nil {
+		return nil, err
+	}
+	if err := transaction.lockConversationWrites(channels...); err != nil {
+		return nil, err
+	}
 	if err := deleteReactionAndUpdatePost(transaction, reaction); err != nil {
 		return nil, errors.Wrap(err, "deleteReactionAndUpdatePost")
 	}

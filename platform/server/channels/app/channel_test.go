@@ -3874,7 +3874,8 @@ func TestConvertGroupMessageToChannel(t *testing.T) {
 		UpdateAt: time.Now().Unix(),
 		Type:     model.ChannelTypeGroup,
 	}, nil)
-	mockChannelStore.On("Update", mock.AnythingOfType("*request.Context"), mock.AnythingOfType("*model.Channel")).Return(&model.Channel{}, nil)
+	mockChannelStore.On("GetForConversationPolicy", mock.Anything, "channelidchannelidchanneli").Return(&model.Channel{Id: "channelidchannelidchanneli", Type: model.ChannelTypeGroup}, nil)
+	mockChannelStore.On("Update", mock.AnythingOfType("*request.Context"), mock.AnythingOfType("*model.Channel")).Return(func(_ request.CTX, c *model.Channel) *model.Channel { return c.DeepCopy() }, nil)
 	mockChannelStore.On("InvalidateChannel", "channelidchannelidchanneli")
 	mockChannelStore.On("InvalidateChannelByName", "team_id_1", "new_name").Times(1)
 	mockChannelStore.On("InvalidateChannelByName", "dm", "")
@@ -4227,8 +4228,9 @@ func TestCheckIfChannelIsRestrictedDM(t *testing.T) {
 		})
 
 		// teamless legacy DM: the setting still decides
-		teamless := channel.DeepCopy()
-		teamless.TeamId = ""
+		teamless, teamlessErr := th.App.GetOrCreateDirectChannel(th.Context, th.CreateUser(t).Id, th.CreateUser(t).Id)
+		require.Nil(t, teamlessErr)
+		require.Empty(t, teamless.TeamId)
 		restricted, err := th.App.CheckIfChannelIsRestrictedDM(th.Context, teamless)
 
 		th.App.UpdateConfig(func(cfg *model.Config) {
@@ -4310,7 +4312,9 @@ func TestCheckIfChannelIsRestrictedDM(t *testing.T) {
 			*cfg.TeamSettings.RestrictDirectMessage = model.DirectMessageTeam
 		})
 
-		restricted, appErr := th.App.CheckIfChannelIsRestrictedDM(th.Context, dm)
+		staleTeam := dm.DeepCopy()
+		staleTeam.TeamId = ""
+		restricted, appErr := th.App.CheckIfChannelIsRestrictedDM(th.Context, staleTeam)
 		require.Nil(t, appErr)
 		require.True(t, restricted)
 	})

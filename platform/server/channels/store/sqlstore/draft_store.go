@@ -115,7 +115,7 @@ func (s *SqlDraftStore) Upsert(draft *model.Draft) (*model.Draft, error) {
 		return nil, errors.Wrap(err, "save_draft_tosql")
 	}
 
-	if _, err = s.execOwnerWrite(nil, draft.UserId, query, args...); err != nil {
+	if err = s.execConversationWrite(nil, []string{draft.UserId}, []string{draft.ChannelId}, query, args...); err != nil {
 		return nil, errors.Wrap(err, "failed to upsert Draft")
 	}
 
@@ -179,7 +179,7 @@ func (s *SqlDraftStore) Delete(userID, channelID, rootID string) error {
 		return errors.Wrapf(err, "failed to convert to sql")
 	}
 
-	_, err = s.GetMaster().Exec(sql, args...)
+	err = s.execConversationWrite(nil, nil, []string{channelID}, sql, args...)
 
 	if err != nil {
 		return errors.Wrap(err, "failed to delete Draft")

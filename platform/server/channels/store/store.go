@@ -108,7 +108,16 @@ type Store interface {
 	HealthFinding() HealthFindingStore
 }
 
+// ThreadMoveGuard keeps deletion from freezing either conversation while Wrangler
+// performs its existing multi-transaction move. Close releases its transaction.
+type ThreadMoveGuard interface {
+	Bind(rctx request.CTX) request.CTX
+	Check() error
+	Close()
+}
+
 type AccountDeletionStore interface {
+	BeginThreadMove(rctx request.CTX, sourceID, targetID string) (ThreadMoveGuard, error)
 	ListMarkedChannels(rctx request.CTX, userID, afterID string, limit int) (model.ChannelList, error)
 	Accept(rctx request.CTX, authorization model.AccountDeletionAuthorization, receiptHash string) (*model.AccountDeletionProgress, error)
 	ListRunnable(rctx request.CTX, limit int) ([]string, error)
@@ -124,7 +133,7 @@ type AccountFileWriteStore interface {
 	List(rctx request.CTX, ownerID string, afterID string, limit int) ([]*model.AccountFileWrite, error)
 	Bind(rctx request.CTX, op *model.AccountFileWrite, uploadID string) error
 	Renew(rctx request.CTX, op *model.AccountFileWrite) error
-	Seal(rctx request.CTX, op *model.AccountFileWrite, parts []model.AccountFilePart) error
+	Seal(rctx request.CTX, op *model.AccountFileWrite, channelID string, parts []model.AccountFilePart) error
 	MarkStored(rctx request.CTX, op *model.AccountFileWrite) error
 	ClaimCleanup(rctx request.CTX, op *model.AccountFileWrite) error
 	FinishCleanup(rctx request.CTX, op *model.AccountFileWrite) error
@@ -239,6 +248,7 @@ type ChannelStore interface {
 	ClearSidebarOnTeamLeave(userID, teamID string) error
 	Get(id string, allowFromCache bool) (*model.Channel, error)
 	GetBoardChannel(id string) (*model.Channel, error)
+	GetForConversationPolicy(rctx request.CTX, id string) (*model.Channel, error)
 	GetChannelOfType(rctx request.CTX, id string, channelType model.ChannelType) (*model.Channel, error)
 	GetMany(ids []string, allowFromCache bool) (model.ChannelList, error)
 	InvalidateChannel(id string)
@@ -864,6 +874,7 @@ type UploadSessionStore interface {
 }
 
 type ReactionStore interface {
+	SaveWithContext(rctx request.CTX, reaction *model.Reaction) (*model.Reaction, error)
 	Save(reaction *model.Reaction) (*model.Reaction, error)
 	Delete(reaction *model.Reaction) (*model.Reaction, error)
 	GetForPost(postID string, allowFromCache bool) ([]*model.Reaction, error)
@@ -981,6 +992,7 @@ type UserTermsOfServiceStore interface {
 }
 
 type GroupStore interface {
+	UpsertGroupChannelWithTeam(link *model.GroupSyncable, teamID string) (*model.GroupSyncable, error)
 	Create(group *model.Group) (*model.Group, error)
 	CreateWithUserIds(group *model.GroupWithUserIds) (*model.Group, error)
 	Get(groupID string) (*model.Group, error)

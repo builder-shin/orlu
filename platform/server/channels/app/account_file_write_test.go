@@ -373,7 +373,7 @@ func testManagedUploadDuringFreeze(t *testing.T, th *TestHelper, backend *manage
 	part := listed.ObjectParts[0]
 	require.EqualValues(t, 5<<20, part.Size)
 	require.NotEmpty(t, part.ETag)
-	require.ErrorIs(t, journal.Seal(th.Context, op, []model.AccountFilePart{{Number: part.PartNumber, ETag: part.ETag, Size: part.Size}}), store.ErrFileWriteFenced)
+	require.ErrorIs(t, journal.Seal(th.Context, op, "", []model.AccountFilePart{{Number: part.PartNumber, ETag: part.ETag, Size: part.Size}}), store.ErrFileWriteFenced)
 	info := &model.FileInfo{Id: op.FileID, CreatorId: ownerID, Path: op.Key, Size: part.Size}
 	require.ErrorIs(t, journal.CommitFileInfo(th.Context, op, info), store.ErrFileWriteFenced)
 	retained, err := journal.Get(th.Context, op.ID)

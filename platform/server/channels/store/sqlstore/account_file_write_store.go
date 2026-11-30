@@ -154,7 +154,7 @@ func (s *SqlAccountFileWriteStore) Renew(rctx request.CTX, op *model.AccountFile
 	return s.admitTransition(rctx, op, "UPDATE AccountFileWrites SET leaseuntil="+renewWriteLease+" WHERE state='uploading'")
 }
 
-func (s *SqlAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, parts []model.AccountFilePart) error {
+func (s *SqlAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, channelID string, parts []model.AccountFilePart) error {
 	if len(parts) == 0 || len(parts) > 10000 {
 		return errors.New("invalid multipart manifest length")
 	}
@@ -169,7 +169,16 @@ func (s *SqlAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileW
 	if err != nil {
 		return err
 	}
-	return s.admitTransition(rctx, op, "UPDATE AccountFileWrites SET state='sealed',parts=$4,size=$5,leaseuntil="+renewWriteLease+" WHERE state='uploading'", string(manifest), size)
+	return s.withOwner(rctx, op.OwnerID, func(ctx context.Context, tx *sqlx.Tx, active bool) error {
+		if !active {
+			return store.ErrFileWriteFenced
+		}
+		if err := lockConversationWrites(ctx, tx, []string{channelID}); err != nil {
+			return err
+		}
+		return changedOne(tx.ExecContext(ctx, `UPDATE AccountFileWrites SET state='sealed',parts=$4,size=$5,leaseuntil=`+renewWriteLease+`
+			WHERE state='uploading' AND id=$1 AND generation=$2 AND ownerid=$3 AND leaseuntil>clock_timestamp()`, op.ID, op.Generation, op.OwnerID, string(manifest), size))
+	})
 }
 
 func (s *SqlAccountFileWriteStore) MarkStored(rctx request.CTX, op *model.AccountFileWrite) error {
@@ -200,22 +209,29 @@ func (s *SqlAccountFileWriteStore) CommitFileInfo(rctx request.CTX, op *model.Ac
 		if !active {
 			return store.ErrFileWriteFenced
 		}
-		if err := changedOne(tx.ExecContext(ctx, `DELETE FROM AccountFileWrites WHERE id=$1 AND generation=$2 AND
-    state='stored' AND ownerid=$3 AND fileid=$4 AND objectkey=$5 AND size=$6 AND leaseuntil>clock_timestamp()`, op.ID, op.Generation, info.CreatorId, info.Id, info.Path, info.Size)); err != nil {
-			if !errors.Is(err, store.ErrFileWriteFenced) {
-				return err
+		admissionErr := lockFileConversations(ctx, tx, info.Id, info.PostId, info.ChannelId)
+		if admissionErr != nil && !errors.Is(admissionErr, store.ErrConversationReadOnly) {
+			return admissionErr
+		}
+		if admissionErr == nil {
+			admissionErr = changedOne(tx.ExecContext(ctx, `DELETE FROM AccountFileWrites WHERE id=$1 AND generation=$2 AND
+				state='stored' AND ownerid=$3 AND fileid=$4 AND objectkey=$5 AND size=$6 AND leaseuntil>clock_timestamp()`, op.ID, op.Generation, info.CreatorId, info.Id, info.Path, info.Size))
+			if admissionErr != nil && !errors.Is(admissionErr, store.ErrFileWriteFenced) {
+				return admissionErr
 			}
-			// A previous commit may have succeeded before its response was lost.
+		}
+		if admissionErr != nil {
+			// A previous commit may have succeeded before its reply was lost,
+			// even if the channel has since become read-only.
 			var linked bool
-			err = tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT FROM FileInfo WHERE id=$1 AND creatorid=$2 AND
-     path=$3 AND path=('managed-files/' || $4) AND size=$5 AND deleteat=0)`, info.Id, info.CreatorId, info.Path, op.ID, info.Size).Scan(&linked)
-			if err != nil {
+			if err := tx.GetContext(ctx, &linked, `SELECT EXISTS (SELECT FROM fileinfo WHERE id=$1 AND creatorid=$2
+				AND path=$3 AND path=('managed-files/' || $4) AND size=$5 AND deleteat=0)`, info.Id, info.CreatorId, info.Path, op.ID, info.Size); err != nil {
 				return err
 			}
-			if !linked {
-				return store.ErrFileWriteFenced
+			if linked {
+				return nil
 			}
-			return nil
+			return admissionErr
 		}
 		_, err := tx.NamedExecContext(ctx, namedParamRegex.ReplaceAllStringFunc(insertFileInfo, strings.ToLower), info)
 		return err

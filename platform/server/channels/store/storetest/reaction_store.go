@@ -35,13 +35,13 @@ func TestReactionStore(t *testing.T, rctx request.CTX, ss store.Store, s SqlStor
 func testReactionSave(t *testing.T, rctx request.CTX, ss store.Store) {
 	post, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
 	require.NoError(t, err)
 	firstUpdateAt := post.UpdateAt
 
 	reaction1 := &model.Reaction{
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 		PostId:    post.Id,
 		EmojiName: model.NewId(),
 	}
@@ -74,7 +74,7 @@ func testReactionSave(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	// different user
 	reaction2 := &model.Reaction{
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 		PostId:    reaction1.PostId,
 		EmojiName: reaction1.EmojiName,
 	}
@@ -92,7 +92,7 @@ func testReactionSave(t *testing.T, rctx request.CTX, ss store.Store) {
 	// create post1
 	post1, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
 	require.NoError(t, err)
 

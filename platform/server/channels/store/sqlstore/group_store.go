@@ -4,9 +4,12 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"strings"
+
+	"github.com/jmoiron/sqlx"
 
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 	"github.com/pkg/errors"
@@ -706,6 +709,55 @@ func (s *SqlGroupStore) PermanentDeleteMembersByUser(userId string) error {
 	return nil
 }
 
+// The automatically created team link and the channel link are a single operation.
+func (s *SqlGroupStore) UpsertGroupChannelWithTeam(link *model.GroupSyncable, teamID string) (*model.GroupSyncable, error) {
+	if link.Type != model.GroupSyncableTypeChannel || !model.IsValidId(teamID) {
+		return nil, store.NewErrInvalidInput("GroupChannel", "team", teamID)
+	}
+	if err := link.IsValid(); err != nil {
+		return nil, err
+	}
+	result := *link
+	err := s.withWriteOwners(nil, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		if err := lockConversationWrites(ctx, tx, []string{link.SyncableId}); err != nil {
+			return err
+		}
+		var currentTeam string
+		if err := tx.GetContext(ctx, &currentTeam, "SELECT teamid FROM channels WHERE id=$1 FOR SHARE", link.SyncableId); err != nil {
+			return err
+		}
+		if currentTeam != teamID {
+			return store.NewErrInvalidInput("GroupChannel", "team", teamID)
+		}
+		now := model.GetMillis()
+		_, err := tx.ExecContext(ctx, `INSERT INTO groupteams(groupid,teamid,autoadd,schemeadmin,createat,updateat,deleteat)
+			VALUES($1,$2,$3,false,$4,$4,0) ON CONFLICT(groupid,teamid) DO UPDATE SET autoadd=EXCLUDED.autoadd,
+			schemeadmin=EXCLUDED.schemeadmin,updateat=EXCLUDED.updateat,deleteat=0`, link.GroupId, teamID, link.AutoAdd, now)
+		if err != nil {
+			return err
+		}
+		result.TeamID, result.DeleteAt, result.UpdateAt = teamID, 0, now
+		return tx.QueryRowContext(ctx, `INSERT INTO groupchannels(groupid,channelid,autoadd,schemeadmin,createat,updateat,deleteat)
+			VALUES($1,$2,$3,$4,$5,$5,0) ON CONFLICT(groupid,channelid) DO UPDATE SET autoadd=EXCLUDED.autoadd,
+			schemeadmin=EXCLUDED.schemeadmin,updateat=EXCLUDED.updateat,deleteat=$6
+ WHERE $6=0 OR groupchannels.deleteat=$6 RETURNING createat,deleteat`, link.GroupId, link.SyncableId, link.AutoAdd, link.SchemeAdmin, now, link.DeleteAt).Scan(&result.CreateAt, &result.DeleteAt)
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+func (s *SqlGroupStore) writeGroupChannel(link *model.GroupSyncable, query string) error {
+	return s.withWriteOwners(nil, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		if err := lockConversationWrites(ctx, tx, []string{link.SyncableId}); err != nil {
+			return err
+		}
+		_, err := tx.NamedExecContext(ctx, strings.ToLower(query), groupSyncableToGroupChannel(link))
+		return err
+	})
+}
+
 func (s *SqlGroupStore) CreateGroupSyncable(groupSyncable *model.GroupSyncable) (*model.GroupSyncable, error) {
 	if err := groupSyncable.IsValid(); err != nil {
 		return nil, err
@@ -734,10 +786,10 @@ func (s *SqlGroupStore) CreateGroupSyncable(groupSyncable *model.GroupSyncable) 
 		if err != nil {
 			return nil, err
 		}
-		_, insertErr = s.GetMaster().NamedExec(`INSERT INTO GroupChannels
+		insertErr = s.writeGroupChannel(groupSyncable, `INSERT INTO GroupChannels
 			(GroupId, AutoAdd, SchemeAdmin, CreateAt, DeleteAt, UpdateAt, ChannelId)
 			VALUES
-			(:GroupId, :AutoAdd, :SchemeAdmin, :CreateAt, :DeleteAt, :UpdateAt, :ChannelId)`, groupSyncableToGroupChannel(groupSyncable))
+			(:GroupId, :AutoAdd, :SchemeAdmin, :CreateAt, :DeleteAt, :UpdateAt, :ChannelId)`)
 		groupSyncable.TeamID = channel.TeamId
 	default:
 		return nil, fmt.Errorf("invalid GroupSyncableType: %s", groupSyncable.Type)
@@ -932,10 +984,10 @@ func (s *SqlGroupStore) UpdateGroupSyncable(groupSyncable *model.GroupSyncable) 
 			return nil, channelErr
 		}
 
-		_, err = s.GetMaster().NamedExec(`UPDATE GroupChannels
+		err = s.writeGroupChannel(groupSyncable, `UPDATE GroupChannels
 			SET AutoAdd=:AutoAdd, SchemeAdmin=:SchemeAdmin, CreateAt=:CreateAt,
 				DeleteAt=:DeleteAt, UpdateAt=:UpdateAt
-			WHERE GroupId=:GroupId AND ChannelId=:ChannelId`, groupSyncableToGroupChannel(groupSyncable))
+			WHERE GroupId=:GroupId AND ChannelId=:ChannelId`)
 
 		groupSyncable.TeamID = channel.TeamId
 	default:
@@ -973,10 +1025,10 @@ func (s *SqlGroupStore) DeleteGroupSyncable(groupID string, syncableID string, s
 				DeleteAt=:DeleteAt, UpdateAt=:UpdateAt
 			WHERE GroupId=:GroupId AND TeamId=:TeamId`, groupSyncableToGroupTeam(groupSyncable))
 	case model.GroupSyncableTypeChannel:
-		_, err = s.GetMaster().NamedExec(`UPDATE GroupChannels
+		err = s.writeGroupChannel(groupSyncable, `UPDATE GroupChannels
 			SET AutoAdd=:AutoAdd, SchemeAdmin=:SchemeAdmin, CreateAt=:CreateAt,
 				DeleteAt=:DeleteAt, UpdateAt=:UpdateAt
-			WHERE GroupId=:GroupId AND ChannelId=:ChannelId`, groupSyncableToGroupChannel(groupSyncable))
+			WHERE GroupId=:GroupId AND ChannelId=:ChannelId`)
 	default:
 		return nil, fmt.Errorf("invalid GroupSyncableType: %s", groupSyncable.Type)
 	}

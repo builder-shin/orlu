@@ -383,6 +383,10 @@ func (a *App) DeleteGroupMember(groupID string, userID string) (*model.GroupMemb
 	return groupMember, nil
 }
 
+func groupConversationReadOnly(err error) *model.AppError {
+	return model.NewAppError("GroupSyncable", "api.channel.patch_update_channel.restricted_dm.app_error", nil, "", http.StatusBadRequest).Wrap(err)
+}
+
 func (a *App) UpsertGroupSyncable(groupSyncable *model.GroupSyncable) (*model.GroupSyncable, *model.AppError) {
 	gs, err := a.Srv().Store().Group().GetGroupSyncable(groupSyncable.GroupId, groupSyncable.SyncableId, groupSyncable.Type)
 	var notFoundErr *store.ErrNotFound
@@ -391,6 +395,7 @@ func (a *App) UpsertGroupSyncable(groupSyncable *model.GroupSyncable) (*model.Gr
 	}
 
 	// reject the syncable creation if the group isn't already associated to the parent team
+	var parentTeamID string
 	if groupSyncable.Type == model.GroupSyncableTypeChannel {
 		channel, nErr := a.Srv().Store().Channel().Get(groupSyncable.SyncableId, true)
 		if nErr != nil {
@@ -432,19 +437,29 @@ func (a *App) UpsertGroupSyncable(groupSyncable *model.GroupSyncable) (*model.Gr
 				return nil, model.NewAppError("UpsertGroupSyncable", "group_not_associated_to_synced_team", nil, "", http.StatusBadRequest)
 			}
 		} else {
-			_, appErr := a.UpsertGroupSyncable(model.NewGroupTeam(groupSyncable.GroupId, team.Id, groupSyncable.AutoAdd))
-			if appErr != nil {
-				return nil, appErr
-			}
+			parentTeamID = team.Id
 		}
 	}
 
-	if gs == nil {
+	if parentTeamID != "" {
+		gs, err = a.Srv().Store().Group().UpsertGroupChannelWithTeam(groupSyncable, parentTeamID)
+		if err != nil {
+			if errors.Is(err, store.ErrConversationReadOnly) {
+				return nil, groupConversationReadOnly(err)
+			}
+			return nil, model.NewAppError("UpsertGroupSyncable", "app.update_error", nil, "", http.StatusInternalServerError).Wrap(err)
+		}
+		event := model.NewWebSocketEvent(model.WebsocketEventReceivedGroupAssociatedToTeam, parentTeamID, "", "", nil, "")
+		event.Add("group_id", gs.GroupId)
+		a.Publish(event)
+	} else if gs == nil {
 		gs, err = a.Srv().Store().Group().CreateGroupSyncable(groupSyncable)
 		if err != nil {
 			var nfErr *store.ErrNotFound
 			var appErr *model.AppError
 			switch {
+			case errors.Is(err, store.ErrConversationReadOnly):
+				return nil, groupConversationReadOnly(err)
 			case errors.As(err, &appErr):
 				return nil, appErr
 			case errors.As(err, &nfErr):
@@ -458,6 +473,8 @@ func (a *App) UpsertGroupSyncable(groupSyncable *model.GroupSyncable) (*model.Gr
 		if err != nil {
 			var appErr *model.AppError
 			switch {
+			case errors.Is(err, store.ErrConversationReadOnly):
+				return nil, groupConversationReadOnly(err)
 			case errors.As(err, &appErr):
 				return nil, appErr
 			default:
@@ -509,6 +526,8 @@ func (a *App) UpdateGroupSyncable(groupSyncable *model.GroupSyncable) (*model.Gr
 		if err != nil {
 			var appErr *model.AppError
 			switch {
+			case errors.Is(err, store.ErrConversationReadOnly):
+				return nil, groupConversationReadOnly(err)
 			case errors.As(err, &appErr):
 				return nil, appErr
 			default:
@@ -534,6 +553,8 @@ func (a *App) DeleteGroupSyncable(groupID string, syncableID string, syncableTyp
 		var invErr *store.ErrInvalidInput
 		var nfErr *store.ErrNotFound
 		switch {
+		case errors.Is(err, store.ErrConversationReadOnly):
+			return nil, groupConversationReadOnly(err)
 		case errors.As(err, &nfErr):
 			return nil, model.NewAppError("DeleteGroupSyncable", "app.group.no_rows", nil, "", http.StatusNotFound).Wrap(err)
 		case errors.As(err, &invErr):
@@ -551,7 +572,13 @@ func (a *App) DeleteGroupSyncable(groupID string, syncableID string, syncableTyp
 		}
 
 		for _, groupChannel := range allGroupChannels {
+			if groupChannel.TeamID != gs.SyncableId {
+				continue
+			}
 			_, err = a.Srv().Store().Group().DeleteGroupSyncable(groupChannel.GroupId, groupChannel.SyncableId, groupChannel.Type)
+			if errors.Is(err, store.ErrConversationReadOnly) {
+				continue
+			}
 			if err != nil {
 				var invErr *store.ErrInvalidInput
 				var nfErr *store.ErrNotFound

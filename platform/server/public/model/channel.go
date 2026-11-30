@@ -82,6 +82,8 @@ func (c ChannelBannerInfo) Value() (driver.Value, error) {
 	return string(j), nil
 }
 
+const ChannelPropAccountDeletionReadOnly = "account_deletion_read_only"
+
 type Channel struct {
 	Id                string             `json:"id"`
 	CreateAt          int64              `json:"create_at"`

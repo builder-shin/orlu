@@ -618,6 +618,10 @@ func assertUnmarshalsTo(t *testing.T, expected any, actual any) {
 }
 
 func connectFakeWebSocket(t *testing.T, th *TestHelper, userID string, connectionID string, eventTypes []model.WebsocketEventType) (chan *model.WebSocketEvent, func()) {
+	return connectFakeWebSocketWithSession(t, th, &model.Session{UserId: userID}, connectionID, eventTypes)
+}
+
+func connectFakeWebSocketWithSession(t *testing.T, th *TestHelper, seed *model.Session, connectionID string, eventTypes []model.WebsocketEventType) (chan *model.WebSocketEvent, func()) {
 	var session *model.Session
 	var server *httptest.Server
 	var webConn *platform.WebConn
@@ -642,9 +646,7 @@ func connectFakeWebSocket(t *testing.T, th *TestHelper, userID string, connectio
 
 	// Create a session for the user's connection
 	var appErr *model.AppError
-	session, appErr = th.App.CreateSession(th.Context, &model.Session{
-		UserId: userID,
-	})
+	session, appErr = th.App.CreateSession(th.Context, seed)
 	require.Nil(t, appErr)
 
 	// Create a channel and an HTTP server to handle incoming WS events

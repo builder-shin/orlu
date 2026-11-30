@@ -104,7 +104,7 @@ func (s *SqlScheduledPostStore) CreateScheduledPost(rctx request.CTX, scheduledP
 		return nil, errors.Wrap(err, "SqlScheduledPostStore.CreateScheduledPost failed to generate SQL from query builder")
 	}
 
-	if _, err := s.execOwnerWrite(rctx, scheduledPost.UserId, query, args...); err != nil {
+	if err := s.execConversationWrite(rctx, []string{scheduledPost.UserId}, []string{scheduledPost.ChannelId}, query, args...); err != nil {
 		rctx.Logger().Error("SqlScheduledPostStore.CreateScheduledPost failed to insert scheduled post", mlog.Err(err))
 		return nil, errors.Wrap(err, "SqlScheduledPostStore.CreateScheduledPost failed to insert scheduled post")
 	}
@@ -175,6 +175,7 @@ func (s *SqlScheduledPostStore) GetPendingScheduledPosts(rctx request.CTX, befor
 		Select(s.columnsForRead("")...).
 		From("ScheduledPosts").
 		Where(sq.Eq{"ErrorCode": ""}).
+		Where(`NOT EXISTS (SELECT FROM channels c WHERE c.id=scheduledposts.channelid AND c.type IN ('D','G') AND c.props @> '{"account_deletion_read_only":true}')`).
 		Where(pendingCursor).
 		Where(sq.Or{
 			sq.Eq{"RepeatType": model.ScheduledPostRepeatTypeWeekly},
@@ -221,7 +222,7 @@ func (s *SqlScheduledPostStore) PermanentlyDeleteScheduledPosts(scheduledPostIDs
 		return errToReturn
 	}
 
-	if _, err := s.GetMaster().Exec(sql, params...); err != nil {
+	if err := s.updateScheduledRows(nil, scheduledPostIDs, sql, params...); err != nil {
 		errToReturn := errors.Wrapf(err, "PermanentlyDeleteScheduledPosts: failed to delete batch of scheduled posts from database")
 		s.Logger().Error(errToReturn.Error())
 		return errToReturn
@@ -379,10 +380,17 @@ func (s *SqlScheduledPostStore) updateScheduledRows(rctx request.CTX, ids []stri
 		if err := lockWriteOwners(ctx, tx, owners); err != nil {
 			return err
 		}
+		var channelIDs []string
+		if err := tx.SelectContext(ctx, &channelIDs, "SELECT DISTINCT channelid FROM scheduledposts WHERE id=ANY($1)", pq.Array(ids)); err != nil {
+			return err
+		}
+		if err := lockConversationWrites(ctx, tx, channelIDs); err != nil {
+			return err
+		}
 		// Scope the UPDATE to exactly the owners read before locking. A
 		// missing row concurrently inserted for a different user is excluded.
-		args = append(args, pq.Array(owners))
-		_, err := tx.ExecContext(ctx, query+fmt.Sprintf(" AND userid=ANY($%d)", len(args)), args...)
+		args = append(args, pq.Array(owners), pq.Array(channelIDs))
+		_, err := tx.ExecContext(ctx, query+fmt.Sprintf(" AND userid=ANY($%d) AND channelid=ANY($%d)", len(args)-1, len(args)), args...)
 		return err
 	})
 }

@@ -29,6 +29,11 @@ func (s LocalCacheReactionStore) Save(reaction *model.Reaction) (*model.Reaction
 	return s.ReactionStore.Save(reaction)
 }
 
+func (s LocalCacheReactionStore) SaveWithContext(rctx request.CTX, reaction *model.Reaction) (*model.Reaction, error) {
+	defer s.rootStore.doInvalidateCacheCluster(s.rootStore.reactionCache, reaction.PostId, nil)
+	return s.ReactionStore.SaveWithContext(rctx, reaction)
+}
+
 func (s LocalCacheReactionStore) Delete(reaction *model.Reaction) (*model.Reaction, error) {
 	defer s.rootStore.doInvalidateCacheCluster(s.rootStore.reactionCache, reaction.PostId, nil)
 	return s.ReactionStore.Delete(reaction)

@@ -9,6 +9,8 @@ import (
 	request "github.com/builder-shin/orlu/platform/server/public/shared/request"
 	mock "github.com/stretchr/testify/mock"
 
+	store "github.com/builder-shin/orlu/platform/server/channels/store"
+
 	time "time"
 )
 
@@ -40,6 +42,36 @@ func (_m *AccountDeletionStore) Accept(rctx request.CTX, authorization model.Acc
 
 	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountDeletionAuthorization, string) error); ok {
 		r1 = rf(rctx, authorization, receiptHash)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// BeginThreadMove provides a mock function with given fields: rctx, sourceID, targetID
+func (_m *AccountDeletionStore) BeginThreadMove(rctx request.CTX, sourceID string, targetID string) (store.ThreadMoveGuard, error) {
+	ret := _m.Called(rctx, sourceID, targetID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BeginThreadMove")
+	}
+
+	var r0 store.ThreadMoveGuard
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string) (store.ThreadMoveGuard, error)); ok {
+		return rf(rctx, sourceID, targetID)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string) store.ThreadMoveGuard); ok {
+		r0 = rf(rctx, sourceID, targetID)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(store.ThreadMoveGuard)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, string, string) error); ok {
+		r1 = rf(rctx, sourceID, targetID)
 	} else {
 		r1 = ret.Error(1)
 	}

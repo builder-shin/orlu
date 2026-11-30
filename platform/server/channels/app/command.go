@@ -252,6 +252,20 @@ func (a *App) ExecuteCommand(rctx request.CTX, args *model.CommandArgs) (*model.
 		return nil, model.NewAppError("command", "api.command.execute_command.format.app_error", map[string]any{"Trigger": trigger}, "", http.StatusBadRequest)
 	}
 
+	if args.ChannelId != "" {
+		channel, appErr := a.GetChannel(rctx, args.ChannelId)
+		if appErr != nil {
+			return nil, appErr
+		}
+		restricted, appErr := a.CheckIfChannelIsRestrictedDM(rctx, channel)
+		if appErr != nil {
+			return nil, appErr
+		}
+		if restricted {
+			return nil, model.NewAppError("ExecuteCommand", "api.command.execute_command.restricted_dm.error", nil, "", http.StatusBadRequest)
+		}
+	}
+
 	trigger = strings.TrimPrefix(trigger, "/")
 
 	clientTriggerId, triggerId, appErr := model.GenerateTriggerId(args.UserId, args.ChannelId, a.AsymmetricSigningKey())

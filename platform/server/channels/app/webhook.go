@@ -953,15 +953,12 @@ func (a *App) checkIncomingWebhookDirectChannelTeamScope(rctx request.CTX, hook 
 	if channel.Type != model.ChannelTypeDirect && channel.Type != model.ChannelTypeGroup {
 		return nil
 	}
-	// A team DM/GM whose member left its team is read-only whatever RestrictDirectMessage says.
-	if channel.TeamId != "" {
-		restrictDM, err := a.CheckIfChannelIsRestrictedDM(rctx, channel)
-		if err != nil {
-			return err
-		}
-		if restrictDM {
-			return model.NewAppError("HandleIncomingWebhook", "api.post.create_post.can_not_post_in_restricted_dm.error", nil, "", http.StatusForbidden)
-		}
+	restricted, err := a.CheckIfChannelIsRestrictedDM(rctx, channel)
+	if err != nil {
+		return err
+	}
+	if restricted {
+		return model.NewAppError("HandleIncomingWebhook", "api.post.create_post.can_not_post_in_restricted_dm.error", nil, "", http.StatusForbidden)
 	}
 	if *a.Config().TeamSettings.RestrictDirectMessage != model.DirectMessageTeam {
 		return nil

@@ -290,7 +290,7 @@ func testPermanentlyDeleteScheduledPosts(t *testing.T, rctx request.CTX, ss stor
 	scheduledPost := &model.ScheduledPost{
 		Draft: model.Draft{
 			CreateAt:  model.GetMillis(),
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			ChannelId: model.NewId(),
 			Message:   "this is a scheduled post",
 		},
@@ -298,14 +298,14 @@ func testPermanentlyDeleteScheduledPosts(t *testing.T, rctx request.CTX, ss stor
 	}
 
 	createdScheduledPost, err := ss.ScheduledPost().CreateScheduledPost(rctx, scheduledPost)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NotEmpty(t, createdScheduledPost.Id)
 	scheduledPostIDs = append(scheduledPostIDs, createdScheduledPost.Id)
 
 	scheduledPost = &model.ScheduledPost{
 		Draft: model.Draft{
 			CreateAt:  model.GetMillis(),
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			ChannelId: model.NewId(),
 			Message:   "this is a scheduled post 2",
 		},
@@ -313,14 +313,14 @@ func testPermanentlyDeleteScheduledPosts(t *testing.T, rctx request.CTX, ss stor
 	}
 
 	createdScheduledPost, err = ss.ScheduledPost().CreateScheduledPost(rctx, scheduledPost)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NotEmpty(t, createdScheduledPost.Id)
 	scheduledPostIDs = append(scheduledPostIDs, createdScheduledPost.Id)
 
 	scheduledPost = &model.ScheduledPost{
 		Draft: model.Draft{
 			CreateAt:  model.GetMillis(),
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			ChannelId: model.NewId(),
 			Message:   "this is a scheduled post 3",
 		},
@@ -328,14 +328,14 @@ func testPermanentlyDeleteScheduledPosts(t *testing.T, rctx request.CTX, ss stor
 	}
 
 	createdScheduledPost, err = ss.ScheduledPost().CreateScheduledPost(rctx, scheduledPost)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NotEmpty(t, createdScheduledPost.Id)
 	scheduledPostIDs = append(scheduledPostIDs, createdScheduledPost.Id)
 
 	scheduledPost = &model.ScheduledPost{
 		Draft: model.Draft{
 			CreateAt:  model.GetMillis(),
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			ChannelId: model.NewId(),
 			Message:   "this is a scheduled post 4",
 		},
@@ -343,7 +343,7 @@ func testPermanentlyDeleteScheduledPosts(t *testing.T, rctx request.CTX, ss stor
 	}
 
 	createdScheduledPost, err = ss.ScheduledPost().CreateScheduledPost(rctx, scheduledPost)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NotEmpty(t, createdScheduledPost.Id)
 	scheduledPostIDs = append(scheduledPostIDs, createdScheduledPost.Id)
 
@@ -493,7 +493,7 @@ func testUpdateRecurringScheduledPosts(t *testing.T, rctx request.CTX, ss store.
 	}()
 
 	t.Run("should update recurring scheduled posts in bulk", func(t *testing.T) {
-		userId := model.NewId()
+		userId := newWriterUserID(t, rctx, ss)
 		firstScheduledPost := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),

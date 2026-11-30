@@ -182,6 +182,8 @@ func generateLayer(name, templateFile string) ([]byte, error) {
 			returns := []string{}
 			for _, result := range results {
 				switch result {
+				case "ThreadMoveGuard":
+					returns = append(returns, "store.ThreadMoveGuard")
 				case "*PostReminderMetadata":
 					returns = append(returns, fmt.Sprintf("*store.%s", strings.TrimPrefix(result, "*")))
 				default:

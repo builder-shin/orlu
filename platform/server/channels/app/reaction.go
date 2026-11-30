@@ -76,7 +76,7 @@ func (a *App) SaveReactionForPost(rctx request.CTX, reaction *model.Reaction) (*
 	}
 	// Pre-populating the channelID to save a DB call in store.
 	reaction.ChannelId = post.ChannelId
-	reaction, nErr := a.Srv().Store().Reaction().Save(reaction)
+	reaction, nErr := a.Srv().Store().Reaction().SaveWithContext(rctx, reaction)
 	if nErr != nil {
 		var appErr *model.AppError
 		switch {

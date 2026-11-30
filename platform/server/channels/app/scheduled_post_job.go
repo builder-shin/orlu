@@ -170,11 +170,12 @@ func (a *App) processScheduledPostBatch(rctx request.CTX, scheduledPosts []*mode
 		recurringScheduledPosts = append(recurringScheduledPosts, scheduledPost)
 	}
 
-	if err := a.handleSuccessfulScheduledPosts(rctx, completedScheduledPosts, recurringScheduledPosts); err != nil {
+	err := a.handleSuccessfulScheduledPosts(rctx, completedScheduledPosts, recurringScheduledPosts)
+	a.handleFailedScheduledPosts(rctx, failedScheduledPosts)
+	if err != nil {
 		return errors.Wrap(err, "App.processScheduledPostBatch: failed to handle successfully posted scheduled posts")
 	}
 
-	a.handleFailedScheduledPosts(rctx, failedScheduledPosts)
 	return nil
 }
 
@@ -404,32 +405,40 @@ func (a *App) canPostScheduledPost(rctx request.CTX, scheduledPost *model.Schedu
 	return "", nil
 }
 
+func scheduledPostsByChannel(posts []*model.ScheduledPost) map[string][]*model.ScheduledPost {
+	byChannel := make(map[string][]*model.ScheduledPost)
+	for _, sp := range posts {
+		byChannel[sp.ChannelId] = append(byChannel[sp.ChannelId], sp)
+	}
+	return byChannel
+}
+
 // handleSuccessfulScheduledPosts advances recurring scheduled posts to their next occurrence and
 // permanently deletes completed ones. The two operations touch disjoint rows and run
 // independently, so a store failure in one can't cause reposts in the other.
 func (a *App) handleSuccessfulScheduledPosts(rctx request.CTX, completedScheduledPosts, recurringScheduledPosts []*model.ScheduledPost) error {
 	var errs []error
 
-	if len(recurringScheduledPosts) > 0 {
-		if err := a.Srv().Store().ScheduledPost().UpdateRecurringScheduledPosts(rctx, recurringScheduledPosts); err != nil {
+	for _, posts := range scheduledPostsByChannel(recurringScheduledPosts) {
+		if err := a.Srv().Store().ScheduledPost().UpdateRecurringScheduledPosts(rctx, posts); err != nil {
 			rctx.Logger().Error(
 				"App.handleSuccessfulScheduledPosts: failed to advance recurring scheduled posts",
-				mlog.Int("recurring_scheduled_post_count", len(recurringScheduledPosts)),
+				mlog.Int("recurring_scheduled_post_count", len(posts)),
 				mlog.Err(err),
 			)
 			errs = append(errs, errors.Wrap(err, "App.handleSuccessfulScheduledPosts: failed to advance recurring scheduled posts"))
 		} else {
-			for _, sp := range recurringScheduledPosts {
+			for _, sp := range posts {
 				a.PublishScheduledPostEvent(rctx, model.WebsocketScheduledPostUpdated, sp, "")
 			}
 		}
 	}
 
-	if len(completedScheduledPosts) > 0 {
+	for _, posts := range scheduledPostsByChannel(completedScheduledPosts) {
 		// Completed scheduled posts can be safely permanently deleted: posted ones have their
 		// data moved into the posts table, and ones whose channel is gone can never send.
-		toDelete := make([]string, len(completedScheduledPosts))
-		for i, sp := range completedScheduledPosts {
+		toDelete := make([]string, len(posts))
+		for i, sp := range posts {
 			toDelete[i] = sp.Id
 		}
 
@@ -441,7 +450,7 @@ func (a *App) handleSuccessfulScheduledPosts(rctx request.CTX, completedSchedule
 			)
 			errs = append(errs, errors.Wrap(err, "App.handleSuccessfulScheduledPosts: failed to delete completed scheduled posts"))
 		} else {
-			for _, sp := range completedScheduledPosts {
+			for _, sp := range posts {
 				a.PublishScheduledPostEvent(rctx, model.WebsocketScheduledPostDeleted, sp, "")
 			}
 		}

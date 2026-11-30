@@ -2153,6 +2153,10 @@ func (a *App) GetPostsForChannelAroundLastUnread(rctx request.CTX, channelID, us
 }
 
 func (a *App) DeletePost(rctx request.CTX, postID, deleteByID string) (*model.Post, *model.AppError) {
+	return a.deletePost(rctx, postID, deleteByID, nil)
+}
+
+func (a *App) deletePost(rctx request.CTX, postID, deleteByID string, movedThread *model.WranglerPostList) (*model.Post, *model.AppError) {
 	post, err := a.Srv().Store().Post().GetSingle(sqlstore.RequestContextWithMaster(rctx), postID, false)
 	if err != nil {
 		return nil, model.NewAppError("DeletePost", "app.post.get.app_error", nil, "", http.StatusBadRequest).Wrap(err)
@@ -2188,9 +2192,27 @@ func (a *App) DeletePost(rctx request.CTX, postID, deleteByID string) (*model.Po
 		}
 	}
 
-	if len(post.FileIds) > 0 {
+	// The delete has committed. Preserve the first cleanup failure while finishing
+	// the independent work and broadcasting the deletion to subscribers.
+	var firstCleanupErr *model.AppError
+	if movedThread != nil {
+		// The root delete also tombstones its replies. Finish their attachment
+		// metadata while MoveThread still owns both conversations.
+		for _, moved := range movedThread.Posts {
+			if len(moved.FileIds) == 0 {
+				continue
+			}
+			if err := a.deletePostFiles(rctx, moved.Id); err != nil && firstCleanupErr == nil {
+				firstCleanupErr = model.NewAppError("MoveThread", "app.post.delete.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+			}
+			a.Srv().Store().FileInfo().InvalidateFileInfosForPostCache(moved.Id, true)
+			a.Srv().Store().FileInfo().InvalidateFileInfosForPostCache(moved.Id, false)
+		}
+	} else if len(post.FileIds) > 0 {
 		a.Srv().Go(func() {
-			a.deletePostFiles(rctx, post.Id)
+			if err := a.deletePostFiles(rctx, post.Id); err != nil {
+				rctx.Logger().Warn("Encountered error when deleting files for post", mlog.String("post_id", post.Id), mlog.Err(err))
+			}
 		})
 		a.Srv().Store().FileInfo().InvalidateFileInfosForPostCache(postID, true)
 		a.Srv().Store().FileInfo().InvalidateFileInfosForPostCache(postID, false)
@@ -2198,12 +2220,18 @@ func (a *App) DeletePost(rctx request.CTX, postID, deleteByID string) (*model.Po
 
 	if post.RootId == "" {
 		appErr = a.DeletePersistentNotification(rctx, post)
-		if appErr != nil {
+		if appErr != nil && movedThread == nil {
 			return nil, appErr
+		}
+		if firstCleanupErr == nil {
+			firstCleanupErr = appErr
 		}
 	}
 
 	appErr = a.CleanUpAfterPostDeletion(rctx, post, deleteByID)
+	if firstCleanupErr != nil {
+		return nil, firstCleanupErr
+	}
 	if appErr != nil {
 		return nil, appErr
 	}
@@ -2225,10 +2253,9 @@ func (a *App) deleteFlaggedPosts(rctx request.CTX, postID string) {
 	}
 }
 
-func (a *App) deletePostFiles(rctx request.CTX, postID string) {
-	if _, err := a.Srv().Store().FileInfo().DeleteForPost(rctx, postID); err != nil {
-		rctx.Logger().Warn("Encountered error when deleting files for post", mlog.String("post_id", postID), mlog.Err(err))
-	}
+func (a *App) deletePostFiles(rctx request.CTX, postID string) error {
+	_, err := a.Srv().Store().FileInfo().DeleteForPost(rctx, postID)
+	return err
 }
 
 func (a *App) parseAndFetchChannelIdByNameFromInFilter(rctx request.CTX, channelName, userID, teamID string, includeDeleted bool) (*model.Channel, error) {
@@ -3281,6 +3308,19 @@ func (a *App) ValidateMoveOrCopy(rctx request.CTX, wpl *model.WranglerPostList, 
 }
 
 func (a *App) CopyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList, targetChannel *model.Channel) (*model.Post, bool, *model.AppError) {
+	return a.copyWranglerPostlist(rctx, wpl, targetChannel, nil)
+}
+
+func checkThreadMove(guard store.ThreadMoveGuard) *model.AppError {
+	if guard != nil {
+		if err := guard.Check(); err != nil {
+			return model.NewAppError("MoveThread", "app.post.move_thread_command.error", nil, "", http.StatusServiceUnavailable).Wrap(err)
+		}
+	}
+	return nil
+}
+
+func (a *App) copyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList, targetChannel *model.Channel, guard store.ThreadMoveGuard) (*model.Post, bool, *model.AppError) {
 	var appErr *model.AppError
 	var newRootPost *model.Post
 
@@ -3305,6 +3345,9 @@ func (a *App) CopyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList
 				fileBytes, appErr = a.GetFile(rctx, fileID)
 				if appErr != nil {
 					return nil, false, appErr
+				}
+				if err := checkThreadMove(guard); err != nil {
+					return nil, false, err
 				}
 				newFileInfo, appErr = a.UploadFile(rctx, fileBytes, targetChannel.Id, oldFileInfo.Name)
 				if appErr != nil {
@@ -3351,6 +3394,9 @@ func (a *App) CopyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList
 			flags.WebhookDisplayName, _ = post.GetProp(model.PostPropsWebhookDisplayName).(string)
 		}
 
+		if err := checkThreadMove(guard); err != nil {
+			return nil, false, err
+		}
 		if i == 0 {
 			newPost, isMemberForPreviews, appErr = a.CreatePost(rctx, newPost, targetChannel, flags)
 			if appErr != nil {
@@ -3366,6 +3412,9 @@ func (a *App) CopyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList
 		}
 
 		for _, reaction := range reactions {
+			if err := checkThreadMove(guard); err != nil {
+				return nil, false, err
+			}
 			reaction.PostId = newPost.Id
 			_, appErr = a.SaveReactionForPost(rctx, reaction)
 			if appErr != nil {
@@ -3379,6 +3428,17 @@ func (a *App) CopyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList
 }
 
 func (a *App) MoveThread(rctx request.CTX, postID string, sourceChannelID, channelID string, user *model.User) *model.AppError {
+	guard, guardErr := a.Srv().Store().AccountDeletion().BeginThreadMove(rctx, sourceChannelID, channelID)
+	if guardErr != nil {
+		if errors.Is(guardErr, store.ErrConversationReadOnly) {
+			return model.NewAppError("MoveThread", "api.post.create_post.can_not_post_in_restricted_dm.error", nil, "", http.StatusBadRequest).Wrap(guardErr)
+		}
+		return model.NewAppError("MoveThread", "app.post.move_thread_command.error", nil, "", http.StatusServiceUnavailable).Wrap(guardErr)
+	}
+	if guard != nil {
+		defer guard.Close()
+		rctx = guard.Bind(rctx)
+	}
 	postListResponse, appErr := a.GetPostThread(rctx, postID, model.GetPostsOptions{}, user.Id)
 	if appErr != nil {
 		return model.NewAppError("getPostThread", "app.post.move_thread_command.error", nil, "postID="+postID+", "+"UserId="+user.Id+"", http.StatusBadRequest).Wrap(appErr)
@@ -3394,6 +3454,18 @@ func (a *App) MoveThread(rctx request.CTX, postID string, sourceChannelID, chann
 		return appErr
 	}
 
+	if wpl.NumPosts() == 0 || wpl.RootPost().ChannelId != sourceChannelID || wpl.RootPost().DeleteAt != 0 {
+		return model.NewAppError("MoveThread", "app.post.move_thread_command.error", nil, "invalid source thread", http.StatusBadRequest)
+	}
+	for _, endpoint := range []*model.Channel{originalChannel, targetChannel} {
+		restricted, policyErr := a.CheckIfChannelIsRestrictedDM(rctx, endpoint)
+		if policyErr != nil {
+			return policyErr
+		}
+		if restricted {
+			return model.NewAppError("MoveThread", "api.post.create_post.can_not_post_in_restricted_dm.error", nil, "", http.StatusBadRequest)
+		}
+	}
 	err := a.ValidateMoveOrCopy(rctx, wpl, originalChannel, targetChannel, user)
 	if err != nil {
 		return model.NewAppError("validateMoveOrCopy", "app.post.move_thread_command.error", nil, "", http.StatusBadRequest).Wrap(err)
@@ -3427,7 +3499,7 @@ func (a *App) MoveThread(rctx request.CTX, postID string, sourceChannelID, chann
 
 	// To simulate the move, we first copy the original messages(s) to the
 	// new channel and later delete the original messages(s).
-	newRootPost, _, appErr := a.CopyWranglerPostlist(rctx, wpl, targetChannel)
+	newRootPost, _, appErr := a.copyWranglerPostlist(rctx, wpl, targetChannel, guard)
 	if appErr != nil {
 		return appErr
 	}
@@ -3439,6 +3511,9 @@ func (a *App) MoveThread(rctx request.CTX, postID string, sourceChannelID, chann
 
 	ephemeralPostProps := model.StringInterface{
 		"TranslationID": "app.post.move_thread.from_another_channel",
+	}
+	if e := checkThreadMove(guard); e != nil {
+		return e
 	}
 	_, _, appErr = a.CreatePost(rctx, &model.Post{
 		UserId:    user.Id,
@@ -3453,7 +3528,14 @@ func (a *App) MoveThread(rctx request.CTX, postID string, sourceChannelID, chann
 	}
 	// Cleanup is handled by simply deleting the root post. Any comments/replies
 	// are automatically marked as deleted for us.
-	_, appErr = a.DeletePost(rctx, wpl.RootPost().Id, user.Id)
+	if e := checkThreadMove(guard); e != nil {
+		return e
+	}
+	var guardedThread *model.WranglerPostList
+	if guard != nil {
+		guardedThread = wpl
+	}
+	_, appErr = a.deletePost(rctx, wpl.RootPost().Id, user.Id, guardedThread)
 	if appErr != nil {
 		return appErr
 	}
@@ -3488,6 +3570,9 @@ func (a *App) MoveThread(rctx request.CTX, postID string, sourceChannelID, chann
 
 	ephemeralPostProps["NumMessages"] = wpl.NumPosts()
 
+	if e := checkThreadMove(guard); e != nil {
+		return e
+	}
 	_, _, appErr = a.CreatePost(rctx, &model.Post{
 		UserId:    user.Id,
 		Type:      model.PostTypeWrangler,
@@ -3509,6 +3594,17 @@ func (a *App) PermanentDeletePost(rctx request.CTX, postID, deleteByID string) *
 		return model.NewAppError("DeletePost", "app.post.get.app_error", nil, "", http.StatusBadRequest).Wrap(err)
 	}
 
+	channel, appErr := a.GetChannel(rctx, post.ChannelId)
+	if appErr != nil {
+		return appErr
+	}
+	restricted, appErr := a.CheckIfChannelIsRestrictedDM(rctx, channel)
+	if appErr != nil {
+		return appErr
+	}
+	if restricted {
+		return model.NewAppError("PermanentDeletePost", "api.post.delete_post.can_not_delete_from_restricted_dm.error", nil, "", http.StatusBadRequest)
+	}
 	postHasFiles := len(post.FileIds) > 0
 
 	// If the post is a burn-on-read post, we should get the original post contents
@@ -3540,7 +3636,7 @@ func (a *App) PermanentDeletePost(rctx request.CTX, postID, deleteByID string) *
 		}
 	}
 
-	appErr := a.CleanUpAfterPostDeletion(rctx, post, deleteByID)
+	appErr = a.CleanUpAfterPostDeletion(rctx, post, deleteByID)
 	if appErr != nil {
 		return appErr
 	}

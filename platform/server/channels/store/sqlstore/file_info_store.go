@@ -130,12 +130,29 @@ func fileWriteOwnerIDs(creator string) []string {
 	return []string{creator}
 }
 
+// An attachment may carry only a post ID, and an upsert can encounter an
+// existing row. Include each persisted source and the destination in the
+// same ordered channel lock set.
+func lockFileConversations(ctx context.Context, tx *sqlx.Tx, fileID, postID, channelID string) error {
+	var ids []string
+	err := tx.SelectContext(ctx, &ids, `SELECT channelid FROM posts WHERE id=$2
+		UNION SELECT COALESCE(f.channelid,'') FROM fileinfo f WHERE f.id=$1
+		UNION SELECT p.channelid FROM fileinfo f JOIN posts p ON p.id=f.postid WHERE f.id=$1`, fileID, postID)
+	if err != nil {
+		return err
+	}
+	return lockConversationWrites(ctx, tx, append(ids, channelID))
+}
+
 func (fs SqlFileInfoStore) saveFileInfo(rctx request.CTX, info *model.FileInfo, query string) (*model.FileInfo, error) {
 	info.PreSave()
 	if err := info.IsValid(); err != nil {
 		return nil, err
 	}
 	err := fs.withWriteOwners(rctx, fileWriteOwnerIDs(info.CreatorId), func(ctx context.Context, tx *sqlx.Tx) error {
+		if err := lockFileConversations(ctx, tx, info.Id, info.PostId, info.ChannelId); err != nil {
+			return err
+		}
 		result, err := tx.NamedExecContext(ctx, strings.ToLower(query), info)
 		return changedOne(result, err)
 	})
@@ -191,7 +208,7 @@ func (fs SqlFileInfoStore) Upsert(rctx request.CTX, info *model.FileInfo) (*mode
 		(updateat,deleteat,path,thumbnailpath,previewpath,name,extension,size,mimetype,width,height,haspreviewimage,minipreview,content,remoteid)=
 		(excluded.updateat,excluded.deleteat,excluded.path,excluded.thumbnailpath,excluded.previewpath,excluded.name,excluded.extension,excluded.size,
 		 excluded.mimetype,excluded.width,excluded.height,excluded.haspreviewimage,excluded.minipreview,excluded.content,excluded.remoteid)
-		WHERE fileinfo.creatorid=excluded.creatorid`)
+		WHERE fileinfo.creatorid=excluded.creatorid AND COALESCE(fileinfo.channelid,'')=COALESCE(excluded.channelid,'') AND COALESCE(fileinfo.postid,'')=COALESCE(excluded.postid,'')`)
 }
 
 func (fs SqlFileInfoStore) get(id string, fromMaster bool) (*model.FileInfo, error) {
@@ -399,6 +416,9 @@ func (fs SqlFileInfoStore) AttachToPost(rctx request.CTX, fileId, postId, channe
 	}
 	var sqlResult sql.Result
 	err = fs.withWriteOwners(rctx, fileWriteOwnerIDs(creatorId), func(ctx context.Context, tx *sqlx.Tx) error {
+		if err := lockFileConversations(ctx, tx, fileId, postId, channelId); err != nil {
+			return err
+		}
 		var err error
 		sqlResult, err = tx.ExecContext(ctx, queryString, args...)
 		return err
@@ -427,14 +447,35 @@ func (fs SqlFileInfoStore) SetMiniPreview(rctx request.CTX, info *model.FileInfo
 
 func (fs SqlFileInfoStore) updateDerivedFileData(rctx request.CTX, info *model.FileInfo, assignment string, value any) error {
 	return fs.withWriteOwners(rctx, fileWriteOwnerIDs(info.CreatorId), func(ctx context.Context, tx *sqlx.Tx) error {
+		if err := lockFileConversations(ctx, tx, info.Id, info.PostId, info.ChannelId); err != nil {
+			return err
+		}
 		return changedOne(tx.ExecContext(ctx, "UPDATE fileinfo SET "+assignment+` WHERE id=$1 AND creatorid=$2
-			AND path=$3 AND thumbnailpath=$4 AND previewpath=$5 AND createat=$6 AND updateat=$7 AND deleteat=0`,
-			info.Id, info.CreatorId, info.Path, info.ThumbnailPath, info.PreviewPath, info.CreateAt, info.UpdateAt, value))
+			AND path=$3 AND thumbnailpath=$4 AND previewpath=$5 AND createat=$6 AND updateat=$7 AND deleteat=0 AND coalesce(channelid,'')=$9 AND coalesce(postid,'')=$10`,
+			info.Id, info.CreatorId, info.Path, info.ThumbnailPath, info.PreviewPath, info.CreateAt, info.UpdateAt, value, info.ChannelId, info.PostId))
+	})
+}
+
+func lockAttachmentPost(ctx context.Context, tx *sqlx.Tx, postID string) error {
+	var ids []string
+	if err := tx.SelectContext(ctx, &ids, `SELECT channelid FROM posts WHERE id=$1 UNION SELECT COALESCE(channelid,'') FROM fileinfo WHERE postid=$1`, postID); err != nil {
+		return err
+	}
+	return lockConversationWrites(ctx, tx, ids)
+}
+
+func (fs SqlFileInfoStore) execAttachmentPostWrite(rctx request.CTX, postID, query string, args ...any) error {
+	return fs.withWriteOwners(rctx, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		if err := lockAttachmentPost(ctx, tx, postID); err != nil {
+			return err
+		}
+		_, err := tx.ExecContext(ctx, tx.Rebind(query), args...)
+		return err
 	})
 }
 
 func (fs SqlFileInfoStore) DeleteForPost(rctx request.CTX, postId string) (string, error) {
-	if _, err := fs.GetMaster().Exec(
+	if err := fs.execAttachmentPostWrite(rctx, postId,
 		`UPDATE
 				FileInfo
 			SET
@@ -460,7 +501,7 @@ func (fs SqlFileInfoStore) DeleteForPostByIds(rctx request.CTX, postId string, f
 		return errors.Wrap(err, "SqlFileInfoStore.DeleteForPostByIds: failed to generate sql from query")
 	}
 
-	if _, err := fs.GetMaster().Exec(queryString, args...); err != nil {
+	if err := fs.execAttachmentPostWrite(rctx, postId, queryString, args...); err != nil {
 		return errors.Wrap(err, "SqlFileInfoStore.DeleteForPostByIds: failed to soft delete FileInfo from database")
 	}
 
@@ -468,17 +509,40 @@ func (fs SqlFileInfoStore) DeleteForPostByIds(rctx request.CTX, postId string, f
 }
 
 func (fs SqlFileInfoStore) PermanentDeleteForPost(rctx request.CTX, postID string) error {
-	if _, err := fs.GetMaster().Exec(`DELETE FROM FileInfo WHERE PostId = ?`, postID); err != nil {
+	if err := fs.execAttachmentPostWrite(rctx, postID, `DELETE FROM FileInfo WHERE PostId = ?`, postID); err != nil {
 		return errors.Wrapf(err, "failed to delete FileInfo with PostId=%s", postID)
 	}
 	return nil
 }
 
 func (fs SqlFileInfoStore) PermanentDelete(rctx request.CTX, fileId string) error {
-	if _, err := fs.GetMaster().Exec(`DELETE FROM FileInfo WHERE Id = ?`, fileId); err != nil {
-		return errors.Wrapf(err, "failed to delete FileInfo with id=%s", fileId)
-	}
-	return nil
+	return fs.withWriteOwners(rctx, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		var channelID, postID, postChannelID string
+		err := tx.QueryRowContext(ctx, `SELECT COALESCE(f.channelid,''),COALESCE(f.postid,''),COALESCE(p.channelid,'')
+			FROM fileinfo f LEFT JOIN posts p ON p.id=f.postid WHERE f.id=$1`, fileId).Scan(&channelID, &postID, &postChannelID)
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		if err := lockConversationWrites(ctx, tx, []string{channelID, postChannelID}); err != nil {
+			return err
+		}
+		err = changedOne(tx.ExecContext(ctx, `DELETE FROM fileinfo WHERE id=$1 AND COALESCE(channelid,'')=$2 AND COALESCE(postid,'')=$3`, fileId, channelID, postID))
+		if !errors.Is(err, store.ErrFileWriteFenced) {
+			return err
+		}
+		// Preserve idempotent deletion when another caller removed the row.
+		var exists bool
+		if err := tx.GetContext(ctx, &exists, "SELECT EXISTS(SELECT FROM fileinfo WHERE id=$1)", fileId); err != nil {
+			return err
+		}
+		if exists {
+			return store.ErrFileWriteFenced
+		}
+		return nil
+	})
 }
 
 func (fs SqlFileInfoStore) PermanentDeleteBatch(rctx request.CTX, endTime int64, limit int64) (int64, error) {
@@ -788,6 +852,9 @@ func (fs SqlFileInfoStore) RestoreForPostByIds(rctx request.CTX, postId string, 
 			userIDs = append(userIDs, fileWriteOwnerIDs(owner)...)
 		}
 		if err := lockWriteOwners(ctx, tx, userIDs); err != nil {
+			return err
+		}
+		if err := lockAttachmentPost(ctx, tx, postId); err != nil {
 			return err
 		}
 		args = append(args, pq.Array(owners))

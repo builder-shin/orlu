@@ -569,7 +569,7 @@ func testPostStoreSaveChannelMsgCounts(t *testing.T, rctx request.CTX, ss store.
 
 	o1 := model.Post{}
 	o1.ChannelId = c1.Id
-	o1.UserId = model.NewId()
+	o1.UserId = newWriterUserID(t, rctx, ss)
 	o1.Message = NewTestID()
 
 	_, err = ss.Post().Save(rctx, &o1)
@@ -597,7 +597,7 @@ func testPostStoreSaveChannelMsgCounts(t *testing.T, rctx request.CTX, ss store.
 
 	o2 := model.Post{}
 	o2.ChannelId = c1.Id
-	o2.UserId = model.NewId()
+	o2.UserId = newWriterUserID(t, rctx, ss)
 	o2.Message = NewTestID()
 	o2.CreateAt = int64(7)
 	_, err = ss.Post().Save(rctx, &o2)
@@ -1196,7 +1196,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Create a post
 		rootPost, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel.Id,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   model.NewRandomString(10),
 		})
 		require.NoError(t, err)
@@ -1212,7 +1212,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		require.Equal(t, rootPost, r1.Posts[rootPost.Id])
 
 		// Mark the post as deleted by the user identified with deleteByID.
-		deleteByID := model.NewId()
+		deleteByID := newWriterUserID(t, rctx, ss)
 		err = ss.Post().Delete(rctx, rootPost.Id, model.GetMillis(), deleteByID)
 		require.NoError(t, err)
 
@@ -1245,7 +1245,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Create a root post
 		rootPost, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel.Id,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 		})
 		require.NoError(t, err)
@@ -1253,7 +1253,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to that root post
 		replyPost, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost.Id,
 		})
@@ -1287,7 +1287,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Create a root post
 		rootPost1, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel.Id,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 		})
 		require.NoError(t, err)
@@ -1295,7 +1295,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to that root post
 		replyPost1, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost1.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost1.Id,
 		})
@@ -1304,7 +1304,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to that root post a second time
 		replyPost2, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost1.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost1.Id,
 		})
@@ -1321,7 +1321,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Create another root post in a separate channel
 		rootPost2, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel2.Id,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 		})
 		require.NoError(t, err)
@@ -1358,7 +1358,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Create a root post
 		rootPost1, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel.Id,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 		})
 		require.NoError(t, err)
@@ -1366,7 +1366,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to that root post
 		_, err = ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost1.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost1.Id,
 		})
@@ -1375,7 +1375,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to that root post a second time
 		replyPost2, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost1.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost1.Id,
 		})
@@ -1384,7 +1384,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to that root post a third time
 		_, err = ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost1.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost1.Id,
 		})
@@ -1418,7 +1418,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Create a root post
 		rootPost1, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel.Id,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 		})
 		require.NoError(t, err)
@@ -1426,7 +1426,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to that root post
 		replyPost1, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost1.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost1.Id,
 		})
@@ -1435,7 +1435,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to that root post a second time
 		replyPost2, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost1.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost1.Id,
 		})
@@ -1444,7 +1444,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to that root post a third time
 		replyPost3, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost1.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost1.Id,
 		})
@@ -1495,7 +1495,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Create a root post
 		rootPost1, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel.Id,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 		})
 		require.NoError(t, err)
@@ -1503,7 +1503,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Create another root post
 		rootPost2, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel.Id,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 		})
 		require.NoError(t, err)
@@ -1511,7 +1511,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to first root post with file attachments
 		replyPost1, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost1.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost1.Id,
 		})
@@ -1534,7 +1534,7 @@ func testPostStoreDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Reply to second root post with file attachments
 		replyPost2, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: rootPost2.ChannelId,
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			Message:   NewTestID(),
 			RootId:    rootPost2.Id,
 		})

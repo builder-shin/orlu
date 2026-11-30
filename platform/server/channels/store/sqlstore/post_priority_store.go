@@ -152,6 +152,9 @@ func (s *SqlPostPriorityStore) Delete(postId string) error {
 		return errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(tx, &err)
+	if err = tx.lockStoredPostConversations([]string{postId}); err != nil {
+		return err
+	}
 
 	// Delete from PostsPriority
 	deletePriorityQuery := s.getQueryBuilder().

@@ -69,6 +69,9 @@ func (a *App) writeUploadOriginal(rctx request.CTX, t *UploadFileTask, input io.
 	}
 	w := accountfilewrite.New(journal, backend)
 	op, err := w.Write(rctx, t.fileinfo, input, t.maxFileSize, *a.Config().FileSettings.AmazonS3UploadPartSizeBytes)
+	if errors.Is(err, store.ErrConversationReadOnly) {
+		return 0, model.NewAppError("UploadFileX", "app.upload.create.cannot_upload_to_restricted_dm.error", nil, "", http.StatusBadRequest).Wrap(err)
+	}
 	if errors.Is(err, accountfilewrite.ErrTooLarge) {
 		return 0, t.newAppError("api.file.upload_file.too_large_detailed.app_error", http.StatusRequestEntityTooLarge, "Length", t.ContentLength, "Limit", t.maxFileSize)
 	}

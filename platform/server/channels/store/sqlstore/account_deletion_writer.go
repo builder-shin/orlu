@@ -68,6 +68,9 @@ func (s *SqlStore) withWriteOwners(rctx request.CTX, ids []string, write func(co
 	if err := write(ctx, tx); err != nil {
 		return err
 	}
+	if err := checkMoveBeforeCommit(ctx); err != nil {
+		return err
+	}
 	return tx.Commit()
 }
 

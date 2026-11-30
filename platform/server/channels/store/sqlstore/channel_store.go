@@ -8,13 +8,14 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"github.com/jmoiron/sqlx"
+	"reflect"
 	"slices"
 	"strconv"
 	"strings"
 	"unicode/utf8"
 
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
+	"github.com/jmoiron/sqlx"
 	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
@@ -810,6 +811,16 @@ func (s SqlChannelStore) SaveBoardChannel(rctx request.CTX, channel *model.Chann
 	return newChannel, view, nil
 }
 
+func canonicalChannelProps(channel *model.Channel, stored model.StringInterface) {
+	delete(channel.Props, model.ChannelPropAccountDeletionReadOnly)
+	for key, value := range stored {
+		channel.AddProp(key, value)
+	}
+	if len(channel.Props) == 0 {
+		channel.Props = stored
+	}
+}
+
 func (s SqlChannelStore) saveChannelT(transaction *sqlxTxWrapper, channel *model.Channel, maxChannelsPerTeam int64) (*model.Channel, error) {
 	if channel.CreatorId != "" {
 		if err := transaction.lockWriteOwners(channel.CreatorId); err != nil {
@@ -820,6 +831,7 @@ func (s SqlChannelStore) saveChannelT(transaction *sqlxTxWrapper, channel *model
 		return nil, store.NewErrInvalidInput("Channel", "Id", channel.Id)
 	}
 
+	canonicalChannelProps(channel, nil)
 	channel.PreSave()
 	if err := channel.IsValid(); err != nil { // TODO: this needs to return plain error in v6.
 		return nil, err // we just pass through the error as-is for now.
@@ -905,6 +917,25 @@ func (s SqlChannelStore) updateChannelT(transaction *sqlxTxWrapper, channel *mod
 		return nil, err
 	}
 
+	var current model.Channel
+	if err := transaction.GetBuilder(&current, s.tableSelectQuery.Where(sq.Eq{"id": channel.Id}).Suffix("FOR NO KEY UPDATE")); err != nil {
+		if err == sql.ErrNoRows {
+			return nil, store.NewErrNotFound("Channel", channel.Id)
+		}
+		return nil, err
+	}
+	if current.Props[model.ChannelPropAccountDeletionReadOnly] == true && (current.Type == model.ChannelTypeDirect || current.Type == model.ChannelTypeGroup) {
+		// The historical store supports a no-op save for callers refreshing
+		// props. Never mutate a marked channel or propagate caller fields.
+		candidate := channel.DeepCopy()
+		candidate.UpdateAt = current.UpdateAt
+		candidate.CreatorId = current.CreatorId
+		if !reflect.DeepEqual(channelToSlice(candidate), channelToSlice(&current)) {
+			return nil, store.ErrConversationReadOnly
+		}
+		return &current, nil
+	}
+	canonicalChannelProps(channel, current.Props)
 	res, err := transaction.NamedExec(`UPDATE Channels
 		SET CreateAt=:CreateAt,
 			UpdateAt=:UpdateAt,
@@ -940,17 +971,12 @@ func (s SqlChannelStore) updateChannelT(transaction *sqlxTxWrapper, channel *mod
 	if err != nil {
 		return nil, errors.Wrap(err, "error while getting rowsAffected in updateChannelT")
 	}
-	if count > 1 {
-		return nil, fmt.Errorf("the expected number of channels to be updated is <=1 but was %d", count)
+	if count != 1 {
+		return nil, fmt.Errorf("expected one updated channel, got %d", count)
 	}
 
-	// Ordinary edits preserve the historical creator, including when a
-	// concurrent private ownership change preceded this UPDATE.
-	if count == 1 {
-		if err := transaction.Get(&channel.CreatorId, "SELECT coalesce(creatorid,'') FROM channels WHERE id=$1", channel.Id); err != nil {
-			return nil, err
-		}
-	}
+	// This transaction already holds the stored row lock.
+	channel.CreatorId = current.CreatorId
 	return channel, nil
 }
 
@@ -1054,6 +1080,22 @@ func (s SqlChannelStore) GetBoardChannel(id string) (*model.Channel, error) {
 	return &ch, nil
 }
 
+// GetForConversationPolicy resolves just the authoritative fields used for write admission.
+func (s SqlChannelStore) GetForConversationPolicy(rctx request.CTX, id string) (*model.Channel, error) {
+	var ch model.Channel
+	db := s.GetMaster()
+	ctx, cancel := context.WithTimeout(rctx.Context(), db.queryTimeout)
+	defer cancel()
+	err := db.DB().GetContext(ctx, &ch, "SELECT id,type,teamid,props FROM channels WHERE id=$1", id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, store.NewErrNotFound("Channel", id)
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &ch, nil
+}
+
 // GetChannelOfType fetches a channel by ID, requiring it to be of the given type. Unlike Get(),
 // it resolves opaque backing channel types (e.g. space) that Get() excludes; callers that need
 // such a channel ask for it by its exact type.
@@ -1147,6 +1189,9 @@ func (s SqlChannelStore) SetDeleteAt(channelId string, deleteAt, updateAt int64)
 }
 
 func (s SqlChannelStore) setDeleteAtT(transaction *sqlxTxWrapper, channelId string, deleteAt, updateAt int64) error {
+	if err := transaction.lockConversationWrites(channelId); err != nil {
+		return err
+	}
 	_, err := transaction.Exec(`UPDATE Channels
 			SET DeleteAt = ?,
 				UpdateAt = ?
@@ -1225,6 +1270,9 @@ func (s SqlChannelStore) PermanentDelete(rctx request.CTX, channelId string) (er
 }
 
 func (s SqlChannelStore) permanentDeleteT(transaction *sqlxTxWrapper, channelId string) error {
+	if err := transaction.lockConversationWrites(channelId); err != nil {
+		return err
+	}
 	if _, err := transaction.Exec("DELETE FROM Channels WHERE Id = ?", channelId); err != nil {
 		return errors.Wrapf(err, "failed to delete channel with id=%s", channelId)
 	}
@@ -1233,7 +1281,7 @@ func (s SqlChannelStore) permanentDeleteT(transaction *sqlxTxWrapper, channelId 
 }
 
 func (s SqlChannelStore) PermanentDeleteMembersByChannel(rctx request.CTX, channelId string) error {
-	_, err := s.GetMaster().Exec("DELETE FROM ChannelMembers WHERE ChannelId = ?", channelId)
+	err := s.execConversationWrite(rctx, nil, []string{channelId}, "DELETE FROM ChannelMembers WHERE ChannelId = ?", channelId)
 	if err != nil {
 		return errors.Wrapf(err, "failed to delete Channel with channelId=%s", channelId)
 	}
@@ -1787,6 +1835,9 @@ func (s SqlChannelStore) AssignTeamToDirectOrGroupChannel(channelID, teamID stri
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockConversationWrites(channelID); err != nil {
+		return err
+	}
 	res, err := transaction.Exec(`UPDATE Channels SET TeamId = ?, UpdateAt = ?
 		WHERE Id = ? AND TeamId = '' AND Type IN (?, ?)`,
 		teamID, model.GetMillis(), channelID, model.ChannelTypeDirect, model.ChannelTypeGroup)
@@ -1976,6 +2027,9 @@ func (s SqlChannelStore) saveMultipleMembers(transaction *sqlxTxWrapper, members
 		channels = append(channels, channel)
 	}
 
+	if err := transaction.lockConversationWrites(channels...); err != nil {
+		return nil, err
+	}
 	defaultChannelRolesByChannel := map[string]struct {
 		Id    string
 		Guest sql.NullString
@@ -2108,44 +2162,48 @@ func (s SqlChannelStore) UpdateMultipleMembers(members []*model.ChannelMember) (
 	}
 	defer finalizeTransactionX(transaction, &err)
 	ownerIDs := make([]string, 0, len(members))
+	channelIDs := make([]string, 0, len(members))
 	for _, entry := range members {
+		channelIDs = append(channelIDs, entry.ChannelId)
 		ownerIDs = append(ownerIDs, entry.UserId)
 	}
 	if err := transaction.lockWriteOwners(ownerIDs...); err != nil {
 		return nil, err
 	}
 
+	ctx, cancel := context.WithTimeout(context.Background(), transaction.queryTimeout)
+	defer cancel()
+	marked, err := lockedReadOnlyConversations(ctx, transaction.tx, channelIDs)
+	if err != nil {
+		return nil, err
+	}
 	updatedMembers := []*model.ChannelMember{}
 	for _, member := range members {
-		update := s.getQueryBuilder().
-			Update("ChannelMembers").
-			SetMap(NewMapFromChannelMemberModel(member)).
-			Where(sq.Eq{
-				"ChannelId": member.ChannelId,
-				"UserId":    member.UserId,
-			})
-
-		sqlUpdate, args, err := update.ToSql()
-		if err != nil {
-			return nil, errors.Wrapf(err, "UpdateMultipleMembers_Update_ToSql ChannelID=%s UserID=%s", member.ChannelId, member.UserId)
+		memberKey := sq.Eq{"ChannelMembers.ChannelId": member.ChannelId, "ChannelMembers.UserId": member.UserId}
+		selectMember := s.channelMembersForTeamWithSchemeSelectQuery.Where(memberKey)
+		fields := NewMapFromChannelMemberModel(member)
+		var dbMember channelMemberWithSchemeRoles
+		if slices.Contains(marked, member.ChannelId) {
+			// The read model also interprets legacy roles stored before the
+			// scheme flags existed. Preserve that representation on personal
+			// read/notification changes.
+			if err := transaction.GetBuilder(&dbMember, selectMember); err != nil {
+				return nil, err
+			}
+			current := dbMember.ToModel()
+			if member.ExplicitRoles != current.ExplicitRoles || member.SchemeAdmin != current.SchemeAdmin || member.SchemeUser != current.SchemeUser || member.SchemeGuest != current.SchemeGuest {
+				return nil, store.ErrConversationReadOnly
+			}
+			delete(fields, "Roles")
+			delete(fields, "SchemeAdmin")
+			delete(fields, "SchemeUser")
+			delete(fields, "SchemeGuest")
 		}
-
-		if _, err = transaction.Exec(sqlUpdate, args...); err != nil {
+		update := s.getQueryBuilder().Update("ChannelMembers").SetMap(fields).Where(memberKey)
+		if _, err := transaction.ExecBuilder(update); err != nil {
 			return nil, errors.Wrap(err, "failed to update ChannelMember")
 		}
-
-		sqlSelect, args, err := s.channelMembersForTeamWithSchemeSelectQuery.
-			Where(sq.Eq{
-				"ChannelMembers.ChannelId": member.ChannelId,
-				"ChannelMembers.UserId":    member.UserId,
-			}).ToSql()
-		if err != nil {
-			return nil, errors.Wrapf(err, "UpdateMultipleMembers_Select_ToSql ChannelID=%s UserID=%s", member.ChannelId, member.UserId)
-		}
-
-		// TODO: Get this out of the transaction when is possible
-		var dbMember channelMemberWithSchemeRoles
-		if err := transaction.Get(&dbMember, sqlSelect, args...); err != nil {
+		if err := transaction.GetBuilder(&dbMember, selectMember); err != nil {
 			if err == sql.ErrNoRows {
 				return nil, store.NewErrNotFound("ChannelMember", fmt.Sprintf("channelId=%s, userId=%s", member.ChannelId, member.UserId))
 			}
@@ -2922,6 +2980,14 @@ func (s SqlChannelStore) GetGuestCount(channelId string, allowFromCache bool) (i
 }
 
 func (s SqlChannelStore) RemoveMembers(rctx request.CTX, channelId string, userIds []string) error {
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err = tx.lockConversationWrites(channelId); err != nil {
+		return err
+	}
 	builder := s.getQueryBuilder().
 		Delete("ChannelMembers").
 		Where(sq.Eq{"ChannelId": channelId}).
@@ -2930,7 +2996,7 @@ func (s SqlChannelStore) RemoveMembers(rctx request.CTX, channelId string, userI
 	if err != nil {
 		return errors.Wrap(err, "channel_tosql")
 	}
-	_, err = s.GetMaster().Exec(query, args...)
+	_, err = tx.Exec(query, args...)
 	if err != nil {
 		return errors.Wrap(err, "failed to delete ChannelMembers")
 	}
@@ -2945,11 +3011,11 @@ func (s SqlChannelStore) RemoveMembers(rctx request.CTX, channelId string, userI
 	if err != nil {
 		return errors.Wrap(err, "channel_tosql")
 	}
-	_, err = s.GetMaster().Exec(query, args...)
+	_, err = tx.Exec(query, args...)
 	if err != nil {
 		return errors.Wrap(err, "failed to delete SidebarChannels")
 	}
-	return nil
+	return tx.Commit()
 }
 
 func (s SqlChannelStore) RemoveMember(rctx request.CTX, channelId string, userId string) error {
@@ -2974,7 +3040,7 @@ func (s SqlChannelStore) RemoveAllDeactivatedMembers(rctx request.CTX, channelId
 			ChannelMembers.ChannelId = ?
 	`
 
-	_, err := s.GetMaster().Exec(query, channelId)
+	err := s.execConversationWrite(rctx, nil, []string{channelId}, query, channelId)
 	if err != nil {
 		return errors.Wrapf(err, "failed to delete ChannelMembers with channelId=%s", channelId)
 	}
@@ -4627,12 +4693,19 @@ func (s SqlChannelStore) UpdateMembersRole(channelID string, adminIDs []string) 
 		).
 		Suffix("RETURNING " + strings.Join(channelMemberSliceColumns(), ", "))
 
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if err = tx.lockConversationWrites(channelID); err != nil {
+		return nil, err
+	}
 	var updatedMembers []*model.ChannelMember
-	if err := s.GetMaster().SelectBuilder(&updatedMembers, query); err != nil {
+	if err = tx.SelectBuilder(&updatedMembers, query); err != nil {
 		return nil, errors.Wrap(err, "failed to update ChannelMembers")
 	}
-
-	return updatedMembers, nil
+	return updatedMembers, tx.Commit()
 }
 
 func (s SqlChannelStore) GroupSyncedChannelCount() (int64, error) {

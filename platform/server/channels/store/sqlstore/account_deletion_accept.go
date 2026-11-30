@@ -7,6 +7,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"time"
 
 	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
@@ -45,6 +46,49 @@ func (s *SqlAccountDeletionStore) Accept(rctx request.CTX, authorization model.A
 	if !model.IsValidId(owner) || !model.IsValidId(authorization.SessionID()) {
 		return nil, store.ErrAccountDeletionDenied
 	}
+	// A move's own child writes may need Users, channels, or the admin lock.
+	// Wait without any of those locks, then repeat the authenticated admission.
+	ctx, cancel := context.WithTimeout(rctx.Context(), s.GetMaster().queryTimeout)
+	defer cancel()
+	for {
+		op, err := s.acceptOnce(rctx.WithContext(ctx), authorization, receiptHash)
+		var busy busyThreadMove
+		if !errors.As(err, &busy) {
+			return op, err
+		}
+		if err := s.waitForThreadMove(ctx, int64(busy)); err != nil {
+			return nil, store.ErrAccountDeletionFailed
+		}
+	}
+}
+
+type busyThreadMove int64
+
+func (busyThreadMove) Error() string { return "thread move in progress" }
+
+func (s *SqlAccountDeletionStore) waitForThreadMove(ctx context.Context, key int64) error {
+	// Each probe releases its connection immediately. Concurrent accepts leave
+	// pool capacity for the move's child writes while waiting.
+	ticker := time.NewTicker(25 * time.Millisecond)
+	defer ticker.Stop()
+	for {
+		var free bool
+		if err := s.GetMaster().DB().GetContext(ctx, &free, "SELECT pg_try_advisory_xact_lock($1::bigint)", key); err != nil {
+			return err
+		}
+		if free {
+			return nil
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-ticker.C:
+		}
+	}
+}
+
+func (s *SqlAccountDeletionStore) acceptOnce(rctx request.CTX, authorization model.AccountDeletionAuthorization, receiptHash string) (*model.AccountDeletionProgress, error) {
+	owner := authorization.UserID()
 	tx, err := s.beginAdminChange()
 	if err != nil {
 		return nil, store.ErrAccountDeletionFailed
@@ -89,6 +133,16 @@ func (s *SqlAccountDeletionStore) Accept(rctx request.CTX, authorization model.A
 	if len(blockers) > 0 {
 		return nil, store.ErrAccountDeletionDenied
 	}
+	var busyKey int64
+	err = tx.tx.GetContext(ctx, &busyKey, `WITH keys AS MATERIALIZED (SELECT DISTINCT `+threadMoveKey+` AS key
+		FROM channels c JOIN channelmembers m ON m.channelid=c.id WHERE m.userid=$1 AND c.type IN ('D','G') ORDER BY key)
+		SELECT key FROM keys WHERE NOT pg_try_advisory_xact_lock(key) LIMIT 1`, owner)
+	if err == nil {
+		return nil, busyThreadMove(busyKey)
+	}
+	if !errors.Is(err, sql.ErrNoRows) {
+		return nil, store.ErrAccountDeletionFailed
+	}
 	op := &model.AccountDeletionProgress{
 		UserID: owner,
 		Phase:  model.AccountDeletionPhaseFrozen,
@@ -99,7 +153,17 @@ func (s *SqlAccountDeletionStore) Accept(rctx request.CTX, authorization model.A
 		return nil, store.ErrAccountDeletionFailed
 	}
 	if _, err = tx.tx.ExecContext(ctx, `UPDATE channels SET props=COALESCE(NULLIF(props,'null'::jsonb),'{}'::jsonb) || '{"account_deletion_read_only":true}'::jsonb,
-        updateat=GREATEST(updateat+1,`+deletionNow+`) WHERE type IN ('D','G') AND id IN (SELECT channelid FROM channelmembers WHERE userid=$1)`, owner); err != nil {
+        updateat=GREATEST(updateat+1,`+deletionNow+`) WHERE type IN ('D','G') AND id IN (SELECT c.id FROM channels c JOIN channelmembers m ON m.channelid=c.id
+        WHERE m.userid=$1 AND c.type IN ('D','G') ORDER BY c.id FOR NO KEY UPDATE OF c)`, owner); err != nil {
+		return nil, store.ErrAccountDeletionFailed
+	}
+	// Already queued messages can never be delivered from a marked
+	// conversation. Finalize their existing restricted-DM failure while
+	// holding the same channel locks as schedule creation and rescheduling.
+	if _, err = tx.tx.ExecContext(ctx, `UPDATE scheduledposts sp SET errorcode=$2,processedat=`+deletionNow+`,updateat=`+deletionNow+`
+		FROM channels c JOIN channelmembers m ON m.channelid=c.id
+		WHERE m.userid=$1 AND c.type IN ('D','G') AND c.props @> '{"account_deletion_read_only":true}'
+		AND sp.channelid=c.id AND sp.errorcode=''`, owner, model.ScheduledPostErrorCodeRestrictedDM); err != nil {
 		return nil, store.ErrAccountDeletionFailed
 	}
 	if err = revokeDeletionCredentials(ctx, tx.tx, &user); err != nil {

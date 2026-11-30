@@ -51,7 +51,7 @@ func TestFileWriteRefusesUnconfirmedResults(t *testing.T) {
 	require.NoError(t, journal.Bind(r, op, up))
 	part, err := backend.PutManagedPart(ctx, op.ID, up, 1, []byte("body"))
 	require.NoError(t, err)
-	require.NoError(t, journal.Seal(r, op, []model.AccountFilePart{part}))
+	require.NoError(t, journal.Seal(r, op, "", []model.AccountFilePart{part}))
 	op, err = journal.Get(r, op.ID)
 	require.NoError(t, err)
 	// Force NoSuchUpload without publication directly on the disposable provider.

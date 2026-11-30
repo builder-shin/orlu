@@ -142,13 +142,28 @@ func (a *App) UploadData(rctx request.CTX, us *model.UploadSession, rd io.Reader
 
 	// fetch the session from store to check for inconsistencies.
 	rctx = rctx.With(RequestContextWithMaster)
-	if storedSession, err := a.GetUploadSession(rctx, us.Id); err != nil {
-		return nil, err
-	} else if us.FileOffset != storedSession.FileOffset {
+	storedSession, sessionErr := a.GetUploadSession(rctx, us.Id)
+	if sessionErr != nil {
+		return nil, sessionErr
+	}
+	if us.FileOffset != storedSession.FileOffset {
 		return nil, model.NewAppError("UploadData", "app.upload.upload_data.concurrent.app_error",
 			nil, "FileOffset mismatch", http.StatusBadRequest)
 	}
 
+	if storedSession.Type == model.UploadTypeAttachment {
+		channel, appErr := a.GetChannel(rctx, storedSession.ChannelId)
+		if appErr != nil {
+			return nil, appErr
+		}
+		restricted, appErr := a.CheckIfChannelIsRestrictedDM(rctx, channel)
+		if appErr != nil {
+			return nil, appErr
+		}
+		if restricted {
+			return nil, model.NewAppError("UploadData", "app.upload.create.cannot_upload_to_restricted_dm.error", nil, "", http.StatusBadRequest)
+		}
+	}
 	uploadPath := us.Path
 	if us.Type == model.UploadTypeImport {
 		uploadPath += model.IncompleteUploadSuffix

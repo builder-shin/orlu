@@ -4,6 +4,9 @@
 package sqlstore
 
 import (
+	"context"
+	"database/sql"
+	"github.com/jmoiron/sqlx"
 	"slices"
 	"strconv"
 
@@ -131,6 +134,9 @@ func (s *SqlChannelBookmarkStore) Save(bookmark *model.ChannelBookmark, increase
 		return nil, err
 	}
 
+	if err := transaction.lockConversationWrites(bookmark.ChannelId); err != nil {
+		return nil, err
+	}
 	var currentBookmarksCount int64
 	query := s.getQueryBuilder().
 		Select("COUNT(*) as count").
@@ -226,7 +232,7 @@ func (s *SqlChannelBookmarkStore) Update(bookmark *model.ChannelBookmark) error 
 		Set("TargetId", targetID).
 		Set("UpdateAt", bookmark.UpdateAt).
 		Where(sq.Eq{
-			"Id": bookmark.Id, "OwnerId": bookmark.OwnerId,
+			"Id": bookmark.Id, "OwnerId": bookmark.OwnerId, "ChannelId": bookmark.ChannelId,
 			"DeleteAt": 0,
 		}).
 		ToSql()
@@ -234,7 +240,15 @@ func (s *SqlChannelBookmarkStore) Update(bookmark *model.ChannelBookmark) error 
 		return errors.Wrap(err, "channel_bookmark_update_tosql")
 	}
 
-	res, err := s.execOwnerWrite(nil, bookmark.OwnerId, query, args...)
+	var res sql.Result
+	err = s.withWriteOwners(nil, []string{bookmark.OwnerId}, func(ctx context.Context, tx *sqlx.Tx) error {
+		if err := lockConversationWrites(ctx, tx, []string{bookmark.ChannelId}); err != nil {
+			return err
+		}
+		var e error
+		res, e = tx.ExecContext(ctx, query, args...)
+		return e
+	})
 	if err != nil {
 		return errors.Wrapf(err, "failed to update channel bookmark with id=%s", bookmark.Id)
 	}
@@ -256,6 +270,9 @@ func (s *SqlChannelBookmarkStore) UpdateSortOrder(bookmarkId, channelId string, 
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockConversationWrites(channelId); err != nil {
+		return nil, err
+	}
 	bookmarks, err := s.GetBookmarksForChannelSince(channelId, 0)
 	if err != nil {
 		return nil, err
@@ -315,6 +332,13 @@ func (s *SqlChannelBookmarkStore) Delete(bookmarkId string, deleteFile bool) err
 		return err
 	}
 	defer finalizeTransactionX(transaction, &err)
+	var ids []string
+	if err := transaction.Select(&ids, "SELECT channelid FROM channelbookmarks WHERE id=$1", bookmarkId); err != nil {
+		return err
+	}
+	if err := transaction.lockConversationWrites(ids...); err != nil {
+		return err
+	}
 	query, args, err := s.getQueryBuilder().
 		Update("ChannelBookmarks").
 		Set("DeleteAt", now).

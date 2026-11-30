@@ -864,6 +864,27 @@ func (s *RetryLayerAccountDeletionStore) Accept(rctx request.CTX, authorization 
 
 }
 
+func (s *RetryLayerAccountDeletionStore) BeginThreadMove(rctx request.CTX, sourceID string, targetID string) (store.ThreadMoveGuard, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.BeginThreadMove(rctx, sourceID, targetID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerAccountDeletionStore) Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase string, cursor string) error {
 
 	tries := 0
@@ -1179,11 +1200,11 @@ func (s *RetryLayerAccountFileWriteStore) Reserve(rctx request.CTX, ownerID stri
 
 }
 
-func (s *RetryLayerAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, parts []model.AccountFilePart) error {
+func (s *RetryLayerAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, channelID string, parts []model.AccountFilePart) error {
 
 	tries := 0
 	for {
-		err := s.AccountFileWriteStore.Seal(rctx, op, parts)
+		err := s.AccountFileWriteStore.Seal(rctx, op, channelID, parts)
 		if err == nil {
 			return nil
 		}
@@ -2861,6 +2882,27 @@ func (s *RetryLayerChannelStore) GetFileCount(channelID string) (int64, error) {
 	tries := 0
 	for {
 		result, err := s.ChannelStore.GetFileCount(channelID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerChannelStore) GetForConversationPolicy(rctx request.CTX, id string) (*model.Channel, error) {
+
+	tries := 0
+	for {
+		result, err := s.ChannelStore.GetForConversationPolicy(rctx, id)
 		if err == nil {
 			return result, nil
 		}
@@ -7680,6 +7722,27 @@ func (s *RetryLayerGroupStore) UpdateGroupSyncable(groupSyncable *model.GroupSyn
 
 }
 
+func (s *RetryLayerGroupStore) UpsertGroupChannelWithTeam(link *model.GroupSyncable, teamID string) (*model.GroupSyncable, error) {
+
+	tries := 0
+	for {
+		result, err := s.GroupStore.UpsertGroupChannelWithTeam(link, teamID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerGroupStore) UpsertMember(groupID string, userID string) (*model.GroupMember, error) {
 
 	tries := 0
@@ -12161,6 +12224,27 @@ func (s *RetryLayerReactionStore) Save(reaction *model.Reaction) (*model.Reactio
 	tries := 0
 	for {
 		result, err := s.ReactionStore.Save(reaction)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerReactionStore) SaveWithContext(rctx request.CTX, reaction *model.Reaction) (*model.Reaction, error) {
+
+	tries := 0
+	for {
+		result, err := s.ReactionStore.SaveWithContext(rctx, reaction)
 		if err == nil {
 			return result, nil
 		}

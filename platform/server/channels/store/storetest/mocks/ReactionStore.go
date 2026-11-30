@@ -343,6 +343,36 @@ func (_m *ReactionStore) Save(reaction *model.Reaction) (*model.Reaction, error)
 	return r0, r1
 }
 
+// SaveWithContext provides a mock function with given fields: rctx, reaction
+func (_m *ReactionStore) SaveWithContext(rctx request.CTX, reaction *model.Reaction) (*model.Reaction, error) {
+	ret := _m.Called(rctx, reaction)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SaveWithContext")
+	}
+
+	var r0 *model.Reaction
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.Reaction) (*model.Reaction, error)); ok {
+		return rf(rctx, reaction)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.Reaction) *model.Reaction); ok {
+		r0 = rf(rctx, reaction)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.Reaction)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, *model.Reaction) error); ok {
+		r1 = rf(rctx, reaction)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // NewReactionStore creates a new instance of ReactionStore. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
 // The first argument is typically a *testing.T value.
 func NewReactionStore(t interface {

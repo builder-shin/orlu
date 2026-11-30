@@ -470,7 +470,7 @@ func testFileInfoGetWithOptionsOnlyEmptyContent(t *testing.T, rctx request.CTX, 
 
 func testFileInfoAttachToPost(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("should attach files", func(t *testing.T) {
-		userID := model.NewId()
+		userID := newWriterUserID(t, rctx, ss)
 		postID := model.NewId()
 		channelID := model.NewId()
 
@@ -506,7 +506,7 @@ func testFileInfoAttachToPost(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 
 	t.Run("should not attach files to multiple posts", func(t *testing.T) {
-		userID := model.NewId()
+		userID := newWriterUserID(t, rctx, ss)
 		postID := model.NewId()
 		channelID := model.NewId()
 
@@ -526,12 +526,12 @@ func testFileInfoAttachToPost(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 
 	t.Run("should not attach files owned from a different user", func(t *testing.T) {
-		userID := model.NewId()
+		userID := newWriterUserID(t, rctx, ss)
 		postID := model.NewId()
 		channelID := model.NewId()
 
 		info, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Path:      "file.txt",
 		})
 		require.NoError(t, err)
@@ -553,7 +553,7 @@ func testFileInfoAttachToPost(t *testing.T, rctx request.CTX, ss store.Store) {
 		require.NoError(t, err)
 		assert.Equal(t, "", info.PostId)
 
-		err = ss.FileInfo().AttachToPost(rctx, info.Id, postID, channelID, model.NewId())
+		err = ss.FileInfo().AttachToPost(rctx, info.Id, postID, channelID, newWriterUserID(t, rctx, ss))
 		require.NoError(t, err)
 
 		data, err := ss.FileInfo().GetForPost(postID, true, false, false)
@@ -565,7 +565,7 @@ func testFileInfoAttachToPost(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testFileInfoDeleteForPost(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID := model.NewId()
+	userID := newWriterUserID(t, rctx, ss)
 	postID := model.NewId()
 	channelID := model.NewId()
 
@@ -699,7 +699,7 @@ func testFileInfoPermanentDeleteByUser(t *testing.T, rctx request.CTX, ss store.
 
 func testFileInfoUpdateMinipreview(t *testing.T, rctx request.CTX, ss store.Store) {
 	info := &model.FileInfo{
-		CreatorId: model.NewId(),
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "image.png",
 	}
 
@@ -998,7 +998,7 @@ func testPermanentDeleteForPost(t *testing.T, rctx request.CTX, ss store.Store) 
 
 	_, err := ss.FileInfo().Save(rctx, &model.FileInfo{
 		PostId:    postId,
-		CreatorId: model.NewId(),
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Size:      10,
 		Path:      "file1.txt",
 		CreateAt:  utils.MillisFromTime(time.Now()),

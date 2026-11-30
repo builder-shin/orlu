@@ -4,9 +4,11 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"github.com/lib/pq"
+	"maps"
 	"reflect"
 	"regexp"
 	"slices"
@@ -252,6 +254,9 @@ func lockThreadWriteOwners(tx *sqlxTxWrapper, posts []*model.Post, required []st
 }
 
 func lockPostRoots(tx *sqlxTxWrapper, posts []*model.Post) error {
+	if err := lockPostConversationWrites(context.Background(), tx, posts); err != nil {
+		return err
+	}
 	ids := make([]string, 0, len(posts))
 	for _, post := range posts {
 		root := post.RootId
@@ -430,6 +435,9 @@ func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*m
 	if err != nil {
 		return nil, -1, err
 	}
+	if err = lockPostConversationWrites(rctx.Context(), transaction, posts); err != nil {
+		return nil, -1, err
+	}
 	var roots, replies []*model.Post
 	for _, post := range posts {
 		if post.RootId == "" {
@@ -474,15 +482,11 @@ func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*m
 		}
 	}
 
-	if err = transaction.Commit(); err != nil {
-		// don't need to rollback here since the transaction is already closed
-		return posts, -1, errors.Wrap(err, "commit_transaction")
-	}
-
-	for channelId, count := range channelNewPosts {
+	for _, channelId := range slices.Sorted(maps.Keys(channelNewPosts)) {
+		count := channelNewPosts[channelId]
 		countRoot := channelNewRootPosts[channelId]
 
-		if _, err = s.GetMaster().NamedExec(`UPDATE Channels
+		if _, err = transaction.NamedExec(`UPDATE Channels
 			SET LastPostAt = GREATEST(:lastpostat, LastPostAt),
 				LastRootPostAt = GREATEST(:lastrootpostat, LastRootPostAt),
 				TotalMsgCount = TotalMsgCount + :count,
@@ -494,14 +498,21 @@ func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*m
 			"count":          count,
 			"countroot":      countRoot,
 		}); err != nil {
-			rctx.Logger().Warn("Error updating Channel LastPostAt.", mlog.Err(err))
+			return nil, -1, errors.Wrap(err, "update channel post counters")
 		}
 	}
 
-	for rootId := range rootIds {
-		if _, err = s.GetMaster().Exec("UPDATE Posts SET UpdateAt = GREATEST(UpdateAt, ?) WHERE Id = ?", maxDateRootIds[rootId], rootId); err != nil {
-			rctx.Logger().Warn("Error updating Post UpdateAt.", mlog.Err(err))
+	for _, rootId := range slices.Sorted(maps.Keys(rootIds)) {
+		if _, err = transaction.Exec("UPDATE Posts SET UpdateAt = GREATEST(UpdateAt, ?) WHERE Id = ?", maxDateRootIds[rootId], rootId); err != nil {
+			return nil, -1, errors.Wrap(err, "update root post timestamp")
 		}
+	}
+
+	if err = checkMoveBeforeCommit(rctx.Context()); err != nil {
+		return nil, -1, err
+	}
+	if err = transaction.Commit(); err != nil {
+		return posts, -1, errors.Wrap(err, "commit_transaction")
 	}
 
 	var unknownRepliesPosts []*model.Post
@@ -1177,7 +1188,7 @@ func (s *SqlPostStore) Delete(rctx request.CTX, postID string, time int64, delet
 
 	id := postIds{}
 	// TODO: change this to later delete thread directly from postID
-	err = transaction.Get(&id, "SELECT RootId, UserId FROM Posts WHERE Id = ?", postID)
+	err = transaction.Get(&id, "SELECT RootId, UserId, ChannelId FROM Posts WHERE Id = ?", postID)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			return store.NewErrNotFound("Post", postID)
@@ -1190,6 +1201,9 @@ func (s *SqlPostStore) Delete(rctx request.CTX, postID string, time int64, delet
 		if err = transaction.lockWriteOwners(deleteByID); err != nil {
 			return err
 		}
+	}
+	if err = transaction.lockConversationWritesContext(rctx.Context(), id.ChannelId); err != nil {
+		return err
 	}
 	rootID := id.RootId
 	if rootID == "" {
@@ -1225,6 +1239,9 @@ func (s *SqlPostStore) Delete(rctx request.CTX, postID string, time int64, delet
 		return errors.Wrapf(err, "failed to cleanup Thread with postid=%s", id.RootId)
 	}
 
+	if err = checkMoveBeforeCommit(rctx.Context()); err != nil {
+		return err
+	}
 	if err = transaction.Commit(); err != nil {
 		return errors.Wrap(err, "commit_transaction")
 	}
@@ -1243,6 +1260,9 @@ func (s *SqlPostStore) permanentDelete(postIds []string) (err error) {
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err = transaction.lockStoredPostConversations(postIds); err != nil {
+		return err
+	}
 	err = s.permanentDeleteAssociatedData(transaction, postIds)
 	if err != nil {
 		return err
@@ -1317,9 +1337,10 @@ func (s *SqlPostStore) permanentDeleteAssociatedData(transaction *sqlxTxWrapper,
 }
 
 type postIds struct {
-	Id     string
-	RootId string
-	UserId string
+	ChannelId string
+	Id        string
+	RootId    string
+	UserId    string
 }
 
 func (s *SqlPostStore) permanentDeleteAllCommentByUser(userId string) (err error) {
@@ -1418,6 +1439,9 @@ func (s *SqlPostStore) PermanentDeleteByChannel(rctx request.CTX, channelId stri
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockConversationWrites(channelId); err != nil {
+		return err
+	}
 	id := ""
 	for {
 		ids := []string{}

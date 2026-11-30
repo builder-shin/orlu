@@ -123,8 +123,9 @@ type SqlStoreStores struct {
 
 type SqlStore struct {
 	// rrCounter and srCounter should be kept first.
-	rrCounter int64
-	srCounter int64
+	rrCounter         int64
+	srCounter         int64
+	activeThreadMoves atomic.Int64
 
 	masterX *sqlxDBWrapper
 

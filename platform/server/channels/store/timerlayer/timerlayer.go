@@ -820,6 +820,22 @@ func (s *TimerLayerAccountDeletionStore) Accept(rctx request.CTX, authorization 
 	return result, err
 }
 
+func (s *TimerLayerAccountDeletionStore) BeginThreadMove(rctx request.CTX, sourceID string, targetID string) (store.ThreadMoveGuard, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.BeginThreadMove(rctx, sourceID, targetID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.BeginThreadMove", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerAccountDeletionStore) Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase string, cursor string) error {
 	start := time.Now()
 
@@ -1060,10 +1076,10 @@ func (s *TimerLayerAccountFileWriteStore) Reserve(rctx request.CTX, ownerID stri
 	return result, err
 }
 
-func (s *TimerLayerAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, parts []model.AccountFilePart) error {
+func (s *TimerLayerAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, channelID string, parts []model.AccountFilePart) error {
 	start := time.Now()
 
-	err := s.AccountFileWriteStore.Seal(rctx, op, parts)
+	err := s.AccountFileWriteStore.Seal(rctx, op, channelID, parts)
 
 	elapsed := float64(time.Since(start)) / float64(time.Second)
 	if s.Root.Metrics != nil {
@@ -2454,6 +2470,22 @@ func (s *TimerLayerChannelStore) GetFileCount(channelID string) (int64, error) {
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.GetFileCount", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerChannelStore) GetForConversationPolicy(rctx request.CTX, id string) (*model.Channel, error) {
+	start := time.Now()
+
+	result, err := s.ChannelStore.GetForConversationPolicy(rctx, id)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("ChannelStore.GetForConversationPolicy", success, elapsed)
 	}
 	return result, err
 }
@@ -6254,6 +6286,22 @@ func (s *TimerLayerGroupStore) UpdateGroupSyncable(groupSyncable *model.GroupSyn
 	return result, err
 }
 
+func (s *TimerLayerGroupStore) UpsertGroupChannelWithTeam(link *model.GroupSyncable, teamID string) (*model.GroupSyncable, error) {
+	start := time.Now()
+
+	result, err := s.GroupStore.UpsertGroupChannelWithTeam(link, teamID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("GroupStore.UpsertGroupChannelWithTeam", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerGroupStore) UpsertMember(groupID string, userID string) (*model.GroupMember, error) {
 	start := time.Now()
 
@@ -9720,6 +9768,22 @@ func (s *TimerLayerReactionStore) Save(reaction *model.Reaction) (*model.Reactio
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("ReactionStore.Save", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerReactionStore) SaveWithContext(rctx request.CTX, reaction *model.Reaction) (*model.Reaction, error) {
+	start := time.Now()
+
+	result, err := s.ReactionStore.SaveWithContext(rctx, reaction)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("ReactionStore.SaveWithContext", success, elapsed)
 	}
 	return result, err
 }

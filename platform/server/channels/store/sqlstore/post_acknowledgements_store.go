@@ -61,6 +61,9 @@ func (s *SqlPostAcknowledgementStore) SaveWithModel(acknowledgement *model.PostA
 		return nil, err
 	}
 
+	if err := transaction.lockStoredPostConversations([]string{acknowledgement.PostId}); err != nil {
+		return nil, err
+	}
 	query := s.buildUpsertQuery(acknowledgement)
 	_, err = transaction.ExecBuilder(query)
 	if err != nil {
@@ -87,6 +90,9 @@ func (s *SqlPostAcknowledgementStore) Delete(acknowledgement *model.PostAcknowle
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockStoredPostConversations([]string{acknowledgement.PostId}); err != nil {
+		return err
+	}
 	query := s.getQueryBuilder().
 		Update("PostAcknowledgements").
 		Set("AcknowledgedAt", 0).
@@ -114,12 +120,18 @@ func (s *SqlPostAcknowledgementStore) Delete(acknowledgement *model.PostAcknowle
 }
 
 func (s *SqlPostAcknowledgementStore) DeleteAllForPost(postID string) error {
-	query := s.getQueryBuilder().
-		Delete("PostAcknowledgements").
-		Where(sq.Eq{"PostId": postID})
-
-	_, err := s.GetMaster().ExecBuilder(query)
-	return err
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err = tx.lockStoredPostConversations([]string{postID}); err != nil {
+		return err
+	}
+	if _, err = tx.Exec("DELETE FROM postacknowledgements WHERE postid=$1", postID); err != nil {
+		return err
+	}
+	return tx.Commit()
 }
 
 func (s *SqlPostAcknowledgementStore) GetForPost(postID string) ([]*model.PostAcknowledgement, error) {
@@ -302,6 +314,13 @@ func (s *SqlPostAcknowledgementStore) BatchSave(acknowledgements []*model.PostAc
 		return nil, err
 	}
 
+	postIDs := make([]string, 0, len(acknowledgements))
+	for _, ack := range acknowledgements {
+		postIDs = append(postIDs, ack.PostId)
+	}
+	if err := transaction.lockStoredPostConversations(postIDs); err != nil {
+		return nil, err
+	}
 	// Keep track of which posts need to be updated
 	postsToUpdate := make(map[string]bool)
 
@@ -345,6 +364,13 @@ func (s *SqlPostAcknowledgementStore) BatchDelete(acknowledgements []*model.Post
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	postIDs := make([]string, 0, len(acknowledgements))
+	for _, ack := range acknowledgements {
+		postIDs = append(postIDs, ack.PostId)
+	}
+	if err := transaction.lockStoredPostConversations(postIDs); err != nil {
+		return err
+	}
 	// Keep track of which posts need to be updated
 	postsToUpdate := make(map[string]bool)
 

@@ -89,7 +89,7 @@ func (w Writer) Write(rctx request.CTX, info *model.FileInfo, input io.Reader, l
 			break
 		}
 	}
-	if err = w.journal.Seal(rctx, op, parts); err != nil {
+	if err = w.journal.Seal(rctx, op, info.ChannelId, parts); err != nil {
 		return nil, err
 	}
 	// Re-read the primary after the commit. Never publish from caller-supplied parts.

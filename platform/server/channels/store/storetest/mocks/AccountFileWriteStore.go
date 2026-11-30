@@ -213,17 +213,17 @@ func (_m *AccountFileWriteStore) Reserve(rctx request.CTX, ownerID string, fileI
 	return r0, r1
 }
 
-// Seal provides a mock function with given fields: rctx, op, parts
-func (_m *AccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, parts []model.AccountFilePart) error {
-	ret := _m.Called(rctx, op, parts)
+// Seal provides a mock function with given fields: rctx, op, channelID, parts
+func (_m *AccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, channelID string, parts []model.AccountFilePart) error {
+	ret := _m.Called(rctx, op, channelID, parts)
 
 	if len(ret) == 0 {
 		panic("no return value specified for Seal")
 	}
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(request.CTX, *model.AccountFileWrite, []model.AccountFilePart) error); ok {
-		r0 = rf(rctx, op, parts)
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.AccountFileWrite, string, []model.AccountFilePart) error); ok {
+		r0 = rf(rctx, op, channelID, parts)
 	} else {
 		r0 = ret.Error(0)
 	}

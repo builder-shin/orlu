@@ -64,8 +64,8 @@ func (s faultJournal) Bind(r request.CTX, op *model.AccountFileWrite, id string)
 	}
 	return err
 }
-func (s faultJournal) Seal(r request.CTX, op *model.AccountFileWrite, parts []model.AccountFilePart) error {
-	err := s.AccountFileWriteStore.Seal(r, op, parts)
+func (s faultJournal) Seal(r request.CTX, op *model.AccountFileWrite, channelID string, parts []model.AccountFilePart) error {
+	err := s.AccountFileWriteStore.Seal(r, op, channelID, parts)
 	if err == nil {
 		s.stop("sealed")
 	}
@@ -230,7 +230,7 @@ func TestFileWriteCrashRecovery(t *testing.T) {
 				if phase == "uploading" {
 					_, err = backend.PutManagedPart(t.Context(), op.ID, op.UploadID, 1, []byte("body"))
 					require.Error(t, err)
-					require.Error(t, journal.Seal(ctx, op, []model.AccountFilePart{{Number: 1, ETag: "late", Size: 4}}))
+					require.Error(t, journal.Seal(ctx, op, "", []model.AccountFilePart{{Number: 1, ETag: "late", Size: 4}}))
 				} else {
 					// Begin arrived after freeze and cleanup. It can create only an empty anonymous MPU.
 					count := 0

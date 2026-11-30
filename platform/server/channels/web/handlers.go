@@ -18,6 +18,7 @@ import (
 	"github.com/klauspost/compress/gzhttp"
 
 	"github.com/builder-shin/orlu/platform/server/channels/app"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/channels/utils"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/i18n"
@@ -404,6 +405,12 @@ func (h Handler) recordMetrics(c *Context, r *http.Request, now time.Time, statu
 func (h Handler) handleContextError(c *Context, w http.ResponseWriter, r *http.Request) {
 	if c.Err == nil {
 		return
+	}
+
+	// A deletion accepted after the app's preflight can still reject the
+	// write at commit admission. Return the same client-visible restriction.
+	if errors.Is(c.Err, store.ErrConversationReadOnly) {
+		c.Err = model.NewAppError(c.Err.Where, "api.post.create_post.can_not_post_in_restricted_dm.error", nil, "", http.StatusBadRequest)
 	}
 
 	// We're handling payload limit error here because it needs to be handled globally.

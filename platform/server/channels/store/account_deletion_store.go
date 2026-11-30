@@ -15,6 +15,8 @@ var ErrAccountDeletionDenied = errors.New("account deletion is not authorized")
 var ErrAccountDeletionUncertain = errors.New("account deletion commit could not be confirmed")
 var ErrAccountDeletionFailed = errors.New("account deletion transaction failed")
 
+var ErrConversationReadOnly = errors.New("account deletion conversation is read-only")
+
 var ErrAccountDeletionPending = errors.New("account is pending deletion")
 var ErrAccountDeletionAdminRequired = errors.New("pending account deletion requires an active administrator")
 var ErrLastSystemAdmin = errors.New("cannot remove last active system administrator role")

@@ -1564,6 +1564,36 @@ func (_m *GroupStore) UpdateGroupSyncable(groupSyncable *model.GroupSyncable) (*
 	return r0, r1
 }
 
+// UpsertGroupChannelWithTeam provides a mock function with given fields: link, teamID
+func (_m *GroupStore) UpsertGroupChannelWithTeam(link *model.GroupSyncable, teamID string) (*model.GroupSyncable, error) {
+	ret := _m.Called(link, teamID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpsertGroupChannelWithTeam")
+	}
+
+	var r0 *model.GroupSyncable
+	var r1 error
+	if rf, ok := ret.Get(0).(func(*model.GroupSyncable, string) (*model.GroupSyncable, error)); ok {
+		return rf(link, teamID)
+	}
+	if rf, ok := ret.Get(0).(func(*model.GroupSyncable, string) *model.GroupSyncable); ok {
+		r0 = rf(link, teamID)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.GroupSyncable)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(*model.GroupSyncable, string) error); ok {
+		r1 = rf(link, teamID)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // UpsertMember provides a mock function with given fields: groupID, userID
 func (_m *GroupStore) UpsertMember(groupID string, userID string) (*model.GroupMember, error) {
 	ret := _m.Called(groupID, userID)

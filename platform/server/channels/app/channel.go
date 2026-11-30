@@ -1070,12 +1070,16 @@ func (a *App) UpdateChannel(rctx request.CTX, channel *model.Channel) (*model.Ch
 		}
 	}
 
-	_, err := a.Srv().Store().Channel().Update(rctx, channel)
+	channel, err := a.Srv().Store().Channel().Update(rctx, channel)
 	if err != nil {
 		var appErr *model.AppError
 		var uniqueConstraintErr *store.ErrUniqueConstraint
 		var invErr *store.ErrInvalidInput
 		switch {
+		case store.IsErrNotFound(err):
+			return nil, model.NewAppError("UpdateChannel", "app.channel.get.existing.app_error", nil, "", http.StatusNotFound).Wrap(err)
+		case errors.Is(err, store.ErrConversationReadOnly):
+			return nil, model.NewAppError("UpdateChannel", "api.channel.patch_update_channel.restricted_dm.app_error", nil, "", http.StatusBadRequest).Wrap(err)
 		case errors.As(err, &uniqueConstraintErr):
 			return nil, model.NewAppError("UpdateChannel", store.ChannelExistsError, nil, "", http.StatusBadRequest).Wrap(err)
 		case errors.As(err, &invErr):
@@ -4434,15 +4438,24 @@ func (a *App) GetDirectOrGroupMessageMembersCommonTeams(rctx request.CTX, channe
 // set of channels. We don't just exclude all inactive users to offer more flexibility to the remaining users
 // on where to create the replacement channel.
 func (a *App) getDirectOrGroupMessageMembersCommonTeams(rctx request.CTX, requestingUserID, channelID string) ([]*model.Team, *model.AppError) {
-	channel, appErr := a.GetChannel(rctx, channelID)
-	if appErr != nil {
-		return nil, appErr
+	current, err := a.Srv().Store().Channel().GetForConversationPolicy(rctx, channelID)
+	if err != nil {
+		var missing *store.ErrNotFound
+		if errors.As(err, &missing) {
+			return nil, model.NewAppError("GetDirectOrGroupMessageMembersCommonTeams", "app.channel.get.existing.app_error", map[string]any{"channel_id": channelID}, "", http.StatusNotFound).Wrap(err)
+		}
+		return nil, model.NewAppError("GetDirectOrGroupMessageMembersCommonTeams", "app.channel.get_common_teams.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
-
-	if channel.Type != model.ChannelTypeGroup && channel.Type != model.ChannelTypeDirect {
+	if !current.IsGroupOrDirect() {
 		return nil, model.NewAppError("GetDirectOrGroupMessageMembersCommonTeams", "app.channel.get_common_teams.incorrect_channel_type", nil, "", http.StatusBadRequest)
 	}
+	if current.Props[model.ChannelPropAccountDeletionReadOnly] == true {
+		return []*model.Team{}, nil
+	}
+	return a.commonTeamsForConversationMembers(rctx, requestingUserID, channelID)
+}
 
+func (a *App) commonTeamsForConversationMembers(rctx request.CTX, requestingUserID, channelID string) ([]*model.Team, *model.AppError) {
 	users, appErr := a.GetUsersInChannel(&model.UserGetOptions{
 		PerPage:     model.ChannelGroupMaxUsers,
 		Page:        0,
@@ -4705,14 +4718,20 @@ func (s *Server) getDirectChannel(rctx request.CTX, teamID, userID, otherUserID 
 }
 
 func (a *App) CheckIfChannelIsRestrictedDM(rctx request.CTX, channel *model.Channel) (bool, *model.AppError) {
-	if channel.Type != model.ChannelTypeDirect && channel.Type != model.ChannelTypeGroup {
+	channel, err := a.Srv().Store().Channel().GetForConversationPolicy(rctx, channel.Id)
+	if err != nil {
+		return false, model.NewAppError("CheckIfChannelIsRestrictedDM", "app.channel.get_common_teams.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	}
+	if !channel.IsGroupOrDirect() {
 		return false, nil
 	}
-
+	if channel.Props[model.ChannelPropAccountDeletionReadOnly] == true {
+		return true, nil
+	}
 	// A team DM/GM is read-only once any non-bot member is no longer an active
 	// member of its team, regardless of the RestrictDirectMessage setting.
 	if channel.TeamId != "" {
-		teams, err := a.GetDirectOrGroupMessageMembersCommonTeams(rctx, channel.Id)
+		teams, err := a.commonTeamsForConversationMembers(rctx, "", channel.Id)
 		if err != nil {
 			return false, model.NewAppError("CheckIfChannelIsRestrictedDM", "app.channel.get_common_teams.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 		}
@@ -4723,7 +4742,7 @@ func (a *App) CheckIfChannelIsRestrictedDM(rctx request.CTX, channel *model.Chan
 		return false, nil
 	}
 
-	teams, err := a.GetDirectOrGroupMessageMembersCommonTeams(rctx, channel.Id)
+	teams, err := a.commonTeamsForConversationMembers(rctx, "", channel.Id)
 	if err != nil {
 		return false, model.NewAppError("CheckIfChannelIsRestrictedDM", "app.channel.get_common_teams.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}

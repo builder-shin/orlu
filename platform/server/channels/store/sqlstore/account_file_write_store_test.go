@@ -50,7 +50,7 @@ func TestAccountFileWriteFencing(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, other, op.OwnerID)
 		require.NoError(t, writes.Bind(ctx, op, "bound-"+tc))
-		require.NoError(t, writes.Seal(ctx, op, []model.AccountFilePart{{Number: 1, ETag: "etag", Size: 1}}))
+		require.NoError(t, writes.Seal(ctx, op, "", []model.AccountFilePart{{Number: 1, ETag: "etag", Size: 1}}))
 	}
 	retired, err := writes.Reserve(ctx, owner, file, strings.Repeat("a", 64))
 	require.NoError(t, err)
@@ -91,7 +91,7 @@ func TestAccountFileWriteFencing(t *testing.T) {
 	require.NoError(t, err)
 	sealResult := make(chan error, 1)
 	go func() {
-		sealResult <- writes.Seal(ctx, blocked, []model.AccountFilePart{{Number: 1, ETag: "p", Size: 1}})
+		sealResult <- writes.Seal(ctx, blocked, "", []model.AccountFilePart{{Number: 1, ETag: "p", Size: 1}})
 	}()
 	require.Eventually(t, func() bool {
 		var waiting bool
@@ -107,17 +107,17 @@ func TestAccountFileWriteFencing(t *testing.T) {
 	require.NoError(t, err)
 	require.NoError(t, writes.Bind(ctx, second, "mpu"))
 	parts := []model.AccountFilePart{{Number: 1, ETag: "etag", Size: 3}}
-	require.Error(t, writes.Seal(ctx, second, nil))
-	require.Error(t, writes.Seal(ctx, second, make([]model.AccountFilePart, 10001)))
+	require.Error(t, writes.Seal(ctx, second, "", nil))
+	require.Error(t, writes.Seal(ctx, second, "", make([]model.AccountFilePart, 10001)))
 	for _, badPart := range []model.AccountFilePart{{Number: 2, ETag: "tag", Size: 0}, {Number: 1, ETag: "", Size: 0}, {Number: 1, ETag: "tag", Size: 5<<30 + 1}} {
-		require.Error(t, writes.Seal(ctx, second, []model.AccountFilePart{badPart}))
+		require.Error(t, writes.Seal(ctx, second, "", []model.AccountFilePart{badPart}))
 	}
-	require.Error(t, writes.Seal(ctx, second, []model.AccountFilePart{{Number: 1, ETag: "a", Size: 3}, {Number: 2, ETag: "b", Size: 1}}))
+	require.Error(t, writes.Seal(ctx, second, "", []model.AccountFilePart{{Number: 1, ETag: "a", Size: 3}, {Number: 2, ETag: "b", Size: 1}}))
 	bad := *second
 	bad.Generation++
-	require.Error(t, writes.Seal(ctx, &bad, parts))
-	require.NoError(t, writes.Seal(ctx, second, parts))
-	require.Error(t, writes.Seal(ctx, second, parts))
+	require.Error(t, writes.Seal(ctx, &bad, "", parts))
+	require.NoError(t, writes.Seal(ctx, second, "", parts))
+	require.Error(t, writes.Seal(ctx, second, "", parts))
 	require.Error(t, writes.ClaimCleanup(ctx, second))
 	require.NoError(t, writes.MarkStored(ctx, second))
 	op, err := writes.Get(ctx, second.ID)
