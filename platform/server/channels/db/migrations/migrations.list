@@ -487,3 +487,5 @@ channels/db/migrations/postgres/000251_record_account_file_purge.down.sql
 channels/db/migrations/postgres/000251_record_account_file_purge.up.sql
 channels/db/migrations/postgres/000252_restrict_handed_off_webhooks.down.sql
 channels/db/migrations/postgres/000252_restrict_handed_off_webhooks.up.sql
+channels/db/migrations/postgres/000253_create_safety_reports.down.sql
+channels/db/migrations/postgres/000253_create_safety_reports.up.sql

@@ -32,12 +32,26 @@ func (a *App) purgeAccountPosts(r request.CTX, lease model.AccountDeletionLease,
 	if batch.Done || batch.Token == "" {
 		return batch.Done, nil
 	}
-	if err := a.Srv().Platform().PurgePostPermalinks(); err != nil {
+	if err := a.publishPurgedPosts(r, batch, a.publishPostPurgeEvent); err != nil {
 		return false, err
+	}
+	_, err = st.AccountDeletion().PurgePostBatch(r, lease, verified, batch.Token)
+	return false, err
+}
+
+func (a *App) publishPostPurgeEvent(event *model.WebSocketEvent) error {
+	a.Publish(event)
+	return nil
+}
+
+func (a *App) publishPurgedPosts(r request.CTX, batch *model.AccountPostPurgeBatch, publish func(*model.WebSocketEvent) error) error {
+	st := a.Srv().Store()
+	if err := a.Srv().Platform().PurgePostPermalinks(); err != nil {
+		return err
 	}
 	for _, f := range batch.Files {
 		if err := st.FileInfo().FlushRetiredFile(r, f.ID, f.PostID); err != nil {
-			return false, err
+			return err
 		}
 	}
 
@@ -56,15 +70,18 @@ func (a *App) purgeAccountPosts(r request.CTX, lease model.AccountDeletionLease,
 				continue
 			}
 			if err != nil {
-				return false, err
+				return err
 			}
 			if post.OriginalId != "" || post.DeleteAt != 0 {
 				continue
 			}
 			post.Metadata = &model.PostMetadata{}
 			event := model.NewWebSocketEvent(model.WebsocketEventPostEdited, "", post.ChannelId, "", nil, "")
-			if err := a.publishWebsocketEventForPost(r, post, event); err != nil {
-				return false, err
+			if err := a.prepareWebsocketEventForPost(r, post, event); err != nil {
+				return err
+			}
+			if err := publish(event); err != nil {
+				return err
 			}
 			continue
 		}
@@ -76,22 +93,23 @@ func (a *App) purgeAccountPosts(r request.CTX, lease model.AccountDeletionLease,
 		}
 		body, err := p.ToJSON()
 		if err != nil {
-			return false, err
+			return err
 		}
 		event := model.NewWebSocketEvent(eventType, "", e.ChannelID, "", nil, "")
 		event.Add("post", body)
-		a.Publish(event)
-	}
-	for _, root := range batch.Threads {
-		if err := a.publishAccountPurgeThread(r, root.ID, root.ChannelID); err != nil {
-			return false, err
+		if err := publish(event); err != nil {
+			return err
 		}
 	}
-	_, err = st.AccountDeletion().PurgePostBatch(r, lease, verified, batch.Token)
-	return false, err
+	for _, root := range batch.Threads {
+		if err := a.publishAccountPurgeThread(r, root.ID, root.ChannelID, publish); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
-func (a *App) publishAccountPurgeThread(r request.CTX, id, channelID string) error {
+func (a *App) publishAccountPurgeThread(r request.CTX, id, channelID string, publish func(*model.WebSocketEvent) error) error {
 	st := a.Srv().Store()
 	r = r.With(RequestContextWithMaster)
 	ch, err := st.Channel().GetForConversationPolicy(r, channelID)
@@ -139,7 +157,9 @@ func (a *App) publishAccountPurgeThread(r request.CTX, id, channelID string) err
 		event.Add("previous_unread_mentions", thread.UnreadMentions)
 		event.Add("previous_unread_replies", thread.UnreadReplies)
 		a.markPostDeliveryForBroadcast(r, event, thread.Post)
-		a.Publish(event)
+		if err := publish(event); err != nil {
+			return err
+		}
 	}
 	return nil
 }

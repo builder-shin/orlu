@@ -867,6 +867,8 @@ func (ss *SqlStore) Status() store.StatusStore {
 	return ss.stores.status
 }
 
+func (ss *SqlStore) Safety() store.SafetyStore { return &SqlSafetyStore{SqlStore: ss} }
+
 func (ss *SqlStore) AccountDeletion() store.AccountDeletionStore {
 	return &SqlAccountDeletionStore{SqlStore: ss}
 }

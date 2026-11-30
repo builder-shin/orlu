@@ -979,7 +979,7 @@ func (s *SqlPostStore) getPostWithCollapsedThreads(rctx request.CTX, id, userID 
 		Where(sq.Eq{"Posts.DeleteAt": 0}).
 		Where(sq.Eq{"Posts.Id": id})
 
-	if err := s.GetReplica().GetBuilder(&post, query); err != nil {
+	if err := s.DBXFromContext(rctx.Context()).GetBuilder(&post, query); err != nil {
 		if err == sql.ErrNoRows {
 			return nil, store.NewErrNotFound("Post", id)
 		}
@@ -1052,7 +1052,7 @@ func (s *SqlPostStore) getPostWithCollapsedThreads(rctx request.CTX, id, userID 
 		query = query.Limit(uint64(opts.PerPage + 1))
 	}
 
-	if err := s.GetReplica().SelectBuilder(&posts, query); err != nil {
+	if err := s.DBXFromContext(rctx.Context()).SelectBuilder(&posts, query); err != nil {
 		return nil, errors.Wrapf(err, "failed to find Posts for thread %s", id)
 	}
 
@@ -1709,7 +1709,7 @@ func (s *SqlPostStore) getPostsCollapsedThreads(rctx request.CTX, options model.
 		OrderBy("Posts.CreateAt DESC")
 	query = appendMembershipSystemPostsExcludeCondition(query, "Posts", options.ExcludeMembershipSystemPosts)
 
-	if err := s.GetReplica().SelectBuilder(&posts, query); err != nil {
+	if err := s.DBXFromContext(rctx.Context()).SelectBuilder(&posts, query); err != nil {
 		return nil, errors.Wrapf(err, "failed to find Posts with channelId=%s", options.ChannelId)
 	}
 
@@ -1727,13 +1727,13 @@ func (s *SqlPostStore) GetPosts(rctx request.CTX, options model.GetPostsOptions,
 
 	rpc := make(chan store.StoreResult[[]*model.Post], 1)
 	go func() {
-		posts, err := s.getRootPosts(options.ChannelId, offset, options.PerPage, options.SkipFetchThreads, options.IncludeDeleted, options.ExcludeMembershipSystemPosts)
+		posts, err := s.getRootPosts(rctx, options.ChannelId, offset, options.PerPage, options.SkipFetchThreads, options.IncludeDeleted, options.ExcludeMembershipSystemPosts)
 		rpc <- store.StoreResult[[]*model.Post]{Data: posts, NErr: err}
 		close(rpc)
 	}()
 	cpc := make(chan store.StoreResult[[]*model.Post], 1)
 	go func() {
-		posts, err := s.getParentsPosts(options.ChannelId, offset, options.PerPage, options.SkipFetchThreads, options.IncludeDeleted, options.ExcludeMembershipSystemPosts)
+		posts, err := s.getParentsPosts(rctx, options.ChannelId, offset, options.PerPage, options.SkipFetchThreads, options.IncludeDeleted, options.ExcludeMembershipSystemPosts)
 		cpc <- store.StoreResult[[]*model.Post]{Data: posts, NErr: err}
 		close(cpc)
 	}()
@@ -1792,7 +1792,7 @@ func (s *SqlPostStore) getPostsSinceCollapsedThreads(rctx request.CTX, options m
 		Limit(1000)
 	query = appendMembershipSystemPostsExcludeCondition(query, "Posts", options.ExcludeMembershipSystemPosts)
 
-	if err := s.GetReplica().SelectBuilder(&posts, query); err != nil {
+	if err := s.DBXFromContext(rctx.Context()).SelectBuilder(&posts, query); err != nil {
 		return nil, errors.Wrapf(err, "failed to find Posts with channelId=%s", options.ChannelId)
 	}
 	return s.prepareThreadedResponse(rctx, posts, options.CollapsedThreadsExtended, false, sanitizeOptions)
@@ -1839,7 +1839,7 @@ func (s *SqlPostStore) GetPostsSince(rctx request.CTX, options model.GetPostsSin
 	ORDER BY CreateAt ` + order
 
 	params = []any{options.Time, options.ChannelId}
-	err := s.GetReplica().Select(&posts, query, params...)
+	err := s.DBXFromContext(rctx.Context()).Select(&posts, query, params...)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to find Posts with channelId=%s", options.ChannelId)
 	}
@@ -2129,7 +2129,7 @@ func (s *SqlPostStore) getPostsAround(rctx request.CTX, before bool, options mod
 		Limit(uint64(options.PerPage)).
 		Offset(uint64(offset))
 
-	if err := s.GetReplica().SelectBuilder(&posts, query); err != nil {
+	if err := s.DBXFromContext(rctx.Context()).SelectBuilder(&posts, query); err != nil {
 		return nil, errors.Wrapf(err, "failed to find Posts with channelId=%s", options.ChannelId)
 	}
 
@@ -2163,7 +2163,7 @@ func (s *SqlPostStore) getPostsAround(rctx request.CTX, before bool, options mod
 
 		rootQuery = appendMembershipSystemPostsExcludeCondition(rootQuery, "p", options.ExcludeMembershipSystemPosts)
 
-		if err := s.GetReplica().SelectBuilder(&parents, rootQuery); err != nil {
+		if err := s.DBXFromContext(rctx.Context()).SelectBuilder(&parents, rootQuery); err != nil {
 			return nil, errors.Wrapf(err, "failed to find Posts with channelId=%s", options.ChannelId)
 		}
 	}
@@ -2316,7 +2316,7 @@ func (s *SqlPostStore) GetPostAfterTime(channelId string, time int64, collapsedT
 	return &post, nil
 }
 
-func (s *SqlPostStore) getRootPosts(channelId string, offset int, limit int, skipFetchThreads bool, includeDeleted bool, excludeMembershipSystemPosts bool) ([]*model.Post, error) {
+func (s *SqlPostStore) getRootPosts(rctx request.CTX, channelId string, offset int, limit int, skipFetchThreads bool, includeDeleted bool, excludeMembershipSystemPosts bool) ([]*model.Post, error) {
 	posts := []*model.Post{}
 	var fetchQuery string
 	postColumnsP := strings.Join(postSliceColumnsWithName("p"), ", ")
@@ -2334,14 +2334,14 @@ func (s *SqlPostStore) getRootPosts(channelId string, offset int, limit int, ski
 			fetchQuery = "SELECT " + postColumnsPosts + " FROM Posts WHERE Posts.ChannelId = ? AND Posts.DeleteAt = 0" + membershipExcludePosts + " ORDER BY Posts.CreateAt DESC LIMIT ? OFFSET ?"
 		}
 	}
-	err := s.GetReplica().Select(&posts, fetchQuery, channelId, limit, offset)
+	err := s.DBXFromContext(rctx.Context()).Select(&posts, fetchQuery, channelId, limit, offset)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to find Posts")
 	}
 	return posts, nil
 }
 
-func (s *SqlPostStore) getParentsPosts(channelId string, offset int, limit int, skipFetchThreads bool, includeDeleted bool, excludeMembershipSystemPosts bool) ([]*model.Post, error) {
+func (s *SqlPostStore) getParentsPosts(rctx request.CTX, channelId string, offset int, limit int, skipFetchThreads bool, includeDeleted bool, excludeMembershipSystemPosts bool) ([]*model.Post, error) {
 	posts := []*model.Post{}
 	replyCountQuery := ""
 	onStatement := "q1.RootId = q2.Id"
@@ -2363,7 +2363,7 @@ func (s *SqlPostStore) getParentsPosts(channelId string, offset int, limit int, 
 	postColumnsQ2 := strings.Join(postSliceColumnsWithName("q2"), ", ")
 	membershipExcludeQ2 := membershipSystemPostsExcludeSQLClause("q2.", excludeMembershipSystemPosts)
 
-	err := s.GetReplica().Select(&posts,
+	err := s.DBXFromContext(rctx.Context()).Select(&posts,
 		`SELECT `+postColumnsQ2+replyCountQuery+`
         FROM
             Posts q2

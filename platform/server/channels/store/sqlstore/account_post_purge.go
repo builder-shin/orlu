@@ -168,8 +168,23 @@ func purgeOwnedPostRows(ctx context.Context, tx *sqlx.Tx, owner string, batch *m
         OR EXISTS(SELECT FROM scheduledposts d WHERE d.rootid=p.id AND d.channelid=p.channelid AND d.userid<>$2))`, pq.Array(ids), owner); err != nil {
 		return err
 	}
+	return purgeSelectedPostRows(ctx, tx, ids, channels, roots, anchors, batch)
+}
+
+// The channel clock is advanced past both its activity timestamp and every
+// post timestamp a reader could have used for its strict "since" cursor.
+const purgePostUpdateAt = `COALESCE((SELECT c.lastpostat FROM channels c WHERE c.id=posts.channelid), GREATEST(updateat+1,` + deletionNow + `))`
+
+// Delete only the selected rows and their own derived data. The caller selects
+// which root IDs need a content-free anchor under the channel and post locks.
+func purgeSelectedPostRows(ctx context.Context, tx *sqlx.Tx, ids, channels, roots, anchors []string, batch *model.AccountPostPurgeBatch) error {
 	if anchors == nil {
 		anchors = []string{}
+	}
+	if _, err := tx.ExecContext(ctx, `UPDATE channels c SET lastpostat=GREATEST(c.lastpostat+1,`+deletionNow+`,
+		(SELECT max(p.updateat)+1 FROM posts p WHERE p.channelid=c.id))
+		WHERE c.id IN (SELECT id FROM channels WHERE id=ANY($1) ORDER BY id FOR NO KEY UPDATE)`, pq.Array(channels)); err != nil {
+		return err
 	}
 	// Keep all query arguments as non-NULL PostgreSQL arrays.
 	for _, table := range []string{"reactions", "postacknowledgements", "readreceipts", "postspriority", "persistentnotifications", "postreminders", "temporaryposts"} {
@@ -196,21 +211,18 @@ func purgeOwnedPostRows(ctx context.Context, tx *sqlx.Tx, owner string, batch *m
 	}
 	var anchorEvents, deleted []model.AccountPostPurgeEvent
 	if err := tx.SelectContext(ctx, &anchorEvents, `UPDATE posts SET rootid='',originalid='',userid='',message='',hashtags='',props='{}',fileids='[]',filenames='[]',remoteid=NULL,
-        hasreactions=false,ispinned=false,editat=0,type=$2,updateat=GREATEST(updateat+1,`+deletionNow+`) WHERE id=ANY($1)
+        hasreactions=false,ispinned=false,editat=0,type=$2,updateat=`+purgePostUpdateAt+` WHERE id=ANY($1)
         RETURNING id, channelid, rootid, createat, updateat, deleteat,'anchor' AS kind`, pq.Array(anchors), model.PostTypeAccountDeletedRoot); err != nil {
 		return err
 	}
 	if err := tx.SelectContext(ctx, &deleted, `WITH removed AS (DELETE FROM posts WHERE id=ANY($1) AND NOT(id=ANY($2)) RETURNING id,channelid,rootid,createat,updateat,originalid)
-        SELECT id,channelid,COALESCE(rootid,'') rootid,COALESCE(createat,0) createat,GREATEST(updateat+1,`+deletionNow+`) updateat,`+deletionNow+` deleteat,'delete' AS kind
+        SELECT id,channelid,COALESCE(rootid,'') rootid,COALESCE(createat,0) createat,COALESCE((SELECT c.lastpostat FROM channels c WHERE c.id=removed.channelid),GREATEST(updateat+1,`+deletionNow+`)) updateat,`+deletionNow+` deleteat,'delete' AS kind
         FROM removed WHERE COALESCE(originalid,'')=''`, pq.Array(ids), pq.Array(anchors)); err != nil {
 		return err
 	}
-	batch.Posts = append(anchorEvents, deleted...)
-	if err := refreshPurgeThreads(ctx, tx, roots); err != nil {
-		return err
-	}
-	_, err := tx.ExecContext(ctx, `UPDATE channels SET lastpostat=GREATEST(lastpostat+1,`+deletionNow+`) WHERE id=ANY($1)`, pq.Array(channels))
-	return err
+	batch.Posts = append(batch.Posts, anchorEvents...)
+	batch.Posts = append(batch.Posts, deleted...)
+	return refreshPurgeThreads(ctx, tx, roots)
 }
 
 func lockPurgePosts(ctx context.Context, tx *sqlx.Tx, channels, roots, ids []string) error {
@@ -235,7 +247,7 @@ func refreshPurgeThreads(ctx context.Context, tx *sqlx.Tx, roots []string) error
 	if err != nil {
 		return err
 	}
-	_, err = tx.ExecContext(ctx, `UPDATE posts SET updateat=GREATEST(updateat+1,`+deletionNow+`) WHERE id=ANY($1)`, pq.Array(roots))
+	_, err = tx.ExecContext(ctx, `UPDATE posts SET updateat=`+purgePostUpdateAt+` WHERE id=ANY($1)`, pq.Array(roots))
 	return err
 }
 

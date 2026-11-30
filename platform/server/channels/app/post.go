@@ -1169,6 +1169,14 @@ func (a *App) sessionMayUpdateMmBlocksActions(rctx request.CTX, oldPost *model.P
 }
 
 func (a *App) publishWebsocketEventForPost(rctx request.CTX, post *model.Post, message *model.WebSocketEvent) *model.AppError {
+	if appErr := a.prepareWebsocketEventForPost(rctx, post, message); appErr != nil {
+		return appErr
+	}
+	a.Publish(message)
+	return nil
+}
+
+func (a *App) prepareWebsocketEventForPost(rctx request.CTX, post *model.Post, message *model.WebSocketEvent) *model.AppError {
 	if post.Type == model.PostTypeBurnOnRead {
 		post.Message = ""
 		post.FileIds = []string{}
@@ -1221,8 +1229,6 @@ func (a *App) publishWebsocketEventForPost(rctx request.CTX, post *model.Post, m
 	}
 
 	a.setupBroadcastHookForAbacFiles(post, message)
-
-	a.Publish(message)
 	return nil
 }
 
@@ -1401,7 +1407,16 @@ func (a *App) PatchPost(rctx request.CTX, postID string, patch *model.PostPatch,
 	return updatedPost, isMemberForPreviews, nil
 }
 
+// Pair the channel's safety ETag with a body read from the same primary.
+func (a *App) safetyPostReadContext(rctx request.CTX) request.CTX {
+	if model.SafeDereference(a.Config().ServiceSettings.EnableBasicSafety) {
+		return rctx.With(RequestContextWithMaster)
+	}
+	return rctx
+}
+
 func (a *App) GetPostsPage(rctx request.CTX, options model.GetPostsOptions) (*model.PostList, *model.AppError) {
+	rctx = a.safetyPostReadContext(rctx)
 	if appErr := a.populateGetPostsOptionsMembershipFilter(rctx, &options); appErr != nil {
 		return nil, appErr
 	}
@@ -1558,6 +1573,15 @@ func (a *App) GetPostsEtag(rctx request.CTX, channel *model.Channel, collapsedTh
 		}
 	}
 	base := a.Srv().Store().Post().GetEtag(channel.Id, true, collapsedThreads, includeTranslations)
+	if model.SafeDereference(a.Config().ServiceSettings.EnableBasicSafety) {
+		// Hide advances the primary channel clock even for a removed reply or a
+		// timestamp ahead of wall time. Publication can be retried after commit.
+		current, err := a.Srv().Store().Channel().GetForConversationPolicy(rctx, channel.Id)
+		if err != nil {
+			return model.NewId()
+		}
+		base = fmt.Sprintf("%s.safety.%d", base, current.LastPostAt)
+	}
 	base = a.AppendABACEtag(rctx, base, channel.Id)
 	return fmt.Sprintf("%v.%t", base, channel.DisableJoinLeaveMessages)
 }
@@ -1567,7 +1591,16 @@ func (a *App) GetPostsSince(rctx request.CTX, options model.GetPostsSinceOptions
 		return nil, appErr
 	}
 
-	postList, err := a.Srv().Store().Post().GetPostsSince(rctx, options, true, a.Config().GetSanitizeOptions())
+	allowFromCache := true
+	if model.SafeDereference(a.Config().ServiceSettings.EnableBasicSafety) {
+		current, err := a.Srv().Store().Channel().GetForConversationPolicy(rctx, options.ChannelId)
+		if err != nil {
+			return nil, model.NewAppError("GetPostsSince", "app.post.get_posts_since.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+		}
+		allowFromCache = current.LastPostAt <= options.Time
+		rctx = rctx.With(RequestContextWithMaster)
+	}
+	postList, err := a.Srv().Store().Post().GetPostsSince(rctx, options, allowFromCache, a.Config().GetSanitizeOptions())
 	if err != nil {
 		return nil, model.NewAppError("GetPostsSince", "app.post.get_posts_since.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
@@ -1850,6 +1883,7 @@ func (a *App) GetPermalinkPost(rctx request.CTX, postID string, userID string) (
 }
 
 func (a *App) GetPostsBeforePost(rctx request.CTX, options model.GetPostsOptions) (*model.PostList, *model.AppError) {
+	rctx = a.safetyPostReadContext(rctx)
 	if appErr := a.populateGetPostsOptionsMembershipFilter(rctx, &options); appErr != nil {
 		return nil, appErr
 	}
@@ -1889,6 +1923,7 @@ func (a *App) GetPostsBeforePost(rctx request.CTX, options model.GetPostsOptions
 }
 
 func (a *App) GetPostsAfterPost(rctx request.CTX, options model.GetPostsOptions) (*model.PostList, *model.AppError) {
+	rctx = a.safetyPostReadContext(rctx)
 	if appErr := a.populateGetPostsOptionsMembershipFilter(rctx, &options); appErr != nil {
 		return nil, appErr
 	}
@@ -2103,6 +2138,7 @@ func (a *App) AddCursorIdsForPostList(originalList *model.PostList, userID strin
 }
 
 func (a *App) GetPostsForChannelAroundLastUnread(rctx request.CTX, channelID, userID string, limitBefore, limitAfter int, skipFetchThreads bool, collapsedThreads, collapsedThreadsExtended bool) (*model.PostList, *model.AppError) {
+	rctx = a.safetyPostReadContext(rctx)
 	var lastViewedAt int64
 	var err *model.AppError
 	if lastViewedAt, err = a.Srv().getChannelMemberLastViewedAt(rctx, channelID, userID); err != nil {

@@ -645,6 +645,7 @@ func (s *Server) runJobs() {
 	})
 	s.Go(func() {
 		runJobsCleanupJob(s)
+		runSafetyReportCleanup(s)
 	})
 	s.Go(func() {
 		runTokenCleanupJob(s)

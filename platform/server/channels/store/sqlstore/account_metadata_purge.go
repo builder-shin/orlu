@@ -89,6 +89,11 @@ func readMetadataBatch(ctx context.Context, tx *sqlx.Tx, job string, ns model.Ac
 		if json.Unmarshal([]byte(pending), batch) != nil || !model.IsValidId(batch.Token) || !model.IsValidId(batch.UserID) {
 			return nil, store.ErrAccountDeletionConflict
 		}
+		if batch.SafetyReportID != "" {
+			if err := loadSafetyHideCheckpoint(ctx, tx, batch); err != nil {
+				return nil, err
+			}
+		}
 	}
 	return batch, nil
 }
@@ -149,6 +154,11 @@ func (s *SqlAccountDeletionStore) PurgeMetadataBatch(r request.CTX, l model.Acco
 			return nil, store.ErrAccountDeletionConflict
 		}
 		if ack != "" && ack == pending.Token && !pending.Final {
+			if pending.SafetyHide != nil {
+				if err := finishSafetyHide(ctx, tx, pending.SafetyReportID, pending.SafetyHideToken); err != nil {
+					return nil, err
+				}
+			}
 			if _, err = tx.ExecContext(ctx, "UPDATE jobs SET data=data-'metadata_batch' WHERE id=$1", l.JobID); err != nil {
 				return nil, err
 			}
@@ -232,6 +242,7 @@ func (s *SqlAccountDeletionStore) FinalizeDeletion(r request.CTX, l model.Accoun
           AND (data->>'metadata_batch')::jsonb @> jsonb_build_object('Final',true,'Token',$2::text,'UserID',$3::text)
           AND data->>'lease_owner'=$4 AND data->>'lease_generation'=$5::bigint::text
           AND (data->>'lease_until')::bigint>`+deletionNow+` AND `+deletionBotDMChecked+` AND `+supportedDeletionRemote+` AND `+supportedFileSearchSQL+`
+          AND NOT EXISTS(SELECT FROM safetyreports WHERE reporterid=$3 OR targetid=$3 OR reviewerid=$3)
           AND NOT EXISTS(SELECT FROM outgoingwebhooks WHERE creatorid=$3) AND NOT EXISTS(SELECT FROM users WHERE id=$3) AND NOT EXISTS(SELECT FROM accountdeletionfileitems WHERE jobid=$1)`, l.JobID, ack, owner, l.Owner, l.Generation, ns.StorageID, ns.Prefix))
 	})
 }
@@ -335,6 +346,14 @@ func (s *SqlAccountDeletionStore) cleanMetadata(ctx context.Context, tx *sqlx.Tx
 	if err := purgeFileMetadata(ctx, tx, owner, job); err != nil {
 		return err
 	}
+	// Completed file inventory is reconciled above before replaying retirement:
+	// a frozen target may already own the verified deletion of these exact keys.
+	if err := nextSafetyHideCheckpoint(ctx, tx, owner, batch); err != nil || batch.Token != "" {
+		return err
+	}
+	if err := purgeSafetyReports(ctx, tx, owner); err != nil {
+		return err
+	}
 	if err := purgeGitHubMetadata(ctx, tx, owner, user.Username); err != nil {
 		return err
 	}
@@ -344,6 +363,7 @@ func (s *SqlAccountDeletionStore) cleanMetadata(ctx context.Context, tx *sqlx.Tx
         OR EXISTS(SELECT FROM uploadsessions WHERE userid=$1) OR EXISTS(SELECT FROM channelmembers WHERE userid=$1)
         OR EXISTS(SELECT FROM jobs WHERE type='export_users_to_csv' AND data->>'requesting_user_id'=$1)
         OR EXISTS(SELECT FROM teams WHERE email<>'' AND lower(email)=lower($2))
+        OR EXISTS(SELECT FROM safetyreports WHERE reporterid=$1 OR targetid=$1 OR reviewerid=$1)
         OR EXISTS(SELECT FROM compliances WHERE userid=$1)
         OR EXISTS(SELECT FROM oauthapps WHERE creatorid=$1) OR EXISTS(SELECT FROM outgoingoauthconnections WHERE creatorid=$1)
         OR EXISTS(SELECT FROM posts WHERE `+accountPostAttribution+`)`, owner, user.Email); err != nil {

@@ -113,6 +113,10 @@ func TestDeletionMetadataFinalizeReplay(t *testing.T) {
 	a, err := ss.User().Save(r, &model.User{Email: model.NewId() + "@example.com", Username: model.NewId()})
 	require.NoError(t, err)
 	db := ss.GetMaster().DB()
+	ownedReport, otherReport := model.NewId(), model.NewId()
+	_, err = db.Exec("INSERT INTO safetyreports(id,reporterid,targetid,reviewerid,postid,reportedupdateat,reason,comment,result,createat) VALUES($1,$2,'','','',0,'other','delete own','',1),($3,$4,$2,$2,$5,42,'rights','independent words','delete result',1)", ownedReport, a.Id, otherReport, model.NewId(), model.NewId())
+	require.NoError(t, err)
+
 	_, err = db.Exec("UPDATE users SET deleteat=1 WHERE id=$1", a.Id)
 	require.NoError(t, err)
 	id, hash := model.NewId(), deletionReceiptHash()
@@ -133,6 +137,29 @@ func TestDeletionMetadataFinalizeReplay(t *testing.T) {
 	require.Error(t, err, "membership evidence may already be gone from an old job without a bot DM proof")
 	_, err = db.Exec("UPDATE jobs SET data=data||jsonb_build_object('bot_dm_checked','true') WHERE id=$1", id)
 	require.NoError(t, err)
+	// The request stopped after the hide transaction, before any notification.
+	// The reporter's existing deletion job must replay it before erasing the report.
+	workToken := model.NewId()
+	_, err = db.Exec(`UPDATE safetyreports SET pendingaction='hide_post',pendingresult='private operator words',pendinghide=jsonb_build_object('Batch',jsonb_build_object('Token',$2::text)) WHERE id=$1`, ownedReport, workToken)
+	require.NoError(t, err)
+	work, err := d.PurgeMetadataBatch(r, l.Lease, ns, "")
+	require.NoError(t, err)
+	require.False(t, work.Final)
+	require.Equal(t, ownedReport, work.SafetyReportID)
+	require.Equal(t, workToken, work.SafetyHide.Batch.Token)
+	var checkpoint string
+	require.NoError(t, db.Get(&checkpoint, "SELECT data->>'metadata_batch' FROM jobs WHERE id=$1", id))
+	require.NotContains(t, checkpoint, "private operator words")
+	require.NotContains(t, checkpoint, "delete own")
+	replayed, err := d.PurgeMetadataBatch(r, l.Lease, ns, model.NewId())
+	require.NoError(t, err)
+	require.Equal(t, work, replayed)
+	require.Error(t, d.FinalizeDeletion(r, l.Lease, work.Token))
+	_, err = d.PurgeMetadataBatch(r, l.Lease, ns, work.Token)
+	require.NoError(t, err)
+	var hidden bool
+	require.NoError(t, db.Get(&hidden, "SELECT closedat>0 AND outcome='content_hidden' AND result='private operator words' AND pendinghide IS NULL FROM safetyreports WHERE id=$1", ownedReport))
+	require.True(t, hidden)
 	// An error at COMMIT must roll back the User deletion, inventory
 	// removal, and notification checkpoint together.
 	_, err = db.Exec(`CREATE FUNCTION fail_metadata_commit() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN RAISE EXCEPTION 'fixture deferred failure'; END$$`)
@@ -160,6 +187,9 @@ func TestDeletionMetadataFinalizeReplay(t *testing.T) {
 		}
 	}
 	require.True(t, batch.Final)
+	var safe bool
+	require.NoError(t, db.Get(&safe, "SELECT NOT EXISTS(SELECT FROM safetyreports WHERE id=$1) AND EXISTS(SELECT FROM safetyreports WHERE id=$2 AND targetid='' AND postid='' AND reviewerid='' AND result='' AND reportedupdateat=0 AND comment='independent words')", ownedReport, otherReport))
+	require.True(t, safe)
 	require.NotEmpty(t, batch.Token)
 	var n int
 	require.NoError(t, db.Get(&n, "SELECT count(*) FROM users WHERE id=$1", a.Id))
@@ -192,6 +222,11 @@ func TestDeletionMetadataFinalizeReplay(t *testing.T) {
 	require.NoError(t, err)
 	require.Error(t, d.FinalizeDeletion(r, next.Lease, batch.Token), "a different namespace cannot finalize")
 	_, err = db.Exec("UPDATE jobs SET data=data||jsonb_build_object('accepted_prefix',$2::text) WHERE id=$1", id, ns.Prefix)
+	require.NoError(t, err)
+	_, err = db.Exec("UPDATE safetyreports SET reviewerid=$2 WHERE id=$1", otherReport, a.Id)
+	require.NoError(t, err)
+	require.Error(t, d.FinalizeDeletion(r, next.Lease, batch.Token), "a remaining report identity cannot be acknowledged")
+	_, err = db.Exec("UPDATE safetyreports SET reviewerid='' WHERE id=$1", otherReport)
 	require.NoError(t, err)
 	require.NoError(t, d.FinalizeDeletion(r, next.Lease, batch.Token))
 	status, err = d.LookupReceipt(r, hash)

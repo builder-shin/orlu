@@ -52,9 +52,13 @@ const PostTypeAccountDeletedRoot = "account_deleted_root"
 // AccountMetadataPurgeBatch carries only private routing information required
 // to replay committed invalidations until their matching token is acknowledged.
 type AccountMetadataPurgeBatch struct {
-	Token     string
-	UserID    string
-	Channels  []string
-	Final     bool
-	ChangedAt int64
+	SafetyReportID  string `json:",omitempty"`
+	SafetyHideToken string `json:",omitempty"`
+	// Rehydrate effects from the report. File paths and text never enter the job.
+	SafetyHide *SafetyHideWork `json:"-"`
+	Token      string
+	UserID     string
+	Channels   []string
+	Final      bool
+	ChangedAt  int64
 }

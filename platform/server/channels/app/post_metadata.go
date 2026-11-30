@@ -1031,6 +1031,9 @@ func (a *App) getLinkMetadataForPermalink(rctx request.CTX, requestURL string) (
 		return nil, appErr
 	}
 
+	if referencedPost.Type == model.PostTypeAccountDeletedRoot {
+		return nil, model.NewAppError("getLinkMetadataForPermalink", "app.post.get.app_error", nil, "", http.StatusNotFound)
+	}
 	if referencedPost.Type == model.PostTypeBurnOnRead {
 		return nil, model.NewAppError("getLinkMetadataForPermalink", "api.post.get_link_metadata_for_permalink.burn_on_read.app_error", nil, "", http.StatusForbidden)
 	}

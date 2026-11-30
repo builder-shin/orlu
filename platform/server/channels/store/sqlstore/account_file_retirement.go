@@ -252,6 +252,12 @@ func sameFileRemovalSnapshot(a, b *model.FileInfo) bool {
 // RetireFiles commits metadata removal and the exact durable remote work together.
 // Uncached primary snapshots include soft-deleted attachments and all three slots.
 func (fs SqlFileInfoStore) RetireFiles(r request.CTX, scope model.AccountFileRemoval, observed []*model.FileInfo) (*model.AccountFileRetirement, error) {
+	return fs.retireFiles(r, scope, observed, nil)
+}
+
+// A report hide owns the same retirement transaction, including its owner
+// locks. This lets it erase the message and journal the exact files together.
+func (fs SqlFileInfoStore) retireFiles(r request.CTX, scope model.AccountFileRemoval, observed []*model.FileInfo, hide *safetyPostHide) (*model.AccountFileRetirement, error) {
 	if err := fs.CheckFileSearchPublication(r, false); err != nil {
 		return nil, err
 	}
@@ -297,8 +303,12 @@ func (fs SqlFileInfoStore) RetireFiles(r request.CTX, scope model.AccountFileRem
 	keys = slices.Compact(keys)
 	work := &model.AccountFileRetirement{}
 	err := fs.withWriteOwners(r, nil, func(ctx context.Context, tx *sqlx.Tx) error {
-		if err := bindFileNamespace(ctx, tx, scope.AccountFileNamespace); err != nil {
-			return err
+		if hide == nil || scope.StorageID != "" {
+			if err := bindFileNamespace(ctx, tx, scope.AccountFileNamespace); err != nil {
+				return err
+			}
+		} else if len(observed) != 0 {
+			return store.ErrFileWriteFenced
 		}
 		var err error
 		owners, err = fileOwnersForKeys(ctx, tx, keys)
@@ -307,6 +317,13 @@ func (fs SqlFileInfoStore) RetireFiles(r request.CTX, scope model.AccountFileRem
 		}
 		if scope.UserID != "" {
 			owners = append(owners, scope.UserID)
+		}
+		if hide != nil {
+			if err = hide.collect(ctx, tx, ids); err != nil {
+				return err
+			}
+			owners = append(owners, hide.owners...)
+			channels = append(channels, hide.channels...)
 		}
 		slices.Sort(owners)
 		owners = slices.Compact(owners)
@@ -320,15 +337,23 @@ func (fs SqlFileInfoStore) RetireFiles(r request.CTX, scope model.AccountFileRem
 		if err := rejectBoundWriteOwners(ctx, tx, owners); err != nil {
 			return err
 		}
-		if err := lockConversationWrites(ctx, tx, channels); err != nil {
-			return err
-		}
-		if scope.PostID != "" {
-			if err := lockAttachmentPost(ctx, tx, scope.PostID); err != nil {
+		if hide != nil {
+			// A moderator can remove an item in an archived conversation without
+			// reopening it. Take its ordinary locks and all affected post roots.
+			if err := lockPurgePosts(ctx, tx, channels, hide.roots, hide.ids); err != nil {
 				return err
 			}
-			if _, err := tx.ExecContext(ctx, "SELECT id FROM posts WHERE id=$1 FOR UPDATE", scope.PostID); err != nil {
+		} else {
+			if err := lockConversationWrites(ctx, tx, channels); err != nil {
 				return err
+			}
+			if scope.PostID != "" {
+				if err := lockAttachmentPost(ctx, tx, scope.PostID); err != nil {
+					return err
+				}
+				if _, err := tx.ExecContext(ctx, "SELECT id FROM posts WHERE id=$1 FOR UPDATE", scope.PostID); err != nil {
+					return err
+				}
 			}
 		}
 		if err := guardFilePublications(ctx, tx, keys); err != nil {
@@ -446,7 +471,13 @@ func (fs SqlFileInfoStore) RetireFiles(r request.CTX, scope model.AccountFileRem
 		if err = tx.SelectContext(ctx, &work.Keys, "SELECT objectkey FROM accountlegacyuploadpaths WHERE "+sameScope+" ORDER BY objectkey", scopeID, scope.StorageID, scope.UserID != ""); err != nil {
 			return err
 		}
-		return tx.SelectContext(ctx, &work.Files, "SELECT DISTINCT f->>'id' AS id,COALESCE(f->>'post','') AS postid FROM accountlegacyuploadpaths CROSS JOIN LATERAL jsonb_array_elements(detachedrefs) f WHERE "+sameScope+" AND f->>'slot' IN('original','preview','thumbnail')", scopeID, scope.StorageID, scope.UserID != "")
+		if err := tx.SelectContext(ctx, &work.Files, "SELECT DISTINCT f->>'id' AS id,COALESCE(f->>'post','') AS postid FROM accountlegacyuploadpaths CROSS JOIN LATERAL jsonb_array_elements(detachedrefs) f WHERE "+sameScope+" AND f->>'slot' IN('original','preview','thumbnail')", scopeID, scope.StorageID, scope.UserID != ""); err != nil {
+			return err
+		}
+		if hide != nil {
+			return hide.apply(ctx, tx, ids, work)
+		}
+		return nil
 
 	})
 	return work, err

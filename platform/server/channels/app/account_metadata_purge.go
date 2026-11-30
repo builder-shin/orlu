@@ -47,6 +47,11 @@ func (a *App) purgeAccountMetadata(r request.CTX, lease model.AccountDeletionLea
 	if err != nil || batch.Token == "" {
 		return false, err
 	}
+	if batch.SafetyHide != nil {
+		if err := a.publishSafetyHideEffects(r, batch.SafetyHide); err != nil {
+			return false, err
+		}
+	}
 	for _, id := range batch.Channels {
 		ch, err := st.Channel().GetForConversationPolicy(r, id)
 		if store.IsErrNotFound(err) {

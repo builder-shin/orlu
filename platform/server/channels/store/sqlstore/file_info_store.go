@@ -1133,7 +1133,8 @@ func (fs SqlFileInfoStore) CommitLegacyPostFiles(r request.CTX, post *model.Post
 			}
 		}
 		var original, ids model.StringArray
-		err = tx.QueryRowContext(ctx, "SELECT filenames,fileids FROM posts WHERE id=$1 AND channelid=$2 AND userid=$3 AND COALESCE(rootid,'')=$4 AND COALESCE(originalid,'')='' AND deleteat=0 AND createat=$5 FOR UPDATE", post.Id, post.ChannelId, post.UserId, post.RootId, post.CreateAt).Scan(&original, &ids)
+		var previousUpdate int64
+		err = tx.QueryRowContext(ctx, "SELECT filenames,fileids,updateat FROM posts WHERE id=$1 AND channelid=$2 AND userid=$3 AND COALESCE(rootid,'')=$4 AND COALESCE(originalid,'')='' AND deleteat=0 AND createat=$5 FOR UPDATE", post.Id, post.ChannelId, post.UserId, post.RootId, post.CreateAt).Scan(&original, &ids, &previousUpdate)
 		if err != nil {
 			return err
 		}
@@ -1216,9 +1217,20 @@ func (fs SqlFileInfoStore) CommitLegacyPostFiles(r request.CTX, post *model.Post
 			return err
 		}
 		if post.RootId != "" {
-			_, err = tx.ExecContext(ctx, "UPDATE posts SET updateat=GREATEST(updateat,$2) WHERE id=$1", post.RootId, updatedAt)
+			if _, err = tx.ExecContext(ctx, "UPDATE posts SET updateat=GREATEST(updateat,$2) WHERE id=$1", post.RootId, updatedAt); err != nil {
+				return err
+			}
 		}
-		return err
+		// Normalizing the same verified file relation changes the sync clock,
+		// but is not an edit of the reported content. Preserve the intake version.
+		if _, err = tx.ExecContext(ctx, `UPDATE safetyreports SET normalizedupdateat=$4
+			WHERE id IN (SELECT id FROM safetyreports WHERE postid=$1 AND targetid=$2
+			AND COALESCE(NULLIF(normalizedupdateat,0),reportedupdateat)=$3 ORDER BY id FOR UPDATE)`,
+			post.Id, post.UserId, previousUpdate, updatedAt); err != nil {
+			return err
+		}
+
+		return nil
 	})
 	if err != nil {
 		return nil, err

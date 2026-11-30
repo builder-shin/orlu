@@ -467,6 +467,7 @@ type ServiceSettings struct {
 	ExperimentalGroupUnreadChannels                   *string `access:"experimental_features"`
 	EnableAPITeamDeletion                             *bool
 	EnableAPITriggerAdminNotifications                *bool
+	EnableBasicSafety                                 *bool
 	EnableSelfServiceAccountDeletion                  *bool
 	EnableAPIUserDeletion                             *bool
 	EnableAPIPostDeletion                             *bool
@@ -908,6 +909,9 @@ func (s *ServiceSettings) SetDefaults(isUpdate bool) {
 		s.EnableAPITriggerAdminNotifications = new(false)
 	}
 
+	if s.EnableBasicSafety == nil {
+		s.EnableBasicSafety = new(false)
+	}
 	if s.EnableSelfServiceAccountDeletion == nil {
 		s.EnableSelfServiceAccountDeletion = new(false)
 	}

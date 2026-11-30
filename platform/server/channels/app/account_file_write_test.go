@@ -10,6 +10,7 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"net"
 	"os"
 	"path"
 	"strings"
@@ -56,10 +57,17 @@ func setupManagedUploadWithPrefix(t *testing.T, prefix string, decorate func(sto
 }
 func setupManagedUploadFixture(t *testing.T, prefix string, decorate func(store.Store) store.Store, wrap func(purgeFileBackend) filestore.FileBackend) (*TestHelper, *managedUploadTestStorage) {
 	t.Helper()
-	if os.Getenv("ORLU_TASK1B_MINIO") != "1" {
-		t.Skip("requires disposable localhost MinIO")
+	endpoint := os.Getenv("ORLU_UGC_TEST_MINIO")
+	if endpoint == "" {
+		if os.Getenv("ORLU_TASK1B_MINIO") != "1" {
+			t.Skip("requires disposable localhost MinIO")
+		}
+		endpoint = "127.0.0.1:55900"
 	}
-	cfg := filestore.FileBackendSettings{AmazonS3AccessKeyId: os.Getenv("MINIO_ROOT_USER"), AmazonS3SecretAccessKey: os.Getenv("MINIO_ROOT_PASSWORD"), AmazonS3Endpoint: "127.0.0.1:55900", AmazonS3Bucket: "app-" + model.NewId(), AmazonS3PathPrefix: prefix, AmazonS3RequestTimeoutMilliseconds: 5000, AmazonS3Region: "us-east-1"}
+	host, _, err := net.SplitHostPort(endpoint)
+	require.NoError(t, err)
+	require.Equal(t, "127.0.0.1", host)
+	cfg := filestore.FileBackendSettings{AmazonS3AccessKeyId: os.Getenv("MINIO_ROOT_USER"), AmazonS3SecretAccessKey: os.Getenv("MINIO_ROOT_PASSWORD"), AmazonS3Endpoint: endpoint, AmazonS3Bucket: "app-" + model.NewId(), AmazonS3PathPrefix: prefix, AmazonS3RequestTimeoutMilliseconds: 5000, AmazonS3Region: "us-east-1"}
 	backend, err := filestore.NewS3FileBackendWithoutBifrost(cfg)
 	require.NoError(t, err)
 	require.NoError(t, backend.MakeBucket())

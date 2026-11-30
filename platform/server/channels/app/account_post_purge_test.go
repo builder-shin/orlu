@@ -529,6 +529,15 @@ func TestAccountPostPurgeRejectsStalePermalink(t *testing.T) {
 	cacheLinkMetadata(th.Context, url, ts, nil, nil, &model.Permalink{PreviewPost: model.NewPreviewPost(post, th.BasicTeam, th.BasicChannel)})
 	_, _, preview, _ := th.App.getLinkMetadata(th.Context, url, ts, false, "")
 	require.Nil(t, preview)
+
+	anchor, err := th.App.Srv().Store().Post().Save(th.Context, &model.Post{ChannelId: th.BasicChannel.Id, UserId: th.BasicUser.Id, Message: "pre-hide source"})
+	require.NoError(t, err)
+	url = th.App.GetSiteURL() + "/" + th.BasicTeam.Name + "/pl/" + anchor.Id
+	_, err = th.SQLStore.GetMaster().Exec("UPDATE posts SET userid='',message='',type=$2 WHERE id=$1", anchor.Id, model.PostTypeAccountDeletedRoot)
+	require.NoError(t, err)
+	cacheLinkMetadata(th.Context, url, ts, nil, nil, &model.Permalink{PreviewPost: model.NewPreviewPost(anchor, th.BasicTeam, th.BasicChannel)})
+	_, _, preview, _ = th.App.getLinkMetadata(th.Context, url, ts, false, "")
+	require.Nil(t, preview)
 }
 
 func TestPurgeThreadPublicationUsesPrimary(t *testing.T) {
@@ -577,11 +586,31 @@ func TestPurgeThreadPublicationUsesPrimary(t *testing.T) {
 	routed.UpdateLicense(&model.License{})
 	defer routed.UpdateLicense(nil)
 	require.NotSame(t, routed.GetMaster(), routed.GetReplica())
+	t.Run("safety page and since select the authoritative source", func(t *testing.T) {
+		for _, enabled := range []bool{false, true} {
+			th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableBasicSafety = enabled })
+			for _, crt := range []bool{false, true} {
+				page, ae := th.App.GetPostsPage(th.Context, model.GetPostsOptions{ChannelId: ch.Id, UserId: b.Id, PerPage: 30, CollapsedThreads: crt})
+				require.Nil(t, ae)
+				diff, ae := th.App.GetPostsSince(th.Context, model.GetPostsSinceOptions{ChannelId: ch.Id, UserId: b.Id, Time: 1, CollapsedThreads: crt})
+				require.Nil(t, ae)
+				for _, result := range []*model.PostList{page, diff} {
+					require.Contains(t, result.Posts, root.Id)
+					if enabled {
+						require.Equal(t, model.PostTypeAccountDeletedRoot, result.Posts[root.Id].Type)
+						require.Empty(t, result.Posts[root.Id].Message)
+					} else {
+						require.Equal(t, "replica marker", result.Posts[root.Id].Message)
+					}
+				}
+			}
+		}
+	})
 	shadow, err := routed.Thread().GetThreadForUser(th.Context, &model.ThreadMembership{PostId: root.Id, UserId: b.Id, Following: true}, false, false)
 	require.NoError(t, err)
 	require.Equal(t, "replica marker", shadow.Post.Message)
 	require.Empty(t, shadow.Participants)
-	require.NoError(t, th.App.publishAccountPurgeThread(th.Context.With(RequestContextWithMaster), root.Id, ch.Id))
+	require.NoError(t, th.App.publishAccountPurgeThread(th.Context.With(RequestContextWithMaster), root.Id, ch.Id, th.App.publishPostPurgeEvent))
 	select {
 	case e := <-events:
 		var thread model.ThreadResponse
@@ -764,7 +793,7 @@ func checkPurgeThreadRecipient(t *testing.T, th *TestHelper, ch *model.Channel, 
 		require.NoError(t, err)
 		require.Equal(t, allowed, slices.ContainsFunc(members, func(m *model.ThreadMembership) bool { return m.UserId == follower.Id }), "purge recipients must match the ordinary read decision")
 
-		require.NoError(t, th.App.publishAccountPurgeThread(th.Context, root.Id, ch.Id))
+		require.NoError(t, th.App.publishAccountPurgeThread(th.Context, root.Id, ch.Id, th.App.publishPostPurgeEvent))
 		end := model.NewWebSocketEvent(model.WebsocketEventThreadUpdated, ch.TeamId, "", follower.Id, nil, "")
 		end.Add("test_end", true)
 		th.App.Publish(end)

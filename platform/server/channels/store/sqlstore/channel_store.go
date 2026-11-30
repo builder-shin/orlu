@@ -1086,7 +1086,7 @@ func (s SqlChannelStore) GetForConversationPolicy(rctx request.CTX, id string) (
 	db := s.GetMaster()
 	ctx, cancel := context.WithTimeout(rctx.Context(), db.queryTimeout)
 	defer cancel()
-	err := db.DB().GetContext(ctx, &ch, "SELECT id,type,teamid,props FROM channels WHERE id=$1", id)
+	err := db.DB().GetContext(ctx, &ch, "SELECT id,type,teamid,props,lastpostat FROM channels WHERE id=$1", id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, store.NewErrNotFound("Channel", id)
 	}

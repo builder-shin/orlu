@@ -1195,6 +1195,26 @@ func (_m *Store) Role() store.RoleStore {
 	return r0
 }
 
+// Safety provides a mock function with no fields
+func (_m *Store) Safety() store.SafetyStore {
+	ret := _m.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for Safety")
+	}
+
+	var r0 store.SafetyStore
+	if rf, ok := ret.Get(0).(func() store.SafetyStore); ok {
+		r0 = rf()
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(store.SafetyStore)
+		}
+	}
+
+	return r0
+}
+
 // ScheduledPost provides a mock function with no fields
 func (_m *Store) ScheduledPost() store.ScheduledPostStore {
 	ret := _m.Called()

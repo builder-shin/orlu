@@ -399,6 +399,7 @@ func Init(srv *app.Server) (*API, error) {
 	api.InitAuditLogging()
 	api.InitAccessControlPolicy()
 	api.InitContentFlagging()
+	api.InitSafetyReports()
 	api.InitDeliveryTracking()
 	api.InitHealthDashboard()
 	api.InitProperties()

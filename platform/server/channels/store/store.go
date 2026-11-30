@@ -45,6 +45,7 @@ type Store interface {
 	Token() TokenStore
 	Emoji() EmojiStore
 	Status() StatusStore
+	Safety() SafetyStore
 	AccountDeletion() AccountDeletionStore
 	AccountFileWrite() AccountFileWriteStore
 	FileInfo() FileInfoStore
@@ -114,6 +115,19 @@ type ThreadMoveGuard interface {
 	Bind(rctx request.CTX) request.CTX
 	Check() error
 	Close()
+}
+
+type SafetyStore interface {
+	HideReportPost(rctx request.CTX, reviewerID string, id string, publicResult string, ns model.AccountFileNamespace, files []*model.FileInfo) (*model.SafetyHideWork, error)
+
+	BeginReportAction(rctx request.CTX, reviewerID string, id string, action string) (*model.SafetyReportRecord, error)
+	GetReportSource(rctx request.CTX, reviewerID string, id string) (*model.SafetyReportSource, error)
+	GetReportFile(rctx request.CTX, reviewerID string, id string, fileID string) (*model.FileInfo, error)
+	SaveReport(rctx request.CTX, reporterID string, input model.SafetyReportInput) (*model.SafetyReport, error)
+	ListReports(rctx request.CTX, viewerID string, review bool, page int, perPage int) ([]*model.SafetyReportRecord, error)
+	GetReport(rctx request.CTX, viewerID string, id string) (*model.SafetyReportRecord, error)
+	ReviewReport(rctx request.CTX, reviewerID string, id string, action string, publicResult string) (*model.SafetyReportRecord, error)
+	CleanupReports(rctx request.CTX, limit int) (int64, error)
 }
 
 type AccountDeletionStore interface {

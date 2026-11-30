@@ -62,6 +62,7 @@ type RetryLayer struct {
 	RemoteClusterStore              store.RemoteClusterStore
 	RetentionPolicyStore            store.RetentionPolicyStore
 	RoleStore                       store.RoleStore
+	SafetyStore                     store.SafetyStore
 	ScheduledPostStore              store.ScheduledPostStore
 	SchemeStore                     store.SchemeStore
 	SessionStore                    store.SessionStore
@@ -252,6 +253,10 @@ func (s *RetryLayer) RetentionPolicy() store.RetentionPolicyStore {
 
 func (s *RetryLayer) Role() store.RoleStore {
 	return s.RoleStore
+}
+
+func (s *RetryLayer) Safety() store.SafetyStore {
+	return s.SafetyStore
 }
 
 func (s *RetryLayer) ScheduledPost() store.ScheduledPostStore {
@@ -538,6 +543,11 @@ type RetryLayerRetentionPolicyStore struct {
 
 type RetryLayerRoleStore struct {
 	store.RoleStore
+	Root *RetryLayer
+}
+
+type RetryLayerSafetyStore struct {
+	store.SafetyStore
 	Root *RetryLayer
 }
 
@@ -14253,6 +14263,195 @@ func (s *RetryLayerRoleStore) SavePreservingUnknownPermissions(role *model.Role)
 
 }
 
+func (s *RetryLayerSafetyStore) BeginReportAction(rctx request.CTX, reviewerID string, id string, action string) (*model.SafetyReportRecord, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.BeginReportAction(rctx, reviewerID, id, action)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSafetyStore) CleanupReports(rctx request.CTX, limit int) (int64, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.CleanupReports(rctx, limit)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSafetyStore) GetReport(rctx request.CTX, viewerID string, id string) (*model.SafetyReportRecord, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.GetReport(rctx, viewerID, id)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSafetyStore) GetReportFile(rctx request.CTX, reviewerID string, id string, fileID string) (*model.FileInfo, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.GetReportFile(rctx, reviewerID, id, fileID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSafetyStore) GetReportSource(rctx request.CTX, reviewerID string, id string) (*model.SafetyReportSource, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.GetReportSource(rctx, reviewerID, id)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSafetyStore) HideReportPost(rctx request.CTX, reviewerID string, id string, publicResult string, ns model.AccountFileNamespace, files []*model.FileInfo) (*model.SafetyHideWork, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.HideReportPost(rctx, reviewerID, id, publicResult, ns, files)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSafetyStore) ListReports(rctx request.CTX, viewerID string, review bool, page int, perPage int) ([]*model.SafetyReportRecord, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.ListReports(rctx, viewerID, review, page, perPage)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSafetyStore) ReviewReport(rctx request.CTX, reviewerID string, id string, action string, publicResult string) (*model.SafetyReportRecord, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.ReviewReport(rctx, reviewerID, id, action, publicResult)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSafetyStore) SaveReport(rctx request.CTX, reporterID string, input model.SafetyReportInput) (*model.SafetyReport, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.SaveReport(rctx, reporterID, input)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerScheduledPostStore) CreateScheduledPost(rctx request.CTX, scheduledPost *model.ScheduledPost) (*model.ScheduledPost, error) {
 
 	tries := 0
@@ -21284,6 +21483,7 @@ func New(childStore store.Store) *RetryLayer {
 	newStore.RemoteClusterStore = &RetryLayerRemoteClusterStore{RemoteClusterStore: childStore.RemoteCluster(), Root: &newStore}
 	newStore.RetentionPolicyStore = &RetryLayerRetentionPolicyStore{RetentionPolicyStore: childStore.RetentionPolicy(), Root: &newStore}
 	newStore.RoleStore = &RetryLayerRoleStore{RoleStore: childStore.Role(), Root: &newStore}
+	newStore.SafetyStore = &RetryLayerSafetyStore{SafetyStore: childStore.Safety(), Root: &newStore}
 	newStore.ScheduledPostStore = &RetryLayerScheduledPostStore{ScheduledPostStore: childStore.ScheduledPost(), Root: &newStore}
 	newStore.SchemeStore = &RetryLayerSchemeStore{SchemeStore: childStore.Scheme(), Root: &newStore}
 	newStore.SessionStore = &RetryLayerSessionStore{SessionStore: childStore.Session(), Root: &newStore}

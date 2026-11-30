@@ -11096,6 +11096,41 @@
     "description": "API error when broadcasting a role update fails because the permissions scheme's scope (team or channel) is unrecognized; 'scheme' is the permissions-scheme feature term."
   },
   {
+    "id": "app.safety.report.conflict",
+    "translation": "The report or its target changed. Refresh and try again.",
+    "description": "Shown when a concurrent change or an account deletion prevents a report action."
+  },
+  {
+    "id": "app.safety.report.failed",
+    "translation": "Unable to process the safety report.",
+    "description": "Shown when a safety report operation encounters an unexpected server error."
+  },
+  {
+    "id": "app.safety.report.forbidden",
+    "translation": "Only system administrators can review safety reports.",
+    "description": "Shown when a requester cannot access administrator report review."
+  },
+  {
+    "id": "app.safety.report.invalid",
+    "translation": "The safety report request is invalid.",
+    "description": "Shown when a report submission or review contains invalid fields."
+  },
+  {
+    "id": "app.safety.report.limit",
+    "translation": "Too many new safety reports. Please try again later.",
+    "description": "Shown when the reporter reaches the new report submission limit."
+  },
+  {
+    "id": "app.safety.report.not_found",
+    "translation": "Safety report or reported item not found.",
+    "description": "Shown when a safety report or its original item is unavailable to the requester."
+  },
+  {
+    "id": "app.safety.report.self_suspension",
+    "translation": "You cannot suspend your own account through a safety report.",
+    "description": "Shown to administrators who try to suspend their own account while reviewing a safety report."
+  },
+  {
     "id": "app.save_config.app_error",
     "translation": "An error occurred saving the configuration.",
     "description": "API error shown (e.g. in the System Console) when saving the server configuration fails."

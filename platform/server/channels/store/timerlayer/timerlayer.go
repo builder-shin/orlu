@@ -61,6 +61,7 @@ type TimerLayer struct {
 	RemoteClusterStore              store.RemoteClusterStore
 	RetentionPolicyStore            store.RetentionPolicyStore
 	RoleStore                       store.RoleStore
+	SafetyStore                     store.SafetyStore
 	ScheduledPostStore              store.ScheduledPostStore
 	SchemeStore                     store.SchemeStore
 	SessionStore                    store.SessionStore
@@ -251,6 +252,10 @@ func (s *TimerLayer) RetentionPolicy() store.RetentionPolicyStore {
 
 func (s *TimerLayer) Role() store.RoleStore {
 	return s.RoleStore
+}
+
+func (s *TimerLayer) Safety() store.SafetyStore {
+	return s.SafetyStore
 }
 
 func (s *TimerLayer) ScheduledPost() store.ScheduledPostStore {
@@ -537,6 +542,11 @@ type TimerLayerRetentionPolicyStore struct {
 
 type TimerLayerRoleStore struct {
 	store.RoleStore
+	Root *TimerLayer
+}
+
+type TimerLayerSafetyStore struct {
+	store.SafetyStore
 	Root *TimerLayer
 }
 
@@ -11337,6 +11347,150 @@ func (s *TimerLayerRoleStore) SavePreservingUnknownPermissions(role *model.Role)
 	return result, err
 }
 
+func (s *TimerLayerSafetyStore) BeginReportAction(rctx request.CTX, reviewerID string, id string, action string) (*model.SafetyReportRecord, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.BeginReportAction(rctx, reviewerID, id, action)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.BeginReportAction", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerSafetyStore) CleanupReports(rctx request.CTX, limit int) (int64, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.CleanupReports(rctx, limit)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.CleanupReports", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerSafetyStore) GetReport(rctx request.CTX, viewerID string, id string) (*model.SafetyReportRecord, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.GetReport(rctx, viewerID, id)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.GetReport", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerSafetyStore) GetReportFile(rctx request.CTX, reviewerID string, id string, fileID string) (*model.FileInfo, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.GetReportFile(rctx, reviewerID, id, fileID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.GetReportFile", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerSafetyStore) GetReportSource(rctx request.CTX, reviewerID string, id string) (*model.SafetyReportSource, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.GetReportSource(rctx, reviewerID, id)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.GetReportSource", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerSafetyStore) HideReportPost(rctx request.CTX, reviewerID string, id string, publicResult string, ns model.AccountFileNamespace, files []*model.FileInfo) (*model.SafetyHideWork, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.HideReportPost(rctx, reviewerID, id, publicResult, ns, files)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.HideReportPost", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerSafetyStore) ListReports(rctx request.CTX, viewerID string, review bool, page int, perPage int) ([]*model.SafetyReportRecord, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.ListReports(rctx, viewerID, review, page, perPage)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.ListReports", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerSafetyStore) ReviewReport(rctx request.CTX, reviewerID string, id string, action string, publicResult string) (*model.SafetyReportRecord, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.ReviewReport(rctx, reviewerID, id, action, publicResult)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.ReviewReport", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerSafetyStore) SaveReport(rctx request.CTX, reporterID string, input model.SafetyReportInput) (*model.SafetyReport, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.SaveReport(rctx, reporterID, input)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.SaveReport", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerScheduledPostStore) CreateScheduledPost(rctx request.CTX, scheduledPost *model.ScheduledPost) (*model.ScheduledPost, error) {
 	start := time.Now()
 
@@ -16864,6 +17018,7 @@ func New(childStore store.Store, metrics einterfaces.MetricsInterface) *TimerLay
 	newStore.RemoteClusterStore = &TimerLayerRemoteClusterStore{RemoteClusterStore: childStore.RemoteCluster(), Root: &newStore}
 	newStore.RetentionPolicyStore = &TimerLayerRetentionPolicyStore{RetentionPolicyStore: childStore.RetentionPolicy(), Root: &newStore}
 	newStore.RoleStore = &TimerLayerRoleStore{RoleStore: childStore.Role(), Root: &newStore}
+	newStore.SafetyStore = &TimerLayerSafetyStore{SafetyStore: childStore.Safety(), Root: &newStore}
 	newStore.ScheduledPostStore = &TimerLayerScheduledPostStore{ScheduledPostStore: childStore.ScheduledPost(), Root: &newStore}
 	newStore.SchemeStore = &TimerLayerSchemeStore{SchemeStore: childStore.Scheme(), Root: &newStore}
 	newStore.SessionStore = &TimerLayerSessionStore{SessionStore: childStore.Session(), Root: &newStore}
