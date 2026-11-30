@@ -13,8 +13,8 @@ import FileIcon from '@components/files/file_icon';
 import {GalleryInit} from '@context/gallery';
 import {useIsTablet} from '@hooks/device';
 import {useGalleryItem} from '@hooks/gallery';
+import {useOpenGallery} from '@hooks/open_gallery';
 import {lookupMimeType} from '@utils/file';
-import {openGalleryAtIndex} from '@utils/gallery';
 import {getViewPortWidth, isGifTooLarge} from '@utils/images';
 import {urlSafeBase64Encode} from '@utils/security';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
@@ -61,6 +61,7 @@ const MmBlocksImageContent = ({
     imageUrl,
     theme,
 }: MmBlocksImageContentProps) => {
+    const openGallery = useOpenGallery();
     const layoutWidth = useContext(MmBlocksLayoutWidthContext);
     const {location, postId} = useContext(MmBlocksRenderContext)!;
     const galleryIdentifier = `${postId}-MmBlocksImage-${location}`;
@@ -108,8 +109,8 @@ const MmBlocksImageContent = ({
             lastPictureUpdate: 0,
             cacheKey: fileId,
         };
-        openGalleryAtIndex(galleryIdentifier, 0, [item]);
-    }, [altText, displaySrc, fileId, galleryIdentifier, imageUrl, layout.galleryHeight, layout.galleryWidth, postId]);
+        openGallery(galleryIdentifier, 0, [item]);
+    }, [openGallery, altText, displaySrc, fileId, galleryIdentifier, imageUrl, layout.galleryHeight, layout.galleryWidth, postId]);
 
     const {ref, onGestureEvent, styles: galleryStyles} = useGalleryItem(
         galleryIdentifier,

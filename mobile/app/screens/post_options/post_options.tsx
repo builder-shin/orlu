@@ -6,12 +6,19 @@ import {useManagedConfig} from '@orlu/react-native-emm';
 import React, {useMemo} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
-import {CopyPermalinkOption, FollowThreadOption, ReplyOption, SaveOption, ShowTranslationOption} from '@components/common_post_options';
+import {BaseOption, CopyPermalinkOption, FollowThreadOption, ReplyOption, SaveOption, ShowTranslationOption} from '@components/common_post_options';
 import CopyTextOption from '@components/copy_text_option';
 import {ITEM_HEIGHT} from '@components/option_item';
+import BlockOption from '@components/safety/block_option';
+import messages from '@components/safety/messages';
+import SafetyPostGate from '@components/safety/post_gate';
 import {Screens} from '@constants';
 import {REACTION_PICKER_HEIGHT, REACTION_PICKER_MARGIN} from '@constants/reaction_picker';
+import {useServerUrl} from '@context/server';
+import {useUserBlocks} from '@hooks/user_blocks';
+import {usePreventDoubleTap} from '@hooks/utils';
 import BottomSheet from '@screens/bottom_sheet';
+import {dismissBottomSheet, navigateToSettingsScreen} from '@screens/navigation';
 import BORReadReceipts, {BOR_READ_RECEIPTS_HEIGHT} from '@screens/post_options/bor_read_receipts';
 import {isOwnBoRPost, isUnrevealedBoRPost} from '@utils/bor';
 import {bottomSheetSnapPoint} from '@utils/helpers';
@@ -58,6 +65,15 @@ const PostOptions = ({
     const {bottom} = useSafeAreaInsets();
     const isSystemPost = isSystemMessage(post);
 
+    const blocks = useUserBlocks();
+    const serverUrl = useServerUrl();
+    const canReport = blocks.enabled && !post.deleteAt && !isSystemPost && !post.id.includes(':') && Boolean(post.userId) && !isUnrevealedBoRPost(post);
+    const canBlock = canReport && blocks.owner !== post.userId;
+    const openReport = usePreventDoubleTap(async () => {
+        await dismissBottomSheet();
+        navigateToSettingsScreen(Screens.REPORT_POST, {postId: post.id, owner: blocks.owner, serverUrl});
+    });
+
     const canCopyBoRPostPermalink = isBoRPost ? post.userId === currentUser?.id : true;
     const canCopyPermalink = !isSystemPost && managedConfig?.copyAndPasteProtection !== 'true' && canCopyBoRPostPermalink;
     const canCopyText = canCopyPermalink && post.message && !isBoRPost;
@@ -71,7 +87,7 @@ const PostOptions = ({
     const snapPoints = useMemo(() => {
         const items: Array<string | number> = [1];
         const optionsCount = [
-            canCopyPermalink, canCopyText, canDelete, canEdit,
+            canReport, canBlock, canCopyPermalink, canCopyText, canDelete, canEdit,
             canMarkAsUnread, canPin, canReply, canSavePost, shouldRenderFollow, canViewTranslation,
         ].reduce((acc, v) => {
             return v ? acc + 1 : acc;
@@ -84,7 +100,7 @@ const PostOptions = ({
         );
 
         return items;
-    }, [canCopyPermalink, canCopyText, canDelete, canEdit, canMarkAsUnread, canPin, canReply, canSavePost, shouldRenderFollow, canViewTranslation, canAddReaction, shouldShowBORReadReceipts, bottom]);
+    }, [canReport, canBlock, canCopyPermalink, canCopyText, canDelete, canEdit, canMarkAsUnread, canPin, canReply, canSavePost, shouldRenderFollow, canViewTranslation, canAddReaction, shouldShowBORReadReceipts, bottom]);
 
     const renderContent = () => {
         return (
@@ -92,57 +108,72 @@ const PostOptions = ({
                 bounces={false}
                 testID='post_options.scroll_view'
             >
-                {shouldShowBORReadReceipts &&
+                <SafetyPostGate
+                    authorId={post.userId}
+                    channelId={post.channelId}
+                    postId={post.id}
+                >
+                    {shouldShowBORReadReceipts &&
                     <BORReadReceipts
                         totalReceipts={borReceiptData.totalRecipients}
                         readReceipts={borReceiptData.revealedCount}
                     />
-                }
-                {canAddReaction && <ReactionBar postId={post.id}/>}
-                {canReply && <ReplyOption post={post}/>}
-                {shouldRenderFollow && <FollowThreadOption thread={thread}/>}
-                {canMarkAsUnread && !isSystemPost &&
-                <MarkAsUnreadOption
-                    post={post}
-                    sourceScreen={sourceScreen}
-                />
-                }
-                {canCopyPermalink &&
-                <CopyPermalinkOption
-                    post={post}
-                    sourceScreen={sourceScreen}
-                />
-                }
-                {canViewTranslation && <ShowTranslationOption postId={post.id}/>}
-                {canSavePost &&
-                <SaveOption
-                    isSaved={isSaved}
-                    postId={post.id}
-                />
-                }
-                {Boolean(canCopyText && post.message) &&
-                <CopyTextOption
-                    postMessage={post.messageSource || post.message}
-                    sourceScreen={sourceScreen}
-                />}
-                {canPin &&
-                <PinChannelOption
-                    isPostPinned={post.isPinned}
-                    postId={post.id}
-                />
-                }
-                {canEdit &&
-                <EditOption
-                    post={post}
-                    canDelete={canDelete}
-                />
-                }
-                {canDelete &&
-                <DeletePostOption
-                    combinedPost={combinedPost}
-                    post={post}
-                    currentUser={currentUser}
-                />}
+                    }
+                    {canReport && (
+                        <BaseOption
+                            message={messages.report}
+                            onPress={openReport}
+                            iconName='flag-outline'
+                            testID='post_options.report'
+                        />
+                    )}
+                    {canBlock && <BlockOption target={post.userId}/>}
+                    {canAddReaction && <ReactionBar postId={post.id}/>}
+                    {canReply && <ReplyOption post={post}/>}
+                    {shouldRenderFollow && <FollowThreadOption thread={thread}/>}
+                    {canMarkAsUnread && !isSystemPost &&
+                    <MarkAsUnreadOption
+                        post={post}
+                        sourceScreen={sourceScreen}
+                    />
+                    }
+                    {canCopyPermalink &&
+                    <CopyPermalinkOption
+                        post={post}
+                        sourceScreen={sourceScreen}
+                    />
+                    }
+                    {canViewTranslation && <ShowTranslationOption postId={post.id}/>}
+                    {canSavePost &&
+                    <SaveOption
+                        isSaved={isSaved}
+                        postId={post.id}
+                    />
+                    }
+                    {Boolean(canCopyText && post.message) &&
+                    <CopyTextOption
+                        postMessage={post.messageSource || post.message}
+                        sourceScreen={sourceScreen}
+                    />}
+                    {canPin &&
+                    <PinChannelOption
+                        isPostPinned={post.isPinned}
+                        postId={post.id}
+                    />
+                    }
+                    {canEdit &&
+                    <EditOption
+                        post={post}
+                        canDelete={canDelete}
+                    />
+                    }
+                    {canDelete &&
+                    <DeletePostOption
+                        combinedPost={combinedPost}
+                        post={post}
+                        currentUser={currentUser}
+                    />}
+                </SafetyPostGate>
             </BottomSheetScrollView>
         );
     };

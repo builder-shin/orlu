@@ -138,6 +138,14 @@ describe('createScheduledPost', () => {
         expect(mockClient.createScheduledPost).toHaveBeenCalledWith(scheduledPost, mockConnectionId);
     });
 
+    it('retains the original when the create response has no schedule ID', async () => {
+        mockClient.createScheduledPost.mockImplementationOnce((post, connectionId) => ({...post, id: '', connectionId}));
+        const store = jest.spyOn(operator, 'handleScheduledPosts');
+        const result = await createScheduledPost(serverUrl, scheduledPost);
+        expect(result.error).toBe('Missing scheduled post confirmation');
+        expect(store).not.toHaveBeenCalled();
+    });
+
     it('request error', async () => {
         const error = new Error('custom error');
         mockClient.createScheduledPost.mockImplementationOnce(jest.fn(() => {

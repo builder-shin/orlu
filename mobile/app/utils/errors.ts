@@ -3,10 +3,23 @@
 
 import {defineMessage, type IntlShape} from 'react-intl';
 
+import safetyMessages from '@components/safety/messages';
+
 export const preauthSecretInvalidMessage = defineMessage({
     id: 'mobile.server.preauth_secret.invalid',
     defaultMessage: 'Authentication secret is invalid. Try again or contact your admin.',
 });
+
+export function getSafetyErrorMessage(error: unknown) {
+    const id = typeof error === 'string' ? error : (isServerError(error) && error.server_error_id);
+    if (id === 'app.safety_filter.blocked') {
+        return safetyMessages.blockedSend;
+    }
+    if (id === 'app.user_block.direct_unavailable') {
+        return safetyMessages.restrictedSend;
+    }
+    return undefined;
+}
 
 export function isServerError(obj: unknown): obj is {server_error_id?: string} {
     return (

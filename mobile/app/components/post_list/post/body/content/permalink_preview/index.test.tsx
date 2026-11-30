@@ -9,7 +9,7 @@ import DatabaseManager from '@database/manager';
 import {renderWithEverything, waitFor} from '@test/intl-test-helper';
 import TestHelper from '@test/test_helper';
 
-import PermalinkPreview from './permalink_preview';
+import {ProtectedPermalinkPreview as PermalinkPreview} from './permalink_preview';
 
 import EnhancedPermalinkPreview from './index';
 
@@ -46,7 +46,7 @@ const createPostWithPermalinkEmbed = async (
 
 jest.mock('./permalink_preview', () => ({
     __esModule: true,
-    default: jest.fn(),
+    ProtectedPermalinkPreview: jest.fn(),
 }));
 
 jest.mocked(PermalinkPreview).mockImplementation((props) =>

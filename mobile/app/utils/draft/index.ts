@@ -46,6 +46,21 @@ export function alertErrorWithFallback(intl: IntlShape, error: any, fallback: Me
     Alert.alert('', msg, buttons);
 }
 
+export function confirmSend<T>(
+    show: (accept: () => void, cancel: () => void) => void | Promise<void>,
+    send: () => Promise<T>,
+    onCancel?: () => void,
+) {
+    return new Promise<T | void>((resolve, reject) => {
+        const accept = () => send().then(resolve, reject);
+        const cancel = () => {
+            onCancel?.();
+            resolve();
+        };
+        Promise.resolve(show(accept, cancel)).catch(reject);
+    });
+}
+
 export function alertAttachmentFail(intl: IntlShape, accept: AlertCallback, cancel: AlertCallback) {
     Alert.alert(
         intl.formatMessage({

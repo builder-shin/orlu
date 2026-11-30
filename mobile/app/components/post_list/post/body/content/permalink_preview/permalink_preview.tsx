@@ -16,6 +16,7 @@ import RedactedFilesPlaceholder from '@components/post_list/post/body/redacted_f
 import UnverifiedFilesPlaceholder from '@components/post_list/post/body/unverified_files_placeholder';
 import TranslateIcon from '@components/post_list/post/header/translate_icon';
 import ProfilePicture from '@components/profile_picture';
+import SafetyPostGate from '@components/safety/post_gate';
 import {View as ViewConstants} from '@constants';
 import {HTTP_FORBIDDEN, HTTP_NOT_FOUND} from '@constants/network';
 import {useServerUrl} from '@context/server';
@@ -412,5 +413,20 @@ const PermalinkPreview = ({
         </Pressable>
     );
 };
+
+export function ProtectedPermalinkPreview(props: PermalinkPreviewProps) {
+    if (props.isOriginPostDeleted) {
+        return <PermalinkPreview {...props}/>;
+    }
+    return (
+        <SafetyPostGate
+            authorId={props.post?.userId || props.embedData?.post?.user_id}
+            channelId={props.post?.channelId || props.embedData?.post?.channel_id || props.embedData?.channel_id}
+            postId={props.post?.id || props.embedData?.post_id}
+        >
+            <PermalinkPreview {...props}/>
+        </SafetyPostGate>
+    );
+}
 
 export default PermalinkPreview;

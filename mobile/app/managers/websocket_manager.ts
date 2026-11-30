@@ -9,6 +9,7 @@ import {distinctUntilChanged} from 'rxjs/operators';
 
 import {setCurrentUserStatus} from '@actions/local/user';
 import {fetchStatusByIds} from '@actions/remote/user';
+import {refreshUserBlocks} from '@actions/remote/user_blocks';
 import {handleFirstConnect, handleReconnect} from '@actions/websocket';
 import {handleWebSocketEvent} from '@actions/websocket/event';
 import WebSocketClient from '@client/websocket';
@@ -208,6 +209,7 @@ class WebsocketManagerSingleton {
     };
 
     private onReliableReconnect = async (serverUrl: string) => {
+        refreshUserBlocks(serverUrl);
         this.getConnectedSubject(serverUrl).next('connected');
     };
 

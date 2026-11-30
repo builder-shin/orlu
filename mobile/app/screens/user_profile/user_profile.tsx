@@ -8,9 +8,11 @@ import {defineMessages, useIntl} from 'react-intl';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {fetchTeamAndChannelMembership} from '@actions/remote/user';
+import BlockOption from '@components/safety/block_option';
 import {Screens} from '@constants';
 import {useServerUrl} from '@context/server';
 import useDidMount from '@hooks/did_mount';
+import {useUserBlocks} from '@hooks/user_blocks';
 import {getLocaleFromLanguage} from '@i18n';
 import BottomSheet from '@screens/bottom_sheet';
 import {bottomSheetSnapPoint} from '@utils/helpers';
@@ -128,6 +130,8 @@ const UserProfile = ({
     }
 
     const showCustomStatus = isCustomStatusEnabled && Boolean(customStatus) && !user.isBot && !isCustomStatusExpired(user);
+    const blocks = useUserBlocks();
+    const showBlock = !manageMode && user.id !== currentUserId && (blocks.enabled || blocks.ids.includes(user.id));
     const showUserProfileOptions = shouldShowUserProfileOptions({
         channelContext,
         isDirectMessageWithUser,
@@ -147,6 +151,9 @@ const UserProfile = ({
             title += HEADER_TEXT_HEIGHT;
         }
 
+        if (showBlock) {
+            title += SINGLE_OPTION_HEIGHT;
+        }
         if (showUserProfileOptions) {
             title += showOptions === 'all' ? OPTIONS_HEIGHT : SINGLE_OPTION_HEIGHT;
         }
@@ -180,6 +187,7 @@ const UserProfile = ({
     }, [
         headerText,
         showUserProfileOptions,
+        showBlock,
         showCustomStatus,
         showNickname,
         showPosition,
@@ -222,6 +230,7 @@ const UserProfile = ({
                         userId={user.id}
                     />
                 }
+                {showBlock && <BlockOption target={user.id}/>}
                 {!manageMode && (
                     <UserInfo
                         localTime={localTime}

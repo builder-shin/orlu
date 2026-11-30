@@ -10,8 +10,9 @@ import CompassIcon from '@components/compass_icon';
 import ProgressiveImage from '@components/progressive_image';
 import {useServerUrl} from '@context/server';
 import {useGalleryItem} from '@hooks/gallery';
+import {useOpenGallery} from '@hooks/open_gallery';
 import {lookupMimeType} from '@utils/file';
-import {fileToGalleryItem, openGalleryAtIndex} from '@utils/gallery';
+import {fileToGalleryItem} from '@utils/gallery';
 import {calculateDimensions, isGifTooLarge} from '@utils/images';
 import {removeImageProxyForKey} from '@utils/markdown';
 import {urlSafeBase64Encode} from '@utils/security';
@@ -52,6 +53,7 @@ const MarkTableImage = ({
     if (fileId.current === null) {
         fileId.current = `uid-${urlSafeBase64Encode(sourceKey)}`;
     }
+    const openGallery = useOpenGallery();
     const [failed, setFailed] = useState(isGifTooLarge(metadata));
     const currentServerUrl = useServerUrl();
     const galleryIdentifier = `${postId}-${fileId.current}-${location}`;
@@ -109,8 +111,8 @@ const MarkTableImage = ({
             ...fileToGalleryItem(file, undefined, undefined, 0, file.id),
             type: 'image',
         };
-        openGalleryAtIndex(galleryIdentifier, 0, [item]);
-    }, [getFileInfo, galleryIdentifier]);
+        openGallery(galleryIdentifier, 0, [item]);
+    }, [openGallery, getFileInfo, galleryIdentifier]);
 
     const {ref, onGestureEvent, styles} = useGalleryItem(
         galleryIdentifier,

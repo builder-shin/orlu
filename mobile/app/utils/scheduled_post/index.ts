@@ -5,6 +5,7 @@ import {defineMessages, type IntlShape} from 'react-intl';
 import {Alert} from 'react-native';
 
 import {deleteScheduledPost} from '@actions/remote/scheduled_post';
+import safetyMessages from '@components/safety/messages';
 import {SNACK_BAR_TYPE} from '@constants/snack_bar';
 import DatabaseManager from '@database/manager';
 import {getPostById} from '@queries/servers/post';
@@ -73,7 +74,7 @@ export function deleteScheduledPostConfirmation({
 export const hasScheduledPostError = (scheduledPosts: ScheduledPostModel[]) =>
     scheduledPosts.some((post) => post.errorCode !== '');
 
-const errorCodeToErrorMessage = defineMessages<ScheduledPostErrorCode>({
+const scheduledErrorMessages = defineMessages({
     unknown: {
         id: 'scheduled_post.error_code.unknown_error',
         defaultMessage: 'Unknown Error',
@@ -119,6 +120,12 @@ const errorCodeToErrorMessage = defineMessages<ScheduledPostErrorCode>({
         defaultMessage: 'Please delete as this was posted',
     },
 });
+
+const errorCodeToErrorMessage = {
+    ...scheduledErrorMessages,
+    restricted_dm: safetyMessages.restrictedSend,
+    safety_blocked: safetyMessages.blockedSend,
+};
 
 export function getErrorStringFromCode(intl: IntlShape, errorCode: ScheduledPostErrorCode = 'unknown') {
     const textDefinition = errorCodeToErrorMessage[errorCode] ?? errorCodeToErrorMessage.unknown;

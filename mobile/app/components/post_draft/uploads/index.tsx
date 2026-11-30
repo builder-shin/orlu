@@ -12,8 +12,9 @@ import Animated, {FadeIn, FadeOut, useAnimatedStyle, useSharedValue, withTiming}
 
 import {GalleryInit} from '@context/gallery';
 import {useTheme} from '@context/theme';
+import {useOpenGallery} from '@hooks/open_gallery';
 import DraftEditPostUploadManager from '@managers/draft_upload_manager';
-import {fileToGalleryItem, openGalleryAtIndex} from '@utils/gallery';
+import {fileToGalleryItem} from '@utils/gallery';
 import {makeStyleSheetFromTheme} from '@utils/theme';
 
 import UploadItem from './upload_item/upload_item_wrapper';
@@ -72,6 +73,7 @@ function Uploads({
     rootId,
 }: Props) {
     const galleryIdentifier = `${channelId}-uploadedItems-${rootId}`;
+    const presentGallery = useOpenGallery();
     const theme = useTheme();
     const style = getStyleSheet(theme);
 
@@ -104,8 +106,8 @@ function Uploads({
     const openGallery = useCallback((file: FileInfo) => {
         const items = filesForGallery.current.map((f) => fileToGalleryItem(f, currentUserId, undefined, 0, f.id || f.clientId));
         const index = filesForGallery.current.findIndex((f) => f.clientId === file.clientId);
-        openGalleryAtIndex(galleryIdentifier, index, items, true);
-    }, [currentUserId, galleryIdentifier]);
+        presentGallery(galleryIdentifier, index, items, true);
+    }, [presentGallery, currentUserId, galleryIdentifier]);
 
     const buildFilePreviews = () => {
         return files.map((file, index) => {

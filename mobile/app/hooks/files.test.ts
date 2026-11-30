@@ -28,6 +28,7 @@ jest.mock('@utils/file', () => ({
     isPdf: jest.fn(),
     fileExists: jest.fn(),
     getLocalFilePathFromFile: jest.fn(),
+    getDocumentCacheURI: jest.fn(() => 'file:///local/path/file.pdf'),
     deleteFile: jest.fn(),
 }));
 
@@ -228,7 +229,7 @@ describe('useDownloadFileAndPreview', () => {
     });
 
     it('should set downloading to true when file does not exist locally', async () => {
-        const progressPromise: any = Object.assign(Promise.resolve(), {progress: jest.fn(), cancel: jest.fn()});
+        const progressPromise: any = Object.assign(Promise.resolve({ok: true, code: 200}), {progress: jest.fn(), cancel: jest.fn()});
         jest.mocked(downloadFile).mockReturnValue(progressPromise);
         jest.mocked(fileExists).mockReturnValue(false);
 

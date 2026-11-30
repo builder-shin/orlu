@@ -7,6 +7,7 @@ import {invalidateRedactionGlobally, RedactionInvalidationReason} from '@actions
 import {storeConfig} from '@actions/local/systems';
 import {fetchCategories} from '@actions/remote/category';
 import {applyPersistenceModeChange} from '@actions/remote/refresh';
+import {refreshUserBlocks} from '@actions/remote/user_blocks';
 import {invalidateRedactionForCurrentUser} from '@actions/websocket/access_control';
 import {License} from '@constants';
 import {SYSTEM_IDENTIFIERS} from '@constants/database';
@@ -61,6 +62,9 @@ export async function handleConfigChangedEvent(serverUrl: string, msg: WebSocket
         const config = msg.data.config;
         const prevConfig = await getConfig(database);
         await storeConfig(serverUrl, config);
+        if (config?.EnableBasicSafety !== prevConfig?.EnableBasicSafety) {
+            refreshUserBlocks(serverUrl);
+        }
         if (config?.LockTeammateNameDisplay && (prevConfig?.LockTeammateNameDisplay !== config.LockTeammateNameDisplay)) {
             updateDmGmDisplayName(serverUrl);
         }

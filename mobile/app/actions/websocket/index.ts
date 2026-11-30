@@ -20,6 +20,7 @@ import {flushAuditQueue} from '@actions/remote/ephemeral_mode';
 import {fetchPostsForChannel, fetchPostThread} from '@actions/remote/post';
 import {openAllUnreadChannels} from '@actions/remote/preference';
 import {autoUpdateTimezone} from '@actions/remote/user';
+import {refreshUserBlocks} from '@actions/remote/user_blocks';
 import {invalidateRedactionOnResync} from '@actions/websocket/access_control';
 import {Screens} from '@constants';
 import DatabaseManager from '@database/manager';
@@ -64,6 +65,7 @@ async function doReconnect(serverUrl: string, groupLabel?: BaseRequestGroupLabel
     }
 
     const {database} = operator;
+    refreshUserBlocks(serverUrl);
 
     // Guards against RUNNINGBOARD 0xdead10cc if the app backgrounds mid-sync.
     const activityToken = await RNUtils.beginDatabaseActivity(serverUrl, 'doReconnect');
@@ -90,6 +92,9 @@ async function doReconnect(serverUrl: string, groupLabel?: BaseRequestGroupLabel
         const dt = Date.now();
         if (models?.length) {
             await operator.batchRecords(models, 'doReconnect');
+
+            // The first entry may have just populated the current actor or changed the safety flag.
+            refreshUserBlocks(serverUrl);
         }
 
         logInfo('WEBSOCKET RECONNECT MODELS BATCHING TOOK', `${Date.now() - dt}ms`);

@@ -33,6 +33,7 @@ type FileInfo = {
     uri?: string;
     user_id: string;
     width: number;
+    postAuthorId?: string;
     postProps?: Record<string, unknown>;
 };
 

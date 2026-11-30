@@ -3,6 +3,7 @@
 
 import {defineMessages, type IntlShape} from 'react-intl';
 
+import safety from '@components/safety/messages';
 import accountMessages from '@screens/settings/account_management/messages';
 import {typography} from '@utils/typography';
 
@@ -85,6 +86,8 @@ const messages = defineMessages({
 });
 
 export const SettingOptionConfig: Record<string, SettingConfigDetails> = {
+    safety_reports: {...safety.reports, icon: 'flag-outline'},
+    blocked_users: {...safety.blocked, icon: 'account-outline'},
     account_management: {...accountMessages.title, icon: 'account-outline'},
     notification: {
         defaultMessage: messages.notifications.defaultMessage,

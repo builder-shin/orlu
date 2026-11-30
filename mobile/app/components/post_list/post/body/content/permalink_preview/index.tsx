@@ -14,7 +14,7 @@ import {queryDisplayNamePreferences} from '@queries/servers/preference';
 import {observeUser, observeTeammateNameDisplay, observeCurrentUser} from '@queries/servers/user';
 import {isAttachmentDecisionCurrent, isPermalinkEmbedRedacted} from '@utils/post';
 
-import PermalinkPreview from './permalink_preview';
+import {ProtectedPermalinkPreview as PermalinkPreview} from './permalink_preview';
 
 import type {Database} from '@nozbe/watermelondb';
 import type {WithDatabaseArgs} from '@typings/database/database';

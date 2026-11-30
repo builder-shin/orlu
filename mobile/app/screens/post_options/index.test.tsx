@@ -6,6 +6,7 @@ import {screen, waitFor} from '@testing-library/react-native';
 import {ActionType, Screens} from '@constants';
 import {PostTypes} from '@constants/post';
 import DatabaseManager from '@database/manager';
+import {useUserBlocks} from '@hooks/user_blocks';
 import {renderWithEverything} from '@test/intl-test-helper';
 import TestHelper from '@test/test_helper';
 
@@ -16,6 +17,8 @@ import type {Database} from '@nozbe/watermelondb';
 import type PostModel from '@typings/database/models/servers/post';
 
 const serverUrl = 'https://www.community.example.com';
+
+jest.mock('@hooks/user_blocks');
 
 jest.mock('react-native-reanimated', () => {
     const Reanimated = require('react-native-reanimated/mock');
@@ -47,6 +50,10 @@ jest.mock('@screens/bottom_sheet', () => {
 describe('PostOptions', () => {
     let database: Database;
     let operator: ServerDataOperator;
+
+    beforeEach(() => {
+        jest.mocked(useUserBlocks).mockReturnValue({owner: TestHelper.basicUser!.id, ids: [], status: 'ready', enabled: false});
+    });
 
     beforeAll(async () => {
         const server = await TestHelper.setupServerDatabase(serverUrl);

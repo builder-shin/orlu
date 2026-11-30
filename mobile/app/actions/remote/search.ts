@@ -21,7 +21,6 @@ import {forceLogoutIfNecessary} from './session';
 
 import type Model from '@nozbe/watermelondb/Model';
 import type ChannelModel from '@typings/database/models/servers/channel';
-import type PostModel from '@typings/database/models/servers/post';
 
 export async function fetchRecentMentions(serverUrl: string): Promise<PostSearchRequest> {
     try {
@@ -156,21 +155,36 @@ export const searchFiles = async (serverUrl: string, teamId: string, params: Fil
             }
             return acc;
         }, [new Set<string>(), new Set<string>()]);
-        const channels = Array.from(allChannelIds.values());
 
         // Attach the file's post's props to the FileInfo (needed for captioning videos)
         const postIds = Array.from(allPostIds);
         const posts = await getPosts(serverUrl, postIds);
-        const idToPost = posts.reduce<Dictionary<PostModel>>((acc, p) => {
-            acc[p.id] = p;
-            return acc;
-        }, {});
+        const source = new Map(posts.map((p) => [p.id, {author: p.userId, channel: p.channelId, props: p.props}]));
+        const missing = postIds.filter((id) => !source.has(id));
+        if (missing.length) {
+            try {
+                const matches = await client.getPostsByIds(missing);
+                for (const p of matches) {
+                    if (!p.delete_at) {
+                        source.set(p.id, {author: p.user_id, channel: p.channel_id, props: p.props || null});
+                    }
+                }
+            } catch {
+                // Files with an unknown source stay hidden when a block applies.
+            }
+        }
         files.forEach((f) => {
             if (f.post_id) {
-                f.postProps = idToPost[f.post_id]?.props || {};
+                const post = source.get(f.post_id);
+                f.postProps = post?.props || {};
+                f.postAuthorId = post?.author;
+                f.channel_id = f.channel_id || post?.channel;
+                if (f.channel_id) {
+                    allChannelIds.add(f.channel_id);
+                }
             }
         });
-        return {files, channels};
+        return {files, channels: Array.from(allChannelIds)};
     } catch (error) {
         logDebug('error on searchFiles', getFullErrorMessage(error));
         forceLogoutIfNecessary(serverUrl, error);

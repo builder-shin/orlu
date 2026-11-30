@@ -4,6 +4,7 @@
 import {updateDmGmDisplayName} from '@actions/local/channel';
 import {fetchPostById} from '@actions/remote/post';
 import {handleCRTToggled} from '@actions/remote/preference';
+import {BLOCKED_USER, refreshUserBlocks} from '@actions/remote/user_blocks';
 import {Preferences} from '@constants';
 import DatabaseManager from '@database/manager';
 import {getPostById} from '@queries/servers/post';
@@ -13,6 +14,9 @@ import {logDebug} from '@utils/log';
 
 function filterStaleSavedPostPreferences(serverUrl: string, preferences: PreferenceType[]) {
     return preferences.filter((preference) => {
+        if (preference.category === BLOCKED_USER) {
+            return false;
+        }
         if (preference.category !== Preferences.CATEGORIES.SAVED_POST || preference.value !== 'true') {
             return true;
         }
@@ -22,6 +26,9 @@ function filterStaleSavedPostPreferences(serverUrl: string, preferences: Prefere
 }
 
 export async function handlePreferenceChangedEvent(serverUrl: string, msg: WebSocketMessage): Promise<void> {
+    if (msg.data.user_blocks_changed === true) {
+        await refreshUserBlocks(serverUrl);
+    }
     if (EphemeralStore.isEnablingCRT()) {
         logDebug('[handlePreferenceChangedEvent] skipping: CRT is being enabled');
         return;
@@ -30,6 +37,12 @@ export async function handlePreferenceChangedEvent(serverUrl: string, msg: WebSo
     try {
         const {database, operator} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const preference: PreferenceType = JSON.parse(msg.data.preference);
+        if (preference.category === BLOCKED_USER) {
+            if (msg.data.user_blocks_changed !== true) {
+                await refreshUserBlocks(serverUrl);
+            }
+            return;
+        }
         logDebug('[handlePreferenceChangedEvent] PREFERENCE_CHANGED', preference.category, preference.name);
         const preferences = filterStaleSavedPostPreferences(serverUrl, [preference]);
 
@@ -61,6 +74,9 @@ export async function handlePreferenceChangedEvent(serverUrl: string, msg: WebSo
 }
 
 export async function handlePreferencesChangedEvent(serverUrl: string, msg: WebSocketMessage): Promise<void> {
+    if (msg.data.user_blocks_changed === true) {
+        await refreshUserBlocks(serverUrl);
+    }
     if (EphemeralStore.isEnablingCRT()) {
         logDebug('[handlePreferencesChangedEvent] skipping: CRT is being enabled');
         return;
@@ -68,7 +84,11 @@ export async function handlePreferencesChangedEvent(serverUrl: string, msg: WebS
 
     try {
         const {database, operator} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
-        const preferences: PreferenceType[] = filterStaleSavedPostPreferences(serverUrl, JSON.parse(msg.data.preferences));
+        const raw: PreferenceType[] = JSON.parse(msg.data.preferences);
+        if (msg.data.user_blocks_changed !== true && raw.some((p) => p.category === BLOCKED_USER)) {
+            await refreshUserBlocks(serverUrl);
+        }
+        const preferences = filterStaleSavedPostPreferences(serverUrl, raw);
         logDebug('[handlePreferencesChangedEvent] PREFERENCES_CHANGED', preferences.map((p) => `${p.category}/${p.name}`).join(', '));
 
         // filterStaleSavedPostPreferences only removes SAVED_POST entries with value='true' that
@@ -101,10 +121,16 @@ export async function handlePreferencesChangedEvent(serverUrl: string, msg: WebS
 }
 
 export async function handlePreferencesDeletedEvent(serverUrl: string, msg: WebSocketMessage): Promise<void> {
+    if (msg.data.user_blocks_changed === true) {
+        await refreshUserBlocks(serverUrl);
+    }
     try {
         const databaseAndOperator = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
         const preferences: PreferenceType[] = JSON.parse(msg.data.preferences);
-        deletePreferences(databaseAndOperator, preferences);
+        if (msg.data.user_blocks_changed !== true && preferences.some((p) => p.category === BLOCKED_USER)) {
+            await refreshUserBlocks(serverUrl);
+        }
+        await deletePreferences(databaseAndOperator, preferences.filter((p) => p.category !== BLOCKED_USER));
     } catch {
         // Do nothing
     }

@@ -12,7 +12,7 @@ import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
 import {useIsTablet} from '@hooks/device';
 import {useGalleryItem} from '@hooks/gallery';
-import {openGalleryAtIndex} from '@utils/gallery';
+import {useOpenGallery} from '@hooks/open_gallery';
 import {urlSafeBase64Encode} from '@utils/security';
 import {nonBreakingString} from '@utils/strings';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
@@ -79,6 +79,7 @@ const UserProfileTitle = ({
     teammateDisplayName, user, userIconOverride, usernameOverride, hideGuestTags,
 }: Props) => {
     const galleryIdentifier = `${user.id}-avatarPreview`;
+    const openGallery = useOpenGallery();
     const intl = useIntl();
     const isTablet = useIsTablet();
     const theme = useTheme();
@@ -123,7 +124,7 @@ const UserProfileTitle = ({
                 type: 'avatar',
                 cacheKey,
             };
-            openGalleryAtIndex(galleryIdentifier, 0, [item]);
+            openGallery(galleryIdentifier, 0, [item]);
         }
     };
 

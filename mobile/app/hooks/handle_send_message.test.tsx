@@ -1,6 +1,5 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
-/* eslint-disable max-lines */
 
 import {renderHook, act} from '@testing-library/react-native';
 import React from 'react';
@@ -79,6 +78,7 @@ describe('useHandleSendMessage', () => {
         jest.spyOn(DeviceEventEmitter, 'emit');
         jest.mocked(createPost).mockResolvedValue({
             data: true,
+            post: {id: 'posted'} as Post,
         });
     });
 
@@ -102,7 +102,7 @@ describe('useHandleSendMessage', () => {
                 message: 'test message',
                 user_id: 'current-user',
             }),
-            [],
+            [], false,
         );
         expect(defaultProps.clearDraft).toHaveBeenCalled();
         expect(DeviceEventEmitter.emit).toHaveBeenCalledWith(Events.POST_LIST_SCROLL_TO_BOTTOM, Screens.CHANNEL);
@@ -143,7 +143,7 @@ describe('useHandleSendMessage', () => {
                     },
                 },
             }),
-            [],
+            [], false,
         );
     });
 
@@ -197,7 +197,7 @@ describe('useHandleSendMessage', () => {
             expect.objectContaining({
                 message: 'test with failed attachment',
             }),
-            [], // Empty files array
+            [], false,
         );
     });
 
@@ -317,7 +317,7 @@ describe('useHandleSendMessage', () => {
 
     it('should handle scheduled post creation', async () => {
         const mockCreateScheduledPost = jest.mocked(createScheduledPost);
-        mockCreateScheduledPost.mockResolvedValueOnce({data: true});
+        mockCreateScheduledPost.mockResolvedValueOnce({data: true, response: {id: 'scheduled'} as ScheduledPost});
 
         const schedulingInfo = {
             scheduled_at: 1234567890,
@@ -416,7 +416,7 @@ describe('useHandleSendMessage', () => {
                     },
                 },
             }),
-            [],
+            [], false,
         );
     });
 
@@ -442,7 +442,7 @@ describe('useHandleSendMessage', () => {
             expect.not.objectContaining({
                 metadata: expect.anything(),
             }),
-            [],
+            [], false,
         );
     });
 
@@ -466,11 +466,7 @@ describe('useHandleSendMessage', () => {
         });
 
         it('should allow messages within length limit', () => {
-            const props = {
-                ...defaultProps,
-                value: 'valid message',
-                maxMessageLength: 100,
-            };
+            const props = {...defaultProps, value: 'valid message', maxMessageLength: 100};
             const {result} = renderHook(() => useHandleSendMessage(props), {wrapper});
             expect(result.current.canSend).toBe(true);
         });
@@ -633,9 +629,35 @@ describe('useHandleSendMessage', () => {
                 user_id: 'current-user',
                 type: 'burn_on_read',
             }),
-            [],
+            [], false,
         );
         expect(defaultProps.clearDraft).toHaveBeenCalled();
         expect(DeviceEventEmitter.emit).toHaveBeenCalledWith(Events.POST_LIST_SCROLL_TO_BOTTOM, Screens.CHANNEL);
+    });
+
+    it('keeps the editable draft after a policy rejection', async () => {
+        jest.mocked(createPost).mockResolvedValueOnce({error: {server_error_id: 'app.safety_filter.blocked'}});
+        const {result} = renderHook(() => useHandleSendMessage(defaultProps), {wrapper});
+        await act(async () => {
+            await result.current.handleSendMessage();
+        });
+        expect(defaultProps.clearDraft).not.toHaveBeenCalled();
+    });
+
+    it('passes a confirmed scheduling result back to the waiting picker', async () => {
+        let confirm!: () => void;
+        jest.spyOn(DraftUtils, 'textContainsAtAllAtChannel').mockReturnValue(true);
+        jest.spyOn(DraftUtils, 'alertChannelWideMention').mockImplementation((_intl, _text, accept) => {
+            confirm = accept;
+        });
+        jest.mocked(createScheduledPost).mockResolvedValueOnce({data: true, response: {id: 'scheduled'} as ScheduledPost});
+        const props = {...defaultProps, membersCount: 25, value: '@channel notice'};
+        const {result} = renderHook(() => useHandleSendMessage(props), {wrapper});
+        await act(async () => {
+            const submission = result.current.handleSendMessage({scheduled_at: 1000});
+            expect(createScheduledPost).not.toHaveBeenCalled();
+            confirm();
+            await expect(submission).resolves.toEqual({data: true});
+        });
     });
 });

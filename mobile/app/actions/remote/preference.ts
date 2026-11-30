@@ -20,6 +20,7 @@ import {logDebug} from '@utils/log';
 import {getUserIdFromChannelName} from '@utils/user';
 
 import {forceLogoutIfNecessary} from './session';
+import {refreshUserBlocks} from './user_blocks';
 
 import type ChannelModel from '@typings/database/models/servers/channel';
 
@@ -34,6 +35,7 @@ export const fetchMyPreferences = async (serverUrl: string, fetchOnly = false, g
         const {operator} = DatabaseManager.getServerDatabaseAndOperator(serverUrl);
 
         const preferences = await client.getMyPreferences(groupLabel);
+        refreshUserBlocks(serverUrl);
 
         if (!fetchOnly) {
             await operator.handlePreferences({

@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import React, {useCallback, useMemo, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Platform, View} from 'react-native';
 
 import FormattedText from '@components/formatted_text';
@@ -62,6 +62,14 @@ type ScheduledPostOptionsProps = {
 }
 
 export function ScheduledPostOptions({currentUserTimezone}: ScheduledPostOptionsProps) {
+    const mounted = useRef(true);
+    const pending = useRef(false);
+    useEffect(() => {
+        mounted.current = true;
+        return () => {
+            mounted.current = false;
+        };
+    }, []);
     const theme = useTheme();
     const [isScheduling, setIsScheduling] = useState(false);
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -95,6 +103,10 @@ export function ScheduledPostOptions({currentUserTimezone}: ScheduledPostOptions
             return;
         }
 
+        if (pending.current) {
+            return;
+        }
+        pending.current = true;
         setIsError(false);
         setIsScheduling(true);
         const schedulingInfo: SchedulingInfo = {
@@ -102,12 +114,25 @@ export function ScheduledPostOptions({currentUserTimezone}: ScheduledPostOptions
         };
 
         const onSchedule = CallbackStore.getCallback<((schedulingInfo: SchedulingInfo) => Promise<void | {data?: boolean; error?: unknown}>)>();
-        const response = await onSchedule?.(schedulingInfo);
-        setIsScheduling(false);
+        let response;
+        try {
+            response = await onSchedule?.(schedulingInfo);
+        } finally {
+            pending.current = false;
+            if (mounted.current) {
+                setIsScheduling(false);
+            }
+        }
+        if (!mounted.current || CallbackStore.getCallback() !== onSchedule) {
+            return;
+        }
 
         if (response?.error) {
             const errorMessage = response.error as string;
             showScheduledPostCreationErrorSnackbar(errorMessage);
+            return;
+        }
+        if (!response?.data) {
             return;
         }
         CallbackStore.removeCallback();

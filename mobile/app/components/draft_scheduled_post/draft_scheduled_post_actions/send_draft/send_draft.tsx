@@ -12,7 +12,7 @@ import CompassIcon from '@components/compass_icon';
 import FormattedText from '@components/formatted_text';
 import TouchableWithFeedback from '@components/touchable_with_feedback';
 import {General} from '@constants';
-import {DRAFT_TYPE_DRAFT, type DraftType} from '@constants/draft';
+import {DRAFT_TYPE_DRAFT, DRAFT_TYPE_SCHEDULED, type DraftType} from '@constants/draft';
 import {ICON_SIZE} from '@constants/post_draft';
 import {useServerUrl} from '@context/server';
 import {useTheme} from '@context/theme';
@@ -150,6 +150,8 @@ const SendDraft: React.FC<Props> = ({
         currentUserId,
         postPriority,
         isFromDraftView: true,
+        retryFromSchedule: draftType === DRAFT_TYPE_SCHEDULED && Boolean(postId),
+        isComposer: draftType === DRAFT_TYPE_DRAFT,
         canPost,
         channelIsArchived,
         channelIsReadOnly,

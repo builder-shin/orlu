@@ -2,13 +2,18 @@
 // See LICENSE.txt for license information.
 
 import React, {useCallback, useMemo, useState} from 'react';
+import {useIntl} from 'react-intl';
 import {FlatList, type ListRenderItemInfo, type StyleProp, type ViewStyle, View} from 'react-native';
 
+import Button from '@components/button';
 import NoResults from '@components/files_search/no_results';
 import FormattedText from '@components/formatted_text';
 import NoResultsWithTerm from '@components/no_results_with_term';
+import messages from '@components/safety/messages';
 import {useTheme} from '@context/theme';
 import {useImageAttachments} from '@hooks/files';
+import {useOpenGallery} from '@hooks/open_gallery';
+import {useUserBlocks} from '@hooks/user_blocks';
 import {usePreventDoubleTap} from '@hooks/utils';
 import {
     getChannelNamesWithID,
@@ -16,7 +21,6 @@ import {
     getOrderedFileInfos,
     getOrderedGalleryItems,
 } from '@utils/files';
-import {openGalleryAtIndex} from '@utils/gallery';
 import {TabTypes} from '@utils/search';
 import {makeStyleSheetFromTheme} from '@utils/theme';
 import {typography} from '@utils/typography';
@@ -24,6 +28,7 @@ import {typography} from '@utils/typography';
 import Toasts from './file_options/toasts';
 import FileResult from './file_result';
 
+import type {BlockSnapshot} from '@actions/remote/user_blocks';
 import type ChannelModel from '@typings/database/models/servers/channel';
 import type {GalleryAction} from '@typings/screens/gallery';
 
@@ -62,7 +67,22 @@ const FileResults = ({
     searchValue,
     isChannelFiles,
     isFilterEnabled,
-}: Props) => {
+    revealed,
+    blocks,
+}: Props & {revealed: string[]; blocks: BlockSnapshot}) => {
+    const sourceForItem = useCallback((item: {id: string}) => {
+        const file = fileInfos.find((f) => f.id === item.id);
+        if (!file?.post_id) {
+            return undefined;
+        }
+        return {
+            postId: file.post_id,
+            authorId: file.postAuthorId,
+            channelId: file.channel_id,
+            revealedFor: revealed.includes(file.post_id) ? blocks : undefined,
+        };
+    }, [fileInfos, revealed, blocks]);
+    const openGallery = useOpenGallery(sourceForItem);
     const theme = useTheme();
     const styles = getStyles(theme);
 
@@ -80,8 +100,8 @@ const FileResults = ({
     const orderedGalleryItems = useMemo(() => getOrderedGalleryItems(orderedFileInfos), [orderedFileInfos]);
 
     const onPreviewPress = usePreventDoubleTap(useCallback((idx: number) => {
-        openGalleryAtIndex(galleryIdentifier, idx, orderedGalleryItems);
-    }, [orderedGalleryItems]));
+        openGallery(galleryIdentifier, idx, orderedGalleryItems);
+    }, [openGallery, orderedGalleryItems]));
 
     const updateFileForGallery = useCallback((idx: number, file: FileInfo) => {
         orderedFileInfos[idx] = file;
@@ -173,4 +193,61 @@ const FileResults = ({
     );
 };
 
-export default React.memo(FileResults);
+function BlockAwareFiles({blocks, ...props}: Props & {blocks: BlockSnapshot}) {
+    const [revealed, setRevealed] = useState<string[]>([]);
+    const theme = useTheme();
+    const intl = useIntl();
+    const {visible, hidden} = useMemo(() => {
+        const direct = new Set(props.fileChannels.filter((channel) => channel.type === 'D').map((channel) => channel.id));
+        const hiddenPosts = new Set<string>();
+        const visibleFiles = props.fileInfos.filter((file) => {
+            if (direct.has(file.channel_id || '') || (blocks.owner && blocks.owner === file.postAuthorId)) {
+                return true;
+            }
+            if (blocks.status !== 'ready') {
+                return false;
+            }
+            if (!blocks.ids.length || (file.postAuthorId && !blocks.ids.includes(file.postAuthorId))) {
+                return true;
+            }
+            if (file.postAuthorId && file.post_id) {
+                if (revealed.includes(file.post_id)) {
+                    return true;
+                }
+                hiddenPosts.add(file.post_id);
+            }
+            return false;
+        });
+        return {visible: visibleFiles, hidden: Array.from(hiddenPosts)};
+    }, [blocks, props.fileChannels, props.fileInfos, revealed]);
+    return (
+        <>
+            {hidden.map((id) => (
+                <Button
+                    key={id}
+                    theme={theme}
+                    text={intl.formatMessage(messages.hidden) + ' · ' + intl.formatMessage(messages.reveal)}
+                    emphasis='tertiary'
+                    onPress={() => setRevealed([...revealed, id])}
+                />
+            ))}
+            <FileResults
+                {...props}
+                fileInfos={visible}
+                revealed={revealed}
+                blocks={blocks}
+            />
+        </>
+    );
+}
+
+export default function ProtectedFileResults(props: Props) {
+    const blocks = useUserBlocks();
+    return (
+        <BlockAwareFiles
+            key={JSON.stringify([blocks.owner, blocks.status, blocks.ids])}
+            {...props}
+            blocks={blocks}
+        />
+    );
+}

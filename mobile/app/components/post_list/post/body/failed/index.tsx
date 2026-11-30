@@ -9,9 +9,13 @@ import {removePost} from '@actions/local/post';
 import {retryFailedPost} from '@actions/remote/post';
 import CompassIcon from '@components/compass_icon';
 import SlideUpPanelItem, {ITEM_HEIGHT} from '@components/slide_up_panel_item';
+import {MESSAGE_TYPE, SNACK_BAR_TYPE} from '@constants/snack_bar';
 import {useServerUrl} from '@context/server';
 import {bottomSheet, dismissBottomSheet} from '@screens/navigation';
+import EditOption from '@screens/post_options/options/edit_option';
+import {getSafetyErrorMessage} from '@utils/errors';
 import {bottomSheetSnapPoint} from '@utils/helpers';
+import {showSnackBar} from '@utils/snack_bar';
 
 import type PostModel from '@typings/database/models/servers/post';
 
@@ -43,12 +47,20 @@ const Failed = ({post, theme}: FailedProps) => {
                 >
                     <SlideUpPanelItem
                         leftIcon='send-outline'
-                        onPress={() => {
-                            dismissBottomSheet();
-                            retryFailedPost(serverUrl, post);
+                        onPress={async () => {
+                            await dismissBottomSheet();
+                            const {error} = await retryFailedPost(serverUrl, post);
+                            const policy = getSafetyErrorMessage(error);
+                            if (policy) {
+                                showSnackBar({barType: SNACK_BAR_TYPE.CREATE_POST_ERROR, customMessage: intl.formatMessage(policy), type: MESSAGE_TYPE.ERROR});
+                            }
                         }}
                         testID='post.failed.retry'
                         text={intl.formatMessage({id: 'mobile.post.failed_retry', defaultMessage: 'Try Again'})}
+                    />
+                    <EditOption
+                        post={post}
+                        canDelete={false}
                     />
                     <SlideUpPanelItem
                         destructive={true}
@@ -64,7 +76,7 @@ const Failed = ({post, theme}: FailedProps) => {
             );
         };
 
-        bottomSheet(renderContent, [1, bottomSheetSnapPoint(2, ITEM_HEIGHT)]);
+        bottomSheet(renderContent, [1, bottomSheetSnapPoint(3, ITEM_HEIGHT)]);
     }, [intl, post, serverUrl]);
 
     return (

@@ -9,7 +9,7 @@ import {observeChannel, observeIsChannelAutotranslated} from '@queries/servers/c
 import {observePost} from '@queries/servers/post';
 import {observeUser} from '@queries/servers/user';
 
-import Thread from './thread';
+import {ProtectedThread as Thread} from './thread';
 
 import type {WithDatabaseArgs} from '@typings/database/database';
 import type ThreadModel from '@typings/database/models/servers/thread';

@@ -62,6 +62,7 @@ const mockRemoveListener = jest.fn();
 const mockAddListener = jest.fn(() => mockRemoveListener);
 const mockNavigation = {
     setOptions: mockSetOptions,
+    isFocused: () => true,
     addListener: mockAddListener,
 };
 
@@ -100,6 +101,26 @@ describe('RescheduledDraft', () => {
     beforeEach(() => {
         jest.clearAllMocks();
         jest.mocked(useServerUrl).mockReturnValue(SERVER_URL);
+    });
+
+    it.each([false, true])('ignores an old update after another instance is opened, rejection %s', async (reject) => {
+        let finish!: () => void;
+        jest.mocked(updateScheduledPost).mockImplementationOnce(() => new Promise((resolve) => {
+            finish = () => resolve(reject ? {error: 'offline'} : {scheduledPost: {} as ScheduledPost});
+        }));
+        const old = renderWithEverything(<RescheduledDraft {...getBaseProps()}/>, {database});
+        act(() => old.getByTestId('custom_date_time_picker').props.handleChange(moment().add(3, 'days')));
+        const header = mockSetOptions.mock.lastCall![0].headerRight();
+        act(() => {
+            header.props.onPress();
+        });
+        old.unmount();
+        renderWithEverything(<RescheduledDraft {...getBaseProps()}/>, {database});
+        await act(async () => {
+            finish();
+        });
+        expect(navigateBack).not.toHaveBeenCalled();
+        expect(showSnackBar).not.toHaveBeenCalled();
     });
 
     it('should render correctly', () => {

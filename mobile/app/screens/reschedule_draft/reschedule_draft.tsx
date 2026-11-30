@@ -19,6 +19,7 @@ import {useTheme} from '@context/theme';
 import useAndroidHardwareBackHandler from '@hooks/android_back_handler';
 import {usePreventDoubleTap} from '@hooks/utils';
 import {navigateBack} from '@screens/navigation';
+import {getSafetyErrorMessage} from '@utils/errors';
 import {logDebug} from '@utils/log';
 import {showSnackBar} from '@utils/snack_bar';
 import {getTimezone} from '@utils/user';
@@ -56,10 +57,19 @@ const RescheduledDraft: React.FC<Props> = ({
     const serverUrl = useServerUrl();
     const [canSave, setCanSave] = useState(false);
     const [isUpdating, setIsUpdating] = useState(false);
+    const inFlight = useRef(false);
+    const active = useRef(true);
+    useEffect(() => {
+        active.current = true;
+        return () => {
+            active.current = false;
+        };
+    }, []);
     const selectedTime = useRef<string | null>(null);
     const userTimezone = getTimezone(currentUserTimezone);
 
     const onClose = useCallback(() => {
+        active.current = false;
         Keyboard.dismiss();
         navigateBack();
     }, []);
@@ -67,7 +77,9 @@ const RescheduledDraft: React.FC<Props> = ({
     const handleUIUpdates = useCallback((res: {error?: unknown}) => {
         if (res.error) {
             setIsUpdating(false);
-            const errorMessage = intl.formatMessage({id: 'mobile.scheduled_post.update.error', defaultMessage: 'There was a problem editing this message. Please try again.'});
+            setCanSave(true);
+            const safetyError = getSafetyErrorMessage(res.error);
+            const errorMessage = safetyError ? intl.formatMessage(safetyError) : intl.formatMessage({id: 'mobile.scheduled_post.update.error', defaultMessage: 'There was a problem editing this message. Please try again.'});
             showSnackBar({
                 barType: SNACK_BAR_TYPE.RESCHEDULED_POST,
                 customMessage: errorMessage,
@@ -79,6 +91,9 @@ const RescheduledDraft: React.FC<Props> = ({
     }, [intl, onClose]);
 
     const onSavePostMessage = usePreventDoubleTap(useCallback(async () => {
+        if (!active.current || inFlight.current) {
+            return;
+        }
         setIsUpdating(true);
         setCanSave(false);
         if (!selectedTime.current) {
@@ -93,9 +108,13 @@ const RescheduledDraft: React.FC<Props> = ({
             return;
         }
 
+        inFlight.current = true;
         const res = await updateScheduledPost(serverUrl, draft, parseInt(selectedTime.current, 10));
-        handleUIUpdates(res);
-    }, [draft, handleUIUpdates, intl, selectedTime, serverUrl]));
+        inFlight.current = false;
+        if (active.current && navigation.isFocused()) {
+            handleUIUpdates(res);
+        }
+    }, [navigation, draft, handleUIUpdates, intl, selectedTime, serverUrl]));
 
     useEffect(() => {
         navigation.setOptions({

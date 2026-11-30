@@ -9,9 +9,10 @@ import Animated from 'react-native-reanimated';
 import {GalleryInit} from '@context/gallery';
 import {useTheme} from '@context/theme';
 import {useChannelBookmarkFiles} from '@hooks/files';
+import {useOpenGallery} from '@hooks/open_gallery';
 import {usePreventDoubleTap} from '@hooks/utils';
 import ChannelBookmarkModel from '@typings/database/models/servers/channel_bookmark';
-import {fileToGalleryItem, openGalleryAtIndex} from '@utils/gallery';
+import {fileToGalleryItem} from '@utils/gallery';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 
 import AddBookmark from './add_bookmark';
@@ -72,6 +73,7 @@ const ChannelBookmarks = ({
     channelId, currentUserId, enableSecureFilePreview, publicLinkEnabled, showInInfo, separator = true,
 }: Props) => {
     const galleryIdentifier = `${channelId}-bookmarks`;
+    const openGallery = useOpenGallery();
     const theme = useTheme();
     const styles = getStyleSheet(theme);
     const loadedFiles = useChannelBookmarkFiles(bookmarks);
@@ -88,9 +90,9 @@ const ChannelBookmarks = ({
     const handlePreviewPress = usePreventDoubleTap(useCallback((idx: number) => {
         if (idx >= 0 && idx < files.length) {
             const items = files.map((f) => fileToGalleryItem(f, f.user_id, undefined, 0, f.id));
-            openGalleryAtIndex(galleryIdentifier, idx, items);
+            openGallery(galleryIdentifier, idx, items);
         }
-    }, [files, galleryIdentifier]));
+    }, [openGallery, files, galleryIdentifier]));
 
     const renderItem = useCallback(({item}: ListRenderItemInfo<ChannelBookmarkModel>) => {
         return (

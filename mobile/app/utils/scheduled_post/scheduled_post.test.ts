@@ -238,6 +238,8 @@ describe('getErrorStringFromCode', () => {
             'thread_deleted',
             'unable_to_send',
             'invalid_post',
+            'restricted_dm',
+            'safety_blocked',
         ];
 
         const expectedMessages = [
@@ -250,6 +252,8 @@ describe('getErrorStringFromCode', () => {
             'Thread Deleted',
             'Unable to Send',
             'Invalid Post',
+            'Messages cannot be sent in this conversation.',
+            'Message not sent. Edit the content or contact sjw@beginbuddy.com.',
         ];
 
         testCases.forEach((errorCode, index) => {

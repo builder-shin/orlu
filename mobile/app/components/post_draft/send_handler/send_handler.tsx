@@ -109,6 +109,7 @@ export default function SendHandler({
     }, [channelId, rootId, serverUrl]);
 
     const {handleSendMessage, canSend} = useHandleSendMessage({
+        isComposer: true,
         value,
         channelId,
         rootId,

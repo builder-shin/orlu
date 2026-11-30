@@ -19,6 +19,7 @@ import ClientIntegrations, {type ClientIntegrationsMix} from './integrations';
 import ClientPosts, {type ClientPostsMix} from './posts';
 import ClientPreferences, {type ClientPreferencesMix} from './preferences';
 import ClientProperties, {type ClientPropertiesMix} from './properties';
+import ClientSafety, {type ClientSafetyMix} from './safety';
 import ClientScheduledPost, {type ClientScheduledPostMix} from './scheduled_post';
 import ClientTeams, {type ClientTeamsMix} from './teams';
 import ClientThreads, {type ClientThreadsMix} from './threads';
@@ -41,6 +42,7 @@ interface Client extends ClientBase,
     ClientPostsMix,
     ClientPreferencesMix,
     ClientPropertiesMix,
+    ClientSafetyMix,
     ClientScheduledPostMix,
     ClientTeamsMix,
     ClientThreadsMix,
@@ -66,6 +68,7 @@ class Client extends mix(ClientBase).with(
     ClientPosts,
     ClientPreferences,
     ClientProperties,
+    ClientSafety,
     ClientScheduledPost,
     ClientTeams,
     ClientThreads,

@@ -227,8 +227,9 @@ describe('create, update & delete posts', () => {
 
         const result = await createPost(serverUrl, post1);
         expect(result).toBeDefined();
-        expect(result.error).toBeUndefined();
-        expect(result.data).toBeTruthy();
+        expect(result.error).toBeDefined();
+        expect(result.post).toBeUndefined();
+        expect(result.data).toBeFalsy();
     });
 
     it('createPost - fail on deleted root post server error', async () => {
@@ -240,8 +241,9 @@ describe('create, update & delete posts', () => {
 
         const result = await createPost(serverUrl, post1);
         expect(result).toBeDefined();
-        expect(result.error).toBeUndefined();
-        expect(result.data).toBeTruthy();
+        expect(result.error).toBeDefined();
+        expect(result.post).toBeUndefined();
+        expect(result.data).toBeFalsy();
     });
 
     it('createPost - fail on town square read only server error', async () => {
@@ -253,8 +255,9 @@ describe('create, update & delete posts', () => {
 
         const result = await createPost(serverUrl, post1);
         expect(result).toBeDefined();
-        expect(result.error).toBeUndefined();
-        expect(result.data).toBeTruthy();
+        expect(result.error).toBeDefined();
+        expect(result.post).toBeUndefined();
+        expect(result.data).toBeFalsy();
     });
 
     it('createPost - fail on plugin dismissed post server error', async () => {
@@ -266,8 +269,9 @@ describe('create, update & delete posts', () => {
 
         const result = await createPost(serverUrl, post1);
         expect(result).toBeDefined();
-        expect(result.error).toBeUndefined();
-        expect(result.data).toBeTruthy();
+        expect(result.error).toBeDefined();
+        expect(result.post).toBeUndefined();
+        expect(result.data).toBeFalsy();
     });
 
     it('createPost - should revalidate the channel decisions when the server refuses a burn-on-read post', async () => {
@@ -344,6 +348,30 @@ describe('create, update & delete posts', () => {
         expect(result).toBeDefined();
         expect(result.error).toBeUndefined();
         expect(result.data).toBeTruthy();
+    });
+
+    it('keeps a failed outbox row and its attachments editable after a policy rejection', async () => {
+        const localId = user1.id + ':pending';
+        const failure = {server_error_id: 'app.safety_filter.blocked'};
+        await operator.handleSystem({systems: [{id: SYSTEM_IDENTIFIERS.CURRENT_USER_ID, value: user1.id}], prepareRecordsOnly: false});
+
+        // This path writes a real Watermelon batch; the suite's placeholder reaction is not a model.
+        mockAddRecentReaction.mockReturnValueOnce([]);
+        mockClient.createPost.mockImplementationOnce(throwFunc);
+        await createPost(serverUrl, {...post1, pending_post_id: localId}, [TestHelper.fakeFileInfo(fileInfo1)]);
+        const db = DatabaseManager.getServerDatabaseAndOperator(serverUrl).database;
+        const failed = (await getPostById(db, localId))!;
+        mockClient.createPost.mockImplementationOnce(() => {
+            throw failure;
+        });
+        expect(failed.props?.failed).toBe(true);
+        const rejected = await retryFailedPost(serverUrl, failed);
+        expect(rejected.error).toBe(failure);
+        expect(failed.props?.failed).toBe(true);
+        expect((await failed.toApi()).file_ids).toContain(fileInfo1.id);
+        const revised = await retryFailedPost(serverUrl, failed, {message: 'revised', file_ids: [fileInfo1.id!]});
+        expect(revised.error).toBeUndefined();
+        expect(mockClient.createPost).toHaveBeenLastCalledWith(expect.objectContaining({message: 'revised', file_ids: [fileInfo1.id]}));
     });
 
     it('retryFailedPost - handle database not found', async () => {

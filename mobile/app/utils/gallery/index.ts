@@ -8,6 +8,7 @@ import {measure, type AnimatedRef} from 'react-native-reanimated';
 
 import {Screens} from '@constants';
 import {SNACK_BAR_TYPE} from '@constants/snack_bar';
+import {galleryOpeningId, releaseGalleryOpening} from '@context/gallery_access';
 import {navigateToScreen} from '@screens/navigation';
 import EphemeralStore from '@store/ephemeral_store';
 import {isImage, isVideo} from '@utils/file';
@@ -146,6 +147,8 @@ export function openGalleryAtIndex(galleryIdentifier: string, initialIndex: numb
     // Check if the file at initialIndex is rejected by plugin
     const initialItem = items[initialIndex];
     if (initialItem?.id && EphemeralStore.isFileRejected(initialItem.id)) {
+        releaseGalleryOpening(galleryOpeningId(items));
+
         // Show error snackbar with the plugin's rejection reason
         const rejectionReason = EphemeralStore.getRejectionReason(initialItem.id);
         showSnackBar({
@@ -161,7 +164,7 @@ export function openGalleryAtIndex(galleryIdentifier: string, initialIndex: numb
         galleryIdentifier,
         hideActions,
         initialIndex,
-        items,
+        openingId: galleryOpeningId(items),
     };
 
     navigateToScreen(Screens.GALLERY, props);

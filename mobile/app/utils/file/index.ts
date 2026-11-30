@@ -9,6 +9,7 @@ import {Alert, Linking, Platform} from 'react-native';
 import Permissions, {PERMISSIONS} from 'react-native-permissions';
 
 import {Files, ServerErrors} from '@constants';
+import {getSafetyErrorMessage} from '@utils/errors';
 import {generateId} from '@utils/general';
 import keyMirror from '@utils/key_mirror';
 import {logDebug, logError} from '@utils/log';
@@ -508,6 +509,13 @@ export function getLocalFilePathFromFile(serverUrl: string, file: FileInfo | Fil
     throw new Error('File path could not be set');
 }
 
+// The downloader accepts a literal filename. Native viewers and Expo File accept a file URI.
+export function getDocumentCacheURI(serverUrl: string, file: FileInfo) {
+    const path = getLocalFilePathFromFile(serverUrl, file);
+    const leaf = path.lastIndexOf('/') + 1;
+    return path.slice(0, leaf) + encodeURIComponent(path.slice(leaf));
+}
+
 export async function extractFileInfo(files: Array<Asset | DocumentPickerResponse | PastedFile>) {
     const out: ExtractedFileInfo[] = [];
 
@@ -586,6 +594,11 @@ export function uploadDisabledByPolicyWarning(intl: IntlShape) {
 }
 
 export function getUploadErrorMessage(intl: IntlShape, errorMessage: string, errorName?: string) {
+    const safetyError = getSafetyErrorMessage(errorName);
+    if (safetyError) {
+        return intl.formatMessage(safetyError);
+    }
+
     // The client may not know about a denial yet (the decision is still loading or went stale), so the
     // server's own refusal is shown in the same words the disabled button would have used.
     if (errorName === ServerErrors.UPLOAD_DENIED_BY_POLICY_ERROR) {

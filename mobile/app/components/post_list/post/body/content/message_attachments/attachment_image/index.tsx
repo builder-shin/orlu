@@ -10,8 +10,8 @@ import ProgressiveImage from '@components/progressive_image';
 import {GalleryInit} from '@context/gallery';
 import {useIsTablet} from '@hooks/device';
 import {useGalleryItem} from '@hooks/gallery';
+import {useOpenGallery} from '@hooks/open_gallery';
 import {lookupMimeType} from '@utils/file';
-import {openGalleryAtIndex} from '@utils/gallery';
 import {isGifTooLarge, calculateDimensions, getViewPortWidth} from '@utils/images';
 import {urlSafeBase64Encode} from '@utils/security';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
@@ -54,6 +54,7 @@ export type Props = {
 
 const AttachmentImage = ({imageUrl, imageMetadata, layoutWidth, location, postId, theme}: Props) => {
     const galleryIdentifier = `${postId}-AttachmentImage-${location}`;
+    const openGallery = useOpenGallery();
     const [error, setError] = useState(false);
     const fileId = useMemo(() => `uid-${urlSafeBase64Encode(imageUrl)}`, [imageUrl]);
     const isTablet = useIsTablet();
@@ -78,7 +79,7 @@ const AttachmentImage = ({imageUrl, imageMetadata, layoutWidth, location, postId
             lastPictureUpdate: 0,
             cacheKey: fileId || '',
         };
-        openGalleryAtIndex(galleryIdentifier, 0, [item]);
+        openGallery(galleryIdentifier, 0, [item]);
     };
 
     const {ref, onGestureEvent, styles} = useGalleryItem(

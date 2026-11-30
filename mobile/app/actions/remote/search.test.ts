@@ -59,6 +59,7 @@ const mockClient = {
     getProfilesByIds: jest.fn((ids: string[]) => (ids.map((id) => ({...user1, id})))),
     getChannel: jest.fn((_channelId: string) => ({id: _channelId, name: 'channel1', creatorId: user1.id, total_msg_count: 100})),
     getMyChannelMember: jest.fn((_channelId: string) => ({id: user1.id + '-' + _channelId, user_id: user1.id, channel_id: _channelId, roles: '', msg_count: 100, mention_count: 0})),
+    getPostsByIds: jest.fn(async (ids: string[]) => ids.map((id) => ({...post1, id, user_id: 'source-author'}))),
     searchFiles: jest.fn(() => ({file_infos: {[fileInfo1.id as string]: fileInfo1}, order: [fileInfo1.id]})),
 };
 
@@ -136,6 +137,13 @@ describe('search', () => {
         expect(result.posts?.length).toBe(1);
         expect(result.order).toBeDefined();
         expect(result.order?.length).toBe(1);
+    });
+
+    it('resolves the author of an uncached source independently of the file uploader', async () => {
+        const file = {...fileInfo1, post_id: 'uncached-source', user_id: 'uploader'};
+        mockClient.searchFiles.mockReturnValueOnce({file_infos: {fileid1: file}, order: ['fileid1']});
+        const result = await searchFiles(serverUrl, teamId, {terms: 'test', is_or_search: false});
+        expect(result.files?.[0].postAuthorId).toBe('source-author');
     });
 
     it('searchFiles - handle request error', async () => {

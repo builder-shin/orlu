@@ -8,7 +8,7 @@ import websocketManager from '@managers/websocket_manager';
 import {getIsScheduledPostEnabled} from '@queries/servers/scheduled_post';
 import {getCurrentUserId} from '@queries/servers/system';
 import ScheduledPostModel from '@typings/database/models/servers/scheduled_post';
-import {getFullErrorMessage} from '@utils/errors';
+import {getFullErrorMessage, getSafetyErrorMessage, isServerError} from '@utils/errors';
 import {logError} from '@utils/log';
 import {isScheduledPostModel} from '@utils/scheduled_post';
 
@@ -24,19 +24,20 @@ export async function createScheduledPost(serverUrl: string, schedulePost: Sched
         const client = NetworkManager.getClient(serverUrl);
         const response = await client.createScheduledPost(schedulePost, connectionId);
 
-        if (response) {
-            await operator.handleScheduledPosts({
-                actionType: ActionType.SCHEDULED_POSTS.CREATE_OR_UPDATED_SCHEDULED_POST,
-                scheduledPosts: [response],
-                prepareRecordsOnly: false,
-            });
+        if (!response?.id) {
+            throw new Error('Missing scheduled post confirmation');
         }
+        await operator.handleScheduledPosts({
+            actionType: ActionType.SCHEDULED_POSTS.CREATE_OR_UPDATED_SCHEDULED_POST,
+            scheduledPosts: [response],
+            prepareRecordsOnly: false,
+        });
 
         return {data: true, response};
     } catch (error) {
         logError('error on createScheduledPost', getFullErrorMessage(error));
         forceLogoutIfNecessary(serverUrl, error);
-        return {error: getFullErrorMessage(error)};
+        return {error: getSafetyErrorMessage(error) && isServerError(error) ? error.server_error_id : getFullErrorMessage(error)};
     }
 }
 
@@ -62,7 +63,7 @@ export async function updateScheduledPost(serverUrl: string, scheduledPost: Sche
     } catch (error) {
         logError('error on updateScheduledPost', getFullErrorMessage(error));
         forceLogoutIfNecessary(serverUrl, error);
-        return {error: getFullErrorMessage(error)};
+        return {error: getSafetyErrorMessage(error) && isServerError(error) ? error.server_error_id : getFullErrorMessage(error)};
     }
 }
 

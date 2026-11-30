@@ -24,7 +24,7 @@ import {useTheme} from '@context/theme';
 import useDidMount from '@hooks/did_mount';
 import {alertFailedToOpenDocument, alertOnlyPDFSupported} from '@utils/document';
 import {getFullErrorMessage} from '@utils/errors';
-import {deleteFile, fileExists, getLocalFilePathFromFile, hasWriteStoragePermission, isPdf, pathWithPrefix} from '@utils/file';
+import {deleteFile, fileExists, getDocumentCacheURI, getLocalFilePathFromFile, hasWriteStoragePermission, isPdf, pathWithPrefix} from '@utils/file';
 import {galleryItemToFileInfo} from '@utils/gallery';
 import {logDebug} from '@utils/log';
 import {previewPdf} from '@utils/navigation';
@@ -166,8 +166,8 @@ const DownloadWithAction = ({action, enableSecureFilePreview, item, onShareCallb
                     }
                 } else {
                     viewDocument({
-                        uri: pathWithPrefix('file://', path),
-                        headerTitle: decodeURIComponent(item.name),
+                        uri: path.startsWith('file://') ? path : getDocumentCacheURI(serverUrl, galleryItemToFileInfo(item)),
+                        headerTitle: item.name,
                         mimeType: item.mime_type,
                     }).catch(() => {
                         const file = galleryItemToFileInfo(item);
@@ -268,7 +268,8 @@ const DownloadWithAction = ({action, enableSecureFilePreview, item, onShareCallb
         try {
             const path = getLocalFilePathFromFile(serverUrl, galleryItemToFileInfo(item));
             if (path) {
-                const exists = fileExists(path);
+                const documentURI = getDocumentCacheURI(serverUrl, galleryItemToFileInfo(item));
+                const exists = fileExists(action === 'opening' ? documentURI : path);
                 let actionToExecute: (response: ClientResponse) => Promise<void>;
                 switch (action) {
                     case 'sharing':
@@ -289,7 +290,7 @@ const DownloadWithAction = ({action, enableSecureFilePreview, item, onShareCallb
                     actionToExecute({
                         code: 200,
                         ok: true,
-                        data: {path: path.replace('file://', '')},
+                        data: {path: action === 'opening' ? documentURI : path.replace('file://', '')},
                     });
                 } else {
                     if (item.type === 'avatar') {
@@ -297,7 +298,13 @@ const DownloadWithAction = ({action, enableSecureFilePreview, item, onShareCallb
                     } else {
                         downloadPromise.current = downloadFile(serverUrl, item.id!, path);
                     }
-                    downloadPromise.current?.then(actionToExecute).catch(() => {
+                    downloadPromise.current?.then((response) => {
+                        if (!response.ok) {
+                            deleteFile(documentURI);
+                            throw new Error('File download failed');
+                        }
+                        return mounted.current ? actionToExecute(response) : undefined;
+                    }).catch(() => {
                         setError(intl.formatMessage({id: 'download.error', defaultMessage: 'Unable to download the file. Try again later'}));
                     });
                     downloadPromise.current?.progress?.(setProgress);

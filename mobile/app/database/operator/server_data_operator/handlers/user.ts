@@ -57,7 +57,7 @@ const UserHandler = <TBase extends Constructor<ServerDataOperatorBase>>(supercla
             const rawPreferencesMap = new Map(filtered.map((p) => [`${p.category}-${p.name}`, p]));
             for (const pref of stored) {
                 const exists = rawPreferencesMap.get(`${pref.category}-${pref.name}`);
-                if (!exists) {
+                if (!exists && pref.category !== 'blocked_user') {
                     pref.prepareDestroyPermanently();
                     deleteValues.push(pref);
                 }

@@ -59,6 +59,9 @@ const SEARCH = 'search';
 const SELECT_TEAM = 'select_team';
 const SERVER = 'server';
 const SETTINGS = '(settings)';
+const REPORT_POST = 'report_post';
+const SAFETY_REPORTS = 'safety_reports';
+const BLOCKED_USERS = 'blocked_users';
 const ACCOUNT_MANAGEMENT = 'account_management';
 const DELETION_STATUS = 'deletion_status';
 const SETTINGS_ADVANCED = 'settings_advanced';
@@ -144,6 +147,9 @@ export default {
     SERVER,
     SETTINGS,
     ACCOUNT_MANAGEMENT,
+    REPORT_POST,
+    SAFETY_REPORTS,
+    BLOCKED_USERS,
     DELETION_STATUS,
     SETTINGS_ADVANCED,
     SETTINGS_DISPLAY,

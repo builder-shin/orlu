@@ -10,8 +10,8 @@ import ExpoImage from '@components/expo_image';
 import {View as ViewConstants} from '@constants';
 import {GalleryInit} from '@context/gallery';
 import {useGalleryItem} from '@hooks/gallery';
+import {useOpenGallery} from '@hooks/open_gallery';
 import {lookupMimeType} from '@utils/file';
-import {openGalleryAtIndex} from '@utils/gallery';
 import {isTablet} from '@utils/helpers';
 import {calculateDimensions} from '@utils/images';
 import {type BestImage, getNearestPoint} from '@utils/opengraph';
@@ -62,6 +62,7 @@ const OpengraphImage = ({isReplyPost, layoutWidth, location, metadata, openGraph
     if (fileId.current === null) {
         fileId.current = `uid-opengraph-image-${postId}`;
     }
+    const openGallery = useOpenGallery();
     const dimensions = useWindowDimensions();
     const style = getStyleSheet(theme);
     const galleryIdentifier = `${postId}-OpenGraphImage-${location}`;
@@ -104,7 +105,7 @@ const OpengraphImage = ({isReplyPost, layoutWidth, location, metadata, openGraph
             lastPictureUpdate: 0,
             cacheKey: fileId.current!,
         };
-        openGalleryAtIndex(galleryIdentifier, 0, [item]);
+        openGallery(galleryIdentifier, 0, [item]);
     };
 
     const source: ImageSource = {};

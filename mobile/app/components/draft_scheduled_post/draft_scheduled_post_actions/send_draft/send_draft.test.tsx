@@ -4,8 +4,8 @@
 import React from 'react';
 import {Alert} from 'react-native';
 
-import {removeDraft} from '@actions/local/draft';
 import {updateScheduledPostErrorCode} from '@actions/local/scheduled_post';
+import {beginDraftSubmission} from '@actions/local/submitted_draft';
 import {createPost} from '@actions/remote/post';
 import {deleteScheduledPost} from '@actions/remote/scheduled_post';
 import {General} from '@constants';
@@ -25,6 +25,8 @@ const SERVER_URL = 'https://www.baseUrl.com';
 jest.mock('@screens/navigation', () => ({
     dismissBottomSheet: jest.fn(),
 }));
+
+jest.mock('@actions/local/submitted_draft');
 
 jest.mock('@actions/local/draft', () => ({
     removeDraft: jest.fn(),
@@ -84,6 +86,7 @@ describe('Send Draft', () => {
 
     beforeEach(async () => {
         jest.clearAllMocks();
+        jest.mocked(beginDraftSubmission).mockReturnValue({clear: jest.fn(), end: jest.fn()});
         const server = await TestHelper.setupServerDatabase(SERVER_URL);
         database = server.database;
     });
@@ -98,9 +101,12 @@ describe('Send Draft', () => {
         expect(getByText('Send draft')).toBeTruthy();
     });
 
-    it('should call removeDraft when send draft is pressed for draft', async () => {
+    it('should clear the captured draft when the server acknowledges the send', async () => {
+        const clear = jest.fn();
+        jest.mocked(beginDraftSubmission).mockReturnValueOnce({clear, end: jest.fn()});
         jest.mocked(createPost).mockResolvedValueOnce({
             data: true,
+            post: {id: 'posted'} as Post,
         });
         jest.mocked(canPostDraftInChannelOrThread).mockResolvedValueOnce(true);
         const wrapper = renderWithIntlAndTheme(
@@ -123,7 +129,7 @@ describe('Send Draft', () => {
             jest.mocked(sendMessageWithAlert).mock.calls[0][0].sendMessageHandler();
         });
 
-        expect(removeDraft).toHaveBeenCalled();
+        expect(clear).toHaveBeenCalled();
     });
 
     it('should call deleteScheduledPost when send button is pressed for scheduled post', async () => {
@@ -135,6 +141,7 @@ describe('Send Draft', () => {
 
         jest.mocked(createPost).mockResolvedValueOnce({
             data: true,
+            post: {id: 'posted'} as Post,
         });
         jest.mocked(canPostDraftInChannelOrThread).mockResolvedValueOnce(true);
         const wrapper = renderWithIntlAndTheme(
@@ -192,6 +199,7 @@ describe('Send Draft', () => {
                 root_id: '',
                 message: 'value',
             }, [],
+            false,
         );
     });
 
@@ -209,6 +217,25 @@ describe('Send Draft', () => {
         expect(getByText('Send')).toBeTruthy();
     });
 
+    it('keeps the scheduled post when sending now receives no server post ID', async () => {
+        jest.mocked(createPost).mockResolvedValueOnce({error: Error('rejected')});
+        jest.mocked(canPostDraftInChannelOrThread).mockResolvedValueOnce(true);
+        const screen = renderWithEverything(
+            <SendDraft
+                {...baseProps}
+                draftType={DRAFT_TYPE_SCHEDULED}
+                postId='scheduled-id'
+            />, {database});
+        await act(async () => {
+            fireEvent.press(screen.getByTestId('send_draft_button'));
+        });
+        await act(async () => {
+            await jest.mocked(sendMessageWithAlert).mock.calls[0][0].sendMessageHandler();
+        });
+        expect(createPost).toHaveBeenCalledTimes(1);
+        expect(deleteScheduledPost).not.toHaveBeenCalled();
+    });
+
     test('should handle deleteScheduledPost failure and call handleUpdateScheduledPostErrorCode', async () => {
         const mockError = new Error('Failed to delete scheduled post');
         jest.mocked(deleteScheduledPost).mockResolvedValue({error: mockError});
@@ -217,6 +244,7 @@ describe('Send Draft', () => {
         });
         jest.mocked(createPost).mockResolvedValueOnce({
             data: true,
+            post: {id: 'posted'} as Post,
         });
         jest.mocked(canPostDraftInChannelOrThread).mockResolvedValueOnce(true);
 

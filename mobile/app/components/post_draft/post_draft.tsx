@@ -1,11 +1,14 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
+import {DeviceEventEmitter} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
+import {noteComposerEdit} from '@actions/local/submitted_draft';
 import {fetchGroupMessageMembersCommonTeams} from '@actions/remote/channel';
 import Autocomplete from '@components/autocomplete';
+import {Events} from '@constants';
 import {useServerUrl} from '@context/server';
 import {useAutocompleteDefaultAnimatedValues} from '@hooks/autocomplete';
 import {useDefaultHeaderHeight} from '@hooks/header';
@@ -64,6 +67,20 @@ function PostDraft({
     const headerHeight = useDefaultHeaderHeight();
     const serverUrl = useServerUrl();
     const {bottom} = useSafeAreaInsets();
+
+    const editValue = useCallback<React.Dispatch<React.SetStateAction<string>>>((next) => {
+        noteComposerEdit(serverUrl, channelId, rootId);
+        setValue(next);
+    }, [serverUrl, channelId, rootId]);
+    const onDraftSent = useCallback((sent: {serverUrl: string; channelId: string; rootId: string; message: string}) => {
+        if (sent.serverUrl === serverUrl && sent.channelId === channelId && sent.rootId === rootId) {
+            setValue((text) => (text === sent.message ? '' : text));
+        }
+    }, [serverUrl, channelId, rootId]);
+    useEffect(() => {
+        const listener = DeviceEventEmitter.addListener(Events.DRAFT_SEND_CONFIRMED, onDraftSent);
+        return () => listener.remove();
+    }, [onDraftSent]);
 
     // A team DM is read-only once any member has left its team. While pending or on error, keep the input (the server enforces).
     const [leftTeam, setLeftTeam] = useState(false);
@@ -133,7 +150,7 @@ function PostDraft({
             canShowPostPriority={canShowPostPriority}
             updateCursorPosition={setCursorPosition}
             updatePostInputTop={setPostInputTop}
-            updateValue={setValue}
+            updateValue={editValue}
             value={value}
             setIsFocused={setIsFocused}
             onPostCreated={onPostCreated}
@@ -144,7 +161,7 @@ function PostDraft({
     const autoComplete = isFocused ? (
         <Autocomplete
             position={animatedAutocompletePosition}
-            updateValue={setValue}
+            updateValue={editValue}
             rootId={rootId}
             channelId={channelId}
             cursorPosition={cursorPosition}

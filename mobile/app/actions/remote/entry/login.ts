@@ -2,6 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {fetchConfigAndLicense} from '@actions/remote/systems';
+import {refreshUserBlocks} from '@actions/remote/user_blocks';
 import DatabaseManager from '@database/manager';
 import {getServerCredentials} from '@init/credentials';
 import EphemeralModeManager from '@managers/ephemeral_mode_manager';
@@ -39,6 +40,7 @@ export async function loginEntry({serverUrl}: AfterLoginArgs): Promise<{error?: 
             await EphemeralModeManager.addServer(serverUrl);
             await WebsocketManager.createClient(serverUrl, credentials.token, credentials.preauthSecret);
             await WebsocketManager.initializeClient(serverUrl, 'Login');
+            refreshUserBlocks(serverUrl);
         }
 
         return {};

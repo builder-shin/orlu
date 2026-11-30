@@ -2,6 +2,7 @@
 // See LICENSE.txt for license information.
 
 interface ClientConfig {
+    EnableBasicSafety?: string;
     AboutLink: string;
     AllowBannerDismissal: string;
     AllowCustomThemes: string;

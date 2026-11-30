@@ -11,9 +11,10 @@ import {usePostConfig} from '@context/post_config';
 import {useIsTablet} from '@hooks/device';
 import {useImageAttachments} from '@hooks/files';
 import {useIsInViewPort} from '@hooks/in_viewport';
+import {useOpenGallery} from '@hooks/open_gallery';
 import {usePreventDoubleTap} from '@hooks/utils';
 import {fileExists, isImage, isVideo} from '@utils/file';
-import {fileToGalleryItem, openGalleryAtIndex} from '@utils/gallery';
+import {fileToGalleryItem} from '@utils/gallery';
 import {getViewPortWidth} from '@utils/images';
 
 import File from './file';
@@ -64,6 +65,7 @@ const Files = ({
     isPermalinkPreview = false,
 }: FilesProps) => {
     const galleryIdentifier = `${postId}-fileAttachments-${location}`;
+    const openGallery = useOpenGallery();
     const inViewPort = useIsInViewPort(location, postId ?? '');
     const isTablet = useIsTablet();
     const {canDownloadFiles, enableSecureFilePreview} = usePostConfig();
@@ -84,8 +86,8 @@ const Files = ({
 
     const handlePreviewPress = usePreventDoubleTap(useCallback((idx: number) => {
         const items = filesForGallery.map((f) => fileToGalleryItem(f, f.user_id, postProps, 0, f.id));
-        openGalleryAtIndex(galleryIdentifier, idx, items);
-    }, [filesForGallery, galleryIdentifier, postProps]));
+        openGallery(galleryIdentifier, idx, items);
+    }, [openGallery, filesForGallery, galleryIdentifier, postProps]));
 
     const updateFileForGallery = useCallback((idx: number, file: FileInfo) => {
         const newFilesForGallery = [...filesForGallery];

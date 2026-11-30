@@ -7,10 +7,12 @@ import {Text, TouchableHighlight, View} from 'react-native';
 
 import {switchToChannelById} from '@actions/remote/channel';
 import {fetchAndSwitchToThread} from '@actions/remote/thread';
+import Button from '@components/button';
 import CompassIcon from '@components/compass_icon';
 import FormattedText from '@components/formatted_text';
 import FriendlyDate from '@components/friendly_date';
 import RemoveMarkdown from '@components/remove_markdown';
+import SafetyPostGate from '@components/safety/post_gate';
 import TouchableWithFeedback from '@components/touchable_with_feedback';
 import {Screens} from '@constants';
 import {useServerUrl} from '@context/server';
@@ -292,5 +294,32 @@ const Thread = ({author, channel, location, post, teammateNameDisplay, testID, t
         </TouchableHighlight>
     );
 };
+
+export function ProtectedThread(props: Props) {
+    const serverUrl = useServerUrl();
+    const intl = useIntl();
+    const theme = useTheme();
+    const openReplies = usePreventDoubleTap(() => fetchAndSwitchToThread(serverUrl, props.thread.id));
+    if (!props.post || props.post.deleteAt > 0) {
+        return <Thread {...props}/>;
+    }
+    return (
+        <SafetyPostGate
+            authorId={props.post?.userId}
+            channelId={props.channel?.id}
+            postId={props.thread.id}
+            hiddenAction={props.thread.replyCount > 0 && (
+                <Button
+                    theme={theme}
+                    text={intl.formatMessage({id: 'threads.replies', defaultMessage: '{count} {count, plural, one {reply} other {replies}}'}, {count: props.thread.replyCount})}
+                    onPress={openReplies}
+                    emphasis='tertiary'
+                />
+            )}
+        >
+            <Thread {...props}/>
+        </SafetyPostGate>
+    );
+}
 
 export default Thread;

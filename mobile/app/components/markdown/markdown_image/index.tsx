@@ -19,9 +19,10 @@ import {GalleryInit} from '@context/gallery';
 import {useServerUrl} from '@context/server';
 import {useIsTablet} from '@hooks/device';
 import {useGalleryItem} from '@hooks/gallery';
+import {useOpenGallery} from '@hooks/open_gallery';
 import {bottomSheet, dismissBottomSheet} from '@screens/navigation';
 import {lookupMimeType} from '@utils/file';
-import {fileToGalleryItem, openGalleryAtIndex} from '@utils/gallery';
+import {fileToGalleryItem} from '@utils/gallery';
 import {bottomSheetSnapPoint} from '@utils/helpers';
 import {calculateDimensions, getViewPortWidth, isGifTooLarge} from '@utils/images';
 import {getMarkdownImageSize, removeImageProxyForKey} from '@utils/markdown';
@@ -84,6 +85,7 @@ const MarkdownImage = ({
     sourceSize,
     theme,
 }: MarkdownImageProps) => {
+    const openGallery = useOpenGallery();
     const intl = useIntl();
     const isTablet = useIsTablet();
     const style = getStyleSheet(theme);
@@ -134,8 +136,8 @@ const MarkdownImage = ({
             mime_type: lookupMimeType(fileInfo.name),
             type: 'image',
         };
-        openGalleryAtIndex(galleryIdentifier, 0, [item]);
-    }, [fileInfo, galleryIdentifier]);
+        openGallery(galleryIdentifier, 0, [item]);
+    }, [openGallery, fileInfo, galleryIdentifier]);
 
     const {ref, onGestureEvent, styles} = useGalleryItem(
         galleryIdentifier,

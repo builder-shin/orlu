@@ -10,6 +10,7 @@ import {showPermalink} from '@actions/remote/permalink';
 import {fetchAndSwitchToThread} from '@actions/remote/thread';
 import FormattedText from '@components/formatted_text';
 import UnrevealedBurnOnReadPost from '@components/post_list/post/burn_on_read/unrevealed';
+import SafetyPostGate from '@components/safety/post_gate';
 import SystemAvatar from '@components/system_avatar';
 import SystemHeader from '@components/system_header';
 import {Screens} from '@constants';
@@ -468,5 +469,20 @@ const Post = ({
         </View>
     );
 };
+
+export function ProtectedPost(props: PostProps) {
+    if (props.post.deleteAt > 0 || props.post.type === 'account_deleted_root') {
+        return <Post {...props}/>;
+    }
+    return (
+        <SafetyPostGate
+            authorId={props.post.userId}
+            channelId={props.post.channelId}
+            postId={props.post.id}
+        >
+            <Post {...props}/>
+        </SafetyPostGate>
+    );
+}
 
 export default Post;

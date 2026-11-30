@@ -158,7 +158,7 @@ export function hasSpecialMentions(message: string): boolean {
     return result;
 }
 
-export async function persistentNotificationsConfirmation(serverUrl: string, value: string, mentionsList: string[], intl: IntlShape, sendMessage: () => void, persistentNotificationMaxRecipients: number, persistentNotificationInterval: number, currentUserId: string, channelName?: string, channelType?: ChannelType) {
+export async function persistentNotificationsConfirmation(serverUrl: string, value: string, mentionsList: string[], intl: IntlShape, sendMessage: () => void, persistentNotificationMaxRecipients: number, persistentNotificationInterval: number, currentUserId: string, channelName?: string, channelType?: ChannelType, onCancel?: () => void) {
     let title = '';
     let description = '';
     let buttons: AlertButton[] = [{
@@ -261,7 +261,7 @@ export async function persistentNotificationsConfirmation(serverUrl: string, val
     Alert.alert(
         title,
         description,
-        buttons,
+        onCancel ? buttons.map((button) => ({...button, onPress: button.onPress || onCancel})) : buttons,
     );
 }
 

@@ -27,6 +27,7 @@ export default keyMirror({
     TEAM_SWITCH: null,
     USER_TYPING: null,
     USER_STOP_TYPING: null,
+    DRAFT_SEND_CONFIRMED: null,
     POST_LIST_SCROLL_TO_BOTTOM: null,
     SWIPEABLE: null,
     ITEM_IN_VIEWPORT: null,

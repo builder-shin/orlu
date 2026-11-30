@@ -17,6 +17,7 @@ import {usePersistentNotificationProps} from '@hooks/persistent_notification_pro
 import {navigateToScreen} from '@screens/navigation';
 import CallbackStore from '@store/callback_store';
 import {useCurrentScreen} from '@store/navigation_store';
+import {confirmSend} from '@utils/draft';
 import {persistentNotificationsConfirmation} from '@utils/post';
 import {changeOpacity, makeStyleSheetFromTheme} from '@utils/theme';
 
@@ -193,9 +194,10 @@ function DraftInput({
         const schedulingInfo = (schedulingInfoParam && 'scheduled_at' in schedulingInfoParam) ? schedulingInfoParam : undefined;
 
         if (persistentNotificationsEnabled) {
-            const sendMessageWithScheduledPost = () => sendMessage(schedulingInfo);
-            await persistentNotificationsConfirmation(serverUrl, value, mentionsList, intl, sendMessageWithScheduledPost, persistentNotificationMaxRecipients, persistentNotificationInterval, currentUserId, channelName, channelType);
-            return Promise.resolve();
+            return confirmSend(
+                (accept, cancel) => persistentNotificationsConfirmation(serverUrl, value, mentionsList, intl, accept, persistentNotificationMaxRecipients, persistentNotificationInterval, currentUserId, channelName, channelType, cancel),
+                () => sendMessage(schedulingInfo),
+            );
         }
         return sendMessage(schedulingInfo);
     }, [persistentNotificationsEnabled, serverUrl, value, mentionsList, intl, sendMessage, persistentNotificationMaxRecipients, persistentNotificationInterval, currentUserId, channelName, channelType]);

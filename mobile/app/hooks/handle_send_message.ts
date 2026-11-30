@@ -1,10 +1,12 @@
 // Copyright (c) 2015-present Orlu, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useIntl} from 'react-intl';
 import {DeviceEventEmitter} from 'react-native';
 
+import {getLoginGeneration} from '@actions/local/session/transition';
+import {beginDraftSubmission} from '@actions/local/submitted_draft';
 import {getChannelTimezones} from '@actions/remote/channel';
 import {executeCommand, handleGotoLocation} from '@actions/remote/command';
 import {createPost} from '@actions/remote/post';
@@ -15,10 +17,11 @@ import {Events, Screens} from '@constants';
 import {NOTIFY_ALL_MEMBERS} from '@constants/post_draft';
 import {MESSAGE_TYPE, SNACK_BAR_TYPE} from '@constants/snack_bar';
 import {useServerUrl} from '@context/server';
+import DatabaseManager from '@database/manager';
 import DraftUploadManager from '@managers/draft_upload_manager';
 import * as DraftUtils from '@utils/draft';
 import {isReactionMatch} from '@utils/emoji/helpers';
-import {getErrorMessage, getFullErrorMessage} from '@utils/errors';
+import {getErrorMessage, getFullErrorMessage, getSafetyErrorMessage} from '@utils/errors';
 import {scheduledPostFromPost} from '@utils/post';
 import {canPostDraftInChannelOrThread} from '@utils/scheduled_post';
 import {showSnackBar} from '@utils/snack_bar';
@@ -45,7 +48,9 @@ type Props = {
     userIsOutOfOffice: boolean;
     currentUserId: string;
     postPriority: PostPriority;
+    isComposer?: boolean;
     isFromDraftView?: boolean;
+    retryFromSchedule?: boolean;
     clearDraft: () => void;
     canPost?: boolean;
     channelIsArchived?: boolean;
@@ -69,6 +74,8 @@ export const useHandleSendMessage = ({
     currentUserId,
     postPriority,
     isFromDraftView,
+    retryFromSchedule = false,
+    isComposer,
     canPost,
     channelIsArchived,
     channelIsReadOnly,
@@ -81,6 +88,13 @@ export const useHandleSendMessage = ({
     const serverUrl = useServerUrl();
     const [sendingMessage, setSendingMessage] = useState(false);
     const [channelTimezoneCount, setChannelTimezoneCount] = useState(0);
+
+    const revision = useMemo(() => ({serverUrl, currentUserId, channelId, rootId, value, files, postPriority, postBoRConfig}), [serverUrl, currentUserId, channelId, rootId, value, files, postPriority, postBoRConfig]);
+    const currentRevision = useRef<typeof revision | undefined>(revision);
+    currentRevision.current = revision;
+    useEffect(() => () => {
+        currentRevision.current = undefined;
+    }, []);
 
     const canSend = useMemo(() => {
         if (sendingMessage) {
@@ -107,6 +121,9 @@ export const useHandleSendMessage = ({
         setSendingMessage(false);
     }, [serverUrl, rootId, clearDraft]);
 
+    const beginSubmission = useCallback(() => (isComposer ? beginDraftSubmission(serverUrl, currentUserId, channelId, rootId, value, files, postPriority, postBoRConfig) : undefined),
+        [isComposer, serverUrl, currentUserId, channelId, rootId, value, files, postPriority, postBoRConfig]);
+
     const doSubmitMessage = useCallback(async (schedulingInfo?: SchedulingInfo) => {
         const postFiles = files.filter((f) => !f.failed);
         const post = {
@@ -130,71 +147,62 @@ export const useHandleSendMessage = ({
             post.type = 'burn_on_read';
         }
 
-        let response: CreateResponse;
-        if (schedulingInfo) {
-            response = await createScheduledPost(serverUrl, scheduledPostFromPost(post, schedulingInfo, postPriority, postFiles));
+        const generation = getLoginGeneration(serverUrl);
+        const database = DatabaseManager.serverDatabases[serverUrl]?.database;
+        const submission = beginSubmission();
+        if (isComposer && !submission) {
+            setSendingMessage(false);
+            return {data: false};
+        }
+        try {
+            if (isFromDraftView && !schedulingInfo && !await canPostDraftInChannelOrThread({
+                serverUrl, rootId, intl, canPost, channelIsArchived, channelIsReadOnly, deactivatedChannel,
+            })) {
+                return {data: false};
+            }
+            const result = schedulingInfo ? createScheduledPost(serverUrl, scheduledPostFromPost(post, schedulingInfo, postPriority, postFiles)) : createPost(serverUrl, post, postFiles, retryFromSchedule);
+            const response: {error?: unknown; post?: Post; response?: Post | ScheduledPost} = await result;
             if (response.error) {
-                showSnackBar({
-                    barType: SNACK_BAR_TYPE.SCHEDULED_POST_CREATION_ERROR,
-                    customMessage: getErrorMessage(response.error),
-                    type: MESSAGE_TYPE.ERROR,
-                });
-            } else {
+                const safety = getSafetyErrorMessage(response.error);
+                const message = safety ? intl.formatMessage(safety) : getErrorMessage(response.error);
+                if (!schedulingInfo) {
+                    showSnackBar({barType: SNACK_BAR_TYPE.CREATE_POST_ERROR, customMessage: message, type: MESSAGE_TYPE.ERROR});
+                }
+                return {error: message};
+            }
+            if (!(schedulingInfo ? response.response?.id : response.post?.id)) {
+                return {data: false};
+            }
+            await submission?.clear();
+
+            // Saved-post confirmation is displayed after dismissing its original action sheet.
+            const sameSavedPost = isFromDraftView && !currentRevision.current &&
+                generation === getLoginGeneration(serverUrl) && database === DatabaseManager.serverDatabases[serverUrl]?.database;
+            if (!submission && (currentRevision.current === revision || sameSavedPost)) {
                 clearDraft();
             }
-        } else if (isFromDraftView) {
-            const shouldClearDraft = await canPostDraftInChannelOrThread({
-                serverUrl,
-                rootId,
-                intl,
-                canPost,
-                channelIsArchived,
-                channelIsReadOnly,
-                deactivatedChannel,
-            });
-
-            if (!shouldClearDraft) {
-                return;
+            if (currentRevision.current === revision) {
+                if ('post' in response && response.post?.id) {
+                    onPostCreated?.(response.post.root_id || response.post.id);
+                }
+                if (!isFromDraftView) {
+                    DeviceEventEmitter.emit(Events.POST_LIST_SCROLL_TO_BOTTOM, rootId ? Screens.THREAD : Screens.CHANNEL);
+                }
             }
-
-            createPost(serverUrl, post, postFiles).then(({post: createdPost}) => {
-                if (createdPost?.id && onPostCreated) {
-                    // Use post ID or root ID for thread navigation
-                    const threadRootId = createdPost.root_id || createdPost.id;
-                    onPostCreated(threadRootId);
-                }
-            });
-            clearDraft();
-
-            // Early return to avoid calling DeviceEventEmitter.emit
-            return;
-        } else {
-            // Response error is handled at the post level so don't have to wait to clear draft
-            createPost(serverUrl, post, postFiles).then(({post: createdPost}) => {
-                if (createdPost?.id && onPostCreated) {
-                    // Use post ID or root ID for thread navigation
-                    const threadRootId = createdPost.root_id || createdPost.id;
-                    onPostCreated(threadRootId);
-                }
-            });
-            clearDraft();
+            return {data: true};
+        } finally {
+            submission?.end();
+            setSendingMessage(false);
         }
-
-        setSendingMessage(false);
-        DeviceEventEmitter.emit(Events.POST_LIST_SCROLL_TO_BOTTOM, rootId ? Screens.THREAD : Screens.CHANNEL);
-    }, [files, currentUserId, channelId, rootId, value, postPriority, postBoRConfig?.enabled, isFromDraftView, serverUrl, intl, canPost, channelIsArchived, channelIsReadOnly, deactivatedChannel, clearDraft, onPostCreated]);
+    }, [beginSubmission, isComposer, files, currentUserId, channelId, rootId, value, postPriority, postBoRConfig, isFromDraftView, retryFromSchedule, serverUrl, intl, canPost, channelIsArchived, channelIsReadOnly, deactivatedChannel, clearDraft, onPostCreated, revision]);
 
     const showSendToAllOrChannelOrHereAlert = useCallback((calculatedMembersCount: number, atHere: boolean, schedulingInfo?: SchedulingInfo) => {
         const notifyAllMessage = DraftUtils.buildChannelWideMentionMessage(intl, calculatedMembersCount, channelTimezoneCount, atHere);
-        const cancel = () => {
-            setSendingMessage(false);
-        };
-
-        // Creating a wrapper function to pass the schedulingInfo to the doSubmitMessage function as the accepted
-        // function signature causes conflict.
-        // TODO for later - change alert message if this is a scheduled post
-        const doSubmitMessageScheduledPostWrapper = () => doSubmitMessage(schedulingInfo);
-        DraftUtils.alertChannelWideMention(intl, notifyAllMessage, doSubmitMessageScheduledPostWrapper, cancel);
+        return DraftUtils.confirmSend(
+            (accept, cancel) => DraftUtils.alertChannelWideMention(intl, notifyAllMessage, accept, cancel),
+            () => doSubmitMessage(schedulingInfo),
+            () => setSendingMessage(false),
+        );
     }, [intl, channelTimezoneCount, doSubmitMessage]);
 
     const sendCommand = useCallback(async () => {
@@ -213,21 +221,31 @@ export const useHandleSendMessage = ({
             return;
         }
 
-        const {data, error} = await executeCommand(serverUrl, intl, value, channelId, rootId);
-        setSendingMessage(false);
-
-        if (error) {
-            const errorMessage = getFullErrorMessage(error);
-            DraftUtils.alertSlashCommandFailed(intl, errorMessage);
+        const submission = beginSubmission();
+        if (isComposer && !submission) {
+            setSendingMessage(false);
             return;
         }
+        try {
+            const {data, error} = await executeCommand(serverUrl, intl, value, channelId, rootId);
+            if (error) {
+                DraftUtils.alertSlashCommandFailed(intl, getFullErrorMessage(error));
+                return;
+            }
+            if (submission) {
+                await submission.clear();
+            } else if (currentRevision.current === revision) {
+                clearDraft();
+            }
 
-        clearDraft();
-
-        if (data?.goto_location && value && !value.startsWith('/leave')) {
-            handleGotoLocation(serverUrl, intl, data.goto_location);
+            if (currentRevision.current === revision && data?.goto_location && !value.startsWith('/leave')) {
+                handleGotoLocation(serverUrl, intl, data.goto_location);
+            }
+        } finally {
+            submission?.end();
+            setSendingMessage(false);
         }
-    }, [value, userIsOutOfOffice, serverUrl, intl, channelId, rootId, clearDraft, currentUserId]);
+    }, [value, userIsOutOfOffice, serverUrl, intl, channelId, rootId, clearDraft, currentUserId, beginSubmission, isComposer, revision]);
 
     const sendMessage = useCallback(async (schedulingInfo?: SchedulingInfo) => {
         const notificationsToChannel = enableConfirmNotificationsToChannel && useChannelMentions;
@@ -236,14 +254,12 @@ export const useHandleSendMessage = ({
 
         if (value.indexOf('/') === 0 && !schedulingInfo) {
             // Don't execute slash command when scheduling message
-            sendCommand();
-        } else if (notificationsToChannel && membersCount > NOTIFY_ALL_MEMBERS && (toAllOrChannel || toHere)) {
-            showSendToAllOrChannelOrHereAlert(membersCount, toHere && !toAllOrChannel, schedulingInfo);
-        } else {
-            return doSubmitMessage(schedulingInfo);
+            return sendCommand();
         }
-
-        return Promise.resolve();
+        if (notificationsToChannel && membersCount > NOTIFY_ALL_MEMBERS && (toAllOrChannel || toHere)) {
+            return showSendToAllOrChannelOrHereAlert(membersCount, toHere && !toAllOrChannel, schedulingInfo);
+        }
+        return doSubmitMessage(schedulingInfo);
     }, [enableConfirmNotificationsToChannel, useChannelMentions, value, membersCount, sendCommand, showSendToAllOrChannelOrHereAlert, doSubmitMessage]);
 
     const handleSendMessage = useCallback(async (schedulingInfo?: SchedulingInfo) => {
@@ -261,20 +277,13 @@ export const useHandleSendMessage = ({
 
         const hasFailedAttachments = files.some((f) => f.failed);
         if (hasFailedAttachments) {
-            const cancel = () => {
-                setSendingMessage(false);
-            };
-            const accept = () => {
-                // Files are filtered on doSubmitMessage
-                sendMessage(schedulingInfo);
-            };
-
-            DraftUtils.alertAttachmentFail(intl, accept, cancel);
-        } else {
-            return sendMessage(schedulingInfo);
+            return DraftUtils.confirmSend(
+                (accept, cancel) => DraftUtils.alertAttachmentFail(intl, accept, cancel),
+                () => sendMessage(schedulingInfo),
+                () => setSendingMessage(false),
+            );
         }
-
-        return Promise.resolve();
+        return sendMessage(schedulingInfo);
     }, [canSend, value, customEmojis, files, handleReaction, intl, sendMessage]);
 
     useEffect(() => {

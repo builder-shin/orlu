@@ -18,7 +18,7 @@ import {isBoRPost} from '@utils/bor';
 import {fileModelsToFileInfo} from '@utils/file';
 import {areConsecutivePosts, hasAiGeneratedMetadata, isAttachmentDecisionCurrent, isPostEphemeral} from '@utils/post';
 
-import Post from './post';
+import {ProtectedPost as Post} from './post';
 
 import type {Database} from '@nozbe/watermelondb';
 import type {WithDatabaseArgs} from '@typings/database/database';

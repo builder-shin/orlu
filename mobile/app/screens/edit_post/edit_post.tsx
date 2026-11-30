@@ -8,7 +8,7 @@ import {Alert, type LayoutChangeEvent, View, StyleSheet} from 'react-native';
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
 import {SafeAreaView, type Edge} from 'react-native-safe-area-context';
 
-import {deletePost, editPost} from '@actions/remote/post';
+import {deletePost, editPost, retryFailedPost} from '@actions/remote/post';
 import Autocomplete from '@components/autocomplete';
 import Loading from '@components/loading';
 import NavigationButton from '@components/navigation_button';
@@ -24,8 +24,10 @@ import {useFetchRenderPermissions} from '@hooks/render_permissions';
 import DraftEditPostUploadManager from '@managers/draft_upload_manager';
 import PostError from '@screens/edit_post/post_error';
 import {navigateBack} from '@screens/navigation';
+import {getSafetyErrorMessage} from '@utils/errors';
 import {fileMaxWarning, fileSizeWarning, getUploadErrorMessage, uploadDisabledByPolicyWarning, uploadDisabledWarning} from '@utils/file';
 import {dismissKeyboard} from '@utils/keyboard';
+import {isPostFailed} from '@utils/post';
 
 import EditPostInput from './edit_post_input';
 
@@ -334,7 +336,8 @@ const EditPost = ({
     const handleUIUpdates = useCallback((res: {error?: unknown}) => {
         if (res.error) {
             setIsUpdating(false);
-            const errorMessage = intl.formatMessage({id: 'mobile.edit_post.error', defaultMessage: 'There was a problem editing this message. Please try again.'});
+            const safetyError = getSafetyErrorMessage(res.error);
+            const errorMessage = safetyError ? intl.formatMessage(safetyError) : intl.formatMessage({id: 'mobile.edit_post.error', defaultMessage: 'There was a problem editing this message. Please try again.'});
             setErrorLine(errorMessage);
             postInputRef?.current?.focus();
         } else {
@@ -385,9 +388,13 @@ const EditPost = ({
         const currentFileIdSet = new Set(currentFileIds);
         const removedFileIds = originalFileIds.filter((id) => !currentFileIdSet.has(id));
 
+        if (post.pendingPostId === post.id && isPostFailed(post)) {
+            handleUIUpdates(await retryFailedPost(serverUrl, post, {message: postMessage, file_ids: currentFileIds}));
+            return;
+        }
         const res = await editPost(serverUrl, post.id, postMessage, currentFileIds, removedFileIds);
         handleUIUpdates(res);
-    }, [shouldDeleteOnSave, post.metadata?.files, post.id, serverUrl, postMessage, handleUIUpdates, handleDeletePost, postFiles]);
+    }, [shouldDeleteOnSave, post, serverUrl, postMessage, handleUIUpdates, handleDeletePost, postFiles]);
 
     useEffect(() => {
         navigation.setOptions({

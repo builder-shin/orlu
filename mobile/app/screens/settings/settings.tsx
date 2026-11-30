@@ -12,6 +12,7 @@ import SettingItem from '@components/settings/item';
 import {Screens} from '@constants';
 import {useServerDisplayName, useServerUrl} from '@context/server';
 import useAndroidHardwareBackHandler from '@hooks/android_back_handler';
+import {useUserBlocks} from '@hooks/user_blocks';
 import {usePreventDoubleTap} from '@hooks/utils';
 import {navigateBack, navigateToSettingsScreen} from '@screens/navigation';
 
@@ -25,6 +26,9 @@ type SettingsProps = {
 
 const Settings = ({helpLink, showHelp, siteName}: SettingsProps) => {
     const intl = useIntl();
+    const blocks = useUserBlocks();
+    const openReports = usePreventDoubleTap(() => navigateToSettingsScreen(Screens.SAFETY_REPORTS));
+    const openBlocks = usePreventDoubleTap(() => navigateToSettingsScreen(Screens.BLOCKED_USERS));
     const serverUrl = useServerUrl();
     const serverDisplayName = useServerDisplayName();
 
@@ -62,6 +66,20 @@ const Settings = ({helpLink, showHelp, siteName}: SettingsProps) => {
 
     return (
         <SettingContainer testID='settings'>
+            {blocks.enabled && (
+                <SettingItem
+                    optionName='safety_reports'
+                    onPress={openReports}
+                    testID='settings.safety_reports'
+                />
+            )}
+            {(blocks.enabled || blocks.ids.length > 0) && (
+                <SettingItem
+                    optionName='blocked_users'
+                    onPress={openBlocks}
+                    testID='settings.blocked_users'
+                />
+            )}
             <SettingItem
                 onPress={goToAccountManagement}
                 optionName='account_management'

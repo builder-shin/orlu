@@ -28,7 +28,7 @@ import {setFetchingThreadState} from '@store/fetching_thread_store';
 import RenderPermissionsStore from '@store/render_permissions_store';
 import {isBoRPost} from '@utils/bor';
 import {getValidEmojis, matchEmoticons} from '@utils/emoji/helpers';
-import {getFullErrorMessage, isServerError} from '@utils/errors';
+import {getFullErrorMessage, getSafetyErrorMessage, isServerError} from '@utils/errors';
 import {hasArrayChanged} from '@utils/helpers';
 import {logDebug, logError, logWarning} from '@utils/log';
 import {isPostPendingOrFailed, isPostRedactionVerified, processPostsFetched} from '@utils/post';
@@ -72,7 +72,7 @@ type AuthorsRequest = {
     error?: unknown;
 }
 
-export async function createPost(serverUrl: string, post: Partial<Post>, files: FileInfo[] = []): Promise<{data?: boolean; post?: Post; error?: unknown}> {
+export async function createPost(serverUrl: string, post: Partial<Post>, files: FileInfo[] = [], retryFromSchedule = false): Promise<{data?: boolean; post?: Post; error?: unknown}> {
     const operator = DatabaseManager.serverDatabases[serverUrl]?.operator;
     if (!operator) {
         return {error: `${serverUrl} database not found`};
@@ -120,22 +120,22 @@ export async function createPost(serverUrl: string, post: Partial<Post>, files: 
 
     const initialPostModels: Model[] = [];
 
-    if (files.length) {
-        for (const f of files) {
-            // Set the pending post Id
-            f.post_id = pendingPostId;
+    // The original schedule owns retries and attachments until the server confirms publication.
+    if (!retryFromSchedule) {
+        if (files.length) {
+            const pendingFiles = files.map((file) => ({...file, post_id: pendingPostId}));
+            const filesModels = await operator.handleFiles({files: pendingFiles, prepareRecordsOnly: true});
+            initialPostModels.push(...filesModels);
         }
-        const filesModels = await operator.handleFiles({files, prepareRecordsOnly: true});
-        initialPostModels.push(...filesModels);
-    }
 
-    const postModels = await operator.handlePosts({
-        actionType: ActionType.POSTS.RECEIVED_NEW,
-        order: [databasePost.id],
-        posts: [databasePost],
-        prepareRecordsOnly: true,
-    });
-    initialPostModels.push(...postModels);
+        const postModels = await operator.handlePosts({
+            actionType: ActionType.POSTS.RECEIVED_NEW,
+            order: [databasePost.id],
+            posts: [databasePost],
+            prepareRecordsOnly: true,
+        });
+        initialPostModels.push(...postModels);
+    }
 
     const customEmojis = await queryAllCustomEmojis(database).fetch();
     const emojisInMessage = matchEmoticons(newPost.message);
@@ -144,7 +144,9 @@ export async function createPost(serverUrl: string, post: Partial<Post>, files: 
         initialPostModels.push(...reactionModels);
     }
 
-    await operator.batchRecords(initialPostModels, 'createPost - initial');
+    if (initialPostModels.length) {
+        await operator.batchRecords(initialPostModels, 'createPost - initial');
+    }
 
     const isCRTEnabled = await getIsCRTEnabled(database);
 
@@ -154,13 +156,23 @@ export async function createPost(serverUrl: string, post: Partial<Post>, files: 
     let created;
     try {
         created = await client.createPost({...newPost, create_at: 0});
+        if (!created?.id) {
+            throw new Error('Missing post confirmation');
+        }
     } catch (error) {
-        logDebug('Error sending a post', getFullErrorMessage(error));
-
         if (isServerError(error) && error.server_error_id === ServerErrors.BOR_DENIED_BY_POLICY_ERROR) {
             // The stored decision allowed a burn-on-read post that the server refused, so it is out of date.
             RenderPermissionsStore.expireEntry(serverUrl, newPost.channel_id);
         }
+
+        if (retryFromSchedule) {
+            return {error};
+        }
+        if (getSafetyErrorMessage(error)) {
+            await removePost(serverUrl, databasePost);
+            return {error};
+        }
+        logDebug('Error sending a post', getFullErrorMessage(error));
 
         const errorPost = {
             ...newPost,
@@ -169,7 +181,7 @@ export async function createPost(serverUrl: string, post: Partial<Post>, files: 
                 ...newPost.props,
                 failed: true,
             },
-            update_at: Date.now(),
+            update_at: Math.max(Date.now(), timestamp + 1),
         };
 
         // If the failure was because: the root post was deleted or
@@ -196,7 +208,7 @@ export async function createPost(serverUrl: string, post: Partial<Post>, files: 
             await operator.batchRecords(models, 'createPost - failure');
         }
 
-        return {data: true};
+        return {error};
     }
 
     const models = await operator.handlePosts({
@@ -226,7 +238,7 @@ export async function createPost(serverUrl: string, post: Partial<Post>, files: 
     return {data: true, post: created};
 }
 
-export const retryFailedPost = async (serverUrl: string, post: PostModel) => {
+export const retryFailedPost = async (serverUrl: string, post: PostModel, edits?: Pick<Post, 'message' | 'file_ids'>) => {
     const operator = DatabaseManager.serverDatabases[serverUrl]?.operator;
     if (!operator) {
         return {error: `${serverUrl} database not found`};
@@ -247,6 +259,7 @@ export const retryFailedPost = async (serverUrl: string, post: PostModel) => {
         const apiPost = await post.toApi();
         const newPost = {
             ...apiPost,
+            ...edits,
             props: {
                 ...apiPost.props,
                 failed: false,
@@ -268,6 +281,9 @@ export const retryFailedPost = async (serverUrl: string, post: PostModel) => {
 
         const redactionVerifiedEpoch = await captureRedactionEpoch(serverUrl);
         const created = await client.createPost(newPost);
+        if (!created?.id) {
+            throw new Error('Missing post confirmation');
+        }
         const models = await operator.handlePosts({
             actionType: ActionType.POSTS.RECEIVED_NEW,
             order: [created.id],

@@ -13,8 +13,8 @@ import {useServerUrl} from '@context/server';
 import {useIsTablet} from '@hooks/device';
 import useDidUpdate from '@hooks/did_update';
 import {useGalleryItem} from '@hooks/gallery';
+import {useOpenGallery} from '@hooks/open_gallery';
 import {lookupMimeType} from '@utils/file';
-import {openGalleryAtIndex} from '@utils/gallery';
 import {calculateDimensions, getViewPortWidth, isGifTooLarge} from '@utils/images';
 import {urlSafeBase64Encode} from '@utils/security';
 import {changeOpacity} from '@utils/theme';
@@ -49,6 +49,7 @@ const style = StyleSheet.create({
 
 const ImagePreview = ({expandedLink, isReplyPost, layoutWidth, link, location, metadata, postId, theme}: ImagePreviewProps) => {
     const galleryIdentifier = `${postId}-ImagePreview-${location}`;
+    const openGallery = useOpenGallery();
     const [error, setError] = useState(false);
     const serverUrl = useServerUrl();
     const fileId = useRef<string | null>(null);
@@ -77,7 +78,7 @@ const ImagePreview = ({expandedLink, isReplyPost, layoutWidth, link, location, m
             lastPictureUpdate: 0,
             cacheKey: fileId.current || '',
         };
-        openGalleryAtIndex(galleryIdentifier, 0, [item]);
+        openGallery(galleryIdentifier, 0, [item]);
     };
 
     const {ref, onGestureEvent, styles} = useGalleryItem(
