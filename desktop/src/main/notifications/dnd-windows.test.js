@@ -11,6 +11,23 @@ jest.mock('windows-focus-assist', () => ({
 }));
 
 describe('main/notifications/dnd-windows', () => {
+    it('should allow a Store app in the Windows priority notification list', () => {
+        const originalPlatform = process.platform;
+        const originalWindowsStore = process.windowsStore;
+        try {
+            Object.defineProperty(process, 'platform', {value: 'win32'});
+            process.windowsStore = true;
+            getFocusAssist.mockReturnValue({value: 1});
+            isPriority.mockImplementation((id) => ({value: id === '382522C2.394311F16B9AD_2we76w396e090!orlu' ? 1 : 0}));
+
+            expect(doNotDisturb()).toBe(false);
+        } finally {
+            Object.defineProperty(process, 'platform', {value: originalPlatform});
+            process.windowsStore = originalWindowsStore;
+            jest.resetAllMocks();
+        }
+    });
+
     it('should return false if unsupported, failed, or off', () => {
         const originalPlatform = process.platform;
         Object.defineProperty(process, 'platform', {

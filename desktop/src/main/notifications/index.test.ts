@@ -319,6 +319,12 @@ describe('main/notifications', () => {
                 {id: 1} as WebContents,
                 '',
             );
+            expect(PermissionsManager.doPermissionRequest).toHaveBeenCalledWith(
+                1,
+                'notifications',
+                {requestingUrl: 'http://server-1.com', isMainFrame: false},
+                true,
+            );
             expect(mentions.length).toBe(0);
         });
 

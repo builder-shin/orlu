@@ -3,6 +3,8 @@
 
 import {getFocusAssist, isPriority} from 'windows-focus-assist';
 
+import {getWindowsAppUserModelId} from 'common/windowsAppUserModelId';
+
 /**
     -2: NOT_SUPPORTED,
     -1: FAILED,
@@ -20,7 +22,7 @@ function getWindowsDoNotDisturb() {
     case 2:
         return true;
     case 1:
-        return !(isPriority('Orlu.Desktop').value);
+        return !(isPriority(getWindowsAppUserModelId()).value);
     default:
         return false;
     }

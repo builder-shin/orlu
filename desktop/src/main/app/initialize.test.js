@@ -340,6 +340,25 @@ describe('main/app/initialize', () => {
     });
 
     describe('initializeAfterAppReady', () => {
+        it.each([
+            [true, '382522C2.394311F16B9AD_2we76w396e090!orlu'],
+            [false, 'Orlu.Desktop'],
+        ])('should register the notification identity for windowsStore=%s', async (windowsStore, appUserModelId) => {
+            const originalPlatform = process.platform;
+            const originalWindowsStore = process.windowsStore;
+            try {
+                Object.defineProperty(process, 'platform', {value: 'win32'});
+                process.windowsStore = windowsStore;
+
+                await initialize();
+
+                expect(app.setAppUserModelId).toHaveBeenCalledWith(appUserModelId);
+            } finally {
+                Object.defineProperty(process, 'platform', {value: originalPlatform});
+                process.windowsStore = originalWindowsStore;
+            }
+        });
+
         if (process.platform !== 'darwin') {
             it('should set spell checker URL if applicable', async () => {
                 Config.spellCheckerURL = 'http://server-1.com';

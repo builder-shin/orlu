@@ -28,6 +28,7 @@ import {migratePermissions} from 'common/config/migrationPreferences';
 import JsonFileManager from 'common/JsonFileManager';
 import {Logger} from 'common/log';
 import type {OrluServer} from 'common/servers/OrluServer';
+import ServerManager from 'common/servers/serverManager';
 import {isTrustedURL, parseURL} from 'common/utils/url';
 import {t} from 'common/utils/util';
 import {permissionsJson} from 'main/constants';
@@ -127,6 +128,7 @@ export class PermissionsManager extends JsonFileManager<PermissionsByOrigin> {
         webContentsId: number,
         permission: string,
         details: PermissionRequestHandlerHandlerDetails,
+        revealNotificationDialog = false,
     ) => {
         log.debug('doPermissionRequest', {webContentsId, permission});
 
@@ -196,6 +198,18 @@ export class PermissionsManager extends JsonFileManager<PermissionsByOrigin> {
 
             if (!mainWindow) {
                 return false;
+            }
+
+            if (permission === 'notifications' && revealNotificationDialog) {
+                // A startup permission check may already be waiting inside a minimized or hidden window.
+                ServerManager.updateCurrentServer(serverId);
+                if (mainWindow.isMinimized()) {
+                    mainWindow.restore();
+                }
+                if (!mainWindow.isVisible()) {
+                    mainWindow.show();
+                }
+                mainWindow.focus();
             }
 
             // Make sure we don't pop multiple dialogs for the same permission check
