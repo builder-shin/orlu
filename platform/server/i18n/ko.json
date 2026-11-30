@@ -48,6 +48,10 @@
     "translation": "9월"
   },
   {
+    "id": "api.account_deletion.unavailable",
+    "translation": "계정 삭제를 현재 사용할 수 없습니다. 요청이 접수되지 않았습니다."
+  },
+  {
     "id": "api.admin.add_certificate.array.app_error",
     "translation": "요청의 'certificate' 항목에 파일이 없습니다."
   },
@@ -2144,6 +2148,10 @@
   {
     "id": "api.websocket_handler.invalid_param.app_error",
     "translation": "{{.Name}} 매개변수가 올바르지 않습니다."
+  },
+  {
+    "id": "app.account_deletion.blocked",
+    "translation": "이 계정이나 세션에서는 계정을 삭제할 수 없습니다."
   },
   {
     "id": "app.admin.test_email.failure",

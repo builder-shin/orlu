@@ -266,6 +266,21 @@ func TestUserStoreGetCache(t *testing.T) {
 		AuthService: "authService",
 	}
 	logger := mlog.CreateConsoleTestLogger(t)
+	t.Run("primary read sees newly activated MFA despite a cached profile", func(t *testing.T) {
+		mockStore := getMockStore(t)
+		cachedStore, err := NewLocalCacheLayer(mockStore, nil, nil, getMockCacheProvider(), logger)
+		require.NoError(t, err)
+		backend, err := mockStore.User().Get(rctx, fakeUserId)
+		require.NoError(t, err)
+		initial, err := cachedStore.User().Get(rctx, fakeUserId)
+		require.NoError(t, err)
+		require.False(t, initial.MfaActive)
+		backend.MfaActive = true
+		fresh, err := cachedStore.User().Get(store.RequestContextWithMaster(rctx), fakeUserId)
+		require.NoError(t, err)
+		require.True(t, fresh.MfaActive)
+	})
+
 	t.Run("first call not cached, second cached and returning same data", func(t *testing.T) {
 		mockStore := getMockStore(t)
 		mockCacheProvider := getMockCacheProvider()

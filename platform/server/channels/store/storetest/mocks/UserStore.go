@@ -431,6 +431,36 @@ func (_m *UserStore) Get(rctx request.CTX, id string) (*model.User, error) {
 	return r0, r1
 }
 
+// GetAccountDeletionBlockers provides a mock function with given fields: rctx, userID, mfaEnabled
+func (_m *UserStore) GetAccountDeletionBlockers(rctx request.CTX, userID string, mfaEnabled bool) ([]string, error) {
+	ret := _m.Called(rctx, userID, mfaEnabled)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetAccountDeletionBlockers")
+	}
+
+	var r0 []string
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, bool) ([]string, error)); ok {
+		return rf(rctx, userID, mfaEnabled)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, string, bool) []string); ok {
+		r0 = rf(rctx, userID, mfaEnabled)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]string)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, string, bool) error); ok {
+		r1 = rf(rctx, userID, mfaEnabled)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // GetAll provides a mock function with no fields
 func (_m *UserStore) GetAll() ([]*model.User, error) {
 	ret := _m.Called()

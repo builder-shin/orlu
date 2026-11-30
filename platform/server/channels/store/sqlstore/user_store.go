@@ -580,7 +580,8 @@ func (us SqlUserStore) StoreMfaUsedTimestamps(userId string, ts []int) error {
 
 func (us SqlUserStore) GetMfaUsedTimestamps(userId string) ([]int, error) {
 	tsStrArray := model.StringArray{}
-	err := us.GetReplica().Get(&tsStrArray, "SELECT MfaUsedTimestamps FROM Users WHERE Id = ?", userId)
+	// Verification must observe all previously recorded uses, including recent primary writes.
+	err := us.GetMaster().Get(&tsStrArray, "SELECT MfaUsedTimestamps FROM Users WHERE Id = ?", userId)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to get MFA used timestamps for user with ID %s", userId)
 	}

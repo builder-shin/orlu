@@ -84,6 +84,7 @@
         "ExperimentalGroupUnreadChannels": null,
         "EnableAPITeamDeletion": null,
         "EnableAPITriggerAdminNotifications": null,
+        "EnableSelfServiceAccountDeletion": null,
         "EnableAPIUserDeletion": null,
         "EnableAPIPostDeletion": null,
         "EnableDesktopLandingPage": null,

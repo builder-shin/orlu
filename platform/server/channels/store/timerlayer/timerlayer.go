@@ -13426,6 +13426,22 @@ func (s *TimerLayerUserStore) Get(rctx request.CTX, id string) (*model.User, err
 	return result, err
 }
 
+func (s *TimerLayerUserStore) GetAccountDeletionBlockers(rctx request.CTX, userID string, mfaEnabled bool) ([]string, error) {
+	start := time.Now()
+
+	result, err := s.UserStore.GetAccountDeletionBlockers(rctx, userID, mfaEnabled)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("UserStore.GetAccountDeletionBlockers", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerUserStore) GetAll() ([]*model.User, error) {
 	start := time.Now()
 

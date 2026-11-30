@@ -245,6 +245,9 @@ func (s *LocalCacheUserStore) DecrementFailedPasswordAttempts(userID string) err
 // if it is present. Otherwise, it fetches the entry from the store and stores it in the
 // cache.
 func (s *LocalCacheUserStore) Get(rctx request.CTX, id string) (*model.User, error) {
+	if store.HasMaster(rctx.Context()) {
+		return s.UserStore.Get(rctx, id)
+	}
 	var cacheItem model.User
 	if err := s.rootStore.doStandardReadCache(s.rootStore.userProfileByIdsCache, id, &cacheItem); err == nil {
 		return &cacheItem, nil

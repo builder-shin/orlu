@@ -16945,6 +16945,27 @@ func (s *RetryLayerUserStore) Get(rctx request.CTX, id string) (*model.User, err
 
 }
 
+func (s *RetryLayerUserStore) GetAccountDeletionBlockers(rctx request.CTX, userID string, mfaEnabled bool) ([]string, error) {
+
+	tries := 0
+	for {
+		result, err := s.UserStore.GetAccountDeletionBlockers(rctx, userID, mfaEnabled)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerUserStore) GetAll() ([]*model.User, error) {
 
 	tries := 0

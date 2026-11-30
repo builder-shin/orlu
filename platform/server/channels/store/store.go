@@ -463,6 +463,7 @@ type PostStore interface {
 }
 
 type UserStore interface {
+	GetAccountDeletionBlockers(rctx request.CTX, userID string, mfaEnabled bool) ([]string, error)
 	Save(rctx request.CTX, user *model.User) (*model.User, error)
 	Update(rctx request.CTX, user *model.User, allowRoleUpdate bool) (*model.UserUpdate, error)
 	UpdateNotifyProps(userID string, props map[string]string) error

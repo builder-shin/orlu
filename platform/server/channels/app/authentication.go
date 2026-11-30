@@ -108,6 +108,10 @@ func (a *App) migratePassword(user *model.User, password string) *model.AppError
 }
 
 func (a *App) CheckPasswordAndAllCriteria(rctx request.CTX, userID string, password string, mfaToken string) *model.AppError {
+	return a.checkPasswordAndAllCriteria(rctx, userID, password, mfaToken, false)
+}
+
+func (a *App) checkPasswordAndAllCriteria(rctx request.CTX, userID, password, mfaToken string, requireActiveMFA bool) *model.AppError {
 	user, err := a.GetUser(rctx, userID)
 	if err != nil {
 		if err.Id != MissingAccountError {
@@ -144,7 +148,7 @@ func (a *App) CheckPasswordAndAllCriteria(rctx request.CTX, userID string, passw
 		return err
 	}
 
-	if err := a.CheckUserMfa(rctx, user, mfaToken); err != nil {
+	if err := a.checkUserMFA(user, mfaToken, requireActiveMFA); err != nil {
 		// The slot we claimed already counts this as a failed attempt;
 		// the only special case is when no mfaToken was provided, which
 		// is treated as a pre-flight MFA-state probe rather than a real
@@ -354,13 +358,13 @@ func (a *App) CheckUserPostflightAuthenticationCriteria(rctx request.CTX, user *
 	return nil
 }
 
-func (a *App) CheckUserMfa(rctx request.CTX, user *model.User, token string) *model.AppError {
-	if !user.MfaActive || !*a.Config().ServiceSettings.EnableMultifactorAuthentication {
-		return nil
-	}
+func (a *App) CheckUserMfa(_ request.CTX, user *model.User, token string) *model.AppError {
+	return a.checkUserMFA(user, token, false)
+}
 
-	if !*a.Config().ServiceSettings.EnableMultifactorAuthentication {
-		return model.NewAppError("CheckUserMfa", "mfa.mfa_disabled.app_error", nil, "", http.StatusNotImplemented)
+func (a *App) checkUserMFA(user *model.User, token string, requireActiveMFA bool) *model.AppError {
+	if !user.MfaActive || (!requireActiveMFA && !*a.Config().ServiceSettings.EnableMultifactorAuthentication) {
+		return nil
 	}
 
 	ok, err := mfa.New(a.Srv().Store().User()).ValidateToken(user, token)

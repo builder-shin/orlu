@@ -105,6 +105,11 @@
     "description": "API error for admins when team-membership access control (policy-managed team membership) is not enabled."
   },
   {
+    "id": "api.account_deletion.unavailable",
+    "translation": "Account deletion is currently unavailable. Your request has not been accepted.",
+    "description": "Shown when the server cannot accept a self-service account deletion request."
+  },
+  {
     "id": "api.acknowledgement.delete.archived_channel.app_error",
     "translation": "You cannot remove an acknowledgment in an archived channel.",
     "description": "API error when removing a message acknowledgment (the 'acknowledge' checkmark on priority posts) in an archived channel."
@@ -6638,6 +6643,11 @@
     "id": "app.access_control_decision.unsupported_action.app_error",
     "translation": "Unsupported action for render decisions: {{.Action}}",
     "description": "Access control error when a render-time decision requests an action that decisions do not support."
+  },
+  {
+    "id": "app.account_deletion.blocked",
+    "translation": "Account deletion is unavailable for this account or session.",
+    "description": "Shown when a user or session is ineligible for self-service account deletion."
   },
   {
     "id": "app.acknowledgement.batch_save.app_error",
