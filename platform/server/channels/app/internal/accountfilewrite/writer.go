@@ -16,6 +16,7 @@ import (
 )
 
 type Writer struct {
+	session *model.UploadSession
 	journal store.AccountFileWriteStore
 	storage filestore.ManagedMultipartBackend
 }
@@ -24,9 +25,20 @@ func New(journal store.AccountFileWriteStore, storage filestore.ManagedMultipart
 	return Writer{journal: journal, storage: storage}
 }
 
+// ForUploadSession binds every prefix and derivative reservation to the
+// session snapshot whose input is being consumed.
+func (w Writer) ForUploadSession(us *model.UploadSession) Writer {
+	w.session = us
+	return w
+}
+
 var ErrTooLarge = errors.New("file exceeds upload limit")
 
 func (w Writer) Write(rctx request.CTX, info *model.FileInfo, input io.Reader, limit, partSize int64) (*model.AccountFileWrite, error) {
+	return w.WriteFor(rctx, info, input, limit, partSize, info.CreatorId, model.AccountFileWriteBinding{}, nil)
+}
+
+func (w Writer) WriteFor(rctx request.CTX, info *model.FileInfo, input io.Reader, limit, partSize int64, ownerID string, binding model.AccountFileWriteBinding, source *model.FileInfo) (*model.AccountFileWrite, error) {
 	if limit < 0 {
 		return nil, ErrTooLarge
 	}
@@ -39,7 +51,18 @@ func (w Writer) Write(rctx request.CTX, info *model.FileInfo, input io.Reader, l
 	if partSize > 5<<30 {
 		return nil, ErrTooLarge
 	}
-	op, err := w.journal.Reserve(rctx, info.CreatorId, info.Id, w.storage.ManagedStorageID())
+	var op *model.AccountFileWrite
+	var err error
+	if binding.Purpose == model.FilePurposeSession {
+		if w.session == nil {
+			return nil, store.ErrFileWriteFenced
+		}
+		op, err = w.journal.ReserveUpload(rctx, w.session, w.storage.ManagedStorageID())
+	} else if binding.Purpose == "" {
+		op, err = w.journal.Reserve(rctx, ownerID, info.Id, w.storage.ManagedStorageID())
+	} else {
+		op, err = w.journal.ReserveFor(rctx, ownerID, info.Id, w.storage.ManagedStorageID(), binding, source)
+	}
 	if err != nil {
 		return nil, err
 	}

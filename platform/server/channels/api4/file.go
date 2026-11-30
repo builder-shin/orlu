@@ -410,13 +410,15 @@ NextPart:
 func uploadFileMultipartLegacy(c *Context, mr *multipart.Reader,
 	timestamp time.Time, isBookmark bool) *model.FileUploadResponse {
 	// Parse the entire form.
-	form, err := mr.ReadForm(*c.App.Config().FileSettings.MaxFileSize)
+	form, err := mr.ReadForm(c.RequestBodyLimit)
 	if err != nil {
 		c.Err = model.NewAppError("uploadFileMultipartLegacy",
 			"api.file.upload_file.read_request.app_error",
 			nil, err.Error(), http.StatusInternalServerError)
 		return nil
 	}
+
+	defer form.RemoveAll()
 
 	// get and validate the channel Id, permission to upload there.
 	if len(form.Value["channel_id"]) == 0 {

@@ -1223,7 +1223,7 @@ func (a *App) importProfileImage(rctx request.CTX, userID string, data *imports.
 		if err := checkImageLimits(file, *a.Config().FileSettings.MaxImageResolution); err != nil {
 			return model.NewAppError("SetProfileImage", "api.user.upload_profile_user.check_image_limits.app_error", nil, "", http.StatusBadRequest).Wrap(err)
 		}
-		if appErr := a.SetProfileImageFromFile(rctx, userID, file); appErr != nil {
+		if appErr := a.setProfileImageFromFile(rctx, userID, file, model.FilePurposeImportedProfile); appErr != nil {
 			return appErr
 		}
 	}
@@ -1976,6 +1976,7 @@ func (a *App) importAttachment(rctx request.CTX, data *imports.AttachmentImportD
 	rctx.Logger().Info("Uploading file with name", mlog.String("file_name", name))
 
 	fileInfo, appErr := a.UploadFileX(rctx, post.ChannelId, name, file,
+		func(t *UploadFileTask) { t.purpose = model.FilePurposeImport },
 		UploadFileSetTeamId(teamID),
 		UploadFileSetUserId(post.UserId),
 		UploadFileSetTimestamp(timestamp),

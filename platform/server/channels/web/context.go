@@ -17,12 +17,14 @@ import (
 )
 
 type Context struct {
-	App           *app.App
-	AppContext    request.CTX
-	Logger        *mlog.Logger
-	Params        *Params
-	Err           *model.AppError
-	siteURLHeader string
+	App        *app.App
+	AppContext request.CTX
+	Logger     *mlog.Logger
+	Params     *Params
+	Err        *model.AppError
+	// RequestBodyLimit is the byte limit already installed on this request body.
+	RequestBodyLimit int64
+	siteURLHeader    string
 }
 
 // LogAuditRec logs an audit record using default LevelAPI.

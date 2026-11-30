@@ -164,6 +164,11 @@ func (a *App) UploadData(rctx request.CTX, us *model.UploadSession, rd io.Reader
 			return nil, model.NewAppError("UploadData", "app.upload.create.cannot_upload_to_restricted_dm.error", nil, "", http.StatusBadRequest)
 		}
 	}
+	if a.Srv().requiresManagedFiles() {
+		info, appErr := a.uploadManagedData(rctx, storedSession, rd)
+		us.FileOffset = storedSession.FileOffset
+		return info, appErr
+	}
 	uploadPath := us.Path
 	if us.Type == model.UploadTypeImport {
 		uploadPath += model.IncompleteUploadSuffix
@@ -282,10 +287,11 @@ func (a *App) UploadData(rctx request.CTX, us *model.UploadSession, rd io.Reader
 
 	if *a.Config().FileSettings.ExtractContent {
 		infoCopy := *info
+		work := request.EmptyContext(rctx.Logger())
 		if !a.Srv().GoExtraction(func() {
-			err := a.ExtractContentFromFileInfo(rctx, &infoCopy)
+			err := a.ExtractContentFromFileInfo(work, &infoCopy)
 			if err != nil {
-				rctx.Logger().Error("Failed to extract file content", mlog.Err(err), mlog.String("file_info_id", infoCopy.Id))
+				work.Logger().Error("Failed to extract file content", mlog.Err(err), mlog.String("file_info_id", infoCopy.Id))
 			}
 		}) {
 			rctx.Logger().Warn("Content extraction queue is full, skipping inline extraction; this file's content will not be searchable until the scheduled content extraction catch-up job runs or an admin runs a content extraction job (e.g. orluctl extract)", mlog.String("file_info_id", infoCopy.Id))

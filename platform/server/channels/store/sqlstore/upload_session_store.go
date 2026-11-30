@@ -33,13 +33,13 @@ func newSqlUploadSessionStore(sqlStore *SqlStore) store.UploadSessionStore {
 			"Type",
 			"CreateAt",
 			"UserId",
-			"ChannelId",
+			"COALESCE(ChannelId,'') AS ChannelId",
 			"Filename",
 			"Path",
 			"FileSize",
 			"FileOffset",
-			"RemoteId",
-			"ReqFileId",
+			"COALESCE(RemoteId,'') AS RemoteId",
+			"COALESCE(ReqFileId,'') AS ReqFileId",
 		).
 		From("UploadSessions")
 
@@ -134,24 +134,23 @@ func (us SqlUploadSessionStore) GetForUser(userId string) ([]*model.UploadSessio
 	return sessions, nil
 }
 
+// Legacy retention observed the object at path + IncompleteUploadSuffix.
+// An append may already have replaced the session's pointer with a managed prefix.
+func (us SqlUploadSessionStore) DeleteLegacyImport(rctx request.CTX, id, path string) error {
+	_, err := us.GetMaster().ExecContext(rctx.Context(), "DELETE FROM uploadsessions WHERE id=$1 AND type=$2 AND path=$3", id, model.UploadTypeImport, path)
+	return err
+}
+
 func (us SqlUploadSessionStore) Delete(id string) error {
 	if !model.IsValidId(id) {
 		return errors.New("SqlUploadSessionStore.Delete: id is not valid")
 	}
 
-	query, args, err := us.getQueryBuilder().
-		Delete("UploadSessions").
-		Where(sq.Eq{"Id": id}).
-		ToSql()
-	if err != nil {
-		return errors.Wrap(err, "SqlUploadSessionStore.Delete: failed to build query")
-	}
-
-	if _, err := us.GetMaster().Exec(query, args...); err != nil {
-		return errors.Wrap(err, "SqlUploadSessionStore.Delete: failed to delete")
-	}
-
-	return nil
+	// A committed prefix outlives its session until remote deletion is verified.
+	_, err := us.GetMaster().Exec(`WITH removed AS (DELETE FROM uploadsessions WHERE id=$1 RETURNING path,userid)
+        UPDATE accountfilewrites w SET state='discarding',generation=generation+1 FROM removed r
+        WHERE w.objectkey=r.path AND w.ownerid=r.userid AND w.purpose='session' AND w.state='linked'`, id)
+	return err
 }
 
 func (us SqlUploadSessionStore) writeUploadSession(session *model.UploadSession, query string, args ...any) error {

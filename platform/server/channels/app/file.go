@@ -614,6 +614,18 @@ func (a *App) UploadFile(rctx request.CTX, data []byte, channelID string, filena
 	return a.UploadFileForUserAndTeam(rctx, data, channelID, filename, "", "")
 }
 
+// UploadFileForSystemPost preserves the attachable nouser creator while binding
+// the bytes to the known posting service or command user.
+func (a *App) UploadFileForSystemPost(rctx request.CTX, data []byte, channelID, filename, ownerID string) (*model.FileInfo, *model.AppError) {
+	if !a.Srv().requiresManagedFiles() {
+		return a.UploadFile(rctx, data, channelID, filename)
+	}
+	if _, err := a.GetChannel(rctx, channelID); err != nil {
+		return nil, err
+	}
+	return a.UploadFileX(rctx, channelID, filename, bytes.NewReader(data), UploadFileSetTimestamp(time.Now()), UploadFileSetContentLength(int64(len(data))), UploadFileSetUserId(model.UploadNoUserID), func(t *UploadFileTask) { t.payloadOwner = ownerID })
+}
+
 func (a *App) UploadFileForUserAndTeam(rctx request.CTX, data []byte, channelID string, filename string, rawUserId string, rawTeamId string) (*model.FileInfo, *model.AppError) {
 	_, err := a.GetChannel(rctx, channelID)
 	if err != nil && channelID != "" {
@@ -631,6 +643,9 @@ func (a *App) UploadFileForUserAndTeam(rctx request.CTX, data []byte, channelID 
 		teamId = "noteam"
 	}
 
+	if a.Srv().requiresManagedFiles() {
+		return a.UploadFileX(rctx, channelID, filename, bytes.NewReader(data), UploadFileSetUserId(userId), UploadFileSetTeamId(teamId), UploadFileSetTimestamp(time.Now()), UploadFileSetContentLength(int64(len(data))))
+	}
 	info, _, appError := a.DoUploadFileExpectModification(rctx, time.Now(), teamId, channelID, userId, filename, data, true)
 	if appError != nil {
 		return nil, appError
@@ -695,7 +710,9 @@ func UploadFileSetExtractContent(value bool) func(t *UploadFileTask) {
 }
 
 type UploadFileTask struct {
-	Logger mlog.LoggerIFace
+	payloadOwner string
+	purpose      string
+	Logger       mlog.LoggerIFace
 
 	// File name.
 	Name string
@@ -864,10 +881,11 @@ func (a *App) UploadFileX(rctx request.CTX, channelID, name string, input io.Rea
 
 	if *a.Config().FileSettings.ExtractContent && t.ExtractContent {
 		infoCopy := *t.fileinfo
+		work := request.EmptyContext(rctx.Logger())
 		if !a.Srv().GoExtraction(func() {
-			err := a.ExtractContentFromFileInfo(rctx, &infoCopy)
+			err := a.ExtractContentFromFileInfo(work, &infoCopy)
 			if err != nil {
-				rctx.Logger().Error("Failed to extract file content", mlog.Err(err))
+				work.Logger().Error("Failed to extract file content", mlog.Err(err))
 			}
 		}) {
 			rctx.Logger().Warn("Content extraction queue is full, skipping inline extraction; this file's content will not be searchable until the scheduled content extraction catch-up job runs or an admin runs a content extraction job (e.g. orluctl extract)")
@@ -1049,6 +1067,10 @@ func (t UploadFileTask) newAppError(id string, httpStatus int, extra ...any) *mo
 }
 
 func (a *App) DoUploadFileExpectModification(rctx request.CTX, now time.Time, rawTeamId string, rawChannelId string, rawUserId string, rawFilename string, data []byte, extractContent bool) (*model.FileInfo, []byte, *model.AppError) {
+	if a.Srv().requiresManagedFiles() {
+		info, appErr := a.UploadFileX(rctx, rawChannelId, rawFilename, bytes.NewReader(data), UploadFileSetUserId(rawUserId), UploadFileSetTeamId(rawTeamId), UploadFileSetTimestamp(now), UploadFileSetContentLength(int64(len(data))), UploadFileSetExtractContent(extractContent))
+		return info, data, appErr
+	}
 	filename := filepath.Base(rawFilename)
 	teamID := filepath.Base(rawTeamId)
 	channelID := filepath.Base(rawChannelId)
@@ -1110,10 +1132,11 @@ func (a *App) DoUploadFileExpectModification(rctx request.CTX, now time.Time, ra
 	// and something we can do without.
 	if *a.Config().FileSettings.ExtractContent && extractContent {
 		infoCopy := *info
+		work := request.EmptyContext(rctx.Logger())
 		if !a.Srv().GoExtraction(func() {
-			err := a.ExtractContentFromFileInfo(rctx, &infoCopy)
+			err := a.ExtractContentFromFileInfo(work, &infoCopy)
 			if err != nil {
-				rctx.Logger().Error("Failed to extract file content", mlog.Err(err), mlog.String("file_info_id", infoCopy.Id))
+				work.Logger().Error("Failed to extract file content", mlog.Err(err), mlog.String("file_info_id", infoCopy.Id))
 			}
 		}) {
 			rctx.Logger().Warn("Content extraction queue is full, skipping inline extraction; this file's content will not be searchable until the scheduled content extraction catch-up job runs or an admin runs a content extraction job (e.g. orluctl extract)", mlog.String("file_info_id", infoCopy.Id))
@@ -1357,6 +1380,20 @@ func (a *App) GetFile(rctx request.CTX, fileID string) ([]byte, *model.AppError)
 func (a *App) CopyFileInfos(rctx request.CTX, userID string, fileIDs []string) ([]string, *model.AppError) {
 	var newFileIds []string
 
+	if a.Srv().requiresManagedFiles() {
+		actor := rctx.Session().UserId
+		if actor == "" || actor != userID {
+			return nil, managedFileError(store.ErrFileWriteFenced)
+		}
+		for _, fileID := range fileIDs {
+			info, appErr := a.copyManagedAttachment(rctx, fileID, "", "", actor, false)
+			if appErr != nil {
+				return nil, appErr
+			}
+			newFileIds = append(newFileIds, info.Id)
+		}
+		return newFileIds, nil
+	}
 	now := model.GetMillis()
 
 	for _, fileID := range fileIDs {

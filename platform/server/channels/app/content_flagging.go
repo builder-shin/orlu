@@ -1402,7 +1402,7 @@ func (a *App) postReviewerMessage(rctx request.CTX, message, contentFlaggingGrou
 
 		// Upload file attachment if provided
 		if len(postFileData) > 0 {
-			fileInfo, uploadErr := a.UploadFile(rctx, postFileData, reviewerPost.ChannelId, postFileName)
+			fileInfo, uploadErr := a.UploadFileForSystemPost(rctx, postFileData, reviewerPost.ChannelId, postFileName, contentReviewBot.UserId)
 			if uploadErr != nil {
 				// When the report fails to upload, the details aren't lost as the logs of any item which failed to be deleted are still in the server logs.
 				rctx.Logger().Error("Failed to upload report file attachment, appending to message", mlog.Err(uploadErr), mlog.String("post_id", postId))

@@ -185,6 +185,13 @@ func (scs *Service) onReceiveUploadCreate(msg model.RemoteClusterMsg, rc *model.
 			nil, "", http.StatusBadRequest)
 	}
 
+	owner, ownerErr := scs.server.GetStore().User().Get(request.EmptyContext(scs.server.Log()), us.UserId)
+	if ownerErr != nil {
+		return ownerErr
+	}
+	if owner.GetRemoteID() != rc.RemoteId {
+		return model.NewAppError("onReceiveUploadCreate", "api.context.remote_id_mismatch.app_error", nil, "", http.StatusUnauthorized)
+	}
 	us.RemoteId = rc.RemoteId // don't let remotes try to impersonate each other
 
 	// create upload session.

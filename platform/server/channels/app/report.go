@@ -41,8 +41,7 @@ func (a *App) saveCSVChunk(prefix string, count int, reportData []model.Reportab
 	if err := w.Error(); err != nil {
 		return model.NewAppError("saveCSVChunk", "app.save_csv_chunk.write_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
-	_, appErr := a.WriteFile(&buf, makeFilePath(prefix, count, "csv"))
-	return appErr
+	return a.writeReportPart(prefix, count, &buf, int64(buf.Len()), makeFilePath(prefix, count, "csv"))
 }
 
 func (a *App) CompileReportChunks(format string, prefix string, numberOfChunks int, headers []string) *model.AppError {
@@ -69,6 +68,13 @@ func (a *App) compileCSVChunks(prefix string, numberOfChunks int, headers []stri
 
 	for i := range numberOfChunks {
 		chunkFilePath := makeFilePath(prefix, i, "csv")
+		op, appErr := a.reportPart(prefix, i)
+		if appErr != nil {
+			return appErr
+		}
+		if op != nil {
+			chunkFilePath = op.Key
+		}
 		chunk, err := a.ReadFile(chunkFilePath)
 		if err != nil {
 			return err
@@ -79,12 +85,7 @@ func (a *App) compileCSVChunks(prefix string, numberOfChunks int, headers []stri
 		}
 	}
 
-	_, appErr := a.WriteFile(&compiledBuf, filePath)
-	if appErr != nil {
-		return appErr
-	}
-
-	return nil
+	return a.writeReportPart(prefix, -1, &compiledBuf, int64(compiledBuf.Len()), filePath)
 }
 
 func (a *App) SendReportToUser(rctx request.CTX, job *model.Job, format string) *model.AppError {
@@ -102,25 +103,62 @@ func (a *App) SendReportToUser(rctx request.CTX, job *model.Job, format string) 
 		return err
 	}
 
+	channel, err := a.GetOrCreateDirectChannel(rctx, requestingUserId, systemBot.UserId)
+	if err != nil {
+		return err
+	}
+	op, appErr := a.reportPart(job.Id, -1)
+	if appErr != nil {
+		return appErr
+	}
 	path := makeCompiledFilePath(job.Id, format)
+	if op != nil {
+		path = op.Key
+	}
 	size, err := a.FileSize(path)
 	if err != nil {
 		return err
 	}
-	fileInfo, fileErr := a.Srv().Store().FileInfo().Save(rctx, &model.FileInfo{
+	if op == nil && a.Srv().requiresManagedFiles() {
+		// A pre-upgrade worker may have compiled the CSV at its old path. Adopt it
+		// through the requesting account before attaching it to the system bot's DM.
+		reader, appErr := a.FileReader(path)
+		if appErr != nil {
+			return appErr
+		}
+		defer reader.Close()
+		if appErr := a.writeReportPart(job.Id, -1, reader, size, path); appErr != nil {
+			return appErr
+		}
+		op, appErr = a.reportPart(job.Id, -1)
+		if appErr != nil {
+			return appErr
+		}
+		if op == nil {
+			return managedFileError(store.ErrFileWriteFenced)
+		}
+		path, size = op.Key, op.Size
+	}
+	fileInfo := &model.FileInfo{
 		Name:      makeCompiledFilename(job.Id, format),
 		Extension: format,
 		Size:      size,
 		Path:      path,
 		CreatorId: systemBot.UserId,
-	})
+	}
+	var fileErr error
+	if op != nil {
+		if op.OwnerID != requestingUserId {
+			return managedFileError(store.ErrFileWriteFenced)
+		}
+		fileInfo.Id = job.Id
+		fileInfo.ChannelId = channel.Id
+		fileErr = a.Srv().Store().AccountFileWrite().PublishReport(rctx, op, fileInfo)
+	} else {
+		fileInfo, fileErr = a.Srv().Store().FileInfo().Save(rctx, fileInfo)
+	}
 	if fileErr != nil {
 		return model.NewAppError("SendReportToUser", "app.report.send_report_to_user.failed_to_save", nil, "", http.StatusInternalServerError).Wrap(fileErr)
-	}
-
-	channel, err := a.GetOrCreateDirectChannel(rctx, requestingUserId, systemBot.UserId)
-	if err != nil {
-		return err
 	}
 
 	user, err := a.GetUser(rctx, requestingUserId)
@@ -152,8 +190,7 @@ func (a *App) CleanupReportChunks(format string, prefix string, numberOfChunks i
 
 func (a *App) cleanupCSVChunks(prefix string, numberOfChunks int) *model.AppError {
 	for i := range numberOfChunks {
-		chunkFilePath := makeFilePath(prefix, i, "csv")
-		if err := a.RemoveFile(chunkFilePath); err != nil {
+		if err := a.removeReportPart(prefix, i); err != nil {
 			return err
 		}
 	}

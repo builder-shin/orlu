@@ -905,10 +905,22 @@ func (a *App) ListImports() ([]string, *model.AppError) {
 		}
 	}
 
+	managed, err := a.Srv().Store().AccountFileWrite().ManagedImports(request.EmptyContext(a.Srv().Log()), "")
+	if err != nil {
+		return nil, managedFileError(err)
+	}
+	for name := range managed {
+		results = append(results, name)
+	}
+
 	return results, nil
 }
 
 func (a *App) DeleteImport(name string) *model.AppError {
+	if done, err := a.retireManagedImport(name); done {
+		return err
+	}
+
 	filePath := filepath.Join(*a.Config().ImportSettings.Directory, name)
 
 	if ok, err := a.FileExists(filePath); err != nil {

@@ -9,13 +9,12 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"os"
 	"path"
 	"strings"
 
-	"github.com/builder-shin/orlu/platform/server/third_party/pdf"
-
 	"github.com/builder-shin/orlu/platform/server/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/fileutils"
+	"github.com/builder-shin/orlu/platform/server/third_party/pdf"
 )
 
 type pdfExtractor struct{}
@@ -39,12 +38,11 @@ func (pe *pdfExtractor) Extract(ctx context.Context, filename string, r io.ReadS
 			outErr = errors.New("error extracting pdf text")
 		}
 	}()
-	f, err := os.CreateTemp(os.TempDir(), "pdflib")
+	f, err := fileutils.NewPayloadTemp()
 	if err != nil {
 		return "", fmt.Errorf("error creating temporary file: %v", err)
 	}
 	defer f.Close()
-	defer os.Remove(f.Name())
 
 	// Bound how much data is copied to disk so a small upload cannot expand
 	// into an unbounded amount of temporary storage.

@@ -22,19 +22,13 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
-// readReportZip opens the ZIP archive at path and returns a map of entry name
-// to contents. The temp file produced by GenerateFlaggedPostReport is also
-// removed from disk after reading so individual tests don't have to clean up.
-func readReportZip(t *testing.T, path string) map[string][]byte {
+func readReportZip(t *testing.T, file *os.File) map[string][]byte {
 	t.Helper()
-	defer func() {
-		_ = os.Remove(path)
-	}()
-
-	zr, err := zip.OpenReader(path)
+	defer file.Close()
+	st, err := file.Stat()
 	require.NoError(t, err)
-	defer zr.Close()
-
+	zr, err := zip.NewReader(file, st.Size())
+	require.NoError(t, err)
 	out := map[string][]byte{}
 	for _, f := range zr.File {
 		rc, err := f.Open()
@@ -81,8 +75,8 @@ func TestGenerateFlaggedPostReport(t *testing.T) {
 		require.Nil(t, appErr)
 		require.NotEmpty(t, path)
 
-		_, statErr := os.Stat(path)
-		require.NoError(t, statErr, "report temp file should exist on disk until caller removes it")
+		_, statErr := path.Stat()
+		require.NoError(t, statErr, "archive handle must remain readable until closed")
 
 		entries := readReportZip(t, path)
 		require.Contains(t, entries, "post/post.yaml")

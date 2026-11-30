@@ -35,6 +35,9 @@ type managedUploadTestStorage struct {
 }
 
 func setupManagedUpload(t *testing.T) (*TestHelper, *managedUploadTestStorage) {
+	return setupManagedUploadWithStore(t, nil)
+}
+func setupManagedUploadWithStore(t *testing.T, decorate func(store.Store) store.Store) (*TestHelper, *managedUploadTestStorage) {
 	t.Helper()
 	if os.Getenv("ORLU_TASK1B_MINIO") != "1" {
 		t.Skip("requires disposable localhost MinIO")
@@ -46,7 +49,11 @@ func setupManagedUpload(t *testing.T) (*TestHelper, *managedUploadTestStorage) {
 	client, err := s3.New(cfg.AmazonS3Endpoint, &s3.Options{Creds: credentials.NewStaticV4(cfg.AmazonS3AccessKeyId, cfg.AmazonS3SecretAccessKey, ""), Region: cfg.AmazonS3Region})
 	require.NoError(t, err)
 	t.Cleanup(func() { require.NoError(t, client.RemoveBucket(context.Background(), cfg.AmazonS3Bucket)) })
-	th := Setup(t, SetFileStore(backend)).InitBasic(t)
+	db, sql, settings, search := setupStores(t)
+	if decorate != nil {
+		db = decorate(db)
+	}
+	th := setupTestHelper(db, sql, settings, search, false, true, nil, []Option{SetFileStore(backend)}, t).InitBasic(t)
 	th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableSelfServiceAccountDeletion = true })
 	return th, &managedUploadTestStorage{S3FileBackend: backend, core: s3.Core{Client: client}, bucket: cfg.AmazonS3Bucket, prefix: cfg.AmazonS3PathPrefix}
 }
@@ -269,7 +276,7 @@ func TestManagedAttachmentExportRoundTrip(t *testing.T) {
 
 type reservationError struct{ store.AccountFileWriteStore }
 
-func (s reservationError) Reserve(request.CTX, string, string, string) (*model.AccountFileWrite, error) {
+func (s reservationError) ReserveFor(request.CTX, string, string, string, model.AccountFileWriteBinding, *model.FileInfo) (*model.AccountFileWrite, error) {
 	return nil, io.ErrUnexpectedEOF
 }
 

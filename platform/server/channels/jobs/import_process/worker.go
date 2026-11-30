@@ -10,7 +10,6 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"path/filepath"
 	"runtime"
 	"strconv"
 	"strings"
@@ -25,8 +24,9 @@ import (
 )
 
 type AppIface interface {
+	ResolveImportFile(rctx request.CTX, name string) (request.CTX, string, *model.AppError)
 	configservice.ConfigService
-	RemoveFile(path string) *model.AppError
+	DeleteImport(name string) *model.AppError
 	FileExists(path string) (bool, *model.AppError)
 	FileSize(path string) (int64, *model.AppError)
 	FileReader(path string) (filestore.ReadCloseSeeker, *model.AppError)
@@ -38,12 +38,12 @@ type AppIface interface {
 func MakeWorker(jobServer *jobs.JobServer, app AppIface) *jobs.SimpleWorker {
 	const workerName = "ImportProcess"
 
-	appContext := request.EmptyContext(jobServer.Logger())
 	isEnabled := func(cfg *model.Config) bool {
 		return true
 	}
 	execute := func(logger mlog.LoggerIFace, job *model.Job) error {
 		defer jobServer.HandleJobPanic(logger, job)
+		var appContext request.CTX = request.EmptyContext(logger)
 
 		importFileName, ok := job.Data["import_file"]
 		if !ok {
@@ -68,7 +68,11 @@ func MakeWorker(jobServer *jobs.JobServer, app AppIface) *jobs.SimpleWorker {
 			}
 			defer importFile.Close()
 		} else {
-			importFilePath = filepath.Join(*app.Config().ImportSettings.Directory, importFileName)
+			var resolveErr *model.AppError
+			appContext, importFilePath, resolveErr = app.ResolveImportFile(appContext, importFileName)
+			if resolveErr != nil {
+				return resolveErr
+			}
 			if ok, err := app.FileExists(importFilePath); err != nil {
 				return err
 			} else if !ok {
@@ -192,7 +196,7 @@ func MakeWorker(jobServer *jobs.JobServer, app AppIface) *jobs.SimpleWorker {
 		// No need to remove the file in local mode.
 		if job.Data["local_mode"] != "true" {
 			// remove import file when done.
-			if appErr := app.RemoveFile(importFilePath); appErr != nil {
+			if appErr := app.DeleteImport(importFileName); appErr != nil {
 				return appErr
 			}
 		}

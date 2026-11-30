@@ -13,10 +13,11 @@ import (
 	"image"
 	_ "image/gif"
 	_ "image/jpeg"
-	_ "image/png"
+	"image/png"
 	"io"
 	"mime/multipart"
 	"net/http"
+	"net/http/httptest"
 	"net/textproto"
 	"net/url"
 	"os"
@@ -2158,4 +2159,99 @@ func TestUploadFileABACEnforcement(t *testing.T) {
 		require.NoError(t, err)
 		require.Len(t, fileResp.FileInfos, 1)
 	})
+}
+
+type multipartSpillObserver struct {
+	io.ReadCloser
+	temp    string
+	spilled bool
+}
+
+func (r *multipartSpillObserver) Read(p []byte) (int, error) {
+	seen, err := filepath.Glob(filepath.Join(r.temp, "multipart-*"))
+	if err != nil {
+		return 0, err
+	}
+	r.spilled = r.spilled || len(seen) > 0
+	return r.ReadCloser.Read(p)
+}
+
+func TestMultipartBodyLimitSnapshot(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	api := &API{srv: th.Server}
+	remoteID := model.NewId()
+	remote, err := th.Store.User().Save(th.Context, &model.User{Username: model.NewId(), Email: model.NewId() + "@example.org", RemoteId: &remoteID})
+	require.NoError(t, err)
+	for _, route := range []string{"legacy", "profile", "remote-profile"} {
+		t.Run(route, func(t *testing.T) {
+			temp := t.TempDir()
+			t.Setenv("TMPDIR", temp)
+			t.Setenv("TMP", temp)
+			t.Setenv("TEMP", temp)
+			th.App.UpdateConfig(func(c *model.Config) { *c.FileSettings.MaxFileSize = 128 << 10 })
+			type observation struct {
+				chunked, spilled bool
+				appErr           *model.AppError
+				files            int
+			}
+			observed := make(chan observation, 1)
+			handle := api.APISessionRequired(func(c *Context, w http.ResponseWriter, r *http.Request) {
+				// The common HTTP handler has installed the original body limit.
+				th.App.UpdateConfig(func(cfg *model.Config) { *cfg.FileSettings.MaxFileSize = 24 << 10 })
+				body := &multipartSpillObserver{ReadCloser: r.Body, temp: temp}
+				r.Body = body
+				result := observation{chunked: r.ContentLength == -1 && slices.Contains(r.TransferEncoding, "chunked")}
+				switch route {
+				case "legacy":
+					resp := uploadFileMultipart(c, r, nil, time.Now())
+					if resp != nil {
+						result.files = len(resp.FileInfos)
+					}
+				case "profile":
+					c.Params.UserId = th.BasicUser.Id
+					setProfileImage(c, w, r)
+				case "remote-profile":
+					c.Params.UserId = remote.Id
+					remoteSetProfileImage(c, w, r)
+				}
+				pending, _ := filepath.Glob(filepath.Join(temp, "multipart-*"))
+				result.spilled = body.spilled || len(pending) > 0
+				result.appErr = c.Err
+				observed <- result
+			}, handlerParamFileAPI)
+			server := httptest.NewServer(handle)
+			defer server.Close()
+			var payload bytes.Buffer
+			form := multipart.NewWriter(&payload)
+			for range 3 {
+				f, err := form.CreateFormFile("files", "sample.txt")
+				require.NoError(t, err)
+				_, err = io.WriteString(f, strings.Repeat("a", 18<<10))
+				require.NoError(t, err)
+			}
+			require.NoError(t, form.WriteField("channel_id", th.BasicChannel.Id))
+			if route != "legacy" {
+				f, err := form.CreateFormFile("image", "avatar.png")
+				require.NoError(t, err)
+				require.NoError(t, png.Encode(f, image.NewRGBA(image.Rect(0, 0, 4, 4))))
+			}
+			require.NoError(t, form.Close())
+			req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, server.URL, io.NopCloser(&payload))
+			require.NoError(t, err)
+			req.Header.Set("Content-Type", form.FormDataContentType())
+			req.Header.Set("Authorization", "Bearer "+th.Client.AuthToken)
+			req.Header.Set(model.HeaderRemoteclusterId, remoteID)
+			resp, err := server.Client().Do(req)
+			require.NoError(t, err)
+			defer resp.Body.Close()
+			require.Less(t, resp.StatusCode, 400)
+			result := <-observed
+			require.True(t, result.chunked)
+			require.Nil(t, result.appErr)
+			if route == "legacy" {
+				require.Equal(t, 3, result.files)
+			}
+			require.False(t, result.spilled, "a running request spilled multipart data after the configuration changed")
+		})
+	}
 }

@@ -980,6 +980,86 @@ func (s *TimerLayerAccountFileWriteStore) CommitFileInfo(rctx request.CTX, op *m
 	return err
 }
 
+func (s *TimerLayerAccountFileWriteStore) CommitFileSet(rctx request.CTX, op *model.AccountFileWrite, info *model.FileInfo, source *model.FileInfo) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.CommitFileSet(rctx, op, info, source)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.CommitFileSet", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) CommitProfile(rctx request.CTX, op *model.AccountFileWrite, previous string, pictureUpdate int64, source *model.FileInfo) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.CommitProfile(rctx, op, previous, pictureUpdate, source)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.CommitProfile", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) CommitUpload(rctx request.CTX, op *model.AccountFileWrite, session *model.UploadSession, info *model.FileInfo) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.CommitUpload(rctx, op, session, info)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.CommitUpload", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) ExpireImportPrefixes(rctx request.CTX, beforeMillis int64) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.ExpireImportPrefixes(rctx, beforeMillis)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.ExpireImportPrefixes", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) FilePayloadOwner(rctx request.CTX, fileID string) (string, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.FilePayloadOwner(rctx, fileID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.FilePayloadOwner", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerAccountFileWriteStore) FinishCleanup(rctx request.CTX, op *model.AccountFileWrite) error {
 	start := time.Now()
 
@@ -1012,6 +1092,54 @@ func (s *TimerLayerAccountFileWriteStore) Get(rctx request.CTX, id string) (*mod
 	return result, err
 }
 
+func (s *TimerLayerAccountFileWriteStore) ImportSourceIDs(rctx request.CTX, key string) ([]string, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.ImportSourceIDs(rctx, key)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.ImportSourceIDs", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) LegacyUploadPaths(rctx request.CTX, storageID string) ([]string, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.LegacyUploadPaths(rctx, storageID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.LegacyUploadPaths", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) LinkReportPart(rctx request.CTX, op *model.AccountFileWrite, part int) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.LinkReportPart(rctx, op, part)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.LinkReportPart", success, elapsed)
+	}
+	return err
+}
+
 func (s *TimerLayerAccountFileWriteStore) List(rctx request.CTX, ownerID string, afterID string, limit int) ([]*model.AccountFileWrite, error) {
 	start := time.Now()
 
@@ -1024,6 +1152,22 @@ func (s *TimerLayerAccountFileWriteStore) List(rctx request.CTX, ownerID string,
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.List", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) ManagedImports(rctx request.CTX, id string) (map[string]string, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.ManagedImports(rctx, id)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.ManagedImports", success, elapsed)
 	}
 	return result, err
 }
@@ -1044,6 +1188,54 @@ func (s *TimerLayerAccountFileWriteStore) MarkStored(rctx request.CTX, op *model
 	return err
 }
 
+func (s *TimerLayerAccountFileWriteStore) ProfilePointer(rctx request.CTX, ownerID string) (string, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.ProfilePointer(rctx, ownerID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.ProfilePointer", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) PublishReport(rctx request.CTX, op *model.AccountFileWrite, info *model.FileInfo) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.PublishReport(rctx, op, info)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.PublishReport", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) ReleaseLegacyUploadPath(rctx request.CTX, storageID string, key string) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.ReleaseLegacyUploadPath(rctx, storageID, key)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.ReleaseLegacyUploadPath", success, elapsed)
+	}
+	return err
+}
+
 func (s *TimerLayerAccountFileWriteStore) Renew(rctx request.CTX, op *model.AccountFileWrite) error {
 	start := time.Now()
 
@@ -1060,6 +1252,22 @@ func (s *TimerLayerAccountFileWriteStore) Renew(rctx request.CTX, op *model.Acco
 	return err
 }
 
+func (s *TimerLayerAccountFileWriteStore) ReportPart(rctx request.CTX, jobID string, part int) (*model.AccountFileWrite, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.ReportPart(rctx, jobID, part)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.ReportPart", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerAccountFileWriteStore) Reserve(rctx request.CTX, ownerID string, fileID string, storageID string) (*model.AccountFileWrite, error) {
 	start := time.Now()
 
@@ -1074,6 +1282,70 @@ func (s *TimerLayerAccountFileWriteStore) Reserve(rctx request.CTX, ownerID stri
 		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.Reserve", success, elapsed)
 	}
 	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) ReserveFor(rctx request.CTX, ownerID string, fileID string, storageID string, binding model.AccountFileWriteBinding, source *model.FileInfo) (*model.AccountFileWrite, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.ReserveFor(rctx, ownerID, fileID, storageID, binding, source)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.ReserveFor", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) ReserveUpload(rctx request.CTX, us *model.UploadSession, storageID string) (*model.AccountFileWrite, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.ReserveUpload(rctx, us, storageID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.ReserveUpload", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) RetireImport(rctx request.CTX, name string) (*model.AccountFileWrite, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.RetireImport(rctx, name)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.RetireImport", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) RetireReportPart(rctx request.CTX, op *model.AccountFileWrite) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.RetireReportPart(rctx, op)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.RetireReportPart", success, elapsed)
+	}
+	return err
 }
 
 func (s *TimerLayerAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, channelID string, parts []model.AccountFilePart) error {
@@ -13555,6 +13827,22 @@ func (s *TimerLayerUploadSessionStore) Delete(id string) error {
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("UploadSessionStore.Delete", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerUploadSessionStore) DeleteLegacyImport(rctx request.CTX, id string, path string) error {
+	start := time.Now()
+
+	err := s.UploadSessionStore.DeleteLegacyImport(rctx, id, path)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("UploadSessionStore.DeleteLegacyImport", success, elapsed)
 	}
 	return err
 }

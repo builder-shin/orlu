@@ -13,12 +13,12 @@ import (
 	"path"
 	"strings"
 
-	"github.com/goccy/go-yaml"
-
+	"github.com/builder-shin/orlu/platform/server/channels/utils/fileutils"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/i18n"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	"github.com/goccy/go-yaml"
 )
 
 const (
@@ -29,49 +29,31 @@ const (
 	flaggedPostReportContentReviewFile = "content_review.yaml"
 	flaggedPostReportMetadataFile      = "report_metadata.yaml"
 	flaggedPostReportExposureFile      = "exposure_report.csv"
-	flaggedPostReportTempPattern       = "mm-flag-report-*.zip"
 
 	flaggedPostReportAttachmentsOmittedFile = "ATTACHMENTS_OMITTED.txt"
 )
 
-// GenerateFlaggedPostReport builds a ZIP archive of a flagged post's data into a
-// temporary file and returns the file path. The caller is responsible for
-// removing the file when the response has been served.
-func (a *App) GenerateFlaggedPostReport(rctx request.CTX, postID, generatedByUserID, comment, action string, includeAttachments bool) (string, int, *model.AppError) {
-	tmp, err := os.CreateTemp("", flaggedPostReportTempPattern)
+// GenerateFlaggedPostReport returns an open seekable archive. The caller owns the handle.
+func (a *App) GenerateFlaggedPostReport(rctx request.CTX, postID, generatedByUserID, comment, action string, includeAttachments bool) (*os.File, int, *model.AppError) {
+	f, err := fileutils.NewPayloadTemp()
 	if err != nil {
-		return "", 0, model.NewAppError("GenerateFlaggedPostReport", "app.data_spillage.report.tempfile.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+		return nil, 0, model.NewAppError("GenerateFlaggedPostReport", "app.data_spillage.report.tempfile.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
-	tmpPath := tmp.Name()
-
-	cleanup := func() {
-		_ = tmp.Close()
-		_ = os.Remove(tmpPath)
-	}
-
-	zw := zip.NewWriter(tmp)
-
-	omittedAttachments, appErr := a.writeFlaggedPostReport(rctx, zw, postID, generatedByUserID, comment, action, includeAttachments)
+	zw := zip.NewWriter(f)
+	omitted, appErr := a.writeFlaggedPostReport(rctx, zw, postID, generatedByUserID, comment, action, includeAttachments)
 	if appErr != nil {
-		_ = zw.Close()
-		cleanup()
-		return "", 0, appErr
+		f.Close()
+		return nil, 0, appErr
 	}
-
 	if err := zw.Close(); err != nil {
-		cleanup()
-		return "", 0, model.NewAppError("GenerateFlaggedPostReport", "app.data_spillage.report.zip_close.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+		f.Close()
+		return nil, 0, model.NewAppError("GenerateFlaggedPostReport", "app.data_spillage.report.zip_close.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
-	if err := tmp.Sync(); err != nil {
-		cleanup()
-		return "", 0, model.NewAppError("GenerateFlaggedPostReport", "app.data_spillage.report.sync.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	if _, err := f.Seek(0, io.SeekStart); err != nil {
+		f.Close()
+		return nil, 0, model.NewAppError("GenerateFlaggedPostReport", "app.data_spillage.report.sync.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
-	if err := tmp.Close(); err != nil {
-		_ = os.Remove(tmpPath)
-		return "", 0, model.NewAppError("GenerateFlaggedPostReport", "app.data_spillage.report.close.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
-	}
-
-	return tmpPath, omittedAttachments, nil
+	return f, omitted, nil
 }
 
 func (a *App) writeFlaggedPostReport(rctx request.CTX, zw *zip.Writer, postID, generatedByUserID, comment, action string, includeAttachments bool) (int, *model.AppError) {

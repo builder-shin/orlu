@@ -128,6 +128,23 @@ type AccountDeletionStore interface {
 }
 
 type AccountFileWriteStore interface {
+	ReserveUpload(rctx request.CTX, us *model.UploadSession, storageID string) (*model.AccountFileWrite, error)
+	ImportSourceIDs(rctx request.CTX, key string) ([]string, error)
+	ExpireImportPrefixes(rctx request.CTX, beforeMillis int64) error
+	ReportPart(rctx request.CTX, jobID string, part int) (*model.AccountFileWrite, error)
+	LinkReportPart(rctx request.CTX, op *model.AccountFileWrite, part int) error
+	RetireReportPart(rctx request.CTX, op *model.AccountFileWrite) error
+	PublishReport(rctx request.CTX, op *model.AccountFileWrite, info *model.FileInfo) error
+	CommitUpload(rctx request.CTX, op *model.AccountFileWrite, session *model.UploadSession, info *model.FileInfo) error
+	ManagedImports(rctx request.CTX, id string) (map[string]string, error)
+	RetireImport(rctx request.CTX, name string) (*model.AccountFileWrite, error)
+	LegacyUploadPaths(rctx request.CTX, storageID string) ([]string, error)
+	ReleaseLegacyUploadPath(rctx request.CTX, storageID, key string) error
+	FilePayloadOwner(rctx request.CTX, fileID string) (string, error)
+	ReserveFor(rctx request.CTX, ownerID, fileID, storageID string, binding model.AccountFileWriteBinding, source *model.FileInfo) (*model.AccountFileWrite, error)
+	CommitFileSet(rctx request.CTX, op *model.AccountFileWrite, info, source *model.FileInfo) error
+	ProfilePointer(rctx request.CTX, ownerID string) (string, error)
+	CommitProfile(rctx request.CTX, op *model.AccountFileWrite, previous string, pictureUpdate int64, source *model.FileInfo) error
 	Reserve(rctx request.CTX, ownerID string, fileID string, storageID string) (*model.AccountFileWrite, error)
 	Get(rctx request.CTX, id string) (*model.AccountFileWrite, error)
 	List(rctx request.CTX, ownerID string, afterID string, limit int) ([]*model.AccountFileWrite, error)
@@ -866,6 +883,7 @@ type FileInfoStore interface {
 }
 
 type UploadSessionStore interface {
+	DeleteLegacyImport(rctx request.CTX, id, path string) error
 	Save(session *model.UploadSession) (*model.UploadSession, error)
 	Update(session *model.UploadSession) error
 	Get(rctx request.CTX, id string) (*model.UploadSession, error)

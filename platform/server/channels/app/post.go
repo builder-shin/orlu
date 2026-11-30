@@ -3308,7 +3308,7 @@ func (a *App) ValidateMoveOrCopy(rctx request.CTX, wpl *model.WranglerPostList, 
 }
 
 func (a *App) CopyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList, targetChannel *model.Channel) (*model.Post, bool, *model.AppError) {
-	return a.copyWranglerPostlist(rctx, wpl, targetChannel, nil)
+	return a.copyWranglerPostlist(rctx, wpl, targetChannel, nil, rctx.Session().UserId)
 }
 
 func checkThreadMove(guard store.ThreadMoveGuard) *model.AppError {
@@ -3320,7 +3320,7 @@ func checkThreadMove(guard store.ThreadMoveGuard) *model.AppError {
 	return nil
 }
 
-func (a *App) copyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList, targetChannel *model.Channel, guard store.ThreadMoveGuard) (*model.Post, bool, *model.AppError) {
+func (a *App) copyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList, targetChannel *model.Channel, guard store.ThreadMoveGuard, actorID string) (*model.Post, bool, *model.AppError) {
 	var appErr *model.AppError
 	var newRootPost *model.Post
 
@@ -3338,6 +3338,14 @@ func (a *App) copyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList
 			var fileBytes []byte
 			var oldFileInfo, newFileInfo *model.FileInfo
 			for _, fileID := range post.FileIds {
+				if a.Srv().requiresManagedFiles() {
+					newFileInfo, appErr = a.copyManagedAttachment(rctx, fileID, post.Id, targetChannel.Id, actorID, true)
+					if appErr != nil {
+						return nil, false, appErr
+					}
+					newFileIDs = append(newFileIDs, newFileInfo.Id)
+					continue
+				}
 				oldFileInfo, appErr = a.GetFileInfo(rctx, fileID)
 				if appErr != nil {
 					return nil, false, appErr
@@ -3499,7 +3507,7 @@ func (a *App) MoveThread(rctx request.CTX, postID string, sourceChannelID, chann
 
 	// To simulate the move, we first copy the original messages(s) to the
 	// new channel and later delete the original messages(s).
-	newRootPost, _, appErr := a.copyWranglerPostlist(rctx, wpl, targetChannel, guard)
+	newRootPost, _, appErr := a.copyWranglerPostlist(rctx, wpl, targetChannel, guard, user.Id)
 	if appErr != nil {
 		return appErr
 	}

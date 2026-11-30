@@ -17,10 +17,12 @@ const (
 	FileWriteStored     = "stored"
 	FileWriteAborting   = "aborting"
 	FileWriteDiscarding = "discarding"
+	FileWriteLinked     = "linked"
 )
 
 // AccountFileWrite is a private recovery record. It is never an API or Job payload.
 type AccountFileWrite struct {
+	AccountFileWriteBinding
 	ID         string
 	OwnerID    string
 	FileID     string
@@ -32,3 +34,22 @@ type AccountFileWrite struct {
 	Size       int64
 	Parts      []AccountFilePart
 }
+
+// AccountFileWriteBinding records the account and resource scope of an unpublished payload.
+type AccountFileWriteBinding struct {
+	Purpose       string
+	ActorID       string
+	ChannelID     string
+	SourceFileID  string
+	SourceOwnerID string
+}
+
+const (
+	FilePurposeOriginal        = "original"
+	FilePurposeImport          = "archive-attachment"
+	FilePurposeCopy            = "copy"
+	FilePurposeProfile         = "profile"
+	FilePurposeImportedProfile = "archive-profile"
+	FilePurposeSession         = "session"
+	FilePurposeReport          = "report"
+)

@@ -992,6 +992,13 @@ func (a *App) DeactivateMfa(rctx request.CTX, userID string) *model.AppError {
 // GetProfileImagePaths returns the paths to the profile images for the given user IDs if such a profile image exists.
 func (a *App) GetProfileImagePath(user *model.User) (string, *model.AppError) {
 	path := getProfileImagePath(user.Id)
+	if a.Srv().requiresManagedFiles() {
+		var err *model.AppError
+		path, _, err = a.Srv().profilePath(request.EmptyContext(a.Srv().Log()), user.Id)
+		if err != nil {
+			return "", err
+		}
+	}
 	exist, err := a.ch.srv.FileBackend().FileExists(path)
 	if err != nil {
 		return "", model.NewAppError(
@@ -1022,6 +1029,17 @@ func (a *App) UpdateDefaultProfileImage(rctx request.CTX, user *model.User) *mod
 		return appErr
 	}
 
+	if a.Srv().requiresManagedFiles() {
+		_, previous, err := a.Srv().profilePath(rctx, user.Id)
+		if err != nil {
+			return err
+		}
+		if err = a.Srv().storeManagedProfile(rctx, user.Id, previous, model.FilePurposeProfile, -model.GetMillis(), bytes.NewReader(img)); err != nil {
+			return err
+		}
+		a.InvalidateCacheForUser(user.Id)
+		return nil
+	}
 	path := getProfileImagePath(user.Id)
 	if _, err := a.WriteFile(bytes.NewReader(img), path); err != nil {
 		return err
@@ -1108,11 +1126,29 @@ func (a *App) AdjustImage(rctx request.CTX, file io.ReadSeeker) (*bytes.Buffer, 
 }
 
 func (a *App) SetProfileImageFromFile(rctx request.CTX, userID string, file io.ReadSeeker) *model.AppError {
+	return a.setProfileImageFromFile(rctx, userID, file, model.FilePurposeProfile)
+}
+
+func (a *App) setProfileImageFromFile(rctx request.CTX, userID string, file io.ReadSeeker, purpose string) *model.AppError {
 	buf, err := a.AdjustImage(rctx, file)
 	if err != nil {
 		return err
 	}
-
+	if a.Srv().requiresManagedFiles() {
+		path, previous, appErr := a.Srv().profilePath(rctx, userID)
+		if appErr != nil {
+			return appErr
+		}
+		if stored, readErr := a.ReadFile(path); readErr == nil && bytes.Equal(stored, buf.Bytes()) {
+			return nil
+		}
+		if appErr := a.Srv().storeManagedProfile(rctx, userID, previous, purpose, model.GetMillis(), buf); appErr != nil {
+			return appErr
+		}
+		a.invalidateUserCacheAndPublish(rctx, userID)
+		a.onUserProfileChange(userID)
+		return nil
+	}
 	path := getProfileImagePath(userID)
 	if storedData, err := a.ReadFile(path); err == nil && bytes.Equal(storedData, buf.Bytes()) {
 		return nil

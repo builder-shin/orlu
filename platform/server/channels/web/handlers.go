@@ -227,6 +227,7 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		maxBytes = *c.App.Config().ServiceSettings.MaximumPayloadSizeBytes + bytes.MinRead
 	}
 
+	c.RequestBodyLimit = maxBytes
 	r.Body = http.MaxBytesReader(w, r.Body, maxBytes)
 
 	subpath, _ := utils.GetSubpathFromConfig(c.App.Config())

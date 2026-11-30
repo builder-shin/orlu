@@ -6,6 +6,7 @@ package import_delete
 import (
 	"errors"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/wiggin77/merror"
@@ -23,6 +24,7 @@ type AppIface interface {
 	ListDirectory(path string) ([]string, *model.AppError)
 	FileModTime(path string) (time.Time, *model.AppError)
 	RemoveFile(path string) *model.AppError
+	DeleteImport(name string) *model.AppError
 }
 
 func MakeWorker(jobServer *jobs.JobServer, app AppIface, s store.Store) *jobs.SimpleWorker {
@@ -44,6 +46,25 @@ func MakeWorker(jobServer *jobs.JobServer, app AppIface, s store.Store) *jobs.Si
 		}
 
 		multipleErrors := merror.New()
+		if err := s.AccountFileWrite().ExpireImportPrefixes(rctx, time.Now().Add(-retentionTime).UnixMilli()); err != nil {
+			return err
+		}
+		managed, err := s.AccountFileWrite().ManagedImports(rctx, "")
+		if err != nil {
+			return err
+		}
+		for name, key := range managed {
+			mod, appErr := app.FileModTime(key)
+			if appErr != nil {
+				multipleErrors.Append(appErr)
+				continue
+			}
+			if time.Now().After(mod.Add(retentionTime)) {
+				if appErr := app.DeleteImport(name); appErr != nil {
+					multipleErrors.Append(appErr)
+				}
+			}
+		}
 		for i := range imports {
 			filename := filepath.Base(imports[i])
 			modTime, appErr := app.FileModTime(filepath.Join(importPath, filename))
@@ -62,7 +83,8 @@ func MakeWorker(jobServer *jobs.JobServer, app AppIface, s store.Store) *jobs.Si
 				// check if it's an incomplete upload and attempt to delete its session.
 				if len(filename) > minLen && filepath.Ext(filename) == model.IncompleteUploadSuffix {
 					uploadID := filename[:26]
-					if storeErr := s.UploadSession().Delete(uploadID); storeErr != nil {
+					originalPath := strings.TrimSuffix(imports[i], model.IncompleteUploadSuffix)
+					if storeErr := s.UploadSession().DeleteLegacyImport(rctx, uploadID, originalPath); storeErr != nil {
 						logger.Debug("Worker: Failed to delete UploadSession",
 							mlog.Err(storeErr), mlog.String("upload_id", uploadID))
 						multipleErrors.Append(storeErr)

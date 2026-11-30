@@ -67,7 +67,7 @@ func (cfg *AutoPostCreator) UploadTestFile(rctx request.CTX) ([]string, error) {
 		return nil, err
 	}
 
-	fileResp, err2 := cfg.a.UploadFile(rctx, data.Bytes(), cfg.channelid, filename)
+	fileResp, err2 := cfg.a.UploadFileForSystemPost(rctx, data.Bytes(), cfg.channelid, filename, cfg.userid)
 	if err2 != nil {
 		return nil, err2
 	}

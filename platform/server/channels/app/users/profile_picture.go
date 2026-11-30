@@ -5,6 +5,7 @@ package users
 
 import (
 	"bytes"
+	"errors"
 	"hash/fnv"
 	"image"
 	"image/color"
@@ -39,6 +40,12 @@ func (us *UserService) GetProfileImage(user *model.User) ([]byte, bool, error) {
 		return img, false, nil
 	}
 
+	if us.managedProfile != nil {
+		return us.managedProfile(user)
+	}
+	if *us.config().ServiceSettings.EnableSelfServiceAccountDeletion {
+		return nil, false, errors.New("managed profile unavailable")
+	}
 	path := path.Join("users", user.Id, "profile.png")
 	data, err := us.ReadFile(path)
 	if err != nil {

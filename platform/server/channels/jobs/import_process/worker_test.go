@@ -38,7 +38,7 @@ type fakeImportApp struct {
 	removeFileCalled bool
 }
 
-func (a *fakeImportApp) RemoveFile(_ string) *model.AppError {
+func (a *fakeImportApp) DeleteImport(_ string) *model.AppError {
 	a.removeFileCalled = true
 	return nil
 }
@@ -389,4 +389,8 @@ func TestMakeWorkerMissingImportFile(t *testing.T) {
 	worker.DoJob(job)
 
 	mockStore.JobStore.AssertNotCalled(t, "UpdateStatus", job.Id, model.JobStatusSuccess)
+}
+
+func (a *fakeImportApp) ResolveImportFile(ctx request.CTX, name string) (request.CTX, string, *model.AppError) {
+	return ctx, name, nil
 }

@@ -10,13 +10,12 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
-	"os"
 	"path/filepath"
 	"strings"
 
-	"github.com/mholt/archives"
-
 	"github.com/builder-shin/orlu/platform/server/channels/utils"
+	"github.com/builder-shin/orlu/platform/server/channels/utils/fileutils"
+	"github.com/mholt/archives"
 )
 
 // maxArchiveEntries caps how many files are walked per archive level to guard
@@ -36,15 +35,6 @@ func (ae *archiveExtractor) Match(filename string) bool {
 	return err == nil
 }
 
-// getExtAlsoTarGz returns the extension of the given file name, special casing .tar.gz.
-func getExtAlsoTarGz(name string) string {
-	if strings.HasSuffix(name, ".tar.gz") {
-		return ".tar.gz"
-	}
-
-	return filepath.Ext(name)
-}
-
 func (ae *archiveExtractor) Extract(ctx context.Context, name string, r io.ReadSeeker, maxFileSize int64, budget *ExtractionBudget) (string, error) {
 	// Depth check: refuse to descend if the budget says we're too deep.
 	// This prevents stack overflow from pathologically nested archives.
@@ -60,25 +50,26 @@ func (ae *archiveExtractor) Extract(ctx context.Context, name string, r io.ReadS
 		return "", nil
 	}
 
-	ext := getExtAlsoTarGz(name)
-
-	// Create a temporary file, using `*` control the random component while preserving the extension.
-	f, err := os.CreateTemp("", "archiver-*"+ext)
+	f, err := fileutils.NewPayloadTemp()
 	if err != nil {
-		return "", fmt.Errorf("error creating temporary file: %v", err)
+		return "", err
 	}
-	defer os.Remove(f.Name())
-
-	_, err = io.Copy(f, r)
-	f.Close()
-	if err != nil {
-		return "", fmt.Errorf("error copying data into temporary file: %v", err)
+	defer f.Close()
+	if _, err = io.Copy(f, r); err != nil {
+		return "", err
 	}
-
+	if _, err = f.Seek(0, io.SeekStart); err != nil {
+		return "", err
+	}
 	var text strings.Builder
-	fsys, err := archives.FileSystem(context.Background(), f.Name(), nil)
+	fsys, err := archives.FileSystem(ctx, filepath.Base(name), f)
 	if err != nil {
 		return "", fmt.Errorf("error creating file system: %w", err)
+	}
+	// Simple compression formats reopen their input instead of retaining the stream.
+	if single, ok := fsys.(archives.FileFS); ok {
+		single.Path = fileutils.PayloadTempPath(f)
+		fsys = single
 	}
 
 	var entries int

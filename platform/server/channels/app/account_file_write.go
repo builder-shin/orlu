@@ -4,11 +4,13 @@
 package app
 
 import (
+	"bufio"
 	"context"
 	"database/sql"
 	"errors"
 	"io"
 	"net/http"
+	"sync"
 	"time"
 
 	"github.com/builder-shin/orlu/platform/server/channels/app/internal/accountfilewrite"
@@ -49,8 +51,21 @@ func (a *App) recoverAccountFileWrites(rctx request.CTX, after string) string {
 			break
 		}
 	}
-	if !*a.Config().ServiceSettings.EnableSelfServiceAccountDeletion {
+	if !a.Srv().requiresManagedFiles() {
 		return after
+	}
+	legacy, err := journal.LegacyUploadPaths(rctx, backend.ManagedStorageID())
+	if err == nil {
+		for _, key := range legacy {
+			if err := a.Srv().FileBackend().RemoveFile(key); err != nil {
+				continue
+			}
+			if exists, err := a.Srv().FileBackend().FileExists(key); err == nil && !exists {
+				if err := journal.ReleaseLegacyUploadPath(rctx, backend.ManagedStorageID(), key); err != nil {
+					break
+				}
+			}
+		}
 	}
 	if err := backend.WalkManagedUploads(ctx, "", 1000, func(u filestore.ManagedUpload) error { return w.CleanupAnonymous(rctx, u) }); err != nil {
 		rctx.Logger().Warn("Managed multipart prefix cleanup is unavailable")
@@ -59,8 +74,11 @@ func (a *App) recoverAccountFileWrites(rctx request.CTX, after string) string {
 }
 
 func (a *App) writeUploadOriginal(rctx request.CTX, t *UploadFileTask, input io.Reader) (int64, *model.AppError) {
-	if !*a.Config().ServiceSettings.EnableSelfServiceAccountDeletion || t.UserId == "nouser" || t.UserId == model.BookmarkFileOwner {
+	if !a.Srv().requiresManagedFiles() {
 		return t.writeFile(input, t.fileinfo.Path)
+	}
+	if (rctx.Session().UserId != "" && rctx.Session().UserId != t.UserId) || t.UserId == model.BookmarkFileOwner || t.UserId == model.UploadNoUserID || t.purpose != "" || t.fileinfo.PreviewPath != "" || t.fileinfo.ThumbnailPath != "" {
+		return a.writeManagedFileSet(rctx, t, input)
 	}
 	journal := a.Srv().Store().AccountFileWrite()
 	backend, ok := a.Srv().FileBackend().(filestore.ManagedMultipartBackend)
@@ -68,7 +86,8 @@ func (a *App) writeUploadOriginal(rctx request.CTX, t *UploadFileTask, input io.
 		return 0, model.NewAppError("UploadFileX", "api.file.write_file.app_error", nil, "", http.StatusServiceUnavailable)
 	}
 	w := accountfilewrite.New(journal, backend)
-	op, err := w.Write(rctx, t.fileinfo, input, t.maxFileSize, *a.Config().FileSettings.AmazonS3UploadPartSizeBytes)
+	binding := model.AccountFileWriteBinding{Purpose: model.FilePurposeOriginal, ChannelID: t.ChannelId}
+	op, err := w.WriteFor(rctx, t.fileinfo, input, t.maxFileSize, *a.Config().FileSettings.AmazonS3UploadPartSizeBytes, t.UserId, binding, nil)
 	if errors.Is(err, store.ErrConversationReadOnly) {
 		return 0, model.NewAppError("UploadFileX", "app.upload.create.cannot_upload_to_restricted_dm.error", nil, "", http.StatusBadRequest).Wrap(err)
 	}
@@ -95,4 +114,125 @@ func (a *App) writeUploadOriginal(rctx request.CTX, t *UploadFileTask, input io.
 		return info, nil
 	}
 	return op.Size, nil
+}
+
+func managedFileError(err error) *model.AppError {
+	if err == nil {
+		return nil
+	}
+	return model.NewAppError("accountFileWrite", "api.file.write_file.app_error", nil, "", http.StatusServiceUnavailable).Wrap(err)
+}
+
+// An S3 writer may span a configuration change or a private deletion job. Its
+// journal is independent of whether the public deletion endpoint is accepting requests.
+func (s *Server) requiresManagedFiles() bool {
+	_, s3 := s.FileBackend().(filestore.ManagedMultipartBackend)
+	return s3 || *s.platform.Config().ServiceSettings.EnableSelfServiceAccountDeletion
+}
+
+func (s *Server) ownsFileStorage(op *model.AccountFileWrite) bool {
+	backend, ok := s.FileBackend().(filestore.ManagedMultipartBackend)
+	return ok && backend.ManagedStorageID() == op.StorageID
+}
+
+func (s *Server) managedFileWriter() (accountfilewrite.Writer, *model.AppError) {
+	backend, ok := s.FileBackend().(filestore.ManagedMultipartBackend)
+	if !ok {
+		return accountfilewrite.Writer{}, managedFileError(errors.New("managed multipart storage required"))
+	}
+	return accountfilewrite.New(s.Store().AccountFileWrite(), backend), nil
+}
+
+func (a *App) writeManagedFileSet(rctx request.CTX, t *UploadFileTask, input io.Reader) (int64, *model.AppError) {
+	owner := t.UserId
+	if owner == model.BookmarkFileOwner || owner == model.UploadNoUserID {
+		owner = rctx.Session().UserId
+	}
+	if t.payloadOwner != "" {
+		owner = t.payloadOwner
+	}
+	binding := model.AccountFileWriteBinding{Purpose: t.purpose, ChannelID: t.ChannelId, ActorID: rctx.Session().UserId}
+	if binding.Purpose == "" {
+		binding.Purpose = model.FilePurposeOriginal
+	}
+	if binding.ActorID == owner {
+		binding.ActorID = ""
+	}
+	writer, appErr := a.Srv().managedFileWriter()
+	if appErr != nil {
+		return 0, appErr
+	}
+	partSize := *a.Config().FileSettings.AmazonS3UploadPartSizeBytes
+	template := *t.fileinfo
+	source := importFileSource(rctx, &binding)
+	original, err := writer.WriteFor(rctx, &template, input, t.maxFileSize, partSize, owner, binding, source)
+	if err != nil {
+		if errors.Is(err, accountfilewrite.ErrTooLarge) {
+			return 0, t.newAppError("api.file.upload_file.too_large_detailed.app_error", http.StatusRequestEntityTooLarge, "Length", t.ContentLength, "Limit", t.maxFileSize)
+		}
+		return 0, managedFileError(err)
+	}
+	t.fileinfo.Path = original.Key
+	finish := a.bindManagedDerivatives(rctx, t, writer, original, source)
+	t.saveToDatabase = func(rctx request.CTX, info *model.FileInfo) (*model.FileInfo, error) {
+		if err := finish(); err != nil {
+			return nil, err
+		}
+		return a.commitManagedFileSet(rctx, original, info, source)
+	}
+	return original.Size, nil
+}
+
+func (a *App) bindManagedDerivatives(rctx request.CTX, t *UploadFileTask, writer accountfilewrite.Writer, original *model.AccountFileWrite, source *model.FileInfo) func() error {
+	template := *t.fileinfo
+	partSize := *a.Config().FileSettings.AmazonS3UploadPartSizeBytes
+	var preview, thumb string
+	var writeErr error
+	var resultMu sync.Mutex
+	t.writeFile = func(r io.Reader, path string) (int64, *model.AppError) {
+		derived := template
+		reader := bufio.NewReader(r)
+		prefix, err := reader.Peek(12)
+		if err != nil {
+			return 0, managedFileError(err)
+		}
+		derived.MimeType = http.DetectContentType(prefix)
+		op, err := writer.WriteFor(rctx, &derived, reader, t.maxFileSize, partSize, original.OwnerID, original.AccountFileWriteBinding, source)
+		resultMu.Lock()
+		defer resultMu.Unlock()
+		if err != nil {
+			writeErr = err
+			return 0, managedFileError(err)
+		}
+		if path == template.PreviewPath {
+			preview = op.Key
+		} else {
+			thumb = op.Key
+		}
+		return op.Size, nil
+	}
+	return func() error {
+		if writeErr != nil {
+			return writeErr
+		}
+		if (template.PreviewPath != "" && preview == "") || (template.ThumbnailPath != "" && thumb == "") {
+			return errors.New("image derivative unavailable")
+		}
+		t.fileinfo.PreviewPath, t.fileinfo.ThumbnailPath = preview, thumb
+		return nil
+	}
+}
+
+func (a *App) commitManagedFileSet(rctx request.CTX, op *model.AccountFileWrite, info, source *model.FileInfo) (*model.FileInfo, error) {
+	if err := a.Srv().Store().AccountFileWrite().CommitFileSet(rctx, op, info, source); err != nil {
+		saved, readErr := a.Srv().Store().FileInfo().GetByIds([]string{info.Id}, false, false, true)
+		if readErr != nil {
+			return nil, errors.Join(err, readErr)
+		}
+		if len(saved) != 1 || saved[0].CreatorId != info.CreatorId || saved[0].Path != info.Path || saved[0].PreviewPath != info.PreviewPath || saved[0].ThumbnailPath != info.ThumbnailPath || saved[0].Size != info.Size {
+			return nil, err
+		}
+		return saved[0], nil
+	}
+	return info, nil
 }

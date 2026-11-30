@@ -33,6 +33,24 @@ func (_m *UploadSessionStore) Delete(id string) error {
 	return r0
 }
 
+// DeleteLegacyImport provides a mock function with given fields: rctx, id, path
+func (_m *UploadSessionStore) DeleteLegacyImport(rctx request.CTX, id string, path string) error {
+	ret := _m.Called(rctx, id, path)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteLegacyImport")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string) error); ok {
+		r0 = rf(rctx, id, path)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
 // Get provides a mock function with given fields: rctx, id
 func (_m *UploadSessionStore) Get(rctx request.CTX, id string) (*model.UploadSession, error) {
 	ret := _m.Called(rctx, id)

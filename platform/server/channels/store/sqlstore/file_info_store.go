@@ -7,20 +7,19 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"github.com/jmoiron/sqlx"
-	"github.com/lib/pq"
 	"regexp"
 	"strconv"
 	"strings"
-
-	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
-	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/einterfaces"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
+	"github.com/jmoiron/sqlx"
+	"github.com/lib/pq"
+	"github.com/pkg/errors"
 )
 
 type fileInfoWithChannelID struct {
@@ -446,7 +445,15 @@ func (fs SqlFileInfoStore) SetMiniPreview(rctx request.CTX, info *model.FileInfo
 }
 
 func (fs SqlFileInfoStore) updateDerivedFileData(rctx request.CTX, info *model.FileInfo, assignment string, value any) error {
-	return fs.withWriteOwners(rctx, fileWriteOwnerIDs(info.CreatorId), func(ctx context.Context, tx *sqlx.Tx) error {
+	owners := fileWriteOwnerIDs(info.CreatorId)
+	var actual string
+	if err := fs.GetMaster().QueryRowContext(rctx.Context(), "SELECT "+filePayloadOwnerSQL+" FROM fileinfo f LEFT JOIN posts p ON p.id=f.postid WHERE f.id=$1", info.Id).Scan(&actual); err != nil {
+		return err
+	}
+	if actual != info.CreatorId {
+		owners = append(owners, fileWriteOwnerIDs(actual)...)
+	}
+	return fs.withWriteOwners(rctx, owners, func(ctx context.Context, tx *sqlx.Tx) error {
 		if err := lockFileConversations(ctx, tx, info.Id, info.PostId, info.ChannelId); err != nil {
 			return err
 		}

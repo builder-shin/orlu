@@ -225,6 +225,13 @@ func NewServer(options ...Option) (*Server, error) {
 
 	// Needed to run before loading license.
 	s.userService, err = users.New(users.ServiceConfig{
+		ManagedProfile: func(user *model.User) ([]byte, bool, error) {
+			data, failed, appErr := s.GetProfileImage(user)
+			if appErr != nil {
+				return nil, failed, appErr
+			}
+			return data, failed, nil
+		},
 		UserStore:    s.Store().User(),
 		SessionStore: s.Store().Session(),
 		OAuthStore:   s.Store().OAuth(),
@@ -1845,6 +1852,9 @@ func (s *Server) GetProfileImage(user *model.User) ([]byte, bool, *model.AppErro
 		return img, false, nil
 	}
 
+	if s.requiresManagedFiles() {
+		return s.readManagedProfile(user)
+	}
 	path := getProfileImagePath(user.Id)
 
 	data, err := s.ReadFile(path)

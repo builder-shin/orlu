@@ -10,7 +10,6 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"os"
 
 	"github.com/builder-shin/orlu/platform/server/channels/app"
 
@@ -74,27 +73,16 @@ func generateFlaggedPostReport(c *Context, w http.ResponseWriter, r *http.Reques
 
 	includeAttachments := c.App.HasPermissionToChannelAction(c.AppContext, userId, c.AppContext.Session().Roles, channel.Id, model.AccessControlPolicyActionDownloadFileAttachment)
 
-	reportPath, omittedAttachments, appErr := c.App.GenerateFlaggedPostReport(c.AppContext, postId, userId, actionRequest.Comment, actionRequest.Action, includeAttachments)
+	f, omittedAttachments, appErr := c.App.GenerateFlaggedPostReport(c.AppContext, postId, userId, actionRequest.Comment, actionRequest.Action, includeAttachments)
 	if appErr != nil {
 		c.Err = appErr
 		return
 	}
-	defer func() {
-		if err := os.Remove(reportPath); err != nil && !os.IsNotExist(err) {
-			c.Logger.Warn("Failed to remove flagged post report temp file", mlog.String("path", reportPath), mlog.Err(err))
-		}
-	}()
+	defer f.Close()
 
 	if omittedAttachments > 0 {
 		model.AddEventParameterToAuditRec(auditRec, "omitted_attachment_count", omittedAttachments)
 	}
-
-	f, err := os.Open(reportPath)
-	if err != nil {
-		c.Err = model.NewAppError("generateFlaggedPostReport", "api.data_spillage.report.open.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
-		return
-	}
-	defer f.Close()
 
 	stat, err := f.Stat()
 	if err != nil {

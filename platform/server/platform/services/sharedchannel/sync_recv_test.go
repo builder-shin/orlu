@@ -4,6 +4,7 @@
 package sharedchannel
 
 import (
+	"encoding/json"
 	"testing"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
@@ -12,6 +13,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store/storetest/mocks"
+	"github.com/builder-shin/orlu/platform/server/platform/services/remotecluster"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
@@ -368,4 +370,47 @@ func TestUpsertSyncPost(t *testing.T) {
 		require.NoError(t, err)
 		mockApp.AssertCalled(t, "UpdatePost", mock.Anything, mock.Anything, allowsMmBlocks)
 	})
+}
+
+func TestReceiveUploadOwnerOrigin(t *testing.T) {
+	for _, origin := range []string{"sender", "local", "other"} {
+		t.Run(origin, func(t *testing.T) {
+			sender := &model.RemoteCluster{RemoteId: model.NewId()}
+			user := &model.User{Id: model.NewId()}
+			switch origin {
+			case "sender":
+				user.RemoteId = &sender.RemoteId
+			case "other":
+				user.RemoteId = new(model.NewId())
+			}
+			us := &model.UploadSession{Type: model.UploadTypeAttachment, UserId: user.Id, ChannelId: model.NewId(), RemoteId: model.NewId()}
+			payload, err := json.Marshal(us)
+			require.NoError(t, err)
+			channels := &mocks.SharedChannelStore{}
+			channels.On("HasRemote", us.ChannelId, sender.RemoteId).Return(true, nil)
+			users := &mocks.UserStore{}
+			users.On("Get", mock.Anything, user.Id).Return(user, nil)
+			db := &mocks.Store{}
+			db.On("SharedChannel").Return(channels)
+			db.On("User").Return(users)
+			server := &MockServerIface{}
+			setupMockServerWithConfig(server)
+			server.On("Log").Return(mlog.CreateConsoleTestLogger(t))
+			server.On("GetStore").Return(db)
+			app := &MockAppIface{}
+			if origin == "sender" {
+				app.On("CreateUploadSession", mock.Anything, mock.MatchedBy(func(candidate *model.UploadSession) bool {
+					return candidate.RemoteId == sender.RemoteId && candidate.UserId == user.Id
+				})).Return(us, nil).Once()
+			}
+			svc := Service{server: server, app: app}
+			err = svc.onReceiveUploadCreate(model.NewRemoteClusterMsg(TopicUploadCreate, payload), sender, &remotecluster.Response{})
+			if origin == "sender" {
+				require.NoError(t, err)
+			} else {
+				require.Error(t, err)
+			}
+			app.AssertExpectations(t)
+		})
+	}
 }

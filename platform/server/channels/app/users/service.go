@@ -12,17 +12,19 @@ import (
 )
 
 type UserService struct {
-	store        store.UserStore
-	sessionStore store.SessionStore
-	oAuthStore   store.OAuthStore
-	metrics      einterfaces.MetricsInterface
-	cluster      einterfaces.ClusterInterface
-	config       func() *model.Config
-	license      func() *model.License
+	managedProfile func(*model.User) ([]byte, bool, error)
+	store          store.UserStore
+	sessionStore   store.SessionStore
+	oAuthStore     store.OAuthStore
+	metrics        einterfaces.MetricsInterface
+	cluster        einterfaces.ClusterInterface
+	config         func() *model.Config
+	license        func() *model.License
 }
 
 // ServiceConfig is used to initialize the UserService.
 type ServiceConfig struct {
+	ManagedProfile func(*model.User) ([]byte, bool, error)
 	// Mandatory fields
 	UserStore    store.UserStore
 	SessionStore store.SessionStore
@@ -40,13 +42,14 @@ func New(c ServiceConfig) (*UserService, error) {
 	}
 
 	return &UserService{
-		store:        c.UserStore,
-		sessionStore: c.SessionStore,
-		oAuthStore:   c.OAuthStore,
-		config:       c.ConfigFn,
-		license:      c.LicenseFn,
-		metrics:      c.Metrics,
-		cluster:      c.Cluster,
+		managedProfile: c.ManagedProfile,
+		store:          c.UserStore,
+		sessionStore:   c.SessionStore,
+		oAuthStore:     c.OAuthStore,
+		config:         c.ConfigFn,
+		license:        c.LicenseFn,
+		metrics:        c.Metrics,
+		cluster:        c.Cluster,
 	}, nil
 }
 

@@ -49,11 +49,11 @@ func TestGeneratePublicLinkHash(t *testing.T) {
 
 func TestDoUploadFile(t *testing.T) {
 	mainHelper.Parallel(t)
-	th := Setup(t)
+	th := Setup(t).InitBasic(t)
 
-	teamID := model.NewId()
-	channelID := model.NewId()
-	userID := model.NewId()
+	teamID := th.BasicTeam.Id
+	channelID := th.BasicChannel.Id
+	userID := th.BasicUser.Id
 	filename := "test"
 	data := []byte("abcd")
 
@@ -465,11 +465,11 @@ func TestWriteZipFile(t *testing.T) {
 
 func TestCopyFileInfos(t *testing.T) {
 	mainHelper.Parallel(t)
-	th := Setup(t)
+	th := Setup(t).InitBasic(t)
 
-	teamID := model.NewId()
-	channelID := model.NewId()
-	userID := model.NewId()
+	teamID := th.BasicTeam.Id
+	channelID := th.BasicChannel.Id
+	userID := th.BasicUser.Id
 	filename := "test"
 	data := []byte("abcd")
 
