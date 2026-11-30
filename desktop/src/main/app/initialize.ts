@@ -43,6 +43,7 @@ import {Logger} from 'common/log';
 import ServerManager from 'common/servers/serverManager';
 import {parseURL} from 'common/utils/url';
 import {ipcValidate} from 'common/Validator';
+import {getWindowsAppUserModelId} from 'common/windowsAppUserModelId';
 import {leaveAppTranslocation} from 'main/appTranslocation';
 import AppVersionManager from 'main/AppVersionManager';
 import AutoLauncher from 'main/AutoLauncher';
@@ -335,7 +336,7 @@ async function initializeAfterAppReady() {
     ServerManager.init();
     ServerManager.off(SERVER_ADDED, PreAuthManager.loadPreAuthSecretForServer);
 
-    app.setAppUserModelId('Orlu.Desktop'); // Use explicit AppUserModelID
+    app.setAppUserModelId(getWindowsAppUserModelId());
     const defaultSession = session.defaultSession;
     defaultSession.webRequest.onBeforeRequest(async (details, callback) => {
         try {
