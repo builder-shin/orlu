@@ -6,6 +6,7 @@ package api4
 import (
 	"encoding/json"
 	"net/http"
+	"slices"
 
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
@@ -38,6 +39,19 @@ func getPreferences(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Other preferences retain their normal read path. Blocks in a full sync
+	// must agree with the primary even immediately after a change on another device.
+	preferences = slices.DeleteFunc(preferences, func(p model.Preference) bool { return p.Category == model.PreferenceCategoryBlockedUser })
+	if c.Params.UserId == c.AppContext.Session().UserId {
+		ids, err := c.App.Srv().Store().Safety().BlockRelations(c.AppContext, c.Params.UserId, nil, false)
+		if err != nil {
+			c.Err = model.NewAppError("getPreferences", "app.user_block.store_error", nil, "", http.StatusInternalServerError).Wrap(err)
+			return
+		}
+		for _, id := range ids {
+			preferences = append(preferences, model.Preference{UserId: c.Params.UserId, Category: model.PreferenceCategoryBlockedUser, Name: id, Value: "true"})
+		}
+	}
 	if err := json.NewEncoder(w).Encode(preferences); err != nil {
 		c.Logger.Warn("Error while writing response", mlog.Err(err))
 	}
@@ -54,6 +68,10 @@ func getPreferencesByCategory(c *Context, w http.ResponseWriter, r *http.Request
 		return
 	}
 
+	if c.Params.Category == model.PreferenceCategoryBlockedUser && c.Params.UserId != c.AppContext.Session().UserId {
+		c.SetPermissionError(model.PermissionEditOtherUsers)
+		return
+	}
 	preferences, err := c.App.GetPreferenceByCategoryForUser(c.AppContext, c.Params.UserId, c.Params.Category)
 	if err != nil {
 		c.Err = err
@@ -76,6 +94,10 @@ func getPreferenceByCategoryAndName(c *Context, w http.ResponseWriter, r *http.R
 		return
 	}
 
+	if c.Params.Category == model.PreferenceCategoryBlockedUser && c.Params.UserId != c.AppContext.Session().UserId {
+		c.SetPermissionError(model.PermissionEditOtherUsers)
+		return
+	}
 	preferences, err := c.App.GetPreferenceByCategoryAndNameForUser(c.AppContext, c.Params.UserId, c.Params.Category, c.Params.PreferenceName)
 	if err != nil {
 		c.Err = err

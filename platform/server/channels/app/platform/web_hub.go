@@ -630,8 +630,12 @@ func (h *Hub) broadcastToConn(connIndex *hubConnectionIndex, webConn *WebConn, m
 		return
 	}
 	if webConn.ShouldSendEvent(msg) {
+		frame := h.runBroadcastHooks(msg, webConn, broadcastHooks, broadcastHookArgs)
+		if frame.IsRejected() {
+			return
+		}
 		select {
-		case webConn.send <- h.runBroadcastHooks(msg, webConn, broadcastHooks, broadcastHookArgs):
+		case webConn.send <- frame:
 			h.recordPostDelivery(marker, webConn.UserId)
 		default:
 			// Don't log the warning if it's an inactive connection.

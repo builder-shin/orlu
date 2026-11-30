@@ -242,6 +242,7 @@ func (s *SqlAccountDeletionStore) FinalizeDeletion(r request.CTX, l model.Accoun
           AND (data->>'metadata_batch')::jsonb @> jsonb_build_object('Final',true,'Token',$2::text,'UserID',$3::text)
           AND data->>'lease_owner'=$4 AND data->>'lease_generation'=$5::bigint::text
           AND (data->>'lease_until')::bigint>`+deletionNow+` AND `+deletionBotDMChecked+` AND `+supportedDeletionRemote+` AND `+supportedFileSearchSQL+`
+          AND NOT EXISTS(SELECT FROM preferences WHERE category='blocked_user' AND (userid=$3 OR name=$3))
           AND NOT EXISTS(SELECT FROM safetyreports WHERE reporterid=$3 OR targetid=$3 OR reviewerid=$3)
           AND NOT EXISTS(SELECT FROM outgoingwebhooks WHERE creatorid=$3) AND NOT EXISTS(SELECT FROM users WHERE id=$3) AND NOT EXISTS(SELECT FROM accountdeletionfileitems WHERE jobid=$1)`, l.JobID, ack, owner, l.Owner, l.Generation, ns.StorageID, ns.Prefix))
 	})
@@ -331,6 +332,14 @@ func (s *SqlAccountDeletionStore) cleanMetadata(ctx context.Context, tx *sqlx.Tx
 	if err := purgeMembershipChannels(ctx, tx, user, batch); err != nil || batch.Token != "" {
 		return err
 	}
+	if err := tx.SelectContext(ctx, &batch.BlockOwners, `DELETE FROM preferences WHERE ctid IN (
+ SELECT ctid FROM preferences WHERE category=$1 AND name=$2 ORDER BY userid LIMIT 128 FOR UPDATE) RETURNING userid`, model.PreferenceCategoryBlockedUser, owner); err != nil {
+		return err
+	}
+	if len(batch.BlockOwners) > 0 {
+		batch.Token = model.NewId()
+		return nil
+	}
 	if changed, err := purgeOwnedMetadata(ctx, tx, owner); err != nil || changed {
 		return err
 	}
@@ -363,6 +372,7 @@ func (s *SqlAccountDeletionStore) cleanMetadata(ctx context.Context, tx *sqlx.Tx
         OR EXISTS(SELECT FROM uploadsessions WHERE userid=$1) OR EXISTS(SELECT FROM channelmembers WHERE userid=$1)
         OR EXISTS(SELECT FROM jobs WHERE type='export_users_to_csv' AND data->>'requesting_user_id'=$1)
         OR EXISTS(SELECT FROM teams WHERE email<>'' AND lower(email)=lower($2))
+        OR EXISTS(SELECT FROM preferences WHERE category='blocked_user' AND (userid=$1 OR name=$1))
         OR EXISTS(SELECT FROM safetyreports WHERE reporterid=$1 OR targetid=$1 OR reviewerid=$1)
         OR EXISTS(SELECT FROM compliances WHERE userid=$1)
         OR EXISTS(SELECT FROM oauthapps WHERE creatorid=$1) OR EXISTS(SELECT FROM outgoingoauthconnections WHERE creatorid=$1)

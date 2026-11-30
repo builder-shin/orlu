@@ -187,6 +187,9 @@ func lockFileWriteScope(ctx context.Context, tx *sqlx.Tx, b model.AccountFileWri
 	if err := lockConversationWrites(ctx, tx, ids); err != nil {
 		return err
 	}
+	if err := checkDirectPublish(ctx, tx, []string{b.ChannelID}); err != nil {
+		return err
+	}
 	if source == nil {
 		return nil
 	}
@@ -333,7 +336,10 @@ func (s *SqlAccountFileWriteStore) CommitFileInfo(rctx request.CTX, op *model.Ac
 			return store.ErrFileWriteFenced
 		}
 		admissionErr := lockFileConversations(ctx, tx, info.Id, info.PostId, info.ChannelId)
-		if admissionErr != nil && !errors.Is(admissionErr, store.ErrConversationReadOnly) {
+		if admissionErr == nil {
+			admissionErr = checkDirectPublish(ctx, tx, []string{info.ChannelId})
+		}
+		if admissionErr != nil && !errors.Is(admissionErr, store.ErrConversationReadOnly) && !errors.Is(admissionErr, store.ErrUserBlock) {
 			return admissionErr
 		}
 		if admissionErr == nil {

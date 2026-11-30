@@ -13,6 +13,8 @@ import (
 )
 
 const (
+	PreferenceCategoryBlockedUser = "blocked_user"
+
 	// The primary key for the preference table is the combination of User.Id, Category, and Name.
 
 	// PreferenceCategoryDirectChannelShow and PreferenceCategoryGroupChannelShow

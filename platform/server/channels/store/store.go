@@ -118,6 +118,10 @@ type ThreadMoveGuard interface {
 }
 
 type SafetyStore interface {
+	BlockRelations(rctx request.CTX, userID string, others []string, incoming bool) ([]string, error)
+	SharedBlockChannels(rctx request.CTX, ownerID string, targetID string) ([]string, error)
+	SetUserBlock(rctx request.CTX, ownerID string, targetID string, enabled bool, admin bool, readable []string) error
+
 	HideReportPost(rctx request.CTX, reviewerID string, id string, publicResult string, ns model.AccountFileNamespace, files []*model.FileInfo) (*model.SafetyHideWork, error)
 
 	BeginReportAction(rctx request.CTX, reviewerID string, id string, action string) (*model.SafetyReportRecord, error)

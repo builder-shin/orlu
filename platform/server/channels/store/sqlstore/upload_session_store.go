@@ -176,6 +176,9 @@ func (us SqlUploadSessionStore) writeUploadSession(session *model.UploadSession,
 		if err := lockConversationWrites(ctx, tx, []string{session.ChannelId}); err != nil {
 			return err
 		}
+		if err := checkDirectPublish(ctx, tx, []string{session.ChannelId}); err != nil {
+			return err
+		}
 		if err := guardFilePublications(ctx, tx, []string{session.Path, session.Path + ".tmp", session.Path + ".part", session.Path + ".tmp.part"}); err != nil {
 			return err
 		}

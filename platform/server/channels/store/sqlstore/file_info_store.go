@@ -196,6 +196,9 @@ func (fs SqlFileInfoStore) saveFileInfo(rctx request.CTX, info *model.FileInfo, 
 		if err := lockFileConversations(ctx, tx, info.Id, info.PostId, info.ChannelId); err != nil {
 			return err
 		}
+		if err := checkDirectPublish(ctx, tx, []string{info.ChannelId}); err != nil {
+			return err
+		}
 		if info.PostId != "" {
 			if err := lockLivePostTargetsTx(ctx, tx, []string{info.PostId}, info.ChannelId); err != nil {
 				return err
@@ -498,6 +501,9 @@ func (fs SqlFileInfoStore) AttachToPost(rctx request.CTX, fileId, postId, channe
 	var sqlResult sql.Result
 	err = fs.withWriteOwners(rctx, fileWriteOwnerIDs(creatorId), func(ctx context.Context, tx *sqlx.Tx) error {
 		if err := lockFileConversations(ctx, tx, fileId, postId, channelId); err != nil {
+			return err
+		}
+		if err := checkDirectPublish(ctx, tx, []string{channelId}); err != nil {
 			return err
 		}
 		if err := lockLivePostTargetsTx(ctx, tx, []string{postId}, channelId); err != nil {

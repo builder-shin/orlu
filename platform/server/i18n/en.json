@@ -12242,6 +12242,31 @@
     "description": "API error returned when re-enabling a disabled personal access token fails."
   },
   {
+    "id": "app.user_block.direct_unavailable",
+    "translation": "This direct conversation is unavailable for new messages or invitations.",
+    "description": "Shown when a personal block prevents a message or new group invitation."
+  },
+  {
+    "id": "app.user_block.reserved",
+    "translation": "Manage blocked users from your blocked users settings.",
+    "description": "Shown for attempts to change blocked users through generic preferences."
+  },
+  {
+    "id": "app.user_block.self",
+    "translation": "You cannot block yourself.",
+    "description": "Shown when a user attempts to block their own account."
+  },
+  {
+    "id": "app.user_block.store_error",
+    "translation": "Unable to check blocked users. Please try again.",
+    "description": "Shown when personal block data cannot be read or updated."
+  },
+  {
+    "id": "app.user_block.target_unavailable",
+    "translation": "This user is unavailable.",
+    "description": "Shown for an unavailable or inaccessible user without revealing whether the account exists."
+  },
+  {
     "id": "app.user_terms_of_service.delete.app_error",
     "translation": "Unable to delete terms of service.",
     "description": "API error when deleting the record of a user's acceptance of the terms of service fails."

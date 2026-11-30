@@ -26,6 +26,9 @@ func (s *SqlAccountFileWriteStore) CommitUpload(rctx request.CTX, op *model.Acco
 		if err := lockConversationWrites(ctx, tx, []string{op.ChannelID}); err != nil {
 			return err
 		}
+		if err := checkDirectPublish(ctx, tx, []string{op.ChannelID}); err != nil {
+			return err
+		}
 		if err := guardFilePublications(ctx, tx, []string{op.Key}); err != nil {
 			return err
 		}

@@ -4,9 +4,11 @@
 package app
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"slices"
+	"time"
 
 	"github.com/builder-shin/orlu/platform/server/channels/app/platform"
 	"github.com/builder-shin/orlu/platform/server/channels/store"
@@ -17,6 +19,7 @@ import (
 )
 
 const (
+	broadcastSilentUserBlock    = "silent_user_block"
 	broadcastAddMentions        = "add_mentions"
 	broadcastAddFollowers       = "add_followers"
 	broadcastPostedAck          = "posted_ack"
@@ -31,6 +34,7 @@ const (
 
 func (s *Server) makeBroadcastHooks() map[string]platform.BroadcastHook {
 	return map[string]platform.BroadcastHook{
+		broadcastSilentUserBlock:    &silentUserBlockHook{},
 		broadcastAddMentions:        &addMentionsBroadcastHook{},
 		broadcastAddFollowers:       &addFollowersBroadcastHook{},
 		broadcastPostedAck:          &postedAckBroadcastHook{},
@@ -42,6 +46,59 @@ func (s *Server) makeBroadcastHooks() map[string]platform.BroadcastHook {
 		broadcastAbacBookmarks:      &abacBookmarksBroadcastHook{},
 		broadcastOnlyChannelAdmins:  &onlyChannelAdminsBroadcastHook{},
 	}
+}
+
+type silentUserBlockHook struct{}
+
+func useUserBlockHook(message *model.WebSocketEvent, authorID string) {
+	if authorID != "" {
+		message.GetBroadcast().AddHook(broadcastSilentUserBlock, map[string]any{"author_id": authorID})
+	}
+}
+
+func (*silentUserBlockHook) Process(msg *platform.HookedWebSocketEvent, wc *platform.WebConn, args map[string]any) error {
+	authorID, ok := args["author_id"].(string)
+	if ok && authorID == wc.UserId {
+		return nil
+	}
+	var lookupErr error
+	if ok && authorID != "" {
+		// The request that published this frame may already have finished.
+		// Bound primary lookup time on the hub's connection dispatch path.
+		ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+		defer cancel()
+		r := request.EmptyContext(wc.Platform.Log()).WithContext(ctx)
+		var blocked []string
+		blocked, lookupErr = wc.Platform.Store.Safety().BlockRelations(r, wc.UserId, []string{authorID}, false)
+		if lookupErr == nil && len(blocked) == 0 {
+			return nil
+		}
+	} else {
+		lookupErr = errors.New("missing user block notification author")
+	}
+	if msg.EventType() == model.WebsocketEventPersistentNotificationTriggered {
+		msg.Reject()
+		return lookupErr
+	}
+	msg.Add("mentions", "[]")
+	msg.Add("followers", "[]")
+	msg.Add("should_ack", false)
+	post, err := getPostFromMessage(msg)
+	if err != nil {
+		msg.Add("post", "")
+		return err
+	}
+	post.DelProp(model.PostPropsForceNotification)
+	post.AddProp(model.PostPropsSilentNotification, true)
+	post.AddProp(model.PostPropsMentionHighlightDisabled, true)
+	post.AddProp(model.PostPropsGroupHighlightDisabled, true)
+	b, err := post.ToJSON()
+	if err != nil {
+		msg.Add("post", "")
+		return err
+	}
+	msg.Add("post", b)
+	return lookupErr
 }
 
 type addMentionsBroadcastHook struct{}

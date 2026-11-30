@@ -227,6 +227,15 @@ func (a *App) sendNotificationEmail(rctx request.CTX, notification *PostNotifica
 	recordPostDelivery := emailNotification.MessageHTML != ""
 
 	a.Srv().Go(func() {
+		// The originating HTTP request may already have ended when this worker runs.
+		blocked, blockErr := a.IsUserBlocked(request.EmptyContext(rctx.Logger()), user.Id, post.UserId)
+		if blockErr != nil {
+			rctx.Logger().Error("Could not check notification recipient", mlog.Err(blockErr))
+			return
+		}
+		if blocked {
+			return
+		}
 		if nErr := a.Srv().EmailService.SendMailWithEmbeddedFiles(user.Email, html.UnescapeString(emailNotification.Subject), bodyText, embeddedFiles, messageID, inReplyTo, references, "Notification"); nErr != nil {
 			rctx.Logger().Error("Error while sending the email", mlog.String("user_email", user.Email), mlog.Err(nErr))
 			return

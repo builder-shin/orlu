@@ -821,6 +821,18 @@ func (t *UploadFileTask) init(a *App) {
 func (a *App) UploadFileX(rctx request.CTX, channelID, name string, input io.Reader,
 	opts ...func(*UploadFileTask),
 ) (*model.FileInfo, *model.AppError) {
+	if model.IsValidId(channelID) {
+		channel, err := a.GetChannel(rctx, channelID)
+		if err != nil && err.StatusCode != http.StatusNotFound {
+			return nil, err
+		}
+		// Internal non-channel uploads may use a synthetic storage namespace.
+		if channel != nil {
+			if blockErr := a.checkDirectChannelBlock(rctx, channel); blockErr != nil {
+				return nil, blockErr
+			}
+		}
+	}
 	t := &UploadFileTask{
 		Logger:         rctx.Logger(),
 		ChannelId:      filepath.Base(channelID),
@@ -886,6 +898,9 @@ func (a *App) UploadFileX(rctx request.CTX, channelID, name string, input io.Rea
 	}
 
 	if _, err := t.saveToDatabase(rctx, t.fileinfo); err != nil {
+		if errors.Is(err, store.ErrUserBlock) {
+			return nil, userBlockError(err)
+		}
 		var appErr *model.AppError
 		switch {
 		case errors.As(err, &appErr):

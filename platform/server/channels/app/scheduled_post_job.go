@@ -304,6 +304,12 @@ func (a *App) canPostScheduledPost(rctx request.CTX, scheduledPost *model.Schedu
 		return model.ScheduledPostErrorCodeRestrictedDM, err
 	}
 
+	if blockErr := a.checkDirectChannelBlock(rctx, channel); blockErr != nil {
+		if blockErr.StatusCode == http.StatusForbidden {
+			return model.ScheduledPostErrorCodeRestrictedDM, nil
+		}
+		return model.ScheduledPostErrorUnknownError, blockErr
+	}
 	if scheduledPost.RootId != "" {
 		rootPosts, _, appErr := a.GetPostsByIds([]string{scheduledPost.RootId})
 		if appErr != nil {

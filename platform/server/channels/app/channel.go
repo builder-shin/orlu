@@ -708,6 +708,8 @@ func (a *App) createDirectChannelWithUser(rctx request.CTX, user, otherUser *mod
 		var ltErr *store.ErrLimitExceeded
 		var appErr *model.AppError
 		switch {
+		case errors.Is(nErr, store.ErrUserBlock):
+			return nil, userBlockError(nErr)
 		case errors.As(nErr, &invErr):
 			switch {
 			case invErr.Entity == "Channel" && invErr.Field == "DeleteAt":
@@ -885,6 +887,8 @@ func (a *App) createGroupChannel(rctx request.CTX, userIDs []string, creatorID s
 		var ltErr *store.ErrLimitExceeded
 		var appErr *model.AppError
 		switch {
+		case errors.Is(nErr, store.ErrUserBlock):
+			return nil, userBlockError(nErr)
 		case errors.As(nErr, &invErr):
 			switch {
 			case invErr.Entity == "Channel" && invErr.Field == "DeleteAt":

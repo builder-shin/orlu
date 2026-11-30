@@ -52,6 +52,11 @@ func (a *App) purgeAccountMetadata(r request.CTX, lease model.AccountDeletionLea
 			return false, err
 		}
 	}
+	for _, id := range batch.BlockOwners {
+		if err := a.Srv().Platform().PublishAccountDeletionEvent(r.Context(), userBlockPreferenceEvent(id, batch.UserID, false)); err != nil {
+			return false, err
+		}
+	}
 	for _, id := range batch.Channels {
 		ch, err := st.Channel().GetForConversationPolicy(r, id)
 		if store.IsErrNotFound(err) {

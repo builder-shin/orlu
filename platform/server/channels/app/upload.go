@@ -79,6 +79,11 @@ func (a *App) CreateUploadSession(rctx request.CTX, us *model.UploadSession) (*m
 			return nil, err
 		}
 
+		if !restrictDM {
+			if blockErr := a.checkDirectChannelBlock(rctx, channel); blockErr != nil {
+				return nil, blockErr
+			}
+		}
 		if restrictDM {
 			err := model.NewAppError("CreateUploadSession", "app.upload.create.cannot_upload_to_restricted_dm.error", nil, "", http.StatusBadRequest)
 			return nil, err
@@ -159,6 +164,11 @@ func (a *App) UploadData(rctx request.CTX, us *model.UploadSession, rd io.Reader
 		restricted, appErr := a.CheckIfChannelIsRestrictedDM(rctx, channel)
 		if appErr != nil {
 			return nil, appErr
+		}
+		if !restricted {
+			if blockErr := a.checkDirectChannelBlock(rctx, channel); blockErr != nil {
+				return nil, blockErr
+			}
 		}
 		if restricted {
 			return nil, model.NewAppError("UploadData", "app.upload.create.cannot_upload_to_restricted_dm.error", nil, "", http.StatusBadRequest)

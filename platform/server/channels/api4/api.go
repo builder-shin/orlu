@@ -344,6 +344,7 @@ func Init(srv *app.Server) (*API, error) {
 	api.BaseRoutes.PropertyValues = api.BaseRoutes.Properties.PathPrefix("/groups/{group_name:[a-z][a-z0-9_]*}/{object_type:[a-z]+}/values/{target_id:[A-Za-z0-9]+}").Subrouter()
 	api.BaseRoutes.PropertySystemValues = api.BaseRoutes.Properties.PathPrefix("/groups/{group_name:[a-z][a-z0-9_]*}/system/values").Subrouter()
 
+	api.InitUserBlocks()
 	api.InitUser()
 	api.InitBot()
 	api.InitTeam()

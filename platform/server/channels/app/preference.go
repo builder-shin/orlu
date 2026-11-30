@@ -42,6 +42,9 @@ func (a *App) GetPreferenceByCategoryAndNameForUser(rctx request.CTX, userID str
 
 func (a *App) UpdatePreferences(rctx request.CTX, userID string, preferences model.Preferences) *model.AppError {
 	for _, preference := range preferences {
+		if preference.Category == model.PreferenceCategoryBlockedUser {
+			return model.NewAppError("Preferences", "app.user_block.reserved", nil, "", http.StatusForbidden)
+		}
 		if userID != preference.UserId {
 			return model.NewAppError("savePreferences", "api.preference.update_preferences.set.app_error", nil,
 				"userId="+userID+", preference.UserId="+preference.UserId, http.StatusForbidden)
@@ -79,6 +82,9 @@ func (a *App) UpdatePreferences(rctx request.CTX, userID string, preferences mod
 
 func (a *App) DeletePreferences(rctx request.CTX, userID string, preferences model.Preferences) *model.AppError {
 	for _, preference := range preferences {
+		if preference.Category == model.PreferenceCategoryBlockedUser {
+			return model.NewAppError("Preferences", "app.user_block.reserved", nil, "", http.StatusForbidden)
+		}
 		if userID != preference.UserId {
 			err := model.NewAppError("DeletePreferences", "api.preference.delete_preferences.delete.app_error", nil,
 				"userId="+userID+", preference.UserId="+preference.UserId, http.StatusForbidden)

@@ -11363,6 +11363,22 @@ func (s *TimerLayerSafetyStore) BeginReportAction(rctx request.CTX, reviewerID s
 	return result, err
 }
 
+func (s *TimerLayerSafetyStore) BlockRelations(rctx request.CTX, userID string, others []string, incoming bool) ([]string, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.BlockRelations(rctx, userID, others, incoming)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.BlockRelations", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerSafetyStore) CleanupReports(rctx request.CTX, limit int) (int64, error) {
 	start := time.Now()
 
@@ -11487,6 +11503,38 @@ func (s *TimerLayerSafetyStore) SaveReport(rctx request.CTX, reporterID string, 
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.SaveReport", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerSafetyStore) SetUserBlock(rctx request.CTX, ownerID string, targetID string, enabled bool, admin bool, readable []string) error {
+	start := time.Now()
+
+	err := s.SafetyStore.SetUserBlock(rctx, ownerID, targetID, enabled, admin, readable)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.SetUserBlock", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerSafetyStore) SharedBlockChannels(rctx request.CTX, ownerID string, targetID string) ([]string, error) {
+	start := time.Now()
+
+	result, err := s.SafetyStore.SharedBlockChannels(rctx, ownerID, targetID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SafetyStore.SharedBlockChannels", success, elapsed)
 	}
 	return result, err
 }

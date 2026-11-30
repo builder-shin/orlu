@@ -183,6 +183,10 @@ func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Chan
 		return nil, false, model.NewAppError("CreatePost", "app.post.create_post.shared_dm_or_gm.app_error", nil, "", http.StatusBadRequest)
 	}
 
+	if err := a.checkDirectChannelBlock(rctx, channel); err != nil {
+		return nil, false, err
+	}
+
 	// Validate burn-on-read restrictions (self-DMs, DMs with bots)
 	err = PostBurnOnReadCheckWithApp("App.CreatePost", a, rctx, post.UserId, post.ChannelId, post.Type, channel)
 	if err != nil {
@@ -423,6 +427,9 @@ func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Chan
 	// For BoR posts, store layer removes file IDs so we need to retain them here.
 	fileIDs := post.FileIds
 	rpost, nErr := a.Srv().Store().Post().Save(rctx, post)
+	if errors.Is(nErr, store.ErrUserBlock) {
+		return nil, false, userBlockError(nErr)
+	}
 	if nErr != nil {
 		var appErr *model.AppError
 		var invErr *store.ErrInvalidInput
@@ -966,6 +973,9 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 		return nil, false, err
 	}
 
+	if blockErr := a.checkDirectChannelBlock(rctx, channel); blockErr != nil {
+		return nil, false, blockErr
+	}
 	newPost := oldPost.Clone()
 
 	if newPost.Message != receivedUpdatedPost.Message {
@@ -1082,6 +1092,9 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 	}
 
 	rpost, nErr := a.Srv().Store().Post().Update(rctx, newPost, oldPost)
+	if errors.Is(nErr, store.ErrUserBlock) {
+		return nil, false, userBlockError(nErr)
+	}
 	if nErr != nil {
 		switch {
 		case errors.As(nErr, &appErr):
@@ -1229,6 +1242,10 @@ func (a *App) prepareWebsocketEventForPost(rctx request.CTX, post *model.Post, m
 	}
 
 	a.setupBroadcastHookForAbacFiles(post, message)
+	if message.EventType() == model.WebsocketEventPosted {
+		// Check the connection's current relationship after all content/visibility hooks.
+		useUserBlockHook(message, post.UserId)
+	}
 	return nil
 }
 
@@ -3522,6 +3539,12 @@ func (a *App) MoveThread(rctx request.CTX, postID string, sourceChannelID, chann
 		}
 		if restricted {
 			return model.NewAppError("MoveThread", "api.post.create_post.can_not_post_in_restricted_dm.error", nil, "", http.StatusBadRequest)
+		}
+	}
+	// The D/G move guard is held through both notices, copy and deletion.
+	for _, endpoint := range []*model.Channel{originalChannel, targetChannel} {
+		if err := a.checkDirectChannelBlock(rctx, endpoint); err != nil {
+			return err
 		}
 	}
 	err := a.ValidateMoveOrCopy(rctx, wpl, originalChannel, targetChannel, user)

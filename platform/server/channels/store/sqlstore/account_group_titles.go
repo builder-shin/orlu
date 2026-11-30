@@ -44,6 +44,10 @@ func (s SqlChannelStore) CreateGroupChannel(r request.CTX, requested *model.Chan
 	if err != nil {
 		return saved, err
 	}
+	if err := checkNewConversationBlocks(r.Context(), tx.tx, ids); err != nil {
+		return nil, err
+	}
+
 	members := make([]*model.ChannelMember, 0, len(current))
 	for _, u := range current {
 		members = append(members, &model.ChannelMember{ChannelId: saved.Id, UserId: u.Id, NotifyProps: model.GetDefaultChannelNotifyProps(), SchemeGuest: u.IsGuest(), SchemeUser: !u.IsGuest()})

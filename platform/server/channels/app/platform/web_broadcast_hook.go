@@ -57,6 +57,12 @@ func (he *HookedWebSocketEvent) Add(key string, value any) {
 	he.copy.Add(key, value)
 }
 
+// Reject discards only this connection's frame.
+func (he *HookedWebSocketEvent) Reject() {
+	he.copyIfNecessary()
+	he.copy.Reject()
+}
+
 func (he *HookedWebSocketEvent) EventType() model.WebsocketEventType {
 	if he.copy == nil {
 		return he.original.EventType()

@@ -747,6 +747,9 @@ func (s SqlChannelStore) SaveDirectChannel(rctx request.CTX, directChannel *mode
 	if err != nil {
 		return newChannel, err
 	}
+	if err := checkNewConversationBlocks(rctx.Context(), transaction.tx, []string{member1.UserId, member2.UserId}); err != nil {
+		return nil, err
+	}
 
 	// Members need new channel ID
 	member1.ChannelId = newChannel.Id

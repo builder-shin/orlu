@@ -261,6 +261,11 @@ func (a *App) ExecuteCommand(rctx request.CTX, args *model.CommandArgs) (*model.
 		if appErr != nil {
 			return nil, appErr
 		}
+		if !restricted {
+			if blockErr := a.checkDirectChannelBlock(rctx, channel); blockErr != nil {
+				return nil, blockErr
+			}
+		}
 		if restricted {
 			return nil, model.NewAppError("ExecuteCommand", "api.command.execute_command.restricted_dm.error", nil, "", http.StatusBadRequest)
 		}

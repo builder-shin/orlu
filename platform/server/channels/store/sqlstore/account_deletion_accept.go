@@ -82,7 +82,7 @@ type busyThreadMove int64
 
 func (busyThreadMove) Error() string { return "thread move in progress" }
 
-func (s *SqlAccountDeletionStore) waitForThreadMove(ctx context.Context, key int64) error {
+func (s *SqlStore) waitForThreadMove(ctx context.Context, key int64) error {
 	// Each probe releases its connection immediately. Concurrent accepts leave
 	// pool capacity for the move's child writes while waiting.
 	ticker := time.NewTicker(25 * time.Millisecond)

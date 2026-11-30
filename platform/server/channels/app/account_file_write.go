@@ -94,6 +94,9 @@ func (a *App) writeUploadOriginal(rctx request.CTX, t *UploadFileTask, input io.
 	w := accountfilewrite.New(journal, backend)
 	binding := model.AccountFileWriteBinding{Purpose: model.FilePurposeOriginal, ChannelID: t.ChannelId}
 	op, err := w.WriteFor(rctx, t.fileinfo, input, t.maxFileSize, *a.Config().FileSettings.AmazonS3UploadPartSizeBytes, t.UserId, binding, nil)
+	if errors.Is(err, store.ErrUserBlock) {
+		return 0, userBlockError(err)
+	}
 	if errors.Is(err, store.ErrConversationReadOnly) {
 		return 0, model.NewAppError("UploadFileX", "app.upload.create.cannot_upload_to_restricted_dm.error", nil, "", http.StatusBadRequest).Wrap(err)
 	}

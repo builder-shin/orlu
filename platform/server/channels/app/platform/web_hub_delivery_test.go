@@ -157,3 +157,48 @@ func TestHubBroadcastDelivery(t *testing.T) {
 		})
 	})
 }
+
+type rejectDeliveryHook struct{}
+
+func (rejectDeliveryHook) Process(event *HookedWebSocketEvent, _ *WebConn, _ map[string]any) error {
+	event.Reject()
+	return nil
+}
+
+func TestHubRejectBeforeEnqueue(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	marker := &model.PostDeliveryMarker{PostId: model.NewId(), UserId: th.BasicUser.Id}
+	recipient := th.BasicUser2.Id
+	event := model.NewWebSocketEvent(model.WebsocketEventPersistentNotificationTriggered, "", "", recipient, nil, "")
+	for _, tc := range []struct {
+		name string
+		full bool
+	}{{"empty buffer", false}, {"full buffer", true}} {
+		t.Run(tc.name, func(t *testing.T) {
+			spy := &deliveryRecorderSpy{}
+			hub := &Hub{
+				platform:       &PlatformService{postDeliveryRecorder: spy.record},
+				broadcastHooks: map[string]BroadcastHook{"reject": rejectDeliveryHook{}},
+			}
+			index := newHubConnectionIndex(time.Second, th.Service.Store, th.Service.logger, false)
+			conn := newDeliveryTestConn(t, th, index, recipient, 1)
+			prior := model.NewWebSocketEvent(model.WebsocketEventPosted, "", "", recipient, nil, "")
+			if tc.full {
+				conn.send <- prior
+			}
+			initial := len(conn.send)
+			hub.broadcastToConn(index, conn, event, marker, []string{"reject"}, []map[string]any{nil})
+			require.Len(t, conn.send, initial)
+			require.True(t, index.Has(conn), "a rejected frame must not disconnect the recipient")
+			require.Empty(t, spy.calls)
+			require.False(t, event.IsRejected(), "other recipients keep their own delivery decision")
+			if tc.full {
+				require.Same(t, prior, <-conn.send)
+			}
+			hub.broadcastToConn(index, conn, prior, marker, nil, nil)
+			require.Len(t, conn.send, 1)
+			require.Same(t, prior, <-conn.send)
+			require.Len(t, spy.calls, 1)
+		})
+	}
+}

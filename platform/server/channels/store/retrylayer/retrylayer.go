@@ -14284,6 +14284,27 @@ func (s *RetryLayerSafetyStore) BeginReportAction(rctx request.CTX, reviewerID s
 
 }
 
+func (s *RetryLayerSafetyStore) BlockRelations(rctx request.CTX, userID string, others []string, incoming bool) ([]string, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.BlockRelations(rctx, userID, others, incoming)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerSafetyStore) CleanupReports(rctx request.CTX, limit int) (int64, error) {
 
 	tries := 0
@@ -14436,6 +14457,48 @@ func (s *RetryLayerSafetyStore) SaveReport(rctx request.CTX, reporterID string, 
 	tries := 0
 	for {
 		result, err := s.SafetyStore.SaveReport(rctx, reporterID, input)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSafetyStore) SetUserBlock(rctx request.CTX, ownerID string, targetID string, enabled bool, admin bool, readable []string) error {
+
+	tries := 0
+	for {
+		err := s.SafetyStore.SetUserBlock(rctx, ownerID, targetID, enabled, admin, readable)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSafetyStore) SharedBlockChannels(rctx request.CTX, ownerID string, targetID string) ([]string, error) {
+
+	tries := 0
+	for {
+		result, err := s.SafetyStore.SharedBlockChannels(rctx, ownerID, targetID)
 		if err == nil {
 			return result, nil
 		}

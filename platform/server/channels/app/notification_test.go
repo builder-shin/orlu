@@ -132,6 +132,7 @@ func TestSendNotifications(t *testing.T) {
 		users := []*model.User{}
 		for range 2 {
 			user := th.CreateUser(t)
+			th.LinkUserToTeam(t, user, th.BasicTeam)
 			users = append(users, user)
 		}
 		channel := th.CreateGroupChannel(t, users[0], users[1])
@@ -622,6 +623,10 @@ func connectFakeWebSocket(t *testing.T, th *TestHelper, userID string, connectio
 }
 
 func connectFakeWebSocketWithSession(t *testing.T, th *TestHelper, seed *model.Session, connectionID string, eventTypes []model.WebsocketEventType) (chan *model.WebSocketEvent, func()) {
+	return connectFakeWebSocketWithSuite(t, th, seed, connectionID, eventTypes, th.App)
+}
+
+func connectFakeWebSocketWithSuite(t *testing.T, th *TestHelper, seed *model.Session, connectionID string, eventTypes []model.WebsocketEventType, suite platform.SuiteIFace) (chan *model.WebSocketEvent, func()) {
 	var session *model.Session
 	var server *httptest.Server
 	var webConn *platform.WebConn
@@ -697,7 +702,7 @@ func connectFakeWebSocketWithSession(t *testing.T, th *TestHelper, seed *model.S
 		TFunc:        i18n.IdentityTfunc(),
 		Locale:       "en",
 		ConnectionID: connectionID,
-	}, th.App)
+	}, suite)
 	require.NoError(t, th.App.Srv().Platform().HubRegister(webConn))
 
 	// Start reading from it

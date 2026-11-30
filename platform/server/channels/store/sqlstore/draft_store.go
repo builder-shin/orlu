@@ -118,7 +118,7 @@ func (s *SqlDraftStore) Upsert(draft *model.Draft) (*model.Draft, error) {
 		return nil, errors.Wrap(err, "save_draft_tosql")
 	}
 
-	if err = s.writeDraft(nil, draft, query, args...); err != nil {
+	if err = s.writeDraft(nil, draft, false, query, args...); err != nil {
 		return nil, errors.Wrap(err, "failed to upsert Draft")
 	}
 
@@ -355,7 +355,7 @@ func (s *SqlDraftStore) DeleteOrphanDraftsByCreateAtAndUserId(createAt int64, us
 	return nil
 }
 
-func (s *SqlStore) writeDraft(r request.CTX, draft *model.Draft, query string, args ...any) error {
+func (s *SqlStore) writeDraft(r request.CTX, draft *model.Draft, scheduled bool, query string, args ...any) error {
 	return s.withWriteOwners(r, nil, func(ctx context.Context, tx *sqlx.Tx) error {
 		db := s.GetMaster()
 		wrapper := newSqlxTxWrapper(tx, db.queryTimeout, db.trace, db)
@@ -368,6 +368,11 @@ func (s *SqlStore) writeDraft(r request.CTX, draft *model.Draft, query string, a
 		}
 		if err = lockConversationWrites(ctx, tx, []string{draft.ChannelId}); err != nil {
 			return err
+		}
+		if scheduled {
+			if err := checkDirectPublish(ctx, tx, []string{draft.ChannelId}); err != nil {
+				return err
+			}
 		}
 		if draft.RootId != "" {
 			if err = lockVisibleThreadRoots(wrapper, []string{draft.RootId}); err != nil {

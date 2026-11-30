@@ -88,10 +88,14 @@ func (a *App) sendPushNotificationSync(rctx request.CTX, post *model.Post, user 
 		return appErr
 	}
 
-	return a.sendPushNotificationToAllSessions(rctx, msg, user.Id, "")
+	return a.dispatchPushToSessions(rctx, msg, user.Id, "", post.UserId)
 }
 
 func (a *App) sendPushNotificationToAllSessions(rctx request.CTX, msg *model.PushNotification, userID string, skipSessionId string) *model.AppError {
+	return a.dispatchPushToSessions(rctx, msg, userID, skipSessionId, "")
+}
+
+func (a *App) dispatchPushToSessions(rctx request.CTX, msg *model.PushNotification, userID, skipSessionId, postAuthorID string) *model.AppError {
 	if msg == nil {
 		a.CountNotificationReason(model.NotificationStatusError, model.NotificationTypePush, model.NotificationReasonParseError, model.NotificationNoPlatform)
 		rctx.Logger().LogM(mlog.MlvlNotificationError, "Failed to parse push notification",
@@ -192,6 +196,14 @@ func (a *App) sendPushNotificationToAllSessions(rctx request.CTX, msg *model.Pus
 		}
 		tmpMessage.Signature = signature
 
+		// A block can be saved while another device's push is in flight.
+		blocked, blockErr := a.IsUserBlocked(rctx, userID, postAuthorID)
+		if blockErr != nil {
+			return blockErr
+		}
+		if blocked {
+			return nil
+		}
 		err = a.sendToPushProxy(rctx, tmpMessage, session)
 		if err != nil {
 			reason := model.NotificationReasonPushProxySendError

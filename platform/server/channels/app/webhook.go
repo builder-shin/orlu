@@ -964,6 +964,9 @@ func (a *App) checkIncomingWebhookDirectChannelTeamScope(rctx request.CTX, hook 
 	if restricted {
 		return model.NewAppError("HandleIncomingWebhook", "api.post.create_post.can_not_post_in_restricted_dm.error", nil, "", http.StatusForbidden)
 	}
+	if blockErr := a.checkDirectChannelBlock(rctx, channel); blockErr != nil {
+		return blockErr
+	}
 	if *a.Config().TeamSettings.RestrictDirectMessage != model.DirectMessageTeam {
 		return nil
 	}

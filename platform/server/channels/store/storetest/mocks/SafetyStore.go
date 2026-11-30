@@ -45,6 +45,36 @@ func (_m *SafetyStore) BeginReportAction(rctx request.CTX, reviewerID string, id
 	return r0, r1
 }
 
+// BlockRelations provides a mock function with given fields: rctx, userID, others, incoming
+func (_m *SafetyStore) BlockRelations(rctx request.CTX, userID string, others []string, incoming bool) ([]string, error) {
+	ret := _m.Called(rctx, userID, others, incoming)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BlockRelations")
+	}
+
+	var r0 []string
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, []string, bool) ([]string, error)); ok {
+		return rf(rctx, userID, others, incoming)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, string, []string, bool) []string); ok {
+		r0 = rf(rctx, userID, others, incoming)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]string)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, string, []string, bool) error); ok {
+		r1 = rf(rctx, userID, others, incoming)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // CleanupReports provides a mock function with given fields: rctx, limit
 func (_m *SafetyStore) CleanupReports(rctx request.CTX, limit int) (int64, error) {
 	ret := _m.Called(rctx, limit)
@@ -276,6 +306,54 @@ func (_m *SafetyStore) SaveReport(rctx request.CTX, reporterID string, input mod
 
 	if rf, ok := ret.Get(1).(func(request.CTX, string, model.SafetyReportInput) error); ok {
 		r1 = rf(rctx, reporterID, input)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// SetUserBlock provides a mock function with given fields: rctx, ownerID, targetID, enabled, admin, readable
+func (_m *SafetyStore) SetUserBlock(rctx request.CTX, ownerID string, targetID string, enabled bool, admin bool, readable []string) error {
+	ret := _m.Called(rctx, ownerID, targetID, enabled, admin, readable)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SetUserBlock")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string, bool, bool, []string) error); ok {
+		r0 = rf(rctx, ownerID, targetID, enabled, admin, readable)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// SharedBlockChannels provides a mock function with given fields: rctx, ownerID, targetID
+func (_m *SafetyStore) SharedBlockChannels(rctx request.CTX, ownerID string, targetID string) ([]string, error) {
+	ret := _m.Called(rctx, ownerID, targetID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SharedBlockChannels")
+	}
+
+	var r0 []string
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string) ([]string, error)); ok {
+		return rf(rctx, ownerID, targetID)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string) []string); ok {
+		r0 = rf(rctx, ownerID, targetID)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]string)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, string, string) error); ok {
+		r1 = rf(rctx, ownerID, targetID)
 	} else {
 		r1 = ret.Error(1)
 	}

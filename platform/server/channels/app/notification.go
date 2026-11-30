@@ -163,6 +163,15 @@ func (a *App) SendNotifications(rctx request.CTX, post *model.Post, team *model.
 		mlog.String("post_id", post.Id),
 	)
 
+	blockedIDs, blockErr := a.Srv().Store().Safety().BlockRelations(rctx, post.UserId, nil, true)
+	if blockErr != nil {
+		return nil, blockErr
+	}
+	blocked := model.StringSet{}
+	for _, id := range blockedIDs {
+		blocked.Add(id)
+		delete(followers, id)
+	}
 	mentionedUsersList := make(model.StringArray, 0)
 	notificationsForCRT := &CRTNotifiers{}
 	mentions := &MentionResults{
@@ -224,6 +233,9 @@ func (a *App) SendNotifications(rctx request.CTX, post *model.Post, team *model.
 			// find which users in the channel are set up to always receive mobile notifications
 			// excludes CRT users since those should be added in notificationsForCRT
 			for _, profile := range profileMap {
+				if blocked.Has(profile.Id) {
+					continue
+				}
 				if (profile.NotifyProps[model.PushNotifyProp] == model.UserNotifyAll ||
 					channelMemberNotifyPropsMap[profile.Id][model.PushNotifyProp] == model.ChannelNotifyAll) &&
 					(post.UserId != profile.Id || post.GetProp(model.PostPropsFromWebhook) == "true") &&
@@ -233,6 +245,9 @@ func (a *App) SendNotifications(rctx request.CTX, post *model.Post, team *model.
 			}
 		}
 
+		for _, id := range blockedIDs {
+			mentions.removeMention(id)
+		}
 		mentionedUsersList = make(model.StringArray, 0, len(mentions.Mentions))
 		mentionAutofollowChans := []chan *model.AppError{}
 		threadParticipants := map[string]bool{post.UserId: true}
@@ -282,6 +297,9 @@ func (a *App) SendNotifications(rctx request.CTX, post *model.Post, team *model.
 			sema := make(chan struct{}, 8)
 			// for each mention, make sure to update thread autofollow (if enabled) and update increment mention count
 			for id := range threadParticipants {
+				if blocked.Has(id) {
+					continue
+				}
 				mac := make(chan *model.AppError, 1)
 				// Get token.
 				sema <- struct{}{}
@@ -739,6 +757,9 @@ func (a *App) SendNotifications(rctx request.CTX, post *model.Post, team *model.
 	// Collect user IDs of whom we want to acknowledge the websocket event for notification metrics
 	usersToAck := []string{}
 	for id, profile := range profileMap {
+		if blocked.Has(id) {
+			continue
+		}
 		userNotificationLevel := profile.NotifyProps[model.DesktopNotifyProp]
 		channelNotificationLevel := channelMemberNotifyPropsMap[id][model.DesktopNotifyProp]
 

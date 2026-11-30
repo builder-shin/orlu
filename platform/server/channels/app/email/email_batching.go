@@ -250,11 +250,39 @@ func truncateUserNames(name string, i int) string {
 	return name
 }
 
+func (es *Service) allowedBatch(userID string, notifications []*batchedNotification) []*batchedNotification {
+	// Filter the actual queued posts before counting them or rendering previews.
+	ids, err := es.store.Safety().BlockRelations(request.EmptyContext(es.logger), userID, nil, false)
+	if err != nil {
+		es.logger.Error("Could not check batched notification recipients", mlog.Err(err))
+		return nil
+	}
+	blocked := model.StringSet{}
+	for _, id := range ids {
+		blocked.Add(id)
+	}
+	allowed := make([]*batchedNotification, 0, len(notifications))
+	for _, n := range notifications {
+		if !blocked.Has(n.post.UserId) {
+			allowed = append(allowed, n)
+		}
+	}
+	return allowed
+}
+
 func (es *Service) sendBatchedEmailNotification(userID string, notifications []*batchedNotification) {
+	for remaining := es.allowedBatch(userID, notifications); len(remaining) > 0; {
+		remaining = es.deliverEmailBatch(userID, remaining)
+	}
+}
+
+// When a recipient blocks a sender during rendering, rebuild from the strictly
+// smaller batch so the subject count, previews and embedded files agree.
+func (es *Service) deliverEmailBatch(userID string, notifications []*batchedNotification) []*batchedNotification {
 	user, err := es.userService.GetUser(request.EmptyContext(es.logger), userID)
 	if err != nil {
 		mlog.Warn("Unable to find recipient for batched email notification")
-		return
+		return nil
 	}
 
 	translateFunc := i18n.GetUserTranslations(user.Locale)
@@ -374,9 +402,12 @@ func (es *Service) sendBatchedEmailNotification(userID string, notifications []*
 		mlog.Error("Unable to render email", mlog.Err(renderErr))
 	}
 
+	if remaining := es.allowedBatch(userID, notifications); len(remaining) != len(notifications) {
+		return remaining
+	}
 	if nErr := es.SendMailWithEmbeddedFiles(user.Email, subject, renderedPage, embeddedFiles, "", "", "", "BatchedEmailNotification"); nErr != nil {
 		mlog.Warn("Unable to send batched email notification", mlog.String("email", user.Email), mlog.Err(nErr))
-		return
+		return nil
 	}
 
 	// Only track post deliveries if email notifications are configured to send the post contents in the email
@@ -385,4 +416,5 @@ func (es *Service) sendBatchedEmailNotification(userID string, notifications []*
 			es.postDeliveryRecorder(userID, notification.post)
 		}
 	}
+	return nil
 }

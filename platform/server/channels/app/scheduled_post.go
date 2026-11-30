@@ -50,6 +50,9 @@ func (a *App) SaveScheduledPost(rctx request.CTX, scheduledPost *model.Scheduled
 		return nil, err
 	}
 
+	if blockErr := a.checkDirectChannelBlock(rctx, channel); blockErr != nil {
+		return nil, blockErr
+	}
 	if channel.DeleteAt > 0 {
 		return nil, model.NewAppError("App.scheduledPostPreSaveChecks", "app.save_scheduled_post.channel_deleted.app_error", map[string]any{"user_id": scheduledPost.UserId, "channel_id": scheduledPost.ChannelId}, "", http.StatusBadRequest)
 	}
@@ -108,6 +111,13 @@ func (a *App) UpdateScheduledPost(rctx request.CTX, userId string, scheduledPost
 
 	// This step is not required for update but is useful as we want to return the
 	// updated scheduled post. It's better to do this before calling update than after.
+	channel, appErr := a.GetChannel(rctx, existingScheduledPost.ChannelId)
+	if appErr != nil {
+		return nil, appErr
+	}
+	if blockErr := a.checkDirectChannelBlock(rctx, channel); blockErr != nil {
+		return nil, blockErr
+	}
 	scheduledPost.RestoreNonUpdatableFields(existingScheduledPost)
 	scheduledPost.ErrorCode = ""
 	scheduledPost.ProcessedAt = 0

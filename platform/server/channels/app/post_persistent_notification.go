@@ -315,6 +315,15 @@ func (a *App) channelTeamMapsForPosts(posts []*model.Post) (map[string]*model.Ch
 }
 
 func (a *App) sendPersistentNotifications(post *model.Post, channel *model.Channel, team *model.Team, mentions *MentionResults, profileMap model.UserMap, channelNotifyProps map[string]map[string]model.StringMap) error {
+	// Suppress delivery only. An explicitly mentioned recipient can still stop
+	// retries for everyone by acknowledging, replying to or reacting to the post.
+	ids, err := a.Srv().Store().Safety().BlockRelations(request.EmptyContext(a.Log()), post.UserId, nil, true)
+	if err != nil {
+		return err
+	}
+	for _, id := range ids {
+		mentions.removeMention(id)
+	}
 	mentionedUsersList := make(model.StringArray, 0, len(mentions.Mentions))
 	for id, v := range mentions.Mentions {
 		// Don't send notification to post owner nor GM mentions
@@ -384,6 +393,13 @@ func (a *App) sendPersistentNotifications(post *model.Post, channel *model.Chann
 		}
 
 		for _, u := range desktopUsers {
+			blocked, blockErr := a.IsUserBlocked(request.EmptyContext(a.Log()), u, post.UserId)
+			if blockErr != nil {
+				return blockErr
+			}
+			if blocked {
+				continue
+			}
 			message := model.NewWebSocketEvent(model.WebsocketEventPersistentNotificationTriggered, team.Id, post.ChannelId, u, nil, "")
 
 			message.Add("post", postJSON)
@@ -415,6 +431,7 @@ func (a *App) sendPersistentNotifications(post *model.Post, channel *model.Chann
 
 			message.Add("mentions", model.ArrayToJSON(desktopUsers))
 			a.setupBroadcastHookForAbacFiles(post, message)
+			useUserBlockHook(message, post.UserId)
 			a.Publish(message)
 		}
 	}

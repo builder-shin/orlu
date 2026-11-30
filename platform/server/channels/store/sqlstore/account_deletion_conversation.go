@@ -56,12 +56,18 @@ func (tx *sqlxTxWrapper) lockConversationWritesContext(ctx context.Context, ids 
 	return lockConversationWrites(ctx, tx.tx, ids)
 }
 
-func lockPostConversationWrites(ctx context.Context, tx *sqlxTxWrapper, posts []*model.Post) error {
+func lockPostConversationWrites(ctx context.Context, tx *sqlxTxWrapper, posts []*model.Post, publishing bool) error {
 	channels := make([]string, 0, len(posts))
 	for _, post := range posts {
 		channels = append(channels, post.ChannelId)
 	}
-	return tx.lockConversationWritesContext(ctx, channels...)
+	if err := tx.lockConversationWritesContext(ctx, channels...); err != nil {
+		return err
+	}
+	if publishing {
+		return checkDirectPublish(ctx, tx.tx, channels)
+	}
+	return nil
 }
 
 func (s *SqlStore) execConversationWrite(rctx request.CTX, owners, channels []string, query string, args ...any) error {

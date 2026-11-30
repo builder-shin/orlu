@@ -321,8 +321,8 @@ func lockThreadWriteOwners(tx *sqlxTxWrapper, posts []*model.Post, required []st
 	return allowed, nil
 }
 
-func lockPostRoots(tx *sqlxTxWrapper, posts []*model.Post) error {
-	if err := lockPostConversationWrites(context.Background(), tx, posts); err != nil {
+func lockPostRoots(tx *sqlxTxWrapper, posts []*model.Post, publishing bool) error {
+	if err := lockPostConversationWrites(context.Background(), tx, posts, publishing); err != nil {
 		return err
 	}
 	ids := make([]string, 0, len(posts))
@@ -418,7 +418,7 @@ func lockDerivedPost(tx *sqlxTxWrapper, id, channelID string, files ...string) e
 	if err := tx.lockWriteOwners(append(owners, p.UserId)...); err != nil {
 		return err
 	}
-	if err := lockPostRoots(tx, []*model.Post{&p}); err != nil {
+	if err := lockPostRoots(tx, []*model.Post{&p}, false); err != nil {
 		return err
 	}
 	var locked string
@@ -552,7 +552,7 @@ func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*m
 	if err != nil {
 		return nil, -1, err
 	}
-	if err = lockPostConversationWrites(rctx.Context(), transaction, posts); err != nil {
+	if err = lockPostConversationWrites(rctx.Context(), transaction, posts, true); err != nil {
 		return nil, -1, err
 	}
 	var roots, replies []*model.Post
@@ -567,7 +567,7 @@ func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*m
 	if err = s.insertPostBatch(transaction, roots); err != nil {
 		return nil, -1, err
 	}
-	if err = lockPostRoots(transaction, replies); err != nil {
+	if err = lockPostRoots(transaction, replies, false); err != nil {
 		return nil, -1, err
 	}
 	if err = s.insertPostBatch(transaction, replies); err != nil {
@@ -755,7 +755,7 @@ func (s *SqlPostStore) Update(rctx request.CTX, newPost, oldPost *model.Post) (*
 	if err = lockPostWriteAuthors(tx, []*model.Post{newPost}); err != nil {
 		return nil, err
 	}
-	if err = lockPostRoots(tx, []*model.Post{newPost}); err != nil {
+	if err = lockPostRoots(tx, []*model.Post{newPost}, true); err != nil {
 		return nil, err
 	}
 	prior, err := s.currentPostForWrite(tx, newPost)
@@ -820,7 +820,7 @@ func (s *SqlPostStore) OverwriteMultiple(rctx request.CTX, posts []*model.Post) 
 	if err = lockPostWriteAuthors(tx, posts); err != nil {
 		return nil, -1, err
 	}
-	if err = lockPostRoots(tx, posts); err != nil {
+	if err = lockPostRoots(tx, posts, true); err != nil {
 		return nil, -1, err
 	}
 	for idx, post := range posts {
@@ -3888,7 +3888,7 @@ func (s *SqlPostStore) RestoreContentFlaggedPost(flaggedPost *model.Post, status
 	}
 	visible := flaggedPost.Clone()
 	visible.DeleteAt = 0
-	if err := lockPostRoots(tx, []*model.Post{visible}); err != nil {
+	if err := lockPostRoots(tx, []*model.Post{visible}, false); err != nil {
 		return err
 	}
 	current, err := s.currentPostForWrite(tx, flaggedPost)
