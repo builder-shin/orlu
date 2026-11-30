@@ -17,6 +17,7 @@ import {
     isMeMessage as checkIsMeMessage,
     isPostPendingOrFailed} from '@orlu/redux/utils/post_utils';
 
+import useBlockedPost from 'components/blocked_post/blocked_post';
 import BurnOnReadConfirmationModal from 'components/burn_on_read_confirmation_modal';
 import AutoHeightSwitcher, {AutoHeightSlots} from 'components/common/auto_height_switcher';
 import EditPost from 'components/edit_post';
@@ -181,6 +182,7 @@ function PostComponent(props: Props) {
     const {locale} = useIntl();
 
     const isSystemMessage = PostUtils.isSystemMessage(post);
+    const protection = useBlockedPost(post, props.channelType, isSystemMessage || Boolean(post.delete_at) || post.state === Posts.POST_DELETED);
     const fromAutoResponder = PostUtils.fromAutoResponder(post);
 
     useEffect(() => {
@@ -340,7 +342,7 @@ function PostComponent(props: Props) {
             'post--hovered': hovered,
             'same--user': props.isConsecutivePost && (!props.compactDisplay || props.location === Locations.RHS_COMMENT),
             'cursor--pointer': alt && !props.channelIsArchived,
-            'post--hide-controls': post.failed || post.state === Posts.POST_DELETED,
+            'post--hide-controls': protection.concealed || post.failed || post.state === Posts.POST_DELETED,
             'post--comment same--root': fromAutoResponder,
             'post--pinned-or-flagged': (post.is_pinned || props.isFlagged) && props.location === Locations.CENTER,
             'mention-comment': props.isCommentMention,
@@ -617,7 +619,7 @@ function PostComponent(props: Props) {
                     options={{
                         searchTerm: props.term,
                         searchMatches: props.matches,
-                        mentionHighlight: props.isMentionSearch,
+                        mentionHighlight: props.isMentionSearch && !protection.blocked,
                     }}
                     isRHS={isRHS}
                     isChannelAutotranslated={props.isChannelAutotranslated}
@@ -742,7 +744,7 @@ function PostComponent(props: Props) {
     }
 
     // Don't show file attachments for concealed burn-on-read posts (attachments only fetched after reveal)
-    const showFileAttachments = post.file_ids && post.file_ids.length > 0 && !props.isPostBeingEdited && !showConcealedPlaceholder;
+    const showFileAttachments = !protection.concealed && post.file_ids && post.file_ids.length > 0 && !props.isPostBeingEdited && !showConcealedPlaceholder;
     const redactedFileCount = post.metadata?.redacted_file_count ?? 0;
 
     return (
@@ -758,6 +760,7 @@ function PostComponent(props: Props) {
                 onMouseOver={handleMouseOver}
                 onMouseLeave={handleMouseLeave}
                 autotranslated={props.isChannelAutotranslated}
+                concealed={protection.concealed}
             >
                 {props.isChannelAutotranslated && isTranslating && (
                     <div className='post-message__shimmer'/>
@@ -830,7 +833,7 @@ function PostComponent(props: Props) {
                                         postType={post.type}
                                     />
                                 )}
-                                {Boolean(post.props && post.props.card) &&
+                                {!protection.concealed && Boolean(post.props && post.props.card) &&
                                     <WithTooltip
                                         title={
                                             <FormattedMessage
@@ -855,7 +858,7 @@ function PostComponent(props: Props) {
                                 }
                                 {visibleMessage}
                             </div>
-                            {!isModal && !props.isPostBeingEdited &&
+                            {!protection.concealed && !isModal && !props.isPostBeingEdited &&
                             <PostOptions
                                 {...props}
                                 teamId={teamId}
@@ -875,13 +878,15 @@ function PostComponent(props: Props) {
                             data-testid='post-body'
                         >
                             {post.failed && <FailedPostOptions post={post}/>}
-                            <AutoHeightSwitcher
-                                showSlot={slotBasedOnEditOrMessageView}
-                                shouldScrollIntoView={props.isPostBeingEdited}
-                                slot1={message}
-                                slot2={<EditPost/>}
-                                onTransitionEnd={() => document.dispatchEvent(new Event(AppEvents.FOCUS_EDIT_TEXTBOX))}
-                            />
+                            {protection.concealed ? protection.placeholder : (
+                                <AutoHeightSwitcher
+                                    showSlot={slotBasedOnEditOrMessageView}
+                                    shouldScrollIntoView={props.isPostBeingEdited}
+                                    slot1={message}
+                                    slot2={<EditPost/>}
+                                    onTransitionEnd={() => document.dispatchEvent(new Event(AppEvents.FOCUS_EDIT_TEXTBOX))}
+                                />
+                            )}
                             {
                                 showFileAttachments &&
                                 <FileAttachmentListContainer
@@ -890,7 +895,7 @@ function PostComponent(props: Props) {
                                     handleFileDropdownOpened={handleFileDropdownOpened}
                                 />
                             }
-                            {props.permissionPoliciesEnabled && redactedFileCount > 0 && !props.isPostBeingEdited && !showConcealedPlaceholder && post.state !== Posts.POST_DELETED && (
+                            {props.permissionPoliciesEnabled && redactedFileCount > 0 && !protection.concealed && !props.isPostBeingEdited && !showConcealedPlaceholder && post.state !== Posts.POST_DELETED && (
                                 <RedactedFilesPlaceholder
                                     count={redactedFileCount}
                                     compactDisplay={props.compactDisplay}

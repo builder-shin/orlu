@@ -14,6 +14,7 @@ import {getMyChannelMember} from '@orlu/redux/actions/channels';
 import * as PostActions from '@orlu/redux/actions/posts';
 import {createSchedulePost} from '@orlu/redux/actions/scheduled_posts';
 import * as ThreadActions from '@orlu/redux/actions/threads';
+import {Client4} from '@orlu/redux/client';
 import {getChannel, getMyChannelMember as getMyChannelMemberSelector} from '@orlu/redux/selectors/entities/channels';
 import {makeGetFilesForPost} from '@orlu/redux/selectors/entities/files';
 import {getConfig} from '@orlu/redux/selectors/entities/general';
@@ -143,12 +144,29 @@ export function createPost(
     afterSubmit?: (response: SubmitPostReturnType) => void,
     options?: OnSubmitOptions,
 ): ActionFuncAsync<PostActions.CreatePostReturnType> {
-    return async (dispatch) => {
+    return async (dispatch, getState) => {
+        const state = getState();
+        const draftKey = post.root_id ? StoragePrefixes.COMMENT_DRAFT + post.root_id : StoragePrefixes.DRAFT + post.channel_id;
+        const submittedDraft = getGlobalItem(state, draftKey, null);
+        const userId = getCurrentUserId(state);
+        const serverUrl = Client4.getUrl();
+        const token = Client4.getToken();
+        const blockScope = state.entities.preferences?.userBlocks?.scope;
         dispatch(addRecentEmojisForMessage(post.message));
 
         const result = await dispatch(PostActions.createPost(post, files, afterSubmit));
+        if (result.error) {
+            return result;
+        }
 
-        if (!options?.keepDraft) {
+        const latestState = getState();
+        const sameSession = getCurrentUserId(latestState) === userId && Client4.getUrl() === serverUrl && Client4.getToken() === token &&
+            (!blockScope || latestState.entities.preferences?.userBlocks?.scope === blockScope);
+        if (!sameSession) {
+            return result;
+        }
+
+        if (!options?.keepDraft && getGlobalItem(latestState, draftKey, null) === submittedDraft) {
             if (post.root_id) {
                 dispatch(storeCommentDraft(post.root_id, null));
             } else {

@@ -10,6 +10,7 @@ import {getUserPreferences} from '@orlu/redux/actions/preferences';
 import {getUser, sendVerificationEmail} from '@orlu/redux/actions/users';
 import {getConfig} from '@orlu/redux/selectors/entities/general';
 import {getUserPreferences as getUserPreferencesSelector} from '@orlu/redux/selectors/entities/preferences';
+import {supportsUserBlocks} from '@orlu/redux/selectors/entities/user_blocks';
 import {getCurrentUser, getUser as getUserSelector} from '@orlu/redux/selectors/entities/users';
 
 import {makeAsyncComponent} from 'components/async_load';
@@ -33,6 +34,7 @@ function mapStateToProps(state: GlobalState, ownProps: OwnProps) {
         userPreferences: ownProps.adminMode && ownProps.userID ? getUserPreferencesSelector(state, ownProps.userID) : undefined,
         sendEmailNotifications,
         requireEmailVerification,
+        showSafetySettings: !ownProps.adminMode && supportsUserBlocks(state),
     };
 }
 

@@ -193,6 +193,34 @@ describe('SendPostOptions', () => {
         });
     });
 
+    it('keeps the custom time picker open until the scheduling result arrives and shows a rejection', async () => {
+        let finish!: (result: {error?: string}) => void;
+        onSelect.mockReturnValue(new Promise((resolve) => {
+            finish = resolve;
+        }));
+        const initial = stateForView(WindowSizes.DESKTOP_VIEW);
+        initial.entities!.general = {config: {ScheduledPosts: 'true', FeatureFlagRecurringScheduledPosts: 'true'}, license: {IsLicensed: 'true'}};
+        renderComponent(initial);
+        openMenu();
+        fireEvent.click(screen.getByText('Choose a custom time'));
+        runPendingTimers();
+        const repeat = screen.getByRole('checkbox', {name: /repeat weekly/i});
+        fireEvent.click(repeat);
+        fireEvent.click(screen.getByText('Schedule'));
+        await act(async () => {});
+        expect(screen.getByRole('heading', {name: 'Schedule message'})).toBeVisible();
+        await act(async () => finish({error: 'The server rejected this schedule'}));
+        expect(screen.getByText('The server rejected this schedule')).toBeVisible();
+        expect(repeat).toBeChecked();
+        const attemptedTime = onSelect.mock.calls[0][0];
+        expect(attemptedTime.repeat_type).toBe('weekly');
+        onSelect.mockResolvedValueOnce({});
+        fireEvent.click(screen.getByText('Schedule'));
+        expect(onSelect).toHaveBeenNthCalledWith(2, attemptedTime);
+        await act(async () => {});
+        expect(screen.queryByRole('heading', {name: 'Schedule message'})).not.toBeInTheDocument();
+    });
+
     it('reopens the menu in mobile view after a message has been scheduled', () => {
         renderComponent(stateForView(WindowSizes.MOBILE_VIEW));
 

@@ -6,7 +6,7 @@ import React from 'react';
 
 import {canUserDirectMessage} from 'actions/user_actions';
 
-import {renderWithContext} from 'tests/react_testing_utils';
+import {renderWithContext, userEvent} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
 
 import type {GlobalState} from 'types/store';
@@ -44,6 +44,20 @@ describe('components/ProfilePopoverOtherUserRow', () => {
             },
         },
     } as unknown as GlobalState;
+
+    test('dismisses the profile before opening the block confirmation', async () => {
+        const hide = jest.fn();
+        const {store} = renderWithContext(
+            <ProfilePopoverOtherUserRow
+                {...baseProps}
+                hide={hide}
+            />,
+            {entities: {general: {config: {EnableBasicSafety: 'true'}}}},
+        );
+        await userEvent.click(screen.getByRole('button', {name: 'Block user'}));
+        expect(hide).toHaveBeenCalled();
+        expect(store.getState().views.modals.modalState.basic_safety_block_user.open).toBe(true);
+    });
 
     test('should show message button for regular users', () => {
         renderWithContext(

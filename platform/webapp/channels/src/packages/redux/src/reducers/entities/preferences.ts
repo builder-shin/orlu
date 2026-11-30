@@ -4,9 +4,12 @@
 import {combineReducers} from 'redux';
 
 import type {PreferencesType, PreferenceType} from '@orlu/types/preferences';
+import type {UserBlockState} from '@orlu/types/safety';
 
 import type {MMReduxAction} from '@orlu/redux/action_types';
 import {PreferenceTypes, UserTypes} from '@orlu/redux/action_types';
+
+export const USER_BLOCK_CATEGORY = 'blocked_user';
 
 function getKey(preference: PreferenceType) {
     return `${preference.category}--${preference.name}`;
@@ -17,7 +20,9 @@ function setAllPreferences(preferences: PreferenceType[]): any {
 
     if (preferences) {
         for (const preference of preferences) {
-            nextState[getKey(preference)] = preference;
+            if (preference.category !== USER_BLOCK_CATEGORY) {
+                nextState[getKey(preference)] = preference;
+            }
         }
     }
 
@@ -55,7 +60,9 @@ function myPreferences(state: Record<string, PreferenceType> = {}, action: MMRed
 
         if (action.data) {
             for (const preference of action.data) {
-                nextState[getKey(preference)] = preference;
+                if (preference.category !== USER_BLOCK_CATEGORY) {
+                    nextState[getKey(preference)] = preference;
+                }
             }
         }
 
@@ -108,7 +115,32 @@ function userPreferences(state: Record<string, PreferencesType> = {}, action: MM
     }
 }
 
+function userBlocks(state: UserBlockState = {scope: null, status: 'loading', userIds: []}, action: MMReduxAction): UserBlockState {
+    switch (action.type) {
+    case UserTypes.LOGOUT_REQUEST:
+    case UserTypes.LOGOUT_SUCCESS:
+    case UserTypes.LOGIN:
+        return {scope: null, status: 'loading', userIds: []};
+    case UserTypes.RECEIVED_ME:
+        if (state.scope && action.data.id !== state.scope.userId) {
+            return {scope: null, status: 'loading', userIds: []};
+        }
+        return state;
+    case PreferenceTypes.SET_USER_BLOCK_SCOPE:
+        return {scope: action.data, status: 'loading', userIds: []};
+    case PreferenceTypes.INVALIDATE_USER_BLOCK_SNAPSHOT:
+        return state.status === 'loading' ? state : {...state, status: 'loading'};
+    case PreferenceTypes.RECEIVE_USER_BLOCK_SNAPSHOT:
+        return {...state, status: 'ready', userIds: action.data};
+    case PreferenceTypes.USER_BLOCK_SNAPSHOT_FAILED:
+        return {...state, status: 'error'};
+    default:
+        return state;
+    }
+}
+
 export default combineReducers({
+    userBlocks,
 
     // object where the key is the category-name and has the corresponding value
     myPreferences,

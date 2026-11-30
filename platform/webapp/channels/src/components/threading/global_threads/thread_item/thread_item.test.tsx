@@ -9,6 +9,7 @@ import type {Post} from '@orlu/types/posts';
 import type {UserThread} from '@orlu/types/threads';
 
 import {markLastPostInThreadAsUnread, updateThreadRead} from '@orlu/redux/actions/threads';
+import {Client4} from '@orlu/redux/client';
 
 import {manuallyMarkThreadAsUnread} from 'actions/views/threads';
 
@@ -149,6 +150,7 @@ describe('components/threading/global_threads/thread_item', () => {
         } as Channel;
         mockState = {
             entities: {
+                general: {config: {}},
                 users: {
                     currentUserId: user.id,
                     profiles: {
@@ -201,6 +203,19 @@ describe('components/threading/global_threads/thread_item', () => {
         mockDispatch.mockClear();
         mockRouting.select.mockClear();
         mockRouting.goToInChannel.mockClear();
+    });
+
+    test('hides a blocked root in the global thread list until that preview is shown', async () => {
+        mockState.entities.preferences.userBlocks = {
+            scope: {userId: mockState.entities.users.currentUserId, serverUrl: Client4.getUrl()},
+            status: 'ready',
+            userIds: [mockPost.user_id],
+        };
+        renderWithContext(<ThreadItem {...props}/>);
+        expect(screen.queryByText(mockPost.message)).not.toBeInTheDocument();
+        await userEvent.click(screen.getByRole('button', {name: 'Show message'}));
+        expect(screen.getByText(mockPost.message)).toBeVisible();
+        expect(mockRouting.select).not.toHaveBeenCalled();
     });
 
     test('should report total number of replies', () => {

@@ -101,6 +101,17 @@ describe('useBookmarkLink', () => {
         });
     });
 
+    test('does not open or link an unavailable file bookmark after its file reference disappears', () => {
+        const onNavigate = jest.fn();
+        const bookmark = makeFileBookmark({file_id: '', link_url: 'https://example.com/stale-backup'});
+        const {result} = renderHookWithContext(() => useBookmarkLink(bookmark, false, onNavigate));
+        expect(result.current.href).toBeUndefined();
+        expect(result.current.displayName).toBe('File unavailable');
+        act(() => result.current.openBookmark());
+        expect(onNavigate).not.toHaveBeenCalled();
+        expect(dispatchMock).not.toHaveBeenCalled();
+    });
+
     describe('onClick wiring', () => {
         test('link with onNavigate sets onClick to a handler that calls onNavigate', () => {
             const onNavigate = jest.fn();

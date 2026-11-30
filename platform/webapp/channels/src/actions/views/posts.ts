@@ -80,7 +80,7 @@ export function forwardPost(post: Post, channel: Channel, message = ''): ActionF
             newPost.props.disable_group_highlight = true;
         }
 
-        return dispatch(PostActions.createPost(newPost, []));
+        return dispatch(PostActions.createPost(newPost, [], undefined, true));
     };
 }
 

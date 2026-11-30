@@ -8,6 +8,7 @@ import {isMessageAttachmentArray} from '@orlu/types/message_attachments';
 
 import {ensureString} from '@orlu/redux/utils/post_utils';
 
+import useBlockedPost from 'components/blocked_post/blocked_post';
 import {usePost} from 'components/common/hooks/usePost';
 import {useUser} from 'components/common/hooks/useUser';
 import CommentedOnFilesMessage from 'components/post_view/commented_on_files_message';
@@ -25,6 +26,7 @@ type Props = {
 
 function CommentedOn({onCommentClick, rootId, enablePostUsernameOverride}: Props) {
     const rootPost = usePost(rootId);
+    const protection = useBlockedPost(rootPost);
     const rootPostUser = useUser(rootPost?.user_id ?? '');
 
     const rootPostOverriddenUsername = useMemo((): string => {
@@ -41,6 +43,9 @@ function CommentedOn({onCommentClick, rootId, enablePostUsernameOverride}: Props
         return (propOverrideName && enablePostUsernameOverride ? propOverrideName : '');
     }, [enablePostUsernameOverride, rootPost]);
 
+    if (protection.concealed) {
+        return <>{protection.placeholder}</>;
+    }
     let message: React.ReactNode = '';
     if (!rootPost) {
         message = (

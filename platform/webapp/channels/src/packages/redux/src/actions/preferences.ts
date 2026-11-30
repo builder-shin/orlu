@@ -5,6 +5,7 @@ import type {PreferenceType} from '@orlu/types/preferences';
 
 import {PreferenceTypes} from '@orlu/redux/action_types';
 import {Client4} from '@orlu/redux/client';
+import {USER_BLOCK_CATEGORY} from '@orlu/redux/reducers/entities/preferences';
 import {getMyPreferences as getMyPreferencesSelector, getThemePreferences} from '@orlu/redux/selectors/entities/preferences';
 import type {Theme} from '@orlu/redux/selectors/entities/preferences';
 import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
@@ -12,6 +13,7 @@ import type {ActionFuncAsync, ThunkActionFunc} from '@orlu/redux/types/actions';
 import {getPreferenceKey} from '@orlu/redux/utils/preference_utils';
 
 import {bindClientFunc} from './helpers';
+import {refreshUserBlocks} from './user_blocks';
 
 import {Preferences} from '../constants';
 
@@ -41,11 +43,18 @@ export function deletePreferences(userId: string, preferences: PreferenceType[])
     };
 }
 
-export function getMyPreferences() {
-    return bindClientFunc({
-        clientFunc: Client4.getMyPreferences,
-        onSuccess: PreferenceTypes.RECEIVED_ALL_PREFERENCES,
-    });
+export function getMyPreferences(): ActionFuncAsync<PreferenceType[]> {
+    return async (dispatch) => {
+        const result = await dispatch(bindClientFunc({
+            clientFunc: Client4.getMyPreferences,
+            onSuccess: PreferenceTypes.RECEIVED_ALL_PREFERENCES,
+        }));
+        if (result.data) {
+            // The complete response has no ordering guarantee relative to the block endpoint.
+            dispatch(refreshUserBlocks(result.data.some((pref) => pref.category === USER_BLOCK_CATEGORY)));
+        }
+        return result;
+    };
 }
 
 // used for fetching some other user's preferences other than current user

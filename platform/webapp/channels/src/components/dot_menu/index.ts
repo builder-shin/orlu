@@ -10,6 +10,7 @@ import type {Post} from '@orlu/types/posts';
 
 import {savePreferences} from '@orlu/redux/actions/preferences';
 import {setThreadFollow} from '@orlu/redux/actions/threads';
+import {Posts} from '@orlu/redux/constants';
 import {getChannel} from '@orlu/redux/selectors/entities/channels';
 import {getLicense, getConfig} from '@orlu/redux/selectors/entities/general';
 import {getPost} from '@orlu/redux/selectors/entities/posts';
@@ -22,8 +23,9 @@ import {
 } from '@orlu/redux/selectors/entities/teams';
 import {makeGetThreadOrSynthetic} from '@orlu/redux/selectors/entities/threads';
 import {getCurrentTimezone} from '@orlu/redux/selectors/entities/timezone';
+import {isBasicSafetyEnabled, isUserBlocked} from '@orlu/redux/selectors/entities/user_blocks';
 import {getCurrentUserId, getCurrentUserMentionKeys} from '@orlu/redux/selectors/entities/users';
-import {isSystemMessage} from '@orlu/redux/utils/post_utils';
+import {isPostPendingOrFailed, isSystemMessage} from '@orlu/redux/utils/post_utils';
 
 import {burnPostNow} from 'actions/burn_on_read_deletion';
 import {
@@ -110,7 +112,10 @@ function makeMapStateToProps() {
         const isBoRPost = isBurnOnReadPost(state, post.id);
         const isPostSender = post.user_id === userId;
 
+        const canUseBasicSafety = Boolean(isBasicSafetyEnabled(state) && userId && post.user_id && channel && !systemMessage && !post.delete_at && !isPostPendingOrFailed(post) && post.state !== Posts.POST_DELETED);
         return {
+            canReportSafety: canUseBasicSafety && !isBoRPost,
+            canBlockUser: canUseBasicSafety && !isPostSender && !isUserBlocked(state, post.user_id),
             channelIsArchived: isArchivedChannel(channel),
             postEditTimeLimit: config.PostEditTimeLimit,
             isLicensed: license.IsLicensed === 'true',

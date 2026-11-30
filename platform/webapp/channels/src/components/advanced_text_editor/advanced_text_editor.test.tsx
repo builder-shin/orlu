@@ -10,6 +10,7 @@ import Permissions from '@orlu/redux/constants/permissions';
 
 import {onSubmit} from 'actions/views/create_comment';
 import {removeDraft, updateDraft} from 'actions/views/drafts';
+import {getGlobalItem} from 'selectors/storage';
 
 import type {FileUpload} from 'components/file_upload/file_upload';
 import type Textbox from 'components/textbox/textbox';
@@ -548,6 +549,75 @@ describe('components/avanced_text_editor/advanced_text_editor', () => {
             message: 'some text',
             show: true,
         });
+    });
+
+    it('announces a sent post only when the server success callback fires', async () => {
+        const {container} = renderWithContext(<AdvancedTextEditor {...baseProps}/>, initialState);
+        await userEvent.type(screen.getByRole('textbox'), 'Await the server');
+        await userEvent.click(screen.getByTestId('SendMessageButton'));
+        expect(mockedOnSubmit).toHaveBeenCalled();
+        expect(container).not.toHaveTextContent('Message Sent');
+
+        act(() => mockedOnSubmit.mock.lastCall?.[3].afterSubmit?.({created: true}));
+        expect(container).toHaveTextContent('Message Sent');
+    });
+
+    it.each([
+        {newerOriginDraft: false, returnToOrigin: false, typeAfterReturn: false, expectedPersisted: ''},
+        {newerOriginDraft: true, returnToOrigin: false, typeAfterReturn: false, expectedPersisted: 'newer origin'},
+        {newerOriginDraft: false, returnToOrigin: true, typeAfterReturn: false, expectedPersisted: ''},
+        {newerOriginDraft: false, returnToOrigin: true, typeAfterReturn: true, expectedPersisted: 'original'},
+    ])('clears the submitted revision after navigation (%j)', async ({newerOriginDraft, returnToOrigin, typeAfterReturn, expectedPersisted}) => {
+        const actualDrafts = jest.requireActual('actions/views/drafts');
+        mockedUpdateDraft.mockImplementation(actualDrafts.updateDraft);
+        mockedRemoveDraft.mockImplementation(actualDrafts.removeDraft);
+        let acknowledge = () => {};
+        mockedOnSubmit.mockImplementationOnce((_channel, _root, _draft, options) => () => new Promise((resolve) => {
+            acknowledge = () => {
+                options.afterSubmit?.({created: true});
+                resolve({data: {created: true}});
+            };
+        }));
+
+        try {
+            const {rerender, store} = renderWithContext(<AdvancedTextEditor {...baseProps}/>, initialState);
+            await userEvent.type(screen.getByPlaceholderText('Write to Test Channel'), 'original');
+            await userEvent.click(screen.getByTestId('SendMessageButton'));
+            rerender(
+                <AdvancedTextEditor
+                    {...baseProps}
+                    channelId={otherChannelId}
+                />,
+            );
+            await userEvent.type(screen.getByPlaceholderText('Write to Other Channel'), 'new draft');
+            expect(getGlobalItem<Partial<PostDraft>>(store.getState(), StoragePrefixes.DRAFT + channelId, {}).message).toBe('original');
+
+            if (returnToOrigin) {
+                rerender(<AdvancedTextEditor {...baseProps}/>);
+                const returnedEditor = screen.getByPlaceholderText('Write to Test Channel');
+                expect(returnedEditor).toHaveValue('original');
+                if (typeAfterReturn) {
+                    await userEvent.type(returnedEditor, ' plus new text');
+                }
+            }
+
+            await act(async () => {
+                if (newerOriginDraft) {
+                    await store.dispatch(actualDrafts.updateDraft(StoragePrefixes.DRAFT + channelId, {...emptyDraft, channelId, message: 'newer origin'}));
+                }
+                acknowledge();
+            });
+            const persisted = getGlobalItem<Partial<PostDraft>>(store.getState(), StoragePrefixes.DRAFT + channelId, {});
+            expect(persisted.message).toBe(expectedPersisted);
+            if (returnToOrigin) {
+                expect(screen.getByPlaceholderText('Write to Test Channel')).toHaveValue(typeAfterReturn ? 'original plus new text' : '');
+                return;
+            }
+            expect(screen.getByPlaceholderText('Write to Other Channel')).toHaveValue('new draft');
+        } finally {
+            mockedUpdateDraft.mockImplementation((...args) => ({type: 'MOCK_UPDATE_DRAFT', args}) as never);
+            mockedRemoveDraft.mockImplementation((...args) => ({type: 'MOCK_REMOVE_DRAFT', args}) as never);
+        }
     });
 
     it('should not adopt the previous channel draft when a submit resolves after a channel switch', async () => {

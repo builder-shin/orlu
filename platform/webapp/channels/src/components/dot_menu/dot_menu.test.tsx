@@ -7,7 +7,7 @@ import type {ChannelType} from '@orlu/types/channels';
 import type {Post, PostType} from '@orlu/types/posts';
 import type {DeepPartial} from '@orlu/types/utilities';
 
-import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
+import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 import {Locations} from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
 
@@ -216,6 +216,26 @@ describe('components/dot_menu/DotMenu', () => {
         isBurnOnReadPost: false,
         isUnrevealedBurnOnReadPost: false,
     };
+
+    test('opens the existing personal block confirmation from a message menu', async () => {
+        const openModal = jest.fn();
+        renderWithContext(
+            <DotMenu
+                {...baseProps}
+                canBlockUser={true}
+                actions={{...baseProps.actions, openModal}}
+            />,
+            initialState,
+        );
+        await userEvent.click(screen.getByTestId(`PostDotMenu-Button-${baseProps.post.id}`));
+        await userEvent.click(screen.getByText('Block user'));
+        await waitFor(() => {
+            expect(openModal).toHaveBeenCalledWith(expect.objectContaining({
+                modalId: 'basic_safety_block_user',
+                dialogProps: {userId: baseProps.post.user_id},
+            }));
+        });
+    });
 
     test('should show edit menu, on Center', async () => {
         const props = {

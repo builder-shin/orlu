@@ -33,6 +33,7 @@ import Permissions from '@orlu/redux/constants/permissions';
 
 import {closeModal} from 'actions/views/modals';
 
+import BlockUserModal, {BLOCK_USER_MODAL_ID} from 'components/blocked_users/block_user_modal';
 import BurnOnReadConfirmationModal from 'components/burn_on_read_confirmation_modal';
 import DeletePostModal from 'components/delete_post_modal';
 import FlagPostModal from 'components/flag_message_modal/flag_post_modal';
@@ -40,6 +41,8 @@ import ForwardPostModal from 'components/forward_post_modal';
 import * as Menu from 'components/menu';
 import MoveThreadModal from 'components/move_thread_modal';
 import ChannelPermissionGate from 'components/permissions_gates/channel_permission_gate';
+import SafetyReportModal, {SAFETY_REPORT_MODAL_ID} from 'components/safety_report_modal/safety_report_modal';
+import {blockLabel, reportLabel} from 'components/safety_reports/messages';
 
 import {createBurnOnReadDeleteModalHandlers} from 'hooks/useBurnOnReadDeleteModal';
 import {Locations, ModalIdentifiers, Constants} from 'utils/constants';
@@ -105,6 +108,8 @@ type Props = {
     canCopyText: boolean;
     canCopyLink: boolean;
     canFlagContent?: boolean;
+    canReportSafety?: boolean;
+    canBlockUser?: boolean;
 
     actions: {
 
@@ -310,6 +315,22 @@ export class DotMenuClass extends React.PureComponent<Props, State> {
 
             this.props.actions.openModal(deletePostModalData);
         }
+    };
+
+    handleSafetyReportClicked = () => {
+        this.props.actions.openModal({
+            modalId: SAFETY_REPORT_MODAL_ID,
+            dialogType: SafetyReportModal,
+            dialogProps: {postId: this.props.post.id},
+        });
+    };
+
+    handleBlockUserClicked = () => {
+        this.props.actions.openModal({
+            modalId: BLOCK_USER_MODAL_ID,
+            dialogType: BlockUserModal,
+            dialogProps: {userId: this.props.post.user_id},
+        });
     };
 
     handleFlagPostMenuItemClicked = () => {
@@ -607,7 +628,7 @@ export class DotMenuClass extends React.PureComponent<Props, State> {
 
         const firstSectionHasItems = showReply || showForward || showReactions || showFollowPost || showMarkAsUnread || showSave || showRemind || showPin || showMove;
         const secondSectionHasItems = showShowTranslation || showCopyText || showCopyLink;
-        const thirdSectionHasItems = showEdit || showDelete || showFlagContent;
+        const thirdSectionHasItems = showEdit || showDelete || showFlagContent || this.props.canReportSafety || this.props.canBlockUser;
 
         return (
             <Menu.Container
@@ -825,6 +846,21 @@ export class DotMenuClass extends React.PureComponent<Props, State> {
                         isDestructive={true}
                     />
                 }
+                {this.props.canReportSafety && (
+                    <Menu.Item
+                        id={`safety_report_${this.props.post.id}`}
+                        labels={<FormattedMessage {...reportLabel}/>}
+                        leadingElement={<AlertOutlineIcon size={18}/>}
+                        onClick={this.handleSafetyReportClicked}
+                    />
+                )}
+                {this.props.canBlockUser && (
+                    <Menu.Item
+                        id={`block_user_${this.props.post.id}`}
+                        labels={<FormattedMessage {...blockLabel}/>}
+                        onClick={this.handleBlockUserClicked}
+                    />
+                )}
                 {showDelete &&
                     <Menu.Item
                         id={`delete_post_${this.props.post.id}`}

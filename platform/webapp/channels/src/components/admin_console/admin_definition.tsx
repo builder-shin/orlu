@@ -37,6 +37,7 @@ import {searchableStrings as systemAnalyticsSearchableStrings} from 'components/
 import TeamAnalytics from 'components/analytics/team_analytics';
 import {searchableStrings as teamAnalyticsSearchableStrings} from 'components/analytics/team_analytics/team_analytics';
 import ExternalLink from 'components/external_link';
+import SafetyReports from 'components/safety_reports/safety_reports';
 
 import {CacheTypes, Constants, LicenseSkus} from 'utils/constants';
 import {ID_PATH_PATTERN} from 'utils/path';
@@ -392,6 +393,15 @@ const AdminDefinition: AdminDefinitionType = {
                 schema: {
                     id: 'SystemUsers',
                     component: SystemUsers,
+                },
+            },
+            safety_reports: {
+                url: 'user_management/safety_reports',
+                title: defineMessage({id: 'safety.reports.admin_title', defaultMessage: 'Safety reports'}),
+                isHidden: it.not(it.all(it.isSystemAdmin, it.clientConfigIsTrue('EnableBasicSafety'))),
+                schema: {
+                    id: 'SafetyReports',
+                    component: SafetyReports,
                 },
             },
             system_user_detail: {

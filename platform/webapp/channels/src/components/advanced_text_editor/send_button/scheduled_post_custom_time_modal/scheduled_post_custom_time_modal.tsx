@@ -3,7 +3,7 @@
 
 import moment from 'moment';
 import type {Moment} from 'moment-timezone';
-import React, {useCallback, useMemo, useState} from 'react';
+import React, {useCallback, useMemo, useRef, useState} from 'react';
 import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
@@ -19,9 +19,10 @@ import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 import {
     DMUserTimezone,
 } from 'components/advanced_text_editor/send_button/scheduled_post_custom_time_modal/dm_user_timezone';
+import useModalRequestGuard from 'components/common/hooks/use_modal_request_guard';
 import DateTimePickerModal from 'components/date_time_picker_modal/date_time_picker_modal';
 
-import {scheduledPosts} from 'utils/constants';
+import {ModalIdentifiers, scheduledPosts} from 'utils/constants';
 import type {RepeatDisabledReason} from 'utils/scheduled_post_repeat';
 
 import './scheduled_post_custom_time_modal.scss';
@@ -60,6 +61,8 @@ export default function ScheduledPostCustomTimeModal({
     const allowRecurring = !repeatDisabledReason;
     const {formatMessage} = useIntl();
     const [errorMessage, setErrorMessage] = useState<string>();
+    const submitting = useRef<() => boolean>(undefined);
+    const captureRequest = useModalRequestGuard(ModalIdentifiers.SCHEDULED_POST_CUSTOM_TIME_MODAL);
     const userTimezone = useSelector(getCurrentTimezone);
     const recurringEnabled = useSelector(isRecurringScheduledPostsEnabled);
     const [repeatWeeklyChecked, setRepeatWeeklyChecked] = useState(initialRepeatWeekly);
@@ -82,13 +85,30 @@ export default function ScheduledPostCustomTimeModal({
     const userTimezoneLabel = useMemo(() => generateCurrentTimezoneLabel(userTimezone), [userTimezone]);
 
     const handleOnConfirm = useCallback(async (dateTime: Moment) => {
+        if (submitting.current?.()) {
+            return;
+        }
+        const isCurrentRequest = captureRequest();
+        submitting.current = isCurrentRequest;
+        setErrorMessage(undefined);
         const selectedTime = dateTime.valueOf();
         const schedulingInfo: SchedulingInfo = {
             scheduled_at: selectedTime,
             repeat_type: repeatWeekly ? 'weekly' : '',
             repeat_timezone: repeatWeekly ? userTimezone : '',
         };
-        const response = await onConfirm(schedulingInfo);
+        const response = await onConfirm(schedulingInfo).finally(() => {
+            if (submitting.current === isCurrentRequest) {
+                submitting.current = undefined;
+            }
+        });
+        if (!isCurrentRequest()) {
+            return;
+        }
+        if (response.error) {
+            setErrorMessage(response.error);
+            return;
+        }
 
         dispatch(
             savePreferences(
@@ -102,12 +122,8 @@ export default function ScheduledPostCustomTimeModal({
             ),
         );
 
-        if (response.error) {
-            setErrorMessage(response.error);
-        } else {
-            onExited();
-        }
-    }, [onConfirm, onExited, repeatWeekly, userTimezone, dispatch, currentUserId]);
+        onExited();
+    }, [captureRequest, onConfirm, onExited, repeatWeekly, userTimezone, dispatch, currentUserId]);
 
     const bodySuffix = useMemo(() => {
         const repeatRow = (

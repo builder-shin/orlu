@@ -34,6 +34,7 @@ import {getCustomEmojisByName as selectCustomEmojisByName} from '@orlu/redux/sel
 import {getAllGroupsByName} from '@orlu/redux/selectors/entities/groups';
 import * as PostSelectors from '@orlu/redux/selectors/entities/posts';
 import {getUnreadScrollPositionPreference, isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
+import {isBasicSafetyEnabled, supportsUserBlocks} from '@orlu/redux/selectors/entities/user_blocks';
 import {getCurrentUserId, getUsersByUsername} from '@orlu/redux/selectors/entities/users';
 import type {ActionResult, DispatchFunc, GetStateFunc, ActionFunc, ActionFuncAsync, ThunkActionFunc} from '@orlu/redux/types/actions';
 import {DelayedDataLoader} from '@orlu/redux/utils/data_loader';
@@ -182,10 +183,25 @@ export function createPost(
     post: Post,
     files: any[] = [],
     afterSubmit?: (response: any) => void,
+    confirmPublication = false,
 ): ActionFuncAsync<CreatePostReturnType> {
     return async (dispatch, getState) => {
         const state = getState();
         const currentUserId = state.entities.users.currentUserId;
+        const channel = state.entities.channels.channels[post.channel_id];
+        const waitForServer = confirmPublication || isBasicSafetyEnabled(state) || (supportsUserBlocks(state) && channel?.type === General.DM_CHANNEL);
+        const serverUrl = Client4.getUrl();
+        const sessionToken = Client4.getToken();
+        const blockScope = state.entities.preferences?.userBlocks?.scope;
+        const sameSession = () => {
+            if (!waitForServer) {
+                return true;
+            }
+            const current = getState();
+            return current.entities.users.currentUserId === currentUserId &&
+                Client4.getUrl() === serverUrl && Client4.getToken() === sessionToken &&
+                (!blockScope || current.entities.preferences?.userBlocks?.scope === blockScope);
+        };
 
         const timestamp = Date.now();
         const pendingPostId = post.pending_post_id || `${currentUserId}:${timestamp}`;
@@ -205,7 +221,6 @@ export function createPost(
 
         // Add current_team_id for DM/GM posts to enable proper channel mention resolution
         // This prevents cross-team information disclosure and makes mention resolution deterministic
-        const channel = state.entities.channels.channels[post.channel_id];
         const currentTeamId = state.entities.teams.currentTeamId;
         if (channel && !channel.team_id && currentTeamId) {
             // DM/GM channel - add current team context
@@ -259,9 +274,12 @@ export function createPost(
 
         dispatch(batchActions(actions, 'BATCH_CREATE_POST_INIT'));
 
-        (async function createPostWrapper() {
+        const completion = (async function createPostWrapper() {
             try {
                 const created = await Client4.createPost({...newPost, create_at: 0});
+                if (!sameSession()) {
+                    return {};
+                }
 
                 actions = [
                     receivedPost(created, crtEnabled),
@@ -296,8 +314,11 @@ export function createPost(
 
                 dispatch(batchActions(actions, 'BATCH_CREATE_POST'));
                 afterSubmit?.({created});
-                return {data: {created}};
+                return {data: {created: true}};
             } catch (error) {
+                if (!sameSession()) {
+                    return {error};
+                }
                 const data = {
                     ...newPost,
                     id: pendingPostId,
@@ -306,14 +327,20 @@ export function createPost(
                 };
                 actions = [{type: PostTypes.CREATE_POST_FAILURE, error}];
 
-                // If the failure was because: the root post was deleted or
-                // TownSquareIsReadOnly=true then remove the post
-                if (error.server_error_id === 'api.post.create_post.root_id.app_error' ||
+                // The draft stays in the editor when it is waiting for confirmation.
+                if (waitForServer || error.server_error_id === 'api.post.create_post.root_id.app_error' ||
                     error.server_error_id === 'api.post.create_post.town_square_read_only' ||
                     error.server_error_id === 'plugin.message_will_be_posted.dismiss_post'
                 ) {
                     // RemovePost is a Thunk, and not handled by batchActions
                     dispatch(removePost(data));
+                    if (waitForServer && files.length) {
+                        actions.push({
+                            type: ChannelTypes.INCREMENT_FILE_COUNT,
+                            amount: -files.length,
+                            id: newPost.channel_id,
+                        });
+                    }
                 } else {
                     actions.push(receivedPost(data, crtEnabled));
                 }
@@ -323,7 +350,7 @@ export function createPost(
             }
         }());
 
-        return {data: {created: true}};
+        return waitForServer ? completion : {data: {created: true}};
     };
 }
 

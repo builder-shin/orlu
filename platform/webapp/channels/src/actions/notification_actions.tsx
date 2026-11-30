@@ -16,6 +16,7 @@ import {
     isCollapsedThreadsEnabled,
 } from '@orlu/redux/selectors/entities/preferences';
 import {getAllUserMentionKeys} from '@orlu/redux/selectors/entities/search';
+import {getUserBlockSnapshotStatus, isUserBlocked, supportsUserBlocks} from '@orlu/redux/selectors/entities/user_blocks';
 import {getCurrentUserId, getCurrentUser, getStatusForUserId, getUser} from '@orlu/redux/selectors/entities/users';
 import {isChannelMuted} from '@orlu/redux/utils/channel_utils';
 import {ensureString, isNotificationSuppressed, isSystemMessage, isUserAddedInChannel} from '@orlu/redux/utils/post_utils';
@@ -237,6 +238,10 @@ function shouldSkipNotification(
 
     if (isSystemMessage(post) && !isUserAddedInChannel(post, currentUserId)) {
         return {status: 'not_sent', reason: 'system_message'};
+    }
+
+    if (isUserBlocked(state, post.user_id) || (supportsUserBlocks(state) && getUserBlockSnapshotStatus(state) !== 'ready')) {
+        return {status: 'not_sent', reason: 'silent_notification'};
     }
 
     if (isNotificationSuppressed(post)) {

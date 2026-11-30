@@ -231,8 +231,8 @@ function DraftRow({
     );
 
     const onScheduleDraft = useCallback(async (schedulingInfo: SchedulingInfo): Promise<{error?: string}> => {
-        await handleOnSend(item as PostDraft, schedulingInfo);
-        return Promise.resolve({});
+        const result = await handleOnSend(item as PostDraft, schedulingInfo);
+        return {error: result?.error};
     }, [item, handleOnSend]);
 
     const draftActions = useMemo(() => {
@@ -306,13 +306,16 @@ function DraftRow({
         copyToClipboard(item.message);
     }, [item]);
 
-    const handleScheduledPostOnSend = useCallback(() => {
+    const handleScheduledPostOnSend = useCallback(async () => {
         handleCancelEdit();
 
         isScheduledPostBeingSent.current = true;
         const postDraft = scheduledPostToPostDraft(item as ScheduledPost);
-        handleOnSend(postDraft, undefined, {keepDraft: true, ignorePostError: true});
-        return Promise.resolve({});
+        const result = await handleOnSend(postDraft, undefined, {keepDraft: true, ignorePostError: true});
+        if (!result?.sent || !result.current) {
+            isScheduledPostBeingSent.current = false;
+        }
+        return {error: result?.error};
     }, [handleOnSend, item, handleCancelEdit]);
 
     const scheduledPostActions = useMemo(() => {

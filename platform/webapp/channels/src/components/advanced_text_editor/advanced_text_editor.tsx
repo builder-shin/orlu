@@ -4,7 +4,7 @@
 import classNames from 'classnames';
 import React, {lazy, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
-import {useDispatch, useSelector} from 'react-redux';
+import {useDispatch, useSelector, useStore} from 'react-redux';
 
 import type {ServerError} from '@orlu/types/errors';
 import type {SchedulingInfo} from '@orlu/types/schedule_post';
@@ -18,12 +18,12 @@ import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
 import {getCurrentUserId, isCurrentUserGuestUser, getStatusForUserId, getUser, makeGetDisplayName} from '@orlu/redux/selectors/entities/users';
 
 import * as GlobalActions from 'actions/global_actions';
-import type {CreatePostOptions} from 'actions/post_actions';
 import type {SubmitPostReturnType} from 'actions/views/create_comment';
 import {removeDraft, updateDraft} from 'actions/views/drafts';
 import {openModal} from 'actions/views/modals';
 import {makeGetDraft} from 'selectors/drafts';
 import {getSelectedPostFocussedAt} from 'selectors/rhs';
+import {getGlobalItem} from 'selectors/storage';
 import {connectionErrorCount} from 'selectors/views/system';
 import LocalStorageStore from 'stores/local_storage_store';
 
@@ -229,6 +229,10 @@ const AdvancedTextEditor = ({
     const loggedInAriaLabelTimeout = useRef<NodeJS.Timeout>(undefined);
     const saveDraftFrame = useRef<NodeJS.Timeout>(undefined);
     const draftRef = useRef(draftFromStore);
+    const clearedPublishedDraft = useRef<PostDraft | null>(null);
+    const store = useStore<GlobalState>();
+    const persistedDrafts = useRef(new Map<string, {draft: PostDraft; value: PostDraft}>());
+    const draftKey = storageKey || (rootId ? StoragePrefixes.COMMENT_DRAFT + rootId : StoragePrefixes.DRAFT + channelId);
     const storedDrafts = useRef<Record<string, PostDraft | undefined>>({});
     const lastBlurAt = useRef(0);
     const messageStatusRef = useRef<HTMLDivElement | null>(null);
@@ -301,12 +305,16 @@ const AdvancedTextEditor = ({
                 return;
             }
 
+            const previous = getGlobalItem<PostDraft | null>(store.getState(), key, null);
             if (options.show) {
                 dispatch(updateDraft(key, {...draftToChange, show: true}, draftToChange.rootId, true));
-                return;
+            } else {
+                dispatch(updateDraft(key, draftToChange, draftToChange.rootId));
             }
-
-            dispatch(updateDraft(key, draftToChange, draftToChange.rootId));
+            const persisted = getGlobalItem<PostDraft | null>(store.getState(), key, null);
+            if (persisted && persisted !== previous) {
+                persistedDrafts.current.set(key, {draft: draftToChange, value: persisted});
+            }
         };
 
         if (options.instant) {
@@ -318,7 +326,7 @@ const AdvancedTextEditor = ({
         }
 
         storedDrafts.current[draftToChange.rootId || draftToChange.channelId] = draftToChange;
-    }, [dispatch, isInEditMode, storageKey]);
+    }, [dispatch, isInEditMode, storageKey, store]);
 
     const applyFormatting = useCallback((mode: MarkdownMode) => {
         if (showPreview) {
@@ -415,6 +423,46 @@ const AdvancedTextEditor = ({
         additionalControl: burnOnReadAdditionalControl,
         isBurnOnReadSendable: burnOnReadSendable,
     } = useBurnOnRead(draft, handleDraftChange, focusTextbox, showPreview, false);
+    const capturePublication = useCallback((submitted: PostDraft) => {
+        const previous = submitted === draftFromStore && submitted === getDraftSelector(store.getState(), channelId, rootId, storageKey) ? getGlobalItem<PostDraft | null>(store.getState(), draftKey, null) : null;
+        return (draftIsCurrent: boolean, locationIsCurrent: boolean, scheduled: boolean) => {
+            if (locationIsCurrent && !scheduled && messageStatusRef.current) {
+                const status = messageStatusRef.current;
+                status.textContent = status.textContent === 'Message Sent' ? 'Message Sent ' : 'Message Sent';
+            }
+
+            if (draftIsCurrent) {
+                return;
+            }
+
+            const recent = persistedDrafts.current.get(draftKey);
+            const submittedRevision = recent?.draft === submitted ? recent.value : previous;
+            const latestLocal = storedDrafts.current[rootId || channelId];
+            if (submittedRevision && (!latestLocal || latestLocal === submitted) &&
+                getGlobalItem<PostDraft | null>(store.getState(), draftKey, null) === submittedRevision) {
+                // Reentering the channel can restore a new object for the same persisted revision.
+                const reenteredDraft = locationIsCurrent ? getDraftSelector(store.getState(), channelId, rootId, storageKey) : null;
+                dispatch(removeDraft(draftKey, channelId, rootId));
+                persistedDrafts.current.delete(draftKey);
+                Reflect.deleteProperty(storedDrafts.current, rootId || channelId);
+
+                if (reenteredDraft) {
+                    const clearedDraft: PostDraft = {
+                        message: '',
+                        fileInfos: [],
+                        uploadsInProgress: [],
+                        createAt: 0,
+                        updateAt: 0,
+                        channelId,
+                        rootId,
+                    };
+                    clearedPublishedDraft.current = clearedDraft;
+                    setDraft((liveDraft) => (liveDraft === reenteredDraft ? clearedDraft : liveDraft));
+                }
+            }
+        };
+    }, [channelId, dispatch, draftFromStore, draftKey, getDraftSelector, rootId, storageKey, store]);
+
     const [handleSubmit, errorClass] = useSubmit(
         draft,
         postError,
@@ -432,20 +480,8 @@ const AdvancedTextEditor = ({
         undefined,
         isInEditMode,
         postId,
+        capturePublication,
     );
-
-    const handleSubmitWithErrorHandling = useCallback((submittingDraft?: PostDraft, schedulingInfo?: SchedulingInfo, options?: CreatePostOptions) => {
-        handleSubmit(submittingDraft, schedulingInfo, options);
-        if (!errorClass) {
-            const messageStatusElement = messageStatusRef.current;
-            const messageStatusInnerText = messageStatusElement?.textContent;
-            if (messageStatusInnerText === 'Message Sent') {
-                messageStatusElement!.textContent = 'Message Sent &nbsp;';
-            } else {
-                messageStatusElement!.textContent = 'Message Sent';
-            }
-        }
-    }, [errorClass, handleSubmit]);
 
     const handleCancel = useCallback(() => {
         handleDraftChange({
@@ -503,8 +539,8 @@ const AdvancedTextEditor = ({
             return;
         }
 
-        handleSubmitWithErrorHandling();
-    }, [dispatch, draft, handleSubmitWithErrorHandling, isInEditMode, isRHS, isDraftSendable]);
+        handleSubmit();
+    }, [dispatch, draft, handleSubmit, isInEditMode, isRHS, isDraftSendable]);
 
     const [handleKeyDown, postMsgKeyPress] = useKeyHandler(
         draft,
@@ -528,8 +564,8 @@ const AdvancedTextEditor = ({
 
     const handleSubmitWithEvent = useCallback((e: React.FormEvent) => {
         e.preventDefault();
-        handleSubmitWithErrorHandling();
-    }, [handleSubmitWithErrorHandling]);
+        handleSubmit();
+    }, [handleSubmit]);
 
     const handlePostError = useCallback((err: React.ReactNode) => {
         setPostError(err);
@@ -651,9 +687,12 @@ const AdvancedTextEditor = ({
         draftRef.current = draft;
     }, [draft]);
 
-    const handleSubmitPostAndScheduledMessage = useCallback((schedulingInfo?: SchedulingInfo) => {
-        handleSubmitWithErrorHandling(undefined, schedulingInfo);
-    }, [handleSubmitWithErrorHandling]);
+    const handleSubmitPostAndScheduledMessage = useCallback(async (schedulingInfo?: SchedulingInfo) => {
+        const result = await handleSubmit(undefined, schedulingInfo);
+        return result?.sent ? {} : {
+            error: result?.error || formatMessage({id: 'scheduled_post.error_code.unable_to_send', defaultMessage: 'Unable to Send'}),
+        };
+    }, [formatMessage, handleSubmit]);
 
     // Store the previous draft when changing post or channels
     useEffect(() => {
@@ -661,7 +700,7 @@ const AdvancedTextEditor = ({
         const draftOnOpen = draftFromStore;
 
         return () => {
-            if (draftOnOpen !== draftRef.current) {
+            if (draftOnOpen !== draftRef.current && clearedPublishedDraft.current !== draftRef.current) {
                 handleDraftChange(draftRef.current, {instant: true, show: true});
             }
         };

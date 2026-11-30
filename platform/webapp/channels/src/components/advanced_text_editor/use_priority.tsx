@@ -114,7 +114,7 @@ const usePriority = (
         handlePostPriorityApply();
     }, [handlePostPriorityApply]);
 
-    const showPersistNotificationModal = useCallback((message: string, specialMentions: {[key: string]: boolean}, channelType: Channel['type'], onConfirm: () => void) => {
+    const showPersistNotificationModal = useCallback((message: string, specialMentions: {[key: string]: boolean}, channelType: Channel['type'], onConfirm: () => void, onExited?: () => void) => {
         dispatch(openModal({
             modalId: ModalIdentifiers.PERSIST_NOTIFICATION_CONFIRM_MODAL,
             dialogType: PersistNotificationConfirmModal,
@@ -124,16 +124,17 @@ const usePriority = (
                 channelType,
                 message,
                 onConfirm,
+                onExited,
             },
         }));
     }, [channelTeammateUsername, dispatch]);
 
-    const onSubmitCheck = useCallback((onConfirm: () => void) => {
+    const onSubmitCheck = useCallback((onConfirm: () => void, onExited?: () => void) => {
         if (
             isPostPriorityEnabled &&
             hasRequestedPersistentNotifications(draft?.metadata?.priority)
         ) {
-            showPersistNotificationModal(draft.message, specialMentions, channelType, onConfirm);
+            showPersistNotificationModal(draft.message, specialMentions, channelType, onConfirm, onExited);
             return true;
         }
         return false;

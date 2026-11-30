@@ -114,6 +114,7 @@ import type {RemoteCluster, RemoteClusterAcceptInvite, RemoteClusterPatch, Remot
 import type {ActionSearchRequest, ActionSearchResponse} from '@orlu/types/render_permissions';
 import type {UserReport, UserReportFilter, UserReportOptions} from '@orlu/types/reports';
 import type {Role} from '@orlu/types/roles';
+import type {SafetyReport, SafetyReportDetail, SafetyReportInput, SafetyReportRecord, SafetyReviewInput, UserBlockList} from '@orlu/types/safety';
 import type {SamlCertificateStatus, SamlMetadataResponse} from '@orlu/types/saml';
 import type {ScheduledPost} from '@orlu/types/schedule_post';
 import type {Scheme} from '@orlu/types/schemes';
@@ -2466,7 +2467,6 @@ export default class Client4 {
         );
     };
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     deleteCustomProfileAttributeField = async (fieldId: string) => {
         return this.doFetch<StatusOK>(
             `${this.getCustomProfileAttributeFieldRoute(fieldId)}`,
@@ -2967,6 +2967,49 @@ export default class Client4 {
         );
     };
 
+    // Basic safety routes
+
+    getMyUserBlocks = () => {
+        return this.doFetch<UserBlockList>(`${this.getUsersRoute()}/me/blocks`, {method: 'get', cache: 'no-store'});
+    };
+
+    setUserBlock = (userId: string, blocked: boolean) => {
+        return this.doFetch<StatusOK>(`${this.getUsersRoute()}/me/blocks/${encodeURIComponent(userId)}`, {method: blocked ? 'put' : 'delete'});
+    };
+
+    createSafetyReport = (input: SafetyReportInput) => {
+        return this.doFetch<SafetyReport>(`${this.getBaseRoute()}/safety/reports`, {method: 'post', body: JSON.stringify(input)});
+    };
+
+    getMySafetyReports = (page: number, perPage: number) => {
+        return this.doFetch<SafetyReport[]>(`${this.getBaseRoute()}/safety/reports?scope=own&page=${page}&per_page=${perPage}`, {method: 'get'});
+    };
+
+    getSafetyReportsForReview = (page: number, perPage: number) => {
+        return this.doFetch<SafetyReportRecord[]>(`${this.getBaseRoute()}/safety/reports?scope=review&page=${page}&per_page=${perPage}`, {method: 'get'});
+    };
+
+    getSafetyReportForReview = (reportId: string) => {
+        return this.doFetch<SafetyReportDetail>(`${this.safetyReportRoute(reportId)}`, {method: 'get'});
+    };
+
+    reviewSafetyReport = (reportId: string, input: SafetyReviewInput) => {
+        return this.doFetch<SafetyReportRecord>(`${this.safetyReportRoute(reportId)}`, {method: 'put', body: JSON.stringify(input)});
+    };
+
+    getSafetyReportFile = async (reportId: string, fileId: string) => {
+        const {data} = await this.doFetchWithResponse<Blob>(
+            `${this.safetyReportRoute(reportId)}/files/${encodeURIComponent(fileId)}`,
+            {method: 'get'},
+            'blob',
+        );
+        return data;
+    };
+
+    private safetyReportRoute(reportId: string) {
+        return `${this.getBaseRoute()}/safety/reports/${encodeURIComponent(reportId)}`;
+    }
+
     // Preference Routes
 
     savePreferences = (userId: string, preferences: PreferenceType[]) => {
@@ -2977,7 +3020,7 @@ export default class Client4 {
     };
 
     getMyPreferences = () => {
-        return this.doFetch<PreferenceType>(
+        return this.doFetch<PreferenceType[]>(
             `${this.getPreferencesRoute('me')}`,
             {method: 'get'},
         );
@@ -4562,14 +4605,16 @@ export default class Client4 {
         return data;
     };
 
-    private doFetchWithResponse = async <ClientDataResponse>(url: string, options: Options): Promise<ClientResponse<ClientDataResponse>> => {
+    private doFetchWithResponse = async <ClientDataResponse>(url: string, options: Options, responseType?: 'blob'): Promise<ClientResponse<ClientDataResponse>> => {
         const response = await fetch(url, this.getOptions(options));
         const headers = parseAndMergeNestedHeaders(response.headers);
 
         let data;
         try {
             const contentType = headers.get('Content-Type');
-            if (contentType === 'application/json') {
+            if (response.ok && responseType === 'blob') {
+                data = await response.blob();
+            } else if (contentType === 'application/json') {
                 data = await response.json();
             } else if (contentType === 'application/x-ndjson') {
                 const text = await response.text();

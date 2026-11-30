@@ -2,8 +2,8 @@
 // See LICENSE.txt for license information.
 
 import type React from 'react';
-import {useCallback, useMemo, useRef, useState} from 'react';
-import {useDispatch, useSelector} from 'react-redux';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {useDispatch, useSelector, useStore} from 'react-redux';
 
 import type {ServerError} from '@orlu/types/errors';
 import type {Post} from '@orlu/types/posts';
@@ -11,6 +11,7 @@ import type {SchedulingInfo} from '@orlu/types/schedule_post';
 
 import {FileTypes} from '@orlu/redux/action_types';
 import {getChannelTimezones} from '@orlu/redux/actions/channels';
+import {Client4} from '@orlu/redux/client';
 import {Permissions} from '@orlu/redux/constants';
 import {getChannel, getAllChannelStats} from '@orlu/redux/selectors/entities/channels';
 import {makeGetFileIdsForPost} from '@orlu/redux/selectors/entities/files';
@@ -66,16 +67,27 @@ const useSubmit = (
     setServerError: (err: (ServerError & {submittedMessage?: string}) | null) => void,
     setShowPreview: (showPreview: boolean) => void,
     handleDraftChange: (draft: PostDraft, options?: {instant?: boolean; show?: boolean}) => void,
-    prioritySubmitCheck: (onConfirm: () => void) => boolean,
+    prioritySubmitCheck: (onConfirm: () => void, onExited?: () => void) => boolean,
     afterOptimisticSubmit?: () => void,
     afterSubmit?: (response: SubmitPostReturnType) => void,
     skipCommands?: boolean,
     isInEditMode?: boolean,
     postId?: string,
+    onConfirmed?: (draft: PostDraft) => (draftIsCurrent: boolean, locationIsCurrent: boolean, scheduled: boolean) => void,
 ) => {
     const getGroupMentions = useGroups(channelId, draft.message);
 
     const dispatch = useDispatch();
+    const store = useStore<GlobalState>();
+    const latestDraft = useRef(draft);
+    latestDraft.current = draft;
+    const mounted = useRef(false);
+    useEffect(() => {
+        mounted.current = true;
+        return () => {
+            mounted.current = false;
+        };
+    }, []);
 
     const getFilesIdsForPost = useMemo(() => makeGetFileIdsForPost(), []);
     const postFileIds = useSelector((state: GlobalState) => getFilesIdsForPost(state, postId || ''));
@@ -152,7 +164,7 @@ const useSubmit = (
     const doSubmit = useCallback(async (submittingDraft: PostDraft = draft, schedulingInfo?: SchedulingInfo, createPostOptions?: CreatePostOptions) => {
         if (submittingDraft.uploadsInProgress.length > 0) {
             isDraftSubmitting.current = false;
-            return;
+            return undefined;
         }
 
         if (postError && !createPostOptions?.ignorePostError) {
@@ -161,25 +173,25 @@ const useSubmit = (
                 setErrorClass(null);
             }, Constants.ANIMATION_TIMEOUT);
             isDraftSubmitting.current = false;
-            return;
+            return undefined;
         }
 
         if (isPostDraftEmpty(draft)) {
             isDraftSubmitting.current = false;
-            return;
+            return undefined;
         }
 
         if (!schedulingInfo) {
             if (isRootDeleted) {
                 showPostDeletedModal();
                 isDraftSubmitting.current = false;
-                return;
+                return undefined;
             }
         }
 
-        if (serverError && !isErrorInvalidSlashCommand(serverError)) {
+        if (!schedulingInfo && serverError && !isErrorInvalidSlashCommand(serverError)) {
             isDraftSubmitting.current = false;
-            return;
+            return undefined;
         }
 
         const fasterThanHumanWillClick = 150;
@@ -188,12 +200,44 @@ const useSubmit = (
 
         setServerError(null);
 
+        const state = store.getState();
+        const submittedUser = getCurrentUserId(state);
+        const submittedScope = state.entities.preferences?.userBlocks?.scope;
+        const submittedUrl = Client4.getUrl();
+        const submittedToken = Client4.getToken();
+        const sameActor = () => {
+            const current = store.getState();
+            return getCurrentUserId(current) === submittedUser &&
+                Client4.getUrl() === submittedUrl && Client4.getToken() === submittedToken &&
+                (!submittedScope || current.entities.preferences?.userBlocks?.scope === submittedScope);
+        };
+        const sameSubmission = () => latestDraft.current === draft && sameActor();
+        const stillCurrent = () => mounted.current && sameSubmission();
+        const confirmed = onConfirmed?.(draft);
+
         const ignoreSlash = skipCommands || (isErrorInvalidSlashCommand(serverError) && serverError?.submittedMessage === submittingDraft.message);
         const options: OnSubmitOptions = {
             ignoreSlash,
-            afterSubmit,
-            afterOptimisticSubmit,
-            keepDraft: createPostOptions?.keepDraft,
+            afterSubmit: afterSubmit || confirmed ? (response) => {
+                if (!sameActor()) {
+                    return;
+                }
+                if (response.created && !response.error) {
+                    const locationIsCurrent = mounted.current && latestDraft.current.channelId === channelId && latestDraft.current.rootId === rootId;
+                    confirmed?.(stillCurrent(), locationIsCurrent, Boolean(schedulingInfo));
+                }
+                if (sameSubmission()) {
+                    afterSubmit?.(response);
+                }
+            } : undefined,
+            afterOptimisticSubmit: afterOptimisticSubmit ? () => {
+                if (stillCurrent()) {
+                    afterOptimisticSubmit();
+                }
+            } : undefined,
+
+            // The editor can compare the live draft, including changes not persisted yet.
+            keepDraft: true,
         };
 
         try {
@@ -202,7 +246,6 @@ const useSubmit = (
                 // The types of Post and PostDraft are mostly interchangeable, but our typing doesn't make it easy to
                 // mix them without assertions like this
                 response = await dispatch(editPost(submittingDraft as unknown as Post));
-                handleFileChange(submittingDraft);
             } else {
                 response = await dispatch(onSubmit(channelId, rootId, submittingDraft, options, schedulingInfo));
             }
@@ -210,6 +253,13 @@ const useSubmit = (
                 throw response.error;
             }
 
+            if (!stillCurrent()) {
+                isDraftSubmitting.current = false;
+                return {sent: true, current: false};
+            }
+            if (isInEditMode) {
+                handleFileChange(submittingDraft);
+            }
             setServerError(null);
             handleDraftChange({
                 message: '',
@@ -221,6 +271,10 @@ const useSubmit = (
                 rootId,
             }, {instant: true});
         } catch (err: unknown) {
+            isDraftSubmitting.current = false;
+            if (!stillCurrent()) {
+                return undefined;
+            }
             if (isServerError(err)) {
                 if (isErrorInvalidSlashCommand(err)) {
                     handleDraftChange(submittingDraft, {instant: true});
@@ -232,8 +286,7 @@ const useSubmit = (
             } else {
                 setServerError(err as any);
             }
-            isDraftSubmitting.current = false;
-            return;
+            return {error: isServerError(err) || err instanceof Error ? err.message : undefined};
         }
 
         if (!rootId && !schedulingInfo && !isInEditMode) {
@@ -250,8 +303,10 @@ const useSubmit = (
         }
 
         isDraftSubmitting.current = false;
+        return {sent: true, current: true};
     }, [
         dispatch,
+        store,
         draft,
         postError,
         isRootDeleted,
@@ -262,6 +317,7 @@ const useSubmit = (
         skipCommands,
         afterSubmit,
         afterOptimisticSubmit,
+        onConfirmed,
         rootId,
         showPostDeletedModal,
         handleDraftChange,
@@ -282,7 +338,7 @@ const useSubmit = (
         };
     }, []);
 
-    const showNotifyAllModal = useCallback((mentions: string[], channelTimezoneCount: number, memberNotifyCount: number, onConfirm: () => void) => {
+    const showNotifyAllModal = useCallback((mentions: string[], channelTimezoneCount: number, memberNotifyCount: number, onConfirm: () => void, onExited?: () => void) => {
         dispatch(openModal({
             modalId: ModalIdentifiers.NOTIFY_CONFIRM_MODAL,
             dialogType: NotifyConfirmModal,
@@ -291,17 +347,18 @@ const useSubmit = (
                 channelTimezoneCount,
                 memberNotifyCount,
                 onConfirm,
+                onExited,
             },
         }));
     }, [dispatch]);
 
     const handleSubmit = useCallback(async (submittingDraftParam = draft, schedulingInfo?: SchedulingInfo, options?: CreatePostOptions) => {
         if (!channel) {
-            return;
+            return undefined;
         }
 
         if (isDraftSubmitting.current) {
-            return;
+            return undefined;
         }
 
         const submittingDraft = setUpdatedFileIds(submittingDraftParam);
@@ -333,16 +390,33 @@ const useSubmit = (
             channelTimezoneCount = data ? data.length : 0;
         }
 
-        const onConfirm = () => doSubmit(submittingDraft, schedulingInfo);
-        if (!isInEditMode && prioritySubmitCheck(onConfirm)) {
-            isDraftSubmitting.current = false;
-            return;
+        let finishConfirmation: ((result: Awaited<ReturnType<typeof doSubmit>>) => void) | undefined;
+        const confirmationResult = schedulingInfo ? new Promise<Awaited<ReturnType<typeof doSubmit>>>((resolve) => {
+            finishConfirmation = resolve;
+        }) : undefined;
+        let confirmed = false;
+        const onConfirm = () => {
+            if (confirmed) {
+                return;
+            }
+            confirmed = true;
+            isDraftSubmitting.current = true;
+            doSubmit(submittingDraft, schedulingInfo, options).then(finishConfirmation);
+        };
+        const onConfirmationExited = () => {
+            if (!confirmed) {
+                isDraftSubmitting.current = false;
+                finishConfirmation?.(undefined);
+            }
+        };
+
+        if (!isInEditMode && prioritySubmitCheck(onConfirm, onConfirmationExited)) {
+            return confirmationResult;
         }
 
         if (!isInEditMode && memberNotifyCount > 0) {
-            showNotifyAllModal(mentions, channelTimezoneCount, memberNotifyCount, onConfirm);
-            isDraftSubmitting.current = false;
-            return;
+            showNotifyAllModal(mentions, channelTimezoneCount, memberNotifyCount, onConfirm, onConfirmationExited);
+            return confirmationResult;
         }
 
         if (!isInEditMode && !skipCommands && !schedulingInfo) {
@@ -361,7 +435,7 @@ const useSubmit = (
                     message: '',
                 });
                 isDraftSubmitting.current = false;
-                return;
+                return undefined;
             }
 
             if (submittingDraft.message.trimEnd() === '/header') {
@@ -378,7 +452,7 @@ const useSubmit = (
                     message: '',
                 });
                 isDraftSubmitting.current = false;
-                return;
+                return undefined;
             }
 
             if (!isDirectOrGroup && submittingDraft.message.trimEnd() === '/purpose') {
@@ -395,11 +469,11 @@ const useSubmit = (
                     message: '',
                 });
                 isDraftSubmitting.current = false;
-                return;
+                return undefined;
             }
         }
 
-        await doSubmit(submittingDraft, schedulingInfo, options);
+        return doSubmit(submittingDraft, schedulingInfo, options);
     }, [
         doSubmit,
         draft,

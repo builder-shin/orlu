@@ -21,6 +21,7 @@ import {ensureString} from '@orlu/redux/utils/post_utils';
 
 import {manuallyMarkThreadAsUnread} from 'actions/views/threads';
 
+import useBlockedPost from 'components/blocked_post/blocked_post';
 import Markdown from 'components/markdown';
 import PostHeaderTranslateIcon from 'components/post/post_header_translate_icon';
 import {makeGetMentionKeysForPost} from 'components/post_markdown';
@@ -84,6 +85,7 @@ function ThreadItem({
     const {select, goToInChannel, currentTeamId} = useThreadRouting();
     const {formatMessage, locale} = useIntl();
     const currentUserId = useSelector(getCurrentUserId);
+    const protection = useBlockedPost(post, channel?.type, post?.state === Posts.POST_DELETED);
     const msgDeleted = formatMessage({id: 'post_body.deleted', defaultMessage: '(message deleted)'});
     const postAuthor = ensureString(post?.props?.override_username) || displayName;
     const getMentionKeysForPost = useMemo(() => makeGetMentionKeysForPost(), []);
@@ -202,6 +204,21 @@ function ThreadItem({
         message = getPostTranslatedMessage(message, translation);
     }
 
+    let preview = protection.placeholder;
+    if (!protection.concealed) {
+        preview = message ? (
+            <Markdown
+                message={post.state === Posts.POST_DELETED ? msgDeleted : message}
+                options={markdownPreviewOptions}
+                imagesMetadata={post?.metadata && post?.metadata?.images}
+                mentionKeys={mentionsKeys}
+                imageProps={imageProps}
+            />
+        ) : (
+            <Attachment post={post}/>
+        );
+    }
+
     return (
         <>
             <div
@@ -283,17 +300,7 @@ function ThreadItem({
                     onClick={handleFormattedTextClick}
                     onKeyDown={handleFormattedTextClick}
                 >
-                    {message ? (
-                        <Markdown
-                            message={post.state === Posts.POST_DELETED ? msgDeleted : message}
-                            options={markdownPreviewOptions}
-                            imagesMetadata={post?.metadata && post?.metadata?.images}
-                            mentionKeys={mentionsKeys}
-                            imageProps={imageProps}
-                        />
-                    ) : (
-                        <Attachment post={post}/>
-                    )}
+                    {preview}
                 </div>
                 <div className='activity'>
                     {participantIds?.length ? (

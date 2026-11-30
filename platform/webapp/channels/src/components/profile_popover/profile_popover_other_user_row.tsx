@@ -5,15 +5,20 @@ import React, {useEffect, useState} from 'react';
 import {FormattedMessage, useIntl} from 'react-intl';
 import {useSelector, useDispatch} from 'react-redux';
 
+import {Button as CompassButton} from '@orlu/compass-ui/components/button';
 import {Button} from '@orlu/shared/components/button';
 import type {GlobalState} from '@orlu/types/store';
 import type {UserProfile} from '@orlu/types/users';
 
 import {getFeatureFlagValue} from '@orlu/redux/selectors/entities/general';
+import {isBasicSafetyEnabled, isUserBlocked} from '@orlu/redux/selectors/entities/user_blocks';
 
 import {canUserDirectMessage} from 'actions/user_actions';
+import {openModal} from 'actions/views/modals';
 
+import BlockUserModal, {BLOCK_USER_MODAL_ID} from 'components/blocked_users/block_user_modal';
 import ProfilePopoverAddToChannel from 'components/profile_popover/profile_popover_add_to_channel';
+import {blockLabel} from 'components/safety_reports/messages';
 
 type Props = {
     user: UserProfile;
@@ -37,6 +42,7 @@ const ProfilePopoverOtherUserRow = ({
     const intl = useIntl();
     const dispatch = useDispatch();
 
+    const canBlock = useSelector((state: GlobalState) => isBasicSafetyEnabled(state) && !isUserBlocked(state, user.id));
     const [canMessage, setCanMessage] = useState<boolean | null>(null);
     const [isLoading, setIsLoading] = useState(false);
 
@@ -167,6 +173,24 @@ const ProfilePopoverOtherUserRow = ({
                     hide={hide}
                 />
             </div>
+            {canBlock && (
+                <CompassButton
+                    size='small'
+                    emphasis='secondary'
+                    onClick={(event) => {
+                        event.stopPropagation();
+                        hide?.();
+                        handleCloseModals();
+                        dispatch(openModal({
+                            modalId: BLOCK_USER_MODAL_ID,
+                            dialogType: BlockUserModal,
+                            dialogProps: {userId: user.id, onExited: returnFocus},
+                        }));
+                    }}
+                >
+                    {intl.formatMessage(blockLabel)}
+                </CompassButton>
+            )}
         </div>
     );
 };

@@ -12,6 +12,7 @@ import {General} from '@orlu/redux/constants';
 import {ensureString} from '@orlu/redux/utils/post_utils';
 
 import {hasInteractiveMessageProps} from 'components/block_renderer/translation';
+import useBlockedPost from 'components/blocked_post/blocked_post';
 import FileAttachmentListContainer from 'components/file_attachment_list';
 import PostHeaderTranslateIcon from 'components/post/post_header_translate_icon';
 import PriorityLabel from 'components/post_priority/post_priority_label';
@@ -54,6 +55,7 @@ export type Props = OwnProps & {
 const PostMessagePreview = (props: Props) => {
     const {currentTeamUrl, channelDisplayName, user, previewPost, metadata, isEmbedVisible, compactDisplay, preventClickAction, previewFooterMessage, handleFileDropdownOpened, isPostPriorityEnabled, overrideGenerateFileDownloadUrl, disableActions, mmBlocksEnabled, isChannelAutotranslated} = props;
     const {locale} = useIntl();
+    const protection = useBlockedPost(previewPost, metadata.channel_type);
     const toggleEmbedVisibility = () => {
         if (previewPost) {
             props.actions.toggleEmbedVisibility(previewPost.id);
@@ -64,6 +66,9 @@ const PostMessagePreview = (props: Props) => {
         return null;
     }
 
+    if (protection.concealed) {
+        return <>{protection.placeholder}</>;
+    }
     let fileAttachmentPreview = null;
 
     const redactedFileCount = previewPost.metadata?.redacted_file_count ?? 0;

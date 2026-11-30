@@ -8,6 +8,8 @@ import type {Post} from '@orlu/types/posts';
 
 import {getPost} from '@orlu/redux/selectors/entities/posts';
 
+import useBlockedPost from 'components/blocked_post/blocked_post';
+
 import {getLatestPostId, usePostAriaLabel} from 'utils/post_utils';
 
 import type {GlobalState} from 'types/store';
@@ -22,7 +24,8 @@ const LatestPostReader = (props: Props): JSX.Element => {
     const latestPostId = useMemo(() => getLatestPostId(postIds || []), [postIds]);
     const latestPost = useSelector<GlobalState, Post>((state) => getPost(state, latestPostId));
 
-    const ariaLabel = usePostAriaLabel(latestPost, autotranslated);
+    const protection = useBlockedPost(latestPost);
+    const ariaLabel = usePostAriaLabel(protection.concealed ? undefined : latestPost, autotranslated);
 
     return (
         <span

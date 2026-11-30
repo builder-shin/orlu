@@ -3,6 +3,7 @@
 
 import type {AnchorHTMLAttributes} from 'react';
 import React, {forwardRef, useCallback, useRef} from 'react';
+import {useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import {Link, useHistory} from 'react-router-dom';
 import styled, {css} from 'styled-components';
@@ -43,6 +44,8 @@ export const useBookmarkLink = (
     disableLinks: boolean,
     onNavigate?: () => void,
 ) => {
+    const {formatMessage} = useIntl();
+    const unavailable = bookmark.type === 'file' && !bookmark.file_id;
     const linkRef = useRef<HTMLAnchorElement>(null);
     const dispatch = useDispatch();
     const history = useHistory();
@@ -50,14 +53,16 @@ export const useBookmarkLink = (
 
     // DOM-based open — clicks the rendered DynamicLink (used by bar items)
     const open = useCallback(() => {
-        linkRef.current?.click();
-    }, []);
+        if (!unavailable) {
+            linkRef.current?.click();
+        }
+    }, [unavailable]);
 
     // Imperative open — handles all bookmark types without a rendered link element.
     // Used by overflow menu items where there's no DynamicLink in the DOM.
     const openBookmark = useCallback(() => {
         // Respect the disabled flag set by the caller (e.g. during drag).
-        if (disableLinks) {
+        if (disableLinks || unavailable) {
             return;
         }
 
@@ -89,7 +94,7 @@ export const useBookmarkLink = (
             }
             onNavigate?.();
         }
-    }, [bookmark, fileInfo, dispatch, history, onNavigate, disableLinks]);
+    }, [bookmark, fileInfo, dispatch, history, onNavigate, disableLinks, unavailable]);
 
     const handleOpenFile = useCallback((e: React.MouseEvent<HTMLElement>) => {
         e.preventDefault();
@@ -125,7 +130,7 @@ export const useBookmarkLink = (
     let onClick: ((e: React.MouseEvent<HTMLElement>) => void) | undefined;
     let isFile = false;
 
-    if (bookmarkHasLinkUrl(bookmark)) {
+    if (!unavailable && bookmarkHasLinkUrl(bookmark)) {
         href = disableLinks ? '#' : bookmark.link_url;
         onClick = onNavigate ? handleLinkClick : undefined;
     } else if (bookmark.type === 'file' && bookmark.file_id) {
@@ -140,7 +145,8 @@ export const useBookmarkLink = (
         linkRef,
         isFile,
         icon,
-        displayName: bookmark.display_name,
+        displayName: unavailable ? formatMessage({id: 'safety.bookmark.unavailable', defaultMessage: 'File unavailable'}) : bookmark.display_name,
+        unavailable,
         open,
         openBookmark,
     } as const;

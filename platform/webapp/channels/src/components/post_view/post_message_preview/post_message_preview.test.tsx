@@ -7,12 +7,13 @@ import type {ChannelType} from '@orlu/types/channels';
 import type {Post, PostEmbed} from '@orlu/types/posts';
 import type {UserProfile} from '@orlu/types/users';
 
+import {Client4} from '@orlu/redux/client';
 import {General} from '@orlu/redux/constants';
 
 import InteractiveMessages from 'components/post_view/interactive_messages';
 
 import mergeObjects from 'packages/redux/test/merge_objects';
-import {renderWithContext, screen} from 'tests/react_testing_utils';
+import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 import {TestHelper} from 'utils/test_helper';
 
 import PostMessagePreview from './post_message_preview';
@@ -121,6 +122,28 @@ describe('PostMessagePreview', () => {
 
     beforeEach(() => {
         MockedInteractiveMessages.mockClear();
+    });
+
+    test('requires explicit reveal for an inline typed preview of a blocked author', async () => {
+        const quoted = TestHelper.getPostMock({id: 'quoted', user_id: 'blocked-user', message: 'Quoted preview text', channel_id: 'channel_id'});
+        const state = mergeObjects(baseState, {
+            entities: {
+                preferences: {
+                    userBlocks: {
+                        scope: {userId: user.id, serverUrl: Client4.getUrl()},
+                        status: 'ready',
+                        userIds: [quoted.user_id],
+                    },
+                },
+            },
+        });
+        renderWithContext(
+            <ConnectedPostMessagePreview metadata={{...baseProps.metadata, post_id: quoted.id, post: quoted}}/>,
+            state,
+        );
+        expect(screen.queryByText(quoted.message)).not.toBeInTheDocument();
+        await userEvent.click(screen.getByRole('button', {name: 'Show message'}));
+        expect(screen.getByText(quoted.message)).toBeVisible();
     });
 
     test('should render correctly', () => {

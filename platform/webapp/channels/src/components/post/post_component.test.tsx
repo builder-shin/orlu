@@ -16,7 +16,10 @@ jest.mock('utils/channel_utils', () => ({
 import {PostPriority} from '@orlu/types/posts';
 import type {DeepPartial} from '@orlu/types/utilities';
 
+import {Client4} from '@orlu/redux/client';
 import {Posts} from '@orlu/redux/constants';
+
+import LatestPostReader from 'components/post_view/post_list_virtualized/latest_post_reader';
 
 import mergeObjects from 'packages/redux/test/merge_objects';
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
@@ -70,6 +73,51 @@ describe('PostComponent', () => {
         },
         isChannelAutotranslated: false,
     };
+
+    test('conceals a cached message in search, RHS, and screen reader announcements until the selected copy is revealed', async () => {
+        const post = TestHelper.getPostMock({id: 'blocked-post', message: 'Private preview text', type: '', user_id: 'blocked-user', channel_id: channel.id});
+        const state: DeepPartial<GlobalState> = {
+            entities: {
+                users: {currentUserId: baseProps.currentUserId},
+                channels: {channels: {[channel.id]: {...channel, type: 'O'}}},
+                posts: {posts: {[post.id]: post}},
+                preferences: {
+                    userBlocks: {
+                        scope: {userId: baseProps.currentUserId, serverUrl: Client4.getUrl()},
+                        status: 'ready',
+                        userIds: [post.user_id],
+                    },
+                },
+            },
+        };
+        const {container} = renderWithContext(
+            <>
+                <PostComponent
+                    {...baseProps}
+                    post={post}
+                    location={Locations.SEARCH}
+                    term='Private'
+                />
+                <PostComponent
+                    {...baseProps}
+                    post={post}
+                    location={Locations.RHS_ROOT}
+                />
+                <LatestPostReader
+                    postIds={[post.id]}
+                    autotranslated={false}
+                />
+            </>,
+            state,
+        );
+        expect(screen.queryByText(post.message)).not.toBeInTheDocument();
+        expect(container.querySelector('[aria-label*="Private preview text"]')).toBeNull();
+        expect(container.querySelector('[aria-live="polite"]')).not.toHaveTextContent(post.message);
+        await userEvent.click(screen.getAllByRole('button', {name: 'Show message'})[1]);
+        expect(screen.getByText(post.message)).toBeVisible();
+        expect(screen.getAllByRole('button', {name: 'Show message'})).toHaveLength(1);
+        expect(container.querySelector('[aria-live="polite"]')).not.toHaveTextContent(post.message);
+    });
 
     describe('reactions', () => {
         const baseState: DeepPartial<GlobalState> = {

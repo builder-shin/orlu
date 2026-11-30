@@ -12,6 +12,7 @@ import type {UserProfile} from '@orlu/types/users';
 import type {ActionResult} from '@orlu/redux/types/actions';
 
 import ConfirmModal from 'components/confirm_modal';
+import {safetySettingsLabel} from 'components/safety_reports/messages';
 import SettingsSidebar from 'components/settings_sidebar';
 import UserSettings from 'components/user_settings';
 import LoadingSpinner from 'components/widgets/loading/loading_spinner';
@@ -35,6 +36,7 @@ export type OwnProps = {
 export type Props = OwnProps & {
     intl: IntlShape;
     user?: UserProfile;
+    showSafetySettings?: boolean;
     onExited: () => void;
     focusOriginElement?: string;
     actions: {
@@ -249,6 +251,13 @@ class UserSettingsModal extends React.PureComponent<Props, State> {
         }
     };
 
+    getSafetySettingsTab = () => ({
+        name: 'safety',
+        uiName: this.props.intl.formatMessage(safetySettingsLabel),
+        icon: 'icon icon-shield-outline',
+        iconTitle: this.props.intl.formatMessage(safetySettingsLabel),
+    });
+
     getUserSettingsTabs = () => {
         const {formatMessage} = this.props.intl;
         return [
@@ -276,6 +285,7 @@ class UserSettingsModal extends React.PureComponent<Props, State> {
                 icon: 'icon icon-tune',
                 iconTitle: formatMessage({id: 'user.settings.advance.icon', defaultMessage: 'Advanced Settings Icon'}),
             },
+            ...(this.props.showSafetySettings ? [this.getSafetySettingsTab()] : []),
         ];
     };
 
@@ -294,6 +304,7 @@ class UserSettingsModal extends React.PureComponent<Props, State> {
                 icon: 'icon icon-lock-outline',
                 iconTitle: formatMessage({id: 'user.settings.security.icon', defaultMessage: 'Security Settings Icon'}),
             },
+            ...(this.props.showSafetySettings ? [this.getSafetySettingsTab()] : []),
         ];
     };
 

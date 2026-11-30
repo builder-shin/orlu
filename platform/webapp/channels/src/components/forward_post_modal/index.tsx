@@ -14,17 +14,17 @@ import {General, Permissions} from '@orlu/redux/constants';
 import {makeGetChannel} from '@orlu/redux/selectors/entities/channels';
 import {haveIChannelPermission} from '@orlu/redux/selectors/entities/roles';
 import {getCurrentTeam} from '@orlu/redux/selectors/entities/teams';
-import type {ActionResult} from '@orlu/redux/types/actions';
 
 import {openDirectChannelToUserId} from 'actions/channel_actions';
-import {joinChannelById, switchToChannel} from 'actions/views/channel';
+import {switchToChannel} from 'actions/views/channel';
 import {forwardPost} from 'actions/views/posts';
 import {getPermalinkURL} from 'selectors/urls';
 
+import useModalRequestGuard from 'components/common/hooks/use_modal_request_guard';
 import NotificationBox from 'components/notification_box';
 import PostMessagePreview from 'components/post_view/post_message_preview';
 
-import Constants from 'utils/constants';
+import Constants, {ModalIdentifiers} from 'utils/constants';
 import {getSiteURL} from 'utils/url';
 
 import type {GlobalState} from 'types/store';
@@ -49,6 +49,7 @@ const noop = () => {};
 const ForwardPostModal = ({onExited, post}: Props) => {
     const {formatMessage} = useIntl();
     const dispatch = useDispatch();
+    const captureRequest = useModalRequestGuard(ModalIdentifiers.FORWARD_POST_MODAL);
 
     const getChannel = useMemo(() => makeGetChannel(), []);
 
@@ -60,6 +61,8 @@ const ForwardPostModal = ({onExited, post}: Props) => {
 
     const isPrivateConversation = channel?.type !== Constants.OPEN_CHANNEL;
 
+    const [submitting, setSubmitting] = useState(false);
+    const [submissionError, setSubmissionError] = useState('');
     const [comment, setComment] = useState('');
     const [bodyHeight, setBodyHeight] = useState<number>(0);
     const [hasError, setHasError] = useState<boolean>(false);
@@ -181,56 +184,56 @@ const ForwardPostModal = ({onExited, post}: Props) => {
         setTimeout(() => setHasError(false), Constants.ANIMATION_TIMEOUT);
     };
 
-    const handleSubmit = () => {
-        if (postError) {
-            return Promise.resolve();
+    const handleSubmit = async () => {
+        if (submitting || !canForwardPost || !channel) {
+            return;
         }
 
-        if (!channel) {
-            return Promise.resolve();
+        const target = isPrivateConversation ? makeSelectedChannelOption(channel) : selectedChannel;
+        if (!target) {
+            return;
         }
 
-        const channelToForward = isPrivateConversation ? makeSelectedChannelOption(channel) : selectedChannel;
-
-        if (!channelToForward) {
-            return Promise.resolve();
-        }
-
-        const {type, userId} = channelToForward.details;
-
-        return Promise.resolve().then(() => {
-            if (type === Constants.DM_CHANNEL && userId) {
-                return dispatch(openDirectChannelToUserId(userId));
-            }
-            return {data: false} as ActionResult;
-        }).then(({data}) => {
-            if (data) {
-                channelToForward.details.id = data.id;
+        const isCurrentRequest = captureRequest();
+        setSubmitting(true);
+        setSubmissionError('');
+        try {
+            let destination = target.details;
+            if (destination.type === Constants.DM_CHANNEL && destination.userId) {
+                const result = await dispatch(openDirectChannelToUserId(destination.userId));
+                if (!isCurrentRequest()) {
+                    return;
+                }
+                if (!result.data) {
+                    throw result.error;
+                }
+                destination = result.data;
             }
 
-            return dispatch(forwardPost(
-                post,
-                channelToForward.details,
-                comment,
-            ));
-        }).then(() => {
-            if (type === Constants.MENTION_MORE_CHANNELS && type === Constants.OPEN_CHANNEL) {
-                return dispatch(joinChannelById(channelToForward.details.id));
+            const result = await dispatch(forwardPost(post, destination, comment));
+            if (!isCurrentRequest()) {
+                return;
             }
-            return {data: false};
-        }).then(() => {
-            // only switch channels when we are not in a private conversation
+            if (!result.data?.created) {
+                throw result.error;
+            }
             if (!isPrivateConversation) {
-                return dispatch(switchToChannel(channelToForward.details));
+                await dispatch(switchToChannel(destination));
             }
-            return {data: false};
-        }).then(() => {
-            onHide();
-        }).catch((result) => {
-            if (result?.error) {
-                handlePostError(result.error);
+            if (isCurrentRequest()) {
+                onHide();
             }
-        });
+        } catch (error) {
+            if (!isCurrentRequest()) {
+                return;
+            }
+            const message = error && typeof error === 'object' && 'message' in error && typeof error.message === 'string' ? error.message : '';
+            setSubmissionError(message || formatMessage({id: 'forward_post_modal.submit_error', defaultMessage: 'Could not forward the message. Try again.'}));
+        } finally {
+            if (isCurrentRequest()) {
+                setSubmitting(false);
+            }
+        }
     };
 
     const postPreviewFooterMessage = formatMessage({
@@ -260,7 +263,7 @@ const ForwardPostModal = ({onExited, post}: Props) => {
                 id: 'forward_post_modal.button.cancel',
                 defaultMessage: 'Cancel',
             })}
-            isConfirmDisabled={!canForwardPost}
+            isConfirmDisabled={!canForwardPost || submitting}
             handleConfirm={handleSubmit}
             handleCancel={onHide}
             onExited={onHide}
@@ -303,6 +306,14 @@ const ForwardPostModal = ({onExited, post}: Props) => {
                             previewFooterMessage={postPreviewFooterMessage}
                         />
                     </div>
+                    {submissionError && (
+                        <p
+                            role='alert'
+                            className='post-error'
+                        >
+                            {submissionError}
+                        </p>
+                    )}
                     {postError && (
                         <label
                             className={classNames('post-error', {

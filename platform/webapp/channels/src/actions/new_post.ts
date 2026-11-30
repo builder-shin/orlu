@@ -17,6 +17,7 @@ import {getCurrentChannelId, isManuallyUnread} from '@orlu/redux/selectors/entit
 import * as PostSelectors from '@orlu/redux/selectors/entities/posts';
 import {isCollapsedThreadsEnabled} from '@orlu/redux/selectors/entities/preferences';
 import {getThread} from '@orlu/redux/selectors/entities/threads';
+import {isUserBlocked} from '@orlu/redux/selectors/entities/user_blocks';
 import {getCurrentUserId} from '@orlu/redux/selectors/entities/users';
 import {
     isFromWebhook,
@@ -138,7 +139,10 @@ export function setChannelReadAndViewed(dispatch: DispatchFunc, getState: GetSta
         return [];
     }
 
-    return actionsToMarkChannelAsUnread(getState, websocketMessageProps.team_id || '', post.channel_id, websocketMessageProps.mentions || '', fetchedChannelMember, post.root_id === '', post?.metadata?.priority?.priority);
+    const blocked = isUserBlocked(getState(), post.user_id);
+    const mentions = blocked ? '' : (websocketMessageProps.mentions || '');
+    const priority = blocked ? undefined : post.metadata?.priority?.priority;
+    return actionsToMarkChannelAsUnread(getState, websocketMessageProps.team_id || '', post.channel_id, mentions, fetchedChannelMember, post.root_id === '', priority);
 }
 
 export function setThreadRead(post: Post): ActionFunc<boolean> {

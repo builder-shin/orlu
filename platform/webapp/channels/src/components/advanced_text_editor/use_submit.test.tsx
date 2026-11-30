@@ -5,9 +5,10 @@ import type {DeepPartial} from '@orlu/types/utilities';
 
 import {Permissions} from '@orlu/redux/constants';
 
+import {onSubmit} from 'actions/views/create_comment';
 import {openModal} from 'actions/views/modals';
 
-import {renderHookWithContext} from 'tests/react_testing_utils';
+import {act, renderHookWithContext} from 'tests/react_testing_utils';
 import {ModalIdentifiers} from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
@@ -85,6 +86,68 @@ describe('useSubmit', () => {
             },
         };
     }
+
+    it('does not clear composer changes entered while an earlier publication is pending', async () => {
+        let complete!: (result: {data: {created: boolean}}) => void;
+        const publishing = new Promise<{data: {created: boolean}}>((resolve) => {
+            complete = resolve;
+        });
+        jest.mocked(onSubmit).mockReturnValueOnce(() => publishing);
+        const clearDraft = jest.fn();
+        let visibleDraft = {...mockDraft, rootId: ''};
+        const {result, rerender} = renderHookWithContext(() => useSubmit(
+            visibleDraft,
+            null,
+            visibleDraft.channelId,
+            visibleDraft.rootId,
+            null,
+            mockLastBlurAt,
+            mockFocusTextbox,
+            mockSetServerError,
+            mockSetShowPreview,
+            clearDraft,
+            mockPrioritySubmitCheck,
+        ), getBaseState());
+
+        let submitted: ReturnType<(typeof result.current)[0]>;
+        act(() => {
+            submitted = result.current[0]();
+        });
+        visibleDraft = {...visibleDraft, message: 'Next draft'};
+        rerender();
+        await act(async () => {
+            complete({data: {created: true}});
+            expect(await submitted).toEqual({sent: true, current: false});
+        });
+        expect(clearDraft).not.toHaveBeenCalled();
+    });
+
+    it('waits for priority confirmation and returns the actual scheduling failure', async () => {
+        const reason = {server_error_id: 'app.safety_filter.blocked', message: 'Scheduling rejected'};
+        let confirm = () => {};
+        let exit = () => {};
+        const askPriority = (onConfirm: () => void, onExited?: () => void) => {
+            confirm = onConfirm;
+            exit = onExited ?? (() => {});
+            return true;
+        };
+        jest.mocked(onSubmit).mockReturnValueOnce(() => Promise.resolve({error: reason}));
+        const draft = {...mockDraft, rootId: ''};
+        const {result} = renderHookWithContext(() => useSubmit(
+            draft, null, draft.channelId, draft.rootId, null, mockLastBlurAt, mockFocusTextbox,
+            mockSetServerError, mockSetShowPreview, mockHandleDraftChange, askPriority,
+        ), getBaseState());
+        let outcome: ReturnType<(typeof result.current)[0]>;
+        act(() => {
+            outcome = result.current[0](undefined, {scheduled_at: 12345, repeat_type: 'weekly', repeat_timezone: 'UTC'});
+        });
+
+        await act(async () => {
+            confirm();
+            exit();
+            expect(await outcome).toEqual({error: reason.message});
+        });
+    });
 
     it('should check priority on non-edit mode', async () => {
         const {result} = renderHookWithContext(() => useSubmit(

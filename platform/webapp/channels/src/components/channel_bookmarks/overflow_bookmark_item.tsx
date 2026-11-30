@@ -76,7 +76,7 @@ function OverflowBookmarkItem({
     }, [keyboardReorderProps, liElement]);
 
     const linksDisabled = isDragging || isDragSelf;
-    const {openBookmark, icon} = useBookmarkLink(bookmark, linksDisabled, handleNavigate);
+    const {openBookmark, icon, displayName, unavailable} = useBookmarkLink(bookmark, linksDisabled, handleNavigate);
 
     // ArrowLeft from the open dot menu closes it and returns focus to the item
     const handleDotMenuKeyDown = useCallback((_event: React.KeyboardEvent<HTMLDivElement>, closeMenu?: () => void) => {
@@ -100,18 +100,18 @@ function OverflowBookmarkItem({
             className={itemClassName}
             data-bookmark-id={id}
             data-testid={`overflow-bookmark-item-${id}`}
-            onClick={isKeyboardReordering ? undefined : openBookmark}
+            onClick={isKeyboardReordering || unavailable ? undefined : openBookmark}
             disableCloseOnSelect={isKeyboardReordering}
             onKeyDown={handleItemKeyDown}
             leadingElement={icon}
             labels={(
                 <WithTooltip
                     id={`overflow-bookmark-tooltip-${id}`}
-                    title={bookmark.display_name}
+                    title={displayName}
                     disabled={!isLabelOverflowing || isDragging}
                 >
                     <span ref={labelRef}>
-                        {bookmark.display_name}
+                        {displayName}
                     </span>
                 </WithTooltip>
             )}

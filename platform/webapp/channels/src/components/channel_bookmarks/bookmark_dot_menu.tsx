@@ -52,6 +52,7 @@ const BookmarkItemDotMenu = ({
 }: Props) => {
     const {formatMessage} = useIntl();
     const dispatch = useDispatch();
+    const unavailable = bookmark.type === 'file' && !bookmark.file_id;
     const fileInfo = useSelector((state: GlobalState) => (bookmark?.file_id && getFile(state, bookmark.file_id)) || undefined);
 
     const siteURL = getSiteURL();
@@ -141,14 +142,16 @@ const BookmarkItemDotMenu = ({
                 onKeyDown: onMenuKeyDown,
             }}
         >
-            <Menu.Item
-                key='channelBookmarksOpen'
-                id='channelBookmarksOpen'
-                onClick={open}
-                leadingElement={openIcon}
-                labels={<span>{openLabel}</span>}
-                aria-label={openLabel}
-            />
+            {!unavailable && (
+                <Menu.Item
+                    key='channelBookmarksOpen'
+                    id='channelBookmarksOpen'
+                    onClick={open}
+                    leadingElement={openIcon}
+                    labels={<span>{openLabel}</span>}
+                    aria-label={openLabel}
+                />
+            )}
             {canEdit && (
                 <Menu.Item
                     key='channelBookmarksEdit'
@@ -159,7 +162,7 @@ const BookmarkItemDotMenu = ({
                     aria-label={editLabel}
                 />
             )}
-            {bookmarkHasLinkUrl(bookmark) && (
+            {!unavailable && bookmarkHasLinkUrl(bookmark) && (
                 <Menu.Item
                     key='channelBookmarksLinkCopy'
                     id='channelBookmarksLinkCopy'
@@ -169,7 +172,7 @@ const BookmarkItemDotMenu = ({
                     aria-label={copyLinkLabel}
                 />
             )}
-            {bookmark.type === 'file' && canGetPublicLink && (
+            {!unavailable && bookmark.type === 'file' && canGetPublicLink && (
                 <Menu.Item
                     key='channelBookmarksFileCopy'
                     id='channelBookmarksFileCopy'

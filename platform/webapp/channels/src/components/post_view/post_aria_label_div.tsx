@@ -9,6 +9,7 @@ import {usePostAriaLabel} from 'utils/post_utils';
 
 export type Props = React.HTMLProps<HTMLDivElement> & {
     post: Post;
+    concealed?: boolean;
     autotranslated: boolean;
 };
 
@@ -16,16 +17,17 @@ const PostAriaLabelDiv = React.forwardRef((props: Props, ref: React.Ref<HTMLDivE
     const {
         children,
         post,
+        concealed,
         autotranslated,
         ...otherProps
     } = props;
 
-    const ariaLabel = usePostAriaLabel(post, autotranslated);
+    const ariaLabel = usePostAriaLabel(concealed ? undefined : post, autotranslated);
 
     return (
         <div
             ref={ref}
-            aria-label={ariaLabel}
+            aria-label={concealed ? undefined : ariaLabel}
             {...otherProps}
         >
             {children}

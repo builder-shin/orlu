@@ -6,6 +6,8 @@ import React from 'react';
 import type {PreferencesType} from '@orlu/types/preferences';
 import type {UserProfile} from '@orlu/types/users';
 
+import SafetySettings from 'components/blocked_users/blocked_users';
+
 import AdvancedTab from './advanced';
 import DisplayTab from './display';
 import GeneralTab from './general';
@@ -27,6 +29,9 @@ export type Props = {
 };
 
 export default function UserSettings(props: Props) {
+    if (props.activeTab === 'safety' && !props.adminMode) {
+        return <SafetySettings collapseModal={props.collapseModal}/>;
+    }
     if (props.activeTab === 'profile') {
         return (
             <div>

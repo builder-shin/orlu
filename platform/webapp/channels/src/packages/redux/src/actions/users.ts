@@ -19,6 +19,7 @@ import {getServerLimits} from '@orlu/redux/actions/limits';
 import {getMyPreferences} from '@orlu/redux/actions/preferences';
 import {loadRolesIfNeeded} from '@orlu/redux/actions/roles';
 import {getMyTeams, getMyTeamMembers, getMyTeamUnreads} from '@orlu/redux/actions/teams';
+import {refreshUserBlocks} from '@orlu/redux/actions/user_blocks';
 import {Client4} from '@orlu/redux/client';
 import {General} from '@orlu/redux/constants';
 import {getIsUserStatusesConfigEnabled} from '@orlu/redux/selectors/entities/common';
@@ -83,6 +84,7 @@ export function loadMe(): ActionFuncAsync<boolean> {
                 dispatch(getMyTeamMembers()),
             ]);
 
+            dispatch(refreshUserBlocks());
             const isCollapsedThreads = isCollapsedThreadsEnabled(getState());
             await dispatch(getMyTeamUnreads(isCollapsedThreads));
 

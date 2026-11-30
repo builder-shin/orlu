@@ -1,0 +1,37 @@
+.SafetyReports article {
+    border-block-end: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+    padding-block: var(--spacing-m);
+}
+
+.SafetyReports__navigation {
+    display: flex;
+    gap: var(--spacing-s);
+    margin-block-start: var(--spacing-m);
+}
+
+.SafetyReport__facts {
+    display: grid;
+    gap: var(--spacing-xs) var(--spacing-m);
+    grid-template-columns: max-content minmax(0, 1fr);
+    margin-block: var(--spacing-m);
+}
+
+.SafetyReport__facts dd,
+.SafetyReport__text {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.SafetyReports__blocked-user {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-s);
+    padding-block: var(--spacing-xs);
+}
+
+.BlockedPost {
+    display: flex;
+    align-items: center;
+    color: rgba(var(--center-channel-color-rgb), 0.72);
+    gap: var(--spacing-xs);
+}

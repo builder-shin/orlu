@@ -6,6 +6,7 @@ import type {ContentFlaggingEvent, NotificationTarget} from './content_flagging'
 export type LockProfileFieldsSetting = 'none' | 'name_and_username' | 'all';
 
 export type ClientConfig = {
+    EnableBasicSafety?: string;
     AboutLink: string;
     AllowBannerDismissal: string;
     AllowCustomThemes: string;

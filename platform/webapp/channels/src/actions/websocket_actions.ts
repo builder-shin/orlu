@@ -99,6 +99,7 @@ import {
     updateThreadRead,
     decrementThreadCounts,
 } from '@orlu/redux/actions/threads';
+import {refreshUserBlocks} from '@orlu/redux/actions/user_blocks';
 import {
     checkForModifiedUsers,
     getCustomProfileAttributeValues,
@@ -108,6 +109,7 @@ import {removeNotVisibleUsers} from '@orlu/redux/actions/websocket';
 import {Client4} from '@orlu/redux/client';
 import {General, Permissions} from '@orlu/redux/constants';
 import {ACCESS_CONTROL_PROPERTY_GROUP} from '@orlu/redux/constants/properties';
+import {USER_BLOCK_CATEGORY} from '@orlu/redux/reducers/entities/preferences';
 import {
     getChannel,
     getChannelMembersInChannels,
@@ -274,6 +276,7 @@ export function reconnect() {
     });
 
     const state = getState();
+    dispatch(refreshUserBlocks());
     const currentTeamId = getCurrentTeamId(state);
     if (currentTeamId) {
         const currentUserId = getCurrentUserId(state);
@@ -370,6 +373,7 @@ function syncThreads(teamId: string, userId: string) {
 }
 
 function handleFirstConnect() {
+    dispatch(refreshUserBlocks());
     dispatch(batchActions([
         {
             type: GeneralTypes.WEBSOCKET_SUCCESS,
@@ -1754,6 +1758,9 @@ function handleChannelUnarchivedEvent(msg: WebSocketMessages.ChannelRestored) {
 
 function handlePreferenceChangedEvent(msg: WebSocketMessages.PreferenceChanged) {
     const preference = JSON.parse(msg.data.preference) as PreferenceType;
+    if (preference.category === USER_BLOCK_CATEGORY) {
+        return;
+    }
     dispatch({type: PreferenceTypes.RECEIVED_PREFERENCES, data: [preference]});
 
     if (addedNewDmUser(preference)) {
@@ -1766,7 +1773,10 @@ function handlePreferenceChangedEvent(msg: WebSocketMessages.PreferenceChanged) 
 }
 
 function handlePreferencesChangedEvent(msg: WebSocketMessages.PreferencesChanged) {
-    const preferences = JSON.parse(msg.data.preferences) as PreferenceType[];
+    if (msg.data.user_blocks_changed === true) {
+        dispatch(refreshUserBlocks(true));
+    }
+    const preferences = (JSON.parse(msg.data.preferences) as PreferenceType[]).filter((preference) => preference.category !== USER_BLOCK_CATEGORY);
     dispatch({type: PreferenceTypes.RECEIVED_PREFERENCES, data: preferences});
 
     if (preferences.findIndex(addedNewDmUser) !== -1) {
@@ -1779,7 +1789,10 @@ function handlePreferencesChangedEvent(msg: WebSocketMessages.PreferencesChanged
 }
 
 function handlePreferencesDeletedEvent(msg: WebSocketMessages.PreferencesChanged) {
-    const preferences = JSON.parse(msg.data.preferences) as PreferenceType[];
+    if (msg.data.user_blocks_changed === true) {
+        dispatch(refreshUserBlocks(true));
+    }
+    const preferences = (JSON.parse(msg.data.preferences) as PreferenceType[]).filter((preference) => preference.category !== USER_BLOCK_CATEGORY);
     dispatch({type: PreferenceTypes.DELETED_PREFERENCES, data: preferences});
 }
 

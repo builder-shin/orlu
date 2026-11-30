@@ -20783,6 +20783,10 @@
     "defaultMessage": "Message preview",
     "description": "Label above the preview of the message being forwarded in the Forward Message modal."
   },
+  "forward_post_modal.submit_error": {
+    "defaultMessage": "Could not forward the message. Try again.",
+    "description": ""
+  },
   "forward_post_modal.title": {
     "defaultMessage": "Forward message",
     "description": "Title of the modal for forwarding a message to another channel."
@@ -25827,6 +25831,302 @@
     "defaultMessage": "New Replies",
     "description": "Toast button in the thread view (right-hand sidebar) shown when new replies arrive below the current scroll position; compact space."
   },
+  "safety.block": {
+    "defaultMessage": "Block user",
+    "description": ""
+  },
+  "safety.block.checking": {
+    "defaultMessage": "Checking blocked users…",
+    "description": ""
+  },
+  "safety.block.effects": {
+    "defaultMessage": "New direct messages between you will be prevented. You will not receive notifications for their new messages, and their messages in shared conversations will be hidden until you choose to show them. Existing direct messages remain readable.",
+    "description": ""
+  },
+  "safety.block.empty": {
+    "defaultMessage": "You have no blocked users.",
+    "description": ""
+  },
+  "safety.block.error": {
+    "defaultMessage": "Could not block this user. Try again.",
+    "description": ""
+  },
+  "safety.block.hidden": {
+    "defaultMessage": "Message from a blocked user",
+    "description": ""
+  },
+  "safety.block.list": {
+    "defaultMessage": "Blocked users",
+    "description": ""
+  },
+  "safety.block.manage": {
+    "defaultMessage": "Manage blocked users in Safety and reports in your profile settings.",
+    "description": ""
+  },
+  "safety.block.show": {
+    "defaultMessage": "Show message",
+    "description": ""
+  },
+  "safety.block.sync_error": {
+    "defaultMessage": "Your change was saved. The blocked users list could not be refreshed. Try refreshing again.",
+    "description": ""
+  },
+  "safety.bookmark.unavailable": {
+    "defaultMessage": "File unavailable",
+    "description": ""
+  },
+  "safety.done": {
+    "defaultMessage": "Done",
+    "description": ""
+  },
+  "safety.load_error": {
+    "defaultMessage": "Unable to load this information. Try again.",
+    "description": ""
+  },
+  "safety.loading": {
+    "defaultMessage": "Loading…",
+    "description": ""
+  },
+  "safety.outcome.account_suspended": {
+    "defaultMessage": "Account suspended",
+    "description": ""
+  },
+  "safety.outcome.content_hidden": {
+    "defaultMessage": "Message hidden",
+    "description": ""
+  },
+  "safety.outcome.no_action": {
+    "defaultMessage": "Closed without action",
+    "description": ""
+  },
+  "safety.outcome.none": {
+    "defaultMessage": "Awaiting a decision",
+    "description": ""
+  },
+  "safety.reason.harassment": {
+    "defaultMessage": "Harassment",
+    "description": ""
+  },
+  "safety.reason.hate": {
+    "defaultMessage": "Hate",
+    "description": ""
+  },
+  "safety.reason.illegal": {
+    "defaultMessage": "Illegal content",
+    "description": ""
+  },
+  "safety.reason.other": {
+    "defaultMessage": "Other",
+    "description": ""
+  },
+  "safety.reason.rights": {
+    "defaultMessage": "Rights infringement",
+    "description": ""
+  },
+  "safety.reason.sexual_exploitation": {
+    "defaultMessage": "Sexual exploitation",
+    "description": ""
+  },
+  "safety.report": {
+    "defaultMessage": "Report message",
+    "description": ""
+  },
+  "safety.report.awaiting_response": {
+    "defaultMessage": "Awaiting staff response",
+    "description": ""
+  },
+  "safety.report.choose_reason": {
+    "defaultMessage": "Select a reason",
+    "description": ""
+  },
+  "safety.report.closed": {
+    "defaultMessage": "Closed at",
+    "description": ""
+  },
+  "safety.report.comment": {
+    "defaultMessage": "Additional details (optional)",
+    "description": ""
+  },
+  "safety.report.comment_length": {
+    "defaultMessage": "Use 2,000 characters or fewer.",
+    "description": ""
+  },
+  "safety.report.created": {
+    "defaultMessage": "Received at",
+    "description": ""
+  },
+  "safety.report.first_response": {
+    "defaultMessage": "First staff response",
+    "description": ""
+  },
+  "safety.report.id": {
+    "defaultMessage": "Report ID",
+    "description": ""
+  },
+  "safety.report.outcome": {
+    "defaultMessage": "Outcome",
+    "description": ""
+  },
+  "safety.report.public_result": {
+    "defaultMessage": "Response to reporter",
+    "description": ""
+  },
+  "safety.report.rate_limit": {
+    "defaultMessage": "Report limit reached. Try again later.",
+    "description": ""
+  },
+  "safety.report.reason": {
+    "defaultMessage": "Reason",
+    "description": ""
+  },
+  "safety.report.response_goal": {
+    "defaultMessage": "The operator aims to respond within 3 business days.",
+    "description": ""
+  },
+  "safety.report.scope": {
+    "defaultMessage": "The operator can review the reported message and its attachments.",
+    "description": ""
+  },
+  "safety.report.status": {
+    "defaultMessage": "Status",
+    "description": ""
+  },
+  "safety.report.submit": {
+    "defaultMessage": "Submit report",
+    "description": ""
+  },
+  "safety.report.submit_error": {
+    "defaultMessage": "Your report could not be submitted. Try again.",
+    "description": ""
+  },
+  "safety.reports.admin_title": {
+    "defaultMessage": "Safety reports",
+    "description": ""
+  },
+  "safety.reports.empty": {
+    "defaultMessage": "No reports found.",
+    "description": ""
+  },
+  "safety.reports.next": {
+    "defaultMessage": "Next page",
+    "description": ""
+  },
+  "safety.reports.operator": {
+    "defaultMessage": "Operator: Shin Junwon (sjw@beginbuddy.com). First response within 3 business days. Closed reports are retained for 30 days.",
+    "description": ""
+  },
+  "safety.reports.own_title": {
+    "defaultMessage": "My reports",
+    "description": ""
+  },
+  "safety.reports.previous": {
+    "defaultMessage": "Previous page",
+    "description": ""
+  },
+  "safety.retry": {
+    "defaultMessage": "Try again",
+    "description": ""
+  },
+  "safety.review.action": {
+    "defaultMessage": "Review action",
+    "description": ""
+  },
+  "safety.review.apply": {
+    "defaultMessage": "Apply action",
+    "description": ""
+  },
+  "safety.review.choose_action": {
+    "defaultMessage": "Select an action",
+    "description": ""
+  },
+  "safety.review.close": {
+    "defaultMessage": "Close without action",
+    "description": ""
+  },
+  "safety.review.current_version": {
+    "defaultMessage": "Current version",
+    "description": ""
+  },
+  "safety.review.download": {
+    "defaultMessage": "Download {name}",
+    "description": ""
+  },
+  "safety.review.download_error": {
+    "defaultMessage": "The reported attachment could not be downloaded.",
+    "description": ""
+  },
+  "safety.review.error": {
+    "defaultMessage": "The action could not be completed. Check the latest report status or try again.",
+    "description": ""
+  },
+  "safety.review.hide": {
+    "defaultMessage": "Hide reported message",
+    "description": ""
+  },
+  "safety.review.reported_version": {
+    "defaultMessage": "Version at reporting",
+    "description": ""
+  },
+  "safety.review.result": {
+    "defaultMessage": "Response visible to the reporter (optional)",
+    "description": ""
+  },
+  "safety.review.result_length": {
+    "defaultMessage": "Use 500 characters or fewer.",
+    "description": ""
+  },
+  "safety.review.review": {
+    "defaultMessage": "Mark under review",
+    "description": ""
+  },
+  "safety.review.source": {
+    "defaultMessage": "Reported message",
+    "description": ""
+  },
+  "safety.review.source_current": {
+    "defaultMessage": "Current version matches the report",
+    "description": ""
+  },
+  "safety.review.source_deleted": {
+    "defaultMessage": "The reported message has been deleted or is no longer available",
+    "description": ""
+  },
+  "safety.review.source_edited": {
+    "defaultMessage": "Edited since the report",
+    "description": ""
+  },
+  "safety.review.suspend": {
+    "defaultMessage": "Suspend reported account",
+    "description": ""
+  },
+  "safety.settings": {
+    "defaultMessage": "Safety and reports",
+    "description": ""
+  },
+  "safety.settings.back": {
+    "defaultMessage": "Back",
+    "description": ""
+  },
+  "safety.status.closed": {
+    "defaultMessage": "Closed",
+    "description": ""
+  },
+  "safety.status.pending": {
+    "defaultMessage": "Received",
+    "description": ""
+  },
+  "safety.status.reviewing": {
+    "defaultMessage": "Under review",
+    "description": ""
+  },
+  "safety.unblock": {
+    "defaultMessage": "Unblock user",
+    "description": ""
+  },
+  "safety.unblock.error": {
+    "defaultMessage": "Could not unblock this user. Try again.",
+    "description": ""
+  },
   "save": {
     "defaultMessage": "Save",
     "description": "Confirm button label in System Console user-attribute modals (edit attribute and ranked attribute dialogs)."
@@ -25974,6 +26274,14 @@
   "scheduled_post.error_code.no_channel_permission": {
     "defaultMessage": "Missing Permission",
     "description": "Compact error badge on a scheduled post row when the user lacks permission to post in the destination channel."
+  },
+  "scheduled_post.error_code.restricted_dm": {
+    "defaultMessage": "This direct message could not be sent. Check access to the conversation before trying again.",
+    "description": ""
+  },
+  "scheduled_post.error_code.safety_blocked": {
+    "defaultMessage": "Message was not sent. Edit it or contact sjw@beginbuddy.com.",
+    "description": ""
   },
   "scheduled_post.error_code.thread_deleted": {
     "defaultMessage": "Thread Deleted",

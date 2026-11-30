@@ -377,6 +377,7 @@ export type PreferenceChanged = BaseWebSocketMessage<WebSocketEvents.PreferenceC
 export type PreferencesChanged =
     BaseWebSocketMessage<WebSocketEvents.PreferencesChanged | WebSocketEvents.PreferencesDeleted, {
         preferences: JsonEncodedValue<PreferenceType[]>;
+        user_blocks_changed?: boolean;
     }>;
 
 // Channel sidebar messages

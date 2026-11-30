@@ -43,6 +43,14 @@ const errorCodeToErrorMessage = defineMessages<ScheduledPostErrorCode>({
         id: 'scheduled_post.error_code.unable_to_send',
         defaultMessage: 'Unable to Send',
     },
+    safety_blocked: {
+        id: 'scheduled_post.error_code.safety_blocked',
+        defaultMessage: 'Message was not sent. Edit it or contact sjw@beginbuddy.com.',
+    },
+    restricted_dm: {
+        id: 'scheduled_post.error_code.restricted_dm',
+        defaultMessage: 'This direct message could not be sent. Check access to the conversation before trying again.',
+    },
     invalid_post: {
         id: 'scheduled_post.error_code.invalid_post',
         defaultMessage: 'Invalid Post',

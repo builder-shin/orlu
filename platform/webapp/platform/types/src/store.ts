@@ -51,6 +51,7 @@ export type GlobalState = {
             accounts: Record<string, Bot>;
         };
         preferences: {
+            userBlocks?: import('./safety').UserBlockState;
             myPreferences: {
                 [x: string]: PreferenceType;
             };
