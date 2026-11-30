@@ -475,3 +475,5 @@ channels/db/migrations/postgres/000245_rename_orlu_theme_types.down.sql
 channels/db/migrations/postgres/000245_rename_orlu_theme_types.up.sql
 channels/db/migrations/postgres/000246_rename_orlu_post_props.down.sql
 channels/db/migrations/postgres/000246_rename_orlu_post_props.up.sql
+channels/db/migrations/postgres/000247_create_account_file_writes.down.sql
+channels/db/migrations/postgres/000247_create_account_file_writes.up.sql

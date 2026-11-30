@@ -829,7 +829,7 @@ func (a *App) UploadFileX(rctx request.CTX, channelID, name string, input io.Rea
 		}
 	}
 
-	written, aerr := t.writeFile(io.MultiReader(t.buf, t.limitedInput), t.fileinfo.Path)
+	written, aerr := a.writeUploadOriginal(rctx, t, io.MultiReader(t.buf, t.limitedInput))
 	if aerr != nil {
 		return nil, aerr
 	}

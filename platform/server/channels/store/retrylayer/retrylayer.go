@@ -20,6 +20,7 @@ import (
 type RetryLayer struct {
 	store.Store
 	AccessControlPolicyStore        store.AccessControlPolicyStore
+	AccountFileWriteStore           store.AccountFileWriteStore
 	AttributesStore                 store.AttributesStore
 	AuditStore                      store.AuditStore
 	AutoTranslationStore            store.AutoTranslationStore
@@ -82,6 +83,10 @@ type RetryLayer struct {
 
 func (s *RetryLayer) AccessControlPolicy() store.AccessControlPolicyStore {
 	return s.AccessControlPolicyStore
+}
+
+func (s *RetryLayer) AccountFileWrite() store.AccountFileWriteStore {
+	return s.AccountFileWriteStore
 }
 
 func (s *RetryLayer) Attributes() store.AttributesStore {
@@ -318,6 +323,11 @@ func (s *RetryLayer) Webhook() store.WebhookStore {
 
 type RetryLayerAccessControlPolicyStore struct {
 	store.AccessControlPolicyStore
+	Root *RetryLayer
+}
+
+type RetryLayerAccountFileWriteStore struct {
+	store.AccountFileWriteStore
 	Root *RetryLayer
 }
 
@@ -817,6 +827,216 @@ func (s *RetryLayerAccessControlPolicyStore) SetMembershipAutoAdd(rctx request.C
 		if tries >= 3 {
 			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
 			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountFileWriteStore) Bind(rctx request.CTX, op *model.AccountFileWrite, uploadID string) error {
+
+	tries := 0
+	for {
+		err := s.AccountFileWriteStore.Bind(rctx, op, uploadID)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountFileWriteStore) ClaimCleanup(rctx request.CTX, op *model.AccountFileWrite) error {
+
+	tries := 0
+	for {
+		err := s.AccountFileWriteStore.ClaimCleanup(rctx, op)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountFileWriteStore) CommitFileInfo(rctx request.CTX, op *model.AccountFileWrite, info *model.FileInfo) error {
+
+	tries := 0
+	for {
+		err := s.AccountFileWriteStore.CommitFileInfo(rctx, op, info)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountFileWriteStore) FinishCleanup(rctx request.CTX, op *model.AccountFileWrite) error {
+
+	tries := 0
+	for {
+		err := s.AccountFileWriteStore.FinishCleanup(rctx, op)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountFileWriteStore) Get(rctx request.CTX, id string) (*model.AccountFileWrite, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountFileWriteStore.Get(rctx, id)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountFileWriteStore) List(rctx request.CTX, ownerID string, afterID string, limit int) ([]*model.AccountFileWrite, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountFileWriteStore.List(rctx, ownerID, afterID, limit)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountFileWriteStore) MarkStored(rctx request.CTX, op *model.AccountFileWrite) error {
+
+	tries := 0
+	for {
+		err := s.AccountFileWriteStore.MarkStored(rctx, op)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountFileWriteStore) Renew(rctx request.CTX, op *model.AccountFileWrite) error {
+
+	tries := 0
+	for {
+		err := s.AccountFileWriteStore.Renew(rctx, op)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountFileWriteStore) Reserve(rctx request.CTX, ownerID string, fileID string, storageID string) (*model.AccountFileWrite, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountFileWriteStore.Reserve(rctx, ownerID, fileID, storageID)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, parts []model.AccountFilePart) error {
+
+	tries := 0
+	for {
+		err := s.AccountFileWriteStore.Seal(rctx, op, parts)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
 		}
 		timepkg.Sleep(100 * timepkg.Millisecond)
 	}
@@ -19593,6 +19813,7 @@ func New(childStore store.Store) *RetryLayer {
 	}
 
 	newStore.AccessControlPolicyStore = &RetryLayerAccessControlPolicyStore{AccessControlPolicyStore: childStore.AccessControlPolicy(), Root: &newStore}
+	newStore.AccountFileWriteStore = &RetryLayerAccountFileWriteStore{AccountFileWriteStore: childStore.AccountFileWrite(), Root: &newStore}
 	newStore.AttributesStore = &RetryLayerAttributesStore{AttributesStore: childStore.Attributes(), Root: &newStore}
 	newStore.AuditStore = &RetryLayerAuditStore{AuditStore: childStore.Audit(), Root: &newStore}
 	newStore.AutoTranslationStore = &RetryLayerAutoTranslationStore{AutoTranslationStore: childStore.AutoTranslation(), Root: &newStore}

@@ -81,7 +81,8 @@ type Channels struct {
 	postReminderTask  leaderTask
 	scheduledPostTask leaderTask
 
-	healthCheckTask leaderTask
+	healthCheckTask      leaderTask
+	accountFileWriteTask leaderTask
 
 	interruptQuitChan chan struct{}
 }
@@ -250,6 +251,7 @@ func (ch *Channels) Stop() error {
 	ch.postReminderTask.stop()
 	ch.scheduledPostTask.stop()
 	ch.healthCheckTask.stop()
+	ch.accountFileWriteTask.stop()
 
 	close(ch.interruptQuitChan)
 

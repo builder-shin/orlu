@@ -248,7 +248,7 @@ func (a *App) BulkExport(rctx request.CTX, writer io.Writer, outPath string, job
 		emojisLen := len(emojiPaths)
 		rctx.Logger().Info("Bulk export: exporting custom emojis")
 		for _, emojiPath := range emojiPaths {
-			if err := a.exportFile(rctx, outPath, emojiPath, zipWr); err != nil {
+			if err := a.exportFile(rctx, outPath, emojiPath, emojiPath, zipWr); err != nil {
 				rctx.Logger().Warn("Unable to export emoji", mlog.String("emoji_path", emojiPath), mlog.Err(err))
 			} else {
 				totalExportedEmojis++
@@ -276,7 +276,7 @@ func (a *App) BulkExport(rctx request.CTX, writer io.Writer, outPath string, job
 	if opts.IncludeProfilePictures {
 		rctx.Logger().Info("Bulk export: exporting profile pictures")
 		for _, profilePicture := range profilePictures {
-			if err := a.exportFile(rctx, outPath, profilePicture, zipWr); err != nil {
+			if err := a.exportFile(rctx, outPath, profilePicture, profilePicture, zipWr); err != nil {
 				rctx.Logger().Warn("Unable to export profile picture", mlog.String("profile_picture", profilePicture), mlog.Err(err))
 			}
 		}
@@ -292,7 +292,11 @@ func (a *App) exportAttachments(rctx request.CTX, attachments []imports.Attachme
 	attachmentsLen := len(attachments)
 	var warnings []string
 	for _, attachment := range attachments {
-		if err := a.exportFile(rctx, outPath, *attachment.Path, zipWr); err != nil {
+		source := attachment.SourcePath
+		if source == "" {
+			source = *attachment.Path
+		}
+		if err := a.exportFile(rctx, outPath, source, *attachment.Path, zipWr); err != nil {
 			rctx.Logger().Warn("Unable to export file attachment", mlog.String("attachment_path", *attachment.Path), mlog.Err(err))
 			warnings = append(warnings, fmt.Sprintf("Unable to export file attachment, attachment path: %s , error: %s", *attachment.Path, err.Error()))
 		} else {
@@ -1226,7 +1230,16 @@ func (a *App) buildPostAttachments(postID string) ([]imports.AttachmentImportDat
 
 	attachments := make([]imports.AttachmentImportData, 0, len(infos))
 	for _, info := range infos {
-		attachments = append(attachments, imports.AttachmentImportData{Path: &info.Path})
+		attachment := imports.AttachmentImportData{Path: &info.Path}
+		if id, managed := strings.CutPrefix(info.Path, filestore.ManagedFilePrefix); managed && model.IsValidId(id) {
+			if !model.IsValidId(info.Id) || !model.IsValidFilename(info.Name) {
+				return nil, model.NewAppError("buildPostAttachments", "app.file_info.get_for_post.app_error", nil, "invalid attachment archive path", http.StatusInternalServerError)
+			}
+			attachment.SourcePath = info.Path
+			archivePath := filepath.ToSlash(filepath.Join("attachments", info.Id, info.Name))
+			attachment.Path = &archivePath
+		}
+		attachments = append(attachments, attachment)
 	}
 
 	return attachments, nil
@@ -1553,8 +1566,8 @@ func (a *App) exportAllDirectPosts(rctx request.CTX, job *model.Job, writer io.W
 	return attachments, nil
 }
 
-func (a *App) exportFile(rctx request.CTX, outPath, filePath string, zipWr *zip.Writer) *model.AppError {
-	rd, appErr := a.FileReader(filePath)
+func (a *App) exportFile(rctx request.CTX, outPath, sourcePath, filePath string, zipWr *zip.Writer) *model.AppError {
+	rd, appErr := a.FileReader(sourcePath)
 	if appErr != nil {
 		return appErr
 	}

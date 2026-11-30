@@ -827,6 +827,10 @@ func (ss *SqlStore) Status() store.StatusStore {
 	return ss.stores.status
 }
 
+func (ss *SqlStore) AccountFileWrite() store.AccountFileWriteStore {
+	return &SqlAccountFileWriteStore{SqlStore: ss}
+}
+
 func (ss *SqlStore) FileInfo() store.FileInfoStore {
 	return ss.stores.fileInfo
 }

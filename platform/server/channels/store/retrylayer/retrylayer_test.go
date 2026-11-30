@@ -27,6 +27,7 @@ func genStore() *mocks.Store {
 	mock.On("CommandWebhook").Return(&mocks.CommandWebhookStore{})
 	mock.On("Compliance").Return(&mocks.ComplianceStore{})
 	mock.On("Emoji").Return(&mocks.EmojiStore{})
+	mock.On("AccountFileWrite").Return(&mocks.AccountFileWriteStore{})
 	mock.On("FileInfo").Return(&mocks.FileInfoStore{})
 	mock.On("UploadSession").Return(&mocks.UploadSessionStore{})
 	mock.On("Group").Return(&mocks.GroupStore{})

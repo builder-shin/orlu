@@ -1958,6 +1958,11 @@ func runLeaderTasks(a *App) {
 		return model.CreateRecurringTaskFromNextIntervalTime("Process Scheduled Posts", fn, jobInterval)
 	})
 
+	a.ch.accountFileWriteTask.runOnLeader(a, "Managed file recovery", func() *model.ScheduledTask {
+		after := ""
+		return model.CreateRecurringTaskFromNextIntervalTime("Managed file recovery", func() { after = a.recoverAccountFileWrites(rctx, after) }, 5*time.Minute)
+	})
+
 	a.ch.healthCheckTask.runOnLeader(a, "Health Check", func() *model.ScheduledTask {
 		fn := func() {
 			if err := a.RunHealthCheck(rctx); err != nil {

@@ -45,6 +45,7 @@ type Store interface {
 	Token() TokenStore
 	Emoji() EmojiStore
 	Status() StatusStore
+	AccountFileWrite() AccountFileWriteStore
 	FileInfo() FileInfoStore
 	UploadSession() UploadSessionStore
 	Reaction() ReactionStore
@@ -104,6 +105,19 @@ type Store interface {
 	TemporaryPost() TemporaryPostStore
 	ChannelJoinRequest() ChannelJoinRequestStore
 	HealthFinding() HealthFindingStore
+}
+
+type AccountFileWriteStore interface {
+	Reserve(rctx request.CTX, ownerID string, fileID string, storageID string) (*model.AccountFileWrite, error)
+	Get(rctx request.CTX, id string) (*model.AccountFileWrite, error)
+	List(rctx request.CTX, ownerID string, afterID string, limit int) ([]*model.AccountFileWrite, error)
+	Bind(rctx request.CTX, op *model.AccountFileWrite, uploadID string) error
+	Renew(rctx request.CTX, op *model.AccountFileWrite) error
+	Seal(rctx request.CTX, op *model.AccountFileWrite, parts []model.AccountFilePart) error
+	MarkStored(rctx request.CTX, op *model.AccountFileWrite) error
+	ClaimCleanup(rctx request.CTX, op *model.AccountFileWrite) error
+	FinishCleanup(rctx request.CTX, op *model.AccountFileWrite) error
+	CommitFileInfo(rctx request.CTX, op *model.AccountFileWrite, info *model.FileInfo) error
 }
 
 type HealthFindingStore interface {

@@ -18,6 +18,7 @@ import (
 
 // Store can be used to provide mock stores for testing.
 type Store struct {
+	AccountFileWriteStore           mocks.AccountFileWriteStore
 	TeamStore                       mocks.TeamStore
 	ChannelStore                    mocks.ChannelStore
 	PostStore                       mocks.PostStore
@@ -107,6 +108,7 @@ func (s *Store) Token() store.TokenStore                           { return &s.T
 func (s *Store) Emoji() store.EmojiStore                           { return &s.EmojiStore }
 func (s *Store) Thread() store.ThreadStore                         { return &s.ThreadStore }
 func (s *Store) Status() store.StatusStore                         { return &s.StatusStore }
+func (s *Store) AccountFileWrite() store.AccountFileWriteStore     { return &s.AccountFileWriteStore }
 func (s *Store) FileInfo() store.FileInfoStore                     { return &s.FileInfoStore }
 func (s *Store) UploadSession() store.UploadSessionStore           { return &s.UploadSessionStore }
 func (s *Store) Reaction() store.ReactionStore                     { return &s.ReactionStore }

@@ -17,6 +17,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	s3 "github.com/minio/minio-go/v7"
@@ -48,6 +49,10 @@ type S3FileBackend struct {
 	isCloud        bool // field to indicate whether this is running under a cloud deployment or not.
 	uploadPartSize int64
 	storageClass   string
+
+	untracedClient        *s3.Client
+	managedPrefixVerified atomic.Bool
+	nextManagedProbe      atomic.Int64
 }
 
 // S3FileBackendAuthError and S3FileBackendNoBucketError are aliases for the
@@ -178,6 +183,12 @@ func (b *S3FileBackend) s3New(isCloud bool) (*s3.Client, error) {
 	}
 
 	if b.trace {
+		// Keep credentials, transport and S3 configuration identical. TraceOn is a
+		// client-wide setting and cannot safely be toggled around concurrent requests.
+		b.untracedClient, err = s3.New(b.endpoint, &opts)
+		if err != nil {
+			return nil, err
+		}
 		s3Clnt.TraceOn(&s3Trace{})
 	}
 
@@ -189,6 +200,26 @@ func (b *S3FileBackend) s3New(isCloud bool) (*s3.Client, error) {
 	}
 
 	return s3Clnt, nil
+}
+
+func (b *S3FileBackend) privateS3Client() *s3.Client {
+	if b.untracedClient != nil {
+		return b.untracedClient
+	}
+	return b.client
+}
+
+// Ordinary reads, copies and deletes can operate on a managed FileInfo.Path too.
+func (b *S3FileBackend) clientForKeys(keys ...string) *s3.Client {
+	if b.untracedClient != nil {
+		prefix := filepath.Join(b.pathPrefix, ManagedFilePrefix)
+		for _, key := range keys {
+			if key == prefix || strings.HasPrefix(key, prefix+"/") {
+				return b.untracedClient
+			}
+		}
+	}
+	return b.client
 }
 
 func (b *S3FileBackend) DriverName() string {
@@ -267,7 +298,7 @@ func (b *S3FileBackend) Reader(path string) (ReadCloseSeeker, error) {
 		return nil, errors.Wrapf(err, "unable to prefix path %s", path)
 	}
 	ctx, cancel := context.WithCancel(context.Background())
-	minioObject, err := b.client.GetObject(ctx, b.bucket, path, s3.GetObjectOptions{})
+	minioObject, err := b.clientForKeys(path).GetObject(ctx, b.bucket, path, s3.GetObjectOptions{})
 	if err != nil {
 		cancel()
 		return nil, errors.Wrapf(err, "unable to open file %s", path)
@@ -289,7 +320,7 @@ func (b *S3FileBackend) ReadFile(path string) ([]byte, error) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel()
-	minioObject, err := b.client.GetObject(ctx, b.bucket, encodedPath, s3.GetObjectOptions{})
+	minioObject, err := b.clientForKeys(encodedPath).GetObject(ctx, b.bucket, encodedPath, s3.GetObjectOptions{})
 	if err != nil {
 		return nil, errors.Wrapf(err, "unable to open file %s", encodedPath)
 	}
@@ -314,7 +345,7 @@ func (b *S3FileBackend) FileExists(path string) (bool, error) {
 func (b *S3FileBackend) _fileExists(path string) (bool, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel()
-	_, err := b.client.StatObject(ctx, b.bucket, path, s3.StatObjectOptions{})
+	_, err := b.clientForKeys(path).StatObject(ctx, b.bucket, path, s3.StatObjectOptions{})
 	if err == nil {
 		return true, nil
 	}
@@ -335,7 +366,7 @@ func (b *S3FileBackend) FileSize(path string) (int64, error) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel()
-	info, err := b.client.StatObject(ctx, b.bucket, path, s3.StatObjectOptions{})
+	info, err := b.clientForKeys(path).StatObject(ctx, b.bucket, path, s3.StatObjectOptions{})
 	if err != nil {
 		return 0, errors.Wrapf(err, "unable to get file size for %s", path)
 	}
@@ -351,7 +382,7 @@ func (b *S3FileBackend) FileModTime(path string) (time.Time, error) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel()
-	info, err := b.client.StatObject(ctx, b.bucket, path, s3.StatObjectOptions{})
+	info, err := b.clientForKeys(path).StatObject(ctx, b.bucket, path, s3.StatObjectOptions{})
 	if err != nil {
 		return time.Time{}, errors.Wrapf(err, "unable to get modification time for file %s", path)
 	}
@@ -378,7 +409,7 @@ func (b *S3FileBackend) copyObject(srcOpts s3.CopySrcOptions, dstOpts s3.CopyDes
 	ctx, cancel := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel()
 
-	return copyObjectWithClient(ctx, b.client, srcOpts, dstOpts)
+	return copyObjectWithClient(ctx, b.clientForKeys(srcOpts.Object, dstOpts.Object), srcOpts, dstOpts)
 }
 
 // copyObjectWithClient uses CopyObject for sources up to 5GiB, and falls back to
@@ -477,7 +508,7 @@ func (b *S3FileBackend) DecodeFilePathIfNeeded(path string) error {
 
 	ctx2, cancel2 := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel2()
-	if err := b.client.RemoveObject(ctx2, b.bucket, oldPath, s3.RemoveObjectOptions{}); err != nil {
+	if err := b.clientForKeys(oldPath).RemoveObject(ctx2, b.bucket, oldPath, s3.RemoveObjectOptions{}); err != nil {
 		return errors.Wrapf(err, "unable to remove the file old file %s", oldPath)
 	}
 
@@ -512,7 +543,7 @@ func (b *S3FileBackend) MoveFile(oldPath, newPath string) error {
 
 	ctx2, cancel2 := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel2()
-	if err := b.client.RemoveObject(ctx2, b.bucket, oldPath, s3.RemoveObjectOptions{}); err != nil {
+	if err := b.clientForKeys(oldPath).RemoveObject(ctx2, b.bucket, oldPath, s3.RemoveObjectOptions{}); err != nil {
 		return errors.Wrapf(err, "unable to remove the file old file %s", oldPath)
 	}
 
@@ -550,7 +581,7 @@ func (b *S3FileBackend) WriteFileContext(ctx context.Context, fr io.Reader, path
 		}
 	}
 
-	info, err := b.client.PutObject(ctx, b.bucket, path, fr, objSize, options)
+	info, err := b.clientForKeys(path).PutObject(ctx, b.bucket, path, fr, objSize, options)
 	if err != nil {
 		return info.Size, errors.Wrapf(err, "unable write the data in the file %s", path)
 	}
@@ -565,7 +596,7 @@ func (b *S3FileBackend) AppendFile(fr io.Reader, path string) (int64, error) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel()
-	if _, err2 := b.client.StatObject(ctx, b.bucket, fp, s3.StatObjectOptions{}); err2 != nil {
+	if _, err2 := b.clientForKeys(fp).StatObject(ctx, b.bucket, fp, s3.StatObjectOptions{}); err2 != nil {
 		return 0, errors.Wrapf(err2, "unable to find the file %s to append the data", path)
 	}
 
@@ -585,14 +616,14 @@ func (b *S3FileBackend) AppendFile(fr io.Reader, path string) (int64, error) {
 	if buf, ok := fr.(*bytes.Buffer); ok && !b.isCloud {
 		objSize = buf.Len()
 	}
-	info, err := b.client.PutObject(ctx2, b.bucket, partName, fr, int64(objSize), options)
+	info, err := b.clientForKeys(partName).PutObject(ctx2, b.bucket, partName, fr, int64(objSize), options)
 	if err != nil {
 		return 0, errors.Wrapf(err, "unable append the data in the file %s", path)
 	}
 	defer func() {
 		ctx4, cancel4 := context.WithTimeout(context.Background(), b.timeout)
 		defer cancel4()
-		b.client.RemoveObject(ctx4, b.bucket, partName, s3.RemoveObjectOptions{})
+		b.clientForKeys(partName).RemoveObject(ctx4, b.bucket, partName, s3.RemoveObjectOptions{})
 	}()
 
 	src1Opts := s3.CopySrcOptions{
@@ -610,7 +641,7 @@ func (b *S3FileBackend) AppendFile(fr io.Reader, path string) (int64, error) {
 	}
 	ctx3, cancel3 := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel3()
-	_, err = b.client.ComposeObject(ctx3, dstOpts, src1Opts, src2Opts)
+	_, err = b.clientForKeys(fp).ComposeObject(ctx3, dstOpts, src1Opts, src2Opts)
 	if err != nil {
 		return 0, errors.Wrapf(err, "unable append the data in the file %s", path)
 	}
@@ -624,7 +655,7 @@ func (b *S3FileBackend) RemoveFile(path string) error {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel()
-	if err := b.client.RemoveObject(ctx, b.bucket, path, s3.RemoveObjectOptions{}); err != nil {
+	if err := b.clientForKeys(path).RemoveObject(ctx, b.bucket, path, s3.RemoveObjectOptions{}); err != nil {
 		return errors.Wrapf(err, "unable to remove the file %s", path)
 	}
 
@@ -650,7 +681,7 @@ func (b *S3FileBackend) listDirectory(path string, recursion bool) ([]string, er
 	ctx, cancel := context.WithTimeout(context.Background(), b.timeout)
 	defer cancel()
 	var count int
-	for object := range b.client.ListObjects(ctx, b.bucket, opts) {
+	for object := range b.clientForKeys(opts.Prefix).ListObjects(ctx, b.bucket, opts) {
 		if object.Err != nil {
 			return nil, errors.Wrapf(object.Err, "unable to list the directory %s", path)
 		}
@@ -693,7 +724,7 @@ func (b *S3FileBackend) RemoveDirectory(path string) error {
 	defer cancel()
 
 	// List all objects in the directory
-	for object := range b.client.ListObjects(ctx, b.bucket, opts) {
+	for object := range b.clientForKeys(opts.Prefix).ListObjects(ctx, b.bucket, opts) {
 		if object.Err != nil {
 			return errors.Wrapf(object.Err, "unable to list the directory %s", path)
 		}
@@ -701,7 +732,7 @@ func (b *S3FileBackend) RemoveDirectory(path string) error {
 		// Remove each object individually to avoid MD5 usage
 		ctx2, cancel2 := context.WithTimeout(context.Background(), b.timeout)
 		defer cancel2()
-		err := b.client.RemoveObject(ctx2, b.bucket, object.Key, s3.RemoveObjectOptions{})
+		err := b.clientForKeys(object.Key).RemoveObject(ctx2, b.bucket, object.Key, s3.RemoveObjectOptions{})
 		if err != nil {
 			return errors.Wrapf(err, "unable to remove object %s from directory %s", object.Key, path)
 		}
@@ -735,7 +766,7 @@ func (b *S3FileBackend) ZipReader(path string, deflate bool) (io.ReadCloser, err
 		defer cancel()
 
 		// Is path a single file?
-		object, err := b.client.StatObject(ctx, b.bucket, path, s3.StatObjectOptions{})
+		object, err := b.clientForKeys(path).StatObject(ctx, b.bucket, path, s3.StatObjectOptions{})
 		if err == nil {
 			// We want the zipped file to be at the root of the zip. E.g., given a path of
 			// "path/to/file.sh" we want the zip to have one file: "file.sh", not "path/to/file.sh".
@@ -758,7 +789,7 @@ func (b *S3FileBackend) ZipReader(path string, deflate bool) (io.ReadCloser, err
 		ctx2, cancel2 := context.WithTimeout(context.Background(), b.timeout)
 		defer cancel2()
 
-		for object := range b.client.ListObjects(ctx2, b.bucket, opts) {
+		for object := range b.clientForKeys(opts.Prefix).ListObjects(ctx2, b.bucket, opts) {
 			if object.Err != nil {
 				pw.CloseWithError(errors.Wrapf(object.Err, "unable to list the directory %s", path))
 				return
@@ -818,7 +849,7 @@ func (b *S3FileBackend) GeneratePublicLink(path string) (string, time.Duration, 
 	reqParams := make(url.Values)
 	reqParams.Set("response-content-disposition", "attachment")
 
-	req, err := b.client.PresignedGetObject(ctx, b.bucket, path, b.presignExpires, reqParams)
+	req, err := b.clientForKeys(path).PresignedGetObject(ctx, b.bucket, path, b.presignExpires, reqParams)
 	if err != nil {
 		return "", 0, errors.Wrapf(err, "unable to generate public link for %s", path)
 	}

@@ -19,6 +19,7 @@ type TimerLayer struct {
 	store.Store
 	Metrics                         einterfaces.MetricsInterface
 	AccessControlPolicyStore        store.AccessControlPolicyStore
+	AccountFileWriteStore           store.AccountFileWriteStore
 	AttributesStore                 store.AttributesStore
 	AuditStore                      store.AuditStore
 	AutoTranslationStore            store.AutoTranslationStore
@@ -81,6 +82,10 @@ type TimerLayer struct {
 
 func (s *TimerLayer) AccessControlPolicy() store.AccessControlPolicyStore {
 	return s.AccessControlPolicyStore
+}
+
+func (s *TimerLayer) AccountFileWrite() store.AccountFileWriteStore {
+	return s.AccountFileWriteStore
 }
 
 func (s *TimerLayer) Attributes() store.AttributesStore {
@@ -317,6 +322,11 @@ func (s *TimerLayer) Webhook() store.WebhookStore {
 
 type TimerLayerAccessControlPolicyStore struct {
 	store.AccessControlPolicyStore
+	Root *TimerLayer
+}
+
+type TimerLayerAccountFileWriteStore struct {
+	store.AccountFileWriteStore
 	Root *TimerLayer
 }
 
@@ -782,6 +792,166 @@ func (s *TimerLayerAccessControlPolicyStore) SetMembershipAutoAdd(rctx request.C
 		s.Root.Metrics.ObserveStoreMethodDuration("AccessControlPolicyStore.SetMembershipAutoAdd", success, elapsed)
 	}
 	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) Bind(rctx request.CTX, op *model.AccountFileWrite, uploadID string) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.Bind(rctx, op, uploadID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.Bind", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) ClaimCleanup(rctx request.CTX, op *model.AccountFileWrite) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.ClaimCleanup(rctx, op)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.ClaimCleanup", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) CommitFileInfo(rctx request.CTX, op *model.AccountFileWrite, info *model.FileInfo) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.CommitFileInfo(rctx, op, info)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.CommitFileInfo", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) FinishCleanup(rctx request.CTX, op *model.AccountFileWrite) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.FinishCleanup(rctx, op)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.FinishCleanup", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) Get(rctx request.CTX, id string) (*model.AccountFileWrite, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.Get(rctx, id)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.Get", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) List(rctx request.CTX, ownerID string, afterID string, limit int) ([]*model.AccountFileWrite, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.List(rctx, ownerID, afterID, limit)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.List", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) MarkStored(rctx request.CTX, op *model.AccountFileWrite) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.MarkStored(rctx, op)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.MarkStored", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) Renew(rctx request.CTX, op *model.AccountFileWrite) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.Renew(rctx, op)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.Renew", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerAccountFileWriteStore) Reserve(rctx request.CTX, ownerID string, fileID string, storageID string) (*model.AccountFileWrite, error) {
+	start := time.Now()
+
+	result, err := s.AccountFileWriteStore.Reserve(rctx, ownerID, fileID, storageID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.Reserve", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, parts []model.AccountFilePart) error {
+	start := time.Now()
+
+	err := s.AccountFileWriteStore.Seal(rctx, op, parts)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountFileWriteStore.Seal", success, elapsed)
+	}
+	return err
 }
 
 func (s *TimerLayerAttributesStore) ClearUserAttributesCache() {
@@ -15540,6 +15710,7 @@ func New(childStore store.Store, metrics einterfaces.MetricsInterface) *TimerLay
 	}
 
 	newStore.AccessControlPolicyStore = &TimerLayerAccessControlPolicyStore{AccessControlPolicyStore: childStore.AccessControlPolicy(), Root: &newStore}
+	newStore.AccountFileWriteStore = &TimerLayerAccountFileWriteStore{AccountFileWriteStore: childStore.AccountFileWrite(), Root: &newStore}
 	newStore.AttributesStore = &TimerLayerAttributesStore{AttributesStore: childStore.Attributes(), Root: &newStore}
 	newStore.AuditStore = &TimerLayerAuditStore{AuditStore: childStore.Audit(), Root: &newStore}
 	newStore.AutoTranslationStore = &TimerLayerAutoTranslationStore{AutoTranslationStore: childStore.AutoTranslation(), Root: &newStore}

@@ -289,8 +289,9 @@ type LineImportWorkerError struct {
 }
 
 type AttachmentImportData struct {
-	Path *string   `json:"path"`
-	Data *zip.File `json:"-"`
+	SourcePath string    `json:"-"` // Export-only storage key if different from the archive path.
+	Path       *string   `json:"path"`
+	Data       *zip.File `json:"-"`
 }
 
 type ComparablePreference struct {
