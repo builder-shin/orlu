@@ -43,6 +43,24 @@ func (_m *SessionStore) AnalyticsSessionCount() (int64, error) {
 	return r0, r1
 }
 
+// CheckAuthentication provides a mock function with given fields: rctx, sessionID, userID, token
+func (_m *SessionStore) CheckAuthentication(rctx request.CTX, sessionID string, userID string, token string) error {
+	ret := _m.Called(rctx, sessionID, userID, token)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CheckAuthentication")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string, string) error); ok {
+		r0 = rf(rctx, sessionID, userID, token)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
 // Cleanup provides a mock function with given fields: expiryTime, batchSize
 func (_m *SessionStore) Cleanup(expiryTime int64, batchSize int64) error {
 	ret := _m.Called(expiryTime, batchSize)

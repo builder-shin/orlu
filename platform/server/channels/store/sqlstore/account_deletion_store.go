@@ -93,6 +93,9 @@ type SqlAccountDeletionStore struct{ *SqlStore }
 // by the reserved type before interpreting its private fields as timestamps.
 const deletionJobType = "type='" + model.JobTypeAccountDeletion + "'"
 const deletionNow = "floor(extract(epoch FROM statement_timestamp()) * 1000)::bigint"
+const deletionStatus = `CASE WHEN status='in_progress' THEN 'processing'
+			WHEN status='success' THEN 'completed'
+			WHEN data->>'fixed_error_code' IS NOT NULL THEN 'retrying' ELSE 'pending' END`
 const deletionDue = `data->>'phase'='` + model.AccountDeletionPhaseFrozen + `' AND CASE
 	WHEN ` + deletionJobType + ` AND status='pending' THEN (data->>'next_attempt_at')::bigint <= ` + deletionNow + `
 	WHEN ` + deletionJobType + ` AND status='in_progress' THEN (data->>'lease_until')::bigint <= ` + deletionNow + `
@@ -139,7 +142,7 @@ func (s *SqlAccountDeletionStore) Claim(rctx request.CTX, jobID, workerNonce str
 	if !model.IsValidId(jobID) || !model.IsValidId(workerNonce) || leaseDuration < time.Millisecond || leaseDuration > 24*time.Hour {
 		return nil, store.NewErrInvalidInput("AccountDeletion", "claim", nil)
 	}
-	var op model.AccountDeletionProgress
+	op := model.AccountDeletionProgress{Status: model.AccountDeletionProcessing}
 	err := s.withLockedJob(rctx, jobID, func(ctx context.Context, tx *sqlx.Tx) error {
 		const claim = `UPDATE jobs SET status='in_progress',
 			startat=COALESCE(NULLIF(startat,0),` + deletionNow + `), lastactivityat=` + deletionNow + `,
@@ -196,9 +199,7 @@ func (s *SqlAccountDeletionStore) LookupReceipt(rctx request.CTX, receiptHash st
 	// LastActivityAt to its commit-time completion timestamp and remove the
 	// identity, cursor, and lease fields together.
 	const retentionMillis = (30 * 24 * time.Hour) / time.Millisecond
-	const lookup = `SELECT CASE WHEN status='in_progress' THEN 'processing'
-			WHEN status='success' THEN 'completed'
-			WHEN data->>'fixed_error_code' IS NOT NULL THEN 'retrying' ELSE 'pending' END,
+	const lookup = `SELECT ` + deletionStatus + `,
 		(data->>'requested_at')::bigint, CASE WHEN status='success' THEN lastactivityat ELSE 0 END
 		FROM jobs WHERE ` + deletionJobType + ` AND data->>'receipt_hash'=$1 AND (
 			status IN ('pending','in_progress') OR (status='success'

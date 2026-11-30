@@ -20,9 +20,10 @@ import (
 func TestGetSessionIdleTimeoutInMinutes(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t)
+	user := th.CreateUser(t)
 
 	session := &model.Session{
-		UserId: model.NewId(),
+		UserId: user.Id,
 	}
 
 	session, _ = th.App.CreateSession(th.Context, session)
@@ -49,7 +50,7 @@ func TestGetSessionIdleTimeoutInMinutes(t *testing.T) {
 
 	// Test oauth session, should not timeout
 	session = &model.Session{
-		UserId:  model.NewId(),
+		UserId:  user.Id,
 		IsOAuth: true,
 	}
 
@@ -64,7 +65,7 @@ func TestGetSessionIdleTimeoutInMinutes(t *testing.T) {
 
 	// Test personal access token session, should not timeout
 	session = &model.Session{
-		UserId: model.NewId(),
+		UserId: user.Id,
 	}
 	session.AddProp(model.SessionPropType, model.SessionTypeUserAccessToken)
 
@@ -83,7 +84,7 @@ func TestGetSessionIdleTimeoutInMinutes(t *testing.T) {
 	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.SessionIdleTimeoutInMinutes = 0 })
 
 	session = &model.Session{
-		UserId: model.NewId(),
+		UserId: user.Id,
 	}
 
 	session, _ = th.App.CreateSession(th.Context, session)

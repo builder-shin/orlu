@@ -804,6 +804,22 @@ func (s *TimerLayerAccessControlPolicyStore) SetMembershipAutoAdd(rctx request.C
 	return result, err
 }
 
+func (s *TimerLayerAccountDeletionStore) Accept(rctx request.CTX, authorization model.AccountDeletionAuthorization, receiptHash string) (*model.AccountDeletionProgress, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.Accept(rctx, authorization, receiptHash)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.Accept", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerAccountDeletionStore) Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase string, cursor string) error {
 	start := time.Now()
 
@@ -832,6 +848,22 @@ func (s *TimerLayerAccountDeletionStore) Claim(rctx request.CTX, jobID string, w
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.Claim", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerAccountDeletionStore) ListMarkedChannels(rctx request.CTX, userID string, afterID string, limit int) (model.ChannelList, error) {
+	start := time.Now()
+
+	result, err := s.AccountDeletionStore.ListMarkedChannels(rctx, userID, afterID, limit)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("AccountDeletionStore.ListMarkedChannels", success, elapsed)
 	}
 	return result, err
 }
@@ -10761,6 +10793,22 @@ func (s *TimerLayerSessionStore) AnalyticsSessionCount() (int64, error) {
 		s.Root.Metrics.ObserveStoreMethodDuration("SessionStore.AnalyticsSessionCount", success, elapsed)
 	}
 	return result, err
+}
+
+func (s *TimerLayerSessionStore) CheckAuthentication(rctx request.CTX, sessionID string, userID string, token string) error {
+	start := time.Now()
+
+	err := s.SessionStore.CheckAuthentication(rctx, sessionID, userID, token)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("SessionStore.CheckAuthentication", success, elapsed)
+	}
+	return err
 }
 
 func (s *TimerLayerSessionStore) Cleanup(expiryTime int64, batchSize int64) error {

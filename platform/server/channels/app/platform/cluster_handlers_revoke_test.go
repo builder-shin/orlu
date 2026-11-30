@@ -37,7 +37,7 @@ func TestRevokeSessionsFromAllUsersInvalidatesWebConnSession(t *testing.T) {
 		{userID: th.BasicUser2.Id},
 	}
 	for range 4 {
-		users = append(users, &userConns{userID: model.NewId()})
+		users = append(users, &userConns{userID: th.CreateUserOrGuest(t, false).Id})
 	}
 
 	for _, u := range users {
@@ -48,11 +48,10 @@ func TestRevokeSessionsFromAllUsersInvalidatesWebConnSession(t *testing.T) {
 	for _, u := range users {
 		for range connsPerUser {
 			session, err := th.Service.CreateSession(th.Context, &model.Session{
-				UserId: u.userID,
+				UserId:    u.userID,
+				ExpiresAt: model.GetMillis() + time.Hour.Milliseconds(),
 			})
 			require.NoError(t, err)
-
-			session.ExpiresAt = model.GetMillis() + time.Hour.Milliseconds()
 
 			wc := registerDummyWebConn(t, th, s.Listener.Addr(), session)
 			t.Cleanup(func() { wc.Close() })

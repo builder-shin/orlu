@@ -843,6 +843,27 @@ func (s *RetryLayerAccessControlPolicyStore) SetMembershipAutoAdd(rctx request.C
 
 }
 
+func (s *RetryLayerAccountDeletionStore) Accept(rctx request.CTX, authorization model.AccountDeletionAuthorization, receiptHash string) (*model.AccountDeletionProgress, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.Accept(rctx, authorization, receiptHash)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerAccountDeletionStore) Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase string, cursor string) error {
 
 	tries := 0
@@ -869,6 +890,27 @@ func (s *RetryLayerAccountDeletionStore) Claim(rctx request.CTX, jobID string, w
 	tries := 0
 	for {
 		result, err := s.AccountDeletionStore.Claim(rctx, jobID, workerNonce, leaseDuration)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerAccountDeletionStore) ListMarkedChannels(rctx request.CTX, userID string, afterID string, limit int) (model.ChannelList, error) {
+
+	tries := 0
+	for {
+		result, err := s.AccountDeletionStore.ListMarkedChannels(rctx, userID, afterID, limit)
 		if err == nil {
 			return result, nil
 		}
@@ -13506,6 +13548,27 @@ func (s *RetryLayerSessionStore) AnalyticsSessionCount() (int64, error) {
 		if tries >= 3 {
 			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
 			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerSessionStore) CheckAuthentication(rctx request.CTX, sessionID string, userID string, token string) error {
+
+	tries := 0
+	for {
+		err := s.SessionStore.CheckAuthentication(rctx, sessionID, userID, token)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
 		}
 		timepkg.Sleep(100 * timepkg.Millisecond)
 	}

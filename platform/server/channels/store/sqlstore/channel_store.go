@@ -189,6 +189,9 @@ func channelSliceColumns(isSelect bool, prefix ...string) []string {
 			p = "Channels."
 		}
 
+		// sqlx allocates map fields before Scan. JSON null preserves the wire
+		// representation of existing channels without persistent properties.
+		columns = append(columns, "COALESCE("+p+"Props, 'null'::jsonb) AS Props")
 		columns = append(columns, fmt.Sprintf("EXISTS (SELECT 1 FROM AccessControlPolicies acp WHERE acp.ID = %sId AND acp.Type = 'channel') AS PolicyEnforced", p))
 		autoAdd := fmt.Sprintf("COALESCE((SELECT %s FROM AccessControlPolicies acp WHERE acp.ID = %sId AND acp.Type = 'channel' LIMIT 1), false)", autoAddMembersExpr("acp"), p)
 		columns = append(columns, autoAdd+" AS PolicyAutoAdd")

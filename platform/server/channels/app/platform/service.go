@@ -54,9 +54,10 @@ type PlatformService struct {
 	statusUpdateExitSignal chan struct{}
 	statusUpdateDoneSignal chan struct{}
 
-	cacheProvider cache.Provider
-	statusCache   cache.Cache
-	sessionCache  cache.Cache
+	cacheProvider    cache.Provider
+	statusCache      cache.Cache
+	sessionCache     cache.Cache
+	sessionCacheFill sync.RWMutex // orders validated cache inserts against local invalidation
 
 	asymmetricSigningKey atomic.Pointer[ecdsa.PrivateKey]
 	clientConfig         atomic.Value
@@ -300,7 +301,7 @@ func New(sc ServiceConfig, options ...Option) (*PlatformService, error) {
 			// Cache layer
 			opts := append(ps.storeOptions, sqlstore.WithFeatureFlags(func() *model.FeatureFlags {
 				return ps.Config().FeatureFlags
-			}))
+			}), sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &ps.Config().ServiceSettings }))
 			ps.sqlStore, err = sqlstore.New(ps.Config().SqlSettings, ps.Log(), ps.metricsIFace, opts...)
 			if err != nil {
 				return nil, err

@@ -307,6 +307,27 @@ func TestManagedUploadBotConversionDuringWrite(t *testing.T) {
 	owner := th.BasicUser2
 	bot, err := th.Server.Store().Bot().Save(&model.Bot{UserId: owner.Id, Username: owner.Username, OwnerId: th.BasicUser.Id})
 	require.NoError(t, err)
+	testManagedUploadDuringFreeze(t, th, backend, owner.Id, func() {
+		converted, aerr := th.App.ConvertBotToUser(th.Context, bot, &model.UserPatch{Password: new(model.NewTestPassword())}, false)
+		require.Nil(t, aerr)
+		require.Equal(t, owner.Id, converted.Id)
+		disabled, aerr := th.App.UpdateActive(th.Context, converted, false)
+		require.Nil(t, aerr)
+		require.Positive(t, disabled.DeleteAt)
+	})
+}
+
+func TestAccountDeletionAcceptDuringManagedUpload(t *testing.T) {
+	th, backend := setupManagedUpload(t)
+	owner, _, proof := deletionProof(t, th)
+	testManagedUploadDuringFreeze(t, th, backend, owner.Id, func() {
+		_, err := th.App.acceptAccountDeletion(th.Context, proof, strings.Repeat("4", 64))
+		require.NoError(t, err)
+	})
+}
+
+func testManagedUploadDuringFreeze(t *testing.T, th *TestHelper, backend *managedUploadTestStorage, ownerID string, freeze func()) {
+	t.Helper()
 	started, resume := make(chan struct{}), make(chan struct{})
 	release := sync.OnceFunc(func() { close(resume) })
 	defer release()
@@ -318,7 +339,7 @@ func TestManagedUploadBotConversionDuringWrite(t *testing.T) {
 	}
 	done := make(chan uploadResult, 1)
 	go func() {
-		info, aerr := th.App.UploadFileX(th.Context, th.BasicChannel.Id, "during.txt", input, UploadFileSetUserId(owner.Id), UploadFileSetTimestamp(time.Now()), UploadFileSetExtractContent(false))
+		info, aerr := th.App.UploadFileX(th.Context, th.BasicChannel.Id, "during.txt", input, UploadFileSetUserId(ownerID), UploadFileSetTimestamp(time.Now()), UploadFileSetExtractContent(false))
 		done <- uploadResult{info, aerr}
 	}()
 	select {
@@ -327,14 +348,9 @@ func TestManagedUploadBotConversionDuringWrite(t *testing.T) {
 		t.Fatal("writer did not reach the tail")
 	}
 	journal := th.Server.Store().AccountFileWrite()
-	before, err := journal.List(th.Context, owner.Id, "", 10)
+	before, err := journal.List(th.Context, ownerID, "", 10)
 	require.NoError(t, err)
-	converted, aerr := th.App.ConvertBotToUser(th.Context, bot, &model.UserPatch{Password: new(model.NewTestPassword())}, false)
-	require.Nil(t, aerr)
-	require.Equal(t, owner.Id, converted.Id)
-	disabled, aerr := th.App.UpdateActive(th.Context, converted, false)
-	require.Nil(t, aerr)
-	require.Positive(t, disabled.DeleteAt)
+	freeze()
 	release()
 	var result uploadResult
 	select {
@@ -345,7 +361,7 @@ func TestManagedUploadBotConversionDuringWrite(t *testing.T) {
 	if result.info != nil {
 		require.NoError(t, backend.RemoveFile(result.info.Path))
 	}
-	require.NotNil(t, result.err, "an upload started before conversion published after freeze")
+	require.NotNil(t, result.err, "an upload started before freeze published after freeze")
 	require.Nil(t, result.info)
 	require.Len(t, before, 1)
 	op := before[0]
@@ -358,11 +374,16 @@ func TestManagedUploadBotConversionDuringWrite(t *testing.T) {
 	require.EqualValues(t, 5<<20, part.Size)
 	require.NotEmpty(t, part.ETag)
 	require.ErrorIs(t, journal.Seal(th.Context, op, []model.AccountFilePart{{Number: part.PartNumber, ETag: part.ETag, Size: part.Size}}), store.ErrFileWriteFenced)
+	info := &model.FileInfo{Id: op.FileID, CreatorId: ownerID, Path: op.Key, Size: part.Size}
+	require.ErrorIs(t, journal.CommitFileInfo(th.Context, op, info), store.ErrFileWriteFenced)
+	retained, err := journal.Get(th.Context, op.ID)
+	require.NoError(t, err)
+	require.Equal(t, op.UploadID, retained.UploadID)
 	saved, err := th.Server.Store().FileInfo().GetByIds([]string{op.FileID}, true, false, true)
 	require.NoError(t, err)
 	require.Empty(t, saved)
 	th.App.recoverAccountFileWrites(th.Context, "")
-	left, err := journal.List(th.Context, owner.Id, "", 10)
+	left, err := journal.List(th.Context, ownerID, "", 10)
 	require.NoError(t, err)
 	require.Empty(t, left)
 	object, err := backend.StatManaged(t.Context(), op.ID)

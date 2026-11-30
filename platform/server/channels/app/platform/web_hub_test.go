@@ -13,6 +13,7 @@ import (
 	"net/http/httptest"
 	"runtime"
 	"slices"
+	"sync"
 	"testing"
 	"time"
 
@@ -87,6 +88,7 @@ func TestHubStopRaceCondition(t *testing.T) {
 	th := Setup(t).InitBasic(t)
 
 	s := httptest.NewServer(dummyWebsocketHandler(t))
+	defer s.Close()
 
 	session, err := th.Service.CreateSession(th.Context, &model.Session{
 		UserId: th.BasicUser.Id,
@@ -101,10 +103,8 @@ func TestHubStopRaceCondition(t *testing.T) {
 
 	done := make(chan bool)
 	go func() {
-		wc4 := registerDummyWebConn(t, th, s.Listener.Addr(), session)
-		wc5 := registerDummyWebConn(t, th, s.Listener.Addr(), session)
-		require.NoError(t, hub.Register(wc4))
-		require.NoError(t, hub.Register(wc5))
+		assert.ErrorIs(t, th.Service.HubRegister(wc1), errHubUnavailable)
+		assert.ErrorIs(t, hub.Register(wc1), errHubUnavailable)
 
 		hub.UpdateActivity("userId", "sessionToken", 0)
 
@@ -113,8 +113,7 @@ func TestHubStopRaceCondition(t *testing.T) {
 		}
 
 		hub.InvalidateUser("userId")
-		hub.Unregister(wc4)
-		hub.Unregister(wc5)
+		hub.Unregister(wc1)
 		close(done)
 	}()
 
@@ -138,7 +137,7 @@ func TestHubSessionRevokeRace(t *testing.T) {
 	defer s.Close()
 
 	session, err := th.Service.CreateSession(th.Context, &model.Session{
-		UserId: model.NewId(),
+		UserId: th.CreateUserOrGuest(t, false).Id,
 	})
 	require.NoError(t, err)
 
@@ -952,4 +951,92 @@ func TestClusterBroadcastHooks(t *testing.T) {
 		assert.IsType(t, map[string]any{}, received.GetBroadcast().BroadcastHookArgs[0]["user"])
 		assert.IsType(t, []any{}, received.GetBroadcast().BroadcastHookArgs[0]["array"])
 	})
+}
+
+func TestHubRegistrationRejectsRevokedUpgrade(t *testing.T) {
+	for _, tc := range []struct {
+		expiresWhileRegistering     bool
+		name                        string
+		revokeBefore, revokeDuring  bool
+		unrelatedClears, wantChecks int
+		wantRegistered              bool
+	}{
+		{name: "expired before hub insertion", expiresWhileRegistering: true, wantChecks: 1},
+		{name: "revoked before registration", revokeBefore: true, wantChecks: 1},
+		{name: "revoked after primary check", revokeDuring: true, wantChecks: 2},
+		{name: "another user invalidated once", unrelatedClears: 1, wantChecks: 2, wantRegistered: true},
+		{name: "repeated unrelated invalidations", unrelatedClears: 2, wantChecks: 2},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			th := Setup(t).InitBasic(t)
+			session, err := th.Service.CreateSession(th.Context, &model.Session{UserId: th.BasicUser.Id, ExpiresAt: model.GetMillis() + time.Hour.Milliseconds()})
+			require.NoError(t, err)
+			server := httptest.NewServer(dummyWebsocketHandler(t))
+			defer server.Close()
+			ws, _, err := websocket.DefaultDialer.Dial("ws://"+server.Listener.Addr().String()+"/ws", nil)
+			require.NoError(t, err)
+			defer ws.Close()
+			preWarmStatusOnline(th, session.UserId)
+			verified, resume := make(chan struct{}), make(chan struct{})
+			release := sync.OnceFunc(func() { close(resume) })
+			defer release()
+			checks := 0
+			hub := th.Service.GetHubForUserId(session.UserId)
+			suite := delayedWebConnSessionLookup{SuiteIFace: th.Suite, lookup: func(token string) (*model.Session, *model.AppError) {
+				checks++
+				current, e := th.Service.GetSession(th.Context, token)
+				if e != nil {
+					return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", nil, "", http.StatusUnauthorized)
+				}
+				if tc.expiresWhileRegistering {
+					current.ExpiresAt = model.GetMillis() - 1
+				}
+				if checks <= tc.unrelatedClears {
+					hub.InvalidateUser(model.NewId())
+					hub.WebConnCountForUser(session.UserId) // Wait until this hub processes invalidation.
+				}
+				if tc.revokeDuring {
+					close(verified)
+					<-resume
+				}
+				return current, nil
+			}}
+			wc := th.Service.NewWebConn(&WebConnConfig{WebSocket: ws, Session: *session, ConnectionID: model.NewId()}, suite)
+			defer close(wc.pumpFinished) // This test does not start the socket pumps.
+			revoke := func() {
+				require.NoError(t, th.Store.Session().Remove(session.Id))
+				th.Service.ClearUserSessionCache(session.UserId)
+				require.False(t, th.Service.SessionIsRegistered(*session))
+			}
+			if tc.revokeBefore {
+				revoke()
+			}
+			done := make(chan error, 1)
+			go func() { done <- th.Service.HubRegister(wc) }()
+			if tc.revokeDuring {
+				select {
+				case <-verified:
+				case err := <-done:
+					t.Fatalf("registration completed before primary verification: %v", err)
+				case <-time.After(5 * time.Second):
+					t.Fatal("registration did not reach verification")
+				}
+				revoke()
+				release()
+			}
+			registrationErr := <-done
+			require.Equal(t, tc.wantChecks, checks)
+			if tc.wantRegistered {
+				require.NoError(t, registrationErr)
+				require.True(t, th.Service.SessionIsRegistered(*session))
+				require.True(t, wc.IsBasicAuthenticated())
+				return
+			}
+			require.Error(t, registrationErr)
+			require.False(t, th.Service.SessionIsRegistered(*session))
+			require.False(t, wc.IsBasicAuthenticated())
+			require.False(t, wc.ShouldSendEvent(model.NewWebSocketEvent(model.WebsocketEventPosted, "", "", session.UserId, nil, "")))
+			require.Empty(t, wc.send)
+		})
+	}
 }

@@ -73,9 +73,10 @@ func (ps *PlatformService) clusterInvalidateWebConnSessionCacheForUserHandler(ms
 	ps.invalidateWebConnSessionCacheForUserSkipClusterSend(string(msg.Data))
 }
 
-func (ps *PlatformService) ClearSessionCacheForUserSkipClusterSend(userID string) {
-	ps.ClearUserSessionCacheLocal(userID)
+func (ps *PlatformService) ClearSessionCacheForUserSkipClusterSend(userID string) error {
+	err := ps.ClearUserSessionCacheLocal(userID)
 	ps.invalidateWebConnSessionCacheForUserSkipClusterSend(userID)
+	return err
 }
 
 // ClearSessionCacheForAllUsersSkipClusterSend purges the in-memory

@@ -10,6 +10,7 @@ import (
 )
 
 var (
+	ErrInactiveSession           = errors.New("session is no longer active")
 	ErrCannotLeaveDefaultChannel = errors.New("regular user cannot leave the default channel")
 	ErrChannelLeaveHistory       = errors.New("failed to record channel leave")
 	ErrChannelLeaveThreads       = errors.New("failed to remove channel thread memberships")

@@ -106,10 +106,13 @@ type WebConn struct {
 	// a reused connection.
 	// It's theoretically possible for this number to wrap around. But we
 	// leave that as an edge-case.
-	reuseCount   int
-	sessionToken atomic.Value
-	session      atomic.Pointer[model.Session]
-	connectionID atomic.Value
+	reuseCount int
+	// Order late authentication results with invalidation without holding a lock during database reads.
+	sessionRefreshMu  sync.Mutex
+	sessionGeneration atomic.Uint64
+	sessionToken      atomic.Value
+	session           atomic.Pointer[model.Session]
+	connectionID      atomic.Value
 
 	// The client type behind the connection (i.e. web, desktop or mobile)
 	originClient string
@@ -239,9 +242,9 @@ func (ps *PlatformService) NewWebConn(cfg *WebConnConfig, suite SuiteIFace) *Web
 	}
 	wc.Active.Store(cfg.Active)
 
+	// The upgrade supplies the candidate session. Hub registration installs its verified expiry.
 	wc.SetSession(&cfg.Session)
 	wc.SetSessionToken(cfg.Session.Token)
-	wc.SetSessionExpiresAt(cfg.Session.ExpiresAt)
 	wc.SetConnectionID(cfg.ConnectionID)
 	// <> means unset. This is to differentiate from empty value.
 	// Because we need to support mobile clients where the value might be unset.
@@ -700,6 +703,9 @@ func (wc *WebConn) drainDeadQueue(index int) error {
 func (wc *WebConn) InvalidateCache() {
 	wc.allChannelMembers = nil
 	wc.lastAllChannelMembersTime = 0
+	wc.sessionRefreshMu.Lock()
+	defer wc.sessionRefreshMu.Unlock()
+	wc.sessionGeneration.Add(1)
 	wc.SetSession(nil)
 	wc.SetSessionExpiresAt(0)
 }
@@ -708,11 +714,17 @@ func (wc *WebConn) InvalidateCache() {
 func (wc *WebConn) IsBasicAuthenticated() bool {
 	// Check the expiry to see if we need to check for a new session
 	if wc.GetSessionExpiresAt() < model.GetMillis() {
+		generation := wc.sessionGeneration.Load()
 		if wc.GetSessionToken() == "" {
 			return false
 		}
 
 		session, err := wc.Suite.GetSession(wc.GetSessionToken())
+		wc.sessionRefreshMu.Lock()
+		defer wc.sessionRefreshMu.Unlock()
+		if generation != wc.sessionGeneration.Load() {
+			return false
+		}
 		if err != nil {
 			if err.StatusCode >= http.StatusBadRequest && err.StatusCode < http.StatusInternalServerError {
 				wc.Platform.logger.Debug("Invalid session.", mlog.Err(err))

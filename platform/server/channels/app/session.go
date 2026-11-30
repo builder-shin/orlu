@@ -87,31 +87,24 @@ func (a *App) GetRemoteClusterSession(token string, remoteId string) (*model.Ses
 func (a *App) GetSession(token string) (*model.Session, *model.AppError) {
 	// Create a context as GetSession is used in a lot of places where no context is current present.
 	// Once more of the codebase is migrated to use a context, GetSession should accept one.
-	rctx := request.EmptyContext(a.Log())
-
-	var session *model.Session
-	// We intentionally skip the error check here, we only want to check if the token is valid.
-	// If we don't have the session we are going to create one with the token eventually.
-	if session, _ = a.ch.srv.platform.GetSession(rctx, token); session != nil {
-		if session.Token != token {
-			return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", map[string]any{"Token": token, "Error": ""}, "session token is different from the one in DB", http.StatusUnauthorized)
+	rctx := store.RequestContextWithMaster(request.EmptyContext(a.Log()))
+	session, lookupErr := a.ch.srv.platform.GetSession(rctx, token)
+	if lookupErr != nil {
+		// Only a confirmed missing session permits PAT bootstrap. A rejected
+		// cache entry or an unavailable primary must not create a credential.
+		var missing *store.ErrNotFound
+		if !errors.As(lookupErr, &missing) || missing.Resource() != "Session" {
+			return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", nil, "session verification failed", http.StatusUnauthorized)
 		}
-
-		if !session.IsExpired() {
-			if err := a.ch.srv.platform.AddSessionToCache(session); err != nil {
-				rctx.Logger().Error("Failed to add session to cache", mlog.Err(err))
-			}
-		}
-	}
-
-	var appErr *model.AppError
-	if session == nil || session.Id == "" {
+		var appErr *model.AppError
 		session, appErr = a.createSessionForUserAccessToken(rctx, token)
 		if appErr != nil {
 			return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", map[string]any{"Token": token}, "", appErr.StatusCode).Wrap(appErr)
 		}
 	}
-
+	if session == nil || session.Token != token {
+		return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", nil, "session token is different from the one in DB", http.StatusUnauthorized)
+	}
 	if session.Id == "" || session.IsExpired() {
 		return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", map[string]any{"Token": token, "Error": ""}, "session is either nil or expired", http.StatusUnauthorized)
 	}
@@ -738,8 +731,8 @@ func (a *App) createSessionForUserAccessToken(rctx request.CTX, tokenString stri
 		}
 	}
 
-	if err := a.ch.srv.platform.AddSessionToCache(session); err != nil {
-		a.ch.srv.Log().Error("Failed to add session to cache", mlog.String("session_id", session.Id), mlog.Err(err))
+	if err := a.ch.srv.platform.CacheSessionForAuthentication(rctx, session); err != nil {
+		return nil, model.NewAppError("createSessionForUserAccessToken", "app.user_access_token.invalid_or_missing", nil, "session verification failed", http.StatusUnauthorized)
 	}
 
 	return session, nil

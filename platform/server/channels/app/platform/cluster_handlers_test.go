@@ -72,13 +72,10 @@ func TestClearSessionCacheInvalidatesWebConnSession(t *testing.T) {
 			defer s.Close()
 
 			session, err := th.Service.CreateSession(th.Context, &model.Session{
-				UserId: th.BasicUser.Id,
+				UserId:    th.BasicUser.Id,
+				ExpiresAt: model.GetMillis() + time.Hour.Milliseconds(),
 			})
 			require.NoError(t, err)
-
-			// Pin a future expiry so IsBasicAuthenticated trusts the
-			// cached session and doesn't re-validate against the store.
-			session.ExpiresAt = model.GetMillis() + time.Hour.Milliseconds()
 
 			preWarmStatusOnline(th, th.BasicUser.Id)
 

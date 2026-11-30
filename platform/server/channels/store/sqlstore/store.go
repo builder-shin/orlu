@@ -146,6 +146,7 @@ type SqlStore struct {
 	skipMigrations            bool
 	disableMorphLogging       bool
 	featureFlagsFn            func() *model.FeatureFlags
+	serviceSettingsFn         func() *model.ServiceSettings
 
 	quitMonitor chan struct{}
 	wgMonitor   *sync.WaitGroup
@@ -172,6 +173,14 @@ func SkipMigrations() Option {
 func DisableMorphLogging() Option {
 	return func(s *SqlStore) error {
 		s.disableMorphLogging = true
+		return nil
+	}
+}
+
+// WithServiceSettings supplies the current policy for locked reauthentication checks.
+func WithServiceSettings(fn func() *model.ServiceSettings) Option {
+	return func(s *SqlStore) error {
+		s.serviceSettingsFn = fn
 		return nil
 	}
 }

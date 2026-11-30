@@ -14,8 +14,10 @@ import (
 // This two-int PostgreSQL advisory key belongs to the account-deletion admin
 // set ("ORLU", 1). Under READ COMMITTED, statements following acquisition see
 // the preceding writer's commit, even when they waited for it.
+const deletionAdminLock = "SELECT pg_advisory_xact_lock(1330793557, 1)"
+
 func lockAccountDeletionAdmins(tx *sqlxTxWrapper) error {
-	_, err := tx.Exec("SELECT pg_advisory_xact_lock(1330793557, 1)")
+	_, err := tx.Exec(deletionAdminLock)
 	return err
 }
 
@@ -67,6 +69,13 @@ func lockAdminChangeTargets(tx *sqlxTxWrapper, selection Builder) error {
 }
 
 func commitAdminChange(tx *sqlxTxWrapper) error {
+	if err := checkAdminChange(tx); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+func checkAdminChange(tx *sqlxTxWrapper) error {
 	// A frozen user keeps its admin membership until the private purge removes
 	// it. Ordinary membership writers cannot erase that evidence. Archived teams
 	// impose no duty until restored. Other teams may legitimately have no admin.
@@ -83,5 +92,5 @@ func commitAdminChange(tx *sqlxTxWrapper) error {
 	if missing {
 		return store.ErrAccountDeletionAdminRequired
 	}
-	return tx.Commit()
+	return nil
 }

@@ -54,6 +54,7 @@ func deletionCredentialFingerprint(u *User, s *Session) [sha256.Size]byte {
 	fmt.Fprintf(h, "%q %q %t %q %q %t %d %q %d %d", u.Password, u.AuthService,
 		u.AuthData != nil, u.GetAuthData(), u.MfaSecret, u.MfaActive, u.LastPasswordUpdate,
 		s.Token, s.CreateAt, s.ExpiresAt)
+	fmt.Fprintf(h, " %q %q", u.Roles, s.Roles)
 	return [sha256.Size]byte(h.Sum(nil))
 }
 

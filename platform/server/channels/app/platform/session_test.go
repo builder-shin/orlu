@@ -4,12 +4,14 @@
 package platform
 
 import (
+	"sync"
 	"testing"
 	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/builder-shin/orlu/platform/server/platform/services/cache"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
@@ -327,4 +329,143 @@ func TestRevokeAllSessionsReturnsRevokedSessions(t *testing.T) {
 	remaining, err := th.Service.Store.Session().GetSessions(th.Context, userId)
 	require.NoError(t, err)
 	require.Empty(t, remaining)
+}
+
+// Pause a synthetic cache read after decoding its value. Invalidation uses
+// Scan/GetMulti and can finish without waiting for this reader.
+type heldSessionCacheRead struct {
+	cache.Cache
+	entered chan struct{}
+	resume  chan struct{}
+}
+
+func (c heldSessionCacheRead) Get(key string, v any) error {
+	err := c.Cache.Get(key, v)
+	close(c.entered)
+	<-c.resume
+	return err
+}
+func TestSessionCacheChecksRevocationAfterRead(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	session, err := th.Service.CreateSession(th.Context, &model.Session{UserId: th.BasicUser.Id, ExpiresAt: model.GetMillis() + 600000})
+	require.NoError(t, err)
+	original := th.Service.sessionCache
+	held := heldSessionCacheRead{original, make(chan struct{}), make(chan struct{})}
+	th.Service.sessionCache = held
+	defer func() { th.Service.sessionCache = original }()
+	unblock := sync.OnceFunc(func() { close(held.resume) })
+	defer unblock()
+	done := make(chan error, 1)
+	go func() { _, err := th.Service.GetSession(th.Context, session.Token); done <- err }()
+	select {
+	case <-held.entered:
+	case <-time.After(5 * time.Second):
+		t.Fatal("cache lookup did not start")
+	}
+	require.NoError(t, th.Store.Session().Remove(session.Id))
+	th.Service.ClearUserSessionCache(session.UserId)
+	unblock()
+	require.Error(t, <-done, "a cache value read before revocation requires a current primary check")
+	require.Error(t, th.Service.AddSessionToCache(session), "a delayed writer cannot restore an absent primary session")
+	var untouched model.Session
+	require.ErrorIs(t, original.Get(session.Token, &untouched), cache.ErrKeyNotFound)
+	th.Service.sessionCache = original
+	_, err = th.Service.GetSession(th.Context, session.Token)
+	require.Error(t, err)
+
+}
+
+type heldSessionCacheWrite struct {
+	cache.Cache
+	entered, resume chan struct{}
+}
+
+func (c heldSessionCacheWrite) SetWithExpiry(key string, v any, ttl time.Duration) error {
+	close(c.entered)
+	<-c.resume
+	return c.Cache.SetWithExpiry(key, v, ttl)
+}
+
+func TestSessionCacheInvalidationOrdersVerifiedFill(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	session, err := th.Service.CreateSession(th.Context, &model.Session{UserId: th.BasicUser.Id, ExpiresAt: model.GetMillis() + 600000})
+	require.NoError(t, err)
+	original := th.Service.sessionCache
+	held := heldSessionCacheWrite{original, make(chan struct{}), make(chan struct{})}
+	th.Service.sessionCache = held
+	defer func() { th.Service.sessionCache = original }()
+	unblock := sync.OnceFunc(func() { close(held.resume) })
+	defer unblock()
+	filled := make(chan error, 1)
+	go func() { filled <- th.Service.AddSessionToCache(session) }()
+	select {
+	case <-held.entered:
+	case <-time.After(5 * time.Second):
+		t.Fatal("cache fill did not reach write")
+	}
+	require.NoError(t, th.Store.Session().Remove(session.Id))
+	started, cleared := make(chan struct{}), make(chan error, 1)
+	go func() { close(started); cleared <- th.Service.ClearUserSessionCacheLocal(session.UserId) }()
+	<-started
+	select {
+	case <-cleared:
+		t.Fatal("invalidation finished before its pending write")
+	case <-time.After(25 * time.Millisecond):
+	}
+	unblock()
+	require.NoError(t, <-filled)
+	require.NoError(t, <-cleared)
+	var result model.Session
+	require.ErrorIs(t, original.Get(session.Token, &result), cache.ErrKeyNotFound)
+	_, err = th.Service.GetSession(th.Context, session.Token)
+	require.Error(t, err)
+}
+
+type delayedWebConnSessionLookup struct {
+	SuiteIFace
+	lookup func(string) (*model.Session, *model.AppError)
+}
+
+func (s delayedWebConnSessionLookup) GetSession(token string) (*model.Session, *model.AppError) {
+	return s.lookup(token)
+}
+
+func TestWebConnDiscardsInvalidatedSessionRefresh(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	session, err := th.Service.CreateSession(th.Context, &model.Session{
+		UserId:    th.BasicUser.Id,
+		ExpiresAt: model.GetMillis() + time.Hour.Milliseconds(),
+	})
+	require.NoError(t, err)
+	verified := make(chan struct{})
+	release := make(chan struct{})
+	wc := &WebConn{Platform: th.Service, Suite: delayedWebConnSessionLookup{
+		SuiteIFace: th.Suite,
+		lookup: func(token string) (*model.Session, *model.AppError) {
+			current, lookupErr := th.Service.GetSession(th.Context, token)
+			if lookupErr != nil {
+				return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", nil, "", 401)
+			}
+			close(verified)
+			<-release
+			return current, nil
+		},
+	}}
+	wc.SetSessionToken(session.Token)
+	authenticated := make(chan bool, 1)
+	go func() { authenticated <- wc.IsBasicAuthenticated() }()
+	select {
+	case <-verified:
+	case <-time.After(5 * time.Second):
+		close(release)
+		t.Fatal("session lookup did not reach the refresh boundary")
+	}
+	err = th.Store.Session().Remove(session.Id)
+	wc.InvalidateCache()
+	close(release)
+	require.NoError(t, err)
+	require.False(t, <-authenticated)
+	require.Nil(t, wc.GetSession())
+	require.Zero(t, wc.GetSessionExpiresAt())
+	require.False(t, wc.IsBasicAuthenticated())
 }

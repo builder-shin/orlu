@@ -479,3 +479,5 @@ channels/db/migrations/postgres/000247_create_account_file_writes.down.sql
 channels/db/migrations/postgres/000247_create_account_file_writes.up.sql
 channels/db/migrations/postgres/000248_index_account_deletion_jobs.down.sql
 channels/db/migrations/postgres/000248_index_account_deletion_jobs.up.sql
+channels/db/migrations/postgres/000249_add_channel_props.down.sql
+channels/db/migrations/postgres/000249_add_channel_props.up.sql

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/platform/services/cache"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
@@ -47,10 +48,37 @@ func (ps *PlatformService) GetLRUSessions(rctx request.CTX, userID string, limit
 }
 
 func (ps *PlatformService) AddSessionToCache(session *model.Session) error {
-	return ps.sessionCache.SetWithExpiry(session.Token, session, time.Duration(int64(*ps.Config().ServiceSettings.SessionCacheInMinutes))*time.Minute)
+	_, err := ps.cacheActiveSession(request.EmptyContext(ps.logger), session)
+	return err
 }
 
-func (ps *PlatformService) ClearUserSessionCacheLocal(userID string) {
+// CacheSessionForAuthentication lets a verified session work when the cache
+// backend is unavailable. Failure to confirm the credential always denies it.
+func (ps *PlatformService) CacheSessionForAuthentication(rctx request.CTX, session *model.Session) error {
+	active, err := ps.cacheActiveSession(rctx, session)
+	if !active {
+		return err
+	}
+	if err != nil {
+		ps.logger.Warn("Failed to cache authenticated session", mlog.Err(err))
+	}
+	return nil
+}
+
+func (ps *PlatformService) cacheActiveSession(rctx request.CTX, session *model.Session) (bool, error) {
+	// A clear either removes a pre-commit write or finishes before this check.
+	// Cache hits on every node independently verify the primary as well.
+	ps.sessionCacheFill.RLock()
+	defer ps.sessionCacheFill.RUnlock()
+	if err := ps.Store.Session().CheckAuthentication(rctx, session.Id, session.UserId, session.Token); err != nil {
+		return false, err
+	}
+	return true, ps.sessionCache.SetWithExpiry(session.Token, session, time.Duration(int64(*ps.Config().ServiceSettings.SessionCacheInMinutes))*time.Minute)
+}
+
+func (ps *PlatformService) ClearUserSessionCacheLocal(userID string) error {
+	ps.sessionCacheFill.Lock()
+	defer ps.sessionCacheFill.Unlock()
 	var toDelete []string
 	// First, we iterate over the entire session cache.
 	err := ps.sessionCache.Scan(func(keys []string) error {
@@ -87,22 +115,30 @@ func (ps *PlatformService) ClearUserSessionCacheLocal(userID string) {
 	})
 	if err != nil {
 		ps.logger.Warn("Error while scanning in ClearUserSessionCacheLocal", mlog.Err(err))
-		return
+		return err
 	}
 	// Now, we delete everything.
 	err = ps.sessionCache.RemoveMulti(toDelete)
 	if err != nil {
 		ps.logger.Warn("Error while removing keys in ClearUserSessionCacheLocal", mlog.Err(err))
-		return
 	}
+	return err
 }
 
 func (ps *PlatformService) ClearAllUsersSessionCacheLocal() error {
+	ps.sessionCacheFill.Lock()
+	defer ps.sessionCacheFill.Unlock()
 	return ps.sessionCache.Purge()
 }
 
 func (ps *PlatformService) ClearUserSessionCache(userID string) {
-	ps.ClearSessionCacheForUserSkipClusterSend(userID)
+	_ = ps.ClearUserSessionCacheWithError(userID)
+}
+
+// ClearUserSessionCacheWithError still signals WebConns and peers if the
+// local cache fails. A committed deletion can retry the local failure.
+func (ps *PlatformService) ClearUserSessionCacheWithError(userID string) error {
+	err := ps.ClearSessionCacheForUserSkipClusterSend(userID)
 
 	if ps.clusterIFace != nil {
 		msg := &model.ClusterMessage{
@@ -112,6 +148,7 @@ func (ps *PlatformService) ClearUserSessionCache(userID string) {
 		}
 		ps.clusterIFace.SendClusterMessage(msg)
 	}
+	return err
 }
 
 func (ps *PlatformService) ClearAllUsersSessionCache() error {
@@ -153,10 +190,19 @@ func (ps *PlatformService) GetSession(rctx request.CTX, token string) (*model.Se
 	}
 
 	if session.Id != "" {
+		if err := ps.Store.Session().CheckAuthentication(rctx, session.Id, session.UserId, session.Token); err != nil {
+			return nil, err
+		}
 		return &session, nil
 	}
-
-	return ps.GetSessionContext(rctx, token)
+	fresh, err := ps.GetSessionContext(store.RequestContextWithMaster(rctx), token)
+	if err != nil {
+		return nil, err
+	}
+	if err = ps.CacheSessionForAuthentication(rctx, fresh); err != nil {
+		return nil, err
+	}
+	return fresh, nil
 }
 
 func (ps *PlatformService) GetSessionByID(rctx request.CTX, sessionID string) (*model.Session, error) {

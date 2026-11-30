@@ -98,7 +98,7 @@ type Channel struct {
 	ExtraUpdateAt     int64              `json:"extra_update_at"`
 	CreatorId         string             `json:"creator_id"`
 	SchemeId          *string            `json:"scheme_id"`
-	Props             map[string]any     `json:"props"`
+	Props             StringInterface    `json:"props"`
 	GroupConstrained  *bool              `json:"group_constrained"`
 	AutoTranslation   bool               `json:"autotranslation"`
 	Shared            *bool              `json:"shared"`

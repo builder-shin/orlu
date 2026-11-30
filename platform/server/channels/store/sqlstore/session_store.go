@@ -4,6 +4,7 @@
 package sqlstore
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"time"
@@ -82,6 +83,27 @@ func (me SqlSessionStore) Save(rctx request.CTX, session *model.Session) (*model
 	}
 
 	return session, nil
+}
+
+// CheckAuthentication checks current primary state even when the session was
+// loaded from cache. Bind the exact credential without tracing its token.
+func (me SqlSessionStore) CheckAuthentication(rctx request.CTX, sessionID, userID, token string) error {
+	db := me.GetMaster()
+	ctx, cancel := context.WithTimeout(rctx.Context(), db.queryTimeout)
+	defer cancel()
+	var active bool
+	err := db.DB().QueryRowContext(ctx, `SELECT EXISTS (
+     SELECT FROM sessions s JOIN users u ON u.id=s.userid
+     WHERE s.id=$1 AND s.userid=$2 AND s.token=$3 AND u.deleteat=0
+     AND (s.expiresat<=0 OR s.expiresat>=$4))`,
+		sessionID, userID, token, model.GetMillis()).Scan(&active)
+	if err != nil {
+		return err
+	}
+	if !active {
+		return store.ErrInactiveSession
+	}
+	return nil
 }
 
 func (me SqlSessionStore) Get(rctx request.CTX, sessionIdOrToken string) (*model.Session, error) {

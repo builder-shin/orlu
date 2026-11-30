@@ -171,7 +171,7 @@ func (s SqlUserAccessTokenStore) GetByToken(tokenString string) (*model.UserAcce
 
 	query := s.userAccessTokensSelectQuery.Where(sq.Eq{"Token": tokenString})
 
-	if err := s.GetReplica().GetBuilder(&token, query); err != nil {
+	if err := s.GetMaster().GetBuilder(&token, query); err != nil {
 		if err == sql.ErrNoRows {
 			return nil, store.NewErrNotFound("UserAccessToken", fmt.Sprintf("token=%s", tokenString))
 		}

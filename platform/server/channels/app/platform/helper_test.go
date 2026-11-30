@@ -39,7 +39,7 @@ type TestHelper struct {
 	tempWorkspace string
 }
 
-type mockSuite struct{}
+type mockSuite struct{ service *PlatformService }
 
 func (ms *mockSuite) SetStatusLastActivityAt(userID string, activityAt int64) {}
 func (ms *mockSuite) SetStatusOffline(userID string, manual bool, force bool) {}
@@ -48,7 +48,11 @@ func (ms *mockSuite) SetStatusOnline(userID string, manual bool)              {}
 func (ms *mockSuite) UpdateLastActivityAtIfNeeded(session model.Session)      {}
 func (ms *mockSuite) SetStatusAwayIfNeeded(userID string, manual bool)        {}
 func (ms *mockSuite) GetSession(token string) (*model.Session, *model.AppError) {
-	return &model.Session{}, nil
+	session, err := ms.service.GetSession(request.EmptyContext(ms.service.logger), token)
+	if err != nil {
+		return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", nil, "", 401)
+	}
+	return session, nil
 }
 func (ms *mockSuite) RolesGrantPermission(roleNames []string, permissionId string) bool { return true }
 func (ms *mockSuite) UserCanSeeOtherUser(rctx request.CTX, userID string, otherUserId string) (bool, *model.AppError) {
@@ -183,7 +187,7 @@ func setupTestHelper(dbStore store.Store, dbSettings *model.SqlSettings, enterpr
 	th := &TestHelper{
 		Context:       request.TestContext(tb),
 		Service:       ps,
-		Suite:         &mockSuite{},
+		Suite:         &mockSuite{service: ps},
 		Store:         dbStore,
 		tempWorkspace: tempWorkspace,
 	}

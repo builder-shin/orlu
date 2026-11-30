@@ -109,6 +109,8 @@ type Store interface {
 }
 
 type AccountDeletionStore interface {
+	ListMarkedChannels(rctx request.CTX, userID, afterID string, limit int) (model.ChannelList, error)
+	Accept(rctx request.CTX, authorization model.AccountDeletionAuthorization, receiptHash string) (*model.AccountDeletionProgress, error)
 	ListRunnable(rctx request.CTX, limit int) ([]string, error)
 	Claim(rctx request.CTX, jobID string, workerNonce string, leaseDuration time.Duration) (*model.AccountDeletionProgress, error)
 	Checkpoint(rctx request.CTX, lease model.AccountDeletionLease, phase string, cursor string) error
@@ -603,6 +605,7 @@ type BotStore interface {
 }
 
 type SessionStore interface {
+	CheckAuthentication(rctx request.CTX, sessionID, userID, token string) error
 	Get(rctx request.CTX, sessionIDOrToken string) (*model.Session, error)
 	Save(rctx request.CTX, session *model.Session) (*model.Session, error)
 	GetSessions(rctx request.CTX, userID string) ([]*model.Session, error)

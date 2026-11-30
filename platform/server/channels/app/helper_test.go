@@ -93,6 +93,10 @@ func setupTestHelper(dbStore store.Store, sqlStore *sqlstore.SqlStore, sqlSettin
 	_, _, err = configStore.Set(memoryConfig)
 	require.NoError(tb, err)
 
+	if sqlStore != nil {
+		require.NoError(tb, sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &configStore.Get().ServiceSettings })(sqlStore))
+	}
+
 	buffer := &mlog.Buffer{}
 
 	options = append(options, ConfigStore(configStore))

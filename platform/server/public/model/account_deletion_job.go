@@ -24,8 +24,9 @@ type AccountDeletionLease struct {
 // AccountDeletionProgress is for the internal worker only. The status API uses
 // AccountDeletionStatusResponse, which carries no identity or worker state.
 type AccountDeletionProgress struct {
-	Lease  AccountDeletionLease `json:"-"`
-	UserID string               `json:"-"`
-	Phase  string               `json:"-"`
-	Cursor string               `json:"-"`
+	Status AccountDeletionStatus `json:"-"`
+	Lease  AccountDeletionLease  `json:"-"`
+	UserID string                `json:"-"`
+	Phase  string                `json:"-"`
+	Cursor string                `json:"-"`
 }

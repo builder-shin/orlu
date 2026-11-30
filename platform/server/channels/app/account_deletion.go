@@ -72,3 +72,44 @@ func (a *App) AuthorizeAccountDeletion(rctx request.CTX, req *model.AccountDelet
 	}
 	return proof, nil
 }
+
+// acceptAccountDeletion is internal. A non-nil operation means the database
+// accepted the request, even if post-commit invalidation needs another try.
+func (a *App) acceptAccountDeletion(rctx request.CTX, proof model.AccountDeletionAuthorization, receiptHash string) (*model.AccountDeletionProgress, error) {
+	op, err := a.Srv().Store().AccountDeletion().Accept(rctx, proof, receiptHash)
+	if err != nil {
+		return nil, err
+	}
+	return op, a.finishAccountDeletionFreeze(rctx, op.UserID)
+}
+
+// A frozen-phase worker can replay these effects using just the bound user ID.
+func (a *App) finishAccountDeletionFreeze(rctx request.CTX, userID string) error {
+	sessionErr := a.Srv().Platform().ClearUserSessionCacheWithError(userID)
+	a.InvalidateCacheForUser(userID)
+	const pageSize = 100
+	after := ""
+	for {
+		channels, err := a.Srv().Store().AccountDeletion().ListMarkedChannels(rctx, userID, after, pageSize)
+		if err != nil {
+			return store.ErrAccountDeletionPostCommit
+		}
+		for _, channel := range channels {
+			a.Srv().Store().Channel().InvalidateChannel(channel.Id)
+			a.Srv().Store().Channel().InvalidateChannelByName(channel.TeamId, channel.Name)
+		}
+		if len(channels) < pageSize {
+			break
+		}
+		after = channels[len(channels)-1].Id
+	}
+	user, err := a.Srv().Store().User().Get(rctx.With(RequestContextWithMaster), userID)
+	if err != nil || user.DeleteAt == 0 {
+		return store.ErrAccountDeletionPostCommit
+	}
+	a.sendUpdatedUserEvent(user)
+	if sessionErr != nil {
+		return store.ErrAccountDeletionPostCommit
+	}
+	return nil
+}

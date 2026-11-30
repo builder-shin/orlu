@@ -4,6 +4,7 @@
 package platform
 
 import (
+	"errors"
 	"fmt"
 	"hash/maphash"
 	"iter"
@@ -54,9 +55,16 @@ type webConnSessionMessage struct {
 	isRegistered chan bool
 }
 
+var (
+	errHubUnavailable          = errors.New("websocket hub unavailable")
+	errRegistrationInvalidated = errors.New("session cache invalidated during websocket registration")
+)
+
 type webConnRegisterMessage struct {
-	conn *WebConn
-	err  chan error
+	conn       *WebConn
+	session    *model.Session
+	generation uint64
+	err        chan error
 }
 
 type webConnCheckMessage struct {
@@ -95,6 +103,9 @@ type Hub struct {
 	checkConn          chan *webConnCheckMessage
 	connCount          chan *webConnCountMessage
 	broadcastHooks     map[string]BroadcastHook
+
+	// The hub advances this on invalidation. Registration callers sample it before verification.
+	registrationGeneration atomic.Uint64
 
 	// Hub-specific semaphore for limiting concurrent goroutines
 	hubSemaphore chan struct{}
@@ -176,11 +187,14 @@ func (ps *PlatformService) GetHubForUserId(userID string) *Hub {
 // HubRegister registers a connection to a hub.
 func (ps *PlatformService) HubRegister(webConn *WebConn) error {
 	hub := ps.GetHubForUserId(webConn.UserId)
-	if hub != nil {
-		if metrics := ps.metricsIFace; metrics != nil {
-			metrics.IncrementWebSocketBroadcastUsersRegistered(strconv.Itoa(hub.connectionIndex), 1)
-		}
-		return hub.Register(webConn)
+	if hub == nil {
+		return errHubUnavailable
+	}
+	if err := hub.Register(webConn); err != nil {
+		return err
+	}
+	if metrics := ps.metricsIFace; metrics != nil {
+		metrics.IncrementWebSocketBroadcastUsersRegistered(strconv.Itoa(hub.connectionIndex), 1)
 	}
 	return nil
 }
@@ -375,16 +389,44 @@ func (ps *PlatformService) WebConnCountForUser(userID string) int {
 
 // Register registers a connection to the hub.
 func (h *Hub) Register(webConn *WebConn) error {
-	wr := &webConnRegisterMessage{
-		conn: webConn,
-		err:  make(chan error),
+	previous := webConn.GetSession()
+	token := webConn.GetSessionToken()
+	webConn.SetSessionExpiresAt(0)
+	webConn.SetSession(nil)
+	webConn.SetSessionToken("")
+
+	wr := &webConnRegisterMessage{conn: webConn, err: make(chan error)}
+	// Retry once if another invalidation on the same hub overtook the lookup.
+	for range 2 {
+		select {
+		case <-h.stop:
+			return errHubUnavailable
+		default:
+		}
+		if previous == nil || token == "" {
+			return store.ErrInactiveSession
+		}
+		// A hub may have processed revocation before it knew this connection.
+		// Validate outside its event loop and bind the result to its generation.
+		wr.generation = h.registrationGeneration.Load()
+		session, appErr := webConn.Suite.GetSession(token)
+		if appErr != nil {
+			return store.ErrInactiveSession
+		}
+		if session == nil || session.Id == "" || session.Id != previous.Id || session.UserId != webConn.UserId || session.Token != token {
+			return store.ErrInactiveSession
+		}
+		wr.session = session
+		select {
+		case h.register <- wr:
+			if err := <-wr.err; err != errRegistrationInvalidated {
+				return err
+			}
+		case <-h.stop:
+			return errHubUnavailable
+		}
 	}
-	select {
-	case h.register <- wr:
-		return <-wr.err
-	case <-h.stop:
-	}
-	return nil
+	return errRegistrationInvalidated
 }
 
 // Unregister unregisters a connection from the hub.
@@ -623,19 +665,26 @@ func (h *Hub) Start() {
 			case <-ticker.C:
 				connIndex.RemoveInactiveConnections()
 			case webConnReg := <-h.register:
-				// Mark the current one as active.
-				// There is no need to check if it was inactive or not,
-				// we will anyways need to make it active.
-				webConnReg.conn.Active.Store(true)
-
+				if webConnReg.generation != h.registrationGeneration.Load() {
+					webConnReg.err <- errRegistrationInvalidated
+					continue
+				}
+				if webConnReg.session.IsExpired() {
+					webConnReg.err <- store.ErrInactiveSession
+					continue
+				}
 				err := connIndex.Add(webConnReg.conn)
 				if err != nil {
 					webConnReg.err <- err
 					continue
 				}
+				webConnReg.conn.SetSession(webConnReg.session)
+				webConnReg.conn.SetSessionToken(webConnReg.session.Token)
+				webConnReg.conn.SetSessionExpiresAt(webConnReg.session.ExpiresAt)
+				webConnReg.conn.Active.Store(true)
 				atomic.StoreInt64(&h.connectionCount, int64(connIndex.AllActive()))
 
-				if webConnReg.conn.IsBasicAuthenticated() && webConnReg.conn.reuseCount == 0 {
+				if webConnReg.conn.reuseCount == 0 {
 					// The hello message should only be sent when the reuseCount is 0.
 					// i.e in server restart, or long timeout, or fresh connection case.
 					// In case of seq number not found in dead queue, it is handled by
@@ -700,6 +749,7 @@ func (h *Hub) Start() {
 					})
 				}
 			case userID := <-h.invalidateUser:
+				h.registrationGeneration.Add(1)
 				for webConn := range connIndex.ForUser(userID) {
 					webConn.InvalidateCache()
 				}
@@ -716,6 +766,7 @@ func (h *Hub) Start() {
 					}
 				}
 			case <-h.invalidateAll:
+				h.registrationGeneration.Add(1)
 				// Mirrors the invalidateUser arm across every conn,
 				// also clearing the session token so the next
 				// IsBasicAuthenticated check short-circuits instead
@@ -728,6 +779,7 @@ func (h *Hub) Start() {
 					connIndex.clearChannels()
 				}
 			case <-h.invalidateAllCache:
+				h.registrationGeneration.Add(1)
 				for webConn := range connIndex.All() {
 					webConn.InvalidateCache()
 				}
