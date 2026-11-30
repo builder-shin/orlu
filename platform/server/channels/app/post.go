@@ -2607,11 +2607,25 @@ func (a *App) GetFileInfosForPostWithMigration(rctx request.CTX, postID string, 
 		return nil, appErr
 	}
 
-	if len(infos) == 0 && firstInaccessibleFileTime == 0 && len(post.Filenames) > 0 {
+	if firstInaccessibleFileTime == 0 && len(post.Filenames) > 0 && (len(infos) == 0 || a.Srv().requiresManagedFiles()) {
 		a.Srv().Store().FileInfo().InvalidateFileInfosForPostCache(postID, false)
 		a.Srv().Store().FileInfo().InvalidateFileInfosForPostCache(postID, true)
 		// The post has Filenames that need to be replaced with FileInfos
-		infos = a.MigrateFilenamesToFileInfos(rctx, post)
+		migrated := a.MigrateFilenamesToFileInfos(rctx, post)
+		if len(infos) == 0 {
+			infos = migrated
+		} else {
+			seen := make(map[string]bool, len(infos))
+			for _, f := range infos {
+				seen[f.Id] = true
+			}
+			for _, f := range migrated {
+				if !seen[f.Id] {
+					infos = append(infos, f)
+					seen[f.Id] = true
+				}
+			}
+		}
 	}
 
 	return infos, nil

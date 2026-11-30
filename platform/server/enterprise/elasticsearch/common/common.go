@@ -4,9 +4,12 @@
 package common
 
 import (
+	"context"
+	"encoding/json"
 	"encoding/xml"
 	"fmt"
 	"io"
+	"net/http"
 	"net/url"
 	"regexp"
 	"runtime"
@@ -279,6 +282,50 @@ func ESUserFromUserForIndexing(userForIndexing *model.UserForIndexing) *ESUser {
 	}
 
 	return ESUserFromUserAndTeams(user, userForIndexing.TeamsIds, userForIndexing.ChannelsIds)
+}
+
+// DeleteRetiredFile waits for the file document's remote result before its
+// durable cleanup receipt can be acknowledged.
+func DeleteRetiredFile(ctx context.Context, client interface {
+	Perform(*http.Request) (*http.Response, error)
+}, index, id string) error {
+	req, err := http.NewRequestWithContext(ctx, http.MethodDelete, "/"+url.PathEscape(index)+"/_doc/"+url.PathEscape(id)+"?refresh=true", nil)
+	if err != nil {
+		return err
+	}
+	resp, err := client.Perform(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK && resp.StatusCode != http.StatusNotFound {
+		return fmt.Errorf("file document deletion returned HTTP %d", resp.StatusCode)
+	}
+	var result struct {
+		Index  string `json:"_index"`
+		ID     string `json:"_id"`
+		Result string `json:"result"`
+		Shards struct {
+			Successful int  `json:"successful"`
+			Failed     *int `json:"failed"`
+		} `json:"_shards"`
+		Error struct {
+			Type  string `json:"type"`
+			Index string `json:"index"`
+		} `json:"error"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
+		return err
+	}
+	if resp.StatusCode == http.StatusNotFound && result.Error.Type == "index_not_found_exception" && result.Error.Index == index {
+		return nil
+	}
+	if result.Index == index && result.ID == id && result.Shards.Successful > 0 && result.Shards.Failed != nil && *result.Shards.Failed == 0 {
+		if resp.StatusCode == http.StatusOK && result.Result == "deleted" || resp.StatusCode == http.StatusNotFound && result.Result == "not_found" {
+			return nil
+		}
+	}
+	return fmt.Errorf("file document deletion was not confirmed (HTTP %d)", resp.StatusCode)
 }
 
 // SearchIndexName returns the index pattern to search for a given index name.

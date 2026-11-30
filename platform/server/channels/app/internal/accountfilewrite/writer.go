@@ -39,20 +39,11 @@ func (w Writer) Write(rctx request.CTX, info *model.FileInfo, input io.Reader, l
 }
 
 func (w Writer) WriteFor(rctx request.CTX, info *model.FileInfo, input io.Reader, limit, partSize int64, ownerID string, binding model.AccountFileWriteBinding, source *model.FileInfo) (*model.AccountFileWrite, error) {
-	if limit < 0 {
-		return nil, ErrTooLarge
-	}
-	// S3 accepts at most 10,000 parts, each at most 5 GiB. Grow lazily for small inputs.
-	needed := limit / 10000
-	if limit%10000 != 0 {
-		needed++
-	}
-	partSize = max(partSize, int64(5<<20), needed)
-	if partSize > 5<<30 {
-		return nil, ErrTooLarge
+	partSize, err := fileWritePartSize(limit, partSize)
+	if err != nil {
+		return nil, err
 	}
 	var op *model.AccountFileWrite
-	var err error
 	if binding.Purpose == model.FilePurposeSession {
 		if w.session == nil {
 			return nil, store.ErrFileWriteFenced
@@ -66,6 +57,38 @@ func (w Writer) WriteFor(rctx request.CTX, info *model.FileInfo, input io.Reader
 	if err != nil {
 		return nil, err
 	}
+	return w.streamReserved(rctx, op, info, input, limit, partSize)
+}
+
+// WriteAlias streams into the immutable candidate reserved by the deletion lease.
+func (w Writer) WriteAlias(rctx request.CTX, op *model.AccountFileWrite, info *model.FileInfo, input io.Reader, limit, partSize int64) (*model.AccountFileWrite, error) {
+	if op.Purpose != model.FilePurposeAliasRepair || op.StorageID != w.storage.ManagedStorageID() {
+		return nil, store.ErrFileWriteFenced
+	}
+	partSize, err := fileWritePartSize(limit, partSize)
+	if err != nil {
+		return nil, err
+	}
+	return w.streamReserved(rctx, op, info, input, limit, partSize)
+}
+
+func fileWritePartSize(limit, partSize int64) (int64, error) {
+	if limit < 0 {
+		return 0, ErrTooLarge
+	}
+	// S3 accepts at most 10,000 parts, each at most 5 GiB. Grow lazily for small inputs.
+	needed := limit / 10000
+	if limit%10000 != 0 {
+		needed++
+	}
+	partSize = max(partSize, int64(5<<20), needed)
+	if partSize > 5<<30 {
+		return 0, ErrTooLarge
+	}
+	return partSize, nil
+}
+
+func (w Writer) streamReserved(rctx request.CTX, op *model.AccountFileWrite, info *model.FileInfo, input io.Reader, limit, partSize int64) (*model.AccountFileWrite, error) {
 	mime := info.MimeType
 	if mime == "" {
 		mime = "application/octet-stream"
@@ -165,6 +188,12 @@ func (w Writer) Recover(rctx request.CTX, op *model.AccountFileWrite) error {
 	}
 	if op.StorageID != w.storage.ManagedStorageID() {
 		return errors.New("managed storage namespace changed")
+	}
+	if op.PreviouslyLinked {
+		if op.State != model.FileWriteDiscarding {
+			return store.ErrFileWriteFenced
+		}
+		return w.journal.TransferPublishedFile(rctx, op)
 	}
 	switch op.State {
 	case model.FileWriteSealed:

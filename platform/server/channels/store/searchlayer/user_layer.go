@@ -97,12 +97,12 @@ func (s *SearchUserStore) Save(rctx request.CTX, user *model.User) (*model.User,
 	return nuser, err
 }
 
-func (s *SearchUserStore) PermanentDelete(rctx request.CTX, userId string) error {
+func (s *SearchUserStore) PermanentDelete(rctx request.CTX, userId string, requireFileRetirement ...bool) error {
 	user, userErr := s.UserStore.Get(rctx, userId)
 	if userErr != nil {
 		rctx.Logger().Warn("Encountered error deleting user", mlog.String("user_id", userId), mlog.Err(userErr))
 	}
-	err := s.UserStore.PermanentDelete(rctx, userId)
+	err := s.UserStore.PermanentDelete(rctx, userId, requireFileRetirement...)
 	if err == nil && userErr == nil {
 		s.deleteUserIndex(rctx, user)
 	}

@@ -5,4 +5,6 @@ package store
 
 import "errors"
 
+var ErrFileSearchPublication = errors.New("external file index publication is not fenced for account deletion")
+
 var ErrFileWriteFenced = errors.New("file write is no longer admitted")

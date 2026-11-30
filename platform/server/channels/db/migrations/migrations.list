@@ -483,3 +483,5 @@ channels/db/migrations/postgres/000249_add_channel_props.down.sql
 channels/db/migrations/postgres/000249_add_channel_props.up.sql
 channels/db/migrations/postgres/000250_bind_account_file_writes.down.sql
 channels/db/migrations/postgres/000250_bind_account_file_writes.up.sql
+channels/db/migrations/postgres/000251_record_account_file_purge.down.sql
+channels/db/migrations/postgres/000251_record_account_file_purge.up.sql

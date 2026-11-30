@@ -58,11 +58,11 @@ func (s *SqlAccountFileWriteStore) CommitFileSet(rctx request.CTX, op *model.Acc
 			}
 			if err := changedOne(tx.ExecContext(ctx, `DELETE FROM accountfilewrites WHERE objectkey=$1 AND fileid=$2 AND ownerid=$3
                 AND sourcefileid=$4 AND sourceownerid=$5 AND actorid=$6 AND purpose=$7 AND channelid=$8
-                AND generation=$9 AND state='stored' AND leaseuntil>clock_timestamp()`, key, info.Id, op.OwnerID, op.SourceFileID, op.SourceOwnerID, op.ActorID, op.Purpose, op.ChannelID, op.Generation)); err != nil {
+                AND generation=$9 AND storageid=$10 AND state='stored' AND leaseuntil>clock_timestamp()`, key, info.Id, op.OwnerID, op.SourceFileID, op.SourceOwnerID, op.ActorID, op.Purpose, op.ChannelID, op.Generation, op.StorageID)); err != nil {
 				return err
 			}
 		}
-		_, err := tx.NamedExecContext(ctx, namedParamRegex.ReplaceAllStringFunc(insertFileInfo, strings.ToLower), info)
+		err := insertManagedFileInfo(ctx, tx, info, op.StorageID)
 		if err == nil && info.CreatorId != op.OwnerID {
 			_, err = tx.ExecContext(ctx, "UPDATE fileinfo SET payloadownerid=$1 WHERE id=$2", op.OwnerID, info.Id)
 		}
@@ -91,6 +91,9 @@ func (s *SqlAccountFileWriteStore) CommitProfile(rctx request.CTX, op *model.Acc
 		if err := lockFileWriteScope(ctx, tx, op.AccountFileWriteBinding, source); err != nil {
 			return err
 		}
+		if err := guardFilePublications(ctx, tx, []string{op.Key}); err != nil {
+			return err
+		}
 		var installed string
 		var last int64
 		if err := tx.QueryRowContext(ctx, "SELECT COALESCE(profilewriteid,''), COALESCE(lastpictureupdate,0) FROM users WHERE id=$1", op.OwnerID).Scan(&installed, &last); err != nil {
@@ -107,7 +110,7 @@ func (s *SqlAccountFileWriteStore) CommitProfile(rctx request.CTX, op *model.Acc
 			return err
 		}
 		if previous != "" {
-			if err := changedOne(tx.ExecContext(ctx, "UPDATE accountfilewrites SET state='discarding', generation=generation+1 WHERE id=$1 AND ownerid=$2 AND state='linked'", previous, op.OwnerID)); err != nil {
+			if err := changedOne(tx.ExecContext(ctx, "UPDATE accountfilewrites SET state='discarding',previouslylinked=true, generation=generation+1 WHERE id=$1 AND ownerid=$2 AND state='linked'", previous, op.OwnerID)); err != nil {
 				return err
 			}
 		}
@@ -115,4 +118,19 @@ func (s *SqlAccountFileWriteStore) CommitProfile(rctx request.CTX, op *model.Acc
             updateat=CASE WHEN $3::bigint=0 THEN updateat ELSE abs($3::bigint) END WHERE id=$1`, op.OwnerID, op.ID, pictureUpdate)
 		return err
 	})
+}
+
+func insertManagedFileInfo(ctx context.Context, tx *sqlx.Tx, info *model.FileInfo, storageID string) error {
+	if info.PostId != "" {
+		if _, err := tx.ExecContext(ctx, "SELECT id FROM posts WHERE id=$1 FOR KEY SHARE", info.PostId); err != nil {
+			return err
+		}
+	}
+	if err := guardFilePublications(ctx, tx, fileSlotKeys(info)); err != nil {
+		return err
+	}
+	if _, err := tx.NamedExecContext(ctx, namedParamRegex.ReplaceAllStringFunc(insertFileInfo, strings.ToLower), info); err != nil {
+		return err
+	}
+	return changedOne(tx.ExecContext(ctx, "UPDATE fileinfo SET storageid=$2 WHERE id=$1", info.Id, storageID))
 }

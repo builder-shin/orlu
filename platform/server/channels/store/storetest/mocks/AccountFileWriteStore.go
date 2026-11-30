@@ -33,6 +33,24 @@ func (_m *AccountFileWriteStore) Bind(rctx request.CTX, op *model.AccountFileWri
 	return r0
 }
 
+// CheckFileSearchPublication provides a mock function with given fields: rctx, observedExternal
+func (_m *AccountFileWriteStore) CheckFileSearchPublication(rctx request.CTX, observedExternal bool) error {
+	ret := _m.Called(rctx, observedExternal)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CheckFileSearchPublication")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, bool) error); ok {
+		r0 = rf(rctx, observedExternal)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
 // ClaimCleanup provides a mock function with given fields: rctx, op
 func (_m *AccountFileWriteStore) ClaimCleanup(rctx request.CTX, op *model.AccountFileWrite) error {
 	ret := _m.Called(rctx, op)
@@ -217,9 +235,9 @@ func (_m *AccountFileWriteStore) Get(rctx request.CTX, id string) (*model.Accoun
 	return r0, r1
 }
 
-// ImportSourceIDs provides a mock function with given fields: rctx, key
-func (_m *AccountFileWriteStore) ImportSourceIDs(rctx request.CTX, key string) ([]string, error) {
-	ret := _m.Called(rctx, key)
+// ImportSourceIDs provides a mock function with given fields: rctx, key, forRetirement
+func (_m *AccountFileWriteStore) ImportSourceIDs(rctx request.CTX, key string, forRetirement bool) ([]string, error) {
+	ret := _m.Called(rctx, key, forRetirement)
 
 	if len(ret) == 0 {
 		panic("no return value specified for ImportSourceIDs")
@@ -227,19 +245,19 @@ func (_m *AccountFileWriteStore) ImportSourceIDs(rctx request.CTX, key string) (
 
 	var r0 []string
 	var r1 error
-	if rf, ok := ret.Get(0).(func(request.CTX, string) ([]string, error)); ok {
-		return rf(rctx, key)
+	if rf, ok := ret.Get(0).(func(request.CTX, string, bool) ([]string, error)); ok {
+		return rf(rctx, key, forRetirement)
 	}
-	if rf, ok := ret.Get(0).(func(request.CTX, string) []string); ok {
-		r0 = rf(rctx, key)
+	if rf, ok := ret.Get(0).(func(request.CTX, string, bool) []string); ok {
+		r0 = rf(rctx, key, forRetirement)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).([]string)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(request.CTX, string) error); ok {
-		r1 = rf(rctx, key)
+	if rf, ok := ret.Get(1).(func(request.CTX, string, bool) error); ok {
+		r1 = rf(rctx, key, forRetirement)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -247,9 +265,9 @@ func (_m *AccountFileWriteStore) ImportSourceIDs(rctx request.CTX, key string) (
 	return r0, r1
 }
 
-// LegacyUploadPaths provides a mock function with given fields: rctx, storageID
-func (_m *AccountFileWriteStore) LegacyUploadPaths(rctx request.CTX, storageID string) ([]string, error) {
-	ret := _m.Called(rctx, storageID)
+// LegacyUploadPaths provides a mock function with given fields: rctx, namespace, after
+func (_m *AccountFileWriteStore) LegacyUploadPaths(rctx request.CTX, namespace model.AccountFileNamespace, after string) ([]string, error) {
+	ret := _m.Called(rctx, namespace, after)
 
 	if len(ret) == 0 {
 		panic("no return value specified for LegacyUploadPaths")
@@ -257,19 +275,19 @@ func (_m *AccountFileWriteStore) LegacyUploadPaths(rctx request.CTX, storageID s
 
 	var r0 []string
 	var r1 error
-	if rf, ok := ret.Get(0).(func(request.CTX, string) ([]string, error)); ok {
-		return rf(rctx, storageID)
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountFileNamespace, string) ([]string, error)); ok {
+		return rf(rctx, namespace, after)
 	}
-	if rf, ok := ret.Get(0).(func(request.CTX, string) []string); ok {
-		r0 = rf(rctx, storageID)
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountFileNamespace, string) []string); ok {
+		r0 = rf(rctx, namespace, after)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).([]string)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(request.CTX, string) error); ok {
-		r1 = rf(rctx, storageID)
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountFileNamespace, string) error); ok {
+		r1 = rf(rctx, namespace, after)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -419,17 +437,24 @@ func (_m *AccountFileWriteStore) PublishReport(rctx request.CTX, op *model.Accou
 	return r0
 }
 
-// ReleaseLegacyUploadPath provides a mock function with given fields: rctx, storageID, key
-func (_m *AccountFileWriteStore) ReleaseLegacyUploadPath(rctx request.CTX, storageID string, key string) error {
-	ret := _m.Called(rctx, storageID, key)
+// RemoveLegacyUploadPath provides a mock function with given fields: rctx, namespace, key, remove, notify
+func (_m *AccountFileWriteStore) RemoveLegacyUploadPath(rctx request.CTX, namespace model.AccountFileNamespace, key string, remove model.AccountFileRemove, notify ...model.AccountFileRetirementHook) error {
+	_va := make([]interface{}, len(notify))
+	for _i := range notify {
+		_va[_i] = notify[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, rctx, namespace, key, remove)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
-		panic("no return value specified for ReleaseLegacyUploadPath")
+		panic("no return value specified for RemoveLegacyUploadPath")
 	}
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(request.CTX, string, string) error); ok {
-		r0 = rf(rctx, storageID, key)
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountFileNamespace, string, model.AccountFileRemove, ...model.AccountFileRetirementHook) error); ok {
+		r0 = rf(rctx, namespace, key, remove, notify...)
 	} else {
 		r0 = ret.Error(0)
 	}
@@ -605,6 +630,66 @@ func (_m *AccountFileWriteStore) RetireImport(rctx request.CTX, name string) (*m
 	return r0, r1
 }
 
+// RetireLegacyImport provides a mock function with given fields: rctx, namespace, key, uploadID
+func (_m *AccountFileWriteStore) RetireLegacyImport(rctx request.CTX, namespace model.AccountFileNamespace, key string, uploadID string) ([]string, error) {
+	ret := _m.Called(rctx, namespace, key, uploadID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for RetireLegacyImport")
+	}
+
+	var r0 []string
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountFileNamespace, string, string) ([]string, error)); ok {
+		return rf(rctx, namespace, key, uploadID)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountFileNamespace, string, string) []string); ok {
+		r0 = rf(rctx, namespace, key, uploadID)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]string)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountFileNamespace, string, string) error); ok {
+		r1 = rf(rctx, namespace, key, uploadID)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// RetireLegacyReportPart provides a mock function with given fields: rctx, namespace, jobID, part
+func (_m *AccountFileWriteStore) RetireLegacyReportPart(rctx request.CTX, namespace model.AccountFileNamespace, jobID string, part int) ([]string, error) {
+	ret := _m.Called(rctx, namespace, jobID, part)
+
+	if len(ret) == 0 {
+		panic("no return value specified for RetireLegacyReportPart")
+	}
+
+	var r0 []string
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountFileNamespace, string, int) ([]string, error)); ok {
+		return rf(rctx, namespace, jobID, part)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountFileNamespace, string, int) []string); ok {
+		r0 = rf(rctx, namespace, jobID, part)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]string)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountFileNamespace, string, int) error); ok {
+		r1 = rf(rctx, namespace, jobID, part)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // RetireReportPart provides a mock function with given fields: rctx, op
 func (_m *AccountFileWriteStore) RetireReportPart(rctx request.CTX, op *model.AccountFileWrite) error {
 	ret := _m.Called(rctx, op)
@@ -634,6 +719,24 @@ func (_m *AccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWri
 	var r0 error
 	if rf, ok := ret.Get(0).(func(request.CTX, *model.AccountFileWrite, string, []model.AccountFilePart) error); ok {
 		r0 = rf(rctx, op, channelID, parts)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// TransferPublishedFile provides a mock function with given fields: rctx, op
+func (_m *AccountFileWriteStore) TransferPublishedFile(rctx request.CTX, op *model.AccountFileWrite) error {
+	ret := _m.Called(rctx, op)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TransferPublishedFile")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.AccountFileWrite) error); ok {
+		r0 = rf(rctx, op)
 	} else {
 		r0 = ret.Error(0)
 	}

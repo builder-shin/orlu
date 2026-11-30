@@ -2091,6 +2091,24 @@ func (es *ElasticsearchInterfaceImpl) SearchFiles(channels model.ChannelList, se
 	return fileIds, nil
 }
 
+func (es *ElasticsearchInterfaceImpl) DeleteRetiredFile(ctx context.Context, id string) error {
+	es.mutex.Lock()
+	defer es.mutex.Unlock()
+	if es.ready.Load() == 0 || es.client == nil {
+		return errors.New("file search index is unavailable")
+	}
+	// Preserve this node's ordering with already buffered live writes.
+	if es.bulkProcessor != nil {
+		if err := es.bulkProcessor.Flush(); err != nil {
+			return err
+		}
+	}
+	cfg := es.Platform.Config().ElasticsearchSettings
+	ctx, cancel := context.WithTimeout(ctx, time.Duration(*cfg.RequestTimeoutSeconds)*time.Second)
+	defer cancel()
+	return common.DeleteRetiredFile(ctx, es.client, *cfg.IndexPrefix+common.IndexBaseFiles, id)
+}
+
 func (es *ElasticsearchInterfaceImpl) DeleteFile(fileID string) *model.AppError {
 	es.mutex.RLock()
 	defer es.mutex.RUnlock()

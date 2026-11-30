@@ -57,6 +57,18 @@ func (a *App) removeReportPart(jobID string, part int) *model.AppError {
 		return appErr
 	}
 	if op == nil {
+		if a.Srv().requiresManagedFiles() {
+			r := request.EmptyContext(a.Srv().Log())
+			_, ns, err := a.rawFileNamespace()
+			if err != nil {
+				return managedFileError(err)
+			}
+			keys, err := a.Srv().Store().AccountFileWrite().RetireLegacyReportPart(r, ns, jobID, part)
+			if err == nil {
+				err = a.drainRawFileKeys(r, ns.StorageID, keys)
+			}
+			return managedFileError(err)
+		}
 		return a.RemoveFile(makeFilePath(jobID, part, "csv"))
 	}
 	ctx := request.EmptyContext(a.Srv().Log())
@@ -67,5 +79,8 @@ func (a *App) removeReportPart(jobID string, part int) *model.AppError {
 	if err := a.Srv().Store().AccountFileWrite().RetireReportPart(ctx, op); err != nil {
 		return managedFileError(err)
 	}
-	return managedFileError(w.Recover(ctx, op))
+	if err := w.Recover(ctx, op); err != nil {
+		return managedFileError(err)
+	}
+	return managedFileError(a.drainRawFileKeys(ctx, op.StorageID, []string{op.Key}))
 }

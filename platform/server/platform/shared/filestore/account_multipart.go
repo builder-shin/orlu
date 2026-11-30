@@ -9,7 +9,9 @@ import (
 	"crypto/sha256"
 	"errors"
 	"fmt"
+	"maps"
 	"path"
+	"slices"
 	"strings"
 	"time"
 
@@ -50,6 +52,33 @@ var _ ManagedMultipartBackend = (*S3FileBackend)(nil)
 func (b *S3FileBackend) ManagedStorageID() string {
 	namespace := fmt.Sprintf("%t\x00%t\x00%s\x00%s\x00%s\x00%s", b.secure, b.isCloud, b.endpoint, b.region, b.bucket, path.Clean(b.pathPrefix))
 	return fmt.Sprintf("%x", sha256.Sum256([]byte(namespace)))
+}
+
+func AccountFileNamespaceFor(backend FileBackend) (*model.AccountFileNamespace, error) {
+	b, ok := backend.(interface {
+		ManagedStorageID() string
+		AccountFilePrefix() (string, error)
+	})
+	if !ok {
+		return nil, nil
+	}
+	prefix, err := b.AccountFilePrefix()
+	if err != nil {
+		return nil, err
+	}
+	return &model.AccountFileNamespace{StorageID: b.ManagedStorageID(), Prefix: prefix}, nil
+}
+
+// AccountFilePrefix pins raw key comparisons to this backend's actual namespace.
+func (b *S3FileBackend) AccountFilePrefix() (string, error) {
+	prefix := path.Clean(b.pathPrefix)
+	if b.isCloud || path.IsAbs(prefix) || prefix == ".." || strings.HasPrefix(prefix, "../") {
+		return "", errors.New("unverified storage namespace")
+	}
+	if b.pathPrefix == "" {
+		prefix = ""
+	}
+	return prefix, nil
 }
 
 func (b *S3FileBackend) managedKey(id string) (string, error) {
@@ -235,4 +264,156 @@ func (b *S3FileBackend) AbortManaged(ctx context.Context, id, upload string) err
 		}
 		return nil
 	})
+}
+
+// PurgeAccountFile operates on one immutable, admitted key after old raw writers
+// have been drained. Pagination completes before mutation to preserve markers.
+func (b *S3FileBackend) PurgeAccountFile(ctx context.Context, key string, expected *int64) error {
+	prefix, err := b.AccountFilePrefix()
+	if err != nil {
+		return err
+	}
+	physical := path.Join(prefix, key)
+	if prefix != "" && prefix != "." {
+		var ok bool
+		key, ok = strings.CutPrefix(physical, prefix+"/")
+		if !ok {
+			return errors.New("key outside storage namespace")
+		}
+	} else {
+		key = physical
+	}
+	if key == "." || key == ".." || strings.HasPrefix(key, "../") || path.IsAbs(key) {
+		return errors.New("unverified storage key")
+	}
+	if id, managed := strings.CutPrefix(key, ManagedFilePrefix); managed {
+		obj, err := b.StatManaged(ctx, id)
+		if err != nil {
+			return err
+		}
+		if obj != nil && (obj.Nonce != id || (expected != nil && obj.Size != *expected)) {
+			return errors.New("managed file identity changed")
+		}
+	}
+	ctx, cancel := context.WithTimeout(ctx, b.timeout)
+	defer cancel()
+	core := s3.Core{Client: b.privateS3Client()}
+	list := func() ([]string, error) {
+		var ids []string
+		var keyMarker, uploadMarker string
+		for {
+			page, err := core.ListMultipartUploads(ctx, b.bucket, physical, keyMarker, uploadMarker, "", 1000)
+			if err != nil {
+				return nil, err
+			}
+			for _, u := range page.Uploads {
+				if u.Key == physical {
+					if u.UploadID == "" {
+						return nil, errors.New("missing multipart identity")
+					}
+					ids = append(ids, u.UploadID)
+				}
+			}
+			if !page.IsTruncated {
+				return ids, nil
+			}
+			if keyMarker == page.NextKeyMarker && uploadMarker == page.NextUploadIDMarker {
+				return nil, errors.New("multipart listing did not advance")
+			}
+			keyMarker, uploadMarker = page.NextKeyMarker, page.NextUploadIDMarker
+		}
+	}
+	if expected != nil && !strings.HasPrefix(key, ManagedFilePrefix) {
+		stat, err := b.privateS3Client().StatObject(ctx, b.bucket, physical, s3.StatObjectOptions{})
+		if err != nil && s3.ToErrorResponse(err).Code != "NoSuchKey" {
+			return err
+		}
+		if err == nil && stat.Size != *expected {
+			return errors.New("legacy file length changed")
+		}
+	}
+	ids, err := list()
+	if err != nil {
+		return err
+	}
+	for _, id := range ids {
+		err = core.AbortMultipartUpload(ctx, b.bucket, physical, id)
+		if err != nil && s3.ToErrorResponse(err).Code != "NoSuchUpload" {
+			return err
+		}
+		_, err = core.ListObjectParts(ctx, b.bucket, physical, id, 0, 1)
+		if err == nil {
+			return errors.New("multipart upload remains")
+		}
+		if s3.ToErrorResponse(err).Code != "NoSuchUpload" {
+			return err
+		}
+	}
+	if len(ids) > 0 {
+		left, err := list()
+		if err != nil {
+			return err
+		}
+		if len(left) > 0 {
+			return errors.New("multipart upload remains")
+		}
+	}
+	if err = b.privateS3Client().RemoveObject(ctx, b.bucket, physical, s3.RemoveObjectOptions{}); err != nil {
+		return err
+	}
+	_, err = b.privateS3Client().StatObject(ctx, b.bucket, physical, s3.StatObjectOptions{})
+	if err == nil {
+		return errors.New("account file remains")
+	}
+	if s3.ToErrorResponse(err).Code != "NoSuchKey" {
+		return err
+	}
+	return nil
+}
+
+// LegacyTeamIDs reads only the directory immediately below teams/. A DM post
+// has no team ID, and its original team may no longer have a database row.
+func (b *S3FileBackend) LegacyTeamIDs(ctx context.Context) ([]string, error) {
+	ctx, cancel := context.WithTimeout(ctx, b.timeout)
+	defer cancel()
+	prefix := path.Join(b.pathPrefix, "teams") + "/"
+	teams := map[string]bool{}
+	add := func(key string) {
+		rest, ok := strings.CutPrefix(key, prefix)
+		if ok {
+			id, _, _ := strings.Cut(rest, "/")
+			if model.IsValidId(id) {
+				teams[id] = true
+			}
+		}
+	}
+	client := b.privateS3Client()
+	for object := range client.ListObjects(ctx, b.bucket, s3.ListObjectsOptions{Prefix: prefix, Recursive: false}) {
+		if object.Err != nil {
+			return nil, object.Err
+		}
+		add(object.Key)
+	}
+	var keyMarker, uploadMarker string
+	core := s3.Core{Client: client}
+	for {
+		page, err := core.ListMultipartUploads(ctx, b.bucket, prefix, keyMarker, uploadMarker, "/", 1000)
+		if err != nil {
+			return nil, err
+		}
+		for _, p := range page.CommonPrefixes {
+			add(p.Prefix)
+		}
+		for _, u := range page.Uploads {
+			add(u.Key)
+		}
+		if !page.IsTruncated {
+			break
+		}
+		if keyMarker == page.NextKeyMarker && uploadMarker == page.NextUploadIDMarker {
+			return nil, errors.New("multipart listing did not advance")
+		}
+		keyMarker, uploadMarker = page.NextKeyMarker, page.NextUploadIDMarker
+	}
+	return slices.Sorted(maps.Keys(teams)), nil
 }

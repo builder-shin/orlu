@@ -49,6 +49,24 @@ func (_m *AccountDeletionStore) Accept(rctx request.CTX, authorization model.Acc
 	return r0, r1
 }
 
+// ApplyFileCleanup provides a mock function with given fields: rctx, lease, op, step
+func (_m *AccountDeletionStore) ApplyFileCleanup(rctx request.CTX, lease model.AccountDeletionLease, op *model.AccountFileWrite, step string) error {
+	ret := _m.Called(rctx, lease, op, step)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ApplyFileCleanup")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, *model.AccountFileWrite, string) error); ok {
+		r0 = rf(rctx, lease, op, step)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
 // BeginThreadMove provides a mock function with given fields: rctx, sourceID, targetID
 func (_m *AccountDeletionStore) BeginThreadMove(rctx request.CTX, sourceID string, targetID string) (store.ThreadMoveGuard, error) {
 	ret := _m.Called(rctx, sourceID, targetID)
@@ -125,6 +143,104 @@ func (_m *AccountDeletionStore) Claim(rctx request.CTX, jobID string, workerNonc
 	}
 
 	return r0, r1
+}
+
+// ExpandPostedDMFile provides a mock function with given fields: rctx, lease, item, storageTeams
+func (_m *AccountDeletionStore) ExpandPostedDMFile(rctx request.CTX, lease model.AccountDeletionLease, item model.AccountFilePurgeItem, storageTeams []string) error {
+	ret := _m.Called(rctx, lease, item, storageTeams)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ExpandPostedDMFile")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFilePurgeItem, []string) error); ok {
+		r0 = rf(rctx, lease, item, storageTeams)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// FilePurgeAlias provides a mock function with given fields: rctx, lease, item
+func (_m *AccountDeletionStore) FilePurgeAlias(rctx request.CTX, lease model.AccountDeletionLease, item model.AccountFilePurgeItem) (*model.AccountFileAlias, bool, error) {
+	ret := _m.Called(rctx, lease, item)
+
+	if len(ret) == 0 {
+		panic("no return value specified for FilePurgeAlias")
+	}
+
+	var r0 *model.AccountFileAlias
+	var r1 bool
+	var r2 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFilePurgeItem) (*model.AccountFileAlias, bool, error)); ok {
+		return rf(rctx, lease, item)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFilePurgeItem) *model.AccountFileAlias); ok {
+		r0 = rf(rctx, lease, item)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.AccountFileAlias)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountDeletionLease, model.AccountFilePurgeItem) bool); ok {
+		r1 = rf(rctx, lease, item)
+	} else {
+		r1 = ret.Get(1).(bool)
+	}
+
+	if rf, ok := ret.Get(2).(func(request.CTX, model.AccountDeletionLease, model.AccountFilePurgeItem) error); ok {
+		r2 = rf(rctx, lease, item)
+	} else {
+		r2 = ret.Error(2)
+	}
+
+	return r0, r1, r2
+}
+
+// FinishFilePurge provides a mock function with given fields: rctx, lease, storageID, notify
+func (_m *AccountDeletionStore) FinishFilePurge(rctx request.CTX, lease model.AccountDeletionLease, storageID string, notify ...model.AccountFileRetirementHook) error {
+	_va := make([]interface{}, len(notify))
+	for _i := range notify {
+		_va[_i] = notify[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, rctx, lease, storageID)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
+
+	if len(ret) == 0 {
+		panic("no return value specified for FinishFilePurge")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, string, ...model.AccountFileRetirementHook) error); ok {
+		r0 = rf(rctx, lease, storageID, notify...)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// FinishFilePurgeItem provides a mock function with given fields: rctx, lease, item, retained
+func (_m *AccountDeletionStore) FinishFilePurgeItem(rctx request.CTX, lease model.AccountDeletionLease, item model.AccountFilePurgeItem, retained bool) error {
+	ret := _m.Called(rctx, lease, item, retained)
+
+	if len(ret) == 0 {
+		panic("no return value specified for FinishFilePurgeItem")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFilePurgeItem, bool) error); ok {
+		r0 = rf(rctx, lease, item, retained)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
 }
 
 // ListMarkedChannels provides a mock function with given fields: rctx, userID, afterID, limit
@@ -210,6 +326,160 @@ func (_m *AccountDeletionStore) LookupReceipt(rctx request.CTX, receiptHash stri
 
 	if rf, ok := ret.Get(1).(func(request.CTX, string) error); ok {
 		r1 = rf(rctx, receiptHash)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// NextFileCleanup provides a mock function with given fields: rctx, lease, storageID
+func (_m *AccountDeletionStore) NextFileCleanup(rctx request.CTX, lease model.AccountDeletionLease, storageID string) (*model.AccountFileWrite, error) {
+	ret := _m.Called(rctx, lease, storageID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for NextFileCleanup")
+	}
+
+	var r0 *model.AccountFileWrite
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, string) (*model.AccountFileWrite, error)); ok {
+		return rf(rctx, lease, storageID)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, string) *model.AccountFileWrite); ok {
+		r0 = rf(rctx, lease, storageID)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.AccountFileWrite)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountDeletionLease, string) error); ok {
+		r1 = rf(rctx, lease, storageID)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// NextFilePurge provides a mock function with given fields: rctx, lease
+func (_m *AccountDeletionStore) NextFilePurge(rctx request.CTX, lease model.AccountDeletionLease) (*model.AccountFilePurgeItem, error) {
+	ret := _m.Called(rctx, lease)
+
+	if len(ret) == 0 {
+		panic("no return value specified for NextFilePurge")
+	}
+
+	var r0 *model.AccountFilePurgeItem
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease) (*model.AccountFilePurgeItem, error)); ok {
+		return rf(rctx, lease)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease) *model.AccountFilePurgeItem); ok {
+		r0 = rf(rctx, lease)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.AccountFilePurgeItem)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountDeletionLease) error); ok {
+		r1 = rf(rctx, lease)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// PrepareFilePurge provides a mock function with given fields: rctx, lease, actual, verified
+func (_m *AccountDeletionStore) PrepareFilePurge(rctx request.CTX, lease model.AccountDeletionLease, actual model.AccountFileNamespace, verified model.AccountFileNamespace) (string, error) {
+	ret := _m.Called(rctx, lease, actual, verified)
+
+	if len(ret) == 0 {
+		panic("no return value specified for PrepareFilePurge")
+	}
+
+	var r0 string
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFileNamespace, model.AccountFileNamespace) (string, error)); ok {
+		return rf(rctx, lease, actual, verified)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFileNamespace, model.AccountFileNamespace) string); ok {
+		r0 = rf(rctx, lease, actual, verified)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountDeletionLease, model.AccountFileNamespace, model.AccountFileNamespace) error); ok {
+		r1 = rf(rctx, lease, actual, verified)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// RemoveFilePayloads provides a mock function with given fields: rctx, files, namespace, remove
+func (_m *AccountDeletionStore) RemoveFilePayloads(rctx request.CTX, files []*model.FileInfo, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error {
+	ret := _m.Called(rctx, files, namespace, remove)
+
+	if len(ret) == 0 {
+		panic("no return value specified for RemoveFilePayloads")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, []*model.FileInfo, model.AccountFileNamespace, model.AccountFileRemove) error); ok {
+		r0 = rf(rctx, files, namespace, remove)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// RemoveLegacyProfile provides a mock function with given fields: rctx, userID, namespace, remove
+func (_m *AccountDeletionStore) RemoveLegacyProfile(rctx request.CTX, userID string, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error {
+	ret := _m.Called(rctx, userID, namespace, remove)
+
+	if len(ret) == 0 {
+		panic("no return value specified for RemoveLegacyProfile")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, model.AccountFileNamespace, model.AccountFileRemove) error); ok {
+		r0 = rf(rctx, userID, namespace, remove)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// RepairFileWrite provides a mock function with given fields: rctx, lease, item, alias, opID, transition, uploadID, parts
+func (_m *AccountDeletionStore) RepairFileWrite(rctx request.CTX, lease model.AccountDeletionLease, item model.AccountFilePurgeItem, alias model.AccountFileAlias, opID string, transition string, uploadID string, parts []model.AccountFilePart) (*model.AccountFileWrite, error) {
+	ret := _m.Called(rctx, lease, item, alias, opID, transition, uploadID, parts)
+
+	if len(ret) == 0 {
+		panic("no return value specified for RepairFileWrite")
+	}
+
+	var r0 *model.AccountFileWrite
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFilePurgeItem, model.AccountFileAlias, string, string, string, []model.AccountFilePart) (*model.AccountFileWrite, error)); ok {
+		return rf(rctx, lease, item, alias, opID, transition, uploadID, parts)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountDeletionLease, model.AccountFilePurgeItem, model.AccountFileAlias, string, string, string, []model.AccountFilePart) *model.AccountFileWrite); ok {
+		r0 = rf(rctx, lease, item, alias, opID, transition, uploadID, parts)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.AccountFileWrite)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountDeletionLease, model.AccountFilePurgeItem, model.AccountFileAlias, string, string, string, []model.AccountFilePart) error); ok {
+		r1 = rf(rctx, lease, item, alias, opID, transition, uploadID, parts)
 	} else {
 		r1 = ret.Error(1)
 	}

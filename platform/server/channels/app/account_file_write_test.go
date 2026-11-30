@@ -20,6 +20,7 @@ import (
 
 	"github.com/builder-shin/orlu/platform/server/channels/app/imports"
 	"github.com/builder-shin/orlu/platform/server/channels/store"
+	"github.com/builder-shin/orlu/platform/server/channels/store/sqlstore"
 	"github.com/builder-shin/orlu/platform/server/platform/shared/filestore"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
@@ -34,26 +35,50 @@ type managedUploadTestStorage struct {
 	bucket, prefix string
 }
 
+func fileFixtureNamespace(t *testing.T, b interface {
+	ManagedStorageID() string
+	AccountFilePrefix() (string, error)
+}) model.AccountFileNamespace {
+	t.Helper()
+	prefix, err := b.AccountFilePrefix()
+	require.NoError(t, err)
+	return model.AccountFileNamespace{StorageID: b.ManagedStorageID(), Prefix: prefix}
+}
+
 func setupManagedUpload(t *testing.T) (*TestHelper, *managedUploadTestStorage) {
 	return setupManagedUploadWithStore(t, nil)
 }
 func setupManagedUploadWithStore(t *testing.T, decorate func(store.Store) store.Store) (*TestHelper, *managedUploadTestStorage) {
+	return setupManagedUploadWithPrefix(t, "files", decorate)
+}
+func setupManagedUploadWithPrefix(t *testing.T, prefix string, decorate func(store.Store) store.Store) (*TestHelper, *managedUploadTestStorage) {
+	return setupManagedUploadFixture(t, prefix, decorate, nil)
+}
+func setupManagedUploadFixture(t *testing.T, prefix string, decorate func(store.Store) store.Store, wrap func(purgeFileBackend) filestore.FileBackend) (*TestHelper, *managedUploadTestStorage) {
 	t.Helper()
 	if os.Getenv("ORLU_TASK1B_MINIO") != "1" {
 		t.Skip("requires disposable localhost MinIO")
 	}
-	cfg := filestore.FileBackendSettings{AmazonS3AccessKeyId: os.Getenv("MINIO_ROOT_USER"), AmazonS3SecretAccessKey: os.Getenv("MINIO_ROOT_PASSWORD"), AmazonS3Endpoint: "127.0.0.1:55900", AmazonS3Bucket: "app-" + model.NewId(), AmazonS3PathPrefix: "files", AmazonS3RequestTimeoutMilliseconds: 5000, AmazonS3Region: "us-east-1"}
+	cfg := filestore.FileBackendSettings{AmazonS3AccessKeyId: os.Getenv("MINIO_ROOT_USER"), AmazonS3SecretAccessKey: os.Getenv("MINIO_ROOT_PASSWORD"), AmazonS3Endpoint: "127.0.0.1:55900", AmazonS3Bucket: "app-" + model.NewId(), AmazonS3PathPrefix: prefix, AmazonS3RequestTimeoutMilliseconds: 5000, AmazonS3Region: "us-east-1"}
 	backend, err := filestore.NewS3FileBackendWithoutBifrost(cfg)
 	require.NoError(t, err)
 	require.NoError(t, backend.MakeBucket())
 	client, err := s3.New(cfg.AmazonS3Endpoint, &s3.Options{Creds: credentials.NewStaticV4(cfg.AmazonS3AccessKeyId, cfg.AmazonS3SecretAccessKey, ""), Region: cfg.AmazonS3Region})
 	require.NoError(t, err)
-	t.Cleanup(func() { require.NoError(t, client.RemoveBucket(context.Background(), cfg.AmazonS3Bucket)) })
+	t.Cleanup(func() {
+		require.NoError(t, client.RemoveBucket(context.Background(), cfg.AmazonS3Bucket), "disposable fixture bucket %s", cfg.AmazonS3Bucket)
+	})
 	db, sql, settings, search := setupStores(t)
+	require.NoError(t, sqlstore.WithFileNamespace(func() (*model.AccountFileNamespace, error) { return filestore.AccountFileNamespaceFor(backend) })(sql))
 	if decorate != nil {
 		db = decorate(db)
 	}
-	th := setupTestHelper(db, sql, settings, search, false, true, nil, []Option{SetFileStore(backend)}, t).InitBasic(t)
+	var files filestore.FileBackend = backend
+	if wrap != nil {
+		files = wrap(backend)
+	}
+	th := setupTestHelper(db, sql, settings, search, false, true, nil, []Option{SetFileStore(files)}, t).InitBasic(t)
+	require.NoError(t, sqlstore.WithExternalFileIndexing(func() bool { return *th.App.Config().ElasticsearchSettings.EnableIndexing })(sql))
 	th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableSelfServiceAccountDeletion = true })
 	return th, &managedUploadTestStorage{S3FileBackend: backend, core: s3.Core{Client: client}, bucket: cfg.AmazonS3Bucket, prefix: cfg.AmazonS3PathPrefix}
 }

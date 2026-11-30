@@ -560,8 +560,24 @@ func (a *App) MigrateFilenamesToFileInfos(rctx request.CTX, post *model.Post) []
 
 	savedInfos := make([]*model.FileInfo, 0, len(infos))
 	fileIDs := make([]string, 0, len(filenames))
+	if a.Srv().requiresManagedFiles() {
+		if len(infos) != len(filenames) {
+			return nil
+		}
+		b, ns, err := a.rawFileNamespace()
+		if err != nil {
+			return nil
+		}
+		saved, err := a.Srv().Store().FileInfo().CommitLegacyPostFiles(rctx, post, infos, ns, b.FileExists)
+		if err != nil {
+			rctx.Logger().Warn("Legacy post attachment conversion will retry", mlog.String("post_id", post.Id), mlog.Err(err))
+			return nil
+		}
+		return saved
+	}
+	save := a.Srv().Store().FileInfo().Save
 	for _, info := range infos {
-		if _, nErr = a.Srv().Store().FileInfo().Save(rctx, info); nErr != nil {
+		if _, nErr = save(rctx, info); nErr != nil {
 			rctx.Logger().Error(
 				"Unable to save file info when migrating post to use FileInfos",
 				mlog.String("post_id", post.Id),
@@ -1859,7 +1875,8 @@ func getFileExtFromMimeType(mimeType string) string {
 }
 
 func (a *App) PermanentDeleteFilesByPost(rctx request.CTX, postID string, report *model.PostDeletionReport) *model.AppError {
-	fileInfos, err := a.Srv().Store().FileInfo().GetForPost(postID, false, true, true)
+	_, managed := a.Srv().FileBackend().(filestore.ManagedMultipartBackend)
+	fileInfos, err := a.Srv().Store().FileInfo().GetForPost(postID, managed, true, !managed)
 	if err != nil {
 		if report != nil {
 			report.AddStep(i18n.TranslationId("app.data_spillage.report.step.file_attachments"), model.StepFailed, "", []string{err.Error()})
@@ -1867,6 +1884,15 @@ func (a *App) PermanentDeleteFilesByPost(rctx request.CTX, postID string, report
 		}
 
 		return model.NewAppError("PermanentDeleteFilesByPost", "app.file_info.get_by_post_id.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	}
+	if managed {
+		if err := a.retireFileSnapshot(rctx, postID, "", fileInfos); err != nil {
+			if report != nil {
+				report.AddStep(i18n.TranslationId("app.data_spillage.report.step.file_attachments"), model.StepFailed, "", []string{err.Error()})
+				report.AddStep(i18n.TranslationId("app.data_spillage.report.step.fileinfo_rows"), model.StepFailed, "", []string{err.Error()})
+			}
+			return managedFileError(err)
+		}
 	}
 	if len(fileInfos) == 0 {
 		rctx.Logger().Debug("No files found for post", mlog.String("post_id", postID))
@@ -1884,7 +1910,10 @@ func (a *App) PermanentDeleteFilesByPost(rctx request.CTX, postID string, report
 		fileInfoIDs = append(fileInfoIDs, fmt.Sprintf("`%s`", fileInfo.Id))
 	}
 
-	errs := a.RemoveFilesFromFileStore(rctx, fileInfos)
+	var errs []*model.AppError
+	if !managed {
+		errs = a.RemoveFilesFromFileStore(rctx, fileInfos)
+	}
 	if len(errs) > 0 {
 		if report != nil {
 			errMessages := make([]string, 0, len(errs))
@@ -1899,7 +1928,9 @@ func (a *App) PermanentDeleteFilesByPost(rctx request.CTX, postID string, report
 		}
 	}
 
-	err = a.Srv().Store().FileInfo().PermanentDeleteForPost(rctx, postID)
+	if !managed {
+		err = a.Srv().Store().FileInfo().PermanentDeleteForPost(rctx, postID)
+	}
 	if err != nil {
 		if report != nil {
 			report.AddStep(i18n.TranslationId("app.data_spillage.report.step.fileinfo_rows"), model.StepFailed, "", []string{err.Error()})
@@ -1919,6 +1950,20 @@ func (a *App) PermanentDeleteFilesByPost(rctx request.CTX, postID string, report
 }
 
 func (a *App) RemoveFilesFromFileStore(rctx request.CTX, fileInfos []*model.FileInfo) []*model.AppError {
+	fileBackend := a.Srv().FileBackend()
+	if _, ok := fileBackend.(filestore.ManagedMultipartBackend); ok && len(fileInfos) != 0 {
+		b, ns, err := a.rawFileNamespace()
+		if err != nil {
+			return []*model.AppError{managedFileError(err)}
+		}
+		err = a.Srv().Store().AccountDeletion().RemoveFilePayloads(rctx, fileInfos, ns, func(key string, size *int64) error {
+			return b.PurgeAccountFile(rctx.Context(), key, size)
+		})
+		if err != nil {
+			return []*model.AppError{managedFileError(err)}
+		}
+		return nil
+	}
 	errs := []*model.AppError{}
 
 	for _, info := range fileInfos {

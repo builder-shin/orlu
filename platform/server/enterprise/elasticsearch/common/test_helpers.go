@@ -6,9 +6,15 @@ package common
 import (
 	"encoding/json"
 	"fmt"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"os/exec"
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 
 	"github.com/builder-shin/orlu/platform/server/channels/app/password/hashers"
@@ -239,4 +245,89 @@ func CheckMatchesEqual(t *testing.T, expected model.PostSearchMatches, actual ma
 	for postId, expectedMatches := range expected {
 		a.ElementsMatch(expectedMatches, actual[postId], fmt.Sprintf("%v: expected %v, got %v", postId, expectedMatches, actual[postId]))
 	}
+}
+
+// CheckRetiredFileConfirmation exercises the configured transport and its live
+// bulk writer against the same remote responses for both supported clients.
+func CheckRetiredFileConfirmation(t *testing.T, index, id string, connect func(http.Handler) (queue func(), retire func() error)) {
+	t.Helper()
+	var calls atomic.Int32
+	var priorIndex atomic.Bool
+	queue, retire := connect(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("X-Elastic-Product", "Elasticsearch")
+		if r.URL.Path == "/_bulk" {
+			body, err := io.ReadAll(r.Body)
+			if err != nil {
+				http.Error(w, "invalid bulk", 400)
+				return
+			}
+			var items []string
+			for line := range strings.SplitSeq(string(body), "\n") {
+				switch {
+				case strings.Contains(line, `"index":{`):
+					priorIndex.Store(true)
+					items = append(items, `{"index":{"status":201}}`)
+				case strings.Contains(line, `"delete":{`):
+					items = append(items, `{"delete":{"status":200}}`)
+				}
+			}
+			fmt.Fprintf(w, `{"took":1,"errors":false,"items":[%s]}`, strings.Join(items, ","))
+			return
+		}
+		if r.Method != http.MethodDelete || r.URL.Path != "/"+index+"/_doc/"+id || r.URL.Query().Get("refresh") != "true" {
+			http.Error(w, "unexpected request", 400)
+			return
+		}
+		switch calls.Add(1) {
+		case 1:
+			w.WriteHeader(403)
+			fmt.Fprint(w, `{"error":{"type":"security_exception"},"status":403}`)
+		case 2:
+			fmt.Fprintf(w, `{"_index":%q,"_id":%q,"result":"deleted","_shards":{"total":1,"successful":1,"failed":0}}`, index, id)
+		case 3:
+			w.WriteHeader(404)
+			fmt.Fprintf(w, `{"_index":%q,"_id":%q,"result":"not_found","_shards":{"total":1,"successful":1,"failed":0}}`, index, id)
+		case 4:
+			fmt.Fprintf(w, `{"_index":%q,"_id":%q,"result":"deleted","_shards":{"successful":1,"failed":1}}`, index, id)
+		case 5:
+			w.WriteHeader(404)
+			fmt.Fprintf(w, `{"_index":%q,"_id":"unrelated","result":"not_found","_shards":{"successful":1,"failed":0}}`, index)
+		case 6:
+			w.WriteHeader(404)
+			fmt.Fprintf(w, `{"error":{"type":"index_not_found_exception","index":%q},"status":404}`, index)
+		default:
+			w.WriteHeader(404)
+			fmt.Fprint(w, `{"message":"unrelated proxy 404"}`)
+		}
+	}))
+	queue()
+	require.Zero(t, calls.Load())
+	require.Error(t, retire())
+	require.True(t, priorIndex.Load(), "queued local index must precede the direct delete")
+	require.NoError(t, retire())
+	require.NoError(t, retire())
+	require.Error(t, retire())
+	require.Error(t, retire())
+	require.NoError(t, retire())
+	require.Error(t, retire())
+	require.EqualValues(t, 7, calls.Load())
+}
+
+// CheckLostBufferedDeletion runs the enqueue in a separate process that ends
+// before the live writer's flush. The remote endpoint survives that process.
+func CheckLostBufferedDeletion(t *testing.T, enqueue func(endpoint string)) {
+	t.Helper()
+	const key = "ORLU_F2_BUFFERED_DELETE_CHILD"
+	if endpoint := os.Getenv(key); endpoint != "" {
+		enqueue(endpoint)
+		return
+	}
+	var requests atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { requests.Add(1) }))
+	defer server.Close()
+	cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^"+t.Name()+"$", "-test.count=1")
+	cmd.Env = append(os.Environ(), key+"="+server.URL)
+	require.NoError(t, cmd.Run())
+	require.Zero(t, requests.Load())
 }

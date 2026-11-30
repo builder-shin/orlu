@@ -14,6 +14,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	elastic "github.com/elastic/go-elasticsearch/v8"
 	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
@@ -629,4 +630,33 @@ func TestElasticsearchStopCleansUpProcessors(t *testing.T) {
 			require.Equal(t, 1, syncBulk.stopCalls)
 		})
 	}
+}
+
+func TestRetiredFileNeedsRemoteConfirmation(t *testing.T) {
+	th := api4.SetupEnterprise(t).InitBasic(t)
+	id := model.NewId()
+	index := *th.App.Config().ElasticsearchSettings.IndexPrefix + common.IndexBaseFiles
+	common.CheckRetiredFileConfirmation(t, index, id, func(handler http.Handler) (func(), func() error) {
+		client := newTestClient(t, handler)
+		bulk, err := NewDataBulkClient(common.BulkSettings{FlushBytes: 1 << 20, FlushInterval: time.Hour}, client, time.Second, th.Server.Log())
+		require.NoError(t, err)
+		t.Cleanup(func() { _ = bulk.Stop() })
+		engine := &ElasticsearchInterfaceImpl{Platform: th.Server.Platform(), client: client, bulkProcessor: bulk}
+		engine.ready.Store(1)
+		engine.healthy.Store(1)
+		return func() {
+			require.Nil(t, engine.IndexFile(&model.FileInfo{Id: id}, model.NewId()))
+			require.Nil(t, engine.DeleteFile(id))
+		}, func() error { return engine.DeleteRetiredFile(t.Context(), id) }
+	})
+}
+
+func TestBufferedFileDeletionLostOnExit(t *testing.T) {
+	common.CheckLostBufferedDeletion(t, func(endpoint string) {
+		client, err := elastic.NewTypedClient(elastic.Config{Addresses: []string{endpoint}})
+		require.NoError(t, err)
+		bulk, err := NewDataBulkClient(common.BulkSettings{FlushBytes: 1 << 20, FlushInterval: time.Hour}, client, time.Second, mlog.CreateTestLogger(t))
+		require.NoError(t, err)
+		require.NoError(t, bulk.DeleteOp(types.DeleteOperation{Index_: new("files"), Id_: new("fixture")}))
+	})
 }

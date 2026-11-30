@@ -24,6 +24,8 @@ type AppIface interface {
 	ListDirectory(path string) ([]string, *model.AppError)
 	FileModTime(path string) (time.Time, *model.AppError)
 	RemoveFile(path string) *model.AppError
+	ManagedImportRetention() bool
+	RetireLegacyImportPath(key string) *model.AppError
 	DeleteImport(name string) *model.AppError
 }
 
@@ -76,6 +78,12 @@ func MakeWorker(jobServer *jobs.JobServer, app AppIface, s store.Store) *jobs.Si
 			}
 
 			if time.Now().After(modTime.Add(retentionTime)) {
+				if app.ManagedImportRetention() {
+					if err := app.RetireLegacyImportPath(imports[i]); err != nil {
+						multipleErrors.Append(err)
+					}
+					continue
+				}
 				// expected format if uploaded through the API is
 				// ${uploadID}_${filename}${model.IncompleteUploadSuffix}
 				minLen := 26 + 1 + len(model.IncompleteUploadSuffix)

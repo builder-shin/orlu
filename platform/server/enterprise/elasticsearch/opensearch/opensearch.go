@@ -2180,6 +2180,24 @@ func (os *OpensearchInterfaceImpl) SearchFiles(channels model.ChannelList, searc
 	return fileIds, nil
 }
 
+func (os *OpensearchInterfaceImpl) DeleteRetiredFile(ctx context.Context, id string) error {
+	os.mutex.Lock()
+	defer os.mutex.Unlock()
+	if os.ready.Load() == 0 || os.client == nil {
+		return errors.New("file search index is unavailable")
+	}
+	// Preserve this node's ordering with already buffered live writes.
+	if os.bulkProcessor != nil {
+		if err := os.bulkProcessor.Flush(); err != nil {
+			return err
+		}
+	}
+	cfg := os.Platform.Config().ElasticsearchSettings
+	ctx, cancel := context.WithTimeout(ctx, time.Duration(*cfg.RequestTimeoutSeconds)*time.Second)
+	defer cancel()
+	return common.DeleteRetiredFile(ctx, os.client.Client, *cfg.IndexPrefix+common.IndexBaseFiles, id)
+}
+
 func (os *OpensearchInterfaceImpl) DeleteFile(fileID string) *model.AppError {
 	os.mutex.RLock()
 	defer os.mutex.RUnlock()

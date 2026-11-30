@@ -117,6 +117,18 @@ type ThreadMoveGuard interface {
 }
 
 type AccountDeletionStore interface {
+	RemoveLegacyProfile(rctx request.CTX, userID string, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error
+	ExpandPostedDMFile(rctx request.CTX, lease model.AccountDeletionLease, item model.AccountFilePurgeItem, storageTeams []string) error
+	NextFileCleanup(rctx request.CTX, lease model.AccountDeletionLease, storageID string) (*model.AccountFileWrite, error)
+	ApplyFileCleanup(rctx request.CTX, lease model.AccountDeletionLease, op *model.AccountFileWrite, step string) error
+	FinishFilePurge(rctx request.CTX, lease model.AccountDeletionLease, storageID string, notify ...model.AccountFileRetirementHook) error
+	PrepareFilePurge(rctx request.CTX, lease model.AccountDeletionLease, actual, verified model.AccountFileNamespace) (string, error)
+	NextFilePurge(rctx request.CTX, lease model.AccountDeletionLease) (*model.AccountFilePurgeItem, error)
+	FilePurgeAlias(rctx request.CTX, lease model.AccountDeletionLease, item model.AccountFilePurgeItem) (*model.AccountFileAlias, bool, error)
+	FinishFilePurgeItem(rctx request.CTX, lease model.AccountDeletionLease, item model.AccountFilePurgeItem, retained bool) error
+	RepairFileWrite(rctx request.CTX, lease model.AccountDeletionLease, item model.AccountFilePurgeItem, alias model.AccountFileAlias, opID, transition, uploadID string, parts []model.AccountFilePart) (*model.AccountFileWrite, error)
+
+	RemoveFilePayloads(rctx request.CTX, files []*model.FileInfo, namespace model.AccountFileNamespace, remove model.AccountFileRemove) error
 	BeginThreadMove(rctx request.CTX, sourceID, targetID string) (ThreadMoveGuard, error)
 	ListMarkedChannels(rctx request.CTX, userID, afterID string, limit int) (model.ChannelList, error)
 	Accept(rctx request.CTX, authorization model.AccountDeletionAuthorization, receiptHash string) (*model.AccountDeletionProgress, error)
@@ -129,17 +141,22 @@ type AccountDeletionStore interface {
 
 type AccountFileWriteStore interface {
 	ReserveUpload(rctx request.CTX, us *model.UploadSession, storageID string) (*model.AccountFileWrite, error)
-	ImportSourceIDs(rctx request.CTX, key string) ([]string, error)
+	// A positive observation is durable. A negative argument also checks the configured engine and prior observations.
+	CheckFileSearchPublication(rctx request.CTX, observedExternal bool) error
+	ImportSourceIDs(rctx request.CTX, key string, forRetirement bool) ([]string, error)
 	ExpireImportPrefixes(rctx request.CTX, beforeMillis int64) error
 	ReportPart(rctx request.CTX, jobID string, part int) (*model.AccountFileWrite, error)
 	LinkReportPart(rctx request.CTX, op *model.AccountFileWrite, part int) error
+	RetireLegacyReportPart(rctx request.CTX, namespace model.AccountFileNamespace, jobID string, part int) ([]string, error)
 	RetireReportPart(rctx request.CTX, op *model.AccountFileWrite) error
 	PublishReport(rctx request.CTX, op *model.AccountFileWrite, info *model.FileInfo) error
 	CommitUpload(rctx request.CTX, op *model.AccountFileWrite, session *model.UploadSession, info *model.FileInfo) error
 	ManagedImports(rctx request.CTX, id string) (map[string]string, error)
 	RetireImport(rctx request.CTX, name string) (*model.AccountFileWrite, error)
-	LegacyUploadPaths(rctx request.CTX, storageID string) ([]string, error)
-	ReleaseLegacyUploadPath(rctx request.CTX, storageID, key string) error
+	LegacyUploadPaths(rctx request.CTX, namespace model.AccountFileNamespace, after string) ([]string, error)
+	RemoveLegacyUploadPath(rctx request.CTX, namespace model.AccountFileNamespace, key string, remove model.AccountFileRemove, notify ...model.AccountFileRetirementHook) error
+	TransferPublishedFile(rctx request.CTX, op *model.AccountFileWrite) error
+	RetireLegacyImport(rctx request.CTX, namespace model.AccountFileNamespace, key string, uploadID string) ([]string, error)
 	FilePayloadOwner(rctx request.CTX, fileID string) (string, error)
 	ReserveFor(rctx request.CTX, ownerID, fileID, storageID string, binding model.AccountFileWriteBinding, source *model.FileInfo) (*model.AccountFileWrite, error)
 	CommitFileSet(rctx request.CTX, op *model.AccountFileWrite, info, source *model.FileInfo) error
@@ -575,7 +592,7 @@ type UserStore interface {
 	TryIncrementFailedPasswordAttempts(userID string, maxAttempts int) (bool, error)
 	DecrementFailedPasswordAttempts(userID string) error
 	GetSystemAdminProfiles() (map[string]*model.User, error)
-	PermanentDelete(rctx request.CTX, userID string) error
+	PermanentDelete(rctx request.CTX, userID string, requireFileRetirement ...bool) error
 	AnalyticsActiveCount(timestamp int64, options model.UserCountOptions) (int64, error)
 	AnalyticsActiveCountForPeriod(startTime int64, endTime int64, options model.UserCountOptions) (int32, error)
 	GetUnreadCount(userID string, isCRTEnabled bool) (int64, error)
@@ -859,8 +876,13 @@ type FileInfoStore interface {
 	GetByPath(path string) (*model.FileInfo, error)
 	GetForPost(postID string, readFromMaster, includeDeleted, allowFromCache bool) ([]*model.FileInfo, error)
 	GetForUser(userID string) ([]*model.FileInfo, error)
+	CommitLegacyPostFiles(rctx request.CTX, post *model.Post, files []*model.FileInfo, namespace model.AccountFileNamespace, exists model.AccountFileExists) ([]*model.FileInfo, error)
+	GetForUserRemoval(rctx request.CTX, userID string) ([]*model.FileInfo, error)
+	RetireFiles(rctx request.CTX, scope model.AccountFileRemoval, observed []*model.FileInfo) (*model.AccountFileRetirement, error)
 	GetWithOptions(page, perPage int, opt *model.GetFileInfosOptions) ([]*model.FileInfo, error)
 	InvalidateFileInfosForPostCache(postID string, deleted bool)
+	FlushRetiredFile(rctx request.CTX, fileID, postID string) error
+	InvalidateFilePaths(fileID, postID string)
 	AttachToPost(rctx request.CTX, fileID string, postID string, channelID, creatorID string) error
 	DeleteForPost(rctx request.CTX, postID string) (string, error)
 	DeleteForPostByIds(rctx request.CTX, postId string, fileIDs []string) error

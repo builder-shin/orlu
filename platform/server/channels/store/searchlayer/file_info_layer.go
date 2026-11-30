@@ -4,6 +4,8 @@
 package searchlayer
 
 import (
+	"context"
+	"errors"
 	"fmt"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
@@ -221,4 +223,56 @@ func (s SearchFileInfoStore) Search(rctx request.CTX, paramsList []*model.Search
 	}
 
 	return s.FileInfoStore.Search(rctx, paramsList, userId, teamId, page, perPage)
+}
+
+func (s SearchFileInfoStore) RetireFiles(r request.CTX, scope model.AccountFileRemoval, files []*model.FileInfo) (*model.AccountFileRetirement, error) {
+	retired, err := s.FileInfoStore.RetireFiles(r, scope, files)
+	if err == nil {
+		for _, f := range retired.Files {
+			s.deleteFileIndex(r, f.ID)
+		}
+	}
+	return retired, err
+}
+
+func (s SearchFileInfoStore) CommitLegacyPostFiles(r request.CTX, p *model.Post, files []*model.FileInfo, ns model.AccountFileNamespace, exists model.AccountFileExists) ([]*model.FileInfo, error) {
+	saved, err := s.FileInfoStore.CommitLegacyPostFiles(r, p, files, ns, exists)
+	if err != nil {
+		return nil, err
+	}
+	for _, f := range saved {
+		s.indexFile(r, f)
+	}
+	if len(s.rootStore.searchEngine.GetActiveEngines()) > 0 {
+		current, err := s.rootStore.Post().GetSingle(store.RequestContextWithMaster(r), p.Id, false)
+		if err == nil {
+			SearchPostStore{rootStore: s.rootStore}.indexPost(r, current)
+		}
+	}
+	return saved, nil
+}
+func (s SearchFileInfoStore) FlushRetiredFile(r request.CTX, fileID, postID string) error {
+	if *s.rootStore.getConfig().ElasticsearchSettings.EnableIndexing {
+		// A config change during a physical retirement can reach this
+		// callback after the initial check. Persist the observation before I/O.
+		if err := s.rootStore.AccountFileWrite().CheckFileSearchPublication(r, true); !errors.Is(err, store.ErrFileSearchPublication) {
+			return errors.Join(store.ErrFileSearchPublication, err)
+		}
+		engine := s.rootStore.searchEngine.ElasticsearchEngine
+		if engine == nil || !engine.IsActive() || !engine.IsHealthy() {
+			return fmt.Errorf("configured file search index is unavailable")
+		}
+		confirm, ok := engine.(interface {
+			DeleteRetiredFile(context.Context, string) error
+		})
+		if !ok {
+			return fmt.Errorf("search engine %s cannot confirm file document deletion", engine.GetName())
+		}
+		if err := confirm.DeleteRetiredFile(r.Context(), fileID); err != nil {
+			return err
+		}
+		// Other nodes and rebuild workers can retain unpublished FI snapshots.
+		return store.ErrFileSearchPublication
+	}
+	return s.FileInfoStore.FlushRetiredFile(r, fileID, postID)
 }

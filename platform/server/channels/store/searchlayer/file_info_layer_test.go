@@ -4,11 +4,13 @@
 package searchlayer_test
 
 import (
+	"context"
 	"testing"
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
+	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/channels/store/searchlayer"
 	storemocks "github.com/builder-shin/orlu/platform/server/channels/store/storetest/mocks"
 	"github.com/builder-shin/orlu/platform/server/platform/services/searchengine"
@@ -68,4 +70,43 @@ func TestFileIndexing(t *testing.T) {
 
 		es.AssertNotCalled(t, "IndexFile", mock.Anything, mock.Anything)
 	})
+}
+
+type confirmingFileEngine struct {
+	*mocks.SearchEngineInterface
+	confirmed int
+}
+
+func (e *confirmingFileEngine) DeleteRetiredFile(context.Context, string) error {
+	e.confirmed++
+	return nil
+}
+
+func TestRemoteDeletionCannotAckUnorderedPublication(t *testing.T) {
+	cfg := &model.Config{}
+	cfg.SetDefaults()
+	*cfg.ElasticsearchSettings.EnableIndexing = true
+	base := &storemocks.Store{}
+	files := &storemocks.FileInfoStore{}
+	base.On("FileInfo").Return(files)
+	base.On("Channel").Return(&storemocks.ChannelStore{})
+	base.On("Post").Return(&storemocks.PostStore{})
+	base.On("Team").Return(&storemocks.TeamStore{})
+	base.On("User").Return(&storemocks.UserStore{})
+	r := request.TestContext(t)
+	id := model.NewId()
+	journal := &storemocks.AccountFileWriteStore{}
+	base.On("AccountFileWrite").Return(journal)
+	journal.On("CheckFileSearchPublication", r, true).Return(store.ErrFileSearchPublication)
+	broker := searchengine.NewBroker(cfg)
+	layer := searchlayer.NewSearchLayer(base, broker, cfg)
+	require.Error(t, layer.FileInfo().FlushRetiredFile(r, id, ""))
+	engine := &confirmingFileEngine{SearchEngineInterface: &mocks.SearchEngineInterface{}}
+	engine.On("IsActive").Return(true)
+	engine.On("IsHealthy").Return(true)
+	broker.ElasticsearchEngine = engine
+	files.On("FlushRetiredFile", r, id, "").Return(nil).Maybe()
+	require.ErrorIs(t, layer.FileInfo().FlushRetiredFile(r, id, ""), store.ErrFileSearchPublication)
+	require.Equal(t, 1, engine.confirmed)
+	files.AssertNotCalled(t, "FlushRetiredFile", r, id, "")
 }

@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -690,5 +691,32 @@ func (s *OpensearchInterfaceTestSuite) TestTemplateCreationClientError() {
 		_, _ = s.client.IndexTemplate.Delete(s.ctx, opensearchapi.IndexTemplateDeleteReq{
 			IndexTemplate: "test-invalid-template",
 		})
+	})
+}
+
+func TestRetiredFileNeedsRemoteConfirmation(t *testing.T) {
+	th := api4.SetupEnterprise(t).InitBasic(t)
+	id := model.NewId()
+	index := *th.App.Config().ElasticsearchSettings.IndexPrefix + common.IndexBaseFiles
+	common.CheckRetiredFileConfirmation(t, index, id, func(handler http.Handler) (func(), func() error) {
+		client := newTestClient(t, handler)
+		bulk := NewBulk(common.BulkSettings{FlushNumReqs: 10}, client, time.Second, th.Server.Log())
+		t.Cleanup(func() { _ = bulk.Stop() })
+		engine := &OpensearchInterfaceImpl{Platform: th.Server.Platform(), client: client, bulkProcessor: bulk}
+		engine.ready.Store(1)
+		engine.healthy.Store(1)
+		return func() {
+			require.Nil(t, engine.IndexFile(&model.FileInfo{Id: id}, model.NewId()))
+			require.Nil(t, engine.DeleteFile(id))
+		}, func() error { return engine.DeleteRetiredFile(t.Context(), id) }
+	})
+}
+
+func TestBufferedFileDeletionLostOnExit(t *testing.T) {
+	common.CheckLostBufferedDeletion(t, func(endpoint string) {
+		client, err := opensearchapi.NewClient(opensearchapi.Config{Client: opensearch.Config{Addresses: []string{endpoint}}})
+		require.NoError(t, err)
+		bulk := NewBulk(common.BulkSettings{FlushNumReqs: 10}, client, time.Second, mlog.CreateTestLogger(t))
+		require.NoError(t, bulk.DeleteOp(&types.DeleteOperation{Index_: new("files"), Id_: new("fixture")}))
 	})
 }

@@ -1670,12 +1670,22 @@ func (us SqlUserStore) VerifyEmail(userId, email string) (string, error) {
 	return userId, nil
 }
 
-func (us SqlUserStore) PermanentDelete(rctx request.CTX, userId string) error {
+func (us SqlUserStore) PermanentDelete(rctx request.CTX, userId string, requireFileRetirement ...bool) error {
 	tx, err := us.beginAdminChange(userId)
 	if err != nil {
 		return err
 	}
 	defer tx.Rollback()
+	if len(requireFileRetirement) > 0 && requireFileRetirement[0] {
+		var pending bool
+		if err := tx.Get(&pending, `SELECT EXISTS(SELECT FROM fileinfo WHERE creatorid=$1)
+			OR EXISTS(SELECT FROM accountlegacyuploadpaths WHERE scopeid=$1 OR ownerid=$1 OR detachedrefs @> jsonb_build_array(jsonb_build_object('owner',$1::text)))`, userId); err != nil {
+			return err
+		}
+		if pending {
+			return store.ErrFileWriteFenced
+		}
+	}
 	if _, err := tx.Exec("DELETE FROM Users WHERE Id = ?", userId); err != nil {
 		return errors.Wrapf(err, "failed to delete User with userId=%s", userId)
 	}

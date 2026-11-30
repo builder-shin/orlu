@@ -186,3 +186,16 @@ func TestManagedTraceAndPartialListing(t *testing.T) {
 		require.ErrorIs(t, err, ErrUnverifiedManagedPrefix)
 	})
 }
+
+func TestFileNamespacePreservesNonemptyRootPrefix(t *testing.T) {
+	for _, raw := range []string{".", "a/..", ""} {
+		b := &S3FileBackend{pathPrefix: raw}
+		prefix, err := b.AccountFilePrefix()
+		require.NoError(t, err)
+		if raw == "" {
+			require.Empty(t, prefix)
+		} else {
+			require.Equal(t, ".", prefix)
+		}
+	}
+}

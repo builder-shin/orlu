@@ -917,12 +917,18 @@ func (a *App) ListImports() ([]string, *model.AppError) {
 }
 
 func (a *App) DeleteImport(name string) *model.AppError {
+	if a.Srv().requiresManagedFiles() && (name == "" || filepath.Base(name) != name || name == "." || name == "..") {
+		return managedFileError(store.ErrFileWriteFenced)
+	}
 	if done, err := a.retireManagedImport(name); done {
 		return err
 	}
 
 	filePath := filepath.Join(*a.Config().ImportSettings.Directory, name)
 
+	if a.Srv().requiresManagedFiles() {
+		return a.RetireLegacyImportPath(filePath)
+	}
 	if ok, err := a.FileExists(filePath); err != nil {
 		return err
 	} else if !ok {
@@ -931,3 +937,51 @@ func (a *App) DeleteImport(name string) *model.AppError {
 
 	return a.RemoveFile(filePath)
 }
+
+// RetireLegacyImportPath handles the raw object enumerated by import retention.
+func (a *App) RetireLegacyImportPath(key string) *model.AppError {
+	r := request.EmptyContext(a.Srv().Log())
+	_, ns, err := a.rawFileNamespace()
+	if err != nil {
+		return managedFileError(err)
+	}
+	id := ""
+	name := filepath.Base(key)
+	if filepath.Dir(filepath.Clean(key)) != filepath.Clean(*a.Config().ImportSettings.Directory) {
+		return managedFileError(store.ErrFileWriteFenced)
+	}
+	if len(name) > 27 && name[26] == '_' && model.IsValidId(name[:26]) && !strings.HasSuffix(name, model.IncompleteUploadSuffix) {
+		id = name[:26]
+		ids, err := a.Srv().Store().AccountFileWrite().ImportSourceIDs(r, key, true)
+		if err != nil {
+			return managedFileError(err)
+		}
+		if len(ids) > 1 {
+			return managedFileError(store.ErrFileWriteFenced)
+		}
+		if len(ids) == 1 {
+			found, err := a.Srv().Store().FileInfo().GetByIds(ids, true, false, true)
+			if err != nil {
+				return managedFileError(err)
+			}
+			if len(found) != 1 || found[0].Name != model.SanitizeFilename(name[27:]) || filepath.Clean(found[0].Path) != filepath.Clean(key) || found[0].ChannelId != "" || found[0].PostId != "" {
+				return managedFileError(store.ErrFileWriteFenced)
+			}
+			retired, err := a.Srv().Store().FileInfo().RetireFiles(r, model.AccountFileRemoval{AccountFileNamespace: ns, FileID: found[0].Id, ImportPath: found[0].Path}, found)
+			if err == nil {
+				err = a.drainRawFileKeys(r, ns.StorageID, retired.Keys)
+			}
+			return managedFileError(err)
+		}
+	}
+	if len(name) > 27 && strings.HasSuffix(name, model.IncompleteUploadSuffix) && name[26] == '_' && model.IsValidId(name[:26]) {
+		id = name[:26]
+	}
+	keys, err := a.Srv().Store().AccountFileWrite().RetireLegacyImport(r, ns, key, id)
+	if err == nil {
+		err = a.drainRawFileKeys(r, ns.StorageID, keys)
+	}
+	return managedFileError(err)
+}
+
+func (a *App) ManagedImportRetention() bool { return a.Srv().requiresManagedFiles() }

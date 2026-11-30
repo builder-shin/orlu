@@ -148,6 +148,8 @@ type SqlStore struct {
 	disableMorphLogging       bool
 	featureFlagsFn            func() *model.FeatureFlags
 	serviceSettingsFn         func() *model.ServiceSettings
+	externalFileIndexingFn    func() bool
+	fileNamespaceFn           func() (*model.AccountFileNamespace, error)
 
 	quitMonitor chan struct{}
 	wgMonitor   *sync.WaitGroup
@@ -176,6 +178,16 @@ func DisableMorphLogging() Option {
 		s.disableMorphLogging = true
 		return nil
 	}
+}
+
+func WithExternalFileIndexing(fn func() bool) Option {
+	return func(s *SqlStore) error { s.externalFileIndexingFn = fn; return nil }
+}
+
+// WithFileNamespace supplies the actual backend selected for ordinary legacy
+// publications. Recovery continues to require its independent persisted proof.
+func WithFileNamespace(fn func() (*model.AccountFileNamespace, error)) Option {
+	return func(s *SqlStore) error { s.fileNamespaceFn = fn; return nil }
 }
 
 // WithServiceSettings supplies the current policy for locked reauthentication checks.

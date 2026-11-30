@@ -1802,17 +1802,24 @@ func (_m *UserStore) MigratePasswordHash(userID string, expectedHash string, new
 	return r0, r1
 }
 
-// PermanentDelete provides a mock function with given fields: rctx, userID
-func (_m *UserStore) PermanentDelete(rctx request.CTX, userID string) error {
-	ret := _m.Called(rctx, userID)
+// PermanentDelete provides a mock function with given fields: rctx, userID, requireFileRetirement
+func (_m *UserStore) PermanentDelete(rctx request.CTX, userID string, requireFileRetirement ...bool) error {
+	_va := make([]interface{}, len(requireFileRetirement))
+	for _i := range requireFileRetirement {
+		_va[_i] = requireFileRetirement[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, rctx, userID)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for PermanentDelete")
 	}
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(request.CTX, string) error); ok {
-		r0 = rf(rctx, userID)
+	if rf, ok := ret.Get(0).(func(request.CTX, string, ...bool) error); ok {
+		r0 = rf(rctx, userID, requireFileRetirement...)
 	} else {
 		r0 = ret.Error(0)
 	}

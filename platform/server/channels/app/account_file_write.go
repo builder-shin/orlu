@@ -54,16 +54,22 @@ func (a *App) recoverAccountFileWrites(rctx request.CTX, after string) string {
 	if !a.Srv().requiresManagedFiles() {
 		return after
 	}
-	legacy, err := journal.LegacyUploadPaths(rctx, backend.ManagedStorageID())
-	if err == nil {
-		for _, key := range legacy {
-			if err := a.Srv().FileBackend().RemoveFile(key); err != nil {
-				continue
+	_, ns, namespaceErr := a.rawFileNamespace()
+	if namespaceErr == nil {
+		afterKey := ""
+		for ctx.Err() == nil {
+			keys, err := journal.LegacyUploadPaths(rctx, ns, afterKey)
+			if err != nil || len(keys) == 0 {
+				break
 			}
-			if exists, err := a.Srv().FileBackend().FileExists(key); err == nil && !exists {
-				if err := journal.ReleaseLegacyUploadPath(rctx, backend.ManagedStorageID(), key); err != nil {
-					break
+			for _, key := range keys {
+				if err = a.drainRawFileKeys(rctx, ns.StorageID, []string{key}); err != nil && !errors.Is(err, store.ErrAccountDeletionPending) {
+					rctx.Logger().Debug("File retirement will retry")
 				}
+			}
+			afterKey = keys[len(keys)-1]
+			if len(keys) < 100 {
+				break
 			}
 		}
 	}
@@ -235,4 +241,48 @@ func (a *App) commitManagedFileSet(rctx request.CTX, op *model.AccountFileWrite,
 		return saved[0], nil
 	}
 	return info, nil
+}
+
+func (a *App) rawFileNamespace() (purgeFileBackend, model.AccountFileNamespace, error) {
+	b, ok := a.Srv().FileBackend().(purgeFileBackend)
+	if !ok {
+		return nil, model.AccountFileNamespace{}, store.ErrFileWriteFenced
+	}
+	prefix, err := b.AccountFilePrefix()
+	return b, model.AccountFileNamespace{StorageID: b.ManagedStorageID(), Prefix: prefix}, err
+}
+
+func (a *App) drainRawFileKeys(r request.CTX, expectedID string, keys []string) error {
+	b, ns, err := a.rawFileNamespace()
+	if err != nil {
+		return err
+	}
+	if ns.StorageID != expectedID {
+		return store.ErrFileWriteFenced
+	}
+	for _, key := range keys {
+		if err = a.Srv().Store().AccountFileWrite().RemoveLegacyUploadPath(r, ns, key, func(k string, size *int64) error { return b.PurgeAccountFile(r.Context(), k, size) }, func(id, post string) error { return a.Srv().Store().FileInfo().FlushRetiredFile(r, id, post) }); err != nil {
+			return err
+		}
+	}
+	_, now, err := a.rawFileNamespace()
+	if err != nil {
+		return err
+	}
+	if now != ns {
+		return store.ErrFileWriteFenced
+	}
+	return nil
+}
+
+func (a *App) retireFileSnapshot(r request.CTX, postID, userID string, observed []*model.FileInfo) error {
+	_, ns, err := a.rawFileNamespace()
+	if err != nil {
+		return err
+	}
+	retired, err := a.Srv().Store().FileInfo().RetireFiles(r, model.AccountFileRemoval{AccountFileNamespace: ns, PostID: postID, UserID: userID}, observed)
+	if err != nil {
+		return err
+	}
+	return a.drainRawFileKeys(r, ns.StorageID, retired.Keys)
 }

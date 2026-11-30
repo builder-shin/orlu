@@ -38,6 +38,36 @@ func (_m *FileInfoStore) ClearCaches() {
 	_m.Called()
 }
 
+// CommitLegacyPostFiles provides a mock function with given fields: rctx, post, files, namespace, exists
+func (_m *FileInfoStore) CommitLegacyPostFiles(rctx request.CTX, post *model.Post, files []*model.FileInfo, namespace model.AccountFileNamespace, exists model.AccountFileExists) ([]*model.FileInfo, error) {
+	ret := _m.Called(rctx, post, files, namespace, exists)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CommitLegacyPostFiles")
+	}
+
+	var r0 []*model.FileInfo
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.Post, []*model.FileInfo, model.AccountFileNamespace, model.AccountFileExists) ([]*model.FileInfo, error)); ok {
+		return rf(rctx, post, files, namespace, exists)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.Post, []*model.FileInfo, model.AccountFileNamespace, model.AccountFileExists) []*model.FileInfo); ok {
+		r0 = rf(rctx, post, files, namespace, exists)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]*model.FileInfo)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, *model.Post, []*model.FileInfo, model.AccountFileNamespace, model.AccountFileExists) error); ok {
+		r1 = rf(rctx, post, files, namespace, exists)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // CountAll provides a mock function with no fields
 func (_m *FileInfoStore) CountAll() (int64, error) {
 	ret := _m.Called()
@@ -105,6 +135,24 @@ func (_m *FileInfoStore) DeleteForPostByIds(rctx request.CTX, postId string, fil
 	var r0 error
 	if rf, ok := ret.Get(0).(func(request.CTX, string, []string) error); ok {
 		r0 = rf(rctx, postId, fileIDs)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// FlushRetiredFile provides a mock function with given fields: rctx, fileID, postID
+func (_m *FileInfoStore) FlushRetiredFile(rctx request.CTX, fileID string, postID string) error {
+	ret := _m.Called(rctx, fileID, postID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for FlushRetiredFile")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string) error); ok {
+		r0 = rf(rctx, fileID, postID)
 	} else {
 		r0 = ret.Error(0)
 	}
@@ -292,6 +340,36 @@ func (_m *FileInfoStore) GetForUser(userID string) ([]*model.FileInfo, error) {
 	return r0, r1
 }
 
+// GetForUserRemoval provides a mock function with given fields: rctx, userID
+func (_m *FileInfoStore) GetForUserRemoval(rctx request.CTX, userID string) ([]*model.FileInfo, error) {
+	ret := _m.Called(rctx, userID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetForUserRemoval")
+	}
+
+	var r0 []*model.FileInfo
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string) ([]*model.FileInfo, error)); ok {
+		return rf(rctx, userID)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, string) []*model.FileInfo); ok {
+		r0 = rf(rctx, userID)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]*model.FileInfo)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, string) error); ok {
+		r1 = rf(rctx, userID)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // GetFromMaster provides a mock function with given fields: id
 func (_m *FileInfoStore) GetFromMaster(id string) (*model.FileInfo, error) {
 	ret := _m.Called(id)
@@ -411,6 +489,11 @@ func (_m *FileInfoStore) GetWithOptions(page int, perPage int, opt *model.GetFil
 // InvalidateFileInfosForPostCache provides a mock function with given fields: postID, deleted
 func (_m *FileInfoStore) InvalidateFileInfosForPostCache(postID string, deleted bool) {
 	_m.Called(postID, deleted)
+}
+
+// InvalidateFilePaths provides a mock function with given fields: fileID, postID
+func (_m *FileInfoStore) InvalidateFilePaths(fileID string, postID string) {
+	_m.Called(fileID, postID)
 }
 
 // PermanentDelete provides a mock function with given fields: rctx, fileID
@@ -539,6 +622,36 @@ func (_m *FileInfoStore) RestoreForPostByIds(rctx request.CTX, postId string, fi
 	}
 
 	return r0
+}
+
+// RetireFiles provides a mock function with given fields: rctx, scope, observed
+func (_m *FileInfoStore) RetireFiles(rctx request.CTX, scope model.AccountFileRemoval, observed []*model.FileInfo) (*model.AccountFileRetirement, error) {
+	ret := _m.Called(rctx, scope, observed)
+
+	if len(ret) == 0 {
+		panic("no return value specified for RetireFiles")
+	}
+
+	var r0 *model.AccountFileRetirement
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountFileRemoval, []*model.FileInfo) (*model.AccountFileRetirement, error)); ok {
+		return rf(rctx, scope, observed)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, model.AccountFileRemoval, []*model.FileInfo) *model.AccountFileRetirement); ok {
+		r0 = rf(rctx, scope, observed)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.AccountFileRetirement)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, model.AccountFileRemoval, []*model.FileInfo) error); ok {
+		r1 = rf(rctx, scope, observed)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
 }
 
 // Save provides a mock function with given fields: rctx, info

@@ -772,7 +772,7 @@ func TestManagedLegacyUploadRemainder(t *testing.T) {
 	got, err := backend.ReadFile(info.Path)
 	require.NoError(t, err)
 	require.Equal(t, "headtail", string(got))
-	paths, err := th.Server.Store().AccountFileWrite().LegacyUploadPaths(th.Context, backend.ManagedStorageID())
+	paths, err := th.Server.Store().AccountFileWrite().LegacyUploadPaths(th.Context, model.AccountFileNamespace{StorageID: backend.ManagedStorageID(), Prefix: backend.prefix}, "")
 	require.NoError(t, err)
 	require.ElementsMatch(t, []string{key, key + ".part"}, paths)
 	th.App.recoverAccountFileWrites(th.Context, "")

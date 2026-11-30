@@ -184,7 +184,7 @@ func (a *App) ResolveImportFile(rctx request.CTX, name string) (request.CTX, str
 			key = managed
 		}
 	}
-	ids, err := journal.ImportSourceIDs(rctx, key)
+	ids, err := journal.ImportSourceIDs(rctx, key, false)
 	if err != nil {
 		return rctx, "", managedFileError(err)
 	}
@@ -220,5 +220,9 @@ func (a *App) retireManagedImport(name string) (bool, *model.AppError) {
 	if appErr != nil {
 		return true, appErr
 	}
-	return true, managedFileError(w.Recover(ctx, op))
+	if err = w.Recover(ctx, op); err != nil {
+		return true, managedFileError(err)
+	}
+	// The retirement transaction recorded every FI slot under the upload ID.
+	return true, a.RetireLegacyImportPath(filepath.Join(*a.Config().ImportSettings.Directory, name))
 }

@@ -24,6 +24,7 @@ import (
 	"github.com/builder-shin/orlu/platform/server/channels/app/users"
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/einterfaces"
+	"github.com/builder-shin/orlu/platform/server/platform/shared/filestore"
 	"github.com/builder-shin/orlu/platform/server/platform/shared/mfa"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/i18n"
@@ -2246,47 +2247,69 @@ func (a *App) PermanentDeleteUser(rctx request.CTX, user *model.User) *model.App
 		}
 	}
 
-	infos, err := a.Srv().Store().FileInfo().GetForUser(user.Id)
-	if err != nil {
-		rctx.Logger().Warn("Error getting file list for user from FileInfoStore", mlog.Err(err))
-	}
-
-	a.RemoveFilesFromFileStore(rctx, infos)
-
-	// delete directory containing user's profile image
-	profileImageDirectory := getProfileImageDirectory(user.Id)
-	profileImagePath := getProfileImagePath(user.Id)
-	resProfileImageExists, errProfileImageExists := a.FileExists(profileImagePath)
-
+	backend := a.Srv().FileBackend()
 	fileHandlingErrorsFound := false
+	if _, ok := backend.(filestore.ManagedMultipartBackend); ok {
+		infos, err := a.Srv().Store().FileInfo().GetForUserRemoval(rctx, user.Id)
+		if err != nil {
+			return managedFileError(err)
+		}
+		if err = a.retireFileSnapshot(rctx, "", user.Id, infos); err != nil {
+			return managedFileError(err)
+		}
+		b, ns, err := a.rawFileNamespace()
+		if err != nil {
+			return managedFileError(err)
+		}
+		if err := a.Srv().Store().AccountDeletion().RemoveLegacyProfile(rctx, user.Id, ns, func(key string, size *int64) error { return b.PurgeAccountFile(rctx.Context(), key, size) }); err != nil {
+			return managedFileError(err)
+		}
+	} else {
+		infos, err := a.Srv().Store().FileInfo().GetForUser(user.Id)
+		if err != nil {
+			rctx.Logger().Warn("Error getting file list for user from FileInfoStore", mlog.Err(err))
+		}
+		_ = a.RemoveFilesFromFileStore(rctx, infos)
+		// delete directory containing user's profile image
+		profileImageDirectory := getProfileImageDirectory(user.Id)
+		profileImagePath := getProfileImagePath(user.Id)
+		resProfileImageExists, errProfileImageExists := a.FileExists(profileImagePath)
 
-	if errProfileImageExists != nil {
-		fileHandlingErrorsFound = true
-		rctx.Logger().Warn(
-			"Error checking existence of profile image.",
-			mlog.String("path", profileImagePath),
-			mlog.Err(errProfileImageExists),
-		)
-	}
-
-	if resProfileImageExists {
-		errRemoveDirectory := a.RemoveDirectory(profileImageDirectory)
-
-		if errRemoveDirectory != nil {
+		if errProfileImageExists != nil {
 			fileHandlingErrorsFound = true
 			rctx.Logger().Warn(
-				"Unable to remove profile image directory",
-				mlog.String("path", profileImageDirectory),
-				mlog.Err(errRemoveDirectory),
+				"Error checking existence of profile image.",
+				mlog.String("path", profileImagePath),
+				mlog.Err(errProfileImageExists),
 			)
+		}
+
+		if resProfileImageExists {
+			errRemoveDirectory := a.RemoveDirectory(profileImageDirectory)
+
+			if errRemoveDirectory != nil {
+				fileHandlingErrorsFound = true
+				rctx.Logger().Warn(
+					"Unable to remove profile image directory",
+					mlog.String("path", profileImageDirectory),
+					mlog.Err(errRemoveDirectory),
+				)
+			}
+		}
+
+	}
+
+	if _, managed := backend.(filestore.ManagedMultipartBackend); !managed {
+		if _, err := a.Srv().Store().FileInfo().PermanentDeleteByUser(rctx, user.Id); err != nil {
+			return model.NewAppError("PermanentDeleteUser", "app.file_info.permanent_delete_by_user.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 		}
 	}
 
-	if _, err := a.Srv().Store().FileInfo().PermanentDeleteByUser(rctx, user.Id); err != nil {
-		return model.NewAppError("PermanentDeleteUser", "app.file_info.permanent_delete_by_user.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	var checkFiles []bool
+	if _, managed := backend.(filestore.ManagedMultipartBackend); managed {
+		checkFiles = []bool{true}
 	}
-
-	if err := a.Srv().Store().User().PermanentDelete(rctx, user.Id); err != nil {
+	if err := a.Srv().Store().User().PermanentDelete(rctx, user.Id, checkFiles...); err != nil {
 		return model.NewAppError("PermanentDeleteUser", "app.user.permanent_delete.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
 

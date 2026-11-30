@@ -21,13 +21,13 @@ import (
 
 type SqlAccountFileWriteStore struct{ *SqlStore }
 
-const fileWriteFields = "id, ownerid, fileid, storageid, objectkey, state, uploadid, generation, size, parts, purpose, actorid, channelid, sourcefileid, sourceownerid"
+const fileWriteFields = "id, ownerid, fileid, storageid, objectkey, state, uploadid, generation, size, parts, purpose, actorid, channelid, sourcefileid, sourceownerid, COALESCE(repairpostid,''),previouslylinked"
 const renewWriteLease = "clock_timestamp() + interval '15 minutes'"
 
 func scanFileWrite(row interface{ Scan(...any) error }) (*model.AccountFileWrite, error) {
 	op := new(model.AccountFileWrite)
 	var parts []byte
-	err := row.Scan(&op.ID, &op.OwnerID, &op.FileID, &op.StorageID, &op.Key, &op.State, &op.UploadID, &op.Generation, &op.Size, &parts, &op.Purpose, &op.ActorID, &op.ChannelID, &op.SourceFileID, &op.SourceOwnerID)
+	err := row.Scan(&op.ID, &op.OwnerID, &op.FileID, &op.StorageID, &op.Key, &op.State, &op.UploadID, &op.Generation, &op.Size, &parts, &op.Purpose, &op.ActorID, &op.ChannelID, &op.SourceFileID, &op.SourceOwnerID, &op.RepairPostID, &op.PreviouslyLinked)
 	if err != nil {
 		return nil, err
 	}
@@ -71,6 +71,10 @@ func (s *SqlAccountFileWriteStore) withWrite(rctx request.CTX, op *model.Account
 	return s.withFileWriteActor(rctx, op, "", fn)
 }
 func (s *SqlAccountFileWriteStore) withFileWriteActor(rctx request.CTX, op *model.AccountFileWrite, requestActor string, fn func(context.Context, *sqlx.Tx, bool) error) error {
+	// Only RepairFileWrite and ApplyFileCleanup admit operations owned by a deletion lease.
+	if op.Purpose == model.FilePurposeAliasRepair {
+		return store.ErrFileWriteFenced
+	}
 	db := s.GetMaster()
 	ctx, cancel := context.WithTimeout(rctx.Context(), db.queryTimeout)
 	defer cancel()
@@ -222,7 +226,7 @@ func (s *SqlAccountFileWriteStore) List(rctx request.CTX, ownerID, afterID strin
 	db := s.GetMaster()
 	ctx, cancel := context.WithTimeout(rctx.Context(), db.queryTimeout)
 	defer cancel()
-	rows, err := db.DB().QueryContext(ctx, "SELECT "+fileWriteFields+" FROM AccountFileWrites WHERE ($1='' OR ownerid=$1 OR sourceownerid=$1 OR actorid=$1) AND ($1<>'' OR state<>'linked') AND id>$2 ORDER BY id LIMIT $3", ownerID, afterID, limit)
+	rows, err := db.DB().QueryContext(ctx, "SELECT "+fileWriteFields+" FROM AccountFileWrites WHERE ($1='' OR ownerid=$1 OR sourceownerid=$1 OR actorid=$1) AND ($1<>'' OR state<>'linked') AND repairjobid IS NULL AND id>$2 ORDER BY id LIMIT $3", ownerID, afterID, limit)
 	if err != nil {
 		return nil, err
 	}
@@ -274,17 +278,7 @@ func (s *SqlAccountFileWriteStore) Renew(rctx request.CTX, op *model.AccountFile
 }
 
 func (s *SqlAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileWrite, channelID string, parts []model.AccountFilePart) error {
-	if len(parts) == 0 || len(parts) > 10000 {
-		return errors.New("invalid multipart manifest length")
-	}
-	var size int64
-	for i, p := range parts {
-		if p.Number != i+1 || strings.TrimSpace(p.ETag) == "" || p.Size < 0 || p.Size > 5<<30 || (i < len(parts)-1 && p.Size < 5<<20) || p.Size > math.MaxInt64-size {
-			return fmt.Errorf("invalid multipart manifest at part %d", i+1)
-		}
-		size += p.Size
-	}
-	manifest, err := json.Marshal(parts)
+	manifest, size, err := fileWriteManifest(parts)
 	if err != nil {
 		return err
 	}
@@ -308,7 +302,7 @@ func (s *SqlAccountFileWriteStore) Seal(rctx request.CTX, op *model.AccountFileW
 }
 
 func (s *SqlAccountFileWriteStore) MarkStored(rctx request.CTX, op *model.AccountFileWrite) error {
-	return changedOne(s.GetMaster().ExecContext(rctx.Context(), "UPDATE AccountFileWrites SET state='stored' WHERE id=$1 AND generation=$2 AND state='sealed'", op.ID, op.Generation))
+	return changedOne(s.GetMaster().ExecContext(rctx.Context(), "UPDATE AccountFileWrites SET state='stored' WHERE id=$1 AND generation=$2 AND state='sealed' AND repairjobid IS NULL", op.ID, op.Generation))
 }
 
 // ClaimCleanup fences any remaining writer. The two terminal cleanup paths cannot race
@@ -323,7 +317,7 @@ func (s *SqlAccountFileWriteStore) ClaimCleanup(rctx request.CTX, op *model.Acco
 }
 
 func (s *SqlAccountFileWriteStore) FinishCleanup(rctx request.CTX, op *model.AccountFileWrite) error {
-	return changedOne(s.GetMaster().ExecContext(rctx.Context(), "DELETE FROM AccountFileWrites WHERE id=$1 AND generation=$2 AND state=$3 AND state IN ('aborting','discarding')", op.ID, op.Generation, op.State))
+	return changedOne(s.GetMaster().ExecContext(rctx.Context(), "DELETE FROM AccountFileWrites WHERE id=$1 AND generation=$2 AND state=$3 AND state IN ('aborting','discarding') AND repairjobid IS NULL", op.ID, op.Generation, op.State))
 }
 
 func (s *SqlAccountFileWriteStore) CommitFileInfo(rctx request.CTX, op *model.AccountFileWrite, info *model.FileInfo) error {
@@ -362,7 +356,21 @@ func (s *SqlAccountFileWriteStore) CommitFileInfo(rctx request.CTX, op *model.Ac
 			}
 			return admissionErr
 		}
-		_, err := tx.NamedExecContext(ctx, namedParamRegex.ReplaceAllStringFunc(insertFileInfo, strings.ToLower), info)
-		return err
+		return insertManagedFileInfo(ctx, tx, info, op.StorageID)
 	})
+}
+
+func fileWriteManifest(parts []model.AccountFilePart) ([]byte, int64, error) {
+	if len(parts) == 0 || len(parts) > 10000 {
+		return nil, 0, errors.New("invalid multipart manifest length")
+	}
+	var size int64
+	for i, p := range parts {
+		if p.Number != i+1 || strings.TrimSpace(p.ETag) == "" || p.Size < 0 || p.Size > 5<<30 || (i < len(parts)-1 && p.Size < 5<<20) || p.Size > math.MaxInt64-size {
+			return nil, 0, fmt.Errorf("invalid multipart manifest at part %d", i+1)
+		}
+		size += p.Size
+	}
+	manifest, err := json.Marshal(parts)
+	return manifest, size, err
 }

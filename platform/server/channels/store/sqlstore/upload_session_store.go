@@ -137,8 +137,21 @@ func (us SqlUploadSessionStore) GetForUser(userId string) ([]*model.UploadSessio
 // Legacy retention observed the object at path + IncompleteUploadSuffix.
 // An append may already have replaced the session's pointer with a managed prefix.
 func (us SqlUploadSessionStore) DeleteLegacyImport(rctx request.CTX, id, path string) error {
-	_, err := us.GetMaster().ExecContext(rctx.Context(), "DELETE FROM uploadsessions WHERE id=$1 AND type=$2 AND path=$3", id, model.UploadTypeImport, path)
-	return err
+	return us.withWriteOwners(rctx, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		var owner string
+		if err := tx.GetContext(ctx, &owner, "SELECT userid FROM uploadsessions WHERE id=$1 AND type=$2 AND path=$3", id, model.UploadTypeImport, path); err == sql.ErrNoRows {
+			return nil
+		} else if err != nil {
+			return err
+		}
+		if owner != model.UploadNoUserID {
+			if err := lockWriteOwners(ctx, tx, []string{owner}); err != nil {
+				return err
+			}
+		}
+		_, err := tx.ExecContext(ctx, "DELETE FROM uploadsessions WHERE id=$1 AND type=$2 AND path=$3 AND userid=$4", id, model.UploadTypeImport, path, owner)
+		return err
+	})
 }
 
 func (us SqlUploadSessionStore) Delete(id string) error {
@@ -148,7 +161,7 @@ func (us SqlUploadSessionStore) Delete(id string) error {
 
 	// A committed prefix outlives its session until remote deletion is verified.
 	_, err := us.GetMaster().Exec(`WITH removed AS (DELETE FROM uploadsessions WHERE id=$1 RETURNING path,userid)
-        UPDATE accountfilewrites w SET state='discarding',generation=generation+1 FROM removed r
+        UPDATE accountfilewrites w SET state='discarding',previouslylinked=true,generation=generation+1 FROM removed r
         WHERE w.objectkey=r.path AND w.ownerid=r.userid AND w.purpose='session' AND w.state='linked'`, id)
 	return err
 }
@@ -161,6 +174,9 @@ func (us SqlUploadSessionStore) writeUploadSession(session *model.UploadSession,
 	}
 	return us.withWriteOwners(nil, ids, func(ctx context.Context, tx *sqlx.Tx) error {
 		if err := lockConversationWrites(ctx, tx, []string{session.ChannelId}); err != nil {
+			return err
+		}
+		if err := guardFilePublications(ctx, tx, []string{session.Path, session.Path + ".tmp", session.Path + ".part", session.Path + ".tmp.part"}); err != nil {
 			return err
 		}
 		result, err := tx.ExecContext(ctx, query, args...)

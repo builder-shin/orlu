@@ -6,6 +6,7 @@ package localcachelayer
 import (
 	"bytes"
 	"fmt"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/public/model"
@@ -136,4 +137,40 @@ func (s LocalCacheFileInfoStore) GetStorageUsage(allowFromCache, includeDeleted 
 
 	s.rootStore.doStandardAddToCache(s.rootStore.fileInfoCache, storageUsageKey, usage)
 	return usage, nil
+}
+
+func (s LocalCacheFileInfoStore) InvalidateFilePaths(fileID, postID string) {
+	for _, deleted := range []bool{false, true} {
+		s.rootStore.doInvalidateCacheCluster(s.rootStore.fileInfoCache, fmt.Sprintf("%s_%t", fileID, deleted), nil)
+		if postID != "" {
+			s.InvalidateFileInfosForPostCache(postID, deleted)
+		}
+	}
+}
+
+func (s LocalCacheFileInfoStore) RetireFiles(r request.CTX, scope model.AccountFileRemoval, files []*model.FileInfo) (*model.AccountFileRetirement, error) {
+	retired, err := s.FileInfoStore.RetireFiles(r, scope, files)
+	if err == nil {
+		for _, f := range retired.Files {
+			s.InvalidateFilePaths(f.ID, f.PostID)
+		}
+	}
+	return retired, err
+}
+
+func (s LocalCacheFileInfoStore) FlushRetiredFile(r request.CTX, fileID, postID string) error {
+	if err := s.FileInfoStore.FlushRetiredFile(r, fileID, postID); err != nil {
+		return err
+	}
+	s.InvalidateFilePaths(fileID, postID)
+	return nil
+}
+func (s LocalCacheFileInfoStore) CommitLegacyPostFiles(r request.CTX, p *model.Post, files []*model.FileInfo, ns model.AccountFileNamespace, exists model.AccountFileExists) ([]*model.FileInfo, error) {
+	saved, err := s.FileInfoStore.CommitLegacyPostFiles(r, p, files, ns, exists)
+	if err == nil {
+		for _, f := range saved {
+			s.InvalidateFilePaths(f.Id, p.Id)
+		}
+	}
+	return saved, err
 }

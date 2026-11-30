@@ -301,7 +301,9 @@ func New(sc ServiceConfig, options ...Option) (*PlatformService, error) {
 			// Cache layer
 			opts := append(ps.storeOptions, sqlstore.WithFeatureFlags(func() *model.FeatureFlags {
 				return ps.Config().FeatureFlags
-			}), sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &ps.Config().ServiceSettings }))
+			}), sqlstore.WithServiceSettings(func() *model.ServiceSettings { return &ps.Config().ServiceSettings }), sqlstore.WithExternalFileIndexing(func() bool { return *ps.Config().ElasticsearchSettings.EnableIndexing }), sqlstore.WithFileNamespace(func() (*model.AccountFileNamespace, error) {
+				return filestore.AccountFileNamespaceFor(ps.FileBackend())
+			}))
 			ps.sqlStore, err = sqlstore.New(ps.Config().SqlSettings, ps.Log(), ps.metricsIFace, opts...)
 			if err != nil {
 				return nil, err
