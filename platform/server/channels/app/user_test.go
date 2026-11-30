@@ -3298,3 +3298,39 @@ func TestConsumeTokenOnce(t *testing.T) {
 		assert.Equal(t, http.StatusNotFound, appErr.StatusCode)
 	})
 }
+
+func TestGuestLoginTokenKeepsIssuedIdentity(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	st, ctx, db := th.Server.Store(), th.Context, th.SQLStore.GetInternalMasterDB()
+	guest, replacement := th.CreateGuest(t), th.CreateGuest(t)
+	email := guest.Email
+	legacy := model.NewToken(model.TokenTypeGuestMagicLink, model.MapToJSON(map[string]string{"email": email}))
+	_, err := db.Exec("INSERT INTO tokens(token,createat,type,extra) VALUES($1,$2,$3,$4)", legacy.Token, legacy.CreateAt, legacy.Type, legacy.Extra)
+	require.NoError(t, err)
+	issued, err := st.Token().GetOrCreateGuestLoginToken(ctx, guest.Id, email)
+	require.NoError(t, err)
+	require.NotEqual(t, legacy.Token, issued.Token)
+	require.Equal(t, guest.Id, model.MapFromJSON(strings.NewReader(issued.Extra))["user_id"])
+	same, err := st.Token().GetOrCreateGuestLoginToken(ctx, guest.Id, email)
+	require.NoError(t, err)
+	require.Equal(t, issued.Token, same.Token)
+	_, err = db.Exec("UPDATE users SET email=$1 WHERE id=$2", model.NewId()+"@example.com", guest.Id)
+	require.NoError(t, err)
+	_, err = db.Exec("UPDATE users SET email=$1 WHERE id=$2", email, replacement.Id)
+	require.NoError(t, err)
+	newToken, err := st.Token().GetOrCreateGuestLoginToken(ctx, replacement.Id, email)
+	require.NoError(t, err)
+	require.NotEqual(t, issued.Token, newToken.Token)
+	require.NotEqual(t, legacy.Token, newToken.Token)
+	for _, token := range []*model.Token{legacy, issued} {
+		user, appErr := th.App.AuthenticateUserForGuestMagicLink(ctx, token.Token)
+		require.Nil(t, user)
+		require.NotNil(t, appErr)
+	}
+	user, appErr := th.App.AuthenticateUserForGuestMagicLink(ctx, newToken.Token)
+	require.Nil(t, appErr)
+	require.Equal(t, replacement.Id, user.Id)
+	afterConsumption, err := st.Token().GetOrCreateGuestLoginToken(ctx, replacement.Id, email)
+	require.NoError(t, err)
+	require.NotEqual(t, newToken.Token, afterConsumption.Token)
+}

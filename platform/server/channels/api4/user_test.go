@@ -169,6 +169,30 @@ func TestCreateUser(t *testing.T) {
 	}, "Should not be able to define the RemoteID of a user through the API")
 }
 
+func TestPublicSignupAfterAccountDeletion(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	ctx := context.Background()
+	previous := th.CreateUser(t)
+	channel := th.CreatePrivateChannel(t)
+	th.LinkUserToTeam(t, previous, th.BasicTeam)
+	th.AddUserToChannel(t, previous, channel)
+	require.NoError(t, th.Server.Store().User().PermanentDelete(th.Context, previous.Id))
+	client := th.CreateClient()
+	signup := &model.User{Id: previous.Id, RemoteId: model.NewPointer(model.NewId()), Email: previous.Email, Username: GenerateTestUsername(), Password: model.NewTestPassword()}
+	_, resp, err := client.CreateUser(ctx, signup)
+	require.Error(t, err)
+	CheckBadRequestStatus(t, resp)
+	signup.Id = ""
+	created, resp, err := client.CreateUser(ctx, signup)
+	require.NoError(t, err)
+	CheckCreatedStatus(t, resp)
+	require.NotEqual(t, previous.Id, created.Id)
+	require.Empty(t, model.SafeDereference(created.RemoteId))
+	var inherited int
+	require.NoError(t, th.Server.Store().GetInternalMasterDB().QueryRowContext(ctx, "SELECT COUNT(*) FROM ChannelMembers WHERE ChannelId=$1 AND UserId=$2", channel.Id, created.Id).Scan(&inherited))
+	require.Zero(t, inherited)
+}
+
 func TestCreateUserPasswordValidation(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t)
@@ -5790,7 +5814,9 @@ func TestLoginWithGuestMagicLinkTokenRejectsDeactivatedUser(t *testing.T) {
 				"email": email,
 			}),
 		)
-		require.NoError(t, th.App.Srv().Store().Token().Save(loginToken))
+		user, appErr := th.App.GetUserByEmail(email)
+		require.Nil(t, appErr)
+		require.NoError(t, th.App.Srv().Store().Token().SaveForUser(th.Context, loginToken, user.Id))
 		return loginToken
 	}
 

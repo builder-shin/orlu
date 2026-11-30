@@ -1005,6 +1005,10 @@ func (a *App) GetOAuthStateToken(token string) (*model.Token, *model.AppError) {
 }
 
 func (a *App) GetAuthorizationCode(rctx request.CTX, w http.ResponseWriter, r *http.Request, service string, props map[string]string, loginHint string) (string, *model.AppError) {
+	return a.getAuthorizationCode(rctx, w, r, service, props, loginHint, "")
+}
+
+func (a *App) getAuthorizationCode(rctx request.CTX, w http.ResponseWriter, r *http.Request, service string, props map[string]string, loginHint, ownerID string) (string, *model.AppError) {
 	provider, e := a.getSSOProvider(service)
 	if e != nil {
 		return "", e
@@ -1041,9 +1045,15 @@ func (a *App) GetAuthorizationCode(rctx request.CTX, w http.ResponseWriter, r *h
 	scope := oauthAuthorizationScope(service, sso)
 
 	tokenExtra := generateOAuthStateTokenExtra(props["email"], props["action"], cookieValue)
-	stateToken, err := a.CreateOAuthStateToken(tokenExtra)
-	if err != nil {
-		return "", err
+	var stateToken *model.Token
+	var stateErr *model.AppError
+	if ownerID != "" {
+		stateToken, stateErr = a.createLoginTokenForUser(rctx, model.TokenTypeOAuth, tokenExtra, ownerID)
+	} else {
+		stateToken, stateErr = a.CreateOAuthStateToken(tokenExtra)
+	}
+	if stateErr != nil {
+		return "", stateErr
 	}
 
 	props["token"] = stateToken.Token
@@ -1247,7 +1257,7 @@ func (a *App) SwitchEmailToOAuth(rctx request.CTX, w http.ResponseWriter, r *htt
 	stateProps["email"] = email
 
 	if service == model.UserAuthServiceSaml {
-		samlToken, samlErr := a.CreateSamlRelayToken(model.TokenTypeSaml, email)
+		samlToken, samlErr := a.createLoginTokenForUser(rctx, model.TokenTypeSaml, email, user.Id)
 		if samlErr != nil {
 			return "", samlErr
 		}
@@ -1255,7 +1265,7 @@ func (a *App) SwitchEmailToOAuth(rctx request.CTX, w http.ResponseWriter, r *htt
 		return a.GetSiteURL() + "/login/sso/saml?action=" + model.OAuthActionEmailToSSO + "&email_token=" + utils.URLEncode(samlToken.Token), nil
 	}
 
-	authURL, err := a.GetAuthorizationCode(rctx, w, r, service, stateProps, "")
+	authURL, err := a.getAuthorizationCode(rctx, w, r, service, stateProps, "", user.Id)
 	if err != nil {
 		return "", err
 	}
@@ -1385,4 +1395,12 @@ func parseOAuthStateTokenExtra(tokenExtra string) (email, action, cookie string,
 	cookie = parts[2]
 
 	return email, action, cookie, nil
+}
+
+func (a *App) createLoginTokenForUser(rctx request.CTX, kind, extra, ownerID string) (*model.Token, *model.AppError) {
+	token := model.NewToken(kind, extra)
+	if err := a.Srv().Store().Token().SaveForUser(rctx, token, ownerID); err != nil {
+		return nil, model.NewAppError("createLoginTokenForUser", "app.recover.save.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	}
+	return token, nil
 }

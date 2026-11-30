@@ -601,17 +601,35 @@ func (_m *FileInfoStore) Search(rctx request.CTX, paramsList []*model.SearchPara
 	return r0, r1
 }
 
-// SetContent provides a mock function with given fields: rctx, fileID, content
-func (_m *FileInfoStore) SetContent(rctx request.CTX, fileID string, content string) error {
-	ret := _m.Called(rctx, fileID, content)
+// SetContent provides a mock function with given fields: rctx, info, content
+func (_m *FileInfoStore) SetContent(rctx request.CTX, info *model.FileInfo, content string) error {
+	ret := _m.Called(rctx, info, content)
 
 	if len(ret) == 0 {
 		panic("no return value specified for SetContent")
 	}
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(request.CTX, string, string) error); ok {
-		r0 = rf(rctx, fileID, content)
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.FileInfo, string) error); ok {
+		r0 = rf(rctx, info, content)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// SetMiniPreview provides a mock function with given fields: rctx, info, preview
+func (_m *FileInfoStore) SetMiniPreview(rctx request.CTX, info *model.FileInfo, preview []byte) error {
+	ret := _m.Called(rctx, info, preview)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SetMiniPreview")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.FileInfo, []byte) error); ok {
+		r0 = rf(rctx, info, preview)
 	} else {
 		r0 = ret.Error(0)
 	}

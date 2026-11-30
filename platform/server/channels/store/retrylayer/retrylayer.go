@@ -6504,11 +6504,32 @@ func (s *RetryLayerFileInfoStore) Search(rctx request.CTX, paramsList []*model.S
 
 }
 
-func (s *RetryLayerFileInfoStore) SetContent(rctx request.CTX, fileID string, content string) error {
+func (s *RetryLayerFileInfoStore) SetContent(rctx request.CTX, info *model.FileInfo, content string) error {
 
 	tries := 0
 	for {
-		err := s.FileInfoStore.SetContent(rctx, fileID, content)
+		err := s.FileInfoStore.SetContent(rctx, info, content)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerFileInfoStore) SetMiniPreview(rctx request.CTX, info *model.FileInfo, preview []byte) error {
+
+	tries := 0
+	for {
+		err := s.FileInfoStore.SetMiniPreview(rctx, info, preview)
 		if err == nil {
 			return nil
 		}
@@ -16896,6 +16917,27 @@ func (s *RetryLayerTokenStore) GetByToken(token string) (*model.Token, error) {
 
 }
 
+func (s *RetryLayerTokenStore) GetOrCreateGuestLoginToken(rctx request.CTX, userID string, email string) (*model.Token, error) {
+
+	tries := 0
+	for {
+		result, err := s.TokenStore.GetOrCreateGuestLoginToken(rctx, userID, email)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerTokenStore) GetTokenByTypeAndEmail(tokenType string, email string) (*model.Token, error) {
 
 	tries := 0
@@ -16943,6 +16985,27 @@ func (s *RetryLayerTokenStore) Save(recovery *model.Token) error {
 	tries := 0
 	for {
 		err := s.TokenStore.Save(recovery)
+		if err == nil {
+			return nil
+		}
+		if !isRepeatableError(err) {
+			return err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerTokenStore) SaveForUser(rctx request.CTX, token *model.Token, userID string) error {
+
+	tries := 0
+	for {
+		err := s.TokenStore.SaveForUser(rctx, token, userID)
 		if err == nil {
 			return nil
 		}

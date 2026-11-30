@@ -12,7 +12,7 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
-func TestFindingStore(t *testing.T, newStore func(t *testing.T) FindingStore) {
+func TestFindingStore(t *testing.T, muter string, newStore func(t *testing.T) FindingStore) {
 	t.Helper()
 
 	t.Run("upsert and get by fingerprints with partial hit", func(t *testing.T) {
@@ -84,7 +84,7 @@ func TestFindingStore(t *testing.T, newStore func(t *testing.T) FindingStore) {
 		store := newStore(t)
 		fp := model.NewId()
 		muted := testFinding(fp, "check_cluster_status", 100)
-		muted.MutedAt, muted.MutedBy = 123, "user-1"
+		muted.MutedAt, muted.MutedBy = 123, muter
 		unmuted := testFinding(fp, "check_cluster_status", 200)
 		require.NoError(t, store.Upsert([]*model.HealthFinding{muted, unmuted}))
 
@@ -101,7 +101,7 @@ func TestFindingStore(t *testing.T, newStore func(t *testing.T) FindingStore) {
 		unmuted := testFinding(unmutedFp, "check_cluster_status", 100)
 		muted := testFinding(mutedFp, "check_database_pool", 100)
 		require.NoError(t, store.Upsert([]*model.HealthFinding{unmuted, muted}))
-		require.NoError(t, store.Mute(mutedFp, "user-1", 123))
+		require.NoError(t, store.Mute(mutedFp, muter, 123))
 
 		defaultList, err := store.List(model.HealthFindingFilter{})
 		require.NoError(t, err)
@@ -143,14 +143,14 @@ func TestFindingStore(t *testing.T, newStore func(t *testing.T) FindingStore) {
 		store := newStore(t)
 		fp := model.NewId()
 		require.NoError(t, store.Upsert([]*model.HealthFinding{testFinding(fp, "check_cluster_status", 100)}))
-		require.NoError(t, store.Mute(fp, "user-1", 456))
+		require.NoError(t, store.Mute(fp, muter, 456))
 
 		muted, err := store.GetByFingerprints([]string{fp})
 		require.NoError(t, err)
 		require.Len(t, muted, 1)
 		require.True(t, muted[0].IsMuted())
 		require.Equal(t, int64(456), muted[0].MutedAt)
-		require.Equal(t, "user-1", muted[0].MutedBy)
+		require.Equal(t, muter, muted[0].MutedBy)
 
 		require.NoError(t, store.Unmute(fp))
 
@@ -185,7 +185,7 @@ func TestFindingStore(t *testing.T, newStore func(t *testing.T) FindingStore) {
 	t.Run("mute and unmute unknown fingerprint return ErrFindingNotFound", func(t *testing.T) {
 		store := newStore(t)
 		missing := model.NewId()
-		require.ErrorIs(t, store.Mute(missing, "user-1", 10), ErrFindingNotFound)
+		require.ErrorIs(t, store.Mute(missing, muter, 10), ErrFindingNotFound)
 		require.ErrorIs(t, store.Unmute(missing), ErrFindingNotFound)
 	})
 
@@ -193,7 +193,7 @@ func TestFindingStore(t *testing.T, newStore func(t *testing.T) FindingStore) {
 		store := newStore(t)
 		fp := model.NewId()
 		require.NoError(t, store.Upsert([]*model.HealthFinding{testFinding(fp, "check_cluster_status", 100)}))
-		require.NoError(t, store.Mute(fp, "user-1", 456))
+		require.NoError(t, store.Mute(fp, muter, 456))
 
 		refreshed := testFinding(fp, "check_cluster_status", 200)
 		require.NoError(t, store.Upsert([]*model.HealthFinding{refreshed}))
@@ -203,7 +203,7 @@ func TestFindingStore(t *testing.T, newStore func(t *testing.T) FindingStore) {
 		require.Len(t, got, 1)
 		require.True(t, got[0].IsMuted())
 		require.Equal(t, int64(456), got[0].MutedAt)
-		require.Equal(t, "user-1", got[0].MutedBy)
+		require.Equal(t, muter, got[0].MutedBy)
 		require.Equal(t, int64(200), got[0].LastSeenAt)
 	})
 
@@ -211,7 +211,7 @@ func TestFindingStore(t *testing.T, newStore func(t *testing.T) FindingStore) {
 		store := newStore(t)
 		fp := model.NewId()
 		finding := testFinding(fp, "check_cluster_status", 100)
-		finding.MutedBy = "user-1"
+		finding.MutedBy = muter
 		require.NoError(t, store.Upsert([]*model.HealthFinding{finding}))
 
 		got, err := store.GetByFingerprints([]string{fp})

@@ -42,10 +42,18 @@ func viewColumns() []string {
 }
 
 func (s *SqlViewStore) Save(view *model.View) (*model.View, error) {
-	if err := s.saveViewT(s.GetMaster(), view); err != nil {
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
 		return nil, err
 	}
-	return view, nil
+	defer tx.Rollback()
+	if err := tx.lockWriteOwners(view.CreatorId); err != nil {
+		return nil, err
+	}
+	if err := s.saveViewT(tx, view); err != nil {
+		return nil, err
+	}
+	return view, tx.Commit()
 }
 
 // saveViewT inserts a view row using the provided executor (either a

@@ -6,6 +6,7 @@ package mocks
 
 import (
 	model "github.com/builder-shin/orlu/platform/server/public/model"
+	request "github.com/builder-shin/orlu/platform/server/public/shared/request"
 	mock "github.com/stretchr/testify/mock"
 )
 
@@ -127,6 +128,36 @@ func (_m *TokenStore) GetByToken(token string) (*model.Token, error) {
 	return r0, r1
 }
 
+// GetOrCreateGuestLoginToken provides a mock function with given fields: rctx, userID, email
+func (_m *TokenStore) GetOrCreateGuestLoginToken(rctx request.CTX, userID string, email string) (*model.Token, error) {
+	ret := _m.Called(rctx, userID, email)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetOrCreateGuestLoginToken")
+	}
+
+	var r0 *model.Token
+	var r1 error
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string) (*model.Token, error)); ok {
+		return rf(rctx, userID, email)
+	}
+	if rf, ok := ret.Get(0).(func(request.CTX, string, string) *model.Token); ok {
+		r0 = rf(rctx, userID, email)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.Token)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(request.CTX, string, string) error); ok {
+		r1 = rf(rctx, userID, email)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // GetTokenByTypeAndEmail provides a mock function with given fields: tokenType, email
 func (_m *TokenStore) GetTokenByTypeAndEmail(tokenType string, email string) (*model.Token, error) {
 	ret := _m.Called(tokenType, email)
@@ -186,6 +217,24 @@ func (_m *TokenStore) Save(recovery *model.Token) error {
 	var r0 error
 	if rf, ok := ret.Get(0).(func(*model.Token) error); ok {
 		r0 = rf(recovery)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// SaveForUser provides a mock function with given fields: rctx, token, userID
+func (_m *TokenStore) SaveForUser(rctx request.CTX, token *model.Token, userID string) error {
+	ret := _m.Called(rctx, token, userID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SaveForUser")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(request.CTX, *model.Token, string) error); ok {
+		r0 = rf(rctx, token, userID)
 	} else {
 		r0 = ret.Error(0)
 	}

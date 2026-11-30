@@ -5358,10 +5358,10 @@ func (s *TimerLayerFileInfoStore) Search(rctx request.CTX, paramsList []*model.S
 	return result, err
 }
 
-func (s *TimerLayerFileInfoStore) SetContent(rctx request.CTX, fileID string, content string) error {
+func (s *TimerLayerFileInfoStore) SetContent(rctx request.CTX, info *model.FileInfo, content string) error {
 	start := time.Now()
 
-	err := s.FileInfoStore.SetContent(rctx, fileID, content)
+	err := s.FileInfoStore.SetContent(rctx, info, content)
 
 	elapsed := float64(time.Since(start)) / float64(time.Second)
 	if s.Root.Metrics != nil {
@@ -5370,6 +5370,22 @@ func (s *TimerLayerFileInfoStore) SetContent(rctx request.CTX, fileID string, co
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("FileInfoStore.SetContent", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerFileInfoStore) SetMiniPreview(rctx request.CTX, info *model.FileInfo, preview []byte) error {
+	start := time.Now()
+
+	err := s.FileInfoStore.SetMiniPreview(rctx, info, preview)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("FileInfoStore.SetMiniPreview", success, elapsed)
 	}
 	return err
 }
@@ -13383,6 +13399,22 @@ func (s *TimerLayerTokenStore) GetByToken(token string) (*model.Token, error) {
 	return result, err
 }
 
+func (s *TimerLayerTokenStore) GetOrCreateGuestLoginToken(rctx request.CTX, userID string, email string) (*model.Token, error) {
+	start := time.Now()
+
+	result, err := s.TokenStore.GetOrCreateGuestLoginToken(rctx, userID, email)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("TokenStore.GetOrCreateGuestLoginToken", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerTokenStore) GetTokenByTypeAndEmail(tokenType string, email string) (*model.Token, error) {
 	start := time.Now()
 
@@ -13427,6 +13459,22 @@ func (s *TimerLayerTokenStore) Save(recovery *model.Token) error {
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("TokenStore.Save", success, elapsed)
+	}
+	return err
+}
+
+func (s *TimerLayerTokenStore) SaveForUser(rctx request.CTX, token *model.Token, userID string) error {
+	start := time.Now()
+
+	err := s.TokenStore.SaveForUser(rctx, token, userID)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("TokenStore.SaveForUser", success, elapsed)
 	}
 	return err
 }

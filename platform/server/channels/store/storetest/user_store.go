@@ -7846,3 +7846,13 @@ func testUserStoreSearchTeamContentFlaggingReviewers(t *testing.T, rctx request.
 		require.Empty(t, users) // No reviewers for different team
 	})
 }
+
+// newWriterUserID supplies an actual account for a user-owned store fixture.
+func newWriterUserID(t *testing.T, rctx request.CTX, ss store.Store) string {
+	t.Helper()
+	id := model.NewId()
+	user, err := ss.User().Save(rctx, &model.User{Email: id + "@example.com", Username: id})
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.User().PermanentDelete(rctx, user.Id)) })
+	return user.Id
+}

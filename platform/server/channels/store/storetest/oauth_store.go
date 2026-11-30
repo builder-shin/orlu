@@ -34,7 +34,7 @@ func TestOAuthStore(t *testing.T, rctx request.CTX, ss store.Store) {
 
 func testOAuthStoreSaveApp(t *testing.T, rctx request.CTX, ss store.Store) {
 	a1 := model.OAuthApp{}
-	a1.CreatorId = model.NewId()
+	a1.CreatorId = newWriterUserID(t, rctx, ss)
 	a1.CallbackUrls = []string{"https://nowhere.com"}
 	a1.Homepage = "https://nowhere.com"
 
@@ -62,7 +62,7 @@ func testOAuthStoreSaveApp(t *testing.T, rctx request.CTX, ss store.Store) {
 
 func testOAuthStoreGetApp(t *testing.T, rctx request.CTX, ss store.Store) {
 	a1 := model.OAuthApp{}
-	a1.CreatorId = model.NewId()
+	a1.CreatorId = newWriterUserID(t, rctx, ss)
 	a1.Name = "TestApp" + model.NewId()
 	a1.CallbackUrls = []string{"https://nowhere.com"}
 	a1.Homepage = "https://nowhere.com"
@@ -90,7 +90,7 @@ func testOAuthStoreGetApp(t *testing.T, rctx request.CTX, ss store.Store) {
 
 func testOAuthStoreUpdateApp(t *testing.T, rctx request.CTX, ss store.Store) {
 	a1 := model.OAuthApp{}
-	a1.CreatorId = model.NewId()
+	a1.CreatorId = newWriterUserID(t, rctx, ss)
 	a1.Name = "TestApp" + model.NewId()
 	a1.CallbackUrls = []string{"https://nowhere.com"}
 	a1.Homepage = "https://nowhere.com"
@@ -126,7 +126,7 @@ func testOAuthStoreUpdateApp(t *testing.T, rctx request.CTX, ss store.Store) {
 func testOAuthStoreSaveAccessData(t *testing.T, rctx request.CTX, ss store.Store) {
 	a1 := model.AccessData{}
 	a1.ClientId = model.NewId()
-	a1.UserId = model.NewId()
+	a1.UserId = newWriterUserID(t, rctx, ss)
 
 	// Lets try and save an incomplete access data
 	_, err := ss.OAuth().SaveAccessData(&a1)
@@ -241,7 +241,7 @@ func testOAuthStoreRemoveAllAccessData(t *testing.T, rctx request.CTX, ss store.
 func testOAuthStoreSaveAuthData(t *testing.T, rctx request.CTX, ss store.Store) {
 	a1 := model.AuthData{}
 	a1.ClientId = model.NewId()
-	a1.UserId = model.NewId()
+	a1.UserId = newWriterUserID(t, rctx, ss)
 	a1.Code = model.NewId()
 	a1.RedirectUri = "http://example.com"
 	_, err := ss.OAuth().SaveAuthData(&a1)
@@ -292,7 +292,7 @@ func testOAuthStoreRemoveAuthDataByUser(t *testing.T, rctx request.CTX, ss store
 
 func testOAuthGetAuthorizedApps(t *testing.T, rctx request.CTX, ss store.Store) {
 	a1 := model.OAuthApp{}
-	a1.CreatorId = model.NewId()
+	a1.CreatorId = newWriterUserID(t, rctx, ss)
 	a1.Name = "TestApp" + model.NewId()
 	a1.CallbackUrls = []string{"https://nowhere.com"}
 	a1.Homepage = "https://nowhere.com"
@@ -320,7 +320,7 @@ func testOAuthGetAuthorizedApps(t *testing.T, rctx request.CTX, ss store.Store) 
 
 func testOAuthGetAccessDataByUserForApp(t *testing.T, rctx request.CTX, ss store.Store) {
 	a1 := model.OAuthApp{}
-	a1.CreatorId = model.NewId()
+	a1.CreatorId = newWriterUserID(t, rctx, ss)
 	a1.Name = "TestApp" + model.NewId()
 	a1.CallbackUrls = []string{"https://nowhere.com"}
 	a1.Homepage = "https://nowhere.com"
@@ -358,7 +358,7 @@ func testOAuthGetAccessDataByUserForApp(t *testing.T, rctx request.CTX, ss store
 
 func testOAuthStoreDeleteApp(t *testing.T, rctx request.CTX, ss store.Store) {
 	a1 := model.OAuthApp{}
-	a1.CreatorId = model.NewId()
+	a1.CreatorId = newWriterUserID(t, rctx, ss)
 	a1.Name = "TestApp" + model.NewId()
 	a1.CallbackUrls = []string{"https://nowhere.com"}
 	a1.Homepage = "https://nowhere.com"

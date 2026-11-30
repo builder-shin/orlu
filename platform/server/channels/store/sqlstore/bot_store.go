@@ -186,6 +186,13 @@ func (us SqlBotStore) save(bot *model.Bot, clearUserAuth bool) (*model.Bot, []*m
 		return nil, nil, err
 	}
 	defer tx.Rollback()
+	owners := []string{bot.UserId}
+	if bot.HasUserOwner() {
+		owners = append(owners, bot.OwnerId)
+	}
+	if err := tx.lockWriteOwners(owners...); err != nil {
+		return nil, nil, err
+	}
 	if clearUserAuth {
 		// Converting a user severs the external login in the same transaction as
 		// the bot marker. A denied conversion must preserve both the old credentials
@@ -231,6 +238,13 @@ func (us SqlBotStore) Update(bot *model.Bot) (*model.Bot, error) {
 		return nil, err
 	}
 	defer tx.Rollback()
+	owners := []string{bot.UserId}
+	if bot.HasUserOwner() {
+		owners = append(owners, bot.OwnerId)
+	}
+	if err := tx.lockWriteOwners(owners...); err != nil {
+		return nil, err
+	}
 	oldBot := &model.Bot{}
 	err = tx.GetBuilder(oldBot, us.botsQuery.Where("b.UserId=?", bot.UserId))
 	if errors.Is(err, sql.ErrNoRows) {

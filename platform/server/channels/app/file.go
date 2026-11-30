@@ -1234,12 +1234,12 @@ func (a *App) generateMiniPreview(rctx request.CTX, fi *model.FileInfo) {
 		if miniPreview, err = imaging.GenerateMiniPreviewImage(img,
 			miniPreviewImageWidth, miniPreviewImageHeight, jpegEncQuality); err != nil {
 			rctx.Logger().Info("Unable to generate mini preview image", mlog.Err(err))
-		} else {
-			fi.MiniPreview = &miniPreview
+			return
 		}
-		if _, err = a.Srv().Store().FileInfo().Upsert(rctx, fi); err != nil {
+		if err = a.Srv().Store().FileInfo().SetMiniPreview(rctx, fi, miniPreview); err != nil {
 			rctx.Logger().Debug("Creating mini preview failed", mlog.Err(err))
 		} else {
+			fi.MiniPreview = &miniPreview
 			a.Srv().Store().FileInfo().InvalidateFileInfosForPostCache(fi.PostId, false)
 		}
 	}
@@ -1296,7 +1296,7 @@ func (a *App) SetFileSearchableContent(rctx request.CTX, fileID string, data str
 		return appErr
 	}
 
-	err := a.Srv().Store().FileInfo().SetContent(rctx, fileInfo.Id, data)
+	err := a.Srv().Store().FileInfo().SetContent(rctx, fileInfo, data)
 	if err != nil {
 		var nfErr *store.ErrNotFound
 		switch {
@@ -1703,7 +1703,7 @@ func (a *App) ExtractContentFromFileInfo(rctx request.CTX, fileInfo *model.FileI
 		if len(text) > maxContentExtractionSize {
 			text = text[0:maxContentExtractionSize]
 		}
-		if storeErr := a.Srv().Store().FileInfo().SetContent(rctx, fileInfo.Id, text); storeErr != nil {
+		if storeErr := a.Srv().Store().FileInfo().SetContent(rctx, fileInfo, text); storeErr != nil {
 			return errors.Wrap(storeErr, "failed to save the extracted file content")
 		}
 		reloadFileInfo, storeErr := a.Srv().Store().FileInfo().Get(fileInfo.Id)

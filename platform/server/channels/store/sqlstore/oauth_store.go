@@ -4,8 +4,10 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
+	"github.com/jmoiron/sqlx"
 
 	"github.com/pkg/errors"
 
@@ -52,7 +54,11 @@ func (as SqlOAuthStore) SaveApp(app *model.OAuthApp) (*model.OAuthApp, error) {
 		return nil, err
 	}
 
-	if _, err := as.GetMaster().NamedExec(`INSERT INTO OAuthApps
+	exec := as.GetMaster().NamedExec
+	if app.CreatorId != "" || !app.IsDynamicallyRegistered {
+		exec = func(q string, v any) (sql.Result, error) { return as.execNamedOwnerWrite(app.CreatorId, q, v) }
+	}
+	if _, err := exec(`INSERT INTO OAuthApps
 		(Id, CreatorId, CreateAt, UpdateAt, ClientSecret, Name, Description, IconURL, CallbackUrls, Homepage, IsTrusted, OrluAppID,
 		 IsDynamicallyRegistered)
 		VALUES
@@ -70,35 +76,39 @@ func (as SqlOAuthStore) UpdateApp(app *model.OAuthApp) (*model.OAuthApp, error) 
 		return nil, err
 	}
 
-	var oldApp model.OAuthApp
-	query := as.oAuthAppsSelectQuery.Where(sq.Eq{"o.Id": app.Id})
-
-	err := as.GetReplica().GetBuilder(&oldApp, query)
+	err := as.withWriteOwners(nil, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		var old struct {
+			CreatorID               string
+			CreateAt                int64
+			IsDynamicallyRegistered bool
+		}
+		if err := tx.GetContext(ctx, &old, "SELECT creatorid,createat,coalesce(isdynamicallyregistered,false) AS isdynamicallyregistered FROM oauthapps WHERE id=$1", app.Id); err != nil {
+			return err
+		}
+		app.CreateAt, app.CreatorId = old.CreateAt, old.CreatorID
+		if old.CreatorID != "" || !old.IsDynamicallyRegistered {
+			if err := lockWriteOwners(ctx, tx, []string{old.CreatorID}); err != nil {
+				return err
+			}
+		}
+		result, err := tx.ExecContext(ctx, `UPDATE OAuthApps
+			SET UpdateAt=$1,ClientSecret=$2,Name=$3,Description=$4,IconURL=$5,CallbackUrls=$6,
+			Homepage=$7,IsTrusted=$8,OrluAppID=$9,IsDynamicallyRegistered=$10
+			WHERE Id=$11 AND CreatorId=$12 AND coalesce(IsDynamicallyRegistered,false)=$13`, app.UpdateAt, app.ClientSecret, app.Name, app.Description, app.IconURL, app.CallbackUrls, app.Homepage, app.IsTrusted, app.OrluAppID, app.IsDynamicallyRegistered, app.Id, old.CreatorID, old.IsDynamicallyRegistered)
+		if err != nil {
+			return err
+		}
+		n, err := result.RowsAffected()
+		if err != nil {
+			return err
+		}
+		if n != 1 {
+			return store.NewErrConflict("OAuthApp", nil, "creator changed")
+		}
+		return nil
+	})
 	if err != nil {
-		return nil, errors.Wrapf(err, "failed to get OAuthApp with id=%s", app.Id)
-	}
-	if oldApp.Id == "" {
-		return nil, store.NewErrInvalidInput("OAuthApp", "Id", app.Id)
-	}
-
-	app.CreateAt = oldApp.CreateAt
-	app.CreatorId = oldApp.CreatorId
-
-	res, err := as.GetMaster().NamedExec(`UPDATE OAuthApps
-		SET UpdateAt=:UpdateAt, ClientSecret=:ClientSecret, Name=:Name,
-			Description=:Description, IconURL=:IconURL, CallbackUrls=:CallbackUrls,
-			Homepage=:Homepage, IsTrusted=:IsTrusted, OrluAppID=:OrluAppID,
-			IsDynamicallyRegistered=:IsDynamicallyRegistered
-		WHERE Id=:Id`, app)
-	if err != nil {
-		return nil, errors.Wrapf(err, "failed to update OAuthApp with id=%s", app.Id)
-	}
-	count, err := res.RowsAffected()
-	if err != nil {
-		return nil, errors.Wrap(err, "error while getting rows_affected")
-	}
-	if count > 1 {
-		return nil, store.NewErrInvalidInput("OAuthApp", "Id", app.Id)
+		return nil, errors.Wrap(err, "failed to update OAuthApp")
 	}
 	return app, nil
 }
@@ -183,10 +193,13 @@ func (as SqlOAuthStore) SaveAccessData(accessData *model.AccessData) (*model.Acc
 		return nil, err
 	}
 
-	if _, err := as.GetMaster().NamedExec(`INSERT INTO OAuthAccessData
-		(ClientId, UserId, Token, RefreshToken, RedirectUri, ExpiresAt, Scope, Audience)
-		VALUES
-		(:ClientId, :UserId, :Token, :RefreshToken, :RedirectUri, :ExpiresAt, :Scope, :Audience)`, accessData); err != nil {
+	if err := as.withWriteOwners(nil, []string{accessData.UserId}, func(ctx context.Context, tx *sqlx.Tx) error {
+		_, err := tx.NamedExecContext(ctx, `insert into oauthaccessdata
+		(clientid, userid, token, refreshtoken, redirecturi, expiresat, scope, audience)
+		values
+		(:clientid, :userid, :token, :refreshtoken, :redirecturi, :expiresat, :scope, :audience)`, accessData)
+		return err
+	}); err != nil {
 		return nil, errors.Wrap(err, "failed to save AccessData")
 	}
 	return accessData, nil
@@ -246,7 +259,10 @@ func (as SqlOAuthStore) UpdateAccessData(accessData *model.AccessData) (*model.A
 		return nil, err
 	}
 
-	if _, err := as.GetMaster().NamedExec("UPDATE OAuthAccessData SET Token = :Token, ExpiresAt = :ExpiresAt, RefreshToken = :RefreshToken, Audience = :Audience WHERE ClientId = :ClientId AND UserID = :UserId", accessData); err != nil {
+	if err := as.withWriteOwners(nil, []string{accessData.UserId}, func(ctx context.Context, tx *sqlx.Tx) error {
+		_, err := tx.NamedExecContext(ctx, "update oauthaccessdata set token = :token, expiresat = :expiresat, refreshtoken = :refreshtoken, audience = :audience where clientid = :clientid and userid = :userid", accessData)
+		return err
+	}); err != nil {
 		return nil, errors.Wrapf(err, "failed to update OAuthAccessData with userId=%s and clientId=%s", accessData.UserId, accessData.ClientId)
 	}
 	return accessData, nil
@@ -272,10 +288,13 @@ func (as SqlOAuthStore) SaveAuthData(authData *model.AuthData) (*model.AuthData,
 		return nil, err
 	}
 
-	if _, err := as.GetMaster().NamedExec(`INSERT INTO OAuthAuthData
-		(ClientId, UserId, Code, ExpiresIn, CreateAt, RedirectUri, State, Scope, CodeChallenge, CodeChallengeMethod, Resource)
-		VALUES
-		(:ClientId, :UserId, :Code, :ExpiresIn, :CreateAt, :RedirectUri, :State, :Scope, :CodeChallenge, :CodeChallengeMethod, :Resource)`, authData); err != nil {
+	if err := as.withWriteOwners(nil, []string{authData.UserId}, func(ctx context.Context, tx *sqlx.Tx) error {
+		_, err := tx.NamedExecContext(ctx, `insert into oauthauthdata
+		(clientid, userid, code, expiresin, createat, redirecturi, state, scope, codechallenge, codechallengemethod, resource)
+		values
+		(:clientid, :userid, :code, :expiresin, :createat, :redirecturi, :state, :scope, :codechallenge, :codechallengemethod, :resource)`, authData)
+		return err
+	}); err != nil {
 		return nil, errors.Wrap(err, "failed to save AuthData")
 	}
 	return authData, nil

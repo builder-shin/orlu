@@ -41,10 +41,17 @@ func (s SqlAuditStore) Save(audit *model.Audit) error {
 	audit.Id = model.NewId()
 	audit.CreateAt = model.GetMillis()
 
-	if _, err := s.GetMaster().NamedExec(`INSERT INTO Audits
+	query := `INSERT INTO Audits
 (Id, CreateAt, UserId, Action, ExtraInfo, IpAddress, SessionId)
 VALUES
-(:Id, :CreateAt, :UserId, :Action, :ExtraInfo, :IpAddress, :SessionId)`, audit); err != nil {
+(:Id, :CreateAt, :UserId, :Action, :ExtraInfo, :IpAddress, :SessionId)`
+	var err error
+	if audit.UserId == "" {
+		_, err = s.GetMaster().NamedExec(query, audit)
+	} else {
+		_, err = s.execNamedOwnerWrite(audit.UserId, query, audit)
+	}
+	if err != nil {
 		return errors.Wrapf(err, "failed to save Audit with userId=%s and action=%s", audit.UserId, audit.Action)
 	}
 	return nil

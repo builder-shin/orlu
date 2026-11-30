@@ -48,6 +48,9 @@ func lockFileWriteOwner(ctx context.Context, tx *sqlx.Tx, owner string) (bool, e
 	if errors.Is(err, sql.ErrNoRows) {
 		return false, nil
 	}
+	if err == nil && active {
+		err = tx.GetContext(ctx, &active, "SELECT NOT EXISTS(SELECT FROM jobs WHERE "+deletionJobType+" AND data->>'user_id'=$1)", owner)
+	}
 	return active, err
 }
 

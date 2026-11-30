@@ -169,7 +169,7 @@ type ServiceInterface interface {
 	SendMfaChangeEmail(email string, activated bool, locale, siteURL string) error
 	SendInviteEmails(rctx request.CTX, inviteData InviteEmailData) error
 	SendGuestInviteEmails(rctx request.CTX, team *model.Team, channels []*model.Channel, senderName string, senderUserId string, senderProfileImage []byte, invites []string, siteURL string, message string, errorWhenNotSent bool, isSystemAdmin bool, isFirstAdmin bool, isGuestMagicLink bool) error
-	SendMagicLinkEmailSelfService(rctx request.CTX, invite string, siteURL string) error
+	SendMagicLinkEmailSelfService(rctx request.CTX, invite, userID string, siteURL string) error
 	SendInviteEmailsToTeamAndChannels(rctx request.CTX, inviteData InviteEmailData) ([]*model.EmailInviteWithError, error)
 	SendDeactivateAccountEmail(email string, locale, siteURL string) error
 	SendNotificationMail(to, subject, htmlBody string) error

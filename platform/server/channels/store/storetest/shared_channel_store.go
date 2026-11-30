@@ -1581,10 +1581,18 @@ func testUpdateSharedChannelUserLastSyncAt(t *testing.T, rctx request.CTX, ss st
 	})
 }
 
+func newSharedAttachmentFile(t *testing.T, rctx request.CTX, ss store.Store) string {
+	t.Helper()
+	file, err := ss.FileInfo().Save(rctx, &model.FileInfo{CreatorId: newWriterUserID(t, rctx, ss), Name: "sample", Path: "files/sample"})
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.FileInfo().PermanentDelete(rctx, file.Id)) })
+	return file.Id
+}
+
 func testSaveSharedChannelAttachment(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("Save shared channel attachment", func(t *testing.T) {
 		attachment := &model.SharedChannelAttachment{
-			FileId:   model.NewId(),
+			FileId:   newSharedAttachmentFile(t, rctx, ss),
 			RemoteId: model.NewId(),
 		}
 
@@ -1607,7 +1615,7 @@ func testSaveSharedChannelAttachment(t *testing.T, rctx request.CTX, ss store.St
 
 	t.Run("Save shared channel attachment with invalid remote id", func(t *testing.T) {
 		attachment := &model.SharedChannelAttachment{
-			FileId:   model.NewId(),
+			FileId:   newSharedAttachmentFile(t, rctx, ss),
 			RemoteId: "bogus",
 		}
 
@@ -1619,7 +1627,7 @@ func testSaveSharedChannelAttachment(t *testing.T, rctx request.CTX, ss store.St
 func testUpsertSharedChannelAttachment(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("Upsert new shared channel attachment", func(t *testing.T) {
 		attachment := &model.SharedChannelAttachment{
-			FileId:   model.NewId(),
+			FileId:   newSharedAttachmentFile(t, rctx, ss),
 			RemoteId: model.NewId(),
 		}
 
@@ -1635,7 +1643,7 @@ func testUpsertSharedChannelAttachment(t *testing.T, rctx request.CTX, ss store.
 
 	t.Run("Upsert existing shared channel attachment", func(t *testing.T) {
 		attachment := &model.SharedChannelAttachment{
-			FileId:   model.NewId(),
+			FileId:   newSharedAttachmentFile(t, rctx, ss),
 			RemoteId: model.NewId(),
 		}
 
@@ -1668,7 +1676,7 @@ func testUpsertSharedChannelAttachment(t *testing.T, rctx request.CTX, ss store.
 
 	t.Run("Upsert shared channel attachment with invalid remote id", func(t *testing.T) {
 		attachment := &model.SharedChannelAttachment{
-			FileId:   model.NewId(),
+			FileId:   newSharedAttachmentFile(t, rctx, ss),
 			RemoteId: "bogus",
 		}
 
@@ -1680,7 +1688,7 @@ func testUpsertSharedChannelAttachment(t *testing.T, rctx request.CTX, ss store.
 
 func testGetSharedChannelAttachment(t *testing.T, rctx request.CTX, ss store.Store) {
 	attachment := &model.SharedChannelAttachment{
-		FileId:   model.NewId(),
+		FileId:   newSharedAttachmentFile(t, rctx, ss),
 		RemoteId: model.NewId(),
 	}
 
@@ -1706,7 +1714,7 @@ func testGetSharedChannelAttachment(t *testing.T, rctx request.CTX, ss store.Sto
 
 func testUpdateSharedChannelAttachmentLastSyncAt(t *testing.T, rctx request.CTX, ss store.Store) {
 	attachment := &model.SharedChannelAttachment{
-		FileId:   model.NewId(),
+		FileId:   newSharedAttachmentFile(t, rctx, ss),
 		RemoteId: model.NewId(),
 	}
 

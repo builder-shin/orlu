@@ -160,17 +160,19 @@ func (a *App) AuthenticateUserForGuestMagicLink(rctx request.CTX, tokenString st
 	tokenData := model.MapFromJSON(strings.NewReader(token.Extra))
 	email := tokenData["email"]
 
-	// Check if user already exists
-	existingUser, getUserErr := a.GetUserByEmail(email)
-
-	// Handle login-only tokens (TokenTypeGuestMagicLink) - for existing users only
 	if token.Type == model.TokenTypeGuestMagicLink {
-		if getUserErr != nil || existingUser == nil {
-			// Return generic error to prevent user enumeration
-			return nil, model.NewAppError("AuthenticateUserForGuestMagicLink", "api.user.guest_magic_link.invalid_token.app_error", nil, "", http.StatusBadRequest)
+		// An email-only legacy login link cannot identify its original
+		// recipient. Requesting a new link issues the bound format.
+		id := tokenData["user_id"]
+		if model.IsValidId(id) {
+			user, err := a.Srv().Store().User().Get(store.RequestContextWithMaster(rctx), id)
+			if err == nil && user.IsGuest() && user.Email == model.NormalizeEmail(email) {
+				return user, nil
+			}
 		}
-		return existingUser, nil
+		return nil, model.NewAppError("AuthenticateUserForGuestMagicLink", "api.user.guest_magic_link.invalid_token.app_error", nil, "", http.StatusBadRequest)
 	}
+	existingUser, getUserErr := a.GetUserByEmail(email)
 
 	// Handle invitation tokens (TokenTypeGuestMagicLinkInvitation) - create new guest user
 	if getUserErr == nil && existingUser != nil {

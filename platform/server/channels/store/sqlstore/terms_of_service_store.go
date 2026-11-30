@@ -50,7 +50,7 @@ func (s SqlTermsOfServiceStore) Save(termsOfService *model.TermsOfService) (*mod
 				(:Id, :CreateAt, :UserId, :Text)
 				`
 
-	if _, err := s.GetMaster().NamedExec(query, termsOfService); err != nil {
+	if _, err := s.execNamedOwnerWrite(termsOfService.UserId, query, termsOfService); err != nil {
 		return nil, errors.Wrapf(err, "could not save a new TermsOfService")
 	}
 

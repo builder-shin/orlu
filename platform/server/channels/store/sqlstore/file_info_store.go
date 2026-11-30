@@ -4,8 +4,11 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
+	"github.com/jmoiron/sqlx"
+	"github.com/lib/pq"
 	"regexp"
 	"strconv"
 	"strings"
@@ -120,16 +123,30 @@ const insertFileInfo = `
 			:Name, :Extension, :Size, :MimeType, :Width, :Height, :HasPreviewImage, :MiniPreview, :Content, :RemoteId)
 	`
 
-func (fs SqlFileInfoStore) Save(rctx request.CTX, info *model.FileInfo) (*model.FileInfo, error) {
+func fileWriteOwnerIDs(creator string) []string {
+	if creator == model.UploadNoUserID || creator == model.BookmarkFileOwner {
+		return nil
+	}
+	return []string{creator}
+}
+
+func (fs SqlFileInfoStore) saveFileInfo(rctx request.CTX, info *model.FileInfo, query string) (*model.FileInfo, error) {
 	info.PreSave()
 	if err := info.IsValid(); err != nil {
 		return nil, err
 	}
-
-	if _, err := fs.GetMaster().NamedExec(insertFileInfo, info); err != nil {
-		return nil, errors.Wrap(err, "failed to save FileInfo")
+	err := fs.withWriteOwners(rctx, fileWriteOwnerIDs(info.CreatorId), func(ctx context.Context, tx *sqlx.Tx) error {
+		result, err := tx.NamedExecContext(ctx, strings.ToLower(query), info)
+		return changedOne(result, err)
+	})
+	if err != nil {
+		return nil, err
 	}
 	return info, nil
+}
+
+func (fs SqlFileInfoStore) Save(rctx request.CTX, info *model.FileInfo) (*model.FileInfo, error) {
+	return fs.saveFileInfo(rctx, info, insertFileInfo)
 }
 
 func (fs SqlFileInfoStore) GetByIds(ids []string, includeDeleted, allowFromCache, readFromMaster bool) ([]*model.FileInfo, error) {
@@ -170,51 +187,11 @@ func (fs SqlFileInfoStore) GetByIds(ids []string, includeDeleted, allowFromCache
 }
 
 func (fs SqlFileInfoStore) Upsert(rctx request.CTX, info *model.FileInfo) (*model.FileInfo, error) {
-	info.PreSave()
-	if err := info.IsValid(); err != nil {
-		return nil, err
-	}
-
-	// PostID and ChannelID are deliberately ignored
-	// from the list of fields to keep those two immutable.
-	queryString, args, err := fs.getQueryBuilder().
-		Update("FileInfo").
-		SetMap(map[string]any{
-			"UpdateAt":        info.UpdateAt,
-			"DeleteAt":        info.DeleteAt,
-			"Path":            info.Path,
-			"ThumbnailPath":   info.ThumbnailPath,
-			"PreviewPath":     info.PreviewPath,
-			"Name":            info.Name,
-			"Extension":       info.Extension,
-			"Size":            info.Size,
-			"MimeType":        info.MimeType,
-			"Width":           info.Width,
-			"Height":          info.Height,
-			"HasPreviewImage": info.HasPreviewImage,
-			"MiniPreview":     info.MiniPreview,
-			"Content":         info.Content,
-			"RemoteId":        info.RemoteId,
-		}).
-		Where(sq.Eq{"Id": info.Id}).
-		ToSql()
-
-	if err != nil {
-		return nil, errors.Wrap(err, "file_info_tosql")
-	}
-
-	sqlResult, err := fs.GetMaster().Exec(queryString, args...)
-	if err != nil {
-		return nil, errors.Wrap(err, "failed to update FileInfo")
-	}
-	count, err := sqlResult.RowsAffected()
-	if err != nil {
-		return nil, errors.Wrap(err, "unable to retrieve rows affected")
-	}
-	if count == 0 {
-		return fs.Save(rctx, info)
-	}
-	return info, nil
+	return fs.saveFileInfo(rctx, info, insertFileInfo+` ON CONFLICT (id) DO UPDATE SET
+		(updateat,deleteat,path,thumbnailpath,previewpath,name,extension,size,mimetype,width,height,haspreviewimage,minipreview,content,remoteid)=
+		(excluded.updateat,excluded.deleteat,excluded.path,excluded.thumbnailpath,excluded.previewpath,excluded.name,excluded.extension,excluded.size,
+		 excluded.mimetype,excluded.width,excluded.height,excluded.haspreviewimage,excluded.minipreview,excluded.content,excluded.remoteid)
+		WHERE fileinfo.creatorid=excluded.creatorid`)
 }
 
 func (fs SqlFileInfoStore) get(id string, fromMaster bool) (*model.FileInfo, error) {
@@ -420,7 +397,12 @@ func (fs SqlFileInfoStore) AttachToPost(rctx request.CTX, fileId, postId, channe
 	if err != nil {
 		return errors.Wrap(err, "file_info_tosql")
 	}
-	sqlResult, err := fs.GetMaster().Exec(queryString, args...)
+	var sqlResult sql.Result
+	err = fs.withWriteOwners(rctx, fileWriteOwnerIDs(creatorId), func(ctx context.Context, tx *sqlx.Tx) error {
+		var err error
+		sqlResult, err = tx.ExecContext(ctx, queryString, args...)
+		return err
+	})
 	if err != nil {
 		return errors.Wrapf(err, "failed to update FileInfo with id=%s and postId=%s", fileId, postId)
 	}
@@ -435,23 +417,20 @@ func (fs SqlFileInfoStore) AttachToPost(rctx request.CTX, fileId, postId, channe
 	return nil
 }
 
-func (fs SqlFileInfoStore) SetContent(rctx request.CTX, fileId, content string) error {
-	query := fs.getQueryBuilder().
-		Update("FileInfo").
-		Set("Content", content).
-		Where(sq.Eq{"Id": fileId})
+func (fs SqlFileInfoStore) SetContent(rctx request.CTX, info *model.FileInfo, content string) error {
+	return fs.updateDerivedFileData(rctx, info, "content=$8", content)
+}
 
-	queryString, args, err := query.ToSql()
-	if err != nil {
-		return errors.Wrap(err, "file_info_tosql")
-	}
+func (fs SqlFileInfoStore) SetMiniPreview(rctx request.CTX, info *model.FileInfo, preview []byte) error {
+	return fs.updateDerivedFileData(rctx, info, "minipreview=$8", preview)
+}
 
-	_, err = fs.GetMaster().Exec(queryString, args...)
-	if err != nil {
-		return errors.Wrapf(err, "failed to update FileInfo content with id=%s", fileId)
-	}
-
-	return nil
+func (fs SqlFileInfoStore) updateDerivedFileData(rctx request.CTX, info *model.FileInfo, assignment string, value any) error {
+	return fs.withWriteOwners(rctx, fileWriteOwnerIDs(info.CreatorId), func(ctx context.Context, tx *sqlx.Tx) error {
+		return changedOne(tx.ExecContext(ctx, "UPDATE fileinfo SET "+assignment+` WHERE id=$1 AND creatorid=$2
+			AND path=$3 AND thumbnailpath=$4 AND previewpath=$5 AND createat=$6 AND updateat=$7 AND deleteat=0`,
+			info.Id, info.CreatorId, info.Path, info.ThumbnailPath, info.PreviewPath, info.CreateAt, info.UpdateAt, value))
+	})
 }
 
 func (fs SqlFileInfoStore) DeleteForPost(rctx request.CTX, postId string) (string, error) {
@@ -799,11 +778,22 @@ func (fs SqlFileInfoStore) RestoreForPostByIds(rctx request.CTX, postId string, 
 		return errors.Wrap(err, "SqlFileInfoStore.RestoreForPostByIds: failed to generate sql from query")
 	}
 
-	if _, err := fs.GetMaster().Exec(queryString, args...); err != nil {
-		return errors.Wrap(err, "SqlFileInfoStore.RestoreForPostByIds: failed to undelete FileInfo from database")
-	}
-
-	return nil
+	return fs.withWriteOwners(rctx, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		var owners []string
+		if err := tx.SelectContext(ctx, &owners, "SELECT DISTINCT creatorid FROM fileinfo WHERE postid=$1 AND id=ANY($2)", postId, pq.Array(fileIDs)); err != nil {
+			return err
+		}
+		var userIDs []string
+		for _, owner := range owners {
+			userIDs = append(userIDs, fileWriteOwnerIDs(owner)...)
+		}
+		if err := lockWriteOwners(ctx, tx, userIDs); err != nil {
+			return err
+		}
+		args = append(args, pq.Array(owners))
+		_, err := tx.ExecContext(ctx, queryString+fmt.Sprintf(" AND creatorid=ANY($%d)", len(args)), args...)
+		return err
+	})
 }
 
 func (fs SqlFileInfoStore) RefreshFileStats() error {

@@ -74,6 +74,10 @@ func (s *SqlPostPriorityStore) Save(priority *model.PostPriority) (*model.PostPr
 	}
 	defer finalizeTransactionX(tx, &err)
 
+	if err = lockDerivedPost(tx, priority.PostId, priority.ChannelId); err != nil {
+		return nil, err
+	}
+
 	// Delete existing priority
 	deleteQuery := s.getQueryBuilder().
 		Delete("PostsPriority").

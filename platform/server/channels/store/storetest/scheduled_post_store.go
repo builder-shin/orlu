@@ -41,7 +41,7 @@ func testCreateScheduledPost(t *testing.T, rctx request.CTX, ss store.Store, s S
 	}()
 
 	t.Run("base case", func(t *testing.T) {
-		userId := model.NewId()
+		userId := newWriterUserID(t, rctx, ss)
 		scheduledPost := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),
@@ -69,7 +69,7 @@ func testCreateScheduledPost(t *testing.T, rctx request.CTX, ss store.Store, s S
 	t.Run("scheduling in past SHOULD BE allowed", func(t *testing.T) {
 		// this is only allowed in store layer and user won't be able to do so as the checks
 		// in app layer would stop them.
-		userId := model.NewId()
+		userId := newWriterUserID(t, rctx, ss)
 		scheduledPost := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),
@@ -89,7 +89,7 @@ func testCreateScheduledPost(t *testing.T, rctx request.CTX, ss store.Store, s S
 	})
 
 	t.Run("weekly recurrence fields persist", func(t *testing.T) {
-		userId := model.NewId()
+		userId := newWriterUserID(t, rctx, ss)
 		scheduledPost := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),

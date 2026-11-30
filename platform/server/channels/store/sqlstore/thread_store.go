@@ -647,7 +647,7 @@ func (s *SqlThreadStore) MarkAllAsReadByChannels(userID string, channelIDs []str
 		Where(sq.Eq{"Threads.ChannelId": channelIDs}).
 		Where(sq.Expr("Threads.LastReplyAt > ThreadMemberships.LastViewed"))
 
-	if _, err := s.GetMaster().ExecBuilder(query); err != nil {
+	if _, err := s.execOwnerBuilder(nil, userID, query); err != nil {
 		return errors.Wrapf(err, "failed to mark all threads as read by channels for user id=%s", userID)
 	}
 
@@ -665,7 +665,7 @@ func (s *SqlThreadStore) MarkAllAsRead(userId string, threadIds []string) error 
 		Set("UnreadMentions", 0).
 		Set("LastUpdated", model.GetMillis())
 
-	_, err := s.GetMaster().ExecBuilder(query)
+	_, err := s.execOwnerBuilder(nil, userId, query)
 	if err != nil {
 		return errors.Wrapf(err, "failed to mark %d threads as read for user id=%s", len(threadIds), userId)
 	}
@@ -686,7 +686,7 @@ func (s *SqlThreadStore) MarkAllAsReadByTeam(userId, teamId string) error {
 		Set("UnreadMentions", 0).
 		Set("LastUpdated", timestamp)
 
-	_, err := s.GetMaster().ExecBuilder(query)
+	_, err := s.execOwnerBuilder(nil, userId, query)
 	if err != nil {
 		return errors.Wrapf(err, "failed to update thread read state for user id=%s", userId)
 	}
@@ -703,7 +703,7 @@ func (s *SqlThreadStore) MarkAsRead(userId, threadId string, timestamp int64) er
 		Set("LastViewed", timestamp).
 		Set("LastUpdated", model.GetMillis())
 
-	_, err := s.GetMaster().ExecBuilder(query)
+	_, err := s.execOwnerBuilder(nil, userId, query)
 	if err != nil {
 		return errors.Wrapf(err, "failed to update thread read state for user id=%s thread_id=%v", userId, threadId)
 	}
@@ -725,7 +725,19 @@ func (s *SqlThreadStore) saveMembership(ex sqlxExecutor, membership *model.Threa
 }
 
 func (s *SqlThreadStore) UpdateMembership(membership *model.ThreadMembership) (*model.ThreadMembership, error) {
-	return s.updateMembership(s.GetMaster(), membership)
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if err := tx.lockWriteOwners(membership.UserId); err != nil {
+		return nil, err
+	}
+	member, err := s.updateMembership(tx, membership)
+	if err != nil {
+		return nil, err
+	}
+	return member, tx.Commit()
 }
 
 func (s *SqlThreadStore) DeleteMembershipsForChannel(userID, channelID string) error {
@@ -855,6 +867,10 @@ func (s *SqlThreadStore) MaintainMembership(userID, postID string, opts store.Th
 	}
 	defer finalizeTransactionX(trx, &err)
 
+	if err := trx.lockWriteOwners(userID); err != nil {
+		return nil, err
+	}
+
 	membership, err := s.maintainMembershipTx(trx, userID, postID, opts)
 	if err != nil {
 		return nil, err
@@ -873,6 +889,13 @@ func (s *SqlThreadStore) MaintainMultipleFromImport(memberships []*model.ThreadM
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(trx, &err)
+	ownerIDs := make([]string, 0, len(memberships))
+	for _, entry := range memberships {
+		ownerIDs = append(ownerIDs, entry.UserId)
+	}
+	if err := trx.lockWriteOwners(ownerIDs...); err != nil {
+		return nil, err
+	}
 
 	for _, member := range memberships {
 		membership, err2 := s.maintainMembershipTx(trx, member.UserId, member.PostId, store.ThreadMembershipOpts{
@@ -1099,6 +1122,13 @@ func (s *SqlThreadStore) SaveMultipleMemberships(memberships []*model.ThreadMemb
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(tx, &err)
+	ownerIDs := make([]string, 0, len(memberships))
+	for _, entry := range memberships {
+		ownerIDs = append(ownerIDs, entry.UserId)
+	}
+	if err := tx.lockWriteOwners(ownerIDs...); err != nil {
+		return nil, err
+	}
 
 	chunks := chunkSlice(memberships, len(threadMembershipSliceColumns()), s.SqlStore.getMaxInsertParams())
 	for _, chunk := range chunks {

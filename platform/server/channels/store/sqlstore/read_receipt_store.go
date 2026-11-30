@@ -55,7 +55,7 @@ func (s *SqlReadReceiptStore) Save(rctx request.CTX, receipt *model.ReadReceipt)
 			receipt.ExpireAt,
 		)
 
-	_, err := s.GetMaster().ExecBuilder(query)
+	_, err := s.execOwnerBuilder(rctx, receipt.UserID, query)
 	if err != nil {
 		return nil, err
 	}
@@ -69,7 +69,7 @@ func (s *SqlReadReceiptStore) Update(rctx request.CTX, receipt *model.ReadReceip
 		Set("ExpireAt", receipt.ExpireAt).
 		Where(sq.Eq{"PostId": receipt.PostID, "UserId": receipt.UserID})
 
-	_, err := s.GetMaster().ExecBuilder(query)
+	_, err := s.execOwnerBuilder(rctx, receipt.UserID, query)
 	if err != nil {
 		return nil, err
 	}

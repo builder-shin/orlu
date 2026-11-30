@@ -20,10 +20,18 @@ func TestTemporaryPostStore(t *testing.T, rctx request.CTX, ss store.Store, s Sq
 	t.Run("GetExpiredPosts", func(t *testing.T) { testTemporaryPostGetExpiredPosts(t, rctx, ss) })
 }
 
+func newWriterPostID(t *testing.T, rctx request.CTX, ss store.Store) string {
+	t.Helper()
+	post, err := ss.Post().Save(rctx, &model.Post{UserId: newWriterUserID(t, rctx, ss), ChannelId: model.NewId(), Message: "sample"})
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
+	return post.Id
+}
+
 func testTemporaryPostSave(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("should be able to save a temporary post", func(t *testing.T) {
 		post := &model.TemporaryPost{
-			ID:       model.NewId(),
+			ID:       newWriterPostID(t, rctx, ss),
 			Type:     model.PostTypeDefault,
 			ExpireAt: model.GetMillis() + 3600000, // 1 hour from now
 			Message:  "Test message",
@@ -60,7 +68,7 @@ func testTemporaryPostGet(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("should be able to retrieve an existing temporary post", func(t *testing.T) {
 		post := &model.TemporaryPost{
-			ID:       model.NewId(),
+			ID:       newWriterPostID(t, rctx, ss),
 			Type:     model.PostTypeDefault,
 			ExpireAt: model.GetMillis() + 3600000,
 			Message:  "Test message for get",
@@ -88,7 +96,7 @@ func testTemporaryPostDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("should be able to delete an existing temporary post", func(t *testing.T) {
 		post := &model.TemporaryPost{
-			ID:       model.NewId(),
+			ID:       newWriterPostID(t, rctx, ss),
 			Type:     model.PostTypeDefault,
 			ExpireAt: model.GetMillis() + 3600000,
 			Message:  "Test message for delete",
@@ -114,7 +122,7 @@ func testTemporaryPostGetExpiredPosts(t *testing.T, rctx request.CTX, ss store.S
 
 		// Create expired post
 		expiredPost := &model.TemporaryPost{
-			ID:       model.NewId(),
+			ID:       newWriterPostID(t, rctx, ss),
 			Type:     model.PostTypeDefault,
 			ExpireAt: pastTime,
 			Message:  "Expired message",
@@ -124,7 +132,7 @@ func testTemporaryPostGetExpiredPosts(t *testing.T, rctx request.CTX, ss store.S
 
 		// Create non-expired post
 		validPost := &model.TemporaryPost{
-			ID:       model.NewId(),
+			ID:       newWriterPostID(t, rctx, ss),
 			Type:     model.PostTypeDefault,
 			ExpireAt: now + 3600000, // 1 hour from now
 			Message:  "Valid message",
@@ -149,7 +157,7 @@ func testTemporaryPostGetExpiredPosts(t *testing.T, rctx request.CTX, ss store.S
 
 		// Create only non-expired posts
 		validPost := &model.TemporaryPost{
-			ID:       model.NewId(),
+			ID:       newWriterPostID(t, rctx, ss),
 			Type:     model.PostTypeDefault,
 			ExpireAt: now + 3600000, // 1 hour from now
 			Message:  "Valid message",
@@ -173,7 +181,7 @@ func testTemporaryPostGetExpiredPosts(t *testing.T, rctx request.CTX, ss store.S
 		expiredPostIDs := make([]string, 5)
 		for i := range 5 {
 			post := &model.TemporaryPost{
-				ID:       model.NewId(),
+				ID:       newWriterPostID(t, rctx, ss),
 				Type:     model.PostTypeDefault,
 				ExpireAt: pastTime,
 				Message:  "Expired message",

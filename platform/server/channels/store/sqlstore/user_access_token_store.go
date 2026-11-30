@@ -4,6 +4,7 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 
@@ -60,7 +61,7 @@ func (s SqlUserAccessTokenStore) Save(token *model.UserAccessToken) (*model.User
 	if err != nil {
 		return nil, errors.Wrap(err, "UserAccessToken_tosql")
 	}
-	if _, err := s.GetMaster().Exec(query, args...); err != nil {
+	if _, err := s.execOwnerWrite(nil, token.UserId, query, args...); err != nil {
 		return nil, errors.Wrap(err, "failed to save UserAccessToken")
 	}
 	return token, nil
@@ -216,7 +217,7 @@ func (s SqlUserAccessTokenStore) Search(term string) ([]*model.UserAccessToken, 
 }
 
 func (s SqlUserAccessTokenStore) UpdateTokenEnable(tokenId string) error {
-	if _, err := s.GetMaster().Exec("UPDATE UserAccessTokens SET IsActive = TRUE WHERE Id = ?", tokenId); err != nil {
+	if err := s.updateCredentialRow("useraccesstokens", tokenId, "UPDATE UserAccessTokens SET IsActive = TRUE WHERE Id = ?", tokenId); err != nil {
 		return errors.Wrapf(err, "failed to update UserAccessTokens with id=%s", tokenId)
 	}
 	return nil
@@ -370,7 +371,7 @@ func (s SqlUserAccessTokenStore) GetExpiringTokens(now int64, thresholds []int, 
 // owner was most recently warned about the token's upcoming expiry, so the hourly
 // notify_expiring_access_tokens job does not re-send the same warning on subsequent runs.
 func (s SqlUserAccessTokenStore) UpdateLastNotifiedAt(tokenId string, notifiedAt int64) error {
-	if _, err := s.GetMaster().Exec("UPDATE UserAccessTokens SET LastNotifiedAt = ? WHERE Id = ?", notifiedAt, tokenId); err != nil {
+	if err := s.updateCredentialRow("useraccesstokens", tokenId, "UPDATE UserAccessTokens SET LastNotifiedAt = ? WHERE Id = ?", notifiedAt, tokenId); err != nil {
 		return errors.Wrapf(err, "failed to update LastNotifiedAt for UserAccessToken with id=%s", tokenId)
 	}
 	return nil
@@ -529,14 +530,26 @@ func (s SqlUserAccessTokenStore) UpdateTokenRotate(tokenID, newToken string, exp
 	}
 	defer finalizeTransactionX(transaction, &err)
 
-	deleteQuery := "DELETE FROM Sessions s USING UserAccessTokens o WHERE o.Token = s.Token AND o.Id = ?"
-	if _, err = transaction.Exec(deleteQuery, tokenID); err != nil {
+	var owner string
+	if err = transaction.Get(&owner, "SELECT userid FROM useraccesstokens WHERE id=$1", tokenID); err != nil {
+		if err == sql.ErrNoRows {
+			return nil
+		}
+		return err
+	}
+	if err = transaction.lockWriteOwners(owner); err != nil {
+		return err
+	}
+	deleteQuery := "DELETE FROM Sessions s USING UserAccessTokens o WHERE o.Token = s.Token AND o.Id = ? AND o.UserId = ?"
+	if _, err = transaction.Exec(deleteQuery, tokenID, owner); err != nil {
 		return errors.Wrapf(err, "failed to delete Sessions for UserAccessToken id=%s during rotate", tokenID)
 	}
 
-	if _, err = transaction.Exec(
-		"UPDATE UserAccessTokens SET Token = ?, ExpiresAt = ? WHERE Id = ?",
-		newToken, expiresAt, tokenID,
+	ctx, cancel := context.WithTimeout(context.Background(), transaction.queryTimeout)
+	defer cancel()
+	if _, err = transaction.tx.ExecContext(ctx,
+		"UPDATE UserAccessTokens SET Token = $1, ExpiresAt = $2 WHERE Id = $3 AND UserId=$4",
+		newToken, expiresAt, tokenID, owner,
 	); err != nil {
 		return errors.Wrapf(err, "failed to rotate UserAccessToken id=%s", tokenID)
 	}

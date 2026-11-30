@@ -6,8 +6,10 @@ package sqlstore
 import (
 	"database/sql"
 	"fmt"
+	"github.com/lib/pq"
 	"reflect"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -183,6 +185,148 @@ func newSqlPostStore(sqlStore *SqlStore, metrics einterfaces.MetricsInterface) s
 	return s
 }
 
+// Ordinary writes take author locks, then all canonical roots in ID order,
+// then individual reply rows. A purger locks the same root FOR UPDATE before
+// rechecking for surviving canonical replies.
+func lockPostWriteAuthors(tx *sqlxTxWrapper, posts []*model.Post) error {
+	ids := make([]string, 0, len(posts))
+	for _, post := range posts {
+		ids = append(ids, post.UserId)
+	}
+	return tx.lockWriteOwners(ids...)
+}
+
+// A missing Threads row is reconstructed from historical replies. Those
+// authors are optional participants, while the operation's authors are
+// mandatory. Lock both sets in a single Users order before any root.
+func lockThreadWriteOwners(tx *sqlxTxWrapper, posts []*model.Post, required []string) (map[string]bool, error) {
+	var roots []string
+	for _, p := range posts {
+		if p.RootId != "" {
+			roots = append(roots, p.RootId)
+		}
+	}
+	if len(roots) == 0 {
+		return nil, tx.lockWriteOwners(required...)
+	}
+	var historical []string
+	if err := tx.Select(&historical, `SELECT DISTINCT p.userid FROM posts p
+		WHERE p.rootid=ANY($1) AND p.originalid='' AND p.deleteat=0
+		AND NOT EXISTS(SELECT FROM threads t WHERE t.postid=p.rootid)`, pq.Array(roots)); err != nil {
+		return nil, err
+	}
+	allowed := make(map[string]bool, len(historical)+len(required))
+	if len(historical) == 0 {
+		if err := tx.lockWriteOwners(required...); err != nil {
+			return nil, err
+		}
+		for _, id := range required {
+			allowed[id] = true
+		}
+		return allowed, nil
+	}
+	ids := append(historical, required...)
+	for _, id := range ids {
+		allowed[id] = false
+	}
+	var locked []string
+	if err := tx.Select(&locked, "SELECT id FROM users WHERE id=ANY($1) ORDER BY id FOR SHARE", pq.Array(ids)); err != nil {
+		return nil, err
+	}
+	var active []string
+	if err := tx.Select(&active, "SELECT id FROM users WHERE id=ANY($1) AND "+deletionUnboundUser, pq.Array(locked)); err != nil {
+		return nil, err
+	}
+	for _, id := range active {
+		allowed[id] = true
+	}
+	for _, id := range required {
+		if !allowed[id] {
+			if !slices.Contains(locked, id) {
+				return nil, store.NewErrNotFound("User", id)
+			}
+			return nil, store.ErrAccountDeletionPending
+		}
+	}
+	return allowed, nil
+}
+
+func lockPostRoots(tx *sqlxTxWrapper, posts []*model.Post) error {
+	ids := make([]string, 0, len(posts))
+	for _, post := range posts {
+		root := post.RootId
+		if root == "" {
+			root = post.Id
+		}
+		ids = append(ids, root)
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	var roots []struct {
+		Id, ChannelId, RootId, OriginalId, Type string
+		DeleteAt                                int64
+	}
+	if err := tx.Select(&roots, `SELECT id,channelid,rootid,originalid,type,deleteat FROM posts
+		WHERE id=ANY($1) ORDER BY id FOR UPDATE`, pq.Array(ids)); err != nil {
+		return err
+	}
+	byID := make(map[string]int, len(roots))
+	for i := range roots {
+		byID[roots[i].Id] = i
+	}
+	for _, post := range posts {
+		if post.RootId == "" {
+			continue
+		}
+		i, ok := byID[post.RootId]
+		if !ok {
+			return store.NewErrNotFound("Post", post.RootId)
+		}
+		root := roots[i]
+		if root.RootId != "" || root.OriginalId != "" || root.ChannelId != post.ChannelId || (root.DeleteAt != 0 && post.DeleteAt == 0) || root.Type == model.PostTypeBurnOnRead {
+			return store.NewErrInvalidInput("Post", "root_id", post.RootId)
+		}
+	}
+	return nil
+}
+
+// A callback only has the post ID. Read its real author and root, acquire
+// the same ordered locks as an edit, then revalidate the canonical row.
+func lockDerivedPost(tx *sqlxTxWrapper, id, channelID string) error {
+	var p model.Post
+	if err := tx.Get(&p, "SELECT id,userid,channelid,rootid FROM posts WHERE id=$1", id); err != nil {
+		return err
+	}
+	if channelID != "" && p.ChannelId != channelID {
+		return store.NewErrInvalidInput("Post", "channel_id", channelID)
+	}
+	if err := tx.lockWriteOwners(p.UserId); err != nil {
+		return err
+	}
+	if err := lockPostRoots(tx, []*model.Post{&p}); err != nil {
+		return err
+	}
+	var locked string
+	return tx.Get(&locked, `SELECT id FROM posts WHERE id=$1 AND userid=$2 AND channelid=$3 AND rootid=$4 AND originalid='' AND deleteat=0 FOR SHARE`, id, p.UserId, p.ChannelId, p.RootId)
+}
+
+func (s *SqlPostStore) insertPostBatch(tx *sqlxTxWrapper, posts []*model.Post) error {
+	for _, chunk := range chunkSlice(posts, len(postSliceColumns()), s.getMaxInsertParams()) {
+		if len(chunk) == 0 {
+			continue
+		}
+		builder := s.getQueryBuilder().Insert("Posts").Columns(postSliceColumns()...)
+		for _, post := range chunk {
+			builder = builder.Values(postToSlice(post)...)
+		}
+		if _, err := tx.ExecBuilder(builder); err != nil {
+			return errors.Wrap(err, "failed to save Post")
+		}
+	}
+	return nil
+}
+
 func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*model.Post, int, error) {
 	channelNewPosts := make(map[string]int)
 	channelNewRootPosts := make(map[string]int)
@@ -278,18 +422,34 @@ func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*m
 	}
 	defer finalizeTransactionX(transaction, &err)
 
-	chunks := chunkSlice(posts, len(postSliceColumns()), s.SqlStore.getMaxInsertParams())
-	for _, chunk := range chunks {
-		builder := s.getQueryBuilder().Insert("Posts").Columns(postSliceColumns()...)
-		for _, post := range chunk {
-			builder = builder.Values(postToSlice(post)...)
-		}
-		if _, err = transaction.ExecBuilder(builder); err != nil {
-			return nil, -1, errors.Wrap(err, "failed to save Post")
+	required := make([]string, 0, len(posts))
+	for _, p := range posts {
+		required = append(required, p.UserId)
+	}
+	participants, err := lockThreadWriteOwners(transaction, posts, required)
+	if err != nil {
+		return nil, -1, err
+	}
+	var roots, replies []*model.Post
+	for _, post := range posts {
+		if post.RootId == "" {
+			roots = append(roots, post)
+		} else {
+			replies = append(replies, post)
 		}
 	}
+	slices.SortFunc(roots, func(a, b *model.Post) int { return strings.Compare(a.Id, b.Id) })
+	if err = s.insertPostBatch(transaction, roots); err != nil {
+		return nil, -1, err
+	}
+	if err = lockPostRoots(transaction, replies); err != nil {
+		return nil, -1, err
+	}
+	if err = s.insertPostBatch(transaction, replies); err != nil {
+		return nil, -1, err
+	}
 
-	if err = s.updateThreadsFromPosts(transaction, posts); err != nil {
+	if err = s.updateThreadsFromPosts(transaction, posts, participants); err != nil {
 		return nil, -1, errors.Wrap(err, "update thread from posts failed")
 	}
 
@@ -339,7 +499,7 @@ func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*m
 	}
 
 	for rootId := range rootIds {
-		if _, err = s.GetMaster().Exec("UPDATE Posts SET UpdateAt = ? WHERE Id = ?", maxDateRootIds[rootId], rootId); err != nil {
+		if _, err = s.GetMaster().Exec("UPDATE Posts SET UpdateAt = GREATEST(UpdateAt, ?) WHERE Id = ?", maxDateRootIds[rootId], rootId); err != nil {
 			rctx.Logger().Warn("Error updating Post UpdateAt.", mlog.Err(err))
 		}
 	}
@@ -417,24 +577,7 @@ func (s *SqlPostStore) populateReplyCount(posts []*model.Post) error {
 	return nil
 }
 
-func (s *SqlPostStore) Update(rctx request.CTX, newPost *model.Post, oldPost *model.Post) (*model.Post, error) {
-	newPost.UpdateAt = model.GetMillis()
-	newPost.PreCommit()
-
-	oldPost.DeleteAt = newPost.UpdateAt
-	oldPost.UpdateAt = newPost.UpdateAt
-	oldPost.OriginalId = oldPost.Id
-	oldPost.Id = model.NewId()
-	oldPost.PreCommit()
-
-	maxPostSize := s.GetMaxPostSize()
-
-	if err := newPost.IsValid(maxPostSize); err != nil {
-		return nil, err
-	}
-	newPost.ValidateProps(rctx.Logger())
-
-	if _, err := s.GetMaster().NamedExec(`UPDATE Posts
+const overwritePostSQL = `UPDATE Posts
 		SET CreateAt=:CreateAt,
 			UpdateAt=:UpdateAt,
 			EditAt=:EditAt,
@@ -454,30 +597,68 @@ func (s *SqlPostStore) Update(rctx request.CTX, newPost *model.Post, oldPost *mo
 			RemoteId=:RemoteId
 		WHERE
 			Id=:Id
-		`, newPost); err != nil {
-		return nil, errors.Wrapf(err, "failed to update Post with id=%s", newPost.Id)
-	}
+		`
 
-	time := model.GetMillis()
-	if _, err := s.GetMaster().Exec("UPDATE Channels SET LastPostAt = ?  WHERE Id = ? AND LastPostAt < ?", time, newPost.ChannelId, time); err != nil {
-		return nil, errors.Wrap(err, "failed to update lastpostat of channels")
+func (s *SqlPostStore) currentPostForWrite(tx *sqlxTxWrapper, post *model.Post) (*model.Post, error) {
+	var current model.Post
+	query := s.postsQuery.Where(sq.Eq{"id": post.Id}).Suffix("FOR UPDATE")
+	if err := tx.GetBuilder(&current, query); err != nil {
+		return nil, err
 	}
+	if current.UserId != post.UserId || current.ChannelId != post.ChannelId || current.RootId != post.RootId ||
+		current.OriginalId != "" || post.OriginalId != "" {
+		return nil, store.NewErrInvalidInput("Post", "identity", post.Id)
+	}
+	return &current, nil
+}
 
+func (s *SqlPostStore) Update(rctx request.CTX, newPost, oldPost *model.Post) (*model.Post, error) {
+	newPost.UpdateAt = model.GetMillis()
+	newPost.PreCommit()
+	if err := newPost.IsValid(s.GetMaxPostSize()); err != nil {
+		return nil, err
+	}
+	newPost.ValidateProps(rctx.Logger())
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if err = tx.lockWriteOwners(newPost.UserId); err != nil {
+		return nil, err
+	}
+	if err = lockPostRoots(tx, []*model.Post{newPost}); err != nil {
+		return nil, err
+	}
+	prior, err := s.currentPostForWrite(tx, newPost)
+	if err != nil {
+		return nil, err
+	}
+	if prior.DeleteAt != 0 || oldPost.Id != prior.Id {
+		return nil, store.NewErrInvalidInput("Post", "id", newPost.Id)
+	}
+	newPost.UpdateAt = max(newPost.UpdateAt, prior.UpdateAt+1)
+	if _, err = tx.NamedExec(overwritePostSQL, newPost); err != nil {
+		return nil, err
+	}
+	prior.DeleteAt = newPost.UpdateAt
+	prior.UpdateAt = newPost.UpdateAt
+	prior.OriginalId = prior.Id
+	prior.Id = model.NewId()
+	if err = s.insertPostBatch(tx, []*model.Post{prior}); err != nil {
+		return nil, err
+	}
+	if _, err = tx.Exec("UPDATE channels SET lastpostat=GREATEST(lastpostat,?) WHERE id=?", newPost.UpdateAt, newPost.ChannelId); err != nil {
+		return nil, err
+	}
 	if newPost.RootId != "" {
-		if _, err := s.GetMaster().Exec("UPDATE Posts SET UpdateAt = ? WHERE Id = ? AND UpdateAt < ?", time, newPost.RootId, time); err != nil {
-			return nil, errors.Wrap(err, "failed to update updateAt of posts")
+		if _, err = tx.Exec("UPDATE posts SET updateat=GREATEST(updateat,?) WHERE id=?", newPost.UpdateAt, newPost.RootId); err != nil {
+			return nil, err
 		}
 	}
-
-	// mark the old post as deleted
-	builder := s.getQueryBuilder().
-		Insert("Posts").
-		Columns(postSliceColumns()...).
-		Values(postToSlice(oldPost)...)
-	if _, err := s.GetMaster().ExecBuilder(builder); err != nil {
-		return nil, errors.Wrap(err, "failed to insert the old post")
+	if err = tx.Commit(); err != nil {
+		return nil, err
 	}
-
 	return newPost, nil
 }
 
@@ -499,28 +680,19 @@ func (s *SqlPostStore) OverwriteMultiple(rctx request.CTX, posts []*model.Post) 
 	}
 	defer finalizeTransactionX(tx, &err)
 
+	if err = lockPostWriteAuthors(tx, posts); err != nil {
+		return nil, -1, err
+	}
+	if err = lockPostRoots(tx, posts); err != nil {
+		return nil, -1, err
+	}
 	for idx, post := range posts {
-		if _, err2 := tx.NamedExec(`UPDATE Posts
-				SET CreateAt=:CreateAt,
-					UpdateAt=:UpdateAt,
-					EditAt=:EditAt,
-					DeleteAt=:DeleteAt,
-					IsPinned=:IsPinned,
-					UserId=:UserId,
-					ChannelId=:ChannelId,
-					RootId=:RootId,
-					OriginalId=:OriginalId,
-					Message=:Message,
-					Type=:Type,
-					Props=:Props,
-					Hashtags=:Hashtags,
-					Filenames=:Filenames,
-					FileIds=:FileIds,
-					HasReactions=:HasReactions,
-					RemoteId=:RemoteId
-				WHERE
-					Id=:Id
-			`, post); err2 != nil {
+		current, err2 := s.currentPostForWrite(tx, post)
+		if err2 != nil {
+			return nil, idx, err2
+		}
+		post.UpdateAt = max(post.UpdateAt, current.UpdateAt+1)
+		if _, err2 = tx.NamedExec(overwritePostSQL, post); err2 != nil {
 			return nil, idx, errors.Wrapf(err2, "failed to update Post with id=%s", post.Id)
 		}
 		if post.RootId != "" {
@@ -1014,6 +1186,19 @@ func (s *SqlPostStore) Delete(rctx request.CTX, postID string, time int64, delet
 		return errors.Wrapf(err, "failed to delete Post with id=%s", postID)
 	}
 
+	if deleteByID != "" {
+		if err = transaction.lockWriteOwners(deleteByID); err != nil {
+			return err
+		}
+	}
+	rootID := id.RootId
+	if rootID == "" {
+		rootID = postID
+	}
+	var locked string
+	if err = transaction.Get(&locked, "SELECT id FROM posts WHERE id=$1 FOR UPDATE", rootID); err != nil {
+		return err
+	}
 	_, err = transaction.Exec(`UPDATE Posts
 			SET DeleteAt = $1,
 				UpdateAt = $1,
@@ -3258,7 +3443,7 @@ func (s *SqlPostStore) savePostsPersistentNotifications(transaction *sqlxTxWrapp
 	return nil
 }
 
-func (s *SqlPostStore) updateThreadsFromPosts(transaction *sqlxTxWrapper, posts []*model.Post) error {
+func (s *SqlPostStore) updateThreadsFromPosts(transaction *sqlxTxWrapper, posts []*model.Post, allowed map[string]bool) error {
 	postsByRoot := map[string][]*model.Post{}
 	for _, post := range posts {
 		// skip if post is not a part of a thread
@@ -3316,13 +3501,21 @@ func (s *SqlPostStore) updateThreadsFromPosts(transaction *sqlxTxWrapper, posts 
 			}{}
 
 			// calculate participants
-			if err := transaction.Select(&data, "SELECT Posts.UserId, MAX(Posts.CreateAt) as RepliedAt FROM Posts WHERE Posts.RootId=? AND Posts.DeleteAt=0 GROUP BY Posts.UserId ORDER BY RepliedAt ASC", rootId); err != nil {
+			if err := transaction.Select(&data, "SELECT Posts.UserId, MAX(Posts.CreateAt) as RepliedAt FROM Posts WHERE Posts.RootId=? AND Posts.DeleteAt=0 AND Posts.OriginalId='' GROUP BY Posts.UserId ORDER BY RepliedAt ASC", rootId); err != nil {
 				return err
 			}
 
 			var participants model.StringArray
 			for _, item := range data {
-				participants = append(participants, item.UserId)
+				eligible, known := allowed[item.UserId]
+				if !known {
+					// A concurrent reply changed the reconstruction set before our
+					// root lock. Retry from Users instead of inverting locks.
+					return store.NewErrConflict("Thread", nil, "participants changed")
+				}
+				if eligible {
+					participants = append(participants, item.UserId)
+				}
 			}
 
 			// calculate reply count
@@ -3395,6 +3588,10 @@ func (s *SqlPostStore) SetPostReminder(reminder *model.PostReminder) error {
 		return errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+
+	if err := transaction.lockWriteOwners(reminder.UserId); err != nil {
+		return err
+	}
 
 	sql := `SELECT EXISTS (SELECT 1 FROM Posts	WHERE Id=?)`
 	var exist bool
@@ -3510,20 +3707,63 @@ func (s *SqlPostStore) RestoreContentFlaggedPost(flaggedPost *model.Post, status
 		InnerJoin("PropertyValues as pv_managed ON pv_managed.TargetId = p.Id AND pv_managed.FieldId = ? AND pv_managed.DeleteAt = 0 AND pv_managed.Value = 'true'", contentFlaggingManagedFieldId).
 		LeftJoin("PropertyValues as pv_status ON pv_status.TargetId = p.Id AND pv_status.FieldId = ? AND pv_status.DeleteAt = 0", statusFieldId)
 
-	err = s.restoreContentFlaggedRootPost(tx, baseSubQuery, flaggedPost.Id, contentFlaggingManagedFieldId)
+	// Snapshot just the rows this operation can restore. The root lock
+	// serializes deletion and new replies. Limit later writes to the same
+	// rows and owners even if moderation state changes while we wait.
+	rootSelector := baseSubQuery.Where(sq.Eq{"p.id": flaggedPost.Id, "p.originalid": ""}).Where(sq.Eq{"pv_status.value": []string{
+		fmt.Sprintf("%q", model.ContentFlaggingStatusPending), fmt.Sprintf("%q", model.ContentFlaggingStatusAssigned)}})
+	replySelector := baseSubQuery.Where(sq.Eq{"p.rootid": flaggedPost.Id, "p.originalid": ""}).Where(sq.NotEq{"p.deleteat": 0}).
+		Where(sq.Or{sq.Expr("pv_status.value IS NULL"), sq.Eq{"pv_status.value": fmt.Sprintf("%q", model.ContentFlaggingStatusRetained)}})
+	selected := sq.Or{sq.Expr("id IN (?)", rootSelector)}
+	if flaggedPost.RootId == "" {
+		selected = append(selected, sq.Expr("id IN (?)", replySelector))
+	}
+	var candidates []struct{ ID, UserID string }
+	if err := tx.SelectBuilder(&candidates, s.getQueryBuilder().Select("id", "userid").From("posts").Where(selected)); err != nil {
+		return err
+	}
+	postIDs := make([]string, 0, len(candidates))
+	owners := []string{flaggedPost.UserId}
+	for _, c := range candidates {
+		postIDs = append(postIDs, c.ID)
+		owners = append(owners, c.UserID)
+	}
+	var files []struct{ ID, CreatorID string }
+	if err := tx.Select(&files, "SELECT id,creatorid FROM fileinfo WHERE postid=ANY($1)", pq.Array(postIDs)); err != nil {
+		return err
+	}
+	fileIDs := make([]string, 0, len(files))
+	for _, f := range files {
+		fileIDs = append(fileIDs, f.ID)
+		owners = append(owners, fileWriteOwnerIDs(f.CreatorID)...)
+	}
+	participants, err := lockThreadWriteOwners(tx, []*model.Post{flaggedPost}, owners)
 	if err != nil {
 		return err
 	}
-
-	if flaggedPost.RootId == "" {
-		err = s.restoreContentFlaggedPostReplies(tx, baseSubQuery, flaggedPost.Id, contentFlaggingManagedFieldId)
-		if err != nil {
+	visible := flaggedPost.Clone()
+	visible.DeleteAt = 0
+	if err := lockPostRoots(tx, []*model.Post{visible}); err != nil {
+		return err
+	}
+	current, err := s.currentPostForWrite(tx, flaggedPost)
+	if err != nil {
+		return err
+	}
+	// Recheck moderation predicates under the root lock before restoring.
+	allowed := s.getSubQueryBuilder().Select("id").From("posts").Where(selected).Where("id=ANY(?) AND userid=ANY(?)", pq.Array(postIDs), pq.Array(owners))
+	if _, err := tx.ExecBuilder(s.getQueryBuilder().Update("posts").Set("deleteat", 0).Where(sq.Expr("id IN (?)", allowed))); err != nil {
+		return err
+	}
+	if _, err := tx.ExecBuilder(s.getQueryBuilder().Update("fileinfo").Set("deleteat", 0).
+		Where("id=ANY(?) AND creatorid=ANY(?)", pq.Array(fileIDs), pq.Array(append(owners, model.UploadNoUserID, model.BookmarkFileOwner))).
+		Where(sq.Expr("postid IN (?)", s.getSubQueryBuilder().Select("id").From("posts").
+			Where("id=ANY(?) AND deleteat=0 AND userid=ANY(?)", pq.Array(postIDs), pq.Array(owners))))); err != nil {
+		return err
+	}
+	if current.RootId != "" {
+		if err = s.updateThreadsFromPosts(tx, []*model.Post{current}, participants); err != nil {
 			return err
-		}
-	} else {
-		err = s.updateThreadsFromPosts(tx, []*model.Post{flaggedPost})
-		if err != nil {
-			return errors.Wrapf(err, "SqlPostStore.RestoreContentFlaggedPost: failed to update thread for flaggedPost %s", flaggedPost.Id)
 		}
 	}
 
@@ -3534,60 +3774,6 @@ func (s *SqlPostStore) RestoreContentFlaggedPost(flaggedPost *model.Post, status
 
 	if err = tx.Commit(); err != nil {
 		return errors.Wrap(err, "commit_transaction")
-	}
-
-	return nil
-}
-
-func (s *SqlPostStore) restoreContentFlaggedRootPost(tx *sqlxTxWrapper, baseSubQuery sq.SelectBuilder, postId, contentFlaggingManagedFieldId string) error {
-	postIdSubQuery := baseSubQuery.
-		Where(sq.Eq{"p.Id": postId}).
-		Where(sq.Or{
-			sq.Eq{"pv_status.value": fmt.Sprintf("\"%s\"", model.ContentFlaggingStatusPending)},
-			sq.Eq{"pv_status.value": fmt.Sprintf("\"%s\"", model.ContentFlaggingStatusAssigned)},
-		})
-
-	// Restoring the post
-	queryBuilder := s.getQueryBuilder().
-		Update("Posts").
-		Set("DeleteAt", 0).
-		Where(sq.Expr("Id IN (?)", postIdSubQuery.Where(sq.NotEq{"p.DeleteAt": 0})))
-
-	if _, err := tx.ExecBuilder(queryBuilder); err != nil {
-		return errors.Wrapf(err, "SqlPostStore.RestoreContentFlaggedPost: failed to restore post %s", postId)
-	}
-
-	return s.restoreFilesForSubQuery(tx, postIdSubQuery)
-}
-
-func (s *SqlPostStore) restoreContentFlaggedPostReplies(tx *sqlxTxWrapper, baseSubQuery sq.SelectBuilder, rootPostId, contentFlaggingManagedFieldId string) error {
-	postIdSubQuery := baseSubQuery.
-		Where(sq.Eq{"p.RootId": rootPostId}).
-		Where(sq.NotEq{"p.DeleteAt": 0}).
-		Where(sq.Or{
-			sq.Expr("pv_status.id IS NULL"),
-			sq.Eq{"pv_status.value": fmt.Sprintf("\"%s\"", model.ContentFlaggingStatusRetained)},
-		})
-
-	queryBuilder := s.getQueryBuilder().
-		Update("Posts").
-		Set("DeleteAt", 0).
-		Where(sq.Expr("Id IN (?)", postIdSubQuery))
-
-	result, err := tx.ExecBuilder(queryBuilder)
-	if err != nil {
-		return errors.Wrapf(err, "SqlPostStore.RestoreContentFlaggedPost: failed to restore flaggedPost replies %s", rootPostId)
-	}
-
-	rowsAffected, err := result.RowsAffected()
-	if err != nil {
-		return errors.Wrapf(err, "SqlPostStore.RestoreContentFlaggedPost: failed to get rows affected for restored flaggedPost replies %s", rootPostId)
-	}
-
-	if rowsAffected > 0 {
-		if err := s.restoreFilesForSubQuery(tx, postIdSubQuery); err != nil {
-			return err
-		}
 	}
 
 	return nil
@@ -3610,16 +3796,6 @@ func (s *SqlPostStore) removeContentFlaggingManagedPropertyValues(tx *sqlxTxWrap
 		Set("DeleteAt", model.GetMillis()).
 		Where(sq.Eq{"FieldId": contentFlaggingManagedFieldId}).
 		Where(sq.Expr("TargetId IN (?)", postIdSubQuery))
-
-	_, err := tx.ExecBuilder(queryBuilder)
-	return err
-}
-
-func (s *SqlPostStore) restoreFilesForSubQuery(tx *sqlxTxWrapper, postIdSubQuery sq.SelectBuilder) error {
-	queryBuilder := s.getQueryBuilder().
-		Update("FileInfo").
-		Set("DeleteAt", 0).
-		Where(sq.Expr("FileInfo.PostId IN (?)", postIdSubQuery))
 
 	_, err := tx.ExecBuilder(queryBuilder)
 	return err

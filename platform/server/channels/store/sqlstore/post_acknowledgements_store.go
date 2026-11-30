@@ -57,6 +57,10 @@ func (s *SqlPostAcknowledgementStore) SaveWithModel(acknowledgement *model.PostA
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockWriteOwners(acknowledgement.UserId); err != nil {
+		return nil, err
+	}
+
 	query := s.buildUpsertQuery(acknowledgement)
 	_, err = transaction.ExecBuilder(query)
 	if err != nil {
@@ -290,6 +294,13 @@ func (s *SqlPostAcknowledgementStore) BatchSave(acknowledgements []*model.PostAc
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+	ownerIDs := make([]string, 0, len(acknowledgements))
+	for _, entry := range acknowledgements {
+		ownerIDs = append(ownerIDs, entry.UserId)
+	}
+	if err := transaction.lockWriteOwners(ownerIDs...); err != nil {
+		return nil, err
+	}
 
 	// Keep track of which posts need to be updated
 	postsToUpdate := make(map[string]bool)

@@ -121,11 +121,15 @@ func (s *SqlChannelBookmarkStore) Save(bookmark *model.ChannelBookmark, increase
 		return nil, err
 	}
 
-	transaction, err := s.GetMaster().Begin()
+	transaction, err := s.beginAdminChange(bookmark.OwnerId)
 	if err != nil {
 		return nil, err
 	}
 	defer finalizeTransactionX(transaction, &err)
+
+	if err := transaction.lockWriteOwners(bookmark.OwnerId); err != nil {
+		return nil, err
+	}
 
 	var currentBookmarksCount int64
 	query := s.getQueryBuilder().
@@ -196,7 +200,7 @@ func (s *SqlChannelBookmarkStore) Save(bookmark *model.ChannelBookmark, increase
 		}
 	}
 
-	err = transaction.Commit()
+	err = commitAdminChange(transaction)
 	return bookmark.ToBookmarkWithFileInfo(&fileInfo), err
 }
 
@@ -222,7 +226,7 @@ func (s *SqlChannelBookmarkStore) Update(bookmark *model.ChannelBookmark) error 
 		Set("TargetId", targetID).
 		Set("UpdateAt", bookmark.UpdateAt).
 		Where(sq.Eq{
-			"Id":       bookmark.Id,
+			"Id": bookmark.Id, "OwnerId": bookmark.OwnerId,
 			"DeleteAt": 0,
 		}).
 		ToSql()
@@ -230,7 +234,7 @@ func (s *SqlChannelBookmarkStore) Update(bookmark *model.ChannelBookmark) error 
 		return errors.Wrap(err, "channel_bookmark_update_tosql")
 	}
 
-	res, err := s.GetMaster().Exec(query, args...)
+	res, err := s.execOwnerWrite(nil, bookmark.OwnerId, query, args...)
 	if err != nil {
 		return errors.Wrapf(err, "failed to update channel bookmark with id=%s", bookmark.Id)
 	}

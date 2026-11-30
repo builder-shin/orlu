@@ -66,7 +66,7 @@ func (me SqlSessionStore) Save(rctx request.CTX, session *model.Session) (*model
 	if err != nil {
 		return nil, errors.Wrap(err, "sessions_tosql")
 	}
-	if _, err = me.GetMaster().Exec(query, args...); err != nil {
+	if _, err = me.execOwnerWrite(rctx, session.UserId, query, args...); err != nil {
 		return nil, errors.Wrapf(err, "failed to save Session with id=%s", session.Id)
 	}
 
@@ -302,7 +302,7 @@ func (me SqlSessionStore) UpdateExpiredNotify(sessionId string, notified bool) e
 		return errors.Wrap(err, "sessions_tosql")
 	}
 
-	_, err = me.GetMaster().Exec(query, args...)
+	err = me.updateCredentialRow("sessions", sessionId, query, args...)
 	if err != nil {
 		return errors.Wrapf(err, "failed to update Session with id=%s", sessionId)
 	}
@@ -352,7 +352,7 @@ func (me SqlSessionStore) PermanentDeleteSessionsByUser(userId string) error {
 }
 
 func (me SqlSessionStore) UpdateExpiresAt(sessionId string, time int64) error {
-	_, err := me.GetMaster().Exec("UPDATE Sessions SET ExpiresAt = ?, ExpiredNotify = false WHERE Id = ?", time, sessionId)
+	err := me.updateCredentialRow("sessions", sessionId, "UPDATE Sessions SET ExpiresAt = ?, ExpiredNotify = false WHERE Id = ?", time, sessionId)
 	if err != nil {
 		return errors.Wrapf(err, "failed to update Session with sessionId=%s", sessionId)
 	}
@@ -360,7 +360,7 @@ func (me SqlSessionStore) UpdateExpiresAt(sessionId string, time int64) error {
 }
 
 func (me SqlSessionStore) UpdateLastActivityAt(sessionId string, time int64) error {
-	_, err := me.GetMaster().Exec("UPDATE Sessions SET LastActivityAt = ? WHERE Id = ?", time, sessionId)
+	err := me.updateCredentialRow("sessions", sessionId, "UPDATE Sessions SET LastActivityAt = ? WHERE Id = ?", time, sessionId)
 	if err != nil {
 		return errors.Wrapf(err, "failed to update Session with id=%s", sessionId)
 	}
@@ -372,7 +372,7 @@ func (me SqlSessionStore) UpdateRoles(userId, roles string) (string, error) {
 		return "", fmt.Errorf("given session roles length (%d) exceeds max storage limit (%d)", len(roles), model.UserRolesMaxLength)
 	}
 
-	_, err := me.GetMaster().Exec("UPDATE Sessions SET Roles = ? WHERE UserId = ?", roles, userId)
+	_, err := me.execOwnerWrite(nil, userId, "UPDATE Sessions SET Roles = ? WHERE UserId = ?", roles, userId)
 	if err != nil {
 		return "", errors.Wrapf(err, "failed to update Session with userId=%s and roles=%s", userId, roles)
 	}
@@ -382,7 +382,7 @@ func (me SqlSessionStore) UpdateRoles(userId, roles string) (string, error) {
 func (me SqlSessionStore) UpdateDeviceId(id string, deviceId string, voIPDeviceId string, expiresAt int64) error {
 	query := "UPDATE Sessions SET DeviceId = ?, VoIPDeviceId = ?, ExpiresAt = ?, ExpiredNotify = false WHERE Id = ?"
 
-	_, err := me.GetMaster().Exec(query, deviceId, voIPDeviceId, expiresAt, id)
+	err := me.updateCredentialRow("sessions", id, query, deviceId, voIPDeviceId, expiresAt, id)
 	if err != nil {
 		return errors.Wrapf(err, "failed to update Session with id=%s", id)
 	}
@@ -403,9 +403,9 @@ func (me SqlSessionStore) UpdateProps(session *model.Session) error {
 		Where(sq.Eq{"Id": session.Id}).
 		ToSql()
 	if err != nil {
-		errors.Wrap(err, "sessions_tosql")
+		return errors.Wrap(err, "sessions_tosql")
 	}
-	_, err = me.GetMaster().Exec(query, args...)
+	err = me.updateCredentialRow("sessions", session.Id, query, args...)
 	if err != nil {
 		return errors.Wrap(err, "failed to update Session")
 	}

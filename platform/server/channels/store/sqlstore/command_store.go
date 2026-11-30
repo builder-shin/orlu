@@ -85,7 +85,11 @@ func (s SqlCommandStore) Save(command *model.Command) (*model.Command, error) {
 			command.PluginId,
 		)
 
-	if _, err := s.GetMaster().ExecBuilder(insertQuery); err != nil {
+	query, args, err := insertQuery.ToSql()
+	if err != nil {
+		return nil, err
+	}
+	if _, err := s.execCustodianWrite(command.CreatorId, query, args...); err != nil {
 		return nil, errors.Wrapf(err, "insert: command_id=%s", command.Id)
 	}
 
@@ -223,7 +227,7 @@ func (s SqlCommandStore) Update(cmd *model.Command) (*model.Command, error) {
 		return nil, errors.Wrap(err, "commands_tosql")
 	}
 
-	res, err := s.GetMaster().Exec(queryString, args...)
+	res, err := s.execCustodianWrite(cmd.CreatorId, queryString, args...)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to update commands")
 	}

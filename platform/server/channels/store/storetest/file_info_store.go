@@ -456,7 +456,7 @@ func testFileInfoGetWithOptionsOnlyEmptyContent(t *testing.T, rctx request.CTX, 
 	}
 	_, err = ss.FileInfo().Save(rctx, indexedFile)
 	require.NoError(t, err)
-	err = ss.FileInfo().SetContent(rctx, indexedFile.Id, "already indexed")
+	err = ss.FileInfo().SetContent(rctx, indexedFile, "already indexed")
 	require.NoError(t, err)
 
 	fileInfos, err := ss.FileInfo().GetWithOptions(0, 10, &model.GetFileInfosOptions{

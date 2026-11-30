@@ -20,7 +20,7 @@ func TestAuditStore(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testAuditStore(t *testing.T, rctx request.CTX, ss store.Store) {
-	audit := &model.Audit{UserId: model.NewId(), IpAddress: "ipaddress", Action: "Action"}
+	audit := &model.Audit{UserId: newWriterUserID(t, rctx, ss), IpAddress: "ipaddress", Action: "Action"}
 	require.NoError(t, ss.Audit().Save(audit))
 	time.Sleep(100 * time.Millisecond)
 	require.NoError(t, ss.Audit().Save(audit))

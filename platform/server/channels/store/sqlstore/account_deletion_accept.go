@@ -6,9 +6,7 @@ package sqlstore
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"errors"
-	"strings"
 
 	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
@@ -196,18 +194,8 @@ func revokeDeletionCredentials(ctx context.Context, tx *sqlx.Tx, user *model.Use
 		if err = rows.Scan(&kind, &extra); err != nil {
 			return err
 		}
-		var owned bool
-		switch kind {
-		case model.TokenTypePasswordRecovery, model.TokenTypeVerifyEmail:
-			var recipient struct{ UserId, Email string }
-			owned = json.Unmarshal([]byte(extra), &recipient) == nil && recipient.UserId == user.Id
-		case model.TokenTypeSSOCodeExchange:
-			owned = model.MapFromJSON(strings.NewReader(extra))["user_id"] == user.Id
-		case model.TokenTypeGuestMagicLink, model.TokenTypeGuestMagicLinkInvitation:
-			email := model.MapFromJSON(strings.NewReader(extra))["email"]
-			owned = user.Email != "" && model.NormalizeEmail(email) == user.Email
-		}
-		if owned {
+		id, email := deletionTokenRecipient(kind, extra)
+		if id == user.Id || (id == "" && email != "" && email == user.Email) {
 			kinds = append(kinds, kind)
 			extras = append(extras, extra)
 		}

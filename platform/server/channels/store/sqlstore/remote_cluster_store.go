@@ -84,7 +84,7 @@ func (s sqlRemoteClusterStore) Save(remoteCluster *model.RemoteCluster) (*model.
 				(:RemoteId, :RemoteTeamId, :Name, :DisplayName, :SiteURL, :DefaultTeamId, :CreateAt,
 				:DeleteAt, :LastPingAt, :Token, :RemoteToken, :Topics, :CreatorId, :PluginID, :Options)`
 
-	if _, err := s.GetMaster().NamedExec(query, remoteCluster); err != nil {
+	if _, err := s.execNamedOwnerWrite(remoteCluster.CreatorId, query, remoteCluster); err != nil {
 		if IsUniqueConstraintError(err, []string{"remoteclusters_pkey"}) {
 			return nil, store.NewErrConflict("RemoteCluster", err, "remote_id="+remoteCluster.RemoteId+" name="+remoteCluster.Name)
 		}
@@ -117,7 +117,7 @@ func (s sqlRemoteClusterStore) Update(remoteCluster *model.RemoteCluster) (*mode
 			LastGlobalUserSyncAt = :LastGlobalUserSyncAt
 			WHERE RemoteId = :RemoteId AND Name = :Name`
 
-	if _, err := s.GetMaster().NamedExec(query, remoteCluster); err != nil {
+	if _, err := s.execNamedOwnerWrite(remoteCluster.CreatorId, query, remoteCluster); err != nil {
 		return nil, errors.Wrap(err, "failed to update RemoteCluster")
 	}
 	return remoteCluster, nil

@@ -4,8 +4,10 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
+	"github.com/jmoiron/sqlx"
 
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 
@@ -43,7 +45,7 @@ func (s *SqlOutgoingOAuthConnectionStore) SaveConnection(rctx request.CTX, conn 
 		return nil, err
 	}
 
-	if _, err := s.GetMaster().NamedExec(`INSERT INTO OutgoingOAuthConnections
+	if _, err := s.execNamedOwnerWrite(conn.CreatorId, `INSERT INTO OutgoingOAuthConnections
 	(Id, Name, ClientId, ClientSecret, CreateAt, UpdateAt, CreatorId, OAuthTokenURL, GrantType, Audiences)
 	VALUES
 	(:Id, :Name, :ClientId, :ClientSecret, :CreateAt, :UpdateAt, :CreatorId, :OAuthTokenURL, :GrantType, :Audiences)`, conn); err != nil {
@@ -88,7 +90,32 @@ func (s *SqlOutgoingOAuthConnectionStore) UpdateConnection(rctx request.CTX, con
 		query = query.Set("CredentialsPassword", conn.CredentialsPassword)
 	}
 
-	if _, err := s.GetMaster().ExecBuilder(query); err != nil {
+	err := s.withWriteOwners(rctx, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		var owner string
+		if err := tx.GetContext(ctx, &owner, "SELECT creatorid FROM outgoingoauthconnections WHERE id=$1", conn.Id); err != nil {
+			return err
+		}
+		if err := lockWriteOwners(ctx, tx, []string{owner}); err != nil {
+			return err
+		}
+		sql, args, err := query.Where(sq.Eq{"creatorid": owner}).ToSql()
+		if err != nil {
+			return err
+		}
+		result, err := tx.ExecContext(ctx, sql, args...)
+		if err != nil {
+			return err
+		}
+		n, err := result.RowsAffected()
+		if err != nil {
+			return err
+		}
+		if n != 1 {
+			return store.NewErrConflict("OutgoingOAuthConnection", nil, "creator changed")
+		}
+		return nil
+	})
+	if err != nil {
 		return nil, errors.Wrap(err, "failed to update OutgoingOAuthConnection")
 	}
 	return conn, nil

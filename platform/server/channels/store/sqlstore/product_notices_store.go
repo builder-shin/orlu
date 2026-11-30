@@ -66,6 +66,10 @@ func (s SqlProductNoticesStore) View(userId string, notices []string) (err error
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockWriteOwners(userId); err != nil {
+		return err
+	}
+
 	noticeStates := []model.ProductNoticeViewState{}
 	query := s.selectQuery.
 		Where(sq.Eq{"UserId": userId, "NoticeId": notices})

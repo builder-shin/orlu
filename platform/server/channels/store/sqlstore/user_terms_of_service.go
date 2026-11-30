@@ -54,32 +54,12 @@ func (s SqlUserTermsOfServiceStore) Save(userTermsOfService *model.UserTermsOfSe
 		return nil, err
 	}
 
-	query := `
-		UPDATE UserTermsOfService
-		SET UserId = :UserId, TermsOfServiceId = :TermsOfServiceId, CreateAt = :CreateAt
-		WHERE UserId = :UserId
-	`
-	result, err := s.GetMaster().NamedExec(query, userTermsOfService)
+	_, err := s.execOwnerWrite(nil, userTermsOfService.UserId, `INSERT INTO UserTermsOfService(UserId, TermsOfServiceId, CreateAt)
+		VALUES ($1,$2,$3) ON CONFLICT (userid) DO UPDATE SET TermsOfServiceId=excluded.TermsOfServiceId, CreateAt=excluded.CreateAt`,
+		userTermsOfService.UserId, userTermsOfService.TermsOfServiceId, userTermsOfService.CreateAt)
 	if err != nil {
-		return nil, errors.Wrapf(err, "failed to update UserTermsOfService with userId=%s and termsOfServiceId=%s", userTermsOfService.UserId, userTermsOfService.TermsOfServiceId)
+		return nil, errors.Wrap(err, "failed to save UserTermsOfService")
 	}
-
-	updatedRows, err := result.RowsAffected()
-	if err != nil {
-		return nil, errors.Wrap(err, "failed to retrieve the number of affected rows for the update of UserTermsOfService")
-	}
-	if updatedRows == 0 {
-		query := `
-			INSERT INTO UserTermsOfService
-				(UserId, TermsOfServiceId, CreateAt)
-			VALUES
-				(:UserId, :TermsOfServiceId, :CreateAt)
-		`
-		if _, err := s.GetMaster().NamedExec(query, userTermsOfService); err != nil {
-			return nil, errors.Wrapf(err, "failed to save UserTermsOfService with userId=%s and termsOfServiceId=%s", userTermsOfService.UserId, userTermsOfService.TermsOfServiceId)
-		}
-	}
-
 	return userTermsOfService, nil
 }
 

@@ -50,6 +50,9 @@ func (s *SqlPropertyFieldStore) Create(field *model.PropertyField) (*model.Prope
 		return nil, errors.Wrap(err, "property_field_create_begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+	if err := lockPropertyFieldWriters(transaction, []*model.PropertyField{field}, false); err != nil {
+		return nil, err
+	}
 
 	builder := s.getQueryBuilder().
 		Insert("PropertyFields").
@@ -393,6 +396,9 @@ func (s *SqlPropertyFieldStore) Update(groupID string, fields []*model.PropertyF
 		return nil, errors.Wrap(err, "property_field_update_begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+	if err := lockPropertyFieldWriters(transaction, fields, true); err != nil {
+		return nil, err
+	}
 
 	updateTime := model.GetMillis()
 	nameCase := sq.Case("id")

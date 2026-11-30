@@ -49,6 +49,10 @@ func (s SqlSharedChannelStore) Save(sc *model.SharedChannel) (sh *model.SharedCh
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockWriteOwners(sc.CreatorId); err != nil {
+		return nil, err
+	}
+
 	query, args, err := s.getQueryBuilder().Insert("SharedChannels").
 		Columns("ChannelId", "TeamId", "Home", "ReadOnly", "ShareName", "ShareDisplayName", "SharePurpose", "ShareHeader", "CreatorId", "CreateAt", "UpdateAt", "RemoteId").
 		Values(sc.ChannelId, sc.TeamId, sc.Home, sc.ReadOnly, sc.ShareName, sc.ShareDisplayName, sc.SharePurpose, sc.ShareHeader, sc.CreatorId, sc.CreateAt, sc.UpdateAt, sc.RemoteId).
@@ -254,7 +258,7 @@ func (s SqlSharedChannelStore) Update(sc *model.SharedChannel) (*model.SharedCha
 	if err != nil {
 		return nil, errors.Wrapf(err, "updatesharedchannel_tosql")
 	}
-	res, err := s.GetMaster().Exec(query, args...)
+	res, err := s.execOwnerWrite(nil, sc.CreatorId, query, args...)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to update shared channel with channelId=%s", sc.ChannelId)
 	}
@@ -350,7 +354,7 @@ func (s SqlSharedChannelStore) SaveRemote(remote *model.SharedChannelRemote) (*m
 		return nil, errors.Wrapf(err, "savesharedchannelremote_tosql")
 	}
 
-	if _, err := s.GetMaster().Exec(query, args...); err != nil {
+	if _, err := s.execOwnerWrite(nil, remote.CreatorId, query, args...); err != nil {
 		return nil, errors.Wrapf(err, "save_shared_channel_remote: channel_id=%s, id=%s", remote.ChannelId, remote.Id)
 	}
 	return remote, nil
@@ -383,7 +387,7 @@ func (s SqlSharedChannelStore) UpdateRemote(remote *model.SharedChannelRemote) (
 		return nil, errors.Wrapf(err, "updatesharedchannelremote_tosql")
 	}
 
-	res, err := s.GetMaster().Exec(query, args...)
+	res, err := s.execOwnerWrite(nil, remote.CreatorId, query, args...)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to update shared channel remote with remoteId=%s", remote.Id)
 	}
@@ -728,7 +732,7 @@ func (s SqlSharedChannelStore) SaveUser(scUser *model.SharedChannelUser) (*model
 	if err != nil {
 		return nil, errors.Wrapf(err, "savesharedchanneluser_tosql")
 	}
-	if _, err := s.GetMaster().Exec(query, args...); err != nil {
+	if _, err := s.execOwnerWrite(nil, scUser.UserId, query, args...); err != nil {
 		return nil, errors.Wrapf(err, "save_shared_channel_user: user_id=%s, remote_id=%s", scUser.UserId, scUser.RemoteId)
 	}
 	return scUser, nil
@@ -866,6 +870,35 @@ func sharedChannelAttachementFields(prefix string) []string {
 	}
 }
 
+func (s SqlSharedChannelStore) writeAttachment(fileID string, query string, args ...any) error {
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	var creator string
+	if err := tx.Get(&creator, "SELECT creatorid FROM fileinfo WHERE id=$1", fileID); err != nil {
+		return err
+	}
+	if err := tx.lockWriteOwners(fileWriteOwnerIDs(creator)...); err != nil {
+		return err
+	}
+	var locked string
+	if err := tx.Get(&locked, "SELECT id FROM fileinfo WHERE id=$1 AND creatorid=$2 AND deleteat=0 FOR SHARE", fileID, creator); err != nil {
+		return err
+	}
+	result, err := tx.Exec(query, args...)
+	if err != nil {
+		return err
+	}
+	if n, err := result.RowsAffected(); err != nil {
+		return err
+	} else if n != 1 {
+		return store.NewErrConflict("SharedChannelAttachment", nil, "attachment identity changed")
+	}
+	return tx.Commit()
+}
+
 // SaveAttachment inserts a new shared channel file attachment record to the SharedChannelFiles table.
 func (s SqlSharedChannelStore) SaveAttachment(attachment *model.SharedChannelAttachment) (*model.SharedChannelAttachment, error) {
 	attachment.PreSave()
@@ -881,7 +914,7 @@ func (s SqlSharedChannelStore) SaveAttachment(attachment *model.SharedChannelAtt
 		return nil, errors.Wrapf(err, "savesahredchannelattachment_tosql")
 	}
 
-	if _, err := s.GetMaster().Exec(query, args...); err != nil {
+	if err := s.writeAttachment(attachment.FileId, query, args...); err != nil {
 		return nil, errors.Wrapf(err, "save_shared_channel_attachment: file_id=%s, remote_id=%s", attachment.FileId, attachment.RemoteId)
 	}
 	return attachment, nil
@@ -899,13 +932,13 @@ func (s SqlSharedChannelStore) UpsertAttachment(attachment *model.SharedChannelA
 		Columns(sharedChannelAttachementFields("")...).
 		Values(attachment.Id, attachment.FileId, attachment.RemoteId, attachment.CreateAt, attachment.LastSyncAt)
 
-	query = query.SuffixExpr(sq.Expr("ON CONFLICT (id) DO UPDATE SET LastSyncAt = ?", attachment.LastSyncAt))
+	query = query.SuffixExpr(sq.Expr("ON CONFLICT (id) DO UPDATE SET LastSyncAt = ? WHERE SharedChannelAttachments.FileId=EXCLUDED.FileId AND SharedChannelAttachments.RemoteId=EXCLUDED.RemoteId", attachment.LastSyncAt))
 
 	queryString, args, err := query.ToSql()
 	if err != nil {
 		return "", errors.Wrap(err, "upsertsharedchannelattachment_tosql")
 	}
-	if _, err := s.GetMaster().Exec(queryString, args...); err != nil {
+	if err := s.writeAttachment(attachment.FileId, queryString, args...); err != nil {
 		return "", errors.Wrap(err, "failed to upsert SharedChannelAttachments")
 	}
 	return attachment.Id, nil

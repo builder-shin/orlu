@@ -5,8 +5,10 @@ package sqlstore
 
 import (
 	"cmp"
+	"context"
 	"database/sql"
 	"fmt"
+	"github.com/jmoiron/sqlx"
 	"slices"
 	"strconv"
 	"strings"
@@ -733,6 +735,13 @@ func (s SqlChannelStore) SaveDirectChannel(rctx request.CTX, directChannel *mode
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	ids := []string{member1.UserId, member2.UserId}
+	if directChannel.CreatorId != "" {
+		ids = append(ids, directChannel.CreatorId)
+	}
+	if err := transaction.lockWriteOwners(ids...); err != nil {
+		return nil, err
+	}
 	newChannel, err := s.saveChannelT(transaction, directChannel, 0)
 	if err != nil {
 		return newChannel, err
@@ -742,11 +751,11 @@ func (s SqlChannelStore) SaveDirectChannel(rctx request.CTX, directChannel *mode
 	member1.ChannelId = newChannel.Id
 	member2.ChannelId = newChannel.Id
 
+	members := []*model.ChannelMember{member1}
 	if member1.UserId != member2.UserId {
-		_, err = s.saveMultipleMembers([]*model.ChannelMember{member1, member2})
-	} else {
-		_, err = s.saveMemberT(member2)
+		members = append(members, member2)
 	}
+	_, err = s.saveMultipleMembers(transaction, members)
 	if err != nil {
 		return nil, err
 	}
@@ -774,6 +783,13 @@ func (s SqlChannelStore) SaveBoardChannel(rctx request.CTX, channel *model.Chann
 		return nil, nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+	ids := []string{view.CreatorId}
+	if channel.CreatorId != "" {
+		ids = append(ids, channel.CreatorId)
+	}
+	if err := transaction.lockWriteOwners(ids...); err != nil {
+		return nil, nil, err
+	}
 
 	newChannel, err := s.saveChannelT(transaction, channel, maxChannelsPerTeam)
 	if err != nil {
@@ -795,6 +811,11 @@ func (s SqlChannelStore) SaveBoardChannel(rctx request.CTX, channel *model.Chann
 }
 
 func (s SqlChannelStore) saveChannelT(transaction *sqlxTxWrapper, channel *model.Channel, maxChannelsPerTeam int64) (*model.Channel, error) {
+	if channel.CreatorId != "" {
+		if err := transaction.lockWriteOwners(channel.CreatorId); err != nil {
+			return nil, err
+		}
+	}
 	if channel.Id != "" && !channel.IsShared() {
 		return nil, store.NewErrInvalidInput("Channel", "Id", channel.Id)
 	}
@@ -897,7 +918,6 @@ func (s SqlChannelStore) updateChannelT(transaction *sqlxTxWrapper, channel *mod
 			LastPostAt=:LastPostAt,
 			TotalMsgCount=:TotalMsgCount,
 			ExtraUpdateAt=:ExtraUpdateAt,
-			CreatorId=:CreatorId,
 			SchemeId=:SchemeId,
 			GroupConstrained=:GroupConstrained,
 			Shared=:Shared,
@@ -924,6 +944,13 @@ func (s SqlChannelStore) updateChannelT(transaction *sqlxTxWrapper, channel *mod
 		return nil, fmt.Errorf("the expected number of channels to be updated is <=1 but was %d", count)
 	}
 
+	// Ordinary edits preserve the historical creator, including when a
+	// concurrent private ownership change preceded this UPDATE.
+	if count == 1 {
+		if err := transaction.Get(&channel.CreatorId, "SELECT coalesce(creatorid,'') FROM channels WHERE id=$1", channel.Id); err != nil {
+			return nil, err
+		}
+	}
 	return channel, nil
 }
 
@@ -1899,12 +1926,24 @@ func (s SqlChannelStore) SaveMultipleMembers(members []*model.ChannelMember) ([]
 		defer s.InvalidateAllChannelMembersForUser(member.UserId)
 	}
 
-	newMembers, err := s.saveMultipleMembers(members)
+	transaction, err := s.GetMaster().Begin()
+	if err != nil {
+		return nil, err
+	}
+	defer transaction.Rollback()
+	ownerIDs := make([]string, 0, len(members))
+	for _, entry := range members {
+		ownerIDs = append(ownerIDs, entry.UserId)
+	}
+	if err := transaction.lockWriteOwners(ownerIDs...); err != nil {
+		return nil, err
+	}
+	newMembers, err := s.saveMultipleMembers(transaction, members)
 	if err != nil {
 		return nil, err
 	}
 
-	return newMembers, nil
+	return newMembers, transaction.Commit()
 }
 
 func (s SqlChannelStore) SaveMember(rctx request.CTX, member *model.ChannelMember) (*model.ChannelMember, error) {
@@ -1915,7 +1954,7 @@ func (s SqlChannelStore) SaveMember(rctx request.CTX, member *model.ChannelMembe
 	return newMembers[0], nil
 }
 
-func (s SqlChannelStore) saveMultipleMembers(members []*model.ChannelMember) (_ []*model.ChannelMember, err error) {
+func (s SqlChannelStore) saveMultipleMembers(transaction *sqlxTxWrapper, members []*model.ChannelMember) (_ []*model.ChannelMember, err error) {
 	newChannelMembers := map[string]int{}
 	users := map[string]bool{}
 	for _, member := range members {
@@ -1966,7 +2005,7 @@ func (s SqlChannelStore) saveMultipleMembers(members []*model.ChannelMember) (_ 
 		User  sql.NullString
 		Admin sql.NullString
 	}{}
-	err = s.GetMaster().Select(&defaultChannelsRoles, channelRolesSql, channelRolesArgs...)
+	err = transaction.Select(&defaultChannelsRoles, channelRolesSql, channelRolesArgs...)
 	if err != nil {
 		return nil, errors.Wrap(err, "default_channel_roles_select")
 	}
@@ -2005,7 +2044,7 @@ func (s SqlChannelStore) saveMultipleMembers(members []*model.ChannelMember) (_ 
 		User  sql.NullString
 		Admin sql.NullString
 	}{}
-	err = s.GetMaster().Select(&defaultTeamsRoles, teamRolesSql, teamRolesArgs...)
+	err = transaction.Select(&defaultTeamsRoles, teamRolesSql, teamRolesArgs...)
 	if err != nil {
 		return nil, errors.Wrap(err, "default_team_roles_select")
 	}
@@ -2013,12 +2052,6 @@ func (s SqlChannelStore) saveMultipleMembers(members []*model.ChannelMember) (_ 
 	for _, defaultRoles := range defaultTeamsRoles {
 		defaultTeamRolesByChannel[defaultRoles.Id] = defaultRoles
 	}
-
-	transaction, err := s.GetMaster().Begin()
-	if err != nil {
-		return nil, errors.Wrap(err, "begin_transaction")
-	}
-	defer finalizeTransactionX(transaction, &err)
 
 	chunks := chunkSlice(members, len(channelMemberSliceColumns()), s.SqlStore.getMaxInsertParams())
 	for _, chunk := range chunks {
@@ -2032,10 +2065,6 @@ func (s SqlChannelStore) saveMultipleMembers(members []*model.ChannelMember) (_ 
 			}
 			return nil, errors.Wrap(execErr, "channel_members_save")
 		}
-	}
-
-	if err = transaction.Commit(); err != nil {
-		return nil, errors.Wrap(err, "commit_transaction")
 	}
 
 	newMembers := []*model.ChannelMember{}
@@ -2063,14 +2092,6 @@ func (s SqlChannelStore) saveMultipleMembers(members []*model.ChannelMember) (_ 
 	return newMembers, nil
 }
 
-func (s SqlChannelStore) saveMemberT(member *model.ChannelMember) (*model.ChannelMember, error) {
-	members, err := s.saveMultipleMembers([]*model.ChannelMember{member})
-	if err != nil {
-		return nil, err
-	}
-	return members[0], nil
-}
-
 func (s SqlChannelStore) UpdateMultipleMembers(members []*model.ChannelMember) (_ []*model.ChannelMember, err error) {
 	for _, member := range members {
 		member.PreUpdate()
@@ -2086,6 +2107,13 @@ func (s SqlChannelStore) UpdateMultipleMembers(members []*model.ChannelMember) (
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+	ownerIDs := make([]string, 0, len(members))
+	for _, entry := range members {
+		ownerIDs = append(ownerIDs, entry.UserId)
+	}
+	if err := transaction.lockWriteOwners(ownerIDs...); err != nil {
+		return nil, err
+	}
 
 	updatedMembers := []*model.ChannelMember{}
 	for _, member := range members {
@@ -2147,6 +2175,10 @@ func (s SqlChannelStore) UpdateMemberNotifyProps(channelID, userID string, props
 	}
 	defer finalizeTransactionX(tx, &err)
 
+	if err := tx.lockWriteOwners(userID); err != nil {
+		return nil, err
+	}
+
 	jsonNotifyProps := model.MapToJSON(props)
 	if utf8.RuneCountInString(jsonNotifyProps) > model.ChannelMemberNotifyPropsMaxRunes {
 		return nil, store.NewErrInvalidInput("ChannelMember", "NotifyProps", props)
@@ -2207,8 +2239,10 @@ func (s SqlChannelStore) PatchMultipleMembersNotifyProps(members []*model.Channe
 	}
 
 	// Make the where clause first since it'll be used multiple times
+	owners := make([]string, 0, len(members))
 	whereClause := sq.Or{}
 	for _, member := range members {
+		owners = append(owners, member.UserId)
 		whereClause = append(whereClause, sq.And{
 			sq.Eq{"ChannelId": member.ChannelId},
 			sq.Eq{"UserId": member.UserId},
@@ -2230,6 +2264,9 @@ func (s SqlChannelStore) PatchMultipleMembersNotifyProps(members []*model.Channe
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockWriteOwners(owners...); err != nil {
+		return nil, err
+	}
 	result, err := transaction.ExecBuilder(builder)
 	if err != nil {
 		return nil, errors.Wrap(err, "PatchMultipleMembersNotifyProps: Failed to update ChannelMembers")
@@ -2993,7 +3030,9 @@ func (s SqlChannelStore) UpdateLastViewedAt(channelIds []string, userId string) 
 		return nil, errors.Wrap(err, "UpdateLastViewedAt_ReplacePlaceholders")
 	}
 
-	err = s.GetMaster().Select(&lastPostAtTimes, sql, args...)
+	err = s.withWriteOwners(nil, []string{userId}, func(ctx context.Context, tx *sqlx.Tx) error {
+		return tx.SelectContext(ctx, &lastPostAtTimes, sql, args...)
+	})
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to find ChannelMembers data with userId=%s and channelId in %v", userId, channelIds)
 	}
@@ -3118,7 +3157,7 @@ func (s SqlChannelStore) UpdateLastViewedAtPost(unreadPost *model.Post, userID s
 		UserId = :userid
 		AND ChannelId = :channelid
 	`
-	_, err = s.GetMaster().NamedExec(setUnreadQuery, params)
+	_, err = s.execNamedOwnerWrite(userID, setUnreadQuery, params)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to update ChannelMembers")
 	}
@@ -3179,7 +3218,7 @@ func (s SqlChannelStore) IncrementMentionCount(channelId string, userIDs []strin
 		return errors.Wrap(err, "IncrementMentionCount_Tosql")
 	}
 
-	_, err = s.GetMaster().Exec(sql, args...)
+	err = s.withWriteOwners(nil, userIDs, func(ctx context.Context, tx *sqlx.Tx) error { _, err := tx.ExecContext(ctx, sql, args...); return err })
 	if err != nil {
 		return errors.Wrapf(err, "failed to Update ChannelMembers with channelId=%s and userId=%v", channelId, userIDs)
 	}

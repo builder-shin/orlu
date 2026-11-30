@@ -9707,3 +9707,17 @@ func TestPatchChannelManagedCategory(t *testing.T) {
 		assert.False(t, exists, "managed category should be cleared")
 	})
 }
+
+func TestPatchChannelWithFrozenCreator(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	channel := th.CreateChannelWithClientAndTeam(t, th.Client, model.ChannelTypeOpen, th.BasicTeam.Id)
+	require.Equal(t, th.BasicUser.Id, channel.CreatorId)
+	require.NotEqual(t, th.SystemAdminUser.Id, channel.CreatorId)
+	_, err := th.Server.Store().GetInternalMasterDB().Exec("INSERT INTO jobs(id,type,createat,status,data) VALUES($1,$2,1,'pending',jsonb_build_object('user_id',$3::text))", model.NewId(), model.JobTypeAccountDeletion, channel.CreatorId)
+	require.NoError(t, err)
+	header := "updated by the administrator"
+	updated, _, err := th.SystemAdminClient.PatchChannel(context.Background(), channel.Id, &model.ChannelPatch{Header: &header})
+	require.NoError(t, err)
+	require.Equal(t, header, updated.Header)
+	require.Equal(t, channel.CreatorId, updated.CreatorId)
+}

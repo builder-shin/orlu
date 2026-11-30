@@ -37,26 +37,11 @@ func (s *SqlPropertyValueStore) Create(value *model.PropertyValue) (*model.Prope
 		return nil, store.NewErrInvalidInput("PropertyValue", "id", value.ID)
 	}
 
-	value.PreSave()
-
-	if err := value.IsValid(); err != nil {
-		return nil, errors.Wrap(err, "property_value_create_isvalid")
+	values, err := s.CreateMany([]*model.PropertyValue{value})
+	if err != nil {
+		return nil, err
 	}
-
-	valueJSON := value.Value
-	if s.IsBinaryParamEnabled() {
-		valueJSON = AppendBinaryFlag(valueJSON)
-	}
-
-	builder := s.getQueryBuilder().
-		Insert("PropertyValues").
-		Columns("ID", "TargetID", "TargetType", "GroupID", "FieldID", "Value", "CreateAt", "UpdateAt", "DeleteAt", "CreatedBy", "UpdatedBy").
-		Values(value.ID, value.TargetID, value.TargetType, value.GroupID, value.FieldID, valueJSON, value.CreateAt, value.UpdateAt, value.DeleteAt, value.CreatedBy, value.UpdatedBy)
-	if _, err := s.GetMaster().ExecBuilder(builder); err != nil {
-		return nil, errors.Wrap(err, "property_value_create_insert")
-	}
-
-	return value, nil
+	return values[0], nil
 }
 
 func (s *SqlPropertyValueStore) CreateMany(values []*model.PropertyValue) ([]*model.PropertyValue, error) {
@@ -69,6 +54,9 @@ func (s *SqlPropertyValueStore) CreateMany(values []*model.PropertyValue) ([]*mo
 		return nil, errors.Wrap(err, "property_value_create_many_begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+	if err := lockPropertyValueWriters(transaction, values); err != nil {
+		return nil, err
+	}
 
 	for _, value := range values {
 		value.PreSave()
@@ -223,20 +211,23 @@ func (s *SqlPropertyValueStore) Update(groupID string, values []*model.PropertyV
 		return nil, errors.Wrap(err, "property_value_update_begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+	if err := lockPropertyValueWriters(transaction, values); err != nil {
+		return nil, err
+	}
 
 	updateTime := model.GetMillis()
 	valueCase := sq.Case("id")
 	deleteAtCase := sq.Case("id")
 	updatedByCase := sq.Case("id")
-	ids := make([]string, len(values))
+	identities := sq.Or{}
 
-	for i, value := range values {
+	for _, value := range values {
 		value.UpdateAt = updateTime
 		if vErr := value.IsValid(); vErr != nil {
 			return nil, errors.Wrap(vErr, "property_value_update_isvalid")
 		}
 
-		ids[i] = value.ID
+		identities = append(identities, sq.Eq{"id": value.ID, "targetid": value.TargetID, "targettype": value.TargetType, "fieldid": value.FieldID})
 		valueJSON := value.Value
 		if s.IsBinaryParamEnabled() {
 			valueJSON = AppendBinaryFlag(valueJSON)
@@ -253,7 +244,7 @@ func (s *SqlPropertyValueStore) Update(groupID string, values []*model.PropertyV
 		Set("DeleteAt", deleteAtCase).
 		Set("UpdateAt", updateTime).
 		Set("UpdatedBy", updatedByCase).
-		Where(sq.Eq{"id": ids})
+		Where(identities)
 
 	if groupID != "" {
 		builder = builder.Where(sq.Eq{"GroupID": groupID})
@@ -289,6 +280,9 @@ func (s *SqlPropertyValueStore) Upsert(values []*model.PropertyValue) (_ []*mode
 		return nil, errors.Wrap(err, "property_value_upsert_begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+	if err := lockPropertyValueWriters(transaction, values); err != nil {
+		return nil, err
+	}
 
 	updatedValues := make([]*model.PropertyValue, len(values))
 	updateTime := model.GetMillis()
@@ -316,7 +310,7 @@ func (s *SqlPropertyValueStore) Upsert(values []*model.PropertyValue) (_ []*mode
 			Values(value.ID, value.TargetID, value.TargetType, value.GroupID, value.FieldID, valueJSON, value.CreateAt, value.UpdateAt, value.DeleteAt, value.CreatedBy, value.UpdatedBy)
 
 		builder = builder.SuffixExpr(sq.Expr(
-			"ON CONFLICT (GroupID, TargetID, FieldID) WHERE DeleteAt = 0 DO UPDATE SET Value = ?, UpdateAt = ?, DeleteAt = ?, UpdatedBy = ? RETURNING ID, TargetID, TargetType, GroupID, FieldID, Value, CreateAt, UpdateAt, DeleteAt, COALESCE(CreatedBy, '') as CreatedBy, COALESCE(UpdatedBy, '') as UpdatedBy",
+			"ON CONFLICT (GroupID, TargetID, FieldID) WHERE DeleteAt = 0 DO UPDATE SET Value = ?, UpdateAt = ?, DeleteAt = ?, UpdatedBy = ? WHERE PropertyValues.TargetType = EXCLUDED.TargetType RETURNING ID, TargetID, TargetType, GroupID, FieldID, Value, CreateAt, UpdateAt, DeleteAt, COALESCE(CreatedBy, '') as CreatedBy, COALESCE(UpdatedBy, '') as UpdatedBy",
 			valueJSON,
 			value.UpdateAt,
 			0,

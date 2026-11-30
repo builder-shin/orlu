@@ -181,6 +181,15 @@ mutedby = CASE WHEN EXCLUDED.mutedat = 0 THEN healthfindings.mutedby ELSE EXCLUD
 	}
 	defer finalizeTransactionX(tx, &err)
 
+	var muters []string
+	for _, finding := range validFindings {
+		if finding.MutedBy != "" {
+			muters = append(muters, finding.MutedBy)
+		}
+	}
+	if err := tx.lockWriteOwners(muters...); err != nil {
+		return err
+	}
 	for _, chunk := range chunkSlice(validFindings, len(columns), s.getMaxInsertParams()) {
 		query := s.getQueryBuilder().
 			Insert("healthfindings").
@@ -236,7 +245,7 @@ func (s *SqlHealthFindingStore) Mute(fingerprint, userID string, at int64) error
 		Set("mutedby", userID).
 		Where(sq.Eq{"fingerprint": fingerprint})
 
-	result, err := s.GetMaster().ExecBuilder(query)
+	result, err := s.execOwnerBuilder(nil, userID, query)
 	if err != nil {
 		return errors.Wrap(err, "failed to mute health finding")
 	}

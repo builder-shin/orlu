@@ -88,7 +88,7 @@ func (s SqlWebhookStore) SaveIncoming(webhook *model.IncomingWebhook) (*model.In
 		return nil, err
 	}
 
-	if _, err := s.GetMaster().NamedExec(`INSERT INTO IncomingWebhooks
+	if _, err := s.execNamedCustodianWrite(webhook.UserId, `INSERT INTO IncomingWebhooks
 		(Id, CreateAt, UpdateAt, DeleteAt, UserId, ChannelId, TeamId, DisplayName, Description, Username, IconURL, ChannelLocked, LastUsed)
 		VALUES
 		(:Id, :CreateAt, :UpdateAt, :DeleteAt, :UserId, :ChannelId, :TeamId, :DisplayName, :Description, :Username, :IconURL, :ChannelLocked, :LastUsed)`, webhook); err != nil {
@@ -101,10 +101,10 @@ func (s SqlWebhookStore) SaveIncoming(webhook *model.IncomingWebhook) (*model.In
 func (s SqlWebhookStore) UpdateIncoming(hook *model.IncomingWebhook) (*model.IncomingWebhook, error) {
 	hook.UpdateAt = model.GetMillis()
 
-	_, err := s.GetMaster().NamedExec(`UPDATE IncomingWebhooks SET
+	_, err := s.execNamedCustodianWrite(hook.UserId, `UPDATE IncomingWebhooks SET
 			CreateAt=:CreateAt, UpdateAt=:UpdateAt, DeleteAt=:DeleteAt, ChannelId=:ChannelId, TeamId=:TeamId, DisplayName=:DisplayName,
 			Description=:Description, Username=:Username, IconURL=:IconURL, ChannelLocked=:ChannelLocked
-			WHERE Id=:Id`, hook)
+			WHERE Id=:Id AND UserId=:UserId`, hook)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to update IncomingWebhook with id=%s", hook.Id)
 	}
@@ -248,7 +248,7 @@ func (s SqlWebhookStore) SaveOutgoing(webhook *model.OutgoingWebhook) (*model.Ou
 		return nil, err
 	}
 
-	if _, err := s.GetMaster().NamedExec(`INSERT INTO OutgoingWebhooks
+	if _, err := s.execNamedCustodianWrite(webhook.CreatorId, `INSERT INTO OutgoingWebhooks
 			(Id, Token, CreateAt, UpdateAt, DeleteAt, CreatorId, ChannelId, TeamId, TriggerWords, TriggerWhen,
 			CallbackURLs, DisplayName, Description, ContentType, Username, IconURL)
 			VALUES
@@ -394,7 +394,7 @@ func (s SqlWebhookStore) PermanentDeleteOutgoingByChannel(channelId string) erro
 func (s SqlWebhookStore) UpdateOutgoing(hook *model.OutgoingWebhook) (*model.OutgoingWebhook, error) {
 	hook.UpdateAt = model.GetMillis()
 
-	_, err := s.GetMaster().NamedExec(`UPDATE OutgoingWebhooks SET
+	_, err := s.execNamedCustodianWrite(hook.CreatorId, `UPDATE OutgoingWebhooks SET
 			CreateAt = :CreateAt, UpdateAt = :UpdateAt, DeleteAt = :DeleteAt, Token = :Token, CreatorId = :CreatorId,
 			ChannelId = :ChannelId, TeamId = :TeamId, TriggerWords = :TriggerWords, TriggerWhen = :TriggerWhen,
 			CallbackURLs = :CallbackURLs, DisplayName = :DisplayName, Description = :Description,

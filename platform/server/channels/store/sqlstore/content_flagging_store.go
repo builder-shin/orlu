@@ -22,6 +22,15 @@ func (s *SqlContentFlaggingStore) SaveReviewerSettings(reviewerSettings model.Re
 		return errors.Wrap(err, "SqlContentFlaggingStore.SaveReviewerSettings failed to begin transaction")
 	}
 	defer finalizeTransactionX(tx, &err)
+	reviewers := append([]string(nil), reviewerSettings.CommonReviewerIds...)
+	for _, settings := range reviewerSettings.TeamReviewersSetting {
+		if settings != nil {
+			reviewers = append(reviewers, settings.ReviewerIds...)
+		}
+	}
+	if err := tx.lockWriteOwners(reviewers...); err != nil {
+		return err
+	}
 
 	if err := s.saveCommonReviewers(tx, reviewerSettings.CommonReviewerIds); err != nil {
 		return err

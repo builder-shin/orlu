@@ -46,7 +46,7 @@ func TestSessionStore(t *testing.T, rctx request.CTX, ss store.Store) {
 
 func testSessionStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 	s1 := &model.Session{}
-	s1.UserId = model.NewId()
+	s1.UserId = newWriterUserID(t, rctx, ss)
 
 	_, err := ss.Session().Save(rctx, s1)
 	require.NoError(t, err)
@@ -321,7 +321,7 @@ func testSessionCleanup(t *testing.T, rctx request.CTX, ss store.Store) {
 	now := model.GetMillis()
 
 	s1 := &model.Session{}
-	s1.UserId = model.NewId()
+	s1.UserId = newWriterUserID(t, rctx, ss)
 	s1.ExpiresAt = 0 // never expires
 
 	s1, err := ss.Session().Save(rctx, s1)
@@ -335,14 +335,14 @@ func testSessionCleanup(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.NoError(t, err)
 
 	s3 := &model.Session{}
-	s3.UserId = model.NewId()
+	s3.UserId = newWriterUserID(t, rctx, ss)
 	s3.ExpiresAt = 1 // expired
 
 	s3, err = ss.Session().Save(rctx, s3)
 	require.NoError(t, err)
 
 	s4 := &model.Session{}
-	s4.UserId = model.NewId()
+	s4.UserId = newWriterUserID(t, rctx, ss)
 	s4.ExpiresAt = 2 // expired
 
 	s4, err = ss.Session().Save(rctx, s4)

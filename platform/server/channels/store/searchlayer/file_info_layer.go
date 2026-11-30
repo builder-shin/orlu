@@ -108,12 +108,11 @@ func (s SearchFileInfoStore) Save(rctx request.CTX, info *model.FileInfo) (*mode
 	return nfile, err
 }
 
-func (s SearchFileInfoStore) SetContent(rctx request.CTX, fileID, content string) error {
-	err := s.FileInfoStore.SetContent(rctx, fileID, content)
+func (s SearchFileInfoStore) SetContent(rctx request.CTX, info *model.FileInfo, content string) error {
+	err := s.FileInfoStore.SetContent(rctx, info, content)
 	if err == nil {
-		nfile, err2 := s.FileInfoStore.GetFromMaster(fileID)
+		nfile, err2 := s.FileInfoStore.GetFromMaster(info.Id)
 		if err2 == nil {
-			nfile.Content = content
 			s.indexFile(rctx, nfile)
 		}
 	}

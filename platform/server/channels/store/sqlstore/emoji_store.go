@@ -42,7 +42,11 @@ func (es SqlEmojiStore) Save(emoji *model.Emoji) (*model.Emoji, error) {
 		return nil, err
 	}
 
-	if _, err := es.GetMaster().NamedExec(`INSERT INTO Emoji
+	exec := es.GetMaster().NamedExec
+	if emoji.CreatorId != "" {
+		exec = func(q string, v any) (sql.Result, error) { return es.execNamedOwnerWrite(emoji.CreatorId, q, v) }
+	}
+	if _, err := exec(`INSERT INTO Emoji
 		(Id, CreateAt, UpdateAt, DeleteAt, CreatorId, Name)
 		VALUES
 		(:Id, :CreateAt, :UpdateAt, :DeleteAt, :CreatorId, :Name)`, emoji); err != nil {

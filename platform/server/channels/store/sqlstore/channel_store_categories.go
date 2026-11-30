@@ -5,6 +5,7 @@ package sqlstore
 
 import (
 	"fmt"
+	"github.com/lib/pq"
 	"slices"
 	"strings"
 
@@ -22,6 +23,10 @@ func (s SqlChannelStore) CreateInitialSidebarCategories(rctx request.CTX, userId
 		return nil, errors.Wrap(err, "CreateInitialSidebarCategories: begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+
+	if err := transaction.lockWriteOwners(userId); err != nil {
+		return nil, err
+	}
 
 	if err = s.createInitialSidebarCategoriesT(transaction, userId, teamID); err != nil {
 		return nil, errors.Wrap(err, "CreateInitialSidebarCategories: createInitialSidebarCategoriesT")
@@ -236,6 +241,10 @@ func (s SqlChannelStore) CreateSidebarCategory(userId, teamId string, newCategor
 	}
 
 	defer finalizeTransactionX(transaction, &err)
+
+	if err := transaction.lockWriteOwners(userId); err != nil {
+		return nil, err
+	}
 
 	categoriesWithOrder, err := s.getSidebarCategoriesT(transaction, userId, teamId)
 	if err != nil {
@@ -601,6 +610,10 @@ func (s SqlChannelStore) UpdateSidebarCategoryOrder(userId, teamId string, categ
 
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockWriteOwners(userId); err != nil {
+		return err
+	}
+
 	// Ensure no invalid categories are included and that no categories are left out
 	existingOrder, err := s.getSidebarCategoryOrderT(transaction, userId, teamId)
 	if err != nil {
@@ -637,6 +650,23 @@ func (s SqlChannelStore) UpdateSidebarCategories(userId, teamId string, categori
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockWriteOwners(userId); err != nil {
+		return nil, nil, err
+	}
+
+	ids := make([]string, 0, len(categories))
+	for _, c := range categories {
+		ids = append(ids, c.Id)
+	}
+	slices.Sort(ids)
+	ids = slices.Compact(ids)
+	var locked []string
+	if err := transaction.Select(&locked, "SELECT id FROM sidebarcategories WHERE userid=$1 AND teamid=$2 AND id=ANY($3) ORDER BY id FOR UPDATE", userId, teamId, pq.Array(ids)); err != nil {
+		return nil, nil, err
+	}
+	if len(locked) != len(ids) {
+		return nil, nil, store.NewErrNotFound("SidebarCategory", "")
+	}
 	updatedCategories := []*model.SidebarCategoryWithChannels{}
 	originalCategories := []*model.SidebarCategoryWithChannels{}
 	for _, category := range categories {
@@ -829,6 +859,13 @@ func (s SqlChannelStore) UpdateSidebarChannelsByPreferences(preferences model.Pr
 		return errors.Wrap(err, "UpdateSidebarChannelsByPreferences: begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+	ownerIDs := make([]string, 0, len(preferences))
+	for _, entry := range preferences {
+		ownerIDs = append(ownerIDs, entry.UserId)
+	}
+	if err := transaction.lockWriteOwners(ownerIDs...); err != nil {
+		return err
+	}
 
 	for _, preference := range preferences {
 		if preference.Category != model.PreferenceCategoryFavoriteChannel {

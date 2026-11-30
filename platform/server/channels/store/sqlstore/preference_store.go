@@ -49,6 +49,13 @@ func (s SqlPreferenceStore) Save(preferences model.Preferences) (err error) {
 	}
 
 	defer finalizeTransactionX(transaction, &err)
+	ownerIDs := make([]string, 0, len(preferences))
+	for _, entry := range preferences {
+		ownerIDs = append(ownerIDs, entry.UserId)
+	}
+	if err := transaction.lockWriteOwners(ownerIDs...); err != nil {
+		return err
+	}
 	for _, preference := range preferences {
 		if upsertErr := s.saveTx(transaction, &preference); upsertErr != nil {
 			return upsertErr

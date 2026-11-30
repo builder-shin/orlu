@@ -4,7 +4,9 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
+	"github.com/jmoiron/sqlx"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/public/model"
@@ -71,7 +73,7 @@ func (s *SqlChannelJoinRequestStore) Save(req *model.ChannelJoinRequest) (*model
 		Insert(channelJoinRequestsTable).
 		SetMap(s.toMap(req))
 
-	if _, err := s.GetMaster().ExecBuilder(query); err != nil {
+	if _, err := s.execRequestWrite(req, query); err != nil {
 		if IsUniqueConstraintError(err, []string{"idx_channeljoinrequests_pending_unique"}) {
 			return nil, store.NewErrConflict("ChannelJoinRequest", err, "channel_id="+req.ChannelId+" user_id="+req.UserId)
 		}
@@ -209,9 +211,9 @@ func (s *SqlChannelJoinRequestStore) Update(req *model.ChannelJoinRequest) (*mod
 			"ReviewedBy":   req.ReviewedBy,
 			"ReviewedAt":   req.ReviewedAt,
 		}).
-		Where(sq.Eq{"Id": req.Id})
+		Where(sq.Eq{"Id": req.Id, "UserId": req.UserId})
 
-	res, err := s.GetMaster().ExecBuilder(query)
+	res, err := s.execRequestWrite(req, query)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to update ChannelJoinRequest with id=%s", req.Id)
 	}
@@ -241,4 +243,22 @@ func (s *SqlChannelJoinRequestStore) CountPending(channelId string) (int64, erro
 		return 0, errors.Wrapf(err, "failed to count pending ChannelJoinRequests for channel_id=%s", channelId)
 	}
 	return count, nil
+}
+
+func (s *SqlChannelJoinRequestStore) execRequestWrite(req *model.ChannelJoinRequest, builder Builder) (sql.Result, error) {
+	owners := []string{req.UserId}
+	if req.ReviewedBy != "" {
+		owners = append(owners, req.ReviewedBy)
+	}
+	query, args, err := builder.ToSql()
+	if err != nil {
+		return nil, err
+	}
+	var result sql.Result
+	err = s.withWriteOwners(nil, owners, func(ctx context.Context, tx *sqlx.Tx) error {
+		var err error
+		result, err = tx.ExecContext(ctx, query, args...)
+		return err
+	})
+	return result, err
 }

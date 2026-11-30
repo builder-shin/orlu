@@ -36,6 +36,10 @@ func (s *SqlReactionStore) Save(reaction *model.Reaction) (re *model.Reaction, e
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+
+	if err := transaction.lockWriteOwners(reaction.UserId); err != nil {
+		return nil, err
+	}
 	if reaction.ChannelId == "" {
 		// get channelId, if not already populated
 		var channelIds []string

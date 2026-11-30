@@ -4,7 +4,9 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
+	"github.com/jmoiron/sqlx"
 
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 	"github.com/pkg/errors"
@@ -60,7 +62,7 @@ func (us SqlUploadSessionStore) Save(session *model.UploadSession) (*model.Uploa
 	if err != nil {
 		return nil, errors.Wrap(err, "SqlUploadSessionStore.Save: failed to build query")
 	}
-	if _, err := us.GetMaster().Exec(query, args...); err != nil {
+	if err := us.writeUploadSession(session.UserId, query, args...); err != nil {
 		return nil, errors.Wrap(err, "SqlUploadSessionStore.Save: failed to insert")
 	}
 	return session, nil
@@ -77,7 +79,6 @@ func (us SqlUploadSessionStore) Update(session *model.UploadSession) error {
 		Update("UploadSessions").
 		Set("Type", session.Type).
 		Set("CreateAt", session.CreateAt).
-		Set("UserId", session.UserId).
 		Set("ChannelId", session.ChannelId).
 		Set("Filename", session.Filename).
 		Set("Path", session.Path).
@@ -85,12 +86,12 @@ func (us SqlUploadSessionStore) Update(session *model.UploadSession) error {
 		Set("FileOffset", session.FileOffset).
 		Set("RemoteId", session.RemoteId).
 		Set("ReqFileId", session.ReqFileId).
-		Where(sq.Eq{"Id": session.Id}).
+		Where(sq.Eq{"Id": session.Id, "UserId": session.UserId}).
 		ToSql()
 	if err != nil {
 		return errors.Wrap(err, "SqlUploadSessionStore.Update: failed to build query")
 	}
-	if _, err := us.GetMaster().Exec(query, args...); err != nil {
+	if err := us.writeUploadSession(session.UserId, query, args...); err != nil {
 		if err == sql.ErrNoRows {
 			return store.NewErrNotFound("UploadSession", session.Id)
 		}
@@ -152,4 +153,15 @@ func (us SqlUploadSessionStore) Delete(id string) error {
 	}
 
 	return nil
+}
+
+func (us SqlUploadSessionStore) writeUploadSession(owner, query string, args ...any) error {
+	ids := []string{owner}
+	if owner == model.UploadNoUserID {
+		ids = nil
+	}
+	return us.withWriteOwners(nil, ids, func(ctx context.Context, tx *sqlx.Tx) error {
+		result, err := tx.ExecContext(ctx, query, args...)
+		return changedOne(result, err)
+	})
 }

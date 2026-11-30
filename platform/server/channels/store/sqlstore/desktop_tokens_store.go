@@ -58,7 +58,7 @@ func (s *SqlDesktopTokensStore) Insert(token string, createAt int64, userId stri
 		return errors.Wrap(err, "insert_desktoptokens_tosql")
 	}
 
-	if _, err = s.GetMaster().Exec(query, args...); err != nil {
+	if _, err = s.execOwnerWrite(nil, userId, query, args...); err != nil {
 		return errors.Wrap(err, "failed to insert token row")
 	}
 

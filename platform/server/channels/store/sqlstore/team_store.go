@@ -846,6 +846,10 @@ func (s SqlTeamStore) SaveMultipleMembers(members []*model.TeamMember, maxUsersP
 	}
 	defer finalizeTransactionX(transaction, &err)
 
+	if err := transaction.lockWriteOwners(ids...); err != nil {
+		return nil, err
+	}
+
 	teams := []string{}
 	for team := range newTeamMembers {
 		teams = append(teams, team)
@@ -983,6 +987,9 @@ func (s SqlTeamStore) UpdateMultipleMembers(members []*model.TeamMember) ([]*mod
 		return nil, err
 	}
 	defer tx.Rollback()
+	if err := tx.lockWriteOwners(ids...); err != nil {
+		return nil, err
+	}
 	teams := []string{}
 	for _, member := range members {
 		member.PreUpdate()

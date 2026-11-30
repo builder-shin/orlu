@@ -15,9 +15,9 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
-func newValidOutgoingOAuthConnection() *model.OutgoingOAuthConnection {
+func newValidOutgoingOAuthConnection(t *testing.T, ss store.Store) *model.OutgoingOAuthConnection {
 	return &model.OutgoingOAuthConnection{
-		CreatorId:     model.NewId(),
+		CreatorId:     newWriterUserID(t, request.TestContext(t), ss),
 		Name:          "Test Connection",
 		ClientId:      model.NewId(),
 		ClientSecret:  model.NewId(),
@@ -73,7 +73,7 @@ func testSaveOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 
 	t.Run("save/get", func(t *testing.T) {
 		// Define test data
-		connection := newValidOutgoingOAuthConnection()
+		connection := newValidOutgoingOAuthConnection(t, ss)
 
 		// Save the connection
 		_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
@@ -95,7 +95,7 @@ func testSaveOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 	})
 
 	t.Run("save with incorrect grant type should fail", func(t *testing.T) {
-		connection := newValidOutgoingOAuthConnection()
+		connection := newValidOutgoingOAuthConnection(t, ss)
 		connection.GrantType = "incorrect"
 
 		_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
@@ -108,7 +108,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 
 	t.Run("update/get", func(t *testing.T) {
 		// Define test data
-		connection := newValidOutgoingOAuthConnection()
+		connection := newValidOutgoingOAuthConnection(t, ss)
 
 		// Save the connection
 		_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
@@ -126,7 +126,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 	})
 
 	t.Run("update non-existing", func(t *testing.T) {
-		connection := newValidOutgoingOAuthConnection()
+		connection := newValidOutgoingOAuthConnection(t, ss)
 		connection.Id = model.NewId()
 
 		_, err := ss.OutgoingOAuthConnection().UpdateConnection(c, connection)
@@ -144,7 +144,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 
 	t.Run("update should update all fields", func(t *testing.T) {
 		// Define test data
-		connection := newValidOutgoingOAuthConnection()
+		connection := newValidOutgoingOAuthConnection(t, ss)
 
 		// Save the connection
 		_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
@@ -168,7 +168,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 
 	t.Run("patch", func(t *testing.T) {
 		t.Run("name", func(t *testing.T) {
-			connection := newValidOutgoingOAuthConnection()
+			connection := newValidOutgoingOAuthConnection(t, ss)
 			_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
 			require.NoError(t, err)
 
@@ -180,7 +180,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 		})
 
 		t.Run("client id", func(t *testing.T) {
-			connection := newValidOutgoingOAuthConnection()
+			connection := newValidOutgoingOAuthConnection(t, ss)
 			_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
 			require.NoError(t, err)
 
@@ -192,7 +192,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 		})
 
 		t.Run("client secret", func(t *testing.T) {
-			connection := newValidOutgoingOAuthConnection()
+			connection := newValidOutgoingOAuthConnection(t, ss)
 			_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
 			require.NoError(t, err)
 
@@ -204,7 +204,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 		})
 
 		t.Run("oauth token url", func(t *testing.T) {
-			connection := newValidOutgoingOAuthConnection()
+			connection := newValidOutgoingOAuthConnection(t, ss)
 			_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
 			require.NoError(t, err)
 
@@ -216,7 +216,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 		})
 
 		t.Run("grant type", func(t *testing.T) {
-			connection := newValidOutgoingOAuthConnection()
+			connection := newValidOutgoingOAuthConnection(t, ss)
 			_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
 			require.NoError(t, err)
 
@@ -228,7 +228,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 		})
 
 		t.Run("audiences", func(t *testing.T) {
-			connection := newValidOutgoingOAuthConnection()
+			connection := newValidOutgoingOAuthConnection(t, ss)
 			_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
 			require.NoError(t, err)
 
@@ -240,7 +240,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 		})
 
 		t.Run("credentials username", func(t *testing.T) {
-			connection := newValidOutgoingOAuthConnection()
+			connection := newValidOutgoingOAuthConnection(t, ss)
 			_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
 			require.NoError(t, err)
 
@@ -253,7 +253,7 @@ func testUpdateOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 		})
 
 		t.Run("credentials password", func(t *testing.T) {
-			connection := newValidOutgoingOAuthConnection()
+			connection := newValidOutgoingOAuthConnection(t, ss)
 			_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)
 			require.NoError(t, err)
 
@@ -323,7 +323,7 @@ func testGetOutgoingOAuthConnectionByAudience(t *testing.T, ss store.Store) {
 		t.Cleanup(cleanupOutgoingOAuthConnections(t, ss))
 		c := request.TestContext(t)
 
-		connection := newValidOutgoingOAuthConnection()
+		connection := newValidOutgoingOAuthConnection(t, ss)
 		connection.Audiences = []string{"https://knowhere.com/audience"}
 		var err error
 		connection, err = ss.OutgoingOAuthConnection().SaveConnection(c, connection)
@@ -336,7 +336,7 @@ func testGetOutgoingOAuthConnectionByAudience(t *testing.T, ss store.Store) {
 		t.Cleanup(cleanupOutgoingOAuthConnections(t, ss))
 		c := request.TestContext(t)
 
-		connection := newValidOutgoingOAuthConnection()
+		connection := newValidOutgoingOAuthConnection(t, ss)
 		connection.Audiences = []string{"https://knowhere.com/audience", "https://example.com"}
 		var err error
 		connection, err = ss.OutgoingOAuthConnection().SaveConnection(c, connection)
@@ -350,9 +350,9 @@ func testGetOutgoingOAuthConnections(t *testing.T, ss store.Store) {
 	c := request.TestContext(t)
 
 	// Define test data
-	connection1 := newValidOutgoingOAuthConnection()
-	connection2 := newValidOutgoingOAuthConnection()
-	connection3 := newValidOutgoingOAuthConnection()
+	connection1 := newValidOutgoingOAuthConnection(t, ss)
+	connection2 := newValidOutgoingOAuthConnection(t, ss)
+	connection3 := newValidOutgoingOAuthConnection(t, ss)
 
 	// Save the connections
 	connection1, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection1)
@@ -395,7 +395,7 @@ func testDeleteOutgoingOAuthConnection(t *testing.T, ss store.Store) {
 
 	t.Run("delete", func(t *testing.T) {
 		// Define test data
-		connection := newValidOutgoingOAuthConnection()
+		connection := newValidOutgoingOAuthConnection(t, ss)
 
 		// Save the connection
 		_, err := ss.OutgoingOAuthConnection().SaveConnection(c, connection)

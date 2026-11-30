@@ -18,7 +18,7 @@ func TestAutoTranslationStore(t *testing.T, rctx request.CTX, ss store.Store, s 
 	t.Run("IsUserEnabled", func(t *testing.T) { testAutoTranslationIsUserEnabled(t, rctx, ss) })
 	t.Run("GetUserLanguage", func(t *testing.T) { testAutoTranslationGetUserLanguage(t, rctx, ss) })
 	t.Run("GetActiveDestinationLanguages", func(t *testing.T) { testAutoTranslationGetActiveDestinationLanguages(t, rctx, ss) })
-	t.Run("GetAllForObject", func(t *testing.T) { testAutoTranslationGetAllForObject(t, ss) })
+	t.Run("GetAllForObject", func(t *testing.T) { testAutoTranslationGetAllForObject(t, rctx, ss) })
 }
 
 func testAutoTranslationIsUserEnabled(t *testing.T, rctx request.CTX, ss store.Store) {
@@ -378,8 +378,8 @@ func testAutoTranslationGetActiveDestinationLanguages(t *testing.T, rctx request
 	})
 }
 
-func testAutoTranslationGetAllForObject(t *testing.T, ss store.Store) {
-	objectID := model.NewId()
+func testAutoTranslationGetAllForObject(t *testing.T, rctx request.CTX, ss store.Store) {
+	objectID := newWriterPostID(t, rctx, ss)
 	objectType := model.TranslationObjectTypePost
 
 	t.Run("returns empty for nonexistent object", func(t *testing.T) {
@@ -427,7 +427,7 @@ func testAutoTranslationGetAllForObject(t *testing.T, ss store.Store) {
 	})
 
 	t.Run("does not return translations for other objects", func(t *testing.T) {
-		otherID := model.NewId()
+		otherID := newWriterPostID(t, rctx, ss)
 		err := ss.AutoTranslation().Save(&model.Translation{
 			ObjectID:   otherID,
 			ObjectType: objectType,

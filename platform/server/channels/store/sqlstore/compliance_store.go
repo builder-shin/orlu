@@ -59,7 +59,13 @@ func (s SqlComplianceStore) Save(compliance *model.Compliance) (*model.Complianc
 	query := `INSERT INTO Compliances (Id, CreateAt, UserId, Status, Count, ` + desc + `, Type, StartAt, EndAt, Keywords, Emails)
 	VALUES
 	(:Id, :CreateAt, :UserId, :Status, :Count, :Desc, :Type, :StartAt, :EndAt, :Keywords, :Emails)`
-	if _, err := s.GetMaster().NamedExec(query, compliance); err != nil {
+	var err error
+	if compliance.UserId == "" && compliance.Type == model.ComplianceTypeDaily {
+		_, err = s.GetMaster().NamedExec(query, compliance)
+	} else {
+		_, err = s.execNamedOwnerWrite(compliance.UserId, query, compliance)
+	}
+	if err != nil {
 		return nil, errors.Wrap(err, "failed to save Compliance")
 	}
 	return compliance, nil
@@ -81,7 +87,7 @@ func (s SqlComplianceStore) Update(compliance *model.Compliance) (*model.Complia
 		Set("EndAt", compliance.EndAt).
 		Set("Keywords", compliance.Keywords).
 		Set("Emails", compliance.Emails).
-		Where(sq.Eq{"Id": compliance.Id})
+		Where(sq.Eq{"Id": compliance.Id, "UserId": compliance.UserId})
 
 	// DESC is a keyword
 	query = query.Set(s.toReserveCase("desc"), compliance.Desc)
@@ -91,7 +97,12 @@ func (s SqlComplianceStore) Update(compliance *model.Compliance) (*model.Complia
 		return nil, errors.Wrap(err, "compliances_tosql")
 	}
 
-	res, err := s.GetMaster().Exec(queryString, args...)
+	var res sql.Result
+	if compliance.UserId == "" && compliance.Type == model.ComplianceTypeDaily {
+		res, err = s.GetMaster().Exec(queryString, args...)
+	} else {
+		res, err = s.execOwnerWrite(nil, compliance.UserId, queryString, args...)
+	}
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to update Compliance")
 	}

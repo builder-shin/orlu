@@ -42,7 +42,7 @@ func newSqlNotifyAdminStore(sqlStore *SqlStore) store.NotifyAdminStore {
 
 func (s SqlNotifyAdminStore) insert(data *model.NotifyAdminData) (sql.Result, error) {
 	query := `INSERT INTO NotifyAdmin (UserId, CreateAt, RequiredPlan, RequiredFeature, Trial) VALUES (:UserId, :CreateAt, :RequiredPlan, :RequiredFeature, :Trial)`
-	return s.GetMaster().NamedExec(query, data)
+	return s.execNamedOwnerWrite(data.UserId, query, data)
 }
 
 func (s SqlNotifyAdminStore) Save(data *model.NotifyAdminData) (*model.NotifyAdminData, error) {
@@ -102,7 +102,7 @@ func (s SqlNotifyAdminStore) DeleteBefore(trial bool, now int64) error {
 }
 
 func (s SqlNotifyAdminStore) Update(userId string, requiredPlan string, requiredFeature model.OrluFeature, now int64) error {
-	if _, err := s.GetMaster().Exec("UPDATE NotifyAdmin SET SentAt = ? WHERE UserId = ? AND RequiredPlan = ? AND RequiredFeature = ?", now, userId, requiredPlan, requiredFeature); err != nil {
+	if _, err := s.execOwnerWrite(nil, userId, "UPDATE NotifyAdmin SET SentAt = ? WHERE UserId = ? AND RequiredPlan = ? AND RequiredFeature = ?", now, userId, requiredPlan, requiredFeature); err != nil {
 		return errors.Wrapf(err, "failed to update SentAt for userId=%s and requiredPlan=%s", userId, requiredPlan)
 	}
 	return nil

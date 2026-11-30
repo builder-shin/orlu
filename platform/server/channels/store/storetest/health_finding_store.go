@@ -17,10 +17,10 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
 )
 
-func TestHealthFindingStore(t *testing.T, _ request.CTX, ss store.Store) {
+func TestHealthFindingStore(t *testing.T, rctx request.CTX, ss store.Store) {
 	// The conformance suite assumes each newStore call yields an empty store, as
 	// the memory store does. The SQL store shares one table, so clear it each time.
-	healthcheck.TestFindingStore(t, func(t *testing.T) healthcheck.FindingStore {
+	healthcheck.TestFindingStore(t, newWriterUserID(t, rctx, ss), func(t *testing.T) healthcheck.FindingStore {
 		fs := ss.HealthFinding()
 		_, err := fs.DeleteBefore(math.MaxInt64)
 		require.NoError(t, err)

@@ -9,6 +9,7 @@ import (
 	"time"
 
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
+	"github.com/lib/pq"
 	"github.com/pkg/errors"
 
 	"github.com/builder-shin/orlu/platform/server/channels/store"
@@ -56,7 +57,7 @@ func (s SqlStatusStore) SaveOrUpdate(st *model.Status) error {
 
 	query = query.SuffixExpr(sq.Expr("ON CONFLICT (userid) DO UPDATE SET Status = EXCLUDED.Status, Manual = EXCLUDED.Manual, LastActivityAt = EXCLUDED.LastActivityAt, DNDEndTime = EXCLUDED.DNDEndTime, PrevStatus = EXCLUDED.PrevStatus"))
 
-	if _, err := s.GetMaster().ExecBuilder(query); err != nil {
+	if _, err := s.execOwnerBuilder(nil, st.UserId, query); err != nil {
 		return errors.Wrap(err, "failed to upsert Status")
 	}
 
@@ -85,6 +86,13 @@ func (s SqlStatusStore) SaveOrUpdateMany(statuses map[string]*model.Status) (ret
 		return errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &retErr)
+	ownerIDs := make([]string, 0, len(statusList))
+	for _, entry := range statusList {
+		ownerIDs = append(ownerIDs, entry.UserId)
+	}
+	if err := transaction.lockWriteOwners(ownerIDs...); err != nil {
+		return err
+	}
 
 	chunks := chunkSlice(statusList, len(statusSliceColumns()), s.SqlStore.getMaxInsertParams())
 	for _, chunk := range chunks {
@@ -133,15 +141,17 @@ func (s SqlStatusStore) GetByIds(userIds []string) ([]*model.Status, error) {
 }
 
 func (s SqlStatusStore) UpdateExpiredDNDStatuses() (_ []*model.Status, err error) {
-	queryString := s.getQueryBuilder().
-		Update("Status").
-		Where(
-			sq.And{
-				sq.Eq{"Status": model.StatusDnd},
-				sq.Gt{"DNDEndTime": 0},
-				sq.LtOrEq{"DNDEndTime": time.Now().UTC().Unix()},
-			},
-		).
+	predicate := sq.And{sq.Eq{"Status": model.StatusDnd}, sq.Gt{"DNDEndTime": 0}, sq.LtOrEq{"DNDEndTime": time.Now().UTC().Unix()}}
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	ids, err := s.maintenanceOwners(tx, s.getSubQueryBuilder().Select("userid").From("status").Where(predicate))
+	if err != nil {
+		return nil, err
+	}
+	queryString := s.getQueryBuilder().Update("status").Where(predicate).Where("userid=ANY(?)", pq.Array(ids)).
 		Set("Status", sq.Expr("PrevStatus")).
 		Set("PrevStatus", model.StatusDnd).
 		Set("DNDEndTime", 0).
@@ -149,19 +159,29 @@ func (s SqlStatusStore) UpdateExpiredDNDStatuses() (_ []*model.Status, err error
 		Suffix("RETURNING *")
 
 	statuses := []*model.Status{}
-	err = s.GetMaster().SelectBuilder(&statuses, queryString)
+	err = tx.SelectBuilder(&statuses, queryString)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to find Statuses")
 	}
 
-	return statuses, nil
+	return statuses, tx.Commit()
 }
 
 func (s SqlStatusStore) ResetAll() error {
-	if _, err := s.GetMaster().Exec("UPDATE Status SET Status = ? WHERE Manual = false", model.StatusOffline); err != nil {
+	predicate := sq.And{sq.Eq{"manual": false}, sq.NotEq{"status": model.StatusOffline}}
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	ids, err := s.maintenanceOwners(tx, s.getSubQueryBuilder().Select("userid").From("status").Where(predicate))
+	if err != nil {
+		return err
+	}
+	if _, err := tx.ExecBuilder(s.getQueryBuilder().Update("status").Set("status", model.StatusOffline).Where(predicate).Where("userid=ANY(?)", pq.Array(ids))); err != nil {
 		return errors.Wrap(err, "failed to update Statuses")
 	}
-	return nil
+	return tx.Commit()
 }
 
 func (s SqlStatusStore) GetTotalActiveUsersCount() (int64, error) {
@@ -185,7 +205,7 @@ func (s SqlStatusStore) UpdateLastActivityAt(userId string, lastActivityAt int64
 		Set("LastActivityAt", lastActivityAt).
 		Where(sq.Eq{"UserId": userId})
 
-	if _, err := s.GetMaster().ExecBuilder(builder); err != nil {
+	if _, err := s.execOwnerBuilder(nil, userId, builder); err != nil {
 		return errors.Wrapf(err, "failed to update last activity for userId=%s", userId)
 	}
 

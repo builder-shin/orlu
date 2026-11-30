@@ -343,11 +343,21 @@ func (s *SqlAutoTranslationStore) Save(translation *model.Translation) error {
 					WHERE Translations.NormHash IS DISTINCT FROM EXCLUDED.NormHash
 					   OR Translations.State != EXCLUDED.State`)
 
-	if _, err := s.GetMaster().ExecBuilder(query); err != nil {
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if objectType == model.TranslationObjectTypePost {
+		if err := lockDerivedPost(tx, objectID, translation.ChannelID); err != nil {
+			return err
+		}
+	}
+	if _, err := tx.ExecBuilder(query); err != nil {
 		return errors.Wrapf(err, "failed to save translation for object_id=%s, lang=%s", objectID, dstLang)
 	}
 
-	return nil
+	return tx.Commit()
 }
 
 func (s *SqlAutoTranslationStore) GetByStateOlderThan(state model.TranslationState, olderThanMillis int64, limit int) ([]*model.Translation, error) {

@@ -782,6 +782,8 @@ type LicenseStore interface {
 }
 
 type TokenStore interface {
+	GetOrCreateGuestLoginToken(rctx request.CTX, userID, email string) (*model.Token, error)
+	SaveForUser(rctx request.CTX, token *model.Token, userID string) error
 	Save(recovery *model.Token) error
 	Delete(token string) error
 	GetByToken(token string) (*model.Token, error)
@@ -840,7 +842,8 @@ type FileInfoStore interface {
 	PermanentDelete(rctx request.CTX, fileID string) error
 	PermanentDeleteBatch(rctx request.CTX, endTime int64, limit int64) (int64, error)
 	PermanentDeleteByUser(rctx request.CTX, userID string) (int64, error)
-	SetContent(rctx request.CTX, fileID, content string) error
+	SetContent(rctx request.CTX, info *model.FileInfo, content string) error
+	SetMiniPreview(rctx request.CTX, info *model.FileInfo, preview []byte) error
 	Search(rctx request.CTX, paramsList []*model.SearchParams, userID, teamID string, page, perPage int) (*model.FileInfoList, error)
 	CountAll() (int64, error)
 	GetFilesBatchForIndexing(startTime int64, startFileID string, includeDeleted bool, limit int) ([]*model.FileForIndexing, error)

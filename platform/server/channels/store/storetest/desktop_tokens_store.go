@@ -21,13 +21,14 @@ func TestDesktopTokensStore(t *testing.T, rctx request.CTX, ss store.Store, s Sq
 }
 
 func testGetUserID(t *testing.T, rctx request.CTX, ss store.Store) {
-	err := ss.DesktopTokens().Insert("token_with_id", 1000, "user_id")
+	owner := newWriterUserID(t, rctx, ss)
+	err := ss.DesktopTokens().Insert("token_with_id", 1000, owner)
 	require.NoError(t, err)
 
 	t.Run("get user id", func(t *testing.T) {
 		userID, err := ss.DesktopTokens().GetUserId("token_with_id", 1000)
 		assert.NoError(t, err)
-		assert.Equal(t, "user_id", *userID)
+		assert.Equal(t, owner, *userID)
 	})
 
 	t.Run("get user id - expired", func(t *testing.T) {
@@ -39,8 +40,9 @@ func testGetUserID(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testInsert(t *testing.T, rctx request.CTX, ss store.Store) {
+	owner := newWriterUserID(t, rctx, ss)
 	t.Run("insert", func(t *testing.T) {
-		err := ss.DesktopTokens().Insert("token", 1000, "user_id")
+		err := ss.DesktopTokens().Insert("token", 1000, owner)
 		assert.NoError(t, err)
 	})
 
@@ -48,20 +50,21 @@ func testInsert(t *testing.T, rctx request.CTX, ss store.Store) {
 		err := ss.DesktopTokens().Insert(
 			"this token is way way way WAAAAAAAAAAAAAY WAAAAAAAAAAAAAY WAAAAAAAAAAAAAY TOO LONG",
 			1000,
-			"user_id",
+			owner,
 		)
 		assert.Error(t, err)
 	})
 }
 
 func testDeleteToken(t *testing.T, rctx request.CTX, ss store.Store) {
-	err := ss.DesktopTokens().Insert("deleteable_token", 3000, "user_id")
+	owner := newWriterUserID(t, rctx, ss)
+	err := ss.DesktopTokens().Insert("deleteable_token", 3000, owner)
 	require.NoError(t, err)
 
 	t.Run("delete", func(t *testing.T) {
 		userID, err := ss.DesktopTokens().GetUserId("deleteable_token", 3000)
 		assert.NoError(t, err)
-		assert.Equal(t, "user_id", *userID)
+		assert.Equal(t, owner, *userID)
 
 		err = ss.DesktopTokens().Delete("deleteable_token")
 		assert.NoError(t, err)
@@ -72,15 +75,16 @@ func testDeleteToken(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testDeleteByUserID(t *testing.T, rctx request.CTX, ss store.Store) {
-	err := ss.DesktopTokens().Insert("deleteable_token_2", 4000, "deleteable_user_id")
+	owner := newWriterUserID(t, rctx, ss)
+	err := ss.DesktopTokens().Insert("deleteable_token_2", 4000, owner)
 	require.NoError(t, err)
 
 	t.Run("delete by user id", func(t *testing.T) {
 		userID, err := ss.DesktopTokens().GetUserId("deleteable_token_2", 3000)
 		assert.NoError(t, err)
-		assert.Equal(t, "deleteable_user_id", *userID)
+		assert.Equal(t, owner, *userID)
 
-		err = ss.DesktopTokens().DeleteByUserId("deleteable_user_id")
+		err = ss.DesktopTokens().DeleteByUserId(owner)
 		assert.NoError(t, err)
 
 		_, err = ss.DesktopTokens().GetUserId("deleteable_token_2", 3000)
@@ -89,9 +93,10 @@ func testDeleteByUserID(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testDeleteOlderThan(t *testing.T, rctx request.CTX, ss store.Store) {
-	err := ss.DesktopTokens().Insert("deleteable_token_old", 1000, "deleteable_user_id")
+	owner := newWriterUserID(t, rctx, ss)
+	err := ss.DesktopTokens().Insert("deleteable_token_old", 1000, owner)
 	require.NoError(t, err)
-	err = ss.DesktopTokens().Insert("deleteable_token_new", 5000, "deleteable_user_id")
+	err = ss.DesktopTokens().Insert("deleteable_token_new", 5000, owner)
 	require.NoError(t, err)
 
 	t.Run("delete older than", func(t *testing.T) {

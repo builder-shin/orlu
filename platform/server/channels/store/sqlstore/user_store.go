@@ -521,7 +521,7 @@ func (us SqlUserStore) UpdateNotifyProps(userID string, props map[string]string)
 		buf = AppendBinaryFlag(buf)
 	}
 
-	if _, err := us.GetMaster().Exec(`UPDATE Users
+	if _, err := us.execUserUpdate(userID, `UPDATE Users
 		SET NotifyProps = ?
 		WHERE Id = ?`, buf, userID); err != nil {
 		return errors.Wrapf(err, "failed to update User with userId=%s", userID)
@@ -533,7 +533,7 @@ func (us SqlUserStore) UpdateNotifyProps(userID string, props map[string]string)
 func (us SqlUserStore) UpdateLastPictureUpdate(userId string) error {
 	curTime := model.GetMillis()
 
-	if _, err := us.GetMaster().Exec("UPDATE Users SET LastPictureUpdate = ?, UpdateAt = ? WHERE Id = ?", curTime, curTime, userId); err != nil {
+	if _, err := us.execUserUpdate(userId, "UPDATE Users SET LastPictureUpdate = ?, UpdateAt = ? WHERE Id = ?", curTime, curTime, userId); err != nil {
 		return errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
 
@@ -543,7 +543,7 @@ func (us SqlUserStore) UpdateLastPictureUpdate(userId string) error {
 func (us SqlUserStore) ResetLastPictureUpdate(userId string) error {
 	curTime := model.GetMillis()
 
-	if _, err := us.GetMaster().Exec("UPDATE Users SET LastPictureUpdate = ?, UpdateAt = ? WHERE Id = ?", -curTime, curTime, userId); err != nil {
+	if _, err := us.execUserUpdate(userId, "UPDATE Users SET LastPictureUpdate = ?, UpdateAt = ? WHERE Id = ?", -curTime, curTime, userId); err != nil {
 		return errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
 
@@ -553,7 +553,7 @@ func (us SqlUserStore) ResetLastPictureUpdate(userId string) error {
 func (us SqlUserStore) UpdateUpdateAt(userId string) (int64, error) {
 	curTime := model.GetMillis()
 
-	if _, err := us.GetMaster().Exec("UPDATE Users SET UpdateAt = ? WHERE Id = ?", curTime, userId); err != nil {
+	if _, err := us.execUserUpdate(userId, "UPDATE Users SET UpdateAt = ? WHERE Id = ?", curTime, userId); err != nil {
 		return curTime, errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
 
@@ -580,17 +580,17 @@ func (us SqlUserStore) UpdatePassword(userId, hashedPassword string) error {
 // A rehash changes only the encoding of the checked password. In particular it
 // cannot undo a reset or switch the account back from external authentication.
 func (us SqlUserStore) MigratePasswordHash(userID, expectedHash, newHash, authService string) (bool, error) {
-	return us.updateCredential(`UPDATE users SET password=$3, updateat=$5
+	return us.updateCredential(userID, `UPDATE users SET password=$3, updateat=$5
 		WHERE id=$1 AND password=$2 AND coalesce(authservice,'')=$4`,
 		userID, expectedHash, newHash, authService, model.GetMillis())
 }
 
 // Credential parameters must not enter the SQL wrapper's argument trace.
-func (us SqlUserStore) updateCredential(query string, args ...any) (bool, error) {
-	db := us.GetMaster()
-	ctx, cancel := context.WithTimeout(context.Background(), db.queryTimeout)
-	defer cancel()
-	result, err := db.DB().ExecContext(ctx, query, args...)
+func (us SqlUserStore) updateCredential(userID, query string, args ...any) (bool, error) {
+	result, err := us.execUserUpdate(userID, query, args...)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, nil
+	}
 	if err != nil {
 		return false, err
 	}
@@ -599,7 +599,7 @@ func (us SqlUserStore) updateCredential(query string, args ...any) (bool, error)
 }
 
 func (us SqlUserStore) UpdateFailedPasswordAttempts(userId string, attempts int) error {
-	if _, err := us.GetMaster().Exec("UPDATE Users SET FailedAttempts = ? WHERE Id = ?", attempts, userId); err != nil {
+	if _, err := us.execUserUpdate(userId, "UPDATE Users SET FailedAttempts = ? WHERE Id = ?", attempts, userId); err != nil {
 		return errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
 
@@ -613,10 +613,13 @@ func (us SqlUserStore) UpdateFailedPasswordAttempts(userId string, attempts int)
 // UPDATE serializes concurrent attempts on the same user, so the cap predicate
 // is enforced without any application-level locking.
 func (us SqlUserStore) TryIncrementFailedPasswordAttempts(userId string, maxAttempts int) (bool, error) {
-	res, err := us.GetMaster().Exec(
+	res, err := us.execUserUpdate(userId,
 		"UPDATE Users SET FailedAttempts = FailedAttempts + 1 WHERE Id = ? AND FailedAttempts < ?",
 		userId, maxAttempts,
 	)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, nil
+	}
 	if err != nil {
 		return false, errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
@@ -635,7 +638,7 @@ func (us SqlUserStore) TryIncrementFailedPasswordAttempts(userId string, maxAtte
 // when the in-flight authentication turns out not to be a credential-failure
 // event (e.g. a backend error or an MFA pre-flight probe).
 func (us SqlUserStore) DecrementFailedPasswordAttempts(userId string) error {
-	_, err := us.GetMaster().Exec(
+	_, err := us.execUserUpdate(userId,
 		"UPDATE Users SET FailedAttempts = FailedAttempts - 1 WHERE Id = ? AND FailedAttempts > 0",
 		userId,
 	)
@@ -682,17 +685,8 @@ func (us SqlUserStore) UpdateAuthData(userId string, service string, authData *s
 }
 
 func (us SqlUserStore) UpdateLastLogin(userId string, lastLogin int64) error {
-	updateQuery := us.getQueryBuilder().
-		Update("Users").
-		Set("LastLogin", lastLogin).
-		Set("UpdateAt", model.GetMillis()).
-		Where(sq.Eq{"Id": userId})
-
-	if _, err := us.GetMaster().ExecBuilder(updateQuery); err != nil {
-		return errors.Wrapf(err, "failed to update User with userId=%s", userId)
-	}
-
-	return nil
+	_, err := us.execUserUpdate(userId, "UPDATE users SET lastlogin=$1, updateat=$2 WHERE id=$3", lastLogin, model.GetMillis(), userId)
+	return err
 }
 
 // ResetAuthDataToEmailForUsers resets the AuthData of users whose AuthService
@@ -744,7 +738,7 @@ func (us SqlUserStore) ResetAuthDataToEmailForUsers(service string, userIDs []st
 func (us SqlUserStore) UpdateMfaSecret(userId, secret string) error {
 	updateAt := model.GetMillis()
 
-	if _, err := us.updateCredential(`UPDATE users SET mfasecret=$1::text, mfausedtimestamps='[]',
+	if _, err := us.updateCredential(userId, `UPDATE users SET mfasecret=$1::text, mfausedtimestamps='[]',
 		mfaactive=CASE WHEN $1::text='' THEN false ELSE mfaactive END, updateat=$2 WHERE id=$3`, secret, updateAt, userId); err != nil {
 		return errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
@@ -755,7 +749,7 @@ func (us SqlUserStore) UpdateMfaSecret(userId, secret string) error {
 func (us SqlUserStore) UpdateMfaActive(userId string, active bool) error {
 	updateAt := model.GetMillis()
 
-	if _, err := us.GetMaster().Exec("UPDATE Users SET MfaActive = ?, UpdateAt = ? WHERE Id = ?", active, updateAt, userId); err != nil {
+	if _, err := us.execUserUpdate(userId, "UPDATE Users SET MfaActive = ?, UpdateAt = ? WHERE Id = ?", active, updateAt, userId); err != nil {
 		return errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
 
@@ -775,7 +769,7 @@ func (us SqlUserStore) ConsumeMFATimestep(userID, expectedSecret string, step in
 			AND $3 BETWEEN floor(extract(epoch FROM clock_timestamp())/30)::bigint-1
 				AND floor(extract(epoch FROM clock_timestamp())/30)::bigint+1
 			AND NOT coalesce(mfausedtimestamps, '[]'::jsonb) @> jsonb_build_array($3::bigint::text)`
-	return us.updateCredential(query, userID, expectedSecret, step, activate, model.GetMillis())
+	return us.updateCredential(userID, query, userID, expectedSecret, step, activate, model.GetMillis())
 }
 
 func (us SqlUserStore) StoreMfaUsedTimestamps(userId string, ts []int) error {
@@ -785,7 +779,7 @@ func (us SqlUserStore) StoreMfaUsedTimestamps(userId string, ts []int) error {
 	}
 
 	updateAt := model.GetMillis()
-	if _, err := us.GetMaster().Exec("UPDATE Users SET MfaUsedTimestamps = ?, UpdateAt = ? WHERE Id = ?", tSStrArray, updateAt, userId); err != nil {
+	if _, err := us.execUserUpdate(userId, "UPDATE Users SET MfaUsedTimestamps = ?, UpdateAt = ? WHERE Id = ?", tSStrArray, updateAt, userId); err != nil {
 		return errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
 	return nil
@@ -1669,7 +1663,7 @@ func (us SqlUserStore) GetForLogin(loginId string, allowSignInWithUsername, allo
 
 func (us SqlUserStore) VerifyEmail(userId, email string) (string, error) {
 	curTime := model.GetMillis()
-	if _, err := us.GetMaster().Exec("UPDATE Users SET Email = lower(?), EmailVerified = true, UpdateAt = ? WHERE Id = ?", email, curTime, userId); err != nil {
+	if _, err := us.execUserUpdate(userId, "UPDATE Users SET Email = lower(?), EmailVerified = true, UpdateAt = ? WHERE Id = ?", email, curTime, userId); err != nil {
 		return "", errors.Wrapf(err, "failed to update Users with userId=%s and email=%s", userId, email)
 	}
 

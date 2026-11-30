@@ -77,7 +77,12 @@ func (jss SqlJobStore) Save(job *model.Job) (*model.Job, error) {
 		return nil, errors.Wrap(err, "failed to generate sqlquery")
 	}
 
-	if _, err = jss.GetMaster().Exec(queryString, args...); err != nil {
+	if job.Type == model.JobTypeExportUsersToCSV {
+		_, err = jss.execOwnerWrite(nil, job.Data["requesting_user_id"], queryString, args...)
+	} else {
+		_, err = jss.GetMaster().Exec(queryString, args...)
+	}
+	if err != nil {
 		return nil, errors.Wrap(err, "failed to save Job")
 	}
 
@@ -103,6 +108,11 @@ func (jss SqlJobStore) SaveOnce(job *model.Job) (*model.Job, error) {
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(tx, &err)
+	if job.Type == model.JobTypeExportUsersToCSV {
+		if err := tx.lockWriteOwners(job.Data["requesting_user_id"]); err != nil {
+			return nil, err
+		}
+	}
 
 	query, args, err := jss.getQueryBuilder().
 		Select("COUNT(*)").
@@ -178,6 +188,11 @@ func (jss SqlJobStore) SaveOnceByTypeAndData(job *model.Job, data map[string]str
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(tx, &err)
+	if job.Type == model.JobTypeExportUsersToCSV {
+		if err := tx.lockWriteOwners(job.Data["requesting_user_id"]); err != nil {
+			return nil, err
+		}
+	}
 
 	query, args, err := jss.jobTypeAndDataQuery(
 		jss.getQueryBuilder().Select("COUNT(*)").From("Jobs"),
@@ -248,7 +263,27 @@ func (jss SqlJobStore) UpdateOptimistically(job *model.Job, currentStatus string
 		Suffix("RETURNING " + strings.Join(jss.jobColumns, ", "))
 
 	var jobs []*model.Job
-	if err := jss.GetMaster().SelectBuilder(&jobs, builder); err != nil {
+	tx, err := jss.GetMaster().Begin()
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	var actualType sql.NullString
+	if err := tx.Get(&actualType, "SELECT type FROM jobs WHERE id=$1 AND type IS DISTINCT FROM $2", job.Id, model.JobTypeAccountDeletion); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	if actualType.String == model.JobTypeExportUsersToCSV {
+		requester := job.Data["requesting_user_id"]
+		if err := tx.lockWriteOwners(requester); err != nil {
+			return nil, err
+		}
+		builder = builder.Where("data->>'requesting_user_id' = ?", requester)
+	}
+	builder = builder.Where("type IS NOT DISTINCT FROM ?", actualType)
+	if err := tx.SelectBuilder(&jobs, builder); err != nil {
 		return nil, errors.Wrapf(err, "failed to update Job with id=%s", job.Id)
 	}
 
@@ -256,7 +291,7 @@ func (jss SqlJobStore) UpdateOptimistically(job *model.Job, currentStatus string
 		return nil, nil
 	}
 
-	return jobs[0], nil
+	return jobs[0], tx.Commit()
 }
 
 func (jss SqlJobStore) UpdateStatus(id string, status string) (*model.Job, error) {

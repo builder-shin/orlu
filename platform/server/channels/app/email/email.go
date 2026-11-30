@@ -654,7 +654,7 @@ func (es *Service) SendGuestInviteEmails(
 // For admin-initiated guest magic link invitations with team/channel assignment, use SendGuestInviteEmails with isGuestMagicLink=true.
 func (es *Service) SendMagicLinkEmailSelfService(
 	rctx request.CTX,
-	invite string,
+	invite, userID string,
 	siteURL string,
 ) error {
 	if es.perHourEmailRateLimiter == nil {
@@ -688,21 +688,9 @@ func (es *Service) SendMagicLinkEmailSelfService(
 	data.Props["InviteFooterTitle"] = i18n.T("api.templates.guest_magic_link_body.footer.title")
 	data.Props["InviteFooterInfo"] = i18n.T("api.templates.guest_magic_link_body.footer.info")
 
-	// Login-only token - no team or channel info needed
-	token, err := es.store.Token().GetTokenByTypeAndEmail(TokenTypeGuestMagicLink, invite)
-	if err != nil || token.IsExpired() {
-		// No existing token found, create a new one
-		token = model.NewToken(
-			TokenTypeGuestMagicLink,
-			model.MapToJSON(map[string]string{
-				"email": invite,
-			}),
-		)
-	}
-
-	if saveErr := es.store.Token().Save(token); saveErr != nil {
-		mlog.Error("Failed to save guest magic link token", mlog.Err(saveErr))
-		return fmt.Errorf("%w: %v", SaveTokenError, saveErr)
+	token, err := es.store.Token().GetOrCreateGuestLoginToken(rctx, userID, invite)
+	if err != nil {
+		return fmt.Errorf("%w: %w", SaveTokenError, err)
 	}
 
 	// Guest magic link uses SSO-style authentication - clicking the link sends them to the landing page and logs them in directly

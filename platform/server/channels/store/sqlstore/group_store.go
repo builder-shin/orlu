@@ -172,6 +172,10 @@ func (s *SqlGroupStore) CreateWithUserIds(g *model.GroupWithUserIds) (_ *model.G
 	}
 	defer finalizeTransactionX(txn, &err)
 
+	if err := txn.lockWriteOwners(g.UserIds...); err != nil {
+		return nil, err
+	}
+
 	// Create a new usergroup
 	if _, err = txn.Exec(groupInsertQuery, groupInsertArgs...); err != nil {
 		if IsUniqueConstraintError(err, []string{"Name", "groups_name_key"}) {
@@ -1941,24 +1945,15 @@ func (s *SqlGroupStore) UpsertMembers(groupID string, userIDs []string) (_ []*mo
 
 	upsertSuffix := sq.Expr("ON CONFLICT (groupid, userid) DO UPDATE SET CreateAt = ?, DeleteAt = ?", createAt, 0)
 
-	// Single member: skip transaction overhead.
-	if len(members) == 1 {
-		builder := s.getQueryBuilder().
-			Insert("GroupMembers").
-			Columns(groupMemberSliceColumns()...).
-			Values(groupMemberToSlice(members[0])...).
-			SuffixExpr(upsertSuffix)
-		if _, err = s.GetMaster().ExecBuilder(builder); err != nil {
-			return nil, errors.Wrap(err, "failed to save GroupMember")
-		}
-		return members, nil
-	}
-
 	transaction, err := s.GetMaster().Begin()
 	if err != nil {
 		return nil, errors.Wrap(err, "begin_transaction")
 	}
 	defer finalizeTransactionX(transaction, &err)
+
+	if err := transaction.lockWriteOwners(userIDs...); err != nil {
+		return nil, err
+	}
 
 	chunks := chunkSlice(members, len(groupMemberSliceColumns()), s.SqlStore.getMaxInsertParams())
 	for _, chunk := range chunks {

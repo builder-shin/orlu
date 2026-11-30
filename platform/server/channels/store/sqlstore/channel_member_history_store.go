@@ -46,7 +46,7 @@ func (s SqlChannelMemberHistoryStore) LogJoinEvent(userId string, channelId stri
 		JoinTime:  joinTime,
 	}
 
-	if _, err := s.GetMaster().NamedExec(`INSERT INTO ChannelMemberHistory
+	if _, err := s.execNamedOwnerWrite(userId, `INSERT INTO ChannelMemberHistory
 		(UserId, ChannelId, JoinTime)
 		VALUES
 		(:UserId, :ChannelId, :JoinTime)`, channelMemberHistory); err != nil {
@@ -56,7 +56,18 @@ func (s SqlChannelMemberHistoryStore) LogJoinEvent(userId string, channelId stri
 }
 
 func (s SqlChannelMemberHistoryStore) LogLeaveEvent(rctx request.CTX, userId string, channelId string, leaveTime int64) error {
-	return logChannelLeave(rctx, s.GetMaster(), userId, channelId, leaveTime)
+	tx, err := s.GetMaster().Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err := tx.lockWriteOwners(userId); err != nil {
+		return err
+	}
+	if err := logChannelLeave(rctx, tx, userId, channelId, leaveTime); err != nil {
+		return err
+	}
+	return tx.Commit()
 }
 
 func logChannelLeave(rctx request.CTX, ex sqlxExecutor, userId, channelId string, leaveTime int64) error {

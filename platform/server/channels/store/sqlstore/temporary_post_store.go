@@ -60,6 +60,9 @@ func (s *SqlTemporaryPostStore) Save(rctx request.CTX, post *model.TemporaryPost
 	}
 	defer finalizeTransactionX(tx, &err)
 
+	if err = lockDerivedPost(tx, post.ID, ""); err != nil {
+		return nil, err
+	}
 	_, err = s.saveT(tx, post)
 	if err != nil {
 		return nil, err

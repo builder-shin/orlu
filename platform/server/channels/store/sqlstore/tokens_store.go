@@ -4,8 +4,13 @@
 package sqlstore
 
 import (
+	"context"
 	"database/sql"
+	"encoding/json"
 	"fmt"
+	"github.com/builder-shin/orlu/platform/server/public/shared/request"
+	"github.com/jmoiron/sqlx"
+	"strings"
 
 	sq "github.com/builder-shin/orlu/platform/server/third_party/squirrel"
 	"github.com/pkg/errors"
@@ -33,8 +38,98 @@ func newSqlTokenStore(sqlStore *SqlStore) store.TokenStore {
 	return &s
 }
 
+// Only fields used by the actual credential consumer establish ownership.
+func deletionTokenRecipient(kind, extra string) (id, email string) {
+	switch kind {
+	case model.TokenTypePasswordRecovery, model.TokenTypeVerifyEmail:
+		var recipient struct{ UserId string }
+		if json.Unmarshal([]byte(extra), &recipient) == nil {
+			id = recipient.UserId
+		}
+	case model.TokenTypeSSOCodeExchange:
+		id = model.MapFromJSON(strings.NewReader(extra))["user_id"]
+	case model.TokenTypeGuestMagicLink:
+		data := model.MapFromJSON(strings.NewReader(extra))
+		id, email = data["user_id"], model.NormalizeEmail(data["email"])
+	case model.TokenTypeGuestMagicLinkInvitation:
+		email = model.NormalizeEmail(model.MapFromJSON(strings.NewReader(extra))["email"])
+	case model.TokenTypeSaml:
+		email = model.NormalizeEmail(extra)
+	case model.TokenTypeOAuth:
+		if fields := strings.Split(extra, ":"); len(fields) == 3 {
+			email = model.NormalizeEmail(fields[0])
+		}
+	}
+	return id, email
+}
+
 func (s SqlTokenStore) Save(token *model.Token) error {
+	return s.saveToken(nil, token, "")
+}
+
+// Email-based login credentials must bind the user the issuer authenticated,
+// even if a different account now holds the same address.
+func (s SqlTokenStore) SaveForUser(rctx request.CTX, token *model.Token, userID string) error {
+	if !model.IsValidId(userID) {
+		return store.NewErrInvalidInput("Token", "recipient", nil)
+	}
+	return s.saveToken(rctx, token, userID)
+}
+
+// Only reuse unexpired login links bearing both the issuing account ID and
+// its current address. A previously consumed token is never inserted again.
+func (s SqlTokenStore) GetOrCreateGuestLoginToken(rctx request.CTX, userID, email string) (*model.Token, error) {
+	token := model.NewToken(model.TokenTypeGuestMagicLink, model.MapToJSON(map[string]string{"email": email}))
+	return s.saveGuestLoginToken(rctx, token, userID, true)
+}
+
+func (s SqlTokenStore) saveGuestLoginToken(rctx request.CTX, token *model.Token, userID string, reuse bool) (*model.Token, error) {
+	id, email := deletionTokenRecipient(token.Type, token.Extra)
+	if !model.IsValidId(userID) || email == "" || (id != "" && id != userID) {
+		return nil, store.NewErrInvalidInput("Token", "recipient", nil)
+	}
+	bound := *token
+	bound.Extra = model.MapToJSON(map[string]string{"email": email, "user_id": userID})
+	err := s.withWriteOwners(rctx, []string{userID}, func(ctx context.Context, tx *sqlx.Tx) error {
+		var matches bool
+		if err := tx.GetContext(ctx, &matches, "SELECT EXISTS(SELECT FROM users WHERE id=$1 AND email=$2)", userID, email); err != nil {
+			return err
+		}
+		if !matches {
+			return store.NewErrInvalidInput("Token", "recipient", nil)
+		}
+		if reuse {
+			var existing model.Token
+			err := tx.GetContext(ctx, &existing, `SELECT token,createat,type,extra FROM tokens WHERE type=$1 AND extra=$2 AND createat >= $3 ORDER BY createat DESC LIMIT 1 FOR SHARE`, bound.Type, bound.Extra, model.GetMillis()-model.MagicLinkExpiryTime)
+			if err == nil {
+				bound = existing
+				return nil
+			}
+			if err != sql.ErrNoRows {
+				return err
+			}
+		}
+		_, err := tx.ExecContext(ctx, `INSERT INTO tokens(token,createat,type,extra) VALUES($1,$2,$3,$4)`, bound.Token, bound.CreateAt, bound.Type, bound.Extra)
+		return err
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &bound, nil
+}
+
+func (s SqlTokenStore) saveToken(rctx request.CTX, token *model.Token, knownOwner string) error {
 	if err := token.IsValid(); err != nil {
+		return err
+	}
+	if token.Type == model.TokenTypeGuestMagicLink {
+		if knownOwner == "" {
+			knownOwner, _ = deletionTokenRecipient(token.Type, token.Extra)
+		}
+		bound, err := s.saveGuestLoginToken(rctx, token, knownOwner, false)
+		if err == nil {
+			token.Extra = bound.Extra
+		}
 		return err
 	}
 	query, args, err := s.getQueryBuilder().
@@ -45,10 +140,33 @@ func (s SqlTokenStore) Save(token *model.Token) error {
 	if err != nil {
 		return errors.Wrap(err, "token_tosql")
 	}
-	if _, err := s.GetMaster().Exec(query, args...); err != nil {
-		return errors.Wrap(err, "failed to save Token")
+	id, email := deletionTokenRecipient(token.Type, token.Extra)
+	if knownOwner != "" && (id != "" && id != knownOwner || email == "" && id == "") {
+		return store.NewErrInvalidInput("Token", "recipient", nil)
 	}
-	return nil
+	if id != "" {
+		_, err = s.execOwnerWrite(rctx, id, query, args...)
+		return err
+	}
+	if email == "" {
+		_, err = s.GetMaster().DB().Exec(query, args...)
+		return err
+	}
+	return s.withWriteOwners(rctx, nil, func(ctx context.Context, tx *sqlx.Tx) error {
+		var owner string
+		err := tx.GetContext(ctx, &owner, "SELECT id FROM users WHERE email=$1 FOR SHARE", email)
+		if err == sql.ErrNoRows && knownOwner == "" && token.Type == model.TokenTypeGuestMagicLinkInvitation {
+			// A first invitation is issued before its recipient registers.
+		} else if err != nil {
+			return err
+		} else if knownOwner != "" && owner != knownOwner {
+			return store.NewErrInvalidInput("Token", "recipient", nil)
+		} else if err = lockWriteOwners(ctx, tx, []string{owner}); err != nil {
+			return err
+		}
+		_, err = tx.ExecContext(ctx, query, args...)
+		return err
+	})
 }
 
 func (s SqlTokenStore) Delete(token string) error {

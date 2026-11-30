@@ -332,6 +332,8 @@ func TestAccountDeletionAcceptTokens(t *testing.T) {
 		{model.TokenTypeVerifyEmail, model.MapToJSON(map[string]string{"UserId": user.Id, "Email": "new@example.com"}), true},
 		{model.TokenTypeSSOCodeExchange, model.MapToJSON(map[string]string{"user_id": user.Id, "state": "a"}), true},
 		{model.TokenTypeGuestMagicLink, model.MapToJSON(map[string]string{"email": strings.ToUpper(user.Email)}), true},
+		{model.TokenTypeGuestMagicLink, model.MapToJSON(map[string]string{"email": "former@example.com", "user_id": user.Id}), true},
+		{model.TokenTypeGuestMagicLink, model.MapToJSON(map[string]string{"email": user.Email, "user_id": th.BasicUser.Id}), false},
 		{model.TokenTypeGuestMagicLinkInvitation, model.MapToJSON(map[string]string{"email": user.Email, "senderId": th.BasicUser.Id}), true},
 		{model.TokenTypeSaml, user.Email, true}, {model.TokenTypeOAuth, generateOAuthStateTokenExtra(user.Email, model.OAuthActionEmailToSSO, model.NewId()), true},
 		{model.TokenTypeGuestMagicLinkInvitation, model.MapToJSON(map[string]string{"email": th.BasicUser.Email, "senderId": user.Id}), false},
@@ -341,7 +343,12 @@ func TestAccountDeletionAcceptTokens(t *testing.T) {
 	}
 	for _, tc := range fixtures {
 		token := model.NewToken(tc.kind, tc.extra)
-		require.NoError(t, st.Token().Save(token))
+		if token.Type == model.TokenTypeGuestMagicLink { // Historical rows include pre-binding and reassigned addresses.
+			_, err := db.Exec("INSERT INTO tokens(token,createat,type,extra) VALUES($1,$2,$3,$4)", token.Token, token.CreateAt, token.Type, token.Extra)
+			require.NoError(t, err)
+		} else {
+			require.NoError(t, st.Token().Save(token))
+		}
 		saved = append(saved, token)
 	}
 	access, refresh, code, webhook := model.NewId(), model.NewId(), model.NewId(), model.NewId()

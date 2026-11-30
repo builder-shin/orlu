@@ -80,7 +80,7 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("Save post", func(t *testing.T) {
 		o1 := model.Post{}
 		o1.ChannelId = model.NewId()
-		o1.UserId = model.NewId()
+		o1.UserId = newWriterUserID(t, rctx, ss)
 		o1.Message = NewTestID()
 
 		p, err := ss.Post().Save(rctx, &o1)
@@ -100,21 +100,15 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		o1 := model.Post{}
 		o1.ChannelId = channel1.Id
-		o1.UserId = model.NewId()
-		o1.RootId = model.NewId()
+		o1.UserId = newWriterUserID(t, rctx, ss)
+		root1, err := ss.Post().Save(rctx, &model.Post{UserId: o1.UserId, ChannelId: o1.ChannelId})
+		require.NoError(t, err)
+		o1.RootId = root1.Id
 		o1.Message = NewTestID()
 
-		channel2, err := ss.Channel().Save(rctx, &model.Channel{
-			TeamId:      teamID,
-			DisplayName: "DisplayName2",
-			Name:        "channel" + model.NewId(),
-			Type:        model.ChannelTypeOpen,
-		}, -1)
-		require.NoError(t, err)
-
 		o2 := model.Post{}
-		o2.ChannelId = channel2.Id
-		o2.UserId = model.NewId()
+		o2.ChannelId = channel1.Id
+		o2.UserId = newWriterUserID(t, rctx, ss)
 		o2.RootId = o1.RootId
 		o2.Message = NewTestID()
 
@@ -128,8 +122,10 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		o3 := model.Post{}
 		o3.ChannelId = channel3.Id
-		o3.UserId = model.NewId()
-		o3.RootId = model.NewId()
+		o3.UserId = newWriterUserID(t, rctx, ss)
+		root3, err := ss.Post().Save(rctx, &model.Post{UserId: o3.UserId, ChannelId: o3.ChannelId})
+		require.NoError(t, err)
+		o3.RootId = root3.Id
 		o3.Message = NewTestID()
 
 		p1, err := ss.Post().Save(rctx, &o1)
@@ -148,7 +144,7 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("Try to save existing post", func(t *testing.T) {
 		o1 := model.Post{}
 		o1.ChannelId = model.NewId()
-		o1.UserId = model.NewId()
+		o1.UserId = newWriterUserID(t, rctx, ss)
 		o1.Message = NewTestID()
 
 		_, err := ss.Post().Save(rctx, &o1)
@@ -170,7 +166,7 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		rootPost := model.Post{}
 		rootPost.ChannelId = channel.Id
-		rootPost.UserId = model.NewId()
+		rootPost.UserId = newWriterUserID(t, rctx, ss)
 		rootPost.Message = NewTestID()
 
 		_, err = ss.Post().Save(rctx, &rootPost)
@@ -180,7 +176,7 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		replyPost := model.Post{}
 		replyPost.ChannelId = rootPost.ChannelId
-		replyPost.UserId = model.NewId()
+		replyPost.UserId = newWriterUserID(t, rctx, ss)
 		replyPost.Message = NewTestID()
 		replyPost.RootId = rootPost.Id
 
@@ -205,7 +201,7 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		post := model.Post{}
 		post.ChannelId = channel.Id
-		post.UserId = model.NewId()
+		post.UserId = newWriterUserID(t, rctx, ss)
 		post.Message = NewTestID()
 
 		// We need to sleep here to be sure the post is not created during the same millisecond
@@ -220,7 +216,7 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		post = model.Post{}
 		post.ChannelId = channel.Id
-		post.UserId = model.NewId()
+		post.UserId = newWriterUserID(t, rctx, ss)
 		post.Message = NewTestID()
 		post.CreateAt = 5
 
@@ -236,7 +232,7 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		post = model.Post{}
 		post.ChannelId = channel.Id
-		post.UserId = model.NewId()
+		post.UserId = newWriterUserID(t, rctx, ss)
 		post.Message = NewTestID()
 
 		// We need to sleep here to be sure the post is not created during the same millisecond
@@ -253,7 +249,7 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("Save post with type card", func(t *testing.T) {
 		o1 := model.Post{}
 		o1.ChannelId = model.NewId()
-		o1.UserId = model.NewId()
+		o1.UserId = newWriterUserID(t, rctx, ss)
 		o1.Message = NewTestID()
 		o1.Type = model.PostTypeCard
 
@@ -266,7 +262,7 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("Save post with priority metadata set", func(t *testing.T) {
 		o1 := model.Post{}
 		o1.ChannelId = model.NewId()
-		o1.UserId = model.NewId()
+		o1.UserId = newWriterUserID(t, rctx, ss)
 		o1.Message = NewTestID()
 
 		o1.Metadata = &model.PostMetadata{
@@ -292,22 +288,22 @@ func testPostStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
 func testPostStoreSaveMultiple(t *testing.T, rctx request.CTX, ss store.Store) {
 	p1 := model.Post{}
 	p1.ChannelId = model.NewId()
-	p1.UserId = model.NewId()
+	p1.UserId = newWriterUserID(t, rctx, ss)
 	p1.Message = NewTestID()
 
 	p2 := model.Post{}
 	p2.ChannelId = model.NewId()
-	p2.UserId = model.NewId()
+	p2.UserId = newWriterUserID(t, rctx, ss)
 	p2.Message = NewTestID()
 
 	p3 := model.Post{}
 	p3.ChannelId = model.NewId()
-	p3.UserId = model.NewId()
+	p3.UserId = newWriterUserID(t, rctx, ss)
 	p3.Message = NewTestID()
 
 	p4 := model.Post{}
 	p4.ChannelId = model.NewId()
-	p4.UserId = model.NewId()
+	p4.UserId = newWriterUserID(t, rctx, ss)
 	p4.Message = NewTestID()
 
 	t.Run("Save correctly a new set of posts", func(t *testing.T) {
@@ -333,14 +329,6 @@ func testPostStoreSaveMultiple(t *testing.T, rctx request.CTX, ss store.Store) {
 		}, -1)
 		require.NoError(t, err)
 
-		channel2, err := ss.Channel().Save(rctx, &model.Channel{
-			TeamId:      teamID,
-			DisplayName: "DisplayName2",
-			Name:        "channel" + model.NewId(),
-			Type:        model.ChannelTypeOpen,
-		}, -1)
-		require.NoError(t, err)
-
 		channel3, err := ss.Channel().Save(rctx, &model.Channel{
 			TeamId:      teamID,
 			DisplayName: "DisplayName3",
@@ -358,25 +346,29 @@ func testPostStoreSaveMultiple(t *testing.T, rctx request.CTX, ss store.Store) {
 		require.NoError(t, err)
 		o1 := model.Post{}
 		o1.ChannelId = channel1.Id
-		o1.UserId = model.NewId()
-		o1.RootId = model.NewId()
+		o1.UserId = newWriterUserID(t, rctx, ss)
+		root1, err := ss.Post().Save(rctx, &model.Post{UserId: o1.UserId, ChannelId: o1.ChannelId})
+		require.NoError(t, err)
+		o1.RootId = root1.Id
 		o1.Message = NewTestID()
 
 		o2 := model.Post{}
-		o2.ChannelId = channel2.Id
-		o2.UserId = model.NewId()
+		o2.ChannelId = channel1.Id
+		o2.UserId = newWriterUserID(t, rctx, ss)
 		o2.RootId = o1.RootId
 		o2.Message = NewTestID()
 
 		o3 := model.Post{}
 		o3.ChannelId = channel3.Id
-		o3.UserId = model.NewId()
-		o3.RootId = model.NewId()
+		o3.UserId = newWriterUserID(t, rctx, ss)
+		root3, err := ss.Post().Save(rctx, &model.Post{UserId: o3.UserId, ChannelId: o3.ChannelId})
+		require.NoError(t, err)
+		o3.RootId = root3.Id
 		o3.Message = NewTestID()
 
 		o4 := model.Post{}
 		o4.ChannelId = channel4.Id
-		o4.UserId = model.NewId()
+		o4.UserId = newWriterUserID(t, rctx, ss)
 		o4.Message = NewTestID()
 
 		newPosts, errIdx, err := ss.Post().SaveMultiple(rctx, []*model.Post{&o1, &o2, &o3, &o4})
@@ -417,12 +409,12 @@ func testPostStoreSaveMultiple(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		rootPost := model.Post{}
 		rootPost.ChannelId = channel.Id
-		rootPost.UserId = model.NewId()
+		rootPost.UserId = newWriterUserID(t, rctx, ss)
 		rootPost.Message = NewTestID()
 
 		replyPost := model.Post{}
 		replyPost.ChannelId = rootPost.ChannelId
-		replyPost.UserId = model.NewId()
+		replyPost.UserId = newWriterUserID(t, rctx, ss)
 		replyPost.Message = NewTestID()
 		replyPost.RootId = rootPost.Id
 
@@ -435,13 +427,13 @@ func testPostStoreSaveMultiple(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		replyPost2 := model.Post{}
 		replyPost2.ChannelId = rootPost.ChannelId
-		replyPost2.UserId = model.NewId()
+		replyPost2.UserId = newWriterUserID(t, rctx, ss)
 		replyPost2.Message = NewTestID()
 		replyPost2.RootId = rootPost.Id
 
 		replyPost3 := model.Post{}
 		replyPost3.ChannelId = rootPost.ChannelId
-		replyPost3.UserId = model.NewId()
+		replyPost3.UserId = newWriterUserID(t, rctx, ss)
 		replyPost3.Message = NewTestID()
 		replyPost3.RootId = rootPost.Id
 
@@ -467,18 +459,18 @@ func testPostStoreSaveMultiple(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		post1 := model.Post{}
 		post1.ChannelId = channel.Id
-		post1.UserId = model.NewId()
+		post1.UserId = newWriterUserID(t, rctx, ss)
 		post1.Message = NewTestID()
 
 		post2 := model.Post{}
 		post2.ChannelId = channel.Id
-		post2.UserId = model.NewId()
+		post2.UserId = newWriterUserID(t, rctx, ss)
 		post2.Message = NewTestID()
 		post2.CreateAt = 5
 
 		post3 := model.Post{}
 		post3.ChannelId = channel.Id
-		post3.UserId = model.NewId()
+		post3.UserId = newWriterUserID(t, rctx, ss)
 		post3.Message = NewTestID()
 
 		_, _, err = ss.Post().SaveMultiple(rctx, []*model.Post{&post1, &post2, &post3})
@@ -502,63 +494,32 @@ func testPostStoreSaveMultiple(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		o1 := model.Post{}
 		o1.ChannelId = channel1.Id
-		o1.UserId = model.NewId()
+		o1.UserId = newWriterUserID(t, rctx, ss)
 		o1.Message = "jessica hyde" + model.NewId() + "b"
 
 		root, err := ss.Post().Save(rctx, &o1)
 		require.NoError(t, err)
 
-		channel2, err := ss.Channel().Save(rctx, &model.Channel{
-			TeamId:      teamID,
-			DisplayName: "DisplayName2",
-			Name:        "channel" + model.NewId(),
-			Type:        model.ChannelTypeOpen,
-		}, -1)
-		require.NoError(t, err)
-
-		channel3, err := ss.Channel().Save(rctx, &model.Channel{
-			TeamId:      teamID,
-			DisplayName: "DisplayName3",
-			Name:        "channel" + model.NewId(),
-			Type:        model.ChannelTypeOpen,
-		}, -1)
-		require.NoError(t, err)
-
-		channel4, err := ss.Channel().Save(rctx, &model.Channel{
-			TeamId:      teamID,
-			DisplayName: "DisplayName4",
-			Name:        "channel" + model.NewId(),
-			Type:        model.ChannelTypeOpen,
-		}, -1)
-		require.NoError(t, err)
-
-		channel5, err := ss.Channel().Save(rctx, &model.Channel{
-			TeamId:      teamID,
-			DisplayName: "DisplayName5",
-			Name:        "channel" + model.NewId(),
-			Type:        model.ChannelTypeOpen,
-		}, -1)
-		require.NoError(t, err)
 		o2 := model.Post{}
-		o2.ChannelId = channel2.Id
-		o2.UserId = model.NewId()
+		o2.ChannelId = channel1.Id
+		o2.UserId = newWriterUserID(t, rctx, ss)
 		o2.RootId = root.Id
 		o2.Message = "zz" + model.NewId() + "b"
 
 		o3 := model.Post{}
-		o3.ChannelId = channel3.Id
-		o3.UserId = model.NewId()
+		o3.ChannelId = channel1.Id
+		o3.UserId = newWriterUserID(t, rctx, ss)
 		o3.RootId = root.Id
 		o3.Message = "zz" + model.NewId() + "b"
 
 		o4 := model.Post{}
-		o4.ChannelId = channel4.Id
+		o4.ChannelId = channel1.Id
 		o4.UserId = o2.UserId
 		o4.RootId = root.Id
 		o4.Message = "zz" + model.NewId() + "b"
 
 		o5 := model.Post{}
-		o5.ChannelId = channel5.Id
+		o5.ChannelId = channel1.Id
 		o5.UserId = o1.UserId
 		o5.RootId = root.Id
 		o5.Message = "zz" + model.NewId() + "b"
@@ -1119,14 +1080,14 @@ func testPostStoreUpdate(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	o1 := &model.Post{}
 	o1.ChannelId = channel.Id
-	o1.UserId = model.NewId()
+	o1.UserId = newWriterUserID(t, rctx, ss)
 	o1.Message = NewTestID()
 	o1, err = ss.Post().Save(rctx, o1)
 	require.NoError(t, err)
 
 	o2 := &model.Post{}
 	o2.ChannelId = o1.ChannelId
-	o2.UserId = model.NewId()
+	o2.UserId = newWriterUserID(t, rctx, ss)
 	o2.Message = NewTestID()
 	o2.RootId = o1.Id
 	o2, err = ss.Post().Save(rctx, o2)
@@ -1134,7 +1095,7 @@ func testPostStoreUpdate(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	o3 := &model.Post{}
 	o3.ChannelId = o1.ChannelId
-	o3.UserId = model.NewId()
+	o3.UserId = newWriterUserID(t, rctx, ss)
 	o3.Message = NewTestID()
 	o3, err = ss.Post().Save(rctx, o3)
 	require.NoError(t, err)
@@ -1197,7 +1158,7 @@ func testPostStoreUpdate(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.NoError(t, err)
 	o4, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel2.Id,
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 		Message:   model.NewId(),
 		Filenames: []string{"test"},
 	})
@@ -3974,14 +3935,14 @@ func testPostStoreOverwrite(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	o1 := &model.Post{}
 	o1.ChannelId = channel1.Id
-	o1.UserId = model.NewId()
+	o1.UserId = newWriterUserID(t, rctx, ss)
 	o1.Message = NewTestID()
 	o1, err = ss.Post().Save(rctx, o1)
 	require.NoError(t, err)
 
 	o2 := &model.Post{}
 	o2.ChannelId = o1.ChannelId
-	o2.UserId = model.NewId()
+	o2.UserId = newWriterUserID(t, rctx, ss)
 	o2.Message = NewTestID()
 	o2.RootId = o1.Id
 	o2, err = ss.Post().Save(rctx, o2)
@@ -3989,7 +3950,7 @@ func testPostStoreOverwrite(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	o3 := &model.Post{}
 	o3.ChannelId = o1.ChannelId
-	o3.UserId = model.NewId()
+	o3.UserId = newWriterUserID(t, rctx, ss)
 	o3.Message = NewTestID()
 	o3, err = ss.Post().Save(rctx, o3)
 	require.NoError(t, err)
@@ -4003,7 +3964,7 @@ func testPostStoreOverwrite(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.NoError(t, err)
 	o4, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel2.Id,
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 		Message:   model.NewId(),
 		Filenames: []string{"test"},
 	})
@@ -6226,7 +6187,7 @@ func testRestoreContentFlaggedPost(t *testing.T, rctx request.CTX, ss store.Stor
 	channel, err := ss.Channel().Save(rctx, channel, -1)
 	require.NoError(t, err)
 
-	botId := model.NewId()
+	botId := newWriterUserID(t, rctx, ss)
 	statusFieldId := model.NewId()
 	contentFlaggingManagedFieldId := model.NewId()
 	groupId := model.NewId()
@@ -6234,7 +6195,7 @@ func testRestoreContentFlaggedPost(t *testing.T, rctx request.CTX, ss store.Stor
 	setupFlaggedPost := func(rootId string) *model.Post {
 		post := &model.Post{}
 		post.ChannelId = channel.Id
-		post.UserId = model.NewId()
+		post.UserId = newWriterUserID(t, rctx, ss)
 		post.Message = NewTestID()
 
 		if rootId != "" {
@@ -6289,7 +6250,7 @@ func testRestoreContentFlaggedPost(t *testing.T, rctx request.CTX, ss store.Stor
 	t.Run("Should restore a thread reply and update thread's reply count", func(t *testing.T) {
 		rootPost := &model.Post{}
 		rootPost.ChannelId = channel.Id
-		rootPost.UserId = model.NewId()
+		rootPost.UserId = newWriterUserID(t, rctx, ss)
 		rootPost.Message = NewTestID()
 
 		var err error

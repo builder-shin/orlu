@@ -66,7 +66,11 @@ func (s SqlCommandWebhookStore) Save(webhook *model.CommandWebhook) (*model.Comm
 			webhook.UseCount,
 		)
 
-	if _, err := s.GetMaster().ExecBuilder(insertQuery); err != nil {
+	query, args, err := insertQuery.ToSql()
+	if err != nil {
+		return nil, err
+	}
+	if _, err := s.execOwnerWrite(nil, webhook.UserId, query, args...); err != nil {
 		return nil, errors.Wrapf(err, "save: id=%s", webhook.Id)
 	}
 
