@@ -78,7 +78,6 @@ func TestActivate(t *testing.T) {
 
 	t.Run("fail on wrongly formatted token", func(t *testing.T) {
 		storeMock := mocks.UserStore{}
-		storeMock.On("GetMfaUsedTimestamps", userID).Return([]int{}, nil).Once()
 
 		err := New(&storeMock).Activate(userMfaSecret, userID, "invalid-token")
 		require.Error(t, err)
@@ -87,7 +86,6 @@ func TestActivate(t *testing.T) {
 
 	t.Run("fail on invalid token", func(t *testing.T) {
 		storeMock := mocks.UserStore{}
-		storeMock.On("GetMfaUsedTimestamps", userID).Return([]int{}, nil).Once()
 
 		err := New(&storeMock).Activate(userMfaSecret, userID, "000000")
 		require.Error(t, err)
@@ -96,14 +94,12 @@ func TestActivate(t *testing.T) {
 
 	t.Run("fail on store action fail", func(t *testing.T) {
 		storeMock := mocks.UserStore{}
-		storeMock.On("GetMfaUsedTimestamps", userID).Return([]int{}, nil).Once()
-		storeMock.On("UpdateMfaActive", userID, true).Return(func(userId string, active bool) error {
-			return errors.New("failed to update mfa active")
-		})
+
+		storeMock.On("ConsumeMFATimestep", userID, userMfaSecret, mock.Anything, true).Return(false, errors.New("failed to consume mfa timestep"))
 
 		err := New(&storeMock).Activate(userMfaSecret, userID, fmt.Sprintf("%06d", token))
 		require.Error(t, err)
-		require.Contains(t, err.Error(), "unable to store mfa active")
+		require.Contains(t, err.Error(), "failed to consume mfa timestep")
 	})
 
 	t.Run("Successful activate", func(t *testing.T) {
@@ -114,9 +110,8 @@ func TestActivate(t *testing.T) {
 		code := fmt.Sprintf("%06d", dgoogauth.ComputeCode(secret, t0))
 
 		usMock := mocks.UserStore{}
-		usMock.On("GetMfaUsedTimestamps", userID).Return([]int{}, nil).Once()
-		usMock.On("UpdateMfaActive", userID, true).Return(nil).Once()
-		usMock.On("StoreMfaUsedTimestamps", userID, mock.AnythingOfType("[]int")).Return(nil).Once()
+
+		usMock.On("ConsumeMFATimestep", userID, secret, t0, true).Return(true, nil).Once()
 
 		err := New(&usMock).Activate(secret, userID, code)
 		require.NoError(t, err)
@@ -130,8 +125,8 @@ func TestActivate(t *testing.T) {
 		code := fmt.Sprintf("%06d", dgoogauth.ComputeCode(secret, t0))
 
 		usMock := mocks.UserStore{}
-		usMock.On("GetMfaUsedTimestamps", userID).Return([]int{int(t0)}, nil).Once()
 
+		usMock.On("ConsumeMFATimestep", userID, secret, t0, true).Return(false, nil).Once()
 		err := New(&usMock).Activate(secret, userID, code)
 		require.Error(t, err)
 	})
@@ -140,25 +135,8 @@ func TestActivate(t *testing.T) {
 func TestDeactivate(t *testing.T) {
 	userID := "user-id"
 
-	t.Run("fail on store UpdateMfaActive action fail", func(t *testing.T) {
-		storeMock := mocks.UserStore{}
-		storeMock.On("UpdateMfaActive", userID, false).Return(func(userId string, active bool) error {
-			return errors.New("failed to update mfa active")
-		})
-		storeMock.On("UpdateMfaSecret", userID, "").Return(func(userId string, secret string) error {
-			return errors.New("failed to update mfa secret")
-		})
-
-		err := New(&storeMock).Deactivate(userID)
-		require.Error(t, err)
-		require.Contains(t, err.Error(), "unable to store mfa active")
-	})
-
 	t.Run("fail on store UpdateMfaSecret action fail", func(t *testing.T) {
 		storeMock := mocks.UserStore{}
-		storeMock.On("UpdateMfaActive", userID, false).Return(func(userId string, active bool) error {
-			return nil
-		})
 		storeMock.On("UpdateMfaSecret", userID, "").Return(func(userId string, secret string) error {
 			return errors.New("failed to update mfa secret")
 		})
@@ -170,9 +148,6 @@ func TestDeactivate(t *testing.T) {
 
 	t.Run("Successful deactivate", func(t *testing.T) {
 		storeMock := mocks.UserStore{}
-		storeMock.On("UpdateMfaActive", userID, false).Return(func(userId string, active bool) error {
-			return nil
-		})
 		storeMock.On("UpdateMfaSecret", userID, "").Return(func(userId string, secret string) error {
 			return nil
 		})
@@ -189,7 +164,7 @@ func TestValidateToken(t *testing.T) {
 		u := &model.User{Id: id, MfaSecret: secret}
 
 		usMock := mocks.UserStore{}
-		usMock.On("GetMfaUsedTimestamps", u.Id).Return([]int{}, nil).Once()
+
 		ok, err := New(&usMock).ValidateToken(u, "invalid-token")
 		require.Error(t, err)
 		require.False(t, ok)
@@ -204,8 +179,8 @@ func TestValidateToken(t *testing.T) {
 		code := fmt.Sprintf("%06d", dgoogauth.ComputeCode(secret, time.Now().UTC().Unix()/30))
 
 		usMock := mocks.UserStore{}
-		usMock.On("GetMfaUsedTimestamps", u.Id).Return([]int{}, nil).Once()
-		usMock.On("StoreMfaUsedTimestamps", u.Id, mock.AnythingOfType("[]int")).Return(nil).Once()
+
+		usMock.On("ConsumeMFATimestep", u.Id, secret, mock.Anything, false).Return(true, nil).Once()
 
 		ok, err := New(&usMock).ValidateToken(u, code)
 		require.NoError(t, err)
@@ -221,8 +196,8 @@ func TestValidateToken(t *testing.T) {
 		code := fmt.Sprintf("%06d", dgoogauth.ComputeCode(secret, t0))
 
 		usMock := mocks.UserStore{}
-		usMock.On("GetMfaUsedTimestamps", u.Id).Return([]int{int(t0)}, nil).Once()
 
+		usMock.On("ConsumeMFATimestep", u.Id, secret, t0, false).Return(false, nil).Once()
 		ok, err := New(&usMock).ValidateToken(u, code)
 		require.False(t, ok)
 		require.NoError(t, err)

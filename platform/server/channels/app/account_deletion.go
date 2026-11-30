@@ -18,7 +18,7 @@ func (a *App) GetAccountDeletionEligibility(rctx request.CTX) (*model.AccountDel
 		return result, nil
 	}
 	session := rctx.Session()
-	if session == nil || session.Id == "" || session.UserId == "" || session.IsUnrestricted() || session.IsIntegration() || session.IsSSOLogin() {
+	if !model.IsAccountDeletionSession(session) {
 		result.Blockers = append(result.Blockers, model.AccountDeletionUnsupportedAuth)
 		return result, nil
 	}
@@ -35,15 +35,40 @@ func (a *App) GetAccountDeletionEligibility(rctx request.CTX) (*model.AccountDel
 }
 
 func (a *App) ReauthenticateAccountDeletion(rctx request.CTX, req *model.AccountDeletionRequest) *model.AppError {
+	_, err := a.AuthorizeAccountDeletion(rctx, req)
+	return err
+}
+
+func (a *App) AuthorizeAccountDeletion(rctx request.CTX, req *model.AccountDeletionRequest) (model.AccountDeletionAuthorization, *model.AppError) {
+	var empty model.AccountDeletionAuthorization
 	eligibility, appErr := a.GetAccountDeletionEligibility(rctx)
 	if appErr != nil {
-		return appErr
+		return empty, appErr
 	}
 	if !eligibility.CanDelete {
-		return model.NewAppError("ReauthenticateAccountDeletion", "app.account_deletion.blocked", nil, "", http.StatusForbidden)
+		return empty, model.NewAppError("ReauthenticateAccountDeletion", "app.account_deletion.blocked", nil, "", http.StatusForbidden)
+	}
+	rctx = rctx.With(RequestContextWithMaster)
+	requestSession := rctx.Session()
+	session, err := a.Srv().Store().Session().Get(rctx, requestSession.Id)
+	if err != nil && !store.IsErrNotFound(err) {
+		return empty, model.NewAppError("AuthorizeAccountDeletion", "app.session.get.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+	}
+	now := model.GetMillis()
+	if !model.IsAccountDeletionSession(session) || session.Id != requestSession.Id ||
+		session.UserId != requestSession.UserId || session.Token != requestSession.Token || session.ExpiresAt <= now || session.IsIdleAt(now, &a.Config().ServiceSettings) {
+		return empty, model.NewAppError("AuthorizeAccountDeletion", "api.context.get_session.app_error", nil, "", http.StatusUnauthorized)
 	}
 	// Once eligible, an MFA-enrolled user must verify a code even if an
 	// administrator disables server-wide MFA while this request is running.
 	const requireActiveMFA = true
-	return a.checkPasswordAndAllCriteria(rctx.With(RequestContextWithMaster), rctx.Session().UserId, req.Password, req.MFACode, requireActiveMFA)
+	checked, appErr := a.checkPasswordAndAllCriteria(rctx, session.UserId, req.Password, req.MFACode, requireActiveMFA)
+	if appErr != nil {
+		return empty, appErr
+	}
+	proof, ok := model.NewAccountDeletionAuthorization(checked, session, model.GetMillis(), &a.Config().ServiceSettings)
+	if !ok {
+		return empty, model.NewAppError("AuthorizeAccountDeletion", "app.account_deletion.blocked", nil, "", http.StatusForbidden)
+	}
+	return proof, nil
 }

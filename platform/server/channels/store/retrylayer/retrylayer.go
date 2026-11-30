@@ -17154,6 +17154,27 @@ func (s *RetryLayerUserStore) ClearCaches() {
 
 }
 
+func (s *RetryLayerUserStore) ConsumeMFATimestep(userID string, expectedSecret string, step int64, activate bool) (bool, error) {
+
+	tries := 0
+	for {
+		result, err := s.UserStore.ConsumeMFATimestep(userID, expectedSecret, step, activate)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
 func (s *RetryLayerUserStore) Count(options model.UserCountOptions) (int64, error) {
 
 	tries := 0
@@ -18161,6 +18182,27 @@ func (s *RetryLayerUserStore) IsEmpty(excludeBots bool) (bool, error) {
 	tries := 0
 	for {
 		result, err := s.UserStore.IsEmpty(excludeBots)
+		if err == nil {
+			return result, nil
+		}
+		if !isRepeatableError(err) {
+			return result, err
+		}
+		tries++
+		if tries >= 3 {
+			err = errors.Wrap(err, "giving up after 3 consecutive repeatable transaction failures")
+			return result, err
+		}
+		timepkg.Sleep(100 * timepkg.Millisecond)
+	}
+
+}
+
+func (s *RetryLayerUserStore) MigratePasswordHash(userID string, expectedHash string, newHash string, authService string) (bool, error) {
+
+	tries := 0
+	for {
+		result, err := s.UserStore.MigratePasswordHash(userID, expectedHash, newHash, authService)
 		if err == nil {
 			return result, nil
 		}

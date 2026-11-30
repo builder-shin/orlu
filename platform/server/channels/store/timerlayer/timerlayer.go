@@ -13590,6 +13590,22 @@ func (s *TimerLayerUserStore) ClearCaches() {
 	}
 }
 
+func (s *TimerLayerUserStore) ConsumeMFATimestep(userID string, expectedSecret string, step int64, activate bool) (bool, error) {
+	start := time.Now()
+
+	result, err := s.UserStore.ConsumeMFATimestep(userID, expectedSecret, step, activate)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("UserStore.ConsumeMFATimestep", success, elapsed)
+	}
+	return result, err
+}
+
 func (s *TimerLayerUserStore) Count(options model.UserCountOptions) (int64, error) {
 	start := time.Now()
 
@@ -14431,6 +14447,22 @@ func (s *TimerLayerUserStore) IsEmpty(excludeBots bool) (bool, error) {
 			success = "true"
 		}
 		s.Root.Metrics.ObserveStoreMethodDuration("UserStore.IsEmpty", success, elapsed)
+	}
+	return result, err
+}
+
+func (s *TimerLayerUserStore) MigratePasswordHash(userID string, expectedHash string, newHash string, authService string) (bool, error) {
+	start := time.Now()
+
+	result, err := s.UserStore.MigratePasswordHash(userID, expectedHash, newHash, authService)
+
+	elapsed := float64(time.Since(start)) / float64(time.Second)
+	if s.Root.Metrics != nil {
+		success := "false"
+		if err == nil {
+			success = "true"
+		}
+		s.Root.Metrics.ObserveStoreMethodDuration("UserStore.MigratePasswordHash", success, elapsed)
 	}
 	return result, err
 }

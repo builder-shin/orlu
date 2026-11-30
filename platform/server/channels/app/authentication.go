@@ -62,36 +62,39 @@ func (a *App) IsPasswordValid(rctx request.CTX, password string) *model.AppError
 	return nil
 }
 
-func (a *App) checkUserPassword(user *model.User, password string) *model.AppError {
+func compareUserPassword(user *model.User, password string) (needsMigration bool, appErr *model.AppError) {
 	if user.Password == "" || password == "" {
-		return model.NewAppError("checkUserPassword", "api.user.check_user_password.invalid.app_error", nil, "user_id="+user.Id, http.StatusUnauthorized)
+		return false, model.NewAppError("checkUserPassword", "api.user.check_user_password.invalid.app_error", nil, "user_id="+user.Id, http.StatusUnauthorized)
 	}
 
 	// Get the hasher and parsed PHC
 	hasher, phc, err := hashers.GetHasherFromPHCString(user.Password)
 	if err != nil {
-		return model.NewAppError("checkUserPassword", "api.user.check_user_password.invalid_hash.app_error", nil, "user_id="+user.Id, http.StatusUnauthorized)
+		return false, model.NewAppError("checkUserPassword", "api.user.check_user_password.invalid_hash.app_error", nil, "user_id="+user.Id, http.StatusUnauthorized)
 	}
 
 	// Compare the password using the hasher that generated it
 	err = hasher.CompareHashAndPassword(phc, password)
 	if err != nil && errors.Is(err, hashers.ErrMismatchedHashAndPassword) {
-		return model.NewAppError("checkUserPassword", "api.user.check_user_password.invalid.app_error", nil, "user_id="+user.Id, http.StatusUnauthorized).Wrap(err)
+		return false, model.NewAppError("checkUserPassword", "api.user.check_user_password.invalid.app_error", nil, "user_id="+user.Id, http.StatusUnauthorized).Wrap(err)
 	} else if err != nil {
-		return model.NewAppError("checkUserPassword", "app.valid_password_generic.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+		return false, model.NewAppError("checkUserPassword", "app.valid_password_generic.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
 
-	// Migrate the password if needed
-	if !hashers.IsLatestHasher(hasher) {
-		return a.migratePassword(user, password)
-	}
+	return !hashers.IsLatestHasher(hasher), nil
+}
 
-	return nil
+func (a *App) checkUserPassword(rctx request.CTX, user *model.User, password string) *model.AppError {
+	needsMigration, err := compareUserPassword(user, password)
+	if err != nil || !needsMigration {
+		return err
+	}
+	return a.migratePassword(rctx, user, password)
 }
 
 // migratePassword updates the database with the user's password hashed with the
 // latest hashing method. It assumes that the password has been already validated.
-func (a *App) migratePassword(user *model.User, password string) *model.AppError {
+func (a *App) migratePassword(rctx request.CTX, user *model.User, password string) *model.AppError {
 	// Compute the new hash with the latest hashing method
 	newHash, err := hashers.Hash(password)
 	if err != nil {
@@ -99,43 +102,72 @@ func (a *App) migratePassword(user *model.User, password string) *model.AppError
 	}
 
 	// Update the password
-	if err := a.Srv().Store().User().UpdatePassword(user.Id, newHash); err != nil {
+	changed, err := a.Srv().Store().User().MigratePasswordHash(user.Id, user.Password, newHash, user.AuthService)
+	if err != nil {
 		return model.NewAppError("migratePassword", "app.user.check_user_password.failed_update", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
+	if !changed {
+		// Another login can rehash the same password first. Verify the actual
+		// primary credential once, without another write or login-attempt claim.
+		current, readErr := a.GetUser(rctx.With(RequestContextWithMaster), user.Id)
+		if readErr != nil {
+			return readErr
+		}
+		if current.AuthService != user.AuthService || current.GetAuthData() != user.GetAuthData() ||
+			(current.AuthData == nil) != (user.AuthData == nil) || current.IsRemote() ||
+			(user.MfaActive && !current.MfaActive) {
+			return model.NewAppError("migratePassword", "app.user.check_user_password.failed_update", nil, "", http.StatusUnauthorized)
+		}
+		if err := checkUserNotDisabled(current); err != nil {
+			return err
+		}
+		if err := checkUserNotBot(current); err != nil {
+			return err
+		}
+		if _, err := compareUserPassword(current, password); err != nil {
+			return err
+		}
+		// All-criteria callers still apply MFA and postflight to this checked
+		// snapshot. DoubleCheckPassword holds its own private copy.
+		*user = *current
+		return nil
+	}
+	user.Password = newHash
 	a.InvalidateCacheForUser(user.Id)
 
 	return nil
 }
 
 func (a *App) CheckPasswordAndAllCriteria(rctx request.CTX, userID string, password string, mfaToken string) *model.AppError {
-	return a.checkPasswordAndAllCriteria(rctx, userID, password, mfaToken, false)
+	_, err := a.checkPasswordAndAllCriteria(rctx, userID, password, mfaToken, false)
+	return err
 }
 
-func (a *App) checkPasswordAndAllCriteria(rctx request.CTX, userID, password, mfaToken string, requireActiveMFA bool) *model.AppError {
+func (a *App) checkPasswordAndAllCriteria(rctx request.CTX, userID, password, mfaToken string, requireActiveMFA bool) (*model.User, *model.AppError) {
 	user, err := a.GetUser(rctx, userID)
 	if err != nil {
 		if err.Id != MissingAccountError {
 			err.StatusCode = http.StatusInternalServerError
-			return err
+			return nil, err
 		}
 		err.StatusCode = http.StatusBadRequest
-		return err
+		return nil, err
 	}
 
 	if err := a.CheckUserPreflightAuthenticationCriteria(rctx, user, mfaToken); err != nil {
-		return err
+		return nil, err
 	}
 
 	maxAttempts := *a.Config().ServiceSettings.MaximumLoginAttempts
 	claimed, claimErr := a.Srv().Store().User().TryIncrementFailedPasswordAttempts(user.Id, maxAttempts)
 	if claimErr != nil {
-		return model.NewAppError("CheckPasswordAndAllCriteria", "app.user.update_failed_pwd_attempts.app_error", nil, "", http.StatusInternalServerError).Wrap(claimErr)
+		return nil, model.NewAppError("CheckPasswordAndAllCriteria", "app.user.update_failed_pwd_attempts.app_error", nil, "", http.StatusInternalServerError).Wrap(claimErr)
 	}
 	if !claimed {
-		return model.NewAppError("checkUserLoginAttempts", "api.user.check_user_login_attempts.too_many.app_error", nil, "user_id="+user.Id, http.StatusUnauthorized)
+		return nil, model.NewAppError("checkUserLoginAttempts", "api.user.check_user_login_attempts.too_many.app_error", nil, "user_id="+user.Id, http.StatusUnauthorized)
 	}
 
-	if err := a.checkUserPassword(user, password); err != nil {
+	if err := a.checkUserPassword(rctx, user, password); err != nil {
 		// Only keep the claimed slot when the failure is an actual
 		// credential mismatch; backend errors (hasher failures, migration
 		// failures, malformed stored hash) must not consume a slot or a
@@ -145,7 +177,7 @@ func (a *App) checkPasswordAndAllCriteria(rctx request.CTX, userID, password, mf
 				rctx.Logger().Warn("failed to refund login attempt slot", mlog.String("user_id", user.Id), mlog.Err(passErr))
 			}
 		}
-		return err
+		return nil, err
 	}
 
 	if err := a.checkUserMFA(user, mfaToken, requireActiveMFA); err != nil {
@@ -159,18 +191,18 @@ func (a *App) checkPasswordAndAllCriteria(rctx request.CTX, userID, password, mf
 			}
 		}
 
-		return err
+		return nil, err
 	}
 
 	if passErr := a.Srv().Store().User().UpdateFailedPasswordAttempts(user.Id, 0); passErr != nil {
-		return model.NewAppError("CheckPasswordAndAllCriteria", "app.user.update_failed_pwd_attempts.app_error", nil, "", http.StatusInternalServerError).Wrap(passErr)
+		return nil, model.NewAppError("CheckPasswordAndAllCriteria", "app.user.update_failed_pwd_attempts.app_error", nil, "", http.StatusInternalServerError).Wrap(passErr)
 	}
 
 	if err := a.CheckUserPostflightAuthenticationCriteria(rctx, user); err != nil {
-		return err
+		return nil, err
 	}
 
-	return nil
+	return user, nil
 }
 
 // This to be used for places we check the users password when they are already logged in
@@ -184,7 +216,8 @@ func (a *App) DoubleCheckPassword(rctx request.CTX, user *model.User, password s
 		return model.NewAppError("checkUserLoginAttempts", "api.user.check_user_login_attempts.too_many.app_error", nil, "user_id="+user.Id, http.StatusUnauthorized)
 	}
 
-	if err := a.checkUserPassword(user, password); err != nil {
+	checked := *user
+	if err := a.checkUserPassword(rctx, &checked, password); err != nil {
 		if err.Id != "api.user.check_user_password.invalid.app_error" {
 			if passErr := a.Srv().Store().User().DecrementFailedPasswordAttempts(user.Id); passErr != nil {
 				rctx.Logger().Warn("failed to refund login attempt slot", mlog.String("user_id", user.Id), mlog.Err(passErr))

@@ -116,27 +116,21 @@ func (a *App) GetSession(token string) (*model.Session, *model.AppError) {
 		return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", map[string]any{"Token": token, "Error": ""}, "session is either nil or expired", http.StatusUnauthorized)
 	}
 
-	if *a.Config().ServiceSettings.SessionIdleTimeoutInMinutes > 0 &&
-		!session.IsOAuth && !session.IsMobileApp() &&
-		session.Props[model.SessionPropType] != model.SessionTypeUserAccessToken &&
-		!*a.Config().ServiceSettings.ExtendSessionLengthWithActivity {
-		timeout := int64(*a.Config().ServiceSettings.SessionIdleTimeoutInMinutes) * 1000 * 60
-		if (model.GetMillis() - session.LastActivityAt) > timeout {
-			// Revoking the session is an asynchronous task anyways since we are not checking
-			// for the return value of the call before returning the error.
-			// So moving this to a goroutine has 2 advantages:
-			// 1. We are treating this as a proper asynchronous task.
-			// 2. This also fixes a race condition in the web hub, where GetSession
-			// gets called from (*WebConn).isMemberOfTeam and revoking a session involves
-			// clearing the webconn cache, which needs the hub again.
-			a.Srv().Go(func() {
-				err := a.RevokeSessionById(rctx, session.Id)
-				if err != nil {
-					rctx.Logger().Warn("Error while revoking session", mlog.Err(err))
-				}
-			})
-			return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", map[string]any{"Token": token, "Error": ""}, "idle timeout", http.StatusUnauthorized)
-		}
+	if session.IsIdleAt(model.GetMillis(), &a.Config().ServiceSettings) {
+		// Revoking the session is an asynchronous task anyways since we are not checking
+		// for the return value of the call before returning the error.
+		// So moving this to a goroutine has 2 advantages:
+		// 1. We are treating this as a proper asynchronous task.
+		// 2. This also fixes a race condition in the web hub, where GetSession
+		// gets called from (*WebConn).isMemberOfTeam and revoking a session involves
+		// clearing the webconn cache, which needs the hub again.
+		a.Srv().Go(func() {
+			err := a.RevokeSessionById(rctx, session.Id)
+			if err != nil {
+				rctx.Logger().Warn("Error while revoking session", mlog.Err(err))
+			}
+		})
+		return nil, model.NewAppError("GetSession", "api.context.invalid_token.error", map[string]any{"Token": token, "Error": ""}, "idle timeout", http.StatusUnauthorized)
 	}
 
 	return session, nil

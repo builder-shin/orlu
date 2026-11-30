@@ -25,10 +25,8 @@ const (
 )
 
 type Store interface {
-	UpdateMfaActive(userId string, active bool) error
 	UpdateMfaSecret(userId, secret string) error
-	StoreMfaUsedTimestamps(userId string, ts []int) error
-	GetMfaUsedTimestamps(userId string) ([]int, error)
+	ConsumeMFATimestep(userID, expectedSecret string, step int64, activate bool) (bool, error)
 }
 
 type MFA struct {
@@ -83,36 +81,20 @@ func (m *MFA) GenerateSecret(siteURL, userEmail, userID string) (string, []byte,
 	return secret, img, nil
 }
 
-// Activate set the mfa as active and store it with the StoreActive function provided
+// Activate enables MFA and consumes the enrollment code in the same write.
 func (m *MFA) Activate(userMfaSecret, userID string, token string) error {
-	usedTs, err := m.store.GetMfaUsedTimestamps(userID)
+	ok, err := m.consumeToken(userID, userMfaSecret, token, true)
 	if err != nil {
-		return errors.Wrap(err, "unable to retrieve the DisallowReuse slice")
+		return err
 	}
-
-	otpConfig, err := m.authenticate(userMfaSecret, usedTs, token)
-	if err != nil {
-		return errors.Wrap(err, "unable to authenticate the token")
+	if !ok {
+		return InvalidToken
 	}
-
-	if err = m.store.UpdateMfaActive(userID, true); err != nil {
-		return errors.Wrap(err, "unable to store mfa active")
-	}
-
-	err = m.store.StoreMfaUsedTimestamps(userID, otpConfig.DisallowReuse)
-	if err != nil {
-		return errors.Wrap(err, "unable to store the DisallowReuse slice")
-	}
-
 	return nil
 }
 
-// Deactivate set the mfa as deactivated, remove the mfa secret, store it with the StoreActive and StoreSecret functions provided
+// Clearing the secret also disables MFA and clears the replay history atomically.
 func (m *MFA) Deactivate(userId string) error {
-	if err := m.store.UpdateMfaActive(userId, false); err != nil {
-		return errors.Wrap(err, "unable to store mfa active")
-	}
-
 	if err := m.store.UpdateMfaSecret(userId, ""); err != nil {
 		return errors.Wrap(err, "unable to store mfa secret")
 	}
@@ -120,47 +102,21 @@ func (m *MFA) Deactivate(userId string) error {
 	return nil
 }
 
-// Validate the provide token using the secret provided
+// ValidateToken consumes a valid code for the currently active secret.
 func (m *MFA) ValidateToken(user *model.User, token string) (bool, error) {
-	usedTs, err := m.store.GetMfaUsedTimestamps(user.Id)
-	if err != nil {
-		return false, errors.Wrap(err, "unable to retrieve the DisallowReuse slice")
-	}
-
-	otpConfig, err := m.authenticate(user.MfaSecret, usedTs, token)
-	if err != nil {
-		if err == InvalidToken {
-			return false, nil
-		}
-
-		return false, errors.Wrap(err, "unable to parse the token")
-	}
-
-	err = m.store.StoreMfaUsedTimestamps(user.Id, otpConfig.DisallowReuse)
-	if err != nil {
-		return true, errors.Wrap(err, "unable to store the DisallowReuse slice")
-	}
-
-	return true, nil
+	return m.consumeToken(user.Id, user.MfaSecret, token, false)
 }
 
-func (*MFA) authenticate(userMfaSecret string, usedTs []int, token string) (*dgoogauth.OTPConfig, error) {
-	trimmedToken := strings.TrimSpace(token)
-
-	otpConfig := &dgoogauth.OTPConfig{
-		Secret:        userMfaSecret,
-		WindowSize:    3,
-		HotpCounter:   0,
-		DisallowReuse: usedTs,
-	}
-
-	ok, err := otpConfig.Authenticate(trimmedToken)
+func (m *MFA) consumeToken(userID, secret, token string, activate bool) (bool, error) {
+	config := dgoogauth.OTPConfig{Secret: secret, WindowSize: 3, DisallowReuse: []int{}}
+	ok, err := config.Authenticate(strings.TrimSpace(token))
 	if err != nil {
-		return nil, errors.Wrap(err, "unable to parse the token")
+		return false, errors.Wrap(err, "unable to parse the token")
 	}
 	if !ok {
-		return nil, InvalidToken
+		return false, nil
 	}
-
-	return otpConfig, nil
+	// With an empty replay list Authenticate returns exactly the matched time
+	// step. The primary store compares it with the shared, durable replay list.
+	return m.store.ConsumeMFATimestep(userID, secret, int64(config.DisallowReuse[0]), activate)
 }

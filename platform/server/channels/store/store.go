@@ -493,6 +493,7 @@ type UserStore interface {
 	UpdateLastPictureUpdate(userID string) error
 	ResetLastPictureUpdate(userID string) error
 	UpdatePassword(userID, newPassword string) error
+	MigratePasswordHash(userID, expectedHash, newHash, authService string) (bool, error)
 	UpdateUpdateAt(userID string) (int64, error)
 	UpdateAuthData(userID string, service string, authData *string, email string, resetMfa bool) (string, error)
 	UpdateLastLogin(userID string, lastLogin int64) error
@@ -500,6 +501,7 @@ type UserStore interface {
 	UpdateMfaSecret(userID, secret string) error
 	UpdateMfaActive(userID string, active bool) error
 	StoreMfaUsedTimestamps(userID string, ts []int) error
+	ConsumeMFATimestep(userID, expectedSecret string, step int64, activate bool) (bool, error)
 	GetMfaUsedTimestamps(userID string) ([]int, error)
 	Get(rctx request.CTX, id string) (*model.User, error)
 	GetMany(rctx request.CTX, ids []string) ([]*model.User, error)

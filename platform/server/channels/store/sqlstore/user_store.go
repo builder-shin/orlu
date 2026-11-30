@@ -5,6 +5,7 @@ package sqlstore
 
 import (
 	"cmp"
+	"context"
 	"database/sql"
 	"encoding/json"
 	"fmt"
@@ -321,14 +322,16 @@ func (us SqlUserStore) Update(rctx request.CTX, user *model.User, trustedUpdateD
 		user.UpdateMentionKeysFromUsername(oldUser.Username)
 	}
 
+	// Credentials and replay history have dedicated atomic writers. A profile
+	// edit must never restore their values from the earlier read.
 	updateQuery := `UPDATE Users
-			SET CreateAt=:CreateAt, UpdateAt=:UpdateAt, DeleteAt=:DeleteAt, Username=:Username, Password=:Password,
-				AuthData=:AuthData, AuthService=:AuthService,Email=:Email, EmailVerified=:EmailVerified,
+			SET CreateAt=:CreateAt, UpdateAt=:UpdateAt, DeleteAt=:DeleteAt, Username=:Username,
+				Email=:Email, EmailVerified=:EmailVerified,
 				Nickname=:Nickname, FirstName=:FirstName, LastName=:LastName, Position=:Position, Roles=:Roles,
 				AllowMarketing=:AllowMarketing, Props=:Props, NotifyProps=:NotifyProps,
-				LastPasswordUpdate=:LastPasswordUpdate, LastPictureUpdate=:LastPictureUpdate,
-				FailedAttempts=:FailedAttempts,Locale=:Locale, Timezone=:Timezone, MfaActive=:MfaActive,
-				MfaSecret=:MfaSecret, RemoteId=:RemoteId, LastLogin=:LastLogin, MfaUsedTimestamps=:MfaUsedTimestamps
+				LastPictureUpdate=:LastPictureUpdate,
+				Locale=:Locale, Timezone=:Timezone,
+				RemoteId=:RemoteId, LastLogin=:LastLogin
 			WHERE Id=:Id`
 
 	user.Props = wrapBinaryParamStringMap(us.IsBinaryParamEnabled(), user.Props)
@@ -416,6 +419,27 @@ func (us SqlUserStore) UpdatePassword(userId, hashedPassword string) error {
 	}
 
 	return nil
+}
+
+// A rehash changes only the encoding of the checked password. In particular it
+// cannot undo a reset or switch the account back from external authentication.
+func (us SqlUserStore) MigratePasswordHash(userID, expectedHash, newHash, authService string) (bool, error) {
+	return us.updateCredential(`UPDATE users SET password=$3, updateat=$5
+		WHERE id=$1 AND password=$2 AND coalesce(authservice,'')=$4`,
+		userID, expectedHash, newHash, authService, model.GetMillis())
+}
+
+// Credential parameters must not enter the SQL wrapper's argument trace.
+func (us SqlUserStore) updateCredential(query string, args ...any) (bool, error) {
+	db := us.GetMaster()
+	ctx, cancel := context.WithTimeout(context.Background(), db.queryTimeout)
+	defer cancel()
+	result, err := db.DB().ExecContext(ctx, query, args...)
+	if err != nil {
+		return false, err
+	}
+	n, err := result.RowsAffected()
+	return n == 1, err
 }
 
 func (us SqlUserStore) UpdateFailedPasswordAttempts(userId string, attempts int) error {
@@ -548,7 +572,8 @@ func (us SqlUserStore) ResetAuthDataToEmailForUsers(service string, userIDs []st
 func (us SqlUserStore) UpdateMfaSecret(userId, secret string) error {
 	updateAt := model.GetMillis()
 
-	if _, err := us.GetMaster().Exec("UPDATE Users SET MfaSecret = ?, MfaUsedTimestamps = ?, UpdateAt = ? WHERE Id = ?", secret, model.StringArray{}, updateAt, userId); err != nil {
+	if _, err := us.updateCredential(`UPDATE users SET mfasecret=$1::text, mfausedtimestamps='[]',
+		mfaactive=CASE WHEN $1::text='' THEN false ELSE mfaactive END, updateat=$2 WHERE id=$3`, secret, updateAt, userId); err != nil {
 		return errors.Wrapf(err, "failed to update User with userId=%s", userId)
 	}
 
@@ -563,6 +588,22 @@ func (us SqlUserStore) UpdateMfaActive(userId string, active bool) error {
 	}
 
 	return nil
+}
+
+// The verifier matched one step of the three-step TOTP window. PostgreSQL
+// serializes concurrent updates to this user and rechecks the WHERE clause.
+func (us SqlUserStore) ConsumeMFATimestep(userID, expectedSecret string, step int64, activate bool) (bool, error) {
+	const query = `UPDATE users SET mfaactive=true, updateat=$5,
+		mfausedtimestamps=(SELECT jsonb_agg(t::text ORDER BY t) FROM (
+			SELECT value::bigint AS t FROM jsonb_array_elements_text(nullif(mfausedtimestamps, 'null'::jsonb))
+				WHERE value::bigint >= floor(extract(epoch FROM clock_timestamp())/30)::bigint-1
+			UNION ALL SELECT $3::bigint
+		) retained)
+		WHERE id=$1 AND mfasecret=$2 AND mfasecret<>'' AND coalesce(mfaactive,false)<>$4
+			AND $3 BETWEEN floor(extract(epoch FROM clock_timestamp())/30)::bigint-1
+				AND floor(extract(epoch FROM clock_timestamp())/30)::bigint+1
+			AND NOT coalesce(mfausedtimestamps, '[]'::jsonb) @> jsonb_build_array($3::bigint::text)`
+	return us.updateCredential(query, userID, expectedSecret, step, activate, model.GetMillis())
 }
 
 func (us SqlUserStore) StoreMfaUsedTimestamps(userId string, ts []int) error {

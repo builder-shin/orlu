@@ -260,7 +260,20 @@ func (us *UserService) GenerateMfaSecret(user *model.User) (*model.MfaSecret, er
 }
 
 func (us *UserService) ActivateMfa(user *model.User, token string) error {
-	return mfa.New(us.store).Activate(user.MfaSecret, user.Id, token)
+	verifier := mfa.New(us.store)
+	// Generating a replacement secret on an enrolled account keeps MFA active.
+	// Confirm it against that expected state without re-enabling a disabled row.
+	if user.MfaActive {
+		ok, err := verifier.ValidateToken(user, token)
+		if err != nil {
+			return err
+		}
+		if !ok {
+			return mfa.InvalidToken
+		}
+		return nil
+	}
+	return verifier.Activate(user.MfaSecret, user.Id, token)
 }
 
 func (us *UserService) DeactivateMfa(user *model.User) error {

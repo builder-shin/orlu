@@ -19,7 +19,9 @@ import (
 	"golang.org/x/sync/errgroup"
 
 	"github.com/builder-shin/orlu/platform/server/channels/app/password/hashers"
+	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/einterfaces/mocks"
+
 	"github.com/builder-shin/orlu/platform/server/public/model"
 )
 
@@ -684,7 +686,7 @@ func TestCheckUserPassword(t *testing.T) {
 
 	t.Run("valid password with current hashing", func(t *testing.T) {
 		user := createUserWithHash(pwdPBKDF2)
-		err := th.App.checkUserPassword(user, pwd)
+		err := th.App.checkUserPassword(th.Context, user, pwd)
 		require.Nil(t, err)
 	})
 
@@ -693,7 +695,7 @@ func TestCheckUserPassword(t *testing.T) {
 	t.Run("invalid password", func(t *testing.T) {
 		user := createUserWithHash(pwdPBKDF2)
 
-		err := th.App.checkUserPassword(user, wrongPassword)
+		err := th.App.checkUserPassword(th.Context, user, wrongPassword)
 		require.NotNil(t, err)
 		require.Equal(t, "api.user.check_user_password.invalid.app_error", err.Id)
 	})
@@ -703,7 +705,7 @@ func TestCheckUserPassword(t *testing.T) {
 		require.Contains(t, user.Password, "$2a$10")
 		require.NotContains(t, user.Password, "pbkdf2")
 
-		err := th.App.checkUserPassword(user, pwd)
+		err := th.App.checkUserPassword(th.Context, user, pwd)
 		require.Nil(t, err)
 
 		updatedUser, err := th.App.GetUser(th.Context, user.Id)
@@ -712,14 +714,14 @@ func TestCheckUserPassword(t *testing.T) {
 		require.Contains(t, updatedUser.Password, "$pbkdf2")
 
 		// Re-check with updated password
-		err = th.App.checkUserPassword(updatedUser, pwd)
+		err = th.App.checkUserPassword(th.Context, updatedUser, pwd)
 		require.Nil(t, err)
 	})
 
 	t.Run("password migration fails with invalid password", func(t *testing.T) {
 		user := createUserWithHash(pwdBcrypt)
 
-		err := th.App.checkUserPassword(user, wrongPassword)
+		err := th.App.checkUserPassword(th.Context, user, wrongPassword)
 		require.NotNil(t, err)
 		require.Equal(t, "api.user.check_user_password.invalid.app_error", err.Id)
 	})
@@ -730,7 +732,7 @@ func TestCheckUserPassword(t *testing.T) {
 		user, err := th.App.GetUser(th.Context, user.Id)
 		require.Nil(t, err)
 
-		err = th.App.checkUserPassword(user, "")
+		err = th.App.checkUserPassword(th.Context, user, "")
 		require.NotNil(t, err)
 		require.Equal(t, "api.user.check_user_password.invalid.app_error", err.Id)
 	})
@@ -741,7 +743,7 @@ func TestCheckUserPassword(t *testing.T) {
 		user, err := th.App.GetUser(th.Context, user.Id)
 		require.Nil(t, err)
 
-		err = th.App.checkUserPassword(user, pwd)
+		err = th.App.checkUserPassword(th.Context, user, pwd)
 		require.NotNil(t, err)
 		require.Equal(t, "api.user.check_user_password.invalid.app_error", err.Id)
 	})
@@ -759,7 +761,7 @@ func TestCheckUserPassword(t *testing.T) {
 		// The user hash contains the old parameter
 		require.Contains(t, user.Password, "w=10000")
 
-		appErr := th.App.checkUserPassword(user, pwd)
+		appErr := th.App.checkUserPassword(th.Context, user, pwd)
 		require.Nil(t, appErr)
 
 		updatedUser, appErr := th.App.GetUser(th.Context, user.Id)
@@ -770,7 +772,7 @@ func TestCheckUserPassword(t *testing.T) {
 		require.NotContains(t, updatedUser.Password, "w=10000")
 
 		// Re-check with updated password
-		appErr = th.App.checkUserPassword(updatedUser, pwd)
+		appErr = th.App.checkUserPassword(th.Context, updatedUser, pwd)
 		require.Nil(t, appErr)
 	})
 }
@@ -803,7 +805,7 @@ func TestMigratePassword(t *testing.T) {
 	t.Run("successful migration from BCrypt to PBKDF2", func(t *testing.T) {
 		user := createUserWithHash(pwdBcrypt)
 
-		err := th.App.migratePassword(user, pwd)
+		err := th.App.migratePassword(th.Context, user, pwd)
 		require.Nil(t, err)
 
 		updatedUser, err := th.App.GetUser(th.Context, user.Id)
@@ -812,7 +814,117 @@ func TestMigratePassword(t *testing.T) {
 		require.Contains(t, updatedUser.Password, "$pbkdf2")
 
 		// Re-check with updated password
-		err = th.App.checkUserPassword(updatedUser, pwd)
+		err = th.App.checkUserPassword(th.Context, updatedUser, pwd)
 		require.Nil(t, err)
 	})
+}
+
+type synchronizedRehashStore struct {
+	store.UserStore
+	ready   chan struct{}
+	proceed chan struct{}
+}
+
+func (s *synchronizedRehashStore) MigratePasswordHash(id, expectedHash, newHash, authService string) (bool, error) {
+	s.ready <- struct{}{}
+	<-s.proceed
+	return s.UserStore.MigratePasswordHash(id, expectedHash, newHash, authService)
+}
+
+func TestConcurrentLegacyPasswordLogin(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	original := th.Server.Store()
+	user := th.CreateUser(t)
+	password := model.NewTestPassword()
+	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.MinCost)
+	require.NoError(t, err)
+	require.NoError(t, original.User().UpdatePassword(user.Id, string(hash)))
+	users := &synchronizedRehashStore{UserStore: original.User(), ready: make(chan struct{}, 2), proceed: make(chan struct{})}
+	th.Server.SetStore(&afterEligibilityStore{Store: original, users: users})
+	t.Cleanup(func() { th.Server.SetStore(original) })
+	ctx := th.Context.With(RequestContextWithMaster)
+	results := make(chan *model.AppError, 2)
+	for range 2 {
+		go func() {
+			_, err := th.App.AuthenticateUserForLogin(ctx, user.Id, "", password, "", "", false)
+			results <- err
+		}()
+	}
+	for range 2 {
+		select {
+		case <-users.ready:
+		case <-time.After(5 * time.Second):
+			close(users.proceed)
+			t.Fatal("both normal logins must reach the legacy rehash")
+		}
+	}
+	close(users.proceed)
+	for range 2 {
+		require.Nil(t, <-results)
+	}
+}
+
+func TestLegacyRehashRechecksCurrentLoginState(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(c *model.Config) { *c.ServiceSettings.EnableMultifactorAuthentication = true })
+	original := th.Server.Store()
+	ctx := th.Context.With(RequestContextWithMaster)
+	password := model.NewTestPassword()
+	legacy, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.MinCost)
+	require.NoError(t, err)
+	currentHash, err := hashers.Hash(password)
+	require.NoError(t, err)
+	resetHash, err := hashers.Hash(model.NewTestPassword())
+	require.NoError(t, err)
+
+	for _, tc := range []struct {
+		name         string
+		change       func(id string) error
+		expectedID   string
+		expectedHash string
+	}{
+		{"password reset", func(id string) error { return original.User().UpdatePassword(id, resetHash) }, "api.user.check_user_password.invalid.app_error", resetHash},
+		{"now requires MFA", func(id string) error {
+			if err := original.User().UpdatePassword(id, currentHash); err != nil {
+				return err
+			}
+			if err := original.User().UpdateMfaSecret(id, "JBSWY3DPEHPK3PXP"); err != nil {
+				return err
+			}
+			return original.User().UpdateMfaActive(id, true)
+		}, "mfa.validate_token.authenticate.app_error", currentHash},
+		{"switched login method", func(id string) error {
+			v := model.NewId()
+			_, err := original.User().UpdateAuthData(id, model.UserAuthServiceLdap, &v, "", false)
+			return err
+		}, "app.user.check_user_password.failed_update", ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			user := th.CreateUser(t)
+			require.NoError(t, original.User().UpdatePassword(user.Id, string(legacy)))
+			users := &synchronizedRehashStore{UserStore: original.User(), ready: make(chan struct{}, 1), proceed: make(chan struct{})}
+			th.Server.SetStore(&afterEligibilityStore{Store: original, users: users})
+			t.Cleanup(func() { th.Server.SetStore(original) })
+			results := make(chan *model.AppError, 1)
+			go func() {
+				_, err := th.App.AuthenticateUserForLogin(ctx, user.Id, "", password, "", "", false)
+				results <- err
+			}()
+			func() {
+				defer close(users.proceed)
+				select {
+				case <-users.ready:
+					require.NoError(t, tc.change(user.Id))
+				case <-time.After(5 * time.Second):
+					t.Fatal("normal login did not reach rehash")
+				}
+			}()
+			appErr := <-results
+			require.NotNil(t, appErr)
+			require.Equal(t, tc.expectedID, appErr.Id)
+			fresh, err := original.User().Get(ctx, user.Id)
+			require.NoError(t, err)
+			require.Equal(t, tc.expectedHash, fresh.Password)
+		})
+	}
 }

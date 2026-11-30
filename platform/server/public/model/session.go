@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
@@ -174,6 +175,15 @@ func (s *Session) IsExpired() bool {
 	}
 
 	return false
+}
+
+// IsIdleAt applies the configured web-session inactivity limit at the supplied
+// time. Mobile sessions, OAuth, PATs, and activity-based extension are exempt.
+func (s *Session) IsIdleAt(now int64, settings *ServiceSettings) bool {
+	minutes := *settings.SessionIdleTimeoutInMinutes
+	return minutes > 0 && !*settings.ExtendSessionLengthWithActivity &&
+		!s.IsOAuth && !s.IsMobileApp() && !s.IsUserAccessToken() &&
+		now-s.LastActivityAt > int64(minutes)*time.Minute.Milliseconds()
 }
 
 func (s *Session) AddProp(key string, value string) {
