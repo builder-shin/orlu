@@ -29,8 +29,8 @@ func TestPreferenceStore(t *testing.T, rctx request.CTX, ss store.Store, s SqlSt
 	t.Run("PreferenceDeleteInvalidVisibleDmsGms", func(t *testing.T) { testDeleteInvalidVisibleDmsGms(t, rctx, ss, s) })
 }
 
-func testPreferenceSave(t *testing.T, _ request.CTX, ss store.Store) {
-	id := model.NewId()
+func testPreferenceSave(t *testing.T, rctx request.CTX, ss store.Store) {
+	id := newPreferenceFixtureUser(t, rctx, ss)
 
 	preferences := model.Preferences{
 		{
@@ -65,8 +65,8 @@ func testPreferenceSave(t *testing.T, _ request.CTX, ss store.Store) {
 	}
 }
 
-func testPreferenceGet(t *testing.T, _ request.CTX, ss store.Store) {
-	userId := model.NewId()
+func testPreferenceGet(t *testing.T, rctx request.CTX, ss store.Store) {
+	userId := newPreferenceFixtureUser(t, rctx, ss)
 	category := model.PreferenceCategoryDirectChannelShow
 	name := model.NewId()
 
@@ -87,7 +87,7 @@ func testPreferenceGet(t *testing.T, _ request.CTX, ss store.Store) {
 			Name:     name,
 		},
 		{
-			UserId:   model.NewId(),
+			UserId:   newPreferenceFixtureUser(t, rctx, ss),
 			Category: category,
 			Name:     name,
 		},
@@ -105,8 +105,8 @@ func testPreferenceGet(t *testing.T, _ request.CTX, ss store.Store) {
 	require.Error(t, err, "no error on getting a missing preference")
 }
 
-func testPreferenceGetCategoryAndName(t *testing.T, _ request.CTX, ss store.Store) {
-	userId := model.NewId()
+func testPreferenceGetCategoryAndName(t *testing.T, rctx request.CTX, ss store.Store) {
+	userId := newPreferenceFixtureUser(t, rctx, ss)
 	category := model.PreferenceCategoryGroupChannelShow
 	name := model.NewId()
 
@@ -119,7 +119,7 @@ func testPreferenceGetCategoryAndName(t *testing.T, _ request.CTX, ss store.Stor
 		},
 		// same category/name, different user
 		{
-			UserId:   model.NewId(),
+			UserId:   newPreferenceFixtureUser(t, rctx, ss),
 			Category: category,
 			Name:     name,
 			Value:    "otherUser",
@@ -169,8 +169,8 @@ func testPreferenceGetCategoryAndName(t *testing.T, _ request.CTX, ss store.Stor
 	require.Equal(t, 0, len(actualPreferences), "shouldn't have got any preferences")
 }
 
-func testPreferenceGetCategory(t *testing.T, _ request.CTX, ss store.Store) {
-	userId := model.NewId()
+func testPreferenceGetCategory(t *testing.T, rctx request.CTX, ss store.Store) {
+	userId := newPreferenceFixtureUser(t, rctx, ss)
 	category := model.PreferenceCategoryDirectChannelShow
 	name := model.NewId()
 
@@ -194,7 +194,7 @@ func testPreferenceGetCategory(t *testing.T, _ request.CTX, ss store.Store) {
 		},
 		// same name/category, different user
 		{
-			UserId:   model.NewId(),
+			UserId:   newPreferenceFixtureUser(t, rctx, ss),
 			Category: category,
 			Name:     name,
 		},
@@ -218,8 +218,8 @@ func testPreferenceGetCategory(t *testing.T, _ request.CTX, ss store.Store) {
 	require.Equal(t, 0, len(preferencesByCategory), "shouldn't have got any preferences")
 }
 
-func testPreferenceGetAll(t *testing.T, _ request.CTX, ss store.Store) {
-	userId := model.NewId()
+func testPreferenceGetAll(t *testing.T, rctx request.CTX, ss store.Store) {
+	userId := newPreferenceFixtureUser(t, rctx, ss)
 	category := model.PreferenceCategoryDirectChannelShow
 	name := model.NewId()
 
@@ -243,7 +243,7 @@ func testPreferenceGetAll(t *testing.T, _ request.CTX, ss store.Store) {
 		},
 		// same name/category, different user
 		{
-			UserId:   model.NewId(),
+			UserId:   newPreferenceFixtureUser(t, rctx, ss),
 			Category: category,
 			Name:     name,
 		},
@@ -261,8 +261,8 @@ func testPreferenceGetAll(t *testing.T, _ request.CTX, ss store.Store) {
 	}
 }
 
-func testPreferenceDeleteByUser(t *testing.T, _ request.CTX, ss store.Store) {
-	userId := model.NewId()
+func testPreferenceDeleteByUser(t *testing.T, rctx request.CTX, ss store.Store) {
+	userId := newPreferenceFixtureUser(t, rctx, ss)
 	category := model.PreferenceCategoryDirectChannelShow
 	name := model.NewId()
 
@@ -286,7 +286,7 @@ func testPreferenceDeleteByUser(t *testing.T, _ request.CTX, ss store.Store) {
 		},
 		// same name/category, different user
 		{
-			UserId:   model.NewId(),
+			UserId:   newPreferenceFixtureUser(t, rctx, ss),
 			Category: category,
 			Name:     name,
 		},
@@ -299,9 +299,9 @@ func testPreferenceDeleteByUser(t *testing.T, _ request.CTX, ss store.Store) {
 	require.NoError(t, err)
 }
 
-func testPreferenceDelete(t *testing.T, _ request.CTX, ss store.Store) {
+func testPreferenceDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 	preference := model.Preference{
-		UserId:   model.NewId(),
+		UserId:   newPreferenceFixtureUser(t, rctx, ss),
 		Category: model.PreferenceCategoryDirectChannelShow,
 		Name:     model.NewId(),
 		Value:    "value1a",
@@ -321,9 +321,9 @@ func testPreferenceDelete(t *testing.T, _ request.CTX, ss store.Store) {
 	assert.Empty(t, preferences, "should've returned no preferences")
 }
 
-func testPreferenceDeleteCategory(t *testing.T, _ request.CTX, ss store.Store) {
+func testPreferenceDeleteCategory(t *testing.T, rctx request.CTX, ss store.Store) {
 	category := model.NewId()
-	userId := model.NewId()
+	userId := newPreferenceFixtureUser(t, rctx, ss)
 
 	preference1 := model.Preference{
 		UserId:   userId,
@@ -354,11 +354,11 @@ func testPreferenceDeleteCategory(t *testing.T, _ request.CTX, ss store.Store) {
 	assert.Empty(t, preferences, "should've returned no preferences")
 }
 
-func testPreferenceDeleteCategoryAndName(t *testing.T, _ request.CTX, ss store.Store) {
+func testPreferenceDeleteCategoryAndName(t *testing.T, rctx request.CTX, ss store.Store) {
 	category := model.NewId()
 	name := model.NewId()
-	userId := model.NewId()
-	userId2 := model.NewId()
+	userId := newPreferenceFixtureUser(t, rctx, ss)
+	userId2 := newPreferenceFixtureUser(t, rctx, ss)
 
 	preference1 := model.Preference{
 		UserId:   userId,
@@ -414,7 +414,7 @@ func testPreferenceDeleteOrphanedRows(t *testing.T, rctx request.CTX, ss store.S
 	}, -1)
 	require.NoError(t, err)
 	category := model.PreferenceCategoryFlaggedPost
-	userId := model.NewId()
+	userId := newPreferenceFixtureUser(t, rctx, ss)
 
 	olderPost, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel.Id,
@@ -423,6 +423,7 @@ func testPreferenceDeleteOrphanedRows(t *testing.T, rctx request.CTX, ss store.S
 		CreateAt:  1000,
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, olderPost.Id)) })
 	newerPost, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel.Id,
 		UserId:    userId,
@@ -430,6 +431,7 @@ func testPreferenceDeleteOrphanedRows(t *testing.T, rctx request.CTX, ss store.S
 		CreateAt:  3000,
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, newerPost.Id)) })
 
 	preference1 := model.Preference{
 		UserId:   userId,
@@ -492,7 +494,7 @@ func testPreferenceCleanupFlagsBatch(t *testing.T, rctx request.CTX, ss store.St
 		}, -1)
 		require.NoError(t, err)
 		category := model.PreferenceCategoryFlaggedPost
-		userId := model.NewId()
+		userId := newPreferenceFixtureUser(t, rctx, ss)
 
 		// Create two posts: one to delete, one to keep
 		olderPost, err := ss.Post().Save(rctx, &model.Post{
@@ -502,6 +504,7 @@ func testPreferenceCleanupFlagsBatch(t *testing.T, rctx request.CTX, ss store.St
 			CreateAt:  1000,
 		})
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, olderPost.Id)) })
 		newerPost, err := ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel.Id,
 			UserId:    userId,
@@ -509,9 +512,12 @@ func testPreferenceCleanupFlagsBatch(t *testing.T, rctx request.CTX, ss store.St
 			CreateAt:  3000,
 		})
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, newerPost.Id)) })
 
-		// Create a third post ID that doesn't exist in the Posts table
-		nonExistentPostId := model.NewId()
+		// Seed a flag that survives its post being removed.
+		otherPost := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: channel.Id, UserId: userId, Message: "message",
+		})
 
 		// Create preferences flagging all three posts
 		preferences := model.Preferences{
@@ -530,7 +536,7 @@ func testPreferenceCleanupFlagsBatch(t *testing.T, rctx request.CTX, ss store.St
 			{
 				UserId:   userId,
 				Category: category,
-				Name:     nonExistentPostId,
+				Name:     otherPost.Id,
 				Value:    "true",
 			},
 		}
@@ -542,6 +548,7 @@ func testPreferenceCleanupFlagsBatch(t *testing.T, rctx request.CTX, ss store.St
 		// to create a truly orphaned preference
 		err = ss.Post().PermanentDelete(rctx, olderPost.Id)
 		require.NoError(t, err)
+		require.NoError(t, ss.Post().PermanentDelete(rctx, otherPost.Id))
 
 		// Verify we have 3 preferences before cleanup
 		prefs, err := ss.Preference().GetCategory(userId, category)
@@ -551,7 +558,7 @@ func testPreferenceCleanupFlagsBatch(t *testing.T, rctx request.CTX, ss store.St
 		// Run CleanupFlagsBatch to remove orphaned preferences
 		rowsDeleted, err := ss.Preference().CleanupFlagsBatch(limit)
 		require.NoError(t, err)
-		require.Equal(t, int64(2), rowsDeleted, "should have deleted 2 preferences (one with permanently deleted post and one with non-existent post)")
+		require.Equal(t, int64(2), rowsDeleted, "should have deleted 2 preferences (both post targets have been removed)")
 
 		// Check that only the preference for the existing post remains
 		prefs, err = ss.Preference().GetCategory(userId, category)
@@ -642,4 +649,11 @@ func testDeleteInvalidVisibleDmsGms(t *testing.T, _ request.CTX, ss store.Store,
 	preference, err = ss.Preference().Get(userId4, category, name)
 	require.NoError(t, err)
 	require.Equal(t, &preferences[6], preference)
+}
+
+func newPreferenceFixtureUser(t *testing.T, rctx request.CTX, ss store.Store) string {
+	t.Helper()
+	userID := newWriterUserID(t, rctx, ss)
+	t.Cleanup(func() { require.NoError(t, ss.Preference().PermanentDeleteByUser(userID)) })
+	return userID
 }

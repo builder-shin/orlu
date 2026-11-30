@@ -134,8 +134,8 @@ func testGetScheduledPosts(t *testing.T, rctx request.CTX, ss store.Store, s Sql
 		scheduledPost1 := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),
-				UserId:    model.NewId(),
-				ChannelId: model.NewId(),
+				UserId:    newWriterUserID(t, rctx, ss),
+				ChannelId: newWriterChannel(t, rctx, ss).Id,
 				Message:   "this is a scheduled post",
 			},
 			ScheduledAt: model.GetMillisForTime(jan2100),
@@ -149,8 +149,8 @@ func testGetScheduledPosts(t *testing.T, rctx request.CTX, ss store.Store, s Sql
 		scheduledPost2 := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),
-				UserId:    model.NewId(),
-				ChannelId: model.NewId(),
+				UserId:    newWriterUserID(t, rctx, ss),
+				ChannelId: newWriterChannel(t, rctx, ss).Id,
 				Message:   "this is a scheduled post",
 			},
 			ScheduledAt: model.GetMillisForTime(feb2100),
@@ -164,8 +164,8 @@ func testGetScheduledPosts(t *testing.T, rctx request.CTX, ss store.Store, s Sql
 		scheduledPost3 := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),
-				UserId:    model.NewId(),
-				ChannelId: model.NewId(),
+				UserId:    newWriterUserID(t, rctx, ss),
+				ChannelId: newWriterChannel(t, rctx, ss).Id,
 				Message:   "this is a scheduled post",
 			},
 			ScheduledAt: model.GetMillisForTime(mar2100),
@@ -212,8 +212,8 @@ func testGetScheduledPosts(t *testing.T, rctx request.CTX, ss store.Store, s Sql
 			scheduledPost := &model.ScheduledPost{
 				Draft: model.Draft{
 					CreateAt:  model.GetMillis(),
-					UserId:    model.NewId(),
-					ChannelId: model.NewId(),
+					UserId:    newWriterUserID(t, rctx, ss),
+					ChannelId: newWriterChannel(t, rctx, ss).Id,
 					Message:   fmt.Sprintf("pagination scheduled post %d", i),
 				},
 				ScheduledAt: scheduledAt,
@@ -258,8 +258,8 @@ func testGetScheduledPosts(t *testing.T, rctx request.CTX, ss store.Store, s Sql
 		recurringScheduledPost := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),
-				UserId:    model.NewId(),
-				ChannelId: model.NewId(),
+				UserId:    newWriterUserID(t, rctx, ss),
+				ChannelId: newWriterChannel(t, rctx, ss).Id,
 				Message:   "this is a recurring scheduled post",
 			},
 			ScheduledAt:    model.GetMillisForTime(time.Date(2100, time.January, 1, 1, 0, 0, 0, time.UTC)),
@@ -291,7 +291,7 @@ func testPermanentlyDeleteScheduledPosts(t *testing.T, rctx request.CTX, ss stor
 		Draft: model.Draft{
 			CreateAt:  model.GetMillis(),
 			UserId:    newWriterUserID(t, rctx, ss),
-			ChannelId: model.NewId(),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
 			Message:   "this is a scheduled post",
 		},
 		ScheduledAt: model.GetMillis() + 100000,
@@ -306,7 +306,7 @@ func testPermanentlyDeleteScheduledPosts(t *testing.T, rctx request.CTX, ss stor
 		Draft: model.Draft{
 			CreateAt:  model.GetMillis(),
 			UserId:    newWriterUserID(t, rctx, ss),
-			ChannelId: model.NewId(),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
 			Message:   "this is a scheduled post 2",
 		},
 		ScheduledAt: model.GetMillis() + 100000,
@@ -321,7 +321,7 @@ func testPermanentlyDeleteScheduledPosts(t *testing.T, rctx request.CTX, ss stor
 		Draft: model.Draft{
 			CreateAt:  model.GetMillis(),
 			UserId:    newWriterUserID(t, rctx, ss),
-			ChannelId: model.NewId(),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
 			Message:   "this is a scheduled post 3",
 		},
 		ScheduledAt: model.GetMillis() + 100000,
@@ -336,7 +336,7 @@ func testPermanentlyDeleteScheduledPosts(t *testing.T, rctx request.CTX, ss stor
 		Draft: model.Draft{
 			CreateAt:  model.GetMillis(),
 			UserId:    newWriterUserID(t, rctx, ss),
-			ChannelId: model.NewId(),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
 			Message:   "this is a scheduled post 4",
 		},
 		ScheduledAt: model.GetMillis() + 100000,
@@ -378,7 +378,7 @@ func testUpdatedScheduledPost(t *testing.T, rctx request.CTX, ss store.Store, s 
 	}()
 
 	t.Run("it should update only limited fields", func(t *testing.T) {
-		userId := model.NewId()
+		userId := newWriterUserID(t, rctx, ss)
 		scheduledPost := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),
@@ -447,7 +447,7 @@ func testUpdatedScheduledPost(t *testing.T, rctx request.CTX, ss store.Store, s 
 	})
 
 	t.Run("it should update old scheduled post", func(t *testing.T) {
-		userId := model.NewId()
+		userId := newWriterUserID(t, rctx, ss)
 		scheduledPost := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),
@@ -654,7 +654,7 @@ func testUpdateOldScheduledPosts(t *testing.T, rctx request.CTX, ss store.Store,
 
 	t.Run("should update only old scheduled posts", func(t *testing.T) {
 		now := model.GetMillis()
-		userId := model.NewId()
+		userId := newWriterUserID(t, rctx, ss)
 		teamId := model.NewId()
 		cleanup := setupScheduledPosts(now, userId, teamId)
 		defer cleanup()
@@ -685,7 +685,7 @@ func testUpdateOldScheduledPosts(t *testing.T, rctx request.CTX, ss store.Store,
 		recurringScheduledPost := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),
-				UserId:    model.NewId(),
+				UserId:    newWriterUserID(t, rctx, ss),
 				ChannelId: createdChannel.Id,
 				Message:   "this is an overdue recurring scheduled post",
 			},
@@ -716,15 +716,18 @@ func testUpdateOldScheduledPosts(t *testing.T, rctx request.CTX, ss store.Store,
 
 func testPermanentDeleteScheduledPostsByUser(t *testing.T, rctx request.CTX, ss store.Store, s SqlStore) {
 	t.Run("should delete all scheduled posts for a given user", func(t *testing.T) {
-		userId := model.NewId()
+		userId := newWriterUserID(t, rctx, ss)
 		teamId := model.NewId()
+		channel := saveWriterChannel(t, rctx, ss, &model.Channel{
+			TeamId: teamId, Type: model.ChannelTypeOpen, Name: model.NewId(), DisplayName: "Scheduled posts",
+		})
 
 		// Create a scheduled post for the user
 		scheduledPost := &model.ScheduledPost{
 			Draft: model.Draft{
 				CreateAt:  model.GetMillis(),
 				UserId:    userId,
-				ChannelId: model.NewId(),
+				ChannelId: channel.Id,
 				Message:   "this is a scheduled post",
 			},
 			ScheduledAt: model.GetMillis() + 100000,
@@ -733,6 +736,10 @@ func testPermanentDeleteScheduledPostsByUser(t *testing.T, rctx request.CTX, ss 
 		createdScheduledPost, err := ss.ScheduledPost().CreateScheduledPost(rctx, scheduledPost)
 		assert.NoError(t, err)
 		assert.NotEmpty(t, createdScheduledPost.Id)
+
+		beforeDelete, err := ss.ScheduledPost().GetScheduledPostsForUser(rctx, userId, teamId)
+		require.NoError(t, err)
+		require.Len(t, beforeDelete, 1)
 
 		// Delete scheduled posts for the user
 		err = ss.ScheduledPost().PermanentDeleteByUser(userId)
@@ -753,8 +760,11 @@ func testPermanentDeleteScheduledPostsByUser(t *testing.T, rctx request.CTX, ss 
 	})
 
 	t.Run("should handle multiple scheduled posts for the same user", func(t *testing.T) {
-		userId := model.NewId()
+		userId := newWriterUserID(t, rctx, ss)
 		teamId := model.NewId()
+		channel := saveWriterChannel(t, rctx, ss, &model.Channel{
+			TeamId: teamId, Type: model.ChannelTypeOpen, Name: model.NewId(), DisplayName: "Scheduled posts",
+		})
 
 		// Create multiple scheduled posts for the user
 		for range 3 {
@@ -762,7 +772,7 @@ func testPermanentDeleteScheduledPostsByUser(t *testing.T, rctx request.CTX, ss 
 				Draft: model.Draft{
 					CreateAt:  model.GetMillis(),
 					UserId:    userId,
-					ChannelId: model.NewId(),
+					ChannelId: channel.Id,
 					Message:   "this is a scheduled post",
 				},
 				ScheduledAt: model.GetMillis() + 100000,
@@ -773,8 +783,12 @@ func testPermanentDeleteScheduledPostsByUser(t *testing.T, rctx request.CTX, ss 
 			assert.NotEmpty(t, createdScheduledPost.Id)
 		}
 
+		beforeDelete, err := ss.ScheduledPost().GetScheduledPostsForUser(rctx, userId, teamId)
+		require.NoError(t, err)
+		require.Len(t, beforeDelete, 3)
+
 		// Delete scheduled posts for the user
-		err := ss.ScheduledPost().PermanentDeleteByUser(userId)
+		err = ss.ScheduledPost().PermanentDeleteByUser(userId)
 		assert.NoError(t, err)
 
 		// Verify that no scheduled posts exist for the user

@@ -6547,32 +6547,29 @@ func TestGetBurnOnReadPost(t *testing.T) {
 	t.Run("success - temporary post found", func(t *testing.T) {
 		th := Setup(t).InitBasic(t)
 
+		message := "actual secret message"
+		fileIDs := model.StringArray{"file2", "file3"}
 		post := &model.Post{
-			Id:        model.NewId(),
 			ChannelId: th.BasicChannel.Id,
 			UserId:    th.BasicUser.Id,
-			Message:   "placeholder message",
-			FileIds:   model.StringArray{"file1"},
+			Message:   message,
+			FileIds:   fileIDs,
 			Type:      model.PostTypeBurnOnRead,
 		}
-
-		temporaryPost := &model.TemporaryPost{
-			ID:       post.Id,
-			Type:     model.PostTypeBurnOnRead,
-			ExpireAt: model.GetMillis() + 3600000,
-			Message:  "actual secret message",
-			FileIDs:  model.StringArray{"file2", "file3"},
-		}
-
-		_, err := th.App.Srv().Store().TemporaryPost().Save(th.Context, temporaryPost)
+		post.AddProp(model.PostPropsExpireAt, model.GetMillis()+3600000)
+		post, err := th.App.Srv().Store().Post().Save(th.Context, post)
 		require.NoError(t, err)
+
+		// Use distinct values on the input so the reveal must return a new copy.
+		post.Message = "placeholder message"
+		post.FileIds = model.StringArray{"file1"}
 
 		resultPost, appErr := th.App.getBurnOnReadPost(th.Context, post)
 
 		require.Nil(t, appErr)
 		require.NotNil(t, resultPost)
-		assert.Equal(t, temporaryPost.Message, resultPost.Message)
-		assert.Equal(t, temporaryPost.FileIDs, resultPost.FileIds)
+		assert.Equal(t, message, resultPost.Message)
+		assert.Equal(t, fileIDs, resultPost.FileIds)
 		// Ensure original post is not modified
 		assert.Equal(t, "placeholder message", post.Message)
 		assert.Equal(t, model.StringArray{"file1"}, post.FileIds)

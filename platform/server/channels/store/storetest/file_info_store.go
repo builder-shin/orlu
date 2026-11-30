@@ -46,24 +46,20 @@ func TestFileInfoStore(t *testing.T, rctx request.CTX, ss store.Store, s SqlStor
 
 func testFileInfoSaveGet(t *testing.T, rctx request.CTX, ss store.Store) {
 	info := &model.FileInfo{
-		CreatorId: model.NewId(),
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file.txt",
 	}
 
-	info, err := ss.FileInfo().Save(rctx, info)
+	info, err := saveFileInfoFixture(t, rctx, ss, info)
 	require.NoError(t, err)
 	require.NotEqual(t, len(info.Id), 0)
-
-	defer func() {
-		ss.FileInfo().PermanentDelete(rctx, info.Id)
-	}()
 
 	rinfo, err := ss.FileInfo().Get(info.Id)
 	require.NoError(t, err)
 	require.Equal(t, info.Id, rinfo.Id)
 
-	info2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-		CreatorId: model.NewId(),
+	info2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file.txt",
 		DeleteAt:  123,
 	})
@@ -72,30 +68,24 @@ func testFileInfoSaveGet(t *testing.T, rctx request.CTX, ss store.Store) {
 	_, err = ss.FileInfo().Get(info2.Id)
 	assert.Error(t, err)
 
-	defer func() {
-		ss.FileInfo().PermanentDelete(rctx, info2.Id)
-	}()
 }
 
 func testFileInfoSaveGetByPath(t *testing.T, rctx request.CTX, ss store.Store) {
 	info := &model.FileInfo{
-		CreatorId: model.NewId(),
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      fmt.Sprintf("%v/file.txt", model.NewId()),
 	}
 
-	info, err := ss.FileInfo().Save(rctx, info)
+	info, err := saveFileInfoFixture(t, rctx, ss, info)
 	require.NoError(t, err)
 	assert.NotEqual(t, len(info.Id), 0)
-	defer func() {
-		ss.FileInfo().PermanentDelete(rctx, info.Id)
-	}()
 
 	rinfo, err := ss.FileInfo().GetByPath(info.Path)
 	require.NoError(t, err)
 	assert.Equal(t, info.Id, rinfo.Id)
 
-	info2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-		CreatorId: model.NewId(),
+	info2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file.txt",
 		DeleteAt:  123,
 	})
@@ -104,15 +94,12 @@ func testFileInfoSaveGetByPath(t *testing.T, rctx request.CTX, ss store.Store) {
 	_, err = ss.FileInfo().GetByPath(info2.Id)
 	assert.Error(t, err)
 
-	defer func() {
-		ss.FileInfo().PermanentDelete(rctx, info2.Id)
-	}()
 }
 
 func testFileInfoGetForPost(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID := model.NewId()
-	postID := model.NewId()
-	channelID := model.NewId()
+	userID := newWriterUserID(t, rctx, ss)
+	channelID := newWriterChannel(t, rctx, ss).Id
+	postID := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID}).Id
 
 	infos := []*model.FileInfo{
 		{
@@ -135,7 +122,7 @@ func testFileInfoGetForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 			DeleteAt:  123,
 		},
 		{
-			PostId:    model.NewId(),
+			PostId:    saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID}).Id,
 			ChannelId: channelID,
 			CreatorId: userID,
 			Path:      "file.txt",
@@ -143,12 +130,9 @@ func testFileInfoGetForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 	}
 
 	for i, info := range infos {
-		newInfo, err := ss.FileInfo().Save(rctx, info)
+		newInfo, err := saveFileInfoFixture(t, rctx, ss, info)
 		require.NoError(t, err)
 		infos[i] = newInfo
-		defer func(id string) {
-			ss.FileInfo().PermanentDelete(rctx, id)
-		}(newInfo.Id)
 	}
 
 	testCases := []struct {
@@ -232,10 +216,10 @@ func testFileInfoGetForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testFileInfoGetForUser(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID := model.NewId()
-	userID2 := model.NewId()
-	postID := model.NewId()
-	channelID := model.NewId()
+	userID := newWriterUserID(t, rctx, ss)
+	userID2 := newWriterUserID(t, rctx, ss)
+	channelID := newWriterChannel(t, rctx, ss).Id
+	postID := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID}).Id
 
 	infos := []*model.FileInfo{
 		{
@@ -257,7 +241,7 @@ func testFileInfoGetForUser(t *testing.T, rctx request.CTX, ss store.Store) {
 			Path:      "file.txt",
 		},
 		{
-			PostId:    model.NewId(),
+			PostId:    saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID2}).Id,
 			ChannelId: channelID,
 			CreatorId: userID2,
 			Path:      "file.txt",
@@ -265,12 +249,9 @@ func testFileInfoGetForUser(t *testing.T, rctx request.CTX, ss store.Store) {
 	}
 
 	for i, info := range infos {
-		newInfo, err := ss.FileInfo().Save(rctx, info)
+		newInfo, err := saveFileInfoFixture(t, rctx, ss, info)
 		require.NoError(t, err)
 		infos[i] = newInfo
-		defer func(id string) {
-			ss.FileInfo().PermanentDelete(rctx, id)
-		}(newInfo.Id)
 	}
 
 	userPosts, err := ss.FileInfo().GetForUser(userID)
@@ -287,9 +268,7 @@ func testFileInfoGetWithOptions(t *testing.T, rctx request.CTX, ss store.Store) 
 		post := model.Post{}
 		post.ChannelId = chId
 		post.UserId = user
-		_, err := ss.Post().Save(rctx, &post)
-		require.NoError(t, err)
-		return &post
+		return saveWriterPost(t, rctx, ss, &post)
 	}
 
 	makeFile := func(post *model.Post, user string, createAt int64, idPrefix string) model.FileInfo {
@@ -307,17 +286,17 @@ func testFileInfoGetWithOptions(t *testing.T, rctx request.CTX, ss store.Store) 
 		if post.ChannelId != "" {
 			fileInfo.ChannelId = post.ChannelId
 		}
-		_, err := ss.FileInfo().Save(rctx, &fileInfo)
+		_, err := saveFileInfoFixture(t, rctx, ss, &fileInfo)
 		require.NoError(t, err)
 		return fileInfo
 	}
 
-	userID1 := model.NewId()
-	userID2 := model.NewId()
+	userID1 := newWriterUserID(t, rctx, ss)
+	userID2 := newWriterUserID(t, rctx, ss)
 
-	channelID1 := model.NewId()
-	channelID2 := model.NewId()
-	channelID3 := model.NewId()
+	channelID1 := newWriterChannel(t, rctx, ss).Id
+	channelID2 := newWriterChannel(t, rctx, ss).Id
+	channelID3 := newWriterChannel(t, rctx, ss).Id
 
 	post1_1 := makePost(channelID1, userID1) // post 1 by user 1
 	post1_2 := makePost(channelID3, userID1) // post 2 by user 1
@@ -424,11 +403,10 @@ func testFileInfoGetWithOptions(t *testing.T, rctx request.CTX, ss store.Store) 
 
 func testFileInfoGetWithOptionsOnlyEmptyContent(t *testing.T, rctx request.CTX, ss store.Store) {
 	post := &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	}
-	_, err := ss.Post().Save(rctx, post)
-	require.NoError(t, err)
+	post = saveWriterPost(t, rctx, ss, post)
 
 	createAt := model.GetMillis()
 	emptyFile := &model.FileInfo{
@@ -441,7 +419,7 @@ func testFileInfoGetWithOptionsOnlyEmptyContent(t *testing.T, rctx request.CTX, 
 		Extension: "txt",
 		CreateAt:  createAt,
 	}
-	_, err = ss.FileInfo().Save(rctx, emptyFile)
+	_, err := saveFileInfoFixture(t, rctx, ss, emptyFile)
 	require.NoError(t, err)
 
 	indexedFile := &model.FileInfo{
@@ -454,7 +432,7 @@ func testFileInfoGetWithOptionsOnlyEmptyContent(t *testing.T, rctx request.CTX, 
 		Extension: "txt",
 		CreateAt:  createAt + 1,
 	}
-	_, err = ss.FileInfo().Save(rctx, indexedFile)
+	_, err = saveFileInfoFixture(t, rctx, ss, indexedFile)
 	require.NoError(t, err)
 	err = ss.FileInfo().SetContent(rctx, indexedFile, "already indexed")
 	require.NoError(t, err)
@@ -471,15 +449,15 @@ func testFileInfoGetWithOptionsOnlyEmptyContent(t *testing.T, rctx request.CTX, 
 func testFileInfoAttachToPost(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("should attach files", func(t *testing.T) {
 		userID := newWriterUserID(t, rctx, ss)
-		postID := model.NewId()
-		channelID := model.NewId()
+		channelID := newWriterChannel(t, rctx, ss).Id
+		postID := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID}).Id
 
-		info1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		info1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			CreatorId: userID,
 			Path:      "file.txt",
 		})
 		require.NoError(t, err)
-		info2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		info2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			CreatorId: userID,
 			Path:      "file2.txt",
 		})
@@ -507,10 +485,11 @@ func testFileInfoAttachToPost(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("should not attach files to multiple posts", func(t *testing.T) {
 		userID := newWriterUserID(t, rctx, ss)
-		postID := model.NewId()
-		channelID := model.NewId()
+		channelID := newWriterChannel(t, rctx, ss).Id
+		postID := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID}).Id
+		firstPost := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID})
 
-		info, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		info, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			CreatorId: userID,
 			Path:      "file.txt",
 		})
@@ -518,19 +497,19 @@ func testFileInfoAttachToPost(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		require.Equal(t, "", info.PostId)
 
-		err = ss.FileInfo().AttachToPost(rctx, info.Id, model.NewId(), channelID, userID)
+		err = ss.FileInfo().AttachToPost(rctx, info.Id, firstPost.Id, channelID, userID)
 		require.NoError(t, err)
 
 		err = ss.FileInfo().AttachToPost(rctx, info.Id, postID, channelID, userID)
-		require.Error(t, err)
+		require.ErrorAs(t, err, new(*store.ErrInvalidInput))
 	})
 
 	t.Run("should not attach files owned from a different user", func(t *testing.T) {
 		userID := newWriterUserID(t, rctx, ss)
-		postID := model.NewId()
-		channelID := model.NewId()
+		channelID := newWriterChannel(t, rctx, ss).Id
+		postID := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID}).Id
 
-		info, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		info, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			CreatorId: newWriterUserID(t, rctx, ss),
 			Path:      "file.txt",
 		})
@@ -539,21 +518,22 @@ func testFileInfoAttachToPost(t *testing.T, rctx request.CTX, ss store.Store) {
 		require.Equal(t, "", info.PostId)
 
 		err = ss.FileInfo().AttachToPost(rctx, info.Id, postID, channelID, userID)
-		assert.Error(t, err)
+		require.ErrorAs(t, err, new(*store.ErrInvalidInput))
 	})
 
 	t.Run("should attach files uploaded by nouser", func(t *testing.T) {
-		postID := model.NewId()
-		channelID := model.NewId()
+		userID := newWriterUserID(t, rctx, ss)
+		channelID := newWriterChannel(t, rctx, ss).Id
+		postID := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID}).Id
 
-		info, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		info, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			CreatorId: "nouser",
 			Path:      "file.txt",
 		})
 		require.NoError(t, err)
 		assert.Equal(t, "", info.PostId)
 
-		err = ss.FileInfo().AttachToPost(rctx, info.Id, postID, channelID, newWriterUserID(t, rctx, ss))
+		err = ss.FileInfo().AttachToPost(rctx, info.Id, postID, channelID, userID)
 		require.NoError(t, err)
 
 		data, err := ss.FileInfo().GetForPost(postID, true, false, false)
@@ -566,8 +546,8 @@ func testFileInfoAttachToPost(t *testing.T, rctx request.CTX, ss store.Store) {
 
 func testFileInfoDeleteForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 	userID := newWriterUserID(t, rctx, ss)
-	postID := model.NewId()
-	channelID := model.NewId()
+	channelID := newWriterChannel(t, rctx, ss).Id
+	postID := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID}).Id
 
 	infos := []*model.FileInfo{
 		{
@@ -590,7 +570,7 @@ func testFileInfoDeleteForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 			DeleteAt:  123,
 		},
 		{
-			PostId:    model.NewId(),
+			PostId:    saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID}).Id,
 			ChannelId: channelID,
 			CreatorId: userID,
 			Path:      "file.txt",
@@ -598,12 +578,9 @@ func testFileInfoDeleteForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 	}
 
 	for i, info := range infos {
-		newInfo, err := ss.FileInfo().Save(rctx, info)
+		newInfo, err := saveFileInfoFixture(t, rctx, ss, info)
 		require.NoError(t, err)
 		infos[i] = newInfo
-		defer func(id string) {
-			ss.FileInfo().PermanentDelete(rctx, id)
-		}(newInfo.Id)
 	}
 
 	_, err := ss.FileInfo().DeleteForPost(rctx, postID)
@@ -615,10 +592,14 @@ func testFileInfoDeleteForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testFileInfoPermanentDelete(t *testing.T, rctx request.CTX, ss store.Store) {
-	info, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		ChannelId: model.NewId(),
-		CreatorId: model.NewId(),
+	post := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
+	})
+	info, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId:    post.Id,
+		ChannelId: post.ChannelId,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file.txt",
 	})
 	require.NoError(t, err)
@@ -628,44 +609,43 @@ func testFileInfoPermanentDelete(t *testing.T, rctx request.CTX, ss store.Store)
 }
 
 func testFileInfoPermanentDeleteBatch(t *testing.T, rctx request.CTX, ss store.Store) {
-	postID := model.NewId()
-	channelID := model.NewId()
+	channelID := newWriterChannel(t, rctx, ss).Id
+	postID := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: newWriterUserID(t, rctx, ss)}).Id
 
-	_, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+	_, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 		PostId:    postID,
 		ChannelId: channelID,
-		CreatorId: model.NewId(),
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file.txt",
 		CreateAt:  1000,
 	})
 	require.NoError(t, err)
 
-	_, err = ss.FileInfo().Save(rctx, &model.FileInfo{
+	_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 		PostId:    postID,
 		ChannelId: channelID,
-		CreatorId: model.NewId(),
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file.txt",
 		CreateAt:  1200,
 	})
 	require.NoError(t, err)
 
-	_, err = ss.FileInfo().Save(rctx, &model.FileInfo{
+	_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 		PostId:    postID,
 		ChannelId: channelID,
-		CreatorId: model.NewId(),
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file.txt",
 		CreateAt:  2000,
 	})
 	require.NoError(t, err)
 
-	bookmarkFile, err := ss.FileInfo().Save(rctx, &model.FileInfo{ // should not be deleted
+	_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{ // should not be deleted
 		PostId:    postID,
 		ChannelId: channelID,
 		CreatorId: model.BookmarkFileOwner,
 		Path:      "file.txt",
 		CreateAt:  1000,
 	})
-	defer ss.FileInfo().PermanentDelete(rctx, bookmarkFile.Id)
 	require.NoError(t, err)
 
 	postFiles, err := ss.FileInfo().GetForPost(postID, true, false, false)
@@ -681,11 +661,11 @@ func testFileInfoPermanentDeleteBatch(t *testing.T, rctx request.CTX, ss store.S
 }
 
 func testFileInfoPermanentDeleteByUser(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID := model.NewId()
-	postID := model.NewId()
-	channelID := model.NewId()
+	userID := newWriterUserID(t, rctx, ss)
+	channelID := newWriterChannel(t, rctx, ss).Id
+	postID := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channelID, UserId: userID}).Id
 
-	_, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+	_, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 		PostId:    postID,
 		ChannelId: channelID,
 		CreatorId: userID,
@@ -736,70 +716,58 @@ func testFileInfoStoreGetFilesBatchForIndexing(t *testing.T, rctx request.CTX, s
 	c1.DisplayName = "Channel1"
 	c1.Name = "zz" + model.NewId() + "b"
 	c1.Type = model.ChannelTypeOpen
-	c1, _ = ss.Channel().Save(rctx, c1, -1)
+	c1 = saveWriterChannel(t, rctx, ss, c1)
 
 	c2 := &model.Channel{}
 	c2.TeamId = model.NewId()
 	c2.DisplayName = "Channel2"
 	c2.Name = "zz" + model.NewId() + "b"
 	c2.Type = model.ChannelTypeOpen
-	c2, _ = ss.Channel().Save(rctx, c2, -1)
+	c2 = saveWriterChannel(t, rctx, ss, c2)
 
 	o1 := &model.Post{}
 	o1.ChannelId = c1.Id
-	o1.UserId = model.NewId()
+	o1.UserId = newWriterUserID(t, rctx, ss)
 	o1.Message = "zz" + model.NewId() + "AAAAAAAAAAA"
-	o1, err := ss.Post().Save(rctx, o1)
-	require.NoError(t, err)
-	f1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+	o1 = saveWriterPost(t, rctx, ss, o1)
+	f1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 		PostId:    o1.Id,
 		ChannelId: o1.ChannelId,
-		CreatorId: model.NewId(),
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file1.txt",
 	})
 	require.NoError(t, err)
-	defer func() {
-		ss.FileInfo().PermanentDelete(rctx, f1.Id)
-	}()
 	time.Sleep(2 * time.Millisecond)
 
 	o2 := &model.Post{}
 	o2.ChannelId = c2.Id
-	o2.UserId = model.NewId()
+	o2.UserId = newWriterUserID(t, rctx, ss)
 	o2.Message = "zz" + model.NewId() + "CCCCCCCCC"
-	o2, err = ss.Post().Save(rctx, o2)
-	require.NoError(t, err)
+	o2 = saveWriterPost(t, rctx, ss, o2)
 
-	f2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+	_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 		PostId:    o2.Id,
 		ChannelId: o2.ChannelId,
-		CreatorId: model.NewId(),
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file2.txt",
 	})
 	require.NoError(t, err)
-	defer func() {
-		ss.FileInfo().PermanentDelete(rctx, f2.Id)
-	}()
 	time.Sleep(2 * time.Millisecond)
 
 	o3 := &model.Post{}
 	o3.ChannelId = c1.Id
-	o3.UserId = model.NewId()
+	o3.UserId = newWriterUserID(t, rctx, ss)
 	o3.RootId = o1.Id
 	o3.Message = "zz" + model.NewId() + "QQQQQQQQQQ"
-	o3, err = ss.Post().Save(rctx, o3)
-	require.NoError(t, err)
+	o3 = saveWriterPost(t, rctx, ss, o3)
 
-	f3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+	_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 		PostId:    o3.Id,
 		ChannelId: o3.ChannelId,
-		CreatorId: model.NewId(),
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file3.txt",
 	})
 	require.NoError(t, err)
-	defer func() {
-		ss.FileInfo().PermanentDelete(rctx, f3.Id)
-	}()
 
 	// Soft-deleting one file info
 	_, err = ss.FileInfo().DeleteForPost(rctx, f1.PostId)
@@ -831,25 +799,31 @@ func testFileInfoStoreGetFilesBatchForIndexing(t *testing.T, rctx request.CTX, s
 func testFileInfoStoreCountAll(t *testing.T, rctx request.CTX, ss store.Store) {
 	_, err := ss.FileInfo().PermanentDeleteBatch(rctx, model.GetMillis(), 100000)
 	require.NoError(t, err)
-	f1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		ChannelId: model.NewId(),
-		CreatorId: model.NewId(),
+	f1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId: saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file1.txt",
 	})
 	require.NoError(t, err)
 
-	_, err = ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		ChannelId: model.NewId(),
-		CreatorId: model.NewId(),
+	_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId: saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file2.txt",
 	})
 	require.NoError(t, err)
-	_, err = ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		ChannelId: model.NewId(),
-		CreatorId: model.NewId(),
+	_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId: saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Path:      "file3.txt",
 	})
 	require.NoError(t, err)
@@ -877,24 +851,33 @@ func testFileInfoGetStorageUsage(t *testing.T, rctx request.CTX, ss store.Store)
 	require.NoError(t, err)
 	require.Equal(t, int64(0), usage)
 
-	f1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		CreatorId: model.NewId(),
+	f1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId: saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Size:      10,
 		Path:      "file1.txt",
 	})
 	require.NoError(t, err)
 
-	_, err = ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		CreatorId: model.NewId(),
+	_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId: saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Size:      10,
 		Path:      "file2.txt",
 	})
 	require.NoError(t, err)
-	_, err = ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		CreatorId: model.NewId(),
+	_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId: saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Size:      10,
 		Path:      "file3.txt",
 	})
@@ -933,45 +916,53 @@ func testGetUptoNSizeFileTime(t *testing.T, rctx request.CTX, ss store.Store, s 
 	diff := int64(10000)
 	now := utils.MillisFromTime(time.Now()) + 3600000 // 1 hour in the future
 
-	f1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		CreatorId: model.NewId(),
+	f1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId: saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Size:      10,
 		Path:      "file1.txt",
 		CreateAt:  now,
 	})
 	require.NoError(t, err)
-	defer ss.FileInfo().PermanentDelete(rctx, f1.Id)
 	now = now + diff
-	f2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		CreatorId: model.NewId(),
+	f2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId: saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Size:      10,
 		Path:      "file2.txt",
 		CreateAt:  now,
 	})
 	require.NoError(t, err)
-	defer ss.FileInfo().PermanentDelete(rctx, f2.Id)
 	now = now + diff
-	f3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		CreatorId: model.NewId(),
+	f3, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId: saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Size:      10,
 		Path:      "file3.txt",
 		CreateAt:  now,
 	})
 	require.NoError(t, err)
-	defer ss.FileInfo().PermanentDelete(rctx, f3.Id)
 	now = now + diff
-	tmp, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-		PostId:    model.NewId(),
-		CreatorId: model.NewId(),
+	_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+		PostId: saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id,
+		CreatorId: newWriterUserID(t, rctx, ss),
 		Size:      10,
 		Path:      "file4.txt",
 		CreateAt:  now,
 	})
 	require.NoError(t, err)
-	defer ss.FileInfo().PermanentDelete(rctx, tmp.Id)
 
 	createAt, err := ss.FileInfo().GetUptoNSizeFileTime(20)
 	require.NoError(t, err)
@@ -994,9 +985,12 @@ func testGetUptoNSizeFileTime(t *testing.T, rctx request.CTX, ss store.Store, s 
 }
 
 func testPermanentDeleteForPost(t *testing.T, rctx request.CTX, ss store.Store) {
-	postId := model.NewId()
+	postId := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
+	}).Id
 
-	_, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+	_, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 		PostId:    postId,
 		CreatorId: newWriterUserID(t, rctx, ss),
 		Size:      10,
@@ -1020,16 +1014,12 @@ func testPermanentDeleteForPost(t *testing.T, rctx request.CTX, ss store.Store) 
 
 func testGetByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("Should get single file info", func(t *testing.T) {
-		info, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-			CreatorId: model.NewId(),
+		info, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Path:      "file.txt",
 		})
 		require.NoError(t, err)
 		require.NotEqual(t, len(info.Id), 0)
-
-		defer func() {
-			ss.FileInfo().PermanentDelete(rctx, info.Id)
-		}()
 
 		fileInfos, err := ss.FileInfo().GetByIds([]string{info.Id}, false, true, false)
 		require.NoError(t, err)
@@ -1038,8 +1028,8 @@ func testGetByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 
 	t.Run("Should get multiple file info", func(t *testing.T) {
-		info1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-			CreatorId: model.NewId(),
+		info1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Path:      "file.txt",
 		})
 		require.NoError(t, err)
@@ -1048,17 +1038,12 @@ func testGetByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 		// waiting 1 second to add deterministic difference between the two file info's CreateAt time
 		time.Sleep(1 * time.Second)
 
-		info2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-			CreatorId: model.NewId(),
+		info2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Path:      "file.txt",
 		})
 		require.NoError(t, err)
 		require.NotEqual(t, len(info2.Id), 0)
-
-		defer func() {
-			ss.FileInfo().PermanentDelete(rctx, info1.Id)
-			ss.FileInfo().PermanentDelete(rctx, info2.Id)
-		}()
 
 		fileInfos, err := ss.FileInfo().GetByIds([]string{info1.Id, info2.Id}, false, true, false)
 		require.NoError(t, err)
@@ -1068,10 +1053,13 @@ func testGetByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 
 	t.Run("Should get deleted file infos when specified", func(t *testing.T) {
-		postId := model.NewId()
+		postId := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id
 
-		info1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-			CreatorId: model.NewId(),
+		info1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Path:      "file.txt",
 			PostId:    postId,
 		})
@@ -1081,18 +1069,13 @@ func testGetByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 		// waiting 1 second to add deterministic difference between the two file info's CreateAt time
 		time.Sleep(1 * time.Second)
 
-		info2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
-			CreatorId: model.NewId(),
+		info2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Path:      "file.txt",
 			PostId:    postId,
 		})
 		require.NoError(t, err)
 		require.NotEqual(t, len(info2.Id), 0)
-
-		defer func() {
-			ss.FileInfo().PermanentDelete(rctx, info1.Id)
-			ss.FileInfo().PermanentDelete(rctx, info2.Id)
-		}()
 
 		// we'll delete the two file infos
 		_, err = ss.FileInfo().DeleteForPost(rctx, postId)
@@ -1116,37 +1099,37 @@ func testGetByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 func testDeleteForPostByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("base case", func(t *testing.T) {
 		now := model.GetMillis()
-		postId := model.NewId()
+		postId := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id
 
-		fileInfo1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo1.Id)
 
-		fileInfo2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file2.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo2.Id)
 
-		fileInfo3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo3.Id)
 
 		err = ss.FileInfo().DeleteForPostByIds(rctx, postId, []string{fileInfo1.Id, fileInfo2.Id})
 		require.NoError(t, err)
@@ -1165,37 +1148,37 @@ func testDeleteForPostByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("with empty array", func(t *testing.T) {
 		now := model.GetMillis()
-		postId := model.NewId()
+		postId := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id
 
-		fileInfo1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo1.Id)
 
-		fileInfo2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file2.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo2.Id)
 
-		fileInfo3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo3.Id)
 
 		err = ss.FileInfo().DeleteForPostByIds(rctx, postId, []string{})
 		require.NoError(t, err)
@@ -1210,37 +1193,37 @@ func testDeleteForPostByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("duplicate fileInfo Ids specified", func(t *testing.T) {
 		now := model.GetMillis()
-		postId := model.NewId()
+		postId := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id
 
-		fileInfo1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo1.Id)
 
-		fileInfo2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file2.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo2.Id)
 
-		fileInfo3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo3.Id)
 
 		err = ss.FileInfo().DeleteForPostByIds(rctx, postId, []string{fileInfo1.Id, fileInfo2.Id, fileInfo2.Id})
 		require.NoError(t, err)
@@ -1259,37 +1242,37 @@ func testDeleteForPostByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("non existent fileInfo IDs specified", func(t *testing.T) {
 		now := model.GetMillis()
-		postId := model.NewId()
+		postId := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id
 
-		fileInfo1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo1.Id)
 
-		fileInfo2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file2.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo2.Id)
 
-		fileInfo3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo3.Id)
 
 		err = ss.FileInfo().DeleteForPostByIds(rctx, postId, []string{model.NewId(), model.NewId()})
 		require.NoError(t, err)
@@ -1309,37 +1292,37 @@ func testDeleteForPostByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("delete already deleted fileInfos", func(t *testing.T) {
 		now := model.GetMillis()
-		postId := model.NewId()
+		postId := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id
 
-		fileInfo1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo1.Id)
 
-		fileInfo2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file2.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo2.Id)
 
-		fileInfo3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo3.Id)
 
 		err = ss.FileInfo().DeleteForPostByIds(rctx, postId, []string{fileInfo1.Id, fileInfo2.Id})
 		require.NoError(t, err)
@@ -1374,37 +1357,37 @@ func testDeleteForPostByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 func testRestoreUndeleteForPostByIds(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("base case", func(t *testing.T) {
 		now := model.GetMillis()
-		postId := model.NewId()
+		postId := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id
 
-		fileInfo1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo1.Id)
 
-		fileInfo2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file2.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo2.Id)
 
-		fileInfo3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo3.Id)
 
 		err = ss.FileInfo().DeleteForPostByIds(rctx, postId, []string{fileInfo1.Id, fileInfo2.Id})
 		require.NoError(t, err)
@@ -1434,27 +1417,28 @@ func testRestoreUndeleteForPostByIds(t *testing.T, rctx request.CTX, ss store.St
 
 	t.Run("with empty array it should not impact any post files", func(t *testing.T) {
 		now := model.GetMillis()
-		postId := model.NewId()
+		postId := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id
 
-		fileInfo1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo1.Id)
 
-		fileInfo2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file2.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo2.Id)
 
 		err = ss.FileInfo().RestoreForPostByIds(rctx, postId, []string{})
 		require.NoError(t, err)
@@ -1469,37 +1453,37 @@ func testRestoreUndeleteForPostByIds(t *testing.T, rctx request.CTX, ss store.St
 
 	t.Run("duplicate fileInfo Ids specified", func(t *testing.T) {
 		now := model.GetMillis()
-		postId := model.NewId()
+		postId := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id
 
-		fileInfo1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo1.Id)
 
-		fileInfo2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file2.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo2.Id)
 
-		fileInfo3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo3, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo3.Id)
 
 		// delete file infos
 		err = ss.FileInfo().DeleteForPostByIds(rctx, postId, []string{fileInfo1.Id, fileInfo2.Id, fileInfo3.Id})
@@ -1537,37 +1521,37 @@ func testRestoreUndeleteForPostByIds(t *testing.T, rctx request.CTX, ss store.St
 
 	t.Run("undelete already undeleted fileInfos", func(t *testing.T) {
 		now := model.GetMillis()
-		postId := model.NewId()
+		postId := saveWriterPost(t, rctx, ss, &model.Post{
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
+		}).Id
 
-		fileInfo1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo1.Id)
 
-		fileInfo2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file2.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo2.Id)
 
-		fileInfo3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		_, err = saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    postId,
-			CreatorId: model.NewId(),
+			CreatorId: newWriterUserID(t, rctx, ss),
 			Size:      10,
 			Path:      "file1.txt",
 			CreateAt:  now,
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo3.Id)
 
 		err = ss.FileInfo().RestoreForPostByIds(rctx, postId, []string{fileInfo1.Id, fileInfo2.Id})
 		require.NoError(t, err)
@@ -1585,7 +1569,7 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("should exclude FileInfo records with PostIds in TemporaryPosts", func(t *testing.T) {
 		// Create team, channel, and user
 		teamID := model.NewId()
-		userID := model.NewId()
+		userID := newWriterUserID(t, rctx, ss)
 
 		channel := &model.Channel{
 			TeamId:      teamID,
@@ -1593,11 +1577,10 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 			Name:        "test-channel-" + model.NewId(),
 			Type:        model.ChannelTypeOpen,
 		}
-		channel, err := ss.Channel().Save(rctx, channel, -1)
-		require.NoError(t, err)
+		channel = saveWriterChannel(t, rctx, ss, channel)
 
 		// Create channel member
-		_, err = ss.Channel().SaveMember(rctx, &model.ChannelMember{
+		_, err := ss.Channel().SaveMember(rctx, &model.ChannelMember{
 			ChannelId:   channel.Id,
 			UserId:      userID,
 			NotifyProps: model.GetDefaultChannelNotifyProps(),
@@ -1610,27 +1593,24 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 			UserId:    userID,
 			Message:   "post 1",
 		}
-		post1, err = ss.Post().Save(rctx, post1)
-		require.NoError(t, err)
+		post1 = saveWriterPost(t, rctx, ss, post1)
 
 		post2 := &model.Post{
 			ChannelId: channel.Id,
 			UserId:    userID,
 			Message:   "post 2",
 		}
-		post2, err = ss.Post().Save(rctx, post2)
-		require.NoError(t, err)
+		post2 = saveWriterPost(t, rctx, ss, post2)
 
 		post3 := &model.Post{
 			ChannelId: channel.Id,
 			UserId:    userID,
 			Message:   "post 3",
 		}
-		post3, err = ss.Post().Save(rctx, post3)
-		require.NoError(t, err)
+		post3 = saveWriterPost(t, rctx, ss, post3)
 
 		// Create FileInfo records attached to posts
-		fileInfo1, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo1, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    post1.Id,
 			ChannelId: channel.Id,
 			CreatorId: userID,
@@ -1638,9 +1618,8 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 			Name:      "file1.txt",
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo1.Id)
 
-		fileInfo2, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo2, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    post2.Id,
 			ChannelId: channel.Id,
 			CreatorId: userID,
@@ -1648,9 +1627,8 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 			Name:      "file2.txt",
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo2.Id)
 
-		fileInfo3, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo3, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    post3.Id,
 			ChannelId: channel.Id,
 			CreatorId: userID,
@@ -1658,7 +1636,6 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 			Name:      "file3.txt",
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo3.Id)
 
 		// Create TemporaryPost for post2 (fileInfo2 should be excluded)
 		tmpPost := &model.TemporaryPost{
@@ -1701,7 +1678,7 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("should include FileInfo records when TemporaryPost is deleted", func(t *testing.T) {
 		// Create team, channel, and user
 		teamID := model.NewId()
-		userID := model.NewId()
+		userID := newWriterUserID(t, rctx, ss)
 
 		channel := &model.Channel{
 			TeamId:      teamID,
@@ -1709,11 +1686,10 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 			Name:        "test-channel-" + model.NewId(),
 			Type:        model.ChannelTypeOpen,
 		}
-		channel, err := ss.Channel().Save(rctx, channel, -1)
-		require.NoError(t, err)
+		channel = saveWriterChannel(t, rctx, ss, channel)
 
 		// Create channel member
-		_, err = ss.Channel().SaveMember(rctx, &model.ChannelMember{
+		_, err := ss.Channel().SaveMember(rctx, &model.ChannelMember{
 			ChannelId:   channel.Id,
 			UserId:      userID,
 			NotifyProps: model.GetDefaultChannelNotifyProps(),
@@ -1726,11 +1702,10 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 			UserId:    userID,
 			Message:   "post",
 		}
-		post, err = ss.Post().Save(rctx, post)
-		require.NoError(t, err)
+		post = saveWriterPost(t, rctx, ss, post)
 
 		// Create FileInfo attached to post
-		fileInfo, err := ss.FileInfo().Save(rctx, &model.FileInfo{
+		fileInfo, err := saveFileInfoFixture(t, rctx, ss, &model.FileInfo{
 			PostId:    post.Id,
 			ChannelId: channel.Id,
 			CreatorId: userID,
@@ -1738,7 +1713,6 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 			Name:      "file.txt",
 		})
 		require.NoError(t, err)
-		defer ss.FileInfo().PermanentDelete(rctx, fileInfo.Id)
 
 		// Create TemporaryPost for the post
 		tmpPost := &model.TemporaryPost{
@@ -1786,4 +1760,13 @@ func testFileInfoSearch(t *testing.T, rctx request.CTX, ss store.Store) {
 		}
 		assert.True(t, foundFileIds[fileInfo.Id], "fileInfo should be included after TemporaryPost is deleted")
 	})
+}
+
+func saveFileInfoFixture(t *testing.T, rctx request.CTX, ss store.Store, info *model.FileInfo) (*model.FileInfo, error) {
+	t.Helper()
+	saved, err := ss.FileInfo().Save(rctx, info)
+	if err == nil {
+		t.Cleanup(func() { require.NoError(t, ss.FileInfo().PermanentDelete(rctx, saved.Id)) })
+	}
+	return saved, err
 }

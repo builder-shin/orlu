@@ -17,20 +17,26 @@ func TestReadReceiptStore(t *testing.T, rctx request.CTX, ss store.Store, s SqlS
 
 func testGetReadCountForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 	rrStore := ss.ReadReceipt()
+	channel := newWriterChannel(t, rctx, ss)
+	user1 := newWriterUserID(t, rctx, ss)
+	user2 := newWriterUserID(t, rctx, ss)
+	user3 := newWriterUserID(t, rctx, ss)
+	post1 := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channel.Id, UserId: user1})
+	post2 := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channel.Id, UserId: user1})
 
 	receipt1 := &model.ReadReceipt{
-		PostID:   "post1",
-		UserID:   "user1",
+		PostID:   post1.Id,
+		UserID:   user1,
 		ExpireAt: 0,
 	}
 	receipt2 := &model.ReadReceipt{
-		PostID:   "post1",
-		UserID:   "user2",
+		PostID:   post1.Id,
+		UserID:   user2,
 		ExpireAt: 0,
 	}
 	receipt3 := &model.ReadReceipt{
-		PostID:   "post2",
-		UserID:   "user3",
+		PostID:   post2.Id,
+		UserID:   user3,
 		ExpireAt: 0,
 	}
 
@@ -47,7 +53,7 @@ func testGetReadCountForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 		t.Fatalf("failed to save read receipt 3: %v", err)
 	}
 
-	count, err := rrStore.GetReadCountForPost(rctx, "post1")
+	count, err := rrStore.GetReadCountForPost(rctx, post1.Id)
 	if err != nil {
 		t.Fatalf("failed to get read count for post1: %v", err)
 	}
@@ -55,7 +61,7 @@ func testGetReadCountForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 		t.Fatalf("expected read count for post1 to be 2, got %d", count)
 	}
 
-	count, err = rrStore.GetReadCountForPost(rctx, "post2")
+	count, err = rrStore.GetReadCountForPost(rctx, post2.Id)
 	if err != nil {
 		t.Fatalf("failed to get read count for post2: %v", err)
 	}
@@ -63,7 +69,7 @@ func testGetReadCountForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 		t.Fatalf("expected read count for post2 to be 1, got %d", count)
 	}
 
-	count, err = rrStore.GetReadCountForPost(rctx, "post3")
+	count, err = rrStore.GetReadCountForPost(rctx, model.NewId())
 	if err != nil {
 		t.Fatalf("failed to get read count for post3: %v", err)
 	}

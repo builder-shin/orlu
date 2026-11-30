@@ -7856,3 +7856,36 @@ func newWriterUserID(t *testing.T, rctx request.CTX, ss store.Store) string {
 	t.Cleanup(func() { require.NoError(t, ss.User().PermanentDelete(rctx, user.Id)) })
 	return user.Id
 }
+
+func newWriterChannel(t *testing.T, rctx request.CTX, ss store.Store) *model.Channel {
+	t.Helper()
+	name := model.NewId()
+	return saveWriterChannel(t, rctx, ss, &model.Channel{
+		Name: name, DisplayName: name, Type: model.ChannelTypeOpen,
+	})
+}
+
+func saveWriterChannel(t *testing.T, rctx request.CTX, ss store.Store, channel *model.Channel) *model.Channel {
+	t.Helper()
+	saved, err := ss.Channel().Save(rctx, channel, -1)
+	require.NoError(t, err)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, saved.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, saved.Id))
+	})
+	return saved
+}
+
+func saveWriterPost(t *testing.T, rctx request.CTX, ss store.Store, post *model.Post) *model.Post {
+	t.Helper()
+	saved, err := ss.Post().Save(rctx, post)
+	require.NoError(t, err)
+	hasPriority := saved.GetPriority() != nil
+	t.Cleanup(func() {
+		if hasPriority {
+			require.NoError(t, ss.PostPriority().Delete(saved.Id))
+		}
+		require.NoError(t, ss.Post().PermanentDelete(rctx, saved.Id))
+	})
+	return saved
+}

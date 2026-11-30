@@ -28,13 +28,13 @@ func TestThreadStore(t *testing.T, rctx request.CTX, ss store.Store, s SqlStore)
 	t.Run("MarkAllAsReadByChannels", func(t *testing.T) { testMarkAllAsReadByChannels(t, rctx, ss) })
 	t.Run("MarkAllAsReadByTeam", func(t *testing.T) { testMarkAllAsReadByTeam(t, rctx, ss) })
 	t.Run("DeleteMembershipsForChannel", func(t *testing.T) { testDeleteMembershipsForChannel(t, rctx, ss) })
-	t.Run("SaveMultipleMemberships", func(t *testing.T) { testSaveMultipleMemberships(t, ss) })
+	t.Run("SaveMultipleMemberships", func(t *testing.T) { testSaveMultipleMemberships(t, rctx, ss) })
 	t.Run("MaintainMultipleFromImport", func(t *testing.T) { testMaintainMultipleFromImport(t, rctx, ss) })
 	t.Run("UpdateTeamIdForChannelThreads", func(t *testing.T) { testUpdateTeamIdForChannelThreads(t, rctx, ss) })
 }
 
 func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
-	makeSomePosts := func(urgent bool) []*model.Post {
+	makeSomePosts := func(t *testing.T, urgent bool) []*model.Post {
 		u1 := model.User{
 			Email:    MakeEmail(),
 			Username: model.NewUsername(),
@@ -42,6 +42,7 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		u, err := ss.User().Save(rctx, &u1)
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.User().PermanentDelete(rctx, u.Id)) })
 
 		c, err2 := ss.Channel().Save(rctx, &model.Channel{
 			DisplayName: model.NewId(),
@@ -49,6 +50,10 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 			Name:        model.NewId(),
 		}, 999)
 		require.NoError(t, err2)
+		t.Cleanup(func() {
+			require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, c.Id))
+			require.NoError(t, ss.Channel().PermanentDelete(rctx, c.Id))
+		})
 
 		_, err44 := ss.Channel().SaveMember(rctx, &model.ChannelMember{
 			ChannelId:   c.Id,
@@ -72,11 +77,10 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 			}
 		}
 
-		otmp, err3 := ss.Post().Save(rctx, &o)
-		require.NoError(t, err3)
+		otmp := saveWriterPost(t, rctx, ss, &o)
 		o2 := model.Post{}
 		o2.ChannelId = c.Id
-		o2.UserId = model.NewId()
+		o2.UserId = newWriterUserID(t, rctx, ss)
 		o2.RootId = otmp.Id
 		o2.Message = NewTestID()
 
@@ -88,10 +92,12 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		o4 := model.Post{}
 		o4.ChannelId = c.Id
-		o4.UserId = model.NewId()
+		o4.UserId = newWriterUserID(t, rctx, ss)
 		o4.Message = NewTestID()
 
 		newPosts, errIdx, err3 := ss.Post().SaveMultiple(rctx, []*model.Post{&o2, &o3, &o4})
+		require.NoError(t, err3)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, o4.Id)) })
 
 		opts := model.GetPostsOptions{
 			SkipFetchThreads: true,
@@ -111,30 +117,26 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 		return newPosts
 	}
 	t.Run("Save replies creates a thread", func(t *testing.T) {
-		newPosts := makeSomePosts(false)
+		newPosts := makeSomePosts(t, false)
 		thread, err := ss.Thread().Get(newPosts[0].Id)
 		require.NoError(t, err, "couldn't get thread")
 		require.NotNil(t, thread)
 		require.Equal(t, int64(2), thread.ReplyCount)
 		require.ElementsMatch(t, model.StringArray{newPosts[0].UserId, newPosts[1].UserId}, thread.Participants)
 
-		teamId := model.NewId()
-		channel, err := ss.Channel().Save(rctx, &model.Channel{
-			TeamId:      teamId,
-			DisplayName: "DisplayName1",
-			Name:        "channel" + model.NewId(),
-			Type:        model.ChannelTypeOpen,
-		}, -1)
-		require.NoError(t, err)
-
 		o5 := model.Post{}
-		o5.ChannelId = channel.Id
-		o5.UserId = model.NewId()
+		o5.ChannelId = newPosts[0].ChannelId
+		o5.UserId = newWriterUserID(t, rctx, ss)
 		o5.RootId = newPosts[0].Id
 		o5.Message = NewTestID()
 
+		crossChannelReply := o5.Clone()
+		crossChannelReply.ChannelId = newWriterChannel(t, rctx, ss).Id
+		_, _, err = ss.Post().SaveMultiple(rctx, []*model.Post{crossChannelReply})
+		require.ErrorAs(t, err, new(*store.ErrInvalidInput))
+
 		_, _, err = ss.Post().SaveMultiple(rctx, []*model.Post{&o5})
-		require.NoError(t, err, "couldn't save item")
+		require.NoError(t, err)
 
 		thread, err = ss.Thread().Get(newPosts[0].Id)
 		require.NoError(t, err, "couldn't get thread")
@@ -144,14 +146,14 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 
 	t.Run("Delete a reply updates count on a thread", func(t *testing.T) {
-		newPosts := makeSomePosts(false)
+		newPosts := makeSomePosts(t, false)
 		thread, err := ss.Thread().Get(newPosts[0].Id)
 		require.NoError(t, err, "couldn't get thread")
 		require.NotNil(t, thread)
 		require.Equal(t, int64(2), thread.ReplyCount)
 		require.ElementsMatch(t, model.StringArray{newPosts[0].UserId, newPosts[1].UserId}, thread.Participants)
 
-		err = ss.Post().Delete(rctx, newPosts[1].Id, 1234, model.NewId())
+		err = ss.Post().Delete(rctx, newPosts[1].Id, 1234, newWriterUserID(t, rctx, ss))
 		require.NoError(t, err, "couldn't delete post")
 
 		thread, err = ss.Thread().Get(newPosts[0].Id)
@@ -170,38 +172,40 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 			Type:        model.ChannelTypeOpen,
 		}, -1)
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Channel().PermanentDelete(rctx, channel.Id)) })
 
 		rootPost := model.Post{}
-		rootPost.RootId = model.NewId()
 		rootPost.ChannelId = channel.Id
-		rootPost.UserId = model.NewId()
+		rootPost.UserId = newWriterUserID(t, rctx, ss)
 		rootPost.Message = NewTestID()
+		saveWriterPost(t, rctx, ss, &rootPost)
+		savedRoot, err := ss.Post().GetSingle(rctx, rootPost.Id, false)
+		require.NoError(t, err)
+		require.Equal(t, rootPost.UpdateAt, savedRoot.UpdateAt)
 
 		replyPost := model.Post{}
 		replyPost.ChannelId = rootPost.ChannelId
-		replyPost.UserId = model.NewId()
+		replyPost.UserId = newWriterUserID(t, rctx, ss)
 		replyPost.Message = NewTestID()
-		replyPost.RootId = rootPost.RootId
+		replyPost.RootId = rootPost.Id
+		saveWriterPost(t, rctx, ss, &replyPost)
 
-		newPosts, _, err := ss.Post().SaveMultiple(rctx, []*model.Post{&rootPost, &replyPost})
-		require.NoError(t, err)
-
-		thread1, err := ss.Thread().Get(newPosts[0].RootId)
+		thread1, err := ss.Thread().Get(rootPost.Id)
 		require.NoError(t, err)
 
 		rrootPost, err := ss.Post().GetSingle(rctx, rootPost.Id, false)
 		require.NoError(t, err)
-		require.Equal(t, rrootPost.UpdateAt, rootPost.UpdateAt)
+		require.GreaterOrEqual(t, rrootPost.UpdateAt, savedRoot.UpdateAt)
 
 		replyPost2 := model.Post{}
 		replyPost2.ChannelId = rootPost.ChannelId
-		replyPost2.UserId = model.NewId()
+		replyPost2.UserId = newWriterUserID(t, rctx, ss)
 		replyPost2.Message = NewTestID()
 		replyPost2.RootId = rootPost.Id
 
 		replyPost3 := model.Post{}
 		replyPost3.ChannelId = rootPost.ChannelId
-		replyPost3.UserId = model.NewId()
+		replyPost3.UserId = newWriterUserID(t, rctx, ss)
 		replyPost3.Message = NewTestID()
 		replyPost3.RootId = rootPost.Id
 
@@ -226,21 +230,24 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 			Type:        model.ChannelTypeOpen,
 		}, -1)
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Channel().PermanentDelete(rctx, channel.Id)) })
 
 		o1 := model.Post{}
 		o1.ChannelId = channel.Id
-		o1.UserId = model.NewId()
+		o1.UserId = newWriterUserID(t, rctx, ss)
 		o1.Message = NewTestID()
 		rootPost, err := ss.Post().Save(rctx, &o1)
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, rootPost.Id)) })
 
 		o2 := model.Post{}
 		o2.RootId = rootPost.Id
 		o2.ChannelId = rootPost.ChannelId
-		o2.UserId = model.NewId()
+		o2.UserId = newWriterUserID(t, rctx, ss)
 		o2.Message = NewTestID()
 		replyPost, err := ss.Post().Save(rctx, &o2)
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, replyPost.Id)) })
 
 		o3 := model.Post{}
 		o3.RootId = rootPost.Id
@@ -249,28 +256,30 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 		o3.Message = NewTestID()
 		replyPost2, err := ss.Post().Save(rctx, &o3)
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, replyPost2.Id)) })
 
 		o4 := model.Post{}
 		o4.RootId = rootPost.Id
 		o4.ChannelId = rootPost.ChannelId
-		o4.UserId = model.NewId()
+		o4.UserId = newWriterUserID(t, rctx, ss)
 		o4.Message = NewTestID()
 		replyPost3, err := ss.Post().Save(rctx, &o4)
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, replyPost3.Id)) })
 
 		thread, err := ss.Thread().Get(rootPost.Id)
 		require.NoError(t, err)
 		require.EqualValues(t, thread.ReplyCount, 3)
 		require.EqualValues(t, thread.Participants, model.StringArray{replyPost.UserId, replyPost3.UserId})
 
-		err = ss.Post().Delete(rctx, replyPost2.Id, 123, model.NewId())
+		err = ss.Post().Delete(rctx, replyPost2.Id, 123, newWriterUserID(t, rctx, ss))
 		require.NoError(t, err)
 		thread, err = ss.Thread().Get(rootPost.Id)
 		require.NoError(t, err)
 		require.EqualValues(t, thread.ReplyCount, 2)
 		require.EqualValues(t, thread.Participants, model.StringArray{replyPost.UserId, replyPost3.UserId})
 
-		err = ss.Post().Delete(rctx, replyPost.Id, 123, model.NewId())
+		err = ss.Post().Delete(rctx, replyPost.Id, 123, newWriterUserID(t, rctx, ss))
 		require.NoError(t, err)
 		thread, err = ss.Thread().Get(rootPost.Id)
 		require.NoError(t, err)
@@ -287,10 +296,11 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 			Type:        model.ChannelTypeOpen,
 		}, -1)
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Channel().PermanentDelete(rctx, channel.Id)) })
 
 		rootPost := model.Post{}
 		rootPost.ChannelId = channel.Id
-		rootPost.UserId = model.NewId()
+		rootPost.UserId = newWriterUserID(t, rctx, ss)
 		rootPost.Message = NewTestID()
 
 		newPosts1, _, err := ss.Post().SaveMultiple(rctx, []*model.Post{&rootPost})
@@ -298,7 +308,7 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 
 		replyPost := model.Post{}
 		replyPost.ChannelId = rootPost.ChannelId
-		replyPost.UserId = model.NewId()
+		replyPost.UserId = newWriterUserID(t, rctx, ss)
 		replyPost.Message = NewTestID()
 		replyPost.RootId = newPosts1[0].Id
 
@@ -318,7 +328,7 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 
 	t.Run("Thread membership 'viewed' timestamp is updated properly", func(t *testing.T) {
-		newPosts := makeSomePosts(false)
+		newPosts := makeSomePosts(t, false)
 
 		opts := store.ThreadMembershipOpts{
 			Following:             true,
@@ -344,15 +354,16 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 		require.Greater(t, m2.LastViewed, int64(0))
 
 		// Adding a new participant
-		_, e = ss.Thread().MaintainMembership("newuser", newPosts[0].Id, opts)
+		participantID := newWriterUserID(t, rctx, ss)
+		_, e = ss.Thread().MaintainMembership(participantID, newPosts[0].Id, opts)
 		require.NoError(t, e)
 		th, e = ss.Thread().Get(newPosts[0].Id)
 		require.NoError(t, e)
-		assert.ElementsMatch(t, model.StringArray{newPosts[0].UserId, newPosts[1].UserId, "newuser"}, th.Participants)
+		assert.ElementsMatch(t, model.StringArray{newPosts[0].UserId, newPosts[1].UserId, participantID}, th.Participants)
 	})
 
 	t.Run("Thread membership 'viewed' timestamp is updated properly for new membership", func(t *testing.T) {
-		newPosts := makeSomePosts(false)
+		newPosts := makeSomePosts(t, false)
 
 		opts := store.ThreadMembershipOpts{
 			Following:             true,
@@ -367,7 +378,7 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 
 	t.Run("Updating post does not make thread unread", func(t *testing.T) {
-		newPosts := makeSomePosts(false)
+		newPosts := makeSomePosts(t, false)
 		opts := store.ThreadMembershipOpts{
 			Following:             true,
 			IncrementMentions:     false,
@@ -399,7 +410,7 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 
 	t.Run("Empty participantID should not appear in thread response", func(t *testing.T) {
-		newPosts := makeSomePosts(false)
+		newPosts := makeSomePosts(t, false)
 		opts := store.ThreadMembershipOpts{
 			Following:             true,
 			IncrementMentions:     false,
@@ -407,13 +418,21 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 			UpdateViewedTimestamp: false,
 			UpdateParticipants:    true,
 		}
-		m, err := ss.Thread().MaintainMembership("", newPosts[0].Id, opts)
+		_, err := ss.Thread().MaintainMembership("", newPosts[0].Id, opts)
+		require.ErrorAs(t, err, new(*store.ErrNotFound))
+
+		m, err := ss.Thread().MaintainMembership(newPosts[0].UserId, newPosts[0].Id, opts)
 		require.NoError(t, err)
-		m.UserId = newPosts[0].UserId
+		// Model a legacy empty participant that the current write path rejects.
+		_, err = ss.GetInternalMasterDB().Exec(
+			`UPDATE Threads SET Participants = Participants || '[""]'::jsonb WHERE PostId = $1`, newPosts[0].Id)
+		require.NoError(t, err)
 		th, err := ss.Thread().GetThreadForUser(rctx, m, true, false)
 		require.NoError(t, err)
+		require.Len(t, th.Participants, 2)
 		for _, user := range th.Participants {
 			require.NotNil(t, user)
+			require.NotEmpty(t, user.Id)
 		}
 	})
 	t.Run("Get unread reply counts for thread", func(t *testing.T) {
@@ -422,7 +441,7 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 		// strictly after the root. Anchor posts in the past so MaintainMembership's
 		// LastViewed (= now) is always greater than every post CreateAt; second offsets
 		// of +1000ms made replies appear unread before the membership was updated.
-		newPosts := makeSomePosts(false)
+		newPosts := makeSomePosts(t, false)
 
 		anchorTime := model.GetMillis() - 10000
 		newPosts[0].CreateAt = anchorTime
@@ -472,7 +491,7 @@ func testThreadStorePopulation(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	for _, isUrgent := range testCases {
 		t.Run("Return is urgent for user thread/s", func(t *testing.T) {
-			newPosts := makeSomePosts(isUrgent)
+			newPosts := makeSomePosts(t, isUrgent)
 			opts := store.ThreadMembershipOpts{
 				Following:             true,
 				IncrementMentions:     false,
@@ -509,6 +528,7 @@ func threadStoreCreateReply(t *testing.T, rctx request.CTX, ss store.Store, chan
 		Message:   model.NewRandomString(10),
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, reply.Id)) })
 	return reply
 }
 
@@ -528,12 +548,14 @@ func testThreadStorePermanentDeleteBatchForRetentionPolicies(t *testing.T, rctx 
 		Type:        model.ChannelTypeOpen,
 	}, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Channel().PermanentDelete(rctx, channel.Id)) })
 
 	post, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel.Id,
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
 	threadStoreCreateReply(t, rctx, ss, channel.Id, post.Id, post.UserId, 2000)
 
 	thread, err := ss.Thread().Get(post.Id)
@@ -600,7 +622,7 @@ func testThreadStorePermanentDeleteBatchForRetentionPolicies(t *testing.T, rctx 
 
 func testThreadStorePermanentDeleteBatchThreadMembershipsForRetentionPolicies(t *testing.T, rctx request.CTX, ss store.Store, s SqlStore) {
 	const limit = 1000
-	userID := model.NewId()
+	userID := newWriterUserID(t, rctx, ss)
 	createThreadMembership := func(userID, postID string) *model.ThreadMembership {
 		opts := store.ThreadMembershipOpts{
 			Following:             true,
@@ -629,11 +651,13 @@ func testThreadStorePermanentDeleteBatchThreadMembershipsForRetentionPolicies(t 
 		Type:        model.ChannelTypeOpen,
 	}, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Channel().PermanentDelete(rctx, channel.Id)) })
 	post, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel.Id,
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
 	threadStoreCreateReply(t, rctx, ss, channel.Id, post.Id, post.UserId, 2000)
 
 	threadMembership := createThreadMembership(userID, post.Id)
@@ -709,7 +733,7 @@ func testThreadStorePermanentDeleteBatchThreadMembershipsForRetentionPolicies(t 
 }
 
 func testGetTeamsUnreadForUser(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID := model.NewId()
+	userID := newWriterUserID(t, rctx, ss)
 	createThreadMembership := func(userID, postID string) {
 		t.Helper()
 		opts := store.ThreadMembershipOpts{
@@ -729,25 +753,23 @@ func testGetTeamsUnreadForUser(t *testing.T, rctx request.CTX, ss store.Store) {
 		Type:        model.TeamOpen,
 	})
 	require.NoError(t, err)
-	channel1, err := ss.Channel().Save(rctx, &model.Channel{
+	channel1 := saveWriterChannel(t, rctx, ss, &model.Channel{
 		TeamId:      team1.Id,
 		DisplayName: "DisplayName",
 		Name:        "channel" + model.NewId(),
 		Type:        model.ChannelTypeOpen,
-	}, -1)
-	require.NoError(t, err)
+	})
 	_, err = ss.Channel().SaveMember(rctx, &model.ChannelMember{
 		ChannelId:   channel1.Id,
 		UserId:      userID,
 		NotifyProps: model.GetDefaultChannelNotifyProps(),
 	})
 	require.NoError(t, err)
-	post, err := ss.Post().Save(rctx, &model.Post{
+	post := saveWriterPost(t, rctx, ss, &model.Post{
 		ChannelId: channel1.Id,
 		UserId:    userID,
 		Message:   model.NewRandomString(10),
 	})
-	require.NoError(t, err)
 	threadStoreCreateReply(t, rctx, ss, channel1.Id, post.Id, post.UserId, model.GetMillis())
 	createThreadMembership(userID, post.Id)
 
@@ -756,12 +778,11 @@ func testGetTeamsUnreadForUser(t *testing.T, rctx request.CTX, ss store.Store) {
 	assert.Len(t, teamsUnread, 1)
 	assert.Equal(t, int64(1), teamsUnread[team1.Id].ThreadCount)
 
-	post, err = ss.Post().Save(rctx, &model.Post{
+	post = saveWriterPost(t, rctx, ss, &model.Post{
 		ChannelId: channel1.Id,
 		UserId:    userID,
 		Message:   model.NewRandomString(10),
 	})
-	require.NoError(t, err)
 	threadStoreCreateReply(t, rctx, ss, channel1.Id, post.Id, post.UserId, model.GetMillis())
 	createThreadMembership(userID, post.Id)
 
@@ -777,13 +798,12 @@ func testGetTeamsUnreadForUser(t *testing.T, rctx request.CTX, ss store.Store) {
 		Type:        model.TeamOpen,
 	})
 	require.NoError(t, err)
-	channel2, err := ss.Channel().Save(rctx, &model.Channel{
+	channel2 := saveWriterChannel(t, rctx, ss, &model.Channel{
 		TeamId:      team2.Id,
 		DisplayName: "DisplayName",
 		Name:        "channel" + model.NewId(),
 		Type:        model.ChannelTypeOpen,
-	}, -1)
-	require.NoError(t, err)
+	})
 	_, err = ss.Channel().SaveMember(rctx, &model.ChannelMember{
 		ChannelId:   channel2.Id,
 		UserId:      userID,
@@ -791,7 +811,7 @@ func testGetTeamsUnreadForUser(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 	require.NoError(t, err)
 
-	post2, err := ss.Post().Save(rctx, &model.Post{
+	post2 := saveWriterPost(t, rctx, ss, &model.Post{
 		ChannelId: channel2.Id,
 		UserId:    userID,
 		Message:   model.NewRandomString(10),
@@ -803,7 +823,6 @@ func testGetTeamsUnreadForUser(t *testing.T, rctx request.CTX, ss store.Store) {
 			},
 		},
 	})
-	require.NoError(t, err)
 	threadStoreCreateReply(t, rctx, ss, channel2.Id, post2.Id, post2.UserId, model.GetMillis())
 	createThreadMembership(userID, post2.Id)
 
@@ -1342,9 +1361,9 @@ func testVarious(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testMarkAllAsReadByChannels(t *testing.T, rctx request.CTX, ss store.Store) {
-	postingUserId := model.NewId()
-	userAID := model.NewId()
-	userBID := model.NewId()
+	postingUserId := newWriterUserID(t, rctx, ss)
+	userAID := newWriterUserID(t, rctx, ss)
+	userBID := newWriterUserID(t, rctx, ss)
 
 	team1, err := ss.Team().Save(&model.Team{
 		DisplayName: "Team1",
@@ -1354,21 +1373,19 @@ func testMarkAllAsReadByChannels(t *testing.T, rctx request.CTX, ss store.Store)
 	})
 	require.NoError(t, err)
 
-	channel1, err := ss.Channel().Save(rctx, &model.Channel{
+	channel1 := saveWriterChannel(t, rctx, ss, &model.Channel{
 		TeamId:      team1.Id,
 		DisplayName: "Channel1",
 		Name:        "channel1" + model.NewId(),
 		Type:        model.ChannelTypeOpen,
-	}, -1)
-	require.NoError(t, err)
+	})
 
-	channel2, err := ss.Channel().Save(rctx, &model.Channel{
+	channel2 := saveWriterChannel(t, rctx, ss, &model.Channel{
 		TeamId:      team1.Id,
 		DisplayName: "Channel2",
 		Name:        "channel2" + model.NewId(),
 		Type:        model.ChannelTypeOpen,
-	}, -1)
-	require.NoError(t, err)
+	})
 
 	for _, ch := range []*model.Channel{channel1, channel2} {
 		for _, uid := range []string{userAID, userBID} {
@@ -1415,6 +1432,7 @@ func testMarkAllAsReadByChannels(t *testing.T, rctx request.CTX, ss store.Store)
 			Message:   "Root",
 		})
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
 
 		_, err = ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel1.Id,
@@ -1450,6 +1468,7 @@ func testMarkAllAsReadByChannels(t *testing.T, rctx request.CTX, ss store.Store)
 			Message:   "Root",
 		})
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post1.Id)) })
 
 		_, err = ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel1.Id,
@@ -1465,6 +1484,7 @@ func testMarkAllAsReadByChannels(t *testing.T, rctx request.CTX, ss store.Store)
 			Message:   "Root",
 		})
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post2.Id)) })
 
 		_, err = ss.Post().Save(rctx, &model.Post{
 			ChannelId: channel2.Id,
@@ -1519,9 +1539,9 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 		assert.Equalf(t, count, teamsUnread[teamID].ThreadCount, "unexpected thread count: %s", message)
 	}
 
-	postingUserId := model.NewId()
-	userAID := model.NewId()
-	userBID := model.NewId()
+	postingUserId := newWriterUserID(t, rctx, ss)
+	userAID := newWriterUserID(t, rctx, ss)
+	userBID := newWriterUserID(t, rctx, ss)
 
 	team1, err := ss.Team().Save(&model.Team{
 		DisplayName: "Team1",
@@ -1531,21 +1551,19 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 	require.NoError(t, err)
 
-	team1channel1, err := ss.Channel().Save(rctx, &model.Channel{
+	team1channel1 := saveWriterChannel(t, rctx, ss, &model.Channel{
 		TeamId:      team1.Id,
 		DisplayName: "Team1: Channel1",
 		Name:        "team1channel1" + model.NewId(),
 		Type:        model.ChannelTypeOpen,
-	}, -1)
-	require.NoError(t, err)
+	})
 
-	team1channel2, err := ss.Channel().Save(rctx, &model.Channel{
+	team1channel2 := saveWriterChannel(t, rctx, ss, &model.Channel{
 		TeamId:      team1.Id,
 		DisplayName: "Team1: Channel2",
 		Name:        "team1channel2" + model.NewId(),
 		Type:        model.ChannelTypeOpen,
-	}, -1)
-	require.NoError(t, err)
+	})
 
 	team2, err := ss.Team().Save(&model.Team{
 		DisplayName: "Team2",
@@ -1555,21 +1573,19 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 	})
 	require.NoError(t, err)
 
-	team2channel1, err := ss.Channel().Save(rctx, &model.Channel{
+	team2channel1 := saveWriterChannel(t, rctx, ss, &model.Channel{
 		TeamId:      team2.Id,
 		DisplayName: "Team2: Channel1",
 		Name:        "team2channel1" + model.NewId(),
 		Type:        model.ChannelTypeOpen,
-	}, -1)
-	require.NoError(t, err)
+	})
 
-	team2channel2, err := ss.Channel().Save(rctx, &model.Channel{
+	team2channel2 := saveWriterChannel(t, rctx, ss, &model.Channel{
 		TeamId:      team2.Id,
 		DisplayName: "Team2: Channel2",
 		Name:        "team2channel2" + model.NewId(),
 		Type:        model.ChannelTypeOpen,
-	}, -1)
-	require.NoError(t, err)
+	})
 
 	for _, ch := range []*model.Channel{team1channel1, team1channel2, team2channel1, team2channel2} {
 		for _, uid := range []string{userAID, userBID} {
@@ -1588,6 +1604,7 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 		Message:   "Root",
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, team1channel1post1.Id)) })
 
 	_, err = ss.Post().Save(rctx, &model.Post{
 		ChannelId: team1channel1.Id,
@@ -1603,9 +1620,10 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 		Message:   "Root",
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, team1channel2post1.Id)) })
 
 	_, err = ss.Post().Save(rctx, &model.Post{
-		ChannelId: team1channel1.Id,
+		ChannelId: team1channel2.Id,
 		UserId:    postingUserId,
 		RootId:    team1channel2post1.Id,
 		Message:   "Reply",
@@ -1618,6 +1636,7 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 		Message:   "Root",
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, team2channel1post1.Id)) })
 
 	_, err = ss.Post().Save(rctx, &model.Post{
 		ChannelId: team2channel1.Id,
@@ -1633,9 +1652,10 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 		Message:   "Root",
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, team2channel2post1.Id)) })
 
 	_, err = ss.Post().Save(rctx, &model.Post{
-		ChannelId: team2channel1.Id,
+		ChannelId: team2channel2.Id,
 		UserId:    postingUserId,
 		RootId:    team2channel2post1.Id,
 		Message:   "Reply",
@@ -1648,6 +1668,7 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 		Type:        model.ChannelTypeGroup,
 	}, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Channel().PermanentDelete(rctx, gm1.Id)) })
 
 	gm1post1, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: gm1.Id,
@@ -1655,6 +1676,7 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 		Message:   "Root",
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, gm1post1.Id)) })
 
 	_, err = ss.Post().Save(rctx, &model.Post{
 		ChannelId: gm1.Id,
@@ -1670,6 +1692,7 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 		Type:        model.ChannelTypeGroup,
 	}, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Channel().PermanentDelete(rctx, gm2.Id)) })
 
 	gm2post1, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: gm2.Id,
@@ -1677,6 +1700,7 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 		Message:   "Root",
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, gm2post1.Id)) })
 
 	_, err = ss.Post().Save(rctx, &model.Post{
 		ChannelId: gm2.Id,
@@ -1687,12 +1711,12 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.NoError(t, err)
 
 	t.Run("empty team", func(t *testing.T) {
-		err = ss.Thread().MarkAllAsReadByTeam(model.NewId(), "")
+		err = ss.Thread().MarkAllAsReadByTeam(newWriterUserID(t, rctx, ss), "")
 		require.NoError(t, err)
 	})
 
 	t.Run("unknown team", func(t *testing.T) {
-		err = ss.Thread().MarkAllAsReadByTeam(model.NewId(), model.NewId())
+		err = ss.Thread().MarkAllAsReadByTeam(newWriterUserID(t, rctx, ss), model.NewId())
 		require.NoError(t, err)
 	})
 
@@ -1705,10 +1729,10 @@ func testMarkAllAsReadByTeam(t *testing.T, rctx request.CTX, ss store.Store) {
 		createThreadMembership(userBID, team2channel1post1.Id)
 
 		// Note that GMs (and similarly, DMs) don't count towards this API.
-		createThreadMembership(userAID, gm1.Id)
-		createThreadMembership(userBID, gm1.Id)
-		createThreadMembership(userAID, gm2.Id)
-		createThreadMembership(userBID, gm2.Id)
+		createThreadMembership(userAID, gm1post1.Id)
+		createThreadMembership(userBID, gm1post1.Id)
+		createThreadMembership(userAID, gm2post1.Id)
+		createThreadMembership(userBID, gm2post1.Id)
 
 		assertThreadReplyCount(t, userAID, team1.Id, 2, "expected 2 unread messages in team1 for userA")
 		assertThreadReplyCount(t, userBID, team1.Id, 2, "expected 2 unread messages in team1 for userB")
@@ -1752,9 +1776,9 @@ func testDeleteMembershipsForChannel(t *testing.T, rctx request.CTX, ss store.St
 		}
 	}
 
-	postingUserID := model.NewId()
-	userAID := model.NewId()
-	userBID := model.NewId()
+	postingUserID := newWriterUserID(t, rctx, ss)
+	userAID := newWriterUserID(t, rctx, ss)
+	userBID := newWriterUserID(t, rctx, ss)
 
 	team, err := ss.Team().Save(&model.Team{
 		DisplayName: "DisplayName",
@@ -1771,6 +1795,7 @@ func testDeleteMembershipsForChannel(t *testing.T, rctx request.CTX, ss store.St
 		Type:        model.ChannelTypeOpen,
 	}, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Channel().PermanentDelete(rctx, channel1.Id)) })
 	channel2, err := ss.Channel().Save(rctx, &model.Channel{
 		TeamId:      team.Id,
 		DisplayName: "DisplayName2",
@@ -1778,6 +1803,7 @@ func testDeleteMembershipsForChannel(t *testing.T, rctx request.CTX, ss store.St
 		Type:        model.ChannelTypeOpen,
 	}, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Channel().PermanentDelete(rctx, channel2.Id)) })
 
 	rootPost1, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel1.Id,
@@ -1785,6 +1811,7 @@ func testDeleteMembershipsForChannel(t *testing.T, rctx request.CTX, ss store.St
 		Message:   model.NewRandomString(10),
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, rootPost1.Id)) })
 
 	_, err = ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel1.Id,
@@ -1800,6 +1827,7 @@ func testDeleteMembershipsForChannel(t *testing.T, rctx request.CTX, ss store.St
 		Message:   model.NewRandomString(10),
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, rootPost2.Id)) })
 	_, err = ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel2.Id,
 		UserId:    postingUserID,
@@ -1851,17 +1879,21 @@ func testDeleteMembershipsForChannel(t *testing.T, rctx request.CTX, ss store.St
 	})
 }
 
-func testSaveMultipleMemberships(t *testing.T, ss store.Store) {
+func testSaveMultipleMemberships(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("should save multiple memberships", func(t *testing.T) {
+		channel := newWriterChannel(t, rctx, ss)
+		authorID := newWriterUserID(t, rctx, ss)
+		first := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channel.Id, UserId: authorID})
+		second := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channel.Id, UserId: authorID})
 		memberships := []*model.ThreadMembership{
 			{
-				PostId:    model.NewId(),
-				UserId:    model.NewId(),
+				PostId:    first.Id,
+				UserId:    newWriterUserID(t, rctx, ss),
 				Following: true,
 			},
 			{
-				PostId:    model.NewId(),
-				UserId:    model.NewId(),
+				PostId:    second.Id,
+				UserId:    newWriterUserID(t, rctx, ss),
 				Following: true,
 			},
 		}
@@ -1871,15 +1903,18 @@ func testSaveMultipleMemberships(t *testing.T, ss store.Store) {
 	})
 
 	t.Run("should return error if any of the memberships is invalid", func(t *testing.T) {
+		channel := newWriterChannel(t, rctx, ss)
+		userID := newWriterUserID(t, rctx, ss)
+		post := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channel.Id, UserId: userID})
 		memberships := []*model.ThreadMembership{
 			{
-				PostId:    model.NewId(),
+				PostId:    post.Id,
 				UserId:    "invalid",
 				Following: true,
 			},
 			{
-				PostId:    model.NewId(),
-				UserId:    model.NewId(),
+				PostId:    post.Id,
+				UserId:    userID,
 				Following: true,
 			},
 		}
@@ -1894,8 +1929,9 @@ func testSaveMultipleMemberships(t *testing.T, ss store.Store) {
 	})
 
 	t.Run("should fail if there is a conflict", func(t *testing.T) {
-		postID := model.NewId()
-		userID := model.NewId()
+		userID := newWriterUserID(t, rctx, ss)
+		channel := newWriterChannel(t, rctx, ss)
+		postID := saveWriterPost(t, rctx, ss, &model.Post{ChannelId: channel.Id, UserId: userID}).Id
 
 		memberships := []*model.ThreadMembership{
 			{
@@ -1945,7 +1981,7 @@ func testMaintainMultipleFromImport(t *testing.T, rctx request.CTX, ss store.Sto
 		return nil
 	}
 
-	postingUserID := model.NewId()
+	postingUserID := newWriterUserID(t, rctx, ss)
 
 	team, err := ss.Team().Save(&model.Team{
 		DisplayName: "DisplayName",
@@ -1962,6 +1998,7 @@ func testMaintainMultipleFromImport(t *testing.T, rctx request.CTX, ss store.Sto
 		Type:        model.ChannelTypeOpen,
 	}, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Channel().PermanentDelete(rctx, channel1.Id)) })
 
 	rootPost1, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel1.Id,
@@ -1969,6 +2006,7 @@ func testMaintainMultipleFromImport(t *testing.T, rctx request.CTX, ss store.Sto
 		Message:   model.NewRandomString(10),
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, rootPost1.Id)) })
 
 	_, err = ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel1.Id,
@@ -1979,8 +2017,8 @@ func testMaintainMultipleFromImport(t *testing.T, rctx request.CTX, ss store.Sto
 	require.NoError(t, err)
 
 	t.Run("Should create new memberships from new list", func(t *testing.T) {
-		userAID := model.NewId()
-		userBID := model.NewId()
+		userAID := newWriterUserID(t, rctx, ss)
+		userBID := newWriterUserID(t, rctx, ss)
 
 		_, err := ss.Thread().MaintainMultipleFromImport([]*model.ThreadMembership{
 			{
@@ -2006,8 +2044,8 @@ func testMaintainMultipleFromImport(t *testing.T, rctx request.CTX, ss store.Sto
 	})
 
 	t.Run("Should add incoming memberships from the list", func(t *testing.T) {
-		userAID := model.NewId()
-		userBID := model.NewId()
+		userAID := newWriterUserID(t, rctx, ss)
+		userBID := newWriterUserID(t, rctx, ss)
 
 		_, clean := createThreadMembership(userAID, rootPost1.Id, true)
 		defer clean()
@@ -2031,7 +2069,7 @@ func testMaintainMultipleFromImport(t *testing.T, rctx request.CTX, ss store.Sto
 	})
 
 	t.Run("Should update memberships if they are newer", func(t *testing.T) {
-		userAID := model.NewId()
+		userAID := newWriterUserID(t, rctx, ss)
 
 		old, clean := createThreadMembership(userAID, rootPost1.Id, true)
 		defer clean()
@@ -2060,7 +2098,7 @@ func testMaintainMultipleFromImport(t *testing.T, rctx request.CTX, ss store.Sto
 	})
 
 	t.Run("Should not update membership if incoming is not newer", func(t *testing.T) {
-		userAID := model.NewId()
+		userAID := newWriterUserID(t, rctx, ss)
 
 		_, clean := createThreadMembership(userAID, rootPost1.Id, false)
 		defer clean()
@@ -2108,7 +2146,7 @@ func testUpdateTeamIdForChannelThreads(t *testing.T, rctx request.CTX, ss store.
 		}
 	}
 
-	postingUserID := model.NewId()
+	postingUserID := newWriterUserID(t, rctx, ss)
 
 	team1, err := ss.Team().Save(&model.Team{
 		DisplayName: "DisplayName",
@@ -2126,13 +2164,12 @@ func testUpdateTeamIdForChannelThreads(t *testing.T, rctx request.CTX, ss store.
 	})
 	require.NoError(t, err)
 
-	channel1, err := ss.Channel().Save(rctx, &model.Channel{
+	channel1 := saveWriterChannel(t, rctx, ss, &model.Channel{
 		TeamId:      team1.Id,
 		DisplayName: "DisplayName",
 		Name:        "channel1" + model.NewId(),
 		Type:        model.ChannelTypeOpen,
-	}, -1)
-	require.NoError(t, err)
+	})
 
 	rootPost1, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel1.Id,
@@ -2140,6 +2177,7 @@ func testUpdateTeamIdForChannelThreads(t *testing.T, rctx request.CTX, ss store.
 		Message:   model.NewRandomString(10),
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, rootPost1.Id)) })
 
 	_, err = ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel1.Id,

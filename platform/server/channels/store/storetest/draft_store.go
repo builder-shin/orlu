@@ -29,26 +29,20 @@ func TestDraftStore(t *testing.T, rctx request.CTX, ss store.Store, s SqlStore) 
 }
 
 func testSaveDraft(t *testing.T, rctx request.CTX, ss store.Store) {
-	user := &model.User{
-		Id: model.NewId(),
-	}
+	user := newDraftFixtureUser(t, rctx, ss)
 
-	channel := &model.Channel{
-		Id: model.NewId(),
-	}
-	channel2 := &model.Channel{
-		Id: model.NewId(),
-	}
+	channel := newWriterChannel(t, rctx, ss)
+	channel2 := newWriterChannel(t, rctx, ss)
 
 	member1 := &model.ChannelMember{
 		ChannelId:   channel.Id,
-		UserId:      user.Id,
+		UserId:      user,
 		NotifyProps: model.GetDefaultChannelNotifyProps(),
 	}
 
 	member2 := &model.ChannelMember{
 		ChannelId:   channel2.Id,
-		UserId:      user.Id,
+		UserId:      user,
 		NotifyProps: model.GetDefaultChannelNotifyProps(),
 	}
 
@@ -61,7 +55,7 @@ func testSaveDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 	draft1 := &model.Draft{
 		CreateAt:  00001,
 		UpdateAt:  00001,
-		UserId:    user.Id,
+		UserId:    user,
 		ChannelId: channel.Id,
 		Message:   "draft1",
 	}
@@ -69,7 +63,7 @@ func testSaveDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 	draft2 := &model.Draft{
 		CreateAt:  00005,
 		UpdateAt:  00005,
-		UserId:    user.Id,
+		UserId:    user,
 		ChannelId: channel2.Id,
 		Message:   "draft2",
 	}
@@ -87,24 +81,20 @@ func testSaveDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 		assert.Equal(t, draft2.Message, draftResp.Message)
 		assert.Equal(t, draft2.ChannelId, draftResp.ChannelId)
 
-		drafts, err := ss.Draft().GetDraftsForUser(user.Id, "")
+		drafts, err := ss.Draft().GetDraftsForUser(user, "")
 		assert.NoError(t, err)
 		assert.Len(t, drafts, 2)
 	})
 }
 
 func testUpdateDraft(t *testing.T, rctx request.CTX, ss store.Store) {
-	user := &model.User{
-		Id: model.NewId(),
-	}
+	user := newDraftFixtureUser(t, rctx, ss)
 
-	channel := &model.Channel{
-		Id: model.NewId(),
-	}
+	channel := newWriterChannel(t, rctx, ss)
 
 	member := &model.ChannelMember{
 		ChannelId:   channel.Id,
-		UserId:      user.Id,
+		UserId:      user,
 		NotifyProps: model.GetDefaultChannelNotifyProps(),
 	}
 
@@ -113,14 +103,14 @@ func testUpdateDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("update drafts", func(t *testing.T) {
 		draft := &model.Draft{
-			UserId:    user.Id,
+			UserId:    user,
 			ChannelId: channel.Id,
 			Message:   "draft",
 		}
 		_, err := ss.Draft().Upsert(draft)
 		assert.NoError(t, err)
 
-		drafts, err := ss.Draft().GetDraftsForUser(user.Id, "")
+		drafts, err := ss.Draft().GetDraftsForUser(user, "")
 		assert.NoError(t, err)
 		assert.Len(t, drafts, 1)
 		draft1 := drafts[0]
@@ -131,14 +121,14 @@ func testUpdateDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 		assert.Equal(t, "draft", draft1.Message)
 
 		updatedDraft := &model.Draft{
-			UserId:    user.Id,
+			UserId:    user,
 			ChannelId: channel.Id,
 			Message:   "updatedDraft",
 		}
 		_, err = ss.Draft().Upsert(updatedDraft)
 		assert.NoError(t, err)
 
-		drafts, err = ss.Draft().GetDraftsForUser(user.Id, "")
+		drafts, err = ss.Draft().GetDraftsForUser(user, "")
 		assert.NoError(t, err)
 		assert.Len(t, drafts, 1)
 		draft2 := drafts[0]
@@ -151,26 +141,20 @@ func testUpdateDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testDeleteDraft(t *testing.T, rctx request.CTX, ss store.Store) {
-	user := &model.User{
-		Id: model.NewId(),
-	}
+	user := newDraftFixtureUser(t, rctx, ss)
 
-	channel := &model.Channel{
-		Id: model.NewId(),
-	}
-	channel2 := &model.Channel{
-		Id: model.NewId(),
-	}
+	channel := newWriterChannel(t, rctx, ss)
+	channel2 := newWriterChannel(t, rctx, ss)
 
 	member1 := &model.ChannelMember{
 		ChannelId:   channel.Id,
-		UserId:      user.Id,
+		UserId:      user,
 		NotifyProps: model.GetDefaultChannelNotifyProps(),
 	}
 
 	member2 := &model.ChannelMember{
 		ChannelId:   channel2.Id,
-		UserId:      user.Id,
+		UserId:      user,
 		NotifyProps: model.GetDefaultChannelNotifyProps(),
 	}
 
@@ -183,7 +167,7 @@ func testDeleteDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 	draft1 := &model.Draft{
 		CreateAt:  00001,
 		UpdateAt:  00001,
-		UserId:    user.Id,
+		UserId:    user,
 		ChannelId: channel.Id,
 		Message:   "draft1",
 	}
@@ -191,7 +175,7 @@ func testDeleteDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 	draft2 := &model.Draft{
 		CreateAt:  00005,
 		UpdateAt:  00005,
-		UserId:    user.Id,
+		UserId:    user,
 		ChannelId: channel2.Id,
 		Message:   "draft2",
 	}
@@ -203,17 +187,17 @@ func testDeleteDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.NoError(t, err)
 
 	t.Run("delete drafts", func(t *testing.T) {
-		err := ss.Draft().Delete(user.Id, channel.Id, "")
+		err := ss.Draft().Delete(user, channel.Id, "")
 		assert.NoError(t, err)
 
-		err = ss.Draft().Delete(user.Id, channel2.Id, "")
+		err = ss.Draft().Delete(user, channel2.Id, "")
 		assert.NoError(t, err)
 
-		_, err = ss.Draft().Get(user.Id, channel.Id, "", false)
+		_, err = ss.Draft().Get(user, channel.Id, "", false)
 		require.Error(t, err)
 		assert.IsType(t, &store.ErrNotFound{}, err)
 
-		_, err = ss.Draft().Get(user.Id, channel2.Id, "", false)
+		_, err = ss.Draft().Get(user, channel2.Id, "", false)
 		assert.Error(t, err)
 		assert.IsType(t, &store.ErrNotFound{}, err)
 	})
@@ -221,9 +205,9 @@ func testDeleteDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 
 func testPermanentDeleteDraftsByUser(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("should delete all drafts for a given user", func(t *testing.T) {
-		userId := model.NewId()
-		channel1Id := model.NewId()
-		channel2Id := model.NewId()
+		userId := newDraftFixtureUser(t, rctx, ss)
+		channel1Id := newWriterChannel(t, rctx, ss).Id
+		channel2Id := newWriterChannel(t, rctx, ss).Id
 
 		member1 := &model.ChannelMember{
 			ChannelId:   channel1Id,
@@ -300,26 +284,20 @@ func testPermanentDeleteDraftsByUser(t *testing.T, rctx request.CTX, ss store.St
 }
 
 func testGetDraft(t *testing.T, rctx request.CTX, ss store.Store) {
-	user := &model.User{
-		Id: model.NewId(),
-	}
+	user := newDraftFixtureUser(t, rctx, ss)
 
-	channel := &model.Channel{
-		Id: model.NewId(),
-	}
-	channel2 := &model.Channel{
-		Id: model.NewId(),
-	}
+	channel := newWriterChannel(t, rctx, ss)
+	channel2 := newWriterChannel(t, rctx, ss)
 
 	member1 := &model.ChannelMember{
 		ChannelId:   channel.Id,
-		UserId:      user.Id,
+		UserId:      user,
 		NotifyProps: model.GetDefaultChannelNotifyProps(),
 	}
 
 	member2 := &model.ChannelMember{
 		ChannelId:   channel2.Id,
-		UserId:      user.Id,
+		UserId:      user,
 		NotifyProps: model.GetDefaultChannelNotifyProps(),
 	}
 
@@ -332,7 +310,7 @@ func testGetDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 	draft1 := &model.Draft{
 		CreateAt:  00001,
 		UpdateAt:  00001,
-		UserId:    user.Id,
+		UserId:    user,
 		ChannelId: channel.Id,
 		Message:   "draft1",
 	}
@@ -340,7 +318,7 @@ func testGetDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 	draft2 := &model.Draft{
 		CreateAt:  00005,
 		UpdateAt:  00005,
-		UserId:    user.Id,
+		UserId:    user,
 		ChannelId: channel2.Id,
 		Message:   "draft2",
 	}
@@ -352,12 +330,12 @@ func testGetDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.NoError(t, err)
 
 	t.Run("get drafts", func(t *testing.T) {
-		draftResp, err := ss.Draft().Get(user.Id, channel.Id, "", false)
+		draftResp, err := ss.Draft().Get(user, channel.Id, "", false)
 		assert.NoError(t, err)
 		assert.Equal(t, draft1.Message, draftResp.Message)
 		assert.Equal(t, draft1.ChannelId, draftResp.ChannelId)
 
-		draftResp, err = ss.Draft().Get(user.Id, channel2.Id, "", false)
+		draftResp, err = ss.Draft().Get(user, channel2.Id, "", false)
 		assert.NoError(t, err)
 		assert.Equal(t, draft2.Message, draftResp.Message)
 		assert.Equal(t, draft2.ChannelId, draftResp.ChannelId)
@@ -366,37 +344,33 @@ func testGetDraft(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("get draft with NULL type", func(t *testing.T) {
 		_, err := ss.GetInternalMasterDB().Exec(
 			"UPDATE Drafts SET Type = NULL WHERE UserId = $1 AND ChannelId = $2",
-			user.Id, channel.Id,
+			user, channel.Id,
 		)
 		require.NoError(t, err)
 
-		draftResp, err := ss.Draft().Get(user.Id, channel.Id, "", false)
+		draftResp, err := ss.Draft().Get(user, channel.Id, "", false)
 		require.NoError(t, err)
 		assert.Equal(t, "", draftResp.Type)
 	})
 }
 
 func testGetDraftsForUser(t *testing.T, rctx request.CTX, ss store.Store) {
-	user := &model.User{
-		Id: model.NewId(),
-	}
+	user := newDraftFixtureUser(t, rctx, ss)
 
-	newDraftForUser := func(t *testing.T, user *model.User) *model.Draft {
+	newDraftForUser := func(t *testing.T, userID string) *model.Draft {
 		t.Helper()
 
-		channel := &model.Channel{
-			Id: model.NewId(),
-		}
+		channel := newWriterChannel(t, rctx, ss)
 		member := &model.ChannelMember{
 			ChannelId:   channel.Id,
-			UserId:      user.Id,
+			UserId:      userID,
 			NotifyProps: model.GetDefaultChannelNotifyProps(),
 		}
 		_, err := ss.Channel().SaveMember(rctx, member)
 		require.NoError(t, err)
 
 		draft := &model.Draft{
-			UserId:    user.Id,
+			UserId:    userID,
 			ChannelId: channel.Id,
 			Message:   "draft post",
 		}
@@ -412,7 +386,7 @@ func testGetDraftsForUser(t *testing.T, rctx request.CTX, ss store.Store) {
 		draft1 := newDraftForUser(t, user)
 		draft2 := newDraftForUser(t, user)
 
-		draftResp, err := ss.Draft().GetDraftsForUser(user.Id, "")
+		draftResp, err := ss.Draft().GetDraftsForUser(user, "")
 		assert.NoError(t, err)
 		assert.Len(t, draftResp, 2)
 
@@ -427,10 +401,10 @@ func testGetDraftsForUser(t *testing.T, rctx request.CTX, ss store.Store) {
 		// Draft().Upsert() correctly handles empty types, so we need to
 		// manually set Type to NULL
 		query := "UPDATE Drafts SET Type = NULL WHERE UserId = $1"
-		_, err := ss.GetInternalMasterDB().Exec(query, user.Id)
+		_, err := ss.GetInternalMasterDB().Exec(query, user)
 		require.NoError(t, err)
 
-		draftResp, err := ss.Draft().GetDraftsForUser(user.Id, "")
+		draftResp, err := ss.Draft().GetDraftsForUser(user, "")
 		assert.NoError(t, err)
 		assert.Len(t, draftResp, 1)
 
@@ -447,7 +421,7 @@ func clearDrafts(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.NoError(t, err)
 }
 
-func makeDrafts(t *testing.T, ss store.Store, count int, message string) {
+func makeDrafts(t *testing.T, rctx request.CTX, ss store.Store, count int, message string) {
 	t.Helper()
 
 	var delay time.Duration
@@ -461,8 +435,8 @@ func makeDrafts(t *testing.T, ss store.Store, count int, message string) {
 		_, err := ss.Draft().Upsert(&model.Draft{
 			CreateAt:  model.GetMillis(),
 			UpdateAt:  model.GetMillis(),
-			UserId:    model.NewId(),
-			ChannelId: model.NewId(),
+			UserId:    newDraftFixtureUser(t, rctx, ss),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
 			Message:   message,
 		})
 		require.NoError(t, err)
@@ -524,16 +498,15 @@ func makeDraftsWithNonDeletedPosts(t *testing.T, rctx request.CTX, ss store.Stor
 	t.Helper()
 
 	for i := 1; i <= count; i++ {
-		post, err := ss.Post().Save(rctx, &model.Post{
+		post := saveWriterPost(t, rctx, ss, &model.Post{
 			CreateAt:  model.GetMillis(),
 			UpdateAt:  model.GetMillis(),
-			UserId:    model.NewId(),
-			ChannelId: model.NewId(),
+			UserId:    newDraftFixtureUser(t, rctx, ss),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
 			Message:   message,
 		})
-		require.NoError(t, err)
 
-		_, err = ss.Draft().Upsert(&model.Draft{
+		_, err := ss.Draft().Upsert(&model.Draft{
 			CreateAt:  model.GetMillis(),
 			UpdateAt:  model.GetMillis(),
 			UserId:    post.UserId,
@@ -555,17 +528,15 @@ func makeDraftsWithDeletedPosts(t *testing.T, rctx request.CTX, ss store.Store, 
 	t.Helper()
 
 	for i := 1; i <= count; i++ {
-		post, err := ss.Post().Save(rctx, &model.Post{
+		post := saveWriterPost(t, rctx, ss, &model.Post{
 			CreateAt:  model.GetMillis(),
 			UpdateAt:  model.GetMillis(),
-			DeleteAt:  model.GetMillis(),
-			UserId:    model.NewId(),
-			ChannelId: model.NewId(),
+			UserId:    newDraftFixtureUser(t, rctx, ss),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
 			Message:   message,
 		})
-		require.NoError(t, err)
 
-		_, err = ss.Draft().Upsert(&model.Draft{
+		_, err := ss.Draft().Upsert(&model.Draft{
 			CreateAt:  model.GetMillis(),
 			UpdateAt:  model.GetMillis(),
 			UserId:    post.UserId,
@@ -573,6 +544,10 @@ func makeDraftsWithDeletedPosts(t *testing.T, rctx request.CTX, ss store.Store, 
 			RootId:    post.Id,
 			Message:   message,
 		})
+		require.NoError(t, err)
+		// Save the draft while its root is live, then let the root become deleted.
+		require.NoError(t, ss.Post().Delete(rctx, post.Id, model.GetMillis(), post.UserId))
+		_, err = ss.Draft().Get(post.UserId, post.ChannelId, post.Id, false)
 		require.NoError(t, err)
 
 		if i%100 == 0 {
@@ -598,14 +573,14 @@ func testGetLastCreateAtAndUserIDValuesForEmptyDraftsMigration(t *testing.T, rct
 	t.Run("single page", func(t *testing.T) {
 		clearDrafts(t, rctx, ss)
 
-		makeDrafts(t, ss, 100, model.NewRandomString(16))
+		makeDrafts(t, rctx, ss, 100, model.NewRandomString(16))
 		assert.Equal(t, 1, countDraftPages(t, rctx, ss), "incorrect number of pages")
 	})
 
 	t.Run("multiple pages", func(t *testing.T) {
 		clearDrafts(t, rctx, ss)
 
-		makeDrafts(t, ss, 300, model.NewRandomString(16))
+		makeDrafts(t, rctx, ss, 300, model.NewRandomString(16))
 		assert.Equal(t, 3, countDraftPages(t, rctx, ss), "incorrect number of pages")
 	})
 }
@@ -620,7 +595,7 @@ func testDeleteEmptyDraftsByCreateAtAndUserID(t *testing.T, rctx request.CTX, ss
 
 	t.Run("delete single page, all empty", func(t *testing.T) {
 		clearDrafts(t, rctx, ss)
-		makeDrafts(t, ss, 100, "")
+		makeDrafts(t, rctx, ss, 100, "")
 
 		createAt, userID := int64(0), ""
 		nextCreateAt, nextUserID, err := ss.Draft().GetLastCreateAtAndUserIdValuesForEmptyDraftsMigration(createAt, userID)
@@ -639,7 +614,7 @@ func testDeleteEmptyDraftsByCreateAtAndUserID(t *testing.T, rctx request.CTX, ss
 
 	t.Run("delete multiple pages, all empty", func(t *testing.T) {
 		clearDrafts(t, rctx, ss)
-		makeDrafts(t, ss, 300, "")
+		makeDrafts(t, rctx, ss, 300, "")
 
 		createAt, userID := int64(0), ""
 		nextCreateAt, nextUserID, err := ss.Draft().GetLastCreateAtAndUserIdValuesForEmptyDraftsMigration(createAt, userID)
@@ -674,16 +649,16 @@ func testDeleteEmptyDraftsByCreateAtAndUserID(t *testing.T, rctx request.CTX, ss
 
 	t.Run("delete multiple pages, some empty", func(t *testing.T) {
 		clearDrafts(t, rctx, ss)
-		makeDrafts(t, ss, 50, "")
-		makeDrafts(t, ss, 50, "message")
-		makeDrafts(t, ss, 50, "")
-		makeDrafts(t, ss, 50, "message")
-		makeDrafts(t, ss, 50, "")
-		makeDrafts(t, ss, 50, "message")
-		makeDrafts(t, ss, 50, "")
-		makeDrafts(t, ss, 50, "message")
-		makeDrafts(t, ss, 50, "message")
-		makeDrafts(t, ss, 50, "message")
+		makeDrafts(t, rctx, ss, 50, "")
+		makeDrafts(t, rctx, ss, 50, "message")
+		makeDrafts(t, rctx, ss, 50, "")
+		makeDrafts(t, rctx, ss, 50, "message")
+		makeDrafts(t, rctx, ss, 50, "")
+		makeDrafts(t, rctx, ss, 50, "message")
+		makeDrafts(t, rctx, ss, 50, "")
+		makeDrafts(t, rctx, ss, 50, "message")
+		makeDrafts(t, rctx, ss, 50, "message")
+		makeDrafts(t, rctx, ss, 50, "message")
 
 		// Verify initially 5 pages
 		assert.Equal(t, 5, countDraftPages(t, rctx, ss), "incorrect number of pages")
@@ -756,7 +731,7 @@ func testDeleteOrphanDraftsByCreateAtAndUserID(t *testing.T, rctx request.CTX, s
 		clearDrafts(t, rctx, ss)
 		clearPosts(t, rctx, ss)
 
-		makeDrafts(t, ss, 100, "Okay")
+		makeDrafts(t, rctx, ss, 100, "Okay")
 
 		createAt, userID := int64(0), ""
 		nextCreateAt, nextUserID, err := ss.Draft().GetLastCreateAtAndUserIdValuesForEmptyDraftsMigration(createAt, userID)
@@ -777,7 +752,7 @@ func testDeleteOrphanDraftsByCreateAtAndUserID(t *testing.T, rctx request.CTX, s
 		clearDrafts(t, rctx, ss)
 		clearPosts(t, rctx, ss)
 
-		makeDrafts(t, ss, 300, "Okay")
+		makeDrafts(t, rctx, ss, 300, "Okay")
 
 		createAt, userID := int64(0), ""
 		nextCreateAt, nextUserID, err := ss.Draft().GetLastCreateAtAndUserIdValuesForEmptyDraftsMigration(createAt, userID)
@@ -936,11 +911,11 @@ func testDeleteOrphanDraftsByCreateAtAndUserID(t *testing.T, rctx request.CTX, s
 		clearPosts(t, rctx, ss)
 
 		// 50 drafts will be deleted from this page
-		makeDrafts(t, ss, 50, "Yup")
+		makeDrafts(t, rctx, ss, 50, "Yup")
 		makeDraftsWithNonDeletedPosts(t, rctx, ss, 50, "Okay")
 
 		// 100 drafts will be deleted from this page
-		makeDrafts(t, ss, 50, "Yup")
+		makeDrafts(t, rctx, ss, 50, "Yup")
 		makeDraftsWithDeletedPosts(t, rctx, ss, 50, "Okay")
 
 		// 50 drafts will be deleted from this page
@@ -948,7 +923,7 @@ func testDeleteOrphanDraftsByCreateAtAndUserID(t *testing.T, rctx request.CTX, s
 		makeDraftsWithNonDeletedPosts(t, rctx, ss, 50, "Okay")
 
 		// 70 drafts will be deleted from this page
-		makeDrafts(t, ss, 40, "Yup")
+		makeDrafts(t, rctx, ss, 40, "Yup")
 		makeDraftsWithDeletedPosts(t, rctx, ss, 30, "Okay")
 		makeDraftsWithNonDeletedPosts(t, rctx, ss, 30, "Okay")
 
@@ -1019,52 +994,46 @@ func testDeleteOrphanDraftsByCreateAtAndUserID(t *testing.T, rctx request.CTX, s
 }
 
 func testDeleteDraftsAssociatedWithPost(t *testing.T, rctx request.CTX, ss store.Store) {
-	user1 := &model.User{
-		Id: model.NewId(),
-	}
+	user1 := newDraftFixtureUser(t, rctx, ss)
 
-	user2 := &model.User{
-		Id: model.NewId(),
-	}
+	user2 := newDraftFixtureUser(t, rctx, ss)
 
-	channel1 := &model.Channel{
-		Id: model.NewId(),
-	}
+	channel1 := newWriterChannel(t, rctx, ss)
 
-	channel2 := &model.Channel{
-		Id: model.NewId(),
-	}
+	channel2 := newWriterChannel(t, rctx, ss)
 
 	_, err := ss.Channel().SaveMember(rctx, &model.ChannelMember{
 		ChannelId:   channel1.Id,
-		UserId:      user1.Id,
+		UserId:      user1,
 		NotifyProps: model.GetDefaultChannelNotifyProps(),
 	})
 	require.NoError(t, err)
 
 	_, err = ss.Channel().SaveMember(rctx, &model.ChannelMember{
 		ChannelId:   channel2.Id,
-		UserId:      user2.Id,
+		UserId:      user2,
 		NotifyProps: model.GetDefaultChannelNotifyProps(),
 	})
 	require.NoError(t, err)
 
 	post1, err := ss.Post().Save(rctx, &model.Post{
-		UserId:    user1.Id,
+		UserId:    user1,
 		ChannelId: channel1.Id,
 		Message:   "post1",
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post1.Id)) })
 
 	post2, err := ss.Post().Save(rctx, &model.Post{
-		UserId:    user2.Id,
+		UserId:    user2,
 		ChannelId: channel2.Id,
 		Message:   "post2",
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post2.Id)) })
 
 	_, err = ss.Draft().Upsert(&model.Draft{
-		UserId:    user1.Id,
+		UserId:    user1,
 		ChannelId: channel1.Id,
 		RootId:    post1.Id,
 		Message:   "draft1",
@@ -1072,7 +1041,7 @@ func testDeleteDraftsAssociatedWithPost(t *testing.T, rctx request.CTX, ss store
 	require.NoError(t, err)
 
 	_, err = ss.Draft().Upsert(&model.Draft{
-		UserId:    user2.Id,
+		UserId:    user2,
 		ChannelId: channel1.Id,
 		RootId:    post1.Id,
 		Message:   "draft2",
@@ -1080,7 +1049,7 @@ func testDeleteDraftsAssociatedWithPost(t *testing.T, rctx request.CTX, ss store
 	require.NoError(t, err)
 
 	draft3, err := ss.Draft().Upsert(&model.Draft{
-		UserId:    user1.Id,
+		UserId:    user1,
 		ChannelId: channel2.Id,
 		RootId:    post2.Id,
 		Message:   "draft3",
@@ -1088,7 +1057,7 @@ func testDeleteDraftsAssociatedWithPost(t *testing.T, rctx request.CTX, ss store
 	require.NoError(t, err)
 
 	draft4, err := ss.Draft().Upsert(&model.Draft{
-		UserId:    user2.Id,
+		UserId:    user2,
 		ChannelId: channel2.Id,
 		RootId:    post2.Id,
 		Message:   "draft4",
@@ -1099,20 +1068,27 @@ func testDeleteDraftsAssociatedWithPost(t *testing.T, rctx request.CTX, ss store
 		err = ss.Draft().DeleteDraftsAssociatedWithPost(channel1.Id, post1.Id)
 		require.NoError(t, err)
 
-		_, err = ss.Draft().Get(user1.Id, channel1.Id, post1.Id, false)
+		_, err = ss.Draft().Get(user1, channel1.Id, post1.Id, false)
 		require.Error(t, err)
 		assert.IsType(t, &store.ErrNotFound{}, err)
 
-		_, err = ss.Draft().Get(user2.Id, channel1.Id, post1.Id, false)
+		_, err = ss.Draft().Get(user2, channel1.Id, post1.Id, false)
 		require.Error(t, err)
 		assert.IsType(t, &store.ErrNotFound{}, err)
 
-		draft, err := ss.Draft().Get(user1.Id, channel2.Id, post2.Id, false)
+		draft, err := ss.Draft().Get(user1, channel2.Id, post2.Id, false)
 		require.NoError(t, err)
 		assert.Equal(t, draft3.Message, draft.Message)
 
-		draft, err = ss.Draft().Get(user2.Id, channel2.Id, post2.Id, false)
+		draft, err = ss.Draft().Get(user2, channel2.Id, post2.Id, false)
 		require.NoError(t, err)
 		assert.Equal(t, draft4.Message, draft.Message)
 	})
+}
+
+func newDraftFixtureUser(t *testing.T, rctx request.CTX, ss store.Store) string {
+	t.Helper()
+	userID := newWriterUserID(t, rctx, ss)
+	t.Cleanup(func() { require.NoError(t, ss.Draft().PermanentDeleteByUser(userID)) })
+	return userID
 }

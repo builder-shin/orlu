@@ -4031,6 +4031,10 @@ func testChannelStoreGetChannels(t *testing.T, rctx request.CTX, ss store.Store)
 	var nErr error
 	o1, nErr = ss.Channel().Save(rctx, o1, -1)
 	require.NoError(t, nErr)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, o1.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, o1.Id))
+	})
 
 	o2 := model.Channel{}
 	o2.TeamId = team
@@ -4039,6 +4043,10 @@ func testChannelStoreGetChannels(t *testing.T, rctx request.CTX, ss store.Store)
 	o2.Type = model.ChannelTypeOpen
 	_, nErr = ss.Channel().Save(rctx, &o2, -1)
 	require.NoError(t, nErr)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, o2.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, o2.Id))
+	})
 
 	o3 := model.Channel{}
 	o3.TeamId = team
@@ -4047,17 +4055,21 @@ func testChannelStoreGetChannels(t *testing.T, rctx request.CTX, ss store.Store)
 	o3.Type = model.ChannelTypeOpen
 	_, nErr = ss.Channel().Save(rctx, &o3, -1)
 	require.NoError(t, nErr)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, o3.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, o3.Id))
+	})
 
 	m1 := model.ChannelMember{}
 	m1.ChannelId = o1.Id
-	m1.UserId = model.NewId()
+	m1.UserId = newWriterUserID(t, rctx, ss)
 	m1.NotifyProps = model.GetDefaultChannelNotifyProps()
 	_, err := ss.Channel().SaveMember(rctx, &m1)
 	require.NoError(t, err)
 
 	m2 := model.ChannelMember{}
 	m2.ChannelId = o1.Id
-	m2.UserId = model.NewId()
+	m2.UserId = newWriterUserID(t, rctx, ss)
 	m2.NotifyProps = model.GetDefaultChannelNotifyProps()
 	_, err = ss.Channel().SaveMember(rctx, &m2)
 	require.NoError(t, err)
@@ -10101,10 +10113,18 @@ func testChannelStoreSpaceExclusion(t *testing.T, rctx request.CTX, ss store.Sto
 	open := &model.Channel{TeamId: teamID, DisplayName: "Open", Name: "open-" + model.NewId(), Type: model.ChannelTypeOpen}
 	_, err := ss.Channel().Save(rctx, open, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, open.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, open.Id))
+	})
 
 	space := &model.Channel{TeamId: teamID, DisplayName: "Space", Name: "space-" + model.NewId(), Type: model.ChannelTypeSpace}
 	_, err = ss.Channel().Save(rctx, space, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, space.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, space.Id))
+	})
 
 	// Space backing channels are opaque to the generic by-id reads and resolve only through
 	// GetChannelOfType with the space type.
@@ -10134,7 +10154,7 @@ func testChannelStoreSpaceExclusion(t *testing.T, rctx request.CTX, ss store.Sto
 	require.EqualValues(t, 1, counts[model.ChannelTypeOpen])
 
 	// A user who is a member of both channels.
-	userID := model.NewId()
+	userID := newWriterUserID(t, rctx, ss)
 	_, err = ss.Channel().SaveMember(rctx, &model.ChannelMember{ChannelId: open.Id, UserId: userID, NotifyProps: model.GetDefaultChannelNotifyProps()})
 	require.NoError(t, err)
 	_, err = ss.Channel().SaveMember(rctx, &model.ChannelMember{ChannelId: space.Id, UserId: userID, NotifyProps: model.GetDefaultChannelNotifyProps()})
@@ -10189,9 +10209,17 @@ func testChannelStoreSpaceExclusion(t *testing.T, rctx request.CTX, ss store.Sto
 	schemedOpen := &model.Channel{TeamId: teamID, DisplayName: "SchemedOpen", Name: "schemed-open-" + model.NewId(), Type: model.ChannelTypeOpen, SchemeId: &scheme.Id}
 	_, err = ss.Channel().Save(rctx, schemedOpen, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, schemedOpen.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, schemedOpen.Id))
+	})
 	schemedSpace := &model.Channel{TeamId: teamID, DisplayName: "SchemedSpace", Name: "schemed-space-" + model.NewId(), Type: model.ChannelTypeSpace, SchemeId: &scheme.Id}
 	_, err = ss.Channel().Save(rctx, schemedSpace, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, schemedSpace.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, schemedSpace.Id))
+	})
 	byScheme, err := ss.Channel().GetChannelsByScheme(scheme.Id, 0, 100)
 	require.NoError(t, err)
 	require.Len(t, byScheme, 1, "GetChannelsByScheme must exclude the space backing channel")
@@ -10200,13 +10228,21 @@ func testChannelStoreSpaceExclusion(t *testing.T, rctx request.CTX, ss store.Sto
 	// Unread-aggregate queries exclude space backing channels even when the member has unreads
 	// (TotalMsgCount ahead of the member's MsgCount).
 	unreadTeamID := model.NewId()
-	unreadUserID := model.NewId()
+	unreadUserID := newWriterUserID(t, rctx, ss)
 	unreadOpen := &model.Channel{TeamId: unreadTeamID, DisplayName: "UnreadOpen", Name: "unread-open-" + model.NewId(), Type: model.ChannelTypeOpen, TotalMsgCount: 25, LastPostAt: 12345, LastRootPostAt: 12345}
 	_, err = ss.Channel().Save(rctx, unreadOpen, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, unreadOpen.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, unreadOpen.Id))
+	})
 	unreadSpace := &model.Channel{TeamId: unreadTeamID, DisplayName: "UnreadSpace", Name: "unread-space-" + model.NewId(), Type: model.ChannelTypeSpace, TotalMsgCount: 25, LastPostAt: 12345, LastRootPostAt: 12345}
 	_, err = ss.Channel().Save(rctx, unreadSpace, -1)
 	require.NoError(t, err)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, unreadSpace.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, unreadSpace.Id))
+	})
 	for _, ch := range []*model.Channel{unreadOpen, unreadSpace} {
 		_, err = ss.Channel().SaveMember(rctx, &model.ChannelMember{ChannelId: ch.Id, UserId: unreadUserID, NotifyProps: model.GetDefaultChannelNotifyProps()})
 		require.NoError(t, err)
@@ -10229,6 +10265,10 @@ func testChannelStoreSpaceExclusion(t *testing.T, rctx request.CTX, ss store.Sto
 	atLimit := &model.Channel{TeamId: limitedTeamID, DisplayName: "AtLimit", Name: "atlimit-" + model.NewId(), Type: model.ChannelTypeOpen}
 	_, err = ss.Channel().Save(rctx, atLimit, 1)
 	require.NoError(t, err)
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, atLimit.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, atLimit.Id))
+	})
 
 	overLimit := &model.Channel{TeamId: limitedTeamID, DisplayName: "OverLimit", Name: "overlimit-" + model.NewId(), Type: model.ChannelTypeOpen}
 	_, err = ss.Channel().Save(rctx, overLimit, 1)
@@ -10237,6 +10277,10 @@ func testChannelStoreSpaceExclusion(t *testing.T, rctx request.CTX, ss store.Sto
 	limitedSpace := &model.Channel{TeamId: limitedTeamID, DisplayName: "LimitedSpace", Name: "limitedspace-" + model.NewId(), Type: model.ChannelTypeSpace}
 	_, err = ss.Channel().Save(rctx, limitedSpace, 1)
 	require.NoError(t, err, "space backing channels must be exempt from the per-team channel limit")
+	t.Cleanup(func() {
+		require.NoError(t, ss.Channel().PermanentDeleteMembersByChannel(rctx, limitedSpace.Id))
+		require.NoError(t, ss.Channel().PermanentDelete(rctx, limitedSpace.Id))
+	})
 }
 
 func testChannelStoreGetTeamSpaceChannels(t *testing.T, rctx request.CTX, ss store.Store) {

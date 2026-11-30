@@ -5394,16 +5394,16 @@ func testGetPostsSinceCreateForSync(t *testing.T, rctx request.CTX, ss store.Sto
 
 func testSetPostReminder(t *testing.T, rctx request.CTX, ss store.Store, s SqlStore) {
 	// Basic
-	userID := NewTestID()
+	userID := newWriterUserID(t, rctx, ss)
 
 	p1 := &model.Post{
 		UserId:    userID,
-		ChannelId: NewTestID(),
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
 		Message:   "hi there",
 		Type:      model.PostTypeDefault,
 	}
-	p1, err := ss.Post().Save(rctx, p1)
-	require.NoError(t, err)
+	p1 = saveWriterPost(t, rctx, ss, p1)
+	t.Cleanup(func() { require.NoError(t, ss.Post().DeleteAllPostRemindersForPost(p1.Id)) })
 
 	reminder := &model.PostReminder{
 		TargetTime: 1234,
@@ -5418,7 +5418,7 @@ func testSetPostReminder(t *testing.T, rctx request.CTX, ss store.Store, s SqlSt
 	assert.Equal(t, reminder, &out)
 
 	reminder.PostId = "notfound"
-	err = ss.Post().SetPostReminder(reminder)
+	err := ss.Post().SetPostReminder(reminder)
 	var nfErr *store.ErrNotFound
 	require.True(t, errors.As(err, &nfErr))
 

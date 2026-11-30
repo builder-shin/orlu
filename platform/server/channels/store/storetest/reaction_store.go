@@ -136,13 +136,14 @@ func testReactionSave(t *testing.T, rctx request.CTX, ss store.Store) {
 func testReactionDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 	t.Run("Delete", func(t *testing.T) {
 		post, err := ss.Post().Save(rctx, &model.Post{
-			ChannelId: model.NewId(),
-			UserId:    model.NewId(),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
 		})
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
 
 		reaction := &model.Reaction{
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			PostId:    post.Id,
 			EmojiName: model.NewId(),
 		}
@@ -180,13 +181,14 @@ func testReactionDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("Undelete", func(t *testing.T) {
 		post, err := ss.Post().Save(rctx, &model.Post{
-			ChannelId: model.NewId(),
-			UserId:    model.NewId(),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
+			UserId:    newWriterUserID(t, rctx, ss),
 		})
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
 
 		reaction := &model.Reaction{
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			PostId:    post.Id,
 			EmojiName: model.NewId(),
 		}
@@ -212,18 +214,20 @@ func testReactionDelete(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testReactionGetForPost(t *testing.T, rctx request.CTX, ss store.Store) {
-	userId := model.NewId()
+	userId := newWriterUserID(t, rctx, ss)
 	// create post
 	post, err := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
 		UserId:    userId,
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
 	post1, err := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
 		UserId:    userId,
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post1.Id)) })
 
 	postId := post.Id
 	post1Id := post1.Id
@@ -235,7 +239,7 @@ func testReactionGetForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 			EmojiName: "smile",
 		},
 		{
-			UserId:    post1Id,
+			UserId:    newWriterUserID(t, rctx, ss),
 			PostId:    postId,
 			EmojiName: "smile",
 		},
@@ -317,15 +321,15 @@ func testReactionGetForPostSince(t *testing.T, rctx request.CTX, ss store.Store,
 	now := model.GetMillis()
 	later := now + 1800000 // add 30 minutes
 	remoteId := model.NewId()
-	userId := model.NewId()
+	userId := newWriterUserID(t, rctx, ss)
 
 	// create post
-	post, _ := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
+	post := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
 		UserId:    userId,
 	})
-	post1, _ := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
+	post1 := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
 		UserId:    userId,
 	})
 
@@ -340,7 +344,7 @@ func testReactionGetForPostSince(t *testing.T, rctx request.CTX, ss store.Store,
 			UpdateAt:  later,
 		},
 		{
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			PostId:    postId,
 			EmojiName: "smile",
 		},
@@ -486,23 +490,20 @@ func forceNULL(reaction *model.Reaction, s SqlStore) error {
 func testReactionDeleteAllWithEmojiName(t *testing.T, rctx request.CTX, ss store.Store, s SqlStore) {
 	emojiToDelete := model.NewId()
 
-	post, err1 := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+	post := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
-	require.NoError(t, err1)
-	post2, err2 := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+	post2 := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
-	require.NoError(t, err2)
-	post3, err3 := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+	post3 := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
-	require.NoError(t, err3)
 
-	userId := model.NewId()
+	userId := newWriterUserID(t, rctx, ss)
 
 	reactions := []*model.Reaction{
 		{
@@ -511,7 +512,7 @@ func testReactionDeleteAllWithEmojiName(t *testing.T, rctx request.CTX, ss store
 			EmojiName: emojiToDelete,
 		},
 		{
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			PostId:    post.Id,
 			EmojiName: emojiToDelete,
 		},
@@ -578,22 +579,19 @@ func testReactionDeleteAllWithEmojiName(t *testing.T, rctx request.CTX, ss store
 }
 
 func testPermanentDeleteByUser(t *testing.T, rctx request.CTX, ss store.Store) {
-	userId := model.NewId()
-	post, err1 := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+	userId := newWriterUserID(t, rctx, ss)
+	post := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
-	require.NoError(t, err1)
-	post2, err2 := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+	post2 := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
-	require.NoError(t, err2)
-	post3, err3 := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+	post3 := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
-	require.NoError(t, err3)
 
 	reactions := []*model.Reaction{
 		{
@@ -602,12 +600,12 @@ func testPermanentDeleteByUser(t *testing.T, rctx request.CTX, ss store.Store) {
 			EmojiName: "happy",
 		},
 		{
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			PostId:    post.Id,
 			EmojiName: "smile",
 		},
 		{
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			PostId:    post.Id,
 			EmojiName: "sad",
 		},
@@ -680,32 +678,34 @@ func testReactionStorePermanentDeleteBatch(t *testing.T, rctx request.CTX, ss st
 	require.NoError(t, err)
 	olderPost, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel.Id,
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 		CreateAt:  1000,
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, olderPost.Id)) })
 	newerPost, err := ss.Post().Save(rctx, &model.Post{
 		ChannelId: channel.Id,
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 		CreateAt:  3000,
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, newerPost.Id)) })
 
 	// Reactions will be deleted based on the timestamp of their post. So the time at
 	// which a reaction was created doesn't matter.
 	reactions := []*model.Reaction{
 		{
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			PostId:    olderPost.Id,
 			EmojiName: "sad",
 		},
 		{
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			PostId:    olderPost.Id,
 			EmojiName: "sad",
 		},
 		{
-			UserId:    model.NewId(),
+			UserId:    newWriterUserID(t, rctx, ss),
 			PostId:    newerPost.Id,
 			EmojiName: "smile",
 		},
@@ -755,18 +755,20 @@ func testReactionDeadlock(t *testing.T, rctx request.CTX, ss store.Store) {
 	ss = retrylayer.New(ss)
 
 	post, err := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
 	require.NoError(t, err)
 	postId := post.Id
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, postId)) })
 	post, err = ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
 	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
 	reaction1 := &model.Reaction{
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 		PostId:    post.Id,
 		EmojiName: model.NewId(),
 	}
@@ -775,7 +777,7 @@ func testReactionDeadlock(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	// different user
 	reaction2 := &model.Reaction{
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 		PostId:    reaction1.PostId,
 		EmojiName: reaction1.EmojiName,
 	}
@@ -819,13 +821,13 @@ func testReactionDeadlock(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testExistsOnPost(t *testing.T, rctx request.CTX, ss store.Store) {
-	post, _ := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+	post := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
 	emojiName := model.NewId()
 	reaction := &model.Reaction{
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 		PostId:    post.Id,
 		EmojiName: emojiName,
 	}
@@ -840,12 +842,12 @@ func testExistsOnPost(t *testing.T, rctx request.CTX, ss store.Store) {
 }
 
 func testGetUniqueCountForPost(t *testing.T, rctx request.CTX, ss store.Store) {
-	post, _ := ss.Post().Save(rctx, &model.Post{
-		ChannelId: model.NewId(),
-		UserId:    model.NewId(),
+	post := saveWriterPost(t, rctx, ss, &model.Post{
+		ChannelId: newWriterChannel(t, rctx, ss).Id,
+		UserId:    newWriterUserID(t, rctx, ss),
 	})
 
-	userId := model.NewId()
+	userId := newWriterUserID(t, rctx, ss)
 	emojiName := model.NewId()
 
 	reaction := &model.Reaction{
@@ -857,7 +859,7 @@ func testGetUniqueCountForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 	require.NoError(t, nErr)
 
 	sameReaction := &model.Reaction{
-		UserId:    model.NewId(),
+		UserId:    newWriterUserID(t, rctx, ss),
 		PostId:    post.Id,
 		EmojiName: emojiName,
 	}
@@ -883,17 +885,18 @@ func testGetUniqueCountForPost(t *testing.T, rctx request.CTX, ss store.Store) {
 
 func testReactionGetSingle(t *testing.T, rctx request.CTX, ss store.Store) {
 	var (
-		testUserID    = model.NewId()
+		testUserID    = newWriterUserID(t, rctx, ss)
 		testEmojiName = "smile"
 		testRemoteID  = model.NewId()
 	)
 
 	t.Run("get without remoteId", func(t *testing.T) {
 		post, err := ss.Post().Save(rctx, &model.Post{
-			ChannelId: model.NewId(),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
 			UserId:    testUserID,
 		})
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
 
 		reaction := &model.Reaction{
 			UserId:    testUserID,
@@ -914,10 +917,11 @@ func testReactionGetSingle(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("get with remoteId", func(t *testing.T) {
 		post, err := ss.Post().Save(rctx, &model.Post{
-			ChannelId: model.NewId(),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
 			UserId:    testUserID,
 		})
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
 
 		reaction := &model.Reaction{
 			UserId:    testUserID,
@@ -939,10 +943,11 @@ func testReactionGetSingle(t *testing.T, rctx request.CTX, ss store.Store) {
 
 	t.Run("not found - wrong remoteID", func(t *testing.T) {
 		post, err := ss.Post().Save(rctx, &model.Post{
-			ChannelId: model.NewId(),
+			ChannelId: newWriterChannel(t, rctx, ss).Id,
 			UserId:    testUserID,
 		})
 		require.NoError(t, err)
+		t.Cleanup(func() { require.NoError(t, ss.Post().PermanentDelete(rctx, post.Id)) })
 
 		reaction := &model.Reaction{
 			UserId:    testUserID,

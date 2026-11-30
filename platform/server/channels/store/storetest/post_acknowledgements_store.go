@@ -24,11 +24,11 @@ func TestPostAcknowledgementsStore(t *testing.T, rctx request.CTX, ss store.Stor
 }
 
 func testPostAcknowledgementsStoreSave(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID1 := model.NewId()
+	userID1 := newWriterUserID(t, rctx, ss)
 
 	p1 := model.Post{}
-	p1.ChannelId = model.NewId()
-	p1.UserId = model.NewId()
+	p1.ChannelId = newWriterChannel(t, rctx, ss).Id
+	p1.UserId = newWriterUserID(t, rctx, ss)
 	p1.Message = NewTestID()
 	p1.Metadata = &model.PostMetadata{
 		Priority: &model.PostPriority{
@@ -39,6 +39,7 @@ func testPostAcknowledgementsStoreSave(t *testing.T, rctx request.CTX, ss store.
 	}
 	post, err := ss.Post().Save(rctx, &p1)
 	require.NoError(t, err)
+	cleanupAcknowledgementPost(t, rctx, ss, post.Id)
 
 	t.Run("consecutive saves should just update the acknowledged at", func(t *testing.T) {
 		ack := &model.PostAcknowledgement{PostId: post.Id, UserId: userID1, AcknowledgedAt: 0, ChannelId: post.ChannelId}
@@ -71,13 +72,13 @@ func testPostAcknowledgementsStoreSave(t *testing.T, rctx request.CTX, ss store.
 }
 
 func testPostAcknowledgementsStoreGetForPost(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID1 := model.NewId()
-	userID2 := model.NewId()
-	userID3 := model.NewId()
+	userID1 := newWriterUserID(t, rctx, ss)
+	userID2 := newWriterUserID(t, rctx, ss)
+	userID3 := newWriterUserID(t, rctx, ss)
 
 	p1 := model.Post{}
-	p1.ChannelId = model.NewId()
-	p1.UserId = model.NewId()
+	p1.ChannelId = newWriterChannel(t, rctx, ss).Id
+	p1.UserId = newWriterUserID(t, rctx, ss)
 	p1.Message = NewTestID()
 	p1.Metadata = &model.PostMetadata{
 		Priority: &model.PostPriority{
@@ -86,8 +87,8 @@ func testPostAcknowledgementsStoreGetForPost(t *testing.T, rctx request.CTX, ss 
 			PersistentNotifications: new(false),
 		},
 	}
-	_, err := ss.Post().Save(rctx, &p1)
-	require.NoError(t, err)
+	saveWriterPost(t, rctx, ss, &p1)
+	t.Cleanup(func() { require.NoError(t, ss.PostAcknowledgement().DeleteAllForPost(p1.Id)) })
 
 	t.Run("get acknowledgements for post", func(t *testing.T) {
 		ack1 := &model.PostAcknowledgement{PostId: p1.Id, UserId: userID1, AcknowledgedAt: 0, ChannelId: p1.ChannelId}
@@ -125,13 +126,13 @@ func testPostAcknowledgementsStoreGetForPost(t *testing.T, rctx request.CTX, ss 
 }
 
 func testPostAcknowledgementsStoreGetForPosts(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID1 := model.NewId()
-	userID2 := model.NewId()
-	userID3 := model.NewId()
+	userID1 := newWriterUserID(t, rctx, ss)
+	userID2 := newWriterUserID(t, rctx, ss)
+	userID3 := newWriterUserID(t, rctx, ss)
 
 	p1 := model.Post{}
-	p1.ChannelId = model.NewId()
-	p1.UserId = model.NewId()
+	p1.ChannelId = newWriterChannel(t, rctx, ss).Id
+	p1.UserId = newWriterUserID(t, rctx, ss)
 	p1.Message = NewTestID()
 	p1.Metadata = &model.PostMetadata{
 		Priority: &model.PostPriority{
@@ -141,8 +142,8 @@ func testPostAcknowledgementsStoreGetForPosts(t *testing.T, rctx request.CTX, ss
 		},
 	}
 	p2 := model.Post{}
-	p2.ChannelId = model.NewId()
-	p2.UserId = model.NewId()
+	p2.ChannelId = newWriterChannel(t, rctx, ss).Id
+	p2.UserId = newWriterUserID(t, rctx, ss)
 	p2.Message = NewTestID()
 	p2.Metadata = &model.PostMetadata{
 		Priority: &model.PostPriority{
@@ -154,6 +155,8 @@ func testPostAcknowledgementsStoreGetForPosts(t *testing.T, rctx request.CTX, ss
 	_, errIdx, err := ss.Post().SaveMultiple(rctx, []*model.Post{&p1, &p2})
 	require.NoError(t, err)
 	require.Equal(t, -1, errIdx)
+	cleanupAcknowledgementPost(t, rctx, ss, p1.Id)
+	cleanupAcknowledgementPost(t, rctx, ss, p2.Id)
 
 	t.Run("get acknowledgements for post", func(t *testing.T) {
 		ack1 := &model.PostAcknowledgement{PostId: p1.Id, UserId: userID1, AcknowledgedAt: 0, ChannelId: p1.ChannelId}
@@ -208,16 +211,17 @@ func testPostAcknowledgementsStoreGetForPosts(t *testing.T, rctx request.CTX, ss
 }
 
 func testPostAcknowledgementsStoreBatchSave(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID1 := model.NewId()
-	userID2 := model.NewId()
-	userID3 := model.NewId()
+	userID1 := newWriterUserID(t, rctx, ss)
+	userID2 := newWriterUserID(t, rctx, ss)
+	userID3 := newWriterUserID(t, rctx, ss)
 
 	p1 := model.Post{}
-	p1.ChannelId = model.NewId()
-	p1.UserId = model.NewId()
+	p1.ChannelId = newWriterChannel(t, rctx, ss).Id
+	p1.UserId = newWriterUserID(t, rctx, ss)
 	p1.Message = NewTestID()
 	post, err := ss.Post().Save(rctx, &p1)
 	require.NoError(t, err)
+	cleanupAcknowledgementPost(t, rctx, ss, post.Id)
 
 	t.Run("batch save acknowledgements for a post", func(t *testing.T) {
 		// Create a batch of acknowledgements
@@ -323,7 +327,7 @@ func testPostAcknowledgementsStoreBatchSave(t *testing.T, rctx request.CTX, ss s
 		acks := []*model.PostAcknowledgement{
 			{
 				PostId:         post.Id,
-				UserId:         model.NewId(),
+				UserId:         newWriterUserID(t, rctx, ss),
 				AcknowledgedAt: model.GetMillis(),
 			},
 		}
@@ -340,16 +344,17 @@ func testPostAcknowledgementsStoreBatchSave(t *testing.T, rctx request.CTX, ss s
 }
 
 func testPostAcknowledgementsStoreBatchDelete(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID1 := model.NewId()
-	userID2 := model.NewId()
-	userID3 := model.NewId()
+	userID1 := newWriterUserID(t, rctx, ss)
+	userID2 := newWriterUserID(t, rctx, ss)
+	userID3 := newWriterUserID(t, rctx, ss)
 
 	p1 := model.Post{}
-	p1.ChannelId = model.NewId()
-	p1.UserId = model.NewId()
+	p1.ChannelId = newWriterChannel(t, rctx, ss).Id
+	p1.UserId = newWriterUserID(t, rctx, ss)
 	p1.Message = NewTestID()
 	post, err := ss.Post().Save(rctx, &p1)
 	require.NoError(t, err)
+	cleanupAcknowledgementPost(t, rctx, ss, post.Id)
 
 	t.Run("batch delete all acknowledgements for a post", func(t *testing.T) {
 		// Create multiple acknowledgements
@@ -427,14 +432,14 @@ func testPostAcknowledgementsStoreBatchDelete(t *testing.T, rctx request.CTX, ss
 }
 
 func testPostAcknowledgementsStoreDeleteAllForPost(t *testing.T, rctx request.CTX, ss store.Store) {
-	userID1 := model.NewId()
-	userID2 := model.NewId()
-	userID3 := model.NewId()
+	userID1 := newWriterUserID(t, rctx, ss)
+	userID2 := newWriterUserID(t, rctx, ss)
+	userID3 := newWriterUserID(t, rctx, ss)
 
 	t.Run("should permanently delete all acknowledgements for a post", func(t *testing.T) {
 		p1 := model.Post{}
-		p1.ChannelId = model.NewId()
-		p1.UserId = model.NewId()
+		p1.ChannelId = newWriterChannel(t, rctx, ss).Id
+		p1.UserId = newWriterUserID(t, rctx, ss)
 		p1.Message = NewTestID()
 		p1.Metadata = &model.PostMetadata{
 			Priority: &model.PostPriority{
@@ -445,6 +450,7 @@ func testPostAcknowledgementsStoreDeleteAllForPost(t *testing.T, rctx request.CT
 		}
 		post, err := ss.Post().Save(rctx, &p1)
 		require.NoError(t, err)
+		cleanupAcknowledgementPost(t, rctx, ss, post.Id)
 
 		// Create multiple acknowledgements
 		ack1 := &model.PostAcknowledgement{PostId: post.Id, UserId: userID1, AcknowledgedAt: 0, ChannelId: post.ChannelId}
@@ -481,18 +487,20 @@ func testPostAcknowledgementsStoreDeleteAllForPost(t *testing.T, rctx request.CT
 	t.Run("should only delete acknowledgements for the specified post", func(t *testing.T) {
 		// Create two posts
 		p1 := model.Post{}
-		p1.ChannelId = model.NewId()
-		p1.UserId = model.NewId()
+		p1.ChannelId = newWriterChannel(t, rctx, ss).Id
+		p1.UserId = newWriterUserID(t, rctx, ss)
 		p1.Message = NewTestID()
 		post1, err := ss.Post().Save(rctx, &p1)
 		require.NoError(t, err)
+		cleanupAcknowledgementPost(t, rctx, ss, post1.Id)
 
 		p2 := model.Post{}
-		p2.ChannelId = model.NewId()
-		p2.UserId = model.NewId()
+		p2.ChannelId = newWriterChannel(t, rctx, ss).Id
+		p2.UserId = newWriterUserID(t, rctx, ss)
 		p2.Message = NewTestID()
 		post2, err := ss.Post().Save(rctx, &p2)
 		require.NoError(t, err)
+		cleanupAcknowledgementPost(t, rctx, ss, post2.Id)
 
 		// Create acknowledgements for both posts
 		ack1 := &model.PostAcknowledgement{PostId: post1.Id, UserId: userID1, AcknowledgedAt: 0, ChannelId: post1.ChannelId}
@@ -526,11 +534,12 @@ func testPostAcknowledgementsStoreDeleteAllForPost(t *testing.T, rctx request.CT
 
 	t.Run("should not error when deleting from post with no acknowledgements", func(t *testing.T) {
 		p1 := model.Post{}
-		p1.ChannelId = model.NewId()
-		p1.UserId = model.NewId()
+		p1.ChannelId = newWriterChannel(t, rctx, ss).Id
+		p1.UserId = newWriterUserID(t, rctx, ss)
 		p1.Message = NewTestID()
 		post, err := ss.Post().Save(rctx, &p1)
 		require.NoError(t, err)
+		cleanupAcknowledgementPost(t, rctx, ss, post.Id)
 
 		// Verify no acknowledgements exist
 		acks, err := ss.PostAcknowledgement().GetForPost(post.Id)
@@ -552,11 +561,12 @@ func testPostAcknowledgementsStoreDeleteAllForPost(t *testing.T, rctx request.CT
 
 	t.Run("should delete both active and soft-deleted acknowledgements", func(t *testing.T) {
 		p1 := model.Post{}
-		p1.ChannelId = model.NewId()
-		p1.UserId = model.NewId()
+		p1.ChannelId = newWriterChannel(t, rctx, ss).Id
+		p1.UserId = newWriterUserID(t, rctx, ss)
 		p1.Message = NewTestID()
 		post, err := ss.Post().Save(rctx, &p1)
 		require.NoError(t, err)
+		cleanupAcknowledgementPost(t, rctx, ss, post.Id)
 
 		// Create active acknowledgement
 		ack1 := &model.PostAcknowledgement{PostId: post.Id, UserId: userID1, AcknowledgedAt: 0, ChannelId: post.ChannelId}
@@ -583,5 +593,14 @@ func testPostAcknowledgementsStoreDeleteAllForPost(t *testing.T, rctx request.CT
 		acksWithDeleted, err := ss.PostAcknowledgement().GetForPostSince(post.Id, 0, "", true)
 		require.NoError(t, err)
 		require.Empty(t, acksWithDeleted, "All acknowledgements including soft-deleted should be permanently deleted")
+	})
+}
+
+func cleanupAcknowledgementPost(t *testing.T, rctx request.CTX, ss store.Store, id string) {
+	t.Helper()
+	t.Cleanup(func() {
+		require.NoError(t, ss.PostAcknowledgement().DeleteAllForPost(id))
+		require.NoError(t, ss.PostPriority().Delete(id))
+		require.NoError(t, ss.Post().PermanentDelete(rctx, id))
 	})
 }
