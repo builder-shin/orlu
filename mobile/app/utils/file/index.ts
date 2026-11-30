@@ -172,7 +172,7 @@ function matchesDownloadName(name: string, fileId: string) {
     const id = fileId.replace(/[^0-9a-z]/g, '');
     const dot = name.lastIndexOf('.');
     const stem = dot < 0 ? name : name.slice(0, dot);
-    return Boolean(id) && !/[/\\\u0000-\u001f]|%(?:2f|5c|00|25)/i.test(name) &&
+    return Boolean(id) && !/[/\\\u0000-\u001f\u007f]/.test(name) &&
         (stem === id || stem.endsWith('-' + id));
 }
 
@@ -191,8 +191,12 @@ export function getDownloadedFileNames(serverUrl: string, file: FileModel) {
         if (path.startsWith(root)) {
             const leaf = path.slice(root.length);
             try {
-                const name = file.localPath.startsWith('file://') ? decodeURIComponent(leaf) : leaf;
-                if (matchesDownloadName(name, file.id)) {
+                const isUri = file.localPath.startsWith('file://');
+                const name = isUri ? decodeURIComponent(leaf) : leaf;
+
+                // Unknown recorded paths may contain nested escapes. The canonical native
+                // filename above is independently known and needs no URI interpretation.
+                if (!(isUri && /[?#]/.test(leaf)) && !/%(?:2f|5c|00|25)/i.test(name) && matchesDownloadName(name, file.id)) {
                     names.add(name);
                 }
             } catch {

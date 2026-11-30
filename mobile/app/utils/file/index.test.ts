@@ -161,6 +161,8 @@ describe('Image utils', () => {
             'https://example.test/remote-fileid.pdf', '/Downloads/earlier-fileid.pdf', '/Photos/earlier-fileid.pdf',
             root.replace(urlSafeBase64Encode(url), urlSafeBase64Encode('https://other.test')) + 'other-fileid.pdf',
             root + 'other-peerid.pdf', root + '../Files/other-fileid.pdf', root + '%252fother-fileid.pdf',
+            root + '%2fother-fileid.pdf', root + '%broken-fileid.pdf', root + 'other?ignored-fileid.pdf',
+            root + 'other#fragment-fileid.pdf',
         ]) {
             jest.mocked(File).mockClear();
             deleteDownloadedFiles(url, [{...file, localPath} as FileModel]);

@@ -29,6 +29,7 @@ import type LokiJSAdapter from '@nozbe/watermelondb/adapters/lokijs';
 import type PostModel from '@typings/database/models/servers/post';
 import type PostsInChannelModel from '@typings/database/models/servers/posts_in_channel';
 import type ScheduledPostModel from '@typings/database/models/servers/scheduled_post';
+import type SystemModel from '@typings/database/models/servers/system';
 
 Q.sortBy = jest.fn().mockImplementation((field) => {
     return Q.where(field, Q.gte(0));
@@ -132,10 +133,10 @@ describe('*** Operator: Post Handlers tests ***', () => {
         });
     });
 
-    it('resumes confirmed file eviction on disk after ownership changes at metadata commit', async () => {
+    it.each(['report.txt', 'report%25.txt', 'report%2f.txt'])('resumes confirmed file eviction on disk for %s after ownership changes at metadata commit', async (filename) => {
         const {POST, FILE, SYSTEM} = MM_TABLES.SERVER;
         const original = TestHelper.fakePost({id: 'anchor', user_id: 'removed', message: 'old', update_at: 1});
-        const file = TestHelper.fakeFileInfo({id: 'attachment', post_id: original.id});
+        const file = TestHelper.fakeFileInfo({id: 'attachment', name: filename, extension: 'txt', post_id: original.id});
         const anchor: Post = {...original, type: 'account_deleted_root', user_id: '', message: '', update_at: 10, delete_at: 10};
         const server = operator.serverUrl!;
         await operator.handleSystem({systems: [{id: 'currentUserId', value: 'reader'}], prepareRecordsOnly: false});
@@ -143,23 +144,26 @@ describe('*** Operator: Post Handlers tests ***', () => {
         await operator.handleFiles({files: [file], prepareRecordsOnly: false});
         const target = getLocalFilePathFromFile(server, file);
         const dir = mkdtempSync(join(tmpdir(), 'orlu-pending-download-'));
-        const name = target.slice(target.lastIndexOf('/') + 1);
+        const root = target.slice(0, target.lastIndexOf('/') + 1);
+        const name = target.slice(root.length);
         const path = join(dir, name);
         writeFileSync(path, 'cached attachment', {mode: 0o600});
-        const sibling = join(dir, 'independent.png');
+        const sibling = join(dir, 'report-peerattachment.txt');
         writeFileSync(sibling, 'keep', {mode: 0o600});
-        const remove = jest.fn(() => unlinkSync(path));
+        const remove = jest.fn((localPath: string) => unlinkSync(localPath));
         const fs = jest.mocked(File);
         const makeFile = fs.getMockImplementation()!;
         fs.mockImplementation((...args) => {
             const entry = makeFile(...args);
-            if (args[0] === target) {
+            if (typeof args[0] === 'string' && args[0].startsWith(root)) {
+                const leaf = decodeURIComponent(args[0].slice(root.length));
+                const localPath = join(dir, leaf);
                 Object.defineProperties(entry, {
-                    exists: {get: () => existsSync(path)},
-                    name: {value: name},
+                    exists: {get: () => existsSync(localPath)},
+                    name: {value: leaf},
                     parentDirectory: {value: {exists: true, uri: dir, list: () => readdirSync(dir).map((child) => ({name: child}))}},
                 });
-                entry.delete = remove;
+                entry.delete = () => remove(localPath);
             }
             return entry;
         });
@@ -167,6 +171,8 @@ describe('*** Operator: Post Handlers tests ***', () => {
             await operator.restoreVerifiedPosts([anchor], false, async () => Boolean((await database.get(FILE).query().fetchIds()).length));
             expect((await database.get(POST).find(original.id))._raw).toMatchObject({type: 'account_deleted_root'});
             expect(await database.get(FILE).query().fetchIds()).toEqual([]);
+            const intents = await database.get<SystemModel>(SYSTEM).query().fetch();
+            expect(intents.map((row) => row.value)).toContainEqual({owner: 'reader', fileId: file.id, name});
             expect(remove).not.toHaveBeenCalled();
             await checkSavedDatabase(database, async (reopened) => {
                 const retry = new ServerDataOperator(reopened, server);
