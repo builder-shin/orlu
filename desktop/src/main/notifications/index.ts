@@ -82,7 +82,7 @@ class NotificationManager {
             soundName,
         };
 
-        if (!await PermissionsManager.doPermissionRequest(webcontents.id, 'notifications', {requestingUrl: server.url.toString(), isMainFrame: false})) {
+        if (!await PermissionsManager.doPermissionRequest(webcontents.id, 'notifications', {requestingUrl: server.url.toString(), isMainFrame: false}, true)) {
             log.verbose('permissions disallowed', {webcontentsId: webcontents.id, serverId: server.id});
             return {status: 'not_sent', reason: 'notifications_permission_disallowed'};
         }

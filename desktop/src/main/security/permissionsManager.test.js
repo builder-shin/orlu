@@ -11,6 +11,7 @@ import WebContentsManager from 'app/views/webContentsManager';
 import Config from 'common/config';
 import {migratePermissions} from 'common/config/migrationPreferences';
 import {Logger} from 'common/log';
+import ServerManager from 'common/servers/serverManager';
 import {parseURL, isTrustedURL} from 'common/utils/url';
 import {localizeMessage} from 'main/i18nManager';
 
@@ -68,6 +69,9 @@ jest.mock('common/views/viewManager', () => ({
 jest.mock('app/mainWindow/mainWindow', () => ({
     get: jest.fn(),
     on: jest.fn(),
+}));
+jest.mock('common/servers/serverManager', () => ({
+    updateCurrentServer: jest.fn(),
 }));
 jest.mock('app/mainWindow/modals/messageModal', () => ({
     __esModule: true,
@@ -187,7 +191,14 @@ describe('main/PermissionsManager', () => {
 
         beforeEach(() => {
             process.env = {...env, NODE_ENV: 'jest'};
-            MainWindow.get.mockReturnValue({webContents: {id: 1}});
+            MainWindow.get.mockReturnValue({
+                webContents: {id: 1},
+                isMinimized: jest.fn(() => false),
+                isVisible: jest.fn(() => true),
+                restore: jest.fn(),
+                show: jest.fn(),
+                focus: jest.fn(),
+            });
             WebContentsManager.getViewByWebContentsId.mockImplementation((id) => {
                 if (id === 2) {
                     return {id: 'view-2'};
@@ -411,6 +422,50 @@ describe('main/PermissionsManager', () => {
             expect(permissionsManager.json['http://anyurl.com'].media.alwaysDeny).toBe(true);
             expect(permissionsManager.writeToFile).toHaveBeenCalled();
             expect(cb).toHaveBeenCalledWith(false);
+        });
+
+        it('should reveal an existing notification permission dialog when an actual notification arrives', async () => {
+            const permissionsManager = new PermissionsManager('anyfile.json');
+            permissionsManager.writeToFile = jest.fn();
+            WebContentsManager.getViewByWebContentsId.mockReturnValue({id: 'view-2', serverId: 'server-2'});
+            const window = MainWindow.get();
+            let respond;
+            MessageModal.showMessageModal.mockImplementation(() => new Promise((resolve) => {
+                respond = resolve;
+            }));
+
+            const details = {requestingUrl: 'http://anyurl.com'};
+            const preflight = permissionsManager.doPermissionRequest(2, 'notifications', details);
+            expect(window.focus).not.toHaveBeenCalled();
+            expect(ServerManager.updateCurrentServer).not.toHaveBeenCalled();
+
+            window.isMinimized.mockReturnValue(true);
+            window.isVisible.mockReturnValue(false);
+            const delivery = permissionsManager.doPermissionRequest(2, 'notifications', details, true);
+
+            expect(window.restore).toHaveBeenCalled();
+            expect(window.show).toHaveBeenCalled();
+            expect(window.focus).toHaveBeenCalled();
+            expect(ServerManager.updateCurrentServer).toHaveBeenCalledWith('server-2');
+            expect(MessageModal.showMessageModal).toHaveBeenCalledTimes(1);
+            expect(permissionsManager.json['http://anyurl.com']?.notifications).toBeUndefined();
+
+            respond({response: 2});
+            expect(await Promise.all([preflight, delivery])).toEqual([true, true]);
+            expect(permissionsManager.json['http://anyurl.com'].notifications.allowed).toBe(true);
+        });
+
+        it.each([
+            [{allowed: true}, true],
+            [{allowed: false, alwaysDeny: true}, false],
+        ])('should respect an existing notification decision without revealing the window: %j', async (permission, allowed) => {
+            const permissionsManager = new PermissionsManager('anyfile.json');
+            permissionsManager.json = {'http://anyurl.com': {notifications: permission}};
+
+            expect(await permissionsManager.doPermissionRequest(2, 'notifications', {requestingUrl: 'http://anyurl.com'}, true)).toBe(allowed);
+            expect(MainWindow.get().focus).not.toHaveBeenCalled();
+            expect(ServerManager.updateCurrentServer).not.toHaveBeenCalled();
+            expect(MessageModal.showMessageModal).not.toHaveBeenCalled();
         });
 
         it('should only pop dialog once upon multiple permission checks', async () => {
