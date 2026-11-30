@@ -179,3 +179,15 @@ func TestMfaRequired(t *testing.T) {
 
 	assert.Equal(t, c.Err.Id, "api.context.get_user.app_error")
 }
+
+func TestSafetyFilterRejectedAudit(t *testing.T) {
+	th := SetupWithStoreMock(t)
+	c := &Context{App: th.App, AppContext: th.Context, Err: model.NewAppError("test", "app.safety_filter.blocked", nil, "", 400)}
+	rec := c.MakeAuditRecord("createPost", model.AuditStatusFail)
+	rec.EventData.Parameters["post"] = "private fixture"
+	rec.EventData.PriorState["post"] = "private fixture"
+	c.LogAuditRec(rec)
+	require.Empty(t, rec.EventData.Parameters)
+	require.Empty(t, rec.EventData.PriorState)
+	require.Equal(t, model.AuditStatusFail, rec.Status)
+}

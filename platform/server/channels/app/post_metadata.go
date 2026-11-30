@@ -341,6 +341,14 @@ func (a *App) getEmbedsAndImages(rctx request.CTX, post *model.Post, isNewPost b
 		}
 	}
 
+	if permission := post.GetProp(suppressSafetyPermalink); permission != nil && firstLink != "" {
+		site := a.GetSiteURL()
+		link := resolveMetadataURL(firstLink, site)
+		if looksLikeAPermalink(link, site) && permission != link[len(link)-26:] {
+			removePermalinkMetadataFromPost(post)
+			firstLink = ""
+		}
+	}
 	if embed, err := a.getEmbedForPost(rctx, post, firstLink, isNewPost); err != nil {
 		appErr, ok := err.(*model.AppError)
 		isNotFound := ok && appErr.StatusCode == http.StatusNotFound

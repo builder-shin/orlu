@@ -847,6 +847,9 @@ func (a *App) UploadFileX(rctx request.CTX, channelID, name string, input io.Rea
 	for _, o := range opts {
 		o(t)
 	}
+	if err := a.validateSafetyFilename(rctx, t.Name); err != nil {
+		return nil, err
+	}
 
 	rctx = rctx.WithLogFields(
 		mlog.String("channel_id", channelID),
@@ -1103,6 +1106,9 @@ func (a *App) DoUploadFileExpectModification(rctx request.CTX, now time.Time, ra
 		return info, data, appErr
 	}
 	filename := filepath.Base(rawFilename)
+	if err := a.validateSafetyFilename(rctx, filename); err != nil {
+		return nil, data, err
+	}
 	teamID := filepath.Base(rawTeamId)
 	channelID := filepath.Base(rawChannelId)
 	userID := filepath.Base(rawUserId)

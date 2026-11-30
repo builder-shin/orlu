@@ -13,6 +13,8 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/gorilla/schema"
 
+	"github.com/builder-shin/orlu/platform/server/channels/app"
+
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
@@ -50,6 +52,10 @@ func incomingWebhook(c *Context, w http.ResponseWriter, r *http.Request) {
 	defer func() {
 		if *c.App.Config().LogSettings.EnableWebhookDebugging {
 			if c.Err != nil {
+				if c.Err.Id == app.SafetyContentBlockedErrorID {
+					c.Logger.Debug("Incoming webhook rejected", mlog.String("error_id", c.Err.Id))
+					return
+				}
 				fields := []mlog.Field{mlog.String("webhook_id", id), mlog.String("request_id", c.AppContext.RequestId())}
 				payload, err := json.Marshal(incomingWebhookPayload)
 				if err != nil {
@@ -95,6 +101,10 @@ func incomingWebhook(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	appErr = c.App.HandleIncomingWebhook(c.AppContext, id, incomingWebhookPayload)
 	if appErr != nil {
+		if appErr.Id == app.SafetyContentBlockedErrorID {
+			c.Err = appErr
+			return
+		}
 		c.Err = model.NewAppError("incomingWebhook", "web.incoming_webhook.general.app_error", errCtx, "", appErr.StatusCode).Wrap(appErr)
 		return
 	}

@@ -11131,6 +11131,11 @@
     "description": "Shown to administrators who try to suspend their own account while reviewing a safety report."
   },
   {
+    "id": "app.safety_filter.blocked",
+    "translation": "This content was not sent. Edit the text, link or filename and try again. For help, contact sjw@beginbuddy.com.",
+    "description": "Shown when server-side content rules prevent posting or uploading, including a scheduled delivery."
+  },
+  {
     "id": "app.save_config.app_error",
     "translation": "An error occurred saving the configuration.",
     "description": "API error shown (e.g. in the System Console) when saving the server configuration fails."
@@ -14715,6 +14720,11 @@
     "id": "model.config.is_valid.azure_timeout.app_error",
     "translation": "Invalid timeout value {{.Value}}. Should be a positive number.",
     "description": "Config validation error shown to system admins for the Azure Blob storage request timeout setting; {{.Value}} is the rejected timeout value."
+  },
+  {
+    "id": "model.config.is_valid.basic_safety_rules",
+    "translation": "Enter up to 128 nonempty phrases of at most 512 bytes and up to 128 valid DNS hostnames of at most 254 bytes.",
+    "description": "Shown to administrators when a content filtering configuration contains an invalid or excessive rule."
   },
   {
     "id": "model.config.is_valid.cache_type.app_error",

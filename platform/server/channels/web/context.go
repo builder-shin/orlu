@@ -52,6 +52,11 @@ func (c *Context) LogAuditRecWithLevel(rec *model.AuditRecord, level mlog.Level)
 		return
 	}
 	if c.Err != nil {
+		if c.Err.Id == app.SafetyContentBlockedErrorID {
+			// Request and prior-state snapshots can contain the refused message,
+			// attachment labels or filename. Keep the actor, operation and outcome.
+			rec.EventData = model.AuditEventData{ObjectType: rec.EventData.ObjectType}
+		}
 		rec.AddErrorCode(c.Err.StatusCode)
 		rec.AddErrorDesc(c.Err.Error())
 		if c.Err.Id == "api.context.permissions.app_error" {

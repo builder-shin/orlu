@@ -141,6 +141,7 @@ const (
 )
 
 type Post struct {
+	reservedID string
 	Id         string `json:"id" xml:"Id"`
 	CreateAt   int64  `json:"create_at" xml:"CreateAt"`
 	UpdateAt   int64  `json:"update_at" xml:"UpdateAt"`
@@ -804,7 +805,18 @@ func ContainsIntegrationsReservedProps(props StringInterface) []string {
 	return foundProps
 }
 
+// ReserveID generates the ID for a new post before publishing a related batch.
+// The reserved value is internal, so a client cannot choose a local post ID.
+func (o *Post) ReserveID() string {
+	o.reservedID = NewId()
+	return o.reservedID
+}
+
 func (o *Post) PreSave() {
+	if o.Id == "" && o.reservedID != "" {
+		o.Id = o.reservedID
+	}
+	o.reservedID = ""
 	if o.Id == "" {
 		o.Id = NewId()
 	}

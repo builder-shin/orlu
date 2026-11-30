@@ -2718,6 +2718,10 @@
     "translation": "지정한 역할이 없습니다"
   },
   {
+    "id": "app.safety_filter.blocked",
+    "translation": "전송하지 않았습니다. 문구, 링크 또는 파일명을 수정한 뒤 다시 시도해 주세요. 문의는 sjw@beginbuddy.com으로 보내 주세요."
+  },
+  {
     "id": "app.save_config.app_error",
     "translation": "구성을 저장하는 중 오류가 발생했습니다."
   },
@@ -3336,6 +3340,10 @@
   {
     "id": "model.config.is_valid.allow_cookies_for_subdomains.app_error",
     "translation": "하위 도메인에 쿠키를 허용하려면 SiteURL을 설정해야 합니다."
+  },
+  {
+    "id": "model.config.is_valid.basic_safety_rules",
+    "translation": "금지 문구는 512바이트 이내로 최대 128개, 도메인은 254바이트 이내의 유효한 DNS 호스트명으로 최대 128개까지 입력해 주세요."
   },
   {
     "id": "model.config.is_valid.cluster_email_batching.app_error",

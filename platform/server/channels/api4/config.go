@@ -128,14 +128,21 @@ func updateConfig(c *Context, w http.ResponseWriter, r *http.Request) {
 	auditRec := c.MakeAuditRecord(model.AuditEventUpdateConfig, model.AuditStatusFail)
 	defer c.LogAuditRec(auditRec)
 
-	cfg.SetDefaults()
-
 	if !c.App.SessionHasPermissionToAny(*c.AppContext.Session(), model.SysconsoleWritePermissions) {
 		c.SetPermissionError(model.SysconsoleWritePermissions...)
 		return
 	}
-
 	appCfg := c.App.Config()
+	// An older full-config client cannot echo fields it does not know about.
+	// Preserve saved rules on omission. An explicit [] intentionally clears them.
+	if cfg.ServiceSettings.BasicSafetyBlockedPhrases == nil {
+		cfg.ServiceSettings.BasicSafetyBlockedPhrases = appCfg.ServiceSettings.BasicSafetyBlockedPhrases
+	}
+	if cfg.ServiceSettings.BasicSafetyBlockedDomains == nil {
+		cfg.ServiceSettings.BasicSafetyBlockedDomains = appCfg.ServiceSettings.BasicSafetyBlockedDomains
+	}
+	cfg.SetDefaults()
+
 	if *appCfg.ServiceSettings.SiteURL != "" && *cfg.ServiceSettings.SiteURL == "" {
 		c.Err = model.NewAppError("updateConfig", "api.config.update_config.clear_siteurl.app_error", nil, "", http.StatusBadRequest)
 		return

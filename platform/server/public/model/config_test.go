@@ -4880,3 +4880,31 @@ func TestElasticsearchSettingsIsValid(t *testing.T) {
 		})
 	}
 }
+
+func TestSafetyFilterConfigDefaults(t *testing.T) {
+	c := &Config{}
+	c.SetDefaults()
+	s := &c.ServiceSettings
+	require.False(t, *s.EnableBasicSafety)
+	require.Equal(t, []string{"너를 계속 괴롭히겠다", "I will keep harassing you"}, s.BasicSafetyBlockedPhrases)
+	require.Equal(t, []string{"www.dumbsplash.com"}, s.BasicSafetyBlockedDomains)
+	s.BasicSafetyBlockedPhrases = []string{}
+	s.BasicSafetyBlockedDomains = []string{}
+	c.SetDefaults()
+	require.NotNil(t, s.BasicSafetyBlockedPhrases)
+	require.Empty(t, s.BasicSafetyBlockedPhrases)
+	require.NotNil(t, s.BasicSafetyBlockedDomains)
+	require.Empty(t, s.BasicSafetyBlockedDomains)
+	require.Nil(t, c.IsValid())
+	for _, bad := range []string{"", "https://blocked.example", "*.example.test", "example.test:1234", "example.test/a", "com", "127.0.0.1", "x..example.test", "example.test.."} {
+		s.BasicSafetyBlockedDomains = []string{bad}
+		require.NotNil(t, c.IsValid(), bad)
+	}
+	s.BasicSafetyBlockedDomains = []string{"BÜCHER.example."}
+	require.Nil(t, c.IsValid())
+	require.Equal(t, "xn--bcher-kva.example", BasicSafetyHostname(s.BasicSafetyBlockedDomains[0]))
+	for _, bad := range [][]string{{" "}, {strings.Repeat("a", 513)}, make([]string, 129)} {
+		s.BasicSafetyBlockedPhrases = bad
+		require.NotNil(t, c.IsValid())
+	}
+}

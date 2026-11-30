@@ -99,14 +99,10 @@ func (a *App) DoPostActionWithCookie(rctx request.CTX, postID, actionId, userID,
 		}
 	}
 
-	if response.Update != nil {
-		if appErr = a.applyPostActionUpdate(rctx, setup, postID, userID, response.Update); appErr != nil {
-			return "", "", appErr
-		}
-	}
-
+	rctx = a.withSafetyRules(rctx)
+	var ephemeralPost *model.Post
 	if response.EphemeralText != "" {
-		ephemeralPost := &model.Post{
+		ephemeralPost = &model.Post{
 			Message:   response.EphemeralText,
 			ChannelId: upstreamRequest.ChannelId,
 			RootId:    setup.rootPostId,
@@ -120,7 +116,20 @@ func (a *App) DoPostActionWithCookie(rctx request.CTX, postID, actionId, userID,
 		for key, value := range setup.retain {
 			ephemeralPost.AddProp(key, value)
 		}
-		a.SendEphemeralPost(rctx, userID, ephemeralPost)
+		if appErr = a.ValidateSafetyContent(rctx, ephemeralPost); appErr != nil {
+			return "", "", appErr
+		}
+	}
+	if response.Update != nil {
+		if appErr = a.applyPostActionUpdate(rctx, setup, postID, userID, response.Update); appErr != nil {
+			return "", "", appErr
+		}
+	}
+
+	if ephemeralPost != nil {
+		if _, _, appErr = a.SendEphemeralPostChecked(rctx, userID, ephemeralPost); appErr != nil {
+			return "", "", appErr
+		}
 	}
 
 	return clientTriggerId, response.GotoLocation, nil

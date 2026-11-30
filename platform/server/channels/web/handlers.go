@@ -165,12 +165,17 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		App:        appInstance,
 	}
 
+	// The incoming webhook URL contains its bearer credential.
+	requestPath := r.URL.Path
+	if h.HandlerName == "incomingWebhook" {
+		requestPath = "/hooks/{id}"
+	}
 	requestID := model.NewId()
 	var rateLimitExceeded bool
 	defer func() {
 		responseLogFields := []mlog.Field{
 			mlog.String("method", r.Method),
-			mlog.String("url", r.URL.Path),
+			mlog.String("url", requestPath),
 			mlog.String("request_id", requestID),
 		}
 		// if there is a valid session and userID then include the user_id
@@ -187,7 +192,7 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		if statusCode != "0" {
 			responseLogFields = append(responseLogFields, mlog.String("status_code", statusCode))
 		}
-		mlog.Debug("Received HTTP request", responseLogFields...)
+		appInstance.Log().Debug("Received HTTP request", responseLogFields...)
 
 		if !rateLimitExceeded {
 			h.recordMetrics(c, r, now, statusCode)
@@ -200,7 +205,7 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		requestID,
 		utils.GetIPAddress(r, c.App.Config().ServiceSettings.TrustedProxyIPHeader),
 		r.Header.Get("X-Forwarded-For"),
-		r.URL.Path,
+		requestPath,
 		r.UserAgent(),
 		r.Header.Get("Accept-Language"),
 		t,
@@ -437,7 +442,7 @@ func (h Handler) handleContextError(c *Context, w http.ResponseWriter, r *http.R
 			mlog.String("error_id", c.Err.Id),
 			mlog.String("error_message", c.Err.Message),
 			mlog.String("error_where", c.Err.Where),
-			mlog.String("request_path", r.URL.Path),
+			mlog.String("request_path", c.AppContext.Path()),
 			mlog.String("request_method", r.Method),
 			mlog.String("detailed_error", c.Err.DetailedError),
 		)
@@ -453,7 +458,7 @@ func (h Handler) handleContextError(c *Context, w http.ResponseWriter, r *http.R
 	// We don't want the server logs to be translated as per user locale.
 	c.Err.Translate(c.AppContext.T)
 
-	c.Err.Where = r.URL.Path
+	c.Err.Where = c.AppContext.Path()
 
 	// Block out detailed error when not in developer mode
 	if !*c.App.Config().ServiceSettings.EnableDeveloper {

@@ -53,6 +53,13 @@ func GetCommandProvider(name string) CommandProvider {
 }
 
 func (a *App) CreateCommandPost(rctx request.CTX, post *model.Post, teamID string, response *model.CommandResponse, skipSlackParsing bool) (*model.Post, *model.AppError) {
+	if err := prepareCommandContent(post, response, skipSlackParsing); err != nil {
+		return nil, err
+	}
+	return a.publishCommandPost(rctx, post, response)
+}
+
+func prepareCommandContent(post *model.Post, response *model.CommandResponse, skipSlackParsing bool) *model.AppError {
 	if skipSlackParsing {
 		post.Message = response.Text
 	} else {
@@ -63,13 +70,17 @@ func (a *App) CreateCommandPost(rctx request.CTX, post *model.Post, teamID strin
 
 	if strings.HasPrefix(post.Type, model.PostSystemMessagePrefix) {
 		err := model.NewAppError("CreateCommandPost", "api.context.invalid_param.app_error", map[string]any{"Name": "post.type"}, "", http.StatusBadRequest)
-		return nil, err
+		return err
 	}
 
 	if response.Attachments != nil {
 		model.ParseMessageAttachment(post, response.Attachments)
 	}
 
+	return nil
+}
+
+func (a *App) publishCommandPost(rctx request.CTX, post *model.Post, response *model.CommandResponse) (*model.Post, *model.AppError) {
 	if response.ResponseType == model.CommandResponseTypeInChannel {
 		// Bot-style (non-builtin) command responses are flagged via from_webhook by
 		// HandleCommandResponsePost, which also sets override_username/override_icon_url
@@ -125,7 +136,9 @@ func (a *App) CreateCommandPost(rctx request.CTX, post *model.Post, teamID strin
 	}
 
 	if (response.ResponseType == "" || response.ResponseType == model.CommandResponseTypeEphemeral) && (response.Text != "" || response.Attachments != nil) {
-		a.SendEphemeralPost(rctx, post.UserId, post)
+		if _, _, err := a.SendEphemeralPostChecked(rctx, post.UserId, post); err != nil {
+			return nil, err
+		}
 	}
 
 	return post, nil
@@ -663,21 +676,34 @@ func (a *App) HandleCommandResponse(rctx request.CTX, command *model.Command, ar
 	}
 
 	var lastError *model.AppError
-	_, err := a.HandleCommandResponsePost(rctx, command, args, response, builtIn)
-
-	if err != nil {
-		rctx.Logger().Debug("Error occurred in handling command response post", mlog.Err(err))
-		lastError = err
-	}
-
-	if response.ExtraResponses != nil {
-		for _, resp := range response.ExtraResponses {
-			_, err := a.HandleCommandResponsePost(rctx, command, args, resp, builtIn)
-
-			if err != nil {
-				rctx.Logger().Debug("Error occurred in handling command response post", mlog.Err(err))
-				lastError = err
+	rctx = a.withSafetyRules(rctx)
+	responses := append([]*model.CommandResponse{response}, response.ExtraResponses...)
+	posts := make([]*model.Post, len(responses))
+	for i, part := range responses {
+		if part == nil {
+			continue
+		}
+		p, err := a.prepareCommandResponsePost(rctx, command, args, part, builtIn)
+		if err != nil {
+			lastError = err
+			continue
+		}
+		if len(responses) > 1 {
+			if err = a.ValidateSafetyContent(rctx, p); err != nil {
+				return nil, err
 			}
+		}
+		posts[i] = p
+	}
+	for i, post := range posts {
+		if post == nil {
+			continue
+		}
+		if _, err := a.publishCommandPost(rctx, post, responses[i]); err != nil {
+			if err.Id == SafetyContentBlockedErrorID {
+				return nil, err
+			}
+			lastError = err
 		}
 	}
 
@@ -689,6 +715,15 @@ func (a *App) HandleCommandResponse(rctx request.CTX, command *model.Command, ar
 }
 
 func (a *App) HandleCommandResponsePost(rctx request.CTX, command *model.Command, args *model.CommandArgs, response *model.CommandResponse, builtIn bool) (*model.Post, *model.AppError) {
+	post, err := a.prepareCommandResponsePost(rctx, command, args, response, builtIn)
+	if err != nil {
+		return nil, err
+	}
+	_, err = a.publishCommandPost(rctx, post, response)
+	return post, err
+}
+
+func (a *App) prepareCommandResponsePost(rctx request.CTX, command *model.Command, args *model.CommandArgs, response *model.CommandResponse, builtIn bool) (*model.Post, *model.AppError) {
 	post := &model.Post{}
 	post.ChannelId = args.ChannelId
 	post.RootId = args.RootId
@@ -737,11 +772,7 @@ func (a *App) HandleCommandResponsePost(rctx request.CTX, command *model.Command
 		response.Attachments = a.ProcessMessageAttachments(rctx, response.Attachments)
 	}
 
-	if _, err := a.CreateCommandPost(rctx, post, args.TeamId, response, response.SkipSlackParsing); err != nil {
-		return post, err
-	}
-
-	return post, nil
+	return post, prepareCommandContent(post, response, response.SkipSlackParsing)
 }
 
 func (a *App) CreateCommand(cmd *model.Command) (*model.Command, *model.AppError) {

@@ -24,6 +24,7 @@ import (
 	"github.com/builder-shin/orlu/platform/server/public/third_party/ldap"
 	"github.com/pkg/errors"
 	"golang.org/x/net/http/httpguts"
+	"golang.org/x/net/idna"
 
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/builder-shin/orlu/platform/server/public/utils"
@@ -468,6 +469,8 @@ type ServiceSettings struct {
 	EnableAPITeamDeletion                             *bool
 	EnableAPITriggerAdminNotifications                *bool
 	EnableBasicSafety                                 *bool
+	BasicSafetyBlockedPhrases                         []string `access:"write_restrictable"` // telemetry: none
+	BasicSafetyBlockedDomains                         []string `access:"write_restrictable"` // telemetry: none
 	EnableSelfServiceAccountDeletion                  *bool
 	EnableAPIUserDeletion                             *bool
 	EnableAPIPostDeletion                             *bool
@@ -909,6 +912,12 @@ func (s *ServiceSettings) SetDefaults(isUpdate bool) {
 		s.EnableAPITriggerAdminNotifications = new(false)
 	}
 
+	if s.BasicSafetyBlockedPhrases == nil {
+		s.BasicSafetyBlockedPhrases = []string{"너를 계속 괴롭히겠다", "I will keep harassing you"}
+	}
+	if s.BasicSafetyBlockedDomains == nil {
+		s.BasicSafetyBlockedDomains = []string{"www.dumbsplash.com"}
+	}
 	if s.EnableBasicSafety == nil {
 		s.EnableBasicSafety = new(false)
 	}
@@ -4922,7 +4931,34 @@ func (s *SamlSettings) isValid() *AppError {
 	return nil
 }
 
+// BasicSafetyHostname converts a DNS hostname to its comparison form. A rule must
+// name a host, never a wildcard, URL, IP address or single DNS label.
+func BasicSafetyHostname(host string) string {
+	ascii, err := idna.Lookup.ToASCII(host)
+	ascii = strings.ToLower(strings.TrimSuffix(ascii, "."))
+	if err != nil || !strings.Contains(ascii, ".") || strings.HasSuffix(ascii, ".") || strings.Contains(ascii, "_") || !isDomainName(ascii) || net.ParseIP(ascii) != nil {
+		return ""
+	}
+	return ascii
+}
+
 func (s *ServiceSettings) isValid() *AppError {
+	invalidRules := func() *AppError {
+		return NewAppError("Config.IsValid", "model.config.is_valid.basic_safety_rules", nil, "", http.StatusBadRequest)
+	}
+	if len(s.BasicSafetyBlockedPhrases) > 128 || len(s.BasicSafetyBlockedDomains) > 128 {
+		return invalidRules()
+	}
+	for _, phrase := range s.BasicSafetyBlockedPhrases {
+		if len(phrase) > 512 || strings.TrimSpace(phrase) == "" {
+			return invalidRules()
+		}
+	}
+	for _, host := range s.BasicSafetyBlockedDomains {
+		if len(host) > 254 || BasicSafetyHostname(host) == "" {
+			return invalidRules()
+		}
+	}
 	if *s.SiteURL == "" && *s.AllowCookiesForSubdomains {
 		return NewAppError("Config.IsValid", "model.config.is_valid.allow_cookies_for_subdomains.app_error", nil, "", http.StatusBadRequest)
 	}

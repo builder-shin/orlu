@@ -5,6 +5,7 @@ package web
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"strings"
@@ -13,7 +14,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/builder-shin/orlu/platform/server/channels/app"
 	"github.com/builder-shin/orlu/platform/server/public/model"
+	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 )
 
 func TestIncomingWebhook(t *testing.T) {
@@ -277,4 +280,31 @@ func TestCommandWebhooks(t *testing.T) {
 
 	resp, _ = http.Post(apiClient.URL+"/hooks/commands/"+hook.Id, "application/json", bytes.NewBufferString(`{"text":"this is a test"}`))
 	require.Equal(t, http.StatusBadRequest, resp.StatusCode)
+}
+
+func TestSafetyFilterIncomingWebhookDebug(t *testing.T) {
+	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(c *model.Config) {
+		*c.LogSettings.EnableWebhookDebugging = true
+		*c.ServiceSettings.EnableBasicSafety = true
+		c.ServiceSettings.BasicSafetyBlockedPhrases = []string{"synthetic policy fixture"}
+	})
+	hook, e := th.App.CreateIncomingWebhookForChannel(th.BasicUser.Id, th.BasicChannel, &model.IncomingWebhook{ChannelId: th.BasicChannel.Id})
+	require.Nil(t, e)
+	var logs mlog.Buffer
+	require.NoError(t, mlog.AddWriterTarget(th.TestLogger, &logs, true, mlog.LvlDebug, mlog.LvlInfo, mlog.LvlWarn, mlog.LvlError))
+	resp, err := http.Post(apiClient.URL+"/hooks/"+hook.Id, "application/json", strings.NewReader(`{"text":"synthetic policy fixture"}`))
+	require.NoError(t, err)
+	defer resp.Body.Close()
+	require.Equal(t, http.StatusBadRequest, resp.StatusCode)
+	var result model.AppError
+	require.NoError(t, json.NewDecoder(resp.Body).Decode(&result))
+	require.Equal(t, app.SafetyContentBlockedErrorID, result.Id)
+	require.False(t, strings.Contains(result.Where, hook.Id))
+	require.NoError(t, th.TestLogger.Flush())
+	captured := logs.String()
+	require.True(t, strings.Contains(captured, "Incoming webhook rejected"))
+	require.True(t, strings.Contains(captured, "Received HTTP request"))
+	require.False(t, strings.Contains(captured, hook.Id))
+	require.False(t, strings.Contains(captured, "synthetic policy fixture"))
 }

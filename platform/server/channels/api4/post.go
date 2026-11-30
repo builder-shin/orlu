@@ -239,7 +239,11 @@ func createEphemeralPost(c *Context, w http.ResponseWriter, r *http.Request) {
 	}
 
 	// We prepare again the post here, so we can ignore the isMemberForPreviews return value from SendEphemeralPost
-	rp, _ := c.App.SendEphemeralPost(c.AppContext, ephRequest.UserID, c.App.PostWithProxyRemovedFromImageURLs(ephRequest.Post))
+	rp, _, appErr := c.App.SendEphemeralPostChecked(c.AppContext, ephRequest.UserID, c.App.PostWithProxyRemovedFromImageURLs(ephRequest.Post))
+	if appErr != nil {
+		c.Err = appErr
+		return
+	}
 
 	w.WriteHeader(http.StatusCreated)
 	rp = model.AddPostActionCookies(rp, c.App.PostActionCookieSecret())

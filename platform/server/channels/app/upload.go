@@ -88,9 +88,14 @@ func (a *App) CreateUploadSession(rctx request.CTX, us *model.UploadSession) (*m
 			err := model.NewAppError("CreateUploadSession", "app.upload.create.cannot_upload_to_restricted_dm.error", nil, "", http.StatusBadRequest)
 			return nil, err
 		}
+		if e := a.validateSafetyFilename(rctx, model.SanitizeFilename(us.Filename)); e != nil {
+			return nil, e
+		}
 	}
-
 	us, storeErr := a.Srv().Store().UploadSession().Save(us)
+	if errors.Is(storeErr, store.ErrUserBlock) {
+		return nil, userBlockError(storeErr)
+	}
 	if storeErr != nil {
 		return nil, model.NewAppError("CreateUploadSession", "app.upload.create.save.app_error", nil, "", http.StatusInternalServerError).Wrap(storeErr)
 	}
@@ -173,11 +178,21 @@ func (a *App) UploadData(rctx request.CTX, us *model.UploadSession, rd io.Reader
 		if restricted {
 			return nil, model.NewAppError("UploadData", "app.upload.create.cannot_upload_to_restricted_dm.error", nil, "", http.StatusBadRequest)
 		}
+		if e := a.validateSafetyFilename(rctx, model.SanitizeFilename(storedSession.Filename)); e != nil {
+			return nil, e
+		}
 	}
 	if a.Srv().requiresManagedFiles() {
 		info, appErr := a.uploadManagedData(rctx, storedSession, rd)
 		us.FileOffset = storedSession.FileOffset
 		return info, appErr
+	}
+	// Legacy streaming accepts a caller-provided path. Check its effective name
+	// as well if it differs from the primary session already checked above.
+	if us.Type == model.UploadTypeAttachment && us.Filename != storedSession.Filename {
+		if e := a.validateSafetyFilename(rctx, model.SanitizeFilename(us.Filename)); e != nil {
+			return nil, e
+		}
 	}
 	uploadPath := us.Path
 	if us.Type == model.UploadTypeImport {

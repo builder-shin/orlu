@@ -20,7 +20,7 @@ func TestSaveScheduledPost(t *testing.T) {
 	user1ConnID := model.NewId()
 
 	t.Run("base case", func(t *testing.T) {
-		userId := model.NewId()
+		userId := th.BasicUser.Id
 
 		channel, err := th.GetSqlStore().Channel().Save(th.Context, &model.Channel{
 			Name:        model.NewId(),
@@ -103,7 +103,7 @@ func TestSaveScheduledPost(t *testing.T) {
 	})
 
 	t.Run("cannot schedule post in an archived channel", func(t *testing.T) {
-		userId := model.NewId()
+		userId := th.BasicUser.Id
 
 		channel, err := th.GetSqlStore().Channel().Save(th.Context, &model.Channel{
 			Name:        model.NewId(),
@@ -144,7 +144,7 @@ func TestSaveScheduledPost(t *testing.T) {
 	})
 
 	t.Run("can scheduled multiple posts in the same channel", func(t *testing.T) {
-		userId := model.NewId()
+		userId := th.BasicUser.Id
 
 		channel, err := th.GetSqlStore().Channel().Save(th.Context, &model.Channel{
 			Name:        model.NewId(),
@@ -188,7 +188,7 @@ func TestSaveScheduledPost(t *testing.T) {
 	})
 
 	t.Run("cannot save an empty post", func(t *testing.T) {
-		userId := model.NewId()
+		userId := th.BasicUser.Id
 
 		channel, err := th.GetSqlStore().Channel().Save(th.Context, &model.Channel{
 			Name:        model.NewId(),
@@ -516,7 +516,7 @@ func TestUpdateScheduledPost(t *testing.T) {
 
 	t.Run("base case", func(t *testing.T) {
 		// first we'll create a scheduled post
-		userId := model.NewId()
+		userId := th.BasicUser.Id
 
 		channel, err := th.GetSqlStore().Channel().Save(th.Context, &model.Channel{
 			Name:        model.NewId(),
@@ -568,7 +568,7 @@ func TestUpdateScheduledPost(t *testing.T) {
 
 	t.Run("should only allow updating limited fields", func(t *testing.T) {
 		// first we'll create a scheduled post
-		userId := model.NewId()
+		userId := th.BasicUser.Id
 
 		channel, err := th.GetSqlStore().Channel().Save(th.Context, &model.Channel{
 			Name:        model.NewId(),
@@ -677,7 +677,7 @@ func TestUpdateScheduledPost(t *testing.T) {
 
 	t.Run("burn on read scheduled post - verify type is preserved on create and update", func(t *testing.T) {
 		// Create a scheduled post with burn on read type
-		userId := model.NewId()
+		userId := th.BasicUser.Id
 
 		channel, err := th.GetSqlStore().Channel().Save(th.Context, &model.Channel{
 			Name:        model.NewId(),

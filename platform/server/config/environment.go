@@ -73,6 +73,15 @@ func applyEnvKey(key, value string, rValueSubject reflect.Value) {
 			rFieldValue.Set(reflect.ValueOf(intVal))
 		}
 	case reflect.Slice:
+		// Phrases can contain whitespace. Use JSON arrays for both safety lists,
+		// including [] for an explicit empty override.
+		if key == "BASICSAFETYBLOCKEDPHRASES" || key == "BASICSAFETYBLOCKEDDOMAINS" {
+			var rules []string
+			if err := json.Unmarshal([]byte(value), &rules); err == nil && rules != nil {
+				rFieldValue.Set(reflect.ValueOf(rules))
+			}
+			return
+		}
 		if rFieldValue.Type() == reflect.TypeFor[json.RawMessage]() {
 			rFieldValue.Set(reflect.ValueOf([]byte(value)))
 			break

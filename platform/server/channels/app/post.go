@@ -417,6 +417,9 @@ func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Chan
 		post.CreateAt = model.GetMillis()
 	}
 
+	if err = a.prepareSafetyPublication(rctx, post); err != nil {
+		return nil, false, err
+	}
 	post = a.getEmbedsAndImages(rctx, post, true)
 	previewPost := post.GetPreviewPost()
 	if previewPost != nil {
@@ -789,6 +792,15 @@ func (a *App) handlePostEvents(rctx request.CTX, post *model.Post, user *model.U
 // sets override_username or override_icon_url on an ephemeral post will see it
 // rendered to themselves only.
 func (a *App) SendEphemeralPost(rctx request.CTX, userID string, post *model.Post) (*model.Post, bool) {
+	p, member, _ := a.SendEphemeralPostChecked(rctx, userID, post)
+	return p, member
+}
+
+// SendEphemeralPostChecked surfaces publication failures to REST and integration callers.
+func (a *App) SendEphemeralPostChecked(rctx request.CTX, userID string, post *model.Post) (*model.Post, bool, *model.AppError) {
+	if err := a.prepareSafetyPublication(rctx, post); err != nil {
+		return nil, false, err
+	}
 	post.Type = model.PostTypeEphemeral
 
 	// fill in fields which haven't been specified which have sensible defaults
@@ -825,10 +837,18 @@ func (a *App) SendEphemeralPost(rctx request.CTX, userID string, post *model.Pos
 	message.Add("post", postJSON)
 	a.Publish(message)
 
-	return post, isMemberForPreviews
+	return post, isMemberForPreviews, nil
 }
 
 func (a *App) UpdateEphemeralPost(rctx request.CTX, userID string, post *model.Post) (*model.Post, bool) {
+	p, member, _ := a.updateEphemeralPostChecked(rctx, userID, post)
+	return p, member
+}
+
+func (a *App) updateEphemeralPostChecked(rctx request.CTX, userID string, post *model.Post) (*model.Post, bool, *model.AppError) {
+	if err := a.prepareSafetyPublication(rctx, post); err != nil {
+		return nil, false, err
+	}
 	post.Type = model.PostTypeEphemeral
 
 	post.UpdateAt = model.GetMillis()
@@ -859,7 +879,7 @@ func (a *App) UpdateEphemeralPost(rctx request.CTX, userID string, post *model.P
 	message.Add("post", postJSON)
 	a.Publish(message)
 
-	return post, isMemberForPreviews
+	return post, isMemberForPreviews, nil
 }
 
 func (a *App) DeleteEphemeralPost(rctx request.CTX, userID, postID string) {
@@ -988,6 +1008,12 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 		newPost.IsPinned = receivedUpdatedPost.IsPinned
 		newPost.HasReactions = receivedUpdatedPost.HasReactions
 		newPost.SetProps(receivedUpdatedPost.GetProps())
+		// Only the publication check may replace the stored permalink decision.
+		if permission := oldPost.GetProp(suppressSafetyPermalink); permission != nil {
+			newPost.AddProp(suppressSafetyPermalink, permission)
+		} else if newPost.GetProp(suppressSafetyPermalink) != nil {
+			newPost.DelProp(suppressSafetyPermalink)
+		}
 
 		// SanitizeProps above left identity props untouched for federated posts
 		// (RemoteId set), so receivedUpdatedPost.GetProps() already IS the
@@ -1059,6 +1085,16 @@ func (a *App) UpdatePost(rctx request.CTX, receivedUpdatedPost *model.Post, upda
 		// content changes); create writes both together. Mirrors webhook.go.
 		model.RefreshInteractiveActionsOnPost(newPost, newPost.GetProp(model.PostPropsMmBlocksActions))
 
+		newPost.FileIds = receivedUpdatedPost.FileIds
+	}
+	creator := rctx.Session().UserId
+	if updatePostOptions.FileCreatorID != "" {
+		creator = updatePostOptions.FileCreatorID
+	}
+	if appErr = a.validateSafetyContent(rctx, newPost, creator, oldPost.Id, updatePostOptions.IsRestorePost); appErr != nil {
+		return nil, false, appErr
+	}
+	if !updatePostOptions.SafeUpdate {
 		var fileIds []string
 		fileIds, appErr = a.processPostFileChanges(rctx, receivedUpdatedPost, oldPost, updatePostOptions)
 		if appErr != nil {
@@ -3375,7 +3411,7 @@ func (a *App) ValidateMoveOrCopy(rctx request.CTX, wpl *model.WranglerPostList, 
 }
 
 func (a *App) CopyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList, targetChannel *model.Channel) (*model.Post, bool, *model.AppError) {
-	return a.copyWranglerPostlist(rctx, wpl, targetChannel, nil, rctx.Session().UserId)
+	return a.copyWranglerPostlist(rctx, wpl, targetChannel, nil, rctx.Session().UserId, nil)
 }
 
 func checkThreadMove(guard store.ThreadMoveGuard) *model.AppError {
@@ -3387,9 +3423,15 @@ func checkThreadMove(guard store.ThreadMoveGuard) *model.AppError {
 	return nil
 }
 
-func (a *App) copyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList, targetChannel *model.Channel, guard store.ThreadMoveGuard, actorID string) (*model.Post, bool, *model.AppError) {
+func (a *App) copyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList, targetChannel *model.Channel, guard store.ThreadMoveGuard, actorID string, reservedRoot *model.Post) (*model.Post, bool, *model.AppError) {
 	var appErr *model.AppError
 	var newRootPost *model.Post
+	rctx = a.withSafetyRules(rctx)
+	for _, p := range wpl.Posts {
+		if err := a.validateSafetyContent(rctx, p, p.UserId, p.Id, false); err != nil {
+			return nil, false, err
+		}
+	}
 
 	if wpl.ContainsFileAttachments() {
 		// The thread contains at least one attachment. To properly move the
@@ -3448,8 +3490,11 @@ func (a *App) copyWranglerPostlist(rctx request.CTX, wpl *model.WranglerPostList
 			rctx.Logger().Error("Failed to get reactions on original post")
 		}
 
-		newPost := post.Clone()
-		newPost = newPost.CleanPost()
+		newPost := post.Clone().CleanPost()
+		if i == 0 && reservedRoot != nil {
+			newPost = reservedRoot
+			newPost.FileIds = post.FileIds
+		}
 		newPost.ChannelId = targetChannel.Id
 
 		// The original post's display-identity props were already stripped
@@ -3575,36 +3620,61 @@ func (a *App) MoveThread(rctx request.CTX, postID string, sourceChannelID, chann
 		return model.NewAppError("validateMoveOrCopy", "app.post.move_thread_command.error", nil, "target team is nil", http.StatusBadRequest)
 	}
 
-	// Begin creating the new thread.
-	rctx.Logger().Info("Wrangler is moving a thread", mlog.String("user_id", user.Id), mlog.String("original_post_id", wpl.RootPost().Id), mlog.String("original_channel_id", originalChannel.Id))
-
-	// To simulate the move, we first copy the original messages(s) to the
-	// new channel and later delete the original messages(s).
-	newRootPost, _, appErr := a.copyWranglerPostlist(rctx, wpl, targetChannel, guard, user.Id)
-	if appErr != nil {
-		return appErr
-	}
-
 	T, err := i18n.GetTranslationsBySystemLocale()
 	if err != nil {
 		return model.NewAppError("MoveThread", "app.post.move_thread_command.error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
 
-	ephemeralPostProps := model.StringInterface{
-		"TranslationID": "app.post.move_thread.from_another_channel",
+	rctx = a.withSafetyRules(rctx)
+	reservedRoot := wpl.RootPost().Clone().CleanPost()
+	newRootID := reservedRoot.ReserveID()
+	targetNotice := &model.Post{
+		UserId: user.Id, Type: model.PostTypeWrangler, RootId: newRootID, ChannelId: channelID,
+		Message: T("app.post.move_thread.from_another_channel"),
+		Props:   model.StringInterface{"TranslationID": "app.post.move_thread.from_another_channel"},
+	}
+	// Translate to the system locale, webapp will attempt to render in each user's specific locale (based on the TranslationID prop) before falling back on the initiating user's locale
+	ephemeralPostProps := model.StringInterface{}
+
+	msg := T("app.post.move_thread_command.direct_or_group.multiple_messages", model.StringInterface{"NumMessages": wpl.NumPosts()})
+	ephemeralPostProps["TranslationID"] = "app.post.move_thread_command.direct_or_group.multiple_messages"
+	if wpl.NumPosts() == 1 {
+		msg = T("app.post.move_thread_command.direct_or_group.one_message")
+		ephemeralPostProps["TranslationID"] = "app.post.move_thread_command.direct_or_group.one_message"
+	}
+
+	if targetChannel.TeamId != "" {
+		newPostLink := makePostLink(*a.Config().ServiceSettings.SiteURL, targetTeam.Name, newRootID)
+		msg = T("app.post.move_thread_command.channel.multiple_messages", model.StringInterface{"NumMessages": wpl.NumPosts(), "Link": newPostLink})
+		ephemeralPostProps["TranslationID"] = "app.post.move_thread_command.channel.multiple_messages"
+		if wpl.NumPosts() == 1 {
+			msg = T("app.post.move_thread_command.channel.one_message", model.StringInterface{"Link": newPostLink})
+			ephemeralPostProps["TranslationID"] = "app.post.move_thread_command.channel.one_message"
+		}
+		ephemeralPostProps["MovedThreadPermalink"] = newPostLink
+	}
+
+	ephemeralPostProps["NumMessages"] = wpl.NumPosts()
+
+	sourceNotice := &model.Post{
+		UserId: user.Id, Type: model.PostTypeWrangler, ChannelId: originalChannel.Id,
+		Message: msg, Props: ephemeralPostProps,
+	}
+	for _, notice := range []*model.Post{targetNotice, sourceNotice} {
+		if e := a.ValidateSafetyContent(rctx, notice); e != nil {
+			return e
+		}
+	}
+
+	rctx.Logger().Info("Wrangler is moving a thread", mlog.String("user_id", user.Id), mlog.String("original_post_id", wpl.RootPost().Id), mlog.String("original_channel_id", originalChannel.Id))
+	newRootPost, _, appErr := a.copyWranglerPostlist(rctx, wpl, targetChannel, guard, user.Id, reservedRoot)
+	if appErr != nil {
+		return appErr
 	}
 	if e := checkThreadMove(guard); e != nil {
 		return e
 	}
-	_, _, appErr = a.CreatePost(rctx, &model.Post{
-		UserId:    user.Id,
-		Type:      model.PostTypeWrangler,
-		RootId:    newRootPost.Id,
-		ChannelId: channelID,
-		Message:   T("app.post.move_thread.from_another_channel"),
-		Props:     ephemeralPostProps,
-	}, targetChannel, model.CreatePostFlags{})
-	if appErr != nil {
+	if _, _, appErr = a.CreatePost(rctx, targetNotice, targetChannel, model.CreatePostFlags{}); appErr != nil {
 		return appErr
 	}
 	// Cleanup is handled by simply deleting the root post. Any comments/replies
@@ -3623,45 +3693,10 @@ func (a *App) MoveThread(rctx request.CTX, postID string, sourceChannelID, chann
 
 	rctx.Logger().Info("Wrangler thread move complete", mlog.String("user_id", user.Id), mlog.String("new_post_id", newRootPost.Id), mlog.String("channel_id", channelID))
 
-	// Translate to the system locale, webapp will attempt to render in each user's specific locale (based on the TranslationID prop) before falling back on the initiating user's locale
-	ephemeralPostProps = model.StringInterface{}
-
-	msg := T("app.post.move_thread_command.direct_or_group.multiple_messages", model.StringInterface{"NumMessages": wpl.NumPosts()})
-	ephemeralPostProps["TranslationID"] = "app.post.move_thread_command.direct_or_group.multiple_messages"
-	if wpl.NumPosts() == 1 {
-		msg = T("app.post.move_thread_command.direct_or_group.one_message")
-		ephemeralPostProps["TranslationID"] = "app.post.move_thread_command.direct_or_group.one_message"
-	}
-
-	if targetChannel.TeamId != "" {
-		targetTeam, teamErr := a.GetTeam(targetChannel.TeamId)
-		if teamErr != nil {
-			return teamErr
-		}
-		targetName := targetTeam.Name
-		newPostLink := makePostLink(*a.Config().ServiceSettings.SiteURL, targetName, newRootPost.Id)
-		msg = T("app.post.move_thread_command.channel.multiple_messages", model.StringInterface{"NumMessages": wpl.NumPosts(), "Link": newPostLink})
-		ephemeralPostProps["TranslationID"] = "app.post.move_thread_command.channel.multiple_messages"
-		if wpl.NumPosts() == 1 {
-			msg = T("app.post.move_thread_command.channel.one_message", model.StringInterface{"Link": newPostLink})
-			ephemeralPostProps["TranslationID"] = "app.post.move_thread_command.channel.one_message"
-		}
-		ephemeralPostProps["MovedThreadPermalink"] = newPostLink
-	}
-
-	ephemeralPostProps["NumMessages"] = wpl.NumPosts()
-
 	if e := checkThreadMove(guard); e != nil {
 		return e
 	}
-	_, _, appErr = a.CreatePost(rctx, &model.Post{
-		UserId:    user.Id,
-		Type:      model.PostTypeWrangler,
-		ChannelId: originalChannel.Id,
-		Message:   msg,
-		Props:     ephemeralPostProps,
-	}, originalChannel, model.CreatePostFlags{})
-	if appErr != nil {
+	if _, _, appErr = a.CreatePost(rctx, sourceNotice, originalChannel, model.CreatePostFlags{}); appErr != nil {
 		return appErr
 	}
 

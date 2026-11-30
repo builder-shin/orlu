@@ -836,3 +836,45 @@ func TestMigrateConfig(t *testing.T) {
 		require.NoError(t, err)
 	})
 }
+
+func TestSafetyFilterConfigAccess(t *testing.T) {
+	th := Setup(t)
+	ctx := context.Background()
+	admin := th.SystemAdminClient
+	patch := &model.Config{}
+	patch.ServiceSettings.BasicSafetyBlockedPhrases = []string{"filter access fixture"}
+	patch.ServiceSettings.BasicSafetyBlockedDomains = []string{}
+	_, _, err := admin.PatchConfig(ctx, patch)
+	require.NoError(t, err)
+	require.Equal(t, patch.ServiceSettings.BasicSafetyBlockedPhrases, th.App.Config().ServiceSettings.BasicSafetyBlockedPhrases)
+	require.NotNil(t, th.App.Config().ServiceSettings.BasicSafetyBlockedDomains)
+	require.Empty(t, th.App.Config().ServiceSettings.BasicSafetyBlockedDomains)
+	// Older admin clients submit a full configuration without these two fields.
+	legacy, _, err := admin.GetConfig(ctx)
+	require.NoError(t, err)
+	legacy.ServiceSettings.BasicSafetyBlockedPhrases = nil
+	legacy.ServiceSettings.BasicSafetyBlockedDomains = nil
+	_, _, err = admin.UpdateConfig(ctx, legacy)
+	require.NoError(t, err)
+	require.Equal(t, patch.ServiceSettings.BasicSafetyBlockedPhrases, th.App.Config().ServiceSettings.BasicSafetyBlockedPhrases)
+	require.Equal(t, []string{}, th.App.Config().ServiceSettings.BasicSafetyBlockedDomains)
+	for _, client := range []*model.Client4{th.Client, model.NewAPIv4Client(th.Client.URL)} {
+		public, _, err := client.GetClientConfig(ctx, "")
+		require.NoError(t, err)
+		require.NotContains(t, public, "BasicSafetyBlockedPhrases")
+		require.NotContains(t, public, "BasicSafetyBlockedDomains")
+	}
+	for _, perm := range []*model.Permission{model.PermissionSysconsoleReadIntegrationsIntegrationManagement, model.PermissionSysconsoleWriteIntegrationsIntegrationManagement} {
+		th.AddPermissionToRole(t, perm.Id, model.SystemUserRoleId)
+		defer th.RemovePermissionFromRole(t, perm.Id, model.SystemUserRoleId)
+	}
+	cfg, _, err := th.Client.GetConfig(ctx)
+	require.NoError(t, err)
+	require.Empty(t, cfg.ServiceSettings.BasicSafetyBlockedPhrases)
+	patch.ServiceSettings.BasicSafetyBlockedPhrases = []string{"delegated attempt"}
+	_, _, err = th.Client.PatchConfig(ctx, patch)
+	require.NoError(t, err)
+	require.Equal(t, []string{"filter access fixture"}, th.App.Config().ServiceSettings.BasicSafetyBlockedPhrases)
+	diffs := config.ConfigDiffs{{Path: "ServiceSettings.BasicSafetyBlockedPhrases", ActualVal: "private fixture"}, {Path: "ServiceSettings.BasicSafetyBlockedDomains", ActualVal: "domain fixture"}}
+	require.NotContains(t, fmt.Sprint(diffs.Auditable()), "fixture")
+}

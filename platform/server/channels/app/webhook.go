@@ -508,11 +508,29 @@ func (a *App) CreateWebhookPost(rctx request.CTX, userID string, channel *model.
 		}
 	}
 
+	rctx = a.withSafetyRules(rctx)
+	if rules := a.safetyRules(rctx); rules != nil {
+		for _, value := range []string{effectiveOverrideUsername, effectiveOverrideIconURL, effectiveOverrideIconEmoji, effectiveWebhookDisplayName} {
+			if rules.blocks(value) {
+				return nil, safetyBlocked()
+			}
+		}
+		if err := a.ValidateSafetyContent(rctx, post); err != nil {
+			return nil, err
+		}
+	}
 	splits, err := splitWebhookPost(post, a.MaxPostSize(), mmBlocksEnabled)
 	if err != nil {
 		return nil, err
 	}
 
+	if len(splits) > 1 {
+		for _, part := range splits {
+			if err := a.ValidateSafetyContent(rctx, part); err != nil {
+				return nil, err
+			}
+		}
+	}
 	var returnPost *model.Post
 	for i, split := range splits {
 		flags := model.CreatePostFlags{
@@ -526,6 +544,9 @@ func (a *App) CreateWebhookPost(rctx request.CTX, userID string, channel *model.
 		}
 		created, _, err := a.CreatePost(rctx, split, channel, flags)
 		if err != nil {
+			if err.Id == SafetyContentBlockedErrorID {
+				return nil, err
+			}
 			return nil, model.NewAppError("CreateWebhookPost", "api.post.create_webhook_post.creating.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 		}
 		if i == 0 {

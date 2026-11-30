@@ -245,11 +245,20 @@ func (a *App) postScheduledPost(rctx request.CTX, scheduledPost *model.Scheduled
 		return scheduledPostFailed, err
 	}
 
+	rctx = rctx.WithContext(context.WithValue(rctx.Context(), scheduledSafetyActorKey{}, scheduledPost.UserId))
 	_, _, appErr = a.CreatePost(rctx.WithContext(context.WithValue(rctx.Context(), model.PostContextKeyIsScheduledPost, true)), post, channel, model.CreatePostFlags{
 		TriggerWebhooks: true,
 		SetOnline:       false,
 	})
 	if appErr != nil {
+		switch appErr.Id {
+		case SafetyContentBlockedErrorID:
+			scheduledPost.ErrorCode = model.ScheduledPostErrorCodeSafetyBlocked
+			return scheduledPostFailed, nil
+		case "app.user_block.direct_unavailable":
+			scheduledPost.ErrorCode = model.ScheduledPostErrorCodeRestrictedDM
+			return scheduledPostFailed, nil
+		}
 		rctx.Logger().Error(
 			"App.processScheduledPostBatch: failed to post scheduled post",
 			mlog.String("scheduled_post_id", scheduledPost.Id),
@@ -591,6 +600,8 @@ func (a *App) notifyUser(rctx request.CTX, userId string, userFailedMessages []*
 func getErrorReason(T i18n.TranslateFunc, errorCode string) string {
 	var reason string
 	switch errorCode {
+	case model.ScheduledPostErrorCodeSafetyBlocked:
+		reason = T("app.safety_filter.blocked")
 	case "unknown":
 		reason = T("app.scheduled_post.error_reason.unknown")
 	case "channel_archived":

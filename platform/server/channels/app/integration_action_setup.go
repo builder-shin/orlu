@@ -491,8 +491,8 @@ func (a *App) applyPostActionUpdate(
 		if setup.ephemeralSetUserID && update.UserId == "" {
 			update.UserId = userID
 		}
-		a.UpdateEphemeralPost(rctx, userID, update)
-		return nil
+		_, _, err := a.updateEphemeralPostChecked(rctx, userID, update)
+		return err
 	}
 
 	if _, _, appErr := a.UpdatePost(rctx, update, &model.UpdatePostOptions{SafeUpdate: false, AllowMmBlocksActionsUpdate: true}); appErr != nil {

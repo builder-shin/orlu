@@ -12,6 +12,7 @@ import (
 const (
 	ScheduledPostErrorUnknownError            = "unknown"
 	ScheduledPostErrorCodeChannelArchived     = "channel_archived"
+	ScheduledPostErrorCodeSafetyBlocked       = "safety_blocked"
 	ScheduledPostErrorCodeRestrictedDM        = "restricted_dm"
 	ScheduledPostErrorCodeChannelNotFound     = "channel_not_found"
 	ScheduledPostErrorCodeUserDoesNotExist    = "user_missing"

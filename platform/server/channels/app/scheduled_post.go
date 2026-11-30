@@ -5,8 +5,10 @@ package app
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 
+	"github.com/builder-shin/orlu/platform/server/channels/store"
 	"github.com/builder-shin/orlu/platform/server/public/model"
 	"github.com/builder-shin/orlu/platform/server/public/shared/mlog"
 	"github.com/builder-shin/orlu/platform/server/public/shared/request"
@@ -57,7 +59,13 @@ func (a *App) SaveScheduledPost(rctx request.CTX, scheduledPost *model.Scheduled
 		return nil, model.NewAppError("App.scheduledPostPreSaveChecks", "app.save_scheduled_post.channel_deleted.app_error", map[string]any{"user_id": scheduledPost.UserId, "channel_id": scheduledPost.ChannelId}, "", http.StatusBadRequest)
 	}
 
+	if e := a.validateScheduledSafety(rctx, scheduledPost); e != nil {
+		return nil, e
+	}
 	savedScheduledPost, err := a.Srv().Store().ScheduledPost().CreateScheduledPost(rctx, scheduledPost)
+	if errors.Is(err, store.ErrUserBlock) {
+		return nil, userBlockError(err)
+	}
 	if err != nil {
 		return nil, model.NewAppError("App.ScheduledPost", "app.save_scheduled_post.save.app_error", map[string]any{"user_id": scheduledPost.UserId, "channel_id": scheduledPost.ChannelId}, "", http.StatusBadRequest).Wrap(err)
 	}
@@ -128,7 +136,13 @@ func (a *App) UpdateScheduledPost(rctx request.CTX, userId string, scheduledPost
 		return nil, model.NewAppError("App.UpdateScheduledPost", "model.scheduled_post.is_valid.repeat_burn_on_read.app_error", nil, "id="+scheduledPost.Id, http.StatusBadRequest)
 	}
 
+	if e := a.validateScheduledSafety(rctx, scheduledPost); e != nil {
+		return nil, e
+	}
 	if err := a.Srv().Store().ScheduledPost().UpdatedScheduledPost(rctx, scheduledPost); err != nil {
+		if errors.Is(err, store.ErrUserBlock) {
+			return nil, userBlockError(err)
+		}
 		return nil, model.NewAppError("app.UpdateScheduledPost", "app.update_scheduled_post.update.error", map[string]any{"user_id": userId, "scheduled_post_id": scheduledPost.Id}, "", http.StatusInternalServerError).Wrap(err)
 	}
 

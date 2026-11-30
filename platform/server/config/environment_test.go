@@ -134,3 +134,12 @@ func TestRemoveEnvOverrides(t *testing.T) {
 		})
 	}
 }
+
+func TestSafetyFilterEnvironment(t *testing.T) {
+	c := applyEnvironmentMap(defaultConfig(), map[string]string{
+		"ORLU_SERVICESETTINGS_BASICSAFETYBLOCKEDPHRASES": `["long phrase with spaces","다른 문구"]`,
+		"ORLU_SERVICESETTINGS_BASICSAFETYBLOCKEDDOMAINS": `[]`,
+	})
+	require.Equal(t, []string{"long phrase with spaces", "다른 문구"}, c.ServiceSettings.BasicSafetyBlockedPhrases)
+	require.Equal(t, []string{}, c.ServiceSettings.BasicSafetyBlockedDomains)
+}
